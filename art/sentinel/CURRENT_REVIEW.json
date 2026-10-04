@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
-  "current_candidate_note": "R38 side bow carry: hand about 9cm lower and 13cm back toward hip relative to R36, with actual upright hand/bow rotation preserved. Original fingers, accepted right elbow, grounded stance and scan preserved. New complete alert action pending author review; native/media on D:.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend",
+  "current_candidate_note": "R39 opened elbow side carry: interior elbow 103 to 160 degrees and hand about 13cm lower than R38, close to torso side plane. Wrist/hand/fingers, fixed bow grip, accepted right elbow, stance and scan preserved. New complete alert action pending author review; native/media on D:.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Why? Why turn his wrist and arm too? No, have his hand down closer to his side without turning the arm to angle the bow inward",
+  "request": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
   "changed_actions": [
-    "Sentinel_Alert_Idle_R38"
+    "Sentinel_Alert_Idle_R39"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/stance_before_after.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/stance_before_after.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/fixed_views_cycle.jpg",
-  "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/left_carry_before_after.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/fixed_views_cycle.jpg",
+  "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -327,13 +327,25 @@
       "review": "review/alert_side_carry_r38",
       "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
       "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+      "status": "author_rejected_folded_elbow_and_forward_hand",
+      "duration_s": 8,
+      "contact_samples": 241,
+      "scope": "Lower side carry with protected actual R36 hand/bow rotation, fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views.",
+      "author_note": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
+      "replacement": "review/alert_elbow_open_r39"
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R39",
+      "review": "review/alert_elbow_open_r39",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend",
+      "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
       "status": "pending_author_visual_review",
       "duration_s": 8,
       "contact_samples": 241,
-      "scope": "Lower side carry with protected actual R36 hand/bow rotation, fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views."
+      "scope": "Opened left elbow and hand beside hip with unchanged wrist/hand/fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views."
     }
   ],
-  "status": "pending_author_side_carry_review",
+  "status": "pending_author_open_elbow_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -508,9 +520,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/sentinel_alert_front_r38.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/sentinel_alert_right_r38.gif",
+  "current_candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/sentinel_alert_front_r39.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/sentinel_alert_right_r39.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -598,11 +610,11 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-04",
-    "author_words": "Why? Why turn his wrist and arm too? No, have his hand down closer to his side without turning the arm to angle the bow inward",
-    "status": "alert_side_carry_orientation_correction_requested",
-    "candidate": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/Sentinel_Alert_Idle_R37.blend",
-    "candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
-    "scope": "Lower left hand beside hip while preserving previous actual hand/bow angle; no complete-action approval inferred."
+    "author_words": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
+    "status": "alert_elbow_opening_and_side_hand_requested",
+    "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
+    "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+    "scope": "Open left elbow so hand hangs at side; no additional wrist/arm roll to turn bow inward. No whole-action approval inferred."
   },
   "author_verdict_history": [
     {
@@ -697,6 +709,14 @@
       "candidate": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/Sentinel_Alert_Idle_R37.blend",
       "candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
       "scope": "Lower left hand beside hip while preserving previous actual hand/bow angle; no complete-action approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "author_words": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
+      "status": "alert_elbow_opening_and_side_hand_requested",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
+      "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+      "scope": "Open left elbow so hand hangs at side; no additional wrist/arm roll to turn bow inward. No whole-action approval inferred."
     }
   ],
   "bow_continuity_refinement": {
@@ -761,8 +781,8 @@
   "next_review": {
     "action": "alert_idle",
     "status": "ready_for_author_review",
-    "review": "review/alert_side_carry_r38",
-    "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c"
+    "review": "review/alert_elbow_open_r39",
+    "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",

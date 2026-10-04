@@ -1,0 +1,135 @@
+{
+  "source_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+  "records": [
+    {
+      "flex_deg": 24.999998976903438,
+      "interior_elbow_deg": 155.00000102309656,
+      "wrist_deg": 27.89693265541306,
+      "hand_position": [
+        0.4636678397655487,
+        -0.07980765402317047,
+        0.9452524185180664
+      ],
+      "hand_lower_m": 0.09474849700927734,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "prop_pairs": {
+        "bow": 0,
+        "string": 0
+      },
+      "bow_lowest_m": 0.6627099514007568,
+      "bow_bounds": [
+        [
+          0.19091728329658508,
+          0.6034741997718811
+        ],
+        [
+          -0.5950720906257629,
+          0.4026932418346405
+        ],
+        [
+          0.6627099514007568,
+          1.195152759552002
+        ]
+      ]
+    },
+    {
+      "flex_deg": 29.99999775070642,
+      "interior_elbow_deg": 150.00000224929357,
+      "wrist_deg": 27.89693265541306,
+      "hand_position": [
+        0.452104777097702,
+        -0.09697283804416656,
+        0.9485583305358887
+      ],
+      "hand_lower_m": 0.09144258499145508,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "prop_pairs": {
+        "bow": 159,
+        "string": 0
+      },
+      "bow_lowest_m": 0.6327902674674988,
+      "bow_bounds": [
+        [
+          0.17221368849277496,
+          0.5277270078659058
+        ],
+        [
+          -0.2957983911037445,
+          0.6837418675422668
+        ],
+        [
+          0.6327902674674988,
+          1.2374002933502197
+        ]
+      ]
+    },
+    {
+      "flex_deg": 34.999996025073294,
+      "interior_elbow_deg": 145.0000039749267,
+      "wrist_deg": 27.89693265541306,
+      "hand_position": [
+        0.43976667523384094,
+        -0.11324924230575562,
+        0.9532617330551147
+      ],
+      "hand_lower_m": 0.086739182472229,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "prop_pairs": {
+        "bow": 159,
+        "string": 0
+      },
+      "bow_lowest_m": 0.6054986119270325,
+      "bow_bounds": [
+        [
+          0.2047010064125061,
+          0.5014630556106567
+        ],
+        [
+          -0.302535742521286,
+          0.652769923210144
+        ],
+        [
+          0.6054986119270325,
+          1.2797424793243408
+        ]
+      ]
+    },
+    {
+      "flex_deg": 19.99998853405197,
+      "interior_elbow_deg": 160.00001146594803,
+      "wrist_deg": 27.89693265541306,
+      "hand_position": [
+        0.47436782717704773,
+        -0.06188458949327469,
+        0.9433690309524536
+      ],
+      "hand_lower_m": 0.09663188457489014,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "prop_pairs": {
+        "bow": 159,
+        "string": 0
+      },
+      "bow_lowest_m": 0.6950300335884094,
+      "bow_bounds": [
+        [
+          0.10461322218179703,
+          0.5887083411216736
+        ],
+        [
+          -0.26890984177589417,
+          0.7345156669616699
+        ],
+        [
+          0.6950300335884094,
+          1.1531213521957397
+        ]
+      ]
+    }
+  ],
+  "status": "rejected",
+  "limitations": "Elbow-only opening did not lower the hand by the target12cm. Later trial contacts were affected by prior turntable render rotation and are not valid clearance evidence. Final chosen search resets turntable before each contact probe; separate final native audit checks every frame."
+}

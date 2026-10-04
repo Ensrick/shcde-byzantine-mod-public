@@ -524,7 +524,9 @@
       "Bow remains at original R36 angle, including its diagonal front projection across face; exact upright-angle preference and whole alert approval remain author judgment.",
       "All 241 native frame orientation comparisons show no measured actual hand/bow turn versus R36; protected right chain unchanged. Numeric checks support scoped preservation, not complete human anatomy."
     ],
-    "remaining_defects": [],
+    "remaining_defects": [
+      "Author rejects still-folded elbow and forward hand; R35 right elbow approval remains separate."
+    ],
     "limits": "Static decoded inspection, not GIF playback or game review. No continuous collision, cloth/balance simulation or all strap/leg self-contact. Author review pending.",
     "opened_evidence": [
       {
@@ -591,12 +593,17 @@
         "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_game_complete.jpg",
         "sha256": "387b4ea9647d3f8c062e17600b9190388484f876f9e19c6f719726b8e3e6bd11"
       }
-    ]
+    ],
+    "author_addendum": "Original static review observations retained as history; author feedback supersedes hand-position and elbow quality conclusion."
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "changes_requested",
     "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started"
+    },
+    "scope": "R38 still has folded elbow and hand in front of torso; author requests larger interior elbow angle and hand at side. No complete alert approval inferred."
   },
   "phase_mapping": {
     "ready": "forward entry/closure",

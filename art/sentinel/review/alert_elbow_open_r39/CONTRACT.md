@@ -1,0 +1,3 @@
+# Sentinel elbow opening R39
+
+R38 is rejected: hand remains in front of torso with about 77-degree flexion. Increase the interior elbow angle substantially so hand hangs beside hip. Preserve shoulder location and bring hanging upper arm slightly toward side, natural elbow hinge, forearm roll, hand/wrist/fingers and fixed bow grip; extend left elbow and lower its shoulder abduction. Bow may follow this hinge motion without the unrelated inward roll from R37. Protect all other bones, scan/stance, accepted R35 right elbow, geometry and all 180 existing actions. Inspect native full chains and complete equipped loop; pending author review.

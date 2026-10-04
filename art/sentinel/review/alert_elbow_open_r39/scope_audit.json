@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
+  "source_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+  "samples": 241,
+  "values": {
+    "protected_local_matrix_error": 8.386702461393725e-07,
+    "protected_world_matrix_error": 1.6689300537109375e-06,
+    "hand_finger_local_error": 7.152557373046875e-07,
+    "right_chain_local_error": 4.847534000873566e-07,
+    "hand_lower_min_m": 0.12645041942596436,
+    "hand_lower_max_m": 0.1369692087173462,
+    "hand_forward_max_m": 0.08098474144935608,
+    "source_left_signed_min_deg": 76.80878532127213,
+    "source_left_signed_max_deg": 76.80893557584251,
+    "candidate_left_signed_min_deg": 19.999924761092046,
+    "candidate_left_signed_max_deg": 20.000053912823024,
+    "interior_elbow_min_deg": 159.99994608717697
+  },
+  "pass": true,
+  "limitations": "All native frames compare R38 source. Only left upper/lower arm local channels change. Hand/wrist and original fingers, other bones/worlds, accepted right arm and stance/scan protected. Interior elbow opens from about 103 to160 degrees; hand lowers over12cm and lies within10cm of torso side plane. Fixed grip follows arm; no unrelated forearm roll or hand turn. These are scoped checks, not anatomy or author approval."
+}
