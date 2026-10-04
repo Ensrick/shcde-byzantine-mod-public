@@ -90,6 +90,14 @@
     "status": "Shown R67 stationary shooting loop accepted by author on 2026-10-03: Good! All 32 native phases checked and five camera views inspected. Acceptance covers this one relative-aim cycle; not exported or installed",
     "pending": ["Independent aim headings and moving shooting", "Transitions from other actions", "Mantle integration", "Sprite export and installation"]
   },
+  "shooting_directions_review": {
+    "review": "art/border_rider/review/shoot_directions_r68/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shoot_directions_r68.py",
+    "coverage": "32 phases for each of eight relative aims with one fixed horse facing; full native cycles including recovery; connected spine and complete calibrated arms",
+    "status": "R68 directional audition for author review, 2026-10-03. Sampled palm, fist, elbow and shield checks pass. Turn/recovery timing still needs polishing; not approved, exported or installed. Approved R67 forward loop remains the accepted checkpoint",
+    "preserved": "Horse, seat, legs, original fist geometry/local poses, source meshes/UV/materials, accepted bow/string recipe and original playback table",
+    "pending": ["Author review and smoother directional turn/recovery", "Mantle integration", "Moving shooting", "All 8-by-8 horse-facing and firing combinations", "Sprite export and installation"]
+  },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
     "patterns_independent_from_coats": true,
