@@ -134,7 +134,7 @@ castle walls and other castle buildings can be built** (author, 2026-09-26).
 
 ## Later: Arabian units
 
-- **Mamluk**: future Arabian lineup addition with mounted archery (author, 2026-09-25). Its equipment, costs and stats are undecided. It is not one of the eight Byzantine units.
+- **Mameluke**: future Arabian heavy cavalry addition (author, 2026-10-02), with saber/lance loadouts in an even 50/50 pool, a medium round shield, scale armor based on the Varangian chest/shoulders and a cloth waist wrap. Strong against Bedouin camels and European crossbowmen; nearly European Knight strength in melee, stronger than the Cataphract. Costs/exact stats remain undecided. This replaces the earlier mounted-archery brief; no bow is authorized by the reference illustration. Author, 2026-10-03: branch the current Cataphract to develop the design now, while final mounted animations remain deferred. Work is isolated in branch `art/mameluke-design`; see `art/mameluke/design_r1/README.md`. It is not one of the eight Byzantine units.
 
 ## AI lords
 

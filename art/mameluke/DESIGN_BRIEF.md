@@ -9,7 +9,7 @@ Cataphract. Exact stats and recruitment costs are not set by this art task.
 
 Latest loose appearance reference:
 `C:/Users/danjo/Downloads/06f6e8c59233621b48438a57217ca8c3.jpg`.
-Use the illustrated rider's lamellar chest/shoulder appearance and cloth waist
+Use the illustrated rider's armored chest/shoulder appearance and cloth waist
 wrap as guidance. The picture's labels, weapons, bow and full horse equipment
 are reference material, not instructions to add every depicted feature.
 
@@ -18,6 +18,13 @@ Replace the prominent midsection belt appearance with a cloth wrap/sash.
 The author wants to bring the Cataphract and Border Rider closer to completion
 first, then reuse their finalized mounted body and animations. **Do not begin
 new Mameluke animation work until that mounted baseline is identified.**
+
+**Updated author direction, 2026-10-02/03:** scale armor is accepted for this
+design. The author now wants to branch the Cataphract and work on the appearance
+while Cataphract/Border Rider completion continues. `design_r1/` is an isolated
+static prototype in Git branch `art/mameluke-design`, based on a hash-frozen
+current Cataphract R26 scene. This permits design/fitting work now; it does not
+authorize new animation authoring or replacing the two source units.
 
 ## Candidate assets already reviewed
 
@@ -57,7 +64,8 @@ Relevant loader: `art/varangian/gear/armour.py`.
 
 Proposed readability: team color on cloth sleeves and sash, with metallic
 plates/mail retained. This color assignment and the horse's barding are not
-settled. Mounted-body fitting, armor edits and animations have not begun.
+settled. Static armor/sash/helmet design has begun in `design_r1/`; complete
+action fitting, final weapons, animations and game integration have not begun.
 
 Older general design notes mentioning a future Mamluk mounted archer are not
 the current art brief. The current working weapon brief is saber/lance; no
