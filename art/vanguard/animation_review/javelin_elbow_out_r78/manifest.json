@@ -1199,8 +1199,8 @@
       }
     }
   ],
-  "status": "Offline outward-elbow pose candidate with complete two-view preview coverage; author review pending; forward throw drive still unfinished",
-  "author_review": "pending",
+  "status": "Author finds elbow correction better; slightly wider opening requested",
+  "author_review": "opening_refinement_requested",
   "installed_in_game": false,
   "pending": [
     "Author review of loaded shoulder/elbow/hand poses",
@@ -1243,5 +1243,7 @@
     "non_right_arm_pose_samples": 97,
     "scope": "Sampled mesh contacts, actual saved pose movement and appearance preservation; not anatomical or artistic certification",
     "protected_animation_channels_exact": 648
-  }
+  },
+  "author_feedback": "That's better, you can bring the right elbow out a little wider from his body for the start",
+  "superseded_by": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_start_wider_r79\\manifest.json"
 }
