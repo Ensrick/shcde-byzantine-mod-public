@@ -1,0 +1,32 @@
+{
+  "input_sha256": "333da0cd89be8bdd698c1440d6c9a5a73b14fa1df5ed6631774d009d3bc418c2",
+  "source_file_unchanged": true,
+  "sample_count": 471,
+  "fps": 60.0,
+  "frame_range": [
+    1.0,
+    236.0
+  ],
+  "rotation_jump_review": {
+    "status": "within_configured_threshold",
+    "threshold_degrees_per_sample": 30,
+    "events": []
+  },
+  "anatomical_limits": {
+    "status": "not_checked",
+    "reason": "no calibrated anatomical axes or pose-specific limits supplied"
+  },
+  "mesh_interpenetration": {
+    "status": "not_checked",
+    "reason": "anchor proximity cannot establish volume clearance"
+  },
+  "limitations": [
+    "Quaternion increments are sampling-dependent diagnostics, not universal human limits.",
+    "A contact tolerance pass does not certify correct grip, deformation or anatomy.",
+    "Bone anchors are local points chosen in supplied calibration, never inferred palms.",
+    "The action is assigned and armature NLA muted in memory; other scene drivers remain active.",
+    "Per-frame geometry is only sampled for explicitly provided calibrated mesh subsets."
+  ],
+  "input_report_sha256": "f8de75ff3bcdf5259ac63e1892859d1c9bc6a6592e10ba49d37a986d48ca073a",
+  "contact_status": "not_checked; actual equipped geometry audit separate"
+}

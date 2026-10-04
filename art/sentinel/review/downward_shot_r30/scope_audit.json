@@ -1,0 +1,64 @@
+{
+  "candidate_sha256": "333da0cd89be8bdd698c1440d6c9a5a73b14fa1df5ed6631774d009d3bc418c2",
+  "source_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+  "level_source_action": "Sentinel_Rear_Foot_Bow_R27",
+  "level_source_scene_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+  "bow_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+  "native_samples": 236,
+  "unchanged_local_channels_except_three_spines_max_error": 9.015202522277832e-07,
+  "original_finger_channels_included": true,
+  "shared_draw_max_error": 1.0774174575652428e-06,
+  "source_mapped_feet_max_error_m": 5.660970553341993e-07,
+  "preserved_bow_local_nock_max_error_m": 1.0291555409177247e-06,
+  "closing_pose_max_error": 0.0,
+  "aim_samples": [
+    {
+      "time_s": 2.65,
+      "incline_deg": -14.241370327587216,
+      "added_incline_deg": -19.99999249149434
+    },
+    {
+      "time_s": 2.6666666666666665,
+      "incline_deg": -14.144434859123434,
+      "added_incline_deg": -19.999971463367057
+    },
+    {
+      "time_s": 2.683333333333333,
+      "incline_deg": -14.09178990381535,
+      "added_incline_deg": -19.99993553389239
+    },
+    {
+      "time_s": 2.7,
+      "incline_deg": -14.074204676944705,
+      "added_incline_deg": -19.999711650797625
+    },
+    {
+      "time_s": 2.716666666666667,
+      "incline_deg": -14.082601898385766,
+      "added_incline_deg": -19.99962705401725
+    },
+    {
+      "time_s": 2.7333333333333334,
+      "incline_deg": -14.108391396998009,
+      "added_incline_deg": -19.999544870259168
+    },
+    {
+      "time_s": 2.75,
+      "incline_deg": -14.144296625854937,
+      "added_incline_deg": -19.999640123486657
+    },
+    {
+      "time_s": 2.7666666666666666,
+      "incline_deg": -14.184344649042943,
+      "added_incline_deg": -19.999853822006603
+    },
+    {
+      "time_s": 2.783333333333333,
+      "incline_deg": -14.222916523913534,
+      "added_incline_deg": -19.999995091519477
+    }
+  ],
+  "aim_seconds": 0.6,
+  "pitch_added_deg": -20.0,
+  "limits": "Complete saved native integer frames against time-mapped saved approved source. Footwork, local arms/fingers, bow draw mechanics and shared level draw protected. Not clinical anatomy, dynamic balance, material force or continuous collision certification."
+}
