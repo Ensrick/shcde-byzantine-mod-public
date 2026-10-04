@@ -1,0 +1,62 @@
+{
+  "status": "PROPOSED: author motion verdict pending; not installed",
+  "recipe_sha256": {
+    "render.py": "c12817b175d7b40470541aa57274f03a2ee3903c959e4e8331dc222988011cc9",
+    "timing.py": "de034dc2912f19abe6ad7c75eb2806fbd186b245bdab8a038e88bb641bc751ca",
+    "compose.py": "32d9a31ff29b89f77651cbbf9cfd58bc708064c38fccd507b01176ea09b7b3ac",
+    "idle_selector.py": "b2bf83469ba71ed591034de1d8ffbb0760480a8e03778442eec91158b30051cc",
+    "check_policy.py": "11c7e5b9e353f55290b3b1a020832fcc5ba15af63abacb59506cba007112fd90",
+    "finalize_review.py": "f322f7d68aa79d6c72127b27a0bb29947488c6fd0a49a3d065efeaa51e75c56f"
+  },
+  "inspection": "All four QA pages covering every rendered phase inspected in full-mount and opposite-side horse-head views: lift, lowering through both shake sides, settling and recovery. GIF durations decoded and checked; not a claim of interactive playback or author approval.",
+  "motion_samples": 72,
+  "fresh_image_pose_checks": 78,
+  "protected_rider_basis_max_error": 0.0,
+  "native_non_head_horse_basis_max_error": 0.0,
+  "actual_post_render_pose_max_error": 0.0,
+  "maximum_head_local_angle_degrees": 15.339995281465216,
+  "actual_world_head_yaw_relative_start_degrees": {
+    "0.7": -3.466361242239977e-08,
+    "0.9": -17.131588432281827,
+    "1.15": 15.209856995399193,
+    "1.4": -5.083044543571956,
+    "1.65": 7.2505468166016855e-09,
+    "3.55": 2.80927701414455e-14
+  },
+  "actual_head_joint_height_change_from_r47_m": {
+    "0.5": 0.0,
+    "0.85": 0.04355514049530029,
+    "0.9": 0.040194034576416016,
+    "1.2": -0.03232693672180176,
+    "1.5": -0.009711980819702148,
+    "1.8": 0.0,
+    "3.55": 0.0
+  },
+  "cape_surface_triangle_pairs_max": {
+    "Cataphract_Varangian_Torso_R1": 16,
+    "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+  },
+  "cape_shield_triangle_pairs_max": 0,
+  "source_geometry_materials_weights_rest_preserved": true,
+  "policy": "Offline reference: one shake per eight complete idle choices; minimum four intervening gentle choices. See policy_receipt.json. Not wired to the game.",
+  "pending": [
+    "Author visual verdict",
+    "Fresh cloth/current-equipment collision validation",
+    "Alternate shields/weapons and appearance combinations",
+    "Eight-facing sprite export and correct Cataphract carrier slots",
+    "Runtime per-unit rare-idle dispatch"
+  ],
+  "preview_gifs": {
+    "head_shake_full.gif": {
+      "frames": 39,
+      "duration_ms": 3600,
+      "sha256": "fce320726892f5f95a0087f26a99cf6df0020845375fc4d1d36e0b29a524ce45"
+    },
+    "head_shake_head.gif": {
+      "frames": 39,
+      "duration_ms": 3600,
+      "sha256": "dd83cd2dabc3bf1c3c1f934587c29db5a84e3d5c1c8b352c63e0b71b2a7a1f6a"
+    }
+  }
+}
