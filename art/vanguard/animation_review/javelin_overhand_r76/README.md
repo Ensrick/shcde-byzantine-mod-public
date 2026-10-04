@@ -1,5 +1,9 @@
 # Vanguard javelin grip correction, R76
 
+**Author rejected the shoulder motion:** only frame 57 looked close; earlier
+poses twist the entire arm at the shoulder. The separate R77 candidate changes
+the solving approach. R76's numeric checks did not establish natural motion.
+
 R75 was rejected by the author: its throwing grip was underhand and needed a
 180-degree turn. R76 is a separate complete-action candidate for visual review.
 It is not exported or installed in the game.

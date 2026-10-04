@@ -2410,8 +2410,8 @@
   ],
   "grip_polarity": "Shaft line unchanged; weapon points toward pinky side rather than index side. Hand/forearm turn over; no finger changes.",
   "forearm_axial_turn_bound_deg": 90,
-  "status": "Complete offline grip-turn candidate with fresh checks and multi-angle review; author review pending; not exported or installed",
-  "author_review": "pending",
+  "status": "Author rejected: whole-arm twisting at shoulder; only frame 57 looked close",
+  "author_review": "rejected",
   "installed_in_game": false,
   "media": {
     "quarter": {
@@ -2513,5 +2513,6 @@
     "sources_unchanged": true,
     "scope": "Fresh saved-file original appearance/native-guard preservation, actual integer-pose motion and named gear/body triangle checks. Numerical reports require visual review; not anatomical or continuous-collision certification."
   },
-  "agent_visual_review": "Complete two-view phase sheets and matched throwing-hand close-ups inspected; author approval pending"
+  "agent_visual_review": "Complete two-view phase sheets and matched throwing-hand close-ups inspected; author approval pending",
+  "superseded_by": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\manifest.json"
 }

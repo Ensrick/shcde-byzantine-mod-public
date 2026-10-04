@@ -2646,8 +2646,8 @@
     "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_overhand_r76\\vanguard_overhand_javelin_r76.blend",
     "sha256": "7cfa139ea0b4a487e6e5ca5e265c665a9c9cd82474974023650b0817a2c450d8",
     "action": "Vanguard_R76_Overhand_Backstep_Throw",
-    "status": "Complete offline grip-turn candidate with fresh checks and multi-angle review; author review pending; not exported or installed",
-    "author_review": "pending",
+    "status": "Author rejected: whole-arm twisting at shoulder; only frame 57 looked close",
+    "author_review": "rejected",
     "installed_in_game": false,
     "media": {
       "quarter": {
@@ -2754,6 +2754,53 @@
     "review_notes": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_overhand_r76\\README.md",
     "grip_comparison": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_overhand_r76\\grip_comparison.jpg",
     "native_export_migration_done": false,
-    "next": "Author reviews grip and complete throw; only then migrate/export separately"
+    "next": "R77 shoulder-constrained candidate for pose review"
+  },
+  "javelin_forearm_review_r77": {
+    "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\vanguard_forearm_throw_r77.blend",
+    "sha256": "2d4c51915620d4bbb695c9896b8b945fbdda543da91e64a2191b2d7a4add6fe6",
+    "action": "Vanguard_R77_Forearm_Throw",
+    "status": "Offline shoulder-constrained pose candidate with complete preview coverage; original hands and outfit preserved; author review pending; throw drive unfinished",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "media": {
+      "quarter": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\vanguard_backstep_throw_quarter.gif",
+        "sha256": "ef608af45e2572ab54695acde8d1e94a9a2196d9e3320e7f382f227467f15547",
+        "scene_sha256": "2d4c51915620d4bbb695c9896b8b945fbdda543da91e64a2191b2d7a4add6fe6",
+        "frames": 48,
+        "duration_ms": 2400,
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "Complete phase sheets inspected; author review pending"
+      },
+      "throw_side": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\vanguard_backstep_throw_throw_side.gif",
+        "sha256": "f5cc11b2c918cf028b021d80bead59d46cbfa9e2f777133c38824c26f0ba05a7",
+        "scene_sha256": "2d4c51915620d4bbb695c9896b8b945fbdda543da91e64a2191b2d7a4add6fe6",
+        "frames": 48,
+        "duration_ms": 2400,
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "Complete phase sheets inspected; author review pending"
+      }
+    },
+    "checks": {
+      "preserved_meshes": 79,
+      "preserved_materials": 85,
+      "preserved_native_bind_bones": 70,
+      "held_weapon_samples": 193,
+      "body_gear_samples": 97,
+      "sampled_named_contact_hits": 0,
+      "loop_pose_error_degrees": 0.0,
+      "max_actual_loaded_shoulder_axial_delta_deg": 3.9194763727672846,
+      "min_actual_loaded_wrist_above_elbow_m": 0.12913143634796143,
+      "max_actual_wrist_deviation_deg": 23.49426854333901,
+      "sources_unchanged": true,
+      "scope": "Sampled mesh contacts, actual saved pose measurements and outfit preservation; not clinical or artistic certification"
+    },
+    "manifest": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\manifest.json",
+    "review_notes": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\README.md",
+    "loaded_arm_review": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\loaded_arm_review.jpg",
+    "native_export_migration_done": false,
+    "next": "Author reviews loaded arm and full action; no export or install yet"
   }
 }
