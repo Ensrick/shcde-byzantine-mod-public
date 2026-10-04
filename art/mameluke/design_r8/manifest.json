@@ -1,0 +1,84 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r7\\_work\\Mameluke_Uniform_Helmet_R7.blend",
+  "source_sha256": "baac9726aa8633bc4836dced9fde0e89dc821df8c5404c012e1bbc05d1e95c35",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r8\\_work\\Mameluke_Centered_Helmet_Dark_Metal_R8.blend",
+  "candidate_sha256": "270ba7dd130b2a9a49fd45ad4dc2db7e2c1fffbad775276147f06efc50917f5f",
+  "active": {
+    "helmet": "Mameluke_Centered_Uniform_Helmet_R8",
+    "oldhelmet": "Mameluke_Seljuk_Helmet_Uniform_Head_Fit_R7",
+    "armor": "Mameluke_Dark_Metal_Lamellar_R8",
+    "oldarmor": "Mameluke_Lamellar_Without_Diagonal_Belt_R5",
+    "collar": "Byzantine_Mail_Gorget"
+  },
+  "helmet_translation_head_local_m": [
+    7.198537059593946e-05,
+    0.0007247934117913246,
+    0.0
+  ],
+  "helmet_uniform_scale": 0.88,
+  "singular_values": [
+    0.8800002298041535,
+    0.8800000722705817,
+    0.8800000109836268
+  ],
+  "removed_collar_object": "Byzantine_Mail_Gorget",
+  "removed_collar_vertices": 68,
+  "nongold_helmet_sample": {
+    "count": 3232,
+    "rgb_quantiles": [
+      [
+        0.1725490242242813,
+        0.1568627506494522,
+        0.10588236153125763
+      ],
+      [
+        0.18431372940540314,
+        0.16470588743686676,
+        0.11372549831867218
+      ],
+      [
+        0.19215688109397888,
+        0.1725490242242813,
+        0.11764706671237946
+      ]
+    ],
+    "roughness_quantiles": [
+      0.2392157018184662,
+      0.2392157018184662,
+      0.44705885648727417
+    ]
+  },
+  "plate_palette_linear": [
+    [
+      0.025186860853719784,
+      0.021219011710401362,
+      0.010960095410964477,
+      1
+    ],
+    [
+      0.030713449205379148,
+      0.025186860853719784,
+      0.012983033765949807,
+      1
+    ]
+  ],
+  "horse_plate_objects": [
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_R8_Fitted_Throat_Neck_Armor",
+    "Cataphract_R9_Joined_Poll_Face_Armor",
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure"
+  ],
+  "limb_metal_object": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+  "limb_metal_materials": [
+    "Mameluke_Helmet_Matched_Limb_Metal_R8"
+  ],
+  "preserved_original_transforms": 114,
+  "preserved_original_mesh_uv_fingerprints": 101,
+  "both_rig_poses_preserved": true,
+  "helmet_gold_material_unchanged": true,
+  "lamellar_normal_node_preserved": "Normal Map",
+  "coverage": "Saved static 3D fit/material/visibility checks and multi-angle Cycles review; no action, sprite or game verification.",
+  "author_review": "pending",
+  "installed": false
+}

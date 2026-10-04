@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**Latest material/collar correction:** center the helmet, remove the collar
+patch, and make armor match the helmet's nongold metal surface. R8 hides the
+separate mail gorget, matches rider/horse plate armor and metal glove/boot
+surfaces to sampled dark helmet metal, retaining the original plate normals.
+Cloth and helmet gold remain untouched. The helmet keeps its original uniform
+proportions and is aligned to measured upper-skull sections. Static review
+pending; no sprites or game deployment. This supersedes leather-finish requests.
+
 **Latest helmet correction:** original proportions MUST remain unchanged;
 shrink the whole helmet uniformly. R6's nonuniform fit is rejected. `design_r7/`
 starts from the original helmet retained in R5, using uniform scale and rigid

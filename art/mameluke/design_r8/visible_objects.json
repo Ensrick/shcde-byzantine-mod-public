@@ -1,0 +1,714 @@
+{
+  "objects": [
+    {
+      "name": "CC0_Eyebrows",
+      "vertices": 646,
+      "bounds": [
+        [
+          -0.04816602170467377,
+          -0.4455488324165344,
+          2.1845099925994873
+        ],
+        [
+          0.07437871396541595,
+          -0.39533916115760803,
+          2.213719367980957
+        ]
+      ],
+      "materials": [
+        "Dark eyebrows"
+      ]
+    },
+    {
+      "name": "CC0_Eyes",
+      "vertices": 556,
+      "bounds": [
+        [
+          -0.03369244560599327,
+          -0.4359661340713501,
+          2.1747968196868896
+        ],
+        [
+          0.06264756619930267,
+          -0.3937738835811615,
+          2.2033274173736572
+        ]
+      ],
+      "materials": [
+        "CC0 brown eyes"
+      ]
+    },
+    {
+      "name": "CC0_Head_Only",
+      "vertices": 1603,
+      "bounds": [
+        [
+          -0.24639970064163208,
+          -0.46040016412734985,
+          1.969537377357483
+        ],
+        [
+          0.2752057909965515,
+          -0.22334672510623932,
+          2.2949330806732178
+        ]
+      ],
+      "materials": [
+        "CC0 Superhero Male skin"
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "vertices": 24,
+      "bounds": [
+        [
+          -0.018699999898672104,
+          -0.49100005626678467,
+          1.261017084121704
+        ],
+        [
+          0.018699999898672104,
+          -0.4420836567878723,
+          1.6303203105926514
+        ]
+      ],
+      "materials": [
+        "mail"
+      ]
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "vertices": 7422,
+      "bounds": [
+        [
+          -0.2670349180698395,
+          -1.396256446838379,
+          -0.004160434938967228
+        ],
+        [
+          0.267034649848938,
+          0.7007790207862854,
+          1.9048994779586792
+        ]
+      ],
+      "materials": [
+        "defaultMat"
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "vertices": 553,
+      "bounds": [
+        [
+          0.05467979609966278,
+          -1.1935296058654785,
+          1.6269975900650024
+        ],
+        [
+          0.09188856184482574,
+          -1.1563905477523804,
+          1.6641989946365356
+        ]
+      ],
+      "materials": [
+        "Material"
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "vertices": 553,
+      "bounds": [
+        [
+          -0.09283751994371414,
+          -1.1935418844223022,
+          1.627069115638733
+        ],
+        [
+          -0.05569510906934738,
+          -1.1563783884048462,
+          1.6641279458999634
+        ]
+      ],
+      "materials": [
+        "Material.001"
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "vertices": 5455,
+      "bounds": [
+        [
+          -0.4675021171569824,
+          -0.6279891133308411,
+          0.7859305739402771
+        ],
+        [
+          0.46750208735466003,
+          -0.13368389010429382,
+          1.8424299955368042
+        ]
+      ],
+      "materials": [
+        "varangian_armour_bg"
+      ]
+    },
+    {
+      "name": "Cataphract_Varangian_Gloved_Hands_R2",
+      "vertices": 2032,
+      "bounds": [
+        [
+          -0.3442118167877197,
+          -0.6560564637184143,
+          1.577986717224121
+        ],
+        [
+          0.33719801902770996,
+          -0.44731613993644714,
+          1.7529516220092773
+        ]
+      ],
+      "materials": [
+        "MI_Peasant.001",
+        "MI_Regular_Male.001"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 4154,
+      "bounds": [
+        [
+          -0.25541797280311584,
+          -1.4203596115112305,
+          0.5699998736381531
+        ],
+        [
+          0.2554130554199219,
+          -0.3847859501838684,
+          1.820318341255188
+        ]
+      ],
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Original_Straps_Stirrups",
+      "vertices": 56,
+      "bounds": [
+        [
+          -0.46890959465208965,
+          -0.3889999484526603,
+          0.8554069802052258
+        ],
+        [
+          0.46732356822227017,
+          -0.3321181592130137,
+          1.393554909689663
+        ]
+      ],
+      "materials": [
+        "br_leather",
+        "br_felt",
+        "br_iron"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Team_Saddle_Blanket",
+      "vertices": 2450,
+      "bounds": [
+        [
+          -0.2909896518192132,
+          -0.606406993570547,
+          1.150987831982596
+        ],
+        [
+          0.2909896514351231,
+          0.03819536802049793,
+          1.5263293645785028
+        ]
+      ],
+      "materials": [
+        "Cataphract_R6_Team_Blanket_Cloth"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Saddle_Seat",
+      "vertices": 1026,
+      "bounds": [
+        [
+          -0.1500000296614654,
+          -0.5099998637335967,
+          1.3694070295896388
+        ],
+        [
+          0.1499999823144115,
+          -0.049999868636080524,
+          1.4454070369247347
+        ]
+      ],
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Pommel",
+      "vertices": 1346,
+      "bounds": [
+        [
+          -0.12000004422019982,
+          -0.5426712609158514,
+          1.4274069972900865
+        ],
+        [
+          0.11999995360869667,
+          -0.48499987718098225,
+          1.5174069139542106
+        ]
+      ],
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Cantle",
+      "vertices": 1346,
+      "bounds": [
+        [
+          -0.15000000951372858,
+          -0.07499987207047054,
+          1.427407028576704
+        ],
+        [
+          0.1500000056156181,
+          -0.017265591878624188,
+          1.5374070453882682
+        ]
+      ],
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_R",
+      "vertices": 74,
+      "bounds": [
+        [
+          -0.3270000196274023,
+          -0.4899998673545689,
+          1.0894069525295167
+        ],
+        [
+          -0.22800001408155451,
+          -0.14999985989373163,
+          1.3294069724829387
+        ]
+      ],
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Curved_Leather_Flap_L",
+      "vertices": 74,
+      "bounds": [
+        [
+          0.22799995950323249,
+          -0.4899999186141808,
+          1.0894069519823648
+        ],
+        [
+          0.32699996463697145,
+          -0.1499999065255234,
+          1.329406972081124
+        ]
+      ],
+      "materials": [
+        "Cataphract_R6_Saddle_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 16060,
+      "bounds": [
+        [
+          -0.2933647930622101,
+          -0.1437556892633438,
+          0.5697195529937744
+        ],
+        [
+          0.29336467385292053,
+          0.6961829662322998,
+          1.4192414283752441
+        ]
+      ],
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ]
+    },
+    {
+      "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "vertices": 9510,
+      "bounds": [
+        [
+          -0.21215449273586273,
+          -1.4178179502487183,
+          1.037239670753479
+        ],
+        [
+          0.21215718984603882,
+          -0.40075597167015076,
+          1.799612283706665
+        ]
+      ],
+      "materials": [
+        "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae"
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "vertices": 36670,
+      "bounds": [
+        [
+          -0.16008980572223663,
+          -1.3633915185928345,
+          1.4063613414764404
+        ],
+        [
+          0.15996626019477844,
+          -0.9727906584739685,
+          1.823701024055481
+        ]
+      ],
+      "materials": [
+        "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_L",
+      "vertices": 1558,
+      "bounds": [
+        [
+          0.09327466040849686,
+          -1.2006721496582031,
+          1.6139382123947144
+        ],
+        [
+          0.12082208693027496,
+          -1.141249418258667,
+          1.6820317506790161
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Eye_Blinder_R",
+      "vertices": 1558,
+      "bounds": [
+        [
+          -0.12206463515758514,
+          -1.1999568939208984,
+          1.6141655445098877
+        ],
+        [
+          -0.09448333084583282,
+          -1.140519380569458,
+          1.6822699308395386
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Team_Leather_Bridle",
+      "vertices": 10026,
+      "bounds": [
+        [
+          -0.17135575413703918,
+          -1.3655896186828613,
+          1.378005862236023
+        ],
+        [
+          0.1716919094324112,
+          -0.9596892595291138,
+          1.8404587507247925
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Team_Leather_Bridle"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Leather_Reins",
+      "vertices": 1128,
+      "bounds": [
+        [
+          -0.37712499499320984,
+          -1.3202646970748901,
+          1.1223546266555786
+        ],
+        [
+          0.37712499499320984,
+          -0.5367785096168518,
+          1.523176670074463
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Worn_Brown_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R10_Hind_Leather_Hem",
+      "vertices": 972,
+      "bounds": [
+        [
+          -0.298235148191452,
+          -0.14639078080654144,
+          0.5670123100280762
+        ],
+        [
+          0.29816871881484985,
+          0.7032055258750916,
+          0.5940119624137878
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "vertices": 1064,
+      "bounds": [
+        [
+          -0.09404339641332626,
+          0.6190438270568848,
+          0.5697125196456909
+        ],
+        [
+          0.094185970723629,
+          0.703629732131958,
+          1.2045711278915405
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "vertices": 2660,
+      "bounds": [
+        [
+          -0.08096303045749664,
+          0.16376300156116486,
+          1.2186249494552612
+        ],
+        [
+          0.0811227560043335,
+          0.6394824385643005,
+          1.4312307834625244
+        ]
+      ],
+      "materials": [
+        "Cataphract_Varangian_Steel_Lamellae_R4_body"
+      ]
+    },
+    {
+      "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "vertices": 590,
+      "bounds": [
+        [
+          -0.07609754055738449,
+          0.644129753112793,
+          1.1879998445510864
+        ],
+        [
+          0.0760975331068039,
+          0.6500218510627747,
+          1.2680000066757202
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Split_Front_Leather_Hem",
+      "vertices": 324,
+      "bounds": [
+        [
+          -0.2630986273288727,
+          -0.8936505317687988,
+          0.5670795440673828
+        ],
+        [
+          0.2630382478237152,
+          -0.3831349313259125,
+          0.5933634638786316
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_R15_Open_Front_Seam_Leather",
+      "vertices": 700,
+      "bounds": [
+        [
+          -0.023516805842518806,
+          -0.8938404321670532,
+          0.5700001120567322
+        ],
+        [
+          0.02233755774796009,
+          -0.8802312016487122,
+          1.097089409828186
+        ]
+      ],
+      "materials": [
+        "Cataphract_R10_Rider_Matching_Hem_Leather"
+      ]
+    },
+    {
+      "name": "Cataphract_Sentinel_Round_crescent_star_board_R26",
+      "vertices": 211,
+      "bounds": [
+        [
+          0.32683568187721734,
+          -0.826279613546412,
+          1.402272870026241
+        ],
+        [
+          0.5065177308000907,
+          -0.32254810472134404,
+          1.919071688220533
+        ]
+      ],
+      "materials": [
+        "Sentinel_Alt_Round_R8_Source_Material",
+        "Sentinel_Shield_Team_Paint_R9",
+        "Mameluke_Plain_Team_Shield"
+      ]
+    },
+    {
+      "name": "Cataphract_Sentinel_Round_crescent_star_rim_R26",
+      "vertices": 195,
+      "bounds": [
+        [
+          0.31380693421927985,
+          -0.838159166533938,
+          1.3859412327159155
+        ],
+        [
+          0.5090971417944915,
+          -0.30622746212957613,
+          1.9327384246808648
+        ]
+      ],
+      "materials": [
+        "Sentinel_Alt_Round_R8_Source_Material"
+      ]
+    },
+    {
+      "name": "Cataphract_Sentinel_Round_crescent_star_grip_R26",
+      "vertices": 77,
+      "bounds": [
+        [
+          0.38781715434663255,
+          -0.5959247580047164,
+          1.4738908381989646
+        ],
+        [
+          0.45655858660973125,
+          -0.560227644483092,
+          1.84777964661
+        ]
+      ],
+      "materials": [
+        "Sentinel_Alt_Round_R8_Source_Material"
+      ]
+    },
+    {
+      "name": "Mameluke_Sabre",
+      "vertices": 1520,
+      "bounds": [
+        [
+          -0.3438816423665749,
+          -1.0902227671765103,
+          1.6273199329313806
+        ],
+        [
+          -0.1399920170550102,
+          -0.5403920490658616,
+          2.409710867277689
+        ]
+      ],
+      "materials": [
+        "Sword"
+      ]
+    },
+    {
+      "name": "Mameluke_Fitted_Tapered_Sash_R4",
+      "vertices": 9504,
+      "bounds": [
+        [
+          -0.24498355388641357,
+          -0.49413806200027466,
+          1.5189768075942993
+        ],
+        [
+          0.24411356449127197,
+          -0.10995769500732422,
+          1.7046278715133667
+        ]
+      ],
+      "materials": [
+        "Mameluke_Textured_Folded_Sash_Team"
+      ]
+    },
+    {
+      "name": "Mameluke_Centered_Uniform_Helmet_R8",
+      "vertices": 138451,
+      "bounds": [
+        [
+          -0.12032750892397236,
+          -0.4614069707401499,
+          2.0016051727548803
+        ],
+        [
+          0.12761314614922034,
+          -0.20249736108756,
+          2.5325399804584507
+        ]
+      ],
+      "materials": [
+        "all-baked-mat"
+      ]
+    },
+    {
+      "name": "Mameluke_Dark_Metal_Lamellar_R8",
+      "vertices": 3381,
+      "bounds": [
+        [
+          -0.42854827642440796,
+          -0.6237766146659851,
+          0.909611701965332
+        ],
+        [
+          0.4530141353607178,
+          -0.09983454644680023,
+          2.1058273315429688
+        ]
+      ],
+      "materials": [
+        "Mameluke_Helmet_Matched_Dark_Metal_R8",
+        "Varangian_Padded_Team"
+      ]
+    }
+  ],
+  "helmet_materials": []
+}

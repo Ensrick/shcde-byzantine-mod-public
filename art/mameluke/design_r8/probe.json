@@ -1,0 +1,461 @@
+{
+  "objects": [
+    {
+      "name": "CC0_Eyebrows",
+      "vertices": 646,
+      "bounds": [
+        [
+          -0.04816602170467377,
+          -0.4455488324165344,
+          2.1845099925994873
+        ],
+        [
+          0.07437871396541595,
+          -0.39533916115760803,
+          2.213719367980957
+        ]
+      ],
+      "materials": [
+        "Dark eyebrows"
+      ]
+    },
+    {
+      "name": "CC0_Eyes",
+      "vertices": 556,
+      "bounds": [
+        [
+          -0.03369244560599327,
+          -0.4359661340713501,
+          2.1747968196868896
+        ],
+        [
+          0.06264756619930267,
+          -0.3937738835811615,
+          2.2033274173736572
+        ]
+      ],
+      "materials": [
+        "CC0 brown eyes"
+      ]
+    },
+    {
+      "name": "CC0_Head_Only",
+      "vertices": 1603,
+      "bounds": [
+        [
+          -0.24639970064163208,
+          -0.46040016412734985,
+          1.969537377357483
+        ],
+        [
+          0.2752057909965515,
+          -0.22334672510623932,
+          2.2949330806732178
+        ]
+      ],
+      "materials": [
+        "CC0 Superhero Male skin"
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Gorget",
+      "vertices": 68,
+      "bounds": [
+        [
+          -0.0692703053355217,
+          -0.41992226243019104,
+          1.988332748413086
+        ],
+        [
+          0.06895451992750168,
+          -0.3878214955329895,
+          2.054863929748535
+        ]
+      ],
+      "materials": [
+        "mail"
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 4154,
+      "bounds": [
+        [
+          -0.25541797280311584,
+          -1.4203596115112305,
+          0.5699998736381531
+        ],
+        [
+          0.2554130554199219,
+          -0.3847859501838684,
+          1.820318341255188
+        ]
+      ],
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ]
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 16060,
+      "bounds": [
+        [
+          -0.2933647930622101,
+          -0.1437556892633438,
+          0.5697195529937744
+        ],
+        [
+          0.29336467385292053,
+          0.6961829662322998,
+          1.4192414283752441
+        ]
+      ],
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ]
+    },
+    {
+      "name": "Cataphract_R8_Fitted_Throat_Neck_Armor",
+      "vertices": 9510,
+      "bounds": [
+        [
+          -0.21215449273586273,
+          -1.4178179502487183,
+          1.037239670753479
+        ],
+        [
+          0.21215718984603882,
+          -0.40075597167015076,
+          1.799612283706665
+        ]
+      ],
+      "materials": [
+        "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae"
+      ]
+    },
+    {
+      "name": "Cataphract_R9_Joined_Poll_Face_Armor",
+      "vertices": 36670,
+      "bounds": [
+        [
+          -0.16008980572223663,
+          -1.3633915185928345,
+          1.4063613414764404
+        ],
+        [
+          0.15996626019477844,
+          -0.9727906584739685,
+          1.823701024055481
+        ]
+      ],
+      "materials": [
+        "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      ]
+    },
+    {
+      "name": "Mameluke_Sabre",
+      "vertices": 1520,
+      "bounds": [
+        [
+          -0.3438816423665749,
+          -1.0902227671765103,
+          1.6273199329313806
+        ],
+        [
+          -0.1399920170550102,
+          -0.5403920490658616,
+          2.409710867277689
+        ]
+      ],
+      "materials": [
+        "Sword"
+      ]
+    },
+    {
+      "name": "Mameluke_Lamellar_Without_Diagonal_Belt_R5",
+      "vertices": 3381,
+      "bounds": [
+        [
+          -0.42854827642440796,
+          -0.6237766146659851,
+          0.909611701965332
+        ],
+        [
+          0.4530141353607178,
+          -0.09983454644680023,
+          2.1058273315429688
+        ]
+      ],
+      "materials": [
+        "Mameluke_Dark_Glossy_Leather_Original_Lamellar_R3",
+        "Varangian_Padded_Team"
+      ]
+    },
+    {
+      "name": "Mameluke_Seljuk_Helmet_Uniform_Head_Fit_R7",
+      "vertices": 138451,
+      "bounds": [
+        [
+          -0.12025923918042859,
+          -0.4621281869107231,
+          2.0015295925093004
+        ],
+        [
+          0.12768139751990207,
+          -0.20321857773239765,
+          2.5324644017688756
+        ]
+      ],
+      "materials": [
+        "all-baked-mat"
+      ]
+    }
+  ],
+  "helmet_materials": [
+    {
+      "name": "all-baked-mat",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "helmet Normal"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "helmet Roughness"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "helmet Base Color.png"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "image": "helmet Roughness"
+        },
+        {
+          "name": "Image Texture.004",
+          "type": "TEX_IMAGE",
+          "image": "helmet Normal"
+        },
+        {
+          "name": "Normal Map.001",
+          "type": "NORMAL_MAP",
+          "image": null
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.003",
+          "Color",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.004",
+          "Color",
+          "Normal Map.001",
+          "Color"
+        ],
+        [
+          "Normal Map.001",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    }
+  ],
+  "point_center_head_local": [
+    -7.295413410876583e-05,
+    -0.00953577480647505,
+    0.34525426877782994
+  ],
+  "head_band_centers": [
+    {
+      "z": 0.08,
+      "count": 355,
+      "bounds": [
+        [
+          -0.09049332284843681,
+          -0.1222725188482735,
+          0.0650792444216326
+        ],
+        [
+          0.09076990120829675,
+          0.08804306484027813,
+          0.09498877796006955
+        ]
+      ],
+      "bounds_center": [
+        0.00013828917992997347,
+        -0.017114727003997687,
+        0.08003401119085107
+      ]
+    },
+    {
+      "z": 0.12,
+      "count": 95,
+      "bounds": [
+        [
+          -0.07396159257654844,
+          -0.10797732653774383,
+          0.10775827856727727
+        ],
+        [
+          0.0739596691749238,
+          0.09246239747991014,
+          0.13492734594861577
+        ]
+      ],
+      "bounds_center": [
+        -9.61700812318611e-07,
+        -0.0077574645289168465,
+        0.12134281225794652
+      ]
+    },
+    {
+      "z": 0.16,
+      "count": 80,
+      "bounds": [
+        [
+          -0.07098357362467267,
+          -0.09427124355250882,
+          0.1462376652391808
+        ],
+        [
+          0.07098162196499347,
+          0.07454224703830398,
+          0.17493794477690638
+        ]
+      ],
+      "bounds_center": [
+        -9.758298396000953e-07,
+        -0.009864498257102422,
+        0.1605878050080436
+      ]
+    }
+  ],
+  "nongold_crown_samples": {
+    "count": 3232,
+    "rgb_quantiles": [
+      [
+        0.1725490242242813,
+        0.1568627506494522,
+        0.10588236153125763
+      ],
+      [
+        0.18431372940540314,
+        0.16470588743686676,
+        0.11372549831867218
+      ],
+      [
+        0.19215688109397888,
+        0.1725490242242813,
+        0.11764706671237946
+      ]
+    ],
+    "roughness_quantiles": [
+      0.2392157018184662,
+      0.2392157018184662,
+      0.44705885648727417
+    ]
+  },
+  "helmet_shader_values": {
+    "Metallic": 0.8999999761581421,
+    "IOR": 1.5,
+    "Alpha": 1.0,
+    "Weight": 0.0,
+    "Diffuse Roughness": 0.0,
+    "Subsurface Weight": 0.0,
+    "Subsurface Radius": [
+      1.0,
+      0.20000000298023224,
+      0.10000000149011612
+    ],
+    "Subsurface Scale": 0.05000000074505806,
+    "Subsurface IOR": 1.399999976158142,
+    "Subsurface Anisotropy": 0.0,
+    "Specular IOR Level": 0.5,
+    "Specular Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Anisotropic": 0.0,
+    "Anisotropic Rotation": 0.0,
+    "Tangent": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Transmission Weight": 0.0,
+    "Coat Weight": 0.0,
+    "Coat Roughness": 0.029999999329447746,
+    "Coat IOR": 1.5,
+    "Coat Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Coat Normal": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Sheen Weight": 0.0,
+    "Sheen Roughness": 0.5,
+    "Sheen Tint": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "Emission Color": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "Emission Strength": 1.0,
+    "Thin Film Thickness": 0.0,
+    "Thin Film IOR": 1.3300000429153442
+  }
+}
