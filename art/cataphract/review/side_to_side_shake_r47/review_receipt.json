@@ -1,0 +1,53 @@
+{
+  "status": "PROPOSED: author motion verdict pending; not installed",
+  "recipe_sha256": {
+    "render.py": "6f311c7f5c78bd7d802f8e59beb046e8b081410ee3f1404846a4adb5c108315b",
+    "timing.py": "5feff854f50d1010bd32229dd2f61b7d1734595199f1979adb3a789739883b23",
+    "compose.py": "0f84eb61ee378ede6ef283dbce23a192ab493012b883e861a15b45f3e17b49ac",
+    "idle_selector.py": "b2bf83469ba71ed591034de1d8ffbb0760480a8e03778442eec91158b30051cc",
+    "check_policy.py": "bf1352e30105c3e03ae37b52dd12d67ebf1611bafb8c7285a16760e184a58d24",
+    "finalize_review.py": "e606cf514687fed7ca8cd34d7ef3c71526b6e9c1adf1f2d4fa214a2be8f1531a"
+  },
+  "inspection": "All four QA pages covering every rendered phase inspected in full-mount and opposite-side horse-head views, including both sides, smaller settling pass and center recovery. GIF durations decoded and checked; not a claim of interactive playback or author approval.",
+  "motion_samples": 72,
+  "fresh_image_pose_checks": 74,
+  "protected_rider_basis_max_error": 0.0,
+  "native_non_head_horse_basis_max_error": 0.0,
+  "actual_post_render_pose_max_error": 0.0,
+  "maximum_head_local_angle_degrees": 14.496120286868262,
+  "actual_world_head_yaw_relative_start_degrees": {
+    "0.7": 2.1457215903658294e-10,
+    "0.9": -16.856838287132987,
+    "1.15": 15.19280945573172,
+    "1.4": -5.084754774050059,
+    "1.65": 1.4935645363550045e-12,
+    "3.55": 2.80927701414455e-14
+  },
+  "cape_surface_triangle_pairs_max": {
+    "Cataphract_Varangian_Torso_R1": 16,
+    "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+  },
+  "cape_shield_triangle_pairs_max": 0,
+  "source_geometry_materials_weights_rest_preserved": true,
+  "policy": "Offline reference: one shake per eight complete idle choices; minimum four intervening gentle choices. See policy_receipt.json. Not wired to the game.",
+  "pending": [
+    "Author visual verdict",
+    "Fresh cloth/current-equipment collision validation",
+    "Alternate shields/weapons and appearance combinations",
+    "Eight-facing sprite export and correct Cataphract carrier slots",
+    "Runtime per-unit rare-idle dispatch"
+  ],
+  "preview_gifs": {
+    "head_shake_full.gif": {
+      "frames": 37,
+      "duration_ms": 3600,
+      "sha256": "5bc15808648010dc30ebbab5222e14b8ab83108bffc4a7805f3be8348d816efa"
+    },
+    "head_shake_head.gif": {
+      "frames": 37,
+      "duration_ms": 3600,
+      "sha256": "f1a652654a7fe828f8a0d0c77ddd9ca02076cfaacea354867f987ae439bdf8c9"
+    }
+  }
+}
