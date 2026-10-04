@@ -1,0 +1,5 @@
+- Made the almond kite face 10% smaller in width and height around its fixed mount.
+- Sharpened the bottom quarter consistently across all seven paint styles.
+- Preserved the arm pad, straps, source textures and existing rider/horse.
+- Added mounted before/after and fitting previews; no game changes.
+- Changed shape awaits author review; complete-action clearance remains separate.
