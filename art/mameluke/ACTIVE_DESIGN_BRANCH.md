@@ -4,12 +4,13 @@ The author now permits design work before Cataphract/Border Rider animation
 completion: "I hope we can branch the Cataphract and maybe work on the design now
 so we don't fall too far behind."
 
-- Branch: `art/mameluke-design`, latest partial design commit `8e6005b3` (R1: `6f169a25`).
+- Branch: `art/mameluke-design`, latest material review commit `7e5f9bd6` (R2: `8e6005b3`, R1: `6f169a25`).
 - Separate checkout: `C:/Users/danjo/source/repos/shcde-mameluke-design`.
-- Current notes: `art/mameluke/design_r2/README.md` in that checkout.
-- Material preview: `art/mameluke/design_r2/review/leather_sash_review.jpg`.
+- Current notes: `art/mameluke/design_r3/README.md` in that checkout.
+- Material preview: `art/mameluke/design_r3/review/original_armor_dark_leather.jpg`.
+- Quarter/rear preview: `art/mameluke/design_r3/review/dark_leather_other_views.jpg`.
 - Sabre fitting preview: `art/mameluke/design_r2/review/sabre_review.jpg`.
-- Local editable scene: `art/mameluke/design_r2/_work/Mameluke_Scale_Leather_R2.blend`.
+- Local editable scene: `art/mameluke/design_r3/_work/Mameluke_Original_Lamellar_Dark_Leather_R3.blend`.
 
 The static draft uses a hash-frozen Cataphract R26 assembly with original body,
 fists, mounted pose and horse. R2 changes the scale field to brown leather relief,
@@ -18,8 +19,16 @@ Mameluke sabre in the native hand grip, hiding the mace. All 95 R1 mesh
 geometry/UV/weight fingerprints, both rigs and 97 original mesh/rig world
 transforms passed preservation checks; images are packed/reachable.
 
-Latest direction is separate lamellar and scale appearance variants, scale
-first. **Equipment unresolved:** the author rejected the oversized eagle helmet
+**Latest correction supersedes R2 scale:** use the original Cataphract body armor,
+make it darker leather but shiny. R3 restores the original donor's lamellar plate
+pattern/albedo detail and original normal, with dark polished nonmetallic leather
+only on verified torso/shoulder fields. R2 sash and sabre stay. Saved checks
+preserve all 97 baseline mesh geometry/UV/weight fingerprints, both rigs and 99
+original world transforms; original donor material/normal detail retained.
+Static author material review is pending; no export or deployment.
+
+Separate armor variants remain a later plan; current review is original lamellar.
+**Equipment unresolved:** the author rejected the oversized eagle helmet
 and current shield and requested the other helmet and Seljuk shield. An asset
 identification question is pending. R2 still retains those rejected placeholders;
 do not deploy it or treat those fittings as approved. Static material/sabre
