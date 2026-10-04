@@ -2968,12 +2968,24 @@
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-r80\\vanguard_lean_throw_r80.blend",
     "sha256": "769b14ebd72064c58b6dfed64021d65a9fa5813dfc8102b48e3cc93026e6b494",
     "action": "Vanguard_R80_Lean_Back_Forward_Throw",
-    "status": "Complete lean-back, forward release, follow-through and recovery; saved-file checks and all two-view review poses inspected; author review pending",
+    "status": "Author rejected shoulder lowering and missing forward throwing step; R81 correction pending review",
     "installed_in_game": false,
     "manifest": "javelin_lean_throw_r80/manifest.json",
     "preview_gifs": [
       "javelin_lean_throw_r80/vanguard_backstep_throw_quarter.gif",
       "javelin_lean_throw_r80/vanguard_backstep_throw_throw_side.gif"
+    ]
+  },
+  "javelin_step_followthrough_review_r81": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-r81\\vanguard_step_followthrough_r81.blend",
+    "sha256": "0bb15d014b7990bb374ae599ceffd09383e3c91c956f3b67fbafa006b07c29ac",
+    "action": "Vanguard_R81_Forward_Step_Untwisted_Throw",
+    "status": "Forward throwing step and continuous hinged follow-through; current saved checks and complete two-view renders inspected; author review pending",
+    "installed_in_game": false,
+    "manifest": "javelin_step_followthrough_r81/manifest.json",
+    "preview_gifs": [
+      "javelin_step_followthrough_r81/vanguard_backstep_throw_quarter.gif",
+      "javelin_step_followthrough_r81/vanguard_backstep_throw_throw_side.gif"
     ]
   }
 }
