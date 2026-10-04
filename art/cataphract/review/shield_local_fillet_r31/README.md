@@ -52,5 +52,6 @@ can pass continuity checks yet change the desired silhouette. Preserve the
 accepted edges outside an explicit local band, and refine real boundary geometry
 rather than relying on smooth shading or an unsampled mathematical curve.
 
-**Static author review pending.** No sprites, runtime or installation changes.
+**R31 shape accepted by author:** "Eh, that'll do." Seven designs shown for
+review; their new-shape artwork review remains pending. No sprites, runtime or installation changes.
 Motion clearance, shield/collider and native team-mask review remain separate.
