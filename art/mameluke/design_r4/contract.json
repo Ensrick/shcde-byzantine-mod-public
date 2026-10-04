@@ -25,8 +25,9 @@
     "sabre_facing": "R10 adds the requested 90-degree roll around the unchanged handle/grip; original blade axis, UVs, shaders and poses preserved; static review pending",
     "face_and_beard": "R11 restores original Quaternius skin/eyes and adds original CC0 black beard; R14 deepens the source skin tint to .46/.40/.36 linear RGB; static appearance accepted 2026-10-04",
     "nasal_guard": "R12 guard correction rejected: omitted integrated shell rim. R13 complete guard outward bend accepted by author for static view 2026-10-04; R14 preserves shared mesh and rechecks clearance at lowered seat, no motion validation",
-    "shield_hand": "R16 transfers accepted Cataphract R35 source-restored left fist, mask/skinning, anatomical wrist and forearm roll; shoulder/elbow/wrist positions preserved. Static review pending, no full action validation",
-    "downloaded_round_shield": "R16 fits original S2 four-part wooden shield with boss/rim/rear handle, original PBR maps and 60 cm diameter; repairs imported alpha on a copy. Static review pending",
+    "shield_hand": "Author rejects current shield hold 2026-10-04. R16 transfer retained only as preservation checkpoint, not approved Mameluke grip. Fit actual selected shield handle/straps to palm without finger deformation after asset identification",
+    "downloaded_round_shield": "R16 S2 wooden Viking shield rejected by author 2026-10-04; use downloaded Seljuk/Turk shield. Local archives/ledgers identify Seljuk helmet only; requested filename/link clarification pending. Correct shield not fitted yet",
+    "textile_accents": "R18 adds ivory/yellow thread to source motif, preserving team-colored ground and R17 matte weave/roughness. Static red/blue cloth review pending; no deployment",
     "other_equipment_and_grip": "Fantasy scale donor fittings and complete equipped motion remain pending; right hand/sabre unchanged by R16"
   }
 }

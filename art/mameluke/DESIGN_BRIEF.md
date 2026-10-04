@@ -2,6 +2,15 @@
 
 ## Current author direction
 
+**Newest requests, 2026-10-04:** add yellow and white to the textile motifs.
+R18 retains team-colored fabric ground with woven ivory/yellow accents and
+the existing matte finish. Static cloth review pending. The author also
+rejects the current wooden shield and its grip, asking for the downloaded
+Seljuk/Turk shield. Local searches identify the Seljuk helmet, but the shield
+asset has not yet been positively identified; filename/link clarification is
+pending. Correct shield and actual palm/strap fit remain required. R18 does
+not change the saved equipment; cloth previews hide that rejected shield.
+
 **Current material request, 2026-10-04:** use the latest geometric Arabic textile
 on the padded torso fabric, add AI-generated woven detail and a matte roughness
 map, and tint its ornament in shades of team color. R17 changes only that
