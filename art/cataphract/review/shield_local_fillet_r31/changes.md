@@ -1,0 +1,5 @@
+- Restored the sharp R29 silhouette outside a compact corner band.
+- Added a small tangent fillet with nine actual geometry samples.
+- Preserved sharp tip, arm grip, seven designs and team flags.
+- Recorded local topology refinement and interpolation/saved checks.
+- Static review pending; no sprites or game changes.

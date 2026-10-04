@@ -15,12 +15,17 @@
     "shield_straight_tip_r29": {
       "manifest": "art\\cataphract\\review\\shield_straight_tip_r29\\manifest.json",
       "review_directory": "art\\cataphract\\review\\shield_straight_tip_r29",
-      "status": "Pointed silhouette accepted; abrupt shoulder rejected and softened in R30"
+      "status": "Pointed silhouette retained as baseline; corner correction in R31"
     },
     "shield_smooth_shoulder_r30": {
       "manifest": "art\\cataphract\\review\\shield_smooth_shoulder_r30\\manifest.json",
       "review_directory": "art\\cataphract\\review\\shield_smooth_shoulder_r30",
-      "status": "pending smooth shoulder / sharp lower point review"
+      "status": "Rejected: rounding extends too far; localized fillet in R31"
+    },
+    "shield_local_fillet_r31": {
+      "manifest": "art\\cataphract\\review\\shield_local_fillet_r31\\manifest.json",
+      "review_directory": "art\\cataphract\\review\\shield_local_fillet_r31",
+      "status": "pending localized corner review"
     }
   },
   "production_catalog_changed": false,
