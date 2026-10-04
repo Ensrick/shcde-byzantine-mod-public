@@ -119,16 +119,26 @@
     ]
   },
   "shooting_directions_review": {
-    "review": "art/border_rider/review/shoot_directions_r68/README.md",
-    "adapter": "art/border_rider/candidates/shared_mount/shoot_directions_r68.py",
-    "coverage": "32 phases for each of eight relative aims with one fixed horse facing; full native cycles including recovery; connected spine and complete calibrated arms",
-    "status": "R68 directional audition for author review, 2026-10-03. Sampled palm, fist, elbow and shield checks pass. Turn/recovery timing still needs polishing; not approved, exported or installed. Approved R67 forward loop remains the accepted checkpoint",
-    "preserved": "Horse, seat, legs, original fist geometry/local poses, source meshes/UV/materials, accepted bow/string recipe and original playback table",
+    "review": "art/border_rider/review/shoot_directions_r75/README.md",
+    "renderer": "art/border_rider/candidates/shared_mount/render_shoot_directions_r75.py",
+    "motion_adapter": "art/border_rider/candidates/shared_mount/shoot_directions_r68.py",
+    "shield_adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "coverage": "256 phase/relative-aim slots; all 32 phases across eight firing directions with one stationary horse facing. 512 native image slots, two fixed close cameras. Ten full-cycle GIFs: eight individual two-view and two grouped four-aim previews. Original 39-entry 50ms playback, 1.95 seconds.",
+    "status": "R75 current directional shooting review, 2026-10-04. R68 motion/timing unchanged, R74 author-accepted shield angle/visible clearance. Source preservation, elbow/palm/fist/limb/wrist/loop checks passed. Shield observations retained separately without reopening accepted clearance. Directional motion author review pending; no export or installation.",
+    "preserved": "Original source models/UVs/materials, horse/seat/legs, source fist shape and local finger poses, bow flex/string/arrow recipe, R67 forward shooting sequence and R68 turn/recovery timing.",
     "pending": [
-      "Author review and smoother directional turn/recovery",
-      "Mantle integration",
+      "Author review of directional shooting and turn/recovery timing",
       "Moving shooting",
-      "All 8-by-8 horse-facing and firing combinations",
+      "All horse-facing/firing combinations and native elevation coverage",
+      "Mantle integration and motion cloth baking",
+      "Other actions/equipment/coat combinations and transitions",
       "Sprite export and installation"
     ]
   },
@@ -300,5 +310,19 @@
       "Sprite export and installation"
     ],
     "requested_angle_target": "shooting_shield_top_angle_trial: author selected R74 inclination; R73 is only the earlier contact-cleared checkpoint. Do not revert the selected angle to obtain clearance."
+  },
+  "shooting_directions_review_r68_checkpoint": {
+    "review": "art/border_rider/review/shoot_directions_r68/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shoot_directions_r68.py",
+    "coverage": "32 phases for each of eight relative aims with one fixed horse facing; full native cycles including recovery; connected spine and complete calibrated arms",
+    "status": "R68 directional audition for author review, 2026-10-03. Sampled palm, fist, elbow and shield checks pass. Turn/recovery timing still needs polishing; not approved, exported or installed. Approved R67 forward loop remains the accepted checkpoint",
+    "preserved": "Horse, seat, legs, original fist geometry/local poses, source meshes/UV/materials, accepted bow/string recipe and original playback table",
+    "pending": [
+      "Author review and smoother directional turn/recovery",
+      "Mantle integration",
+      "Moving shooting",
+      "All 8-by-8 horse-facing and firing combinations",
+      "Sprite export and installation"
+    ]
   }
 }
