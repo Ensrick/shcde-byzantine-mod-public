@@ -208,17 +208,18 @@
     {
       "action": "Sentinel_Recurve_Opening_R29",
       "review": "review/recurve_unwind_r29",
-      "status": "pending_author_visual_review",
+      "status": "author_approved",
       "scope": "Bow-only working-recurve opening; exact complete R28 body/prop/time copied",
       "native_samples": 236,
       "contact_samples": 471,
       "duration_s": 3.916666666666667,
       "source_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
       "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
-      "equipment_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e"
+      "equipment_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+      "author_words": "Good, it works. Begin the next animation"
     }
   ],
-  "status": "pending_author_bow_deformation_review",
+  "status": "approved_upward_shooting_starting_downward",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -483,10 +484,14 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-03",
-    "candidate_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
-    "author_words": "I just realized the concave parts of the bow must stretch to where the whole bow becomes convex, that's how these recurve style bows should work",
-    "scope": "R28 bow silhouette correction; R27 body/draw approval retained historically. No upward motion approval inferred.",
-    "status": "bow_revision_requested"
+    "candidate": "review/recurve_unwind_r29/Sentinel_Recurve_Opening_R29.blend",
+    "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+    "equipment_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+    "author_words": "Good, it works. Begin the next animation",
+    "scope": "Approval of displayed complete R29 upward shot and recurve opening. Historical R27 level approval retained. Downward motion, export/carrier timing and live-game acceptance remain separate.",
+    "status": "approved_upward_shooting",
+    "review": "review/recurve_unwind_r29",
+    "work_commit": "0bfd910"
   },
   "author_verdict_history": [
     {
@@ -603,18 +608,16 @@
     "work_commit": "3140c76"
   },
   "next_review": {
-    "action": "bow_recurve_opening_in_upward_shot",
-    "status": "ready_for_author_review",
-    "review": "review/recurve_unwind_r29",
-    "then": "apply accepted bow recipe to level/down shooting",
-    "basis": "Latest bow silhouette correction; preserve exact R28 motion and historical R27 approval",
-    "queue_source": "review/shot_r16/SHOOTING_REQUIREMENTS.md"
+    "action": "downward_shooting",
+    "status": "in_progress",
+    "source_review": "review/recurve_unwind_r29",
+    "basis": "Explicit R29 acceptance and established up-then-down shooting queue"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
     "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
     "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
-    "author_review": "bow_revision_pending",
+    "author_review": "approved",
     "scope_audit": "review/recurve_unwind_r29/saved_scene_audit.json",
     "contacts": "review/recurve_unwind_r29/audit.json",
     "visual_review": "review/recurve_unwind_r29/visual_review.json",
@@ -629,6 +632,13 @@
       "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
       "status": "approved_level_shooting",
       "review": "review/rear_foot_r27"
+    },
+    {
+      "date": "2026-10-03",
+      "candidate_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
+      "author_words": "I just realized the concave parts of the bow must stretch to where the whole bow becomes convex, that's how these recurve style bows should work",
+      "scope": "R28 bow silhouette correction; R27 body/draw approval retained historically. No upward motion approval inferred.",
+      "status": "bow_revision_requested"
     }
   ],
   "bow_opening_refinement": {
@@ -636,8 +646,27 @@
     "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
     "source_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
     "recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
-    "author_review": "pending",
+    "author_review": "approved",
     "scope": "Requested convex loaded profile; fixed grip/limb segment/string lengths",
     "historical_level_approval": "R27 retained; this new deformation pending, eventual level/down application separate"
+  },
+  "approved_upward_shooting": {
+    "date": "2026-10-03",
+    "candidate": "review/recurve_unwind_r29/Sentinel_Recurve_Opening_R29.blend",
+    "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+    "equipment_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+    "author_words": "Good, it works. Begin the next animation",
+    "scope": "Approval of displayed complete R29 upward shot and recurve opening. Historical R27 level approval retained. Downward motion, export/carrier timing and live-game acceptance remain separate.",
+    "status": "approved_upward_shooting",
+    "review": "review/recurve_unwind_r29",
+    "work_commit": "0bfd910"
+  },
+  "approved_bow_deformation": {
+    "date": "2026-10-03",
+    "review": "review/recurve_unwind_r29",
+    "source_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+    "recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+    "author_words": "Good, it works. Begin the next animation",
+    "status": "approved"
   }
 }
