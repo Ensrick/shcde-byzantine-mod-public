@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
-  "current_candidate_note": "R34 corrects rejected R33 right-arm twist/palm facing; same slow alert scan and left bow carry. Pending author review; approved shooting checkpoints retained.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_alert_elbow_r35/Sentinel_Alert_Idle_R35.blend",
+  "current_candidate_note": "R35 relaxed elbow with original positive bend direction and independent inward palm; complete alert idle awaiting author review. Native/render files on D: because C: was nearly full; accepted shooting checkpoints retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "His right arm is twisted with the palm up",
+  "request": "His elbow seems bent out too much like it's locked or almost double jointed on the right arm",
   "changed_actions": [
-    "Sentinel_Alert_Idle_R34"
+    "Sentinel_Alert_Idle_R35"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/alert_arm_r34/out/fixed_views_cycle.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/fixed_views_cycle.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/alert_arm_r34/out/right_0001.png",
-  "whole_figure": "review/alert_arm_r34/out/fixed_views_cycle.jpg",
-  "arm_diagnostic": "review/alert_arm_r34/out/hand_before_after.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/fixed_views_cycle.jpg",
+  "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/hand_before_after.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -276,13 +276,25 @@
       "review": "review/alert_arm_r34",
       "candidate": "review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
       "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+      "status": "author_rejected_right_elbow_bend",
+      "duration_s": 8,
+      "contact_samples": 241,
+      "scope": "Whole right-arm branch correction with small outward shoulder fit; palm facing and all native samples checked. Scan, left carry and hand/finger local channels preserved.",
+      "author_note": "His elbow seems bent out too much like it's locked or almost double jointed on the right arm",
+      "replacement": "review/alert_elbow_r35"
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R35",
+      "review": "review/alert_elbow_r35",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_r35/Sentinel_Alert_Idle_R35.blend",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
       "status": "pending_author_visual_review",
       "duration_s": 8,
       "contact_samples": 241,
-      "scope": "Whole right-arm branch correction with small outward shoulder fit; palm facing and all native samples checked. Scan, left carry and hand/finger local channels preserved."
+      "scope": "Original positive elbow hinge with relaxed 30-degree bend; palm adjusted through separate forearm pronation. Full-cycle selected dressed contacts and protected-channel checks, six complete views."
     }
   ],
-  "status": "pending_author_corrected_alert_idle_review",
+  "status": "pending_author_corrected_alert_elbow_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -457,9 +469,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
-  "animation_front_preview": "review/alert_arm_r34/sentinel_alert_front_r34.gif",
-  "animation_side_preview": "review/alert_arm_r34/sentinel_alert_right_r34.gif",
+  "current_candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_alert_elbow_r35/sentinel_alert_front_r35.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_alert_elbow_r35/sentinel_alert_right_r35.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -547,11 +559,11 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-04",
-    "author_words": "His right arm is twisted with the palm up",
-    "status": "right_arm_correction_requested",
-    "candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
-    "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
-    "scope": "R33 alert right-arm palm facing; no alert-idle approval inferred."
+    "author_words": "His elbow seems bent out too much like it's locked or almost double jointed on the right arm",
+    "status": "right_elbow_correction_requested",
+    "candidate": "art/sentinel/review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
+    "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+    "scope": "R34 right-elbow bend; no alert-idle approval inferred."
   },
   "author_verdict_history": [
     {
@@ -614,6 +626,14 @@
       "candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
       "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
       "scope": "R33 alert right-arm palm facing; no alert-idle approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "author_words": "His elbow seems bent out too much like it's locked or almost double jointed on the right arm",
+      "status": "right_elbow_correction_requested",
+      "candidate": "art/sentinel/review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
+      "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+      "scope": "R34 right-elbow bend; no alert-idle approval inferred."
     }
   ],
   "bow_continuity_refinement": {
@@ -678,8 +698,8 @@
   "next_review": {
     "action": "alert_idle",
     "status": "ready_for_author_review",
-    "review": "review/alert_arm_r34",
-    "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291"
+    "review": "review/alert_elbow_r35",
+    "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",

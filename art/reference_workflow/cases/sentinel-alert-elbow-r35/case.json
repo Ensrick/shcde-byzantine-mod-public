@@ -1,0 +1,409 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T05:42:48.171044+00:00",
+  "unit": "sentinel",
+  "request": "Right elbow looks locked or double jointed; correct resting bend while preserving inward palm",
+  "action_family": "idle",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
+    "sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+    "reason": "R34 shown preview rejected for right elbow bend; frozen source, slow scan and left carry protected"
+  },
+  "reference": {
+    "id": "ual2",
+    "path": "art/shared_humanoid/assets/UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "license": "CC0-1.0",
+    "actions": [
+      "Idle_No_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_00.jpg",
+        "sha256": "11a2eb17e8e1b87c12d900e5c99c05b50a6dd15e848dd61e39080cc3791c8096",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_08.jpg",
+        "sha256": "aa80b7562fcef2819c4249e777baa7015153515c2b6935d8a5bca6409cba9cd4",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_16.jpg",
+        "sha256": "c1dce3ab1a5a86734ac586f2859d2adb8bf5e19b5de096e89b98d9ce38bfba7e",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_24.jpg",
+        "sha256": "05d68d493053fdc7538d69b39fa76349e37ecbce1a4be2c372d998eaf24ecca4",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "follow_through",
+          "recovery",
+          "ready"
+        ],
+        "opened": true
+      }
+    ],
+    "equipment_mismatch": "Original unarmed Quaternius scan lacks current cuirass, shield, quiver and recurve; arm correction must fit actual equipment.",
+    "adaptation_plan": "Unchanged R33 source-derived scan and original breathing retain original human-source audition evidence. Restore original native R6 positive hinge direction rather than accepting R34 opposite branch. Fit relaxed 30-degree flexion with a rearward elbow pole, then separately pronate distal forearm 27.67 degrees for inward palm. Hand/finger local matrices are protected. Native R6 frame is a reference guide, and dressed pixels/signed bend are independently inspected; rejected R34 is not a quality benchmark."
+  },
+  "allowed_changes": [
+    "Only right upperarm/lowerarm local channels in a separate corrected alert idle",
+    "Original positive elbow bend branch with rearward pole and 30-degree flexion; independent 27.67-degree forearm pronation",
+    "Six-degree outward shoulder fitting for selected armor clearance"
+  ],
+  "protected_details": [
+    "All 176 old actions and separate accepted shooting checkpoints",
+    "All other local channels, including hand/finger poses; all bone worlds outside right arm",
+    "Eight-second scan, original breathing, left bow carry and stance",
+    "Mesh, material, weights, UVs, rest rig and mounts; accepted RAM-only R29 recurve recipe"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/Sentinel_Alert_Idle_R35.blend",
+    "sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/fixed_views_cycle.jpg",
+      "sha256": "35f362b1145d56e97c5e9f2c5ac88a38ef7f3b556b3f065a212f65991866b2ab",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter",
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Six views across complete loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/decoded_front_complete.jpg",
+      "sha256": "55e6a5cf3f1816af5ee13a709a18311394e1ee517e9d3698c1c13714f690f279",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/decoded_left_complete.jpg",
+      "sha256": "b4882bec7fe04538287d9926e89bc43d9184a73dae6f1581a99349c431aa26e3",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/decoded_right_complete.jpg",
+      "sha256": "d3524b6b7bd8b5a551e5874633bee7cdf02f3dce3beb93b64d7d3caaf49fb237",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/decoded_rear_complete.jpg",
+      "sha256": "51e09a8342a2111d2e60eb3fa51f93a61b9d9e808c7385c5703771d5828e0894",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/decoded_close_complete.jpg",
+      "sha256": "b5bdc265fa9d72fde082adbe7d9c2ba13f21669c35afed1d29e4fdfe554d12f5",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/decoded_game_complete.jpg",
+      "sha256": "9f7c32aa1a9155d40f3741d74b6275fccfd7b00d050f2d9700d6a84f8e46bd85",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/diagnostic_arms_0001.png",
+      "sha256": "377a2b901f585d0639b3ef40d48e8069cc496d31c60f488c119cadf680d275dd",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Unobstructed entire right arm; gear hidden only for this render"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/after_hand_front.png",
+      "sha256": "38b94352f601631ac2c6d8d268cf3a955f557074cd4259e834e087153719cbd8",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Native shoulder-to-hand close-up"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/after_hand_side.png",
+      "sha256": "977ec8c1171f8781a9bb56dd6723df7c492dd135acdb66bb561ba7af983f4366",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Native true side elbow and palm"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_elbow_r35/out/hand_before_after.jpg",
+      "sha256": "0e87e79c28d85dc393aac79b3354d008bdd69553afc1c7e6d72b182c01a8778f",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "opened": true,
+      "views": [
+        "front",
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Identical-camera rejected R34 versus corrected R35; before action hash preserved in source receipt"
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "old_actions": 176,
+        "native_matrix_max_error": 8.344650268554688e-07
+      },
+      "limitations": "Fresh native geometry/rest/material/weight/UV/mount/action checks; no cloth simulation.",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "report": {
+        "path": "art/sentinel/review/alert_elbow_r35/saved_scene_audit.json",
+        "sha256": "03ea369e7b4a0fbc53c0d51615c966a6ebec7d97df4e3fa8cade6db009eb3ef9"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "samples": 241,
+        "fps": 30,
+        "largest_native_step_deg": 0.70108903622419,
+        "loop_endpoint_matrix_error": 0.0,
+        "protected_local_channels_error": 6.219524948392063e-07
+      },
+      "limitations": "All saved native frames, original non-torso/head local channels fixed within this new action. Upright alert entry intentionally differs from ready-to-attack entry. Linear quaternion-component interpolation; not physical inertia or clinical ROM.",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "report": {
+        "path": "art/sentinel/review/alert_elbow_r35/continuity.json",
+        "sha256": "e3f3d425da53df68f9b950a0d7cd66441f7377c77e0bf24c50320480c34ca922"
+      }
+    },
+    {
+      "category": "scope_preservation",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "protected_local_matrix_error": 9.257346391677856e-07,
+        "protected_world_matrix_error": 1.9669532775878906e-06,
+        "finger_local_error": 9.257346391677856e-07,
+        "right_hand_shift_m": 0.04581893348005105,
+        "right_elbow_shift_m": 0.10342510444619069,
+        "source_signed_elbow_min_deg": -21.906702592832723,
+        "source_signed_elbow_max_deg": -21.906554209030606,
+        "candidate_signed_elbow_min_deg": 30.00038991465771,
+        "candidate_signed_elbow_max_deg": 30.000538085568746
+      },
+      "limitations": "Old R34 native action preserved by source-action hash and compared within the freshly reopened candidate; only right upperarm/lowerarm local matrices may change. Other global bones, hand/finger local matrices and scan timing protected. Not anatomical certification.",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "report": {
+        "path": "art/sentinel/review/alert_elbow_r35/scope_audit.json",
+        "sha256": "612820cad18bfa9cbb3844cb7e19c5d1f354f58e18e5e968ec090a725aeda30f"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "arm_quiver_pairs": 0,
+        "sole_min_m": 0.00020025670528411865
+      },
+      "limitations": "Actual dressed mesh surfaces and capped-volume containment at every native 30Hz frame across the entire eight-second loop; both arms against quiver separately; bow/string contacts exclude 12cm grip region. Selected sole vertices and original local fingers. Not continuous collision, clinical anatomy, balance, cloth simulation, all straps or game timing.",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "report": {
+        "path": "art/sentinel/review/alert_elbow_r35/audit.json",
+        "sha256": "6b346bece3bc9f84165ad6ced3a529d93624fdcbfed23c41d7677364d59d74bb"
+      }
+    },
+    {
+      "category": "signed_elbow_and_palm",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "signed_elbow_min_deg": 30.00041283569686,
+        "signed_elbow_max_deg": 30.000558743072155,
+        "palm_inward_min_dot": 0.9543384680291638,
+        "palm_up_max_dot": -0.24020332098007202
+      },
+      "limitations": "Actual upper-arm hinge axis and shoulder/elbow/wrist positions, original index/pinky landmarks. Positive 20\u201345 degrees and inward >0.9 are scoped regression criteria, not medical ROM; visual skin review required.",
+      "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+      "report": {
+        "path": "art/sentinel/review/alert_elbow_r35/audit.json",
+        "sha256": "6b346bece3bc9f84165ad6ced3a529d93624fdcbfed23c41d7677364d59d74bb"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+    "reviewer": "Codex opened all six complete decoded static frame sheets, six-view overview, native quarter at 4.4s, unobstructed entire right arm, native before/after front and side close-ups and labeled identical-camera comparison. Unchanged human-source scan audition remains recorded in R33. GIF playback was not watched.",
+    "observations": [
+      "Matched native side comparison shows R34 upper arm coming forward then forearm reversing toward the body. R35 places the elbow farther back with a gentle forward forearm bend, removing the observed reversed/locked-looking elbow silhouette.",
+      "The original positive bend direction is restored, independently measured from actual shoulder/elbow/wrist and upper-arm hinge axis. Scope comparison distinguishes R34 approximately minus 21.91 degrees from R35 plus 30.00 degrees. This measurement is diagnostic, with actual skin evaluated separately.",
+      "Palm remains inward and thumb forward in side/front close-ups. Separate modest distal pronation avoids using the opposite elbow branch for palm direction; no large sleeve spiral like the earlier distal-only 180-degree trial observed.",
+      "Front, both sides, rear and quarter complete sequences show a coherent relaxed shoulder-to-hand chain through the scan. Rear equipment partly hides the elbow, so the unobstructed diagnostic and close true side view are inspected separately.",
+      "Slow scan, restrained breathing, upright body, planted boots, left bow hold, recurve/string and current appearance remain visually consistent. No new detached torso, tangled arm or helmet-back distortion observed in reviewed views.",
+      "Game camera retains the small equipped silhouette. This is a static pixel review of rendered sequences; it does not establish live-game motion acceptance or sprite carrier timing."
+    ],
+    "remaining_defects": [],
+    "limits": "Static decoded inspection, not GIF playback, clinical ROM, continuous collision, cloth/balance or live-game acceptance. Signed elbow and knuckle-derived palm are separate local regression checks; selected dressed geometry and asset preservation have their own receipts. Author may request further pose changes.",
+    "author_review": "pending"
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+    "evidence": null
+  },
+  "phase_mapping": {
+    "ready": "forward entry/closure",
+    "preparation": "first slow turn",
+    "drive": "look to side",
+    "contact": "scan extreme; no combat contact event",
+    "follow_through": "look toward opposite side",
+    "recovery": "return to forward entry"
+  }
+}

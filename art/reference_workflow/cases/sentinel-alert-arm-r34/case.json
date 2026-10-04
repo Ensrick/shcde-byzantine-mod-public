@@ -382,14 +382,20 @@
       "Slow horizontal scan, restrained torso breathing, upright back, planted boots, left bow carry and current gear silhouette remain visually consistent. Native scope audit independently checks those protected channels against R33.",
       "The rear shield and quiver partly hide the shoulder in equipped views; unobstructed diagnostic is inspected separately. Game-camera pixels preserve the small equipped silhouette; they are not a live game or sprite-carrier test."
     ],
-    "remaining_defects": [],
+    "remaining_defects": [
+      "Author rejected right elbow as locked/double-jointed. R34 opposite bend-plane branch reversed original signed elbow flexion despite palm/unsigned-angle passes; corrected separately in R35."
+    ],
     "limits": "Static decoded pixel inspection, not GIF playback, clinical joint limits, cloth/balance or live-game acceptance. Selected native dressed contact surfaces and palm-facing criteria are reported separately. R33 numeric wrist swing alone missed palm facing and was superseded by author feedback.",
-    "author_review": "pending"
+    "author_review": "pending",
+    "author_addendum": "Original static observations retained as history; later author feedback supersedes elbow quality conclusion."
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "changes_requested",
     "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "His elbow seems bent out too much like it's locked or almost double jointed on the right arm"
+    }
   },
   "phase_mapping": {
     "ready": "forward entry/closure",

@@ -1,0 +1,102 @@
+{
+  "source_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+  "reference": "Original native R6 bend direction; unchanged original UAL2 scan reference retained",
+  "records": [
+    {
+      "label": "flex30_pole0.00",
+      "flex_deg": 30.000403815987088,
+      "signed_bend_deg": 30.000475410482558,
+      "original_signed_bend_deg": 38.0051603035543,
+      "pole_outward": 0,
+      "body_hits": 20,
+      "quiver_pairs": 0,
+      "palm_inward_dot": 0.894318675454997,
+      "palm_normal": [
+        0.8939423561096191,
+        0.23541924357414246,
+        -0.38137224316596985
+      ],
+      "hand_shift_m": 0.007352884486591297
+    },
+    {
+      "label": "flex30_pole0.35",
+      "flex_deg": 30.000403815987088,
+      "signed_bend_deg": 30.000497043432304,
+      "original_signed_bend_deg": 38.0051603035543,
+      "pole_outward": -0.35,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "palm_inward_dot": 0.7491600356297567,
+      "palm_normal": [
+        0.7486637830734253,
+        0.5177901983261108,
+        -0.4139998257160187
+      ],
+      "hand_shift_m": 0.0073527268082265096
+    },
+    {
+      "label": "flex30_pole0.70",
+      "flex_deg": 30.000396985797916,
+      "signed_bend_deg": 30.000492023976914,
+      "original_signed_bend_deg": 38.0051603035543,
+      "pole_outward": -0.7,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "palm_inward_dot": 0.5942393222794635,
+      "palm_normal": [
+        0.5936892628669739,
+        0.6939677596092224,
+        -0.4073597192764282
+      ],
+      "hand_shift_m": 0.007352755227071567
+    },
+    {
+      "label": "flex40_pole0.00",
+      "flex_deg": 40.00030277978975,
+      "signed_bend_deg": 40.00042338437025,
+      "original_signed_bend_deg": 38.0051603035543,
+      "pole_outward": 0,
+      "body_hits": 18,
+      "quiver_pairs": 2,
+      "palm_inward_dot": 0.8838916256572702,
+      "palm_normal": [
+        0.8834981918334961,
+        0.2453864961862564,
+        -0.399019330739975
+      ],
+      "hand_shift_m": 0.019516987734145737
+    },
+    {
+      "label": "flex40_pole0.35",
+      "flex_deg": 40.0003130250735,
+      "signed_bend_deg": 40.0004145693841,
+      "original_signed_bend_deg": 38.0051603035543,
+      "pole_outward": -0.35,
+      "body_hits": 0,
+      "quiver_pairs": 30,
+      "palm_inward_dot": 0.7345479087671265,
+      "palm_normal": [
+        0.7340368628501892,
+        0.5261548161506653,
+        -0.4293610155582428
+      ],
+      "hand_shift_m": 0.019516950453984154
+    },
+    {
+      "label": "flex40_pole0.70",
+      "flex_deg": 40.00030960997892,
+      "signed_bend_deg": 40.00039755369247,
+      "original_signed_bend_deg": 38.0051603035543,
+      "pole_outward": -0.7,
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "palm_inward_dot": 0.5770883145014523,
+      "palm_normal": [
+        0.5765255093574524,
+        0.7002836465835571,
+        -0.42097634077072144
+      ],
+      "hand_shift_m": 0.01951681419438778
+    }
+  ]
+}
