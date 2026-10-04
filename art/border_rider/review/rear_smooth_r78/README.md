@@ -58,3 +58,7 @@ Peak sampled right upper-arm/forearm/hand angular speeds are about 433/458/490 d
 Both complete 108-pose phase sheets were inspected, along with native close views of the draw and recovery. The evaluated torso stays connected to the seated rider; arms, wrists and equipment follow the motion coherently in these views. Actual playback remains for author review. The native MP4 decodes all 324 frames at 30fps and 1024x548; GIF duration is 3600ms per loop. No synthetic bitmap intermediates are used.
 
 Rear shield contact maxima remain bow 684, string 37 and torso 94; arrow and horse are zero in this sample set. Those are diagnostic pair counts, not physical penetration depth. They remain pending, separate from the author's earlier R74 fitting approval. This candidate is not installed or approved.
+
+## Author verdict, 2026-10-04
+
+Rejected: the turning arm twists flat and deforms, while its shield rotates into the bow/body. Earlier numeric passes measured elbow hinge and wrist bend, but omitted axial forearm roll and hand-relative wrist twist. Preserve this checkpoint as rejected. R79 (`../shoot_forearm_r79/README.md`) corrects that arm orientation and adds the missing gates, matched anatomical proofs and equipped contact checks. R78 is not the current rear-shot review candidate.

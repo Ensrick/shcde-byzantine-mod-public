@@ -119,8 +119,8 @@
     ]
   },
   "shooting_directions_review": {
-    "review": "art/border_rider/review/rear_smooth_r78/README.md",
-    "renderer": "art/border_rider/candidates/shared_mount/render_rear_continuous_r78.py",
+    "review": "art/border_rider/review/shoot_forearm_r79/README.md",
+    "renderer": "art/border_rider/candidates/shared_mount/render_shoot_forearm_r79.py",
     "motion_adapter": "art/border_rider/candidates/shared_mount/shoot_rear_left_r76.py",
     "shield_adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
     "shield_recipe": [
@@ -130,31 +130,49 @@
       0.004,
       0.002
     ],
-    "coverage": "R75/R76 sources for seven unchanged aims. R78 rear-only override: 108 checked complete-action native poses at 30fps, 216 PNGs from two fixed close cameras; both complete phase sheets and draw/recovery close views inspected. True 30fps two-view MP4, 3.6-second action; one stationary horse facing.",
-    "status": "R77 rejected by author 2026-10-04: It's not smooth now. R78 continuous full-rig curves with decelerating leftward rear turn and coupled draw-arm corridor are for author review. All 108 sampled local grip/fist/limb/wrist/elbow/loop/continuity checks pass. Rear bow/shield overlap remains pending. No export or installation.",
-    "preserved": "Exact R74 shield recipe and original arm-solver mount, source model/UVs/materials, original fist shape and local finger poses, horse/seat/legs, bow flex/string/arrow recipe; seven other directional actions and timings unchanged. The rear override changes complete native rotation curves, timing and a smooth whole draw-arm target corridor (maximum40mm) with actual palm-bound nock.",
+    "coverage": "R79 rear-only: 108 complete-action native poses at 30fps, 216 native PNGs from two fixed close cameras, plus 48 matched front/side/quarter anatomical proofs. Both complete phase banks and anatomical comparisons inspected. One stationary horse facing; seven other aims unchanged.",
+    "status": "R78 rejected by author 2026-10-04 for forearm deformation and shield rotation. R79 corrects axial forearm orientation while preserving actual hand/bow transforms. All 108 sampled pose/twist/source checks pass; bow/string crossings and turn/return shield/body crossings are zero. Author playback review pending; no export or installation.",
+    "preserved": "R78 complete motion/timing, actual left hand/bow transforms and shoulder/elbow/wrist positions, native arm lengths, original fist/finger local poses, source meshes/UVs/materials, horse/seat/legs and seven other aims. Exact R74 shield recipe and original arm-solver mount retained; no independent shield counter-rotation.",
     "pending": [
-      "Author review of complete R78 rear shooting/recovery playback",
-      "Rear bow/shield overlap",
-      "Runtime integration of new rear timing/release event (arrow hidden from native frame63)",
+      "Author playback review of complete R79 rear shooting/recovery and arm shape",
+      "Unchanged entry/rest shield-fitting body contact observations (maximum94 pairs)",
+      "Runtime integration of rear timing/release event (arrow hidden from native frame63)",
       "Moving shooting",
       "All horse-facing/firing combinations and native elevation coverage",
       "Mantle integration and motion cloth baking",
       "Other actions/equipment/coat combinations and transitions",
       "Sprite export and installation"
     ],
-    "rear_override_review": "art/border_rider/review/rear_smooth_r78/README.md",
-    "rear_override_renderer": "art/border_rider/candidates/shared_mount/render_rear_continuous_r78.py",
+    "rear_override_review": "art/border_rider/review/shoot_forearm_r79/README.md",
+    "rear_override_renderer": "art/border_rider/candidates/shared_mount/render_shoot_forearm_r79.py",
     "rear_aim_degrees": 180,
     "base_directions_review": "art/border_rider/review/shoot_directions_r75/README.md",
     "base_directions_renderer": "art/border_rider/candidates/shared_mount/render_shoot_directions_r75.py",
-    "rear_override_adapter": "art/border_rider/candidates/shared_mount/rear_continuous_r78.py",
+    "rear_override_adapter": "art/border_rider/candidates/shared_mount/shoot_forearm_r79.py",
     "rear_action_frame_count": 108,
     "rear_entry_ms": 33.333333333333336,
     "rear_duration_ms": 3600,
-    "apply_rule": "Seven unchanged aims retain the base R76 adapter. R78 rear-only cache removes source yaw once, then evaluates coordinated native rotation curves and applies its new yaw once. Use R78 renderer as the source of the rear override; do not feed its turned frames through the base directional solver. Runtime release/timing integration remains pending after author review.",
+    "apply_rule": "Seven unchanged aims retain base R76. R79 wraps the R78 rear-only continuous full-rig action, then eases lower-arm radial orientation toward30 degrees hand-relative twist; hand and bow matrices remain fixed. Apply exact R74 shield fitting after evaluated body/bow. Use R79 renderer only for rear override; never feed its already-turned poses through base directional solver. Runtime timing/release integration remains pending.",
     "rear_native_fps": 30,
-    "rejected_r77_review": "art/border_rider/review/rear_smooth_r77/README.md"
+    "rejected_r77_review": "art/border_rider/review/rear_smooth_r77/README.md",
+    "rejected_r78_review": "art/border_rider/review/rear_smooth_r78/README.md",
+    "twist_checks": {
+      "forearm_axial_roll_bound_deg": 85,
+      "hand_relative_twist_bound_deg": 70,
+      "observed_max_roll_deg": 76.43588401809875,
+      "observed_max_twist_deg": 65.57987366434968,
+      "scope": "Local inherited rig bounds, not clinical ROM; author visual review required"
+    },
+    "equipped_contact_checks": {
+      "sampled_bow_pairs": 0,
+      "sampled_string_pairs": 0,
+      "turn_return_torso_pairs": 0,
+      "turn_return_seconds": [
+        0.82,
+        3.0
+      ],
+      "unchanged_entry_rest_max_torso_pairs": 94
+    }
   },
   "shooting_shield_tilt_review": {
     "review": "art/border_rider/review/shield_tilt_r69/README.md",

@@ -1,0 +1,31 @@
+{
+  "source_receipt_sha256": "6a846172e3f164a99a9ed99829d642545bc2aab3a7dea151a2d6149588b05c50",
+  "generated_bitmap_intermediates": false,
+  "native_fps": 30,
+  "native_poses": 108,
+  "gifs": {
+    "rear_back.gif": {
+      "sha256": "63456e7cfd6ca12c9937d0be7e638209c70816e11b20e0d0261c560753c6c689",
+      "bytes": 4187982,
+      "duration_ms": 3600
+    },
+    "rear_front.gif": {
+      "sha256": "93dd94f71492916b55544a23956172b5eb7d1ab7016f5f35228e81abb58823f8",
+      "bytes": 4193544,
+      "duration_ms": 3600
+    }
+  },
+  "video": {
+    "path": "forearm_two_views.mp4",
+    "sha256": "4e268d24561a15f249c47ab6fa02a5eb70bcfdb5dfc2fbf4fade4cdce45806c8",
+    "bytes": 2780037,
+    "fps": 30,
+    "frame_count": 324,
+    "loop_repetitions": 3,
+    "duration_s": 10.8,
+    "encoder_path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\rear_smooth_r78\\_tools\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v7.1.exe",
+    "encoder_sha256": "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3",
+    "encoder_package": "imageio-ffmpeg==0.6.0",
+    "decode_verified": true
+  }
+}
