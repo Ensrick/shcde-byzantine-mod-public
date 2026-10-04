@@ -1,0 +1,84 @@
+{
+  "source": "art\\cataphract\\review\\shield_carry_r35\\_work\\cataphract_shield_carry_r35.blend",
+  "source_sha256": "ad8fea9b10ee272deee4b44889650c8aa7be512336cf2b72b510aa8e5544a6cc",
+  "candidate": "art\\cataphract\\review\\deeper_team_r36\\_work\\cataphract_deeper_team_r36.blend",
+  "candidate_sha256": "df77f6b93bf516e29be479645c1c5e445f789d6d09f181d2e9f9e2c9cc2f54b4",
+  "gain_linear": 0.56,
+  "changed_materials": [
+    {
+      "material": "Cataphract_Cloak_Team",
+      "objects": [
+        "Cataphract_Native_Cloth_Cloak_R1"
+      ],
+      "gain_linear": 0.56,
+      "control": "R36_Team_Depth color multiply; existing texture branch retained"
+    },
+    {
+      "material": "Cataphract_Plume_Team",
+      "objects": [
+        "Cataphract_Plume"
+      ],
+      "gain_linear": 0.56,
+      "control": "diffuse_color"
+    },
+    {
+      "material": "Cataphract_R10_Team_Leather_Bridle",
+      "objects": [
+        "Cataphract_R10_Team_Leather_Bridle"
+      ],
+      "gain_linear": 0.56,
+      "control": "R36_Team_Depth color multiply; existing texture branch retained"
+    },
+    {
+      "material": "Cataphract_R6_Team_Blanket_Cloth",
+      "objects": [
+        "Cataphract_R6_Team_Saddle_Blanket"
+      ],
+      "gain_linear": 0.56,
+      "control": "R36_Team_Depth color multiply; existing texture branch retained"
+    },
+    {
+      "material": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21",
+      "objects": [
+        "Cataphract_Variant_Board"
+      ],
+      "gain_linear": 0.56,
+      "control": "tint.inputs[7] (team multiply carrier)"
+    },
+    {
+      "material": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_",
+      "objects": [
+        "Cataphract_Variant_Board"
+      ],
+      "gain_linear": 0.56,
+      "control": "tint.inputs[7] (team multiply carrier)"
+    },
+    {
+      "material": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21",
+      "objects": [
+        "Cataphract_Variant_Board"
+      ],
+      "gain_linear": 0.56,
+      "control": "tint.inputs[7] (team multiply carrier)"
+    },
+    {
+      "material": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21",
+      "objects": [
+        "Cataphract_Variant_Board"
+      ],
+      "gain_linear": 0.56,
+      "control": "tint.inputs[7] (team multiply carrier)"
+    },
+    {
+      "material": "Varangian_Padded_Team",
+      "objects": [
+        "Cataphract_Varangian_Torso_R1"
+      ],
+      "gain_linear": 0.56,
+      "control": "R36_Team_Depth color multiply; existing texture branch retained"
+    }
+  ],
+  "scope": "3D team materials only. Approved R35 carry retained; no texture repaint, mask or geometry changes; fixed gold Chi Rho untouched.",
+  "status": "pending author team-depth review",
+  "deployed": false
+}

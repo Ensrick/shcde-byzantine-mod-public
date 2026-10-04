@@ -1,0 +1,2209 @@
+[
+  {
+    "name": "Cataphract_Cloak_Team",
+    "properties": {
+      "team_colour": 1.0
+    },
+    "objects": [
+      "Cataphract_Native_Cloth_Cloak_R1"
+    ],
+    "diffuse": [
+      0.4630953073501587,
+      0.05947029963135719,
+      0.0949404239654541,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.4630953073501587,
+            0.05947029963135719,
+            0.0949404239654541,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.8500000238418579,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ]
+    ]
+  },
+  {
+    "name": "Cataphract_Plume_Team",
+    "properties": {
+      "team_colour": 1.0
+    },
+    "objects": [
+      "Cataphract_Plume"
+    ],
+    "diffuse": [
+      0.4630953073501587,
+      0.05947029963135719,
+      0.0949404239654541,
+      1.0
+    ],
+    "use_nodes": false,
+    "nodes": [],
+    "links": []
+  },
+  {
+    "name": "Cataphract_R10_Team_Leather_Bridle",
+    "properties": {
+      "gear_model": "varangian_armour",
+      "team_colour": true,
+      "source_leather_crop_top_left": "<bpy id property array [4]>",
+      "team_colour_tint_node": "R10_Team_Tint",
+      "equipment_region": "horse_head_bridle_only",
+      "source_material": "varangian_armour_torso_gold_trim"
+    },
+    "objects": [
+      "Cataphract_R10_Team_Leather_Bridle"
+    ],
+    "diffuse": [
+      0.03737647831439972,
+      0.026895806193351746,
+      0.02315463498234749,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Mix",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Map Range",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": 0.0,
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "R10_Team_Tint",
+        "type": "RGB",
+        "inputs": {},
+        "outputs": {
+          "Color": [
+            0.3185499906539917,
+            0.010022999718785286,
+            0.010022999718785286,
+            1.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 1.0,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Image Texture.001",
+        "Color",
+        "Math",
+        "Value"
+      ],
+      [
+        "Image Texture.001",
+        "Color",
+        "Mix",
+        "Factor"
+      ],
+      [
+        "Image Texture.002",
+        "Color",
+        "Mix",
+        "A"
+      ],
+      [
+        "Mix",
+        "Result",
+        "Principled BSDF",
+        "Roughness"
+      ],
+      [
+        "Image Texture.003",
+        "Color",
+        "Normal Map",
+        "Color"
+      ],
+      [
+        "Normal Map",
+        "Normal",
+        "Principled BSDF",
+        "Normal"
+      ],
+      [
+        "Texture Coordinate",
+        "UV",
+        "Vector Math",
+        "Vector"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Vector Math.001",
+        "Vector"
+      ],
+      [
+        "Vector Math.001",
+        "Vector",
+        "Vector Math.002",
+        "Vector"
+      ],
+      [
+        "Vector Math.002",
+        "Vector",
+        "Image Texture",
+        "Vector"
+      ],
+      [
+        "Vector Math.002",
+        "Vector",
+        "Image Texture.001",
+        "Vector"
+      ],
+      [
+        "Vector Math.002",
+        "Vector",
+        "Image Texture.002",
+        "Vector"
+      ],
+      [
+        "Vector Math.002",
+        "Vector",
+        "Image Texture.003",
+        "Vector"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "RGB to BW",
+        "Color"
+      ],
+      [
+        "RGB to BW",
+        "Val",
+        "Map Range",
+        "Value"
+      ],
+      [
+        "R10_Team_Tint",
+        "Color",
+        "Mix (Legacy)",
+        "Color1"
+      ],
+      [
+        "Map Range",
+        "Result",
+        "Mix (Legacy)",
+        "Color2"
+      ],
+      [
+        "Mix (Legacy)",
+        "Color",
+        "Principled BSDF",
+        "Base Color"
+      ]
+    ]
+  },
+  {
+    "name": "Cataphract_R6_Team_Blanket_Cloth",
+    "properties": {
+      "team_colour": true,
+      "equipment_region": "saddle_blanket_only",
+      "team_colour_tint_node": "R6_Team_Tint"
+    },
+    "objects": [
+      "Cataphract_R6_Team_Saddle_Blanket"
+    ],
+    "diffuse": [
+      0.3185499906539917,
+      0.010022999718785286,
+      0.010022999718785286,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.8600000143051147,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.15000000596046448,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "R6_Team_Tint",
+        "type": "RGB",
+        "inputs": {},
+        "outputs": {
+          "Color": [
+            0.3185499906539917,
+            0.010022999718785286,
+            0.010022999718785286,
+            1.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Map Range",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": 0.0,
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 1.0,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Texture Coordinate",
+        "UV",
+        "Noise Texture",
+        "Vector"
+      ],
+      [
+        "Noise Texture",
+        "Fac",
+        "Map Range",
+        "Value"
+      ],
+      [
+        "R6_Team_Tint",
+        "Color",
+        "Mix (Legacy)",
+        "Color1"
+      ],
+      [
+        "Map Range",
+        "Result",
+        "Mix (Legacy)",
+        "Color2"
+      ],
+      [
+        "Mix (Legacy)",
+        "Color",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      [
+        "Noise Texture",
+        "Fac",
+        "Bump",
+        "Height"
+      ],
+      [
+        "Bump",
+        "Normal",
+        "Principled BSDF",
+        "Normal"
+      ]
+    ]
+  },
+  {
+    "name": "CatShield_Cataphract_Almond_Chi_Rho_Paint_R21_Clean_Boss_Mark",
+    "properties": {
+      "gear_model": "kite_shield",
+      "team_colour": false,
+      "team_images": [
+        "neutral",
+        "sample"
+      ],
+      "team_mask_preserve_alpha": true
+    },
+    "objects": [
+      "Cataphract_Variant_Paint"
+    ],
+    "diffuse": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.699999988079071,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "tint",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Map Range",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": 0.0,
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 1.0,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "R21_Baked_Boss_Mark_Only",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": 0.0,
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Mix (Legacy).001",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 0.5,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "R31_Pre_Edit_Local_Coordinates",
+        "type": "ATTRIBUTE",
+        "inputs": {},
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Fac": 0.0,
+          "Alpha": 0.0
+        },
+        "attribute": "R31_Source_Local_Position"
+      }
+    ],
+    "links": [
+      [
+        "UV Map",
+        "UV",
+        "Original_Hoplite_Chi_Rho",
+        "Vector"
+      ],
+      [
+        "Original_Hoplite_Chi_Rho",
+        "Color",
+        "Separate Color",
+        "Color"
+      ],
+      [
+        "Separate Color",
+        "Green",
+        "Map Range",
+        "Value"
+      ],
+      [
+        "tint",
+        "Result",
+        "Mix (Legacy)",
+        "Color1"
+      ],
+      [
+        "Original_Hoplite_Chi_Rho",
+        "Color",
+        "Mix (Legacy)",
+        "Color2"
+      ],
+      [
+        "Mix (Legacy)",
+        "Color",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      [
+        "Map Range",
+        "Result",
+        "Mix Shader",
+        "Fac"
+      ],
+      [
+        "Transparent BSDF",
+        "BSDF",
+        "Mix Shader",
+        "Shader"
+      ],
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Mix Shader",
+        "Shader"
+      ],
+      [
+        "Mix Shader",
+        "Shader",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Vector Math.001",
+        "Vector"
+      ],
+      [
+        "Vector Math.001",
+        "Vector",
+        "Vector Math.002",
+        "Vector"
+      ],
+      [
+        "Vector Math.002",
+        "Value",
+        "R21_Baked_Boss_Mark_Only",
+        "Value"
+      ],
+      [
+        "UV Map.001",
+        "UV",
+        "Vector Math.003",
+        "Vector"
+      ],
+      [
+        "Vector Math.003",
+        "Vector",
+        "R21_Clear_Adjacent_Leather",
+        "Vector"
+      ],
+      [
+        "R21_Baked_Boss_Mark_Only",
+        "Result",
+        "Mix (Legacy).001",
+        "Fac"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "Mix (Legacy).001",
+        "Color1"
+      ],
+      [
+        "R21_Clear_Adjacent_Leather",
+        "Color",
+        "Mix (Legacy).001",
+        "Color2"
+      ],
+      [
+        "Mix (Legacy).001",
+        "Color",
+        "tint",
+        "A"
+      ],
+      [
+        "R31_Pre_Edit_Local_Coordinates",
+        "Vector",
+        "Vector Math",
+        "Vector"
+      ]
+    ]
+  },
+  {
+    "name": "CatShield_Cataphract_Almond_Kite_Shield_Back_R21",
+    "properties": {
+      "gear_model": "kite_shield",
+      "team_colour": 1.0,
+      "team_images": [
+        "neutral",
+        "sample"
+      ]
+    },
+    "objects": [
+      "Cataphract_Variant_Board"
+    ],
+    "diffuse": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.699999988079071,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "tint",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "tint",
+        "A"
+      ],
+      [
+        "tint",
+        "Result",
+        "Principled BSDF",
+        "Base Color"
+      ]
+    ]
+  },
+  {
+    "name": "CatShield_Cataphract_Almond_Kite_Shield_Leather_R21_Clean_Boss_",
+    "properties": {
+      "gear_model": "kite_shield",
+      "team_colour": 1.0,
+      "team_images": [
+        "neutral",
+        "sample"
+      ]
+    },
+    "objects": [
+      "Cataphract_Variant_Board"
+    ],
+    "diffuse": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.699999988079071,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "tint",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "R21_Baked_Boss_Mark_Only",
+        "type": "MAP_RANGE",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": 0.0,
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "MIX_RGB",
+        "inputs": {
+          "Fac": 0.5,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ]
+        },
+        "attribute": null
+      },
+      {
+        "name": "R31_Pre_Edit_Local_Coordinates",
+        "type": "ATTRIBUTE",
+        "inputs": {},
+        "outputs": {
+          "Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Fac": 0.0,
+          "Alpha": 0.0
+        },
+        "attribute": "R31_Source_Local_Position"
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "tint",
+        "Result",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Vector Math.001",
+        "Vector"
+      ],
+      [
+        "Vector Math.001",
+        "Vector",
+        "Vector Math.002",
+        "Vector"
+      ],
+      [
+        "Vector Math.002",
+        "Value",
+        "R21_Baked_Boss_Mark_Only",
+        "Value"
+      ],
+      [
+        "UV Map",
+        "UV",
+        "Vector Math.003",
+        "Vector"
+      ],
+      [
+        "Vector Math.003",
+        "Vector",
+        "R21_Clear_Adjacent_Leather",
+        "Vector"
+      ],
+      [
+        "R21_Baked_Boss_Mark_Only",
+        "Result",
+        "Mix (Legacy)",
+        "Fac"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "Mix (Legacy)",
+        "Color1"
+      ],
+      [
+        "R21_Clear_Adjacent_Leather",
+        "Color",
+        "Mix (Legacy)",
+        "Color2"
+      ],
+      [
+        "Mix (Legacy)",
+        "Color",
+        "tint",
+        "A"
+      ],
+      [
+        "R31_Pre_Edit_Local_Coordinates",
+        "Vector",
+        "Vector Math",
+        "Vector"
+      ]
+    ]
+  },
+  {
+    "name": "CatShield_Cataphract_Almond_Kite_Shield_Pad_R21",
+    "properties": {
+      "gear_model": "kite_shield",
+      "team_colour": 1.0,
+      "team_images": [
+        "neutral",
+        "sample"
+      ]
+    },
+    "objects": [
+      "Cataphract_Variant_Board"
+    ],
+    "diffuse": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.699999988079071,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "tint",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "tint",
+        "A"
+      ],
+      [
+        "tint",
+        "Result",
+        "Principled BSDF",
+        "Base Color"
+      ]
+    ]
+  },
+  {
+    "name": "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21",
+    "properties": {
+      "gear_model": "kite_shield",
+      "team_colour": 1.0,
+      "team_images": [
+        "neutral",
+        "sample"
+      ]
+    },
+    "objects": [
+      "Cataphract_Variant_Board"
+    ],
+    "diffuse": [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.699999988079071,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "tint",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "tint",
+        "A"
+      ],
+      [
+        "tint",
+        "Result",
+        "Principled BSDF",
+        "Base Color"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Padded_Team",
+    "properties": {
+      "gear_model": "varangian_armour",
+      "team_colour": true
+    },
+    "objects": [
+      "Cataphract_Varangian_Torso_R1"
+    ],
+    "diffuse": [
+      0.03737647831439972,
+      0.026895806193351746,
+      0.02315463498234749,
+      1.0
+    ],
+    "use_nodes": true,
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "BSDF_PRINCIPLED",
+        "inputs": {
+          "Base Color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.5,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.20000000298023224,
+            0.10000000149011612
+          ],
+          "Subsurface Scale": 0.05000000074505806,
+          "Subsurface IOR": 1.399999976158142,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.029999999329447746,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.3300000429153442
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Material Output",
+        "type": "OUTPUT_MATERIAL",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        },
+        "outputs": {},
+        "attribute": null
+      },
+      {
+        "name": "Mix",
+        "type": "MIX",
+        "inputs": {
+          "Factor": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "A": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "B": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "outputs": {
+          "Result": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "attribute": null
+      }
+    ],
+    "links": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Image Texture.001",
+        "Color",
+        "Math",
+        "Value"
+      ],
+      [
+        "Math",
+        "Value",
+        "Principled BSDF",
+        "Metallic"
+      ],
+      [
+        "Image Texture.001",
+        "Color",
+        "Mix",
+        "Factor"
+      ],
+      [
+        "Image Texture.002",
+        "Color",
+        "Mix",
+        "A"
+      ],
+      [
+        "Mix",
+        "Result",
+        "Principled BSDF",
+        "Roughness"
+      ],
+      [
+        "Image Texture.003",
+        "Color",
+        "Normal Map",
+        "Color"
+      ],
+      [
+        "Normal Map",
+        "Normal",
+        "Principled BSDF",
+        "Normal"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "RGB to BW",
+        "Color"
+      ],
+      [
+        "RGB to BW",
+        "Val",
+        "Math.001",
+        "Value"
+      ],
+      [
+        "Math.001",
+        "Value",
+        "Vector Math",
+        "Vector"
+      ],
+      [
+        "Vector Math",
+        "Vector",
+        "Principled BSDF",
+        "Base Color"
+      ]
+    ]
+  }
+]

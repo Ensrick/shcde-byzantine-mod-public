@@ -1,6 +1,6 @@
 # R35 — shield forearm carry roll
 
-Author feedback: R34 fist looks much better, but the forearm/wrist are turned up for shield carrying. R34's restored fist is retained; this is a separate static carry correction awaiting review.
+Author feedback: R34 fist looks much better, but the forearm/wrist are turned up for shield carrying. R34's restored fist is retained. R35 carry accepted: "Good I think that works." Next correction is deeper team colors in R36; approval remains scoped to the static carry shown.
 
 ## Current scene
 
