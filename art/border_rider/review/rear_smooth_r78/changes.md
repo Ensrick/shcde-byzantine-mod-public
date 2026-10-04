@@ -1,0 +1,5 @@
+- R77 rejected by author for choppy motion; its checkpoint/receipts remain preserved.
+- Rear-only R78 rebuilds complete connected pose curves: 108 native poses, 30fps, 3.6 seconds.
+- Smooth whole draw-arm corridor retains actual palm-bound arrow/string, source fists and native limb lengths.
+- Exact R74 shield fitting, seven other directions, source equipment/materials and horse/seat/legs preserved.
+- Two-camera native review; rear bow/shield overlap, mantle, runtime timing and export/install remain pending.

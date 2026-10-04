@@ -119,8 +119,8 @@
     ]
   },
   "shooting_directions_review": {
-    "review": "art/border_rider/review/rear_smooth_r77/README.md",
-    "renderer": "art/border_rider/candidates/shared_mount/render_rear_smooth_r77.py",
+    "review": "art/border_rider/review/rear_smooth_r78/README.md",
+    "renderer": "art/border_rider/candidates/shared_mount/render_rear_continuous_r78.py",
     "motion_adapter": "art/border_rider/candidates/shared_mount/shoot_rear_left_r76.py",
     "shield_adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
     "shield_recipe": [
@@ -130,30 +130,31 @@
       0.004,
       0.002
     ],
-    "coverage": "R75/R76 sources for seven unchanged aims. R77 rear-only override: 83 newly checked full-action poses and 166 native PNGs from two fixed close cameras, one stationary horse facing. Both complete phase sheets inspected. New 4.15-second native time map; seven other aims keep original timing.",
-    "status": "R77 decelerating rear turn and upper-trunk-weighted twist for author review, 2026-10-04. All 83 sampled local pose/palm/fist/elbow/limb/wrist/loop checks pass; upper-trunk maximum step 13.01 degrees versus 56.18 in R76. R74 shield fitting retained; rear bow/shield overlap and residual source arm gestures remain pending. No export or installation.",
-    "preserved": "Original source models/UVs/materials, horse/seat/legs, source fist shape and local finger poses, bow flex/string/arrow recipe, R67 forward shooting sequence and R68 turn/recovery timing. R76 adds only the opposite rear turn plus a small connected left-elbow refinement at phase 17; exact hand socket and fist preserved.",
+    "coverage": "R75/R76 sources for seven unchanged aims. R78 rear-only override: 108 checked complete-action native poses at 30fps, 216 PNGs from two fixed close cameras; both complete phase sheets and draw/recovery close views inspected. True 30fps two-view MP4, 3.6-second action; one stationary horse facing.",
+    "status": "R77 rejected by author 2026-10-04: It's not smooth now. R78 continuous full-rig curves with decelerating leftward rear turn and coupled draw-arm corridor are for author review. All 108 sampled local grip/fist/limb/wrist/elbow/loop/continuity checks pass. Rear bow/shield overlap remains pending. No export or installation.",
+    "preserved": "Exact R74 shield recipe and original arm-solver mount, source model/UVs/materials, original fist shape and local finger poses, horse/seat/legs, bow flex/string/arrow recipe; seven other directional actions and timings unchanged. The rear override changes complete native rotation curves, timing and a smooth whole draw-arm target corridor (maximum40mm) with actual palm-bound nock.",
     "pending": [
-      "Author review of slower rear turn and torso distribution",
+      "Author review of complete R78 rear shooting/recovery playback",
       "Rear bow/shield overlap",
-      "Residual source retrieval/quiver arm timing",
-      "Runtime integration of longer rear action and release event",
+      "Runtime integration of new rear timing/release event (arrow hidden from native frame63)",
       "Moving shooting",
       "All horse-facing/firing combinations and native elevation coverage",
       "Mantle integration and motion cloth baking",
       "Other actions/equipment/coat combinations and transitions",
       "Sprite export and installation"
     ],
-    "rear_override_review": "art/border_rider/review/rear_smooth_r77/README.md",
-    "rear_override_renderer": "art/border_rider/candidates/shared_mount/render_rear_smooth_r77.py",
+    "rear_override_review": "art/border_rider/review/rear_smooth_r78/README.md",
+    "rear_override_renderer": "art/border_rider/candidates/shared_mount/render_rear_continuous_r78.py",
     "rear_aim_degrees": 180,
     "base_directions_review": "art/border_rider/review/shoot_directions_r75/README.md",
     "base_directions_renderer": "art/border_rider/candidates/shared_mount/render_shoot_directions_r75.py",
-    "rear_override_adapter": "art/border_rider/candidates/shared_mount/rear_smooth_r77.py",
-    "rear_action_frame_count": 83,
-    "rear_entry_ms": 50,
-    "rear_duration_ms": 4150,
-    "apply_rule": "Seven unchanged aims retain the base R76 adapter. Use the R77 rear-specific source cache/time map and complete native renderer only for the rear override. R77 is not a generic all-aim apply adapter; do not feed its already-turned frames through the base directional solver. Runtime release/timing integration is required after author review."
+    "rear_override_adapter": "art/border_rider/candidates/shared_mount/rear_continuous_r78.py",
+    "rear_action_frame_count": 108,
+    "rear_entry_ms": 33.333333333333336,
+    "rear_duration_ms": 3600,
+    "apply_rule": "Seven unchanged aims retain the base R76 adapter. R78 rear-only cache removes source yaw once, then evaluates coordinated native rotation curves and applies its new yaw once. Use R78 renderer as the source of the rear override; do not feed its turned frames through the base directional solver. Runtime release/timing integration remains pending after author review.",
+    "rear_native_fps": 30,
+    "rejected_r77_review": "art/border_rider/review/rear_smooth_r77/README.md"
   },
   "shooting_shield_tilt_review": {
     "review": "art/border_rider/review/shield_tilt_r69/README.md",

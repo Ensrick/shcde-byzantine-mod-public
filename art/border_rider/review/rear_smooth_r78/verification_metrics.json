@@ -1,0 +1,80 @@
+{
+  "rejected_r77_max_step_deg": {
+    "spine_01": 3.90448318856649,
+    "spine_02": 8.458309900205153,
+    "spine_03": 13.0094467979713,
+    "upperarm_l": 32.47188727658869,
+    "lowerarm_l": 35.514562382005536,
+    "hand_l": 20.72890013093668,
+    "upperarm_r": 44.61352182824308,
+    "lowerarm_r": 47.3015188704395,
+    "hand_r": 43.38983538182735
+  },
+  "rejected_r77_max_angular_speed_deg_s": {
+    "spine_01": 78.0896637713298,
+    "spine_02": 169.16619800410305,
+    "spine_03": 260.188935959426,
+    "upperarm_l": 649.4377455317738,
+    "lowerarm_l": 710.2912476401107,
+    "hand_l": 414.5780026187336,
+    "upperarm_r": 892.2704365648616,
+    "lowerarm_r": 946.0303774087901,
+    "hand_r": 867.7967076365471
+  },
+  "max_angular_speed_deg_s": {
+    "spine_01": 46.09277602415412,
+    "spine_02": 151.5367369732279,
+    "spine_03": 254.287763507109,
+    "upperarm_l": 399.53105318851317,
+    "lowerarm_l": 340.36674223928503,
+    "hand_l": 370.0319869651523,
+    "upperarm_r": 433.2483076394905,
+    "lowerarm_r": 457.90978139261586,
+    "hand_r": 489.5049046062066
+  },
+  "outgoing_torso_peak_step_deg": 9.20509118426601,
+  "outgoing_torso_final_step_deg": 0.0009851651330450295,
+  "torso_deceleration_verified": true,
+  "prior_r76_spine03_max_step_deg": 56.17989735743149,
+  "checked_aim_phase_pairs": 108,
+  "horse_facings": 1,
+  "native_source_phase_count": 32,
+  "native_output_pose_count": 108,
+  "duration_ms": 3600,
+  "aim_count": 1,
+  "min_elbow_margin_m": {
+    "l": 0.06272875173017382,
+    "r": 0.020299091748893258
+  },
+  "max_wrist_bend_deg": {
+    "l": 34.950580001859244,
+    "r": 25.782068739303455
+  },
+  "max_palm_error_m": 4.770699320310986e-07,
+  "max_fist_error_m": 2.346932888031006e-06,
+  "max_common_bow_translation_m": 0.0,
+  "max_step_deg": {
+    "spine_01": 1.5364258674718039,
+    "spine_02": 5.051224565774263,
+    "spine_03": 8.4762587835703,
+    "upperarm_l": 13.31770177295044,
+    "lowerarm_l": 11.345558074642835,
+    "hand_l": 12.334399565505077,
+    "upperarm_r": 14.441610254649683,
+    "lowerarm_r": 15.263659379753861,
+    "hand_r": 16.31683015354022
+  },
+  "max_observed_shield_contacts": {
+    "bow": 684,
+    "string": 37,
+    "arrow": 0,
+    "torso": 94,
+    "horse": 0
+  },
+  "shield_visible_clearance": "R74 fitting previously accepted; new R78 rear path has bow/shield overlap and is pending author review",
+  "motion_changed": true,
+  "native_pose_curves": true,
+  "generated_bitmap_intermediates": false,
+  "installed": false,
+  "author_review": "pending"
+}

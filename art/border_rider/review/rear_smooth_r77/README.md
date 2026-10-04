@@ -42,3 +42,7 @@ Source model/equipment provenance and the inspected World Archery Level 2 manual
 Status: author review pending; no sprite export, game installation, desktop control or game launch. Before eventual export, wire the longer rear action and its release event into the runtime timing; the old 39-entry table cannot simply index this candidate. Preserve unchanged timing of other directions.
 
 Process lesson: retime a complete connected action before changing isolated weapon targets. Previously valid sampled endpoints do not establish valid intermediate skin contacts. Native pose interpolation must still be audited on the equipped rendered geometry, with rejected poses retained, actual grips protected and both complete camera sequences reviewed.
+
+## Author verdict, 2026-10-04
+
+Rejected for motion quality: "It's not smooth now". The original receipts remain numerical evidence for that candidate, not approval. R78 is the separate follow-up review; R77 must not be exported as an approved rear action.
