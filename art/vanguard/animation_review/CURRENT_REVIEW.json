@@ -2993,11 +2993,23 @@
     "sha256": "59fb9001f96d9057aab9f517ed844e2cb6eba871c01296b44122965242cf6517",
     "action": "Vanguard_R82_Neutral_Carry_No_Unwind_Throw",
     "manifest": "javelin_joint_roll_r82/manifest.json",
-    "status": "New lowered carry and coherent raise/lower/recovery; sampled saved checks and complete two-view renders inspected; author review pending",
+    "status": "Author accepted joint-roll correction; R83 timing candidate pending review",
     "installed_in_game": false,
     "preview_gifs": [
       "javelin_joint_roll_r82/vanguard_backstep_throw_quarter.gif",
       "javelin_joint_roll_r82/vanguard_backstep_throw_throw_side.gif"
+    ]
+  },
+  "javelin_acceleration_review_r83": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-r83\\vanguard_accelerating_throw_r83.blend",
+    "sha256": "3bcce9b99ed71334cba8db816f15d249027510df0ce7132f3154e06f5d54665a",
+    "action": "Vanguard_R83_Accelerating_Throw",
+    "manifest": "javelin_acceleration_r83/manifest.json",
+    "status": "Whole-body path-preserving acceleration; fresh saved checks, full two-view action and critical grip views inspected; author timing review pending",
+    "installed_in_game": false,
+    "preview_gifs": [
+      "javelin_acceleration_r83/vanguard_accelerating_throw_quarter.gif",
+      "javelin_acceleration_r83/vanguard_accelerating_throw_throw_side.gif"
     ]
   }
 }
