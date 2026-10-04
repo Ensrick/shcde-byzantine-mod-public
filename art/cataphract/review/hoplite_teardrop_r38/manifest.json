@@ -1,0 +1,154 @@
+{
+  "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chi_rho_gold.blend",
+  "source_sha256": "43f67a2bdec5e48f192d600f647da3164329ff75aa517758fd793b00bcc27927",
+  "variants": [
+    {
+      "pattern": "plain",
+      "candidate": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\plain.blend",
+      "candidate_sha256": "569c1a15895c2d0f635cd2e2e6f9a09995f7264a52c16e4383d87f2c62482f5b",
+      "new_materials": [],
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\plain_mounted.png",
+          "sha256": "69b7e3743394603e9404add415c5e739141fa2dda6710f3aaed2ebb2409857aa"
+        },
+        "shield": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\plain_shield.png",
+          "sha256": "a3181303fb878019cef68b34e95f427e557ac67b8a5b8abd81c2b3b7179b3d75"
+        }
+      },
+      "board_paint_geometry_hashes": {
+        "Cataphract_Variant_Board": "bd33e269c1c3a9928a5fe635d9dd631c68b10c06912f785da68336164d4bb3a7",
+        "Cataphract_Variant_Paint": "4d52cc4e2e8fa5078bab7bfddf3ac379193d8772b2c8963515dcfd60a5784754"
+      },
+      "old_uv_hashes": {
+        "Cataphract_Variant_Board": {
+          "UVMap": "2d80b3a4e64dfc169b360b3e4b9bc2c4e8870bff48d0f5b6987dfb3a4a05aedc"
+        },
+        "Cataphract_Variant_Paint": {
+          "UVMap": "6bf5221121d26a8e6a7d10cf9bdee4f651cc195e91c10bca32e9ae4511c8bed3",
+          "ArtworkUV": "5b2848abdc4409e4f663cdf54350df0a63c284cafacdb801ccbcf804b9bf73f5"
+        }
+      },
+      "rider_horse_and_existing_materials_exact": true
+    },
+    {
+      "pattern": "flower_border",
+      "candidate": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\flower_border.blend",
+      "candidate_sha256": "5f44df1521ba2661cfe3be1ea9a9072f19f8b3542c43363e6f66e6355933ed34",
+      "new_materials": [
+        "Cataphract_Teardrop_Hoplite_flower_border_Paint_R38"
+      ],
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\flower_border_mounted.png",
+          "sha256": "bc55fcf3a4e88b7b3ffd198d623604b804997f4fe64c1934b604d20d903cb19d"
+        },
+        "shield": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\flower_border_shield.png",
+          "sha256": "d58c3a8758f84d70a931139edd3225554dfd8ab637d31ab3a704416f2782b300"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\flower_border_team_mask.png",
+          "sha256": "3d5fdad636ed35d34b07a79ee8eea3004ebd1c2165218f726925382482dc207a"
+        }
+      },
+      "board_paint_geometry_hashes": {
+        "Cataphract_Variant_Board": "bd33e269c1c3a9928a5fe635d9dd631c68b10c06912f785da68336164d4bb3a7",
+        "Cataphract_Variant_Paint": "4d52cc4e2e8fa5078bab7bfddf3ac379193d8772b2c8963515dcfd60a5784754"
+      },
+      "old_uv_hashes": {
+        "Cataphract_Variant_Board": {
+          "UVMap": "2d80b3a4e64dfc169b360b3e4b9bc2c4e8870bff48d0f5b6987dfb3a4a05aedc"
+        },
+        "Cataphract_Variant_Paint": {
+          "UVMap": "6bf5221121d26a8e6a7d10cf9bdee4f651cc195e91c10bca32e9ae4511c8bed3",
+          "ArtworkUV": "5b2848abdc4409e4f663cdf54350df0a63c284cafacdb801ccbcf804b9bf73f5"
+        }
+      },
+      "rider_horse_and_existing_materials_exact": true
+    },
+    {
+      "pattern": "crescent_star",
+      "candidate": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\crescent_star.blend",
+      "candidate_sha256": "2e02ccfae4f82c85aa0da361caa467171d88a0f6f0204c2efe7f8e0acaeaa9f3",
+      "new_materials": [
+        "Cataphract_Teardrop_Hoplite_crescent_star_Paint_R38"
+      ],
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\crescent_star_mounted.png",
+          "sha256": "72e0787c904cb25f3e2dca0f316ef8116025045bad9ec63b09d3c68a6c9be429"
+        },
+        "shield": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\crescent_star_shield.png",
+          "sha256": "c2b515ce523ec529615bc1411e1e0683c9700e0a62c82c42e1dd2f6489250138"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\crescent_star_team_mask.png",
+          "sha256": "24ff253e5788f96ce1a1d57374b18721336a3f69532959503a87cac5283949f0"
+        }
+      },
+      "board_paint_geometry_hashes": {
+        "Cataphract_Variant_Board": "bd33e269c1c3a9928a5fe635d9dd631c68b10c06912f785da68336164d4bb3a7",
+        "Cataphract_Variant_Paint": "4d52cc4e2e8fa5078bab7bfddf3ac379193d8772b2c8963515dcfd60a5784754"
+      },
+      "old_uv_hashes": {
+        "Cataphract_Variant_Board": {
+          "UVMap": "2d80b3a4e64dfc169b360b3e4b9bc2c4e8870bff48d0f5b6987dfb3a4a05aedc"
+        },
+        "Cataphract_Variant_Paint": {
+          "UVMap": "6bf5221121d26a8e6a7d10cf9bdee4f651cc195e91c10bca32e9ae4511c8bed3",
+          "ArtworkUV": "5b2848abdc4409e4f663cdf54350df0a63c284cafacdb801ccbcf804b9bf73f5"
+        }
+      },
+      "rider_horse_and_existing_materials_exact": true
+    },
+    {
+      "pattern": "scalloped_star",
+      "candidate": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\scalloped_star.blend",
+      "candidate_sha256": "34b643651a8749bd51ab5d634623e547dad83f6ddeea27191a6c48d9e534ca4b",
+      "new_materials": [
+        "Cataphract_Teardrop_Hoplite_scalloped_star_Paint_R38",
+        "Cataphract_Teardrop_Scalloped_Team_Band_R38"
+      ],
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\scalloped_star_mounted.png",
+          "sha256": "76fb6acb7f3d2628c780a0d4b9abdaaa24058bd1fa379f7159ef0b6c5daac9f8"
+        },
+        "shield": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\scalloped_star_shield.png",
+          "sha256": "58c6f8d53a3a78579196a944d3d13fa73979f4cccf23e98d1df3ec8f22071740"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\scalloped_star_team_mask.png",
+          "sha256": "672283d8114cc954774d4d36149912db20e4aa0ef751adcef2842c424ba9c960"
+        }
+      },
+      "board_paint_geometry_hashes": {
+        "Cataphract_Variant_Board": "bd33e269c1c3a9928a5fe635d9dd631c68b10c06912f785da68336164d4bb3a7",
+        "Cataphract_Variant_Paint": "4d52cc4e2e8fa5078bab7bfddf3ac379193d8772b2c8963515dcfd60a5784754"
+      },
+      "old_uv_hashes": {
+        "Cataphract_Variant_Board": {
+          "UVMap": "2d80b3a4e64dfc169b360b3e4b9bc2c4e8870bff48d0f5b6987dfb3a4a05aedc"
+        },
+        "Cataphract_Variant_Paint": {
+          "UVMap": "6bf5221121d26a8e6a7d10cf9bdee4f651cc195e91c10bca32e9ae4511c8bed3",
+          "ArtworkUV": "5b2848abdc4409e4f663cdf54350df0a63c284cafacdb801ccbcf804b9bf73f5"
+        }
+      },
+      "rider_horse_and_existing_materials_exact": true
+    }
+  ],
+  "source_designs": "art/hoplite/shield_icon_candidate/patterns.json",
+  "existing_motifs_retained": [
+    "chi_rho_gold",
+    "cross_bs_gold",
+    "four_discs_gold"
+  ],
+  "author_review": "R37 designs accepted; new Hoplite motifs pending review",
+  "scope": "New fixed paint material/projected UV only, plus scalloped team-field band. Current geometry, pose, source UVs and original materials preserved. No sprites or deploy.",
+  "installed": false
+}

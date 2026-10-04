@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "pattern": "plain",
+      "rider_horse_rig_equipment_exact": true,
+      "original_materials_and_uv_layers_exact": true,
+      "fixed_alpha_paint_and_packed_art_checked": false
+    },
+    {
+      "pattern": "flower_border",
+      "rider_horse_rig_equipment_exact": true,
+      "original_materials_and_uv_layers_exact": true,
+      "fixed_alpha_paint_and_packed_art_checked": true
+    },
+    {
+      "pattern": "crescent_star",
+      "rider_horse_rig_equipment_exact": true,
+      "original_materials_and_uv_layers_exact": true,
+      "fixed_alpha_paint_and_packed_art_checked": true
+    },
+    {
+      "pattern": "scalloped_star",
+      "rider_horse_rig_equipment_exact": true,
+      "original_materials_and_uv_layers_exact": true,
+      "fixed_alpha_paint_and_packed_art_checked": true
+    }
+  ],
+  "blue_views": [
+    {
+      "pattern": "plain",
+      "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\plain_blue.png",
+      "sha256": "bdb761e3737f27bae2ecd2a4d73775c2ffdd84be2ac734d957c506318e06148d"
+    },
+    {
+      "pattern": "flower_border",
+      "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\flower_border_blue.png",
+      "sha256": "f07ff7336e87726b67615a728c2fe727aa926956faab6cadbc36e693c8c04476"
+    },
+    {
+      "pattern": "crescent_star",
+      "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\crescent_star_blue.png",
+      "sha256": "74d92c62d3f0d941d3281aa7e410e8d51bd486a6df35ddbc4c31a67715a46856"
+    },
+    {
+      "pattern": "scalloped_star",
+      "path": "art\\cataphract\\review\\hoplite_teardrop_r38\\scalloped_star_blue.png",
+      "sha256": "07e7addd902adab61cb87d62807f2bd9ecff66dd3bc3cfa18ee73918dbfa440b"
+    }
+  ],
+  "scope": "Static saved source preservation, alpha-mask shader wiring and packed artwork. Not complete-action or game acceptance."
+}

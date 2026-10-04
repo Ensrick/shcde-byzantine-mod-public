@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-03",
+  "date": "2026-10-04",
   "R26": "Mounted 21-option static preview accepted; original kite catalog and Sentinel sources retained",
   "candidates": {
     "shield_pointed_r27": {
@@ -22,6 +22,11 @@
       "review_directory": "art\\cataphract\\review\\shield_smooth_shoulder_r30",
       "status": "Rejected: rounding extends too far; localized fillet in R31"
     },
+    "hoplite_teardrop_r38": {
+      "manifest": "art/cataphract/review/hoplite_teardrop_r38/manifest.json",
+      "review_directory": "art/cataphract/review/hoplite_teardrop_r38",
+      "status": "Flower/border, crescent/star, scalloped eight-point star and plain option pending author review; R37 seven designs accepted"
+    },
     "shield_local_fillet_r31": {
       "manifest": "art\\cataphract\\review\\shield_local_fillet_r31\\manifest.json",
       "review_directory": "art\\cataphract\\review\\shield_local_fillet_r31",
@@ -29,13 +34,14 @@
     }
   },
   "production_catalog_changed": false,
-  "current_teardrop_design_review": "art/cataphract/review/teardrop_designs_r37/README.md",
+  "current_teardrop_design_review": "art/cataphract/review/hoplite_teardrop_r38/README.md",
+  "teardrop_review_catalog": "art/cataphract/shields/teardrop_review_catalog.json",
   "installed": false,
   "complete_action_and_native_masks": "pending",
   "rider_known_issues": {
     "review": "art/cataphract/review/deeper_team_r36/README.md",
     "shield_hand": "R35 inward shield-carry forearm roll accepted by author; R34 fist and neutral wrist retained.",
-    "team_depth": "R36 deeper model team colors accepted; applied to seven R31 teardrop shield designs in R37. No atlas export.",
+    "team_depth": "R36 deeper model team colors accepted; applied to seven accepted R37 designs and four new R38 Hoplite options. No atlas export.",
     "collar_patch": "R33 hides old gorget bib; padded neck/helmet coverage reviewed in static front and quarter",
     "helmet_finish": "R33 local worn-steel material copies retain native UV and normal detail; pending author review",
     "scope": "Static rider candidate verified. Full action and game acceptance remain pending."
