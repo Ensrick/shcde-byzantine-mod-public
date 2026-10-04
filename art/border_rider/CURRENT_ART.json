@@ -169,17 +169,20 @@
     ]
   },
   "shooting_shield_top_review": {
-    "review": "art/border_rider/review/shield_top_r72/README.md",
-    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r72.py",
-    "additional_top_pitch_degrees": 6,
-    "additional_since_accepted_r71_degrees": 2,
-    "total_forearm_roll_degrees": 14,
+    "review": "art/border_rider/review/shield_top_r73/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r73.py",
+    "additional_top_pitch_degrees": 8,
+    "additional_since_r72_degrees": 2,
+    "total_forearm_roll_degrees": 16,
     "face_cant_degrees": -4,
-    "distal_slide_metres": 0.011,
+    "distal_slide_metres": 0.01,
+    "outward_clearance_metres": 0.004,
+    "upper_clearance_metres": 0.002,
+    "previous_review": "art/border_rider/review/shield_top_r72/README.md",
     "accepted_checkpoint": "art/border_rider/review/shield_top_r71/README.md",
     "apply_rule": "Apply after unchanged R68 evaluation, deriving from original s.mount. Keep the outward-arm proxy unchanged. Upper rim tips toward forearm; do not substitute a vertical-axis face swivel.",
-    "coverage": "32 phases by eight relative aims, one stationary horse facing and Chi-Rho shield; zero sampled shield crossings. Upper-edge witness moves about 8.9mm farther inward relative to R71 centre. Unchanged source rig/body/fists/bow/geometry/materials. Complete forward loop from two close cameras; fixed R71 edge comparison; eight full-draw stills.",
-    "status": "R72 stronger upper-edge fitting for author review, 2026-10-04. R71 accepted checkpoint preserved. Not exported or installed.",
+    "coverage": "32 phases by eight relative aims, one stationary horse facing and Chi-Rho shield; zero sampled shield crossings; upper witness moves about 8.9mm inward relative to board centre versus R72. Exact rig/body/fists/source geometry/materials preserved. Complete forward loop, fixed R72 edge comparison, eight full-draw stills. Rigid mount proximity reviewed visually; no strap contact certification.",
+    "status": "R73 another two-degree upper-edge fitting for author review, 2026-10-04. Prior checkpoints preserved. Not exported or installed.",
     "pending": [
       "Author review",
       "Mantle integration and action cloth baking",
@@ -200,6 +203,26 @@
     "coverage": "32 phases by eight relative aims; one stationary horse facing and Chi-Rho shield; zero sampled shield crossings; positive inward upper-edge witness in every slot; full forward cycle from two close cameras, fixed shield-edge comparison and eight full-draw stills",
     "status": "Shown R71 upper-edge fitting accepted by author on 2026-10-04: Ok good! I think that will do. Approval covers this fitting and shown stationary forward shooting loop; not all directional timing or mantle integration. Not exported or installed",
     "pending": [
+      "Other actions, moving shots and equipment combinations",
+      "R68 directional turn/recovery timing",
+      "Sprite export and installation"
+    ]
+  },
+  "shooting_shield_top_review_r72_checkpoint": {
+    "review": "art/border_rider/review/shield_top_r72/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r72.py",
+    "additional_top_pitch_degrees": 6,
+    "additional_since_accepted_r71_degrees": 2,
+    "total_forearm_roll_degrees": 14,
+    "face_cant_degrees": -4,
+    "distal_slide_metres": 0.011,
+    "accepted_checkpoint": "art/border_rider/review/shield_top_r71/README.md",
+    "apply_rule": "Apply after unchanged R68 evaluation, deriving from original s.mount. Keep the outward-arm proxy unchanged. Upper rim tips toward forearm; do not substitute a vertical-axis face swivel.",
+    "coverage": "32 phases by eight relative aims, one stationary horse facing and Chi-Rho shield; zero sampled shield crossings. Upper-edge witness moves about 8.9mm farther inward relative to R71 centre. Unchanged source rig/body/fists/bow/geometry/materials. Complete forward loop from two close cameras; fixed R71 edge comparison; eight full-draw stills.",
+    "status": "R72 stronger upper-edge fitting for author review, 2026-10-04. R71 accepted checkpoint preserved. Not exported or installed.",
+    "pending": [
+      "Author review",
+      "Mantle integration and action cloth baking",
       "Other actions, moving shots and equipment combinations",
       "R68 directional turn/recovery timing",
       "Sprite export and installation"
