@@ -1,0 +1,36 @@
+{
+  "source": "art\\cataphract\\review\\hoplite_teardrop_r38\\_work\\flower_border.blend",
+  "source_sha256": "5f44df1521ba2661cfe3be1ea9a9072f19f8b3542c43363e6f66e6355933ed34",
+  "candidate": "art\\cataphract\\review\\white_flower_r39\\_work\\flower_border_white.blend",
+  "candidate_sha256": "827f9338b722a085ee7b806e290dc5234dc633f747593aba4ea384dd0ac65f6e",
+  "views": {
+    "mounted": {
+      "path": "art\\cataphract\\review\\white_flower_r39\\mounted.png",
+      "sha256": "20450fb1e09d645bbb28e8ff8b224962e14fe57e722df5c07e1ec594b558355b"
+    },
+    "red": {
+      "path": "art\\cataphract\\review\\white_flower_r39\\red.png",
+      "sha256": "b62ba23ef0815fe181b3e90127d8624086c5790ad1eca61421d2ed65b0960db8"
+    },
+    "blue": {
+      "path": "art\\cataphract\\review\\white_flower_r39\\blue.png",
+      "sha256": "381a03fcf676222ed617cffb6aa89f942814b30355004d7620bbff9656bb4cd9"
+    },
+    "team_mask": {
+      "path": "art\\cataphract\\review\\white_flower_r39\\team_mask.png",
+      "sha256": "671bd6d01c43a8c1233904c791ec4a48003e598fc0addcc8f076825ba06163c2"
+    }
+  },
+  "checks": {
+    "all_meshes_uv_weights_normals_exact": true,
+    "rigs_and_equipment_states_exact": true,
+    "unaffected_materials_exact_after_reload": true,
+    "source_paint_material_unchanged_before_save": true,
+    "paint_basis_exact": true,
+    "packed_white_art_checked": true
+  },
+  "replaced_material": "Cataphract_Teardrop_Hoplite_flower_border_Paint_R38",
+  "author_review": "White flower and border pending; crescent/star accepted; scalloped star and plain rejected",
+  "installed": false,
+  "scope": "Static material-only change. No sprites, deployment or full-action certification."
+}

@@ -1,5 +1,7 @@
 # R38 — additional Hoplite designs on the cavalry teardrop
 
+**Author verdict, 2026-10-04:** crescent/star accepted. Plain and scalloped star rejected for this cavalry shield. Flower/border accepted in principle only with white paint; R39 replaces its gold paint. This four-option review is historical, not the current spawn catalog. Use `../white_flower_r39/README.md` and `../../shields/teardrop_review_catalog.json` for current choices. Rerunning this historical round's compose script preserves the later catalog's exclusions and writes its old eleven-option list here as `historical_review_catalog.json` instead.
+
 Author accepted the seven R37 designs and requests this shield shape also have the other Hoplite designs. Add flower/border, crescent/star, scalloped eight-point star and a plain option. Existing Chi Rho, B cross and disc cross already cover the other Hoplite motifs; all seven R37 designs remain available.
 
 Source: the R37 Chi Rho mounted candidate, which already includes the accepted R35 carry, corrected fist, R33 neck/helmet finish and R36 deeper team colors. Do not import a rider from a Hoplite or old Cataphract pattern scene.

@@ -25,7 +25,12 @@
     "hoplite_teardrop_r38": {
       "manifest": "art/cataphract/review/hoplite_teardrop_r38/manifest.json",
       "review_directory": "art/cataphract/review/hoplite_teardrop_r38",
-      "status": "Flower/border, crescent/star, scalloped eight-point star and plain option pending author review; R37 seven designs accepted"
+      "status": "Crescent/star accepted; scalloped star and blank rejected; gold flower superseded by white R39"
+    },
+    "white_flower_r39": {
+      "manifest": "art/cataphract/review/white_flower_r39/manifest.json",
+      "review_directory": "art/cataphract/review/white_flower_r39",
+      "status": "White flower and border pending author review; nine eligible designs in review catalog"
     },
     "shield_local_fillet_r31": {
       "manifest": "art\\cataphract\\review\\shield_local_fillet_r31\\manifest.json",
@@ -34,14 +39,14 @@
     }
   },
   "production_catalog_changed": false,
-  "current_teardrop_design_review": "art/cataphract/review/hoplite_teardrop_r38/README.md",
+  "current_teardrop_design_review": "art/cataphract/review/white_flower_r39/README.md",
   "teardrop_review_catalog": "art/cataphract/shields/teardrop_review_catalog.json",
   "installed": false,
   "complete_action_and_native_masks": "pending",
   "rider_known_issues": {
     "review": "art/cataphract/review/deeper_team_r36/README.md",
     "shield_hand": "R35 inward shield-carry forearm roll accepted by author; R34 fist and neutral wrist retained.",
-    "team_depth": "R36 deeper model team colors accepted; applied to seven accepted R37 designs and four new R38 Hoplite options. No atlas export.",
+    "team_depth": "R36 deeper model colors retained on nine eligible designs: seven R37 designs, accepted crescent/star, white R39 flower pending. Star/blank excluded. No atlas export.",
     "collar_patch": "R33 hides old gorget bib; padded neck/helmet coverage reviewed in static front and quarter",
     "helmet_finish": "R33 local worn-steel material copies retain native UV and normal detail; pending author review",
     "scope": "Static rider candidate verified. Full action and game acceptance remain pending."

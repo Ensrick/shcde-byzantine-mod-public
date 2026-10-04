@@ -24,5 +24,9 @@ for v in rec['variants']:
 old=json.loads((R/'art/cataphract/review/teardrop_designs_r37/manifest.json').read_text())
 entries=[{'key':v['key'],'scene':v['candidate'],'scene_sha256':v['candidate_sha256'],'review':'R37 seven-design previews accepted'} for v in old['variants']]
 entries.extend({'key':'almond_kite/'+v['pattern'],'scene':v['candidate'],'scene_sha256':v['candidate_sha256'],'review':'R38 additional Hoplite motifs pending author review'} for v in rec['variants'])
-(R/'art/cataphract/shields/teardrop_review_catalog.json').write_text(json.dumps({'shape':'R31 approved pointed teardrop with localized shoulder fillet','team_depth_linear':.56,'entries':entries,'production':False,'installed':False},indent=2))
+catalog=R/'art/cataphract/shields/teardrop_review_catalog.json'
+# A historical rerender must not reinstate variants subsequently rejected by the author.
+if catalog.exists() and json.loads(catalog.read_text()).get('excluded_by_author'):
+ catalog=OUT/'historical_review_catalog.json'
+catalog.write_text(json.dumps({'shape':'R31 approved pointed teardrop with localized shoulder fillet','team_depth_linear':.56,'entries':entries,'production':False,'installed':False},indent=2))
 print('R38 new-design sheets assembled')
