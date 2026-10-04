@@ -1,0 +1,688 @@
+{
+  "proof": "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend",
+  "proof_sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+  "action": "Kenchoo_Proof_Walk_Registered",
+  "range": [
+    0.0,
+    32.0
+  ],
+  "curves": 500,
+  "rest_matrix_max_error": 0.0,
+  "hierarchy_matches": true,
+  "current_visible_objects": {
+    "Shared_Humanoid_CC0_Rig": {
+      "type": "ARMATURE",
+      "parent": "Shared_Humanoid_Height",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "CC0_Eyebrows": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "CC0_Eyes": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "CC0_Head_Only": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Armature",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "Review camera": {
+      "type": "CAMERA",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Shared_Humanoid_Height": {
+      "type": "EMPTY",
+      "parent": "Review_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Byzantine_Mail_Front_Slit_Liner": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Shared humanoid skin",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "Sprite_Key": {
+      "type": "LIGHT",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Sprite_Fill": {
+      "type": "LIGHT",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Horse_Turntable": {
+      "type": "EMPTY",
+      "parent": "Review_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Kenchoo_Body_CC0_Gaits_PROOF": {
+      "type": "MESH",
+      "parent": "Horse_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          "AnimalArmature"
+        ]
+      ]
+    },
+    "Kenchoo_Sphere": {
+      "type": "MESH",
+      "parent": "Horse_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          "AnimalArmature"
+        ]
+      ]
+    },
+    "Kenchoo_Sphere.001": {
+      "type": "MESH",
+      "parent": "Horse_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          "AnimalArmature"
+        ]
+      ]
+    },
+    "Review_Turntable": {
+      "type": "EMPTY",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Mace": {
+      "type": "MESH",
+      "parent": "Cataphract_Right_Palm_Socket_R1",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Helmet": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "BONE",
+      "parent_bone": "Head",
+      "modifiers": []
+    },
+    "Cataphract_Plume": {
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Cloak_Brooch": {
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Varangian_Torso_R1": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Cataphract_shared_skeleton",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Native_Blender_Cloth_no_wind",
+          "CLOTH",
+          null
+        ],
+        [
+          "Wool_thickness_after_physics",
+          "SOLIDIFY",
+          null
+        ],
+        [
+          "Cloak_surface_smoothing",
+          "SUBSURF",
+          null
+        ]
+      ]
+    },
+    "Cataphract_Varangian_Native_Cloak_Review": {
+      "type": "CAMERA",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Right_Palm_Socket_R1": {
+      "type": "EMPTY",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "Cataphract_Varangian_Gloved_Hands_R2": {
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Varangian_Armour_Shown_Only",
+          "MASK",
+          null
+        ],
+        [
+          "Cataphract_native_shared_rig_R2",
+          "ARMATURE",
+          "Shared_Humanoid_CC0_Rig"
+        ]
+      ]
+    },
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "R6_Curved_Saddle_Opening",
+          "MASK",
+          null
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          null
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          null
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R6_Original_Straps_Stirrups": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "BONE",
+      "parent_bone": "Torso2",
+      "modifiers": []
+    },
+    "Cataphract_R6_Team_Saddle_Blanket": {
+      "type": "MESH",
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Blanket_Padded_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R6_Curved_Saddle_Seat": {
+      "type": "MESH",
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_R6_Curved_Pommel": {
+      "type": "MESH",
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Rounded_Leather_Edges",
+          "BEVEL",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R6_Curved_Cantle": {
+      "type": "MESH",
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Rounded_Leather_Edges",
+          "BEVEL",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R6_Curved_Leather_Flap_R": {
+      "type": "MESH",
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_R6_Curved_Leather_Flap_L": {
+      "type": "MESH",
+      "parent": "Cataphract_R6_Original_Straps_Stirrups",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "R7_Rear_Leading_Edge_Trim",
+          "MASK",
+          null
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          null
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          null
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Dense_neck_fit",
+          "SUBSURF",
+          null
+        ],
+        [
+          "Evaluated_neck_surface_fit",
+          "SHRINKWRAP",
+          null
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R9_Joined_Poll_Face_Armor": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Original_Horse_Head_Weights",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Dense_skin_fit",
+          "SUBSURF",
+          null
+        ],
+        [
+          "Steel_shell_thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R10_Eye_Blinder_L": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Rigid_Horse_Head_Binding",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Blinder_Steel_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R10_Eye_Blinder_R": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Rigid_Horse_Head_Binding",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Blinder_Steel_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R10_Team_Leather_Bridle": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Native_Horse_Head_Binding",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R10_Leather_Reins": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Follow_Kenchoo_Body_CC0_Gaits_PROOF",
+          "SURFACE_DEFORM",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R10_Hind_Leather_Hem": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Follow_Cataphract_R7_Hind_Quarter_Armor",
+          "SURFACE_DEFORM",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R12_Leather_Tail_Parting_Edges": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "R13_Upper_Binding_Replaced_By_Arch",
+          "MASK",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R13_Arched_Tail_Opening_Leather": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          "AnimalArmature"
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R15_Split_Front_Leather_Hem": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "SURFACE_DEFORM",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Cataphract_R15_Open_Front_Seam_Leather": {
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": [
+        [
+          "Follow_Cataphract_R15_Unthickened_Front_Driver",
+          "SURFACE_DEFORM",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          null
+        ]
+      ]
+    },
+    "Rider_Cleanup_R33": {
+      "type": "CAMERA",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "R33_Review": {
+      "type": "CAMERA",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Shield_Anchor": {
+      "type": "EMPTY",
+      "parent": "Cataphract_Shield",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Team_R36_Review": {
+      "type": "CAMERA",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Round_flower_border_board_R40": {
+      "type": "MESH",
+      "parent": "Cataphract_Shield",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Round_flower_border_rim_R40": {
+      "type": "MESH",
+      "parent": "Cataphract_Shield",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "Cataphract_Round_flower_border_grip_R40": {
+      "type": "MESH",
+      "parent": "Cataphract_Shield",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    },
+    "R42_Black_Coat_Review": {
+      "type": "CAMERA",
+      "parent": null,
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "modifiers": []
+    }
+  }
+}

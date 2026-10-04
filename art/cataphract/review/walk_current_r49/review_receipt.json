@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-04",
+  "state": "PROPOSED",
+  "installed": false,
+  "qa_review": "All 32 samples in quarter and side views, including endpoint join; current shown mace/small-round Black assembly only. Severe rear-skirt flare corrected; hind-leg/barding penetration remains in some strides, notably side phases 4\u20138. Gait/rider review only; not complete armor clearance.",
+  "motion_checks": 33,
+  "post_render_checks": 64,
+  "loop_pose_error": 0.0,
+  "native_horse_basis_max_error": 0.0,
+  "protected_limb_basis_max_error": 1.6391277313232422e-07,
+  "post_render_pose_max_error": 0.0,
+  "chest_absorb_range_deg": [
+    -2.492433404426206,
+    2.9205681206938414
+  ],
+  "sampled_cape_contact_maxima": {
+    "Cataphract_Varangian_Torso_R1": 0,
+    "Kenchoo_Body_CC0_Gaits_PROOF": 248,
+    "Cataphract_R7_Hind_Quarter_Armor": 1077
+  },
+  "barding_skin_repair": [
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "changed_vertices": 3589,
+      "fallback_vertices": 499,
+      "protected_rest_fit_error": 4.440892098500626e-16
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "changed_vertices": 3572,
+      "fallback_vertices": 482,
+      "protected_rest_fit_error": 4.440892098500626e-16
+    }
+  ],
+  "cloth_status": "Existing fitted rest drape carried by chest. No idle-cache borrowed. New walk cloak/barding/plume physics pending.",
+  "check_limits": "Arm guard plus source/basis/mesh/material preservation and complete visual review; not a universal anatomical or collision certificate. Variant/action-fitting and new secondary physics pending.",
+  "recipe_hashes": {
+    "inspect_walk.py": "6d2495a9407667dd24d3ed80c41361af7e0e0dc6115eba66c88c69fe48b7d5de",
+    "render.py": "3e3d38aefb0f8ead1b8569d4bfce5097d60c8210fb387349ccfcb5990296b8fe",
+    "barding.py": "69040e43dfd7556a59622b6b23f9b267bca29a00f01bbf8b6e793b9eef7c2fb9",
+    "compose.py": "208e80a93498f8f9193d067d0a41e947bad91642bbcabbb9b0e9c8aad13f533f",
+    "finalize_review.py": "1dcca37fcefd86bd3d2d6871082adbdfc927fbd614529b629b87f1abd3a11252"
+  },
+  "media": {
+    "walk_quarter.gif": {
+      "frames": 32,
+      "duration_ms": 800,
+      "sha256": "928dc04d8335f2916f98ebb0cd12b1904b8f2d43105652b5a3eadcb4429df18f"
+    },
+    "walk_side.gif": {
+      "frames": 32,
+      "duration_ms": 800,
+      "sha256": "cd789163602d8fc48d140369d776f61e1bf4d5c17a496326454387e78fe4dd89"
+    }
+  }
+}

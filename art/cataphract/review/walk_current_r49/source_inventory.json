@@ -1,0 +1,151 @@
+{
+  "source": {
+    "actor": "Cataphract",
+    "source": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Cataphract_Darker_Black_R42.blend",
+    "source_sha256": "8472cfe6ddfd4a8ac9b596de1db7c2c29c89ef2b525e116319415d0734164737",
+    "files": {
+      "before": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_before.png",
+        "sha256": "310fa83073260447624e2594a3f067f972fb6088f00f35240fc2e59bc8706798"
+      },
+      "after": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_after.png",
+        "sha256": "48f315f0d1d974f41c14de779343d2b9ea759316431106d5d2e81dc72bfd2e32"
+      }
+    },
+    "scene": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+    "scene_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+    "base_gain": 0.15,
+    "specular_gain": 0.35,
+    "checks": {
+      "meshes": 93,
+      "rigs": 2,
+      "protected_materials": 82,
+      "geometry_uv_weights_normals_and_poses_exact": true,
+      "other_materials_exact": true,
+      "non_black_shader_switches_exact": {
+        "Bay": true,
+        "IronGrey": true,
+        "Chestnut": true
+      },
+      "black_reapply_exact": true
+    }
+  },
+  "armatures": {
+    "Shared_Humanoid_CC0_Rig": {
+      "bones": 70,
+      "action": null
+    },
+    "AnimalArmature": {
+      "bones": 50,
+      "action": "Idle"
+    }
+  },
+  "actions": {
+    "Byzantine_Spear_Guard_Idle": {
+      "range": [
+        0.0,
+        60.0
+      ],
+      "curves": 263
+    },
+    "Byzantine_Spear_Underarm_Thrust": {
+      "range": [
+        0.0,
+        36.0
+      ],
+      "curves": 263
+    },
+    "Byzantine_Walk_Carry": {
+      "range": [
+        0.0,
+        32.0
+      ],
+      "curves": 263
+    },
+    "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": {
+      "range": [
+        0.0,
+        32.0
+      ],
+      "curves": 263
+    },
+    "Idle": {
+      "range": [
+        0.0,
+        100.0
+      ],
+      "curves": 308
+    },
+    "Idle_Loop_Shared_Retargeted": {
+      "range": [
+        0.0,
+        60.0
+      ],
+      "curves": 263
+    },
+    "Idle_Loop_Shared_Soldier": {
+      "range": [
+        0.0,
+        60.0
+      ],
+      "curves": 263
+    },
+    "Idle_Loop_Shared_Upright": {
+      "range": [
+        0.0,
+        60.0
+      ],
+      "curves": 263
+    },
+    "Native_cloak_collider_Horse_barding_saddle_meshAction": {
+      "range": [
+        1.0,
+        358.0
+      ],
+      "curves": 12
+    },
+    "Native_cloak_collider_Rider_torso_helmet_limbs_meshAction": {
+      "range": [
+        1.0,
+        358.0
+      ],
+      "curves": 12
+    },
+    "Native_cloak_collider_Shield_meshAction": {
+      "range": [
+        1.0,
+        358.0
+      ],
+      "curves": 12
+    },
+    "Native_cloak_collider_Weapon_reins_meshAction": {
+      "range": [
+        1.0,
+        358.0
+      ],
+      "curves": 12
+    },
+    "Sol_Outfit_Idle_UAL2_Upright": {
+      "range": [
+        0.0,
+        60.0
+      ],
+      "curves": 106
+    },
+    "Walk_Loop_Shared_Retargeted": {
+      "range": [
+        0.0,
+        32.0
+      ],
+      "curves": 263
+    },
+    "Walk_Loop_Shared_Upright": {
+      "range": [
+        0.0,
+        32.0
+      ],
+      "curves": 263
+    }
+  }
+}

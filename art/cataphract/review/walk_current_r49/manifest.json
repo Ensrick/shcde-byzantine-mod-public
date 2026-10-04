@@ -1,0 +1,1418 @@
+{
+  "source": {
+    "actor": "Cataphract",
+    "source": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Cataphract_Darker_Black_R42.blend",
+    "source_sha256": "8472cfe6ddfd4a8ac9b596de1db7c2c29c89ef2b525e116319415d0734164737",
+    "files": {
+      "before": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_before.png",
+        "sha256": "310fa83073260447624e2594a3f067f972fb6088f00f35240fc2e59bc8706798"
+      },
+      "after": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_after.png",
+        "sha256": "48f315f0d1d974f41c14de779343d2b9ea759316431106d5d2e81dc72bfd2e32"
+      }
+    },
+    "scene": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+    "scene_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+    "base_gain": 0.15,
+    "specular_gain": 0.35,
+    "checks": {
+      "meshes": 93,
+      "rigs": 2,
+      "protected_materials": 82,
+      "geometry_uv_weights_normals_and_poses_exact": true,
+      "other_materials_exact": true,
+      "non_black_shader_switches_exact": {
+        "Bay": true,
+        "IronGrey": true,
+        "Chestnut": true
+      },
+      "black_reapply_exact": true
+    }
+  },
+  "donor": {
+    "proof": "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend",
+    "proof_sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "action": "Kenchoo_Proof_Walk_Registered",
+    "range": [
+      0.0,
+      32.0
+    ],
+    "curves": 500,
+    "rest_matrix_max_error": 0.0,
+    "hierarchy_matches": true
+  },
+  "period_seconds": 0.8,
+  "fps": 40,
+  "samples": 32,
+  "checks": [
+    {
+      "phase": 0,
+      "seconds": 0.0,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.231037895261186,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814573538606,
+        "elbow_below_shoulder_m": 0.20143330097198486,
+        "elbow_sleeve_clearance_m": 0.04462615370750427,
+        "forearm_capsule_clearance_m": 0.054626153707504274,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503450445830822
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561852276325226
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 642
+      }
+    },
+    {
+      "phase": 1,
+      "seconds": 0.025,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 2.51022976095001,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248118871822953,
+        "elbow_below_shoulder_m": 0.20090866088867188,
+        "elbow_sleeve_clearance_m": 0.04462005913257599,
+        "forearm_capsule_clearance_m": 0.05462005913257599,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034346133470535
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568094000220299
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 120,
+        "Cataphract_R7_Hind_Quarter_Armor": 944
+      }
+    },
+    {
+      "phase": 2,
+      "seconds": 0.05,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 2.9205681206938414,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 693,
+        "elbow_outward_m": 0.1024812087562168,
+        "elbow_below_shoulder_m": 0.20068466663360596,
+        "elbow_sleeve_clearance_m": 0.044618442356586456,
+        "forearm_capsule_clearance_m": 0.05461844235658646,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503445602953434
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568419963121414
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 230,
+        "Cataphract_R7_Hind_Quarter_Armor": 866
+      }
+    },
+    {
+      "phase": 3,
+      "seconds": 0.075,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 2.592879273610962,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248100672470173,
+        "elbow_below_shoulder_m": 0.20077776908874512,
+        "elbow_sleeve_clearance_m": 0.04461947798728943,
+        "forearm_capsule_clearance_m": 0.05461947798728943,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050347328186035156
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013560929335653782
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 248,
+        "Cataphract_R7_Hind_Quarter_Armor": 852
+      }
+    },
+    {
+      "phase": 4,
+      "seconds": 0.1,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.892967059557967,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024815699129249,
+        "elbow_below_shoulder_m": 0.20102524757385254,
+        "elbow_sleeve_clearance_m": 0.04462280839681625,
+        "forearm_capsule_clearance_m": 0.054622808396816255,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050352197140455246
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551312498748302
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 226,
+        "Cataphract_R7_Hind_Quarter_Armor": 853
+      }
+    },
+    {
+      "phase": 5,
+      "seconds": 0.125,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.1040420469349161,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248150403640466,
+        "elbow_below_shoulder_m": 0.20129525661468506,
+        "elbow_sleeve_clearance_m": 0.04462578862905502,
+        "forearm_capsule_clearance_m": 0.054625788629055025,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035783722996712
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013540695421397686
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 206,
+        "Cataphract_R7_Hind_Quarter_Armor": 763
+      }
+    },
+    {
+      "phase": 6,
+      "seconds": 0.15,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 0.35558515252654765,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248142923228443,
+        "elbow_below_shoulder_m": 0.20153844356536865,
+        "elbow_sleeve_clearance_m": 0.044627673625946045,
+        "forearm_capsule_clearance_m": 0.05462767362594605,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036386847496033
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01352787297219038
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 140,
+        "Cataphract_R7_Hind_Quarter_Armor": 734
+      }
+    },
+    {
+      "phase": 7,
+      "seconds": 0.175,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -0.28935149065376453,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.1024812525647576,
+        "elbow_below_shoulder_m": 0.2017425298690796,
+        "elbow_sleeve_clearance_m": 0.044627964198589325,
+        "forearm_capsule_clearance_m": 0.05462796419858933,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036978796124458
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013515906408429146
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 489
+      }
+    },
+    {
+      "phase": 8,
+      "seconds": 0.2,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -0.8066145843387222,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.1024814082074954,
+        "elbow_below_shoulder_m": 0.2019057273864746,
+        "elbow_sleeve_clearance_m": 0.04462791949510574,
+        "forearm_capsule_clearance_m": 0.054627919495105745,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050376687198877335
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013506299816071987
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 306
+      }
+    },
+    {
+      "phase": 9,
+      "seconds": 0.225,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.2557937549236944,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 689,
+        "elbow_outward_m": 0.10248143102035101,
+        "elbow_below_shoulder_m": 0.2020423412322998,
+        "elbow_sleeve_clearance_m": 0.044627040326595306,
+        "forearm_capsule_clearance_m": 0.05462704032659531,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038323998451233
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013496650382876396
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 26
+      }
+    },
+    {
+      "phase": 10,
+      "seconds": 0.25,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.7270813176265334,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248165168013657,
+        "elbow_below_shoulder_m": 0.20217740535736084,
+        "elbow_sleeve_clearance_m": 0.044626243114471435,
+        "forearm_capsule_clearance_m": 0.05462624311447144,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038939043879509
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01348734088242054
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 11,
+      "seconds": 0.275,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -2.1537615839347124,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 694,
+        "elbow_outward_m": 0.10248111546388827,
+        "elbow_below_shoulder_m": 0.2022918462753296,
+        "elbow_sleeve_clearance_m": 0.04462441027164459,
+        "forearm_capsule_clearance_m": 0.054624410271644594,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394024699926376
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013478506356477737
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 12,
+      "seconds": 0.3,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -2.2211074071662003,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248149647304672,
+        "elbow_below_shoulder_m": 0.20232903957366943,
+        "elbow_sleeve_clearance_m": 0.04462240606546402,
+        "forearm_capsule_clearance_m": 0.05462240606546402,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050399310886859894
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01347506046295166
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 13,
+      "seconds": 0.325,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.587438711271194,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024817101933877,
+        "elbow_below_shoulder_m": 0.20222413539886475,
+        "elbow_sleeve_clearance_m": 0.04461800277233124,
+        "forearm_capsule_clearance_m": 0.05461800277233124,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05040483921766281
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013479067012667656
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 14,
+      "seconds": 0.35,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -0.27221270885586785,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024812686155201,
+        "elbow_below_shoulder_m": 0.20190715789794922,
+        "elbow_sleeve_clearance_m": 0.04461128979921341,
+        "forearm_capsule_clearance_m": 0.05461128979921341,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041040852665901
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013489312492311
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 15,
+      "seconds": 0.375,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.2113412075189203,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024816614080919,
+        "elbow_below_shoulder_m": 0.20142555236816406,
+        "elbow_sleeve_clearance_m": 0.04460559010505676,
+        "forearm_capsule_clearance_m": 0.054605590105056764,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041665583848953
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01350192166864872
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 110
+      }
+    },
+    {
+      "phase": 16,
+      "seconds": 0.4,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 2.1966929950420586,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248121825861745,
+        "elbow_below_shoulder_m": 0.20103788375854492,
+        "elbow_sleeve_clearance_m": 0.04460130602121353,
+        "forearm_capsule_clearance_m": 0.05460130602121353,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041991174221039
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013510271906852722
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 852
+      }
+    },
+    {
+      "phase": 17,
+      "seconds": 0.425,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 2.3823483612588743,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248159138427582,
+        "elbow_below_shoulder_m": 0.20096421241760254,
+        "elbow_sleeve_clearance_m": 0.04460086643695831,
+        "forearm_capsule_clearance_m": 0.054600866436958315,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0504206046462059
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013511945493519306
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 116,
+        "Cataphract_R7_Hind_Quarter_Armor": 939
+      }
+    },
+    {
+      "phase": 18,
+      "seconds": 0.45,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 2.0047585056588444,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248119322932325,
+        "elbow_below_shoulder_m": 0.20112836360931396,
+        "elbow_sleeve_clearance_m": 0.044601998925209045,
+        "forearm_capsule_clearance_m": 0.05460199892520905,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050417665392160416
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509763404726982
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 210,
+        "Cataphract_R7_Hind_Quarter_Armor": 882
+      }
+    },
+    {
+      "phase": 19,
+      "seconds": 0.475,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.501723788181611,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814827251248,
+        "elbow_below_shoulder_m": 0.20131933689117432,
+        "elbow_sleeve_clearance_m": 0.044604859948158264,
+        "forearm_capsule_clearance_m": 0.054604859948158266,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050413839519023895
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013507205992937088
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 230,
+        "Cataphract_R7_Hind_Quarter_Armor": 1077
+      }
+    },
+    {
+      "phase": 20,
+      "seconds": 0.5,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.059406124681666,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248171243438264,
+        "elbow_below_shoulder_m": 0.20145940780639648,
+        "elbow_sleeve_clearance_m": 0.04460831701755524,
+        "forearm_capsule_clearance_m": 0.05460831701755524,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050408851355314255
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013505435548722744
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 228,
+        "Cataphract_R7_Hind_Quarter_Armor": 984
+      }
+    },
+    {
+      "phase": 21,
+      "seconds": 0.525,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 0.5432232590764461,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 694,
+        "elbow_outward_m": 0.10248150072584394,
+        "elbow_below_shoulder_m": 0.20160698890686035,
+        "elbow_sleeve_clearance_m": 0.04461242973804474,
+        "forearm_capsule_clearance_m": 0.05461242973804474,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0504024401307106
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013503700494766235
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 214,
+        "Cataphract_R7_Hind_Quarter_Armor": 910
+      }
+    },
+    {
+      "phase": 22,
+      "seconds": 0.55,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -0.16125879509717495,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.1024814837728627,
+        "elbow_below_shoulder_m": 0.20179903507232666,
+        "elbow_sleeve_clearance_m": 0.04461780160665512,
+        "forearm_capsule_clearance_m": 0.05461780160665512,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394944846630096
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013501000590622425
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 154,
+        "Cataphract_R7_Hind_Quarter_Armor": 768
+      }
+    },
+    {
+      "phase": 23,
+      "seconds": 0.575,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -0.8644932508206072,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248151533596683,
+        "elbow_below_shoulder_m": 0.20196747779846191,
+        "elbow_sleeve_clearance_m": 0.04462347149848938,
+        "forearm_capsule_clearance_m": 0.05462347149848938,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038706958293915
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01349844690412283
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 32,
+        "Cataphract_R7_Hind_Quarter_Armor": 573
+      }
+    },
+    {
+      "phase": 24,
+      "seconds": 0.6,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.2314450675511326,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248141839292657,
+        "elbow_below_shoulder_m": 0.20203566551208496,
+        "elbow_sleeve_clearance_m": 0.04462812066078186,
+        "forearm_capsule_clearance_m": 0.05462812066078186,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037979409098625
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013500696048140526
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 376
+      }
+    },
+    {
+      "phase": 25,
+      "seconds": 0.625,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.204177557637781,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248158904187221,
+        "elbow_below_shoulder_m": 0.20200884342193604,
+        "elbow_sleeve_clearance_m": 0.044631167948246,
+        "forearm_capsule_clearance_m": 0.054631167948246004,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050372928380966187
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013507002033293247
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 208
+      }
+    },
+    {
+      "phase": 26,
+      "seconds": 0.65,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.1476910050202893,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248151797168248,
+        "elbow_below_shoulder_m": 0.20198583602905273,
+        "elbow_sleeve_clearance_m": 0.044633604288101196,
+        "forearm_capsule_clearance_m": 0.0546336042881012,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036623403429985
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013513965532183647
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 56
+      }
+    },
+    {
+      "phase": 27,
+      "seconds": 0.675,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.473526580831428,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248145994410152,
+        "elbow_below_shoulder_m": 0.20207393169403076,
+        "elbow_sleeve_clearance_m": 0.044636659026145935,
+        "forearm_capsule_clearance_m": 0.05463665902614594,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036050081253052
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013518165796995163
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 28,
+      "seconds": 0.7,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -2.1209370155173177,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.10248165361190331,
+        "elbow_below_shoulder_m": 0.20222866535186768,
+        "elbow_sleeve_clearance_m": 0.04464124858379364,
+        "forearm_capsule_clearance_m": 0.05464124858379364,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035685375332832
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013520749285817146
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 29,
+      "seconds": 0.725,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -2.492433404426206,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248121812401223,
+        "elbow_below_shoulder_m": 0.2023146152496338,
+        "elbow_sleeve_clearance_m": 0.044642716348171234,
+        "forearm_capsule_clearance_m": 0.054642716348171236,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035354569554329
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013525407761335373
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 30,
+      "seconds": 0.75,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -1.972667952320632,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248153840075247,
+        "elbow_below_shoulder_m": 0.20225250720977783,
+        "elbow_sleeve_clearance_m": 0.044640779197216034,
+        "forearm_capsule_clearance_m": 0.054640779197216036,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035104975104332
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013535345904529095
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      }
+    },
+    {
+      "phase": 31,
+      "seconds": 0.775,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": -0.5248113631106591,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248118818708463,
+        "elbow_below_shoulder_m": 0.2019643783569336,
+        "elbow_sleeve_clearance_m": 0.04463382035493851,
+        "forearm_capsule_clearance_m": 0.05463382035493851,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050347570329904556
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013549248687922955
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 146
+      }
+    },
+    {
+      "phase": 32,
+      "seconds": 0.8,
+      "native_horse_basis_error": 0.0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "chest_absorb_deg": 1.231037895261186,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814573538606,
+        "elbow_below_shoulder_m": 0.20143330097198486,
+        "elbow_sleeve_clearance_m": 0.04462615370750427,
+        "forearm_capsule_clearance_m": 0.054626153707504274,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503450445830822
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561852276325226
+          }
+        }
+      },
+      "cape_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 642
+      }
+    }
+  ],
+  "post_render_checks": [
+    {
+      "image": "frames\\quarter\\p00.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p00.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p01.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p01.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p02.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p02.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p03.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p03.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p04.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p04.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p05.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p05.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p06.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p06.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p07.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p07.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p08.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p08.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p09.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p09.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p10.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p10.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p11.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p11.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p12.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p12.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p13.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p13.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p14.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p14.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p15.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p15.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p16.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p16.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p17.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p17.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p18.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p18.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p19.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p19.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p20.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p20.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p21.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p21.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p22.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p22.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p23.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p23.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p24.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p24.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p25.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p25.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p26.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p26.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p27.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p27.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p28.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p28.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p29.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p29.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p30.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p30.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\quarter\\p31.png",
+      "pose_error": 0.0
+    },
+    {
+      "image": "frames\\side\\p31.png",
+      "pose_error": 0.0
+    }
+  ],
+  "loop_error": 0.0,
+  "barding_skin_repair": [
+    {
+      "name": "Cataphract_R6_Front_Quarter_Armor",
+      "changed_vertices": 3589,
+      "fallback_vertices": 499,
+      "protected_rest_fit_error": 4.440892098500626e-16
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "changed_vertices": 3572,
+      "fallback_vertices": 482,
+      "protected_rest_fit_error": 4.440892098500626e-16
+    }
+  ],
+  "preservation": "Original mesh, UVs, weights, materials restored unchanged; source files unchanged; all protected limb/finger bases unchanged at every sample. Exact registered horse action evaluated and post-render verified. Disposable trunk-only barding skin preserves the protected resting surface mathematically, original weights/coordinates restored afterward.",
+  "cloth": "Existing fitted rest drape carried by chest. No idle-cache borrowed. New walk cloak/barding/plume physics pending.",
+  "motion": "Native registered four-beat walk, torso/neck distributed stabilization plus shared mounted spring driven by native saddle elevation. Current limb/weapon mounts retained. Not a UAL riding clip.",
+  "author_review": "PROPOSED; not yet approved",
+  "installed": false
+}
