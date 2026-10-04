@@ -1,0 +1,47 @@
+{
+  "status": "PROPOSED: author motion verdict pending; not installed",
+  "inspection": "All six QA pages covering every rendered phase inspected in full-mount and opposite-side horse-head views, including the full single-shake onset and recovery. GIF durations decoded and checked; not a claim of interactive playback or author approval.",
+  "motion_samples": 144,
+  "fresh_image_pose_checks": 114,
+  "protected_rider_basis_max_error": 0.0,
+  "native_non_head_horse_basis_max_error": 0.0,
+  "actual_post_render_pose_max_error": 0.0,
+  "maximum_head_local_angle_degrees": 21.243423403755617,
+  "cape_surface_triangle_pairs_max": {
+    "Cataphract_Varangian_Torso_R1": 16,
+    "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+  },
+  "cape_shield_triangle_pairs_max": 0,
+  "source_geometry_materials_weights_rest_preserved": true,
+  "policy": "Offline reference: one shake per eight complete idle choices; minimum four intervening gentle choices. See policy_receipt.json. Not wired to the game.",
+  "pending": [
+    "Author visual verdict",
+    "Fresh cloth/current-equipment collision validation",
+    "Alternate shields/weapons and appearance combinations",
+    "Eight-facing sprite export and correct Cataphract carrier slots",
+    "Runtime per-unit rare-idle dispatch"
+  ],
+  "preview_gifs": {
+    "head_shake_full.gif": {
+      "frames": 33,
+      "duration_ms": 3600,
+      "sha256": "7166a62ea152493d004c7c93e8d3dd6e9e9b70558dc6f4ad971381139add28a0"
+    },
+    "head_shake_head.gif": {
+      "frames": 33,
+      "duration_ms": 3600,
+      "sha256": "f040de614b2d8263b649f214ec1567fac0e88c284b267da245a3aede462b4170"
+    },
+    "head_turn_full.gif": {
+      "frames": 24,
+      "duration_ms": 3600,
+      "sha256": "ff31430596753869e1fd6888418720b748097020fec6302edf8625a6b741d3fc"
+    },
+    "head_turn_head.gif": {
+      "frames": 24,
+      "duration_ms": 3600,
+      "sha256": "1d6a96026884fa921a7e0a846fa72f8cfee08d68f080ed28a3eec11dc28c6d42"
+    }
+  }
+}
