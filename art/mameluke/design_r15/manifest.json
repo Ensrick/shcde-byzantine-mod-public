@@ -1,0 +1,77 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r14\\_work\\Mameluke_Lower_Helmet_Deeper_Skin_R14.blend",
+  "source_sha256": "3e7e7492793dc951aab090b4e7ae919a62b76793cd059f3c818d23074729fdea",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r15\\_work\\Mameluke_Gold_Armor_Bindings_R15.blend",
+  "candidate_sha256": "01fc32a05953676cd2e3583d2cf7ef8ce1e2afc7191067feb7bd8d4b5abfcf08",
+  "active_helmet": "Mameluke_Lower_Helmet_R14",
+  "material_changes": [
+    {
+      "object": "Mameluke_Dark_Metal_Lamellar_R8",
+      "slot": 0,
+      "before": "Mameluke_Helmet_Matched_Dark_Metal_R8",
+      "after": "Mameluke_Gold_Armor_Bindings_R15_torso",
+      "region": "Original warm brown nonmetal bindings within verified plate atlas fields and 12-texel neighborhood of actual plate metal",
+      "normal_preserved": true
+    },
+    {
+      "object": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "slot": 0,
+      "before": "Mameluke_Helmet_Matched_Limb_Metal_R8",
+      "after": "Mameluke_Gold_Armor_Bindings_R15_limb",
+      "region": "Original warm brown nonmetal bindings within verified plate atlas fields and 12-texel neighborhood of actual plate metal",
+      "normal_preserved": true
+    },
+    {
+      "object": "Cataphract_R10_Hind_Leather_Hem",
+      "slot": 0,
+      "before": "Cataphract_R10_Rider_Matching_Hem_Leather",
+      "after": "Mameluke_Horse_Armor_Gold_Edging_R15",
+      "region": "Separate existing leather armor hem/seam mesh; source saddle/harness excluded"
+    },
+    {
+      "object": "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "slot": 0,
+      "before": "Cataphract_R10_Rider_Matching_Hem_Leather",
+      "after": "Mameluke_Horse_Armor_Gold_Edging_R15",
+      "region": "Separate existing leather armor hem/seam mesh; source saddle/harness excluded"
+    },
+    {
+      "object": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "slot": 0,
+      "before": "Cataphract_R10_Rider_Matching_Hem_Leather",
+      "after": "Mameluke_Horse_Armor_Gold_Edging_R15",
+      "region": "Separate existing leather armor hem/seam mesh; source saddle/harness excluded"
+    },
+    {
+      "object": "Cataphract_R15_Split_Front_Leather_Hem",
+      "slot": 0,
+      "before": "Cataphract_R10_Rider_Matching_Hem_Leather",
+      "after": "Mameluke_Horse_Armor_Gold_Edging_R15",
+      "region": "Separate existing leather armor hem/seam mesh; source saddle/harness excluded"
+    },
+    {
+      "object": "Cataphract_R15_Open_Front_Seam_Leather",
+      "slot": 0,
+      "before": "Cataphract_R10_Rider_Matching_Hem_Leather",
+      "after": "Mameluke_Horse_Armor_Gold_Edging_R15",
+      "region": "Separate existing leather armor hem/seam mesh; source saddle/harness excluded"
+    }
+  ],
+  "horse_armor_edging_objects": [
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R12_Leather_Tail_Parting_Edges",
+    "Cataphract_R13_Arched_Tail_Opening_Leather",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather"
+  ],
+  "original_geometry_uv_weights_preserved": 109,
+  "world_transforms_preserved": 122,
+  "both_rig_poses_preserved": true,
+  "other_material_bindings_preserved": 102,
+  "original_normals_and_rough_surface_detail_retained": true,
+  "texture_files_not_edited": true,
+  "skin_helmet_nasal_sabre_unchanged": true,
+  "selection_proof": "Actual front and quarter Cycles renders inspected before saved edit; red mask shows plate bindings/lacing, not padded cloth",
+  "coverage": "Static material/UV/geometry preservation and multi-angle Cycles review only; no animation, sprites or game deployment",
+  "author_review": "pending"
+}

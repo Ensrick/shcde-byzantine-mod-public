@@ -84,12 +84,22 @@ authorize new animation authoring or replacing the two source units.
 
 ## Latest bounded design corrections
 
+R15 (`design_r15/`) follows the author's acceptance of R14's helmet, skin and
+armor appearance: turn the armor's leather edging into gold trim. Copy the
+chest/shoulder and limb materials; select original brown bindings/lacing near
+plate metal in verified UV fields. Preserve dark plates and padded cloth.
+Give five separate horse-armor hem/seam meshes matching gold edging. Source
+normal detail, geometry, UVs, weights, transforms, both rig poses and all
+unrelated materials survive save/reopen checks. Static author review pending;
+no new actions, sprite export or deployment.
+
 R14 (`design_r14/`) follows the author's acceptance of the R13 nasal correction:
 darken the skin further and lower the helmet a little more. Translate the
 unchanged shared helmet mesh 8 mm down the anatomical head axis, retaining
 its size and approved guard bend. Replace the existing source-atlas tint with
-0.46/0.40/0.36 linear RGB. Static matched multi-angle review remains pending;
-recheck nose and eyes at the new seat before presenting it. No motion or export.
+0.46/0.40/0.36 linear RGB. Static appearance accepted by the author 2026-10-04.
+Nose clearance remains 10.89 mm and eyes remain clear at the new seat.
+No motion or export validation.
 
 R13 (`design_r13/`) supersedes R12's incomplete nasal correction. The author's
 feedback exposed the integrated shell rim omitted from R12's two-piece overlap
