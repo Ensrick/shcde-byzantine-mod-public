@@ -2,6 +2,22 @@
 
 ## Current author direction
 
+**Queued follow-up corrections, 2026-10-03:** slightly less shiny dark leather;
+remove the diagonal shoulder belt and collar patch; correct the inherited fist
+and sabre orientation; fit the previously reviewed downloaded S2 plain round
+shield; match horse armor to the rider's leather; replace shoulders, gauntlets
+and boots with nordwar Fantasy scaled armor parts. Keep the original lamellar
+chest. Local hand/posture corrections are now authorized in this private design.
+These equipment corrections remain pending; source imports and selections are
+preparation, not completed fitting.
+
+**Latest isolated correction:** “Tighten the sash around the waist, make it
+thicker on the hips and tighter towards the midriff belt area, and keep it
+tighter on his body.” `design_r4/build_sash.py` creates a separate sash-only
+review from R3, with a tighter upper waist and fuller hip folds following the
+outer armor envelope. Original hands, pose, weapons and other gear are retained
+only as checkpoints for this comparison, not certified as correct.
+
 **Latest correction, 2026-10-03:** use the **original Cataphract body armor**, with
 its existing lamellar plate pattern and detail, and make it **darker leather but
 shiny**. The prior active scalloped scale material is rejected. `design_r3/`

@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "c81f9fcfa950e7ef6666fc6e88e896bf713f01bbc293ac6889bfe9499ac2c71f",
+  "baseline_mesh_geometry_uv_weights_preserved": 98,
+  "baseline_rigs_rest_pose_preserved": 2,
+  "baseline_object_transforms_preserved": 100,
+  "sash_vertices_changed": 4752,
+  "contacts": {
+    "old": {
+      "triangle_intersection_pairs_with_all_armor": 1516,
+      "triangle_intersection_pairs_with_chest_waist_surface": 1128
+    },
+    "new": {
+      "triangle_intersection_pairs_with_all_armor": 162,
+      "triangle_intersection_pairs_with_chest_waist_surface": 33
+    }
+  },
+  "unresolved_images": [],
+  "coverage": "Saved seated static pose only. Contact counts are diagnostics, not proof of complete animation fit. Other requested equipment/grip corrections pending.",
+  "author_review": "pending",
+  "installed": false
+}

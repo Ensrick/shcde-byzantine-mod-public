@@ -1,0 +1,368 @@
+[
+  {
+    "id": "H9",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\model.dae",
+    "source_sha256": "06536b6e720813767393fde84b096718cf3a69cfd976cb71126e0d7bc128dc5f",
+    "relinks": [],
+    "meshes": [
+      {
+        "name": "boots",
+        "vertices": 5686,
+        "faces": 7520,
+        "bounds": [
+          [
+            -0.00482270959764719,
+            -0.001663480419665575,
+            -0.009999999776482582
+          ],
+          [
+            0.00482270959764719,
+            0.001737419981509447,
+            0.003565190127119422
+          ]
+        ],
+        "matrix": [
+          [
+            0.009999999776482582,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            7.549789682315122e-10,
+            -0.009999999776482582,
+            0.0
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            7.549789682315122e-10,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "boots"
+        ],
+        "groups": []
+      },
+      {
+        "name": "Helm",
+        "vertices": 1935,
+        "faces": 2578,
+        "bounds": [
+          [
+            -0.0013780499575659633,
+            -0.0015302093233913183,
+            0.007012019399553537
+          ],
+          [
+            0.0013780499575659633,
+            0.0017487904988229275,
+            0.009999999776482582
+          ]
+        ],
+        "matrix": [
+          [
+            0.009999999776482582,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            7.549789682315122e-10,
+            -0.009999999776482582,
+            0.0
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            7.549789682315122e-10,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Box002"
+        ],
+        "groups": []
+      },
+      {
+        "name": "Torso",
+        "vertices": 5994,
+        "faces": 8187,
+        "bounds": [
+          [
+            -0.0044577098451554775,
+            -0.0024289493449032307,
+            -0.008408659137785435
+          ],
+          [
+            0.004474729765206575,
+            0.002428949810564518,
+            0.007307329680770636
+          ]
+        ],
+        "matrix": [
+          [
+            0.009999999776482582,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            7.549789682315122e-10,
+            -0.009999999776482582,
+            0.0
+          ],
+          [
+            0.0,
+            0.009999999776482582,
+            7.549789682315122e-10,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "Armor001"
+        ],
+        "groups": []
+      }
+    ],
+    "prepared": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r4\\_source\\H9_prepared.blend",
+    "prepared_sha256": "89cc5ee5c865e4ffea31da0ac04f12eb568bfed6c6cd08f20c8f088bd94802b1"
+  },
+  {
+    "id": "S2",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r4\\_source\\S2_source.fbx",
+    "source_sha256": "93b59772020bec87f67f25e33119318b600f2a44f03a79b5eca94c4ce1b8bbc5",
+    "relinks": [
+      {
+        "image": "VikingShield_BaseColor.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_BaseColor.png"
+      },
+      {
+        "image": "VikingShield_Metallic.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_Metallic.png"
+      },
+      {
+        "image": "VikingShield_Roughness.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_Roughness.png"
+      },
+      {
+        "image": "VikingShield_NormalOpenGL.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_NormalOpenGL.png"
+      }
+    ],
+    "meshes": [
+      {
+        "name": "VikingShieldHandle",
+        "vertices": 77,
+        "faces": 140,
+        "bounds": [
+          [
+            -0.02290358766913414,
+            -0.040357112884521484,
+            -0.30229535698890686
+          ],
+          [
+            0.02290259674191475,
+            0.008259210735559464,
+            0.2861340343952179
+          ]
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.6292067073209182e-07,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292067073209182e-07,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "M_VikingShield"
+        ],
+        "groups": []
+      },
+      {
+        "name": "VikingShieldMiddle",
+        "vertices": 219,
+        "faces": 386,
+        "bounds": [
+          [
+            -0.11974089592695236,
+            -0.12620815634727478,
+            -0.12782102823257446
+          ],
+          [
+            0.1197398379445076,
+            -0.035876914858818054,
+            0.11165972054004669
+          ]
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.6292067073209182e-07,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292067073209182e-07,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "M_VikingShield"
+        ],
+        "groups": []
+      },
+      {
+        "name": "VikingShieldWood",
+        "vertices": 178,
+        "faces": 228,
+        "bounds": [
+          [
+            -0.40774163603782654,
+            -0.059400010854005814,
+            -0.4158218801021576
+          ],
+          [
+            0.4077405333518982,
+            0.0036501786671578884,
+            0.3996603190898895
+          ]
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.6292067073209182e-07,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292067073209182e-07,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "M_VikingShield"
+        ],
+        "groups": []
+      },
+      {
+        "name": "VikingShielRIm",
+        "vertices": 195,
+        "faces": 390,
+        "bounds": [
+          [
+            -0.42926540970802307,
+            -0.030468331649899483,
+            -0.43746671080589294
+          ],
+          [
+            0.4292632043361664,
+            0.017451904714107513,
+            0.42274120450019836
+          ]
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.6292067073209182e-07,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292067073209182e-07,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "materials": [
+          "M_VikingShield"
+        ],
+        "groups": []
+      }
+    ],
+    "prepared": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r4\\_source\\S2_prepared.blend",
+    "prepared_sha256": "bb0cc6dc47f5ed0154ea2d13734cced9a640c61170b8c5c71eeee9b4d0a5e290"
+  }
+]

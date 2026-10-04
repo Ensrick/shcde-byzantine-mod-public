@@ -1,0 +1,16 @@
+{
+  "source": "R3 original Cataphract lamellar / dark leather, bf2cf94c85ae955d2f882a24b18794f50140eb362426293617f8ca3015514f09",
+  "requests": [
+    "Reduce the leather's shine a little",
+    "Remove the shoulder belt and its hardware, front/back",
+    "Fix the inherited broken hand and sabre facing; a different local posture is allowed",
+    "Remove the ugly collar patch",
+    "Fit the previously reviewed downloaded plain round shield",
+    "Make horse armor match the rider's dark leather finish",
+    "Replace shoulder armor, gauntlets and boots with nordwar Fantasy scaled armor parts",
+    "Tighten the sash to the body/waist, tighter at the midriff and thicker toward the hips"
+  ],
+  "protected": ["Original lamellar chest geometry/detail", "Dark brown leather color", "Larger folded sash concept", "Actual sabre asset", "Horse geometry/pose/tack", "Other units and game files"],
+  "allowed": ["Copied model materials and visibility masks", "Source-authored donor parts fitted to the current mounted body", "Local hand/weapon pose correction with measured grip", "Sash radial profile fitting in 3D"],
+  "review": "Actual multi-angle headless Blender images before sprite export. Static design only; no new actions or deployment."
+}
