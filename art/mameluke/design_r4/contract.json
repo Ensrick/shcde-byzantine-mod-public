@@ -12,5 +12,10 @@
   ],
   "protected": ["Original lamellar chest geometry/detail", "Dark brown leather color", "Larger folded sash concept", "Actual sabre asset", "Horse geometry/pose/tack", "Other units and game files"],
   "allowed": ["Copied model materials and visibility masks", "Source-authored donor parts fitted to the current mounted body", "Local hand/weapon pose correction with measured grip", "Sash radial profile fitting in 3D"],
-  "review": "Actual multi-angle headless Blender images before sprite export. Static design only; no new actions or deployment."
+  "review": "Actual multi-angle headless Blender images before sprite export. Static design only; no new actions or deployment.",
+  "status": {
+    "sash": "R4 fitted candidate and review images saved; author review pending",
+    "diagonal_belt": "R5 removes front/back strap, buttons and buckle; static review pending",
+    "other_equipment_finish_and_grip": "Pending; R4 source imports and selections are preparation only"
+  }
 }

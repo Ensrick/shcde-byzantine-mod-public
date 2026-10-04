@@ -2,6 +2,11 @@
 
 ## Current author direction
 
+**Latest belt correction:** remove the belt over the back as well as the
+previously requested front strap. `design_r5/` masks the complete diagonal
+front/back belt, buttons and buckle on a separate armor copy, retaining the
+R4 fitted sash. Static author review pending; no sprite export.
+
 **Queued follow-up corrections, 2026-10-03:** slightly less shiny dark leather;
 remove the diagonal shoulder belt and collar patch; correct the inherited fist
 and sabre orientation; fit the previously reviewed downloaded S2 plain round

@@ -54,6 +54,10 @@ sash; its already-requested removal is tracked below, not silently approved.
 
 ## Other requests preserved, not part of the sash-only candidate
 
+The diagonal belt and its fittings are now removed front/back in the separate
+`../design_r5/` candidate. R4 comparison images remain the original sash-only
+history, with the strap visible. R5 is the current belt-removal review.
+
 - Slightly soften dark leather sheen; remove diagonal front/back shoulder belt.
 - Correct inherited fist/grip and sabre orientation; remove collar patch.
 - Fit the downloaded plain round shield; match horse armor's leather finish.
