@@ -1,10 +1,10 @@
 {
   "date": "2026-10-03",
-  "review": "art/cataphract/review/shield_hand_r34/README.md",
-  "scene": "art\\cataphract\\review\\shield_hand_r34\\_work\\cataphract_anatomical_wrist_r34.blend",
-  "scene_sha256": "98b2df5623a233b75e9b6e3d7484e4ff584fe73a6606e573dc8fb2f8ee6a6ddc",
-  "recipe": "art/cataphract/candidates/shield_hand_r34/build.py + neutral_wrist.py + verify_review.py",
-  "status": "pending author corrected-hand review; R33 hand rejected",
+  "review": "art/cataphract/review/shield_carry_r35/README.md",
+  "scene": "art\\cataphract\\review\\shield_carry_r35\\_work\\cataphract_shield_carry_r35.blend",
+  "scene_sha256": "ad8fea9b10ee272deee4b44889650c8aa7be512336cf2b72b510aa8e5544a6cc",
+  "recipe": "art/cataphract/candidates/shield_carry_r35/build.py + verify.py + compose.py",
+  "status": "R34 fist improved per author; R35 inward shield-carry roll pending review",
   "deployed": false,
-  "scope": "Original CC0/UAL2 closed-hand shape and anatomical wrist frame. R33 neck/helmet and R31 shield retained; no deployment."
+  "scope": "Static forearm roll; R34 fist and neutral wrist, R33 neck/helmet and R31 shield retained. No deployment or complete-action certification."
 }
