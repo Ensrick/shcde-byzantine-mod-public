@@ -1,0 +1,77 @@
+{
+  "actors": [
+    {
+      "actor": "Cataphract",
+      "provenance": {
+        "source": "art\\cataphract\\review\\horse_coats_r41\\_work\\Black.blend",
+        "sha256": "0adfc7fd758171ade53db9e143c60907fb0f705de769bc15591da46fd42eec9f"
+      },
+      "files": {
+        "before": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r42\\review\\Cataphract_before.png",
+          "sha256": "270a1a6fc5a0573fa05d07d2bc2d0aa8479eaaa29d303c25a46d98d88b1dcd3a"
+        },
+        "after": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r42\\review\\Cataphract_after.png",
+          "sha256": "fede72b319f3bbc9b9e76c64cff18d8659a6f77b15db79f1d0b3dd0ae1f72ac4"
+        }
+      },
+      "scene": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Cataphract_Darker_Black_R42.blend",
+      "scene_sha256": "8472cfe6ddfd4a8ac9b596de1db7c2c29c89ef2b525e116319415d0734164737",
+      "gain_linear": 0.4,
+      "checks": {
+        "mesh_count": 93,
+        "rig_count": 2,
+        "protected_material_count": 82,
+        "geometry_uv_weights_normals_exact": true,
+        "body_and_equipment_pose_states_exact": true,
+        "original_materials_exact": true,
+        "bay_switch_matches_old_shader": true,
+        "black_reapply_does_not_stack": true
+      }
+    },
+    {
+      "actor": "Border_Rider",
+      "provenance": {
+        "pose": "R71 accepted stationary forward shooting cycle, phase 1; no action edits",
+        "adapter_sha256": "87bbacb21e1a83f7893196ca2c16d2601f175d5e65835aadc14046e21ff578ef"
+      },
+      "files": {
+        "before": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r42\\review\\Border_Rider_before.png",
+          "sha256": "de6541bb7fdd7c76c4308a4b2760be4b5d216caae9e15170bdaa0d23e1498351"
+        },
+        "after": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r42\\review\\Border_Rider_after.png",
+          "sha256": "7c014e0196f7b5cd795d86e63a06e7c1b3e07dd10fa5fea5aac1288cde73bcec"
+        }
+      },
+      "scene": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Border_Rider_Darker_Black_R42.blend",
+      "scene_sha256": "0af23b52b9c172b91347b95b4ef8ed0c328e3c94a0c379f5badc0857088e1747",
+      "gain_linear": 0.4,
+      "checks": {
+        "mesh_count": 50,
+        "rig_count": 2,
+        "protected_material_count": 82,
+        "geometry_uv_weights_normals_exact": true,
+        "body_and_equipment_pose_states_exact": true,
+        "original_materials_exact": true,
+        "bay_switch_matches_old_shader": true,
+        "black_reapply_does_not_stack": true
+      }
+    }
+  ],
+  "old_helper_sha256": "c3130b7fb6dfa937ca0bd284032e7f62928a7a66e651d56a7e51ce232ed61d84",
+  "shared_helper_sha256": "3961097f0eee7f6c5b520c423a4a229aa69eb9b7bf37630719569ce0c38a93b0",
+  "all_coat_texture_hashes_unchanged": {
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_bay.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_black.png": "3def557c5f624ef84a1b584479350d39d2c6727b6b00f1c1fd6c8fad2c74d411",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_chestnut.png": "30fa0a2bf6fa5755dfe548b04e8a7d07f88e944c1ef8e6b040f579f5cb545a65",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_irongrey.png": "7bfe0b02e6ccf8e7422da39f1585f6a8ee1bd1f12904f6be3898c69000345f3b",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_source_packed.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\semantic_uv_mask.png": "252d2edd7dceb13b336b94735d5aaffee233e8f72ae8979f0c91c877a4256212"
+  },
+  "scope": "Only shared Black Base Color density multiplier; normal/specular/roughness unchanged, other five textures and R49 palette unchanged. Static comparisons only, no sprite export or deployment.",
+  "author_review": "Darker Black pending; five other Cataphract coats accepted 2026-10-04",
+  "installed": false
+}

@@ -1,5 +1,7 @@
 # R41 — Cataphract horse-color comparison
 
+Author review, 2026-10-04: Bay, IronGrey, Chestnut, Palomino and White accepted. Black looked too grey. The shared darker-Black correction for both mounted units is reviewed separately in `art/horse/kenchoo_coats/darker_black_r42/README.md`; retain these R41 images as the before reference.
+
 Author accepted the R40 round shields and requests different horse colors (2026-10-04). Use the accepted R40 white-flower round-shield assembly, which already contains the corrected R35/R36 rider. Keep shield, steel armor, mace, rider, horse geometry, rigs, poses, barding and camera fixed. Reuse the shared horse material selector, never the older Cataphract outfit or Border Rider rig.
 
 Preview the existing Bay, Black, IronGrey and Chestnut textures plus Palomino/White from the shared horse's R49 work. Those extra coats were accepted on the shown Border Rider; their appearance on this armored Cataphract awaits review. This does not change the existing four-coat runtime or 56-card Cataphract distribution. The coat name is an independent appearance choice, separate from shield, mace/lance and steel/gold armor. Exclude the actual Hoplite shield shape, not the accepted Hoplite-derived motifs painted on Cataphract shapes.

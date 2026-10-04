@@ -15,9 +15,10 @@ HERE = Path(__file__).resolve().parent
 TEXTURES = HERE / "_work/textures"
 BODY = "Kenchoo_Body_CC0_Gaits_PROOF"
 COATS = ("Bay", "Black", "IronGrey", "Chestnut")
+BLACK_COAT_GAIN = 0.40  # R42: deeper black; texture/normal/specular response retained.
 
 
-def apply_coat(body, coat, texture_root=TEXTURES):
+def apply_coat(body, coat, texture_root=TEXTURES, black_gain=BLACK_COAT_GAIN):
     if coat not in COATS:
         raise ValueError(f"Unknown Kenchoo coat {coat!r}")
     if body.name != BODY or body.type != "MESH" or body.data.uv_layers.active.name != "UVMap":
@@ -38,6 +39,13 @@ def apply_coat(body, coat, texture_root=TEXTURES):
         body.data.materials[0] = material
     material.name = f"KenchooCoat_{coat}"
     nodes = material.node_tree.nodes
+    # Restore the original color link before every application. Switching away
+    # from Black, or reapplying it, must not carry or stack the density gain.
+    density = nodes.get("Kenchoo_Black_Coat_Density")
+    if density:
+        prior = density.inputs[1].links[0].from_socket
+        material.node_tree.links.new(prior, nodes["Principled BSDF"].inputs["Base Color"])
+        nodes.remove(density)
     mix = nodes.get("Mix")
     albedo = nodes.get("Image Texture")
     if mix is None or mix.data_type != "RGBA" or albedo is None or albedo.type != "TEX_IMAGE":
@@ -51,4 +59,17 @@ def apply_coat(body, coat, texture_root=TEXTURES):
     # The proof source has Factor=1, displaying vertex colour. UV albedo and
     # vertex colour agree within two 8-bit RGB levels in the native preview.
     mix.inputs["Factor"].default_value = 0.0
+    if coat == "Black" and black_gain != 1.0:
+        if not 0.0 < black_gain <= 1.0:
+            raise ValueError("Black coat density must be in (0, 1]")
+        nt = material.node_tree
+        base_color = nodes["Principled BSDF"].inputs["Base Color"]
+        prior = base_color.links[0].from_socket
+        density = nodes.new("ShaderNodeMixRGB")
+        density.name = "Kenchoo_Black_Coat_Density"
+        density.blend_type = "MULTIPLY"
+        density.inputs[0].default_value = 1.0
+        density.inputs[2].default_value = (black_gain, black_gain, black_gain, 1.0)
+        nt.links.new(prior, density.inputs[1])
+        nt.links.new(density.outputs[0], base_color)
     return image

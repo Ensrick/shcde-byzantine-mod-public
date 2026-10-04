@@ -1,5 +1,17 @@
 # Kenchoo Cataphract horse coats (private candidate)
 
+## Current Black correction (2026-10-04)
+
+The author approved the five other coats in the Cataphract R41 comparison and
+requested a darker Black on both Cataphract and Border Rider. The shared
+`apply_coat.py` now applies a single 0.40 linear-RGB multiplier to Black Base
+Color. Source textures and normal/specular/roughness stay unchanged. The node
+is removed before each coat application, so repeated Black does not compound
+and switching coats removes it. R49's six-coat selector inherits this change
+for Black. See [matched native previews and checks](darker_black_r42/README.md).
+Frozen scenes, cached frames and the older texture-delta atlases do not update
+automatically; this is a source-material review, not a game install.
+
 This is a separate coat path for the **Kenchoo textured horse body**. The
 Quaternius horse-coat script selects Blender material IDs and cannot recolour
 this body's single UV-mapped `defaultMat`. These scripts keep the body's
