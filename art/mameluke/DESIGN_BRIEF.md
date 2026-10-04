@@ -2,6 +2,15 @@
 
 ## Current author direction
 
+**2026-10-04, R19 left-elbow review:** the author accepts the R18 ivory/yellow
+cloth appearance and requests a natural bend in the left elbow. R19 is a
+separate static candidate with a calibrated elbow hinge, distal forearm twist
+and preserved original fist. See `design_r19/README.md` and actual multi-angle
+reviews. Appearance, right arm, sabre and original bind stay R18. Author review
+of the new arm is pending; no new action, sprites or deployment. The current
+wooden shield/hold remains rejected while the Seljuk/Turk shield filename or
+link is being clarified. Do not revive earlier S2 approval as current selection.
+
 **Newest requests, 2026-10-04:** add yellow and white to the textile motifs.
 R18 retains team-colored fabric ground with woven ivory/yellow accents and
 the existing matte finish. Static cloth review pending. The author also

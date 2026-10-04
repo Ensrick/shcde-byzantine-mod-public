@@ -1,0 +1,57 @@
+{
+  "candidate_sha256": "8c6af397f996f073544917ed8efdd436598845d54d3d15beb6f9411dde1c9f3e",
+  "saved_scene_reopened": true,
+  "original_mesh_coords_normals_uvs_materials_preserved": 113,
+  "node_materials_unchanged": 85,
+  "skin_changes": "Only lowerarm_l weights split to the distal twist control; summed weights unchanged",
+  "changed_weight_vertices": 2848,
+  "original_rest_and_finger_pose_unchanged": true,
+  "right_arm_and_sabre_unchanged": true,
+  "fist_vertices_checked": 1057,
+  "fist_shape_max_error_m": 5.460569098900787e-07,
+  "actual_elbow_flex_deg": 64.53089644803929,
+  "hinge_axis_dot": 0.9999999945284799,
+  "native_constraint_negative_fixtures": {
+    "sideways_request_blocked": {
+      "flex_deg": 64.53088278766094,
+      "bend_axis_dot": 0.9999999883584678
+    },
+    "backwards_request_clamped": {
+      "flex_deg": 4.999946066806746,
+      "bend_axis_dot": 1.0000000020954758
+    },
+    "overfold_request_clamped": {
+      "flex_deg": 130.00001500122818,
+      "bend_axis_dot": 1.0000000818399712
+    }
+  },
+  "chest_proxy_core_vertices": 286,
+  "visible_forearm_bracer_hand_chest_clearance": {
+    "Mameluke_Dark_Metal_Lamellar_R8": {
+      "vertices": 194,
+      "inside_chest_proxy": 0,
+      "minimum_distance_m": 0.10098712146282196
+    },
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": {
+      "vertices": 1288,
+      "inside_chest_proxy": 0,
+      "minimum_distance_m": 0.04493941366672516
+    },
+    "Cataphract_Varangian_Gloved_Hands_R2": {
+      "vertices": 1336,
+      "inside_chest_proxy": 0,
+      "minimum_distance_m": 0.03873332217335701
+    }
+  },
+  "shield_parent_dependents_allowed": [
+    "Byzantine_Left_Forearm_Shield",
+    "Shield_Leather_Forearm_Band",
+    "Shield_Band_lower_Rivet",
+    "Shield_Band_upper_Rivet",
+    "Mameluke_Original_Round_VikingShieldHandle_R16",
+    "Mameluke_Original_Round_VikingShieldMiddle_R16",
+    "Mameluke_Original_Round_VikingShieldWood_R16",
+    "Mameluke_Original_Round_VikingShielRIm_R16"
+  ],
+  "coverage": "Static rig/skin preservation, guarded elbow probes and conservative actual equipped chest enclosure audit; actual multi-angle visual review separate. No complete animation or final shield fitting certified."
+}
