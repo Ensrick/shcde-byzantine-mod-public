@@ -1161,8 +1161,8 @@
       1.0
     ]
   ],
-  "status": "Offline shoulder-constrained pose candidate with complete preview coverage; original hands and outfit preserved; author review pending; throw drive unfinished",
-  "author_review": "pending",
+  "status": "Author requests further outward elbow orientation",
+  "author_review": "changes_requested",
   "installed_in_game": false,
   "media": {
     "quarter": {
@@ -1202,5 +1202,6 @@
     "Author review of loaded shoulder/elbow/hand poses",
     "Further forward arm drive and release-timing pass; current loaded arm stays near reference shape",
     "Native-control migration and eight-facing sprite export only after motion acceptance"
-  ]
+  ],
+  "superseded_by": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\manifest.json"
 }

@@ -2760,8 +2760,8 @@
     "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\vanguard_forearm_throw_r77.blend",
     "sha256": "2d4c51915620d4bbb695c9896b8b945fbdda543da91e64a2191b2d7a4add6fe6",
     "action": "Vanguard_R77_Forearm_Throw",
-    "status": "Offline shoulder-constrained pose candidate with complete preview coverage; original hands and outfit preserved; author review pending; throw drive unfinished",
-    "author_review": "pending",
+    "status": "Author requests further outward elbow orientation",
+    "author_review": "changes_requested",
     "installed_in_game": false,
     "media": {
       "quarter": {
@@ -2801,6 +2801,57 @@
     "review_notes": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\README.md",
     "loaded_arm_review": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_forearm_r77\\loaded_arm_review.jpg",
     "native_export_migration_done": false,
-    "next": "Author reviews loaded arm and full action; no export or install yet"
+    "next": "R78 outward elbow pose review"
+  },
+  "javelin_elbow_out_review_r78": {
+    "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\vanguard_elbow_out_r78.blend",
+    "sha256": "c1212a917192fe8c880807bea75088774ca4b31f4a963c15cee31967f11e1d2c",
+    "action": "Vanguard_R78_Elbow_Out_Throw",
+    "status": "Offline outward-elbow pose candidate with complete two-view preview coverage; author review pending; forward throw drive still unfinished",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "media": {
+      "quarter": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\vanguard_backstep_throw_quarter.gif",
+        "sha256": "2ed3a8518aea815c5b4d10da45c19f57e8dafcbfeb2770f51718d14cd2159f6c",
+        "scene_sha256": "c1212a917192fe8c880807bea75088774ca4b31f4a963c15cee31967f11e1d2c",
+        "frames": 48,
+        "duration_ms": 2400,
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "Complete phase sheets inspected; author review pending"
+      },
+      "throw_side": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\vanguard_backstep_throw_throw_side.gif",
+        "sha256": "8d7225938f5bf2df505a5f7c7dd102883cc8796eeafee9bb9ed5d8ff12325f3b",
+        "scene_sha256": "c1212a917192fe8c880807bea75088774ca4b31f4a963c15cee31967f11e1d2c",
+        "frames": 48,
+        "duration_ms": 2400,
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "Complete phase sheets inspected; author review pending"
+      }
+    },
+    "checks": {
+      "preserved_meshes": 79,
+      "preserved_materials": 85,
+      "preserved_native_bind_bones": 70,
+      "held_weapon_samples": 193,
+      "body_gear_samples": 97,
+      "sampled_named_contact_hits": 0,
+      "loop_pose_error_degrees": 0.0,
+      "min_actual_loaded_elbow_outward_gain_m": 0.050578220398165286,
+      "max_actual_loaded_elbow_outward_gain_m": 0.05549528665142134,
+      "max_actual_extra_shoulder_axial_turn_deg": 19.99093641130219,
+      "actual_elbow_bend_direction_turns_outward_all_loaded_samples": true,
+      "max_actual_wrist_deviation_deg": 24.828493881434575,
+      "non_right_arm_pose_samples": 97,
+      "scope": "Sampled mesh contacts, actual saved pose movement and appearance preservation; not anatomical or artistic certification",
+      "protected_animation_channels_exact": 648
+    },
+    "manifest": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\manifest.json",
+    "review_notes": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\README.md",
+    "loaded_arm_review": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\loaded_arm_review.jpg",
+    "elbow_comparison": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_elbow_out_r78\\elbow_comparison.jpg",
+    "native_export_migration_done": false,
+    "next": "Author reviews elbow/hand pose; forward throw drive and export remain pending"
   }
 }
