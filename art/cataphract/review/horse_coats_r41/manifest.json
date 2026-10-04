@@ -1,0 +1,252 @@
+{
+  "source": "art\\cataphract\\review\\current_round_r40\\_work\\flower_border.blend",
+  "source_sha256": "9c0c5319970f2b50f0cce99f2fabe18a1796552f7940d00cb591e697fe217b40",
+  "input_hashes": {
+    "art\\horse\\kenchoo_coats\\six_coats_r49\\material_coats.py": "cbc686f1bce5aa36c2e3f0193735e673aa94a147d2953f5c7a316cc8086efe4b",
+    "art\\horse\\kenchoo_coats\\apply_coat.py": "c3130b7fb6dfa937ca0bd284032e7f62928a7a66e651d56a7e51ce232ed61d84",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_bay.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_black.png": "3def557c5f624ef84a1b584479350d39d2c6727b6b00f1c1fd6c8fad2c74d411",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_chestnut.png": "30fa0a2bf6fa5755dfe548b04e8a7d07f88e944c1ef8e6b040f579f5cb545a65",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_irongrey.png": "7bfe0b02e6ccf8e7422da39f1585f6a8ee1bd1f12904f6be3898c69000345f3b",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_source_packed.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\semantic_uv_mask.png": "252d2edd7dceb13b336b94735d5aaffee233e8f72ae8979f0c91c877a4256212",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\manifest.json": "345d405fc8cdccc353ef151460af30c176ecea7e68a7f14e623c8b45b89809f1"
+  },
+  "variants": [
+    {
+      "coat": "Bay",
+      "scene": "art\\cataphract\\review\\horse_coats_r41\\_work\\Bay.blend",
+      "scene_sha256": "6762e76cb43957d4cda679cb9dcb2275281ec82e1a7fddebcffc04df6c3c0a17",
+      "views": {
+        "quarter": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Bay_quarter.png",
+          "sha256": "035045ec35c0fcd8aef947c15950bdff88b65fc7bf28358ab890bee64c36c8bd"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Bay_side.png",
+          "sha256": "4272f2383b089376f09588116f308e0515ef0ea034177dd3e5181e26217decc3"
+        }
+      },
+      "material_recipe": {
+        "coat": "Bay",
+        "kind": "existing UV coat",
+        "source_texture": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_bay.png"
+      },
+      "removed_unused_source_materials": [
+        "Cataphract_Shield_Leather.001",
+        "Cataphract_Shield_Steel.001",
+        "Cataphract_Shield_Team.001"
+      ],
+      "checks": {
+        "all_geometry_uv_weights_normals_exact": true,
+        "all_rigs_poses_equipment_states_exact": true,
+        "unaffected_live_materials_exact_after_reload": true,
+        "horse_normal_specular_metallic_roughness_links_exact": true,
+        "candidate_reloaded": true
+      }
+    },
+    {
+      "coat": "Black",
+      "scene": "art\\cataphract\\review\\horse_coats_r41\\_work\\Black.blend",
+      "scene_sha256": "0adfc7fd758171ade53db9e143c60907fb0f705de769bc15591da46fd42eec9f",
+      "views": {
+        "quarter": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Black_quarter.png",
+          "sha256": "377b9101a35b4ae10cdfb6ac2a27f85d233ea97e76ed149e7f4ea56a10a94d1e"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Black_side.png",
+          "sha256": "7202fcb330409c977dbda68a1cee58ded266b5554c27f9111f2937a153f2e574"
+        }
+      },
+      "material_recipe": {
+        "coat": "Black",
+        "kind": "existing UV coat",
+        "source_texture": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_black.png"
+      },
+      "removed_unused_source_materials": [
+        "Cataphract_Shield_Leather.001",
+        "Cataphract_Shield_Steel.001",
+        "Cataphract_Shield_Team.001"
+      ],
+      "checks": {
+        "all_geometry_uv_weights_normals_exact": true,
+        "all_rigs_poses_equipment_states_exact": true,
+        "unaffected_live_materials_exact_after_reload": true,
+        "horse_normal_specular_metallic_roughness_links_exact": true,
+        "candidate_reloaded": true
+      }
+    },
+    {
+      "coat": "IronGrey",
+      "scene": "art\\cataphract\\review\\horse_coats_r41\\_work\\IronGrey.blend",
+      "scene_sha256": "11586caf090aee62663f0c3a6c1f3209c0f490dbd60a559bc4e37b18ec2b3ad6",
+      "views": {
+        "quarter": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\IronGrey_quarter.png",
+          "sha256": "93f8eec0f3916d43bd98051cc5b77a3681ab5f1515229ca93a0fabef3a1ae007"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\IronGrey_side.png",
+          "sha256": "c16540517c647f18a61c3795882b226097cd1571faed1c7fbec1aeadcdf31b42"
+        }
+      },
+      "material_recipe": {
+        "coat": "IronGrey",
+        "kind": "existing UV coat",
+        "source_texture": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_irongrey.png"
+      },
+      "removed_unused_source_materials": [
+        "Cataphract_Shield_Leather.001",
+        "Cataphract_Shield_Steel.001",
+        "Cataphract_Shield_Team.001"
+      ],
+      "checks": {
+        "all_geometry_uv_weights_normals_exact": true,
+        "all_rigs_poses_equipment_states_exact": true,
+        "unaffected_live_materials_exact_after_reload": true,
+        "horse_normal_specular_metallic_roughness_links_exact": true,
+        "candidate_reloaded": true
+      }
+    },
+    {
+      "coat": "Chestnut",
+      "scene": "art\\cataphract\\review\\horse_coats_r41\\_work\\Chestnut.blend",
+      "scene_sha256": "1967f364189b4355bd0f58f7c5b1ed138ccda459f2253cf4814743a768e9151b",
+      "views": {
+        "quarter": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Chestnut_quarter.png",
+          "sha256": "4177b1941bd9f6b5025e2336647a4b0ae2f320dcaf2ef13b074d0970d1b363d8"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Chestnut_side.png",
+          "sha256": "0b3848f88724edae7b4ad7cc455695ce398036e28b5b59eeee6600743555aa14"
+        }
+      },
+      "material_recipe": {
+        "coat": "Chestnut",
+        "kind": "existing UV coat",
+        "source_texture": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_chestnut.png"
+      },
+      "removed_unused_source_materials": [
+        "Cataphract_Shield_Leather.001",
+        "Cataphract_Shield_Steel.001",
+        "Cataphract_Shield_Team.001"
+      ],
+      "checks": {
+        "all_geometry_uv_weights_normals_exact": true,
+        "all_rigs_poses_equipment_states_exact": true,
+        "unaffected_live_materials_exact_after_reload": true,
+        "horse_normal_specular_metallic_roughness_links_exact": true,
+        "candidate_reloaded": true
+      }
+    },
+    {
+      "coat": "Palomino",
+      "scene": "art\\cataphract\\review\\horse_coats_r41\\_work\\Palomino.blend",
+      "scene_sha256": "6f5fd450ce6d7e2c9c84b716b47c5b4a6133d5ac4dd9d515e55a05810382ef7c",
+      "views": {
+        "quarter": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Palomino_quarter.png",
+          "sha256": "7d292899b0b31a39d93ea21b293135862d04137253e4aaf7aa180c8381bf56f0"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\Palomino_side.png",
+          "sha256": "3a59f90b8d5ffeffbc8c0ea5f1d20bd8a5c240257b01ebba4cca50fa19dfa3cd"
+        }
+      },
+      "material_recipe": {
+        "coat": "Palomino",
+        "kind": "native shader, no painted sprites",
+        "parameters": {
+          "body_srgb": [
+            0.65,
+            0.48,
+            0.265
+          ],
+          "hair_srgb": [
+            0.77,
+            0.745,
+            0.66
+          ],
+          "texture_power": 0.55
+        },
+        "hair_region_vertices": {
+          "mane": 168,
+          "tail": 420,
+          "forelock": 22,
+          "muzzle": 482,
+          "hooves": 1348
+        },
+        "protected": "source albedo, normal/specular nodes, UVs, topology, weights, rigs, tack, rider and team colour"
+      },
+      "removed_unused_source_materials": [
+        "Cataphract_Shield_Leather.001",
+        "Cataphract_Shield_Steel.001",
+        "Cataphract_Shield_Team.001"
+      ],
+      "checks": {
+        "all_geometry_uv_weights_normals_exact": true,
+        "all_rigs_poses_equipment_states_exact": true,
+        "unaffected_live_materials_exact_after_reload": true,
+        "horse_normal_specular_metallic_roughness_links_exact": true,
+        "candidate_reloaded": true
+      }
+    },
+    {
+      "coat": "White",
+      "scene": "art\\cataphract\\review\\horse_coats_r41\\_work\\White.blend",
+      "scene_sha256": "3a864558288d5e53a5a4ac9e2d5bd8956c7e117a8b1cdb8ca98e7818794a0381",
+      "views": {
+        "quarter": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\White_quarter.png",
+          "sha256": "ce98a22c5638b7fa10f8dd0f6f260c24dc6352f3bb540c083999c454ca2ff850"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\horse_coats_r41\\White_side.png",
+          "sha256": "9e11c27906aceb0d577904b9bcf265fca14fe80f7859392a0177003b1d0881f1"
+        }
+      },
+      "material_recipe": {
+        "coat": "White",
+        "kind": "native shader, no painted sprites",
+        "parameters": {
+          "body_srgb": [
+            0.735,
+            0.745,
+            0.75
+          ],
+          "hair_srgb": [
+            0.48,
+            0.495,
+            0.505
+          ],
+          "texture_power": 0.5
+        },
+        "hair_region_vertices": {
+          "mane": 168,
+          "tail": 420,
+          "forelock": 22,
+          "muzzle": 482,
+          "hooves": 1348
+        },
+        "protected": "source albedo, normal/specular nodes, UVs, topology, weights, rigs, tack, rider and team colour"
+      },
+      "removed_unused_source_materials": [
+        "Cataphract_Shield_Leather.001",
+        "Cataphract_Shield_Steel.001",
+        "Cataphract_Shield_Team.001"
+      ],
+      "checks": {
+        "all_geometry_uv_weights_normals_exact": true,
+        "all_rigs_poses_equipment_states_exact": true,
+        "unaffected_live_materials_exact_after_reload": true,
+        "horse_normal_specular_metallic_roughness_links_exact": true,
+        "candidate_reloaded": true
+      }
+    }
+  ],
+  "installed": false,
+  "author_review": "Current Cataphract horse colors awaiting appearance review",
+  "scope": "Only horse body materials and R49 semantic hair/muzzle/hoof attributes; all rider/barding/tack/shield pose and materials preserved. Four existing coats plus two shared-horse options; runtime pool unchanged."
+}

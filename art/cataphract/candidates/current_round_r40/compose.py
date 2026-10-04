@@ -43,6 +43,6 @@ for entry in teardrop['entries']:
     if entry['key']=='almond_kite/flower_border':entry['review']='R39 white flower and border accepted 2026-10-04'
 (R/'art/cataphract/shields/teardrop_review_catalog.json').write_text(json.dumps(teardrop,indent=2))
 entries=[dict(e,shape='teardrop') for e in teardrop['entries']]
-entries.extend({k:v[k] for k in ['key','scene','scene_sha256','review']}|{'shape':'sentinel_small_round'} for v in rec['variants'])
-(R/'art/cataphract/shields/current_review_catalog.json').write_text(json.dumps({'appearance_only':True,'entries':entries,'teardrop_exclusions':teardrop['excluded_by_author'],'production':False,'installed':False,'review':'Nine accepted teardrop options and seven current-rider round candidates; static review only'},indent=2))
+entries.extend({k:v[k] for k in ['key','scene','scene_sha256']}|{'shape':'sentinel_small_round','review':'R40 current-rider round appearance accepted 2026-10-04'} for v in rec['variants'])
+(R/'art/cataphract/shields/current_review_catalog.json').write_text(json.dumps({'appearance_only':True,'entries':entries,'teardrop_exclusions':teardrop['excluded_by_author'],'excluded_shield_family':'Original Hoplite shield shape','combination_rules':'art/cataphract/shields/VARIANT_RULES.md','production':False,'installed':False,'review':'Nine accepted teardrop and seven accepted current-rider round appearances; static review only'},indent=2))
 print('R40 mounted round shields composed and registered; 16 total shape/design options')
