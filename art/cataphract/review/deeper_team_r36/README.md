@@ -1,6 +1,6 @@
 # R36 — deeper Cataphract team colors
 
-Author accepts R35 shield carry: "Good I think that works." New correction: "all the team color elements are too light ... They need to be deeper."
+Author accepts R35 shield carry: "Good I think that works." New correction: "all the team color elements are too light ... They need to be deeper." R36 colors accepted: "Ok, good, lets see the designs on the new teardrop shield shape for cavalry." Design previews continue in R37.
 
 Candidate: `_work/cataphract_deeper_team_r36.blend`
 
@@ -23,7 +23,7 @@ This darkens the underlying 3D team surface and retains its hue and texture deta
 - `detail_back.png`: closer rider/shield and back view showing cloak and tack.
 - `native_comparison.png`: actual 30-degree Cycles proofs at 57.37 px/m, 1x and nearest-neighbor 4x. These are static color proofs, not an exported game atlas.
 
-`verified.json` independently reloads source and candidate: nine and only nine materials changed; all mesh/normal/UV/weight hashes, rig poses and object states are exact, along with texture-node references, team flags and non-color BSDF controls. This checks preservation, not full action contacts or actual game appearance. Team-depth author review and deployment remain pending.
+`verified.json` independently reloads source and candidate: nine and only nine materials changed; all mesh/normal/UV/weight hashes, rig poses and object states are exact, along with texture-node references, team flags and non-color BSDF controls. This checks preservation, not full action contacts or actual game appearance. Team-depth author review is accepted; deployment remains pending.
 
 ## Reproduce and later export
 
