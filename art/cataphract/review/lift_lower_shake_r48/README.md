@@ -36,6 +36,10 @@ Checks cover all 72 times at 50 ms steps, including protected rider bases, non-h
 
 The final receipt checks actual evaluated head direction on both sides, plus head-joint height against R47 at matching horse/rider phases. This distinguishes a real lift/lower correction from ordinary horse body bobbing or a signed timing curve with no actual visible motion. Check rendered geometry and full recovery too; numerical passes do not replace the author's visual verdict. Rare selection remains the prepared offline policy: one shake per eight choices, at least four gentle choices between. It is not yet installed in the actual game runtime.
 
-## Completed review, author verdict pending
+## Author approved the shown clip, 2026-10-04
+
+Author: “Ok, good. Next animation”. See `author_approval.json` for the exact shown-assembly scope and outstanding work. The following numeric receipt was recorded before that verdict.
+
+## Completed review evidence
 
 All four QA pages inspected through the complete 3.6-second clip in both cameras. **72 motion checks and 78 fresh post-render pose checks passed**, with zero protected rider-basis, non-head horse-basis or render-time pose drift. Compared with R47 at the same horse/rider phases, the head joint rises 4.36 cm at 0.85 seconds, lowers 3.23 cm below the old pose at 1.20, and returns exactly to the prior pose at 1.80. Both lateral extremes and the smaller settling pass remain visible and measured. Geometry/UVs/weights, rest frames, materials and source hash restore unchanged; both GIFs decode to exactly 3.6 seconds. Inherited cape/torso contacts still reach 16 triangle pairs; sampled cape/horse, cape/hind-barding and cape/shield contacts remain zero, without claiming complete collision freedom. Recipe hashes and pending work are in `review_receipt.json`. Motion remains PROPOSED.
