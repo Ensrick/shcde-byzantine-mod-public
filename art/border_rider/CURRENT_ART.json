@@ -148,6 +148,8 @@
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
+    "black_material_review": "art/horse/kenchoo_coats/darker_black_r42/README.md",
+    "black_status": "Shared darker Black source material ready for review; no atlas rebuild/install",
     "patterns_independent_from_coats": true,
     "palomino_white_appearance": "accepted in the shown R49 preview",
     "six_color_runtime_pool": "not installed"
@@ -225,6 +227,40 @@
       "Mantle integration and action cloth baking",
       "Other actions, moving shots and equipment combinations",
       "R68 directional turn/recovery timing",
+      "Sprite export and installation"
+    ]
+  },
+  "shooting_shield_top_angle_trial": {
+    "review": "art/border_rider/review/shield_top_r74/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_shield_top_trial_r74.py",
+    "additional_since_r73_degrees": 5,
+    "total_forearm_roll_degrees": 21,
+    "pivot": "Measured R73 board centre, held fixed",
+    "recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "contact_free": false,
+    "contact_maxima": {
+      "bow": 17,
+      "string": 0,
+      "arrow": 0,
+      "torso": 85,
+      "horse": 10
+    },
+    "affected_sampled_slots": 11,
+    "sampled_slots": 39,
+    "status": "R74 uncompensated visual angle trial, 2026-10-04, pending author review. Known contacts. Not a replacement for contact-cleared R73. Must not be exported or installed.",
+    "preserved": "Exact complete R68 body/arm/wrist/original fists/bow/horse poses, source meshes/UVs/materials; R73 mount translations and face cant. No desktop/game launch.",
+    "pending": [
+      "Author angle review",
+      "Resolve known shield contacts with coordinated attachment/pose work",
+      "Full directional/moving and equipment coverage",
+      "Mantle integration and cloth bake",
       "Sprite export and installation"
     ]
   }
