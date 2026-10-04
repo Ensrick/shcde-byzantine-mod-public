@@ -1,0 +1,40 @@
+{
+  "checked_aim_phase_pairs": 32,
+  "horse_facings": 1,
+  "native_source_phase_count": 32,
+  "aim_count": 1,
+  "min_elbow_margin_m": {
+    "l": 0.06272891191765666,
+    "r": 0.020299515500664708
+  },
+  "max_wrist_bend_deg": {
+    "l": 32.986818653210534,
+    "r": 26.209199741692082
+  },
+  "max_palm_error_m": 1.1581759185685542e-06,
+  "max_fist_error_m": 2.7711503207683563e-06,
+  "max_common_bow_translation_m": 0.0,
+  "max_step_deg": {
+    "spine_01": 16.856322890417434,
+    "spine_02": 36.51801962391796,
+    "spine_03": 56.17989735743149,
+    "upperarm_l": 78.67360908687274,
+    "lowerarm_l": 70.10248347197029,
+    "hand_l": 61.991302341034306,
+    "upperarm_r": 81.1948026642537,
+    "lowerarm_r": 79.5866109458832,
+    "hand_r": 67.22435422647713
+  },
+  "max_observed_shield_contacts": {
+    "bow": 674,
+    "string": 20,
+    "arrow": 0,
+    "torso": 85,
+    "horse": 0
+  },
+  "shield_visible_clearance": "R74 fitting previously accepted; new R76 rear path has bow/shield overlap and is pending author review",
+  "motion_changed": true,
+  "no_generated_intermediate_frames": true,
+  "installed": false,
+  "author_review": "pending"
+}

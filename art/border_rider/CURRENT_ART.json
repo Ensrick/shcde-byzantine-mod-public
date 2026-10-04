@@ -119,9 +119,9 @@
     ]
   },
   "shooting_directions_review": {
-    "review": "art/border_rider/review/shoot_directions_r75/README.md",
-    "renderer": "art/border_rider/candidates/shared_mount/render_shoot_directions_r75.py",
-    "motion_adapter": "art/border_rider/candidates/shared_mount/shoot_directions_r68.py",
+    "review": "art/border_rider/review/rear_turn_r76/README.md",
+    "renderer": "art/border_rider/candidates/shared_mount/render_rear_turn_r76.py",
+    "motion_adapter": "art/border_rider/candidates/shared_mount/shoot_rear_left_r76.py",
     "shield_adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
     "shield_recipe": [
       13,
@@ -130,17 +130,23 @@
       0.004,
       0.002
     ],
-    "coverage": "256 phase/relative-aim slots; all 32 phases across eight firing directions with one stationary horse facing. 512 native image slots, two fixed close cameras. Ten full-cycle GIFs: eight individual two-view and two grouped four-aim previews. Original 39-entry 50ms playback, 1.95 seconds.",
-    "status": "R75 current directional shooting review, 2026-10-04. R68 motion/timing unchanged, R74 author-accepted shield angle/visible clearance. Source preservation, elbow/palm/fist/limb/wrist/loop checks passed. Shield observations retained separately without reopening accepted clearance. Directional motion author review pending; no export or installation.",
-    "preserved": "Original source models/UVs/materials, horse/seat/legs, source fist shape and local finger poses, bow flex/string/arrow recipe, R67 forward shooting sequence and R68 turn/recovery timing.",
+    "coverage": "R75 bank for seven unchanged aims; R76 overrides straight rear with 32 newly checked poses and 64 native PNGs from the same two cameras. Original 1.95-second playback. One stationary horse facing.",
+    "status": "R76 rear turn through rider left for review, 2026-10-04. All 32 local pose/palm/fist/elbow/limb/wrist/loop checks pass. R74 fitting retained; new rear path has bow/shield overlap, pending review. Other seven aims unchanged. No export or installation.",
+    "preserved": "Original source models/UVs/materials, horse/seat/legs, source fist shape and local finger poses, bow flex/string/arrow recipe, R67 forward shooting sequence and R68 turn/recovery timing. R76 adds only the opposite rear turn plus a small connected left-elbow refinement at phase 17; exact hand socket and fist preserved.",
     "pending": [
-      "Author review of directional shooting and turn/recovery timing",
+      "Author review of opposite rear turn",
+      "New rear bow/shield overlap and directional turn/recovery timing",
       "Moving shooting",
       "All horse-facing/firing combinations and native elevation coverage",
       "Mantle integration and motion cloth baking",
       "Other actions/equipment/coat combinations and transitions",
       "Sprite export and installation"
-    ]
+    ],
+    "rear_override_review": "art/border_rider/review/rear_turn_r76/README.md",
+    "rear_override_renderer": "art/border_rider/candidates/shared_mount/render_rear_turn_r76.py",
+    "rear_aim_degrees": 180,
+    "base_directions_review": "art/border_rider/review/shoot_directions_r75/README.md",
+    "base_directions_renderer": "art/border_rider/candidates/shared_mount/render_shoot_directions_r75.py"
   },
   "shooting_shield_tilt_review": {
     "review": "art/border_rider/review/shield_tilt_r69/README.md",
@@ -322,6 +328,30 @@
       "Mantle integration",
       "Moving shooting",
       "All 8-by-8 horse-facing and firing combinations",
+      "Sprite export and installation"
+    ]
+  },
+  "shooting_directions_review_r75_checkpoint": {
+    "review": "art/border_rider/review/shoot_directions_r75/README.md",
+    "renderer": "art/border_rider/candidates/shared_mount/render_shoot_directions_r75.py",
+    "motion_adapter": "art/border_rider/candidates/shared_mount/shoot_directions_r68.py",
+    "shield_adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "coverage": "256 phase/relative-aim slots; all 32 phases across eight firing directions with one stationary horse facing. 512 native image slots, two fixed close cameras. Ten full-cycle GIFs: eight individual two-view and two grouped four-aim previews. Original 39-entry 50ms playback, 1.95 seconds.",
+    "status": "R75 current directional shooting review, 2026-10-04. R68 motion/timing unchanged, R74 author-accepted shield angle/visible clearance. Source preservation, elbow/palm/fist/limb/wrist/loop checks passed. Shield observations retained separately without reopening accepted clearance. Directional motion author review pending; no export or installation.",
+    "preserved": "Original source models/UVs/materials, horse/seat/legs, source fist shape and local finger poses, bow flex/string/arrow recipe, R67 forward shooting sequence and R68 turn/recovery timing.",
+    "pending": [
+      "Author review of directional shooting and turn/recovery timing",
+      "Moving shooting",
+      "All horse-facing/firing combinations and native elevation coverage",
+      "Mantle integration and motion cloth baking",
+      "Other actions/equipment/coat combinations and transitions",
       "Sprite export and installation"
     ]
   }
