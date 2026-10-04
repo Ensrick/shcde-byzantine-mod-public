@@ -36,7 +36,10 @@ The first [separate flame visual prototype](flame_candidate/r1/README.md) now
 exists: native game flame sprites instanced into a short animated stream, with
 eight-direction and low/middle/high offline previews. Its independent Unity
 renderer compiles and the C#/preview particle plans agree. **Not installed; no
-damage, ignition or attack hooks yet.** Author visual review is pending.
+damage, ignition or attack hooks yet.** The author approved its shown appearance.
+The separate world-space trace/burst controller now passes 38 offline checks;
+see [world progress](../../runtime/fire-siphoner-flame/WORLD_PROGRESS.md) for what
+is implemented and what still needs native integration. No current-game change.
 
 The source contains nordwar's Fantasy scaled armor and ghostnoface's Procedural
 helmet test 10. Their CC BY 4.0 attribution and modification records remain in

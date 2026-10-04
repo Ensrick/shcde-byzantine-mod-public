@@ -1,5 +1,10 @@
 # Fire Siphoner flame renderer prototype
 
+The [world-space controller slice](WORLD_PROGRESS.md) now adds height-aware
+obstruction/body tests, separate surface contacts, tick-based hit intents and a
+shared clipped-path drawing route. **38 offline checks pass.** It is staged;
+native calibration, damage/ignition delivery and host subscriptions are not done.
+
 Staged separate assembly, no registration, hooks or installation. Main plugin
 unchanged. See `art/fire_siphoner/flame_candidate/r1/README.md` for the reviewed
 offline effect, source provenance, repro commands and exact remaining integration.

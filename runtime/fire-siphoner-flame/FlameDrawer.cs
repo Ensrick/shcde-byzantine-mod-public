@@ -11,7 +11,7 @@ namespace ByzantineFlamePrototype
     /// </summary>
     public sealed class FlameDrawer : IDisposable
     {
-        public const string Identity="byzantine:fire_siphoner";
+        public const string Identity=StreamBurst.Identity;
         private readonly FlameProfile profile;
         private readonly Sprite[] flames;
         private readonly SpriteRenderer[] pool;
@@ -75,6 +75,46 @@ namespace ByzantineFlamePrototype
                 renderer.color=new Color(visibilityColour.r,visibilityColour.g,visibilityColour.b,visibilityColour.a*(float)p.Alpha);
                 renderer.enabled=true;
             }
+        }
+        /// <summary>
+        /// World-path route. The same clipped interval used by hit queries bounds
+        /// the visible stream. Projection is supplied by a calibrated game bridge;
+        /// there is no soldier-parent transform or guessed elevation conversion.
+        /// </summary>
+        public void DrawWorld(string identity,int exactGlobalId,long tick,bool alive,bool attackValid,bool visible,
+            StreamPulse pulse,Func<WorldPoint,Vector3> projectWorld,int layer,int order,Color visibilityColour)
+        {
+            if(!active||identity!=Identity||exactGlobalId!=globalId||!alive||!attackValid||tick<lastTick||pulse==null||projectWorld==null)
+            { Clear();return; }
+            lastTick=tick;long elapsed=tick-started;
+            if(elapsed>=profile.BurstTicks+profile.LifetimeTicks) { Clear();return; }
+            if(!visible) { Hide();return; }
+            // Burst and drawer clocks/profiles must match. This bounds sprite
+            // lengths as well as centers. Lateral depth/occlusion needs live QA.
+            FlamePlan.Sample(profile,elapsed,1,0,samples);
+            Vector3 projectedDirection=projectWorld(pulse.Path.At(1))-projectWorld(pulse.Path.Origin);
+            float n=new Vector2(projectedDirection.x,projectedDirection.y).magnitude;
+            if(n<1e-6f||float.IsNaN(n)||float.IsInfinity(n)) { Clear();return; }
+            Vector3 axis=new Vector3(projectedDirection.x/n,projectedDirection.y/n,0);
+            Quaternion rotation=Quaternion.Euler(0,0,Mathf.Atan2(axis.y,axis.x)*Mathf.Rad2Deg-90);
+            int drawn=0;
+            foreach(FlameParticle part in samples)
+            {
+                double s=profile.Speed*part.Age/profile.SimulationHz;
+                if(s<pulse.ActiveStart||s>=pulse.ActiveEnd)continue;
+                float length=Math.Min((float)(part.Length/profile.PixelsPerUnit),(float)((pulse.ActiveEnd-s)*n));
+                if(length<=1e-5f)continue;
+                Sprite sprite=flames[part.Sprite];var renderer=pool[drawn++];renderer.sprite=sprite;
+                float sx=(float)(part.Width/profile.PixelsPerUnit)/sprite.bounds.size.x;
+                float sy=length/sprite.bounds.size.y;
+                Vector3 center=Vector3.Scale(sprite.bounds.center,new Vector3(sx,sy,1));
+                renderer.transform.position=projectWorld(pulse.Path.At(s))+axis*(length*.5f)-rotation*center;
+                renderer.transform.rotation=rotation;renderer.transform.localScale=new Vector3(sx,sy,1);
+                renderer.sortingLayerID=layer;renderer.sortingOrder=order;
+                renderer.color=new Color(visibilityColour.r,visibilityColour.g,visibilityColour.b,visibilityColour.a*(float)part.Alpha);
+                renderer.enabled=true;
+            }
+            for(int i=drawn;i<pool.Length;i++)pool[i].enabled=false;
         }
         private void Hide() { foreach (SpriteRenderer renderer in pool) if (renderer!=null) renderer.enabled=false; }
         public void Clear() { active=false;globalId=0;samples.Clear();Hide(); }

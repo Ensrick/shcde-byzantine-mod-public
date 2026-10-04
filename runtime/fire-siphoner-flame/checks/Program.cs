@@ -9,6 +9,12 @@ internal static class Program
     private static void Require(bool value,string message) { if(!value) throw new Exception(message); }
     private static int Main(string[] args)
     {
+        try { return Run(args); }
+        catch(Exception ex) { Console.Error.WriteLine("FAIL: "+ex.Message);return 1; }
+    }
+    private static int Run(string[] args)
+    {
+        if(args.Length==2&&args[0]=="--world") { WorldChecks.Run(args[1]);return 0; }
         var p=new FlameProfile();var samples=new List<FlameParticle>();int max=0;
         for(int t=0;t<100;t++)
         {

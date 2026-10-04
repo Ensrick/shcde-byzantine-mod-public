@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net481</TargetFramework><OutputType>Exe</OutputType><LangVersion>latest</LangVersion><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
-  <ItemGroup><Compile Include="..\FlamePlan.cs" Link="FlamePlan.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="..\FlamePlan.cs" Link="FlamePlan.cs"/><Compile Include="..\WorldStream.cs" Link="WorldStream.cs"/><Compile Include="..\StreamBurst.cs" Link="StreamBurst.cs"/></ItemGroup>
+  <ItemGroup><Reference Include="System.Web.Extensions"/></ItemGroup>
 </Project>

@@ -2,11 +2,13 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ManagedDir>C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="FlamePlan.cs"/><Compile Include="FlameDrawer.cs"/>
+    <Compile Include="FlamePlan.cs"/><Compile Include="FlameDrawer.cs"/><Compile Include="WorldStream.cs"/><Compile Include="StreamBurst.cs"/><Compile Include="NativeReadSnapshot.cs"/>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine"><HintPath>$(ManagedDir)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SHCDESE"><HintPath>$(ManagedDir)\..\..\BepInEx\plugins\000shcdese\SHCDESE.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

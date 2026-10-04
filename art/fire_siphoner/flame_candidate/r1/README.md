@@ -35,7 +35,8 @@ range. Do not describe it as proof of the newly approved aim angles or wall reac
 - `review/isolated_burst.gif`: effect alone.
 
 Agent inspected the native reference sheets, full burst phase sheet, all eight
-direction proof, and low/middle/high proof. Author approval is pending. These are
+direction proof, and low/middle/high proof. The author approved the shown visual
+prototype; `author_approval.json` records the scope. These are
 offline composites using ordinary alpha blending, **not in-game screenshots**.
 They do not certify the game's actual fire material, occlusion or camera behavior.
 
@@ -45,6 +46,10 @@ They do not certify the game's actual fire material, occlusion or camera behavio
 plan. `FlameDrawer.cs` is a separate pooled Unity SpriteRenderer adapter. It compiles
 against installed Unity assemblies but has **no plugin registration or native hook**.
 The main ByzantineUnits plugin and installed files are unchanged.
+
+The next [world-space implementation slice](../../../../runtime/fire-siphoner-flame/WORLD_PROGRESS.md)
+is staged with 38 offline geometry/lifecycle checks and a shared clipped-path
+drawing method. Native damage, ignition and live scene calibration remain pending.
 
 Checks: 42 review ticks across 10 facing/aim combinations, **5,400 particle records**
 matched between compiled C# and Python; maximum numerical delta
