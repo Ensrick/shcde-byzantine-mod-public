@@ -1,0 +1,23 @@
+{
+  "variants": [
+    {
+      "pattern": "diamond_ring",
+      "all_geometry_uv_pose_rigs_transforms_unchanged": true,
+      "other_materials_unchanged": true,
+      "original_artwork_images_unchanged": true,
+      "fixed_alpha_team_field_and_pixel_mask_links_unchanged": true,
+      "white_ink_gain": 1.45,
+      "black_contours_preserved_by_luminance_conversion": true
+    },
+    {
+      "pattern": "flower_border",
+      "all_geometry_uv_pose_rigs_transforms_unchanged": true,
+      "other_materials_unchanged": true,
+      "original_artwork_images_unchanged": true,
+      "fixed_alpha_team_field_and_pixel_mask_links_unchanged": true,
+      "white_ink_gain": 1.65,
+      "black_contours_preserved_by_luminance_conversion": true
+    }
+  ],
+  "coverage": "Static art/material preservation and unchanged mask graph; not native pixel export or animation clearance."
+}

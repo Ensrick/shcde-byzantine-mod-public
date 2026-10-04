@@ -1,0 +1,129 @@
+{
+  "variants": [
+    {
+      "pattern": "flower_border",
+      "shape": "sentinel_round",
+      "scene": "art\\cataphract\\review\\shield_white_round_r28\\_work\\cataphract_flower_border_white_r28.blend",
+      "scene_sha256": "196520dba91faad64e6309afa785b05742c0280c0abfcf6d8bb869223885882c",
+      "objects": {
+        "board": "Cataphract_Sentinel_Round_flower_border_board_R26",
+        "rim": "Cataphract_Sentinel_Round_flower_border_rim_R26",
+        "grip": "Cataphract_Sentinel_Round_flower_border_grip_R26"
+      },
+      "source_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_flower_border_r26.blend",
+      "source_scene_sha256": "4c2c0d2864ea563e44a40e1e096f1cf06bc94bbb45039231c3b682df61b7a527",
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "face_normal_source": [
+        0,
+        0,
+        1
+      ],
+      "up_source": [
+        0,
+        1,
+        0
+      ],
+      "donor_anchor": [
+        0.0,
+        -0.008082055486738682,
+        -0.0082590002566576
+      ],
+      "target_carrier_anchor": [
+        0.43320000171661377,
+        -0.006300000008195639,
+        0.29269999265670776
+      ],
+      "fixed_art_color": "white",
+      "modified_material": "Sentinel_Shield_Pattern_R11"
+    },
+    {
+      "pattern": "diamond_ring",
+      "shape": "sentinel_round",
+      "scene": "art\\cataphract\\review\\shield_white_round_r28\\_work\\cataphract_diamond_ring_white_r28.blend",
+      "scene_sha256": "f8c5c98dd16c9816aed14a452c497dea6ecd670e1349bfeb559b0af7141c5544",
+      "objects": {
+        "board": "Cataphract_Sentinel_Round_diamond_ring_board_R26",
+        "rim": "Cataphract_Sentinel_Round_diamond_ring_rim_R26",
+        "grip": "Cataphract_Sentinel_Round_diamond_ring_grip_R26"
+      },
+      "source_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_diamond_ring_r26.blend",
+      "source_scene_sha256": "a484b65acf090563329fac1f9eef152d301fa9e5cef71873bdfbb5f61c49d2c0",
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "face_normal_source": [
+        0,
+        0,
+        1
+      ],
+      "up_source": [
+        0,
+        1,
+        0
+      ],
+      "donor_anchor": [
+        0.0,
+        -0.008082055486738682,
+        -0.0082590002566576
+      ],
+      "target_carrier_anchor": [
+        0.43320000171661377,
+        -0.006300000008195639,
+        0.29269999265670776
+      ],
+      "fixed_art_color": "white",
+      "modified_material": "Sentinel_Shield_Pattern_R15"
+    }
+  ],
+  "scope": "White fixed ink for Cataphract diamond and flower/border patterns only; Sentinel originals untouched",
+  "author_review": "pending white ink review",
+  "installed": false
+}

@@ -1,0 +1,47 @@
+{
+  "views": [
+    {
+      "pattern": "flower_border",
+      "view": "mounted",
+      "path": "art\\cataphract\\review\\shield_white_round_r28\\frames\\flower_border_mounted.png",
+      "sha256": "4b0cbcba5ea89d00d511ba66b030c272c77222199f6d87c065493813078af96c",
+      "scene_sha256": "196520dba91faad64e6309afa785b05742c0280c0abfcf6d8bb869223885882c"
+    },
+    {
+      "pattern": "flower_border",
+      "view": "detail",
+      "path": "art\\cataphract\\review\\shield_white_round_r28\\frames\\flower_border_detail.png",
+      "sha256": "6b2d9ffcff6678be004ca57e8fdf2613b4ce1daf34a03fca8a32fbb9cf2f1b95",
+      "scene_sha256": "196520dba91faad64e6309afa785b05742c0280c0abfcf6d8bb869223885882c"
+    },
+    {
+      "pattern": "flower_border",
+      "view": "blue_shield",
+      "path": "art\\cataphract\\review\\shield_white_round_r28\\frames\\flower_border_blue_shield.png",
+      "sha256": "8c4d763e7f13a833033d5f9f0af201cb04c5547c85d2179810a3994bd442e7b3",
+      "scene_sha256": "196520dba91faad64e6309afa785b05742c0280c0abfcf6d8bb869223885882c"
+    },
+    {
+      "pattern": "diamond_ring",
+      "view": "mounted",
+      "path": "art\\cataphract\\review\\shield_white_round_r28\\frames\\diamond_ring_mounted.png",
+      "sha256": "24be620ebafa720e2e23b4443e44f89062ee53dd4654d9679208d8662e647d51",
+      "scene_sha256": "f8c5c98dd16c9816aed14a452c497dea6ecd670e1349bfeb559b0af7141c5544"
+    },
+    {
+      "pattern": "diamond_ring",
+      "view": "detail",
+      "path": "art\\cataphract\\review\\shield_white_round_r28\\frames\\diamond_ring_detail.png",
+      "sha256": "3daa5c7c703a84dd588598a8aa008146133d8e703e6304526f5ec4d2a6b6513a",
+      "scene_sha256": "f8c5c98dd16c9816aed14a452c497dea6ecd670e1349bfeb559b0af7141c5544"
+    },
+    {
+      "pattern": "diamond_ring",
+      "view": "blue_shield",
+      "path": "art\\cataphract\\review\\shield_white_round_r28\\frames\\diamond_ring_blue_shield.png",
+      "sha256": "fbab6cfef7a6d655023124f56a0cfdacb4a578056a927ed7efd2f0d6fa294050",
+      "scene_sha256": "f8c5c98dd16c9816aed14a452c497dea6ecd670e1349bfeb559b0af7141c5544"
+    }
+  ],
+  "renderer": "Cycles / production hoplite-b / same R26 mounted and detail cameras"
+}

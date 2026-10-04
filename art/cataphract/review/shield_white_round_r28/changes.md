@@ -1,0 +1,5 @@
+- Changed Cataphract floral and diamond round motifs to white on the team field.
+- Kept floral contour shading, original artwork alpha and team-mask graph.
+- Preserved shield geometry, source textures, rider, horse and other designs.
+- Added mounted/detail and blue-team previews; no game changes.
+- Palette review pending; original Sentinel assets untouched.
