@@ -1,0 +1,2645 @@
+{
+  "scene": "bold_scratches_r32/vanguard_bold_scratches_r32.blend",
+  "sha256": "385e470336b0d45f63f18ab4f7d07c63a8eca132086993f4c711ba7bce850d9c",
+  "action": "Vanguard_Wrist_Down_Study_R12",
+  "idle_action": null,
+  "status": "Author approved R32 helmet scratch appearance 2026-10-01; full motion checks pending; not installed",
+  "installed_in_game": false,
+  "changes": [
+    "Wider/bolder scratches in the helmet detail image",
+    "All shader controls, model geometry and accepted neck fit unchanged"
+  ],
+  "protected": [
+    "All original mesh geometry, UVs, skin weights, face assignments and R29 neck fit",
+    "All object transforms, visibility, full pose, hands and equipment",
+    "Armor/leather/team materials, matched helmet steel hue and metallic response"
+  ],
+  "checks": {
+    "fresh_saved_reopen": true,
+    "protected_mesh_count": 68,
+    "all_mesh_geometry_uv_weights_face_indices_exact": true,
+    "R29_neck_fit_exact": true,
+    "all_original_material_nodes_links_exact": true,
+    "new_shader_controls_exact_except_detail_image": true,
+    "all_local_bases_visibility_and_static_pose_exact": true,
+    "image_packed": true,
+    "scope": "Static material and complete geometry preservation; no new motion or contact checks"
+  },
+  "previous_review": "scratched_helmet_r31/vanguard_scratched_helmet_r31.blend",
+  "previous_status": "Author requests thicker/bolder scratches from the R31 texture",
+  "accepted_detail": "Earlier shield_coverage_r4 hand coverage and R12 static wrist/grip direction; no full animation approval; R24 pants-matched brown leather arm scales approved 2026-10-01; R27 additional sword axial turn accepted 2026-10-01; R29 neck/collar static correction accepted 2026-10-01",
+  "pending": [
+    "Inherited full motion checks pending; R32 helmet scratch appearance approved",
+    "Refine remaining right sleeve, scabbard, sword and garment clearance",
+    "Test new torso/skirt skinning through movement before export",
+    "Apply approved carry correction to complete walking/rest loops and verify",
+    "Verify R15 underlayer mask coverage and reported red flicker through motion",
+    "Later export must retain darker neutral team maps and .94 tint strength",
+    "Inherited left cuff contacts require separate review if visible",
+    "Fit exposed inner underarm joins on the donor upper sections; no added Quaternius torso lining"
+  ],
+  "review_notes": "bold_scratches_r32/README.md",
+  "hand_diagnosis": "right_arm_carry_r7/high_resolution_review/hand_diagnosis.json",
+  "review_limit": "Relative-to-bind wrist checks missed reversed dorsal orientation; radial grip fit is a heuristic and static checks do not certify motion or natural grip.",
+  "rejected_candidate": {
+    "scene": "source_hand_restoration_r10/vanguard_source_hand_r10.blend",
+    "sha256": "5dd1d8da992baf7b0a4f98e9a87eb798eb1330c940c6b0f87cb3a49e95052310",
+    "reason": "Author identified reversed hand/wrist orientation and sword not centered in the grip. R10 still preserves the recovered original finger shape."
+  },
+  "inherited_R15_checks": {
+    "samples": 1,
+    "baseline_hand_cuff_pairs": {
+      "left": 20,
+      "right": 0
+    },
+    "candidate_hand_cuff_pairs": {
+      "left": 20,
+      "right": 0
+    },
+    "listed_sword_crossing_samples": 0,
+    "hand_self_contact_remeasured": false,
+    "scope": "One saved static frame: pose/kit/material/geometry preservation, bounded visibility mask and listed contacts. Multi-angle visual review completed by agent; author width review and motion verification pending.",
+    "underlayer_hidden_vertices": {
+      "l": 301,
+      "r": 332
+    },
+    "hand_influenced_vertices_masked": 0,
+    "original_arm_coords_faces_skin_weights_exact": true,
+    "evaluated_hand_surfaces_match_to_1_micrometer": true
+  },
+  "protected_waist_belt": {
+    "source_components": [
+      14,
+      15,
+      16,
+      20,
+      28,
+      37,
+      42,
+      43,
+      54,
+      55,
+      64,
+      67,
+      68,
+      71,
+      75,
+      79,
+      80,
+      85,
+      88,
+      89,
+      90,
+      93,
+      94,
+      95,
+      98,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      134
+    ],
+    "vertices": 759,
+    "all_coordinates_uv_skin_weights_preserved": true,
+    "coverage": "Derived from source-component disjointness and the fresh saved retained-armor record comparison; no extra motion check"
+  },
+  "rejected_outfit": {
+    "scene": "no_belts_r19/vanguard_no_belts_r19.blend",
+    "reason": "Waist belt was removed despite needing to remain; superseded by R20 from R18."
+  },
+  "inherited_R17_contact_diagnostics": {
+    "counts": {
+      "Male_Peasant_Arms": 121,
+      "Male_Peasant_Legs": 42,
+      "Vanguard_Sword": 8,
+      "Vanguard_Belt_Scabbard": 85,
+      "Vanguard_Kite_Shield": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 158
+    },
+    "scope": "Historical R17 wardrobe, not current visible R21 fitted garments"
+  },
+  "superseded_R22_added_garment_diagnostics": {
+    "diagnostics": {
+      "shoulder_contacts": {
+        "before": {
+          "Vanguard_Fitted_Padded_Shoulders_R21": {
+            "total": 101,
+            "top": 7
+          },
+          "Vanguard_Fitted_Armhole_Lining_R21": {
+            "total": 328,
+            "top": 308
+          }
+        },
+        "after": {
+          "Vanguard_Fitted_Padded_Shoulders_R21": {
+            "total": 89,
+            "top": 0
+          },
+          "Vanguard_Fitted_Armhole_Lining_R21": {
+            "total": 88,
+            "top": 68
+          }
+        },
+        "scope": "Main panels and neckline/shoulder fittings; all-coat top counts separately recorded"
+      },
+      "all_coat_top_seams": {
+        "Vanguard_Fitted_Padded_Shoulders_R22": {
+          "top_pairs": 0,
+          "armor_components": {}
+        },
+        "Vanguard_Fitted_Armhole_Lining_R22": {
+          "top_pairs": 68,
+          "armor_components": {
+            "13": 33,
+            "0": 13,
+            "36": 22
+          }
+        }
+      },
+      "new_outfit_hand_contacts": {
+        "l": {
+          "vertices": 1103,
+          "triangles": 1706,
+          "new_outfit_surface_pairs": {
+            "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0,
+            "Vanguard_Fitted_Padded_Shoulders_R22": 0,
+            "Vanguard_Fitted_Armhole_Lining_R22": 0
+          }
+        },
+        "r": {
+          "vertices": 1103,
+          "triangles": 1706,
+          "new_outfit_surface_pairs": {
+            "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0,
+            "Vanguard_Fitted_Padded_Shoulders_R22": 0,
+            "Vanguard_Fitted_Armhole_Lining_R22": 0
+          }
+        }
+      }
+    },
+    "scope": "R22 cloth is hidden in R23; these counts do not describe the current visible torso"
+  },
+  "retired_added_undertorso": [
+    "Vanguard_Fitted_Padded_Shoulders_R22",
+    "Vanguard_Fitted_Armhole_Lining_R22"
+  ],
+  "donor_upper_sections": {
+    "L": {
+      "object": "Vanguard_Donor_Upper_Section_R23_L",
+      "source_components": [
+        9,
+        12,
+        24,
+        30,
+        39,
+        41,
+        48,
+        103
+      ],
+      "vertices": 498,
+      "faces": 729,
+      "parent_bone": "upperarm_l",
+      "source_shoulder_m": [
+        0.20499999821186066,
+        0.029999999329447746,
+        1.2999999523162842
+      ],
+      "target_shoulder_m": [
+        0.19526486098766327,
+        0.02065787836909294,
+        1.2967783212661743
+      ],
+      "source_axis": [
+        0.42173072695732117,
+        0.0,
+        -0.9067210555076599
+      ],
+      "target_axis": [
+        0.09948575496673584,
+        -0.7940225601196289,
+        -0.5996924042701721
+      ],
+      "fitting": "original R17 donor torso scale, rigid source-upper-arm guide aligned to current upperarm; no arm pose change",
+      "source_uv_and_pbr_retained": true
+    },
+    "R": {
+      "object": "Vanguard_Donor_Upper_Section_R23_R",
+      "source_components": [
+        10,
+        11,
+        25,
+        31,
+        38,
+        40,
+        49,
+        106
+      ],
+      "vertices": 500,
+      "faces": 731,
+      "parent_bone": "upperarm_r",
+      "source_shoulder_m": [
+        -0.20499999821186066,
+        0.029999999329447746,
+        1.2999999523162842
+      ],
+      "target_shoulder_m": [
+        -0.18082143366336823,
+        0.053063228726387024,
+        1.300054669380188
+      ],
+      "source_axis": [
+        -0.42173072695732117,
+        0.0,
+        -0.9067210555076599
+      ],
+      "target_axis": [
+        -0.20477302372455597,
+        0.09469502419233322,
+        -0.9742180705070496
+      ],
+      "fitting": "original R17 donor torso scale, rigid source-upper-arm guide aligned to current upperarm; no arm pose change",
+      "source_uv_and_pbr_retained": true
+    }
+  },
+  "inherited_R23_donor_upper_contact_checks": {
+    "diagnostics": {
+      "candidate_sha256": "026d5d6bd45e5bce443fabbd9615278debc3a5fdc27fc8716277dd7908ca6ca5",
+      "frame": 1,
+      "hands": {
+        "l": {
+          "vertices": 1103,
+          "triangles": 1706,
+          "native_upper_surface_pairs": {
+            "Vanguard_Donor_Upper_Section_R23_L": 0,
+            "Vanguard_Donor_Upper_Section_R23_R": 0
+          }
+        },
+        "r": {
+          "vertices": 1103,
+          "triangles": 1706,
+          "native_upper_surface_pairs": {
+            "Vanguard_Donor_Upper_Section_R23_L": 0,
+            "Vanguard_Donor_Upper_Section_R23_R": 0
+          }
+        }
+      },
+      "native_upper_seams": {
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": {
+          "Vanguard_Donor_Upper_Section_R23_L": 75,
+          "Vanguard_Donor_Upper_Section_R23_R": 54
+        },
+        "Byzantine_Padded_Sleeve_L": {
+          "Vanguard_Donor_Upper_Section_R23_L": 24,
+          "Vanguard_Donor_Upper_Section_R23_R": 0
+        },
+        "Byzantine_Padded_Sleeve_R": {
+          "Vanguard_Donor_Upper_Section_R23_L": 0,
+          "Vanguard_Donor_Upper_Section_R23_R": 36
+        },
+        "Vanguard_Sword": {
+          "Vanguard_Donor_Upper_Section_R23_L": 0,
+          "Vanguard_Donor_Upper_Section_R23_R": 0
+        },
+        "Vanguard_Belt_Scabbard": {
+          "Vanguard_Donor_Upper_Section_R23_L": 0,
+          "Vanguard_Donor_Upper_Section_R23_R": 0
+        },
+        "Vanguard_Kite_Shield": {
+          "Vanguard_Donor_Upper_Section_R23_L": 0,
+          "Vanguard_Donor_Upper_Section_R23_R": 0
+        }
+      },
+      "coverage": "Static frame only. Upper-to-coat/upper-to-sleeve seams can overlap for coverage; counts are crossing triangles, not penetration depths. Full animation and author appearance review pending."
+    },
+    "scope": "Historical R23 static geometry unchanged in R24; no new collision or motion check"
+  },
+  "arm_scale_material_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\donor_undercoat_r23\\vanguard_donor_undercoat_r23.blend",
+    "source_sha256": "026d5d6bd45e5bce443fabbd9615278debc3a5fdc27fc8716277dd7908ca6ca5",
+    "candidate_sha256": "dbaca83937ac1085d002c878680d55ceab3441b6605b4aa291ae445ec4f384b6",
+    "request": "Keep shoulder plates; arm scales leathery brown matching pants",
+    "regions": {
+      "L": {
+        "object": "Vanguard_Leather_Scale_Arms_R24_L",
+        "scale_faces_brown": 203,
+        "scale_source_components": [
+          12
+        ],
+        "shoulder_plate_faces_unchanged": 428,
+        "plate_source_components": [
+          9,
+          24,
+          30
+        ],
+        "vertices": 498,
+        "faces": 729,
+        "coordinates_topology_uv_weights_exact": true
+      },
+      "R": {
+        "object": "Vanguard_Leather_Scale_Arms_R24_R",
+        "scale_faces_brown": 205,
+        "scale_source_components": [
+          11
+        ],
+        "shoulder_plate_faces_unchanged": 428,
+        "plate_source_components": [
+          10,
+          25,
+          31
+        ],
+        "vertices": 500,
+        "faces": 731,
+        "coordinates_topology_uv_weights_exact": true
+      }
+    },
+    "material": {
+      "name": "Vanguard_Pants_Matched_Leather_Scales_R24",
+      "pants_reference_material": "Vanguard_Look2_Male_Peasant_Legs",
+      "pants_reference_image": "Vanguard_Look2_Male_Peasant_Legs",
+      "target_median_linear_rgb": [
+        0.08865560591220856,
+        0.03954624757170677,
+        0.017641952261328697
+      ],
+      "donor_scale_median_luminance": 0.04902627433724701,
+      "metallic": 0,
+      "roughness_range": [
+        0.58,
+        0.68
+      ],
+      "specular_ior_level": 0.28,
+      "fine_grain_bump_distance_m": 0.00035,
+      "fine_grain_strength": 0.18,
+      "existing_normal_albedo_detail_retained": true
+    },
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_original_mesh_count": 65,
+      "all_original_mesh_signatures_preserved": true,
+      "new_sleeve_coordinates_topology_uv_weights_exact": true,
+      "shoulder_plates_geometry_and_original_pbr_preserved": true,
+      "pose_actions_and_original_materials_exact": true,
+      "only_scale_faces_assigned_new_material": true
+    },
+    "status": "Private static material review; author appearance review pending; inherited underarm fitting/movement pending; not installed"
+  },
+  "inherited_R26_sword_roll_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\leather_sleeves_r24\\vanguard_leather_sleeves_r24.blend",
+    "source_sha256": "dbaca83937ac1085d002c878680d55ceab3441b6605b4aa291ae445ec4f384b6",
+    "candidate_sha256": "126fbd8ec7b7b6370169d4a3038a8d02f0b25c5d41aa008b14364b8ed427044d",
+    "request": "Remove our attempted padded coif; rotate held sword about its long axis in grip; R24 brown arm scales approved",
+    "visibility_changes": {
+      "Vanguard_r8_Padded_Coif": true,
+      "Vanguard_r8_Head_With_Coif": true,
+      "CC0_Head_Only": false
+    },
+    "sword_roll": {
+      "degrees": 90,
+      "axis": "Sword local +Z; calibrated R11 grip origin at local zero",
+      "grip_pivot_error_m": 0.0,
+      "long_axis_vector_error": 1.4901161193847656e-08,
+      "world_pivot": [
+        -0.2874595522880554,
+        0.0359465666115284,
+        0.7851956486701965
+      ],
+      "mount_basis": [
+        [
+          -0.3677331507205963,
+          0.9283996224403381,
+          -0.05334988981485367,
+          -0.02449527382850647
+        ],
+        [
+          -0.8885838985443115,
+          -0.3338872492313385,
+          0.31454402208328247,
+          0.04106397181749344
+        ],
+        [
+          0.27420976758003235,
+          0.16307410597801208,
+          0.9477425217628479,
+          0.0007626637816429138
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "contact_diagnostics": {
+      "before": {
+        "Male_Peasant_Legs": 0,
+        "Male_Peasant_Feet": 0,
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8,
+        "Vanguard_Kite_Shield": 0,
+        "Vanguard_Belt_Scabbard": 0,
+        "Byzantine_Padded_Sleeve_R": 0
+      },
+      "after": {
+        "Male_Peasant_Legs": 0,
+        "Male_Peasant_Feet": 0,
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0,
+        "Vanguard_Kite_Shield": 0,
+        "Vanguard_Belt_Scabbard": 0,
+        "Byzantine_Padded_Sleeve_R": 0
+      },
+      "scope": "Listed visible meshes in static frame 1; not hand enclosure or full motion approval"
+    },
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_original_mesh_count": 67,
+      "all_mesh_geometry_uv_weights_material_assignments_exact": true,
+      "other_object_basis_and_all_body_pose_exact": true,
+      "only_three_head_coif_visibility_flags_changed": true,
+      "sword_grip_center_and_long_axis_preserved": true
+    },
+    "status": "Private static coif-removal and sword-roll review; not installed; full motion and inherited underarm fitting pending"
+  },
+  "sword_roll_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\sword_roll_r26\\vanguard_sword_roll_r26.blend",
+    "source_sha256": "126fbd8ec7b7b6370169d4a3038a8d02f0b25c5d41aa008b14364b8ed427044d",
+    "candidate_sha256": "8c2f949a36adb5fe8b9e7a433519c14619f318f54417f0b4ff0aa22ecd1a8b23",
+    "request": "Just a tad more axial sword rotation",
+    "sword_roll": {
+      "additional_degrees": 10,
+      "total_degrees_since_R24": 100,
+      "axis": "Sword local +Z through calibrated R11 grip at local zero",
+      "grip_pivot_error_m": 0.0,
+      "long_axis_vector_error": 8.560065398421926e-08,
+      "world_pivot": [
+        -0.2874595522880554,
+        0.0359465666115284,
+        0.7851956486701965
+      ],
+      "mount_basis": [
+        [
+          -0.20093145966529846,
+          0.9781513214111328,
+          -0.053349897265434265,
+          -0.02449527382850647
+        ],
+        [
+          -0.9330632090568542,
+          -0.17451369762420654,
+          0.31454405188560486,
+          0.04106397181749344
+        ],
+        [
+          0.2983614504337311,
+          0.11298059672117233,
+          0.9477424621582031,
+          0.0007626637816429138
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "contact_diagnostics": {
+      "before": {
+        "Male_Peasant_Legs": 0,
+        "Male_Peasant_Feet": 0,
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0,
+        "Vanguard_Kite_Shield": 0,
+        "Vanguard_Belt_Scabbard": 0,
+        "Byzantine_Padded_Sleeve_R": 0
+      },
+      "after": {
+        "Male_Peasant_Legs": 0,
+        "Male_Peasant_Feet": 0,
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0,
+        "Vanguard_Kite_Shield": 0,
+        "Vanguard_Belt_Scabbard": 0,
+        "Byzantine_Padded_Sleeve_R": 0
+      },
+      "scope": "Listed visible meshes, frame 1 only; not hand enclosure/full motion approval"
+    },
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_mesh_count": 67,
+      "all_mesh_geometry_uv_weights_material_assignments_exact": true,
+      "all_body_pose_and_other_object_local_bases_exact": true,
+      "all_visibility_flags_exact": true,
+      "grip_center_and_long_axis_preserved": true,
+      "no_new_listed_static_sword_contacts": true
+    },
+    "status": "Private static sword axial-roll review; author orientation review pending; not installed"
+  },
+  "turnaround_review": {
+    "folder": "sword_roll_r27/turnaround",
+    "sheet": "sword_roll_r27/turnaround/vanguard_all_angles.png",
+    "views": 8,
+    "model_unchanged": true,
+    "equipment_visible": true,
+    "status": "R27 historical appearance liked by author; helmet material superseded by R28; no motion approval"
+  },
+  "helmet_material_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\sword_roll_r27\\vanguard_sword_roll_r27.blend",
+    "source_sha256": "8c2f949a36adb5fe8b9e7a433519c14619f318f54417f0b4ff0aa22ecd1a8b23",
+    "candidate_sha256": "9071267044e03d294cb9955be062dd05aea885c2a9afe0d5107fd6b7a638c745",
+    "request": "Helmet material should match shoulder and armor color and brightness",
+    "reference": "Equal blend of actual metallic UV sample medians on shoulder plates and scale torso; donor metallic > .65 only",
+    "target_linear_rgb": [
+      0.2926969826221466,
+      0.29245124757289886,
+      0.47069863975048065
+    ],
+    "slots": [
+      {
+        "slot": 0,
+        "source_material": "Vanguard_r2_War_Helmet_Steel.001",
+        "new_material": "Vanguard_Armor_Matched_Helmet_R28_0",
+        "before": {
+          "base_color": [
+            0.14000000059604645,
+            0.1599999964237213,
+            0.18000000715255737,
+            1.0
+          ],
+          "metallic": 0.9700000286102295,
+          "roughness": 0.23000000417232513
+        },
+        "after": {
+          "base_color": [
+            0.2926969826221466,
+            0.29245124757289886,
+            0.47069863975048065
+          ],
+          "metallic": 0.8058824241161346,
+          "roughness": 0.21568629145622253
+        },
+        "relative_tone": 1.0,
+        "faces": 14128
+      },
+      {
+        "slot": 1,
+        "source_material": "Vanguard_r2_War_Helmet_Dark_Steel.001",
+        "new_material": "Vanguard_Armor_Matched_Helmet_R28_1",
+        "before": {
+          "base_color": [
+            0.06499999761581421,
+            0.07999999821186066,
+            0.0949999988079071,
+            1.0
+          ],
+          "metallic": 0.9700000286102295,
+          "roughness": 0.23000000417232513
+        },
+        "after": {
+          "base_color": [
+            0.2487924352288246,
+            0.24858356043696403,
+            0.4000938437879085
+          ],
+          "metallic": 0.8058824241161346,
+          "roughness": 0.21568629145622253
+        },
+        "relative_tone": 0.85,
+        "faces": 15984
+      }
+    ],
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_other_mesh_count": 66,
+      "other_mesh_signatures_exact": true,
+      "helmet_coords_topology_uv_weights_and_face_assignments_exact": true,
+      "all_object_local_transforms_visibility_and_pose_exact": true,
+      "all_original_material_nodes_and_links_exact": true,
+      "only_helmet_uses_two_new_materials": true
+    },
+    "status": "Private static helmet-material review; author appearance review pending; not installed"
+  },
+  "neck_collar_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\helmet_match_r28\\vanguard_helmet_match_r28.blend",
+    "source_sha256": "9071267044e03d294cb9955be062dd05aea885c2a9afe0d5107fd6b7a638c745",
+    "candidate_sha256": "fcff612d000ba90f6fad0843d13e0a31020442810cec7d406c68ec8b5badb81d",
+    "action": "Vanguard_Wrist_Down_Study_R12",
+    "frame": 1,
+    "request": [
+      "Neck clips with torso collar/shoulders",
+      "A bit more roughness"
+    ],
+    "neck_fit": {
+      "selected_vertex_count": 151,
+      "selected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        96,
+        97,
+        102,
+        103,
+        112,
+        113,
+        115,
+        116,
+        117,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        139,
+        140,
+        141,
+        143,
+        144,
+        145,
+        147,
+        149,
+        151,
+        152,
+        155,
+        157,
+        158,
+        159,
+        161,
+        162,
+        163,
+        164,
+        165,
+        168,
+        172,
+        176,
+        180,
+        181,
+        184,
+        185,
+        186,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        237,
+        242,
+        243,
+        250,
+        252,
+        253,
+        254,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        274,
+        275,
+        276,
+        278,
+        279,
+        280,
+        282,
+        284,
+        286,
+        287,
+        290,
+        292,
+        293,
+        294,
+        296,
+        297,
+        298,
+        299,
+        302,
+        306,
+        310,
+        312,
+        313
+      ],
+      "protected_vertices": 1452,
+      "top_protected_z_m": 1.42,
+      "blend_length_m": 0.04,
+      "tucked_neck_target_half_width_m": 0.072,
+      "depth_half_extent_m": 0.053,
+      "depth_center_m": 0.012,
+      "taper_downward_extension_m": 0.018,
+      "open_boundary_vertex_count": 54,
+      "open_boundary_target_z_m": 1.35,
+      "max_world_vertex_motion_m": 0.1961578197389625,
+      "actual_preserve_volume_inverse_error_m": 1.2036486182892645e-06,
+      "method": "smooth bounded taper of original shoulder remnants and lower neck; extend actual welded open neckline rim into the donor collar; actual DQS evaluated affine calibration"
+    },
+    "helmet_roughness": [
+      {
+        "slot": 0,
+        "before": 0.21568629145622253,
+        "after": 0.3,
+        "source_material": "Vanguard_Armor_Matched_Helmet_R28_0",
+        "new_material": "Vanguard_Armor_Matched_Helmet_R29_0"
+      },
+      {
+        "slot": 1,
+        "before": 0.21568629145622253,
+        "after": 0.3,
+        "source_material": "Vanguard_Armor_Matched_Helmet_R28_1",
+        "new_material": "Vanguard_Armor_Matched_Helmet_R29_1"
+      }
+    ],
+    "contacts": {
+      "before": {
+        "collar": 45,
+        "main_scale_panels": 35
+      },
+      "after": {
+        "collar": 212,
+        "main_scale_panels": 0
+      },
+      "meaning": "Triangle contact pairs, not penetration depths. Intentional tucked neckline crossing is not itself an error; rendered surface is the appearance proof."
+    },
+    "checks": {
+      "fresh_saved_reopen": true,
+      "source_meshes_preserved": 67,
+      "all_original_head_geometry_archived_intact": true,
+      "other_original_mesh_signatures_exact": true,
+      "new_head_faces_uv_weights_exact": true,
+      "protected_face_jaw_upper_neck_coords_exact": true,
+      "all_original_material_nodes_links_exact": true,
+      "all_original_object_local_bases_and_body_pose_exact": true,
+      "visibility_changes_only_original_head_hidden_and_fitted_copy_visible": true,
+      "helmet_geometry_uv_weights_unchanged": true,
+      "samples": 1
+    },
+    "status": "Author accepted static neck/collar fix 2026-10-01; full motion untested; not installed"
+  },
+  "helmet_texture_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\neck_collar_r29\\vanguard_neck_collar_r29.blend",
+    "source_sha256": "fcff612d000ba90f6fad0843d13e0a31020442810cec7d406c68ec8b5badb81d",
+    "candidate_sha256": "d50d574a47883d8680d3e6234672fb6021615ae9c8a988d1b69b5e4cab5d7efb",
+    "request": "Rough up helmet textures a bit; author accepts R29 neck fix",
+    "changes": "Only two private helmet material assignments; procedural worn polish, fine pitting and shallow dents; no geometry changes",
+    "materials": [
+      {
+        "slot": 0,
+        "face_count": 14128,
+        "source": "Vanguard_Armor_Matched_Helmet_R29_0",
+        "candidate": "Vanguard_Worn_Steel_Helmet_R30_0",
+        "base_linear_rgba": [
+          0.2926969826221466,
+          0.29245126247406006,
+          0.47069865465164185,
+          1.0
+        ],
+        "metallic_unchanged": 0.805882453918457,
+        "roughness_range": [
+          0.26,
+          0.42
+        ],
+        "color_multiplier_range": [
+          0.96,
+          1.04
+        ],
+        "microfinish": {
+          "scale": 140,
+          "strength": 0.3,
+          "distance_m": 0.0012
+        },
+        "shallow_dents": {
+          "scale": 45,
+          "strength": 0.2,
+          "distance_m": 0.001
+        },
+        "polish_noise_scale": 12
+      },
+      {
+        "slot": 1,
+        "face_count": 15984,
+        "source": "Vanguard_Armor_Matched_Helmet_R29_1",
+        "candidate": "Vanguard_Worn_Steel_Helmet_R30_1",
+        "base_linear_rgba": [
+          0.24879243969917297,
+          0.24858355522155762,
+          0.40009385347366333,
+          1.0
+        ],
+        "metallic_unchanged": 0.805882453918457,
+        "roughness_range": [
+          0.26,
+          0.42
+        ],
+        "color_multiplier_range": [
+          0.96,
+          1.04
+        ],
+        "microfinish": {
+          "scale": 140,
+          "strength": 0.3,
+          "distance_m": 0.0012
+        },
+        "shallow_dents": {
+          "scale": 45,
+          "strength": 0.2,
+          "distance_m": 0.001
+        },
+        "polish_noise_scale": 12
+      }
+    ],
+    "checks": {
+      "fresh_saved_reopen": true,
+      "all_mesh_coordinates_topology_uv_skin_weights_and_face_indices_exact": true,
+      "protected_mesh_count": 68,
+      "R29_neck_fit_exact": true,
+      "all_original_material_nodes_links_exact": true,
+      "all_original_local_bases_visibility_and_pose_exact": true,
+      "metallic_unchanged": true,
+      "scope": "Static material and geometry preservation; no new motion or contact checks"
+    },
+    "status": "Private helmet texture review; author appearance verdict pending; not installed"
+  },
+  "scratched_helmet_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\helmet_texture_r30\\vanguard_helmet_texture_r30.blend",
+    "source_sha256": "d50d574a47883d8680d3e6234672fb6021615ae9c8a988d1b69b5e4cab5d7efb",
+    "candidate_sha256": "97b339e19a0bb70618d04c65805100365c1abbdfc2d5dec39d1edfb30b65f593",
+    "request": "More scratches and wear to the texture itself, maybe using image generation",
+    "texture": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\scratched_helmet_r31\\helmet_scratches_generated.png",
+    "texture_sha256": "ec667a1ab5138f183885c1f4af10401ae88cce854ef7d573466c84ac62dd52f6",
+    "texture_provider": "Built-in image_gen; new grayscale surface-detail texture, unretouched",
+    "materials": [
+      {
+        "slot": 0,
+        "face_count": 14128,
+        "source_finish": "Vanguard_Armor_Matched_Helmet_R29_0",
+        "previous": "Vanguard_Worn_Steel_Helmet_R30_0",
+        "candidate": "Vanguard_Scratched_Helmet_R31_0",
+        "base_linear_rgba": [
+          0.2926969826221466,
+          0.29245126247406006,
+          0.47069865465164185,
+          1.0
+        ],
+        "metallic": 0.805882453918457,
+        "tone_range": [
+          0.48,
+          1.52
+        ],
+        "roughness_dark_to_light": [
+          0.6,
+          0.2
+        ],
+        "map_input_range": [
+          0.25,
+          0.66
+        ],
+        "scratch_bump_strength": 0.3,
+        "scratch_bump_distance_m": 0.0018,
+        "projection": "model-local generated coordinates, box blend .18; centered .55 texture window; no UV edits"
+      },
+      {
+        "slot": 1,
+        "face_count": 15984,
+        "source_finish": "Vanguard_Armor_Matched_Helmet_R29_1",
+        "previous": "Vanguard_Worn_Steel_Helmet_R30_1",
+        "candidate": "Vanguard_Scratched_Helmet_R31_1",
+        "base_linear_rgba": [
+          0.24879243969917297,
+          0.24858355522155762,
+          0.40009385347366333,
+          1.0
+        ],
+        "metallic": 0.805882453918457,
+        "tone_range": [
+          0.48,
+          1.52
+        ],
+        "roughness_dark_to_light": [
+          0.6,
+          0.2
+        ],
+        "map_input_range": [
+          0.25,
+          0.66
+        ],
+        "scratch_bump_strength": 0.3,
+        "scratch_bump_distance_m": 0.0018,
+        "projection": "model-local generated coordinates, box blend .18; centered .55 texture window; no UV edits"
+      }
+    ],
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_mesh_count": 68,
+      "all_original_mesh_geometry_uv_weights_and_face_indices_exact": true,
+      "R29_neck_fit_exact": true,
+      "all_original_material_nodes_links_exact": true,
+      "all_local_bases_visibility_and_static_pose_exact": true,
+      "generated_image_packed": true,
+      "scope": "Static shader and complete original geometry preservation; no new motion/contact checks"
+    },
+    "status": "Private image-textured helmet review; author appearance verdict pending; not installed"
+  },
+  "bold_scratch_review": {
+    "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\scratched_helmet_r31\\vanguard_scratched_helmet_r31.blend",
+    "source_sha256": "97b339e19a0bb70618d04c65805100365c1abbdfc2d5dec39d1edfb30b65f593",
+    "candidate_sha256": "385e470336b0d45f63f18ab4f7d07c63a8eca132086993f4c711ba7bce850d9c",
+    "request": "Thicker, bolder scratches",
+    "texture": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\bold_scratches_r32\\helmet_scratches_bold.png",
+    "texture_sha256": "0fe1527c2427286df4aadc67405e94525899e7565ecc08b739208e3bb040e9f5",
+    "texture_provider": "Built-in image_gen edit of R31 detail map; output copied unchanged",
+    "materials": [
+      {
+        "slot": 0,
+        "source_material": "Vanguard_Scratched_Helmet_R31_0",
+        "candidate_material": "Vanguard_Bold_Scratches_Helmet_R32_0",
+        "face_count": 14128,
+        "all_shader_nodes_links_controls_exact_except_image": true
+      },
+      {
+        "slot": 1,
+        "source_material": "Vanguard_Scratched_Helmet_R31_1",
+        "candidate_material": "Vanguard_Bold_Scratches_Helmet_R32_1",
+        "face_count": 15984,
+        "all_shader_nodes_links_controls_exact_except_image": true
+      }
+    ],
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_mesh_count": 68,
+      "all_mesh_geometry_uv_weights_face_indices_exact": true,
+      "R29_neck_fit_exact": true,
+      "all_original_material_nodes_links_exact": true,
+      "new_shader_controls_exact_except_detail_image": true,
+      "all_local_bases_visibility_and_static_pose_exact": true,
+      "image_packed": true,
+      "scope": "Static material and complete geometry preservation; no new motion or contact checks"
+    },
+    "status": "Author approved R32 helmet scratch appearance 2026-10-01; full motion checks pending; not installed",
+    "author_review": {
+      "date": "2026-10-01",
+      "verdict": "approved",
+      "quote": "That's good",
+      "scope": "Helmet scratch appearance only; no full animation or deployment approval"
+    }
+  },
+  "author_review": {
+    "date": "2026-10-01",
+    "verdict": "approved",
+    "quote": "That's good",
+    "scope": "Helmet scratch appearance only; no full animation or deployment approval"
+  },
+  "victory_review": {
+    "scene": "cheer_r33/vanguard_cheer_r33.blend",
+    "sha256": "61017ca39acabd1f66ac58f350707992cfaa203c5513285f30d67e1092bcf039",
+    "action": "Vanguard_Cheer_Sword_Shield_Review_R33",
+    "status": "Deferred by author: relaxed stance/idle first; private cheer preview preserved, unapproved and not installed",
+    "notes": "cheer_r33/README.md",
+    "checks": "cheer_r33/motion_checks.json",
+    "review_media": [
+      "vanguard_cheer_threequarter.gif",
+      "vanguard_cheer_side.gif",
+      "vanguard_cheer_game.gif",
+      "vanguard_cheer_raised_pose.png"
+    ],
+    "preserved_model": "Approved R32 helmet finish and all original geometry/gear; existing actions intact"
+  },
+  "pose_role_clarification": "Author states relaxed idle is not yet completed; prioritize relaxed stance before motion. Current standing/carry pose is selection/attention, not relaxed approval.",
+  "relaxed_stance_review": {
+    "scene": "relaxed_pose_r34/vanguard_relaxed_pose_r34.blend",
+    "sha256": "a8a323c39f1c34a2031639e43a76fddb2a966522b91710e92f6f58399d16a182",
+    "action": "Vanguard_Relaxed_Stance_Study_R34",
+    "status": "Superseded direction: author requests native Quaternius regular standing base; R34 preserved, unapproved and not installed",
+    "notes": "relaxed_pose_r34/README.md",
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_mesh_count": 68,
+      "all_mesh_uv_weights_material_slots_exact": true,
+      "rest_skeleton_exact": true,
+      "mounts_and_visibility_exact": true,
+      "both_local_hand_rotations_and_right_arm_unchanged": true,
+      "upright_torso_unchanged": true,
+      "finger_basis_max_error": 0.0,
+      "contacts": {
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Leather_Scale_Arms_R24_L": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Leather_Scale_Arms_R24_R": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Male_Peasant_Legs": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Male_Peasant_Feet": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Neck_Collar_Fit_R29": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_War_Helmet": {
+          "sword": 0,
+          "shield": 0
+        }
+      },
+      "scope": "One static stance, sampled surface intersections only; no full animation/anatomical certification"
+    },
+    "review_media": [
+      "vanguard_relaxed_stance_angles.png",
+      "vanguard_relaxed_stance_comparison.png"
+    ]
+  },
+  "regular_stand_review": {
+    "scene": "quaternius_stand_r35/vanguard_quaternius_stand_r35.blend",
+    "sha256": "7bcf57c267f35408cb8045596807df46a786f72973ed7285a53fac5213ef0e94",
+    "action": "Vanguard_Quaternius_Regular_Stand_Study_R35",
+    "status": "Preserved as possible melee-ready base per author; not approved as finished attack or relaxed idle",
+    "motion_source": {
+      "asset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "author": "Quaternius",
+      "license": "CC0 1.0 Universal",
+      "source_clip": "Idle_Loop",
+      "source_frame": 48,
+      "source_range": [
+        0,
+        75
+      ],
+      "selection": "sample closest to the mean standing pose, every third frame",
+      "retarget": "anim_cookbook.retarget_action; world-space/rest-aligned, not direct raw local rotation copy",
+      "source_animation_matrix_delta": 0.015106406062841415
+    },
+    "adaptation": {
+      "arms": "Six equipped carry-chain local rotations retained from R32; no wrist/finger reposing or gear refit",
+      "ground_lift_m": 0.023425601448863746,
+      "body": "Exact retargeted native core, spine, head and legs; no R34 narrowed stance or soldier posture offsets"
+    },
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_mesh_count": 68,
+      "all_mesh_uv_weights_material_slots_exact": true,
+      "rest_skeleton_exact": true,
+      "equipment_mounts_and_original_visibility_exact": true,
+      "finger_rotation_error_rad": 0.0,
+      "native_body_rotation_error_rad": 0.0,
+      "carry_arm_rotation_error_rad": 0.0,
+      "prop_contacts": {
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Leather_Scale_Arms_R24_L": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Leather_Scale_Arms_R24_R": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Male_Peasant_Legs": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Male_Peasant_Feet": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Neck_Collar_Fit_R29": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_War_Helmet": {
+          "sword": 0,
+          "shield": 0
+        }
+      },
+      "scope": "One static source pose, protected geometry and selected prop surface contacts; no idle loop or complete anatomical/motion certification"
+    },
+    "notes": "quaternius_stand_r35/README.md",
+    "review_media": [
+      "vanguard_quaternius_stand_angles.png"
+    ]
+  },
+  "upright_rest_review": {
+    "scene": "upright_rest_r36/vanguard_upright_rest_r36.blend",
+    "sha256": "f569b78ba185733237558ed9875383d5af4890c69e4e7f1c40a2b96ebb189381",
+    "action": "Vanguard_Upright_Lowered_Shield_Rest_Study_R36",
+    "status": "Author approved R36 static upright lowered-shield rest pose 2026-10-01; preserved unchanged",
+    "notes": "upright_rest_r36/README.md",
+    "before": {
+      "pelvis_to_neck_forward_lean_deg": 9.808365562913385,
+      "chest_pitch_deg": 16.55980643566863,
+      "gaze_pitch_deg": -11.823413109067426,
+      "left_joint_world_m": {
+        "upperarm_l": [
+          0.1765458881855011,
+          -0.004827525466680527,
+          1.2894940376281738
+        ],
+        "lowerarm_l": [
+          0.19259090721607208,
+          -0.15124544501304626,
+          1.0980355739593506
+        ],
+        "hand_l": [
+          -0.00821814313530922,
+          -0.25727519392967224,
+          1.0195987224578857
+        ]
+      },
+      "props_z_range_m": {
+        "Vanguard_Kite_Shield": [
+          0.2389107496086743,
+          1.3747809013693326
+        ],
+        "Vanguard_Javelin_Left_B": [
+          0.12945794977794123,
+          1.477926629471035
+        ],
+        "Vanguard_Javelin_Left_C": [
+          0.019222984479840166,
+          1.457914378496248
+        ]
+      }
+    },
+    "after": {
+      "pelvis_to_neck_forward_lean_deg": 0.00011468453869658459,
+      "chest_pitch_deg": -0.5772741597486212,
+      "gaze_pitch_deg": -1.366037705327232e-05,
+      "left_joint_world_m": {
+        "upperarm_l": [
+          0.1765458881855011,
+          0.06632959097623825,
+          1.297096848487854
+        ],
+        "lowerarm_l": [
+          0.219339519739151,
+          -0.03414399176836014,
+          1.0816305875778198
+        ],
+        "hand_l": [
+          0.0869467705488205,
+          -0.15343695878982544,
+          0.9205087423324585
+        ]
+      },
+      "props_z_range_m": {
+        "Vanguard_Kite_Shield": [
+          0.31186829347935274,
+          1.281433702408332
+        ],
+        "Vanguard_Javelin_Left_B": [
+          0.3293461389439305,
+          1.145352037889604
+        ],
+        "Vanguard_Javelin_Left_C": [
+          0.2111390117888125,
+          1.159870757626532
+        ]
+      }
+    },
+    "checks": {
+      "fresh_saved_reopen": true,
+      "protected_mesh_count": 70,
+      "mesh_uv_weights_material_slots_exact": true,
+      "all_original_material_nodes_links_exact": true,
+      "all_original_actions_exact": true,
+      "rest_skeleton_exact": true,
+      "mounts_and_visibility_exact": true,
+      "protected_pose_rotation_error_rad": 0.0,
+      "finger_rotation_error_rad": 0.0,
+      "scale_max_error": 0.0,
+      "location_max_error_m": 0.0,
+      "static_prop_contacts": {
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Leather_Scale_Arms_R24_L": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Leather_Scale_Arms_R24_R": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Male_Peasant_Legs": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Male_Peasant_Feet": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_Neck_Collar_Fit_R29": {
+          "sword": 0,
+          "shield": 0
+        },
+        "Vanguard_War_Helmet": {
+          "sword": 0,
+          "shield": 0
+        }
+      },
+      "scope": "One static pose: protected data, torso/gaze pitch, elbow angle, prop heights and selected surface contacts; no full anatomy, containment, hand-strain or motion certification"
+    },
+    "review_media": [
+      "vanguard_upright_rest_angles.png",
+      "vanguard_upright_rest_comparison.png",
+      "vanguard_upright_rest_arm_review.png"
+    ],
+    "agent_visual_review": "Inspected final multi-angle and shield-hidden static diagnostics; author approved static stance only",
+    "author_approval": {
+      "date": "2026-10-01",
+      "quote": "That's good, let's have him looking around and moving a bit",
+      "scope": "R36 static upright lowered-shield stance only; this idle still pending"
+    }
+  },
+  "active_pose_review": "sweeping_cut_r54/README.md",
+  "relaxed_idle_review": {
+    "scene": "rest_idle_r37/vanguard_rest_idle_r37.blend",
+    "sha256": "4567c8fc6f7d83e122175f2709e630082dc10f52b0fe7cf942fc65653f5d659f",
+    "action": "Vanguard_Relaxed_Look_Around_Idle_R37",
+    "source": "upright_rest_r36/vanguard_upright_rest_r36.blend",
+    "status": "Author approved R37 relaxed look-around idle 2026-10-01; not installed",
+    "notes": "rest_idle_r37/README.md",
+    "checks": "rest_idle_r37/motion_checks.json",
+    "receipt": "rest_idle_r37/review_receipt.json",
+    "preview_duration_ms": 6500,
+    "review_media": [
+      "vanguard_rest_idle_threequarter.gif",
+      "vanguard_rest_idle_front.gif",
+      "vanguard_rest_idle_side.gif",
+      "vanguard_rest_idle_game.gif",
+      "vanguard_rest_idle_glances.png"
+    ],
+    "installed_in_game": false,
+    "author_approval": {
+      "quote": "Ok, good good. Let's see the attack animations",
+      "scope": "R37 reviewed relaxed idle only; attacks pending"
+    }
+  },
+  "attack_review": {
+    "scene": "attack_review_r38/vanguard_existing_melee_r38.blend",
+    "sha256": "4b7d9776cb48097ab88b00e9a3534523ef50bc2091b075c0da3f8c70b9a6c3fb",
+    "actions": {
+      "Vanguard_Sword_Thrust": {
+        "action": "Vanguard_Sword_Thrust_Current_Grip_Review_R38",
+        "frames": [
+          1,
+          16
+        ]
+      },
+      "Vanguard_Sword_Swing": {
+        "action": "Vanguard_Sword_Swing_Current_Grip_Review_R38",
+        "frames": [
+          17,
+          32
+        ]
+      }
+    },
+    "status": "R38 thrust rejected by author: no real step, knee bending/tree sway; R38 slash still pending; not installed",
+    "notes": "attack_review_r38/README.md",
+    "checks": "attack_review_r38/manifest.json",
+    "timing": "16 phases at 100 ms per phase = 1.6 s each; documented carrier mapping, current live cadence unverified",
+    "review_media": [
+      "vanguard_thrust_front.gif",
+      "vanguard_thrust_side.gif",
+      "vanguard_thrust_threequarter.gif",
+      "vanguard_thrust_game.gif",
+      "vanguard_slash_front.gif",
+      "vanguard_slash_side.gif",
+      "vanguard_slash_threequarter.gif",
+      "vanguard_slash_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected all 16 displayed phases per attack from front, side, three-quarter and native camera plus four shield-hidden windup/contact stills. Recorded visible limitations in README. Does not certify anatomy or untested motion transitions.",
+    "thrust_rejection": "Right hand must load near right hip and thrust straight forward with a real step."
+  },
+  "stepping_thrust_review": {
+    "scene": "thrust_step_r39/vanguard_stepping_thrust_r39.blend",
+    "sha256": "7fff4b20c61104ecbe90c16d512481ff7ce8ff683e89e60f6fa0e8dbde62ab5d",
+    "action": "Vanguard_Hip_Loaded_Stepping_Thrust_R39",
+    "status": "Author requests stronger hip/torso participation and a general ready stance; R39 preserved as previous draft, not installed",
+    "checks": "thrust_step_r39/review_receipt.json",
+    "notes": "thrust_step_r39/README.md",
+    "review_media": [
+      "vanguard_stepping_thrust_front.gif",
+      "vanguard_stepping_thrust_side.gif",
+      "vanguard_stepping_thrust_threequarter.gif",
+      "vanguard_stepping_thrust_game.gif"
+    ],
+    "installed_in_game": false
+  },
+  "combat_ready_review": {
+    "scene": "combat_ready_r40/vanguard_combat_ready_r40.blend",
+    "status": "R40 preserved; author requests lower sword close at side, superseded by pending R42 stance",
+    "notes": "combat_ready_r40/README.md",
+    "checks": "combat_ready_r40/manifest.json",
+    "installed_in_game": false
+  },
+  "turning_thrust_review": {
+    "scene": "turning_thrust_r41/vanguard_turning_thrust_r41.blend",
+    "sha256": "670fa06bcedafbd085b140333b7441264cab14e8832aeb2d1e04d5c459eceabc",
+    "action": "Vanguard_Ready_Hip_Torso_Turning_Thrust_R41",
+    "status": "R41 preserved as prior motion draft; replaced for current review by R49 using approved R48 guard, not installed",
+    "checks": "turning_thrust_r41/review_receipt.json",
+    "notes": "turning_thrust_r41/README.md",
+    "review_media": [
+      "vanguard_turning_thrust_side.gif",
+      "vanguard_turning_thrust_threequarter.gif",
+      "vanguard_turning_thrust_game.gif"
+    ],
+    "installed_in_game": false
+  },
+  "close_side_ready_review": {
+    "scene": "side_ready_r42/vanguard_side_ready_r42.blend",
+    "sha256": "d3847e528bca5d3777eb74dc9b0f86476167d91fef92a2573f4a9a68f52f941f",
+    "action": "Vanguard_Close_Side_Attack_Ready_R42",
+    "status": "R42 preserved; author requests lower hand and forward weight, revised in R43",
+    "checks": "side_ready_r42/manifest.json",
+    "notes": "side_ready_r42/README.md",
+    "review_media": [
+      "vanguard_side_ready_angles.png",
+      "vanguard_side_ready_comparison.png",
+      "vanguard_side_ready_arm.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles front, side, back, three-quarter and shield-hidden arm stills; full motion and complete anatomy not certified."
+  },
+  "forward_ready_review": {
+    "scene": "forward_ready_r43/vanguard_forward_ready_r43.blend",
+    "sha256": "9477f5d3076718fb433a5833d55b376ed26c1a838085dd4d92bc3b0f961fcf75",
+    "action": "Vanguard_Forward_Lower_Attack_Ready_R43",
+    "status": "R43 preserved; author requests further hand/right-arm lowering and forward lean, revised in R44",
+    "checks": "forward_ready_r43/manifest.json",
+    "notes": "forward_ready_r43/README.md",
+    "review_media": [
+      "vanguard_forward_ready_angles.png",
+      "vanguard_forward_ready_comparison.png",
+      "vanguard_forward_ready_arm.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles front, true side, back, three-quarter and unobstructed arm stills; this does not certify a complete animation or anatomy."
+  },
+  "lower_forward_review": {
+    "scene": "lower_forward_r44/vanguard_lower_forward_r44.blend",
+    "sha256": "afc3114ff0d7ad2e0fcef11aa83de309a58662cc026ad975bc6ec5bacc939c98",
+    "action": "Vanguard_Lower_Forward_Attack_Ready_R44",
+    "status": "R44 preserved; author requests lower and more forward combat stance, revised in R45",
+    "checks": "lower_forward_r44/manifest.json",
+    "notes": "lower_forward_r44/README.md",
+    "review_media": [
+      "vanguard_lower_forward_angles.png",
+      "vanguard_lower_forward_comparison.png",
+      "vanguard_lower_forward_arm.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles front, side, back, three-quarter and shield-hidden arm stills; no full motion or anatomy certification."
+  },
+  "combat_crouch_review": {
+    "scene": "combat_crouch_r45/vanguard_combat_crouch_r45.blend",
+    "sha256": "79830544f819a6eabc1b421461d4b6d46b229290cd4424d42683678d93e86577",
+    "action": "Vanguard_Low_Forward_Combat_Stance_R45",
+    "status": "R45 rejected for shifting onto forward leg; author requests waist bend and slight crouch, revised in R46",
+    "checks": "combat_crouch_r45/manifest.json",
+    "notes": "combat_crouch_r45/README.md",
+    "review_media": [
+      "vanguard_combat_crouch_angles.png",
+      "vanguard_combat_crouch_comparison.png",
+      "vanguard_combat_crouch_arm.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles front, side, back, three-quarter and shield-hidden arm stills; no complete motion/anatomy certification."
+  },
+  "waist_bend_review": {
+    "scene": "waist_bend_r46/vanguard_waist_bend_r46.blend",
+    "sha256": "5d6b18a03c2e53e8117ae0b28f5279b9baec7cf71f6425d09d1110bc10981fce",
+    "action": "Vanguard_Centered_Waist_Bent_Combat_Stance_R46",
+    "status": "R46 waist/hip positioning retained; author requests less sword wrist bend, lower arm and forward rear foot, revised in R47",
+    "checks": "waist_bend_r46/manifest.json",
+    "notes": "waist_bend_r46/README.md",
+    "review_media": [
+      "vanguard_waist_bend_angles.png",
+      "vanguard_waist_bend_comparison.png",
+      "vanguard_waist_bend_arm.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles front, side, back, three-quarter and shield-hidden arm stills; limited static checks only, no motion/anatomy certification."
+  },
+  "lower_arm_review": {
+    "scene": "lower_arm_r47/vanguard_lower_arm_r47.blend",
+    "sha256": "5e0ac5814851f8929c307442a127d15f4ff9d4742cf9ef35f82c36d02e604885",
+    "action": "Vanguard_Lowered_Neutral_Wrist_Combat_Stance_R47",
+    "status": "R47 surrounding stance accepted with downward wrist correction outstanding; equipped-reference score is not anatomical neutrality, revised in R48",
+    "checks": "lower_arm_r47/manifest.json",
+    "notes": "lower_arm_r47/README.md",
+    "review_media": [
+      "vanguard_lower_arm_angles.png",
+      "vanguard_lower_arm_comparison.png",
+      "vanguard_lower_arm_wrist.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected front, true side, back, three-quarter and unobstructed arm/wrist Cycles stills. Limited static checks; no complete anatomy or motion certification."
+  },
+  "wrist_ease_review": {
+    "scene": "wrist_ease_r48/vanguard_wrist_ease_r48.blend",
+    "sha256": "77e12ce5ba7baa5e920a0e419df1a9a484317ce76c74a554bdbe44c4c0fba398",
+    "action": "Vanguard_Upward_Blade_Natural_Wrist_Combat_Stance_R48",
+    "status": "Author-approved static combat stance on 2026-10-02: \u201cThat's good, we have our combat stance\u201d; preserved as R49 entry/exit.",
+    "checks": "wrist_ease_r48/manifest.json",
+    "notes": "wrist_ease_r48/README.md",
+    "review_media": [
+      "vanguard_wrist_ease_angles.png",
+      "vanguard_wrist_ease_close_comparison.png",
+      "vanguard_wrist_ease_comparison.png"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected ordinary front/side/back/three-quarter plus shield-hidden arm and close wrist renders. Limited static correction, not motion/anatomy certification."
+  },
+  "approved_guard_thrust_review": {
+    "scene": "approved_guard_thrust_r49/vanguard_approved_guard_thrust_r49.blend",
+    "sha256": "93d809bbd42bdb12c41681e17e035a3742ddc550b3cf03110cb7eeff855c6de5",
+    "action": "Vanguard_Approved_Guard_Stepping_Thrust_R49",
+    "status": "Author approved motion shape 2026-10-02; reduce phase delays into one continuous movement at game integration. Not exported/installed.",
+    "checks": "approved_guard_thrust_r49/review_receipt.json",
+    "notes": "approved_guard_thrust_r49/README.md",
+    "review_media": [
+      "vanguard_approved_guard_thrust_side.gif",
+      "vanguard_approved_guard_thrust_threequarter.gif",
+      "vanguard_approved_guard_thrust_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected complete side/three-quarter/game-camera phase sheets and front/side/shield-hidden windup/contact proofs. No live game cadence check or full anatomy certification."
+  },
+  "overhead_cut_review": {
+    "scene": "overhead_cut_r50/vanguard_overhead_cut_r50.blend",
+    "sha256": "0b916bdb62149f1b0eb2f47a323f1c9728ff7deb0851dcba59079c31b6ec8281",
+    "action": "Vanguard_Approved_Guard_Overhead_Vertical_Cut_R50",
+    "status": "R50 rejected by author: elevated outward elbow with forearm-only hammer motion; revision R51 must swing the full arm downward.",
+    "checks": "overhead_cut_r50/review_receipt.json",
+    "notes": "overhead_cut_r50/README.md",
+    "review_media": [
+      "vanguard_overhead_cut_side.gif",
+      "vanguard_overhead_cut_threequarter.gif",
+      "vanguard_overhead_cut_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected side, front, three-quarter, shield-hidden arm proofs and all rendered motion phase sheets. Limited art review; not anatomical or live-game cadence certification."
+  },
+  "full_arm_cut_review": {
+    "scene": "full_arm_cut_r51/vanguard_full_arm_cut_r51.blend",
+    "sha256": "22d6ae33127ccf975085d6151285c8dfc904fbbce66888782a6c244736820ea5",
+    "action": "Vanguard_Shoulder_Led_Full_Arm_Vertical_Cut_R51",
+    "status": "Author rejected R51: elbow bows forward and shoulder pops; R52 must retain a more consistent forearm/upperarm bend.",
+    "checks": "full_arm_cut_r51/review_receipt.json",
+    "notes": "full_arm_cut_r51/README.md",
+    "review_media": [
+      "vanguard_full_arm_cut_side.gif",
+      "vanguard_full_arm_cut_threequarter.gif",
+      "vanguard_full_arm_cut_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles side/front/shield-hidden key poses and complete side/threequarter/native phase sheets. Whole-arm descent is visible; author judges motion quality. No continuous-time anatomy or collision certification."
+  },
+  "elbow_arc_review": {
+    "scene": "elbow_arc_r52/vanguard_elbow_arc_r52.blend",
+    "sha256": "6637215669bd914ca9960537ef978ddae884bd5a65c0b70c9691b345921284a5",
+    "action": "Vanguard_Consistent_Elbow_Full_Arm_Cut_R52",
+    "status": "R52 preserved as bounded baseline; author requests a little elbow opening during the strike, revised in R53. Full animation approval pending.",
+    "checks": "elbow_arc_r52/review_receipt.json",
+    "notes": "elbow_arc_r52/README.md",
+    "review_media": [
+      "vanguard_elbow_arc_side.gif",
+      "vanguard_elbow_arc_threequarter.gif",
+      "vanguard_elbow_arc_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles side/front/shield-hidden key poses and complete side/threequarter/native phase sheets. Constant elbow bend and shoulder-led arc are visible; author judges motion quality. No continuous-time anatomy or collision certification."
+  },
+  "elbow_open_review": {
+    "scene": "elbow_open_r53/vanguard_elbow_open_r53.blend",
+    "sha256": "59b5ea6fb831b2a74d8b06740d8198ea81ecd8ba9d6b7b57cf8495839ed49f44",
+    "action": "Vanguard_Mild_Elbow_Extension_Cut_R53",
+    "status": "Author approved overhead-cut first look 2026-10-02; not exported/installed. R53 preserved for new R54 swing.",
+    "checks": "elbow_open_r53/review_receipt.json",
+    "notes": "elbow_open_r53/README.md",
+    "review_media": [
+      "vanguard_elbow_open_side.gif",
+      "vanguard_elbow_open_threequarter.gif",
+      "vanguard_elbow_open_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles side/front/shield-hidden key poses and complete side/threequarter/native phase sheets. Modest elbow opening and preserved shoulder arc are visible; author judges motion quality. No continuous-time anatomy or collision certification."
+  },
+  "sweeping_cut_review": {
+    "scene": "sweeping_cut_r54/vanguard_sweeping_cut_r54.blend",
+    "sha256": "d3812e9b6fffdd42210153bbe295673cb7a1ea422c00112a8087a44bc7c72e80",
+    "action": "Vanguard_Rear_Windup_Diagonal_Sweep_R54",
+    "status": "REJECTED 2026-10-02: upper-arm-only swivel contorts elbow; preserved as negative fixture, superseded by R55 work",
+    "checks": "sweeping_cut_r54/review_receipt.json",
+    "notes": "sweeping_cut_r54/README.md",
+    "review_media": [
+      "vanguard_sweeping_cut_side.gif",
+      "vanguard_sweeping_cut_threequarter.gif",
+      "vanguard_sweeping_cut_game.gif"
+    ],
+    "installed_in_game": false
+  },
+  "guarded_arm_sweep_review": {
+    "scene": "arm_guard_r55/vanguard_constrained_sweep_r55.blend",
+    "sha256": "6251697dcbf5a6b8d1b7218c1e25770973dc8527fdf73c4187da060541d680b3",
+    "action": "Vanguard_Constrained_Sweep_R55",
+    "status": "R55 full swing rejected by author; stop full animation work. R56 establishes the static windup for a wider swing first. Native right-arm constraints retained as candidate safeguards, not visual approval.",
+    "checks": "arm_guard_r55/review_receipt.json",
+    "notes": "arm_guard_r55/README.md",
+    "review_media": [
+      "vanguard_sweeping_cut_threequarter.gif",
+      "vanguard_sweeping_cut_side.gif",
+      "vanguard_arm_before_after_r55.jpg",
+      "vanguard_arm_angles_r55.jpg"
+    ],
+    "installed_in_game": false
+  },
+  "wide_strike_ready_review": {
+    "scene": "wide_strike_ready_r56/vanguard_wide_strike_ready_r56.blend",
+    "sha256": "15b7e50f738bae8a5c8be28e8a9ad1743d5b6ff9695a6f659c607a12585e0cae",
+    "pose_frames": [
+      1,
+      1
+    ],
+    "status": "R56 author correction requested: more shoulder articulation and chest/shoulder turn. Static only, not approved; follow R57.",
+    "review_media": [
+      "wide_strike_ready_r56/ready_pose_multiview.jpg",
+      "wide_strike_ready_r56/arm_diagnostic.png"
+    ],
+    "checks": "wide_strike_ready_r56/static_receipt.json",
+    "notes": "wide_strike_ready_r56/README.md",
+    "installed_in_game": false
+  },
+  "shoulder_windup_review": {
+    "scene": "shoulder_windup_r57/vanguard_shoulder_windup_r57.blend",
+    "sha256": "60c2cd750602bce4b11ab6c933ea2ff34905bacf0d14c446d7f773ddd03fad3e",
+    "pose_frames": [
+      1,
+      1
+    ],
+    "status": "Author accepted R57 static ready pose 2026-10-02; approval limited to the still. Preserve for R58 full-cut review; no export/install.",
+    "review_media": [
+      "shoulder_windup_r57/shoulder_windup_multiview.jpg",
+      "shoulder_windup_r57/shoulder_before_after.jpg",
+      "shoulder_windup_r57/arm_diagnostic.png"
+    ],
+    "checks": "shoulder_windup_r57/static_receipt.json",
+    "notes": "shoulder_windup_r57/README.md",
+    "installed_in_game": false
+  },
+  "horizontal_slice_review": {
+    "scene": "horizontal_slice_r58/vanguard_horizontal_slice_r58.blend",
+    "sha256": "3130dbb7bfe7e0d9af284249d6990669560daaa8092d65ca5659bcff55c25f94",
+    "action": "Vanguard_Hip_Driven_Horizontal_Slice_R58",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author correction requested 2026-10-02: more hip/chest turn, downward elbow and natural forearm sweep; shoulder still appears twisted. Preserve R58 as a checkpoint; R59 correction is separate. No export/install.",
+    "checks": "horizontal_slice_r58/saved_checks.json",
+    "notes": "horizontal_slice_r58/README.md",
+    "review_media": [
+      "horizontal_slice_r58/vanguard_horizontal_slice_side.gif",
+      "horizontal_slice_r58/vanguard_horizontal_slice_threequarter.gif",
+      "horizontal_slice_r58/vanguard_horizontal_slice_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected actual Cycles front/side/back/three-quarter key phases and shield-hidden skin views; inspected all decoded GIF phases at side/three-quarter/native camera. Hip/chest turn and a level edge-led drive are visible. Numerical limits are not author acceptance or continuous collision certification."
+  },
+  "elbow_led_slice_review": {
+    "scene": "elbow_led_slice_r59/vanguard_elbow_led_slice_r59.blend",
+    "sha256": "9c7a7263e5ec94a1a43cb86378859e742c27022b7260f54c2f82aeccd57502bb",
+    "action": "Vanguard_Elbow_Led_Horizontal_Slice_R59",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author requests torso filling and small forward wrist tilt after R59 review; preserve the rest of the cut in separate R60. No full-motion approval or export/install.",
+    "checks": "elbow_led_slice_r59/saved_checks.json",
+    "notes": "elbow_led_slice_r59/README.md",
+    "review_media": [
+      "elbow_led_slice_r59/vanguard_elbow_led_slice_side.gif",
+      "elbow_led_slice_r59/vanguard_elbow_led_slice_threequarter.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected Cycles front/side/back/quarter key poses and shield-hidden actual arm skin. Inspected complete side/quarter decoded GIF phase sheets. Elbow is lower, opens/folds across the front, and the body turns farther. Soft axial scoring and native constraints are not clinical joint limits or author approval. Contact coverage excludes the whole exposed-hand mesh; no continuous-time certification."
+  },
+  "torso_fill_wrist_review": {
+    "scene": "torso_fill_wrist_r60/vanguard_filled_torso_wrist_r60.blend",
+    "sha256": "ef5a2f46b450c3132c285791f99896a0fa1fb5823e7975b332ab3fb44ae3f3c4",
+    "action": "Vanguard_Filled_Torso_Forward_Wrist_Slice_R60",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author requests a further right elbow/shoulder correction; preserve R60 torso fill and grip in separate R61. No full-motion approval or export/install.",
+    "checks": "torso_fill_wrist_r60/saved_checks.json",
+    "notes": "torso_fill_wrist_r60/README.md",
+    "review_media": [
+      "torso_fill_wrist_r60/vanguard_filled_torso_wrist_side.gif",
+      "torso_fill_wrist_r60/vanguard_filled_torso_wrist_threequarter.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected matched side/back/quarter torso proofs and front/side/quarter wrist proofs. Closed brown lining fills the flank gap and remains below the donor collar. Inspected complete decoded side/quarter motion sheets. Original shoulder/elbow/forearm/body channels and meshes/weights/material nodes are preserved. Native bounds and sampled contacts are limited checks, not clinical anatomy or continuous contact certification."
+  },
+  "downward_elbow_review": {
+    "scene": "downward_elbow_r61/vanguard_downward_elbow_r61.blend",
+    "sha256": "b3850e47b6d4a93f1c1f74bce44a4f544ce9eb5b74dd9b0012954d5b54f70372",
+    "action": "Vanguard_Downward_Elbow_Slice_R61",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author requests wrist tilt to extend point toward enemy through the front cut; preserve corrected R61 shoulder/elbow in separate R62. No full-motion approval or export/install.",
+    "notes": "downward_elbow_r61/README.md",
+    "checks": "downward_elbow_r61/saved_checks.json",
+    "review_media": [
+      "downward_elbow_r61/elbow_before_after.jpg",
+      "downward_elbow_r61/vanguard_downward_elbow_side.gif",
+      "downward_elbow_r61/vanguard_downward_elbow_threequarter.gif",
+      "downward_elbow_r61/vanguard_downward_elbow_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected matched front/side/quarter actual-skin arm proofs and intermediate phases with diagnostic shield hiding; full side/quarter/native-camera decoded phase sheets with shield retained. Native channel checks and local known-failure profile are limited mechanical evidence, not clinical joint or continuous contact certification."
+  },
+  "point_forward_wrist_review": {
+    "scene": "point_forward_wrist_r62/vanguard_point_forward_wrist_r62.blend",
+    "sha256": "0030e7b3dceea4854023e91dc20d0ecb568cf832c50742eff6db6cc0d602a83b",
+    "action": "Vanguard_Point_Forward_Wrist_Slice_R62",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "REJECTED by author 2026-10-02: wrist not visibly tilted despite blade-forward metric. Preserve as negative fixture; R63 targets the actual hand bend.",
+    "notes": "point_forward_wrist_r62/README.md",
+    "checks": "point_forward_wrist_r62/saved_checks.json",
+    "review_media": [
+      "point_forward_wrist_r62/wrist_before_after.jpg",
+      "point_forward_wrist_r62/vanguard_point_forward_wrist_side.gif",
+      "point_forward_wrist_r62/vanguard_point_forward_wrist_threequarter.gif",
+      "point_forward_wrist_r62/vanguard_point_forward_wrist_game.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected matched frame-31 front/side/quarter close arm/hand renders and complete side/quarter/native-camera decoded phase sheets. Point turns farther toward character-forward through the front cut. R61 shoulder/elbow/forearm and body/feet curves remain unchanged. Native/sample checks are limited evidence, not clinical anatomy or continuous collision certification."
+  },
+  "visible_wrist_bend_review": {
+    "scene": "visible_wrist_bend_r63/vanguard_visible_wrist_bend_r63.blend",
+    "sha256": "204183cad2cb36a354b8333fdca75488ec8e3e92e030fc86d6bccd1c294bf9f2",
+    "action": "Vanguard_Visible_Forward_Wrist_Bend_R63",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author requests a stronger tilt than R63, same direction; preserved as source for separate R64. No full action approval or export/install.",
+    "notes": "visible_wrist_bend_r63/README.md",
+    "checks": "visible_wrist_bend_r63/saved_checks.json",
+    "review_media": [
+      "visible_wrist_bend_r63/wrist_before_after_bend_top.gif",
+      "visible_wrist_bend_r63/wrist_before_after_quarter.gif",
+      "visible_wrist_bend_r63/arm_chain_before_after.jpg"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected saved-source matched Cycles actual hand/cuff before/after close views and front/side shoulder chains. Inspected decoded comparison frames. Only hand bend changes; shoulder/elbow/forearm, grip/fingers, model and materials preserved. No full action playback reviewed this round; sampled limits/contacts are not visual approval."
+  },
+  "more_wrist_tilt_review": {
+    "scene": "more_wrist_tilt_r64/vanguard_more_wrist_tilt_r64.blend",
+    "sha256": "b6a63689886b8412c875366c8954cd71f2cc13aae9eea5de676a7e059245d9ff",
+    "action": "Vanguard_More_Forward_Wrist_Tilt_R64",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author requests still more tilt than R64; source preserved for separate R65. No full action approval or export/install.",
+    "notes": "more_wrist_tilt_r64/README.md",
+    "checks": "more_wrist_tilt_r64/saved_checks.json",
+    "review_media": [
+      "more_wrist_tilt_r64/wrist_before_after_bend_top.gif",
+      "more_wrist_tilt_r64/wrist_before_after_quarter.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected matched original-skin Cycles hand/cuff proofs, front/side shoulder chains and all decoded two-frame comparisons. More forward-plane wrist tilt is visible. Fresh sampled bounds/contact and preservation checks passed; these do not establish clinical anatomy or full action approval."
+  },
+  "extra_wrist_tilt_review": {
+    "scene": "extra_wrist_tilt_r65/vanguard_extra_wrist_tilt_r65.blend",
+    "sha256": "f290c5838527e3ac3ccfd9c6e48d238fa73f972f64e6d1fa5d4c7f033f4d2caa",
+    "action": "Vanguard_Extra_Forward_Wrist_Tilt_R65",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author accepted the R65 full hand bend in the close-up as the swing endpoint only, 2026-10-03. Requests neutral primed wrist and gradual bend through the swing in R66; complete motion not yet approved.",
+    "notes": "extra_wrist_tilt_r65/README.md",
+    "checks": "extra_wrist_tilt_r65/saved_checks.json",
+    "review_media": [
+      "extra_wrist_tilt_r65/wrist_before_after_bend_top.gif",
+      "extra_wrist_tilt_r65/wrist_before_after_quarter.gif"
+    ],
+    "installed_in_game": false,
+    "agent_visual_review": "Inspected saved-source matched Cycles actual hand/cuff before/after, front/side shoulder chains, and all four decoded comparison frames. Same forward-plane hand bend is stronger. Numerical/sample checks do not certify appearance, clinical anatomy or continuous contacts."
+  },
+  "progressive_wrist_swing_review": {
+    "scene": "progressive_wrist_swing_r66/vanguard_progressive_wrist_swing_r66.blend",
+    "sha256": "257aa11916ebd1e76335f81b6fb994991bf8def781e73af7f5a8f1482cf4e36a",
+    "action": "Vanguard_Progressive_Wrist_Swing_R66",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author rejected complete R66 motion on 2026-10-03: elbow comes too close to chest and no leg movement. Approved wrist timing retained as a scoped checkpoint only.",
+    "notes": "progressive_wrist_swing_r66/README.md",
+    "checks": "progressive_wrist_swing_r66/saved_checks.json",
+    "review_media": [
+      "progressive_wrist_swing_r66/vanguard_progressive_wrist_threequarter.gif",
+      "progressive_wrist_swing_r66/vanguard_progressive_wrist_side.gif",
+      "progressive_wrist_swing_r66/vanguard_progressive_wrist_game.gif",
+      "progressive_wrist_swing_r66/hand_start_finish.jpg",
+      "progressive_wrist_swing_r66/primed_before_after.jpg"
+    ],
+    "installed_in_game": false,
+    "media_receipt": "progressive_wrist_swing_r66/media_receipt.json"
+  },
+  "right_step_swing_review": {
+    "scene": "right_step_swing_r67/vanguard_right_step_swing_r67.blend",
+    "sha256": "8043c78eb21bc21475b34dd93b091c28e207cae8f71a12e735e97f3844b9177c",
+    "action": "Vanguard_Right_Step_Horizontal_Swing_R67",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Author requests more power than R67 on 2026-10-03: clearly passing rear foot, stronger lean, slow-to-fast cut, maintained wrist bend and high defensive shield. R67 preserved as a source; complete motion not approved.",
+    "notes": "right_step_swing_r67/README.md",
+    "checks": "right_step_swing_r67/saved_checks.json",
+    "review_media": [
+      "right_step_swing_r67/vanguard_right_step_swing_threequarter.gif",
+      "right_step_swing_r67/vanguard_right_step_swing_side.gif",
+      "right_step_swing_r67/vanguard_right_step_swing_game.gif",
+      "right_step_swing_r67/step_before_after.jpg",
+      "right_step_swing_r67/step_arm_views.jpg"
+    ],
+    "installed_in_game": false,
+    "media_receipt": "right_step_swing_r67/media_receipt.json"
+  },
+  "powered_passing_cut_review": {
+    "scene": "powered_passing_cut_r68/vanguard_powered_passing_cut_r68.blend",
+    "sha256": "2c17449fddb227e8ecce67543617bbbd9bc9b241feeeeeeaa9deb3aee44d223a",
+    "action": "Vanguard_Powered_Passing_Cut_R68",
+    "frames": [
+      1,
+      73
+    ],
+    "fps": 30,
+    "status": "Scoped saved checks and full decoded Cycles phase inspection complete; author full-motion review pending; no export/install",
+    "notes": "powered_passing_cut_r68/README.md",
+    "checks": "powered_passing_cut_r68/saved_checks.json",
+    "shield_checks": "powered_passing_cut_r68/shield_checks.json",
+    "review_media": [
+      "powered_passing_cut_r68/vanguard_powered_passing_cut_threequarter.gif",
+      "powered_passing_cut_r68/vanguard_powered_passing_cut_side.gif",
+      "powered_passing_cut_r68/vanguard_powered_passing_cut_game.gif",
+      "powered_passing_cut_r68/passing_before_after.jpg",
+      "powered_passing_cut_r68/passing_arm_views.jpg"
+    ],
+    "installed_in_game": false,
+    "source_reference_gap": "Retains the original UAL2 unarmed hook core; secondary filmed shield combination inspected. Exact human shielded horizontal-cut donor/reference remains unresolved; author obtaining references.",
+    "media_receipt": "powered_passing_cut_r68/media_receipt.json",
+    "agent_visual_review": "Inspected front, rear, both true sides, quarter and shield-hidden actual-arm complaint poses; all 36 side, 72 quarter and 36 native-camera decoded phases. Native timing encoded and measured; no claim of full-speed playback from the image tool. High shield and passing-foot/held-wrist changes exposed in actual render. Author full action verdict pending."
+  },
+  "longer_accelerating_cut_review": {
+    "scene": "art/reference_workflow/cases/vanguard-passing-cut-r69/candidate_v2.blend",
+    "sha256": "a097e22a59690b06f9b28803e0463406cb9c0028d55b984bf63d49df711aecc1",
+    "action": "Vanguard_Longer_Accelerating_Cut_R69",
+    "frames": [
+      1,
+      67
+    ],
+    "fps": 30,
+    "status": "Scoped saved checks and full multi-angle decoded Cycles review complete; pending author motion review; no export/install",
+    "notes": "longer_accelerating_cut_r69/README.md",
+    "checks": "longer_accelerating_cut_r69/saved_checks.json",
+    "shield_checks": "longer_accelerating_cut_r69/shield_checks.json",
+    "review_media": [
+      "longer_accelerating_cut_r69/vanguard_longer_accelerating_cut_side.gif",
+      "longer_accelerating_cut_r69/vanguard_longer_accelerating_cut_threequarter.gif",
+      "longer_accelerating_cut_r69/vanguard_longer_accelerating_cut_game.gif"
+    ],
+    "case": "art/reference_workflow/cases/vanguard-passing-cut-r69/case.json",
+    "installed_in_game": false,
+    "source": "R68 current complete cut; original upper-body choreography preserved before all-channel timing edit; new KayKit cut inspected as benchmark only",
+    "agent_visual_review": [
+      "Inspected original source 17 samples in five views, candidate 34 complete samples in five views, six Cycles complaint poses, all 66 quarter + 33 side + 33 native-camera decoded phases.",
+      "Larger passing step and held high shield visible; complete guard recovery retained; no apparent knee-roll jump after corrected source-plane solve.",
+      "Slow path entry and larger late frame displacements verified; 2.2-second encoded timing checked numerically. Did not watch full-speed playback through image tool.",
+      "Initial side framing clipped blade at maximum extension; corrected side camera and re-inspected all 33 decoded phases with complete blade in frame.",
+      "Actual game attack events/cadence and author judgment of power remain untested; exact filmed human reference gap remains explicit."
+    ],
+    "author_review": "pending"
+  },
+  "victory_dig_current_model_r70": {
+    "request": "Review Vanguard victory and digging on current art",
+    "date": "2026-10-03",
+    "families": {
+      "victory": {
+        "scene": "art/vanguard/animation_review/victory_dig_r70/victory/vanguard_victory_r70.blend",
+        "sha256": "35c9ab6398c572f2e03e13d82c928e970d076fdde6bc856aab6b26838bef3c18",
+        "action": "Vanguard_Current_Hoplite_Victory_R70",
+        "preview_duration_seconds": 4.0,
+        "checks": "art/vanguard/animation_review/victory_dig_r70/victory/saved_checks.json",
+        "media": {
+          "threequarter": {
+            "gif": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\victory_dig_r70\\victory\\vanguard_victory_threequarter.gif",
+            "bytes": 3192441,
+            "frames": 47,
+            "rendered_phases": 48,
+            "identical_quantized_holds_merged": 1,
+            "duration_ms": 4000,
+            "scene_sha256": "35c9ab6398c572f2e03e13d82c928e970d076fdde6bc856aab6b26838bef3c18"
+          },
+          "side": {
+            "gif": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\victory_dig_r70\\victory\\vanguard_victory_side.gif",
+            "bytes": 3195471,
+            "frames": 46,
+            "rendered_phases": 48,
+            "identical_quantized_holds_merged": 2,
+            "duration_ms": 4000,
+            "scene_sha256": "35c9ab6398c572f2e03e13d82c928e970d076fdde6bc856aab6b26838bef3c18"
+          },
+          "game": {
+            "gif": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\victory_dig_r70\\victory\\vanguard_victory_game.gif",
+            "bytes": 3976400,
+            "frames": 46,
+            "rendered_phases": 48,
+            "identical_quantized_holds_merged": 2,
+            "duration_ms": 4000,
+            "scene_sha256": "35c9ab6398c572f2e03e13d82c928e970d076fdde6bc856aab6b26838bef3c18"
+          }
+        },
+        "author_review": "rejected",
+        "installed_in_game": false,
+        "grip_pass": "not applicable: unchanged sword mount"
+      },
+      "dig": {
+        "scene": "art/vanguard/animation_review/victory_dig_r70/dig/vanguard_dig_r70.blend",
+        "sha256": "91c4c3b1ec589805aa59c281b4836b4a16009b534bdc6c44b6f6d83bac3ed429",
+        "action": "Vanguard_Current_Hoplite_Dig_R70",
+        "preview_duration_seconds": 1.125,
+        "checks": "art/vanguard/animation_review/victory_dig_r70/dig/saved_checks.json",
+        "media": {
+          "threequarter": {
+            "gif": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\victory_dig_r70\\dig\\vanguard_dig_threequarter.gif",
+            "bytes": 3011446,
+            "frames": 45,
+            "rendered_phases": 45,
+            "identical_quantized_holds_merged": 0,
+            "duration_ms": 1120,
+            "scene_sha256": "91c4c3b1ec589805aa59c281b4836b4a16009b534bdc6c44b6f6d83bac3ed429"
+          },
+          "side": {
+            "gif": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\victory_dig_r70\\dig\\vanguard_dig_side.gif",
+            "bytes": 3150202,
+            "frames": 45,
+            "rendered_phases": 45,
+            "identical_quantized_holds_merged": 0,
+            "duration_ms": 1120,
+            "scene_sha256": "91c4c3b1ec589805aa59c281b4836b4a16009b534bdc6c44b6f6d83bac3ed429"
+          },
+          "game": {
+            "gif": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\victory_dig_r70\\dig\\vanguard_dig_game.gif",
+            "bytes": 3791491,
+            "frames": 45,
+            "rendered_phases": 45,
+            "identical_quantized_holds_merged": 0,
+            "duration_ms": 1120,
+            "scene_sha256": "91c4c3b1ec589805aa59c281b4836b4a16009b534bdc6c44b6f6d83bac3ed429"
+          }
+        },
+        "author_review": "rejected",
+        "installed_in_game": false,
+        "grip_pass": false
+      }
+    },
+    "visual_review": "Inspected all decoded quarter, side and native-camera GIF phases, original cheer benchmark overview, three-angle milestone proofs, saved front/opposite shovel grip close-ups. No full-speed playback claim.",
+    "remaining": "Digging upper-hand/cuff fit, right palm drift during interpolated lift, shaft-axis fit around toss and left recovery; dense native baking/throw-path refinement before any sprite export. Victory transition to approved relaxed idle and native game cadence pending.",
+    "readme": "art/vanguard/animation_review/victory_dig_r70/README.md",
+    "author_review": "rejected",
+    "rejection_reason": "Author rejects source choice 2026-10-03: B3 dig is obsolete; current Hoplite dig is B4. R33 remixed cheer is not the native B3 victory playback. Do not export/install/reuse these drafts."
+  },
+  "current_hoplite_motion_source_inspection_r71": {
+    "status": "Source-name evidence only; superseded by installed-pixel and evaluated-pose audit R72; R71 Vanguard transfers rejected",
+    "dig": "art/hoplite/actions/b4_dig/dig.json",
+    "victory": "art/hoplite/actions/b3/celebrate.json",
+    "source_reason": "Hoplite approval ledger + current B4 private dig renderer/checker + B3 wrapper source override + recorded raw celebrate source hash; actual carrier phase tables, no R33 remix",
+    "readme": "art/vanguard/animation_review/current_hoplite_sources_r71/README.md",
+    "installed_in_game": false
+  },
+  "victory_dig_current_sources_r71": {
+    "date": "2026-10-03",
+    "correction": "Wrong-source R70 rejected. Read-only actual Hoplite B4 dig/B3 victory references, then adapt current Vanguard R69. Native phase order/timing retained.",
+    "families": {
+      "victory": {
+        "scene": "art/vanguard/animation_review/current_hoplite_sources_r71/vanguard_victory/vanguard_current_victory_r71.blend",
+        "sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+        "donor": "art/hoplite/actions/b3/celebrate.json",
+        "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+        "action": "Vanguard_Current_Hoplite_B3_Victory_Phases_R71",
+        "checks": "art/vanguard/animation_review/current_hoplite_sources_r71/vanguard_victory/saved_checks.json",
+        "media": {
+          "vanguard_victory_1_threequarter.gif": {
+            "phases": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              2,
+              1,
+              2,
+              3,
+              4,
+              3,
+              2
+            ],
+            "updates_per_entry": 5,
+            "fps": 40,
+            "duration_ms": 1500,
+            "encoded_frames": 12,
+            "bytes": 508733,
+            "scene_sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+            "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_victory_2_threequarter.gif": {
+            "phases": [
+              5,
+              5,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8,
+              5,
+              5,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8
+            ],
+            "updates_per_entry": 5,
+            "fps": 40,
+            "duration_ms": 2000,
+            "encoded_frames": 8,
+            "bytes": 321037,
+            "scene_sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+            "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_victory_1_side.gif": {
+            "phases": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              2,
+              1,
+              2,
+              3,
+              4,
+              3,
+              2
+            ],
+            "updates_per_entry": 5,
+            "fps": 40,
+            "duration_ms": 1500,
+            "encoded_frames": 12,
+            "bytes": 444065,
+            "scene_sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+            "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_victory_2_side.gif": {
+            "phases": [
+              5,
+              5,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8,
+              5,
+              5,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8
+            ],
+            "updates_per_entry": 5,
+            "fps": 40,
+            "duration_ms": 2000,
+            "encoded_frames": 8,
+            "bytes": 308209,
+            "scene_sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+            "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_victory_1_rear.gif": {
+            "phases": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              2,
+              1,
+              2,
+              3,
+              4,
+              3,
+              2
+            ],
+            "updates_per_entry": 5,
+            "fps": 40,
+            "duration_ms": 1500,
+            "encoded_frames": 12,
+            "bytes": 718217,
+            "scene_sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+            "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_victory_2_rear.gif": {
+            "phases": [
+              5,
+              5,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8,
+              5,
+              5,
+              6,
+              6,
+              7,
+              7,
+              8,
+              8
+            ],
+            "updates_per_entry": 5,
+            "fps": 40,
+            "duration_ms": 2000,
+            "encoded_frames": 8,
+            "bytes": 478839,
+            "scene_sha256": "c6ef8a7b0c4af76d2d8ba64d15b70f3d0c2dc8f4b3ed5094b012db2aa041b287",
+            "donor_sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          }
+        },
+        "author_review": "rejected",
+        "installed_in_game": false,
+        "remaining": "Author movement review; continuous/native game transitions and deployment remain separate. Native right-arm fitting changes source elbow paths slightly; sword attachment remains original."
+      },
+      "dig": {
+        "scene": "art/vanguard/animation_review/current_hoplite_sources_r71/vanguard_dig/vanguard_current_dig_r71.blend",
+        "sha256": "8bb0c6d89fac00008bcb16798d11ae19ad751e9b954da395847626df0fea9623",
+        "donor": "art/hoplite/actions/b4_dig/dig.json",
+        "donor_sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+        "action": "Vanguard_Current_Hoplite_B4_Dig_Phases_R71",
+        "checks": "art/vanguard/animation_review/current_hoplite_sources_r71/vanguard_dig/saved_checks.json",
+        "media": {
+          "vanguard_dig_1_threequarter.gif": {
+            "phases": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "updates_per_entry": 4,
+            "fps": 40,
+            "duration_ms": 1500,
+            "encoded_frames": 15,
+            "bytes": 517722,
+            "scene_sha256": "8bb0c6d89fac00008bcb16798d11ae19ad751e9b954da395847626df0fea9623",
+            "donor_sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_dig_1_side.gif": {
+            "phases": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "updates_per_entry": 4,
+            "fps": 40,
+            "duration_ms": 1500,
+            "encoded_frames": 15,
+            "bytes": 634618,
+            "scene_sha256": "8bb0c6d89fac00008bcb16798d11ae19ad751e9b954da395847626df0fea9623",
+            "donor_sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          },
+          "vanguard_dig_1_rear.gif": {
+            "phases": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "updates_per_entry": 4,
+            "fps": 40,
+            "duration_ms": 1500,
+            "encoded_frames": 15,
+            "bytes": 812855,
+            "scene_sha256": "8bb0c6d89fac00008bcb16798d11ae19ad751e9b954da395847626df0fea9623",
+            "donor_sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+            "palette": "256-color maximum coverage, fixed global palette, no palette optimization",
+            "encoded_pixels_equal_composed_frames": true
+          }
+        },
+        "author_review": "rejected",
+        "installed_in_game": false,
+        "remaining": "Author movement review; continuous/native game transitions and deployment remain separate. Right shovel socket fit has up to 5.1 mm positional residual / 2.65 degrees axis error; native fitting changes source elbow paths and is not exact joint-for-joint transfer."
+      }
+    },
+    "pixel_coverage": "Inspected every phase in quarter, side and rear sheets; decoded GIF phase sheets inspected separately. No full-speed playback claim.",
+    "scope": "Preservation, sampled surfaces and contact residuals; not continuous collision freedom or author/artistic approval.",
+    "readme": "art/vanguard/animation_review/current_hoplite_sources_r71/README.md",
+    "author_review": "rejected",
+    "rejection_reason": "Author rejects digging lower-leg and arm pose, and victory/source identity remains disputed. Do not call this an exact Hoplite transfer. R72 evaluated-pose audit finds right digging elbow displacement up to 0.175148 m."
+  },
+  "hoplite_transfer_audit_r72": {
+    "status": "Diagnosis; not a new approved animation",
+    "pose_audit": "art/vanguard/animation_review/hoplite_transfer_audit_r72/pose_audit.json",
+    "installed_pixels": "art/vanguard/animation_review/hoplite_transfer_audit_r72/installed_pixel_receipt.json",
+    "source_models_or_game_modified": false
+  },
+  "javelin_review_r73": {
+    "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_review_r73\\vanguard_javelin_review_r73_fitted.blend",
+    "sha256": "ff161dede4a13a01ecf6f07d7748a2c72bf29ff16780895e3df2f934c9166f92",
+    "action": "Vanguard_R73_Existing_Javelin_Throw_Review",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "author_review": "rejected: javelin clips shield",
+    "installed_in_game": false,
+    "readme": "art/vanguard/animation_review/javelin_review_r73/README.md",
+    "status": "Rejected; do not export or install. Backward-step/backswing replacement in R75.",
+    "remaining": [
+      "Review release and follow-through against untouched OverhandThrow source; held javelin disappears at phase20 while hand is still near head.",
+      "Review shield elevation during windup.",
+      "Migration to native arm controls, open-hand release and real ammo/refill transitions are not completed."
+    ],
+    "media": {
+      "quarter": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_review_r73\\vanguard_javelin_quarter.gif",
+        "scene_sha256": "ff161dede4a13a01ecf6f07d7748a2c72bf29ff16780895e3df2f934c9166f92",
+        "sha256": "80142ac552876680dc3b8adb635ae65d228a5944c289738983852b6b1b204e9b",
+        "frames": 32,
+        "duration_ms": 2400,
+        "bytes": 1851355,
+        "source_phases": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "cadence": "3 game updates per phase at 40 Hz; GIF alternates 70/80ms due to 10ms quantization",
+        "palette": "256 global maximum coverage, no palette optimization",
+        "decoded_pixels_match": true
+      },
+      "throw_side": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_review_r73\\vanguard_javelin_throw_side.gif",
+        "scene_sha256": "ff161dede4a13a01ecf6f07d7748a2c72bf29ff16780895e3df2f934c9166f92",
+        "sha256": "b3e028dabfc331b27f3a343507ab081f8a628f485bf21622012045ce54c83781",
+        "frames": 32,
+        "duration_ms": 2400,
+        "bytes": 1940312,
+        "source_phases": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "cadence": "3 game updates per phase at 40 Hz; GIF alternates 70/80ms due to 10ms quantization",
+        "palette": "256 global maximum coverage, no palette optimization",
+        "decoded_pixels_match": true
+      }
+    }
+  },
+  "javelin_backswing_review_r75": {
+    "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_javelin_r75.blend",
+    "sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+    "action": "Vanguard_R75_Backstep_Javelin_Throw",
+    "status": "Complete offline backward-step/backswing throw candidate with fresh preservation and sampled contact checks; complete multi-angle media inspected; author review pending; not exported or installed",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "manifest": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\manifest.json",
+    "audit": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\audit.json",
+    "contact_checks": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\contact_checks.json",
+    "frames": [
+      1,
+      97
+    ],
+    "fps": 40,
+    "release_frame": 58,
+    "preserved_meshes": 79,
+    "preserved_materials": 85,
+    "preserved_native_bind_bones": 70,
+    "unchanged_finger_poses": 40,
+    "contact_samples": 193,
+    "sampled_named_contact_hits": 0,
+    "loop_pose_error_degrees": 0.0,
+    "human_reference": "CC0 Quaternius UAL2 OverhandThrow, with complete-arm and planted-foot constraints",
+    "supersedes": "javelin_review_r73, author rejected; javelin_backswing_r74, internally rejected due recovery snap and spare/helmet contact",
+    "next": "Author reviews full action; native-control/export migration and release event mapping only after acceptance.",
+    "checks": {
+      "sampled_held_weapon_contacts": 0,
+      "sampled_spare_shield_helmet_body_contacts": 0,
+      "held_weapon_samples": 193,
+      "body_gear_samples": 97,
+      "loop_pose_error_degrees": 0.0,
+      "max_actual_right_wrist_deviation_deg": 24.95052616839021,
+      "unchanged_mesh_signatures": 79,
+      "unchanged_material_node_signatures": 85,
+      "unchanged_native_bind_bones": 70,
+      "source_files_unchanged": true,
+      "scope": "Named evaluated triangle samples and actual pose measurements; not continuous collision freedom or anatomical certification"
+    },
+    "media": {
+      "quarter": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_throw_quarter.gif",
+        "sha256": "df7284fb04145e32057e0a0d36b07385e73224aa17e4edbc774a16fadc51cca9",
+        "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+        "frames": 48,
+        "duration_ms": 2400,
+        "source_frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79,
+          81,
+          83,
+          85,
+          87,
+          89,
+          91,
+          93,
+          95
+        ],
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "All decoded phase sheets inspected; not author approval"
+      },
+      "throw_side": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_throw_throw_side.gif",
+        "sha256": "053a5fd3fe3f0d4c8db25816046d6999cc3e5058cdbe60afb30228ea53d5c01d",
+        "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+        "frames": 48,
+        "duration_ms": 2400,
+        "source_frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79,
+          81,
+          83,
+          85,
+          87,
+          89,
+          91,
+          93,
+          95
+        ],
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "All decoded phase sheets inspected; not author approval"
+      },
+      "side": {
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_throw_side.gif",
+        "sha256": "facc6dad6cc66a9ae8c6e37e449e01400c1da3da28c32bce3e0ccce44e29ebdd",
+        "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+        "frames": 48,
+        "duration_ms": 2400,
+        "source_frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79,
+          81,
+          83,
+          85,
+          87,
+          89,
+          91,
+          93,
+          95
+        ],
+        "decoded_pixels_checked_by": "compose.py",
+        "agent_review": "All decoded phase sheets inspected; not author approval"
+      }
+    },
+    "agent_visual_review": "Complete three-view phase sheets and front/rear key poses inspected; author verdict pending"
+  }
+}

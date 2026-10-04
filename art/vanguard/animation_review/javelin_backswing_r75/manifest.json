@@ -1,0 +1,3619 @@
+{
+  "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_javelin_r75.blend",
+  "sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+  "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_review_r73\\vanguard_javelin_review_r73_fitted.blend",
+  "source_sha256": "ff161dede4a13a01ecf6f07d7748a2c72bf29ff16780895e3df2f934c9166f92",
+  "appearance_source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\vanguard-passing-cut-r69\\candidate_v2.blend",
+  "appearance_source_sha256": "a097e22a59690b06f9b28803e0463406cb9c0028d55b984bf63d49df711aecc1",
+  "action": "Vanguard_R75_Backstep_Javelin_Throw",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "frames": [
+    1,
+    97
+  ],
+  "fps": 40,
+  "duration_seconds": 2.4,
+  "release_frame": 58,
+  "trajectory": [
+    0.0,
+    -0.9874405860900879,
+    0.1579904854297638
+  ],
+  "motion_source": {
+    "asset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "clip": "OverhandThrow",
+    "license": "CC0",
+    "diagnostic": "art/reference_workflow/cases/vanguard-javelin-r74-donor/receipt.json"
+  },
+  "plans": {
+    "phase": [
+      [
+        1,
+        0
+      ],
+      [
+        30,
+        6
+      ],
+      [
+        40,
+        8
+      ],
+      [
+        52,
+        10
+      ],
+      [
+        58,
+        12
+      ],
+      [
+        72,
+        22
+      ],
+      [
+        97,
+        40
+      ]
+    ],
+    "step": [
+      [
+        1,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        30,
+        0.3
+      ],
+      [
+        72,
+        0.3
+      ],
+      [
+        97,
+        0
+      ]
+    ],
+    "root_y": [
+      [
+        1,
+        0
+      ],
+      [
+        30,
+        0.16
+      ],
+      [
+        40,
+        0.16
+      ],
+      [
+        58,
+        0.02
+      ],
+      [
+        72,
+        0.02
+      ],
+      [
+        97,
+        0
+      ]
+    ],
+    "root_z": [
+      [
+        1,
+        0
+      ],
+      [
+        30,
+        -0.045
+      ],
+      [
+        58,
+        -0.085
+      ],
+      [
+        72,
+        -0.08
+      ],
+      [
+        97,
+        0
+      ]
+    ],
+    "yaw": [
+      [
+        1,
+        0
+      ],
+      [
+        30,
+        -38
+      ],
+      [
+        40,
+        -38
+      ],
+      [
+        58,
+        7
+      ],
+      [
+        72,
+        4
+      ],
+      [
+        97,
+        0
+      ]
+    ],
+    "x": [
+      [
+        1,
+        -0.2824608385562897
+      ],
+      [
+        8,
+        -0.47
+      ],
+      [
+        18,
+        -0.47
+      ],
+      [
+        30,
+        -0.4
+      ],
+      [
+        40,
+        -0.4
+      ],
+      [
+        58,
+        -0.42
+      ],
+      [
+        66,
+        -0.48
+      ],
+      [
+        72,
+        -0.44
+      ],
+      [
+        97,
+        -0.2824608385562897
+      ]
+    ],
+    "y": [
+      [
+        1,
+        -0.2890033721923828
+      ],
+      [
+        15,
+        0.36
+      ],
+      [
+        30,
+        0.54
+      ],
+      [
+        40,
+        0.54
+      ],
+      [
+        58,
+        -0.22
+      ],
+      [
+        66,
+        -0.28
+      ],
+      [
+        78,
+        -0.22
+      ],
+      [
+        97,
+        -0.2890033721923828
+      ]
+    ],
+    "z": [
+      [
+        1,
+        1.165000319480896
+      ],
+      [
+        15,
+        1.48
+      ],
+      [
+        30,
+        1.5
+      ],
+      [
+        40,
+        1.5
+      ],
+      [
+        58,
+        1.58
+      ],
+      [
+        68,
+        1.23
+      ],
+      [
+        80,
+        1.05
+      ],
+      [
+        97,
+        1.165000319480896
+      ]
+    ]
+  },
+  "geometry": {
+    "Male_Peasant_Arms": "06e0d961668e157af2e313648087053dfd94663fba72bdf2cda4b8992bd403c9",
+    "Male_Peasant_Body": "b78ddd1c61bd61379d0c5dfbcf4754cb08d591df784bb900d3c9a9b1791326b9",
+    "Male_Peasant_Feet": "d6baef4b4ee6e7f2e7187e00138a7a89ea1d35302b67229298ca5abe8c8e1bf3",
+    "Male_Peasant_Legs": "24c01d3780aeba934ae940fe68782e70003b8614548043a400c4c0e59a17a04c",
+    "Shared_Humanoid_Rectangular_Buckle": "88e635378b269a4dd3cba66c2708b8d4124aa3dfcecfd272c4e97da8a53e9c7f",
+    "CC0_Eyebrows": "be7ebc694ca49a94ff2b3064bd6ad4275a0857cc88cc5c998e6756a8caac77f5",
+    "CC0_Eyes": "6c086727ff4f8a89b9f50753cc014f52312777216ff81ed8faca2ea729c116ff",
+    "CC0_Head_Only": "beceb2bc868ed0c3f1a3108eafa5db9884bbb2e81da20c38d7a3fe9fa2e1dc19",
+    "Ground": "65866f291f8bf9ad734bd4663b23b5222cd62ded0d4f12ef94032c787fc802f2",
+    "Byzantine_Padded_Sleeve_L": "78742a3eac2688b828de3cfa47d6fee569214321a4838125fb48d7f30fe4e56d",
+    "Byzantine_Padded_Sleeve_R": "b637420831df65c576758e189d964b14faaf3c496929bf59ad23828892374bbb",
+    "Byzantine_Quilted_Cuirass": "c6d491741086bf96ecd14752c0a79bf94492f8acd4759fdb59dbdf80d96f8080",
+    "Byzantine_Mail_Front_Slit_Liner": "e82fac2417a17106f127831bdc996d5791c592be08785c36f9ed363d3f25b65f",
+    "Byzantine_Right_Hand_Spear": "d8bc51eaf936d1963ab99bd86d125a465c74bd8dc2977b00b5c091e5a6b3818c",
+    "Byzantine_Left_Forearm_Shield": "5ca61456851b7aa1b8d9511caba46a22e56f07b8487fae3f221fe3e39c265be3",
+    "Byzantine_Fitted_Helmet": "86f1af4225b820d40fd51d1735adedc7fe08b4d8b5e506942b61b16a1e866795",
+    "Shield_Leather_Forearm_Band": "ba1b2b29bc1b2d4f773c1160d14f2555c28edf5091ab80ca2e61c42b669e3929",
+    "Shield_Band_lower_Rivet": "5239776ec7cf253fe380f445fda249ad8864c8b9e9597e6098d99be82223de6d",
+    "Shield_Band_upper_Rivet": "557be64d4abee789768e5847a4a2f4a83247ce31118745b55a300c38d0331cdf",
+    "Sol_Lamellar_Coat__r1_reference": "3580b2778aeb28757a646ae47789646b5a96091c82e9ed2423b3c3cbbb249041",
+    "Sol_Lamellar_Plates__r1_reference": "63621b8fc918168bc3ca0729e8244e42f409203768398e2aeca79fb09d36f4f1",
+    "Vanguard_Kite_Shield": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_Sword": "54f50e9f5c56f9bfb1b54471d37ad2a60263d3e1939423d13fc0f461718c5961",
+    "Vanguard_Javelin_Throw": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Javelin_Left_A": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Javelin_Left_B": "4e030c8eec584fd50b79e4b09647acff22c0f0393f1d241a4f75bb240c52d629",
+    "Vanguard_Javelin_Left_C": "fedd7fd75074fd5891754dc2d01544d4b2d50b99c87741a4a6156db138a1d473",
+    "Mannequin": "63be9602822333e24daef9d23a9b705e3a9439ff904dfb2d0839b42d6c335645",
+    "Mannequin.001": "8b35b09f5163e2de40733edafb3e427f50284636329835bf319e7b18232ab416",
+    "Mannequin.002": "2dca25cc419b2d88197c86273ddb74e84322561acd3a7712985102a21ae43d5a",
+    "Mannequin.003": "2d6518989e94a8e0352e3eb750ab46f18a3fb876ba5c87bfb12b6171647195ee",
+    "Mannequin.004": "8ad2b257092fbe36f0d0ceb34392f20c90f772fdb977daa268285e2940481139",
+    "Mannequin.005": "c9cce0e332d76b8f397b9efcc5bf44c850bd17d95b885e5b5e816d85aee6e0b7",
+    "Mannequin.006": "9c81e2cee108976c47899de465e2c1f84d68baf86391150549ca63f33118fb59",
+    "Vanguard_Death_Shield": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_Death_Sword": "b7dfa014da7c8fa84c0cfedaad97d6d4e7bb8f04f3a5cab98f524741bd4feaff",
+    "Vanguard_Death_Javelin": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Death_Spare_b": "4e030c8eec584fd50b79e4b09647acff22c0f0393f1d241a4f75bb240c52d629",
+    "Vanguard_Death_Spare_c": "fedd7fd75074fd5891754dc2d01544d4b2d50b99c87741a4a6156db138a1d473",
+    "Vanguard_Death_Arrow": "a34d8a63ca23d248c67b6d7afca32f57be2df55f5f9a580fbf9f5512b171ba36",
+    "Vanguard_Death_Blood": "851b582673ffed61e3d9cdbb6940258a23ffb5b0890a34c9f10b90072c414e7c",
+    "Vanguard_Kite_Shield_Melee": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_War_Helmet": "9cb68a335abc42fd3ef61632988848dcf202b046cdb3e17d732ce90f6b4f2107",
+    "Vanguard_Belt_Scabbard": "d64960e022ba140391aebd8c7381be1ca9a613192aa6140ef7bf4583496e7242",
+    "Vanguard_Sword_Sheathed": "b7dfa014da7c8fa84c0cfedaad97d6d4e7bb8f04f3a5cab98f524741bd4feaff",
+    "Sol_Lamellar_Coat": "cbe1633be5a3886540578049d39456fbde53f19e6a39b8b9f19bf7b49d2f9b46",
+    "Sol_Lamellar_Plates": "8b888c65059d90dd90cfefb5604e3170f1133a82f61978a3ad5299e5693528f1",
+    "Vanguard_r5_Scabbard_Suspension": "5e676cc40f44169f29ce7df8686754ee7a516688c6554fec3a558b4a87c6dcc0",
+    "Vanguard_r8_Padded_Coif": "eff36c18048da6a2fd519c2cb2140a8d4b83f89d34446de802ec23f806e58c8c",
+    "Vanguard_r8_Head_With_Coif": "15f5c6b1606a28b32a1d1b71d57d8ef51128d35b2565dd068175d4f19ed37156",
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": "ddb70c9732da112ae3f52afd232ccc4b5a12bdce2b04f4dc3616baa1d0c03109",
+    "Vanguard_Scale_Padded_Armhole_Lining_R17": "b08f5acd2822f95c5f73ba8b140bb612b20ba02cfb9f596dd7d94edacd0726de",
+    "Vanguard_Fitted_Padded_Shoulders_R21": "7fd3c48743e466295da3969b874b6bcc3cb6dfacf4ddcfa229a275c2df56351e",
+    "Vanguard_Fitted_Armhole_Lining_R21": "64a9f97e0f6bd7d1fd6b846423b945e478f079c69c16ae84bdebf0a4ac55bccb",
+    "Vanguard_Fitted_Padded_Shoulders_R22": "4133122ff207fd68590f6ac32c7f71d98fedb12f897a4d5b2d73a46cd80ec424",
+    "Vanguard_Fitted_Armhole_Lining_R22": "86e788d750023afd76d111e17cbaecaa52ebe7b934515707c6f26136fc989692",
+    "Vanguard_Donor_Upper_Section_R23_L": "4533c63de1a43f146af945eae1ca37978494c4f153e64a1d0a61b99e36c5f62e",
+    "Vanguard_Donor_Upper_Section_R23_R": "bb0197e9759645c59f722c588e52613b4443f6e5b80e868ec39201f2b5bb0bcd",
+    "Vanguard_Leather_Scale_Arms_R24_L": "af71f9a2ae54db4c3c8f1ca43a79732a03a937208b29646763094565deabdede",
+    "Vanguard_Leather_Scale_Arms_R24_R": "2a1ca1c1bc83949bde3a19e27f89825df1f05430c7c8d5cbc52757e56a134f97",
+    "Vanguard_Neck_Collar_Fit_R29": "c8984da550df837383862c99d46841e039914fd53245994baf8f3f1f0c0f1685",
+    "Mannequin.007": "48f98502b57d8b02f3683ad0abf0e95e20250f11575b681b502ba7df1c2c39d2",
+    "Mannequin.008": "89adcc91dae3974c5bc8c96d82eb03a3ddabcc0d3e0a4fa8c5d902e05b546ffe",
+    "Mannequin.009": "faa2617760613ec2ab5f961368e608ce5a461738983ebbbabdb483edcb079771",
+    "Mannequin.010": "91f74abf53ad9ea095fc2cbbaf6631552da38920468e3a3cf40a4593ff1c043d",
+    "Mannequin.011": "367468a805015fc6c5956275c322167a1909a4eadabf551d39ebda4731325f0f",
+    "Icosphere": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.001": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.002": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.003": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.004": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.005": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.006": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.007": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.008": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.009": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.010": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.011": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Vanguard_Closed_Brown_Torso_Lining_R60": "7a661038e635ffd9d806f0b5031367bc6a083c677a359aa1a0ae17967af67f9b"
+  },
+  "fingers": {
+    "index_01_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_02_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_03_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_04_leaf_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_01_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_02_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_03_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_04_leaf_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_01_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_02_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_03_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_04_leaf_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_01_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_02_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_03_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_04_leaf_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_01_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_02_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_03_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_04_leaf_l": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_01_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_02_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_03_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "index_04_leaf_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_01_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_02_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_03_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "middle_04_leaf_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_01_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_02_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_03_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pinky_04_leaf_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_01_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_02_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_03_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ring_04_leaf_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_01_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_02_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_03_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "thumb_04_leaf_r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "donor_phase": 0.0,
+      "root_back_m": 0.0,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.2824608385562897,
+        -0.2890033721923828,
+        1.165000319480896
+      ],
+      "grip_error_m": 1.4901161193847656e-07,
+      "aim_error_deg": 80.90973788905404,
+      "right_arm": {
+        "wrist_deg": 6.70289272369774,
+        "bend_deg": 92.7158928635545,
+        "twist_deg": 16.947707723434693,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.2824608385562897,
+          -0.2890033721923828,
+          1.165000319480896
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.505486617977787
+    },
+    {
+      "frame": 2,
+      "donor_phase": 0.014158054045731776,
+      "root_back_m": 0.0005576284390503916,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.2928493022918701,
+        -0.28081580996513367,
+        1.1694234609603882
+      ],
+      "grip_error_m": 1.1920928955078125e-07,
+      "aim_error_deg": 80.90973105886488,
+      "right_arm": {
+        "wrist_deg": 5.560970681586885,
+        "bend_deg": 94.72616056186803,
+        "twist_deg": 17.05195537589105,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.2928493022918701,
+          -0.28081580996513367,
+          1.1694234609603882
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.499030915715756
+    },
+    {
+      "frame": 3,
+      "donor_phase": 0.05562883186961634,
+      "root_back_m": 0.002178031079585059,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.3196406066417694,
+        -0.25775352120399475,
+        1.1818263530731201
+      ],
+      "grip_error_m": 1.519626234052415e-07,
+      "aim_error_deg": 80.90973105886488,
+      "right_arm": {
+        "wrist_deg": 2.1987243656473425,
+        "bend_deg": 98.92266265255871,
+        "twist_deg": 20.011340055892862,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.3196406066417694,
+          -0.25775352120399475,
+          1.1818263530731201
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.496279882917209
+    },
+    {
+      "frame": 4,
+      "donor_phase": 0.12290725700168757,
+      "root_back_m": 0.004782483906679241,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.3562736213207245,
+        -0.22206710278987885,
+        1.2009094953536987
+      ],
+      "grip_error_m": 1.9082797281243946e-07,
+      "aim_error_deg": 80.90973105886488,
+      "right_arm": {
+        "wrist_deg": 1.641666106347608,
+        "bend_deg": 102.8428503944481,
+        "twist_deg": 31.272999280558135,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.3562736213207245,
+          -0.22206710278987885,
+          1.2009094953536987
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4936433190364657
+    },
+    {
+      "frame": 5,
+      "donor_phase": 0.21448825297197935,
+      "root_back_m": 0.008292262905408177,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.3961872160434723,
+        -0.1760071963071823,
+        1.2253729104995728
+      ],
+      "grip_error_m": 2.1073424255447017e-07,
+      "aim_error_deg": 80.90973788905404,
+      "right_arm": {
+        "wrist_deg": 2.9047759164586986,
+        "bend_deg": 105.19920773989234,
+        "twist_deg": 46.8276234199685,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.3961872160434723,
+          -0.1760071963071823,
+          1.2253729104995728
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4918049724184912
+    },
+    {
+      "frame": 6,
+      "donor_phase": 0.3288667433105255,
+      "root_back_m": 0.012628644060847105,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.43282023072242737,
+        -0.12182439118623734,
+        1.2539172172546387
+      ],
+      "grip_error_m": 2.422298223824629e-07,
+      "aim_error_deg": 79.54712197982568,
+      "right_arm": {
+        "wrist_deg": 3.297565584529063,
+        "bend_deg": 106.79920703877862,
+        "twist_deg": 61.60663760663153,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.43282023072242737,
+          -0.12182439118623734,
+          1.2539172172546387
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4901423447251991
+    },
+    {
+      "frame": 7,
+      "donor_phase": 0.4645376515473597,
+      "root_back_m": 0.017712903358071262,
+      "right_step_back_m": 0.0015190972222222222,
+      "target_grip": [
+        -0.45961153507232666,
+        -0.061769310384988785,
+        1.2852424383163452
+      ],
+      "grip_error_m": 2.421438694000244e-07,
+      "aim_error_deg": 75.75390129217823,
+      "right_arm": {
+        "wrist_deg": 2.266684479738205,
+        "bend_deg": 107.19990276567863,
+        "twist_deg": 77.79718560605883,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.45961153507232666,
+          -0.061769310384988785,
+          1.2852424383163452
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4886012121060732
+    },
+    {
+      "frame": 8,
+      "donor_phase": 0.6199959012125162,
+      "root_back_m": 0.02346631678215589,
+      "right_step_back_m": 0.005902777777777778,
+      "target_grip": [
+        -0.4699999988079071,
+        0.0019074390875175595,
+        1.3180490732192993
+      ],
+      "grip_error_m": 2.9866427388702756e-07,
+      "aim_error_deg": 69.97200272578986,
+      "right_arm": {
+        "wrist_deg": 9.646385498659145,
+        "bend_deg": 110.16577709175438,
+        "twist_deg": 80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.0019074390875175595,
+          1.3180490732192993
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.48714965690087
+    },
+    {
+      "frame": 9,
+      "donor_phase": 0.7937364158360288,
+      "root_back_m": 0.029810160318176227,
+      "right_step_back_m": 0.012890625,
+      "target_grip": [
+        -0.4699999988079071,
+        0.06695524603128433,
+        1.3510375022888184
+      ],
+      "grip_error_m": 2.573418027038953e-07,
+      "aim_error_deg": 62.643360010527914,
+      "right_arm": {
+        "wrist_deg": 17.746800000031076,
+        "bend_deg": 112.23156721906166,
+        "twist_deg": 80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.06695524603128433,
+          1.3510375022888184
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4857670410955004
+    },
+    {
+      "frame": 10,
+      "donor_phase": 0.9842541189479316,
+      "root_back_m": 0.03666570995120752,
+      "right_step_back_m": 0.02222222222222222,
+      "target_grip": [
+        -0.4699999988079071,
+        0.13112349808216095,
+        1.389157772064209
+      ],
+      "grip_error_m": 2.9351883535969567e-07,
+      "aim_error_deg": 54.20987955550305,
+      "right_arm": {
+        "wrist_deg": 21.030733295085582,
+        "bend_deg": 110.28438432416829,
+        "twist_deg": 80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.13112349808216095,
+          1.389157772064209
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4844402133228392
+    },
+    {
+      "frame": 11,
+      "donor_phase": 1.1900439340782571,
+      "root_back_m": 0.043954241666324986,
+      "right_step_back_m": 0.033637152777777776,
+      "target_grip": [
+        -0.4699999988079071,
+        0.19216157495975494,
+        1.4311103820800781
+      ],
+      "grip_error_m": 3.40125328615705e-07,
+      "aim_error_deg": 45.11352241133928,
+      "right_arm": {
+        "wrist_deg": 20.338052634335558,
+        "bend_deg": 104.19398688599783,
+        "twist_deg": 80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.19216157495975494,
+          1.4311103820800781
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4831537018781247
+    },
+    {
+      "frame": 12,
+      "donor_phase": 1.4096007847570406,
+      "root_back_m": 0.05159703144860387,
+      "right_step_back_m": 0.046875,
+      "target_grip": [
+        -0.4699999988079071,
+        0.24781888723373413,
+        1.4630955457687378
+      ],
+      "grip_error_m": 2.7476383618393204e-07,
+      "aim_error_deg": 35.79619840224184,
+      "right_arm": {
+        "wrist_deg": 18.193269329166295,
+        "bend_deg": 96.41814281624904,
+        "twist_deg": 69.03592419162305,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.24781888723373413,
+          1.4630955457687378
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.481905490557213
+    },
+    {
+      "frame": 13,
+      "donor_phase": 1.6414195945143162,
+      "root_back_m": 0.059515355283119444,
+      "right_step_back_m": 0.061675347222222225,
+      "target_grip": [
+        -0.4699999988079071,
+        0.29584479331970215,
+        1.477563738822937
+      ],
+      "grip_error_m": 2.827296549232345e-07,
+      "aim_error_deg": 26.699837842983484,
+      "right_arm": {
+        "wrist_deg": 18.82271087043172,
+        "bend_deg": 90.1196435582891,
+        "twist_deg": 50.21663334194534,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.29584479331970215,
+          1.477563738822937
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4806917504367005
+    },
+    {
+      "frame": 14,
+      "donor_phase": 1.8839952868801164,
+      "root_back_m": 0.06763048915494692,
+      "right_step_back_m": 0.07777777777777777,
+      "target_grip": [
+        -0.4699999988079071,
+        0.3339886963367462,
+        1.479465126991272
+      ],
+      "grip_error_m": 2.1073424255447017e-07,
+      "aim_error_deg": 18.266365925695084,
+      "right_arm": {
+        "wrist_deg": 19.88415241296113,
+        "bend_deg": 85.6650650501658,
+        "twist_deg": 33.33135066422962,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.3339886963367462,
+          1.479465126991272
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4795094732671552
+    },
+    {
+      "frame": 15,
+      "donor_phase": 2.1358227853844762,
+      "root_back_m": 0.07586370904916151,
+      "right_step_back_m": 0.094921875,
+      "target_grip": [
+        -0.4699999988079071,
+        0.36000001430511475,
+        1.4800000190734863
+      ],
+      "grip_error_m": 2.1696418193818683e-07,
+      "aim_error_deg": 10.937724917980434,
+      "right_arm": {
+        "wrist_deg": 19.21966271918508,
+        "bend_deg": 83.21049755572976,
+        "twist_deg": 20.703284414274798,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.36000001430511475,
+          1.4800000190734863
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4783512066379338
+    },
+    {
+      "frame": 16,
+      "donor_phase": 2.395397013557429,
+      "root_back_m": 0.08413629095083851,
+      "right_step_back_m": 0.11284722222222222,
+      "target_grip": [
+        -0.4699999988079071,
+        0.37901413440704346,
+        1.4824703931808472
+      ],
+      "grip_error_m": 1.7120130796843852e-07,
+      "aim_error_deg": 5.155827205365717,
+      "right_arm": {
+        "wrist_deg": 17.799839583604065,
+        "bend_deg": 81.34978077165712,
+        "twist_deg": 11.461989849238826,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.37901413440704346,
+          1.4824703931808472
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4772161967101003
+    },
+    {
+      "frame": 17,
+      "donor_phase": 2.6612128949290086,
+      "root_back_m": 0.09236951084505311,
+      "right_step_back_m": 0.13129340277777776,
+      "target_grip": [
+        -0.4699999988079071,
+        0.3975814878940582,
+        1.484792709350586
+      ],
+      "grip_error_m": 2.1073424255447017e-07,
+      "aim_error_deg": 1.3625745012065307,
+      "right_arm": {
+        "wrist_deg": 18.7820526542657,
+        "bend_deg": 78.53883653815298,
+        "twist_deg": 6.486721970201184,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.3975814878940582,
+          1.484792709350586
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4761102691925447
+    },
+    {
+      "frame": 18,
+      "donor_phase": 2.9317653530292476,
+      "root_back_m": 0.10048464471688054,
+      "right_step_back_m": 0.15,
+      "target_grip": [
+        -0.4699999988079071,
+        0.41557398438453674,
+        1.4869633913040161
+      ],
+      "grip_error_m": 1.737759081973225e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 19.097189821881837,
+        "bend_deg": 75.99013136143729,
+        "twist_deg": 3.031724616940208,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4699999988079071,
+          0.41557398438453674,
+          1.4869633913040161
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4759288387409657
+    },
+    {
+      "frame": 19,
+      "donor_phase": 3.2055493113881846,
+      "root_back_m": 0.10840296855139615,
+      "right_step_back_m": 0.16870659722222223,
+      "target_grip": [
+        -0.46862268447875977,
+        0.4328634440898895,
+        1.4889793395996094
+      ],
+      "grip_error_m": 6.664001874625056e-08,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 18.7911858590251,
+        "bend_deg": 73.95467289465434,
+        "twist_deg": 0.7361715626793411,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.46862268447875977,
+          0.4328634440898895,
+          1.4889793395996094
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4749372787702903
+    },
+    {
+      "frame": 20,
+      "donor_phase": 3.4810596935358467,
+      "root_back_m": 0.116045758333675,
+      "right_step_back_m": 0.1871527777777778,
+      "target_grip": [
+        -0.46481481194496155,
+        0.4493217468261719,
+        1.4908373355865479
+      ],
+      "grip_error_m": 1.7120130796843852e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 18.653265885023664,
+        "bend_deg": 72.50778057863238,
+        "twist_deg": -0.9554641931296478,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.46481481194496155,
+          0.4493217468261719,
+          1.4908373355865479
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4739734411752858
+    },
+    {
+      "frame": 21,
+      "donor_phase": 3.756791423002273,
+      "root_back_m": 0.1233342900487925,
+      "right_step_back_m": 0.205078125,
+      "target_grip": [
+        -0.45906248688697815,
+        0.4648207426071167,
+        1.492533802986145
+      ],
+      "grip_error_m": 6.664001874625056e-08,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 18.70694849668177,
+        "bend_deg": 71.57552389317947,
+        "twist_deg": -2.160058405679175,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.45906248688697815,
+          0.4648207426071167,
+          1.492533802986145
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4730468618119545
+    },
+    {
+      "frame": 22,
+      "donor_phase": 4.031239423317495,
+      "root_back_m": 0.13018983968182377,
+      "right_step_back_m": 0.22222222222222224,
+      "target_grip": [
+        -0.45185184478759766,
+        0.4792322814464569,
+        1.494065761566162
+      ],
+      "grip_error_m": 1.4600096599955427e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 18.9735769309105,
+        "bend_deg": 71.05716237536618,
+        "twist_deg": -3.000317772019001,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.45185184478759766,
+          0.4792322814464569,
+          1.494065761566162
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4721587184801246
+    },
+    {
+      "frame": 23,
+      "donor_phase": 4.302898618011546,
+      "root_back_m": 0.1365336832178441,
+      "right_step_back_m": 0.23832465277777778,
+      "target_grip": [
+        -0.44366899132728577,
+        0.4924282431602478,
+        1.4954297542572021
+      ],
+      "grip_error_m": 8.940696716308594e-08,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 19.485916269741587,
+        "bend_deg": 70.80192102663797,
+        "twist_deg": -3.6004204352385925,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.44366899132728577,
+          0.4924282431602478,
+          1.4954297542572021
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4712813697518086
+    },
+    {
+      "frame": 24,
+      "donor_phase": 4.570263930614463,
+      "root_back_m": 0.14228709664192873,
+      "right_step_back_m": 0.253125,
+      "target_grip": [
+        -0.4350000023841858,
+        0.5042805075645447,
+        1.4966225624084473
+      ],
+      "grip_error_m": 1.4901161193847656e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.24792195913002,
+        "bend_deg": 70.76110783613122,
+        "twist_deg": -4.069088980053948,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4350000023841858,
+          0.5042805075645447,
+          1.4966225624084473
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4704422357737346
+    },
+    {
+      "frame": 25,
+      "donor_phase": 4.831830284656277,
+      "root_back_m": 0.1473713559391529,
+      "right_step_back_m": 0.2663628472222222,
+      "target_grip": [
+        -0.4263310134410858,
+        0.5146608948707581,
+        1.49764084815979
+      ],
+      "grip_error_m": 1.6049041769309353e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 19.822084490296323,
+        "bend_deg": 70.52908445025245,
+        "twist_deg": -1.6292805289061916,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4263310134410858,
+          0.5146608948707581,
+          1.49764084815979
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4696406457921949
+    },
+    {
+      "frame": 26,
+      "donor_phase": 5.086092603667023,
+      "root_back_m": 0.15170773709459184,
+      "right_step_back_m": 0.27777777777777773,
+      "target_grip": [
+        -0.4181481599807739,
+        0.5234412550926208,
+        1.4984813928604126
+      ],
+      "grip_error_m": 1.4901161193847656e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.27558770639044,
+        "bend_deg": 70.78970530154311,
+        "twist_deg": -2.2100119078886014,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4181481599807739,
+          0.5234412550926208,
+          1.4984813928604126
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4700513611297228
+    },
+    {
+      "frame": 27,
+      "donor_phase": 5.331545811176735,
+      "root_back_m": 0.1552175160933208,
+      "right_step_back_m": 0.287109375,
+      "target_grip": [
+        -0.41093748807907104,
+        0.5304934978485107,
+        1.4991408586502075
+      ],
+      "grip_error_m": 1.1920928955078125e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.16441873298336,
+        "bend_deg": 70.8069985056252,
+        "twist_deg": -0.528255632861946,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.41093748807907104,
+          0.5304934978485107,
+          1.4991408586502075
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4693530948184468
+    },
+    {
+      "frame": 28,
+      "donor_phase": 5.566684830715445,
+      "root_back_m": 0.15782196892041497,
+      "right_step_back_m": 0.2940972222222222,
+      "target_grip": [
+        -0.40518519282341003,
+        0.5356894731521606,
+        1.4996159076690674
+      ],
+      "grip_error_m": 1.3328003749250113e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.07120924930951,
+        "bend_deg": 70.7476581343937,
+        "twist_deg": 0.8641756697057559,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40518519282341003,
+          0.5356894731521606,
+          1.4996159076690674
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4686846155153652
+    },
+    {
+      "frame": 29,
+      "donor_phase": 5.790004585813189,
+      "root_back_m": 0.15944237156094962,
+      "right_step_back_m": 0.2984809027777778,
+      "target_grip": [
+        -0.4013773202896118,
+        0.5389010310173035,
+        1.4999034404754639
+      ],
+      "grip_error_m": 1.6049041769309353e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.004978973654456,
+        "bend_deg": 70.53743980168845,
+        "twist_deg": 1.924040021479024,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4013773202896118,
+          0.5389010310173035,
+          1.4999034404754639
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.468044832845942
+    },
+    {
+      "frame": 30,
+      "donor_phase": 6.0,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.7881393432617188e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 19.981688133813485,
+        "bend_deg": 70.09635945318982,
+        "twist_deg": 2.605304008423136,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4674347640149727
+    },
+    {
+      "frame": 31,
+      "donor_phase": 6.203884716996493,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.884864366154897e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.023856791057526,
+        "bend_deg": 69.45487863193341,
+        "twist_deg": 3.1049195795522873,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4668225661785823
+    },
+    {
+      "frame": 32,
+      "donor_phase": 6.409281844579138,
+      "root_back_m": 0.16000000000000003,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.7881393432617188e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.085707121207047,
+        "bend_deg": 68.77821047957201,
+        "twist_deg": 3.6395446167339855,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4662155674429982
+    },
+    {
+      "frame": 33,
+      "donor_phase": 6.615300502361755,
+      "root_back_m": 0.15999999999999998,
+      "right_step_back_m": 0.29999999999999993,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.3328003749250113e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.168497478642823,
+        "bend_deg": 68.06897096133177,
+        "twist_deg": 4.206146292017137,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.465614498580298
+    },
+    {
+      "frame": 34,
+      "donor_phase": 6.8210498099581605,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.1920928955078125e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.272905158656666,
+        "bend_deg": 67.33017282498291,
+        "twist_deg": 4.801401358104542,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4650200153237916
+    },
+    {
+      "frame": 35,
+      "donor_phase": 7.025638886982175,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.30000000000000004,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 5.960464477539063e-08,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.402956172949924,
+        "bend_deg": 66.56030768519877,
+        "twist_deg": 5.422691609225818,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4658116278568787
+    },
+    {
+      "frame": 36,
+      "donor_phase": 7.2281768530476125,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.884864366154897e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.58046496837548,
+        "bend_deg": 65.73521550256939,
+        "twist_deg": 6.070467501810959,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4652744584908923
+    },
+    {
+      "frame": 37,
+      "donor_phase": 7.427772827768297,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.3328003749250113e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.777661837612982,
+        "bend_deg": 64.8906862974915,
+        "twist_deg": 6.733909609716526,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4647474065531587
+    },
+    {
+      "frame": 38,
+      "donor_phase": 7.623535930758044,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.4901161193847656e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.196141036118373,
+        "bend_deg": 63.64210578893382,
+        "twist_deg": 7.328044672272837,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4642321270016825
+    },
+    {
+      "frame": 39,
+      "donor_phase": 7.814575281630672,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.3328003749250113e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.369461207317716,
+        "bend_deg": 62.76042624111262,
+        "twist_deg": 7.981090441433464,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4637299044991083
+    },
+    {
+      "frame": 40,
+      "donor_phase": 8.0,
+      "root_back_m": 0.16,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000000059604645,
+        0.5400000214576721,
+        1.5
+      ],
+      "grip_error_m": 1.999200562387517e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 20.560574807988313,
+        "bend_deg": 61.87252678909776,
+        "twist_deg": 8.635787560015585,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000000059604645,
+          0.5400000214576721,
+          1.5
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4632425760217314
+    },
+    {
+      "frame": 41,
+      "donor_phase": 8.174923462561585,
+      "root_back_m": 0.1587517146776406,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4000661075115204,
+        0.5338370203971863,
+        1.5007133483886719
+      ],
+      "grip_error_m": 1.1920928955078125e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 19.627012585769105,
+        "bend_deg": 62.266640171118325,
+        "twist_deg": 8.022912784619809,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4000661075115204,
+          0.5338370203971863,
+          1.5007133483886719
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4642062422975441
+    },
+    {
+      "frame": 42,
+      "donor_phase": 8.33726842014135,
+      "root_back_m": 0.15519890260631003,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40026336908340454,
+        0.5162461996078491,
+        1.5027434825897217
+      ],
+      "grip_error_m": 1.228781230931777e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 16.642690468095324,
+        "bend_deg": 64.92581409978686,
+        "twist_deg": 7.270438882971288,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40026336908340454,
+          0.5162461996078491,
+          1.5027434825897217
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4638023039833898
+    },
+    {
+      "frame": 43,
+      "donor_phase": 8.490358053548663,
+      "root_back_m": 0.1496296296296296,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40059027075767517,
+        0.4885748624801636,
+        1.5059258937835693
+      ],
+      "grip_error_m": 2.9802322387695312e-08,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 12.050546057125038,
+        "bend_deg": 69.07749659793294,
+        "twist_deg": 6.7162501833745845,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40059027075767517,
+          0.4885748624801636,
+          1.5059258937835693
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4634357490460765
+    },
+    {
+      "frame": 44,
+      "donor_phase": 8.637515543592892,
+      "root_back_m": 0.14233196159122086,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4010452330112457,
+        0.45217031240463257,
+        1.5100960731506348
+      ],
+      "grip_error_m": 1.519626234052415e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 6.357991089276452,
+        "bend_deg": 73.88500971202535,
+        "twist_deg": 6.662968793703762,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4010452330112457,
+          0.45217031240463257,
+          1.5100960731506348
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4631271330679065
+    },
+    {
+      "frame": 45,
+      "donor_phase": 8.78206407108341,
+      "root_back_m": 0.13359396433470505,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40162673592567444,
+        0.40837979316711426,
+        1.5150891542434692
+      ],
+      "grip_error_m": 1.7120130796843852e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 0.771265244443771,
+        "bend_deg": 79.07207512521536,
+        "twist_deg": 5.000576879591433,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40162673592567444,
+          0.40837979316711426,
+          1.5150891542434692
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4628960399155302
+    },
+    {
+      "frame": 46,
+      "donor_phase": 8.927326816829579,
+      "root_back_m": 0.12370370370370369,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40233325958251953,
+        0.35855066776275635,
+        1.5207407474517822
+      ],
+      "grip_error_m": 1.0745380149674383e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 7.962289172719562,
+        "bend_deg": 83.46654985076573,
+        "twist_deg": 2.2659769265962275,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40233325958251953,
+          0.35855066776275635,
+          1.5207407474517822
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4627599088392762
+    },
+    {
+      "frame": 47,
+      "donor_phase": 9.076626961640773,
+      "root_back_m": 0.11294924554183813,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40316322445869446,
+        0.3040301501750946,
+        1.5268861055374146
+      ],
+      "grip_error_m": 1.228781230931777e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 15.15297899671014,
+        "bend_deg": 86.27695154565171,
+        "twist_deg": 1.3195503447272783,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40316322445869446,
+          0.3040301501750946,
+          1.5268861055374146
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4640109329750997
+    },
+    {
+      "frame": 48,
+      "donor_phase": 9.23328768632636,
+      "root_back_m": 0.10161865569272978,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40411514043807983,
+        0.24616558849811554,
+        1.5333607196807861
+      ],
+      "grip_error_m": 1.4975481660844222e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.28294854056558,
+        "bend_deg": 87.8243832897313,
+        "twist_deg": -1.5861806476408034,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40411514043807983,
+          0.24616558849811554,
+          1.5333607196807861
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4640526600487866
+    },
+    {
+      "frame": 49,
+      "donor_phase": 9.400632171695708,
+      "root_back_m": 0.09,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4051873981952667,
+        0.1863042265176773,
+        1.5399999618530273
+      ],
+      "grip_error_m": 1.3328003749250113e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.664075617182313,
+        "bend_deg": 87.6576475350776,
+        "twist_deg": -20.747709206546194,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4051873981952667,
+          0.1863042265176773,
+          1.5399999618530273
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4641767450544094
+    },
+    {
+      "frame": 50,
+      "donor_phase": 9.581983598558184,
+      "root_back_m": 0.07838134430727023,
+      "right_step_back_m": 0.30000000000000004,
+      "target_grip": [
+        -0.40637847781181335,
+        0.12579339742660522,
+        1.5466392040252686
+      ],
+      "grip_error_m": 2.2940046069533605e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.42065724594885,
+        "bend_deg": 84.74519300732578,
+        "twist_deg": -37.91566703587292,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40637847781181335,
+          0.12579339742660522,
+          1.5466392040252686
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4653416144890294
+    },
+    {
+      "frame": 51,
+      "donor_phase": 9.780665147723159,
+      "root_back_m": 0.06705075445816187,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.40768685936927795,
+        0.06598036736249924,
+        1.5531138181686401
+      ],
+      "grip_error_m": 1.8863363416749483e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 23.671903505960973,
+        "bend_deg": 80.20050629696695,
+        "twist_deg": -49.42183339231992,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.40768685936927795,
+          0.06598036736249924,
+          1.5531138181686401
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4655593889428982
+    },
+    {
+      "frame": 52,
+      "donor_phase": 10.0,
+      "root_back_m": 0.05629629629629629,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.409110963344574,
+        0.00821242481470108,
+        1.559259295463562
+      ],
+      "grip_error_m": 2.511464624208685e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.996321835425203,
+        "bend_deg": 73.85132431387541,
+        "twist_deg": -58.99139560597189,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.409110963344574,
+          0.00821242481470108,
+          1.559259295463562
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4658000320177784
+    },
+    {
+      "frame": 53,
+      "donor_phase": 10.248192612354464,
+      "root_back_m": 0.04640603566529495,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.41064929962158203,
+        -0.046163130551576614,
+        1.564910888671875
+      ],
+      "grip_error_m": 2.772026534719115e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.92225595360011,
+        "bend_deg": 67.07039894173425,
+        "twist_deg": -64.91526149101715,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.41064929962158203,
+          -0.046163130551576614,
+          1.564910888671875
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4660368532615107
+    },
+    {
+      "frame": 54,
+      "donor_phase": 10.530968496286414,
+      "root_back_m": 0.03766803840877915,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4123002886772156,
+        -0.09579901397228241,
+        1.5699039697647095
+      ],
+      "grip_error_m": 3.1680303253932744e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.648909379705273,
+        "bend_deg": 59.19956870218729,
+        "twist_deg": -70.61711663393561,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4123002886772156,
+          -0.09579901397228241,
+          1.5699039697647095
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4662468691708317
+    },
+    {
+      "frame": 55,
+      "donor_phase": 10.847932414406403,
+      "root_back_m": 0.030370370370370388,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.41406238079071045,
+        -0.13934792578220367,
+        1.5740740299224854
+      ],
+      "grip_error_m": 2.908590629092326e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.107332928172845,
+        "bend_deg": 51.0437635306382,
+        "twist_deg": -74.85936868843908,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.41406238079071045,
+          -0.13934792578220367,
+          1.5740740299224854
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4671534100271257
+    },
+    {
+      "frame": 56,
+      "donor_phase": 11.198689129324967,
+      "root_back_m": 0.02480109739368996,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.41593408584594727,
+        -0.17546258866786957,
+        1.5772565603256226
+      ],
+      "grip_error_m": 3.0538293021796936e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.481218644639196,
+        "bend_deg": 43.92548438553311,
+        "twist_deg": -76.18316481003887,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.41593408584594727,
+          -0.17546258866786957,
+          1.5772565603256226
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4672886295172523
+    },
+    {
+      "frame": 57,
+      "donor_phase": 11.582843403652653,
+      "root_back_m": 0.02124828532235942,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4179137945175171,
+        -0.20279571413993835,
+        1.5792866945266724
+      ],
+      "grip_error_m": 3.29177409922697e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.25277556500326,
+        "bend_deg": 39.06711041313769,
+        "twist_deg": -77.4381797218582,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4179137945175171,
+          -0.20279571413993835,
+          1.5792866945266724
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4673701968270771
+    },
+    {
+      "frame": 58,
+      "donor_phase": 12.0,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.41999998688697815,
+        -0.2199999988079071,
+        1.5800000429153442
+      ],
+      "grip_error_m": 2.619385098106704e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.696005650362167,
+        "bend_deg": 36.49360098798427,
+        "twist_deg": -77.13439819239345,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.41999998688697815,
+          -0.2199999988079071,
+          1.5800000429153442
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4673810823109987
+    },
+    {
+      "frame": 59,
+      "donor_phase": 12.472031153379543,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.42421576380729675,
+        -0.2315288782119751,
+        1.5721131563186646
+      ],
+      "grip_error_m": 2.908590629092326e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 21.948678981041883,
+        "bend_deg": 39.845835274804465,
+        "twist_deg": -79.61803088172566,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.42421576380729675,
+          -0.2315288782119751,
+          1.5721131563186646
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.467188191251465
+    },
+    {
+      "frame": 60,
+      "donor_phase": 13.01539539736956,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4317813217639923,
+        -0.24252711236476898,
+        1.5504024028778076
+      ],
+      "grip_error_m": 3.6378370570342845e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 21.87525643298744,
+        "bend_deg": 48.19400581404969,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4317813217639923,
+          -0.24252711236476898,
+          1.5504024028778076
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.466953780461564
+    },
+    {
+      "frame": 61,
+      "donor_phase": 13.621576942429202,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.44149094820022583,
+        -0.25268450379371643,
+        1.5177923440933228
+      ],
+      "grip_error_m": 2.7476383618393204e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 22.758431324263558,
+        "bend_deg": 57.77745678706909,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.44149094820022583,
+          -0.25268450379371643,
+          1.5177923440933228
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4667589588720942
+    },
+    {
+      "frame": 62,
+      "donor_phase": 14.282059999017633,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4521389305591583,
+        -0.26169076561927795,
+        1.4772073030471802
+      ],
+      "grip_error_m": 2.950279395762582e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.434212007375127,
+        "bend_deg": 67.56785267654175,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4521389305591583,
+          -0.26169076561927795,
+          1.4772073030471802
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.466588895401354
+    },
+    {
+      "frame": 63,
+      "donor_phase": 14.988328777594011,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4625195562839508,
+        -0.2692357003688812,
+        1.4315720796585083
+      ],
+      "grip_error_m": 2.2696772533249583e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.03364769897504,
+        "bend_deg": 76.21566333400943,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4625195562839508,
+          -0.2692357003688812,
+          1.4315720796585083
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4664721633596287
+    },
+    {
+      "frame": 64,
+      "donor_phase": 15.731867488617493,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4714271128177643,
+        -0.27500903606414795,
+        1.3838109970092773
+      ],
+      "grip_error_m": 2.682209014892578e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.061068680023258,
+        "bend_deg": 83.71568678102963,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4714271128177643,
+          -0.27500903606414795,
+          1.3838109970092773
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4664792181504849
+    },
+    {
+      "frame": 65,
+      "donor_phase": 16.50416034254723,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.477655827999115,
+        -0.2787005603313446,
+        1.3368487358093262
+      ],
+      "grip_error_m": 2.1490760299348766e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.078010451121678,
+        "bend_deg": 89.19276234349233,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.477655827999115,
+          -0.2787005603313446,
+          1.3368487358093262
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.466625648759683
+    },
+    {
+      "frame": 66,
+      "donor_phase": 17.296691549842393,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.47999998927116394,
+        -0.2800000011920929,
+        1.293609857559204
+      ],
+      "grip_error_m": 2.950279395762582e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.841659361305467,
+        "bend_deg": 93.2639710862083,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.47999998927116394,
+          -0.2800000011920929,
+          1.293609857559204
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4668850377222074
+    },
+    {
+      "frame": 67,
+      "donor_phase": 18.100945320962133,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4779421091079712,
+        -0.2788194417953491,
+        1.2570186853408813
+      ],
+      "grip_error_m": 2.0647654623614278e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.774828775464815,
+        "bend_deg": 96.08298488856946,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4779421091079712,
+          -0.2788194417953491,
+          1.2570186853408813
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4672180876555576
+    },
+    {
+      "frame": 68,
+      "donor_phase": 18.908405866365605,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.47252583503723145,
+        -0.2755555510520935,
+        1.2300000190734863
+      ],
+      "grip_error_m": 2.457562461863554e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.53277704393734,
+        "bend_deg": 99.36161045644388,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.47252583503723145,
+          -0.2755555510520935,
+          1.2300000190734863
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.467615467435774
+    },
+    {
+      "frame": 69,
+      "donor_phase": 19.71055739651197,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4648873507976532,
+        -0.2706249952316284,
+        1.2085959911346436
+      ],
+      "grip_error_m": 2.6151431761360534e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.840224337919633,
+        "bend_deg": 102.27690474986883,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4648873507976532,
+          -0.2706249952316284,
+          1.2085959911346436
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4680560020269273
+    },
+    {
+      "frame": 70,
+      "donor_phase": 20.498884121860385,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.45616278052330017,
+        -0.2644444406032562,
+        1.1871421337127686
+      ],
+      "grip_error_m": 2.6151431761360534e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.950547303116238,
+        "bend_deg": 105.18022694997771,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.45616278052330017,
+          -0.2644444406032562,
+          1.1871421337127686
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.468540430654155
+    },
+    {
+      "frame": 71,
+      "donor_phase": 21.264870252870004,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.44748827815055847,
+        -0.2574305534362793,
+        1.166002631187439
+      ],
+      "grip_error_m": 2.5288109106536417e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.70886003714216,
+        "bend_deg": 107.72387130804043,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.44748827815055847,
+          -0.2574305534362793,
+          1.166002631187439
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4690674141202902
+    },
+    {
+      "frame": 72,
+      "donor_phase": 22.0,
+      "root_back_m": 0.02,
+      "right_step_back_m": 0.3,
+      "target_grip": [
+        -0.4399999976158142,
+        -0.25,
+        1.1455419063568115
+      ],
+      "grip_error_m": 1.666000468656264e-07,
+      "aim_error_deg": 0.0,
+      "right_arm": {
+        "wrist_deg": 24.482544237969698,
+        "bend_deg": 110.34684019794075,
+        "twist_deg": -80.0,
+        "reach_shortfall_m": 0.0,
+        "target_correction_m": 0.0,
+        "feasible_target": [
+          -0.4399999976158142,
+          -0.25,
+          1.1455419063568115
+        ]
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4696353066324925
+    },
+    {
+      "frame": 73,
+      "donor_phase": 22.74475690271632,
+      "root_back_m": 0.01990656,
+      "right_step_back_m": 0.2985984,
+      "target_grip": [
+        -0.44117599725723267,
+        -0.24733348190784454,
+        1.1463981866836548
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 0.2873553965316923,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.44117599725723267,
+          -0.24733348190784454,
+          1.1463981866836548
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4702671258910394
+    },
+    {
+      "frame": 74,
+      "donor_phase": 23.54067361644768,
+      "root_back_m": 0.01963648,
+      "right_step_back_m": 0.2945472,
+      "target_grip": [
+        -0.44171640276908875,
+        -0.24677099287509918,
+        1.1463356018066406
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 1.394514066591097,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.44171640276908875,
+          -0.24677099287509918,
+          1.1463356018066406
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.470978154505667
+    },
+    {
+      "frame": 75,
+      "donor_phase": 24.380808025597382,
+      "root_back_m": 0.01920512,
+      "right_step_back_m": 0.28807679999999997,
+      "target_grip": [
+        -0.4415789246559143,
+        -0.2480766475200653,
+        1.1454479694366455
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 3.360860535118947,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.4415789246559143,
+          -0.2480766475200653,
+          1.1454479694366455
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4705841636586348
+    },
+    {
+      "frame": 76,
+      "donor_phase": 25.258218014568723,
+      "root_back_m": 0.01862784,
+      "right_step_back_m": 0.2794176,
+      "target_grip": [
+        -0.4406319260597229,
+        -0.2510454058647156,
+        1.1438413858413696
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 6.081959021910779,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.4406319260597229,
+          -0.2510454058647156,
+          1.1438413858413696
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.471499479610281
+    },
+    {
+      "frame": 77,
+      "donor_phase": 26.165961467764994,
+      "root_back_m": 0.017920000000000002,
+      "right_step_back_m": 0.2688,
+      "target_grip": [
+        -0.43867790699005127,
+        -0.2555138170719147,
+        1.1416409015655518
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 9.466370689618165,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.43867790699005127,
+          -0.2555138170719147,
+          1.1416409015655518
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4724813464157973
+    },
+    {
+      "frame": 78,
+      "donor_phase": 27.097096269589485,
+      "root_back_m": 0.01709696,
+      "right_step_back_m": 0.2564544,
+      "target_grip": [
+        -0.43553316593170166,
+        -0.2612362205982208,
+        1.1389827728271484
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 13.416406544193585,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.43553316593170166,
+          -0.2612362205982208,
+          1.1389827728271484
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4735199635229435
+    },
+    {
+      "frame": 79,
+      "donor_phase": 28.044680304445503,
+      "root_back_m": 0.01617408,
+      "right_step_back_m": 0.24261119999999997,
+      "target_grip": [
+        -0.43103426694869995,
+        -0.2679259181022644,
+        1.1360219717025757
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 17.82977511130599,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.43103426694869995,
+          -0.2679259181022644,
+          1.1360219717025757
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4734888698704054
+    },
+    {
+      "frame": 80,
+      "donor_phase": 29.001771456736336,
+      "root_back_m": 0.01516672,
+      "right_step_back_m": 0.2275008,
+      "target_grip": [
+        -0.42512550950050354,
+        -0.2751278877258301,
+        1.1329249143600464
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 22.588784547593246,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.42512550950050354,
+          -0.2751278877258301,
+          1.1329249143600464
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4747156892932494
+    },
+    {
+      "frame": 81,
+      "donor_phase": 29.961427610865275,
+      "root_back_m": 0.01409024,
+      "right_step_back_m": 0.2113536,
+      "target_grip": [
+        -0.41776567697525024,
+        -0.2825383245944977,
+        1.129862904548645
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 27.586905246344305,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.41776567697525024,
+          -0.2825383245944977,
+          1.129862904548645
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4759481649160673
+    },
+    {
+      "frame": 82,
+      "donor_phase": 30.91670665123562,
+      "root_back_m": 0.01296,
+      "right_step_back_m": 0.19439999999999996,
+      "target_grip": [
+        -0.4090639352798462,
+        -0.28972697257995605,
+        1.126998782157898
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 32.7074912369137,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.4090639352798462,
+          -0.28972697257995605,
+          1.126998782157898
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4761106281160574
+    },
+    {
+      "frame": 83,
+      "donor_phase": 31.860666462250663,
+      "root_back_m": 0.01179136,
+      "right_step_back_m": 0.17687039999999998,
+      "target_grip": [
+        -0.3992083966732025,
+        -0.29630208015441895,
+        1.124491572380066
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 37.83951096415369,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3992083966732025,
+          -0.29630208015441895,
+          1.124491572380066
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.477396879244703
+    },
+    {
+      "frame": 84,
+      "donor_phase": 32.7863649283137,
+      "root_back_m": 0.01059968,
+      "right_step_back_m": 0.1589952,
+      "target_grip": [
+        -0.3885018229484558,
+        -0.3012266457080841,
+        1.1229854822158813
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 42.84547955026109,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3885018229484558,
+          -0.3012266457080841,
+          1.1229854822158813
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4786464143716576
+    },
+    {
+      "frame": 85,
+      "donor_phase": 33.68685993382803,
+      "root_back_m": 0.00940032,
+      "right_step_back_m": 0.14100479999999999,
+      "target_grip": [
+        -0.3768797814846039,
+        -0.3048655092716217,
+        1.122581124305725
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 47.703284257797996,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3768797814846039,
+          -0.3048655092716217,
+          1.122581124305725
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4789018408099601
+    },
+    {
+      "frame": 86,
+      "donor_phase": 34.55520936319695,
+      "root_back_m": 0.008208639999999998,
+      "right_step_back_m": 0.12312959999999996,
+      "target_grip": [
+        -0.3646209239959717,
+        -0.30738943815231323,
+        1.1231588125228882
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 52.359123686672206,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3646209239959717,
+          -0.30738943815231323,
+          1.1231588125228882
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.480257143435316
+    },
+    {
+      "frame": 87,
+      "donor_phase": 35.384471100823745,
+      "root_back_m": 0.007040000000000002,
+      "right_step_back_m": 0.10560000000000003,
+      "target_grip": [
+        -0.3520755171775818,
+        -0.3089273273944855,
+        1.1245795488357544
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 56.75558668181518,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3520755171775818,
+          -0.3089273273944855,
+          1.1245795488357544
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.480619585755976
+    },
+    {
+      "frame": 88,
+      "donor_phase": 36.167703031111714,
+      "root_back_m": 0.005909760000000004,
+      "right_step_back_m": 0.08864640000000006,
+      "target_grip": [
+        -0.33957862854003906,
+        -0.3096463084220886,
+        1.1267220973968506
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 60.84572252287226,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.33957862854003906,
+          -0.3096463084220886,
+          1.1267220973968506
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4821492519285475
+    },
+    {
+      "frame": 89,
+      "donor_phase": 36.897963038464155,
+      "root_back_m": 0.004833279999999998,
+      "right_step_back_m": 0.07249919999999996,
+      "target_grip": [
+        -0.3274519741535187,
+        -0.3097105622291565,
+        1.1295127868652344
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 64.602114830515,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3274519741535187,
+          -0.3097105622291565,
+          1.1295127868652344
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4837552254806412
+    },
+    {
+      "frame": 90,
+      "donor_phase": 37.56830900728437,
+      "root_back_m": 0.003825919999999996,
+      "right_step_back_m": 0.057388799999999934,
+      "target_grip": [
+        -0.31595921516418457,
+        -0.30940955877304077,
+        1.132665753364563
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 67.95685103382597,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.31595921516418457,
+          -0.30940955877304077,
+          1.132665753364563
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4844697411520875
+    },
+    {
+      "frame": 91,
+      "donor_phase": 38.171798821975635,
+      "root_back_m": 0.002903039999999999,
+      "right_step_back_m": 0.04354559999999998,
+      "target_grip": [
+        -0.3054322600364685,
+        -0.3086976706981659,
+        1.1360771656036377
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 70.87069852621262,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.3054322600364685,
+          -0.3086976706981659,
+          1.1360771656036377
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4862721078764687
+    },
+    {
+      "frame": 92,
+      "donor_phase": 38.70149036694125,
+      "root_back_m": 0.0020799999999999976,
+      "right_step_back_m": 0.03119999999999996,
+      "target_grip": [
+        -0.29617151618003845,
+        -0.30762970447540283,
+        1.1396756172180176
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 73.35000938360307,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.29617151618003845,
+          -0.30762970447540283,
+          1.1396756172180176
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.488152214258887
+    },
+    {
+      "frame": 93,
+      "donor_phase": 39.15044152658453,
+      "root_back_m": 0.0013721599999999955,
+      "right_step_back_m": 0.020582399999999935,
+      "target_grip": [
+        -0.2884589433670044,
+        -0.3061712682247162,
+        1.1433684825897217
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 75.40287738016376,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.2884589433670044,
+          -0.3061712682247162,
+          1.1433684825897217
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.490137598487306
+    },
+    {
+      "frame": 94,
+      "donor_phase": 39.511710185308736,
+      "root_back_m": 0.0007948800000000001,
+      "right_step_back_m": 0.0119232,
+      "target_grip": [
+        -0.2825768291950226,
+        -0.3043098747730255,
+        1.1471465826034546
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 77.06968259426782,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.2825768291950226,
+          -0.3043098747730255,
+          1.1471465826034546
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4923065078374573
+    },
+    {
+      "frame": 95,
+      "donor_phase": 39.778354227517184,
+      "root_back_m": 0.0003635199999999994,
+      "right_step_back_m": 0.005452799999999991,
+      "target_grip": [
+        -0.27884018421173096,
+        -0.3018505871295929,
+        1.1510634422302246
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 78.3940084630091,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.27884018421173096,
+          -0.3018505871295929,
+          1.1510634422302246
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4947902267798603
+    },
+    {
+      "frame": 96,
+      "donor_phase": 39.94343153761318,
+      "root_back_m": 9.344000000000019e-05,
+      "right_step_back_m": 0.0014016000000000028,
+      "target_grip": [
+        -0.2777484059333801,
+        -0.29834604263305664,
+        1.1555067300796509
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 79.4632062756829,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.2777484059333801,
+          -0.29834604263305664,
+          1.1555067300796509
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.4979502903283375
+    },
+    {
+      "frame": 97,
+      "donor_phase": 40.0,
+      "root_back_m": 0.0,
+      "right_step_back_m": 0.0,
+      "target_grip": [
+        -0.2824608385562897,
+        -0.2890032231807709,
+        1.165000319480896
+      ],
+      "grip_error_m": 0.0,
+      "aim_error_deg": 80.90973788905404,
+      "right_arm": {
+        "recovery": "whole-arm shortest-path blend to exact initial grip",
+        "feasible_target": [
+          -0.2824608385562897,
+          -0.2890032231807709,
+          1.165000319480896
+        ],
+        "target_correction_m": 0
+      },
+      "leg_reach_errors": {
+        "l": 0.0,
+        "r": 0.0
+      },
+      "shield_top_z": 1.505486617977787
+    }
+  ],
+  "status": "Complete offline backward-step/backswing throw candidate with fresh preservation and sampled contact checks; complete multi-angle media inspected; author review pending; not exported or installed",
+  "author_review": "pending",
+  "checks": {
+    "sampled_held_weapon_contacts": 0,
+    "sampled_spare_shield_helmet_body_contacts": 0,
+    "held_weapon_samples": 193,
+    "body_gear_samples": 97,
+    "loop_pose_error_degrees": 0.0,
+    "max_actual_right_wrist_deviation_deg": 24.95052616839021,
+    "unchanged_mesh_signatures": 79,
+    "unchanged_material_node_signatures": 85,
+    "unchanged_native_bind_bones": 70,
+    "source_files_unchanged": true,
+    "scope": "Named evaluated triangle samples and actual pose measurements; not continuous collision freedom or anatomical certification"
+  },
+  "media": {
+    "quarter": {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_throw_quarter.gif",
+      "sha256": "df7284fb04145e32057e0a0d36b07385e73224aa17e4edbc774a16fadc51cca9",
+      "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+      "frames": 48,
+      "duration_ms": 2400,
+      "source_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        83,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "decoded_pixels_checked_by": "compose.py",
+      "agent_review": "All decoded phase sheets inspected; not author approval"
+    },
+    "throw_side": {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_throw_throw_side.gif",
+      "sha256": "053a5fd3fe3f0d4c8db25816046d6999cc3e5058cdbe60afb30228ea53d5c01d",
+      "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+      "frames": 48,
+      "duration_ms": 2400,
+      "source_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        83,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "decoded_pixels_checked_by": "compose.py",
+      "agent_review": "All decoded phase sheets inspected; not author approval"
+    },
+    "side": {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_backswing_r75\\vanguard_backstep_throw_side.gif",
+      "sha256": "facc6dad6cc66a9ae8c6e37e449e01400c1da3da28c32bce3e0ccce44e29ebdd",
+      "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+      "frames": 48,
+      "duration_ms": 2400,
+      "source_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65,
+        67,
+        69,
+        71,
+        73,
+        75,
+        77,
+        79,
+        81,
+        83,
+        85,
+        87,
+        89,
+        91,
+        93,
+        95
+      ],
+      "decoded_pixels_checked_by": "compose.py",
+      "agent_review": "All decoded phase sheets inspected; not author approval"
+    }
+  },
+  "visual_review": "Complete three-view phase sheets and front/rear key poses inspected; author verdict pending",
+  "installed_in_game": false
+}

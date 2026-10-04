@@ -1,0 +1,35 @@
+{
+  "scene_sha256": "2887d5ffc9fad2e8cb8f72190d70425b4c9115caaede3a403d08bece3e1d89eb",
+  "view": "rear",
+  "elevation_degrees": 23,
+  "orthographic_scale": 3.7,
+  "resolution": [
+    512,
+    512
+  ],
+  "samples": 10,
+  "device": "CPU",
+  "cpu_threads": 2,
+  "bounds": [
+    {
+      "frame": 30,
+      "minimum_normalized_xy": 0.1437874138355255,
+      "maximum_normalized_xy": 0.6484650373458862
+    },
+    {
+      "frame": 57,
+      "minimum_normalized_xy": 0.14363721013069153,
+      "maximum_normalized_xy": 0.7463930249214172
+    },
+    {
+      "frame": 66,
+      "minimum_normalized_xy": 0.14364023506641388,
+      "maximum_normalized_xy": 0.6395484805107117
+    },
+    {
+      "frame": 97,
+      "minimum_normalized_xy": 0.1741086095571518,
+      "maximum_normalized_xy": 0.6357510685920715
+    }
+  ]
+}
