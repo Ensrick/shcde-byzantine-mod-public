@@ -1,0 +1,344 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-03T23:55:17.308627+00:00",
+  "unit": "sentinel",
+  "request": "Recurved concave parts must open into a convex full-draw silhouette",
+  "action_family": "bow",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/upward_shot_r28/Sentinel_Upward_Bow_R28.blend",
+    "sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
+    "reason": "Current upward preview R28 and latest author bow deformation correction; retain approved R27 body/draw history"
+  },
+  "reference": {
+    "id": "kaykit_knight",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "actions": [
+      "2H_Ranged_Shooting"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/reference_workflow/cases/sentinel-bow-continuity-r23/reference_kaykit/2H_Ranged_Shooting_complete_samples.jpg",
+        "sha256": "126dd31cabc2f0f5327dbb814e3011b4e857979e1e1e7e40f79f8dc3b4b2d3b0",
+        "source_sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Human-authored KayKit source aims/recoils with both hands forward as for a firearm; no bow draw, jaw anchor or archery release. Original complete sampled sequence opened; not a watched movie.",
+    "adaptation_plan": "Existing historical KayKit audition remains rejected firearm donor; no new retarget. Exact R28 native body/prop motion preserved. Bow-only progressive opening adapted from existing human-provided recurve geometry and requested silhouette; primary references described in CONTRACT.md with explicit pixel gap."
+  },
+  "allowed_changes": [
+    "Bow limb deformation distribution; smooth opening of reverse curves into convex loaded silhouette",
+    "Dependent fixed-length string/contact solution with new explicit total-turn bracket",
+    "Scoped RAM review adapter only"
+  ],
+  "protected_details": [
+    "All170 existing source actions and native assets/materials/UVs/weights/rest/mounts",
+    "Exact complete R28 body/fingers/feet/bow grip/arrow/nock and timing",
+    "Braced bow shape, fixed grip, fixed string portions and120 centreline segments per limb",
+    "Historical approved R27 level shot unchanged; no sprites/export/install"
+  ],
+  "candidate": {
+    "path": "art/sentinel/review/recurve_unwind_r29/Sentinel_Recurve_Opening_R29.blend",
+    "sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+    "equipment_recipe": {
+      "path": "art/sentinel/review/recurve_unwind_r29/bow.py",
+      "sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e"
+    }
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/fixed_views_phases.jpg",
+      "sha256": "a393a2b8bba23e0ef008ff359bfdf2b77c00cb2f7bf1a1e1ef34bc1f106f17a5",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/decoded_close_complete.jpg",
+      "sha256": "ffff168175a8ad82b5daaf50bc846c5aa86e01fd15b34b27b1ae3d676b414112",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/decoded_front_complete.jpg",
+      "sha256": "45f451f49798a125eacd110293e32c65c574ed3f7a06549f268f3d701fed2e5c",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/decoded_left_complete.jpg",
+      "sha256": "3d732ff3608ed674fd1195d5d8efb6df4ee4713d42174dbf1030f4ac7658f431",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/decoded_right_complete.jpg",
+      "sha256": "ca22aa6ad7d9f5839553f23558dc0e09f52044e7d4829e6d3a0f9222f823c473",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/decoded_rear_complete.jpg",
+      "sha256": "8981fce3ca1460267020006c87b53faef8b156a16f7299ba240b55c365f94cd3",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/decoded_game_complete.jpg",
+      "sha256": "e22de36da334eec2bf544e5552603b2fe295c7ae405dc75798cebe2532dd45c1",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/before_after_bow.jpg",
+      "sha256": "f40da5be29724923390bb0c103f1ccd69252e5720300ab60677d3f17adf54355",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "contact"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/release_neighborhood.jpg",
+      "sha256": "5e98d03a401d8b1f57ccb90aec5b6d7602b19193ce7614e4d90f7f7ed577abad",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "contact",
+        "follow_through"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/recurve_unwind_r29/out/game_complete_pixel_zoom.jpg",
+      "sha256": "d2e18c3085bb7261665e84c6f0ebcfc9cf406834a5bc3b7dcd282ab45120cdf2",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 471,
+      "values": {
+        "source_actions": 170,
+        "native_matrix_max_error": 0,
+        "control_max_error": 0
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "report": {
+        "path": "art/sentinel/review/recurve_unwind_r29/saved_scene_audit.json",
+        "sha256": "1e01d25ebc3b7c25bbe300bf6f4601a6e3a457e3c677cced105b6e63457011bb"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 471,
+      "values": {
+        "centreline_segment_error_m": 1.1102230246251565e-16,
+        "grip_error_m": 0.0,
+        "braced_error_m": 2.384185793236071e-08,
+        "loaded_reverse_turn_rad": 0,
+        "max_halfstep_local_mesh_displacement_m": 0.03233994609936282
+      },
+      "limitations": "Fixed centreline segment lengths and geometric string constraints, not material stiffness/strain/force validation. Local vertex displacement is sampled continuity, not swept collision.",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "report": {
+        "path": "art/sentinel/review/recurve_unwind_r29/bow_geometry_audit.json",
+        "sha256": "b6e722454aa5f736449ca97bf53d05011f272884916f3c0f4903798fcfae33c5"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 471,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "arrow_pairs": 0,
+        "sole_min_m": 0.00015393737703561783,
+        "string_length_error_m": 5.029152262414627e-07
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "report": {
+        "path": "art/sentinel/review/recurve_unwind_r29/audit.json",
+        "sha256": "a67f2f131c690681e1fd878ed30283ad8ed5a28bd5f279de0053a217d8f7c2c0"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 231,
+      "values": {
+        "palm_axis_error_m": 3.293158161997166e-05,
+        "bow_pass_axis_error_m": 0.00033007215007556536,
+        "shaft_vertex_count": 40
+      },
+      "limitations": "Completed arrow placement from phase7 through release. Preceding arrow turning interval retained in the complete audit; its first half-frame after nominal phase6.75 has1.30mm axis error as dense keys finish the turn. No tolerance widened and no sample deleted from the full contact or alignment data.",
+      "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+      "report": {
+        "path": "art/sentinel/review/recurve_unwind_r29/alignment_summary.json",
+        "sha256": "c9adc50cd72062d3c5472316c82f38787f8ba8152370c665b0f5c8a3f7dbe6fc"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+    "reviewer": "Codex sampled complete decoded colored frame sheets; no watched GIF playback claimed",
+    "observations": [
+      "Outer reverse curves progressively open during draw into a coherent convex loaded profile; braced shape restored through recovery.",
+      "Complete119 decoded samples in each of six fixed views reviewed, plus nine phase columns and same-camera old/new loaded bow.",
+      "Largest local tip displacement neighborhood2.8167-2.825s covered by expanded2.733-2.900s release sheet; rapid recoil follows source nock timing without an isolated reversal or detached tip.",
+      "Source full-body stance, profile foot separation, straight arrow, draw-face anchor and fingers retained; this correction only evaluates new bow silhouette and sampled interference.",
+      "Production-camera full action viewed at original pixel content with cropped zoom; no sprite atlas exported or game playback tested."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "f0060472b9f4967ae28675cc6ef8447c7544c5d9ff22a60b572a8704d57db65b",
+    "evidence": null
+  },
+  "human_bow_reference": {
+    "model": "Recurve Bow by formidabelt",
+    "url": "https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc",
+    "prepared_source": "art/shared_gear/recurve_bow/_source/prepared/recurve_bow.blend",
+    "prepared_sha256": "c53850dce782b6813a3a75a712cabc8f050328a36acd0fb98eaae48fa5ba2410",
+    "access": "Human-provided geometry inspected in actual colored bow previews; RAM-only licensed adapter",
+    "primary_text": [
+      "https://www.worldarchery.sport/sport/equipment/recurve",
+      "https://www.borderbows.com/uploads/Covert%20Hunter.pdf"
+    ],
+    "reference_gap": "Border PDF diagrams could not be inspected; no universal all-recurve or material-force claim."
+  }
+}
