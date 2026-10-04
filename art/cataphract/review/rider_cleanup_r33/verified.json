@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "original_source_hash_unchanged": true,
+    "all_original_mesh_geometry_uv_skin_weights_unchanged": true,
+    "retained_nonhelmet_materials_unchanged": true,
+    "save_pruned_unused_original_materials": [],
+    "rig_rest_unchanged": true,
+    "arm_wrist_and_right_hand_pose_unchanged": true,
+    "native_left_digit_basis_identity": true,
+    "left_visible_region_vertices": 1461,
+    "restored_mask_vertices": 518,
+    "neck_patch_hidden_only": true,
+    "lower_mail_slit_liner_retained": true,
+    "coverage": "Static equipped candidate. Visual multi-angle proof; no animation or game claim.",
+    "approved_shield_library_unchanged": true
+  },
+  "base_candidate": "art\\cataphract\\review\\rider_cleanup_r33\\_work\\cataphract_rider_cleanup_r33.blend",
+  "mounted_candidate": "art\\cataphract\\review\\rider_cleanup_r33\\_work\\cataphract_rider_cleanup_r33_mounted.blend",
+  "mounted_sha256": "a70b1b335e451d5cf7dec44a928c909410d15662ee4e02d9847cad9ad8b2d83e",
+  "shield": {
+    "key": "almond_kite/chi_rho_gold",
+    "objects": {
+      "anchor": "Cataphract_Shield_Anchor",
+      "board": "Cataphract_Variant_Board",
+      "paint": "Cataphract_Variant_Paint"
+    },
+    "library": "art\\cataphract\\review\\shield_local_fillet_r31\\_work\\chi_rho_gold.blend",
+    "library_sha256": "a57cb8477a88a5a8a3ef2b7eff834a17a5b13cf20d4b096ef2b5633e920c0354",
+    "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\chi_rho_gold.blend",
+    "source_library_sha256": "ce8d71952afdeae69474d3495c832db151a3ccfef5eee11a254eabdb95e2482c",
+    "boss_removed": true
+  },
+  "views": [
+    {
+      "label": "arm_front",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\arm_front.png",
+      "sha256": "505ec222f383727ebf4c416fd047835f67817299078472aaf381a7f4ad204ad3"
+    },
+    {
+      "label": "arm_side",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\arm_side.png",
+      "sha256": "f2a7963e1eacf9e2f06c8a673248b315c2773ef99520fa226e15449d5f4cac8e"
+    },
+    {
+      "label": "arm_quarter",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\arm_quarter.png",
+      "sha256": "9062ccf6991550d336bfd0b1db4753201100e2b859355f75671328b9d4bc624d"
+    },
+    {
+      "label": "mounted_front",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\mounted_front.png",
+      "sha256": "bd23e50e5094b691577316fb10a407be5779e2f3c7a1a3037372e9423faf3e94"
+    },
+    {
+      "label": "mounted_quarter",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\mounted_quarter.png",
+      "sha256": "5fc13413616a8aaeea0b9166bb8d4210c8a070213c6c06a18103544d246cd145"
+    },
+    {
+      "label": "mounted_side",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\mounted_side.png",
+      "sha256": "bdc46b59f25d9f3fd44b26d10ebecaed5e0edb0f2faa6d5eef3e0206779f6c4f"
+    },
+    {
+      "label": "mounted_back",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\mounted_back.png",
+      "sha256": "11befda7bee76a79fc6460017184d6e26910d284edc4e5e464b4ab1da874085a"
+    },
+    {
+      "label": "native_size_material",
+      "path": "art\\cataphract\\review\\rider_cleanup_r33\\native_size_material.png",
+      "sha256": "2aa49c37a3dd44dbf07c8168d038801ab2e510628dcb3e19242727a62d6538c2"
+    }
+  ],
+  "author_review": "pending"
+}

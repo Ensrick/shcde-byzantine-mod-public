@@ -1,0 +1,1962 @@
+{
+  "hands": {
+    "groups": [
+      "root",
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "neck_01",
+      "Head",
+      "clavicle_l",
+      "upperarm_l",
+      "lowerarm_l",
+      "hand_l",
+      "index_01_l",
+      "index_02_l",
+      "index_03_l",
+      "index_04_leaf_l",
+      "middle_01_l",
+      "middle_02_l",
+      "middle_03_l",
+      "middle_04_leaf_l",
+      "pinky_01_l",
+      "pinky_02_l",
+      "pinky_03_l",
+      "pinky_04_leaf_l",
+      "ring_01_l",
+      "ring_02_l",
+      "ring_03_l",
+      "ring_04_leaf_l",
+      "thumb_01_l",
+      "thumb_02_l",
+      "thumb_03_l",
+      "thumb_04_leaf_l",
+      "clavicle_r",
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r",
+      "index_01_r",
+      "index_02_r",
+      "index_03_r",
+      "index_04_leaf_r",
+      "middle_01_r",
+      "middle_02_r",
+      "middle_03_r",
+      "middle_04_leaf_r",
+      "pinky_01_r",
+      "pinky_02_r",
+      "pinky_03_r",
+      "pinky_04_leaf_r",
+      "ring_01_r",
+      "ring_02_r",
+      "ring_03_r",
+      "ring_04_leaf_r",
+      "thumb_01_r",
+      "thumb_02_r",
+      "thumb_03_r",
+      "thumb_04_leaf_r",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ball_leaf_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ball_leaf_r",
+      "Varangian_Armour_Shown",
+      "CAT_R1_ARM_R_Twist"
+    ],
+    "modifiers": [
+      {
+        "name": "Varangian_Armour_Shown_Only",
+        "type": "MASK",
+        "vertex_group": "Varangian_Armour_Shown",
+        "invert_vertex_group": false,
+        "threshold": 0.0,
+        "use_smooth": false
+      },
+      {
+        "name": "Cataphract_native_shared_rig_R2",
+        "type": "ARMATURE"
+      }
+    ],
+    "mask_weight_counts": {
+      "0": 0,
+      "1": 2032
+    }
+  },
+  "bones": {
+    "upperarm_l": {
+      "basis": [
+        [
+          0.16160809993743896,
+          -0.005957926623523235,
+          -0.9868369698524475,
+          -2.421438694000244e-08
+        ],
+        [
+          0.2262207418680191,
+          0.9735773801803589,
+          0.031168878078460693,
+          1.1548399925231934e-07
+        ],
+        [
+          0.960576593875885,
+          -0.22828014194965363,
+          0.15868574380874634,
+          -2.5704503059387207e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "lowerarm_l": {
+      "basis": [
+        [
+          0.6540030837059021,
+          -0.6711886525154114,
+          -0.3489780128002167,
+          2.4959444999694824e-07
+        ],
+        [
+          0.7552481293678284,
+          0.5528625845909119,
+          0.3520553410053253,
+          1.1175870895385742e-07
+        ],
+        [
+          -0.04335864260792732,
+          -0.4938102960586548,
+          0.8684880137443542,
+          1.9371509552001953e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "hand_l": {
+      "basis": [
+        [
+          0.9020775556564331,
+          -0.00040944633656181395,
+          0.43157437443733215,
+          8.940696716308594e-08
+        ],
+        [
+          -0.03479709476232529,
+          0.9966750144958496,
+          0.07367852330207825,
+          -3.0547380447387695e-07
+        ],
+        [
+          -0.4301694631576538,
+          -0.08148126304149628,
+          0.8990637063980103,
+          1.4901161193847656e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "index_01_l": {
+      "basis": [
+        [
+          0.9916723966598511,
+          0.12437137216329575,
+          0.03342777118086815,
+          6.109476089477539e-07
+        ],
+        [
+          -0.12437132745981216,
+          0.8574877977371216,
+          0.4992455542087555,
+          2.9802322387695312e-08
+        ],
+        [
+          0.033427949994802475,
+          -0.4992455244064331,
+          0.8658153414726257,
+          -4.842877388000488e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "index_02_l": {
+      "basis": [
+        [
+          0.9998348951339722,
+          0.018115539103746414,
+          0.0014938811073079705,
+          -2.980232238769531e-07
+        ],
+        [
+          -0.018115544691681862,
+          0.9863277077674866,
+          0.1637977957725525,
+          -1.7136335372924805e-07
+        ],
+        [
+          0.001493828953243792,
+          -0.16379781067371368,
+          0.9864928126335144,
+          1.4156103134155273e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "index_03_l": {
+      "basis": [
+        [
+          0.9994538426399231,
+          -0.03293529897928238,
+          -0.002701912773773074,
+          9.685754776000977e-08
+        ],
+        [
+          0.03293529897928238,
+          0.9860869646072388,
+          0.16293461620807648,
+          -1.4901161193847656e-07
+        ],
+        [
+          -0.0027019798289984465,
+          -0.16293460130691528,
+          0.9866331815719604,
+          -2.9802322387695312e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "index_04_leaf_l": {
+      "basis": [
+        [
+          1.0000001192092896,
+          -7.450578820566989e-09,
+          6.332992086299782e-08,
+          -8.940696716308594e-08
+        ],
+        [
+          7.450577044210149e-09,
+          1.0000001192092896,
+          3.352760913344355e-08,
+          -2.0116567611694336e-07
+        ],
+        [
+          -6.332993507385254e-08,
+          -3.3527616238870905e-08,
+          0.9999999403953552,
+          1.4901161193847656e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "middle_01_l": {
+      "basis": [
+        [
+          0.9993395805358887,
+          0.03623149171471596,
+          0.002774249529466033,
+          -2.1606683731079102e-07
+        ],
+        [
+          -0.03623150289058685,
+          0.9876858592033386,
+          0.15219566226005554,
+          0.0
+        ],
+        [
+          0.0027741899248212576,
+          -0.15219566226005554,
+          0.9883463382720947,
+          -3.725290298461914e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "middle_02_l": {
+      "basis": [
+        [
+          0.9998390078544617,
+          0.01789877377450466,
+          0.0014473804039880633,
+          1.341104507446289e-07
+        ],
+        [
+          -0.01789877936244011,
+          0.986846387386322,
+          0.16066671907901764,
+          8.754432201385498e-08
+        ],
+        [
+          0.0014473953051492572,
+          -0.16066665947437286,
+          0.9870079159736633,
+          -2.2351741790771484e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "middle_03_l": {
+      "basis": [
+        [
+          0.9995156526565552,
+          -0.031015673652291298,
+          -0.002502279821783304,
+          9.685754776000977e-08
+        ],
+        [
+          0.031015669927001,
+          0.9865849018096924,
+          0.160274937748909,
+          -4.470348358154297e-08
+        ],
+        [
+          -0.0025023240596055984,
+          -0.1602749526500702,
+          0.9870690703392029,
+          -1.341104507446289e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "middle_04_leaf_l": {
+      "basis": [
+        [
+          1.0,
+          1.4901162614933128e-07,
+          2.2351743567128324e-08,
+          1.862645149230957e-07
+        ],
+        [
+          -1.4901161193847656e-07,
+          1.0000001192092896,
+          1.490115231206346e-08,
+          1.4901161193847656e-08
+        ],
+        [
+          -2.2351740014414645e-08,
+          -1.4901157641133977e-08,
+          1.0,
+          -2.5331974029541016e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "pinky_01_l": {
+      "basis": [
+        [
+          0.9909289479255676,
+          0.005829856265336275,
+          -0.13426141440868378,
+          -1.1920928955078125e-07
+        ],
+        [
+          0.10251093655824661,
+          0.6132365465164185,
+          0.7832195162773132,
+          -1.9371509552001953e-07
+        ],
+        [
+          0.08690004795789719,
+          -0.7898780107498169,
+          0.6070762276649475,
+          -3.725290298461914e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "pinky_02_l": {
+      "basis": [
+        [
+          0.9999144077301025,
+          -0.013071202673017979,
+          0.0004041613719891757,
+          1.4901161193847656e-08
+        ],
+        [
+          0.013071204535663128,
+          0.9980047345161438,
+          -0.0617714524269104,
+          2.2351741790771484e-08
+        ],
+        [
+          0.00040407199412584305,
+          0.0617714561522007,
+          0.9980902671813965,
+          -1.043081283569336e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "pinky_03_l": {
+      "basis": [
+        [
+          0.9982906579971313,
+          -0.05782066285610199,
+          -0.008516284637153149,
+          -1.6391277313232422e-07
+        ],
+        [
+          0.05782067030668259,
+          0.9558607935905457,
+          0.288074254989624,
+          -2.3096799850463867e-07
+        ],
+        [
+          -0.008516263216733932,
+          -0.288074254989624,
+          0.9575700759887695,
+          7.450580596923828e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "pinky_04_leaf_l": {
+      "basis": [
+        [
+          1.0,
+          9.685754065458241e-08,
+          -2.2351741790771484e-08,
+          -1.341104507446289e-07
+        ],
+        [
+          -9.685755486543712e-08,
+          0.9999998807907104,
+          5.2154071283894154e-08,
+          2.980232238769531e-07
+        ],
+        [
+          2.2351743567128324e-08,
+          -5.215405707303944e-08,
+          1.0000001192092896,
+          1.6391277313232422e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "ring_01_l": {
+      "basis": [
+        [
+          0.9990354180335999,
+          0.043770767748355865,
+          0.003556386334821582,
+          4.470348358154297e-08
+        ],
+        [
+          -0.04377076029777527,
+          0.985924482345581,
+          0.16136007010936737,
+          -8.940696716308594e-08
+        ],
+        [
+          0.003556526033207774,
+          -0.16136008501052856,
+          0.9868890643119812,
+          2.7194619178771973e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "ring_02_l": {
+      "basis": [
+        [
+          0.999771773815155,
+          0.021280832588672638,
+          0.0018071489175781608,
+          -1.1175870895385742e-07
+        ],
+        [
+          -0.02128083072602749,
+          0.9854546189308167,
+          0.16860179603099823,
+          -1.6763806343078613e-07
+        ],
+        [
+          0.0018071228405460715,
+          -0.16860179603099823,
+          0.9856827259063721,
+          -1.4156103134155273e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "ring_03_l": {
+      "basis": [
+        [
+          0.9992910027503967,
+          -0.03752363100647926,
+          -0.0031555036548525095,
+          8.195638656616211e-08
+        ],
+        [
+          0.037523627281188965,
+          0.9852508306503296,
+          0.16695080697536469,
+          9.685754776000977e-08
+        ],
+        [
+          -0.003155637765303254,
+          -0.1669507771730423,
+          0.9859603047370911,
+          1.1175870895385742e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "ring_04_leaf_l": {
+      "basis": [
+        [
+          0.9999998211860657,
+          7.45057393558568e-09,
+          8.195638656616211e-08,
+          2.2351741790771484e-08
+        ],
+        [
+          -7.45057526785331e-09,
+          1.0,
+          2.9802322387695312e-08,
+          -4.470348358154297e-08
+        ],
+        [
+          -8.19563723553074e-08,
+          -2.9802322387695312e-08,
+          1.0,
+          -8.940696716308594e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "thumb_01_l": {
+      "basis": [
+        [
+          1.0,
+          -1.0058283095304432e-07,
+          3.725290298461914e-08,
+          -4.470348358154297e-08
+        ],
+        [
+          1.0058284516389904e-07,
+          0.9999998807907104,
+          1.862644971595273e-08,
+          -1.9371509552001953e-07
+        ],
+        [
+          -3.725289943190546e-08,
+          -1.8626442610525373e-08,
+          1.0000001192092896,
+          3.129243850708008e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "thumb_02_l": {
+      "basis": [
+        [
+          0.99997478723526,
+          -0.007068955805152655,
+          -0.0006809214828535914,
+          5.960464477539063e-08
+        ],
+        [
+          0.007068946957588196,
+          0.9815862774848938,
+          0.19088910520076752,
+          -1.7136335372924805e-07
+        ],
+        [
+          -0.0006810034392401576,
+          -0.1908891350030899,
+          0.9816113710403442,
+          5.960464477539063e-08
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "thumb_03_l": {
+      "basis": [
+        [
+          0.991875171661377,
+          0.118594229221344,
+          0.04602782800793648,
+          8.195638656616211e-08
+        ],
+        [
+          -0.11859431862831116,
+          0.7311177253723145,
+          0.6718647480010986,
+          -6.705522537231445e-08
+        ],
+        [
+          0.04602750763297081,
+          -0.6718648076057434,
+          0.7392423152923584,
+          -1.4808028936386108e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    },
+    "thumb_04_leaf_l": {
+      "basis": [
+        [
+          1.0000001192092896,
+          6.146729703004894e-08,
+          1.7462293833148124e-09,
+          -3.986060619354248e-07
+        ],
+        [
+          -6.146728992462158e-08,
+          1.000000238418579,
+          9.372161002829671e-08,
+          1.341104507446289e-07
+        ],
+        [
+          -1.7462236101550843e-09,
+          -9.372161713372407e-08,
+          1.0000001192092896,
+          -2.3702159523963928e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_mode": "QUATERNION",
+      "constraints": []
+    }
+  },
+  "objects": {
+    "CC0_Head_Only": {
+      "materials": [
+        "Cataphract_Coif"
+      ],
+      "vertices": 1603
+    },
+    "Byzantine_Mail_Gorget": {
+      "materials": [
+        "mail"
+      ],
+      "vertices": 68
+    },
+    "Cataphract_Helmet": {
+      "materials": [
+        "Cataphract_Helmet_Steel",
+        "Cataphract_Helmet_Scales"
+      ],
+      "vertices": 2206
+    },
+    "Cataphract_Varangian_Torso_R1": {
+      "materials": [
+        "varangian_armour_torso_gold_trim",
+        "Varangian_Padded_Team"
+      ],
+      "vertices": 4304
+    },
+    "Cataphract_Varangian_Gloved_Hands_R2": {
+      "materials": [
+        "Varangian_Armour_Glove",
+        "Varangian_Armour_Glove"
+      ],
+      "vertices": 3315
+    }
+  },
+  "materials": {
+    "mail": {
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.1259673833847046,
+              0.13286831974983215,
+              0.1473190039396286,
+              1.0
+            ],
+            "Metallic": 0.44999998807907104,
+            "Roughness": 0.699999988079071,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "mail_texture",
+          "type": "TEX_IMAGE",
+          "image": "chainmail_dark.png",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "mail_texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    "Cataphract_Helmet_Steel": {
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "Metallic": 0.8999999761581421,
+            "Roughness": 0.30000001192092896,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_basecolor_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_normal_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "image": null,
+          "inputs": {
+            "Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    "Cataphract_Helmet_Scales": {
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "Metallic": 0.8999999761581421,
+            "Roughness": 0.5,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_basecolor_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "sheffrator_helmet_normal_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "image": null,
+          "inputs": {
+            "Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    "varangian_armour_torso_gold_trim": {
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Varangian_Gold_Trim_Albedo",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_metallic_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_roughness_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_normal_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Math",
+          "type": "MATH",
+          "image": null,
+          "inputs": {
+            "Value": 0.5
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "image": null,
+          "inputs": {
+            "Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "Principled BSDF",
+          "Base Color"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Math",
+          "Value"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Mix",
+          "Factor"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.003",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ]
+      ]
+    },
+    "Varangian_Padded_Team": {
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_albedo_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_metallic_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_roughness_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "image": "varangian_armour_torso_normal_1024",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Math",
+          "type": "MATH",
+          "image": null,
+          "inputs": {
+            "Value": 0.5
+          }
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "image": null,
+          "inputs": {
+            "Factor": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "A": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "B": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0,
+            "Color": [
+              0.5,
+              0.5,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "RGB to BW",
+          "type": "RGBTOBW",
+          "image": null,
+          "inputs": {
+            "Color": [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ]
+          }
+        },
+        {
+          "name": "Math.001",
+          "type": "MATH",
+          "image": null,
+          "inputs": {
+            "Value": 0.5
+          }
+        },
+        {
+          "name": "Vector Math",
+          "type": "VECT_MATH",
+          "image": null,
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Scale": 1.0
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Math",
+          "Value"
+        ],
+        [
+          "Math",
+          "Value",
+          "Principled BSDF",
+          "Metallic"
+        ],
+        [
+          "Image Texture.001",
+          "Color",
+          "Mix",
+          "Factor"
+        ],
+        [
+          "Image Texture.002",
+          "Color",
+          "Mix",
+          "A"
+        ],
+        [
+          "Mix",
+          "Result",
+          "Principled BSDF",
+          "Roughness"
+        ],
+        [
+          "Image Texture.003",
+          "Color",
+          "Normal Map",
+          "Color"
+        ],
+        [
+          "Normal Map",
+          "Normal",
+          "Principled BSDF",
+          "Normal"
+        ],
+        [
+          "Image Texture",
+          "Color",
+          "RGB to BW",
+          "Color"
+        ],
+        [
+          "RGB to BW",
+          "Val",
+          "Math.001",
+          "Value"
+        ],
+        [
+          "Math.001",
+          "Value",
+          "Vector Math",
+          "Vector"
+        ],
+        [
+          "Vector Math",
+          "Vector",
+          "Principled BSDF",
+          "Base Color"
+        ]
+      ]
+    },
+    "Varangian_Armour_Glove": {
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null,
+          "inputs": {
+            "Base Color": [
+              0.05087608844041824,
+              0.03565232828259468,
+              0.02833668701350689,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.6000000238418579,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        }
+      ],
+      "links": [
+        [
+          "Principled BSDF",
+          "BSDF",
+          "Material Output",
+          "Surface"
+        ]
+      ]
+    }
+  }
+}

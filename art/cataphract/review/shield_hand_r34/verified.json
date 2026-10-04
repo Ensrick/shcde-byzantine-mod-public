@@ -1,0 +1,38 @@
+{
+  "source_hash_unchanged": true,
+  "rig_rest_and_nonwrist_pose_exact": true,
+  "outside_left_hand_geometry_weights_exact": true,
+  "other_equipment_geometry_states_and_materials_exact": true,
+  "changed_hand_vertices": 1147,
+  "rigid_native_grip_vertices": 1054,
+  "blended_cuff_vertices": 93,
+  "forearm_to_hand_axis_deg": 1.8114293471372043,
+  "old_forearm_to_hand_axis_deg": 111.87711890659652,
+  "wrist_anchor_error_m": 1.0745380149674383e-07,
+  "scope": "Static shape, anatomical neutral alignment and neighboring gear review. Full-action/game checks remain pending.",
+  "views": [
+    {
+      "path": "art\\cataphract\\review\\shield_hand_r34\\mounted.png",
+      "sha256": "63f0f70e9c4295d6b9f34b166476066278c93003e987a2526ee8eee7121868d6"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_hand_r34\\arm_front.png",
+      "sha256": "ef3b83fb044e67eb25f27d9163acc5e045e8f8fac8a9f6668d32ed5149943320"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_hand_r34\\arm_side.png",
+      "sha256": "8d73c2916ac65a46e3bd45179185b1fe1a529a19e4b96f4154ac4dd0aa889b8e"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_hand_r34\\arm_quarter.png",
+      "sha256": "28c6b0c7c58e77092596c74aa6c8a78cbfa5b0110cbb206177ba01dfb5c97bde"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_hand_r34\\hand_inner_unobstructed.png",
+      "sha256": "c4fb2fda466eadc40b5a66ddba3caec6c953bb52d8c3798c8f3ea60ed43a0c17"
+    }
+  ],
+  "candidate": "art\\cataphract\\review\\shield_hand_r34\\_work\\cataphract_anatomical_wrist_r34.blend",
+  "candidate_sha256": "98b2df5623a233b75e9b6e3d7484e4ff584fe73a6606e573dc8fb2f8ee6a6ddc",
+  "author_review": "pending corrected hand review"
+}
