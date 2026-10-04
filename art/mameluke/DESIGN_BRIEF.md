@@ -2,6 +2,12 @@
 
 ## Current author direction
 
+**2026-10-04, queued Mameluke horse palette:** only five solid coat colors are
+allowed: **white, chestnut, dark brown, black and grey**. No patterned coats.
+This is specific to the Arabic Mameluke; do not inherit another unit's coat
+palette. Recorded in `horse_palette.json`. Texture variants/render review and
+game wiring are still queued; the R20 saved horse has not been recolored.
+
 **2026-10-04, R20 trouser material:** use latest Downloads reference
 `arabian-fabrics-001.webp` as the trouser pattern, with fixed ivory/yellow
 motifs and remaining colors mapped to shades of team color. R20 wraps only
