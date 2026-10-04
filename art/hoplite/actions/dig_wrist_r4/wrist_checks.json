@@ -1,0 +1,284 @@
+{
+  "before": {
+    "source": {
+      "source": "dig_grip_r3/dig.json",
+      "action": "SharedHuman_Dig_R3_Phases",
+      "sha256": "1920453ec2d3695d5d2c1a274c6b702322c2dbb9fbf534f7dc088bb19068ffa9",
+      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+      "px_per_m_builder": 57.37,
+      "grip_height_m": 1.15494585,
+      "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+    },
+    "rows": [
+      {
+        "phase": 1,
+        "forearm_axial_twist_deg": -88.38377161352398,
+        "full_wrist_rotation_deg": 10.867658276153504,
+        "palm_station_error_mm": 0.00045099097342555394,
+        "knuckle_row_signed_shaft_dot": 0.9999999172287062
+      },
+      {
+        "phase": 2,
+        "forearm_axial_twist_deg": -94.25596592622709,
+        "full_wrist_rotation_deg": 11.721065653510857,
+        "palm_station_error_mm": 0.00043187668163148876,
+        "knuckle_row_signed_shaft_dot": 1.0000000838190317
+      },
+      {
+        "phase": 3,
+        "forearm_axial_twist_deg": -94.26254447468278,
+        "full_wrist_rotation_deg": 17.74632727512136,
+        "palm_station_error_mm": 0.0003734220292014381,
+        "knuckle_row_signed_shaft_dot": 0.9999999166466296
+      },
+      {
+        "phase": 4,
+        "forearm_axial_twist_deg": -92.7650366135196,
+        "full_wrist_rotation_deg": 22.663351430309568,
+        "palm_station_error_mm": 0.0004375590938337452,
+        "knuckle_row_signed_shaft_dot": 1.000000105239451
+      },
+      {
+        "phase": 5,
+        "forearm_axial_twist_deg": -90.87593082509115,
+        "full_wrist_rotation_deg": 22.20578168988478,
+        "palm_station_error_mm": 0.0004375590938337452,
+        "knuckle_row_signed_shaft_dot": 0.9999999823048711
+      },
+      {
+        "phase": 6,
+        "forearm_axial_twist_deg": -93.96328243317836,
+        "full_wrist_rotation_deg": 22.645650995075478,
+        "palm_station_error_mm": 0.00024027400458748784,
+        "knuckle_row_signed_shaft_dot": 0.9999999804422259
+      },
+      {
+        "phase": 7,
+        "forearm_axial_twist_deg": -88.03250079495484,
+        "full_wrist_rotation_deg": 22.8820711630063,
+        "palm_station_error_mm": 0.00021912814929861936,
+        "knuckle_row_signed_shaft_dot": 0.9999999906867743
+      },
+      {
+        "phase": 8,
+        "forearm_axial_twist_deg": -91.08926302357244,
+        "full_wrist_rotation_deg": 16.804141952705827,
+        "palm_station_error_mm": 0.0004076087286052087,
+        "knuckle_row_signed_shaft_dot": 0.9999999301508069
+      },
+      {
+        "phase": 9,
+        "forearm_axial_twist_deg": -92.09857458302001,
+        "full_wrist_rotation_deg": 12.487377019893145,
+        "palm_station_error_mm": 0.0001273155770498146,
+        "knuckle_row_signed_shaft_dot": 0.9999999535502866
+      },
+      {
+        "phase": 10,
+        "forearm_axial_twist_deg": -91.55101794984031,
+        "full_wrist_rotation_deg": 16.202315201915788,
+        "palm_station_error_mm": 0.0003240788455446295,
+        "knuckle_row_signed_shaft_dot": 1.0000001266598701
+      },
+      {
+        "phase": 11,
+        "forearm_axial_twist_deg": -92.34668059947074,
+        "full_wrist_rotation_deg": 7.141676532016597,
+        "palm_station_error_mm": 0.0001264405455326821,
+        "knuckle_row_signed_shaft_dot": 1.0000000149011612
+      },
+      {
+        "phase": 12,
+        "forearm_axial_twist_deg": -91.93307506153562,
+        "full_wrist_rotation_deg": 2.9571284801663165,
+        "palm_station_error_mm": 0.005266016394247386,
+        "knuckle_row_signed_shaft_dot": 1.0000000223517418
+      },
+      {
+        "phase": 13,
+        "forearm_axial_twist_deg": -94.67773263344428,
+        "full_wrist_rotation_deg": 5.17721850407255,
+        "palm_station_error_mm": 0.000303925246810483,
+        "knuckle_row_signed_shaft_dot": 0.9999999552965164
+      },
+      {
+        "phase": 14,
+        "forearm_axial_twist_deg": -93.00760550776498,
+        "full_wrist_rotation_deg": 5.020596716875457,
+        "palm_station_error_mm": 0.0009236992325493405,
+        "knuckle_row_signed_shaft_dot": 1.0000000596046448
+      },
+      {
+        "phase": 15,
+        "forearm_axial_twist_deg": -88.75072785849126,
+        "full_wrist_rotation_deg": 13.115732225419515,
+        "palm_station_error_mm": 0.00043800289799866284,
+        "knuckle_row_signed_shaft_dot": 0.9999999813735485
+      }
+    ],
+    "hand_step_rotation_deg_including_loop_join": [
+      12.753041496529022,
+      3.8269234023332332,
+      4.058630739736746,
+      4.209554441618756,
+      8.245676719832547,
+      3.224809997041463,
+      6.375894505294985,
+      10.619897432879524,
+      40.187917831006246,
+      14.053933840001637,
+      31.915841576257954,
+      4.254873600535436,
+      26.030376851484686,
+      28.282235579324528,
+      57.04226338165896
+    ],
+    "maximum_forearm_twist_deg": 94.67773263344428,
+    "maximum_full_wrist_deg": 22.8820711630063,
+    "maximum_hand_step_deg": 57.04226338165896
+  },
+  "candidate": {
+    "source": {
+      "source": "dig_wrist_r4/dig.json",
+      "action": "SharedHuman_Dig_R4_Phases",
+      "sha256": "2881eb7a233da7537ffe85d2ab2974f65204fe393cf9c7b1434dc9bd260b848f",
+      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+      "px_per_m_builder": 57.37,
+      "grip_height_m": 1.15494585,
+      "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+    },
+    "rows": [
+      {
+        "phase": 1,
+        "forearm_axial_twist_deg": -60.58311373386648,
+        "full_wrist_rotation_deg": 17.115033380704592,
+        "palm_station_error_mm": 0.00023760227440449558,
+        "knuckle_row_signed_shaft_dot": 1.0000000416766852
+      },
+      {
+        "phase": 2,
+        "forearm_axial_twist_deg": -57.55384860246515,
+        "full_wrist_rotation_deg": 17.696396884741276,
+        "palm_station_error_mm": 0.000622290760809812,
+        "knuckle_row_signed_shaft_dot": 1.0000001057051122
+      },
+      {
+        "phase": 3,
+        "forearm_axial_twist_deg": -62.643113161191074,
+        "full_wrist_rotation_deg": 24.76997984582743,
+        "palm_station_error_mm": 0.0002457562461863554,
+        "knuckle_row_signed_shaft_dot": 0.9999999066349119
+      },
+      {
+        "phase": 4,
+        "forearm_axial_twist_deg": -61.66272725851546,
+        "full_wrist_rotation_deg": 23.901627160792444,
+        "palm_station_error_mm": 0.0015406000973099629,
+        "knuckle_row_signed_shaft_dot": 1.000000050291419
+      },
+      {
+        "phase": 5,
+        "forearm_axial_twist_deg": -69.17993081474195,
+        "full_wrist_rotation_deg": 23.571145042706792,
+        "palm_station_error_mm": 0.000279967400849699,
+        "knuckle_row_signed_shaft_dot": 0.9999999760184437
+      },
+      {
+        "phase": 6,
+        "forearm_axial_twist_deg": -69.78716051025977,
+        "full_wrist_rotation_deg": 24.73642483398245,
+        "palm_station_error_mm": 0.00014312097960932958,
+        "knuckle_row_signed_shaft_dot": 1.0000000349245965
+      },
+      {
+        "phase": 7,
+        "forearm_axial_twist_deg": -68.09093520784664,
+        "full_wrist_rotation_deg": 24.1730247274629,
+        "palm_station_error_mm": 9.541398640621973e-05,
+        "knuckle_row_signed_shaft_dot": 1.0000000190921128
+      },
+      {
+        "phase": 8,
+        "forearm_axial_twist_deg": -68.85448515441621,
+        "full_wrist_rotation_deg": 15.667671899349283,
+        "palm_station_error_mm": 0.00018128044993574082,
+        "knuckle_row_signed_shaft_dot": 0.9999999068677425
+      },
+      {
+        "phase": 9,
+        "forearm_axial_twist_deg": -68.21436447112822,
+        "full_wrist_rotation_deg": 10.410745941436332,
+        "palm_station_error_mm": 0.0003375038997204937,
+        "knuckle_row_signed_shaft_dot": 0.9999998903367668
+      },
+      {
+        "phase": 10,
+        "forearm_axial_twist_deg": -69.91827230138153,
+        "full_wrist_rotation_deg": 18.969499749802047,
+        "palm_station_error_mm": 0.0004527262397228724,
+        "knuckle_row_signed_shaft_dot": 0.9999999608844519
+      },
+      {
+        "phase": 11,
+        "forearm_axial_twist_deg": -67.14910065775659,
+        "full_wrist_rotation_deg": 21.726930787553528,
+        "palm_station_error_mm": 0.00020302832126617432,
+        "knuckle_row_signed_shaft_dot": 1.0000000447034836
+      },
+      {
+        "phase": 12,
+        "forearm_axial_twist_deg": -69.5900209218495,
+        "full_wrist_rotation_deg": 22.760304258030605,
+        "palm_station_error_mm": 0.005357314579040023,
+        "knuckle_row_signed_shaft_dot": 0.9999999366700649
+      },
+      {
+        "phase": 13,
+        "forearm_axial_twist_deg": -69.43290489209443,
+        "full_wrist_rotation_deg": 7.597192093048503,
+        "palm_station_error_mm": 0.0042858392291146765,
+        "knuckle_row_signed_shaft_dot": 0.9999999813735485
+      },
+      {
+        "phase": 14,
+        "forearm_axial_twist_deg": -68.04715280110587,
+        "full_wrist_rotation_deg": 7.863673631063842,
+        "palm_station_error_mm": 0.0007619155760291746,
+        "knuckle_row_signed_shaft_dot": 1.0000000149011612
+      },
+      {
+        "phase": 15,
+        "forearm_axial_twist_deg": -69.32925691655453,
+        "full_wrist_rotation_deg": 16.55157009493522,
+        "palm_station_error_mm": 0.0007800014214695931,
+        "knuckle_row_signed_shaft_dot": 1.0000000149011612
+      }
+    ],
+    "hand_step_rotation_deg_including_loop_join": [
+      18.781266566465664,
+      3.8269234023332332,
+      9.702460447147887,
+      14.521487609445689,
+      12.81335292067388,
+      3.22505268220041,
+      6.7320820403219805,
+      18.373038112605048,
+      32.22327522098939,
+      22.322806736029193,
+      39.22860410169962,
+      23.968559599563985,
+      17.644279126279493,
+      37.18589259643473,
+      47.80119843464471
+    ],
+    "maximum_forearm_twist_deg": 69.91827230138153,
+    "maximum_full_wrist_deg": 24.76997984582743,
+    "maximum_hand_step_deg": 47.80119843464471
+  },
+  "status": "scoped measured checks pass; author review pending",
+  "limitations": [
+    "60-degree join or slow deformation can still be visually awkward.",
+    "These local comparison bounds are not universal anatomical limits.",
+    "The prior bend-only wrist metric did not detect the rejected quarter-turn forearm fixture."
+  ]
+}

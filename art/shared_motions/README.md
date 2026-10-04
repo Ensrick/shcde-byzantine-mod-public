@@ -4,9 +4,9 @@
 
 Start with [HUMAN_MOTION_HANDOFF.md](HUMAN_MOTION_HANDOFF.md) and
 [catalog.json](catalog.json). They identify the exact installed B4 dig, unchanged
-B3 cheer, and current R3 dig/fill with lower grips and whole arm/tool fitting,
+B3 cheer, and current R4 dig/fill with lower grips and right wrist/forearm fitting,
 awaiting author review. R1's floating shield fit is rejected; R2 arm fitting is
-superseded. R3 preserves the corrected knee, core/legs and R2 back-shield mount.
+superseded; R3 wrist is author-rejected. R4 preserves the corrected knee, core/legs and R2 back-shield mount.
 `banks/` holds reusable body phases, evaluated pose matrices, the original human
 rest rig, provenance and separate equipment tracks. `apply_human_phase_bank.py`
 has been tested on the Vanguard's current guarded rig in isolated scene copies.
@@ -109,3 +109,7 @@ The same with `sentinel`, and with `sm_dig.py` / `dig_<unit>`. Add `build` to re
   largest move of the loop (19.4 game px).
 - As in the Hoplite B3 dig, the shaft presses into his left sleeve by the wrist in most phases, and the
   wrists bend up to 43 deg (right, under the shaft) and 24-26 deg (left); both are inherited.
+
+Current Hoplite dig review: `catalog.json` -> `dig_r4` / `banks/dig_r4.json`.
+R3 right wrist was rejected by the author; R4 has full close and equipped review,
+with author approval pending. Use separate equipment fitting on receiving models.

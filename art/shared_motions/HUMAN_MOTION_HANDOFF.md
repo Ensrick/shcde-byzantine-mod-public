@@ -11,14 +11,15 @@ fit its kit. Do not reconstruct a different elbow/leg path merely to fit a tool.
 | Motion | Authoritative source | Status |
 |---|---|---|
 | Existing installed dig/fill | `art/hoplite/actions/b4_dig/dig.json`, `Hoplite_B4_Dig_Phases` | Installed source; knee/back-shield defects reopened by author |
-| Corrected dig/fill | `banks/dig_r3.json`; underlying `art/hoplite/actions/dig_grip_r3/dig.json`, `SharedHuman_Dig_R3_Phases` | Current review candidate; lower grips and arms clear of chest; not installed or approved |
+| Corrected dig/fill | `banks/dig_r4.json`; underlying `art/hoplite/actions/dig_wrist_r4/dig.json`, `SharedHuman_Dig_R4_Phases` | Current wrist/forearm review candidate; lower grips/chest clearance retained; not installed or approved |
 | Cheer/victory | `banks/cheer_b3.json`; underlying `art/hoplite/actions/b3/celebrate.json`, `Hoplite_B3_Celebrate_Phases` | Current source unchanged |
 
 The old B2 sprite-config header, B3 shared dig helper, and Vanguard R33 cheer
 are not these current sources. Hoplite R1 shield fit is rejected as floating;
 its body motion is preserved exactly in R2. R2 arm fitting/grip is reopened by
 the author; R3 preserves its core/legs/shield while refitting both complete arms
-and coordinated tool/soil tracks. Vanguard R70/R71 were rejected. R72 diagnoses
+and coordinated tool/soil tracks. R3 is rejected for the right wrist/hand flipping upside down;
+R4 adds bounded forearm roll and whole-chain/shaft fitting. Vanguard R70/R71 were rejected. R72 diagnoses
 their transfer errors; it is not a replacement clip.
 
 Dig is15 phases ×4updates at40Hz =1.5seconds. Fill uses the same bank in reverse.
@@ -33,15 +34,15 @@ Run from the repository root. Substitute the receiving unit's actual current
 appearance scene, then save to a **new animation-only scene**:
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe' --background -t 2 --factory-startup --python-exit-code 1 art/reference_workflow/cases/vanguard-passing-cut-r69/candidate_v2.blend --python art/shared_motions/apply_human_phase_bank.py -- --bank art/shared_motions/banks/dig_r3.json --out YOUR_NEW_REVIEW_DIR/dig_body.blend --report YOUR_NEW_REVIEW_DIR/transfer.json
+& 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe' --background -t 2 --factory-startup --python-exit-code 1 art/reference_workflow/cases/vanguard-passing-cut-r69/candidate_v2.blend --python art/shared_motions/apply_human_phase_bank.py -- --bank art/shared_motions/banks/dig_r4.json --out YOUR_NEW_REVIEW_DIR/dig_body.blend --report YOUR_NEW_REVIEW_DIR/transfer.json
 ```
 
 Use `banks/cheer_b3.json` for cheer. Never overwrite the source scene, transfer
-output or a current attack candidate. Fresh R3 transfer evidence is
-`art/hoplite/actions/dig_grip_r3/vanguard_dig_transfer.json`; all375 body matrices
+output or a current attack candidate. Fresh R4 transfer evidence is
+`art/hoplite/actions/dig_wrist_r4/vanguard_dig_transfer.json`; all375 body matrices
 are compared to the current shared bank. Historical R1 dig/B3 cheer transfer
 reports remain under `art/hoplite/actions/dig_back_fix_r1/`, with375/200 samples.
-This is an exact sampled **body transfer**, not equipped Vanguard QA. R3 changes
+This is an exact sampled **body transfer**, not equipped Vanguard QA. R4 changes
 the six arm channels; the other19 body bones preserve R2/R1. R2's body was
 identical to R1, but its high grips and arm/chest contacts are superseded.
 
@@ -64,7 +65,7 @@ unreported approximate animation.
 The banks include source shovel/soil transforms, visibility and attachment
 metadata. Use those independent tracks together with the body. Dig hides the
 weapon, keeps both original hands on the shaft, and carries the shield on the
-back. R3 retains R2's one fixed `spine_03` shield local matrix throughout the action,
+back. R4 retains R2's one fixed `spine_03` shield local matrix throughout the action,
 with its central bearing region fitted closer to the actual cuirass surface.
 Fit that socket to the receiver's shield geometry/armor; do not copy the Hoplite
 board mesh to a different unit by accident. A stand-off/pitch fit is a unit
@@ -72,21 +73,30 @@ adapter, not a new body motion. Keep fingers from the receiver until its grip
 adapter explicitly selects/checks the shovel pose. Match evaluated body matrices
 before and after fitting, and record any intended pose departure.
 
-R3 hand stations are28cm left/50cm right from the handle top; the bank explicitly
-records `grip_stations_m_from_handle_top` and `tool_fit`. Constructor metadata
+R4 hand stations are28cm left/50cm right from the handle top; the bank explicitly
+records `grip_stations_m_from_handle_top` and R3 `tool_fit` plus R4 `right_wrist_fit`. Constructor metadata
 `shovel.grip_r/grip_l` is legacy geometry data, not these current palm stations.
 Use the coordinated prop tracks: moving hands lower while keeping the old shaft
-line caused reach/wrist failures. R3 keeps blade height in the digging stroke and
-lowers the toss as needed; core/legs, shield, fingers and timing remain protected.
+line caused reach/wrist failures. R4 adjusts the coordinated shaft line and soil launch to reduce right forearm roll; core/legs, shield, fingers and timing remain protected.
 
 For the complete equipped Hoplite source, open
-`art/hoplite/actions/dig_grip_r3/out/hoplite_dig_grip_r3.blend`.
+`art/hoplite/actions/dig_wrist_r4/out/hoplite_dig_wrist_r4.blend`.
 It contains independently keyed body, shovel, shield, soil and visibility tracks,
 all native phases, original fingers and current appearance. Reverse its phase
-order for fill. Review media is in `art/hoplite/review/dig_grip_r3_2026-10-03/`.
-R3 still awaits the author's verdict; use the installed B4 source to reproduce
-existing behavior rather than silently treating R3 as approved. R1's floating
+order for fill. Review media is in `art/hoplite/review/dig_wrist_r4_2026-10-03/`.
+R4 awaits the author's verdict; use the installed B4 source to reproduce
+existing behavior rather than silently treating R4 as approved. R1's floating
 shield fit remains rejected history.
+
+## Right wrist check coverage
+
+`b2.wrist_bend` removes hand-axis twist and does not measure axial forearm turn.
+In the author-rejected R3 dig, even the full relative wrist rotation was below
+23degrees while the forearm stayed near a quarter-turn. Check the evaluated
+elbow-plane/forearm frame separately, including the loop join, and inspect the
+actual original hand/fingers in matched close-up views. R4's local70degree
+forearm bound distinguishes that fixture; it is not a universal anatomical rule.
+Do not promote a body/equipment or degree pass as the author's motion approval.
 
 ## Publish future shared motions
 

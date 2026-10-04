@@ -723,3 +723,28 @@ Review: `review/dig_grip_r3_2026-10-03/`. Shared current bank:
 passes (max0.000247mm, reported angular error0); source/production rig unchanged.
 That body test does not approve equipped Vanguard fitting. R3 author verdict
 PENDING. No sprite export, installation, runtime changes or game launch.
+
+### Dig/fill right wrist/forearm R4 — 2026-10-03
+
+Author: "You're breaking his right hand wrist, it's flipping upside down."
+R3 is REJECTED for this defect. Its local bend-only pass did not measure the
+whole forearm's axial turn. Independent evaluation finds R3 maximum94.678degrees
+of forearm roll; full relative hand/wrist rotation stayed below22.883degrees,
+so no measured180degree hand-channel flip is claimed. R4 reduces forearm roll
+to69.919degrees, with full right wrist maximum24.770degrees, keeping palms at
+28cm/50cm. Whole arm chains and shaft fit together; core/legs/knee, shield mount,
+fingers, appearance source and native15×100ms timing/visibility are protected.
+
+All15 matched front/side close-ups and full game/side/front/rear sheets opened,
+including toss/recovery and loop join. Maximum sampled hand step falls from
+57.043 to47.802degrees. Actual distal arm/sleeve chest crossings0; shield/body/
+helmet/shovel crossings0. These sampled comparisons are not a natural-motion
+or continuous-collision certificate. Fresh saved scene375body/135prop matrices,
+30palms,21meshes,65rest bones and9original actions checked. The new known-fixture
+forearm test rejects R3, unlike the prior wrist-bend-only check.
+
+Review: `review/dig_wrist_r4_2026-10-03/`; equipped scene under
+`actions/dig_wrist_r4/out/hoplite_dig_wrist_r4.blend`. Reusable current bank:
+`art/shared_motions/banks/dig_r4.json`. Exact375-sample Vanguard body transfer
+passed in a disposable FK scene; equipped receiving-model review remains separate.
+R4 author verdict PENDING. No sprite export, installation, runtime change or game launch.

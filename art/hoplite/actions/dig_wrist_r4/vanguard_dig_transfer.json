@@ -1,0 +1,74 @@
+{
+  "bank": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_motions\\banks\\dig_r4.json",
+  "bank_sha256": "3d74d1a2d6277aff07a17f14050b8a26fac495c74dd8b5565f9da5073635f683",
+  "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\vanguard-passing-cut-r69\\candidate_v2.blend",
+  "source_sha256": "a097e22a59690b06f9b28803e0463406cb9c0028d55b984bf63d49df711aecc1",
+  "output": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_wrist_r4\\out\\transfer\\vanguard_dig_body_final.blend",
+  "output_sha256": "ccfe93a89e2e4d248cff6f22887f0c2d50377aac3d581ca51da324fc92714157",
+  "action": "SharedHuman_dig_r4_Body_Phases",
+  "phases": 15,
+  "body_bones": 25,
+  "sample_count": 375,
+  "position_error_mm_max": 0.00024755668231600747,
+  "rotation_error_deg_max": 0.0,
+  "rest_error_max": 7.599592208862305e-07,
+  "FK_parent_adapter_in_candidate_only": [
+    {
+      "bone": "upperarm_r",
+      "inserted_control_parent": "VANGUARD_R55_ARM_R_Proximal",
+      "FK_parent": "clavicle_r"
+    },
+    {
+      "bone": "lowerarm_r",
+      "inserted_control_parent": "VANGUARD_R55_ARM_R_Hinge",
+      "FK_parent": "upperarm_r"
+    }
+  ],
+  "constraints_muted_in_candidate_only": [
+    {
+      "bone": "hand_r",
+      "constraint": "Vanguard anatomical bounds"
+    },
+    {
+      "bone": "hand_r",
+      "constraint": "Vanguard no joint translation"
+    },
+    {
+      "bone": "hand_r",
+      "constraint": "Vanguard no limb stretch"
+    },
+    {
+      "bone": "hand_r",
+      "constraint": "VG calibrated end driver"
+    },
+    {
+      "bone": "lowerarm_r",
+      "constraint": "Vanguard anatomical bounds"
+    },
+    {
+      "bone": "lowerarm_r",
+      "constraint": "Vanguard no joint translation"
+    },
+    {
+      "bone": "lowerarm_r",
+      "constraint": "Vanguard no limb stretch"
+    },
+    {
+      "bone": "upperarm_r",
+      "constraint": "Vanguard anatomical bounds"
+    },
+    {
+      "bone": "upperarm_r",
+      "constraint": "Vanguard no joint translation"
+    },
+    {
+      "bone": "upperarm_r",
+      "constraint": "Vanguard no limb stretch"
+    }
+  ],
+  "drivers_muted_in_candidate_only": [],
+  "source_scene_unchanged": true,
+  "equipment_checked": false,
+  "author_approved": false,
+  "status": "PASS exact sampled body transfer; equipped review pending"
+}

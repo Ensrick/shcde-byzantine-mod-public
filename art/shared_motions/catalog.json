@@ -190,7 +190,52 @@
       "source_sha256": "1920453ec2d3695d5d2c1a274c6b702322c2dbb9fbf534f7dc088bb19068ffa9",
       "action": "SharedHuman_Dig_R3_Phases",
       "phase_count": 15,
-      "status": "current review candidate; lower grips and whole arm/tool fit; corrected knee/back shield retained; not installed",
+      "status": "REJECTED by author: right wrist/hand flips upside down; numerical wrist bend pass did not check forearm axial roll; preserved checkpoint",
+      "fps": 40,
+      "updates_per_entry": 4,
+      "playback": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "fill_playback": [
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "dig_r4": {
+      "bank": "art/shared_motions/banks/dig_r4.json",
+      "bank_sha256": "3d74d1a2d6277aff07a17f14050b8a26fac495c74dd8b5565f9da5073635f683",
+      "source": "art/hoplite/actions/dig_wrist_r4/dig.json",
+      "source_sha256": "2881eb7a233da7537ffe85d2ab2974f65204fe393cf9c7b1434dc9bd260b848f",
+      "action": "SharedHuman_Dig_R4_Phases",
+      "phase_count": 15,
+      "status": "current wrist/forearm review candidate; coordinated shaft fit; lower grips/knee/shield retained; author pending; not installed",
       "fps": 40,
       "updates_per_entry": 4,
       "playback": [
@@ -230,5 +275,5 @@
     }
   },
   "legacy_warning": "sm_dig.py and dig_sentinel.json use B3; do not use as current Hoplite authority. Body motion and kit adapters are separate.",
-  "current_dig_review_candidate": "dig_r3"
+  "current_dig_review_candidate": "dig_r4"
 }
