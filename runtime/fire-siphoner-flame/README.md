@@ -1,12 +1,18 @@
 # Fire Siphoner flame renderer prototype
 
+The main **ByzantineUnits 0.1.39** now has a first native-event-driven 2D flame
+test using this `FlamePlan`, embedded nozzle sockets and the game's original
+fire sprites/materials. See `../units/FIRE_SIPHONER_FLAME_TEST.md` for deployment
+and concrete QA. It retains native firepot combat; continuous stream damage is
+not implemented. This separate experimental assembly is not installed.
+
 The [world-space controller slice](WORLD_PROGRESS.md) now adds height-aware
 obstruction/body tests, separate surface contacts, tick-based hit intents and a
 shared clipped-path drawing route. **38 offline checks pass.** It is staged;
 native calibration, damage/ignition delivery and host subscriptions are not done.
 
-Staged separate assembly, no registration, hooks or installation. Main plugin
-unchanged. See `art/fire_siphoner/flame_candidate/r1/README.md` for the reviewed
+Staged separate assembly, no registration, hooks or installation. See
+`art/fire_siphoner/flame_candidate/r1/README.md` for the reviewed
 offline effect, source provenance, repro commands and exact remaining integration.
 
 `FlamePlan` uses simulation ticks and the projected nozzle axis. `FlameDrawer`

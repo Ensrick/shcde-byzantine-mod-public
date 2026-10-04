@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.38";
+        public const string Version = "0.1.39";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -42,6 +42,8 @@ namespace ByzantineUnits
         private static FireDamageHook fireHook;
         private static AuraRing auraRing;
         private static VanguardPitchScoop pitchScoop;
+        private static FireSiphonerFlames siphonFlames;
+        private static bool flamePreview;
         private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
@@ -75,6 +77,10 @@ namespace ByzantineUnits
                 "Vanguards scoop up enemy pitch on the tile they stand on or walk onto, as the Demolisher does, then the next " +
                 "ditch tile ahead. Singleplayer only. false = they walk over it; a Vanguard a save left mid-scoop still goes " +
                 "back to idle. Takes effect at the next game start.").Value;
+            flamePreview = Config.Bind("FireSiphoner", "FlamePreview", true,
+                "First in-game flame stream test: a separate native 2D effect on exact-tagged Fire Siphoners. " +
+                "Damage and ignition still use their native Fire Thrower projectile; continuous stream damage is pending. " +
+                "Takes effect at the next game start.").Value;
             if (!master.Value)
             {
                 log.LogInfo("Byzantine units switched off in the config; no buttons, every unit keeps its stock sprites.");
@@ -197,6 +203,11 @@ namespace ByzantineUnits
                     return;
                 }
                 UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats);
+                if (flamePreview && loaded.Exists(a => a.Variant.Key == "byzantine:fire_siphoner"))
+                {
+                    try { siphonFlames = new FireSiphonerFlames(logSource, placement, unitsDirectory); }
+                    catch (Exception ex) { logSource.LogError("Fire Siphoner flame preview unavailable; native attacks retained. " + ex); }
+                }
                 logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
                 garrisonReceipts = new GarrisonReceiptBridge(logSource, placement);
                 TryAttachGarrisonReceipts();
@@ -238,6 +249,8 @@ namespace ByzantineUnits
             catch (Exception ex)
             {
                 // A failed start must not leave the save handler or the editor detours behind.
+                siphonFlames?.Dispose();
+                siphonFlames = null;
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
                 armorOrders?.Dispose();
@@ -271,7 +284,7 @@ namespace ByzantineUnits
                         garrisonRetryTicks = 0;
                         TryAttachGarrisonReceipts();
                     }
-                }, () => auraRing?.LateTick());
+                }, () => { auraRing?.LateTick(); siphonFlames?.LateTick(); });
             }
             catch (Exception ex)
             {

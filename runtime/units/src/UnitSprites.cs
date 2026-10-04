@@ -78,6 +78,29 @@ namespace ByzantineUnits
         /// <summary>True when this variant's art is installed in the hook.</summary>
         internal static bool Covers(UnitVariant variant) => artByVariant[variant.Index] != null;
 
+        // Unity thread only. Return the final displayed pose, including low/high remaps;
+        // an editor cursor, dead unit or renderer reused for another identity never qualifies.
+        internal static bool TryGetFireVisual(int unitId, int global, out SpriteRenderer renderer,
+            out int artSlot, out bool alternate)
+        {
+            renderer = null; artSlot = -1; alternate = false;
+            if (placement == null || !placement.IsLiveFireSiphoner(unitId, global, out _)) return false;
+            foreach (var pair in bindings)
+            {
+                Binding b = pair.Value;
+                if (b.UnitId != unitId || pair.Key == null || !b.Drawn || b.CheerDrawn ||
+                    b.Chimp == null || b.FireAnimation.Global != global ||
+                    b.DrawnVariant?.Key != "byzantine:fire_siphoner" || IsEditorCursor(pair.Key)) continue;
+                renderer = pair.Key; artSlot = b.DrawnArtSlot;
+                VariantArt art = artByVariant[b.DrawnVariant.Index];
+                alternate = b.Alternate && art.Alternate[artSlot] != null;
+                return true;
+            }
+            return false;
+        }
+
+        internal static long SimulationTick => Interlocked.Read(ref simulationTick);
+
         private static VariantArt ArtFor(UnitVariant variant, CataphractAppearance appearance) =>
             variant.Key == "byzantine:cataphract" &&
             appearance.Lamellar == CataphractLamellar.Gold && cataphractGoldCoats != null

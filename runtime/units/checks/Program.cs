@@ -839,7 +839,8 @@ internal static class Program
             "any failure turns only the circle off");
         Report(plugin.Contains("if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);") &&
                plugin.Contains("fireHook = new FireDamageHook(logSource, aura, libraryHandle, originalImage);") &&
-               Regex.Matches(plugin, @"StopAura\(\);").Count == 2 && plugin.Contains("}, () => auraRing?.LateTick());") &&
+               Regex.Matches(plugin, @"StopAura\(\);").Count == 2 &&
+               plugin.Contains("}, () => { auraRing?.LateTick(); siphonFlames?.LateTick(); });") &&
                driver.Contains("private void LateUpdate() => lateTick?.Invoke();"),
             "Icon Bearer aura: started with the identity route, removed on a failed start, the circle drawn after the game's Update");
     }

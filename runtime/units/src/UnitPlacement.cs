@@ -95,6 +95,21 @@ namespace ByzantineUnits
             }
         }
 
+        /// <summary>Exact live identity and state for the separate flame effect.</summary>
+        internal unsafe bool IsLiveFireSiphoner(int unitId, int global, out int state)
+        {
+            state = -1;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
+                    !identities.TryGet(global, out UnitVariant variant) || variant.Key != "byzantine:fire_siphoner" ||
+                    (int)unit->r_UnitChimp != variant.Chimp) return false;
+                state = (int)unit->r_AIState;
+                return true;
+            }
+        }
+
         /// <summary>Read only the exact Fire Siphoner's motion and current ranged target height.</summary>
         internal unsafe bool TryReadFireMotion(int unitId, int global, out int speed, out int aimBand)
         {

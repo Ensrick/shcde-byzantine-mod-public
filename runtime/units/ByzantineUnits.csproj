@@ -8,7 +8,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AssemblyName>ByzantineUnits</AssemblyName>
     <RootNamespace>ByzantineUnits</RootNamespace>
-    <Version>0.1.38</Version>
+    <Version>0.1.39</Version>
     <Deterministic>true</Deterministic>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <WarningLevel>4</WarningLevel>
@@ -20,6 +20,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src\*.cs" />
+    <Compile Include="..\fire-siphoner-flame\FlamePlan.cs" Link="FlamePlan.cs" />
+    <EmbeddedResource Include="assets\fire_siphoner_sockets.tsv" LogicalName="ByzantineUnits.FireSockets" />
     <Compile Include="..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
     <Compile Include="..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>

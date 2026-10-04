@@ -70,7 +70,7 @@ $artRoot = if ($ArtRoot) { [IO.Path]::GetFullPath($ArtRoot).TrimEnd('\') } else 
 if (-not $DryRun -and $artRoot -ne (Join-Path $repo 'runtime\preview\out')) { throw '-ArtRoot is for dry runs only.' }
 
 # 0. The build source: a clean export of HEAD, unless this script already runs from one -----------
-$exportPaths = @('runtime/units', 'runtime/shared', 'runtime/preview/src',
+$exportPaths = @('runtime/units', 'runtime/shared', 'runtime/preview/src', 'runtime/fire-siphoner-flame/FlamePlan.cs',
     'art/cataphract/lamellar/check_gold_atlases.py',
     'art/cataphract/lamellar/recolor_lamellar.py',
     'art/cataphract/lamellar/render_lamellar_masks.py',
