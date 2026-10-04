@@ -1,0 +1,4 @@
+- Restored original Cataphract lamellar plate textures/normals; hid the rejected replacement scale surface.
+- Made only the torso/shoulder plate fields darker brown polished leather; preserved gold, straps and team padding.
+- Kept R2 sash, sabre, original fists, body, pose and horse; supplied matched original/leather renders and saved checks.
+- Static material review pending; no game export. Helmet/shield remain unresolved.

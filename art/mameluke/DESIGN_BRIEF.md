@@ -2,6 +2,13 @@
 
 ## Current author direction
 
+**Latest correction, 2026-10-03:** use the **original Cataphract body armor**, with
+its existing lamellar plate pattern and detail, and make it **darker leather but
+shiny**. The prior active scalloped scale material is rejected. `design_r3/`
+restores the original material pattern/normals, changes the plate fields to dark
+polished leather, and retains the R2 sash/sabre. Static author review pending.
+This overrides the earlier scale-first draft below for the current review.
+
 Arabian heavy cavalry named **Mameluke**, with saber and lance loadouts in an
 even 50/50 pool. Intended role: strong against Bedouin camels and European
 crossbowmen, nearly European Knight strength in melee and stronger than the

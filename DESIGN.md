@@ -2,6 +2,11 @@
 
 ### Mameluke appearance correction — 2026-10-03
 
+Latest correction: use the **original Cataphract lamellar body armor**, restoring
+its plate pattern/textures and normal detail, with a **darker shiny leather**
+material. This supersedes the current scale-first R2 draft. R3 in
+`art/mameluke/design_r3/` is a material-only review; R2 sash and sabre stay.
+
 Separate lamellar and scale armor variants; start with scale in a realistically
 stylized brown leather finish. Larger folded/textured sash and sabre replacing
 the placeholder mace. The fitted eagle helmet was too large; use the other
