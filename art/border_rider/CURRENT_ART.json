@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-03",
+  "date": "2026-10-04",
   "scope": "Current shared-mount art review; separate from installed production sprites",
   "shield": {
     "model": "Approved Sentinel three-piece round shield, no central boss",
@@ -121,7 +121,25 @@
     "base_forearm_roll_degrees": 8,
     "apply_rule": "Apply after unchanged R68 evaluation, using original s.mount. Negative proximal slide is toward wrist. Keep the original forearm orientation proxy unchanged.",
     "coverage": "32 phases by eight relative aims; one stationary horse facing and Chi-Rho shield; zero sampled shield crossings; full forward cycle rendered from two close cameras and matched before/after plus eight full-draw stills",
-    "status": "R70 inward shield fitting for author review, 2026-10-03; original rig, fists, bow and protected source geometry/materials preserved; not approved, exported or installed",
+    "status": "R70 face-cant checkpoint; author clarified upper-edge pitch on 2026-10-04. Use shooting_shield_top_review for the current fitting review. Preserve R70 as comparison; not approved, exported or installed",
+    "pending": [
+      "Author review",
+      "Other actions, moving shots and equipment combinations",
+      "R68 directional turn/recovery timing",
+      "Sprite export and installation"
+    ]
+  },
+  "shooting_shield_top_review": {
+    "review": "art/border_rider/review/shield_top_r71/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r71.py",
+    "additional_top_pitch_degrees": 4,
+    "total_forearm_roll_degrees": 12,
+    "retained_face_cant_degrees": -5,
+    "distal_slide_metres": 0.012,
+    "previous_distal_slide_metres": 0.015,
+    "apply_rule": "Apply after unchanged R68 evaluation, deriving from original s.mount. Keep the outward-arm proxy unchanged. Upper rim tips toward forearm; do not substitute a vertical-axis face swivel.",
+    "coverage": "32 phases by eight relative aims; one stationary horse facing and Chi-Rho shield; zero sampled shield crossings; positive inward upper-edge witness in every slot; full forward cycle from two close cameras, fixed shield-edge comparison and eight full-draw stills",
+    "status": "R71 upper-edge fitting for author review, 2026-10-04; protected rider/horse anatomy, original fists, bow and source geometry/materials unchanged. Not approved, exported or installed",
     "pending": [
       "Author review",
       "Other actions, moving shots and equipment combinations",

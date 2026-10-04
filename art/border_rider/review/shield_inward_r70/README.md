@@ -1,5 +1,10 @@
 # Border Rider R70 — inward shield fitting
 
+Author clarified on 2026-10-04 that the **upper edge** must tip toward the arm.
+R70's face swivel did not satisfy that correction. Use the separate
+`../shield_top_r71/README.md` review for the upper-edge fitting; preserve R70 as
+its comparison checkpoint. Neither preview is author-approved or installed.
+
 Author correction: “Tilt more inward.” This is a separate fitting over the R69
 preview and unchanged R68 shooting poses. Author review is pending; no sprite
 export or installation is part of this correction.
