@@ -5,7 +5,7 @@
 - Correct armor-order group validation to test only the low word of the packed
   native flag/tile-link field. A live selected Varangian sharing a tile is no
   longer rejected merely because its high word links another occupant.
-- State: PROPOSED. The isolated native selector passed 60 flag/link/hover/owner
+- State: INSTALLED from bb2cbdf8. The isolated native selector passed 60 flag/link/hover/owner
   cases. The pinned installed 0.1.43 DLL receives exactly two `conv.u2`
   instructions and version metadata; all 769 other compiled methods are checked
   unchanged. This preserves the latest installed Medium/Garrison integration.

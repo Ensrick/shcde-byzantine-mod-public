@@ -8,5 +8,5 @@
 - Latest 0.1.2 game log confirms 192 final Unity calls, 48 per custom recording,
   matching PCM readback/clip identities, zero mismatches and zero missing dispatches.
   The author still reports repetitive sound; correct dispatch is not acceptance.
-- State: PROPOSED. Production pack checks and 10,000 mixed eight-choice bags pass.
+- State: INSTALLED from bb2cbdf8. Production pack checks and 10,000 mixed eight-choice bags pass.
   Native/custom listening acceptance is pending the next installed game start.

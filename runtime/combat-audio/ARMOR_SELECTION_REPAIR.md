@@ -1,6 +1,7 @@
 # Varangian stacked-group armor repair — 2026-10-04
 
-State: PROPOSED. The latest log shows successful custom armor dispatch on some
+State: INSTALLED from bb2cbdf8, units 0.1.44; live acceptance pending.
+The latest log shows successful custom armor dispatch on some
 orders, plus tagged-group rejection and native fallback on others. The group
 validator incorrectly tested all 32 bits of GameUnit.N0000019A at offset 0x29C.
 The native selector at RVA 0x18D460 tests only the low word. The high word at
@@ -29,3 +30,5 @@ art, voices, armor pack, spear sounds, combat configuration and all other plugin
 files are checked unchanged by SHA256. Failure restores both owned components.
 Native Swordsmen and mixed selections retain existing behavior. Audio acceptance
 and verification of the repaired group path remain pending user testing.
+Prior DLLs and receipts are in `backups/20261004-172520-544/`. Packs, combat config,
+art and protected files matched pre-install hashes; local receipts record details.

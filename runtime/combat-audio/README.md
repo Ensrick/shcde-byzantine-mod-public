@@ -1,6 +1,6 @@
 # Combat audio
 
-**0.1.3 candidate, 2026-10-04:** restore four native bow clips alongside four
+**0.1.3 installed and verified, 2026-10-04:** restore four native bow clips alongside four
 custom clips in one shuffled eight-choice rotation. The latest 0.1.2 log confirms
 192 final Unity calls, 48 per custom recording, zero mismatches and zero missing
 dispatches. The author still reports repetitive sound; listening acceptance remains
@@ -9,8 +9,10 @@ Varangian group repair: two low-word conversions and version metadata, preservin
 all 769 other compiled unit methods and the latest Medium/Garrison integration.
 The installer exports the specified commit, builds audio from that export and
 records its sourceCommit. Existing packs/config and unrelated assets are retained.
+Both repairs were installed from source commit bb2cbdf8. Prior DLLs and receipts
+are in `backups/20261004-172520-544/`. Live acceptance is pending the next start.
 
-**2026-10-04: version 0.1.2 installed and verified; next-start live activation/listening pending.**
+**Historical 0.1.2 update, 2026-10-04:**
 The update applies the existing hurt setting (currently 10%) to ordinary
 nonfatal projectile pain as well as melee: arrows, bolts, sling stones and other
 native projectile attacks. It filters the audited native audio tail at RVA

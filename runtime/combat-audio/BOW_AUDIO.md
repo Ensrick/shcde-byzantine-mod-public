@@ -1,6 +1,6 @@
 # Bow release sounds — 2026-10-03
 
-## 0.1.3 candidate — 2026-10-04
+## 0.1.3 installed — 2026-10-04
 
 The author reports one repetitive sound and missing vanilla releases. The newest
 0.1.2 final audit records 192 calls: 48 for each of the four custom recordings,
@@ -17,6 +17,7 @@ until all choices are available. The exact custom pack, release timing and
 volume/pan remain unchanged; one native request still produces one final cue.
 The final audit exposes eight counters: custom 1–4 then bowtwang, swish1, swish2,
 arrowshoot1. Offline mixed-bag checks pass; post-install listening is pending.
+Installed from bb2cbdf8, with existing sound packs and combat config byte-identical.
 
 **Installed 0.1.1, 2026-10-03; selection activation confirmed 2026-10-04.**
 The final closed-game installation passed production checks, preserved the
