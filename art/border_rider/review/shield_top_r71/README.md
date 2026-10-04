@@ -1,5 +1,11 @@
 # Border Rider R71 — upper rim inward
 
+**Author accepted the shown fitting on 2026-10-04:** “Ok good! I think that will do.”
+This approval is tied to commit `f96f3c5a` and its native review media. It covers
+the shield fitting and shown stationary forward loop, not all directional motion
+or cape integration. The original numeric/media receipts remain the pre-review
+snapshots. No sprite export or installation has occurred.
+
 Author clarification: “You need to tilt the top side of the shield in a bit more.”
 R70 rotated the board's face about its local vertical axis. That did not provide
 the requested additional upper-edge pitch. R71 corrects the axis explicitly.
@@ -8,7 +14,7 @@ Selected preview: **4 degrees additional upper-edge pitch**, retaining the
 five-degree face cant. The distal mount is **12 mm**, compared with R70's 15 mm:
 only a 3 mm adjustment toward the elbow. The local upper-edge witness moves
 approximately **17.8 mm inward relative to the board centre**. All 256 sampled
-aim/phase slots have zero shield crossings. Author review remains pending.
+aim/phase slots have zero shield crossings. Shown fitting accepted as recorded above; remaining integration is pending.
 
 The change adds positive roll about the physical elbow-to-wrist axis before the
 original shield mount. That corresponds to the shield's horizontal pitch axis:
@@ -22,7 +28,7 @@ Do not modify `s['mount']`: it remains the original outward-arm solver proxy.
 The receipt's legacy key `chosen_tilt_deg` stores `[top_pitch_degrees, distal_m]`.
 “Before” is R70's shown five-degree face cant and 1.5 cm distal slide, with zero
 additional top pitch. The same native pose, lighting and cameras are used on both
-sides of the comparison. This is for author review; not exported or installed.
+sides of the comparison. The shown fitting is accepted; not exported or installed.
 
 ## Check coverage
 
