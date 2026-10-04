@@ -1,0 +1,5 @@
+- Preserved R27's reduced size and the original round upper cap.
+- Replaced curved lower flanks with straight sides meeting at a point.
+- Applied the same silhouette to all seven almond designs; grip/straps fixed.
+- Stored original surface coordinates to preserve procedural texture mapping.
+- Added mounted comparison/fit views; review pending, no game changes.

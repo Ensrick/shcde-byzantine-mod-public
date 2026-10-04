@@ -1,0 +1,106 @@
+{
+  "face_scale": 0.9,
+  "anchor": [
+    0.4332,
+    -0.0063,
+    0.2927
+  ],
+  "join_source_z": 0.2655569,
+  "tip_half_width_source_m": 0.0,
+  "variants": [
+    {
+      "key": "almond_kite/chevrons_white",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\chevrons_white.blend",
+      "library_sha256": "b3f24bfd8029b81c6e276f496be8f5e1eda186b9676f674737cd0b7a4bf1ca90",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\chevrons_white.blend",
+      "source_library_sha256": "ec5b8f4738e8c3e9b7e175290fe2aad5bec922918945edd6da52e48ad5011169",
+      "boss_removed": false
+    },
+    {
+      "key": "almond_kite/chevrons_gold",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\chevrons_gold.blend",
+      "library_sha256": "f15d7841d415be38be552d785d4affa59ddf8ff97e4bdbf8fbe9f6f703d1df13",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\chevrons_gold.blend",
+      "source_library_sha256": "2b6183297229b840ed2d1a6a6c7faaa4861b482917623f4e28fd3b54e3cc09f3",
+      "boss_removed": false
+    },
+    {
+      "key": "almond_kite/diagonal_white",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\diagonal_white.blend",
+      "library_sha256": "a2aeb2d4bcbd86cc4dad048176eec97ac0774d647a80607b11dd0c6345c03e55",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\diagonal_white.blend",
+      "source_library_sha256": "f5fe74265e300f1bf522c4a7e43ea0348ded6e4f4fefd19cec442c425bcfde2f",
+      "boss_removed": false
+    },
+    {
+      "key": "almond_kite/diagonal_gold",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\diagonal_gold.blend",
+      "library_sha256": "efa701f8e8653a5f8d48da404acbc097e9e6bef9adde5cf6bc98c8b8fa2578bf",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\diagonal_gold.blend",
+      "source_library_sha256": "4b0a5dd547c2319766e106100d037b1284b24702e3b604f2607506697c805474",
+      "boss_removed": false
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\chi_rho_gold.blend",
+      "library_sha256": "0ab9568732534c46b572e12e1970dca396af79ae18fce8ea0bccb1090d999a64",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\chi_rho_gold.blend",
+      "source_library_sha256": "ce8d71952afdeae69474d3495c832db151a3ccfef5eee11a254eabdb95e2482c",
+      "boss_removed": true
+    },
+    {
+      "key": "almond_kite/cross_bs_gold",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\cross_bs_gold.blend",
+      "library_sha256": "bb4499ac3cd72dcaff24a9ac1bfcad9ba46a3431d493c8dc009897d2c7eece77",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\cross_bs_gold.blend",
+      "source_library_sha256": "9e1c94f156132e34ec10b30f3289655e01e3a6b555f96f35d065958d1eedee2f",
+      "boss_removed": true
+    },
+    {
+      "key": "almond_kite/four_discs_gold",
+      "objects": {
+        "anchor": "Cataphract_Shield_Anchor",
+        "board": "Cataphract_Variant_Board",
+        "paint": "Cataphract_Variant_Paint"
+      },
+      "library": "art\\cataphract\\review\\shield_straight_tip_r29\\_work\\four_discs_gold.blend",
+      "library_sha256": "04ee85f4b98c956b3cd3f9f830340e384bc348553eecac50e4bf106ee210ace3",
+      "source_library": "art\\cataphract\\shields\\_work\\almond_kite\\four_discs_gold.blend",
+      "source_library_sha256": "6134124cdd87743d3c22a03ceefd4d322d785443221a1146fc55a0df5212ea9a",
+      "boss_removed": true
+    }
+  ],
+  "author_review": "pending rounded top / straight lower flanks review",
+  "installed": false,
+  "scope": "Same 10% smaller kite; rounded cap preserved, lower sides straight to a narrow point, grip/pad/straps fixed."
+}
