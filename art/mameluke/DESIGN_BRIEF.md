@@ -2,6 +2,12 @@
 
 ## Current author direction
 
+**Latest weapon correction:** the scimitar is backwards in the hand. R9 reverses
+the complete sabre 180 degrees about its actual longitudinal grip axis, keeping
+the hand pose, handle center, native hand parent and all R8 art unchanged. Static
+front/side/quarter author review pending. This is direction-only; it does not
+complete the earlier inherited-hand repair request.
+
 **Latest material/collar correction:** center the helmet, remove the collar
 patch, and make armor match the helmet's nongold metal surface. R8 hides the
 separate mail gorget, matches rider/horse plate armor and metal glove/boot
