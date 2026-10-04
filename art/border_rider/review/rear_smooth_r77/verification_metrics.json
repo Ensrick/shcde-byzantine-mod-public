@@ -1,0 +1,47 @@
+{
+  "outgoing_torso_peak_step_deg": 13.27875428019371,
+  "outgoing_torso_final_step_deg": 0.011843861446038773,
+  "torso_deceleration_verified": true,
+  "prior_r76_spine03_max_step_deg": 56.17989735743149,
+  "checked_aim_phase_pairs": 83,
+  "horse_facings": 1,
+  "native_source_phase_count": 32,
+  "native_output_pose_count": 83,
+  "duration_ms": 4150,
+  "aim_count": 1,
+  "min_elbow_margin_m": {
+    "l": 0.06272883228957653,
+    "r": 0.020299486164003608
+  },
+  "max_wrist_bend_deg": {
+    "l": 32.9868049928322,
+    "r": 26.209215109617713
+  },
+  "max_palm_error_m": 7.468440584028761e-07,
+  "max_fist_error_m": 2.237968146800995e-06,
+  "max_common_bow_translation_m": 0.0,
+  "max_step_deg": {
+    "spine_01": 3.90448318856649,
+    "spine_02": 8.458309900205153,
+    "spine_03": 13.0094467979713,
+    "upperarm_l": 32.47188727658869,
+    "lowerarm_l": 35.514562382005536,
+    "hand_l": 20.72890013093668,
+    "upperarm_r": 44.61352182824308,
+    "lowerarm_r": 47.3015188704395,
+    "hand_r": 43.38983538182735
+  },
+  "max_observed_shield_contacts": {
+    "bow": 684,
+    "string": 30,
+    "arrow": 0,
+    "torso": 85,
+    "horse": 0
+  },
+  "shield_visible_clearance": "R74 fitting previously accepted; new R77 rear path has bow/shield overlap and is pending author review",
+  "motion_changed": true,
+  "native_pose_interpolation": true,
+  "generated_bitmap_intermediates": false,
+  "installed": false,
+  "author_review": "pending"
+}

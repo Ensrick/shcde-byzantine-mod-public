@@ -1,0 +1,146 @@
+{
+  "scope": "Initial complete R77 retime/repartition. Superseded candidate; failed-pose metrics only.",
+  "failed_poses": [
+    {
+      "aim_degrees": 180,
+      "torso_turn_deg": 120.0,
+      "turn_weight": 1.0,
+      "arm_target_error_m": {
+        "l": 4.798544105322545e-07,
+        "r": 4.777675730550706e-07
+      },
+      "right_palm_error_m": 4.777675730550706e-07,
+      "original_fist_error_m": 1.7238780856132507e-06,
+      "lower_body_error": 0.0,
+      "limb_length_error_m": 3.3289592896168507e-07,
+      "wrist_bend_deg": {
+        "l": 32.68449740507285,
+        "r": 23.979105411642482
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 232,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1727360486984253,
+          "nearest_face_signed_distance_m": 0.1727360486984253,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.17176169389858842,
+          "elbow_capsule_clearance_m": 0.12176169389858842
+        },
+        "r": {
+          "elbow_triangles": 240,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 1,
+          "elbow_center_signed_distance_m": 0.0953129306435585,
+          "nearest_face_signed_distance_m": 0.0953129306435585,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.0949392793700099,
+          "elbow_capsule_clearance_m": 0.044939279370009896
+        }
+      },
+      "shield_contacts": {
+        "bow": 38,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "bow": {
+        "phase": 17.333782793662575,
+        "active_draw": true,
+        "nock_local": [
+          0.04642461612820625,
+          -0.49479982256889343,
+          0.05309104546904564
+        ],
+        "string_length_m": 1.047629797172959,
+        "string_error_m": 1.80508987757122e-08,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.1523161696569464,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 70.7403636078265,
+        "unroll_fraction": 0.9803829401938835,
+        "outer_reverse_turn_deg": {
+          "1": 0.0,
+          "-1": 0.0
+        },
+        "max_source_segment_rotation_deg": 76.63859804513552
+      },
+      "common_weapon_translation_m": [
+        0,
+        0,
+        0
+      ],
+      "source_shield_contacts": {
+        "bow": 294,
+        "string": 0,
+        "arrow": 0,
+        "torso": 186,
+        "horse": 0
+      },
+      "shield_fit": {
+        "top_degrees": 13,
+        "distal_m": 0.01,
+        "face_degrees": -4,
+        "outward_m": 0.004,
+        "upper_m": 0.002,
+        "upper_edge_inward_m": 0.022279438329860568,
+        "absolute_upper_inward_m": 0.023244181415066123,
+        "centre_travel_m": 0.0,
+        "contacts": {
+          "bow": 38,
+          "string": 0,
+          "arrow": 0,
+          "torso": 0,
+          "horse": 0
+        },
+        "mount": [
+          [
+            -0.02129148319363594,
+            0.563247561454773,
+            -0.3044787347316742,
+            -0.03729771450161934
+          ],
+          [
+            -0.6390705108642578,
+            -2.153820730654843e-07,
+            0.044688381254673004,
+            0.09975647181272507
+          ],
+          [
+            0.03929027169942856,
+            0.3052223026752472,
+            0.5618754029273987,
+            0.08050486445426941
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "phase": 39,
+      "time_s": 1.9000000000000001,
+      "source_phase": 17.333782793662575,
+      "aim": "rear",
+      "failures": [
+        "elbow"
+      ],
+      "step_deg": {
+        "spine_01": 0.16785874238244658,
+        "spine_02": 0.3753437076887948,
+        "spine_03": 0.576071067925275,
+        "upperarm_l": 9.666940048369236,
+        "lowerarm_l": 19.701989726961724,
+        "hand_l": 14.642689316267566,
+        "upperarm_r": 5.571165886152314,
+        "lowerarm_r": 4.3227772068295875,
+        "hand_r": 5.5467987594014705
+      }
+    }
+  ],
+  "installed": false
+}
