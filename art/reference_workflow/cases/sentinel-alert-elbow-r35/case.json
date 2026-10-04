@@ -389,14 +389,24 @@
       "Slow scan, restrained breathing, upright body, planted boots, left bow hold, recurve/string and current appearance remain visually consistent. No new detached torso, tangled arm or helmet-back distortion observed in reviewed views.",
       "Game camera retains the small equipped silhouette. This is a static pixel review of rendered sequences; it does not establish live-game motion acceptance or sprite carrier timing."
     ],
-    "remaining_defects": [],
+    "remaining_defects": [
+      "Author rejects attention-like heels-together stance and awkward side bow carry; requests proper alert stance. Right elbow specifically accepted."
+    ],
     "limits": "Static decoded inspection, not GIF playback, clinical ROM, continuous collision, cloth/balance or live-game acceptance. Signed elbow and knuckle-derived palm are separate local regression checks; selected dressed geometry and asset preservation have their own receipts. Author may request further pose changes.",
-    "author_review": "pending"
+    "author_review": "pending",
+    "author_addendum": "Static review observations retained as history; author stance feedback supersedes complete-pose quality conclusion."
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "changes_requested",
     "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
-    "evidence": null
+    "approved_details": [
+      "right elbow correction"
+    ],
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "Is this an alert pose? It looks like he's standing at attention, heels together, with his bow awkwardly off to the side. The elbow seems fixed, let's get a proper alert stance."
+    },
+    "scope": "Right elbow accepted; entire stance and bow carry rejected. Complete alert idle not approved."
   },
   "phase_mapping": {
     "ready": "forward entry/closure",

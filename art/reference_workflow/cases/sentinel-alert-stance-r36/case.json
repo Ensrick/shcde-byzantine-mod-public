@@ -1,0 +1,588 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T20:38:58.798671+00:00",
+  "unit": "sentinel",
+  "request": "Elbow fixed; replace attention-like heels-together stance and awkward side bow with proper alert stance",
+  "action_family": "idle",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_alert_elbow_r35\\Sentinel_Alert_Idle_R35.blend",
+    "sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+    "reason": "Displayed R35: author accepts elbow correction but rejects attention stance and side bow carry; preserve corrected right elbow and slow scan"
+  },
+  "reference": {
+    "id": "ual2",
+    "path": "art/shared_humanoid/assets/UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "license": "CC0-1.0",
+    "actions": [
+      "Idle_No_Loop",
+      "Idle_Shield_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_00.jpg",
+        "sha256": "11a2eb17e8e1b87c12d900e5c99c05b50a6dd15e848dd61e39080cc3791c8096",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_08.jpg",
+        "sha256": "aa80b7562fcef2819c4249e777baa7015153515c2b6935d8a5bca6409cba9cd4",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_16.jpg",
+        "sha256": "c1dce3ab1a5a86734ac586f2859d2adb8bf5e19b5de096e89b98d9ce38bfba7e",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_24.jpg",
+        "sha256": "05d68d493053fdc7538d69b39fa76349e37ecbce1a4be2c372d998eaf24ecca4",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "follow_through",
+          "recovery",
+          "ready"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/reference_workflow/cases/sentinel-alert-stance-r36-donor/donor_complete_00.jpg",
+        "sha256": "a97eefcd618a498545f5028ac0ae33405784257df895c72bd8cac92310cc8a97",
+        "opened": true,
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "note": "Original CC0 UAL2 Idle_Shield_Loop: complete 31-frame decoded audition across these four sheets; equipment mismatch recorded."
+      },
+      {
+        "path": "art/reference_workflow/cases/sentinel-alert-stance-r36-donor/donor_complete_08.jpg",
+        "sha256": "6d02e463535ff4978b7ee679a5349352887b7c2fce906249d4c09a1c4a8e0519",
+        "opened": true,
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "note": "Original CC0 UAL2 Idle_Shield_Loop: complete 31-frame decoded audition across these four sheets; equipment mismatch recorded."
+      },
+      {
+        "path": "art/reference_workflow/cases/sentinel-alert-stance-r36-donor/donor_complete_16.jpg",
+        "sha256": "71d56cec377c2178b684c822ecc3280bbc40d2223ca8cf881d0347c843cfc3af",
+        "opened": true,
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "note": "Original CC0 UAL2 Idle_Shield_Loop: complete 31-frame decoded audition across these four sheets; equipment mismatch recorded."
+      },
+      {
+        "path": "art/reference_workflow/cases/sentinel-alert-stance-r36-donor/donor_complete_24.jpg",
+        "sha256": "3e458a4054b4dd7cc3709767edc888cd4121670985cd0de232170288b8658f38",
+        "opened": true,
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "note": "Original CC0 UAL2 Idle_Shield_Loop: complete 31-frame decoded audition across these four sheets; equipment mismatch recorded."
+      }
+    ],
+    "equipment_mismatch": "UAL2 guarded shield idle has no fitted Sentinel cuirass, quiver, shield or recurve bow. UAL2 scan is unarmed.",
+    "adaptation_plan": "Keep previously auditioned human Idle_No_Loop slow scan unchanged. Inspect all 31 decoded original Idle_Shield_Loop frames as guarded standing guide: broad/staggered base, gentle knees, clear arms. Fit complete legs to wider boot targets with foot soles planted; preserve upright torso motion and accepted R35 right elbow. Independently fit full left arm and original fixed bow grip to a close front carry. Shield-reference arm pose is not copied as a bow carry."
+  },
+  "allowed_changes": [
+    "Separate complete alert idle with wider staggered feet and soft knees",
+    "Pelvis 1.5cm lower, full leg/foot fitting with original bone lengths and grounded actual boots",
+    "Left arm low front carry with original hand-to-bow mount and finger locals"
+  ],
+  "protected_details": [
+    "All 177 old actions and separate accepted shooting checkpoints",
+    "Accepted R35 right arm/hand local channels and all fingers",
+    "Original eight-second scan and breathing local channels; upper body transforms relative to pelvis",
+    "Mesh/material/weights/UV/rest rig/native mounts; accepted RAM-only R29 bow recipe"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/Sentinel_Alert_Idle_R36.blend",
+    "sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/fixed_views_cycle.jpg",
+      "sha256": "8abf6b08acfe48dfb40fbeeef4f5acf1a8fb7393309c132f77e52c7c488f0649",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter",
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Six views across full loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_front_complete.jpg",
+      "sha256": "20df0c1ea9a2b1296b985dc3e84a014443b42e843d609e9eadac3b404c52a742",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_left_complete.jpg",
+      "sha256": "11db395d40ba49c71b91de1d313ed02a602f8c5f2925f0c4b7597e728877e53a",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_right_complete.jpg",
+      "sha256": "65a53a52148811d22076a63667bac4b8d761f12b3b866db951cd99b78fd19224",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_rear_complete.jpg",
+      "sha256": "58108992f67f3ecd31c0a3a52d0065e01effa8215947a40acb9da799b2f23d9f",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_close_complete.jpg",
+      "sha256": "f7703d2cd1631ab822e8d505e58d2665f7df294f8357ad45ca15e34dac8fdffd",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_game_complete.jpg",
+      "sha256": "5e4fc484fc19adc193417b5baa0388682089f38669902f25c36584dbf8f37744",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded 15fps frame of the eight-second loop"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/diagnostic_arms_0001.png",
+      "sha256": "1a384e523dc57d338241ed2e1d4cd2895088b48b36c804a3485437371c5c48cd",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Unobstructed complete accepted right arm; back gear hidden only for render"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/diagnostic_arms_left_0001.png",
+      "sha256": "3591c7a0f373f676c6c1e3e344cc1d2d5468c1226016b4dda304859a4b603422",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Unobstructed complete left bow arm; back gear hidden only for render"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_hand_front.png",
+      "sha256": "336ba28672180c9c8dc01f94a43c8ee427b47e883f5f207033961182f213053e",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Accepted right chain close-up"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_hand_side.png",
+      "sha256": "57006f31789f4354193837a182f0692611ca23ea35604194638b9e4ae72edd28",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Accepted right elbow true side"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_left_arm_front.png",
+      "sha256": "acd67482b41b36032083e108f181d066e20c0cfe3894d4372f77b07386f6d1af",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Native complete front bow grip chain"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_left_arm_side.png",
+      "sha256": "af3f86a6c5e1826dcdd5bf2675c6a476600bbac8ce0c6f96be4025d0297bcd95",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Native complete left arm true side"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/hand_before_after.jpg",
+      "sha256": "3f0a07d2e9eda9e27ae3e791b2a9c4ebead9e52259c59e2756c4768b20fd37f9",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front",
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Same cameras: right elbow preserved"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/left_carry_before_after.jpg",
+      "sha256": "24ed827e803dace47982e49164250c1d6d6c6ffb0cc7f578ecb27f8aede91cb2",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front",
+        "left"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Same cameras: full left arm carry correction"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/stance_before_after.jpg",
+      "sha256": "edc785adb62dd00986644e836a15d521d17a2d9e7c436936e1aab4618d282ad3",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "opened": true,
+      "views": [
+        "front",
+        "quarter"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Same cameras: rejected attention stance versus new guarded stance"
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "old_actions": 177,
+        "native_matrix_max_error": 8.344650268554688e-07
+      },
+      "limitations": "Fresh native geometry/rest/material/weight/UV/mount/action checks; no cloth simulation.",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "report": {
+        "path": "art/sentinel/review/alert_stance_r36/saved_scene_audit.json",
+        "sha256": "7d7fcd1edc504bdcf5e42e18691250cf6a13cac51558360faa35a90513f2d38d"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "samples": 241,
+        "fps": 30,
+        "largest_native_step_deg": 0.70108903622419,
+        "loop_endpoint_matrix_error": 0.0,
+        "protected_local_channels_error": 6.135087460279465e-07
+      },
+      "limitations": "All saved native frames, original non-torso/head local channels fixed within this new action. Upright alert entry intentionally differs from ready-to-attack entry. Linear quaternion-component interpolation; not physical inertia or clinical ROM.",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "report": {
+        "path": "art/sentinel/review/alert_stance_r36/continuity.json",
+        "sha256": "a2074b17f05e900218899c75be665bd726a13c59dba85e216cd9aeedc191ce98"
+      }
+    },
+    {
+      "category": "scope_preservation",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "protected_local_matrix_error": 1.0151477454201085e-06,
+        "protected_pelvis_relative_world_error": 2.3953616619110107e-06,
+        "finger_local_error": 1.0095536708831787e-06,
+        "right_chain_local_error": 9.486684575676918e-07,
+        "pelvis_rotation_error": 6.039613253960852e-14,
+        "source_signed_elbow_min_deg": 30.00038991465771,
+        "source_signed_elbow_max_deg": 30.000538085568746,
+        "candidate_signed_elbow_min_deg": 30.0004329555826,
+        "candidate_signed_elbow_max_deg": 30.00057529128871
+      },
+      "limitations": "All R35 local channels protected except pelvis translation, leg/foot chains and left upper/lower/hand carry. Original local finger matrices, corrected right chain, scan/breathing locals and protected upper-body world transforms relative to lowered pelvis preserved. Original R35 action hash preserved. Not anatomical certification.",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "report": {
+        "path": "art/sentinel/review/alert_stance_r36/scope_audit.json",
+        "sha256": "2a0ac33dd106dbf248e99d2b8a34e67b5b26615b1275ada94b8ca0ef7418ce5a"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "arm_quiver_pairs": 0,
+        "sole_min_m": 0.0002998297568410635
+      },
+      "limitations": "Actual dressed mesh surfaces and capped-volume containment at every native 30Hz frame across the entire eight-second loop; both arms against quiver separately; bow/string contacts exclude 12cm grip region. Nonempty actual boot sole selections, ankle width/stagger, knee flexion and foot drift; original local fingers. Not continuous collision, clinical anatomy, balance, cloth simulation, all straps or game timing.",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "report": {
+        "path": "art/sentinel/review/alert_stance_r36/audit.json",
+        "sha256": "e84e2246dc68b77e9decaf86d924098af6be55ac5ec68382d01bcd8dbb52df3e"
+      }
+    },
+    {
+      "category": "signed_elbow_and_palm",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "signed_elbow_min_deg": 30.000466994509026,
+        "signed_elbow_max_deg": 30.000598749425272,
+        "palm_inward_min_dot": 0.9543382651900174,
+        "palm_up_max_dot": -0.24020543694496155
+      },
+      "limitations": "Actual upper-arm hinge axis and shoulder/elbow/wrist positions, original index/pinky landmarks. Positive 20\u201345 degrees and inward >0.9 are scoped regression criteria, not medical ROM; visual skin review required.",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "report": {
+        "path": "art/sentinel/review/alert_stance_r36/audit.json",
+        "sha256": "e84e2246dc68b77e9decaf86d924098af6be55ac5ec68382d01bcd8dbb52df3e"
+      }
+    },
+    {
+      "category": "stance_support",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "ankle_width_min_m": 0.40000276267528534,
+        "stagger_min_m": 0.12999796448275447,
+        "knee_min_deg": 8.887122836676893,
+        "knee_max_deg": 16.530536527386165,
+        "foot_drift_max_m": 0.0,
+        "sole_min_m": 0.0002998297568410635
+      },
+      "limitations": "Native 241-frame actual boots and joint positions; feet stable with 40cm ankle width, 13cm stagger and soft knees. Nonempty foot/ball-weight sole selections. No force/balance simulation or continuous collision.",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "report": {
+        "path": "art/sentinel/review/alert_stance_r36/audit.json",
+        "sha256": "e84e2246dc68b77e9decaf86d924098af6be55ac5ec68382d01bcd8dbb52df3e"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+    "reviewer": "Codex static native-image and complete decoded-frame review",
+    "observations": [
+      "Matched original R35 carry and new R36 carry with identical full-figure front/quarter cameras. New feet are clearly apart with modest stagger and soft knees; planted boots and upright torso remain visible.",
+      "Front, both side, rear, quarter and game-scale sequences: every decoded 15Hz frame of complete eight-second loop inspected. Slow source-derived look-around has no abrupt reversal at the loop join; feet remain stationary.",
+      "Native close front/side shoulder-to-hand pixels and both unobstructed arm-chain diagnostics inspected. Accepted right elbow direction and fingers retained; new left elbow has normal visible flexion below shoulder with a coherent fixed grip and modest wrist bend.",
+      "Diagonal upper bow limb overlaps helmet/face in front projection; side and quarter show forward separation, and actual selected bow/string contacts remain zero. Overall carry preference remains author judgment.",
+      "Native 241-frame preservation, protected-channel, signed right elbow/palm, support and selected dressed/prop contact reports read; no empty sole selections. Numerical passes are scoped regressions, not proof of complete human anatomy."
+    ],
+    "remaining_defects": [],
+    "limits": "Static decoded-frame review, not GIF playback or live game review; no continuous collision, cloth/balance simulation or all strap/leg self-contact. Complete new stance and carry awaiting author acceptance.",
+    "opened_evidence": [
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/fixed_views_cycle.jpg",
+        "sha256": "8abf6b08acfe48dfb40fbeeef4f5acf1a8fb7393309c132f77e52c7c488f0649"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/stance_before_after.jpg",
+        "sha256": "edc785adb62dd00986644e836a15d521d17a2d9e7c436936e1aab4618d282ad3"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/hand_before_after.jpg",
+        "sha256": "3f0a07d2e9eda9e27ae3e791b2a9c4ebead9e52259c59e2756c4768b20fd37f9"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/left_carry_before_after.jpg",
+        "sha256": "24ed827e803dace47982e49164250c1d6d6c6ffb0cc7f578ecb27f8aede91cb2"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/diagnostic_arms_0001.png",
+        "sha256": "1a384e523dc57d338241ed2e1d4cd2895088b48b36c804a3485437371c5c48cd"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/diagnostic_arms_left_0001.png",
+        "sha256": "3591c7a0f373f676c6c1e3e344cc1d2d5468c1226016b4dda304859a4b603422"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_hand_front.png",
+        "sha256": "336ba28672180c9c8dc01f94a43c8ee427b47e883f5f207033961182f213053e"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_hand_side.png",
+        "sha256": "57006f31789f4354193837a182f0692611ca23ea35604194638b9e4ae72edd28"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_left_arm_front.png",
+        "sha256": "acd67482b41b36032083e108f181d066e20c0cfe3894d4372f77b07386f6d1af"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_left_arm_side.png",
+        "sha256": "af3f86a6c5e1826dcdd5bf2675c6a476600bbac8ce0c6f96be4025d0297bcd95"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_front_complete.jpg",
+        "sha256": "20df0c1ea9a2b1296b985dc3e84a014443b42e843d609e9eadac3b404c52a742"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_left_complete.jpg",
+        "sha256": "11db395d40ba49c71b91de1d313ed02a602f8c5f2925f0c4b7597e728877e53a"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_right_complete.jpg",
+        "sha256": "65a53a52148811d22076a63667bac4b8d761f12b3b866db951cd99b78fd19224"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_rear_complete.jpg",
+        "sha256": "58108992f67f3ecd31c0a3a52d0065e01effa8215947a40acb9da799b2f23d9f"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_close_complete.jpg",
+        "sha256": "f7703d2cd1631ab822e8d505e58d2665f7df294f8357ad45ca15e34dac8fdffd"
+      },
+      {
+        "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_game_complete.jpg",
+        "sha256": "5e4fc484fc19adc193417b5baa0388682089f38669902f25c36584dbf8f37744"
+      }
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+    "evidence": null
+  },
+  "phase_mapping": {
+    "ready": "forward entry/closure",
+    "preparation": "first slow turn",
+    "drive": "look to side",
+    "contact": "scan extreme; no combat contact event",
+    "follow_through": "look toward opposite side",
+    "recovery": "return to forward entry"
+  }
+}

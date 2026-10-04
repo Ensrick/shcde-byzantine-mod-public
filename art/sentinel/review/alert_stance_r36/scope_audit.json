@@ -1,0 +1,18 @@
+{
+  "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+  "source_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
+  "samples": 241,
+  "values": {
+    "protected_local_matrix_error": 1.0151477454201085e-06,
+    "protected_pelvis_relative_world_error": 2.3953616619110107e-06,
+    "finger_local_error": 1.0095536708831787e-06,
+    "right_chain_local_error": 9.486684575676918e-07,
+    "pelvis_rotation_error": 6.039613253960852e-14,
+    "source_signed_elbow_min_deg": 30.00038991465771,
+    "source_signed_elbow_max_deg": 30.000538085568746,
+    "candidate_signed_elbow_min_deg": 30.0004329555826,
+    "candidate_signed_elbow_max_deg": 30.00057529128871
+  },
+  "pass": true,
+  "limitations": "All R35 local channels protected except pelvis translation, leg/foot chains and left upper/lower/hand carry. Original local finger matrices, corrected right chain, scan/breathing locals and protected upper-body world transforms relative to lowered pelvis preserved. Original R35 action hash preserved. Not anatomical certification."
+}

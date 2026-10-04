@@ -1,0 +1,80 @@
+{
+  "status": "reviewed",
+  "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+  "reviewer": "Codex static native-image and complete decoded-frame review",
+  "observations": [
+    "Matched original R35 carry and new R36 carry with identical full-figure front/quarter cameras. New feet are clearly apart with modest stagger and soft knees; planted boots and upright torso remain visible.",
+    "Front, both side, rear, quarter and game-scale sequences: every decoded 15Hz frame of complete eight-second loop inspected. Slow source-derived look-around has no abrupt reversal at the loop join; feet remain stationary.",
+    "Native close front/side shoulder-to-hand pixels and both unobstructed arm-chain diagnostics inspected. Accepted right elbow direction and fingers retained; new left elbow has normal visible flexion below shoulder with a coherent fixed grip and modest wrist bend.",
+    "Diagonal upper bow limb overlaps helmet/face in front projection; side and quarter show forward separation, and actual selected bow/string contacts remain zero. Overall carry preference remains author judgment.",
+    "Native 241-frame preservation, protected-channel, signed right elbow/palm, support and selected dressed/prop contact reports read; no empty sole selections. Numerical passes are scoped regressions, not proof of complete human anatomy."
+  ],
+  "remaining_defects": [],
+  "limits": "Static decoded-frame review, not GIF playback or live game review; no continuous collision, cloth/balance simulation or all strap/leg self-contact. Complete new stance and carry awaiting author acceptance.",
+  "opened_evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/fixed_views_cycle.jpg",
+      "sha256": "8abf6b08acfe48dfb40fbeeef4f5acf1a8fb7393309c132f77e52c7c488f0649"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/stance_before_after.jpg",
+      "sha256": "edc785adb62dd00986644e836a15d521d17a2d9e7c436936e1aab4618d282ad3"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/hand_before_after.jpg",
+      "sha256": "3f0a07d2e9eda9e27ae3e791b2a9c4ebead9e52259c59e2756c4768b20fd37f9"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/left_carry_before_after.jpg",
+      "sha256": "24ed827e803dace47982e49164250c1d6d6c6ffb0cc7f578ecb27f8aede91cb2"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/diagnostic_arms_0001.png",
+      "sha256": "1a384e523dc57d338241ed2e1d4cd2895088b48b36c804a3485437371c5c48cd"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/diagnostic_arms_left_0001.png",
+      "sha256": "3591c7a0f373f676c6c1e3e344cc1d2d5468c1226016b4dda304859a4b603422"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_hand_front.png",
+      "sha256": "336ba28672180c9c8dc01f94a43c8ee427b47e883f5f207033961182f213053e"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_hand_side.png",
+      "sha256": "57006f31789f4354193837a182f0692611ca23ea35604194638b9e4ae72edd28"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_left_arm_front.png",
+      "sha256": "acd67482b41b36032083e108f181d066e20c0cfe3894d4372f77b07386f6d1af"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/after_left_arm_side.png",
+      "sha256": "af3f86a6c5e1826dcdd5bf2675c6a476600bbac8ce0c6f96be4025d0297bcd95"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_front_complete.jpg",
+      "sha256": "20df0c1ea9a2b1296b985dc3e84a014443b42e843d609e9eadac3b404c52a742"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_left_complete.jpg",
+      "sha256": "11db395d40ba49c71b91de1d313ed02a602f8c5f2925f0c4b7597e728877e53a"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_right_complete.jpg",
+      "sha256": "65a53a52148811d22076a63667bac4b8d761f12b3b866db951cd99b78fd19224"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_rear_complete.jpg",
+      "sha256": "58108992f67f3ecd31c0a3a52d0065e01effa8215947a40acb9da799b2f23d9f"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_close_complete.jpg",
+      "sha256": "f7703d2cd1631ab822e8d505e58d2665f7df294f8357ad45ca15e34dac8fdffd"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_game_complete.jpg",
+      "sha256": "5e4fc484fc19adc193417b5baa0388682089f38669902f25c36584dbf8f37744"
+    }
+  ]
+}
