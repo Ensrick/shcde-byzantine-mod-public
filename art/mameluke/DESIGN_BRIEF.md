@@ -19,8 +19,16 @@ The author wants to bring the Cataphract and Border Rider closer to completion
 first, then reuse their finalized mounted body and animations. **Do not begin
 new Mameluke animation work until that mounted baseline is identified.**
 
-**Updated author direction, 2026-10-02/03:** scale armor is accepted for this
-design. The author now wants to branch the Cataphract and work on the appearance
+**Updated author direction, 2026-10-02/03:** keep lamellar and scale armor as
+separate variants; develop **scale first**, with a realistically stylized brown
+laminated-leather finish rather than shiny steel. Enlarge and fold/texture the
+sash, use the actual sabre instead of the mace, replace the oversized eagle
+helmet with the other helmet and identify the requested Seljuk shield. The
+alternative helmet/shield identities have been asked of the author and remain
+unresolved. `design_r2/` contains the partial leather/sash/sabre review; its
+old helmet/shield placeholders are explicitly not corrected or approved.
+
+The author now wants to branch the Cataphract and work on the appearance
 while Cataphract/Border Rider completion continues. `design_r1/` is an isolated
 static prototype in Git branch `art/mameluke-design`, based on a hash-frozen
 current Cataphract R26 scene. This permits design/fitting work now; it does not
@@ -29,11 +37,13 @@ authorize new animation authoring or replacing the two source units.
 ## Candidate assets already reviewed
 
 - Seljuk eagle helmet: `seljuk_helmet_review_r3/`, original textures, four views.
-  This is the latest helmet candidate; head fit and mail rigging are untested.
+  The R1 fitted appearance was rejected as oversized; start with another helmet.
 - Other helmet comparisons: `asset_review_r2/`. H3/H5 were rejected; H4 without
   its face mask remains an alternative. H13 is the Kulah Khud candidate.
 - S2 plain round shield is acceptable; S1_2/S3 are alternatives. Final shield
   selection, size, finish and rider mount remain to be reviewed.
+- `mameluke-saber.zip` is now prepared and fitted in `design_r2/`; original maps
+  and source/license records are retained. The inherited mace is hidden.
 - Recent `scimitar.zip` and `turban.zip` are present in Downloads but have not
   been evaluated or assigned to this unit.
 

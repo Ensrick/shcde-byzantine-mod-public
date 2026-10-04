@@ -1,0 +1,49 @@
+{
+  "baseline_sha256": "e19e3f84079010e272663a75ec026bd32682617545e49a5f0e42d517b7a1c6fe",
+  "sabre_archive": "C:\\Users\\danjo\\Downloads\\mameluke-saber.zip",
+  "sabre_archive_sha256": "b7a6318a63bc00821c0bcb0d83eb1132820fb5e448942b6edb33d69554938515",
+  "source_title": "Mameluke Saber",
+  "author": "Arnold Konrad (akonrad)",
+  "source_url": "https://sketchfab.com/3d-models/mameluke-saber-5d340ce5705d48169561315ff048b12c",
+  "recorded_license": "CC Attribution-NonCommercial; NoAI",
+  "source_context": "Author describes an 1831 British General officer Mameluke-pattern saber; visual donor, not a verified medieval replica.",
+  "changes": "Original geometry, UVs and supplied PBR maps; opaque DAE material repair, uniform scaling and native hand attachment. No image-generation or model-training use.",
+  "private_files": [
+    {
+      "file": "_source\\sabre\\model\\Mameluke_Saber.dae",
+      "sha256": "e0519de820b55985a370c4749aef0ac35531146f020e816662499d4d254dacc4"
+    },
+    {
+      "file": "_source\\sabre\\source\\Mameluke_Saber.zip",
+      "sha256": "8c26894e01d02f875be1b67e772665b244a0f9fb293f2a6e70d5a7e6f7d31221"
+    },
+    {
+      "file": "_source\\sabre\\textures\\internal_ground_ao_texture.jpeg",
+      "sha256": "20f03672db70640fda681aed79e53b2f12bec7adbced5304aa25546178d67cb9"
+    },
+    {
+      "file": "_source\\sabre\\textures\\Sword_albedo.png",
+      "sha256": "f661af10028c746a0ca17140d1d4aa96c9a1ab3458031e0a9b74f7232e974a25"
+    },
+    {
+      "file": "_source\\sabre\\textures\\Sword_ao.png",
+      "sha256": "6280843233e990a5fb8047f263396791f39cefc7e1af8a68cbc65538e4926513"
+    },
+    {
+      "file": "_source\\sabre\\textures\\Sword_metallic.png",
+      "sha256": "1b0133a6f29fc48ca5bd82054c6cb8b1f421e0905184dff0c0ec5bf2b3b9c1a6"
+    },
+    {
+      "file": "_source\\sabre\\textures\\Sword_normal.png",
+      "sha256": "14c90911857e074074e018c5a56928a6cfd544cec1950991d45695d03c670321"
+    },
+    {
+      "file": "_source\\sabre\\textures\\Sword_roughness.png",
+      "sha256": "c9a13dad648576fafb93f6bf3f46a160a76407ccebe62aa1590319491e9170e6"
+    },
+    {
+      "file": "_source\\sabre\\textures\\Sword_scattering.png",
+      "sha256": "03dfa9c10197c42445c024a978ad1208ca1c3a8ccf1cb79cf7ce67f068301f30"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+- Brown low-gloss leather scale relief on the copied torso/shoulder fields; original lamellar retained for its later variant.
+- Broader 168 mm sash, irregular modeled folds, cloth grain and model-side team tint.
+- Actual downloaded Mameluke sabre replaces the mace at the preserved native hand grip.
+- Original meshes, fists, rig pose and horse preserved; saved audit and real Blender previews supplied.
+- Partial static review only: alternative helmet and Seljuk shield identities remain unresolved; no game export.

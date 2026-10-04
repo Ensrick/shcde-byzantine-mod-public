@@ -1,5 +1,15 @@
 # Byzantine mod for Stronghold Crusader: Definitive Edition - design
 
+### Mameluke appearance correction — 2026-10-03
+
+Separate lamellar and scale armor variants; start with scale in a realistically
+stylized brown leather finish. Larger folded/textured sash and sabre replacing
+the placeholder mace. The fitted eagle helmet was too large; use the other
+helmet and the requested Seljuk shield after identifying their source assets.
+The partial static R2 review is in `art/mameluke/design_r2/` on the isolated
+`art/mameluke-design` branch. Helmet/shield remain unresolved and unapproved.
+Mounted body, original fists, source units and current game art stay preserved.
+
 Only decisions the author has confirmed go in this file. Suggestions stay in conversation until the
 author picks them.
 
