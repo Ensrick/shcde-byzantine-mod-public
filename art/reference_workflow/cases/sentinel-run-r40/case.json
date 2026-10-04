@@ -1,0 +1,276 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T22:58:50.118391+00:00",
+  "unit": "sentinel",
+  "request": "Create complete current-look run for future higher-speed author stat-editor add-on",
+  "action_family": "locomotion",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_alert_elbow_open_r39\\Sentinel_Alert_Idle_R39.blend",
+    "sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
+    "reason": "Latest approved appearance/action checkpoint R39; new run, no runtime/deployment changes"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sprint_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "D:/CodexArtReviews/sentinel_locomotion_r40/donor/Sprint_Loop_all_frames.jpg",
+        "sha256": "eb554aa3883e34d8f7f0b2129519b51915e59ba9c21e0de7c6148d24431849bd",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "note": "Every decoded original source frame across five fixed views; entire cyclic motion."
+      }
+    ],
+    "equipment_mismatch": "Original Quaternius human mannequin has no bow, armor, quiver or back shield; donor swing is not an equipped carry.",
+    "adaptation_plan": "Rest-aware transfer in disposable RAM. Original supported leg/hip/spine coordination; moderate sprint lean/bob/stride. Reconstruct moving-ground stance and actual boot bottoms without limb stretching. Preserve accepted finger/wrist/grip, use chest-right for gait arm swing rather than calibrated local elbow-plane X. Fit equipped arms against body and quiver; new complete native and pixels checked separately."
+  },
+  "allowed_changes": [
+    "Two separately named full-body locomotion actions only; native translations/rotations with fixed limb lengths/scales",
+    "Bow carry follows preserved fixed grip; run has flexed elbows and moderate original Sprint excursion; walk follows original Walk phasing"
+  ],
+  "protected_details": [
+    "181 old actions including approved relaxed R39, bow-up alert R38, R35 right elbow and shooting actions",
+    "All saved geometry, weights, UV, rest rig, original finger poses, materials and native equipment mounts",
+    "No donor meshes saved; no runtime, carrier table, sprite deployment or game input changes"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
+    "sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+    "action": "Sentinel_Run_R40"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/run_fixed_views.jpg",
+      "sha256": "b4bd60a13d055783844b3962715107fcb61c45e2b46d9335f4c26a76646f864b",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter",
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Six production-material fixed views across complete loop."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/decoded_run_front_complete.jpg",
+      "sha256": "8b45d662c2de11dbc8b75963d99339d8d9141fa9a0ccae6615e1a2501b2ce22b",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded frame; no endpoint hold added; loop timing checked."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/decoded_run_left_complete.jpg",
+      "sha256": "73179ad3834a64306d89f8383ae81bf2d0163e7771aac5f4500e7fe91f61bfe4",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded frame; no endpoint hold added; loop timing checked."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/decoded_run_right_complete.jpg",
+      "sha256": "fe71819849e6299e0c9de5d13ce009e5510db20bf81680a6854ffcbda25c1673",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded frame; no endpoint hold added; loop timing checked."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/decoded_run_rear_complete.jpg",
+      "sha256": "ed71e55a575c76606a6ec7d2eaa982420d5d40405864dd81940babb4d5d4d9e4",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded frame; no endpoint hold added; loop timing checked."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/decoded_run_quarter_complete.jpg",
+      "sha256": "c479196fd44190b641af2b212b74eb60662f94b8ca1ed57cb8ebfc322b1bbd02",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded frame; no endpoint hold added; loop timing checked."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_locomotion_r40/out/decoded_run_game_complete.jpg",
+      "sha256": "8560f7653d1fcbd0e3fc1aed751b4c765c217f4824665ebaad1a28bd5f3c8794",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "Every decoded frame; no endpoint hold added; loop timing checked."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "old_actions": 181,
+        "native_matrix_max_error": 7.748603820800781e-07,
+        "original_finger_error": 1.1324882507324219e-06,
+        "limb_scale_error": 3.5762786865234375e-07,
+        "limb_length_error_m": 3.24220433500777e-07
+      },
+      "limitations": "All 65 native key poses per complete loop; all 181 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance.",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "report": {
+        "path": "art/sentinel/review/locomotion_r40/saved_scene_audit.json",
+        "sha256": "2d32bd9108a67f5bd4762b4c44cc26fedbf3be5d392dcb45fe2a9b79de4fdc30"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "loop_error": 0.0,
+        "largest_step_deg": 16.0863539577346,
+        "native_key_count": 65
+      },
+      "limitations": "Complete native key cycle and quaternion hemispheres, original motions preserved; not inertia or continuous collision.",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "report": {
+        "path": "art/sentinel/review/locomotion_r40/saved_scene_audit.json",
+        "sha256": "2d32bd9108a67f5bd4762b4c44cc26fedbf3be5d392dcb45fe2a9b79de4fdc30"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "body_hits": 0,
+        "arm_quiver_pairs": 0,
+        "bow_string_pairs": 0,
+        "sole_min_m": 0.0009348450694233179,
+        "plant_drift_m": 0.0008347533427556065
+      },
+      "limitations": "Every key and midpoint across both complete reopened loops: selected dressed arm surfaces, capped torso containment, both arms/quiver, bow/string against body/back shield/quiver with 12cm grip exclusion; nonempty weighted boot-bottom selection, ankle plant drift in authored moving-ground frame. Not continuous collision, physical balance, cloth simulation, all leg/skirt contacts or live game acceptance. Run includes deliberate flight. Root metre-to-tile calibration is not proved by native previews.",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "report": {
+        "path": "art/sentinel/review/locomotion_r40/audit.json",
+        "sha256": "679c4c3745476fcb3cc7ce80a0cc3d8c65131a6cf54dd1ed85b3d9a45dd72dd5"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+    "reviewer": "Codex: static inspection of every decoded frame, original human donor comparison and native source checks; not author approval",
+    "observations": [
+      "All 32 decoded phases inspected in six fixed production views. Slowed original Sprint coordination has stronger hip/chest motion and genuine flight phases; it is visibly distinct from walking.",
+      "Right elbow is flexed and the free hand carried forward to avoid the quiver; left bow elbow is flexed and the fixed grip follows the arm. Preserved wrist/fingers do not independently turn the bow inward.",
+      "Corrected beginning/end knee neighborhoods (keys0-2 and57-64), fastest foot rotations (keys37-38) and the loop join were inspected. Patella direction now stays coherent rather than reversing the calf around its length.",
+      "Front, rear and both side views retain the current equipment and whole torso fit. The run is a separate future faster-speed add-on candidate; current runtime selection, live root-to-tile calibration and in-game artistic acceptance remain pending."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+    "evidence": null
+  }
+}

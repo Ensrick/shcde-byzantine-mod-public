@@ -1,0 +1,29 @@
+# Sentinel walking and running R40
+
+R39 is author-approved relaxed idle; R38 bow-up is assigned to alert. Those roles and the earlier shooting approvals remain separate from these new locomotion candidates.
+
+New complete actions: `Sentinel_Walk_R40` and `Sentinel_Run_R40`, in `D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend`. All 181 old actions and source geometry/materials/weights/UV/rest/native mounts are protected. Original fingers, wrist locals and fixed bow grip are retained. The established current-gear dressing and R29 undrawn recurve adapter are used in RAM for review, never saved as borrowed meshes.
+
+Original human references: Quaternius CC0 UAL1 `Walk_Loop` and `Sprint_Loop`, original GLB SHA256 `69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997`. Original complete five-view decoded sheets and receipts are in the external `donor/` directory. The unarmed mannequin establishes coordination, not equipped bow clearance. The run is slowed from .667s to .96s, with moderated forward lean and stride; it retains real flight phases. The walk is paced at 1.2s per cycle. Final measured pelvis vertical ranges are 61 mm for walk and 143 mm for run, including support fitting; reducing one donor translation component does not establish a reduction in the final whole-motion bounce.
+
+The first transfer applied the donor excursion around local upper-arm X, which is the calibrated elbow plane rather than the character's lateral gait axis. This caused inappropriate back swing into the hip quiver. R40 reapplies that measured excursion around chest-right, retains the accepted hinge/wrist/fingers, and carries the free arm further forward for running. Failed probes are retained separately. Shoulders are fitted against the actual current equipment, not resized equipment or altered fingers.
+
+Reopened dense checks rejected the first native file: nondeforming fingertip leaves retained donor controls after the weighted parent fingers were restored, and the almost-collinear raw knee pole reversed the calf around 177 degrees at the beginning/end of the run. `polish()` restores every original hand descendant, uses a stable anterior knee pole, and keeps original ankle travel/limb lengths. The visible weighted grip was already preserved; the leaves were control preservation defects. A small extra 1.5 mm whole-run floor margin addresses the boot bottom between keys. New keys use the source scene's 30 fps time grid, with 65 fractional key times per complete loop. The rejected file/receipts stay separate; no acceptance is inferred from them.
+
+Walking uses authored stride 1.296m; running 2.592m. These are carrier-relative authoring assumptions from existing movement research, not a proved world metre-to-tile calibration. Fixed-length leg IK follows explicit moving-ground stance windows, actual weighted boot bottoms and original heel/toe rotations. Audit records ankle horizontal drift and sole height separately. A low sole alone is not evidence of a horizontal plant. The dense key/midpoint review is not continuous collision, physical balance, clinical anatomy, cloth simulation, or an audit of every skirt/leg/strap contact.
+
+Default runtime policy: Crossbowman pace and walk. Existing roster movement already sets other infantry to Crossbowman pace (`runtime/roster-balance/README.md`). Carrier research (`art/hoplite/CARRIER_ARCHER.md`) gives 16 primary phases × 3 updates at 40 Hz = 1.2 s, plus 16 intermediate sprite phases. Native walk/run atlas ranges are 0–127 and 128–255 (each also has intermediate `x` slots); no export/deployment occurs here. The run's .96 s preview is an art audition. The author's future faster stat-editor add-on must bind gait selection and cadence/root travel separately; speed alone does not establish the native carrier's gait-selection flags.
+
+Commands from repository root, using installed Blender 4.4 headlessly, two threads:
+
+1. `motion.py -- extract`, then `motion.py -- fit` (original source transfer and fitted recipe).
+2. `motion.py -- polish`, `recipe_check.py`, `native.py -- build`, then `native.py -- fresh` (separate actions, source preservation and reopened FK).
+3. `review.py -- audit`, `review.py -- clips` (complete equipped native checks and six production views).
+4. Bundled Python: `compose.py`; inspect every decoded sheet; write honest `visual_review.json`.
+5. Bundled Python: `finish.py`; run `tools/animation.ps1 check` for both exact case records.
+
+Native scenes, renders and GIFs stay on D:. Source recipes, hashed preservation/contact/media receipts and author-review state stay here. New walk/run artistic approval and live game acceptance remain pending. No game was launched; no runtime or deployed sprites changed.
+
+Only `fitted.json` is the final motion recipe. `raw_metrics`, `fit_metrics` and `*probe*` describe earlier fitting stages, including rejected trials; they are not final native acceptance. `saved_scene_audit`, `audit`, `media_audit`, `visual_review` and the two case records refer to the final saved scene. `inputs.py` records the unchanged render/pose code and asset closure after capture; `finish.py` refuses changed inputs.
+
+Final results: both actions have 65 native keys and 129 key/midpoint contact samples; zero selected arm/torso, arm/quiver and bow/string contact failures. Actual boot minima are 0.25 mm (walk) and 0.93 mm (run); planted ankle horizontal drift in the authored ground frame is at most 0.22 mm and 0.84 mm. Loop endpoint matrix error is zero; largest adjacent world rotations are 11.49 and 16.09 degrees, with original hand descendants restored within 0.000002 matrix units. Freshly reopened preservation checks retain all 181 previous actions. Both case records pass evidence consistency and are explicitly unapproved by the author for these new motions.

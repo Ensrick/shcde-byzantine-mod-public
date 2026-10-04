@@ -592,9 +592,13 @@
     ]
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "approved",
     "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+    },
+    "scope": "relaxed_idle"
   },
   "phase_mapping": {
     "ready": "forward entry/closure",
@@ -603,5 +607,6 @@
     "contact": "scan extreme; no combat contact event",
     "follow_through": "look toward opposite side",
     "recovery": "return to forward entry"
-  }
+  },
+  "assigned_role": "relaxed_idle"
 }

@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+  "status": "reviewed",
+  "reviewer": "Codex: static inspection of every decoded frame, original human donor comparison and native source checks; not author approval",
+  "opened": [
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_walk_front_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_walk_left_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_walk_right_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_walk_rear_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_walk_quarter_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_walk_game_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_run_front_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_run_left_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_run_right_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_run_rear_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_run_quarter_complete.jpg",
+    "D:\\CodexArtReviews\\sentinel_locomotion_r40\\out\\decoded_run_game_complete.jpg"
+  ],
+  "observations": {
+    "walk": [
+      "All 32 decoded phases inspected in front, both sides, rear, quarter and production sprite camera. Alternating heel/toe progression, supported stride and restrained whole-body movement remain continuous through the loop join.",
+      "Bow remains in the original closed left grip; low carry follows the arm rather than twisting the wrist independently. Free arm is ahead of the hip quiver. Both full arm chains are visually separated from the torso in the exposed views.",
+      "Current torso armor, Sentinel helmet, dark strap, smaller oval quiver and painted back shield remain coherent as the hips and chest move. Rear and both side views show no visible detached chest piece or arm passing through back equipment.",
+      "Largest foot-rotation neighborhoods near source keys20-24 and52-56 were inspected along with the complete cycle; no sudden knee-plane reversal seen. Walk remains the Crossbowman-paced default art review."
+    ],
+    "run": [
+      "All 32 decoded phases inspected in six fixed production views. Slowed original Sprint coordination has stronger hip/chest motion and genuine flight phases; it is visibly distinct from walking.",
+      "Right elbow is flexed and the free hand carried forward to avoid the quiver; left bow elbow is flexed and the fixed grip follows the arm. Preserved wrist/fingers do not independently turn the bow inward.",
+      "Corrected beginning/end knee neighborhoods (keys0-2 and57-64), fastest foot rotations (keys37-38) and the loop join were inspected. Patella direction now stays coherent rather than reversing the calf around its length.",
+      "Front, rear and both side views retain the current equipment and whole torso fit. The run is a separate future faster-speed add-on candidate; current runtime selection, live root-to-tile calibration and in-game artistic acceptance remain pending."
+    ]
+  },
+  "remaining_defects": [],
+  "limitations": "Static inspection of complete decoded loops and native sampled measurements, not live animation playback, clinical anatomy, physical balance, cloth simulation or game acceptance. Game-camera sheets show actual production framing, not an installed atlas. Author must judge the new motions."
+}

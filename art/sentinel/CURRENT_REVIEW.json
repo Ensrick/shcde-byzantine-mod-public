@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend",
-  "current_candidate_note": "R39 opened elbow side carry: interior elbow 103 to 160 degrees and hand about 13cm lower than R38, close to torso side plane. Wrist/hand/fingers, fixed bow grip, accepted right elbow, stance and scan preserved. New complete alert action pending author review; native/media on D:.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
+  "current_candidate_note": "R40 current-look walk and run: complete separate native actions and six fixed production views each; pending author locomotion approval. R39 relaxed and R38 alert remain explicitly approved.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
+  "request": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go",
   "changed_actions": [
-    "Sentinel_Alert_Idle_R39"
+    "Sentinel_Walk_R40",
+    "Sentinel_Run_R40"
   ],
-  "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/stance_before_after.jpg",
+  "standing_action": "Sentinel_Alert_Idle_R39",
+  "preview": "D:/CodexArtReviews/sentinel_locomotion_r40/out/walk_fixed_views.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/fixed_views_cycle.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/out/walk_right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_locomotion_r40/out/run_fixed_views.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -327,25 +328,52 @@
       "review": "review/alert_side_carry_r38",
       "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
       "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
-      "status": "author_rejected_folded_elbow_and_forward_hand",
+      "status": "author_approved_for_alert_idle",
       "duration_s": 8,
       "contact_samples": 241,
       "scope": "Lower side carry with protected actual R36 hand/bow rotation, fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views.",
-      "author_note": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
-      "replacement": "review/alert_elbow_open_r39"
+      "author_note": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go",
+      "replacement": "review/alert_elbow_open_r39",
+      "role": "alert_idle"
     },
     {
       "action": "Sentinel_Alert_Idle_R39",
       "review": "review/alert_elbow_open_r39",
       "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend",
       "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
-      "status": "pending_author_visual_review",
+      "status": "author_approved_for_relaxed_idle",
       "duration_s": 8,
       "contact_samples": 241,
-      "scope": "Opened left elbow and hand beside hip with unchanged wrist/hand/fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views."
+      "scope": "Opened left elbow and hand beside hip with unchanged wrist/hand/fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views.",
+      "role": "relaxed_idle",
+      "author_note": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+    },
+    {
+      "action": "Sentinel_Walk_R40",
+      "review": "review/locomotion_r40",
+      "candidate": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "status": "pending_author_visual_review",
+      "duration_s": 1.2,
+      "contact_samples": 129,
+      "preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_quarter_r40.gif",
+      "case": "art/reference_workflow/cases/sentinel-walk-r40/case.json",
+      "scope": "Complete current-look locomotion; original grip/fingers/rest/assets and all181 existing actions preserved. No installation/live game acceptance."
+    },
+    {
+      "action": "Sentinel_Run_R40",
+      "review": "review/locomotion_r40",
+      "candidate": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "status": "pending_author_visual_review",
+      "duration_s": 0.96,
+      "contact_samples": 129,
+      "preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_run_quarter_r40.gif",
+      "case": "art/reference_workflow/cases/sentinel-run-r40/case.json",
+      "scope": "Complete current-look locomotion; original grip/fingers/rest/assets and all181 existing actions preserved. No installation/live game acceptance."
     }
   ],
-  "status": "pending_author_open_elbow_review",
+  "status": "pending_author_walk_run_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -520,9 +548,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/sentinel_alert_front_r39.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/sentinel_alert_right_r39.gif",
+  "current_candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_front_r40.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_right_r40.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -717,6 +745,32 @@
       "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
       "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
       "scope": "Open left elbow so hand hangs at side; no additional wrist/arm roll to turn bow inward. No whole-action approval inferred."
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R39",
+      "role": "relaxed_idle",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend",
+      "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
+      "review": "review/alert_elbow_open_r39",
+      "status": "author_approved_for_relaxed_idle",
+      "evidence": {
+        "date": "2026-10-04",
+        "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+      },
+      "scope": "Author assigns the displayed bow-up R38 to alert, and accepts bow-down R39 as relaxed idle; historical rejection of R38 as lowered/relaxed pose remains recorded."
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R38",
+      "role": "alert_idle",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
+      "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+      "review": "review/alert_side_carry_r38",
+      "status": "author_approved_for_alert_idle",
+      "evidence": {
+        "date": "2026-10-04",
+        "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+      },
+      "scope": "Author assigns the displayed bow-up R38 to alert, and accepts bow-down R39 as relaxed idle; historical rejection of R38 as lowered/relaxed pose remains recorded."
     }
   ],
   "bow_continuity_refinement": {
@@ -779,10 +833,13 @@
     "work_commit": "3140c76"
   },
   "next_review": {
-    "action": "alert_idle",
+    "actions": [
+      "walk",
+      "run"
+    ],
     "status": "ready_for_author_review",
-    "review": "review/alert_elbow_open_r39",
-    "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958"
+    "review": "review/locomotion_r40",
+    "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -910,5 +967,46 @@
     "author_words": "The elbow seems fixed",
     "date": "2026-10-04",
     "scope": "Right elbow correction only; not complete alert stance or carry."
-  }
+  },
+  "approved_relaxed_idle": {
+    "action": "Sentinel_Alert_Idle_R39",
+    "role": "relaxed_idle",
+    "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/Sentinel_Alert_Idle_R39.blend",
+    "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
+    "review": "review/alert_elbow_open_r39",
+    "status": "author_approved_for_relaxed_idle",
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+    },
+    "scope": "Author assigns the displayed bow-up R38 to alert, and accepts bow-down R39 as relaxed idle; historical rejection of R38 as lowered/relaxed pose remains recorded."
+  },
+  "approved_alert_idle": {
+    "action": "Sentinel_Alert_Idle_R38",
+    "role": "alert_idle",
+    "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
+    "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+    "review": "review/alert_side_carry_r38",
+    "status": "author_approved_for_alert_idle",
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+    },
+    "scope": "Author assigns the displayed bow-up R38 to alert, and accepts bow-down R39 as relaxed idle; historical rejection of R38 as lowered/relaxed pose remains recorded."
+  },
+  "movement_policy": {
+    "default_speed_reference": "Crossbowman",
+    "default_animation": "walk",
+    "run_usage": "Author future higher-than-crossbowman-speed add-on/stat-editor variant; prepared separate run, not enabled or deployed here.",
+    "runtime_deployment": "Not changed by art review",
+    "native_speed_tier": 2,
+    "timing_note": "Walk audition follows 16 primary phases x3 updates at40Hz =1.2s; 16 intermediate phases included. Run .96s art audition only; future add-on speed/cadence/root stride needs live author testing and selector binding.",
+    "walk_cycle_s": 1.2,
+    "run_preview_cycle_s": 0.96,
+    "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
+  },
+  "walking_action": "Sentinel_Walk_R40",
+  "running_action": "Sentinel_Run_R40",
+  "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_r40.gif",
+  "animation_run_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_run_r40.gif"
 }

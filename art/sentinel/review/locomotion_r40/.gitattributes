@@ -1,0 +1,11 @@
+*.py -text
+*.json -text
+fitted.json filter=lfs diff=lfs merge=lfs -text
+transfer.json filter=lfs diff=lfs merge=lfs -text
+audit.json filter=lfs diff=lfs merge=lfs -text
+audit_rejected_v4.json filter=lfs diff=lfs merge=lfs -text
+fit_metrics.json filter=lfs diff=lfs merge=lfs -text
+fitted_probe.json filter=lfs diff=lfs merge=lfs -text
+preservation.json filter=lfs diff=lfs merge=lfs -text
+preservation_rejected_v4.json filter=lfs diff=lfs merge=lfs -text
+raw_metrics.json filter=lfs diff=lfs merge=lfs -text
