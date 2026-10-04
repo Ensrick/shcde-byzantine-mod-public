@@ -1,0 +1,77 @@
+{
+  "native_phases": 32,
+  "native_pngs": 166,
+  "minimum_capsule_clearance_m": {
+    "l": 0.06272890353575349,
+    "r": 0.020299759507179257
+  },
+  "max_wrist_bend_deg": {
+    "l": 29.739254948166234,
+    "r": 26.209221939806884
+  },
+  "max_world_step_deg": {
+    "upperarm_l": 15.347517027288692,
+    "lowerarm_l": 20.188370912852918,
+    "upperarm_r": 40.165842659608764,
+    "lowerarm_r": 39.93552868079593,
+    "hand_r": 43.38985587239486
+  },
+  "max_original_fist_error_m": 2.9709190130233765e-06,
+  "max_draw_palm_error_m": 1.8050098304621458e-06,
+  "max_left_hand_matrix_error": 7.152557373046875e-07,
+  "max_non_arm_matrix_error": 0.0,
+  "max_string_error_m": 2.6765060168187915e-08,
+  "loop_arm_basis_error": 2.6300549507141113e-06,
+  "negative_baseline": [
+    {
+      "phase": 4,
+      "arms": {
+        "l": {
+          "elbow_triangles": 229,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.11374835669994354,
+          "nearest_face_signed_distance_m": 0.11374835669994354,
+          "torso_hull_planes": 484,
+          "elbow_hull_plane_separation_m": 0.11278707161545753,
+          "elbow_capsule_clearance_m": 0.06278707161545753
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 13,
+          "elbow_center_signed_distance_m": -0.0801413431763649,
+          "nearest_face_signed_distance_m": -0.0801413431763649,
+          "torso_hull_planes": 484,
+          "elbow_hull_plane_separation_m": -0.08854950312525034,
+          "elbow_capsule_clearance_m": -0.13854950312525033
+        }
+      }
+    },
+    {
+      "phase": 8,
+      "arms": {
+        "l": {
+          "elbow_triangles": 230,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1620858758687973,
+          "nearest_face_signed_distance_m": 0.1620858758687973,
+          "torso_hull_planes": 476,
+          "elbow_hull_plane_separation_m": 0.1613900177180767,
+          "elbow_capsule_clearance_m": 0.1113900177180767
+        },
+        "r": {
+          "elbow_triangles": 242,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 73,
+          "elbow_center_signed_distance_m": -0.038974687457084656,
+          "nearest_face_signed_distance_m": -0.038974687457084656,
+          "torso_hull_planes": 476,
+          "elbow_hull_plane_separation_m": -0.040108672343194485,
+          "elbow_capsule_clearance_m": -0.09010867234319449
+        }
+      }
+    }
+  ]
+}
