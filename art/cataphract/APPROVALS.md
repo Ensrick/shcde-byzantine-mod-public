@@ -14,7 +14,7 @@ actions, variant combinations or deployment.
 | Resting shield hand/forearm and deeper team colors | 3D-APPROVED, through 2026-10-04 | R35/R36 | CURRENT_RIDER_REVIEW.json; review/shield_carry_r35 and deeper_team_r36 | static fitting/color only; action clearance and new atlases pending |
 | Nine selected teardrop patterns and seven Sentinel small-round patterns | 3D-APPROVED 2026-10-04 | R37–R40 | shields/current_review_catalog.json; review/current_round_r40 | no blank or scalloped-star teardrop; no actual Hoplite shield shape; current action fitting/integration pending |
 | Six shown horse coat appearances, including deeper shared Black | 3D-APPROVED 2026-10-04 | R41 five other coats; Black R43 commit 617caa37, approval 8987476c | review/horse_coats_r41; art/horse/kenchoo_coats/darker_black_r43 | applies to both mounted units' shown Black; sprite rebuild and runtime coat pool pending |
-| Resting idle on corrected equipment, mace/small-round shield | PROPOSED R44 | review/rest_current_r44 | current close-angle loops and manifest | author motion review, fresh cloth validation, lance/other shields and carrier table integration pending |
+| Resting idle on corrected equipment, mace/small-round shield | PROPOSED R45; R44 timing revision requested | review/rest_timing_r45 | half-speed rider, unchanged horse body clock, brief stronger native head movement; close-angle loops and manifest | author motion review, fresh cloth validation, lance/other shields and carrier table integration pending |
 
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).

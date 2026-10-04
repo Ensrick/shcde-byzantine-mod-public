@@ -1,0 +1,20 @@
+{
+  "status": "PROPOSED; author visual verdict pending; not deployed",
+  "motion_check_samples": 72,
+  "rendered_review_samples": 33,
+  "period_ms": 3600,
+  "fresh_post_render_checks": 86,
+  "reused_guarded_images": 27,
+  "max_fresh_render_pose_drift": 0.0,
+  "max_protected_rider_basis_drift": 0.0,
+  "max_native_horse_body_basis_drift": 0.0,
+  "max_horse_head_local_angle_deg": 21.243607818863207,
+  "max_cape_torso_triangle_pairs": 16,
+  "max_cape_horse_triangle_pairs": 0,
+  "max_cape_hind_barding_triangle_pairs": 0,
+  "max_cape_shield_triangle_pairs": 0,
+  "inspection": "All 33 rendered phases inspected in front-quarter, side and full-mount timeline sheets, plus all eight initial full-horse views. Duration and complete clock endpoints verified; not a claim of exhaustive continuous collision freedom or fresh physics.",
+  "remaining": "Inherited cape contacts/raw loop seam, fresh cloth/barding physics, other loadouts, carrier integration and author timing verdict.",
+  "gif_receipt": "media_receipt.json",
+  "manifest_sha256": "09fdd15de1bf897831fb2e2d16f12ff2c3cf6e2bfa00b189f3acf546b92cc83a"
+}
