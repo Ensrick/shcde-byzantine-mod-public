@@ -2,8 +2,8 @@
 
 One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INSTALLED, ACCEPTED
 (CONVENTIONS.md section 3). Started 2026-10-04 from the night tracker and the receipts; the owner
-(OWNERS.md) keeps it current. Codex rounds of 2026-10-03 (shield motifs, the kite shoulder) are
-not recorded here yet; their session owes the rows.
+(OWNERS.md) keeps it current. Appearance approvals below do not approve unreviewed
+actions, variant combinations or deployment.
 
 | Item | State | Accepted or installed version | Evidence | Deferred |
 |---|---|---|---|---|
@@ -11,6 +11,10 @@ not recorded here yet; their session owes the rows.
 | Face-mask helmet with team plume, barding physics, triangular team pennon, ornate mace | INSTALLED 2026-09-27 (0.1.15 and later) | c816765 and earlier | art/NIGHT_2026-09-27.md item 2 | |
 | Voice lines | deployed 2026-10-02 by Codex | runtime/units commits b18c737d, 2884ef72 | art/voices/CATAPHRACT.md | |
 | Shield motifs (white floral and diamond), almond kite shape, smoothed kite shoulder | PROPOSED by Codex, 2026-10-03 | f6c5c27c, e7d7d8a8, 65b5f503, c70d57a1 | commit messages | rows to be completed by the session that built them |
+| Resting shield hand/forearm and deeper team colors | 3D-APPROVED, through 2026-10-04 | R35/R36 | CURRENT_RIDER_REVIEW.json; review/shield_carry_r35 and deeper_team_r36 | static fitting/color only; action clearance and new atlases pending |
+| Nine selected teardrop patterns and seven Sentinel small-round patterns | 3D-APPROVED 2026-10-04 | R37–R40 | shields/current_review_catalog.json; review/current_round_r40 | no blank or scalloped-star teardrop; no actual Hoplite shield shape; current action fitting/integration pending |
+| Six shown horse coat appearances, including deeper shared Black | 3D-APPROVED 2026-10-04 | R41 five other coats; Black R43 commit 617caa37, approval 8987476c | review/horse_coats_r41; art/horse/kenchoo_coats/darker_black_r43 | applies to both mounted units' shown Black; sprite rebuild and runtime coat pool pending |
+| Resting idle on corrected equipment, mace/small-round shield | PROPOSED R44 | review/rest_current_r44 | current close-angle loops and manifest | author motion review, fresh cloth validation, lance/other shields and carrier table integration pending |
 
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).

@@ -1,0 +1,183 @@
+{
+  "source": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+  "source_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+  "motion": {
+    "source_scene": "art\\cataphract\\review\\varangian_torso_r1\\_work\\cataphract_varangian_native_cloak.blend",
+    "source_scene_sha256": "83aa4bfb14c0fd0de1a18e08f5f77a7df50a43e12989d157c34892182daca1ae",
+    "source_poses": "art\\cataphract\\review\\varangian_torso_r1\\_work\\protected_poses.npz",
+    "source_poses_sha256": "be209d736fa2416acb1b152c50c0eeeb80861402efa6ba416474cfc361e7a487",
+    "source_recipe": "art/cataphract/b3/cat_idle.py",
+    "source_description": "Existing procedural mounted carry + native horse Idle; not a new library rider clip",
+    "source_recipe_sha256": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2"
+  },
+  "native_cloth_cache": "art\\cataphract\\review\\varangian_torso_r1\\_work\\native_cloak_idle_raw.npz",
+  "native_cloth_cache_sha256": "4b05415bf7f7bd49e5b33b9bd1a663d0881eec9174e05a5a7818be5f1eb5320b",
+  "cloth_first_sample_drift_m": 0.0,
+  "checks": [
+    {
+      "phase": 1,
+      "horse_frame": 0.0,
+      "protected_limb_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.1024812626055791,
+        "elbow_below_shoulder_m": 0.2022489309310913,
+        "elbow_sleeve_clearance_m": 0.044603548645973205,
+        "forearm_capsule_clearance_m": 0.05460354864597321,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038472265005112
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01354672946035862
+          }
+        }
+      },
+      "cape_surface_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "cape_shield_pairs": 0
+    },
+    {
+      "phase": 4,
+      "horse_frame": 14.999999999999998,
+      "protected_limb_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248126245505773,
+        "elbow_below_shoulder_m": 0.20243871212005615,
+        "elbow_sleeve_clearance_m": 0.04460842877626419,
+        "forearm_capsule_clearance_m": 0.05460842877626419,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038396269083023
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013538715429604053
+          }
+        }
+      },
+      "cape_surface_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "cape_shield_pairs": 0
+    },
+    {
+      "phase": 7,
+      "horse_frame": 30.0,
+      "protected_limb_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248149322433164,
+        "elbow_below_shoulder_m": 0.20254206657409668,
+        "elbow_sleeve_clearance_m": 0.04461382299661636,
+        "forearm_capsule_clearance_m": 0.054613822996616365,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050383392721414566
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013529045507311821
+          }
+        }
+      },
+      "cape_surface_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "cape_shield_pairs": 0
+    },
+    {
+      "phase": 10,
+      "horse_frame": 15.000000000000004,
+      "protected_limb_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248126245505773,
+        "elbow_below_shoulder_m": 0.20243871212005615,
+        "elbow_sleeve_clearance_m": 0.04460842877626419,
+        "forearm_capsule_clearance_m": 0.05460842877626419,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038396269083023
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013538715429604053
+          }
+        }
+      },
+      "cape_surface_triangle_pairs": {
+        "Cataphract_Varangian_Torso_R1": 14,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "cape_shield_pairs": 0
+    }
+  ],
+  "observations": {
+    "local_file": "_work\\probe_observations.json",
+    "sha256": "75fe09e8bdec4c36913d541912f564809772fac489dbaaf7829e411f33a1a7fb",
+    "phase_count": 4
+  },
+  "phases": [
+    1,
+    4,
+    7,
+    10
+  ],
+  "period_ms": 1800,
+  "phase_ms": 150,
+  "labels": [
+    "Front",
+    "Front right",
+    "Right",
+    "Rear right",
+    "Rear",
+    "Rear left",
+    "Left",
+    "Front left"
+  ],
+  "camera_angles": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "scope": "Existing horse Idle 0-30 eased out/back and inherited spine/head motion on approved R43 stance. Current limb bases and original fingers preserved; seated root and props follow measured native frames. Replayed original native cloak samples, not a rebake on the changed equipment. Barding is skinned; plume follows head rigidly. Mace/round shield only; lance, alternate shields, fresh cloth physics and carrier table integration pending.",
+  "checks_coverage": "Source unchanged; all stored geometry/UVs/weights/rest and materials preserved after playback. Current native arm guard each phase; cape triangle contacts recorded, not proof of full collision freedom.",
+  "author_review": "Pending resting-idle visual review",
+  "installed": false
+}
