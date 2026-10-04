@@ -1,4 +1,4 @@
-# Fire Siphoner: stream combat test (0.1.41)
+# Fire Siphoner: stream combat test (0.1.42)
 
 The author tested 0.1.39 and liked the unit art. Its flame displayed successfully,
 but the native Fire Thrower grenade still supplied damage. This update preserves
@@ -30,7 +30,7 @@ that character atlas and replaces exact-tagged Siphoner grenades with a separate
   and cell, with at most **two successful fire-creation calls** per burst. Native
   fire creation retains flammability rules, spread and attribution. Tower/cliff
   shots do not ignite ground far underneath. Native fires can persist/spread.
-- An exact Siphoner takes **25% incoming fire damage** from native burns and
+- An exact Siphoner takes **10% incoming fire damage** (90% resistance) from native burns and
   recognized fire projectiles. It combines with the Icon Bearer aura. Ordinary
   Fire Thrower defenses are unchanged.
 - Singleplayer only. Native build/byte guard failure leaves the carrier attack
@@ -69,7 +69,7 @@ They cannot prove native hook installation or visual/combat acceptance in-game.
 and verifies the package. Omit `-DryRun` to install only DLL/info, after SHCDE closes.
 It never launches/closes/controls the game, backs up the replaced files/receipt,
 verifies every other installed troop asset/audio/config and rolls back on failure.
-It accepts only installed 0.1.39/0.1.41, so another chat's different runtime update
+It accepts only installed 0.1.39/0.1.41/0.1.42, so another chat's different runtime update
 cannot be silently overwritten. Pending recruitment/equipment edits in this shared
 checkout are not part of this release.
 

@@ -63,7 +63,7 @@ namespace ByzantineUnits
             }
             catch { Dispose(); throw; }
             log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 14-tile flame strip, native burning deaths, " +
-                "600 damage per 6-tick contact pulse, 20% ignition chance per reached ground tile (max 2 per burst), 75% fire resistance. Singleplayer.");
+                "600 damage per 6-tick contact pulse, 20% ignition chance per reached ground tile (max 2 per burst), 90% fire resistance. Singleplayer.");
         }
 
         private bool Enabled => !disposed && placement.IsReady && !GameNetworkAPI.IsMultiplayerGame();

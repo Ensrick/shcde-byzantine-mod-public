@@ -27,9 +27,9 @@ internal static class FireStreamChecks
         report(ignition >= 1700 && ignition <= 2300 && Enumerable.Range(1, 1000).All(i =>
             FireStreamRule.Ignites(17, 1234, i) == FireStreamRule.Ignites(17, 1234, i)),
             "Fire stream: deterministic per-burst/per-cell ignition about 20%, no repeated frame rolls");
-        report(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent) == 150 &&
-            AuraRule.Scale(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent), 70) == 105,
-            "Fire stream: Siphoner takes 25% fire damage, composing with Icon Bearer resistance");
+        report(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent) == 60 &&
+            AuraRule.Scale(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent), 70) == 42,
+            "Fire stream: Siphoner takes 10% fire damage, composing with Icon Bearer resistance");
 
         string combat = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerCombat.cs"));
         string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));

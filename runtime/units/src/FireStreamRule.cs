@@ -7,7 +7,7 @@ namespace ByzantineUnits
     {
         public const int RangeTiles = 14, RangeFine = RangeTiles * 8;
         public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 6;
-        public const int DamagePerPulse = 600, DamageTakenPercent = 25;
+        public const int DamagePerPulse = 600, DamageTakenPercent = 10;
         public const int IgnitionPercent = 20, MaxIgnitions = 2;
         public static double Front(int age) => Math.Min(RangeFine, Math.Max(0, age) * (double)RangeFine / TravelTicks);
         public static double Tail(int age) => Math.Max(0, age - EmitTicks) * (double)RangeFine / TravelTicks;
