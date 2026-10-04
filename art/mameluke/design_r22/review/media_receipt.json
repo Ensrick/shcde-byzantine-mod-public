@@ -1,0 +1,37 @@
+{
+  "renderer": "Cycles 12 samples, hoplite-b production lighting, Standard display",
+  "candidate_sha256": "186dea0f1cbd034764ac5f3fd793c12091b89c1c6145c1d3fbd3b483cc4e150a",
+  "views": [
+    {
+      "state": "before",
+      "view": "quarter",
+      "sha256": "2b274d1b485383f315f51d6a0ab99438604a8c83fa431b885ebcac9e30ce3808"
+    },
+    {
+      "state": "after",
+      "view": "quarter",
+      "sha256": "d3c1b749b4b96759b5705f974f3a901bbe053f8e14ff3877ac6dad0333698d27"
+    },
+    {
+      "state": "after",
+      "view": "side",
+      "sha256": "266285fd82afab2967dcc14ff89a38afd9c24dc954861eb6057b31e21fe49717"
+    },
+    {
+      "state": "after",
+      "view": "front",
+      "sha256": "16d665c3b96d7ebe287552a2777856441008bd93a2ed2fa5c74b882d52b0560b"
+    },
+    {
+      "state": "after",
+      "view": "rear",
+      "sha256": "05d182e3c2f4a3eecad38a74b02da2c69423192afb1b837952c369884301d18d"
+    },
+    {
+      "state": "after",
+      "view": "mounted",
+      "sha256": "cd5d36d18cc419a7afdf3b0236904eb15a05d6f15e74a35095b7d221ebbd5b37"
+    }
+  ],
+  "scope": "Static actual boot geometry; source model shield hidden only in unsaved mounted review"
+}

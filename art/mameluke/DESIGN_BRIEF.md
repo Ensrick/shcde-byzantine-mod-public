@@ -2,6 +2,13 @@
 
 ## Current author direction
 
+**2026-10-04, R22 pointed/upturned boots:** reshape the existing shoe and sole
+toe ends with a modest point and upward curl. Preserve ankle/heel/greaves,
+stirrup fit, rig and the R21 reversed trouser accents. Saved checks pass;
+multi-angle actual-material boot review pending author approval. The new
+packed scene is on D: because C: ran short of space; `design_r22/manifest.json`
+records its path/hash. Previous scenes and backups are retained.
+
 **2026-10-04, R21 trouser accent reversal:** the author accepts R20's trousers
 and asks to exchange their white and gold/yellow regions. Only two copied
 shader color constants change; torso accents, team regions, matte weave,
