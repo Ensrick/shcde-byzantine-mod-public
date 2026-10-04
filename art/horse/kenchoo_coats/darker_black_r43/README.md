@@ -11,4 +11,4 @@ Start from the frozen R42 candidate scenes/hashes, not a newly assembled rider. 
 python art/horse/kenchoo_coats/darker_black_r43/compose.py
 ```
 
-Images and candidate scenes stay local/ignored under the shared horse source policy. The receipt records the actual inputs and check coverage. Darker Black appearance awaits author review. Other five coats unchanged; no sprite export or game deployment. Cached images/atlases require a separate approved rebuild.
+Images and candidate scenes stay local/ignored under the shared horse source policy. The receipt records the actual inputs and check coverage. Author accepted R43 darker Black for both riders on 2026-10-04. Other five coats unchanged; no sprite export or game deployment. Cached images/atlases require a separate approved rebuild. Appearance approval does not certify unreviewed animations or combinations.
