@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-04, R20 trouser material:** use latest Downloads reference
+`arabian-fabrics-001.webp` as the trouser pattern, with fixed ivory/yellow
+motifs and remaining colors mapped to shades of team color. R20 wraps only
+the two original trouser components in a copied shader; no poses or mesh/UV/
+weight changes. Torso R18 and arm R19 remain. Use the combined 3D export mask
+`Verified torso and trousers team mask R20`; appearance pending author review.
+See `design_r20/README.md` and red/blue/detail reviews.
+
 **2026-10-04, R19 left-elbow review:** the author accepts the R18 ivory/yellow
 cloth appearance and requests a natural bend in the left elbow. R19 is a
 separate static candidate with a calibrated elbow hinge, distal forearm twist

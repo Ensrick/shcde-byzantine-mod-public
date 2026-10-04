@@ -1,0 +1,72 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r19\\_work\\Mameluke_Natural_Left_Elbow_R19.blend",
+  "source_sha256": "8c6af397f996f073544917ed8efdd436598845d54d3d15beb6f9411dde1c9f3e",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r20\\_work\\Mameluke_Patterned_Trousers_R20.blend",
+  "candidate_sha256": "ad18fc24513cb9a968412605e9830171a0b5796e5a06f4079158aea1ed7bf014",
+  "changed_object": "Mameluke_Dark_Metal_Lamellar_R8",
+  "original_material": "Mameluke_Arabic_Cloth_Ivory_Yellow_Team_R18",
+  "changed_material": "Mameluke_Ivory_Yellow_Team_Trousers_R20",
+  "added_attribute": "Mameluke_Trouser_Regions_R20",
+  "pants_components": [
+    36,
+    38
+  ],
+  "tagged_faces": {
+    "0": 5894,
+    "1": 562,
+    "2": 441
+  },
+  "pants_uv_bounds": {
+    "36": [
+      [
+        0.33814698457717896,
+        0.06271090358495712
+      ],
+      [
+        0.5934720039367676,
+        0.31160300970077515
+      ]
+    ],
+    "38": [
+      [
+        0.07923520356416702,
+        0.06646110117435455
+      ],
+      [
+        0.33164700865745544,
+        0.309332013130188
+      ]
+    ]
+  },
+  "source_texture": {
+    "source": "C:\\Users\\danjo\\Downloads\\arabian-fabrics-001.webp",
+    "source_sha256": "079ea45c0eb2b6c57bf183389af311cfc322338379b9301184f737102042cc32",
+    "converted": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r20\\textures\\arabian_fabrics_reference.png",
+    "converted_sha256": "642b45004c8f1a5aac12c913f1b3203616ce745e38ec36d84c4d5f9d5a5e6f91",
+    "dimensions": [
+      802,
+      999
+    ],
+    "conversion": "Pixel-identical RGB PNG; no motif redraw or source image alterations. Shader samples the upper repeating pattern field."
+  },
+  "team_mask_node": "Verified torso and trousers team mask R20",
+  "accent_colors_linear": {
+    "ivory": [
+      0.72,
+      0.68,
+      0.58,
+      1
+    ],
+    "yellow": [
+      0.52,
+      0.33,
+      0.07,
+      1
+    ]
+  },
+  "geometry_uv_weights_and_all_poses_preserved": true,
+  "original_material_output_node": "Cloth only on verified padded fabric R17",
+  "original_material_output_socket": "Shader",
+  "coverage": "Static trouser material review only; no new pose, action, sprites or deployment. R19 arm pending author review; Seljuk shield unresolved.",
+  "author_review": "pending"
+}
