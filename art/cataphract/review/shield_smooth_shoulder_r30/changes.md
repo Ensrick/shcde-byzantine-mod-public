@@ -1,0 +1,5 @@
+- Blended the rounded cap into the pointed flanks with a short smooth shoulder.
+- Preserved 10% reduced size, original cap, sharp bottom and fixed arm grip.
+- Retained seven paint designs, UVs, weights, team flags and source files.
+- Reopened geometry/profile/shoulder checks and actual mounted renders.
+- Static review pending; no game export or installation.
