@@ -84,6 +84,14 @@ authorize new animation authoring or replacing the two source units.
 
 ## Latest bounded design corrections
 
+R12 (`design_r12/`) follows the author's face feedback: enlarge the helmet
+uniformly 6% relative to R11, adjust its nasal guard for actual nose clearance,
+and modestly darken the original face atlas. The guard's identified 612-vertex
+region bends forward locally; crown proportions, source UVs, beard, sword,
+rig poses and other materials remain. Static nasal/head intersections fall
+from 166 triangle pairs to zero. Multi-angle review is pending author approval;
+this does not establish motion clearance or authorize sprites/deployment.
+
 R11 (`design_r11/`) restores the original Quaternius Dark skin and brown-eye
 atlases on the unchanged base head and adds Quaternius's black-tinted CC0
 beard. The formerly blank face used the coif material on head/eyes/brows.
