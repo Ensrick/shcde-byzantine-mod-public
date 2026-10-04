@@ -523,7 +523,9 @@
       "Full front bow silhouette clears face. Quarter view foreshortens bow because of its low horizontal direction; carry-angle preference and complete action approval remain author judgment.",
       "Native 241-pose reports read: selected dressed and bow/string contacts zero; positive source left-elbow sign retained at about 41.5 degrees; protected right arm, original hand/finger locals, all stance/scan channels and 178 old actions preserved. Nonempty boot selections and foot drift checked. Numerical passes are scoped regressions, not proof of complete human anatomy."
     ],
-    "remaining_defects": [],
+    "remaining_defects": [
+      "Author rejects inward horizontal bow turn. R35 right-elbow approval remains separate."
+    ],
     "limits": "Static decoded-frame inspection, not GIF playback or live-game review. No continuous collision, cloth/balance simulation or all strap/leg self-contact. Complete new alert carry remains pending author acceptance.",
     "opened_evidence": [
       {
@@ -590,12 +592,17 @@
         "path": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/out/decoded_game_complete.jpg",
         "sha256": "f1bbd8365ef50127acce0fb080b6b96da5f917f009a0f1ad8e4509042a4a2830"
       }
-    ]
+    ],
+    "author_addendum": "Original static review observations retained as history; author feedback supersedes carry orientation quality conclusion."
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "changes_requested",
     "candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "Why? Why turn his wrist and arm too? No, have his hand down closer to his side without turning the arm to angle the bow inward"
+    },
+    "scope": "R37 turns actual arm/bow inward horizontally despite unchanged local wrist channels. User requests position correction with previous bow angle preserved. No whole-action approval inferred."
   },
   "phase_mapping": {
     "ready": "forward entry/closure",

@@ -1,0 +1,80 @@
+{
+  "status": "reviewed",
+  "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+  "reviewer": "Codex native full-chain images and complete decoded-frame inspection",
+  "observations": [
+    "Native matched R37/R38 views show rejected horizontal bow replaced with original R36 upright orientation, with lower hand closer to hip than R36. Local wrist adjusts to preserve actual hand orientation rather than being frozen while whole arm turns.",
+    "Complete left shoulder/elbow/wrist/grip front and true side views and unobstructed diagnostics are coherent. Original fingers and accepted right chain retained.",
+    "All decoded frames of complete eight-second loop viewed from front, both sides, rear, quarter and game cameras. Stable feet, slow scan and breathing preserved; no new pose jumps or visible clipping in scoped arm carry.",
+    "Bow remains at original R36 angle, including its diagonal front projection across face; exact upright-angle preference and whole alert approval remain author judgment.",
+    "All 241 native frame orientation comparisons show no measured actual hand/bow turn versus R36; protected right chain unchanged. Numeric checks support scoped preservation, not complete human anatomy."
+  ],
+  "remaining_defects": [],
+  "limits": "Static decoded inspection, not GIF playback or game review. No continuous collision, cloth/balance simulation or all strap/leg self-contact. Author review pending.",
+  "opened_evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/fixed_views_cycle.jpg",
+      "sha256": "d47040259c0576edd2cf17497d534464abe9f5265076d08711bac2d61cb3c61e"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/stance_before_after.jpg",
+      "sha256": "1b76ed6937e3d9bda17d8875e13c224cb5b6a90258dc00f0aba0754b63f8bc5f"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/hand_before_after.jpg",
+      "sha256": "9875a1857f46b37d735400c348da2ee6e10c91b0e9836df6dd244fa2b75b4906"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/left_carry_before_after.jpg",
+      "sha256": "32b97be45c3eb399119455e507589ca1f718fa7cb0f26b8a05a3058d0deb2d1d"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/diagnostic_arms_0001.png",
+      "sha256": "9f118dfcc4ed3fc111c652b195ac7762bbd6cb2e4bb0faab1230a9f7e0c79be2"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/diagnostic_arms_left_0001.png",
+      "sha256": "1e8a626fa6c924698bba8fc96f1188dda9c6044a04f46bcc044ff302f3c61084"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/after_hand_front.png",
+      "sha256": "7d228cefd4ecc78332e50bc4526976181c658f378c0f4ae1273c1e1b28ad63cb"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/after_hand_side.png",
+      "sha256": "5908f2d090a84a8e1d2a7a105822c890217914a00ad510dff81b583c818bc45c"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/after_left_arm_front.png",
+      "sha256": "02045de2a7f97060179a3ccdf763f8245c31deeae9117882dac872fd8081ac7f"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/after_left_arm_side.png",
+      "sha256": "b8f4c7ce593763e5939e4b3508c75d04cd152802e763b327a8bf3154cccbecd4"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_front_complete.jpg",
+      "sha256": "8839f28efd563e0635fa6a02a9871e5b60a2e5135fe94877d9341f07cac397ee"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_left_complete.jpg",
+      "sha256": "ebf2d40e3ebdffe9de68f8fadb894ae80b6f17a6b4e500fbc3c08173987a70f3"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_right_complete.jpg",
+      "sha256": "c16e7b52efca9f1c058ad080358cb4f77f9df03aac727071e1a3a574972656c1"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_rear_complete.jpg",
+      "sha256": "37491905019715befc5279decac0c5f57879c7ccca896cadd3ecf14214c82fc1"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_close_complete.jpg",
+      "sha256": "fde05545e8c8d24acb1f200cece6d482428ba87b1c8dd2c00d78b6455cece8dc"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/out/decoded_game_complete.jpg",
+      "sha256": "387b4ea9647d3f8c062e17600b9190388484f876f9e19c6f719726b8e3e6bd11"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+R38 corrects the rejected whole-arm bow turn. Lowering local hand position is evaluated with actual hand/bow rotation, not unchanged local wrist channels. Full arm fit adjusts shoulder/elbow/wrist while preserving fingers, grip, all other channels and natural elbow branch. User approval of the R35 right elbow remains separate from complete alert approval.

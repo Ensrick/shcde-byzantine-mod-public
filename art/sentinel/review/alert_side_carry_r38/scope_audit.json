@@ -1,0 +1,23 @@
+{
+  "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+  "source_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
+  "orientation_reference_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+  "samples": 241,
+  "values": {
+    "protected_local_matrix_error": 7.748603820800781e-07,
+    "protected_world_matrix_error": 0.0,
+    "finger_local_error": 7.748603820800781e-07,
+    "right_chain_local_error": 0.0,
+    "hand_orientation_error_deg": 0.0,
+    "bow_orientation_error_deg": 0.0,
+    "hand_lower_min_m": 0.0838245153427124,
+    "hand_lower_max_m": 0.0937732458114624,
+    "hand_back_toward_side_min_m": 0.12597645819187164,
+    "source_left_signed_min_deg": 64.21123673689135,
+    "source_left_signed_max_deg": 64.21137379480419,
+    "candidate_left_signed_min_deg": 76.80878532127213,
+    "candidate_left_signed_max_deg": 76.80893557584251
+  },
+  "pass": true,
+  "limitations": "All 241 native frames: R37 source protects every channel outside left upper/lower arm and hand; original fingers and accepted right chain unchanged. R36 independently protects actual hand and fixed-mount bow rotation, not local wrist channels. Hand lowered and brought back toward hip; natural hinge sign retained. Numerical checks require visual full-chain QA."
+}
