@@ -1,0 +1,5 @@
+New review: forward shooting while galloping, with the full horse visible.
+Preserve the accepted R67 shot source, R74 fitting, original source grips/fingers, geometry/materials and native gallop/seat recipe. R79 stationary rear action remains separate and accepted with slung-spear overlap. The new forward riding candidate uses R79 continuous native pose curves on straight source keys,3.6s action plus.4s settled recovery; no rear yaw.
+Compose source upper local motion above the actual moving pelvis, transport every dependent weapon/socket by the same evaluated chest frame, and check120 complete primary samples plus15 phases at each of three additional horse-clock offsets. This is not exhaustive asynchronous clock coverage.
+Human-authored horse/model sources and procedural shot provenance are inherited; no new mounted bow donor exists in installed UAL/KayKit sources. Native pose interpolation is distinct from bitmap interpolation.
+Review complete native loops and contact checks before sprite export; no desktop/game launch or deployment.

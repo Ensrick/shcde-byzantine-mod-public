@@ -118,6 +118,45 @@
       "Sprite export and installation"
     ]
   },
+  "riding_shot_review": {
+    "review": "art/border_rider/review/riding_shot_r80/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/riding_shot_r80.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_riding_shot_r80.py",
+    "loop_probe": "art/border_rider/candidates/shared_mount/probe_riding_loop_r80.py",
+    "source_action": "R67 straight shooting keys through continuous native R79 curve machinery; no rear yaw transform",
+    "horse_source": "Existing registered Kenchoo gallop/seat recipe; .8-second cycle",
+    "shield_adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "coverage": "One forward relative aim, one galloping horse heading;120 complete primary samples and15 phases at three additional gait-clock offsets;240 native672-pixel images in side and game-angle cameras. Five fresh seam samples. Full phase banks and selected native entry/draw views inspected.",
+    "status": "R80 forward riding shot ready for author playback review,2026-10-04. Pose/source/media checks and fresh loop check pass. No export or installation.",
+    "native_fps": 30,
+    "frame_count": 120,
+    "duration_seconds": 4,
+    "shot_seconds": 3.6,
+    "settled_recovery_seconds": 0.4,
+    "horse_cycle_seconds": 0.8,
+    "release_seconds": 2.05,
+    "first_hidden_arrow_frame": 63,
+    "preserved": "Source mesh/UV/material signatures, original source fists and local fingers, native horse/seat/legs and exact R74 shield fitting; R67 and accepted R79 stationary checkpoints unchanged. All upper equipment uses the evaluated connected chest transport. Reins stay saddle-side.",
+    "draw_rule": "Native spline overshoot is bounded by the calibrated R67 bow-space nock path. Fit the complete right chain around its actual palm; never detach the wrist or stretch the string.",
+    "contact_coverage": "Sampled shield/bow/string/arrow/horse contacts zero. Inherited entry/rest torso observations max94 retained, not called zero. Slung-spear overlap and occluded anatomy not newly certified.",
+    "loop_pose_error": 1.5497207641601562e-06,
+    "pending": [
+      "Author playback review of forward riding shot",
+      "Other firing directions and horse facings",
+      "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
+      "Mantle and action cloth baking",
+      "Other loadouts/coats and transitions",
+      "Runtime shot/recovery timing and release-event integration; preview timing does not set unit stats",
+      "Sprite export and installation"
+    ]
+  },
   "shooting_directions_review": {
     "review": "art/border_rider/review/shoot_forearm_r79/README.md",
     "renderer": "art/border_rider/candidates/shared_mount/render_shoot_forearm_r79.py",
