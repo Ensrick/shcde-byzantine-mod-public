@@ -84,6 +84,13 @@ authorize new animation authoring or replacing the two source units.
 
 ## Latest bounded design corrections
 
+R11 (`design_r11/`) restores the original Quaternius Dark skin and brown-eye
+atlases on the unchanged base head and adds Quaternius's black-tinted CC0
+beard. The formerly blank face used the coif material on head/eyes/brows.
+Static front/quarter/side and mounted renders are saved for author review;
+R10's sabre roll remains. Source assets, license, recipe and saved scene are
+in `Mameluke_Quaternius_Face_Black_Beard_R11_2026-10-03.zip` in Downloads.
+
 R10 (`design_r10/`) adds the requested 90-degree sabre roll to R9, around
 the original handle axis and measured grip. The cutting side faces forward;
 the mesh, textures, gold hardware and rider pose remain unchanged. Front,
