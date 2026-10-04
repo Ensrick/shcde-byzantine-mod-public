@@ -1,0 +1,124 @@
+{
+  "source_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+  "native_original_R6_hinge_sign": 1.0,
+  "records": [
+    {
+      "hinge_sign": 1,
+      "source_R6_sign": 1.0,
+      "old_sign": 1.0,
+      "short_mm": 0.0,
+      "elbow_deg": 21.906575008008616,
+      "upper_R6_difference_deg": 167.4584389757356,
+      "palm_normal": [
+        -0.9252975583076477,
+        0.14442816376686096,
+        0.3506636917591095
+      ],
+      "body_hits": 0,
+      "quiver_pairs": 0,
+      "joint_report": {
+        "upper_direction_chest": [
+          -0.3312514126300812,
+          -0.6121981739997864,
+          -0.717974066734314
+        ],
+        "forearm_direction_chest": [
+          -0.27292802929878235,
+          -0.2932877242565155,
+          -0.9162386059761047
+        ],
+        "elbow_flexion_deg": 21.906656970278657,
+        "wrist_profile_swing_deg": 0.0,
+        "forearm_to_mcp_deg": 7.433236817116931,
+        "forearm_axial_roll_deg": 0.0003850518623492609,
+        "forearm_reference_swing_deg": 0.0,
+        "wrist_physical_twist_deg": 6.168610107497072e-07,
+        "wrist_full_rotation_deg": 0.0,
+        "upper_hinge_plane_error_deg": 0.015639313746682152,
+        "upper_rotation_from_neutral_deg": 185.24375980082857,
+        "forearm_local_rotation": [
+          0.9495181441307068,
+          -0.2988157272338867,
+          5.587934559514451e-09,
+          0.0955217033624649
+        ],
+        "hand_frame_chest": [
+          [
+            0.9514249563217163,
+            -0.2888072729110718,
+            0.10668524354696274
+          ],
+          [
+            -0.20512361824512482,
+            -0.3361976742744446,
+            0.9191820621490479
+          ],
+          [
+            -0.2295990288257599,
+            -0.8964160680770874,
+            -0.3791080415248871
+          ]
+        ]
+      }
+    },
+    {
+      "hinge_sign": -1,
+      "source_R6_sign": 1.0,
+      "old_sign": 1.0,
+      "short_mm": 0.0,
+      "elbow_deg": 21.906575008008616,
+      "upper_R6_difference_deg": 39.18992815552442,
+      "palm_normal": [
+        0.9707412719726562,
+        -0.18523471057415009,
+        -0.15280504524707794
+      ],
+      "body_hits": 17,
+      "quiver_pairs": 0,
+      "joint_report": {
+        "upper_direction_chest": [
+          -0.33125269412994385,
+          -0.6121976971626282,
+          -0.7179737687110901
+        ],
+        "forearm_direction_chest": [
+          -0.27292612195014954,
+          -0.29328885674476624,
+          -0.9162387847900391
+        ],
+        "elbow_flexion_deg": 21.906621111785515,
+        "wrist_profile_swing_deg": 0.0,
+        "forearm_to_mcp_deg": 7.433263284099966,
+        "forearm_axial_roll_deg": -176.26565372176523,
+        "forearm_reference_swing_deg": 0.0,
+        "wrist_physical_twist_deg": -4.00395995906106e-07,
+        "wrist_full_rotation_deg": 0.0,
+        "upper_hinge_plane_error_deg": 0.0,
+        "upper_rotation_from_neutral_deg": 32.822774584819754,
+        "forearm_local_rotation": [
+          0.7670187950134277,
+          -0.6335682272911072,
+          -4.016328603029251e-08,
+          0.10135885328054428
+        ],
+        "hand_frame_chest": [
+          [
+            -0.9474696516990662,
+            -0.2534630298614502,
+            -0.19508454203605652
+          ],
+          [
+            0.2591867446899414,
+            -0.2510416805744171,
+            -0.9326310753822327
+          ],
+          [
+            0.18741299211978912,
+            -0.9342026114463806,
+            0.3035484552383423
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -304,14 +304,20 @@
       "Current helmet, drape, collar, cuirass, dark strap, red sleeves/skirt, belt buckle and rear diamond shield remain visually coherent in the displayed views. No new visible detached torso, tangled arm or helmet-back distortion observed.",
       "Game-camera pixels retain the equipped silhouette; this inspection does not establish game timing, sprite atlas readability in motion or live-game acceptance."
     ],
-    "remaining_defects": [],
+    "remaining_defects": [
+      "Author identified twisted palm-up right arm after Codex static review; wrist-swing metric missed palm facing. Corrected separately in R34."
+    ],
     "limits": "Complete static decoded frame inspection, not live GIF playback, clinical joint limits, balance, all cloth/strap contacts or game integration. Separate 241-frame equipped native contact and preservation receipts cover their stated selections only.",
-    "author_review": "pending"
+    "author_review": "pending",
+    "author_addendum": "Preserve original observations as review history; subsequent author feedback supersedes right-arm quality conclusion."
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "changes_requested",
     "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "His right arm is twisted with the palm up"
+    }
   },
   "phase_mapping": {
     "ready": "forward entry/closure",

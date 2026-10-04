@@ -1,0 +1,14 @@
+{
+  "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+  "source_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+  "samples": 241,
+  "values": {
+    "protected_local_matrix_error": 8.71485099196434e-07,
+    "protected_world_matrix_error": 2.5033950805664062e-06,
+    "finger_local_error": 8.344650268554688e-07,
+    "right_hand_shift_m": 0.030404199680989858,
+    "right_elbow_shift_m": 0.014014347769475832
+  },
+  "pass": true,
+  "limitations": "Old R33 native action preserved by source-action hash and compared within the freshly reopened candidate; only right upperarm/lowerarm local matrices may change. Other global bones, hand/finger local matrices and scan timing protected. Not anatomical certification."
+}

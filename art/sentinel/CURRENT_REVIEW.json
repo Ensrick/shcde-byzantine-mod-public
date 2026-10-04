@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-03",
+  "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
-  "current_candidate_note": "R33 eight-second upright alert idle, lowered bow and slow look around; pending author review. Approved R27 level and R31 up/down shots retained. R32 optional ready idle remains unapproved.",
+  "current_candidate": "review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
+  "current_candidate_note": "R34 corrects rejected R33 right-arm twist/palm facing; same slow alert scan and left bow carry. Pending author review; approved shooting checkpoints retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Ok, I don't know if that's necessary, let's see an alert idle looking around slowly",
+  "request": "His right arm is twisted with the palm up",
   "changed_actions": [
-    "Sentinel_Alert_Idle_R33"
+    "Sentinel_Alert_Idle_R34"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/alert_r33/out/fixed_views_cycle.jpg",
+  "preview": "review/alert_arm_r34/out/fixed_views_cycle.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/alert_r33/out/left_0001.png",
-  "whole_figure": "review/alert_r33/out/fixed_views_cycle.jpg",
-  "arm_diagnostic": "review/direct_up_r31/out/fixed_views_phases.jpg",
+  "side_preview": "review/alert_arm_r34/out/right_0001.png",
+  "whole_figure": "review/alert_arm_r34/out/fixed_views_cycle.jpg",
+  "arm_diagnostic": "review/alert_arm_r34/out/hand_before_after.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -264,13 +264,25 @@
       "review": "review/alert_r33",
       "candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
       "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "status": "author_rejected_right_arm_twist",
+      "duration_s": 8,
+      "contact_samples": 241,
+      "scope": "Primary original Quaternius horizontal excursions spaced across eight seconds, intermediate head shakes omitted; upright stance, fitted lowered bow and arms, native preservation and six complete views.",
+      "author_note": "His right arm is twisted with the palm up",
+      "replacement": "review/alert_arm_r34"
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R34",
+      "review": "review/alert_arm_r34",
+      "candidate": "review/alert_arm_r34/Sentinel_Alert_Idle_R34.blend",
+      "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
       "status": "pending_author_visual_review",
       "duration_s": 8,
       "contact_samples": 241,
-      "scope": "Primary original Quaternius horizontal excursions spaced across eight seconds, intermediate head shakes omitted; upright stance, fitted lowered bow and arms, native preservation and six complete views."
+      "scope": "Whole right-arm branch correction with small outward shoulder fit; palm facing and all native samples checked. Scan, left carry and hand/finger local channels preserved."
     }
   ],
-  "status": "pending_author_alert_idle_review",
+  "status": "pending_author_corrected_alert_idle_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -445,9 +457,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
-  "animation_front_preview": "review/direct_up_r31/sentinel_bow_front_r31.gif",
-  "animation_side_preview": "review/direct_up_r31/sentinel_bow_right_r31.gif",
+  "current_candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291",
+  "animation_front_preview": "review/alert_arm_r34/sentinel_alert_front_r34.gif",
+  "animation_side_preview": "review/alert_arm_r34/sentinel_alert_right_r34.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -534,13 +546,12 @@
     "author_review": "pending"
   },
   "latest_motion_feedback": {
-    "date": "2026-10-03",
-    "author_words": "Good, we can use this. Next",
-    "status": "approved_direct_up_and_down",
-    "reviews": [
-      "review/direct_up_r31",
-      "review/direct_down_r31"
-    ]
+    "date": "2026-10-04",
+    "author_words": "His right arm is twisted with the palm up",
+    "status": "right_arm_correction_requested",
+    "candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
+    "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+    "scope": "R33 alert right-arm palm facing; no alert-idle approval inferred."
   },
   "author_verdict_history": [
     {
@@ -595,6 +606,14 @@
       "author_words": "Pretty good, can you bring the foot around the back a bit more",
       "scope": "R26 favorable with further rear-foot placement revision requested; preserve the complete shot. No broad approval inferred.",
       "status": "rear_foot_revision_requested"
+    },
+    {
+      "date": "2026-10-04",
+      "author_words": "His right arm is twisted with the palm up",
+      "status": "right_arm_correction_requested",
+      "candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "scope": "R33 alert right-arm palm facing; no alert-idle approval inferred."
     }
   ],
   "bow_continuity_refinement": {
@@ -659,8 +678,8 @@
   "next_review": {
     "action": "alert_idle",
     "status": "ready_for_author_review",
-    "review": "review/alert_r33",
-    "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31"
+    "review": "review/alert_arm_r34",
+    "candidate_sha256": "33d82d40e8ccdadc631c8b31c812ddc45229679754e36ddf19d92b0b4e2c0291"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
