@@ -1,5 +1,7 @@
 # Hand-off to Sol (Codex), 2026-09-26 afternoon
 
+> **Historical snapshot (2026-09-26 hand-off).** The review mode, ownership and queues below were overtaken: reviews happen in 3D before any sprite render (art/ART_PROCESS.md), ownership is in OWNERS.md, and [TRACKING.md](TRACKING.md) lists the live records; [CONVENTIONS.md](CONVENTIONS.md) has the current rules.
+
 Claude hands the Byzantine mod back to Sol. All of Claude's agents are stopped. Nothing is pushed:
 the repo is local only.
 

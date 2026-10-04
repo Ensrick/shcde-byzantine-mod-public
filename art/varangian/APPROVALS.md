@@ -1,0 +1,17 @@
+# Varangian: per-action approvals
+
+One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INSTALLED, ACCEPTED
+(CONVENTIONS.md section 3). Started 2026-10-04 from the night tracker and the receipts. The Codex
+rounds since 2026-09-28 (the one-handed rest R10 to R21, the cloak, the team-coloured sleeves, the
+chainmail shimmer) are tracked in art/varangian/review/REVIEW_GATE.md and ISSUES.md R-04 to R-07;
+their session owes the rows here.
+
+| Item | State | Accepted or installed version | Evidence | Deferred |
+|---|---|---|---|---|
+| Three loadouts with the downloaded gear: Cyril43 axe, Taylor's Danish axe, the sword and shield; steel helmet, toned lamellar | INSTALLED 2026-09-27 (0.1.14, then the re-renders 6082a69, 3a1d5fc) | 3a1d5fc | art/NIGHT_2026-09-27.md item 1 | |
+| nordwar's lamellar armour without its helmet, mayconcorreia67's helmet (aventail A), the raised Danish grips, arm-clear wind-ups | INSTALLED 2026-09-27 23:20 (art-only, three atlases) | 9830db3 | receipt dad9d2f | the Danish wrists bend 19 to 21 degrees in chop and cut phase 6 |
+| Voice pack (Norse accent), re-recordings applied 2026-10-02 | INSTALLED 0.1.12 and later; re-recordings by Codex 2026-10-02 | ce0fd3e (masters), 90300cba, 4670ff19 | art/varangian/audio, art/voices/VARANGIAN.md (done, not to be edited) | Varangian_Recruit1 still to be recorded |
+| Sword-and-shield loadout in tester builds | BLOCKED: the CGTrader sword's licence is unverified | | TRACKING.md item 2; art/EVALUATED_SOURCES.md | the author pastes the licence line or switches to Kirhl's CC BY sword |
+| Random bare faces with blonde hair and beard | PROPOSED (tester repo issue #1) | | https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/1 | |
+
+In-game ACCEPTED verdicts: none recorded here yet.

@@ -1,5 +1,7 @@
 # Night shift, 2026-09-26
 
+> **Historical snapshot (night of 2026-09-26).** Not active. Its rules, owners and queues are superseded; [TRACKING.md](TRACKING.md) lists the live records; [CONVENTIONS.md](CONVENTIONS.md) has the current rules.
+
 **Status: ACTIVE for Claude's evening agents** (2026-09-26, from 18:40): cavalry builds the
 Cataphract in `art/cataphract/`, hoplite-actions the Icon Bearer in `art/icon_bearer/`, and
 carrier-measure renders their preview atlases (new files only; Sol owns the existing

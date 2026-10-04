@@ -1,5 +1,7 @@
 # Hoplite in-game QA: 2026-09-27 18:57 install
 
+> **Historical snapshot (the 2026-09-27 18:57 install).** Later installs replaced this art; the per-action record is art/hoplite/APPROVALS.md and the backlog is ISSUES.md.
+
 The game was not launched by the installer. The installed `ByzantinePreview` receipt has 63 verified files: darker Hoplite main/alert, private 32-frame rest, private 120-frame dig/fill, and 24 longer-reach attack frames. Border Rider and Lord files were retained. Record pass/fail and a short observation beside each item; the receipt alone does not establish that an animation plays correctly.
 
 - [ ] **Startup:** Load a disposable editor/skirmish map and confirm the Hoplite still appears as a separate Byzantine unit while a stock Pikeman keeps stock art.

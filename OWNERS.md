@@ -1,0 +1,45 @@
+# Who owns what
+
+One owning session per unit, plugin, ledger and companion repo. The owner is the only session that
+edits that subject's render inputs, source and ledger rows; everyone else proposes through the
+backlog or a message. Rows are DRAFT until the author confirms them; the lead keeps the table
+current. Written 2026-10-04 from the evidence in [AUDIT_2026-10-03.md](AUDIT_2026-10-03.md).
+
+Sessions: `Sol` and `Astra` are ChatGPT Codex sessions; `Claude` is Claude Code (Opus or Fable),
+usually the lead plus a named helper agent; `author` is the user.
+
+| Subject | Owner | Authority file | Since | Status | Evidence for the row |
+|---|---|---|---|---|---|
+| Hoplite (art, actions) | Sol | art/hoplite/APPROVALS.md | 2026-09-26 | DRAFT | HANDOFF.md and ACTIVE_SCOPE.md split; Claude's "hoplite" agent built the relaxed idle D3 on the author's 2026-09-29 instruction and recorded it in APPROVALS.md |
+| Border Rider (art, Warrior outfit, horse) | Sol | art/border_rider/README.md | 2026-09-26 | DRAFT | ACTIVE_SCOPE.md; 221 uncommitted entries under art/border_rider on 2026-10-03 |
+| Lord (art) | Sol | art/lord/ | 2026-09-26 | DRAFT | ACTIVE_SCOPE.md |
+| Hospitaller, Mameluke (new units) | Codex (Sol or Astra; unknown which) | art/hospitaller/, art/mameluke/, worktree shcde-mameluke-design | 2026-10-01 | DRAFT | commits of 2026-10-01 to 10-03 carry no agent trailer |
+| Vanguard (art) | Claude | art/vanguard/APPROVALS.md | 2026-09-26 | DRAFT | look 2 and the melee rework came from Claude agents; voice deployment on 2026-10-02 came from Codex |
+| Sentinel (art) | Claude | art/sentinel/APPROVALS.md | 2026-09-26 | DRAFT | look 2 from Claude agents; Sol installed the jog on the author's word (2026-09-27) |
+| Cataphract (art) | Codex since 2026-10-03, Claude before | art/cataphract/APPROVALS.md | 2026-10-03 | DRAFT | `art(cataphract):` commits of 2026-10-03 (shield motifs, kite shoulder) have no trailer; the Kenchoo rebuild 642cbf3 was Claude's |
+| Icon Bearer (art, aura) | Claude | art/icon_bearer/APPROVALS.md | 2026-09-26 | DRAFT | banner fab89bd and the aura (0.1.28/0.1.29) were Claude's; voices on 2026-10-02 came from Codex |
+| Fire Siphoner (art, flame, voices) | Codex since 2026-10-02, Claude before | art/fire_siphoner/APPROVALS.md | 2026-10-02 | DRAFT | runtime/units commits of 2026-10-02/03 (voices, flame test, game assembly) |
+| Varangian (art, three loadouts, voices) | Claude | art/varangian/APPROVALS.md, art/varangian/review/REVIEW_GATE.md | 2026-09-26 | DRAFT | 9830db3 and the gear notes are Claude's; REVIEW_GATE.md rounds R10 to R21 and the re-recordings on 2026-10-02 came from Codex |
+| Imperial Garrison, recruitment panel, buildings | Sol | stronghold-static-preview (not in git) | 2026-09-27 | DRAFT | folder edited 2026-10-03 by a Codex session |
+| ByzantineUnits plugin (runtime/units) | Codex since 0.1.32, Claude for 0.1.0 to 0.1.31 | runtime/units/CHANGELOG.md | 2026-10-01 | DRAFT | 0.1.32 to 0.1.39 were built and installed by Codex sessions without changelog entries |
+| ByzantinePreview plugin (runtime/preview) | Sol | runtime/preview/ | 2026-09-26 | CONFIRMED by the author's split of 2026-09-26 | ART_PROCESS.md section 7 |
+| Hoplite balance, roster balance, economy, stats, combat audio (runtime/*) | Codex | each folder's README | 2026-10-01 | DRAFT | installs of 2026-10-02/03 with no trailer |
+| Fog of war, moats (crusader-de-fog-of-war, crusader-de-moats) | Claude | each repo's README | 2026-09-23 | DRAFT, both paused | last commits 2026-09-23 and 09-27 |
+| Naval (shcde-naval-mod) | Sol | BRIEF.md | 2026-09-27 | DRAFT | STATUS wall updated 2026-10-03 |
+| Landscape themes (shcde-landscape-themes) | Sol | DESIGN.md | 2026-09-27 | DRAFT | 42 uncommitted entries |
+| Military orders colour study, Hospitaller 3D trial (shcde-military-orders) | Codex | README.md, 3D_TRIAL.md | 2026-09-27 | DRAFT | 139 uncommitted entries |
+| Script Extender fork (shcde-script-extender) and the Garrison SDK extension | Sol | stronghold-static-preview/native-integration/README.md | 2026-10-01 | DRAFT | 9 modified and 7 untracked API files on main, edited 2026-10-03 |
+| DESIGN.md, ISSUES.md, CREDITS.md | shared, row-owned | TRACKING.md | 2026-10-04 | DRAFT | CONVENTIONS.md section 1 |
+| CURRENT_STATUS.md | Sol | the receipts | 2026-09-27 | DRAFT | the file names itself Sol's |
+| TRACKING.md, CONVENTIONS.md, OWNERS.md, AUDIT_2026-10-03.md, art/ART_PROCESS.md, art/GATES.md | Claude (lead) | this table | 2026-10-04 | DRAFT | written by the lead |
+| AGENTS.md, CLAUDE.md, art/AGENTS.md, art/reference_workflow/ (the animation workbench) | Codex (the session that wrote them, 2026-10-03) | AGENTS.md | 2026-10-03 | DRAFT | untracked on 2026-10-03; must be committed by its author |
+| Tester releases (tools/release, Ensrick/shcde-byzantine-mod-builds) | Claude ("release" agent) | tools/release/README.md | 2026-09-27 | DRAFT | dev.1 to dev.3 |
+| Public process repo (llm-art-pipeline) | Claude (lead) | its README | 2026-09-29 | DRAFT | published 2026-09-29/30 |
+
+Rules that follow from the table:
+
+- The owner of a unit's APPROVALS.md records the author's verdicts; another session that receives a
+  verdict for that unit sends it to the owner (or appends a dated row and says so in the commit).
+- A unit changes owner only by an author decision, recorded here with the date.
+- "Never edit Sol's files" (art/ART_PROCESS.md section 7) is replaced by this table plus the
+  row-ownership rule for shared ledgers in CONVENTIONS.md.

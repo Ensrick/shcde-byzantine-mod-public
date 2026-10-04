@@ -1,5 +1,7 @@
 # Animation tracker
 
+> **Historical snapshot (last reconciled 2026-10-01).** Rows are not authoritative; per-unit verdicts live in art/<unit>/APPROVALS.md and the backlog in ISSUES.md.
+
 > **Hoplite approvals:** [authoritative ledger](hoplite/APPROVALS.md). Prior motion greenlights survive appearance refreshes.
 
 > **Animation production snapshot.** Some `In-game preview` cells below predate later installs. See [CURRENT_STATUS.md](../CURRENT_STATUS.md) for the receipt-checked deployed status and live QA queue.

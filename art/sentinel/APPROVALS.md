@@ -1,0 +1,15 @@
+# Sentinel: per-action approvals
+
+One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INSTALLED, ACCEPTED
+(CONVENTIONS.md section 3). Started 2026-10-04 from the night tracker and the receipts; the owner
+(OWNERS.md) keeps it current.
+
+| Item | State | Accepted or installed version | Evidence | Deferred |
+|---|---|---|---|---|
+| Look 2: Faolan's helmet with the leather skirt, the hip quiver, the draw at the jaw, the celebrate arm clear of the head, Sol's grounded jog (S-03) | INSTALLED 2026-09-28 00:04 (art-only) | 85baebf | receipt f005ea9 | the helmet's skirt meets the body in the deaths' and the fall's lying frames and at the dig's deepest bend; the quiver strap crosses the right sleeve in the dig |
+| Dig, ladder climb and ladder fall in look 2's stowed kit | INSTALLED 2026-09-28 00:24 (art-only) | 184b445 | receipt 47b484b | same contacts as above |
+| Grounded jog (cadence matched) | INSTALLED 2026-09-27 20:56 by Sol, folded into look 2 | Sol's S-03 | runtime/preview receipts | |
+| Voice lines | sheets reworded with loud cues 2026-09-29; deployed 2026-10-02 by Codex | 5f33ccb | art/voices/SENTINEL.md | |
+| Shield (a different one from the Chi-Rho) | PROPOSED, the shield still to be chosen by the author | | DESIGN.md 061b01a | |
+
+In-game ACCEPTED verdicts: none recorded here yet.

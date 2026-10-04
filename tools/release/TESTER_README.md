@@ -15,7 +15,7 @@ care about first.
 | `BepInEx\plugins\ByzantinePreview` | {{PREVIEW_VERSION}} | The art for the Hoplite and the Border Rider, and the Hoplite's voice lines |
 
 Each Byzantine unit runs on a stock unit. It moves, fights and costs exactly what that stock unit
-does, but looks different. The one exception so far: Vanguards do not dig or fill moats. Only units
+does, but looks different. One rule depends on the build's ByzantineUnits version (see RELEASE_NOTES.md): up to 0.1.29 Vanguards do not dig or fill moats; from 0.1.30 they dig again, and from 0.1.31 they also clear enemy pitch they walk onto. Only units
 placed with the Byzantine buttons change; every other unit keeps its normal look.
 
 | Byzantine unit | Runs on the stock |
@@ -77,7 +77,8 @@ The zip also places this file, `{{README_NAME}}`, and `{{CREDITS_NAME}}` in the 
 7. Play the map and give the Byzantine units orders: walk, run, fight, use ladders and dig moats
    where the stock unit can, and let some die. Check that every animation shows the Byzantine art,
    faces the right way, and has no flicker or stock frames mixed in. Vanguards ordered to dig or
-   fill a moat should instead walk with the group and stand, as Swordsmen do.
+   fill a moat: in builds up to ByzantineUnits 0.1.29 they walk with the group and stand, as
+   Swordsmen do; from 0.1.30 they dig.
 {{VOICE_TEST}}
 {{EXTRA_TEST_STEPS}}
 A small separate panel on the troop tabs has a **Cheer** button. It is a development tool: for a

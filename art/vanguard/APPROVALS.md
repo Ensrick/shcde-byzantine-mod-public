@@ -1,0 +1,20 @@
+# Vanguard: per-action approvals
+
+One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INSTALLED, ACCEPTED
+(CONVENTIONS.md section 3). "INSTALLED" means in the author's game by receipt; "ACCEPTED" means the
+author confirmed it in game and the ISSUES.md row records it. Started 2026-10-04 from the night
+tracker (art/NIGHT_2026-09-27.md) and the receipts; the owner (OWNERS.md) keeps it current.
+
+| Item | State | Accepted or installed version | Evidence | Deferred |
+|---|---|---|---|---|
+| Look 2: PolyNex war helmet (option B), lamellar to the belt, team-coloured padded coat at shoulders and skirt, browns, belt scabbard, at most 2 spares | INSTALLED 2026-09-27 20:48 (art-only, 0.1.23 DLL) | 3246ac1 (look 2 default), render from e4655ce | art/vanguard/look2_sheet.png; ISSUES.md V rows | the belt hilt sits inside the left forearm in the javelin kits (next full re-render) |
+| Relaxed idles: loop B plus the spin, glance and swing clips (slots 2428 to 3195) | INSTALLED 2026-09-28 with the look 2 atlas; clips need ByzantineUnits 0.1.23 or later | ea1c0e6 and later | MP4 sent to the author 2026-09-27 | |
+| Melee rework (stronger sword attacks), ladder climb and fall with the belt sword | INSTALLED 2026-09-28 00:15 (art-only) | c7dfe46 | receipt 16776ab | the building-attack hit on the full thrust needs 0.1.26 or later (in game since 0.1.27) |
+| No moat digging | INSTALLED 0.1.27 2026-09-28, REVERSED 0.1.30 2026-09-29 (the author: "they will dig") | f8c4b98, then 2efc3bc | runtime/units/CHANGELOG.md | |
+| Pitch scooping like the Demolisher | INSTALLED 0.1.31 2026-09-29 12:20 | 7d36830 | receipt f646d55 | author's in-game verdict pending |
+| Voice lines (S1 to S3 recorded; the rest reworded 2026-09-29) | voices deployed 2026-10-02 by Codex | 5f33ccb, e640422 (sheets); runtime/units commits of 2026-10-02 | art/voices/VANGUARD.md | S3 needs a new take after its line changed; ATKW1 to ATKW4 were deleted by the author |
+| Hold-fire command | PROPOSED (researched, not built) | | ISSUES.md V-05 | |
+| Javelin count atlases (2, 1, 0 spares) and depot logic | PROPOSED | | ISSUES.md V-02 | |
+
+In-game ACCEPTED verdicts: none recorded here yet. The author judged look 2 "looks good" from the
+sheet (2026-09-27); nothing above has an in-game acceptance row in ISSUES.md.

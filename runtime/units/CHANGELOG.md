@@ -1,5 +1,13 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.38 and 0.1.39 (installed 2026-10-03), 0.1.32 to 0.1.34
+
+Installed by Codex sessions without changelog entries (audit 2026-10-03, finding docs-truth-07). The receipt
+runtime/units/installed.json names the source commit and the DLL hash; the commits of 2026-10-02 and 10-03
+(voice banks for the Icon Bearer, Fire Siphoner, Cataphract and Varangian; the Fire Siphoner game assembly and
+flame test) describe the content. The installing session owes the entries; CONVENTIONS.md section 4 makes them
+part of every install from now on.
+
 ## 0.1.37 (2026-10-02)
 
 - Add the author's 20 Cataphract R4 recordings: all 19 Knight speech slots and
