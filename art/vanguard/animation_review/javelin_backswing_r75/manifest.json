@@ -3420,8 +3420,8 @@
       "shield_top_z": 1.505486617977787
     }
   ],
-  "status": "Complete offline backward-step/backswing throw candidate with fresh preservation and sampled contact checks; complete multi-angle media inspected; author review pending; not exported or installed",
-  "author_review": "pending",
+  "status": "Author rejected: throwing grip is underhand, requires 180-degree turn",
+  "author_review": "rejected",
   "checks": {
     "sampled_held_weapon_contacts": 0,
     "sampled_spare_shield_helmet_body_contacts": 0,
@@ -3615,5 +3615,6 @@
     }
   },
   "visual_review": "Complete three-view phase sheets and front/rear key poses inspected; author verdict pending",
-  "installed_in_game": false
+  "installed_in_game": false,
+  "superseded_by": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\animation_review\\javelin_overhand_r76\\manifest.json"
 }

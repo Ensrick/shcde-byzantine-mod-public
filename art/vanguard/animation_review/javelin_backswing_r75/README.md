@@ -1,6 +1,9 @@
 # Vanguard javelin throw: backward step and backswing, R75
 
-This is the author-review candidate for the request to replace R73's
+**Author rejected the throwing grip: underhand rather than overhand.** See the
+separate R76 correction. The original R75 blend is retained unchanged.
+
+This was the author-review candidate for the request to replace R73's
 shield-clipping throw with a backward step and a trajectory-aligned backswing.
 Nothing has been exported or installed in the game.
 
