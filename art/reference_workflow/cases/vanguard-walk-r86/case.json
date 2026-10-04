@@ -1,0 +1,85 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T23:33:23.828767+00:00",
+  "unit": "vanguard",
+  "request": "Review relaxed equipped walking after accepted javelin throw and shield wrist",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+    "sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+    "reason": "R85 current outfit and fists; R37 evaluated relaxed carry; existing Quaternius-derived Byzantine_Walk_Carry complete gait captured separately in walk_r86/source_capture.json"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "Existing derived complete gait captured, current equipped candidate review in progress; no claim of fresh native UAL1 audition",
+    "evidence": [
+      "art/vanguard/animation_review/walk_r86/source_capture.json",
+      "art/hoplite/shared_spearman/ANIMATION_NOTES.md"
+    ]
+  },
+  "allowed_changes": [
+    "Complete gait on existing review rig: source pelvis and legs preserved, restrained donor torso motion around R37 carry",
+    "Left whole-shoulder outward rotation of 9 degrees for actual cloth clearance",
+    "Whole left hand anatomical alignment following accepted R85 method; original fingers unchanged",
+    "Action-local equipment visibility and R37 carry fittings"
+  ],
+  "protected_details": [
+    "Approved R85 throw scene and action remain immutable",
+    "All original meshes, UVs, skin weights, materials, packed images and original finger poses",
+    "Original guarded native skeleton and controls"
+  ],
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r86\\vanguard_walk_r86.blend",
+    "sha256": "1753fcdbd4be0536bb80422f778cc14f63363d06292e8d64533f066ee0074048"
+  },
+  "required_views": [
+    "front_quarter",
+    "side",
+    "rear_quarter"
+  ],
+  "required_phases": [
+    "left_support",
+    "right_swing",
+    "right_support",
+    "left_swing",
+    "loop_seam"
+  ],
+  "evidence": [
+    "art/vanguard/animation_review/walk_r86/media_review.json",
+    "art/vanguard/animation_review/walk_r86/scoped_preservation.json"
+  ],
+  "measurements": [
+    "art/vanguard/animation_review/walk_r86/saved_checks.json",
+    "art/vanguard/animation_review/walk_r86/leg_contact_checks.json"
+  ],
+  "visual_review": {
+    "status": "complete_frame_sequence_review",
+    "candidate_sha256": "1753fcdbd4be0536bb80422f778cc14f63363d06292e8d64533f066ee0074048",
+    "reviewer": "Codex",
+    "observations": [
+      "Relaxed carried sword stays near hip; shield follows forearm with corrected straight wrist",
+      "No visible limb flip, detached hand/weapon or abrupt loop seam in sampled rendered views",
+      "Complete original donor pelvis/leg motion retained; upper body restrained for equipped carry",
+      "Original armor/helmet/sleeve colors and materials retained; no model or texture edits"
+    ],
+    "remaining_defects": [],
+    "limits": [
+      "Review preview cadence only; native game cadence and export migration pending",
+      "Triangle contacts sampled at half frames; not continuous collision, containment or clinical anatomy certification",
+      "Author review pending; no sprite atlas, runtime or game installation changes"
+    ]
+  },
+  "author_review": {
+    "status": "pending",
+    "candidate_sha256": "1753fcdbd4be0536bb80422f778cc14f63363d06292e8d64533f066ee0074048",
+    "evidence": null
+  }
+}

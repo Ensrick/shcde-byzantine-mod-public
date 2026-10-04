@@ -1,0 +1,59 @@
+{
+  "scene_sha256": "1753fcdbd4be0536bb80422f778cc14f63363d06292e8d64533f066ee0074048",
+  "media": [
+    {
+      "view": "front_quarter",
+      "file": "art\\vanguard\\animation_review\\walk_r86\\vanguard_walk_front_quarter_r86.gif",
+      "sha256": "6c752c1dd7ab43d7a221fa272cecd9295a74d4c2f5120c42b65b91ea847fa52f",
+      "frames": 40,
+      "duration_ms": 1330,
+      "contact_sheets_inspected": [
+        "qa_front_quarter_1.jpg",
+        "qa_front_quarter_2.jpg",
+        "qa_front_quarter_3.jpg",
+        "qa_front_quarter_4.jpg",
+        "qa_front_quarter_5.jpg"
+      ]
+    },
+    {
+      "view": "side",
+      "file": "art\\vanguard\\animation_review\\walk_r86\\vanguard_walk_side_r86.gif",
+      "sha256": "673030bef3d19f5e2e2b12c6e63e1045073fe78cbe9421f03717bfa3ac4de47e",
+      "frames": 40,
+      "duration_ms": 1330,
+      "contact_sheets_inspected": [
+        "qa_side_1.jpg",
+        "qa_side_2.jpg",
+        "qa_side_3.jpg",
+        "qa_side_4.jpg",
+        "qa_side_5.jpg"
+      ]
+    },
+    {
+      "view": "rear_quarter",
+      "file": "art\\vanguard\\animation_review\\walk_r86\\vanguard_walk_rear_quarter_r86.gif",
+      "sha256": "ea5d4d523119d24c8ff849ffe46151cd3b7795abd44b9e2f3d5a2fdf5c0a2e77",
+      "frames": 40,
+      "duration_ms": 1330,
+      "contact_sheets_inspected": [
+        "qa_rear_quarter_1.jpg",
+        "qa_rear_quarter_2.jpg",
+        "qa_rear_quarter_3.jpg",
+        "qa_rear_quarter_4.jpg",
+        "qa_rear_quarter_5.jpg"
+      ]
+    }
+  ],
+  "visual_review": "All 15 full-cycle contact sheets and additional raw front frames 19/53 inspected. Views cover alternating support/swing, second-step former sleeve contact region, recovery to loop seam, equipment carry and current materials. This is frame/sequence inspection, not a claim of real-time playback in the image tool.",
+  "observations": [
+    "Relaxed carried sword stays near hip; shield follows forearm with corrected straight wrist",
+    "No visible limb flip, detached hand/weapon or abrupt loop seam in sampled rendered views",
+    "Complete original donor pelvis/leg motion retained; upper body restrained for equipped carry",
+    "Original armor/helmet/sleeve colors and materials retained; no model or texture edits"
+  ],
+  "limitations": [
+    "Review preview cadence only; native game cadence and export migration pending",
+    "Triangle contacts sampled at half frames; not continuous collision, containment or clinical anatomy certification",
+    "Author review pending; no sprite atlas, runtime or game installation changes"
+  ]
+}
