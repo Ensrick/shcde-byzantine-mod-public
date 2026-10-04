@@ -171,28 +171,40 @@
     ]
   },
   "shooting_shield_top_review": {
-    "review": "art/border_rider/review/shield_top_r73/README.md",
-    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r73.py",
-    "additional_top_pitch_degrees": 8,
-    "additional_since_r72_degrees": 2,
-    "total_forearm_roll_degrees": 16,
-    "face_cant_degrees": -4,
-    "distal_slide_metres": 0.01,
-    "outward_clearance_metres": 0.004,
-    "upper_clearance_metres": 0.002,
-    "previous_review": "art/border_rider/review/shield_top_r72/README.md",
-    "accepted_checkpoint": "art/border_rider/review/shield_top_r71/README.md",
-    "apply_rule": "Apply after unchanged R68 evaluation, deriving from original s.mount. Keep the outward-arm proxy unchanged. Upper rim tips toward forearm; do not substitute a vertical-axis face swivel.",
-    "coverage": "32 phases by eight relative aims, one stationary horse facing and Chi-Rho shield; zero sampled shield crossings; upper witness moves about 8.9mm inward relative to board centre versus R72. Exact rig/body/fists/source geometry/materials preserved. Complete forward loop, fixed R72 edge comparison, eight full-draw stills. Rigid mount proximity reviewed visually; no strap contact certification.",
-    "status": "R73 another two-degree upper-edge fitting for author review, 2026-10-04. Prior checkpoints preserved. Not exported or installed.",
+    "review": "art/border_rider/review/shield_top_r74/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r74.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_shield_top_trial_r74.py",
+    "additional_since_r73_degrees": 5,
+    "total_forearm_roll_degrees": 21,
+    "pivot": "Measured R73 board centre, held fixed",
+    "recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "contact_free": false,
+    "contact_maxima": {
+      "bow": 17,
+      "string": 0,
+      "arrow": 0,
+      "torso": 85,
+      "horse": 10
+    },
+    "affected_sampled_slots": 11,
+    "sampled_slots": 39,
+    "status": "Author accepted shown R74 angle and visible clearance on 2026-10-04. This is the current shield fitting for subsequent native animation review. Original sampled contacts are retained; acceptance does not turn them into a numeric zero. No sprite export or installation.",
+    "preserved": "Exact complete R68 body/arm/wrist/original fists/bow/horse poses, source meshes/UVs/materials; R73 mount translations and face cant. No desktop/game launch.",
     "pending": [
-      "Author review",
-      "Mantle integration and action cloth baking",
-      "Other actions, moving shots and equipment combinations",
-      "R68 directional turn/recovery timing",
+      "Full directional/moving and equipment coverage",
+      "Mantle integration and cloth bake",
       "Sprite export and installation"
     ],
-    "requested_angle_target": "shooting_shield_top_angle_trial: author selected R74 inclination; R73 is only the earlier contact-cleared checkpoint. Do not revert the selected angle to obtain clearance."
+    "author_angle_review": "Accepted 2026-10-04: Ok, that's good, let's keep that. Approval is for the shown R74 angle, tied to commit 0e6e37b9; known contacts are unresolved.",
+    "author_clearance_review": "Accepted by author 2026-10-04: Shield clearance is fine now. Retain R74 fitting for directional review. Original sampled contact observations remain unchanged diagnostic evidence.",
+    "author_review": "shown angle and clearance accepted",
+    "apply_rule": "Apply shield_top_r74.apply(s,frame,13,.010,-4,.004,.002) after unchanged body/bow evaluation. Keep original arm solver mount, fingers and materials unchanged. Do not revert this fitting to R73."
   },
   "shooting_shield_top_review_r71_accepted_checkpoint": {
     "review": "art/border_rider/review/shield_top_r71/README.md",
@@ -255,14 +267,38 @@
     },
     "affected_sampled_slots": 11,
     "sampled_slots": 39,
-    "status": "R74 is the author-selected shield angle on 2026-10-04. Retain this centre-pivot +5-degree target in subsequent fitting; source-preservation checks passed, contact checks failed in 11 of 39 sampled slots. Not exported or installed.",
+    "status": "Author accepted shown R74 angle and visible clearance on 2026-10-04. This is the current shield fitting for subsequent native animation review. Original sampled contacts are retained; acceptance does not turn them into a numeric zero. No sprite export or installation.",
     "preserved": "Exact complete R68 body/arm/wrist/original fists/bow/horse poses, source meshes/UVs/materials; R73 mount translations and face cant. No desktop/game launch.",
     "pending": [
-      "Resolve known shield contacts with coordinated attachment/pose work",
       "Full directional/moving and equipment coverage",
       "Mantle integration and cloth bake",
       "Sprite export and installation"
     ],
-    "author_angle_review": "Accepted 2026-10-04: Ok, that's good, let's keep that. Approval is for the shown R74 angle, tied to commit 0e6e37b9; known contacts are unresolved."
+    "author_angle_review": "Accepted 2026-10-04: Ok, that's good, let's keep that. Approval is for the shown R74 angle, tied to commit 0e6e37b9; known contacts are unresolved.",
+    "author_clearance_review": "Accepted by author 2026-10-04: Shield clearance is fine now. Retain R74 fitting for directional review. Original sampled contact observations remain unchanged diagnostic evidence."
+  },
+  "shooting_shield_top_review_r73_checkpoint": {
+    "review": "art/border_rider/review/shield_top_r73/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r73.py",
+    "additional_top_pitch_degrees": 8,
+    "additional_since_r72_degrees": 2,
+    "total_forearm_roll_degrees": 16,
+    "face_cant_degrees": -4,
+    "distal_slide_metres": 0.01,
+    "outward_clearance_metres": 0.004,
+    "upper_clearance_metres": 0.002,
+    "previous_review": "art/border_rider/review/shield_top_r72/README.md",
+    "accepted_checkpoint": "art/border_rider/review/shield_top_r71/README.md",
+    "apply_rule": "Apply after unchanged R68 evaluation, deriving from original s.mount. Keep the outward-arm proxy unchanged. Upper rim tips toward forearm; do not substitute a vertical-axis face swivel.",
+    "coverage": "32 phases by eight relative aims, one stationary horse facing and Chi-Rho shield; zero sampled shield crossings; upper witness moves about 8.9mm inward relative to board centre versus R72. Exact rig/body/fists/source geometry/materials preserved. Complete forward loop, fixed R72 edge comparison, eight full-draw stills. Rigid mount proximity reviewed visually; no strap contact certification.",
+    "status": "R73 another two-degree upper-edge fitting for author review, 2026-10-04. Prior checkpoints preserved. Not exported or installed.",
+    "pending": [
+      "Author review",
+      "Mantle integration and action cloth baking",
+      "Other actions, moving shots and equipment combinations",
+      "R68 directional turn/recovery timing",
+      "Sprite export and installation"
+    ],
+    "requested_angle_target": "shooting_shield_top_angle_trial: author selected R74 inclination; R73 is only the earlier contact-cleared checkpoint. Do not revert the selected angle to obtain clearance."
   }
 }

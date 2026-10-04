@@ -1,5 +1,7 @@
 # Border Rider R74 — uncompensated five-degree visual trial
 
+**Visible clearance accepted by the author on 2026-10-04:** “Shield clearance is fine now. Let's review directional shooting.” Use the shown R74 fitting unchanged for that review. This author verdict supersedes the previous request for clearance work; historical sampled triangle contacts remain diagnostic evidence, not rewritten zeroes. Directional motion, cloth integration, export and game testing remain separate.
+
 **Angle accepted by the author on 2026-10-04:** “Ok, that's good, let's keep that.” Tied to commit `0e6e37b9` and its shown native media. Preserve this inclination as the target for the next clearance correction. This accepts the visible angle, not the known sleeve/bow/horse contacts or every animation. The original receipts remain pre-review snapshots; no export or installation is authorized by a false contact pass.
 
 Author direction, 2026-10-04: “Try another 5. I'm not seeing a change”. This trial adds **five degrees of upper-edge inward pitch compared with R73**, rotating about the actual board centre so the top's travel is visible. R73 remains the last contact-cleared fitting; R71 is the earlier explicitly accepted checkpoint. **R74 has known contacts and must not be exported or installed.** It is a visual angle review, not a successful fitting.
