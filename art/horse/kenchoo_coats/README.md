@@ -4,11 +4,12 @@
 
 The author approved the five other coats in the Cataphract R41 comparison and
 requested a darker Black on both Cataphract and Border Rider. The shared
-`apply_coat.py` now applies a single 0.40 linear-RGB multiplier to Black Base
-Color. Source textures and normal/specular/roughness stay unchanged. The node
-is removed before each coat application, so repeated Black does not compound
+R42 was still too light. `apply_coat.py` now applies a 0.15 linear-RGB multiplier
+to Black Base Color and a 0.35 multiplier to its source specular intensity.
+Source textures, specular-tint map, normals and roughness stay unchanged. Both
+correction nodes are removed before each application, so Black does not compound
 and switching coats removes it. R49's six-coat selector inherits this change
-for Black. See [matched native previews and checks](darker_black_r42/README.md).
+for Black. See [matched native previews and checks](darker_black_r43/README.md).
 Frozen scenes, cached frames and the older texture-delta atlases do not update
 automatically; this is a source-material review, not a game install.
 

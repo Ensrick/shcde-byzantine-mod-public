@@ -1,5 +1,7 @@
 # R42 — darker shared black horse coat
 
+Superseded by R43 after the author requested a darker result. The R42 images/scenes/receipt remain frozen; reproduce this historical recipe with the shared helper at commit `60052230`. The current helper has stronger Black settings and reduced specular intensity; see `../darker_black_r43/README.md`.
+
 Author, 2026-10-04: Black appears too grey; darken it on both Cataphract and Border Rider. The other five Cataphract coats are accepted and must stay unchanged.
 
 Change the shared `../apply_coat.py` selector: Black receives one 0.40 linear-RGB Base Color multiplier after its original UV/vertex-color mix. Keep source albedo bytes, grain, normal/specular/roughness and all horse geometry untouched. Native highlights remain physically shaded. Remove the multiplier before every application so Black cannot compound and another coat cannot inherit it. R49's six-coat selector calls this shared helper for the old four, so both units receive this correction in future native renders. Historical PNGs/atlases remain unchanged until explicitly rebuilt; no install here.

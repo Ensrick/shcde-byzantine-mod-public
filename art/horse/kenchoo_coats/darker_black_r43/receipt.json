@@ -1,0 +1,81 @@
+{
+  "actors": [
+    {
+      "actor": "Cataphract",
+      "source": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Cataphract_Darker_Black_R42.blend",
+      "source_sha256": "8472cfe6ddfd4a8ac9b596de1db7c2c29c89ef2b525e116319415d0734164737",
+      "files": {
+        "before": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_before.png",
+          "sha256": "310fa83073260447624e2594a3f067f972fb6088f00f35240fc2e59bc8706798"
+        },
+        "after": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_after.png",
+          "sha256": "48f315f0d1d974f41c14de779343d2b9ea759316431106d5d2e81dc72bfd2e32"
+        }
+      },
+      "scene": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+      "scene_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+      "base_gain": 0.15,
+      "specular_gain": 0.35,
+      "checks": {
+        "meshes": 93,
+        "rigs": 2,
+        "protected_materials": 82,
+        "geometry_uv_weights_normals_and_poses_exact": true,
+        "other_materials_exact": true,
+        "non_black_shader_switches_exact": {
+          "Bay": true,
+          "IronGrey": true,
+          "Chestnut": true
+        },
+        "black_reapply_exact": true
+      }
+    },
+    {
+      "actor": "Border_Rider",
+      "source": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Border_Rider_Darker_Black_R42.blend",
+      "source_sha256": "0af23b52b9c172b91347b95b4ef8ed0c328e3c94a0c379f5badc0857088e1747",
+      "files": {
+        "before": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Border_Rider_before.png",
+          "sha256": "834f6a04cbb08a7ad5ba6ffd587aca19e593201a2cc93775d16f2776156019fe"
+        },
+        "after": {
+          "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Border_Rider_after.png",
+          "sha256": "5b4ed5f0a86a0f7d6c7b30bbdbb64924f1ef2f87908af1636ca355c9b3023ad4"
+        }
+      },
+      "scene": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Border_Rider_Darker_Black_R43.blend",
+      "scene_sha256": "6a272442cba110f319035ee81a695693251df62c93e2e6d946ba7a698d27a492",
+      "base_gain": 0.15,
+      "specular_gain": 0.35,
+      "checks": {
+        "meshes": 50,
+        "rigs": 2,
+        "protected_materials": 79,
+        "geometry_uv_weights_normals_and_poses_exact": true,
+        "other_materials_exact": true,
+        "non_black_shader_switches_exact": {
+          "Bay": true,
+          "IronGrey": true,
+          "Chestnut": true
+        },
+        "black_reapply_exact": true
+      }
+    }
+  ],
+  "shared_helper_sha256": "4b470b0ae39a40aa9d140c01cefdf1a506daa3ff9d31a83dd5d4fa053946efdc",
+  "r42_helper_sha256": "e9413bb99d687b1162028065d35dcbeffe1a9de7da496e0d62c5d0b3190cce55",
+  "coat_textures_unchanged": {
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_bay.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_black.png": "3def557c5f624ef84a1b584479350d39d2c6727b6b00f1c1fd6c8fad2c74d411",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_chestnut.png": "30fa0a2bf6fa5755dfe548b04e8a7d07f88e944c1ef8e6b040f579f5cb545a65",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_irongrey.png": "7bfe0b02e6ccf8e7422da39f1585f6a8ee1bd1f12904f6be3898c69000345f3b",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\kenchoo_source_packed.png": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1",
+    "art\\horse\\kenchoo_coats\\_work\\textures\\semantic_uv_mask.png": "252d2edd7dceb13b336b94735d5aaffee233e8f72ae8979f0c91c877a4256212"
+  },
+  "scope": "Black-only base color and specular intensity; original maps, roughness, normals, poses, geometry, other coats unchanged. Matched static Cycles renders; no sprites or deployment.",
+  "author_review": "Pending R43 darker Black; five other coats accepted",
+  "installed": false
+}

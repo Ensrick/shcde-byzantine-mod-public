@@ -3,6 +3,7 @@
 Call `apply_coat(body, 'Bay')` after the candidate loader appends the Kenchoo
 body and before any Cataphract frame is rendered. The proof .blend is not saved.
 The normal/specular image nodes and all other objects/materials stay intact.
+Black alone has a darker base and reduced broad specular intensity (R43).
 """
 
 import hashlib
@@ -15,10 +16,12 @@ HERE = Path(__file__).resolve().parent
 TEXTURES = HERE / "_work/textures"
 BODY = "Kenchoo_Body_CC0_Gaits_PROOF"
 COATS = ("Bay", "Black", "IronGrey", "Chestnut")
-BLACK_COAT_GAIN = 0.40  # R42: deeper black; texture/normal/specular response retained.
+BLACK_COAT_GAIN = 0.15  # R43: deeper black, retaining UV detail.
+BLACK_SPECULAR_GAIN = 0.35  # Avoid the broad grey wash over the black coat.
 
 
-def apply_coat(body, coat, texture_root=TEXTURES, black_gain=BLACK_COAT_GAIN):
+def apply_coat(body, coat, texture_root=TEXTURES, black_gain=BLACK_COAT_GAIN,
+               black_specular_gain=BLACK_SPECULAR_GAIN):
     if coat not in COATS:
         raise ValueError(f"Unknown Kenchoo coat {coat!r}")
     if body.name != BODY or body.type != "MESH" or body.data.uv_layers.active.name != "UVMap":
@@ -39,6 +42,13 @@ def apply_coat(body, coat, texture_root=TEXTURES, black_gain=BLACK_COAT_GAIN):
         body.data.materials[0] = material
     material.name = f"KenchooCoat_{coat}"
     nodes = material.node_tree.nodes
+    specular = nodes.get("Kenchoo_Black_Specular_Density")
+    if specular:
+        target = nodes["Principled BSDF"].inputs["Specular IOR Level"]
+        target.default_value = specular.inputs[0].default_value
+        if specular.inputs[0].is_linked:
+            material.node_tree.links.new(specular.inputs[0].links[0].from_socket, target)
+        nodes.remove(specular)
     # Restore the original color link before every application. Switching away
     # from Black, or reapplying it, must not carry or stack the density gain.
     density = nodes.get("Kenchoo_Black_Coat_Density")
@@ -72,4 +82,17 @@ def apply_coat(body, coat, texture_root=TEXTURES, black_gain=BLACK_COAT_GAIN):
         density.inputs[2].default_value = (black_gain, black_gain, black_gain, 1.0)
         nt.links.new(prior, density.inputs[1])
         nt.links.new(density.outputs[0], base_color)
+    if coat == "Black" and black_specular_gain != 1.0:
+        if not 0.0 < black_specular_gain <= 1.0:
+            raise ValueError("Black specular density must be in (0, 1]")
+        nt = material.node_tree
+        target = nodes["Principled BSDF"].inputs["Specular IOR Level"]
+        specular = nodes.new("ShaderNodeMath")
+        specular.name = "Kenchoo_Black_Specular_Density"
+        specular.operation = "MULTIPLY"
+        specular.inputs[0].default_value = target.default_value
+        specular.inputs[1].default_value = black_specular_gain
+        if target.is_linked:
+            nt.links.new(target.links[0].from_socket, specular.inputs[0])
+        nt.links.new(specular.outputs[0], target)
     return image
