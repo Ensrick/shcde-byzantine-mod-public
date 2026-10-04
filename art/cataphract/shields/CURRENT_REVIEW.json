@@ -30,5 +30,11 @@
   },
   "production_catalog_changed": false,
   "installed": false,
-  "complete_action_and_native_masks": "pending"
+  "complete_action_and_native_masks": "pending",
+  "rider_known_issues": {
+    "review": "art/cataphract/review/rider_inheritance_audit_r32/README.md",
+    "shield_hand": "Confirmed on current rider; matches frozen Mameluke donor; correction pending",
+    "collar_patch": "Confirmed old Byzantine_Mail_Gorget patch at neckline; correction pending",
+    "scope": "Shield shape acceptance does not certify the rider anatomy/collar"
+  }
 }
