@@ -1,0 +1,45 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r20\\_work\\Mameluke_Patterned_Trousers_R20.blend",
+  "source_sha256": "ad18fc24513cb9a968412605e9830171a0b5796e5a06f4079158aea1ed7bf014",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r21\\_work\\Mameluke_Reversed_Trouser_Accents_R21.blend",
+  "candidate_sha256": "7cd07d97269c2180e4d7a58915683b28af4a730605a82447c2dc6d27a77f4a8b",
+  "changed_object": "Mameluke_Dark_Metal_Lamellar_R8",
+  "original_material": "Mameluke_Ivory_Yellow_Team_Trousers_R20",
+  "changed_material": "Mameluke_Trouser_Accents_Reversed_R21",
+  "changed_inputs": {
+    "Muted yellow trouser yarn R20": {
+      "input_index": 1,
+      "before": [
+        0.5199999809265137,
+        0.33000001311302185,
+        0.07000000029802322,
+        1.0
+      ],
+      "after": [
+        0.7200000286102295,
+        0.6800000071525574,
+        0.5799999833106995,
+        1.0
+      ]
+    },
+    "Warm white trouser yarn R20": {
+      "input_index": 1,
+      "before": [
+        0.7200000286102295,
+        0.6800000071525574,
+        0.5799999833106995,
+        1.0
+      ],
+      "after": [
+        0.5199999809265137,
+        0.33000001311302185,
+        0.07000000029802322,
+        1.0
+      ]
+    }
+  },
+  "team_mask_node": "Verified torso and trousers team mask R20",
+  "scope": "Only the fixed gold/yellow and ivory colors on trousers are exchanged. Team areas, masks, woven finish, torso, rig and all equipment remain R20.",
+  "author_review": "pending",
+  "installed": false
+}

@@ -2,6 +2,12 @@
 
 ## Current author direction
 
+**2026-10-04, R21 trouser accent reversal:** the author accepts R20's trousers
+and asks to exchange their white and gold/yellow regions. Only two copied
+shader color constants change; torso accents, team regions, matte weave,
+model and R19 arm stay R20. Use the same combined R20 export team mask.
+R21 static before/after and red/blue reviews are pending author approval.
+
 **2026-10-04, queued Mameluke horse palette:** only five solid coat colors are
 allowed: **white, chestnut, dark brown, black and grey**. No patterned coats.
 This is specific to the Arabic Mameluke; do not inherit another unit's coat
