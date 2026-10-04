@@ -1,0 +1,243 @@
+{
+  "request_date": "2026-10-03",
+  "request": "Review/fix backward left knee and unstable back shield in dig; make human motions shareable",
+  "source_motion": {
+    "bank": "art/shared_motions/banks/dig_b4_installed.json",
+    "bank_sha256": "240f34ec627228909c10993c65aa8009a770df085e88d01d652be2b975a710f7",
+    "source": "art/hoplite/actions/b4_dig/dig.json",
+    "source_sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+    "action": "Hoplite_B4_Dig_Phases",
+    "phase_count": 15,
+    "status": "installed source with reopened knee/back-shield defects",
+    "fps": 40,
+    "updates_per_entry": 4,
+    "playback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fill_playback": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "candidate": {
+    "scene": "art/hoplite/actions/dig_back_fix_r1/out/hoplite_dig_back_fix_r1.blend",
+    "sha256": "97ff36b2b7485773b79849ffa0adb6b7d8a651d45d09f4ffdf2ccf74a031719c",
+    "motion": {
+      "bank": "art/shared_motions/banks/dig_r1.json",
+      "bank_sha256": "e718474ba29e23fa8d0508c49ad1b513d688af3c2da1bd38698338b683a52953",
+      "source": "art/hoplite/actions/dig_back_fix_r1/dig.json",
+      "source_sha256": "faa064c4452fcf909e2a9884fbbf3ce3e2456627ccdd04d2f3dc39225e88e931",
+      "action": "SharedHuman_Dig_R1_Phases",
+      "phase_count": 15,
+      "status": "candidate pending author review; not installed",
+      "fps": 40,
+      "updates_per_entry": 4,
+      "playback": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "fill_playback": [
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    }
+  },
+  "review": {
+    "status": "candidate pending author review; not installed",
+    "movies": {
+      "hoplite_dig_r1.gif": {
+        "sha256": "6fcbcbbc945f7ce12a9a69aff78e0fe7ed2239f3c8608791918f185562e7f421",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 314881
+      },
+      "hoplite_fill_r1.gif": {
+        "sha256": "65501b32fb2d0b59126aae28694ce4b51a6ed65d2938f6711acd00650d3ed595",
+        "duration_ms": 1500,
+        "phase_order": [
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 312856
+      },
+      "hoplite_dig_rear_r1.gif": {
+        "sha256": "c212ef0dd7cec992ebddd55c4ca0fe3e2af6d6d53236323b5bf6df4ea31a5644",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 181590
+      },
+      "hoplite_dig_before_after_r1.gif": {
+        "sha256": "5da698586790c9cea7a27aa7209184bce7d7ac2821e9609114cf53c160c76a11",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 312254
+      }
+    },
+    "sheets": [
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_back_fix_r1_2026-10-03\\all_phases_game.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_back_fix_r1_2026-10-03\\all_phases_side.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_back_fix_r1_2026-10-03\\all_phases_rear.jpg"
+    ],
+    "source_scene": "actions/dig_back_fix_r1/out/hoplite_dig_back_fix_r1.blend"
+  },
+  "dependencies": {
+    "art/hoplite/actions/dig_back_fix_r1/probe.py": "672107e28a826e435e9b00e612ac141988868169012a2c0cc2ef56f19477e91a",
+    "art/hoplite/actions/dig_back_fix_r1/build.py": "acba7322151c5577e57d407ebc28badd255657c5c8facabade581621eb414637",
+    "art/hoplite/actions/dig_back_fix_r1/render.py": "f22fa41d4fafa49a0736450ed7d2ea2e1cdad5814d42c37e4ae5e6028aef3625",
+    "art/hoplite/actions/dig_back_fix_r1/compose.py": "a015ddcb91c9908d37f3a952c3a51ec41b85d2cf8e2480d554cb2397afd1ddc0",
+    "art/hoplite/actions/dig_back_fix_r1/verify.py": "8ed5919bfef7bdd26ab3c618db44cdc029cefd5ff0b44c1d186ed4a282e2db6f",
+    "art/hoplite/actions/dig_back_fix_r1/freeze.py": "b1540bf781d52af1cf876f139cb748ec6b907e30d7517c2f132962644849f52f",
+    "art/hoplite/actions/b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art/hoplite/actions/b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art/hoplite/actions/b3_common.py": "96a14e53c2cb83300bb2c3254a6f4321cdf96815903684edac306777f2d50b15",
+    "art/hoplite/actions/b2_dig.py": "b9f87211e57df261cf961352104f8f957107ac86566c2b652324a343af5eae90",
+    "art/hoplite/actions/b4_dig/dig.json": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+    "art/hoplite/actions/b3/celebrate.json": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+    "runtime/preview/tools/render_hoplite_b3.py": "0d41a227d42be43b2e79d77e0b231f279394ec46f4e26b016c3094b712b864ab",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/game_ready_r1/render.py": "370fbd80008630db64cae0b965b614b90a9e66507ab11fd2fab9ec1542d2229b",
+    "art/hoplite/game_ready_r1/sprite_config.json": "bcfa4e69f8ce9cfa96f89608182358a782b2bc169213f5e24077465afc2596ec",
+    "art/hoplite/gear/sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art/hoplite/gear/helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art/hoplite/shield_icon_candidate/patterns_round1/decal.py": "e9840512bb4659dab67667ea7d0e2e3c34f7764434c7453b64d424d5ea0e3db1",
+    "art/shared_motions/export_human_phase_bank.py": "0864fe1aab73c5022c31a8133649e2d2bb7d698a0d9b14d66925b894f768e4b8",
+    "art/shared_motions/apply_human_phase_bank.py": "bf4d131afd552e5af487e9d5cfe0ff99946378b58b6f23bbcfa42c24da94cc40"
+  },
+  "checks": {
+    "baseline_probe.json": "634ced5cd45f134d9444f0d761362b51d1a7c93460a7d2f667f02f5f8fe74214",
+    "build_checks.json": "560127922d58cfd01836160f836ac026c6a033a81b9fd31736b7892522e0fc0b",
+    "saved_checks.json": "eba7aefe4ef9245a2dbd810c538f26f6d6ddaa8900efe9a721b7a045fc5754ca",
+    "vanguard_dig_transfer.json": "ac33eb4d10f87903c6cd4585d3d4305117067e094cc3e9276ac3c179e987a3b7",
+    "vanguard_cheer_transfer.json": "2308800e245a4b0517399eb3c25ce0016521c28915f59e3698958e747778a467"
+  },
+  "actual_visual_review": [
+    "All15 game/side/rear rendered phase sheets opened; forward left knee/no backward kink in these held poses; shield follows torso throughout bend/turn/recovery",
+    "Matched baseline/candidate phase8 pixels opened",
+    "GIF decoded pixels, clipping and native1.5sec duration checked; full-speed acting verdict belongs to author"
+  ],
+  "author_review": "pending",
+  "installed": false,
+  "game_launched": false,
+  "limits": [
+    "Vanguard checks are exact body FK only; unit-specific tool/shield/cloth fitting and rendered Vanguard motion remain separate",
+    "No continuous-collision or universal anatomy certification"
+  ]
+}

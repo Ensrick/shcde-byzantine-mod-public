@@ -1,0 +1,258 @@
+{
+  "source": {
+    "source": "b4_dig\\dig.json",
+    "action": "Hoplite_B4_Dig_Phases",
+    "sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+    "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "px_per_m_builder": 57.37,
+    "grip_height_m": 1.15494585,
+    "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+  },
+  "shield_fit_candidates": [
+    {
+      "stand_off_m": 0.09,
+      "pitch_deg": -55
+    },
+    {
+      "stand_off_m": 0.035,
+      "pitch_deg": -50
+    },
+    {
+      "stand_off_m": 0.0,
+      "pitch_deg": -45
+    }
+  ],
+  "shield_fit": {
+    "shield": {
+      "bone": "spine_03",
+      "local_matrix_rows": [
+        [
+          -0.9999990463256836,
+          -0.0002914189826697111,
+          0.0013373149558901787,
+          0.08372902125120163
+        ],
+        [
+          0.001089499332010746,
+          0.421919047832489,
+          0.9066327810287476,
+          -0.3492959439754486
+        ],
+        [
+          -0.0008284488576464355,
+          0.9066333770751953,
+          -0.4219183325767517,
+          -0.28245362639427185
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "pitch_deg": -45,
+      "stand_off_m": 0.0,
+      "policy": "fixed bone-relative socket throughout motion; unit board fit is separate"
+    }
+  },
+  "legs": [
+    {
+      "phase": 1,
+      "l": {
+        "forward_mm": 117.32150614261627,
+        "ankle_error_mm": 4.012260442327338e-05,
+        "sole_mm": -2.973502967506647
+      },
+      "r": {
+        "forward_mm": 53.87073755264282,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.9634542297571898
+      }
+    },
+    {
+      "phase": 2,
+      "l": {
+        "forward_mm": 138.1932646036148,
+        "ankle_error_mm": 5.625064995341562e-05,
+        "sole_mm": -2.8752125799655914
+      },
+      "r": {
+        "forward_mm": 78.5902589559555,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.9822918586432934
+      }
+    },
+    {
+      "phase": 3,
+      "l": {
+        "forward_mm": 161.3924503326416,
+        "ankle_error_mm": 0.0001292627421982398,
+        "sole_mm": -2.814939711242914
+      },
+      "r": {
+        "forward_mm": 101.3091504573822,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.9953415505588055
+      }
+    },
+    {
+      "phase": 4,
+      "l": {
+        "forward_mm": 182.00425803661346,
+        "ankle_error_mm": 6.705522537231445e-05,
+        "sole_mm": -2.851673401892185
+      },
+      "r": {
+        "forward_mm": 119.46597695350647,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.0039986595511436
+      }
+    },
+    {
+      "phase": 5,
+      "l": {
+        "forward_mm": 202.9213011264801,
+        "ankle_error_mm": 0.00015449852759635239,
+        "sole_mm": -2.8735508676618338
+      },
+      "r": {
+        "forward_mm": 133.6502581834793,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.0113100074231625
+      }
+    },
+    {
+      "phase": 6,
+      "l": {
+        "forward_mm": 217.72964298725128,
+        "ankle_error_mm": 8.363255977870393e-05,
+        "sole_mm": -2.9848571866750717
+      },
+      "r": {
+        "forward_mm": 148.54231476783752,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.016342408955097
+      }
+    },
+    {
+      "phase": 7,
+      "l": {
+        "forward_mm": 219.24778819084167,
+        "ankle_error_mm": 0.0001383883924857282,
+        "sole_mm": -3.3022714778780937
+      },
+      "r": {
+        "forward_mm": 173.99346828460693,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.0160846654325724
+      }
+    },
+    {
+      "phase": 8,
+      "l": {
+        "forward_mm": 210.19473671913147,
+        "ankle_error_mm": 9.18569267238524e-05,
+        "sole_mm": -3.2606245949864388
+      },
+      "r": {
+        "forward_mm": 187.95573711395264,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.0128832440823317
+      }
+    },
+    {
+      "phase": 9,
+      "l": {
+        "forward_mm": 193.558469414711,
+        "ankle_error_mm": 0.0001747316032582309,
+        "sole_mm": -3.243054263293743
+      },
+      "r": {
+        "forward_mm": 173.1111854314804,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.0079337302595377
+      }
+    },
+    {
+      "phase": 10,
+      "l": {
+        "forward_mm": 171.46530747413635,
+        "ankle_error_mm": 0.00021348221275053027,
+        "sole_mm": -3.231476992368698
+      },
+      "r": {
+        "forward_mm": 142.98821985721588,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -3.0015110969543457
+      }
+    },
+    {
+      "phase": 11,
+      "l": {
+        "forward_mm": 147.05908298492432,
+        "ankle_error_mm": 6.409231772305538e-05,
+        "sole_mm": -2.9510839376598597
+      },
+      "r": {
+        "forward_mm": 97.62322157621384,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.9884730465710163
+      }
+    },
+    {
+      "phase": 12,
+      "l": {
+        "forward_mm": 122.61739373207092,
+        "ankle_error_mm": 0.000155572690202453,
+        "sole_mm": -2.760829869657755
+      },
+      "r": {
+        "forward_mm": 26.062488555908203,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.656196942552924
+      }
+    },
+    {
+      "phase": 13,
+      "l": {
+        "forward_mm": 115.96930027008057,
+        "ankle_error_mm": 6.05288029062447e-05,
+        "sole_mm": -2.847200259566307
+      },
+      "r": {
+        "forward_mm": 26.142343878746033,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.335120690986514
+      }
+    },
+    {
+      "phase": 14,
+      "l": {
+        "forward_mm": 117.32304096221924,
+        "ankle_error_mm": 6.188917057900187e-05,
+        "sole_mm": -2.972706686705351
+      },
+      "r": {
+        "forward_mm": 53.87745052576065,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.9614747036248446
+      }
+    },
+    {
+      "phase": 15,
+      "l": {
+        "forward_mm": 112.58848011493683,
+        "ankle_error_mm": 6.705522537231445e-05,
+        "sole_mm": -3.0006077140569687
+      },
+      "r": {
+        "forward_mm": 49.08546805381775,
+        "ankle_error_mm": 0.0,
+        "sole_mm": -2.9564157593995333
+      }
+    }
+  ],
+  "protected_nonleftleg_pose_max_error": 0,
+  "status": "candidate pending rendered inspection/author review"
+}

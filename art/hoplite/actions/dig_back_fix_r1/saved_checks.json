@@ -1,0 +1,133 @@
+{
+  "status": "PASS scoped fresh-open checks; author review pending",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\dig_back_fix_r1\\out\\hoplite_dig_back_fix_r1.blend",
+  "candidate_sha256": "97ff36b2b7485773b79849ffa0adb6b7d8a651d45d09f4ffdf2ccf74a031719c",
+  "source_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\scalloped_star\\hoplite_scalloped_star.blend",
+  "source_sha256": "63f62023498bcf14e06b6298a23d0e5073ba20ee689bcd1d55f003469e697042",
+  "source_motion_sha256": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+  "samples": 15,
+  "body_matrix_samples": 375,
+  "prop_matrix_samples": 135,
+  "protected_meshes": 21,
+  "protected_rest_bones": 65,
+  "source_actions_retained": 9,
+  "pose_matrix_error_max": 4.172325134277344e-07,
+  "prop_matrix_error_max": 5.364418029785156e-07,
+  "shield_fixed_local_matrix_error_max": 3.2782554626464844e-07,
+  "left_knee_forward_mm_min": 112.58846521377563,
+  "baseline_rejected_by_knee_test": true,
+  "rows": [
+    {
+      "phase": 1,
+      "left_forward_mm": 117.32149869203568,
+      "left_sole_mm": -2.9733781702816486,
+      "right_sole_mm": -2.9634542297571898
+    },
+    {
+      "phase": 2,
+      "left_forward_mm": 138.1932497024536,
+      "left_sole_mm": -2.8750691562891006,
+      "right_sole_mm": -2.9822918586432934
+    },
+    {
+      "phase": 3,
+      "left_forward_mm": 161.3924205303192,
+      "left_sole_mm": -2.8147855773568153,
+      "right_sole_mm": -2.9953415505588055
+    },
+    {
+      "phase": 4,
+      "left_forward_mm": 182.0041835308075,
+      "left_sole_mm": -2.8514405712485313,
+      "right_sole_mm": -3.0039986595511436
+    },
+    {
+      "phase": 5,
+      "left_forward_mm": 202.92127132415771,
+      "left_sole_mm": -2.8733687940984964,
+      "right_sole_mm": -3.0113100074231625
+    },
+    {
+      "phase": 6,
+      "left_forward_mm": 217.72955358028412,
+      "left_sole_mm": -2.984651830047369,
+      "right_sole_mm": -3.016342408955097
+    },
+    {
+      "phase": 7,
+      "left_forward_mm": 219.2477583885193,
+      "left_sole_mm": -3.3021224662661552,
+      "right_sole_mm": -3.0160846654325724
+    },
+    {
+      "phase": 8,
+      "left_forward_mm": 210.19470691680908,
+      "left_sole_mm": -3.2604525331407785,
+      "right_sole_mm": -3.0128832440823317
+    },
+    {
+      "phase": 9,
+      "left_forward_mm": 193.5584843158722,
+      "left_sole_mm": -3.24286799877882,
+      "right_sole_mm": -3.0079337302595377
+    },
+    {
+      "phase": 10,
+      "left_forward_mm": 171.46527767181396,
+      "left_sole_mm": -3.2312562689185143,
+      "right_sole_mm": -3.0015110969543457
+    },
+    {
+      "phase": 11,
+      "left_forward_mm": 147.05902338027954,
+      "left_sole_mm": -2.950902096927166,
+      "right_sole_mm": -2.9884730465710163
+    },
+    {
+      "phase": 12,
+      "left_forward_mm": 122.61736392974854,
+      "left_sole_mm": -2.7606412768363953,
+      "right_sole_mm": -2.656196942552924
+    },
+    {
+      "phase": 13,
+      "left_forward_mm": 115.96927046775818,
+      "left_sole_mm": -2.847079187631607,
+      "right_sole_mm": -2.335120690986514
+    },
+    {
+      "phase": 14,
+      "left_forward_mm": 117.32299625873566,
+      "left_sole_mm": -2.972570015117526,
+      "right_sole_mm": -2.9614747036248446
+    },
+    {
+      "phase": 15,
+      "left_forward_mm": 112.58846521377563,
+      "left_sole_mm": -3.000420518219471,
+      "right_sole_mm": -2.9564157593995333
+    }
+  ],
+  "whole_body_step_mm_including_wrap": [
+    61.22135751317692,
+    79.47164143807306,
+    80.2268977898954,
+    83.36015876277256,
+    54.533529403311434,
+    52.56548054045365,
+    108.18711473877768,
+    113.95399116927233,
+    173.53460052470723,
+    147.61774721911766,
+    201.05643544373393,
+    132.66780434053206,
+    179.44549552535258,
+    171.12732288909348,
+    73.14141619575729
+  ],
+  "limitations": [
+    "Native phase bank uses held poses; interphase interpolation is not the installed playback.",
+    "Collision coverage: build checked shield/body, helmet and shovel triangle pairs at all15 native poses. Continuous collisions and every possible target outfit are untested.",
+    "No anatomical certification or live gameplay test; author visual review pending."
+  ]
+}

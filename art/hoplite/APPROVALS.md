@@ -645,3 +645,37 @@ Display size is10% larger relative to the previous90% scale, now99%, across105 n
 Release build, native table/enum checks, actual movement runtime against a simulated engine (including pursuit/formation, action isolation, pending/load waits, terrain/formation/run modifiers, multiplayer and gait/stall), complete sprite package checks and injected post-copy rollback test passed. The scoped install verified actual game files and saved a rollback backup. No game launch by the agent. Live speed/size approval remains pending the author's restart; the previously installed combat is approved by "Everything looks good".
 
 Recipe, validation, installation receipt and rollback: `art/hoplite/speed_scale_r1/`. Size comparison: `art/hoplite/review/speed_scale_r1_2026-10-03/size_comparison.png`. Backup: `runtime/preview/backups/20261003-111435-hoplite-speed-scale-r1/`. Movement DLL SHA256: `52242C82FF60E97798A50F86EF0DB0F5FDBE7FD4374D6F43F1050A5658349717`.
+
+### Dig/fill knee and back-shield review reopened — 2026-10-03
+
+Author reports a noticeable backward left knee and a poorly fixed back shield
+in installed digging, and requests dig-animation review. Earlier dig/fill
+acceptance does not close these new defects. Author also directs that motions
+must be reusable across the human characters. Preserve unrelated accepted
+combat, look, movement/size, climbing, deaths and audio.
+
+R1 REVIEW CANDIDATE: `actions/dig_back_fix_r1/dig.json` corrects only the left
+leg's bend plane while retaining its ankle transform and the B4 arms/torso/right
+leg/grips/tool/clod paths and timing. The shield now uses one fixed torso socket
+throughout the cycle. Complete native15-phase dig and reversed fill previews,
+matched before/after and rear attachment view are under
+`review/dig_back_fix_r1_2026-10-03/`. Existing atlas Cycles appearance, team tint,
+fixed-color shield art and prior shovel/soil brightness polish are retained.
+
+Fresh saved-scene checks cover375 body and135 prop matrices,15 native phases,
+21 source meshes/UV/weights,65 rest bones and9 retained original actions. The
+known B4 backward-knee fixture fails the new direction test; the candidate
+passes. Fixed shield placement has zero sampled body/helmet/shovel crossings;
+continuous contacts and general anatomical quality are not certified. All15
+rendered phases were inspected in game/side/rear views; GIF pixels/crops/native
+1.5second durations checked. Author verdict remains PENDING. No sprite export,
+runtime change, installation or game launch.
+
+Shared source index/commands: `art/shared_motions/HUMAN_MOTION_HANDOFF.md` and
+`art/shared_motions/catalog.json`. Exact B4 installed dig, corrected R1 candidate
+and unchanged B3 cheer are explicitly distinguished from obsolete B3 dig and
+Vanguard R33/R70/R71 drafts. Reusable banks freeze body/rest/evaluated matrices
+and separate prop tracks. Both R1 dig and B3 cheer passed sampled exact body
+transfers to isolated R69 Vanguard scenes; unit-specific equipment/cloth fitting
+and equipped Vanguard review remain separate. Production control rigs and
+accepted attacks were not changed by these disposable FK adaptations.

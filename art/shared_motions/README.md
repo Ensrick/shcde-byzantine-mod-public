@@ -1,5 +1,19 @@
 # Shared motions (hoplite-actions)
 
+## Current digging and cheer handoff (2026-10-03)
+
+Start with [HUMAN_MOTION_HANDOFF.md](HUMAN_MOTION_HANDOFF.md) and
+[catalog.json](catalog.json). They identify the exact installed B4 dig, unchanged
+B3 cheer, and the new knee/back-shield correction awaiting author review.
+`banks/` holds reusable body phases, evaluated pose matrices, the original human
+rest rig, provenance and separate equipment tracks. `apply_human_phase_bank.py`
+has been tested on the Vanguard's current guarded rig in isolated scene copies.
+
+The `sm_dig.py` / `data/dig_sentinel.json` B3 recipes below are **historical**.
+They are not the current Hoplite dig authority. Do not use them to rediscover or
+replace the current motion. Source phase JSONs, body clips, native playback
+tables and unit equipment fitting have separate responsibilities.
+
 Motions built once on the shared body and rendered for each unit in its own kit: the Vanguard on the
 Skirmisher carrier and the Sentinel on the Archer carrier (art/NIGHT_SHIFT.md, third task). Sol's
 outfits and props are only read: a render opens `art/outfits/outfit_<unit>.blend` without saving it
