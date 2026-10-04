@@ -1,0 +1,324 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T03:50:39.217611+00:00",
+  "unit": "sentinel",
+  "request": "Alert idle looking around slowly with bow lowered",
+  "action_family": "idle",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/idle_r32/Sentinel_Ready_Idle_R32.blend",
+    "sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+    "reason": "Current look and protected shots preserved in R32; R32 is optional ready-to-attack idle, not approved as alert. Restore upright relaxed alert carry and author-requested scanning."
+  },
+  "reference": {
+    "id": "ual2",
+    "path": "art/shared_humanoid/assets/UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "license": "CC0-1.0",
+    "actions": [
+      "Idle_No_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_00.jpg",
+        "sha256": "11a2eb17e8e1b87c12d900e5c99c05b50a6dd15e848dd61e39080cc3791c8096",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_08.jpg",
+        "sha256": "aa80b7562fcef2819c4249e777baa7015153515c2b6935d8a5bca6409cba9cd4",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_16.jpg",
+        "sha256": "c1dce3ab1a5a86734ac586f2859d2adb8bf5e19b5de096e89b98d9ce38bfba7e",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "drive",
+          "contact",
+          "follow_through"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/alert_r33/out/donor_complete_24.jpg",
+        "sha256": "05d68d493053fdc7538d69b39fa76349e37ecbce1a4be2c372d998eaf24ecca4",
+        "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "phases": [
+          "follow_through",
+          "recovery",
+          "ready"
+        ],
+        "opened": true
+      }
+    ],
+    "equipment_mismatch": "Original unarmed clip scans with head dipping and a leaned base stance. Current Sentinel wears cuirass, quiver and back shield and carries a recurve.",
+    "adaptation_plan": "Retain broad original Idle_No_Loop horizontal excursions at source indices 0/5/10/15/24/30, mapped to 0/1.6/4.4/6.4/7.4/8 seconds; omit intermediate rapid head-shake reversals rejected in full-loop review. Remove head dip/roll and distribute yaw across torso 8%, neck 32%, head 60%; amplitude gain 1.5. Monotone PCHIP with zero turnaround slopes and measured endpoint closure. Upright R6 base with fitted arms and lowered bow. Original UAL1 torso-only breathing runs twice at four seconds; fingers and legs fixed. Failed horizontal carry, quiver intersection and full-key scan retained separately."
+  },
+  "allowed_changes": [
+    "Add one eight-second upright alert idle with slow source-derived horizontal scan",
+    "Fit relaxed arms and lowered bow carry without changing equipment geometry",
+    "Whole-root 3.2mm floor correction for the source upright pose"
+  ],
+  "protected_details": [
+    "All 174 existing actions and accepted shots",
+    "Body and gear geometry, weights, UVs, materials, rest rig and native mounts",
+    "Original finger local poses",
+    "Accepted R29 recurve law; vendor equipment loaded only in RAM"
+  ],
+  "candidate": {
+    "path": "art/sentinel/review/alert_r33/Sentinel_Alert_Idle_R33.blend",
+    "sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "art/sentinel/review/alert_r33/out/fixed_views_cycle.jpg",
+      "sha256": "993825998b59ad56e8d356b4f73ec278f524c40d261de17b23f47e5185531153",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter",
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/decoded_front_complete.jpg",
+      "sha256": "5243ad6b55f4decdc3158953835e663e4cc7bbf1027795c2af4a71a18c0234b1",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/decoded_left_complete.jpg",
+      "sha256": "a739644eae241f44a6c17a65f16083603212778744fd7f678cc9477e0a6594f6",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/decoded_right_complete.jpg",
+      "sha256": "9eaf32615ff18d55ead0ec626d4191c2f7a33b69dc77e8fe5d37d935471b8254",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/decoded_rear_complete.jpg",
+      "sha256": "809502c65281a4b38bdb96d2caff42471077ffb02a80338edcc6c168f2ea9154",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/decoded_close_complete.jpg",
+      "sha256": "9e9ea3c37cda0b8e5757f5d0ee828e3a8c506cd092faae8ba5d9211f6926f762",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/decoded_game_complete.jpg",
+      "sha256": "307d4f0a883603372cca087932dcbfc6f14213b7ca553362dbeffd23216a4d16",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/alert_r33/out/diagnostic_arms_0001.png",
+      "sha256": "d31891d04520c1df88a6df4e791b295aeaf13d8dee5503f9417be8596fc4c42b",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready"
+      ],
+      "note": "Unobstructed shoulder-to-hand diagnostic; back shield/quiver hidden for this render only."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "old_actions": 174,
+        "native_matrix_max_error": 9.5367431640625e-07
+      },
+      "limitations": "Freshly reopened native digest/rest/material/weight/UV/mount/action checks. Not a cloth simulation.",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "report": {
+        "path": "art/sentinel/review/alert_r33/saved_scene_audit.json",
+        "sha256": "e3c0220fe55f8cce2daee7c97bd261ef737ca571f1cfdde2579d5a913c97f80d"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "samples": 241,
+        "fps": 30,
+        "largest_native_step_deg": 0.70108903622419,
+        "loop_endpoint_matrix_error": 0.0,
+        "protected_local_channels_error": 7.862654456403106e-07
+      },
+      "limitations": "All saved native frames, original non-torso/head local channels fixed within this new action. Upright alert entry intentionally differs from ready-to-attack entry. Linear quaternion-component interpolation; not physical inertia or clinical ROM.",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "report": {
+        "path": "art/sentinel/review/alert_r33/continuity.json",
+        "sha256": "25f52223d40523526ca93b4da28a6a5c291a5891a7d719dccc6712f02cae1a74"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 241,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "arm_quiver_pairs": 0,
+        "sole_min_m": 0.00019976869225502014,
+        "loop_error": 0.0
+      },
+      "limitations": "Actual dressed mesh surfaces and capped-volume containment at every native 30Hz frame across the entire eight-second loop; both arms against quiver separately; bow/string contacts exclude 12cm grip region. Selected sole vertices and original local fingers. Not continuous collision, clinical anatomy, balance, cloth simulation, all straps or game timing.",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "report": {
+        "path": "art/sentinel/review/alert_r33/audit.json",
+        "sha256": "c5d6e0b38038aac3174a8ee5bab702b18b793b8b6d5cbffbb43382ca77746058"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+    "reviewer": "Codex opened all six complete decoded static GIF sheets and the six-view cycle sheet for the final slowed candidate, plus full-size front at 1.6s, quarter at 4.4s, and the unobstructed right-arm diagnostic. Original donor complete source sheets were opened separately. GIF playback was not watched.",
+    "observations": [
+      "Broad horizontal head turns now progress gradually across the complete eight-second cycle. The intermediate rapid head-shake reversals seen in the rejected full-key adaptation are absent; the head returns to the forward entry at the loop boundary.",
+      "Upright back, hips, legs and planted boots remain stable. Restrained torso breathing and slight torso following remain visible without the earlier donor stance lean or pelvis distortion.",
+      "Left elbow stays below the shoulder and the bow rests beside the hip. The straight braced string and recurve shape remain coherent; the preserved fist and palm mount stay connected through the scan.",
+      "The relaxed right arm hangs with its elbow slightly forward. Both side sequences and the unobstructed diagnostic show a coherent shoulder-to-hand chain; the actual quiver surface checks independently pass throughout the native loop.",
+      "Current helmet, drape, collar, cuirass, dark strap, red sleeves/skirt, belt buckle and rear diamond shield remain visually coherent in the displayed views. No new visible detached torso, tangled arm or helmet-back distortion observed.",
+      "Game-camera pixels retain the equipped silhouette; this inspection does not establish game timing, sprite atlas readability in motion or live-game acceptance."
+    ],
+    "remaining_defects": [],
+    "limits": "Complete static decoded frame inspection, not live GIF playback, clinical joint limits, balance, all cloth/strap contacts or game integration. Separate 241-frame equipped native contact and preservation receipts cover their stated selections only.",
+    "author_review": "pending"
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+    "evidence": null
+  },
+  "phase_mapping": {
+    "ready": "forward entry/closure",
+    "preparation": "first slow turn",
+    "drive": "look to side",
+    "contact": "scan extreme; no combat contact event",
+    "follow_through": "look toward opposite side",
+    "recovery": "return to forward entry"
+  }
+}

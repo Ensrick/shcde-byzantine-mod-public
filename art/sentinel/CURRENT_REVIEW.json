@@ -1,8 +1,8 @@
 {
   "date": "2026-10-03",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/idle_r32/Sentinel_Ready_Idle_R32.blend",
-  "current_candidate_note": "R32 complete bow-ready breathing idle, pending author review. Accepted R31 up/down and R27 level shots retained.",
+  "current_candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
+  "current_candidate_note": "R33 eight-second upright alert idle, lowered bow and slow look around; pending author review. Approved R27 level and R31 up/down shots retained. R32 optional ready idle remains unapproved.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Good, we can use this. Next",
+  "request": "Ok, I don't know if that's necessary, let's see an alert idle looking around slowly",
   "changed_actions": [
-    "Sentinel_Ready_Idle_R32"
+    "Sentinel_Alert_Idle_R33"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/idle_r32/out/fixed_views_cycle.jpg",
+  "preview": "review/alert_r33/out/fixed_views_cycle.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/direct_up_r31/out/fixed_views_phases.jpg",
-  "whole_figure": "review/direct_up_r31/out/fixed_views_phases.jpg",
+  "side_preview": "review/alert_r33/out/left_0001.png",
+  "whole_figure": "review/alert_r33/out/fixed_views_cycle.jpg",
   "arm_diagnostic": "review/direct_up_r31/out/fixed_views_phases.jpg",
   "motion_reviews": [
     {
@@ -256,10 +256,21 @@
       "status": "pending_author_visual_review",
       "duration_s": 2.5,
       "contact_samples": 301,
-      "scope": "Original donor torso/head breathing on accepted equipped ready stance; measured cyclic residual correction; arms follow torso, supported legs and original fingers preserved; six fixed views."
+      "scope": "Original donor torso/head breathing on accepted equipped ready stance; measured cyclic residual correction; arms follow torso, supported legs and original fingers preserved; six fixed views.",
+      "author_note": "Author questioned whether ready-to-attack idle is needed; requested separate alert idle. No approval inferred."
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R33",
+      "review": "review/alert_r33",
+      "candidate": "review/alert_r33/Sentinel_Alert_Idle_R33.blend",
+      "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31",
+      "status": "pending_author_visual_review",
+      "duration_s": 8,
+      "contact_samples": 241,
+      "scope": "Primary original Quaternius horizontal excursions spaced across eight seconds, intermediate head shakes omitted; upright stance, fitted lowered bow and arms, native preservation and six complete views."
     }
   ],
-  "status": "pending_author_direct_up_and_down_review",
+  "status": "pending_author_alert_idle_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -646,10 +657,10 @@
     "work_commit": "3140c76"
   },
   "next_review": {
-    "action": "bow_ready_idle",
+    "action": "alert_idle",
     "status": "ready_for_author_review",
-    "review": "review/idle_r32",
-    "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666"
+    "review": "review/alert_r33",
+    "candidate_sha256": "36977208a595ac806cfc3ec88d08a52feaddd2690e1a3007b22b483e78ca3d31"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
