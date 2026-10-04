@@ -17,7 +17,7 @@ if (-not $root) { throw 'Not inside a git repository.' }
 Set-Location $root
 $self = 'tools/check_personal_paths.ps1'
 if ($Staged) {
-    $hits = git diff --cached -U0 | Select-String -Pattern "^\+.*($Pattern)" | Where-Object { $_.Line -notmatch [regex]::Escape($self) }
+    $hits = git diff --cached -U0 -- . ":!$self" | Select-String -Pattern "^\+.*($Pattern)"
 } else {
     $hits = git grep -I -n -E $Pattern -- . ":!$self" 2>$null
 }
