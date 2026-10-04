@@ -3,7 +3,10 @@
 Author, 2026-10-03: “That's good” accepts the shown R63 outward arm/shield
 correction; it does not approve all mounted actions or the equipment defects.
 Current correction: recognizable thicker arrowhead and substantially more bow
-bending instead of a stretching string. R64 equipment review is pending.
+bending instead of a stretching string. The author corrected the R64 bow shape
+on 2026-10-03: its concave/recurved parts must become convex under draw. The bow
+profile is superseded by `../bow_unroll_r65/README.md`; arrowhead is preserved
+there. No production export or installation.
 
 ## Edit contract
 

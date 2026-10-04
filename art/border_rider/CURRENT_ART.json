@@ -62,11 +62,12 @@
     "melee_source_preserved": true
   },
   "shooting_equipment": {
-    "review": "art/border_rider/review/bow_flex_r64/README.md",
-    "adapter": "art/border_rider/candidates/shared_mount/bow_flex_r64.py",
+    "review": "art/border_rider/review/bow_unroll_r65/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/bow_unroll_r65.py",
+    "previous_review": "art/border_rider/review/bow_flex_r64/README.md",
     "baseline": "Exact approved R63 body poses and final 5.5cm proximal shield fitting",
-    "changes": "Pointed 44mm-wide beveled steel shooting arrowhead; flexed working bow limbs and dependent fixed-length string; unpulled string during recovery",
-    "status": "R64 complete 32-phase headless native equipment review rendered/inspected: unchanged approved body poses, fixed string length, 15.54cm tip travel, all sampled shield contacts clear. Author acceptance pending; not exported or installed",
+    "changes": "R64 pointed arrowhead preserved. R65 unrolls concave recurves into one convex drawn arc, retaining fixed grip, fixed string length and braced recovery",
+    "status": "R65 complete 32-phase native multi-angle review rendered/inspected: recurves become one drawn arc, full-draw outer reverse turn zero on both limbs, fixed string length and unchanged approved body poses, all sampled shield contacts clear. Author acceptance pending; not exported or installed",
     "protected": "Every approved body pose, original fist, horse, shield, grip/bindings, other gear, timing and original private source files"
   },
   "horse_coats": {
