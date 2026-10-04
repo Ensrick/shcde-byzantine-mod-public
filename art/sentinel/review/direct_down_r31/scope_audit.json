@@ -1,0 +1,167 @@
+{
+  "candidate_sha256": "357fddab2c5cf0f98d299e08531268f61a39f838a8ce9614f255dd78a6a183e0",
+  "source_sha256": "333da0cd89be8bdd698c1440d6c9a5a73b14fa1df5ed6631774d009d3bc418c2",
+  "level_source_action": "Sentinel_Rear_Foot_Bow_R27",
+  "level_source_scene_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+  "bow_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+  "native_samples": 200,
+  "direct_timing": {
+    "removed_level_to_angle_interval_s": 0.6,
+    "direct_aim_start_s": 1.4250532053154499,
+    "direct_aim_end_s": 1.870148020667163,
+    "full_draw_s": 2.050148020667163,
+    "direct_aim_reached_before_full_draw": true,
+    "accepted_full_draw_release_recovery_matrix_max_error": 5.852431058883667e-06,
+    "accepted_props_max_error": 5.885958671569824e-06,
+    "historical_angled_samples": 76
+  },
+  "unchanged_local_channels_except_three_spines_max_error": 8.508795872330666e-07,
+  "original_finger_channels_included": true,
+  "unchanged_retrieval_max_error": 9.104658265615317e-07,
+  "source_mapped_feet_max_error_m": 5.660970553341993e-07,
+  "preserved_bow_local_nock_max_error_m": 1.0662741222432835e-06,
+  "closing_pose_max_error": 0.0,
+  "aim_samples": [
+    {
+      "time_s": 1.8833333333333333,
+      "incline_deg": -15.591042254411127,
+      "added_incline_deg": -19.969711913920335
+    },
+    {
+      "time_s": 1.9,
+      "incline_deg": -15.297761812374619,
+      "added_incline_deg": -19.975647862966916
+    },
+    {
+      "time_s": 1.9166666666666667,
+      "incline_deg": -15.09116627924963,
+      "added_incline_deg": -19.98187647989594
+    },
+    {
+      "time_s": 1.9333333333333333,
+      "incline_deg": -15.007946245461381,
+      "added_incline_deg": -19.987464384644287
+    },
+    {
+      "time_s": 1.95,
+      "incline_deg": -15.011464293435546,
+      "added_incline_deg": -19.992398211647135
+    },
+    {
+      "time_s": 1.9666666666666666,
+      "incline_deg": -14.998278099282372,
+      "added_incline_deg": -19.99624831216769
+    },
+    {
+      "time_s": 1.9833333333333334,
+      "incline_deg": -14.914318461140804,
+      "added_incline_deg": -19.998433397526973
+    },
+    {
+      "time_s": 2.0,
+      "incline_deg": -14.764243315440298,
+      "added_incline_deg": -19.999390251154836
+    },
+    {
+      "time_s": 2.0166666666666666,
+      "incline_deg": -14.57675688808767,
+      "added_incline_deg": -19.999791057465682
+    },
+    {
+      "time_s": 2.033333333333333,
+      "incline_deg": -14.391450100595373,
+      "added_incline_deg": -19.999928857848143
+    },
+    {
+      "time_s": 2.05,
+      "incline_deg": -14.241349187337963,
+      "added_incline_deg": -19.999971351245087
+    },
+    {
+      "time_s": 2.066666666666667,
+      "incline_deg": -14.144472719205265,
+      "added_incline_deg": -20.000009323448886
+    },
+    {
+      "time_s": 2.0833333333333335,
+      "incline_deg": -14.09171508143084,
+      "added_incline_deg": -19.99986071150788
+    },
+    {
+      "time_s": 2.1,
+      "incline_deg": -14.074228442230304,
+      "added_incline_deg": -19.999735416083222
+    },
+    {
+      "time_s": 2.1166666666666667,
+      "incline_deg": -14.082563168354023,
+      "added_incline_deg": -19.999588323985506
+    },
+    {
+      "time_s": 2.1333333333333333,
+      "incline_deg": -14.108401960928974,
+      "added_incline_deg": -19.999555434190135
+    },
+    {
+      "time_s": 2.15,
+      "incline_deg": -14.14428958212376,
+      "added_incline_deg": -19.99963307975548
+    },
+    {
+      "time_s": 2.1666666666666665,
+      "incline_deg": -14.184319991635515,
+      "added_incline_deg": -19.999829164599173
+    },
+    {
+      "time_s": 2.183333333333333,
+      "incline_deg": -14.222905073880346,
+      "added_incline_deg": -19.99998364148629
+    }
+  ],
+  "settled_full_draw_aim_samples": [
+    {
+      "time_s": 2.066666666666667,
+      "incline_deg": -14.144472719205265,
+      "added_incline_deg": -20.000009323448886
+    },
+    {
+      "time_s": 2.0833333333333335,
+      "incline_deg": -14.09171508143084,
+      "added_incline_deg": -19.99986071150788
+    },
+    {
+      "time_s": 2.1,
+      "incline_deg": -14.074228442230304,
+      "added_incline_deg": -19.999735416083222
+    },
+    {
+      "time_s": 2.1166666666666667,
+      "incline_deg": -14.082563168354023,
+      "added_incline_deg": -19.999588323985506
+    },
+    {
+      "time_s": 2.1333333333333333,
+      "incline_deg": -14.108401960928974,
+      "added_incline_deg": -19.999555434190135
+    },
+    {
+      "time_s": 2.15,
+      "incline_deg": -14.14428958212376,
+      "added_incline_deg": -19.99963307975548
+    },
+    {
+      "time_s": 2.1666666666666665,
+      "incline_deg": -14.184319991635515,
+      "added_incline_deg": -19.999829164599173
+    },
+    {
+      "time_s": 2.183333333333333,
+      "incline_deg": -14.222905073880346,
+      "added_incline_deg": -19.99998364148629
+    }
+  ],
+  "preparation_weight_monotonic": true,
+  "aim_seconds": 0.0,
+  "pitch_added_deg": -20.0,
+  "limits": "Complete saved native integer frames against time-mapped saved approved source. Footwork, local arms/fingers and bow-local draw protected; torso preparation intentionally changes. Full angled draw/release/recovery compared separately against saved R29/R30 with0.6s time shift. Not clinical anatomy, dynamic balance, material force or continuous collision certification."
+}

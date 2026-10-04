@@ -1,0 +1,372 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T02:05:47.797630+00:00",
+  "unit": "sentinel",
+  "request": "Draw directly into upward aim without a level full-draw pause",
+  "action_family": "bow",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/downward_shot_r30/Sentinel_Downward_Bow_R30.blend",
+    "sha256": "333da0cd89be8bdd698c1440d6c9a5a73b14fa1df5ed6631774d009d3bc418c2",
+    "reason": "Latest author correction to preserved R29 and R30 shooting actions"
+  },
+  "reference": {
+    "id": "kaykit_knight",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "actions": [
+      "2H_Ranged_Shooting"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/reference_workflow/cases/sentinel-bow-continuity-r23/reference_kaykit/2H_Ranged_Shooting_complete_samples.jpg",
+        "sha256": "126dd31cabc2f0f5327dbb814e3011b4e857979e1e1e7e40f79f8dc3b4b2d3b0",
+        "source_sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Human-authored KayKit source aims/recoils with both hands forward as for a firearm; no bow draw, jaw anchor or archery release. Original complete sampled sequence opened; not a watched movie.",
+    "adaptation_plan": "Local preparation/timing correction from protected R29/R30 angled shots and their saved shared R27 draw. Historical original KayKit firearm audition remains rejected; no new retarget or new human motion claim."
+  },
+  "allowed_changes": [
+    "Progress connected three-spine pitch during raise/draw",
+    "Remove separate0.6s full-draw height adjustment",
+    "Synchronize complete body and dependent props with shorter action"
+  ],
+  "protected_details": [
+    "All172 native source actions and model/material/UV/weights/rest/mount data",
+    "Original retrieval, local arms/fingers/legs and source-mapped feet, bow-local draw, accepted recurve recipe",
+    "Exact prior full angled draw, release and recovery after0.6s time shift; no sprite export/install/game"
+  ],
+  "candidate": {
+    "path": "art/sentinel/review/direct_up_r31/Sentinel_Direct_Up_Bow_R31.blend",
+    "sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+    "equipment_recipe": {
+      "path": "art/sentinel/review/recurve_unwind_r29/bow.py",
+      "sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e"
+    }
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/fixed_views_phases.jpg",
+      "sha256": "a37f35d27642a81ac07b6939394add446e2fb4ef0a9d4f626212e40e0bbca564",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/decoded_close_complete.jpg",
+      "sha256": "92bcd30b92ffac1e066dc0d39bdc795878ced164ca69ac7ed6379385eb978286",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/decoded_front_complete.jpg",
+      "sha256": "860a36a808f00b6c5e2d901663bb020812a2bc8348b6b4aebf46e828ec869e68",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/decoded_left_complete.jpg",
+      "sha256": "545a391e10cceba85d88d2b8b5d91705636d85f85fd0f2f22a4148875bc22f7d",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/decoded_right_complete.jpg",
+      "sha256": "8b9ab47c2531cb9d4e0bbff47c9b0d76b14506f2c980b3e1c056b999288cc40c",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/decoded_rear_complete.jpg",
+      "sha256": "5866a8e99e8fd69a9a25941999322bac6700e9207498f60ee02f3868a5aa47f6",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/decoded_game_complete.jpg",
+      "sha256": "0586fe3ab181c3d6899113cdc80c969e4442299200a78127bf442dfd10442fc0",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/before_after_preparation.jpg",
+      "sha256": "1d4e5354284896b5b4bb6244c20c929ed2b6786b2823ba25ea2e52ac37291ee7",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "preparation",
+        "drive",
+        "contact"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/diagnostic_no_shield.png",
+      "sha256": "55b36c2d694d66467ad00c90b6cd8f1484bac564b4fe8983c7119a313529a4ed",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "contact"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/aim_neighborhood.jpg",
+      "sha256": "f46fcab654e24d5206d924dc760d8d3aed79e691ef33b118c296b19e1ae322bd",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "preparation",
+        "drive"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/release_neighborhood.jpg",
+      "sha256": "1da88bc205ac18e04c38e74189a2ce738ddcb324092f5cdf5a38d06b0ff03200",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "contact",
+        "follow_through"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/out/game_complete_pixel_zoom.jpg",
+      "sha256": "c212af75e654bba9d8c8a606e865a637498f564badcec875105a5c25ac805f6f",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 200,
+      "values": {
+        "source_actions": 172,
+        "native_matrix_max_error": 7.748603820800781e-07
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "report": {
+        "path": "art/sentinel/review/direct_up_r31/saved_scene_audit.json",
+        "sha256": "e442b7608f3e599803d2ab6873a049c704bceaee30fda92f5b8e312d25fa778d"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 200,
+      "values": {
+        "removed_level_to_angle_interval_s": 0.6,
+        "direct_aim_start_s": 1.48505320531545,
+        "direct_aim_end_s": 1.870148020667163,
+        "full_draw_s": 2.050148020667163,
+        "accepted_full_draw_release_recovery_matrix_max_error": 7.292255759239197e-06,
+        "accepted_props_max_error": 6.943941116333008e-06,
+        "historical_angled_samples": 76
+      },
+      "limitations": "Complete saved native integer frames against time-mapped saved approved source. Footwork, local arms/fingers and bow-local draw protected; torso preparation intentionally changes. Full angled draw/release/recovery compared separately against saved R29/R30 with0.6s time shift. Not clinical anatomy, dynamic balance, material force or continuous collision certification.",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "report": {
+        "path": "art/sentinel/review/direct_up_r31/scope_audit.json",
+        "sha256": "7808bcc13fc61935bc1f5a688ef79096db899ed9b907cb59dba742428f2d1a0c"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 399,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "arrow_pairs": 0,
+        "sole_min_m": 0.00015393737703561783
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "report": {
+        "path": "art/sentinel/review/direct_up_r31/audit.json",
+        "sha256": "cf9c5a48f504dc09452fd1b45de433407237cdcfe11f671fe8fb3d85fd46d5a9"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 159,
+      "values": {
+        "palm_axis_error_m": 3.293158161997166e-05,
+        "bow_pass_axis_error_m": 0.00033007215007556536,
+        "shaft_vertex_count": 40
+      },
+      "limitations": "Completed arrow placement from phase7 through release. Preceding arrow turning interval retained in the complete audit; its first half-frame after nominal phase6.75 has1.30mm axis error as dense keys finish the turn. No tolerance widened and no sample deleted from the full contact or alignment data.",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "report": {
+        "path": "art/sentinel/review/direct_up_r31/alignment_summary.json",
+        "sha256": "65cbad4003917316311b13baec5d3a05b68bb33005a99c20a918236f8582fa38"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+    "reviewer": "Codex reviewed complete decoded static frame sequences and fixed camera/phase proofs; GIF playback not watched; author direct-aim verdict pending",
+    "observations": [
+      "Nocking/raising remains coherent; torso reaches upward angle while hands continue the draw, without a separate level full-draw pause.",
+      "Final upward draw, convex loaded bow, loose/recoil and recovery agree with the protected previous sequence.",
+      "Full views retain planted aiming feet, original local hands/fingers and forward draw chain; shaft remains straight and no new visible clipping observed.",
+      "Game camera pixel sequence and actual crop checked, not a live game or atlas acceptance."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "approved",
+    "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+    "evidence": {
+      "author_words": "Good, we can use this. Next",
+      "date": "2026-10-03",
+      "scope": "Approval of the displayed complete R31 direct up shot with current appearance. Other actions, carrier timing, sprite export, installation and live-game acceptance remain separate."
+    }
+  },
+  "human_reference": {
+    "creator": "Andrea Vasquez / World Archery",
+    "title": "7 tips for winning at field archery",
+    "date": "2017-08-04",
+    "url": "https://www.worldarchery.sport/news/150522/7-tips-winning-field-archery",
+    "image_url": "https://www.worldarchery.sport/sites/default/files/styles/full_desktop/public/news/images/body/wga17_a17_6742-xl.jpg.webp?itok=_feA8iot",
+    "inspected_date": "2026-10-03",
+    "access": "Historical R29/R30 reference context retained; no new article or photograph inspection this correction",
+    "observed": "Inclined torso and connected shoulder/bow/draw-hand assembly with face anchor",
+    "limits": "Historical static modern recurve photograph, cropped lower legs; no new downward pixels or complete downward human motion, hidden-depth, timing or historical release certification."
+  }
+}

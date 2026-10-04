@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "3a256cb2ca94cd71e85e325502b2f3c2d0d8ab88a20a3d2cd84682fbae3e28be",
+  "status": "rejected_equipped_bow_contact",
+  "coverage": "Partial120Hz equipped audit stopped on bow/outfit intersections; not a completed pass",
+  "observed_log_lines": [
+    "## R31 CONTACT 1.29167 8.678768157958984 0 0 {'bow': 27, 'string': 6} arrow 0",
+    "## R31 CONTACT 1.3 8.715245246887207 0 0 {'bow': 33, 'string': 6} arrow 0",
+    "## R31 CONTACT 1.30833 8.75172233581543 0 0 {'bow': 10, 'string': 0} arrow 0",
+    "## R31 CONTACT 1.41667 9.860224723815918 0 2 {'bow': 0, 'string': 0} arrow 0",
+    "## R31 CONTACT 1.43333 10.138002395629883 0 2 {'bow': 0, 'string': 0} arrow 0"
+  ],
+  "preserved_recipe": "motion_initial.py",
+  "preserved_scene": "Rejected_Early_Down_R31.blend",
+  "response": "Delay torso downward bend until bow is clear after nocking; no contact exclusions or tolerances changed"
+}

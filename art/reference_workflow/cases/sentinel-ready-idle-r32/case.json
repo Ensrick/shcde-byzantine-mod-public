@@ -1,0 +1,321 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-04T02:58:12.829747+00:00",
+  "unit": "sentinel",
+  "request": "Next: complete standing ready idle with current appearance following approval of direct up/down shots",
+  "action_family": "idle",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/direct_up_r31/Sentinel_Direct_Up_Bow_R31.blend",
+    "sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+    "reason": "R31 shooting appearance and ready endpoint accepted; R6 is a static upright study. Preserve all accepted shots and donor breathing coordination."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Idle_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/sentinel/review/idle_r32/out/donor_complete_00.jpg",
+        "sha256": "e05bb2499e46a78ff4644b377da71c31a8c30e8a8af06d093e4fb13a005ae6fa",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/idle_r32/out/donor_complete_08.jpg",
+        "sha256": "230e77c6847fc44407e25fa0a8d7acb6e7f9c49b1608cd4ccaf18c438d1f1fbe",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/idle_r32/out/donor_complete_16.jpg",
+        "sha256": "1141e1655b3111e7b0fd8c36d120970d48cc26a72f09505ca2cc69ab941b11b8",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "opened": true
+      },
+      {
+        "path": "art/sentinel/review/idle_r32/out/donor_complete_24.jpg",
+        "sha256": "ca0dbc53958be4a0beace4de1033230df5904fae582a66f30a5e21d1ab82ec10",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "opened": true
+      }
+    ],
+    "equipment_adaptation": "Unarmed forward-leaning donor: transfer original torso/head breathing deltas to accepted equipped bow-ready stance; arms follow torso with fixed local holds. Pelvis/feet/fingers retained. Donor arm/clavicle delta transfer rejected for skin intersections.",
+    "equipment_mismatch": "Original unarmed donor has a forward-leaning base stance and relaxed arm swing; the Sentinel carries the accepted recurve, quiver and back shield in a bow-ready hold.",
+    "adaptation_plan": "Unarmed forward-leaning donor: transfer original torso/head breathing deltas to accepted equipped bow-ready stance; arms follow torso with fixed local holds. Pelvis/feet/fingers retained. Donor arm/clavicle delta transfer rejected for skin intersections. Measured endpoint residual closed with quintic cyclic correction."
+  },
+  "allowed_changes": [
+    "Add one complete breathing ready-idle action and dependent constant braced bow RAM adapter"
+  ],
+  "protected_details": [
+    "All 173 existing actions",
+    "Body/gear mesh, UV, weight, material and rest rig data",
+    "Original finger poses",
+    "R29 bow law and vendor equipment provenance"
+  ],
+  "candidate": {
+    "path": "art/sentinel/review/idle_r32/Sentinel_Ready_Idle_R32.blend",
+    "sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "art/sentinel/review/idle_r32/out/fixed_views_cycle.jpg",
+      "sha256": "f968a570107b388555adf2ba1ea5465b150cfdf85ca1cff19c93d037a807152f",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter",
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/idle_r32/out/decoded_front_complete.jpg",
+      "sha256": "83dac8b13948800e64b20d24150f7dc3fd27c70aad556c7461ee09ce6cc3e782",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/idle_r32/out/decoded_left_complete.jpg",
+      "sha256": "8c2fb78af6613a37c00f6f2d08797cebd8ae34d25342a8a2ccd02015cfd21ae4",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/idle_r32/out/decoded_right_complete.jpg",
+      "sha256": "44d11b13b55ebf7704ab411381de1229d33920b261ad0cffcd864f36a4eab1da",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/idle_r32/out/decoded_rear_complete.jpg",
+      "sha256": "ce01771c8dce76e4497585b2e4086df97c79f901cda98aaea2c660211040cdea",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/idle_r32/out/decoded_close_complete.jpg",
+      "sha256": "7eaade759f290565702867e2a8bcdea571c6f30ddd3ff374e0a1ba9a0a86025c",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/idle_r32/out/decoded_game_complete.jpg",
+      "sha256": "3a3b4b3daba0350c187592d815044ab88c9410e5e7522678fbfd8c4fc559edae",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 151,
+      "values": {
+        "old_actions": 173,
+        "native_matrix_max_error": 8.344650268554688e-07
+      },
+      "limitations": "Saved protected asset digest/rest/material/mount/action preservation; not a cloth or posed collision check.",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "report": {
+        "path": "art/sentinel/review/idle_r32/saved_scene_audit.json",
+        "sha256": "4321fd5fa615898a453eea94a668df18b496e1e64474315d44fb0b173ca3455f"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 151,
+      "values": {
+        "samples": 151,
+        "fps": 60,
+        "largest_native_step_deg": 0.18974557664965,
+        "loop_endpoint_matrix_error": 8.940696716308594e-07,
+        "protected_local_channels_error": 4.237517714500427e-07,
+        "accepted_shot_entry_local_error": 3.566751729522366e-07
+      },
+      "limitations": "Every saved native frame; local linear quaternion-component interpolation, not physical inertia or clinical ROM. Equipped contact checks are separate.",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "report": {
+        "path": "art/sentinel/review/idle_r32/continuity.json",
+        "sha256": "733c7fca1c45632b079fdfb8e618c4a51bdbed5086b3fccc05df72c6e2848470"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 301,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "sole_min_m": 0.00015399092808365822,
+        "loop_error": 7.152557373046875e-07
+      },
+      "limitations": "Sampled equipped arm/body surface and containment checks, bow/string contacts excluding 12cm grip region, original fingers and selected soles. No continuous collision, clinical anatomy, balance, all strap contacts, sprite/carrier timing or game test.",
+      "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+      "report": {
+        "path": "art/sentinel/review/idle_r32/audit.json",
+        "sha256": "b5ffdf8e9b6a48c55878f8acccdfbb091fbe05382af5e9cc7f5e04802542a6d6"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+    "reviewer": "Codex opened all six complete decoded static GIF frame sheets, the six-view cycle sheet and the full-size quarter-view frame at 1.233s. GIF playback was not watched. Original donor complete static sequences were opened separately.",
+    "observations": [
+      "The restrained torso/head breathing remains in the equipped bow-ready posture. Feet stay planted and the visible knee/hip stance remains stable throughout the complete cycle.",
+      "The bow-holding hand and right arm follow the chest without the donor's separate clavicle/arm drift. No new visible torso detachment, tangled arms or weapon penetration observed in the displayed views.",
+      "Both side sequences retain the straight braced string and recurve shape; the bow remains in the same palm orientation. The quiver, dark strap, helmet drape and back shield remain visually coherent.",
+      "Rear view preserves the accepted diamond shield pattern. Front/quarter views retain current red team colors, matching sleeves, cuirass, skirt, boots and helmet/buckle materials.",
+      "Decoded frames around the loop end agree visually with the beginning; saved-native closure is independently measured. Game-camera sequence was inspected as rendered pixels, not game playback or atlas acceptance."
+    ],
+    "remaining_defects": [],
+    "limits": "Subtle breathing motion reviewed through complete static frame sequences and native diagnostics, not live GIF playback, clinical joint limits, force balance, cloth simulation, all strap/quiver-arm collisions or carrier/game integration.",
+    "author_review": "pending"
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "d830155a07efff65fec0b9845cc71e871871086aa43f96c1dbbaadf3bb782666",
+    "evidence": null
+  },
+  "phase_mapping": {
+    "ready": "cycle entry/closure",
+    "preparation": "inhalation begins",
+    "drive": "chest rises",
+    "contact": "breathing peak, no combat contact event",
+    "follow_through": "exhalation",
+    "recovery": "return to ready"
+  }
+}

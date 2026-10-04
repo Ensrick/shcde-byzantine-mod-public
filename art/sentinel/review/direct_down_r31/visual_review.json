@@ -1,0 +1,41 @@
+{
+  "candidate_sha256": "357fddab2c5cf0f98d299e08531268f61a39f838a8ce9614f255dd78a6a183e0",
+  "bow_recipe_sha256": "219d3514e87d54bf5b3fbd95db41cbc7a958303ab6b90dd33eb09e1186f14c8e",
+  "reviewer": "Codex reviewed complete decoded static frame sequences and fixed camera/phase proofs; GIF playback not watched; author direct-aim verdict pending",
+  "inspected": [
+    "out/fixed_views_phases.jpg",
+    "out/decoded_front_complete.jpg",
+    "out/decoded_close_complete.jpg",
+    "out/decoded_left_complete.jpg",
+    "out/decoded_right_complete.jpg",
+    "out/decoded_rear_complete.jpg",
+    "out/decoded_game_complete.jpg",
+    "out/game_complete_pixel_zoom.jpg",
+    "out/before_after_preparation.jpg",
+    "out/aim_neighborhood.jpg",
+    "out/release_neighborhood.jpg",
+    "out/diagnostic_no_shield.png"
+  ],
+  "observations": [
+    "Nocking/raising remains coherent; torso reaches downward angle while hands continue the draw, without a separate level full-draw pause.",
+    "Final downward draw, convex loaded bow, loose/recoil and recovery agree with the protected previous sequence.",
+    "Full views retain planted aiming feet, original local hands/fingers and forward draw chain; shaft remains straight and no new visible clipping observed.",
+    "Game camera pixel sequence and actual crop checked, not a live game or atlas acceptance."
+  ],
+  "remaining_defects": [],
+  "author_review": "pending",
+  "inspected_hashes": {
+    "out/fixed_views_phases.jpg": "5bef6bce551e91af8e0a2a2adedd5b7973fc309003e22c0bfaacdad09502ef96",
+    "out/decoded_front_complete.jpg": "082c60f666c9e3058cdbd643a987347237a39945c46db647fcf8d9ba61224777",
+    "out/decoded_close_complete.jpg": "7efb2c98df0f69dd25d39cd032533a4297ccbb215a86cb8f431ed8f1d43ef727",
+    "out/decoded_left_complete.jpg": "7b0d1b299ef00cc48f9ac35a3e876fbb804150ed6017aad4d8526c77ad1960a8",
+    "out/decoded_right_complete.jpg": "45e849cf5c2bcca09a70c8c55a518e24d671f5c9b47d0804e4979219a8a27ea3",
+    "out/decoded_rear_complete.jpg": "7da89490ce33d24d3f63b7a65dd2d40d274cc9d014b8b5fc0aa0946ae5f6d860",
+    "out/decoded_game_complete.jpg": "5c14099aeddd4a485de1d96230e2a2cd78b92ae007a82ba435190339c8ed5959",
+    "out/game_complete_pixel_zoom.jpg": "59dd40e634dacf8b2bd3036a9e513f58892dd6eb58d63392b9507e6364df11b4",
+    "out/before_after_preparation.jpg": "23a5f0cac399cfbbb0cee44ca910038f10d5f344439e00c347d25bbbaf7e2058",
+    "out/aim_neighborhood.jpg": "cf5f60b2d374684e7b4e3c7c56f6640da01168d752ac1406762c89a26602975a",
+    "out/release_neighborhood.jpg": "a43cbe3edf03d88cfbb1bdc4ad2644e2ae1451eb919a9a8cfe8521d35b461acc",
+    "out/diagnostic_no_shield.png": "a375a6de3fa2dde9aa172e71dd89d69cd9344bbb7b3119e5eaf876d30669b520"
+  }
+}

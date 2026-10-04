@@ -1,0 +1,4 @@
+- Integrate up aiming into draw; remove 0.6 s level-to-angle step.
+- Preserve accepted final draw/release/recovery, original local hands/fingers/legs and model/equipment.
+- Reject initial nocking-contact variant; final 399 equipped samples clear.
+- Complete multi-angle native-timing review; pending author; no export/install.
