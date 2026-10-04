@@ -94,3 +94,9 @@ Process lesson: inspect the real wrist-to-hand axis in addition to native bind
 deviation, and check actual weapon lines against the actual fist. A preserved
 attachment can preserve a bad grip. Keep the untouched approved motion as a
 separate source so dependent fitting cannot alter its timing or body drive.
+
+## Author verdict, 2026-10-04
+
+"Good, next animation" approves the R85 shield wrist and dependent spare fitting.
+The previously approved throw remains protected. Native rig migration, sprite
+export and game installation have not been approved or performed.
