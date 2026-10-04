@@ -21,4 +21,5 @@
 6. Finish recovery and the loop join, not only the initial draw. Freeze dependencies,
    check original geometry/materials/fists, and render all native phases from fixed
    cameras before presenting the candidate. Five views of one aim still do not
-   certify other aims, moving shots or game routing. Author review remains pending.
+   certify other aims, moving shots or game routing. The author accepted the shown
+   stationary loop on 2026-10-03: “Good!”; other aims and moving shots remain pending.

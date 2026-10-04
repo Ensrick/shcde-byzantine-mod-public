@@ -74,7 +74,7 @@
     "review": "art/border_rider/review/draw_arm_r66/README.md",
     "adapter": "art/border_rider/candidates/shared_mount/draw_arm_r66.py",
     "poses": "art/border_rider/review/draw_arm_r66/review_receipt.json",
-    "status": "R66 smoothing checkpoint remains pending author review; author then identified early elbow/torso clipping. Subsequent R67 elbow-clearance correction is reviewed separately; not exported or installed",
+    "status": "R66 smoothing is incorporated into the author-approved R67 stationary shooting loop on 2026-10-03. R67 is the current corrected motion; not exported or installed",
     "changes": "Continuous connected right-arm retrieval/draw/release/recovery, coherent wrist, actual palm-bound nock and smoothed arrow orientation; source-calibrated elbow hinge",
     "preserved": "Accepted left arm/outward shield, R65 bow recipe and full-draw profile, R64 arrowhead, original fists, other body/horse poses and source geometry/materials, original 1.95-second playback",
     "pending": ["Author review", "Independent aim headings and moving shooting", "Mantle integration", "Sprite export and installation"]
@@ -87,8 +87,8 @@
     "changes": "Continuous torso-clear elbow paths for arrow retrieval, early draw and matching recovery; connected arm fitting; rigid right-fist relaxation at fixed palm target; original fingers unchanged",
     "coverage": "32 native phases of one stationary relative aim, front/left/left rear/right/game cameras; actual elbow-sleeve vs padded torso crossings and conservative closed torso envelope; sampled shield contacts",
     "preserved": "Both palm targets, left-hand matrix, bow/nock/arrow placement, accepted bow recipe, source fists, non-arm body/horse poses, mesh/UV/material data and original playback timing",
-    "status": "Complete 32-phase native stationary replay and all five phase sheets reviewed; elbow/torso, shield and preservation checks pass; author review pending; not exported or installed",
-    "pending": ["Author review", "Independent aim headings and moving shooting", "Transitions from other actions", "Mantle integration", "Sprite export and installation"]
+    "status": "Shown R67 stationary shooting loop accepted by author on 2026-10-03: Good! All 32 native phases checked and five camera views inspected. Acceptance covers this one relative-aim cycle; not exported or installed",
+    "pending": ["Independent aim headings and moving shooting", "Transitions from other actions", "Mantle integration", "Sprite export and installation"]
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",

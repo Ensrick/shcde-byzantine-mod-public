@@ -2,7 +2,11 @@
 
 Author correction, 2026-10-03: “When he initially draws the bow, his bow arm
 elbow ends up clipping into his body.” This is a separate review over R66.
-Author acceptance is pending. No sprite export, installation or game launch.
+The author accepted the shown stationary loop on 2026-10-03: “Good!”
+Acceptance covers this one relative-aim cycle. No sprite export, installation
+or game launch. The frozen render receipt's pending author-review field records
+its pre-approval generation state; this note and `CURRENT_ART.json` record the
+subsequent verdict without changing the hashed render evidence.
 
 ## Scope and preservation
 
@@ -92,9 +96,9 @@ Final measured result (`verification_metrics.json`):
 
 All five complete phase sheets were inspected, with close native frames at
 retrieval, nocking and recovery. The region and source-hash checks pass. Visual
-acceptance by the author is still pending.
+acceptance of the shown stationary loop was received on 2026-10-03: “Good!”
 
-Remaining work: author review; independent relative aim headings and moving
+Remaining work: independent relative aim headings and moving
 shooting; transition into this corrected rest from other actions; mantle motion;
 sprite bake and installation. Five cameras of one stationary aim are not the
 full 8×8 aim bank. Sampled elbow tests are not continuous full-body collision.
