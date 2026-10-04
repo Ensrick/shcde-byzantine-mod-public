@@ -67,8 +67,17 @@
     "previous_review": "art/border_rider/review/bow_flex_r64/README.md",
     "baseline": "Exact approved R63 body poses and final 5.5cm proximal shield fitting",
     "changes": "R64 pointed arrowhead preserved. R65 unrolls concave recurves into one convex drawn arc, retaining fixed grip, fixed string length and braced recovery",
-    "status": "R65 complete 32-phase native multi-angle review rendered/inspected: recurves become one drawn arc, full-draw outer reverse turn zero on both limbs, fixed string length and unchanged approved body poses, all sampled shield contacts clear. Author acceptance pending; not exported or installed",
+    "status": "Author accepted shown R65 bow profile on 2026-10-03: Yes, I think that will work! Fixed-length single drawn arc preserved. New draw-arm smoothing is reviewed separately in R66; no sprite export or installation",
     "protected": "Every approved body pose, original fist, horse, shield, grip/bindings, other gear, timing and original private source files"
+  },
+  "shooting_draw_arm": {
+    "review": "art/border_rider/review/draw_arm_r66/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/draw_arm_r66.py",
+    "poses": "art/border_rider/review/draw_arm_r66/review_receipt.json",
+    "status": "Complete 32-phase stationary shot rendered and inspected from four cameras; author review pending; not exported or installed",
+    "changes": "Continuous connected right-arm retrieval/draw/release/recovery, coherent wrist, actual palm-bound nock and smoothed arrow orientation; source-calibrated elbow hinge",
+    "preserved": "Accepted left arm/outward shield, R65 bow recipe and full-draw profile, R64 arrowhead, original fists, other body/horse poses and source geometry/materials, original 1.95-second playback",
+    "pending": ["Author review", "Independent aim headings and moving shooting", "Mantle integration", "Sprite export and installation"]
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",

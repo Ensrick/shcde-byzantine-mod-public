@@ -9,7 +9,10 @@ Equipment-only contract: straighten and reverse the outer limbs' curvature with
 the draw. Preserve the exact 32 R63 body poses, original fists, horse, shield,
 grip/bindings, source geometry/materials/UVs, R64 arrowhead and shot timing.
 The string must remain fixed in length and attached to the actual moved tips.
-No game launch, sprite export or deployment. Work remains a pending art review.
+No game launch, sprite export or deployment. The author accepted the shown bow
+profile on 2026-10-03: “Yes, I think that will work!” The accompanying request
+to smooth the drawing arm is a separate pending R66 review, not approval of all
+body motion, aiming directions or installation.
 
 `bow_unroll_r65.py` copies the private native bow for display. It blends the
 braced source's changing tangent angles into one continuous drawn arc as the
