@@ -696,3 +696,30 @@ game/side/rear views, with full dig/fill loops and matched R1/R2 comparison.
 Review: `review/dig_back_fix_r2_2026-10-03/`. Shared catalog now points to
 `art/shared_motions/banks/dig_r2.json`; reusable body matrices equal R1 exactly.
 R2 author verdict PENDING. No sprite export, installation or game launch.
+
+### Dig/fill arm and shovel grip R3 — 2026-10-03
+
+Author: "His arm placement is off, it's sinking into his chest and too far up
+the shovel." Reopen R2 arm/grip fitting. Preserve its shield mount and R1 knee
+as scoped checkpoints, without inferring new author approval. R3 moves palms
+from14cm/42cm to28cm/50cm along the handle from its top, fitting the whole arm
+chains and tool together. Merely lowering hands with the old shaft failed reach
+and wrist tests. The toss/recovery is lower and clears the existing shield.
+
+Independent actual evaluated distal arm/hand/finger/sleeve selections contain
+2966 left/2990 right faces. R2 has4277 sampled chest triangle pairs; R3 has0
+across15 poses, and0 shield/body/helmet/shovel pairs. Original upperarm shoulder
+seams are excluded; no continuous collision or anatomical certification implied.
+Fresh saved-scene checks passed375 body/135 prop matrices and30 actual palm
+stations (max0.008705mm error), wrist channel max23.434degrees,21 source meshes,
+65 rest bones,9 original actions; knee stays forward. Core/legs, shield, fingers,
+native timing/visibility and source outfit preserved. Free soil retains original
+relative flight/scatter/timing with a coordinated launch translation.
+
+All15 phases inspected in game/side/front/rear sheets, including toss/recovery;
+all full/reversed GIF pixels,1.5second native timing and alpha bounds checked.
+Review: `review/dig_grip_r3_2026-10-03/`. Shared current bank:
+`art/shared_motions/banks/dig_r3.json`. Fresh375-matrix Vanguard FK copy transfer
+passes (max0.000247mm, reported angular error0); source/production rig unchanged.
+That body test does not approve equipped Vanguard fitting. R3 author verdict
+PENDING. No sprite export, installation, runtime changes or game launch.

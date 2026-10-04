@@ -4,8 +4,9 @@
 
 Start with [HUMAN_MOTION_HANDOFF.md](HUMAN_MOTION_HANDOFF.md) and
 [catalog.json](catalog.json). They identify the exact installed B4 dig, unchanged
-B3 cheer, and the current R2 knee/back-shield correction awaiting author review.
-R1's floating shield fit is rejected; its body poses stay intact in R2.
+B3 cheer, and current R3 dig/fill with lower grips and whole arm/tool fitting,
+awaiting author review. R1's floating shield fit is rejected; R2 arm fitting is
+superseded. R3 preserves the corrected knee, core/legs and R2 back-shield mount.
 `banks/` holds reusable body phases, evaluated pose matrices, the original human
 rest rig, provenance and separate equipment tracks. `apply_human_phase_bank.py`
 has been tested on the Vanguard's current guarded rig in isolated scene copies.

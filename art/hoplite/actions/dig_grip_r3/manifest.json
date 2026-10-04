@@ -1,0 +1,226 @@
+{
+  "request": "His arm placement is off, it's sinking into his chest and too far up the shovel",
+  "date": "2026-10-03",
+  "candidate": {
+    "scene": "art/hoplite/actions/dig_grip_r3/out/hoplite_dig_grip_r3.blend",
+    "sha256": "f01df54736c058e70baa75f96388cf2a5894ec2cc73f56bd6583cf9c183c7ac5",
+    "motion_sha256": "1920453ec2d3695d5d2c1a274c6b702322c2dbb9fbf534f7dc088bb19068ffa9"
+  },
+  "protected": "19 core/leg body bones, corrected knee, exact R2 shield mount/rows, outfit geometry/rest, fingers, native phases/timing/visibility",
+  "changed": "six arm bones and coordinated shovel/soil fitting;28cm/50cm grip stations from handle top",
+  "checks": {
+    "build_checks.json": "5369b138971a604b1a0383e7399a6121c727214bb3482fd517f2f6fe6180990a",
+    "contact_checks.json": "0aab39ef3773c939555bd379042d7388aee0135c58320835724305882e772c7d",
+    "saved_checks.json": "1817dcd765b5a43c5157c40e3f2955c7204dad6cdc8f1535ee9048b09e9fb5b5",
+    "vanguard_dig_transfer.json": "068744590b8da1213bbeff23ace46048a0afa3e2acd094b10dcf67764da17671"
+  },
+  "dependencies": {
+    "art/hoplite/actions/dig_grip_r3/compose.py": "b188a5618d50742bafb7ceb8c6b38df459b587dfee2ac48ebbae479cd09fc3f9",
+    "art/hoplite/actions/dig_grip_r3/contact_check.py": "eb476d84503c8cdd9f0e05eb013389da675f3da5b7511d972460e9dc10375db7",
+    "art/hoplite/actions/dig_grip_r3/fit.py": "b8365a05aae8108a5efaa0b0368e8b9a8f22b73ed823f3687d1a4ab7ee0d9a4c",
+    "art/hoplite/actions/dig_grip_r3/freeze.py": "685bdb1e35e755e4b744d42cede0349449fe703da61659b8a038516fa76e3b4b",
+    "art/hoplite/actions/dig_grip_r3/probe.py": "605c9c25d44f592752122b341b5008c1c25a6635cc11f2993b7be81aaf2c2f86",
+    "art/hoplite/actions/dig_grip_r3/render.py": "67f875a2713a17311471e3561cd66d4ecfe97b756734e3da0466d4984f325f30",
+    "art/hoplite/actions/dig_grip_r3/soil_flight.py": "2df8108509aed7192beb0bf88b45ba6724a18eaa1a362085f17a8a86bc6235b5",
+    "art/hoplite/actions/dig_grip_r3/verify.py": "608dacb75fad9a42772d66190ecc4c228a2f93f9d97f8ee824a68b308335adad",
+    "art/hoplite/actions/dig_grip_r3/seed.json": "3068d2c15133ce5262cccb2cf17fb1896f45e29d09df50cf48fd0b7d47a9e73e",
+    "art/hoplite/actions/dig_grip_r3/seed_checks.json": "08c9109a068b772e33624ebb27c3641be6512a7a842a0646aaed412a4e73c951",
+    "art/hoplite/actions/dig_back_fix_r1/render.py": "f22fa41d4fafa49a0736450ed7d2ea2e1cdad5814d42c37e4ae5e6028aef3625",
+    "art/hoplite/actions/dig_back_fix_r1/compose.py": "a015ddcb91c9908d37f3a952c3a51ec41b85d2cf8e2480d554cb2397afd1ddc0",
+    "art/hoplite/actions/dig_back_fix_r1/verify.py": "8ed5919bfef7bdd26ab3c618db44cdc029cefd5ff0b44c1d186ed4a282e2db6f",
+    "art/hoplite/actions/dig_back_fix_r2/dig.json": "3adebb56d44dc05eb8d741163e6b7f8bf5925f54d7a445244846a229209d23ac",
+    "art/hoplite/actions/b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art/hoplite/actions/b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art/hoplite/actions/b3_common.py": "96a14e53c2cb83300bb2c3254a6f4321cdf96815903684edac306777f2d50b15",
+    "art/hoplite/actions/b2_dig.py": "b9f87211e57df261cf961352104f8f957107ac86566c2b652324a343af5eae90",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "runtime/preview/tools/render_hoplite_b3.py": "0d41a227d42be43b2e79d77e0b231f279394ec46f4e26b016c3094b712b864ab",
+    "art/shared_motions/export_human_phase_bank.py": "4885da334d580edf4540e55be38c0f2fd553fc065fe243402145a1d44a2d3b71",
+    "art/shared_motions/apply_human_phase_bank.py": "bf4d131afd552e5af487e9d5cfe0ff99946378b58b6f23bbcfa42c24da94cc40"
+  },
+  "review": {
+    "status": "candidate pending author review; not installed",
+    "movies": {
+      "hoplite_dig_r3.gif": {
+        "sha256": "836d7e8dc362b2426019d0cf7035819028c1d29e149057a594f5c8e91d02f757",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 278178
+      },
+      "hoplite_fill_r3.gif": {
+        "sha256": "0101557be853e7032d3353e59338cc66686d1d447c9763c2547e84d445c2ca5a",
+        "duration_ms": 1500,
+        "phase_order": [
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 277458
+      },
+      "hoplite_dig_rear_r3.gif": {
+        "sha256": "1531903fa6e79ae3cecd874ebd245f8d245181eb7249b25ff7296ac930fb0da0",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 161953
+      },
+      "hoplite_dig_before_after_r3.gif": {
+        "sha256": "278b07691f85bf5a5199c58769cfcd08b5bb53c4356fc6df112ca8318523d115",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 272495
+      },
+      "hoplite_dig_front_r3.gif": {
+        "sha256": "b2284b2eaff729c8535229e46060fc08f2a2aafdf8edc99436418b8addf3c951",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 176504
+      }
+    },
+    "sheets": [
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_grip_r3_2026-10-03\\all_phases_game.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_grip_r3_2026-10-03\\all_phases_side.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_grip_r3_2026-10-03\\all_phases_rear.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_grip_r3_2026-10-03\\all_phases_front.jpg"
+    ],
+    "source_scene": "actions/dig_back_fix_r1/out/hoplite_dig_grip_r3.blend"
+  },
+  "actual_visual_review": [
+    "Complete15-phase game, side, rear and front sheets opened",
+    "Full toss/recovery inspected; hands lower on handle, forearms clear chest and existing shield; source first stroke kept as scoped checkpoint",
+    "Decoded GIF pixels/native1.5second holds and unclipped alpha bounds checked"
+  ],
+  "shared_bank": {
+    "bank": "art/shared_motions/banks/dig_r3.json",
+    "bank_sha256": "39ac291dcd80b21f35f78dda0b16feb67d56a381612d77d930c55be65585317b",
+    "source": "art/hoplite/actions/dig_grip_r3/dig.json",
+    "source_sha256": "1920453ec2d3695d5d2c1a274c6b702322c2dbb9fbf534f7dc088bb19068ffa9",
+    "action": "SharedHuman_Dig_R3_Phases",
+    "phase_count": 15,
+    "status": "current review candidate; lower grips and whole arm/tool fit; corrected knee/back shield retained; not installed",
+    "fps": 40,
+    "updates_per_entry": 4,
+    "playback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fill_playback": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "author_review": "pending",
+  "installed": false,
+  "game_launched": false,
+  "limitations": [
+    "15held native poses; no continuous collision claim.",
+    "Actual distal arms/hand/finger/sleeve selection excludes original upperarm shoulder seams.",
+    "Exact Vanguard body transfer is not equipped Vanguard QA."
+  ]
+}
