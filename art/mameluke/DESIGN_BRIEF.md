@@ -82,6 +82,15 @@ static prototype in Git branch `art/mameluke-design`, based on a hash-frozen
 current Cataphract R26 scene. This permits design/fitting work now; it does not
 authorize new animation authoring or replacing the two source units.
 
+## Latest bounded design corrections
+
+R10 (`design_r10/`) adds the requested 90-degree sabre roll to R9, around
+the original handle axis and measured grip. The cutting side faces forward;
+the mesh, textures, gold hardware and rider pose remain unchanged. Front,
+side and quarter renders are saved for author review. The CRC-verified
+Downloads backup is `Mameluke_Sabre_Roll_R10_2026-10-03.zip`. This is still a
+static art candidate, with inherited hand repair and final shield pending.
+
 ## Candidate assets already reviewed
 
 - Seljuk eagle helmet: `seljuk_helmet_review_r3/`, original textures, four views.
