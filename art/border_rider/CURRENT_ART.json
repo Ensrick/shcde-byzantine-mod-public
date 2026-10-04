@@ -98,6 +98,15 @@
     "preserved": "Horse, seat, legs, original fist geometry/local poses, source meshes/UV/materials, accepted bow/string recipe and original playback table",
     "pending": ["Author review and smoother directional turn/recovery", "Mantle integration", "Moving shooting", "All 8-by-8 horse-facing and firing combinations", "Sprite export and installation"]
   },
+  "shooting_shield_tilt_review": {
+    "review": "art/border_rider/review/shield_tilt_r69/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_tilt_r69.py",
+    "selected_tilt_degrees": 8,
+    "apply_rule": "Apply the rigid display fitting after unchanged R68 pose/weapon evaluation; keep original s.mount for the outward-arm solver; derive each fitting from the original mount",
+    "coverage": "32 phases by eight relative aims, one horse facing and Chi-Rho shield; selected shield has zero sampled crossings; complete forward cycle from two close cameras and matched fitting comparisons",
+    "status": "R69 upward shield fitting for author review, 2026-10-03; original rig, fingers, geometry and materials preserved; not approved, exported or installed",
+    "pending": ["Author review", "Other actions, moving shots and equipment combinations", "R68 directional turn/recovery timing", "Sprite export and installation"]
+  },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
     "patterns_independent_from_coats": true,
