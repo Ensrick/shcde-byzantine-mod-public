@@ -84,6 +84,15 @@ authorize new animation authoring or replacing the two source units.
 
 ## Latest bounded design corrections
 
+R13 (`design_r13/`) supersedes R12's incomplete nasal correction. The author's
+feedback exposed the integrated shell rim omitted from R12's two-piece overlap
+check. A complete bounded guard selection now includes that rim; one broad
+outward bend is applied from unbent reference coordinates with the top fixed.
+557 nose-band ray samples show minimum signed forward clearance changing from
+-14.77 mm to +12.53 mm; complete selected-region/head triangle pairs 174 to 0.
+Helmet size/seat and all skin, beard, sword and other materials stay unchanged.
+Static author review pending; no animation, sprites or deployment.
+
 R12 (`design_r12/`) follows the author's face feedback: enlarge the helmet
 uniformly 6% relative to R11, adjust its nasal guard for actual nose clearance,
 and modestly darken the original face atlas. The guard's identified 612-vertex
