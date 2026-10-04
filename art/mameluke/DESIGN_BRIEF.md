@@ -8,6 +8,13 @@ team color on the sash. Change only the active sash shader; retain cloth grain,
 folds and every other approved detail. Separately fit the downloaded `turban.zip`
 as a cloth wrap around the existing helmet rim. Do not replace the helmet or
 alter the head/face. Each correction gets its own review and preservation checks.
+R23 adds a 0.68 linear-albedo multiplier only to the active sash material;
+before/after red/blue and multi-angle checks are saved. R24 uses the downloaded
+folded ring as warm ivory matte cloth on the helmet rim, keeping its crown and
+nasal guard. Both saved checkpoints preserve the original assembly and are
+pending author appearance review. Packed scenes/backups are on D:; exact paths
+and SHA hashes are in the round manifests/receipts. R24 donor source/license
+identification is pending for distribution; no sprites or deployment.
 
 **2026-10-04, R22 pointed/upturned boots:** reshape the existing shoe and sole
 toe ends with a modest point and upward curl. Preserve ankle/heel/greaves,

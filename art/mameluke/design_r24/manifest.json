@@ -1,0 +1,53 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r23\\Mameluke_Deeper_Team_Sash_R23.blend",
+  "source_sha256": "f03b8a362b568e21f2d8ea58ac82ae125bc0dba9ef95c14797c3216c930fd866",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r24\\Mameluke_Helmet_Rim_Turban_R24.blend",
+  "candidate_sha256": "0c4da6f33169eca93dcdb208189c4748c1c8e3d24db01b2db7a68e6ec797d6d0",
+  "added_object": "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+  "added_material": "Mameluke_Ivory_Woven_Helmet_Wrap_R24",
+  "donor": "D:\\CodexArt\\shcde-mameluke-design\\turban_source\\source\\8a4c73f89cca4961bb954f3d64e4c349.fbx",
+  "donor_sha256": "109e307a0df4e5dd3be15822c88f49eec37d4be01c225ba1a716014ec3d542f1",
+  "donor_archive": "C:/Users/danjo/Downloads/turban.zip",
+  "donor_archive_sha256": "d427dc1eec7fd50d8a10ba6c57747b6639450725784928f98a29d1b8ea8f8160",
+  "donor_license": "Not embedded in zip; author/source/license identification pending; local design preview only",
+  "vertices": 52992,
+  "faces": 52992,
+  "head_frame": [
+    [
+      0.9814345836639404,
+      -0.19166284799575806,
+      -0.007177269551903009,
+      -0.0002918755344580859
+    ],
+    [
+      0.1898731291294098,
+      0.9761960506439209,
+      -0.1048305332660675,
+      -0.32680708169937134
+    ],
+    [
+      0.027098529040813446,
+      0.10152149200439453,
+      0.9944642782211304,
+      2.1061851978302
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "crown_component_vertices": 6177,
+  "seat_ray_misses": 0,
+  "head_local_band_z": [
+    0.14,
+    0.21200000000000002
+  ],
+  "radial_cloth_width_m": 0.036,
+  "minimum_crown_vertex_clearance_m": 0.0025000000000000022,
+  "maximum_crown_vertex_clearance_m": 0.038500000000000006,
+  "parent": "Shared_Humanoid_CC0_Rig",
+  "parent_bone": "Head",
+  "scope": "Added donor folded cloth ring only; protected R23 model/materials/poses unchanged. Ivory matte cloth, helmet crown and nasal retained. Static review pending; no sprites/deployment."
+}

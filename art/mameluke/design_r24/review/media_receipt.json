@@ -1,0 +1,36 @@
+{
+  "candidate_sha256": "0c4da6f33169eca93dcdb208189c4748c1c8e3d24db01b2db7a68e6ec797d6d0",
+  "views": [
+    {
+      "state": "before",
+      "view": "quarter",
+      "sha256": "34f6d31590fc1fd4a06f7de39a68c0e17619dd781b89afe25fe603d99def57ed"
+    },
+    {
+      "state": "after",
+      "view": "quarter",
+      "sha256": "a6dfebc49f9236679e33bd6ff59478490491c7ceb58db235916a7b4531a617c1"
+    },
+    {
+      "state": "after",
+      "view": "front",
+      "sha256": "91d1b7267646adf65afbf8671e47cf06b32515317dcd8ffa353d2756638887f7"
+    },
+    {
+      "state": "after",
+      "view": "side",
+      "sha256": "66fab030e594f6f0bb706020067e4c6aa087ddbe766115949b9f36bbf8d3d0c7"
+    },
+    {
+      "state": "after",
+      "view": "rear",
+      "sha256": "c59d9f35cc0620d514550aef9062c6f84af03aa6ff931fecad4ee4c3c7842e00"
+    },
+    {
+      "state": "after",
+      "view": "mounted",
+      "sha256": "8dfc96c716a092b0c7adc4d156ae341d69e835f88fb97bcff79dd91f57b834c2"
+    }
+  ],
+  "renderer": "Cycles16 samples, production hoplite-b lights; rejected shield hidden only in unsaved review"
+}
