@@ -2,7 +2,14 @@
 
 ## Current author direction
 
-**Current checkpoint, 2026-10-04:** R15 gold bindings are accepted for the static
+**Current material request, 2026-10-04:** use the latest geometric Arabic textile
+on the padded torso fabric, add AI-generated woven detail and a matte roughness
+map, and tint its ornament in shades of team color. R17 changes only that
+copied 3D fabric branch, preserving R16 equipment/body/poses and original
+gold/metal nodes. Actual red/blue and multi-angle static reviews are pending;
+no sprite packing or game deployment.
+
+**Preserved checkpoint, 2026-10-04:** R15 gold bindings are accepted for the static
 look. R16 corrects the inherited shield hand using the accepted Cataphract R35
 fist/carry and fits the earlier downloaded S2 round shield. Preserve R15 armor,
 R14 helmet/skin and R10 sabre. This remains static appearance work; no animations
