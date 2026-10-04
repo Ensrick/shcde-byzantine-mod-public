@@ -11,11 +11,12 @@ fit its kit. Do not reconstruct a different elbow/leg path merely to fit a tool.
 | Motion | Authoritative source | Status |
 |---|---|---|
 | Existing installed dig/fill | `art/hoplite/actions/b4_dig/dig.json`, `Hoplite_B4_Dig_Phases` | Installed source; knee/back-shield defects reopened by author |
-| Corrected dig/fill | `banks/dig_r1.json`; underlying `art/hoplite/actions/dig_back_fix_r1/dig.json` | Review candidate; not installed or approved |
+| Corrected dig/fill | `banks/dig_r2.json`; underlying `art/hoplite/actions/dig_back_fix_r2/dig.json` | Current review candidate; closer shield fit; not installed or approved |
 | Cheer/victory | `banks/cheer_b3.json`; underlying `art/hoplite/actions/b3/celebrate.json`, `Hoplite_B3_Celebrate_Phases` | Current source unchanged |
 
 The old B2 sprite-config header, B3 shared dig helper, and Vanguard R33 cheer
-are not these current sources. Vanguard R70/R71 were rejected. R72 diagnoses
+are not these current sources. Hoplite R1 shield fit is rejected as floating;
+its body motion is preserved exactly in R2. Vanguard R70/R71 were rejected. R72 diagnoses
 their transfer errors; it is not a replacement clip.
 
 Dig is15 phases ×4updates at40Hz =1.5seconds. Fill uses the same bank in reverse.
@@ -30,7 +31,7 @@ Run from the repository root. Substitute the receiving unit's actual current
 appearance scene, then save to a **new animation-only scene**:
 
 ```powershell
-& 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe' --background -t 2 --factory-startup --python-exit-code 1 art/reference_workflow/cases/vanguard-passing-cut-r69/candidate_v2.blend --python art/shared_motions/apply_human_phase_bank.py -- --bank art/shared_motions/banks/dig_r1.json --out YOUR_NEW_REVIEW_DIR/dig_body.blend --report YOUR_NEW_REVIEW_DIR/transfer.json
+& 'C:/Program Files/Blender Foundation/Blender 4.4/blender.exe' --background -t 2 --factory-startup --python-exit-code 1 art/reference_workflow/cases/vanguard-passing-cut-r69/candidate_v2.blend --python art/shared_motions/apply_human_phase_bank.py -- --bank art/shared_motions/banks/dig_r2.json --out YOUR_NEW_REVIEW_DIR/dig_body.blend --report YOUR_NEW_REVIEW_DIR/transfer.json
 ```
 
 Use `banks/cheer_b3.json` for cheer. Never overwrite the source scene, transfer
@@ -39,6 +40,8 @@ output or a current attack candidate. The tested outputs are under
 the task scripts. All375 dig and200 cheer body matrices are compared to donor
 FK; maximum position errors were0.000287mm /0.000185mm, zero reported angular
 error. This is an exact sampled **body transfer**, not equipped Vanguard QA.
+R2 body phases/evaluated matrices are byte-for-value identical to this tested
+R1 bank; only the back-shield track and socket were refitted.
 
 Vanguard inserted right-arm control parents, so the disposable animation copy
 restores the original FK parents and mutes driving constraints for imported body
@@ -59,7 +62,8 @@ unreported approximate animation.
 The banks include source shovel/soil transforms, visibility and attachment
 metadata. Use those independent tracks together with the body. Dig hides the
 weapon, keeps both original hands on the shaft, and carries the shield on the
-back. R1's shield follows one fixed `spine_03` local matrix throughout the action.
+back. R2's shield follows one fixed `spine_03` local matrix throughout the action,
+with its central bearing region fitted closer to the actual cuirass surface.
 Fit that socket to the receiver's shield geometry/armor; do not copy the Hoplite
 board mesh to a different unit by accident. A stand-off/pitch fit is a unit
 adapter, not a new body motion. Keep fingers from the receiver until its grip
@@ -67,12 +71,13 @@ adapter explicitly selects/checks the shovel pose. Match evaluated body matrices
 before and after fitting, and record any intended pose departure.
 
 For the complete equipped Hoplite source, open
-`art/hoplite/actions/dig_back_fix_r1/out/hoplite_dig_back_fix_r1.blend`.
+`art/hoplite/actions/dig_back_fix_r2/out/hoplite_dig_back_fix_r2.blend`.
 It contains independently keyed body, shovel, shield, soil and visibility tracks,
 all native phases, original fingers and current appearance. Reverse its phase
-order for fill. Review media is in `art/hoplite/review/dig_back_fix_r1_2026-10-03/`.
-R1 still awaits the author's verdict; use the installed B4 source to reproduce
-existing behavior rather than silently treating R1 as approved.
+order for fill. Review media is in `art/hoplite/review/dig_back_fix_r2_2026-10-03/`.
+R2 still awaits the author's verdict; use the installed B4 source to reproduce
+existing behavior rather than silently treating R2 as approved. R1's floating
+shield fit remains rejected history.
 
 ## Publish future shared motions
 

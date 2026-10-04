@@ -1,0 +1,190 @@
+{
+  "request": "The shield is floating over his back",
+  "date": "2026-10-03",
+  "candidate": {
+    "scene": "art\\hoplite\\actions\\dig_back_fix_r2\\out\\hoplite_dig_back_fix_r2.blend",
+    "sha256": "61cff679fe9bc763900f74467f983194bcfdb08f228ff0c5b71d9cf2ac56b61c",
+    "motion_source_sha256": "3adebb56d44dc05eb8d741163e6b7f8bf5925f54d7a445244846a229209d23ac"
+  },
+  "R1_body_and_nonshield_motion_preserved": true,
+  "checks": {
+    "fit_checks.json": "91bf4dde285515843d48c0877952dff9e09dddcb910ac8eeda90538de8094569",
+    "saved_checks.json": "8870fec1c4111c5d45c4320b9baba1c0f3306e75ed4612868d9aa29ff828c4cc"
+  },
+  "dependencies": {
+    "art\\hoplite\\actions\\dig_back_fix_r2\\compose.py": "527457b395aafe899b454f01981b8093491c9cb70bd50d7d04ebadd2ea1c0a7c",
+    "art\\hoplite\\actions\\dig_back_fix_r2\\fit.py": "90ee22ca5570294fd5d55cd5368601c1f0dfcea7cc999b6cfccec9c50c8d8a04",
+    "art\\hoplite\\actions\\dig_back_fix_r2\\freeze.py": "ba89d2fbe165dca406b43f9de380c3feb50f9c191b214f5c15009758f92fd291",
+    "art\\hoplite\\actions\\dig_back_fix_r2\\inspect.py": "135c1d7fe44c362a63cbd37a6c9cb5db7c5aa9798fe73684eba7599e917533d3",
+    "art\\hoplite\\actions\\dig_back_fix_r2\\render.py": "e6e64f5d063a48e1139a9ce7f3efd7e862fc0eef13fcdc2fdcedfa10a97f4a4d",
+    "art\\hoplite\\actions\\dig_back_fix_r2\\verify.py": "054ce091ce6a1a5415b7192526899beba7b7574d78e4e966191ed84d0cd528e4",
+    "art\\hoplite\\actions\\dig_back_fix_r1\\render.py": "f22fa41d4fafa49a0736450ed7d2ea2e1cdad5814d42c37e4ae5e6028aef3625",
+    "art\\hoplite\\actions\\dig_back_fix_r1\\compose.py": "a015ddcb91c9908d37f3a952c3a51ec41b85d2cf8e2480d554cb2397afd1ddc0",
+    "art\\hoplite\\actions\\dig_back_fix_r1\\verify.py": "8ed5919bfef7bdd26ab3c618db44cdc029cefd5ff0b44c1d186ed4a282e2db6f",
+    "art\\hoplite\\actions\\dig_back_fix_r1\\dig.json": "faa064c4452fcf909e2a9884fbbf3ce3e2456627ccdd04d2f3dc39225e88e931",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "runtime\\preview\\tools\\render_hoplite_b3.py": "0d41a227d42be43b2e79d77e0b231f279394ec46f4e26b016c3094b712b864ab",
+    "art\\shared_motions\\export_human_phase_bank.py": "ae61ddf0a819ef70b53d80380dd2a2d90179366114cce016ba6daa7bbea5e79f"
+  },
+  "review": {
+    "status": "candidate pending author review; not installed",
+    "movies": {
+      "hoplite_dig_r2.gif": {
+        "sha256": "21239c3be9df7b6d9e336f193f2ce4988b13589db017a2d17f4345eb4177326b",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 305998
+      },
+      "hoplite_fill_r2.gif": {
+        "sha256": "613f9cd63a1dc99af0eb6e865c1d248fad52e458312104a9b1e075835e5a7872",
+        "duration_ms": 1500,
+        "phase_order": [
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 304784
+      },
+      "hoplite_dig_rear_r2.gif": {
+        "sha256": "e77540ec9a374b7ccd993d2d89fff282f55300097c3d4a82cde1cbe693692b6d",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 183135
+      },
+      "hoplite_dig_before_after_r2.gif": {
+        "sha256": "06e85d6a488ff4f287df0646bc306eab46a91f09af0eb2a0b92d60eb9198eb01",
+        "duration_ms": 1500,
+        "phase_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "decoded_pixels_verified": true,
+        "bytes": 318390
+      }
+    },
+    "sheets": [
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_back_fix_r2_2026-10-03\\all_phases_game.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_back_fix_r2_2026-10-03\\all_phases_side.jpg",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\review\\dig_back_fix_r2_2026-10-03\\all_phases_rear.jpg"
+    ],
+    "source_scene": "actions/dig_back_fix_r1/out/hoplite_dig_back_fix_r2.blend"
+  },
+  "actual_visual_review": [
+    "Matched R1/R2 phase8 side and rear pixels opened",
+    "All15 side/rear/game phase sheets opened; board is visibly closer to cuirass and follows torso through throw/recovery",
+    "GIF decoded pixels, all phase holds, native duration and unclipped crops checked; full-speed author acting verdict pending"
+  ],
+  "shared_bank": {
+    "bank": "art/shared_motions/banks/dig_r2.json",
+    "bank_sha256": "af40973069e0c00d536315d235ff172c327273aa4b7489cf78845af2aec09fc8",
+    "source": "art/hoplite/actions/dig_back_fix_r2/dig.json",
+    "source_sha256": "3adebb56d44dc05eb8d741163e6b7f8bf5925f54d7a445244846a229209d23ac",
+    "action": "SharedHuman_Dig_R2_Phases",
+    "phase_count": 15,
+    "status": "current review candidate; shield moved closer; body unchanged from R1; not installed",
+    "fps": 40,
+    "updates_per_entry": 4,
+    "playback": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "fill_playback": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "author_review": "pending",
+  "installed": false,
+  "game_launched": false,
+  "limitations": [
+    "Ray gap measured at explicit actual cuirass back anchors; not whole-board contact.",
+    "Central bearing patch nearest distances are separate from upper-rim proximity.",
+    "Triangle pairs sampled at15 held native poses; continuous collisions and containment not certified."
+  ]
+}

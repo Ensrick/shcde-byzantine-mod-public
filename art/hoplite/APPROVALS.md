@@ -679,3 +679,20 @@ and separate prop tracks. Both R1 dig and B3 cheer passed sampled exact body
 transfers to isolated R69 Vanguard scenes; unit-specific equipment/cloth fitting
 and equipped Vanguard review remain separate. Production control rigs and
 accepted attacks were not changed by these disposable FK adaptations.
+
+### Dig shield back fit R2 — 2026-10-03
+
+Author: "The shield is floating over his back." R1 shield placement is REJECTED;
+its knee/body correction remains a checkpoint, without a new author approval.
+R2 refits the existing shield against actual posed cuirass surfaces with one
+constant spine_03 mount. Central proxy bearing clearance averages203.06mm in
+R1 versus39.68mm in R2, maximum56.49mm; this measures sampled proxies, not a
+uniform whole-board skin gap. Zero shield/body/helmet/shovel triangle crossings
+at15 native poses. Body, fingers, tools, soil and timing are unchanged from R1.
+
+Fresh saved-scene checks passed375 body and135 prop matrices;21 original meshes,
+65 original rest bones and9 original actions retained. All15 poses inspected in
+game/side/rear views, with full dig/fill loops and matched R1/R2 comparison.
+Review: `review/dig_back_fix_r2_2026-10-03/`. Shared catalog now points to
+`art/shared_motions/banks/dig_r2.json`; reusable body matrices equal R1 exactly.
+R2 author verdict PENDING. No sprite export, installation or game launch.

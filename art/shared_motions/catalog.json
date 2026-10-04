@@ -54,7 +54,7 @@
       "source_sha256": "faa064c4452fcf909e2a9884fbbf3ce3e2456627ccdd04d2f3dc39225e88e931",
       "action": "SharedHuman_Dig_R1_Phases",
       "phase_count": 15,
-      "status": "candidate pending author review; not installed",
+      "status": "shield mount REJECTED as floating; preserved body checkpoint; do not promote this equipment fit",
       "fps": 40,
       "updates_per_entry": 4,
       "playback": [
@@ -137,7 +137,53 @@
         ]
       ],
       "fill_playback": null
+    },
+    "dig_r2": {
+      "bank": "art/shared_motions/banks/dig_r2.json",
+      "bank_sha256": "af40973069e0c00d536315d235ff172c327273aa4b7489cf78845af2aec09fc8",
+      "source": "art/hoplite/actions/dig_back_fix_r2/dig.json",
+      "source_sha256": "3adebb56d44dc05eb8d741163e6b7f8bf5925f54d7a445244846a229209d23ac",
+      "action": "SharedHuman_Dig_R2_Phases",
+      "phase_count": 15,
+      "status": "current review candidate; shield moved closer; body unchanged from R1; not installed",
+      "fps": 40,
+      "updates_per_entry": 4,
+      "playback": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "fill_playback": [
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
     }
   },
-  "legacy_warning": "sm_dig.py and dig_sentinel.json use B3; do not use as current Hoplite authority. Body motion and kit adapters are separate."
+  "legacy_warning": "sm_dig.py and dig_sentinel.json use B3; do not use as current Hoplite authority. Body motion and kit adapters are separate.",
+  "current_dig_review_candidate": "dig_r2"
 }
