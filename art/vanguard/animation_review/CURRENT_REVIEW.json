@@ -2980,12 +2980,24 @@
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-r81\\vanguard_step_followthrough_r81.blend",
     "sha256": "0bb15d014b7990bb374ae599ceffd09383e3c91c956f3b67fbafa006b07c29ac",
     "action": "Vanguard_R81_Forward_Step_Untwisted_Throw",
-    "status": "Forward throwing step and continuous hinged follow-through; current saved checks and complete two-view renders inspected; author review pending",
+    "status": "Author reports continued joint spin; cumulative roll diagnosis rejects R81 return; R82 correction pending review",
     "installed_in_game": false,
     "manifest": "javelin_step_followthrough_r81/manifest.json",
     "preview_gifs": [
       "javelin_step_followthrough_r81/vanguard_backstep_throw_quarter.gif",
       "javelin_step_followthrough_r81/vanguard_backstep_throw_throw_side.gif"
+    ]
+  },
+  "javelin_joint_roll_review_r82": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-r82\\vanguard_joint_roll_r82.blend",
+    "sha256": "59fb9001f96d9057aab9f517ed844e2cb6eba871c01296b44122965242cf6517",
+    "action": "Vanguard_R82_Neutral_Carry_No_Unwind_Throw",
+    "manifest": "javelin_joint_roll_r82/manifest.json",
+    "status": "New lowered carry and coherent raise/lower/recovery; sampled saved checks and complete two-view renders inspected; author review pending",
+    "installed_in_game": false,
+    "preview_gifs": [
+      "javelin_joint_roll_r82/vanguard_backstep_throw_quarter.gif",
+      "javelin_joint_roll_r82/vanguard_backstep_throw_throw_side.gif"
     ]
   }
 }
