@@ -2,6 +2,12 @@
 
 ## Current author direction
 
+**Current checkpoint, 2026-10-04:** R15 gold bindings are accepted for the static
+look. R16 corrects the inherited shield hand using the accepted Cataphract R35
+fist/carry and fits the earlier downloaded S2 round shield. Preserve R15 armor,
+R14 helmet/skin and R10 sabre. This remains static appearance work; no animations
+or sprite deployment. Older entries below describe the bounded review history.
+
 **Latest weapon correction:** the scimitar is backwards in the hand. R9 reverses
 the complete sabre 180 degrees about its actual longitudinal grip axis, keeping
 the hand pose, handle center, native hand parent and all R8 art unchanged. Static
@@ -84,14 +90,21 @@ authorize new animation authoring or replacing the two source units.
 
 ## Latest bounded design corrections
 
+R16 (`design_r16/`) transfers only the corrected Cataphract shield-side fist,
+left-hand mask/skinning, wrist calibration and forearm roll to matching native
+topology/rig. Keep original shoulder/elbow/wrist positions and unrelated poses.
+Fit the original four-part S2 shield at 60 cm diameter with original PBR maps;
+repair its imported constant transparency on a copy. Multi-angle equipped and
+unobstructed hand/arm review pending. This is not complete action validation.
+
 R15 (`design_r15/`) follows the author's acceptance of R14's helmet, skin and
 armor appearance: turn the armor's leather edging into gold trim. Copy the
 chest/shoulder and limb materials; select original brown bindings/lacing near
 plate metal in verified UV fields. Preserve dark plates and padded cloth.
 Give five separate horse-armor hem/seam meshes matching gold edging. Source
 normal detail, geometry, UVs, weights, transforms, both rig poses and all
-unrelated materials survive save/reopen checks. Static author review pending;
-no new actions, sprite export or deployment.
+unrelated materials survive save/reopen checks. Static appearance accepted
+2026-10-04; no new actions, sprite export or deployment.
 
 R14 (`design_r14/`) follows the author's acceptance of the R13 nasal correction:
 darken the skin further and lower the helmet a little more. Translate the
