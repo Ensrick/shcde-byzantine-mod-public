@@ -16,7 +16,7 @@ using System.Runtime.InteropServices;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// Lets the Icon Bearer's aura lower burns: the damage a unit takes from standing in fire (pitch,
+    /// Shared fire hook: applies exact Siphoner resistance/stream damage and lets the Icon Bearer's aura lower burns: the damage a unit takes from standing in fire (pitch,
     /// burning ground, spreading fire, the Fire Thrower's and our Fire Siphoner's flames, oil fires,
     /// burning-building embers). Every burn goes through one native routine, FUN_180192400: the fire
     /// object's tick FUN_180099420 calls FUN_18009e030, which calls it once per unit on the burning
@@ -27,8 +27,8 @@ namespace ByzantineUnits
     /// subtraction itself: "mov r8d, [rbx+0xA20]; sub r8d, ecx; mov [rbx+0xA20], r8d". There ECX is
     /// the final amount of this burn (after the Script Extender's table and the native half-damage
     /// flag) and RBX is the unit manager plus 0x490 times the unit ID, so the unit's record is at
-    /// RBX + 0x65C and its HP at +0x3C4. The hook lowers ECX when IconBearerAura says the unit is in
-    /// an aura. It does not overlap the Script Extender's patch (0x1924B0-0x1924BE) and uses the same
+    /// RBX + 0x65C and its HP at +0x3C4. The hook changes ECX for a scoped exact stream victim or a resistant exact Siphoner,
+    /// then applies the optional IconBearerAura reduction. It does not overlap the Script Extender's patch (0x1924B0-0x1924BE) and uses the same
     /// public RedBird API the Script Extender uses for its own context hooks (DetourManager.cs:35-66).
     ///
     /// Guards, each failing closed so every burn stays stock: the loaded CrusaderDE.dll file must
@@ -39,7 +39,7 @@ namespace ByzantineUnits
     /// own TryGetUnitById to exactly RBX + 0x65C.
     ///
     /// The callback never throws into native code: it catches everything and then returns with ECX
-    /// unchanged. While no tagged Icon Bearer is on the map it returns after one check.
+    /// unchanged. All three adjustments leave untagged ordinary units unchanged outside a stream or aura.
     /// </summary>
     internal sealed unsafe class FireDamageHook : IDisposable
     {
@@ -55,6 +55,11 @@ namespace ByzantineUnits
 
         private readonly ManualLogSource log;
         private readonly IconBearerAura aura;
+        private readonly UnitPlacement placement;
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate long BurnDelegate(IntPtr manager, int victim, int player, int half);
+        private readonly BurnDelegate burn;
+        [ThreadStatic] private static int streamVictim, streamGlobal, streamAmount;
         private readonly ulong manager;
         private readonly ContextHookDelegate callback;
         private readonly HookHandle<X64InlineHook> handle = new HookHandle<X64InlineHook>();
@@ -62,10 +67,11 @@ namespace ByzantineUnits
         private readonly HookTransaction transaction;
         private bool warned, disposed;
 
-        internal FireDamageHook(ManualLogSource log, IconBearerAura aura, IntPtr imageBase, ReadOnlySpan<byte> image)
+        internal FireDamageHook(ManualLogSource log, IconBearerAura aura, UnitPlacement placement, IntPtr imageBase, ReadOnlySpan<byte> image)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
-            this.aura = aura ?? throw new ArgumentNullException(nameof(aura));
+            this.aura = aura;
+            this.placement = placement ?? throw new ArgumentNullException(nameof(placement));
             NativeGuard.RequirePinnedDll(imageBase);
             NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256, "the fire routine");
             var live = new byte[SiteBytes.Length];
@@ -73,6 +79,7 @@ namespace ByzantineUnits
             if (!live.SequenceEqual(SiteBytes))
                 throw new InvalidOperationException("The fire damage site at 0x1924DC is not the unpatched native code.");
             manager = unchecked((ulong)imageBase.ToInt64()) + UnitManagerRva;
+            burn = Marshal.GetDelegateForFunctionPointer<BurnDelegate>(IntPtr.Add(imageBase, FunctionRva));
             callback = OnBurn;
             region = ScanRegion.FromModule(imageBase, "CrusaderDE.dll (ByzantineUnits fire aura)");
             transaction = new HookTransaction(region, null, new HookTransactionOptions
@@ -109,18 +116,23 @@ namespace ByzantineUnits
             try
             {
                 X64SmartCPUContext* registers = context.Pointer;
-                if (registers == null || !aura.HasSources) return; // the cached bearer list first
+                if (registers == null) return;
                 int amount = (int)(uint)registers->RCX;
                 if (amount <= 0) return;
-                aura.CountBurnChecked();
+                aura?.CountBurnChecked();
                 ulong record = registers->RBX;
-                if (record < manager || (record - manager) % UnitRecordSize != 0) { aura.CountBurnRejected(); return; }
+                if (record < manager || (record - manager) % UnitRecordSize != 0) { aura?.CountBurnRejected(); return; }
                 ulong id = (record - manager) / UnitRecordSize;
                 if (id < GameUnitManager.FirstLiveUnitId || id > GameUnitManager.LastLiveUnitId ||
                     !GameUnitManagerAPI.Instance.TryGetUnitById((int)id, out GameUnit* unit) ||
-                    (ulong)unit != record + UnitArrayOffset) { aura.CountBurnRejected(); return; }
+                    (ulong)unit != record + UnitArrayOffset) { aura?.CountBurnRejected(); return; }
                 int scaled = amount;
-                if (!aura.TryScaleBurn((int)id, ref scaled) || scaled == amount) return;
+                if ((int)id == streamVictim && unit->r_GlobalId == (uint)streamGlobal && streamAmount > 0)
+                    scaled = streamAmount;
+                if (!GameNetworkAPI.IsMultiplayerGame() && placement.IsLiveFireSiphoner((int)id, (int)unit->r_GlobalId, out _))
+                    scaled = AuraRule.Scale(scaled, FireStreamRule.DamageTakenPercent);
+                aura?.TryScaleBurn((int)id, ref scaled);
+                if (scaled == amount) return;
                 registers->RCX = (uint)scaled;
             }
             catch (Exception ex)
@@ -133,6 +145,21 @@ namespace ByzantineUnits
                 }
                 catch { /* Nothing may reach the native routine. */ }
             }
+        }
+
+        // Engine thread only. Calling the game's routine preserves fire deaths, attribution,
+        // health bars and cleanup. A scoped override affects only this exact victim's subtraction.
+        internal void ApplyStreamBurn(int victim, int global, int player, int amount)
+        {
+            if (disposed || amount <= 0 || !GameUnitManagerAPI.Instance.TryGetUnitById(victim, out GameUnit* unit) ||
+                unit == null || unit->r_GlobalId != (uint)global || unit->r_AliveState != SHCDESE.Interop.Enums.AliveState.IsAlive) return;
+            int oldVictim = streamVictim, oldGlobal = streamGlobal, oldAmount = streamAmount;
+            try
+            {
+                streamVictim = victim; streamGlobal = global; streamAmount = amount;
+                burn(new IntPtr(unchecked((long)manager)), victim, player, 0);
+            }
+            finally { streamVictim = oldVictim; streamGlobal = oldGlobal; streamAmount = oldAmount; }
         }
 
         public void Dispose()

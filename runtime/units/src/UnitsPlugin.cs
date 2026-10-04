@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.39";
+        public const string Version = "0.1.41";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -43,6 +43,7 @@ namespace ByzantineUnits
         private static AuraRing auraRing;
         private static VanguardPitchScoop pitchScoop;
         private static FireSiphonerFlames siphonFlames;
+        private static FireSiphonerCombat siphonCombat;
         private static bool flamePreview;
         private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
@@ -78,8 +79,8 @@ namespace ByzantineUnits
                 "ditch tile ahead. Singleplayer only. false = they walk over it; a Vanguard a save left mid-scoop still goes " +
                 "back to idle. Takes effect at the next game start.").Value;
             flamePreview = Config.Bind("FireSiphoner", "FlamePreview", true,
-                "First in-game flame stream test: a separate native 2D effect on exact-tagged Fire Siphoners. " +
-                "Damage and ignition still use their native Fire Thrower projectile; continuous stream damage is pending. " +
+                "Separate native 2D flame stream, line damage, ground ignition and fire resistance on exact-tagged Fire Siphoners. " +
+                "Singleplayer only; if native guards fail, the carrier's normal attack remains. " +
                 "Takes effect at the next game start.").Value;
             if (!master.Value)
             {
@@ -217,6 +218,16 @@ namespace ByzantineUnits
                 // The Icon Bearer's aura (AuraRule); a gameplay rule, so art or no art.
                 if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);
                 else logSource.LogInfo("Icon Bearer aura switched off in the config; units take stock damage.");
+                if (siphonFlames != null)
+                {
+                    try
+                    {
+                        if (fireHook == null) fireHook = new FireDamageHook(logSource, auraBurns ? aura : null, placement, libraryHandle, originalImage);
+                        siphonCombat = new FireSiphonerCombat(logSource, placement, fireHook, siphonFlames, libraryHandle, originalImage);
+                        siphonFlames.Combat = siphonCombat;
+                    }
+                    catch (Exception ex) { logSource.LogError("Fire Siphoner stream combat unavailable; carrier grenade retained. " + ex); }
+                }
                 // Vanguards scoop up enemy pitch as the Demolisher does (PitchScoopRule). Always
                 // installed: with the switch off it only returns a Vanguard a save left mid-scoop to idle.
                 StartPitchScoop(logSource, libraryHandle, originalImage);
@@ -251,6 +262,8 @@ namespace ByzantineUnits
                 // A failed start must not leave the save handler or the editor detours behind.
                 siphonFlames?.Dispose();
                 siphonFlames = null;
+                siphonCombat?.Dispose();
+                siphonCombat = null;
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
                 armorOrders?.Dispose();
@@ -310,7 +323,7 @@ namespace ByzantineUnits
                 {
                     try
                     {
-                        fireHook = new FireDamageHook(logSource, aura, libraryHandle, originalImage);
+                        fireHook = new FireDamageHook(logSource, aura, placement, libraryHandle, originalImage);
                         burns = $"lowered too, through the plugin's hook at 0x{FireDamageHook.SiteRva:X}";
                     }
                     catch (Exception ex) { burns = "stock, the fire hook is unavailable (" + ex.Message + ")"; }

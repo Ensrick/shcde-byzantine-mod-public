@@ -45,6 +45,8 @@
     <Compile Include="..\src\SlotRemap.cs" Link="SlotRemap.cs" />
     <Compile Include="..\src\FireSiphonerAnimation.cs" Link="FireSiphonerAnimation.cs" />
     <Compile Include="FireSiphonerAnimationChecks.cs" />
+    <Compile Include="FireStreamChecks.cs" />
+    <Compile Include="../src/FireStreamRule.cs" Link="FireStreamRule.cs" />
     <Compile Include="..\src\RelaxedIdle.cs" Link="RelaxedIdle.cs" />
     <Compile Include="..\src\MoatRule.cs" Link="MoatRule.cs" />
     <Compile Include="..\src\AuraRule.cs" Link="AuraRule.cs" />

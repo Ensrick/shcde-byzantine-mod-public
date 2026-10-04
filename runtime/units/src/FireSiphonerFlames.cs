@@ -14,8 +14,8 @@ using UnityEngine;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// First installed VFX test. Native projectile release triggers a separate 2D stream.
-    /// Native firepot flight, impact, damage, ignition and ownership are retained unchanged.
+    /// Separate 2D native-fire sprites triggered by the exact unit's release.
+    /// FireSiphonerCombat supplies replaced releases; Post observes native fallback shots.
     /// This deliberately does not install the uncalibrated experimental WorldStream controller.
     /// </summary>
     internal sealed class FireSiphonerFlames : IDisposable
@@ -25,7 +25,8 @@ namespace ByzantineUnits
         private const int FireGm = 118, MaxEmitters = 64;
         private readonly ManualLogSource log;
         private readonly UnitPlacement placement;
-        private readonly FlameProfile profile = new FlameProfile();
+        private readonly FlameProfile profile = CreateProfile();
+        internal FireSiphonerCombat Combat;
         private readonly Dictionary<int, Socket> sockets = new Dictionary<int, Socket>();
         private readonly Dictionary<int, Emitter> emitters = new Dictionary<int, Emitter>();
         private readonly List<int> removed = new List<int>();
@@ -53,8 +54,7 @@ namespace ByzantineUnits
                 subscriptions.Add(MapLoaderR3EventHooks.OnStartMap.Observable.Subscribe(_ => Reset()));
             }
             catch { Dispose(); throw; }
-            log.LogInfo("Fire Siphoner flame preview armed: native projectile release -> separate body_fire sprites at the displayed nozzle. " +
-                "Native Fire Thrower projectile/damage/ignition retained; continuous stream hits NOT enabled.");
+            log.LogInfo("Fire Siphoner visual armed: larger separate body_fire stream at the displayed nozzle; combat backend initializes next.");
         }
 
         private void ReadSockets()
@@ -83,25 +83,38 @@ namespace ByzantineUnits
             if (sockets.Count < 768) throw new InvalidDataException("Incomplete firing socket bank.");
         }
 
-        // Engine thread: copy IDs only. No Unity access, projectile mutation or native damage calls.
+        // Engine thread: observe native fallback shots. Replaced shots call CaptureRelease directly.
         private void OnRelease(ProjectileSpawnEventArgs args)
         {
             try
             {
                 if (disposed || failed || args == null || args.Phase != EventHookPhase.Post ||
-                    args.ProjectileType != ProjectileType.ArabGrenadierOrBedouinAmbusherOrDiseaseCloud ||
+                    ((int)args.ProjectileType != 0x22 && (int)args.ProjectileType != 0x24) ||
                     !placement.TryReadTag(args.SourceUnitId, out int global, out UnitVariant variant, out _, out _) ||
                     variant.Key != Key || !placement.IsLiveFireSiphoner(args.SourceUnitId, global, out _)) return;
-                lock (pendingGate)
-                {
-                    if (pending.Count >= 128) return;
-                    pending.Enqueue(new Release(args.SourceUnitId, global, UnitSprites.SimulationTick, generation));
-                }
+                CaptureRelease(args.SourceUnitId, global, UnitSprites.SimulationTick);
                 long count = Interlocked.Increment(ref releases);
                 if (count <= 3) log.LogInfo("Fire Siphoner flame: native release captured for exact global " + global + ", count " + count + ".");
             }
             catch (Exception ex) { log.LogWarning("Fire Siphoner release observation failed; native attack remains intact. " + ex.Message); }
         }
+
+        // Called before the native grenade is suppressed; failure leaves that shot native.
+        internal bool CaptureRelease(int unit, int global, long tick)
+        {
+            lock (pendingGate)
+            {
+                if (disposed || failed || pending.Count >= 128) return false;
+                pending.Enqueue(new Release(unit, global, tick, generation));
+                return true;
+            }
+        }
+
+        private static FlameProfile CreateProfile() => new FlameProfile
+        {
+            BurstTicks = FireStreamRule.EmitTicks, Speed = 9.65,
+            WidthStartPixels = 12, WidthEndPixels = 48, LengthStartPixels = 28, LengthEndPixels = 64,
+        };
 
         private void Reset()
         {
@@ -116,7 +129,7 @@ namespace ByzantineUnits
             catch (Exception ex)
             {
                 failed = true; ClearEmitters();
-                log.LogError("Fire Siphoner flame preview stopped for this session; native combat retained. " + ex);
+                log.LogError("Fire Siphoner visual stopped for this session; future releases retain native attacks. " + ex);
             }
         }
 
@@ -134,7 +147,7 @@ namespace ByzantineUnits
             // runs inside that engine lock and acquires pendingGate in the opposite order.
             foreach (Release release in queued)
             {
-                if (release.Generation != epoch || tick < release.Tick || tick - release.Tick >= profile.BurstTicks ||
+                if (release.Generation != epoch || tick < release.Tick || tick - release.Tick >= profile.BurstTicks + profile.LifetimeTicks ||
                     !placement.IsLiveFireSiphoner(release.Unit, release.Global, out _)) continue;
                 if (!emitters.TryGetValue(release.Unit, out Emitter emitter))
                 {
@@ -180,6 +193,9 @@ namespace ByzantineUnits
                     SpriteRenderer renderer = emitter.Pool[i];
                     if (i >= emitter.Samples.Count) { renderer.enabled = false; continue; }
                     FlameParticle p = emitter.Samples[i];
+                    if (Combat != null && Combat.TryGetStop(pair.Key, emitter.Global, emitter.Started, out double stop) &&
+                        p.Age * (double)FireStreamRule.RangeFine / FireStreamRule.TravelTicks > stop)
+                    { renderer.enabled = false; continue; }
                     // Use the game's sprite AND material route, including its texture selection/fog shader.
                     SpriteMapping.SetBodySprite(renderer, FireGm, p.Sprite + 1, 0, false, 0, 0);
                     Sprite sprite = renderer.sprite;
@@ -201,7 +217,7 @@ namespace ByzantineUnits
                 {
                     firstDraw = true;
                     log.LogInfo("Fire Siphoner flame: first native 2D stream drawn, displayed art slot " + slot +
-                        ", global " + emitter.Global + ". Wall occlusion/timing require author QA; native impact still handles combat.");
+                        ", global " + emitter.Global + ". Stream combat/occlusion require author QA.");
                 }
             }
             foreach (int id in removed) { emitters[id].Dispose(); emitters.Remove(id); }
@@ -238,7 +254,7 @@ namespace ByzantineUnits
             internal Vector3 Nozzle;
             internal Vector2 Axis;
             internal SpriteRenderer[] Pool;
-            internal readonly FlameProfile Profile = new FlameProfile();
+            internal readonly FlameProfile Profile = CreateProfile();
             internal readonly List<FlameParticle> Samples = new List<FlameParticle>(40);
             private GameObject root;
             internal void Create()

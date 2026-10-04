@@ -60,6 +60,7 @@ internal static class Program
         CheckIdentities();
         CheckSlotRemap();
         FireSiphonerAnimationChecks.Check(Report);
+        FireStreamChecks.Check(game, units, Report);
         CheckRelaxedIdle();
         CheckMoatRule(units);
         CheckAuraRule();
@@ -821,24 +822,23 @@ internal static class Program
         Report(hook.Contains("NativeGuard.RequirePinnedDll(imageBase);") &&
                hook.Contains("NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256,") &&
                hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
-               hook.Contains("(ulong)unit != record + UnitArrayOffset) { aura.CountBurnRejected(); return; }") &&
+               hook.Contains("(ulong)unit != record + UnitArrayOffset) { aura?.CountBurnRejected(); return; }") &&
                hook.Contains("FailureMode = TransactionFailureMode.RollbackAndThrow,") &&
                hook.Contains("Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX,") &&
                hook.Contains("HookTarget.FromRva(SiteRva)") && hook.Contains("registers->RCX = (uint)scaled;"),
             "Aura fire hook: the DLL's SHA-256, the fire routine's bytes and the unpatched site are checked first, each burn's " +
             "unit must resolve through TryGetUnitById to the hooked record, and only ECX, this burn, is changed");
-        Report(hook.Contains("if (registers == null || !aura.HasSources) return; // the cached bearer list first") &&
+        Report(hook.Contains("if (registers == null) return;") && hook.Contains("aura?.TryScaleBurn((int)id, ref scaled);") &&
                Regex.IsMatch(hook, @"catch \(Exception ex\)\s*\{\s*try\s*\{.*?\}\s*catch \{ /\* Nothing may reach the native routine\. \*/ \}",
                    RegexOptions.Singleline) &&
                aura.Contains("try { log.LogWarning(message + \" \" + ex); }"),
-            "Aura fire hook: a burn with no Icon Bearer on the map costs one check, and no exception, not even from logging, " +
-            "reaches the native routine; ECX stays as it was");
+            "Shared fire hook: optional aura composes with exact Siphoner resistance; no exception, even from logging, reaches native code");
         Report(ring.Contains("RowBase + RowStride * tile.row + GroundSlot") && ring.Contains("RowBase = -20000, RowStride = 49, GroundSlot = 1") &&
                ring.Contains("tile == null || tile.buildingHeight > 0f") && ring.Contains("failed = true;"),
             "Aura circle: each piece in its tile row's ground slot (-20000 + 49 x row + 1, under that row's units), never on buildings; " +
             "any failure turns only the circle off");
         Report(plugin.Contains("if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);") &&
-               plugin.Contains("fireHook = new FireDamageHook(logSource, aura, libraryHandle, originalImage);") &&
+               plugin.Contains("fireHook = new FireDamageHook(logSource, aura, placement, libraryHandle, originalImage);") &&
                Regex.Matches(plugin, @"StopAura\(\);").Count == 2 &&
                plugin.Contains("}, () => { auraRing?.LateTick(); siphonFlames?.LateTick(); });") &&
                driver.Contains("private void LateUpdate() => lateTick?.Invoke();"),

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds the committed 0.1.39 runtime and installs only DLL/info for the first flame test.
+Builds the committed 0.1.41 runtime and installs only DLL/info for the Fire Siphoner stream combat test.
 Never launches, closes or controls the game. Refuses an active game; backups and rollback
 cover only the two replaced files and the local receipt. Other art/audio/config stays intact.
 #>
@@ -18,7 +18,7 @@ if ((Get-Sha $atlas) -cne 'A33678A6903D0365542024B742CA048A933A5D1D30F05A20C55CC
     throw 'Installed Fire Siphoner atlas differs from the reviewed nozzle source.'
 }
 $oldInfo = Get-Content -LiteralPath (Join-Path $paths.Target 'info.json') -Raw | ConvertFrom-Json
-if ($oldInfo.Version -notin @('0.1.38','0.1.39')) { throw 'Unexpected runtime version; refusing to overwrite a different update.' }
+if ($oldInfo.Version -notin @('0.1.39','0.1.41')) { throw 'Unexpected runtime version; refusing to overwrite a different update.' }
 if (-not $DryRun) { Assert-GameClosed }
 $sourcePaths = @('runtime/units','runtime/shared','runtime/preview/src','runtime/fire-siphoner-flame/FlamePlan.cs',
     'art/cataphract/lamellar/check_gold_atlases.py','art/cataphract/lamellar/recolor_lamellar.py',
@@ -42,8 +42,8 @@ foreach ($project in @('ByzantineUnits.csproj','checks\UnitsChecks.csproj')) {
 }
 $dll = Join-Path $units 'bin\Release\net481\ByzantineUnits.dll'
 $info = Join-Path $units 'info.json'
-if ([Reflection.AssemblyName]::GetAssemblyName($dll).Version -ne [version]'0.1.39.0' -or
-    (Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version -cne '0.1.39') { throw 'Expected committed 0.1.39.' }
+if ([Reflection.AssemblyName]::GetAssemblyName($dll).Version -ne [version]'0.1.41.0' -or
+    (Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version -cne '0.1.41') { throw 'Expected committed 0.1.41.' }
 $checksDll = Join-Path $units 'checks\bin\Release\net9.0\UnitsChecks.dll'
 $check = Invoke-Native 'dotnet' @($checksDll,$paths.Game,$units,(Join-Path $paths.Target 'units'),'installed')
 [IO.File]::WriteAllText((Join-Path $run 'preflight.log'),$check.Output,$Utf8NoBom)
@@ -56,7 +56,7 @@ Assert-GameClosed
 $before = Read-Record
 if (-not $before -or -not $before.installed) { throw 'Missing existing install receipt.' }
 $receiptHash = Get-Sha $RecordPath
-$backup = New-BackupFolder 'fire-siphoner-flame'
+$backup = New-BackupFolder 'fire-siphoner-stream'
 $changedPaths = @('ByzantineUnits.dll','info.json')
 # Snapshot actual files, rather than assuming previous receipts contain newer work by other chats.
 $unchanged = @(Get-ChildItem -LiteralPath $paths.Target -Recurse -File | Where-Object {
@@ -87,18 +87,18 @@ try {
         [pscustomobject]@{path=$_;sha256=Get-Sha $file.FullName;bytes=$file.Length}
     })
     $before.files = @($before.files | Where-Object { $_.path -notin $changedPaths }) + $entries
-    $before.version = '0.1.39'; $before.sourceCommit = $commit
+    $before.version = '0.1.41'; $before.sourceCommit = $commit
     $before.installedAt = (Get-Date).ToString('o'); $before.buildFolder = $source
-    $before.builtFrom = 'Committed export; DLL/info-only Fire Siphoner 2D flame test; native firepot combat retained'
+    $before.builtFrom = 'Committed export; DLL/info-only Fire Siphoner stream combat; exact grenades replaced, native burn deaths/ground fire'
     $before.gameStarted = $false
-    $event = [pscustomobject]@{at=(Get-Date).ToString('o');sourceCommit=$commit;version='0.1.39';
+    $event = [pscustomobject]@{at=(Get-Date).ToString('o');sourceCommit=$commit;version='0.1.41';
         assemblySha256=Get-Sha $dll;backup=$backup;offlineChecks=$passed;gameStarted=$false;
-        continuousStreamDamage=$false;nativeFirepotCombat=$true;liveAcceptance='pending author test'}
+        continuousStreamDamage=$true;nativeFirepotCombat=$false;rangeTiles=14;fireDamageTakenPercent=25;ignitionPercentPerCell=20;maxIgnitionsPerBurst=2;liveAcceptance='pending author test'}
     $history = @(if ($before.PSObject.Properties['fireSiphonerFlameUpdates']) { $before.fireSiphonerFlameUpdates })
     $before | Add-Member -NotePropertyName fireSiphonerFlameUpdates -NotePropertyValue @($history+$event) -Force
     Write-Json $RecordPath $before
     [IO.File]::WriteAllText((Join-Path $backup 'preflight.log'),$check.Output,$Utf8NoBom)
-    Write-Host "INSTALLED 0.1.39: separate flame test. Backup: $backup"
+    Write-Host "INSTALLED 0.1.41: stream combat test. Backup: $backup"
     Write-Host 'Every other installed troop asset, audio pack, icon and config verified unchanged. Game not launched.'
 }
 catch {
