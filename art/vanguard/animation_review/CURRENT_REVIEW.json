@@ -3005,11 +3005,23 @@
     "sha256": "3bcce9b99ed71334cba8db816f15d249027510df0ce7132f3154e06f5d54665a",
     "action": "Vanguard_R83_Accelerating_Throw",
     "manifest": "javelin_acceleration_r83/manifest.json",
-    "status": "Whole-body path-preserving acceleration; fresh saved checks, full two-view action and critical grip views inspected; author timing review pending",
+    "status": "Author observes end deceleration; full-cycle checks find later speed peaks; R84 peak-at-release timing pending review",
     "installed_in_game": false,
     "preview_gifs": [
       "javelin_acceleration_r83/vanguard_accelerating_throw_quarter.gif",
       "javelin_acceleration_r83/vanguard_accelerating_throw_throw_side.gif"
+    ]
+  },
+  "javelin_release_peak_review_r84": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-r84\\vanguard_release_peak_r84.blend",
+    "sha256": "0f674a2e6e5fbac6d50f2e52f1c45ab2e0f7cd05af054de430d836f9e6294d86",
+    "action": "Vanguard_R84_Peak_At_Release",
+    "manifest": "javelin_release_peak_r84/manifest.json",
+    "status": "Peak-at-release timing; fresh complete saved checks, full two-view action and critical grip views inspected; author review pending",
+    "installed_in_game": false,
+    "preview_gifs": [
+      "javelin_release_peak_r84/vanguard_release_peak_quarter.gif",
+      "javelin_release_peak_r84/vanguard_release_peak_throw_side.gif"
     ]
   }
 }
