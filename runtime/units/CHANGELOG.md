@@ -1,5 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.44 (2026-10-04)
+
+- Correct armor-order group validation to test only the low word of the packed
+  native flag/tile-link field. A live selected Varangian sharing a tile is no
+  longer rejected merely because its high word links another occupant.
+- State: PROPOSED. The isolated native selector passed 60 flag/link/hover/owner
+  cases. The pinned installed 0.1.43 DLL receives exactly two `conv.u2`
+  instructions and version metadata; all 769 other compiled methods are checked
+  unchanged. This preserves the latest installed Medium/Garrison integration.
+  Native Swordsmen, mixed groups, voices, armor recordings and group-size mixing
+  retain their existing rules. Live acceptance remains pending.
+
 ## 0.1.38 and 0.1.39 (installed 2026-10-03), 0.1.32 to 0.1.34
 
 Installed by Codex sessions without changelog entries (audit 2026-10-03, finding docs-truth-07). The receipt

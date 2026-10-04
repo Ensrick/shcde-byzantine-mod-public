@@ -4,5 +4,10 @@
     <OutputType>Exe</OutputType>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
-  <ItemGroup><Compile Include="../src/HurtSoundPolicy.cs" Link="HurtSoundPolicy.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../src/HurtSoundPolicy.cs" Link="HurtSoundPolicy.cs" />
+    <Compile Include="../src/BowShotPolicy.cs" Link="BowShotPolicy.cs" />
+    <Compile Include="../src/RangedHurtPolicy.cs" Link="RangedHurtPolicy.cs" />
+    <Compile Include="../src/SwordShieldPolicy.cs" Link="SwordShieldPolicy.cs" />
+  </ItemGroup>
 </Project>

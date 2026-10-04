@@ -1,7 +1,7 @@
 # A-03: varied combat contact sounds and fewer hurt vocals
 
 Opened 2026-10-01 at the author's request. **Open.** The frequency trial is active;
-the full contact sound design remains unimplemented. Tracked in the project's
+the broader contact sound design remains open. Tracked in the project's
 [issue ledger](../../ISSUES.md), alongside existing audio-family work A-02.
 
 ## Requested behavior
@@ -30,6 +30,18 @@ their actual material when available; other troops need sensible stock fallbacks
   next game start. Acceptance and subjective crowd/duel checks remain pending.
 
 ## Follow-up work and acceptance
+
+2026-10-04 installed 0.1.2 adds the supplied seven sword/wooden-shield effects:
+occasional additional contacts on actual nonfatal sword damage against equipped
+shields, alongside native blade cues. Exact loadouts are read from the installed
+identity owners. Spear, axe and mace attackers are excluded, so existing spear
+audio is not doubled. The same 10% vocal setting is extended to nonfatal native
+projectile pain, including sling stones. Release build, actual native projectile
+emulation, bank/identity/weapon guards and shuffle checks pass. Installation is
+verified, with existing config/bow pack and protected files unchanged; live
+activation and listening remain pending. See
+[implementation details](SWORD_SHIELD_AUDIO.md). Other material families remain
+unimplemented.
 
 - Settle the vocal chance by listening to duels and crowded fights. Consider
   per-victim cooldown and a vocal budget if independent probability still crowds

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param([ValidateRange(0,100)][int]$Percent = 10)
 $ErrorActionPreference = 'Stop'
-if (Get-Process -Name 'Stronghold Crusader Definitive Edition' -ErrorAction SilentlyContinue) {
+if (@(Get-CimInstance Win32_Process -Filter "Name = 'Stronghold Crusader Definitive Edition.exe'").Count -gt 0) {
     throw 'Close the game before adjusting the hurt chance; it takes effect at next start.'
 }
 $receiptPath = Join-Path $PSScriptRoot 'installed.json'

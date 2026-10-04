@@ -1,4 +1,50 @@
-# Melee hurt audio trial
+# Combat audio
+
+**0.1.3 candidate, 2026-10-04:** restore four native bow clips alongside four
+custom clips in one shuffled eight-choice rotation. The latest 0.1.2 log confirms
+192 final Unity calls, 48 per custom recording, zero mismatches and zero missing
+dispatches. The author still reports repetitive sound; listening acceptance remains
+pending. `install.ps1 -FixArmorSelection` also applies the committed, hash-pinned
+Varangian group repair: two low-word conversions and version metadata, preserving
+all 769 other compiled unit methods and the latest Medium/Garrison integration.
+The installer exports the specified commit, builds audio from that export and
+records its sourceCommit. Existing packs/config and unrelated assets are retained.
+
+**2026-10-04: version 0.1.2 installed and verified; next-start live activation/listening pending.**
+The update applies the existing hurt setting (currently 10%) to ordinary
+nonfatal projectile pain as well as melee: arrows, bolts, sling stones and other
+native projectile attacks. It filters the audited native audio tail at RVA
+`0x19376C`, after damage and outside fatal reactions. Zero-health victims,
+special-hit reactions, siege wood impacts and native silent cases stay native.
+An isolated Unicorn harness executed 720 cases through the actual pinned native
+instructions, checking sound banks, target coordinates, BPL suppression, upper
+RBP preservation and no writes to unit state. This is offline evidence; live
+attachment and listening are pending.
+
+The update also adds seven supplied sword/shield contacts at a default 50%
+chance on confirmed nonfatal sword damage against an equipped shield. Existing
+blade sounds continue. Live global IDs and exact Byzantine equipment/loadouts
+are checked; the Sentinel's axe, Cataphract's mace/lance, Hoplite's spear and
+Varangian axe loadouts cannot trigger sword sounds. All seven recordings contain
+one isolated strike and cycle through complete shuffled bags without adjacent
+repeats. See [contact implementation](SWORD_SHIELD_AUDIO.md).
+
+The bow pack is unchanged. The observed game log records 1,088 custom selections,
+272 per recording. Read-only extraction verifies four distinct installed PCMs.
+Those counters precede downstream playback; they do not prove audible variety.
+Version 0.1.2 adds Unity sample-by-sample readback and a final PlayOneShot observer
+logging expected/actual bow clips, PCM identity, volume/pan and dispatch counts,
+including mismatches or selections with no final dispatch. See
+[observed evidence](out/bow_audit/EVIDENCE.md) and [bow details](BOW_AUDIO.md).
+
+Version 0.1.1 introduced four author-supplied bow-release recordings for native and mod
+bow users. They replace the stock release once at its existing timing, preserve
+native volume/pan, and cycle through shuffled bags without adjacent repeats.
+Crossbows retain their distinct releases. Selection activation is confirmed;
+the author reports inadequate audible variety, so final playback remains under
+investigation. See [bow audio details](BOW_AUDIO.md).
+
+## Melee hurt audio trial
 
 Requested on 2026-10-01: ordinary nonfatal melee hurt vocals play with a 25%
 independent chance across units. Existing weapon impacts and death reactions stay
@@ -34,17 +80,28 @@ Build and verify:
 
 ```powershell
 dotnet build runtime/combat-audio/ByzantineCombatAudio.csproj -c Release
-dotnet run --project runtime/combat-audio/checks/Checks.csproj -c Release
+python art/sfx/build_bow_shot_pack.py
+python art/sfx/build_shield_hit_pack.py
+dotnet run --project runtime/combat-audio/checks/Checks.csproj -c Release -- runtime/combat-audio/out/BowShots.dat runtime/combat-audio/out/BowShots.json runtime/combat-audio/out/ShieldHits.dat runtime/combat-audio/out/ShieldHits.json
 python runtime/combat-audio/audit_native.py
+python runtime/combat-audio/audit_ranged.py
+python runtime/combat-audio/audit_bow.py
 ./runtime/combat-audio/install.ps1 -DryRun
 ./runtime/combat-audio/install.ps1
 ```
 
 The installer requires the game closed, backs up prior owned files, verifies all
 other BepInEx files except logs by SHA256, and records `installed.json`. It adds only
-`BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll` and
+`BepInEx/plugins/ByzantineCombatAudio/ByzantineCombatAudio.dll`,
+`BepInEx/plugins/ByzantineCombatAudio/BowShots.dat`,
+`BepInEx/plugins/ByzantineCombatAudio/ShieldHits.dat` and
 `BepInEx/config/ByzantineCombatAudio.cfg`. Existing trial config is preserved on
 subsequent installs. Set `[Audio] NonfatalMeleeHurtPercent = 100` for the native
-baseline at the next game start (no hook installed), `25` for the requested trial,
-or `0` to mute ordinary melee pain vocals. No ranged hurt redesign, new contact
-sounds, speech changes or sound pool changes are included.
+baseline at the next game start (melee and projectile pain hooks bypassed), `25` for
+the original trial, or `0` to mute ordinary nonfatal pain vocals. The historical
+config key remains for compatibility; it controls both melee and projectile pain
+in 0.1.2. `SwordShieldHitPercent` defaults to 50; 0 disables custom shield contacts.
+Bow replacement and final dispatch logging are independent of the hurt setting.
+Audit Python dependencies are local-only: NumPy/UnityPy for the bow resources,
+Capstone/Unicorn for isolated native execution. No game or audible playback is
+started by these scripts.
