@@ -1,0 +1,1354 @@
+[
+  {
+    "object": "Mameluke_Cloth_Waist_Wrap",
+    "visible": false,
+    "vertices": 864,
+    "faces": 768,
+    "materials": [
+      {
+        "name": "Mameluke_Sash_Team_Cloth",
+        "users": 1,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "ShaderNodeBsdfPrincipled",
+            "inputs": [
+              [
+                "Base Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ],
+              [
+                "Metallic",
+                0.0
+              ],
+              [
+                "Roughness",
+                0.8299999833106995
+              ],
+              [
+                "IOR",
+                1.5
+              ],
+              [
+                "Alpha",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Weight",
+                0.0
+              ],
+              [
+                "Diffuse Roughness",
+                0.0
+              ],
+              [
+                "Subsurface Weight",
+                0.0
+              ],
+              [
+                "Subsurface Radius",
+                [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ]
+              ],
+              [
+                "Subsurface Scale",
+                0.05000000074505806
+              ],
+              [
+                "Subsurface IOR",
+                1.399999976158142
+              ],
+              [
+                "Subsurface Anisotropy",
+                0.0
+              ],
+              [
+                "Specular IOR Level",
+                0.5
+              ],
+              [
+                "Specular Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Anisotropic",
+                0.0
+              ],
+              [
+                "Anisotropic Rotation",
+                0.0
+              ],
+              [
+                "Tangent",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Transmission Weight",
+                0.0
+              ],
+              [
+                "Coat Weight",
+                0.0
+              ],
+              [
+                "Coat Roughness",
+                0.029999999329447746
+              ],
+              [
+                "Coat IOR",
+                1.5
+              ],
+              [
+                "Coat Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Coat Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Sheen Weight",
+                0.0
+              ],
+              [
+                "Sheen Roughness",
+                0.5
+              ],
+              [
+                "Sheen Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Emission Color",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Emission Strength",
+                0.0
+              ],
+              [
+                "Thin Film Thickness",
+                0.0
+              ],
+              [
+                "Thin Film IOR",
+                1.3300000429153442
+              ]
+            ],
+            "outputs": []
+          },
+          {
+            "name": "Material Output",
+            "type": "ShaderNodeOutputMaterial",
+            "inputs": [
+              [
+                "Displacement",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Thickness",
+                0.0
+              ]
+            ],
+            "outputs": []
+          },
+          {
+            "name": "SHCDE_Team_Color",
+            "type": "ShaderNodeRGB",
+            "inputs": [],
+            "outputs": [
+              [
+                "Color",
+                [
+                  0.3199999928474426,
+                  0.04500000178813934,
+                  0.06499999761581421,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Noise Texture",
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              [
+                "Vector",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "W",
+                0.0
+              ],
+              [
+                "Scale",
+                250.0
+              ],
+              [
+                "Detail",
+                2.0
+              ],
+              [
+                "Roughness",
+                0.5
+              ],
+              [
+                "Lacunarity",
+                2.0
+              ],
+              [
+                "Offset",
+                0.0
+              ],
+              [
+                "Gain",
+                1.0
+              ],
+              [
+                "Distortion",
+                0.0
+              ]
+            ],
+            "outputs": [
+              [
+                "Fac",
+                0.0
+              ],
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Bump",
+            "type": "ShaderNodeBump",
+            "inputs": [
+              [
+                "Strength",
+                0.25
+              ],
+              [
+                "Distance",
+                0.0007999999797903001
+              ],
+              [
+                "Height",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "SHCDE_Team_Color",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "Noise Texture",
+            "Fac",
+            "Bump",
+            "Height"
+          ],
+          [
+            "Bump",
+            "Normal",
+            "Principled BSDF",
+            "Normal"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "object": "Mameluke_Broad_Folded_Cloth_Wrap_R2",
+    "visible": false,
+    "vertices": 4752,
+    "faces": 4608,
+    "materials": [
+      {
+        "name": "Mameluke_Textured_Folded_Sash_Team",
+        "users": 2,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "ShaderNodeBsdfPrincipled",
+            "inputs": [
+              [
+                "Base Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ],
+              [
+                "Metallic",
+                0.0
+              ],
+              [
+                "Roughness",
+                0.8600000143051147
+              ],
+              [
+                "IOR",
+                1.5
+              ],
+              [
+                "Alpha",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Weight",
+                0.0
+              ],
+              [
+                "Diffuse Roughness",
+                0.0
+              ],
+              [
+                "Subsurface Weight",
+                0.0
+              ],
+              [
+                "Subsurface Radius",
+                [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ]
+              ],
+              [
+                "Subsurface Scale",
+                0.05000000074505806
+              ],
+              [
+                "Subsurface IOR",
+                1.399999976158142
+              ],
+              [
+                "Subsurface Anisotropy",
+                0.0
+              ],
+              [
+                "Specular IOR Level",
+                0.5
+              ],
+              [
+                "Specular Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Anisotropic",
+                0.0
+              ],
+              [
+                "Anisotropic Rotation",
+                0.0
+              ],
+              [
+                "Tangent",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Transmission Weight",
+                0.0
+              ],
+              [
+                "Coat Weight",
+                0.0
+              ],
+              [
+                "Coat Roughness",
+                0.029999999329447746
+              ],
+              [
+                "Coat IOR",
+                1.5
+              ],
+              [
+                "Coat Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Coat Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Sheen Weight",
+                0.0
+              ],
+              [
+                "Sheen Roughness",
+                0.5
+              ],
+              [
+                "Sheen Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Emission Color",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Emission Strength",
+                0.0
+              ],
+              [
+                "Thin Film Thickness",
+                0.0
+              ],
+              [
+                "Thin Film IOR",
+                1.3300000429153442
+              ]
+            ],
+            "outputs": []
+          },
+          {
+            "name": "Material Output",
+            "type": "ShaderNodeOutputMaterial",
+            "inputs": [
+              [
+                "Displacement",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Thickness",
+                0.0
+              ]
+            ],
+            "outputs": []
+          },
+          {
+            "name": "SHCDE_Team_Color",
+            "type": "ShaderNodeRGB",
+            "inputs": [],
+            "outputs": [
+              [
+                "Color",
+                [
+                  0.3199999928474426,
+                  0.04500000178813934,
+                  0.06499999761581421,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Noise Texture",
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              [
+                "Vector",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "W",
+                0.0
+              ],
+              [
+                "Scale",
+                250.0
+              ],
+              [
+                "Detail",
+                2.0
+              ],
+              [
+                "Roughness",
+                0.5
+              ],
+              [
+                "Lacunarity",
+                2.0
+              ],
+              [
+                "Offset",
+                0.0
+              ],
+              [
+                "Gain",
+                1.0
+              ],
+              [
+                "Distortion",
+                0.0
+              ]
+            ],
+            "outputs": [
+              [
+                "Fac",
+                0.0
+              ],
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Bump",
+            "type": "ShaderNodeBump",
+            "inputs": [
+              [
+                "Strength",
+                0.25
+              ],
+              [
+                "Distance",
+                0.0007999999797903001
+              ],
+              [
+                "Height",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Woven_Cloth_Grain",
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              [
+                "Vector",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "W",
+                0.0
+              ],
+              [
+                "Scale",
+                480.0
+              ],
+              [
+                "Detail",
+                2.0
+              ],
+              [
+                "Roughness",
+                0.5
+              ],
+              [
+                "Lacunarity",
+                2.0
+              ],
+              [
+                "Offset",
+                0.0
+              ],
+              [
+                "Gain",
+                1.0
+              ],
+              [
+                "Distortion",
+                0.0
+              ]
+            ],
+            "outputs": [
+              [
+                "Fac",
+                0.0
+              ],
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "inputs": [
+              [
+                "Fac",
+                0.25
+              ],
+              [
+                "Color1",
+                [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              ],
+              [
+                "Color2",
+                [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Bump.001",
+            "type": "ShaderNodeBump",
+            "inputs": [
+              [
+                "Strength",
+                0.18000000715255737
+              ],
+              [
+                "Distance",
+                0.0002500000118743628
+              ],
+              [
+                "Height",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "Noise Texture",
+            "Fac",
+            "Bump",
+            "Height"
+          ],
+          [
+            "SHCDE_Team_Color",
+            "Color",
+            "Mix (Legacy)",
+            "Color1"
+          ],
+          [
+            "Woven_Cloth_Grain",
+            "Fac",
+            "Mix (Legacy)",
+            "Color2"
+          ],
+          [
+            "Mix (Legacy)",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "Bump",
+            "Normal",
+            "Bump.001",
+            "Normal"
+          ],
+          [
+            "Woven_Cloth_Grain",
+            "Fac",
+            "Bump.001",
+            "Height"
+          ],
+          [
+            "Bump.001",
+            "Normal",
+            "Principled BSDF",
+            "Normal"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "object": "Mameluke_Fitted_Tapered_Sash_R4",
+    "visible": true,
+    "vertices": 4752,
+    "faces": 4608,
+    "materials": [
+      {
+        "name": "Mameluke_Textured_Folded_Sash_Team",
+        "users": 2,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "ShaderNodeBsdfPrincipled",
+            "inputs": [
+              [
+                "Base Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ],
+              [
+                "Metallic",
+                0.0
+              ],
+              [
+                "Roughness",
+                0.8600000143051147
+              ],
+              [
+                "IOR",
+                1.5
+              ],
+              [
+                "Alpha",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Weight",
+                0.0
+              ],
+              [
+                "Diffuse Roughness",
+                0.0
+              ],
+              [
+                "Subsurface Weight",
+                0.0
+              ],
+              [
+                "Subsurface Radius",
+                [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ]
+              ],
+              [
+                "Subsurface Scale",
+                0.05000000074505806
+              ],
+              [
+                "Subsurface IOR",
+                1.399999976158142
+              ],
+              [
+                "Subsurface Anisotropy",
+                0.0
+              ],
+              [
+                "Specular IOR Level",
+                0.5
+              ],
+              [
+                "Specular Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Anisotropic",
+                0.0
+              ],
+              [
+                "Anisotropic Rotation",
+                0.0
+              ],
+              [
+                "Tangent",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Transmission Weight",
+                0.0
+              ],
+              [
+                "Coat Weight",
+                0.0
+              ],
+              [
+                "Coat Roughness",
+                0.029999999329447746
+              ],
+              [
+                "Coat IOR",
+                1.5
+              ],
+              [
+                "Coat Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Coat Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Sheen Weight",
+                0.0
+              ],
+              [
+                "Sheen Roughness",
+                0.5
+              ],
+              [
+                "Sheen Tint",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Emission Color",
+                [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ]
+              ],
+              [
+                "Emission Strength",
+                0.0
+              ],
+              [
+                "Thin Film Thickness",
+                0.0
+              ],
+              [
+                "Thin Film IOR",
+                1.3300000429153442
+              ]
+            ],
+            "outputs": []
+          },
+          {
+            "name": "Material Output",
+            "type": "ShaderNodeOutputMaterial",
+            "inputs": [
+              [
+                "Displacement",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "Thickness",
+                0.0
+              ]
+            ],
+            "outputs": []
+          },
+          {
+            "name": "SHCDE_Team_Color",
+            "type": "ShaderNodeRGB",
+            "inputs": [],
+            "outputs": [
+              [
+                "Color",
+                [
+                  0.3199999928474426,
+                  0.04500000178813934,
+                  0.06499999761581421,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Noise Texture",
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              [
+                "Vector",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "W",
+                0.0
+              ],
+              [
+                "Scale",
+                250.0
+              ],
+              [
+                "Detail",
+                2.0
+              ],
+              [
+                "Roughness",
+                0.5
+              ],
+              [
+                "Lacunarity",
+                2.0
+              ],
+              [
+                "Offset",
+                0.0
+              ],
+              [
+                "Gain",
+                1.0
+              ],
+              [
+                "Distortion",
+                0.0
+              ]
+            ],
+            "outputs": [
+              [
+                "Fac",
+                0.0
+              ],
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Bump",
+            "type": "ShaderNodeBump",
+            "inputs": [
+              [
+                "Strength",
+                0.25
+              ],
+              [
+                "Distance",
+                0.0007999999797903001
+              ],
+              [
+                "Height",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Woven_Cloth_Grain",
+            "type": "ShaderNodeTexNoise",
+            "inputs": [
+              [
+                "Vector",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ],
+              [
+                "W",
+                0.0
+              ],
+              [
+                "Scale",
+                480.0
+              ],
+              [
+                "Detail",
+                2.0
+              ],
+              [
+                "Roughness",
+                0.5
+              ],
+              [
+                "Lacunarity",
+                2.0
+              ],
+              [
+                "Offset",
+                0.0
+              ],
+              [
+                "Gain",
+                1.0
+              ],
+              [
+                "Distortion",
+                0.0
+              ]
+            ],
+            "outputs": [
+              [
+                "Fac",
+                0.0
+              ],
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "inputs": [
+              [
+                "Fac",
+                0.25
+              ],
+              [
+                "Color1",
+                [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              ],
+              [
+                "Color2",
+                [
+                  0.5,
+                  0.5,
+                  0.5,
+                  1.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Color",
+                [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ]
+              ]
+            ]
+          },
+          {
+            "name": "Bump.001",
+            "type": "ShaderNodeBump",
+            "inputs": [
+              [
+                "Strength",
+                0.18000000715255737
+              ],
+              [
+                "Distance",
+                0.0002500000118743628
+              ],
+              [
+                "Height",
+                1.0
+              ],
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ],
+            "outputs": [
+              [
+                "Normal",
+                [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            ]
+          }
+        ],
+        "links": [
+          [
+            "Principled BSDF",
+            "BSDF",
+            "Material Output",
+            "Surface"
+          ],
+          [
+            "Noise Texture",
+            "Fac",
+            "Bump",
+            "Height"
+          ],
+          [
+            "SHCDE_Team_Color",
+            "Color",
+            "Mix (Legacy)",
+            "Color1"
+          ],
+          [
+            "Woven_Cloth_Grain",
+            "Fac",
+            "Mix (Legacy)",
+            "Color2"
+          ],
+          [
+            "Mix (Legacy)",
+            "Color",
+            "Principled BSDF",
+            "Base Color"
+          ],
+          [
+            "Bump",
+            "Normal",
+            "Bump.001",
+            "Normal"
+          ],
+          [
+            "Woven_Cloth_Grain",
+            "Fac",
+            "Bump.001",
+            "Height"
+          ],
+          [
+            "Bump.001",
+            "Normal",
+            "Principled BSDF",
+            "Normal"
+          ]
+        ]
+      }
+    ]
+  }
+]

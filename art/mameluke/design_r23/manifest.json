@@ -1,0 +1,20 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r22\\Mameluke_Pointed_Upturned_Boots_R22.blend",
+  "source_sha256": "186dea0f1cbd034764ac5f3fd793c12091b89c1c6145c1d3fbd3b483cc4e150a",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r23\\Mameluke_Deeper_Team_Sash_R23.blend",
+  "candidate_sha256": "f03b8a362b568e21f2d8ea58ac82ae125bc0dba9ef95c14797c3216c930fd866",
+  "changed_object": "Mameluke_Fitted_Tapered_Sash_R4",
+  "original_material": "Mameluke_Textured_Folded_Sash_Team",
+  "changed_material": "Mameluke_Deeper_Woven_Sash_Team_R23",
+  "selected_vertices": 4752,
+  "selected_faces": 4608,
+  "original_grain_node": "Mix (Legacy)",
+  "grain_blend_before": "MULTIPLY",
+  "grain_blend_after": "MULTIPLY",
+  "depth_node": "Sash team depth R23",
+  "linear_depth_multiplier": 0.68,
+  "team_color_node": "SHCDE_Team_Color",
+  "scope": "Active sash material only. Fixed depth multiplier darkens every team tint. Original fabric grain, geometry, folds, UVs, bump, roughness and other equipment unchanged.",
+  "author_review": "pending",
+  "installed": false
+}

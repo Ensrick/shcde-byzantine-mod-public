@@ -2,10 +2,17 @@
 
 ## Current author direction
 
+**2026-10-04, R23 darker sash and R24 helmet wrap:** the author approves R22
+boots ("Good, I think that all works good") and requests deeper, less bright
+team color on the sash. Change only the active sash shader; retain cloth grain,
+folds and every other approved detail. Separately fit the downloaded `turban.zip`
+as a cloth wrap around the existing helmet rim. Do not replace the helmet or
+alter the head/face. Each correction gets its own review and preservation checks.
+
 **2026-10-04, R22 pointed/upturned boots:** reshape the existing shoe and sole
 toe ends with a modest point and upward curl. Preserve ankle/heel/greaves,
 stirrup fit, rig and the R21 reversed trouser accents. Saved checks pass;
-multi-angle actual-material boot review pending author approval. The new
+multi-angle actual-material boot review approved by the author. The new
 packed scene is on D: because C: ran short of space; `design_r22/manifest.json`
 records its path/hash. Previous scenes and backups are retained.
 
