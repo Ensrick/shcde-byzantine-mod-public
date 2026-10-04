@@ -191,7 +191,8 @@
       "Other actions, moving shots and equipment combinations",
       "R68 directional turn/recovery timing",
       "Sprite export and installation"
-    ]
+    ],
+    "requested_angle_target": "shooting_shield_top_angle_trial: author selected R74 inclination; R73 is only the earlier contact-cleared checkpoint. Do not revert the selected angle to obtain clearance."
   },
   "shooting_shield_top_review_r71_accepted_checkpoint": {
     "review": "art/border_rider/review/shield_top_r71/README.md",
@@ -254,14 +255,14 @@
     },
     "affected_sampled_slots": 11,
     "sampled_slots": 39,
-    "status": "R74 uncompensated visual angle trial, 2026-10-04, pending author review. Known contacts. Not a replacement for contact-cleared R73. Must not be exported or installed.",
+    "status": "R74 is the author-selected shield angle on 2026-10-04. Retain this centre-pivot +5-degree target in subsequent fitting; source-preservation checks passed, contact checks failed in 11 of 39 sampled slots. Not exported or installed.",
     "preserved": "Exact complete R68 body/arm/wrist/original fists/bow/horse poses, source meshes/UVs/materials; R73 mount translations and face cant. No desktop/game launch.",
     "pending": [
-      "Author angle review",
       "Resolve known shield contacts with coordinated attachment/pose work",
       "Full directional/moving and equipment coverage",
       "Mantle integration and cloth bake",
       "Sprite export and installation"
-    ]
+    ],
+    "author_angle_review": "Accepted 2026-10-04: Ok, that's good, let's keep that. Approval is for the shown R74 angle, tied to commit 0e6e37b9; known contacts are unresolved."
   }
 }
