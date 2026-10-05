@@ -28,6 +28,10 @@ their actual material when available; other troops need sensible stock fallbacks
   appeared to work in-game, but hurt vocals remain too frequent.
 - Next comparison: 10% chance in `ByzantineCombatAudio.cfg`; configured for the
   next game start. Acceptance and subjective crowd/duel checks remain pending.
+- 2026-10-04: 0.1.x per-hit contacts rejected and reset. 0.2.0 replaces them with
+  swap-only routing: custom blade-on-shield hits fill 50% of the game's own sword
+  impact requests (banks 65/66); nothing is added. Pain vocals default to vanilla
+  (100%). See [README.md](README.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Follow-up work and acceptance
 

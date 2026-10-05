@@ -1,5 +1,25 @@
 # Combat audio changelog
 
+## 0.2.0 (2026-10-04)
+
+- New model, swap-only: one hook on `MyAudioManager.playSFX`. When the game itself plays a
+  sword impact (banks 65/66, 16 clips) a configured share (`SwordImpactCustomPercent`, default
+  50) uses one of the seven custom blade-on-shield recordings instead. The game still decides
+  when, where and how loud; every request is forwarded exactly once. Bows keep the 0.1.3
+  four-custom + four-vanilla bag, which the author confirmed works.
+- Root cause of the rejected 0.1.x melee audio, from the author's 0.1.6 trace
+  (`backups/20261004-222725-684-reset/diagnostics/`): one Swordsman fight produced 4,908 melee
+  damage events in 20 s. 0.1.x added a sound on 50% of them: 595 custom hits played (about 30
+  per second, 190-420 ms each), all 20 SFX channels stayed full, 1,836 more were refused, and
+  228 of 262 native combat sounds (87%) were dropped by the game for lack of a channel. The game
+  itself requested only 115 sword impacts in that fight.
+- Removed: per-damage shield contacts, identity/loadout resolver, final-dispatch audit and JSONL
+  diagnostics (moved to `retired/0.1.6/`). Pain vocal filters stay in the code but are unhooked
+  by default (`NonfatalMeleeHurtPercent = 100`).
+- Not shield-aware: the game's sound request carries no victim, so the custom clip can fill a
+  sword impact against an unshielded target. Axe and spear impacts are untouched.
+- State: PROPOSED until installed; listening pending.
+
 ## Reset (2026-10-04)
 
 - DISABLED the standalone combat-audio plugin at the author's request. The author

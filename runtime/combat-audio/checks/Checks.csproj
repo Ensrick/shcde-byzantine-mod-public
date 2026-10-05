@@ -8,8 +8,6 @@
     <Compile Include="../src/HurtSoundPolicy.cs" Link="HurtSoundPolicy.cs" />
     <Compile Include="../src/BowShotPolicy.cs" Link="BowShotPolicy.cs" />
     <Compile Include="../src/RangedHurtPolicy.cs" Link="RangedHurtPolicy.cs" />
-    <Compile Include="../src/SwordShieldPolicy.cs" Link="SwordShieldPolicy.cs" />
-    <Compile Include="../src/CombatTraceSink.cs" Link="CombatTraceSink.cs" />
-    <Compile Include="../src/AudioRepeatLedger.cs" Link="AudioRepeatLedger.cs" />
+    <Compile Include="../src/SwordImpactPolicy.cs" Link="SwordImpactPolicy.cs" />
   </ItemGroup>
 </Project>

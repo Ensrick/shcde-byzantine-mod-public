@@ -17,7 +17,7 @@ function Assert-Closed {
 function Sha([string]$path) { (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() }
 Assert-Closed
 $prior = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json
-if ($prior.schema -ne 'byzantine_combat_audio/1' -or
+if ($prior.schema -notin @('byzantine_combat_audio/1', 'byzantine_combat_audio/2') -or
     $plugin -ne [IO.Path]::GetFullPath((Join-Path $game 'BepInEx\plugins\ByzantineCombatAudio'))) { throw 'Unexpected deployment path/receipt.' }
 $dll = Join-Path $plugin 'ByzantineCombatAudio.dll'
 if (-not (Test-Path -LiteralPath $dll) -or (Sha $dll) -ne $prior.dllSha256) { throw 'Installed audio DLL differs from receipt.' }

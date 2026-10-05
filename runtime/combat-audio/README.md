@@ -1,11 +1,46 @@
 # Combat audio
 
-**DISABLED at the author's request, 2026-10-04.** The current melee audio was
-rejected as broken: an overlapping repeated sound obscured native sword clanking.
-The standalone plugin/config were removed from the game load paths and archived.
-Prior test results are historical checks, not audible acceptance.
-See [reset status and handoff](RESET_HANDOFF.md) before any new work.
-The sections below describe the rejected implementation; they are not active.
+**0.2.0, swap-only (2026-10-04).** One hook on `MyAudioManager.playSFX`. When the game
+itself plays a bow release or a sword impact, that one request may use a custom recording
+instead of the vanilla clip. Every request is forwarded exactly once with the game's own
+timing, volume, pan and 20-channel limit, so custom audio cannot add sounds or crowd out
+vanilla ones.
+
+| Layer | Vanilla trigger | Custom share | Config key |
+|---|---|---|---|
+| Bow release | bank 5 (bowtwang, arrowswish1/2, arrowshoot1) | 4 custom + 4 vanilla in one shuffled bag | `BowCustomRotation = true` |
+| Sword impact | banks 65/66 (swclang/swhit/swcombi/swscrape, 16 clips) | 50% use one of 7 blade-on-shield hits | `SwordImpactCustomPercent = 50` |
+| Pain vocals | native hurt routes | unhooked (vanilla) | `NonfatalMeleeHurtPercent = 100` |
+
+Config: `BepInEx/config/ByzantineCombatAudio.cfg`, read at game start. The log line
+`Sword impacts at t=...: game requests N, custom C, native kept K, no free channel D` gives
+live counts every 64 impacts. Limits: the game's sound request carries no victim, so a custom
+shield hit can fill a sword impact against an unshielded target; axe and spear impacts stay
+vanilla. Other mod audio still active outside this plugin: ByzantinePreview spear impacts /
+Hoplite kill mix and ByzantineUnits armor order accents.
+
+Why 0.1.x failed (its 0.1.6 trace, `backups/20261004-222725-684-reset/diagnostics/`): it added
+a sound per melee damage event. One Swordsman fight produced 4,908 damage events in 20 s; 595
+custom hits played, all 20 SFX channels stayed full and 228 of 262 vanilla combat sounds (87%)
+were dropped. The game itself asked for only 115 sword impacts in that fight. Details in
+[CHANGELOG.md](CHANGELOG.md); retired code in `retired/0.1.6/`.
+
+Build, check, install (game closed, source committed):
+
+```powershell
+dotnet build runtime/combat-audio/ByzantineCombatAudio.csproj -c Release
+dotnet run --project runtime/combat-audio/checks/Checks.csproj -c Release -- runtime/combat-audio/out/BowShots.dat runtime/combat-audio/out/BowShots.json runtime/combat-audio/out/ShieldHits.dat runtime/combat-audio/out/ShieldHits.json
+./runtime/combat-audio/install.ps1 -DryRun
+./runtime/combat-audio/install.ps1
+```
+
+Packs come from `art/sfx/build_bow_shot_pack.py` and `art/sfx/build_shield_hit_pack.py`
+(author's Downloads WAVs). `reset.ps1` removes the plugin again.
+
+## History (0.1.x, rejected 2026-10-04; not active)
+
+The sections below describe the rejected per-hit implementation. See
+[reset status and handoff](RESET_HANDOFF.md).
 
 **0.1.6 full diagnostics installed, 2026-10-04:** captures every melee matchup and final Unity
 one-shot, including unknown clip names. Records native banks, requests, actual

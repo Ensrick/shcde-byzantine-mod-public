@@ -1,5 +1,10 @@
 # Combat audio reset requested by the author
 
+> **Superseded 2026-10-04 by 0.2.0 (swap-only), see [README.md](README.md).** The trace this
+> reset archived showed the cause: 0.1.x added a sound per damage event, held all 20 SFX
+> channels and made the game drop 87% of its own combat sounds. 0.2.0 only swaps clips inside
+> requests the game already makes. The text below is the reset record, kept unchanged.
+
 2026-10-04: the author rejects the current melee sound result. Stock Swordsman
 sword clanking is reportedly lost beneath an endlessly overlapping repeated
 sound, with the problem occurring across attacker/defender matchups. The author

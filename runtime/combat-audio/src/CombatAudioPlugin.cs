@@ -7,87 +7,67 @@ using System.IO;
 
 namespace ByzantineCombatAudio
 {
-    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.6")]
+    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.2.0")]
     [BepInDependency("000shcdese")]
-    [BepInDependency("ByzantineUnits", BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class CombatAudioPlugin : BaseUnityPlugin
     {
         // The game destroys plugin GameObjects during startup. Keep process-lifetime
         // detours rooted independently of this component, as the preview plugin does.
+        private static NativeSfxSwapRoute swaps;
         private static MeleeHurtRoute route;
-        private static BowShotAudioRuntime bows;
-        private static FinalAudioAudit audit;
-        private static CombatDiagnostics diagnostics;
         private static RangedHurtRoute ranged;
-        private static SwordShieldAudioRuntime shields;
         private static ManualLogSource log;
-        private static ConfigEntry<int> chance;
-        private static ConfigEntry<int> shieldChance;
+        private static ConfigEntry<bool> bowRotation;
+        private static ConfigEntry<int> swordPercent;
+        private static ConfigEntry<int> hurtPercent;
         private static bool subscribed;
 
         private void Awake()
         {
             log = Logger;
-            chance = Config.Bind("Audio", "NonfatalMeleeHurtPercent", 25,
-                new ConfigDescription("Playback chance for ordinary nonfatal melee AND projectile hurt vocals across units. 25 = one quarter; 100 = stock frequency; 0 = mute those vocals. Death reactions and weapon/siege impacts stay native. Takes effect next game start.",
+            bowRotation = Config.Bind("Audio", "BowCustomRotation", true,
+                "Bow releases rotate four custom and four vanilla recordings. false = vanilla only. Takes effect next game start.");
+            swordPercent = Config.Bind("Audio", "SwordImpactCustomPercent", 50,
+                new ConfigDescription("Share of the game's own sword-impact sounds that use one of the seven custom blade-on-shield recordings instead. " +
+                    "The game still decides when an impact plays, so this never adds sounds. 0 = vanilla only, 100 = custom only. Takes effect next game start.",
                     new AcceptableValueRange<int>(0, 100)));
-            shieldChance = Config.Bind("Audio", "SwordShieldHitPercent", 50,
-                new ConfigDescription("Chance of an additional short shield contact on confirmed nonfatal sword or axe damage against a shield. Native blade cues stay in the mix; 0 disables. No kill hits or mace/spear attackers.",
+            hurtPercent = Config.Bind("Audio", "NonfatalMeleeHurtPercent", 100,
+                new ConfigDescription("Playback chance for ordinary nonfatal melee and projectile pain vocals. 100 = vanilla (filter not attached); 10 = one in ten. " +
+                    "Death reactions and weapon/siege impacts stay native. Takes effect next game start.",
                     new AcceptableValueRange<int>(0, 100)));
             if (subscribed) return;
             subscribed = true;
             CrusaderLibrary.Instance.LibraryLoaded += context => Install(context.ModuleHandle, context.Memory);
-            log.LogInfo("Combat audio waiting for Script Extender; ordinary melee/projectile hurt chance " + chance.Value + "%.");
+            log.LogInfo("Combat audio 0.2.0 waiting for Script Extender.");
         }
 
         private static void Install(IntPtr module, ReadOnlySpan<byte> image)
         {
-            try { diagnostics = new CombatDiagnostics(log, chance.Value, shieldChance.Value); diagnostics.Install(); }
-            catch (Exception ex) { log.LogWarning("Full combat diagnostic setup incomplete: " + ex); }
-            CombatAudioDriver.Run(() => { shields?.Tick(); diagnostics?.Tick(); }, () => diagnostics?.Dispose());
-            audit = new FinalAudioAudit(log, diagnostics);
-            try { audit.Install(); }
-            catch (Exception ex) { log.LogWarning("Final audio dispatch audit unavailable: " + ex.Message); }
             try
             {
                 string folder = Path.GetDirectoryName(typeof(CombatAudioPlugin).Assembly.Location);
-                bows = new BowShotAudioRuntime(log, Path.Combine(folder,"BowShots.dat"), false, audit);
-                bows.Install();
+                swaps = new NativeSfxSwapRoute(log, bowRotation.Value ? Path.Combine(folder, "BowShots.dat") : null,
+                    Path.Combine(folder, "ShieldHits.dat"), swordPercent.Value);
+                swaps.Install();
             }
             catch (Exception ex)
             {
-                bows?.Dispose(); bows = null;
-                log.LogWarning("Optional bow releases unavailable; stock bow audio retained: " + ex.Message);
+                swaps?.Dispose(); swaps = null;
+                log.LogWarning("Combat audio swaps unavailable; stock bow and sword audio retained: " + ex.Message);
             }
-            try
+            if (hurtPercent.Value >= 100)
             {
-                string folder = Path.GetDirectoryName(typeof(CombatAudioPlugin).Assembly.Location);
-                shields = new SwordShieldAudioRuntime(log, Path.Combine(folder, "ShieldHits.dat"), shieldChance.Value, audit, diagnostics);
-                shields.Install();
-            }
-            catch (Exception ex)
-            { shields?.Dispose(); shields = null; log.LogWarning("Optional shield contacts unavailable; native blade audio retained: " + ex.Message); }
-            try
-            { ranged = new RangedHurtRoute(log, chance.Value); ranged.Install(module, image); }
-            catch (Exception ex)
-            { ranged?.Dispose(); ranged = null; log.LogWarning("Ranged hurt filter unavailable; native ranged audio retained: " + ex.Message); }
-            if (chance.Value == 100)
-            {
-                log.LogInfo("Melee hurt at 100%: native contact entry left unhooked.");
+                log.LogInfo("Pain vocals at 100%: native melee and projectile hurt routes left unhooked.");
                 return;
             }
             try
-            {
-                route = new MeleeHurtRoute(log, chance.Value);
-                route.Install(module, image);
-            }
+            { ranged = new RangedHurtRoute(log, hurtPercent.Value); ranged.Install(module, image); }
             catch (Exception ex)
-            {
-                route?.Dispose();
-                route = null;
-                log.LogWarning("Melee hurt filter unavailable; stock audio retained: " + ex);
-            }
+            { ranged?.Dispose(); ranged = null; log.LogWarning("Ranged hurt filter unavailable; native ranged audio retained: " + ex.Message); }
+            try
+            { route = new MeleeHurtRoute(log, hurtPercent.Value); route.Install(module, image); }
+            catch (Exception ex)
+            { route?.Dispose(); route = null; log.LogWarning("Melee hurt filter unavailable; stock audio retained: " + ex); }
         }
     }
 }
