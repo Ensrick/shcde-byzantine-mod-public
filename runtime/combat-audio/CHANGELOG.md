@@ -18,7 +18,10 @@
   by default (`NonfatalMeleeHurtPercent = 100`).
 - Not shield-aware: the game's sound request carries no victim, so the custom clip can fill a
   sword impact against an unshielded target. Axe and spear impacts are untouched.
-- State: PROPOSED until installed; listening pending.
+- State: INSTALLED 2026-10-04 from d50bbca6 (combat-audio tree identical to f9d8cfc1);
+  DLL SHA-256 8f383ba7...c69839, packs unchanged (bow d4e0758c, shield c7f138a2); other
+  BepInEx files and native DLL verified unchanged; rollback `backups/20261004-224819-525/`.
+  Listening pending.
 
 ## Reset (2026-10-04)
 

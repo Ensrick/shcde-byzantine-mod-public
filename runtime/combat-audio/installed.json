@@ -1,42 +1,30 @@
 {
-  "schema": "byzantine_combat_audio_reset/1",
-  "state": "DISABLED",
-  "resetAt": "2026-10-04T22:27:26.4191000-05:00",
-  "sourceCommit": "a5bc6cf426b2da76b5ebb1281b93b7e2968b1b80",
-  "removedVersion": "0.1.6",
-  "removedSourceCommit": "6049c0fd9c9f3a0ec7f0c6a573768d4afdf51ef4",
-  "backup": "runtime/combat-audio/backups/20261004-222725-684-reset",
-  "pluginPresent": false,
-  "configPresent": false,
-  "archivedFiles": [
-    {
-      "path": "BowShots.dat",
-      "sha256": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
-      "bytes": 119292
-    },
-    {
-      "path": "ByzantineCombatAudio.dll",
-      "sha256": "ce1a3b2a76f8140c73ff4539b1fb7dfce6b212221588c6a9123146a09a9bff2d",
-      "bytes": 66560
-    },
-    {
-      "path": "ShieldHits.dat",
-      "sha256": "c7f138a217cd0edb63f7dbef557646fb13dd329a2188d7d05819191864cae7dd",
-      "bytes": 217056
-    }
-  ],
+  "schema": "byzantine_combat_audio/2",
+  "installedAt": "2026-10-04T22:48:29.9945338-05:00",
+  "version": "0.2.0",
+  "sourceCommit": "d50bbca60805255f5e39a4e971c0bf85b4d0773d",
+  "buildFolder": "runtime/combat-audio/out/releases/20261004-224802-666",
+  "dll": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineCombatAudio\\ByzantineCombatAudio.dll",
+  "dllSha256": "8f383ba725b3ff6ddccc3835ead6c21f060033716c159396a36f2a5912c69839",
+  "config": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\config\\ByzantineCombatAudio.cfg",
+  "configSha256": "4f5ab322af692fc3782c2aa3c47a6a5be8462b13829fda17547822dee9c27200",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\combat-audio\\backups\\20261004-224819-525",
   "nativeDllSha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
-  "protectedPluginDlls": 92,
-  "removedLayers": [
-    "custom shield contacts",
-    "bow-release overrides",
-    "melee/projectile hurt filters",
-    "managed audio hooks and diagnostics"
-  ],
-  "retainedLayers": [
-    "ByzantinePreview spear impacts and Hoplite kill mix",
-    "ByzantineUnits armor order accents",
-    "unit art, identities, stats and voiced lines"
-  ],
-  "listening": "pending user test; removal is not proof that every external audio issue is resolved"
+  "model": "swap-only: one hook on MyAudioManager.playSFX; a custom clip may fill a slot the game itself requested; never an extra sound",
+  "bow": {
+    "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineCombatAudio\\BowShots.dat",
+    "sha256": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
+    "clips": 4,
+    "nativeClips": 4,
+    "scope": "four native + four custom bow releases in one shuffled bag (0.1.3 behaviour)"
+  },
+  "shield": {
+    "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineCombatAudio\\ShieldHits.dat",
+    "sha256": "c7f138a217cd0edb63f7dbef557646fb13dd329a2188d7d05819191864cae7dd",
+    "clips": 7,
+    "defaultPercent": 50,
+    "scope": "native sword-impact banks 65/66 (16 clips); configured share swapped for custom blade-on-shield hits"
+  },
+  "hurt": "NonfatalMeleeHurtPercent default 100: native melee/projectile pain routes unhooked unless lowered",
+  "state": "INSTALLED; listening pending"
 }
