@@ -1,0 +1,117 @@
+{
+  "cape": {
+    "solver": "cape_pbd.py",
+    "tag": "cape_pbd_t20",
+    "metrics": {
+      "config": {
+        "tag": "cape_pbd_t20",
+        "wind_speed": 6.0,
+        "drag": 2.8,
+        "pressure": 2.0,
+        "gust": 0.15,
+        "yaw_deg": 3.0,
+        "flutter_deg": 5.0,
+        "flutter_period": 16,
+        "stretch": 1.0,
+        "shear": 0.6,
+        "bend": 0.15,
+        "iters": 20,
+        "substeps": 10,
+        "damp": 0.15,
+        "margin": 0.035,
+        "back_margin": 0.03,
+        "cycles": 8
+      },
+      "seam_mm": 1.3256600254796948e-09,
+      "root_error_m": 0.0,
+      "extent_m": {
+        "rest": 1.1113475453336228,
+        "min": 1.147840756737635,
+        "max": 1.2280289668117466
+      },
+      "hem_angle_from_vertical_deg": {
+        "rest": 41.74083233223504,
+        "mean": 71.67396722622306,
+        "min": 63.397645405222505,
+        "max": 77.54745956674462
+      },
+      "hem_lateral_deg": {
+        "min": -2.975347711222058,
+        "max": 4.206918082340523
+      },
+      "step_rms_mm": 23.08641095819632,
+      "second_difference_rms_mm": 10.566493129636497,
+      "edge_stretch": {
+        "min": 0.8768589299265698,
+        "p95": 1.0234290836880036,
+        "max": 1.1075735945081253,
+        "worst_edge_rows": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "horizontal_max": 1.0855806495028855,
+        "vertical_max": 1.1075735945081253
+      },
+      "height_above_lamellar_field_mm": {
+        "min": 144.44404054594372,
+        "vertex_frames_below_0": 0
+      },
+      "contacts_substep_vertices": {
+        "top": 284,
+        "back": 1708
+      }
+    }
+  },
+  "plume": {
+    "solver": "plume_chain.py",
+    "tag": "c4_d12_m0.05",
+    "metrics": {
+      "config": {
+        "tag": "c4_d12_m0.05",
+        "wind_speed": 6.0,
+        "drag_rate": 12.0,
+        "gust": 0.15,
+        "yaw_deg": 3.0,
+        "tilt_deg": 0.0,
+        "flutter_deg": 4.0,
+        "flutter_period": 16,
+        "bend_root": 0.001,
+        "bend_tip": 0.0002,
+        "margin": 0.006,
+        "substeps": 12,
+        "cycles": 10,
+        "collide": 1,
+        "damp": 0.05
+      },
+      "seam_mm": 0.010968045029598136,
+      "root_error_m": 2.0990521010233465e-07,
+      "pitch_deg": {
+        "mean": -9.62735648768169,
+        "min": -21.068963049071392,
+        "max": 2.549106017120867
+      },
+      "lateral_deg": {
+        "mean": 0.19757068509533313,
+        "min": -8.203036588164075,
+        "max": 8.033683992992529
+      },
+      "points_back_all_frames": true,
+      "rest_pitch_deg": -36.690013285959374,
+      "spine_length_m": {
+        "rest": 0.3200000117769539,
+        "min": 0.31998627109469635,
+        "max": 0.3200001479955059
+      },
+      "tip_range_mm": 272.9366953038436,
+      "second_difference_rms_mm": 10.284080889078707,
+      "rigid_plume_second_difference_rms_mm": 10.136898089548941,
+      "helmet_contact_substeps": 97,
+      "helmet_contact_frames_in_loop": 2
+    }
+  },
+  "loop_sha256": "982d76098c843676e5f8cdbec61f2a49ac1fe4a2b2181f3fd65ba788b411b835",
+  "method": "Both solves run 8-10 forcing periods (gait 32 frames, wind 128) and keep the last 128 frames; the motion repeats, so the seam is under 0.01 mm. Sewn roots are the exact R53 targets. No closure, smoothing, gain change or collision pushout."
+}

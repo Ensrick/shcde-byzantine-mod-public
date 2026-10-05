@@ -1,0 +1,14 @@
+{
+  "script": "wind_calibration.py",
+  "blender": "4.4, headless, 2026-10-05",
+  "sheet": "1 m x 1 m, 21 x 21 vertices, 1 kg total, top edge pinned, quality 8, air damping 1, bending 0.05, wind weight 1, 240 frames at 40 fps",
+  "hem_angle_from_vertical_deg": {
+    "face_on":  {"0.5": 2.2, "5": 3.8, "20": 17.0, "50": 41.3, "100": 64.8, "200": 81.2, "400": 85.5},
+    "edge_on":  {"0.5": 0.0, "5": 0.0, "20": 0.0, "50": 0.0, "100": 0.9, "200": 14.9, "400": 35.4}
+  },
+  "findings": [
+    "Local measurement: Blender cloth wind pushes along face normals; an edge-on sheet gets no push until it buckles (strength 200+).",
+    "R53 used strength 0.2-0.8 with cape weight 0.12 (effective 0.024-0.096) and plume weight 0.65: on this sheet that is under 2.2 degrees, i.e. no headwind.",
+    "Cape: 0.949 m2, 0.75 kg (1.27 m2/kg). Plume: 0.059 m2 tube surface, 0.16 kg in R53."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "garments": {
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "output_object": "R50_Physics_Cataphract_Native_Cloth_Cloak_R1",
+      "protected_root_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "Cataphract_Plume": {
+      "output_object": "R50_Physics_Cataphract_Plume",
+      "protected_root_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        50
+      ]
+    }
+  },
+  "cape": {
+    "tag": "cape_pbd_t20",
+    "wind_speed": 6.0,
+    "drag": 2.8,
+    "pressure": 2.0,
+    "gust": 0.15,
+    "yaw_deg": 3.0,
+    "flutter_deg": 5.0,
+    "flutter_period": 16,
+    "stretch": 1.0,
+    "shear": 0.6,
+    "bend": 0.15,
+    "iters": 20,
+    "substeps": 10,
+    "damp": 0.15,
+    "margin": 0.035,
+    "back_margin": 0.03,
+    "cycles": 8
+  },
+  "plume": {
+    "tag": "c4_d12_m0.05",
+    "wind_speed": 6.0,
+    "drag_rate": 12.0,
+    "gust": 0.15,
+    "yaw_deg": 3.0,
+    "tilt_deg": 0.0,
+    "flutter_deg": 4.0,
+    "flutter_period": 16,
+    "bend_root": 0.001,
+    "bend_tip": 0.0002,
+    "margin": 0.006,
+    "substeps": 12,
+    "cycles": 10,
+    "collide": 1,
+    "damp": 0.05
+  },
+  "protected_inputs": {
+    "root_targets": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\physics_input.npz",
+    "barding_loop": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\native_physics_loop.npz",
+    "colliders": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\capture.npz",
+    "render_assembly": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\Cataphract_Canter_Armor_R53_Preview.blend"
+  },
+  "status": "PROPOSED; not reviewed, not installed"
+}

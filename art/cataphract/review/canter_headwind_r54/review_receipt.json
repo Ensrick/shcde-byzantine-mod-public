@@ -1,0 +1,92 @@
+{
+  "status": "PROPOSED; author 3D review pending; not installed",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\Cataphract_Canter_R54_Preview.blend",
+  "scene_sha256": "a0af1eb4e82b0c7bcd8f7350169366b1454f801eb2f8a20376781955eaf920fa",
+  "scene_unchanged_since_render": true,
+  "loop_sha256": "982d76098c843676e5f8cdbec61f2a49ac1fe4a2b2181f3fd65ba788b411b835",
+  "cameras": {
+    "side": "from the horse left, whole horse",
+    "quarter": "front-right three-quarter, whole horse (same as R53)",
+    "rear": "rear-right three-quarter from above, whole horse; straight-back motion projects to the right of the rider",
+    "plume_close": "helmet and plume from the left"
+  },
+  "rendered_frames_per_view": {
+    "side": 64,
+    "quarter": 64,
+    "rear": 64,
+    "plume_close": 64
+  },
+  "timing": "64 samples per view at 20 fps over the 3.2 s loop; native 128 frames at 40 fps + endpoint",
+  "media": {
+    "plume_close_headwind_r54.gif": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\plume_close_headwind_r54.gif",
+      "sha256": "fad48a12059c796d876f84bc5d313c839bee1a737b7bea17d1264c058deba1b0"
+    },
+    "quarter_headwind_r54.gif": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\quarter_headwind_r54.gif",
+      "sha256": "dc6775268599a93924ec84bf325278a62e3bccaf7323759c192580b9cf25f2c1"
+    },
+    "rear_headwind_r54.gif": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\rear_headwind_r54.gif",
+      "sha256": "6dcad932cc7a0a8a579e8632a2677c938752acc39f7d57240428877aa317fa96"
+    },
+    "side_headwind_r54.gif": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\side_headwind_r54.gif",
+      "sha256": "807b9e9e8206a48131e772f316d1a58bdb59353e745093b5eb4f32e60be7b16d"
+    },
+    "timeline_plume_close.jpg": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\timeline_plume_close.jpg",
+      "sha256": "9b5d3fc8ae97f62542f3e326c7d2485d828ee64a756e43bd47334f42c3012a36"
+    },
+    "timeline_quarter.jpg": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\timeline_quarter.jpg",
+      "sha256": "2107d20754f4420874d4354c71326619a6518977eb5fc88669b01f6c46a3d9f8"
+    },
+    "timeline_rear.jpg": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\timeline_rear.jpg",
+      "sha256": "d3bc5a5d9987ff63c2ae63f459d590dd774b2f15764cdde0cf15647adce5b626"
+    },
+    "timeline_side.jpg": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\review\\timeline_side.jpg",
+      "sha256": "180e8a5f00213e2078fc8b7d02169486dfe32ff8ce858f645b550785b3db3389"
+    }
+  },
+  "reopened_scene_checks": {
+    "R50_Physics_Cataphract_R6_Front_Quarter_Armor": {
+      "phases_with_triangle_pairs": 0,
+      "triangle_pairs_total": 0,
+      "phases_with_vertices_inside": 0,
+      "max_inside_depth_mm": 0.0
+    },
+    "Cataphract_R6_Front_Quarter_Armor_Simulated_Leather_Edges": {
+      "phases_with_triangle_pairs": 0,
+      "triangle_pairs_total": 0,
+      "phases_with_vertices_inside": 0,
+      "max_inside_depth_mm": 0.0
+    },
+    "R50_Physics_Cataphract_R7_Hind_Quarter_Armor": {
+      "phases_with_triangle_pairs": 0,
+      "triangle_pairs_total": 0,
+      "phases_with_vertices_inside": 0,
+      "max_inside_depth_mm": 0.0
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_Simulated_Leather_Edges": {
+      "phases_with_triangle_pairs": 0,
+      "triangle_pairs_total": 0,
+      "phases_with_vertices_inside": 0,
+      "max_inside_depth_mm": 0.0
+    },
+    "plume_vs_helmet": {
+      "phases_with_pairs_beyond_4cm_of_root": 0,
+      "pairs_beyond_4cm_total": 0
+    }
+  },
+  "check_scope": "All 129 saved cape/plume samples and the native rider guard; cape vs every rendered barding/leather-edge mesh at 128 phases on evaluated render geometry. Other equipment, actions and game export are outside this candidate.",
+  "not_covered": [
+    "other loadouts, coats, shields and gold armour",
+    "other actions",
+    "sprite/carrier timing (128-frame cloth vs 32-frame carrier)",
+    "in-game review"
+  ],
+  "agent_watched_playback": false
+}
