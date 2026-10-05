@@ -7,7 +7,7 @@ using System.IO;
 
 namespace ByzantineCombatAudio
 {
-    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.3")]
+    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.4")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
@@ -32,7 +32,7 @@ namespace ByzantineCombatAudio
                 new ConfigDescription("Playback chance for ordinary nonfatal melee AND projectile hurt vocals across units. 25 = one quarter; 100 = stock frequency; 0 = mute those vocals. Death reactions and weapon/siege impacts stay native. Takes effect next game start.",
                     new AcceptableValueRange<int>(0, 100)));
             shieldChance = Config.Bind("Audio", "SwordShieldHitPercent", 50,
-                new ConfigDescription("Chance of an additional short shield contact on confirmed nonfatal sword damage against a shield. Native blade cues stay in the mix; 0 disables. No kill hits or axe/mace/spear attackers.",
+                new ConfigDescription("Chance of an additional short shield contact on confirmed nonfatal sword or axe damage against a shield. Native blade cues stay in the mix; 0 disables. No kill hits or mace/spear attackers.",
                     new AcceptableValueRange<int>(0, 100)));
             if (subscribed) return;
             subscribed = true;

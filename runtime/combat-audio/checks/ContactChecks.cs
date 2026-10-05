@@ -36,17 +36,31 @@ internal static class ContactChecks
         var s=SwordShieldPolicy.Tagged("byzantine:sentinel",null);
         var c=SwordShieldPolicy.Tagged("byzantine:cataphract",null);
         var b=SwordShieldPolicy.Tagged("byzantine:border_rider",null);
-        Check(v.Sword&&v.Shield&&!h.Sword&&h.Shield&&!s.Sword&&s.Shield&&!c.Sword&&c.Shield&&!b.Sword&&!b.Shield,"mod weapon identities");
+        Check(v.Sword&&v.Shield&&!h.CanStrikeShield&&h.Shield&&s.Axe&&!s.Sword&&s.Shield&&!c.CanStrikeShield&&c.Shield&&!b.CanStrikeShield&&!b.Shield,"mod weapon identities");
         foreach(string loadout in new[]{"sword_shield","danish_axe","one_hand_axe"})
         {
             var gear=SwordShieldPolicy.Tagged("byzantine:varangian",loadout);
             Check(gear.Shield&&gear.Sword==(loadout=="sword_shield"),"exact Varangian loadout " + loadout);
+            Check(gear.Axe==(loadout!="sword_shield")&&gear.CanStrikeShield,"Varangian sword/axe contact " + loadout);
         }
-        Check(!SwordShieldPolicy.Tagged("byzantine:varangian","unknown").Sword,"unknown loadout fails closed");
+        Check(!SwordShieldPolicy.Tagged("byzantine:varangian","unknown").CanStrikeShield,"unknown loadout fails closed");
+        var axes=new[]{s,SwordShieldPolicy.Tagged("byzantine:varangian","danish_axe"),SwordShieldPolicy.Tagged("byzantine:varangian","one_hand_axe")};
+        foreach(var axe in axes)
+        {
+            for(int d=1;d<=90;d++)
+                Check(SwordShieldPolicy.Eligible(axe,SwordShieldPolicy.Stock(d),100,90,true,true)==shieldTypes.Contains(d),"axe versus native shield mapping " + d);
+            foreach(var defender in new[]{v,h,s,c,axes[1],axes[2],SwordShieldPolicy.Stock(85,1)})
+                Check(SwordShieldPolicy.Eligible(axe,defender,100,90,true,true),"axe versus equipped shield");
+            foreach(var defender in new[]{b,SwordShieldPolicy.Stock(85),SwordShieldPolicy.Stock(55)})
+                Check(!SwordShieldPolicy.Eligible(axe,defender,100,90,true,true),"axe versus missing/broken shield excluded");
+        }
+        foreach(var excluded in new[]{h,c,b})
+            Check(!SwordShieldPolicy.Eligible(excluded,v,100,90,true,true),"spear/mace attackers excluded");
         Check(!SwordShieldPolicy.Stock(85).Shield&&SwordShieldPolicy.Stock(85,1).Shield,"Demolisher shield can break");
+        foreach(var attacker in new[]{v,axes[0],axes[1],axes[2]})
         foreach(var values in new[]{(100u,0u,true,true),(100u,100u,true,true),(100u,101u,true,true),
             (100u,90u,false,true),(100u,90u,true,false)})
-            Check(!SwordShieldPolicy.Eligible(v,h,values.Item1,values.Item2,values.Item3,values.Item4),"kill/no damage/reused identity excluded");
+            Check(!SwordShieldPolicy.Eligible(attacker,h,values.Item1,values.Item2,values.Item3,values.Item4),"sword/axe kill/no damage/reused identity excluded");
         var bank=ShieldHitPack.Read(bankPath);
         using var manifest=JsonDocument.Parse(File.ReadAllText(manifestPath));
         var meta=manifest.RootElement;
@@ -86,7 +100,7 @@ internal static class ContactChecks
         }
         finally{File.Delete(temp);}
         VerifyOwnerMetadata();
-        Console.WriteLine($"PASS: ranged fatal/special/siege exclusions; 10% sample {kept}/1000000; 8100 stock sword/shield matchups, exact mod loadouts, kill/identity exclusions; seven distinct single-strike PCMs; 10000 complete seven-clip shuffles; installed identity-owner metadata.");
+        Console.WriteLine($"PASS: ranged fatal/special/siege exclusions; 10% sample {kept}/1000000; 8100 stock sword/shield matchups, 270 axe/native matchups, exact mod sword/axe loadouts, kill/identity exclusions; seven distinct single-strike PCMs; 10000 complete seven-clip shuffles; installed identity-owner metadata.");
     }
     private static void VerifyOwnerMetadata()
     {

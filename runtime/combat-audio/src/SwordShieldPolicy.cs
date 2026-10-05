@@ -5,8 +5,9 @@ namespace ByzantineCombatAudio
 {
     internal readonly struct CombatEquipment
     {
-        internal readonly bool Sword, Shield;
-        internal CombatEquipment(bool sword, bool shield) { Sword = sword; Shield = shield; }
+        internal readonly bool Sword, Shield, Axe;
+        internal bool CanStrikeShield => Sword || Axe;
+        internal CombatEquipment(bool sword, bool shield, bool axe = false) { Sword = sword; Shield = shield; Axe = axe; }
     }
 
     internal static class SwordShieldPolicy
@@ -26,11 +27,11 @@ namespace ByzantineCombatAudio
                 case "byzantine:hoplite": return new CombatEquipment(false, true);
                 case "byzantine:border_rider": return new CombatEquipment(false, false);
                 case "byzantine:vanguard": return new CombatEquipment(true, true);
-                case "byzantine:sentinel": return new CombatEquipment(false, true); // His melee weapon is a beaked axe.
+                case "byzantine:sentinel": return new CombatEquipment(false, true, true); // His melee weapon is a beaked axe.
                 case "byzantine:cataphract": return new CombatEquipment(false, true); // Mace/lance, never a sword.
                 case "byzantine:varangian":
                     if (loadout == "sword_shield") return new CombatEquipment(true, true);
-                    if (loadout == "danish_axe" || loadout == "one_hand_axe") return new CombatEquipment(false, true);
+                    if (loadout == "danish_axe" || loadout == "one_hand_axe") return new CombatEquipment(false, true, true);
                     return default;
                 default: return default;
             }
@@ -38,7 +39,7 @@ namespace ByzantineCombatAudio
 
         internal static bool Eligible(CombatEquipment attacker, CombatEquipment defender,
             uint before, uint after, bool sameAttacker, bool sameDefender) =>
-            attacker.Sword && defender.Shield && sameAttacker && sameDefender && before > after && after > 0;
+            attacker.CanStrikeShield && defender.Shield && sameAttacker && sameDefender && before > after && after > 0;
     }
 
     internal static class ShieldHitPack

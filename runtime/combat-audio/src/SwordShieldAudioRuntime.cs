@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace ByzantineCombatAudio
 {
-    /// <summary>Occasional shield contacts on confirmed nonfatal sword damage; native blade sounds remain in the mix.</summary>
+    /// <summary>Occasional shield contacts on confirmed nonfatal sword or axe damage; native weapon sounds remain in the mix.</summary>
     internal sealed unsafe class SwordShieldAudioRuntime : IDisposable
     {
         private readonly ManualLogSource log;
@@ -53,7 +53,7 @@ namespace ByzantineCombatAudio
             subscriptions.Add(UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Subscribe(OnMelee));
             subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => Clear()));
             log.LogInfo("Sword/shield contacts armed: " + samples.Length + " shuffled clips; " + percent +
-                "% of confirmed nonfatal sword hits against equipped shields; native blade/kill sounds retained. Exact mod loadouts checked.");
+                "% of confirmed nonfatal sword/axe hits against equipped shields; native weapon/kill sounds retained. Exact mod loadouts checked.");
         }
 
         private void OnMelee(UnitTakeDamageByMeleeEventArgs args)
@@ -74,7 +74,7 @@ namespace ByzantineCombatAudio
                             attacker->r_AIState != 106 || attacker->r_AttackingUnitId != args.DamagedUnitId) return;
                         var attackGear = equipment.Resolve(args.AttackingUnitId, attacker->r_GlobalId, (int)attacker->r_UnitChimp, attacker->r_DemolisherShieldHealth);
                         var defendGear = equipment.Resolve(args.DamagedUnitId, victim->r_GlobalId, (int)victim->r_UnitChimp, victim->r_DemolisherShieldHealth);
-                        if (!attackGear.Sword || !defendGear.Shield) return;
+                        if (!attackGear.CanStrikeShield || !defendGear.Shield) return;
                         contact.Value = new Contact { Attacker = args.AttackingUnitId, Victim = args.DamagedUnitId,
                             AttackerGlobal = attacker->r_GlobalId, VictimGlobal = victim->r_GlobalId,
                             Health = victim->r_CurrentHealth, Clock = *(int*)((byte*)attacker + 0x3C), AttackGear = attackGear, DefendGear = defendGear };
