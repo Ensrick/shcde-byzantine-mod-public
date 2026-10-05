@@ -920,11 +920,16 @@
     "display_loop_method": "Explicit smoothstep blend of adjacent same-body-phase native cloth cycles; raw cache preserved",
     "max_loop_deviation_mm": 103.238,
     "max_loop_armor_crossing_pairs": 148,
+    "saved_audits_r89b": {
+      "script": "art/border_rider/candidates/shared_mount/verify_mantle_r89b.py",
+      "raw": "art/border_rider/review/mantle_motion_r89/riding_shot_saved_audit.json",
+      "loop": "art/border_rider/review/mantle_motion_r89/riding_loop_saved_audit.json",
+      "result": "Both pass: cloth keys exact (811 raw, 121 loop, raw intact in loop file), 13 enabled colliders, 24 protected displays keep their original material datablocks and UVs",
+      "date": "2026-10-05"
+    },
     "pending": [
       "Collar/shoulder armor clearance",
-      "Fresh-file effective material preservation audit failed on Arms pointer comparison; semantic equality unresolved",
-      "Loop fresh-file audit",
-      "Refactored clean capture/loader not exercised",
+      "Refactored clean capture/loader not exercised (scripts overwrite the evidence scenes and receipts in place; redirect output first)",
       "Author review; standing cape and all other action/facing/variant coverage"
     ],
     "installed": false

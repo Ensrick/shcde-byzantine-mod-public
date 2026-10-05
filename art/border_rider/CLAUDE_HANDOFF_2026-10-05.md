@@ -102,6 +102,10 @@ Compare original effective slots/material/image signatures correctly; do not
 bypass the guard. No completed `riding_shot_saved_audit.json` exists. Loop fresh
 file audit is also pending. Generation-time checks are narrower evidence.
 
+> **Resolved by R89b (Claude, 2026-10-05):** the depsgraph-copy cause is confirmed.
+> `verify_mantle_r89b.py` compares against the original datablocks; the raw and
+> loop fresh-file audits both pass. See the [R89 README](review/mantle_motion_r89/README.md).
+
 ## Sources, tools and reproducibility
 
 See [R89 README](review/mantle_motion_r89/README.md) for the rebuild sequence.

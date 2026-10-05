@@ -33,6 +33,21 @@ original material pointer equality for Arms. Matching names are not a completed
 preservation audit. Resolve semantic equality without bypassing the guard; no
 saved-audit success receipt exists. Loop saved-file audit is also pending.
 
+**R89b (2026-10-05, Claude): both fresh-file audits now pass.** Cause confirmed:
+`verify_mantle_r89.py` compared each display's material with the depsgraph's
+evaluated copy, which is a different pointer for every material. New
+`candidates/shared_mount/verify_mantle_r89b.py` requires each display slot to be
+the identical datablock as the source object's effective slot (evaluated
+`.original` and the original object's slots), equal polygon material indices,
+and records node/image signatures; every other guard is kept.
+`riding_shot_saved_audit.json`: candidate hash matches its receipt, 811 keys
+exact (0.0 m), 13 enabled colliders, 24 protected displays with materials and
+UVs preserved. `riding_loop_saved_audit.json`: 121 loop keys exact, raw 811-key
+display inside the loop file still exact against the raw NPZ, same 24 displays.
+Still open: clean rebuild of the refactored capture/loader (the scripts write
+over these scenes and receipts in place, so a rebuild check needs redirected
+output), collar/shoulder clearance, author review.
+
 ## Native local files
 
 `_work` is ignored and a junction to
