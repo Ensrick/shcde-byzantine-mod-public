@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
-  "current_candidate_note": "R41 lowers only running right arm; straighter walking back/forward gaze, with R40 hips/legs/time preserved. Awaiting corrected-loop author review.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_r42/Sentinel_Sprint_R42.blend",
+  "current_candidate_note": "R42 full original sprint instead of softened R41 jog. R41 walk preserved, still pending author review; approved R38/R39 idles and shooting unchanged.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Lower the excessive raised right arm during run; straighten the walking back and lift the downward gaze. Preserve the otherwise accepted motion, default Crossbowman walk and future faster-speed run.",
+  "request": "No no no, that's jog, sprint is what we want",
   "changed_actions": [
-    "Sentinel_Walk_R41",
-    "Sentinel_Run_R41"
+    "Sentinel_Sprint_R42"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
   "preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_fixed_views.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
   "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_locomotion_r41/out/run_fixed_views.jpg",
+  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_r42/out/decoded_run_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -390,14 +389,26 @@
       "review": "review/locomotion_r41",
       "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
       "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
-      "status": "pending_author_visual_review",
+      "status": "author_rejected_as_jog_requests_full_sprint",
       "duration_s": 0.96,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-run-r41/case.json",
-      "scope": "Author-requested scoped R40 correction; all183 source actions and complete lower-body motion protected; no deployment."
+      "scope": "Author-requested scoped R40 correction; all183 source actions and complete lower-body motion protected; no deployment.",
+      "author_feedback": "No no no, that's jog, sprint is what we want"
+    },
+    {
+      "action": "Sentinel_Sprint_R42",
+      "review": "review/sprint_r42",
+      "candidate": "D:/CodexArtReviews/sentinel_sprint_r42/Sentinel_Sprint_R42.blend",
+      "candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
+      "status": "pending_author_sprint_review",
+      "duration_s": 0.6666666666666666,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-sprint-r42/case.json",
+      "scope": "Original full Sprint body/cadence with supported full leg excursion, fixed original fingers/grip and low R41 right arm; all185 source actions and saved assets protected."
     }
   ],
-  "status": "pending_author_locomotion_correction_review",
+  "status": "pending_author_full_sprint_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -572,7 +583,7 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+  "current_candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
   "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_front_r41.gif",
   "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_right_r41.gif",
   "source_shooting_adaptation": {
@@ -858,12 +869,11 @@
   },
   "next_review": {
     "actions": [
-      "walk",
-      "run"
+      "sprint"
     ],
-    "status": "ready_for_author_correction_review",
-    "review": "review/locomotion_r41",
-    "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e"
+    "status": "ready_for_author_review",
+    "review": "review/sprint_r42",
+    "candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -919,6 +929,14 @@
       "author_words": "Walking is fine I suppose except he needs his back straighter and not to be looking down",
       "status": "walking_accepted_except_back_and_gaze",
       "scope": "Preserve footwork/cadence; correct walking spine/head. No full action approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Run_R41",
+      "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+      "author_words": "No no no, that's jog, sprint is what we want",
+      "status": "author_rejected_as_jog_requests_full_sprint",
+      "scope": "Restore original sprint body/stride/cadence. No walking verdict inferred from gait rejection or subsequent side-lean question."
     }
   ],
   "bow_opening_refinement": {
@@ -1040,13 +1058,19 @@
     "run_usage": "Author future higher-than-crossbowman-speed add-on/stat-editor variant; prepared separate run, not enabled or deployed here.",
     "runtime_deployment": "Not changed by art review",
     "native_speed_tier": 2,
-    "timing_note": "Walk audition follows 16 primary phases x3 updates at40Hz =1.2s; 16 intermediate phases included. Run .96s art audition only; future add-on speed/cadence/root stride needs live author testing and selector binding.",
+    "timing_note": "Default Crossbowman walk1.2s unchanged. Separate full sprint2/3s native, GIF670ms quantized, future high-speed stat-editor selector/root binding still pending.",
     "walk_cycle_s": 1.2,
-    "run_preview_cycle_s": 0.96,
+    "run_preview_cycle_s": 0.6666666666666666,
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
   "walking_action": "Sentinel_Walk_R41",
-  "running_action": "Sentinel_Run_R41",
+  "running_action": "Sentinel_Sprint_R42",
   "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_r41.gif",
-  "animation_run_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_run_r41.gif"
+  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_r42/sentinel_sprint_r42.gif",
+  "walking_side_check": {
+    "review": "review/sprint_r42/walk_side_measurement.json",
+    "native_source_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+    "author_words": "when walking is his body tilting to one side?",
+    "result": "Alternating lateral trunk sway from-1.6404 to+1.5246deg; average-0.0676deg, no persistent one-sided lean.65 saved action samples. No walk edit/approval inferred."
+  }
 }

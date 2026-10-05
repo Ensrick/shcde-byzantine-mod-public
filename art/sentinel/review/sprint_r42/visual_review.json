@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
+  "status": "reviewed",
+  "reviewer": "Codex full decoded pixel inspection, 2026-10-04",
+  "views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter",
+    "game"
+  ],
+  "samples_per_view": 32,
+  "observations": [
+    "All32 decoded phases opened in each of six final production views, after capture completed; fixed front/side cameras use -Y travel direction.",
+    "Long fore/aft stride, alternating leg drive, flight and heel recovery retained at original2/3second native cadence.",
+    "Whole torso leans forward for sprint and counterrotates with the gait; separate physical shoulder line is approximately plus/minus24degrees around travel direction, not the pitched spine rest-delta yaw projection.",
+    "Low free right hand and bent bow-carry arm remain readable without visible body, shield or quiver penetration in reviewed pixels.",
+    "Helmet, armor, shield and quiver move with the body; loop boundary returns to initial pose.",
+    "Complete decoded game-angle loop opened at native sprite framing; a preview only, with live game and sprite deployment untested."
+  ],
+  "remaining_defects": [],
+  "author_review": "pending",
+  "limitations": "Discrete rendered phases and selected native geometry contacts; does not certify continuous collisions, dynamics, all leg/skirt contacts or live game/root-speed behavior."
+}

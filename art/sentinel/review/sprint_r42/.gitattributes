@@ -1,0 +1,5 @@
+*.py text eol=lf
+*.json text eol=crlf
+fitted.json filter=lfs diff=lfs merge=lfs -text
+preservation.json filter=lfs diff=lfs merge=lfs -text
+audit.json filter=lfs diff=lfs merge=lfs -text
