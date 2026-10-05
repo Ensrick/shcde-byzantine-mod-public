@@ -1,0 +1,57 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r26\\Mameluke_Smaller_Helmet_Team_Wrap_Clear_Sash_R26.blend",
+  "source_sha256": "21314b86a95efbbaeb7b064433b12a6d868e12edd63851a3384e965a32aa461e",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r27\\Mameluke_Lowered_Turban_AI_Woven_Team_Cloth_R27.blend",
+  "candidate_sha256": "c691b5b560e5b3e1c100e0b4f77d48f098293a48d424c7bf4ccb91809875d64f",
+  "wrap_object": "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+  "sash_object": "Mameluke_Fitted_Tapered_Sash_R4",
+  "helmet_object": "Mameluke_Lower_Helmet_R14",
+  "head_frame": [
+    [
+      0.9814345836639404,
+      -0.19166284799575806,
+      -0.007177269551903009,
+      -0.0002918755344580859
+    ],
+    [
+      0.1898731291294098,
+      0.9761960506439209,
+      -0.1048305332660675,
+      -0.32680708169937134
+    ],
+    [
+      0.027098529040813446,
+      0.10152149200439453,
+      0.9944642782211304,
+      2.1061851978302
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "lowering_m": -0.014,
+  "head_local_band_z": [
+    0.126,
+    0.216
+  ],
+  "minimum_radial_crown_clearance_m": 0.0024997747252634983,
+  "below_open_rim_vertices": 101,
+  "open_rim_fit": "At unsupported heights, continue the lowest metal rim radius found within 15mm above; eyes/head tested separately.",
+  "original_material": "Mameluke_Deeper_Woven_Sash_Team_R23",
+  "changed_material": "Mameluke_AI_Deep_Woven_Team_Cloth_R27",
+  "team_color_node": "SHCDE_Team_Color",
+  "texture": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r27\\textures\\ai_woven_cloth_r27.png",
+  "texture_sha256": "a6c842de92ebcd2fdbf83542357941e23f363b379e4003da0fc308ee31bac907",
+  "texture_packed": true,
+  "texture_mapping": "Per-object local coordinates, box projection; 80mm tile, not a shared world empty",
+  "cloth_specular_ior_level": 0.09,
+  "team_saturation": 1.32,
+  "team_value_factor": 0.83,
+  "review_directory": "D:/CodexArt/shcde-mameluke-design/design_r27/review",
+  "scope": "Only existing wrap positions/refit and copied shared sash/turban shader. All other meshes, materials, head/liner masks, rig poses and transforms protected.",
+  "author_review": "pending",
+  "installed": false
+}

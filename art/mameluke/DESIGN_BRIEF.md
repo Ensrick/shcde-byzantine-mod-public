@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-04, R27 lowered turban and richer woven team cloth:** lower the
+turban nearer the forehead, deepen both its and the sash's team color (red
+currently appears pink), and use an AI-generated cloth texture map for stronger
+woven detail on both. Preserve the accepted helmet size/proportions, head,
+covered-scalp mask, cleared sash, all other outfit textures and the rig pose.
+Work in the 3D shared material, not by painting sprites. Review actual red/blue
+material results and multiple angles before any sprite/deployment work.
+
 **2026-10-04, R25–R26 helmet refinement:** tighten the cloth wrap's width,
 increase its vertical extent and use team color matching the darker sash.
 Also shrink the helmet uniformly by 10% and remove the belt/buckle showing
