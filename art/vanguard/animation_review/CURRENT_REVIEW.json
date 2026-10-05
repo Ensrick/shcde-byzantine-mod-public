@@ -3123,6 +3123,23 @@
   "running_animation_direction": {
     "author_direction": "Use sprint, not jog, for running.",
     "source_candidate": "UAL1 Sprint_Loop",
-    "status": "Separate action; source discovered, full equipped sprint not yet prepared."
+    "status": "Full UAL1 Sprint_Loop adaptation prepared as R91; multi-angle author review pending."
+  },
+  "sword_sprint_review_r91": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\vanguard_sprint_r91.blend",
+    "sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R91_Equipped_Sprint_Loop",
+    "status": "Complete Sprint_Loop adaptation checked and rendered from four angles; author review pending.",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_front_quarter_r91.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_side_r91.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_rear_quarter_r91.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_sword_side_r91.gif"
+    ],
+    "author_review": "pending_complete_sprint",
+    "manifest": "sprint_r91/manifest.json",
+    "installed_in_game": false,
+    "native_export_migration_done": false
   }
 }

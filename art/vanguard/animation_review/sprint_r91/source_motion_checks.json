@@ -1,0 +1,682 @@
+{
+  "sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4",
+  "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "source_action": "Sprint_Loop",
+  "samples": 129,
+  "non_equipped_source_bones": [
+    "root",
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "neck_01",
+    "Head",
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "ball_l",
+    "ball_leaf_l",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r",
+    "ball_leaf_r"
+  ],
+  "maximum_matrix_error": 7.748603820800781e-07,
+  "unscaled_proxy_matrix_error": 0.0003056526184082031,
+  "inherited_walk_scale_max_deviation": 0.0002168416976928711,
+  "source_duration": 0.6666666666666666,
+  "candidate_duration": 0.6666666666666666,
+  "constant_floor_shift_world": 0.04348789667710662,
+  "sole_min": 4.901085048913956e-08,
+  "sole_max": 0.25278816232457757,
+  "max_joint_step_over_1_192_seconds": 8.621232963798406,
+  "rows": [
+    {
+      "frame": 1.0,
+      "sole_min_world_z": 0.051214559469372034,
+      "elbow_world_below_shoulder": 0.20726704597473145
+    },
+    {
+      "frame": 1.3125,
+      "sole_min_world_z": 0.04728945950046182,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 1.625,
+      "sole_min_world_z": 0.046454059425741434,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 1.9375,
+      "sole_min_world_z": 0.048851041588932276,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 2.25,
+      "sole_min_world_z": 0.053453410509973764,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 2.5625,
+      "sole_min_world_z": 0.045691865030676126,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 2.875,
+      "sole_min_world_z": 0.039917702320963144,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 3.1875,
+      "sole_min_world_z": 0.030896297190338373,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 3.5,
+      "sole_min_world_z": 0.022362543735653162,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 3.8125,
+      "sole_min_world_z": 0.017857389990240335,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 4.125,
+      "sole_min_world_z": 0.017397137824445963,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 4.4375,
+      "sole_min_world_z": 0.02089625271037221,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 4.75,
+      "sole_min_world_z": 0.028170876670628786,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 5.0625,
+      "sole_min_world_z": 0.03484481805935502,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 5.375,
+      "sole_min_world_z": 0.02793854521587491,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 5.6875,
+      "sole_min_world_z": 0.023633549455553293,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 6.0,
+      "sole_min_world_z": 0.022018140647560358,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 6.3125,
+      "sole_min_world_z": 0.023140954319387674,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 6.625,
+      "sole_min_world_z": 0.027009007055312395,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 6.9375,
+      "sole_min_world_z": 0.03358798706904054,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 7.25,
+      "sole_min_world_z": 0.02010557847097516,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 7.5625,
+      "sole_min_world_z": 0.006670811213552952,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 7.875,
+      "sole_min_world_z": 4.901085048913956e-08,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 8.1875,
+      "sole_min_world_z": 0.0005218881415203214,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 8.5,
+      "sole_min_world_z": 0.008275843691080809,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 8.8125,
+      "sole_min_world_z": 0.02290467219427228,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 9.125,
+      "sole_min_world_z": 0.0365623221732676,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 9.4375,
+      "sole_min_world_z": 0.041750452015548944,
+      "elbow_world_below_shoulder": 0.20726698637008667
+    },
+    {
+      "frame": 9.75,
+      "sole_min_world_z": 0.04627704108133912,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 10.0625,
+      "sole_min_world_z": 0.047467170748859644,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 10.375,
+      "sole_min_world_z": 0.04859778145328164,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 10.6875,
+      "sole_min_world_z": 0.05095414677634835,
+      "elbow_world_below_shoulder": 0.20726698637008667
+    },
+    {
+      "frame": 11.0,
+      "sole_min_world_z": 0.053737050388008356,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 11.3125,
+      "sole_min_world_z": 0.0633674249984324,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 11.625,
+      "sole_min_world_z": 0.0762877375818789,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 11.9375,
+      "sole_min_world_z": 0.09259667107835412,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 12.25,
+      "sole_min_world_z": 0.1122398586012423,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 12.5625,
+      "sole_min_world_z": 0.13508283207193017,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 12.875,
+      "sole_min_world_z": 0.16091479966416955,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 13.1875,
+      "sole_min_world_z": 0.17754665622487664,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 13.5,
+      "sole_min_world_z": 0.18713547894731164,
+      "elbow_world_below_shoulder": 0.20726704597473145
+    },
+    {
+      "frame": 13.8125,
+      "sole_min_world_z": 0.19717603037133813,
+      "elbow_world_below_shoulder": 0.2072664499282837
+    },
+    {
+      "frame": 14.125,
+      "sole_min_world_z": 0.2076315344311297,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 14.4375,
+      "sole_min_world_z": 0.21846226463094354,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 14.75,
+      "sole_min_world_z": 0.22962536523118615,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 15.0625,
+      "sole_min_world_z": 0.2399942339397967,
+      "elbow_world_below_shoulder": 0.20726698637008667
+    },
+    {
+      "frame": 15.375,
+      "sole_min_world_z": 0.24627966294065118,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 15.6875,
+      "sole_min_world_z": 0.25278816232457757,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 16.0,
+      "sole_min_world_z": 0.24494569608941674,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 16.3125,
+      "sole_min_world_z": 0.23637939104810357,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 16.625,
+      "sole_min_world_z": 0.22873424598947167,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 16.9375,
+      "sole_min_world_z": 0.22199662635102868,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 17.25,
+      "sole_min_world_z": 0.21041864762082696,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 17.5625,
+      "sole_min_world_z": 0.19782055029645562,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 17.875,
+      "sole_min_world_z": 0.18559860298410058,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 18.1875,
+      "sole_min_world_z": 0.1737693310715258,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 18.5,
+      "sole_min_world_z": 0.16234762081876397,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 18.8125,
+      "sole_min_world_z": 0.151347151491791,
+      "elbow_world_below_shoulder": 0.20726698637008667
+    },
+    {
+      "frame": 19.125,
+      "sole_min_world_z": 0.14030813286080956,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 19.4375,
+      "sole_min_world_z": 0.12882991740480065,
+      "elbow_world_below_shoulder": 0.20726698637008667
+    },
+    {
+      "frame": 19.75,
+      "sole_min_world_z": 0.11755035677924752,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 20.0625,
+      "sole_min_world_z": 0.10647142538800836,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 20.375,
+      "sole_min_world_z": 0.09559499332681298,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 20.6875,
+      "sole_min_world_z": 0.08492294559255242,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 21.0,
+      "sole_min_world_z": 0.0744569287635386,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 21.3125,
+      "sole_min_world_z": 0.07043108949437737,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 21.625,
+      "sole_min_world_z": 0.06716368207708001,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 21.9375,
+      "sole_min_world_z": 0.06466881046071649,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 22.25,
+      "sole_min_world_z": 0.06295267352834344,
+      "elbow_world_below_shoulder": 0.20726662874221802
+    },
+    {
+      "frame": 22.5625,
+      "sole_min_world_z": 0.06201258162036538,
+      "elbow_world_below_shoulder": 0.20726686716079712
+    },
+    {
+      "frame": 22.875,
+      "sole_min_world_z": 0.06183674419298768,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 23.1875,
+      "sole_min_world_z": 0.06496903905645013,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 23.5,
+      "sole_min_world_z": 0.07134458282962441,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 23.8125,
+      "sole_min_world_z": 0.07943514594808221,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 24.125,
+      "sole_min_world_z": 0.0772982225753367,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 24.4375,
+      "sole_min_world_z": 0.061554907355457544,
+      "elbow_world_below_shoulder": 0.20726662874221802
+    },
+    {
+      "frame": 24.75,
+      "sole_min_world_z": 0.047817903105169535,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 25.0625,
+      "sole_min_world_z": 0.03456110367551446,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 25.375,
+      "sole_min_world_z": 0.026158005464822054,
+      "elbow_world_below_shoulder": 0.20726662874221802
+    },
+    {
+      "frame": 25.6875,
+      "sole_min_world_z": 0.021085983607918024,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 26.0,
+      "sole_min_world_z": 0.019343140069395304,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 26.3125,
+      "sole_min_world_z": 0.020886065904051065,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 26.625,
+      "sole_min_world_z": 0.02562916511669755,
+      "elbow_world_below_shoulder": 0.20726662874221802
+    },
+    {
+      "frame": 26.9375,
+      "sole_min_world_z": 0.033447633031755686,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 27.25,
+      "sole_min_world_z": 0.028771784622222185,
+      "elbow_world_below_shoulder": 0.20726674795150757
+    },
+    {
+      "frame": 27.5625,
+      "sole_min_world_z": 0.022920033428817987,
+      "elbow_world_below_shoulder": 0.20726650953292847
+    },
+    {
+      "frame": 27.875,
+      "sole_min_world_z": 0.019932076800614595,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 28.1875,
+      "sole_min_world_z": 0.01997103402391076,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 28.5,
+      "sole_min_world_z": 0.023133496288210154,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 28.8125,
+      "sole_min_world_z": 0.029446410480886698,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 29.125,
+      "sole_min_world_z": 0.028077532071620226,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 29.4375,
+      "sole_min_world_z": 0.01640917407348752,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 29.75,
+      "sole_min_world_z": 0.012859959620982409,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 30.0625,
+      "sole_min_world_z": 0.01828913064673543,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 30.375,
+      "sole_min_world_z": 0.032924963627010584,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 30.6875,
+      "sole_min_world_z": 0.05630862573161721,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 31.0,
+      "sole_min_world_z": 0.08736970135942101,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 31.3125,
+      "sole_min_world_z": 0.09130350360646844,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 31.625,
+      "sole_min_world_z": 0.09557664254680276,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 31.9375,
+      "sole_min_world_z": 0.09621461341157556,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 32.25,
+      "sole_min_world_z": 0.09568695584312081,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 32.5625,
+      "sole_min_world_z": 0.09608364710584283,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 32.875,
+      "sole_min_world_z": 0.09730378398671746,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 33.1875,
+      "sole_min_world_z": 0.09768242994323373,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 33.5,
+      "sole_min_world_z": 0.10071233520284295,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 33.8125,
+      "sole_min_world_z": 0.10788809368386865,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 34.125,
+      "sole_min_world_z": 0.11923909792676568,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 34.4375,
+      "sole_min_world_z": 0.1346753449179232,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 34.75,
+      "sole_min_world_z": 0.15400964627042413,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 35.0625,
+      "sole_min_world_z": 0.17229788610711694,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 35.375,
+      "sole_min_world_z": 0.1734731257893145,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 35.6875,
+      "sole_min_world_z": 0.17497103521600366,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 36.0,
+      "sole_min_world_z": 0.17678923020139337,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 36.3125,
+      "sole_min_world_z": 0.17308788606896996,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 36.625,
+      "sole_min_world_z": 0.1642766655422747,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 36.9375,
+      "sole_min_world_z": 0.15646631130948663,
+      "elbow_world_below_shoulder": 0.20726656913757324
+    },
+    {
+      "frame": 37.25,
+      "sole_min_world_z": 0.14705980429425836,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 37.5625,
+      "sole_min_world_z": 0.13728298852220178,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 37.875,
+      "sole_min_world_z": 0.12770900735631585,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 38.1875,
+      "sole_min_world_z": 0.1183402449823916,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 38.5,
+      "sole_min_world_z": 0.10918016592040658,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 38.8125,
+      "sole_min_world_z": 0.1002307222224772,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 39.125,
+      "sole_min_world_z": 0.09220868954434991,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 39.4375,
+      "sole_min_world_z": 0.08533342042937875,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 39.75,
+      "sole_min_world_z": 0.07847522059455514,
+      "elbow_world_below_shoulder": 0.2072666883468628
+    },
+    {
+      "frame": 40.0625,
+      "sole_min_world_z": 0.07163417944684625,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 40.375,
+      "sole_min_world_z": 0.06481036404147744,
+      "elbow_world_below_shoulder": 0.20726680755615234
+    },
+    {
+      "frame": 40.6875,
+      "sole_min_world_z": 0.05800376692786813,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    },
+    {
+      "frame": 41.0,
+      "sole_min_world_z": 0.05121444026008248,
+      "elbow_world_below_shoulder": 0.2072669267654419
+    }
+  ],
+  "scope": "Saved whole core/leg donor rotations/translations reconstructed with inherited accepted-walk bone scales and a single constant root offset. Direct unscaled-proxy discrepancy reported separately. Ground clearance measured; foot no-slip/physically correct flight is visual review, not certified by this check."
+}

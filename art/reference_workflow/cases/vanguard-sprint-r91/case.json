@@ -1,0 +1,258 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T02:31:59.467727+00:00",
+  "unit": "vanguard",
+  "request": "Build complete Sprint_Loop-based Vanguard run with approved shield carry and original fists/materials; preserve accepted R90 walk",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+    "sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+    "reason": "Author accepted R90 walk and requested next action; earlier instruction requires sprint, not jog"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sprint_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "Complete original source: all 21 phases in each of front/right/rear/left/quarter inspected; athletic full-body sprint, alternating support and flight. Source is unarmed, so no direct weapon/shield motion match.",
+    "evidence": [
+      "donor/Sprint_Loop_multiview.gif",
+      "donor/receipt.json",
+      "D:/Codex-art-work/shcde-byzantine-mod/vanguard-sprint-r91/donor_right_complete.jpg"
+    ]
+  },
+  "allowed_changes": [
+    "New full Sprint_Loop action on existing review rig; arm motion adapted around accepted equipped carry; one constant ground offset."
+  ],
+  "protected_details": [
+    "R90 accepted walk and earlier accepted actions",
+    "Original hand meshes and finger local rotations",
+    "All equipment mounts, mesh/UV/weights and materials/textures",
+    "Original guarded native rig"
+  ],
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\vanguard_sprint_r91.blend",
+    "sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4"
+  },
+  "required_views": [
+    "front_quarter",
+    "side",
+    "rear_quarter",
+    "sword_side"
+  ],
+  "required_phases": [
+    "left_support",
+    "left_push_off",
+    "flight",
+    "right_support",
+    "right_push_off",
+    "loop_seam"
+  ],
+  "evidence": [],
+  "measurements": [
+    "art/vanguard/animation_review/sprint_r91/ground_clearance.json",
+    "art/vanguard/animation_review/sprint_r91/source_motion_checks.json",
+    "art/vanguard/animation_review/sprint_r91/saved_checks.json",
+    "art/vanguard/animation_review/sprint_r91/leg_contact_checks.json",
+    "art/vanguard/animation_review/sprint_r91/scoped_preservation.json"
+  ],
+  "visual_review": {
+    "sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4",
+    "status": "complete_frame_sequence_review",
+    "reviewer": "Codex",
+    "views": [
+      {
+        "view": "front_quarter",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39
+        ],
+        "preview_fps": 30,
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_front_quarter_r91.gif",
+        "gif_sha256": "1ae546a61c36e6a086578e1e4aed6cc29f614d8de16e0b96ea0f67710f03676c",
+        "reviewed_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_front_quarter_1.jpg",
+            "sha256": "dc464da67fef4da1871ec1d2a897e7cbf410c323d596b01bffbd2bce4e2281d7"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_front_quarter_2.jpg",
+            "sha256": "0ee519c03e6814b344ea1574a5bc04979fae31159d4be6da4782ec4f2b1d308a"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_front_quarter_3.jpg",
+            "sha256": "28854b48cb8cdf8d0c6c148cd8a5df720c8a0723cc5fe487a1357fe043f8af1c"
+          }
+        ]
+      },
+      {
+        "view": "side",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39
+        ],
+        "preview_fps": 30,
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_side_r91.gif",
+        "gif_sha256": "ed17b6e0c98f2f63076634fb2275ff63be3cc2c71ac65ae53d7b818861705e1f",
+        "reviewed_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_side_1.jpg",
+            "sha256": "71b09702a6cd442a9a7bd8317d84de438d4fb4dfe4ddbebd43ccac61970e11cc"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_side_2.jpg",
+            "sha256": "ca8ea5918d0c4de09b73a39b9ff60bcfb0562e3160602184e709afdc22925878"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_side_3.jpg",
+            "sha256": "4b8d863284892aefaddd7829d1beec078737665733dcf11fb104de16afb13ae2"
+          }
+        ]
+      },
+      {
+        "view": "rear_quarter",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39
+        ],
+        "preview_fps": 30,
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_rear_quarter_r91.gif",
+        "gif_sha256": "049bc664d41e3cb9e7bae8e9c5176c833b9e0791db5abaa2e14a6e81da298f6d",
+        "reviewed_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_rear_quarter_1.jpg",
+            "sha256": "d0d11443d119883f20fe86aa35085ff5c949212408df6152499895a3e6a52a77"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_rear_quarter_2.jpg",
+            "sha256": "618e542ad9244fb11af5bd21005bfa3aeb11fb781ab8de918e1dc8bc7e2c7810"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_rear_quarter_3.jpg",
+            "sha256": "ab50003d0b16483a8a9e9c9cc759ccbf43e5eef86d99aa6e7e39430bb17fdd78"
+          }
+        ]
+      },
+      {
+        "view": "sword_side",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39
+        ],
+        "preview_fps": 30,
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\vanguard_sprint_sword_side_r91.gif",
+        "gif_sha256": "938b1314031d1dab0ff05fd7eb522f25aefed8f5946bbeb4de7bdd7a057dbc04",
+        "reviewed_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_sword_side_1.jpg",
+            "sha256": "b7b016d5ebdd1118889bb9afb95152c0bc0d007501c29dc18a1a80c52a6d7982"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_sword_side_2.jpg",
+            "sha256": "9ccfea86342defebfce7d9b9d3aa002e7c7f37559ac1a0602da0945edbeb7ec1"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\review\\qa_sword_side_3.jpg",
+            "sha256": "a98316fdacb0f17e73b6191797a895ad8a8fd628c9713c800540c35463eb1505"
+          }
+        ]
+      }
+    ],
+    "rendered_frame_count": 80,
+    "reviewed_sheet_count": 12,
+    "observations": [
+      "Full alternating sprint stride, support, knee lift and flight inherited from the source; not a sped-up walk.",
+      "The left upper arm remains lowered, the shield upright to the side of the stride, and the original grip attached throughout.",
+      "The sword arm bends at the elbow for carrying and retains source-driven fore/aft swing; the original fist/socket and wrist relationship stay intact.",
+      "No obvious shield/knee/boot crossing, weapon/armor penetration or hand detachment in the final phase sheets.",
+      "Approved armor, scratched helmet, sleeves, original fists and sword appearance preserved."
+    ],
+    "limits": [
+      "Complete phase-sheet inspection and decoded GIF timing/pixels, not real-time playback or native game timing.",
+      "81 half-frame surface checks plus 129 donor core/leg comparisons and 81 prop-ground measurements; not continuous collision or universal anatomical certification.",
+      "New sprint carry requires author review. R90 walk remains separately accepted.",
+      "No native-rig migration, sprite export or installation."
+    ]
+  },
+  "author_review": {
+    "status": "pending_complete_sprint",
+    "candidate_sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4"
+  }
+}
