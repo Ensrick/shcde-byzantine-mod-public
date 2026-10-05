@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_posture_r43/Sentinel_Sprint_Posture_R43.blend",
-  "current_candidate_note": "R43 reduced sprint forward lean; complete R42 stride/cadence/low carry and R41 walk retained. Pending author posture verdict.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/Sentinel_Sprint_Elbow_R44.blend",
+  "current_candidate_note": "R44 further16degree trunk lean reduction, moderated chest twist and natural bent right elbow; complete sprint stride/cadence and R41 walk retained. Pending author verdict.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "He's leaning forward a bit too much",
+  "request": "His right arm needs a natural bend in the elbow, it's sticking straight out making his hand wave oddly. Reduce his forward leaning by another 16 degrees",
   "changed_actions": [
-    "Sentinel_Sprint_R43"
+    "Sentinel_Sprint_R44"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
   "preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_fixed_views.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
   "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_quarter_complete.jpg",
+  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/out/decoded_run_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -413,11 +413,23 @@
       "review": "review/sprint_posture_r43",
       "candidate": "D:/CodexArtReviews/sentinel_sprint_posture_r43/Sentinel_Sprint_Posture_R43.blend",
       "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
-      "status": "pending_author_posture_review",
+      "status": "author_requests_bent_elbow_and_another16deg_less_lean",
       "duration_s": 0.6666666666666666,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-sprint-posture-r43/case.json",
-      "scope": "Reduced spine_01 torso lean with coupled upperarm_r low-carry clearance; all other locals and complete R42 hips/legs/time preserved, all186 previous actions/assets preserved."
+      "scope": "Reduced spine_01 torso lean with coupled upperarm_r low-carry clearance; all other locals and complete R42 hips/legs/time preserved, all186 previous actions/assets preserved.",
+      "author_feedback": "His right arm needs a natural bend in the elbow, it's sticking straight out making his hand wave oddly. Reduce his forward leaning by another 16 degrees"
+    },
+    {
+      "action": "Sentinel_Sprint_R44",
+      "review": "review/sprint_elbow_r44",
+      "candidate": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/Sentinel_Sprint_Elbow_R44.blend",
+      "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
+      "status": "pending_author_posture_review",
+      "duration_s": 0.6666666666666666,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-sprint-elbow-r44/case.json",
+      "scope": "Measured another16degree torso lean reduction and natural55degree right elbow; only spine_01/upperarm_r/lowerarm_r change, including moderated chest twist for arm clearance; all other locals and complete hips/legs/time and187 old actions/assets preserved."
     }
   ],
   "status": "pending_author_sprint_posture_review",
@@ -595,7 +607,7 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+  "current_candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
   "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_front_r41.gif",
   "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_right_r41.gif",
   "source_shooting_adaptation": {
@@ -884,8 +896,8 @@
       "sprint"
     ],
     "status": "ready_for_author_posture_review",
-    "review": "review/sprint_posture_r43",
-    "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4"
+    "review": "review/sprint_elbow_r44",
+    "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -957,6 +969,14 @@
       "author_words": "He's leaning forward a bit too much",
       "status": "author_requests_reduced_forward_lean",
       "scope": "Upper torso pitch only; no walking or complete sprint approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Sprint_R43",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "author_words": "His right arm needs a natural bend in the elbow, it's sticking straight out making his hand wave oddly. Reduce his forward leaning by another 16 degrees",
+      "status": "author_requests_bent_elbow_and_another16deg_less_lean",
+      "scope": "Upper torso and right elbow correction; no walking or complete sprint approval inferred."
     }
   ],
   "bow_opening_refinement": {
@@ -1084,9 +1104,9 @@
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
   "walking_action": "Sentinel_Walk_R41",
-  "running_action": "Sentinel_Sprint_R43",
+  "running_action": "Sentinel_Sprint_R44",
   "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_r41.gif",
-  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_posture_r43/sentinel_sprint_r43.gif",
+  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/sentinel_sprint_r44.gif",
   "walking_side_check": {
     "review": "review/sprint_r42/walk_side_measurement.json",
     "native_source_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
@@ -1094,13 +1114,26 @@
     "result": "Alternating lateral trunk sway from-1.6404 to+1.5246deg; average-0.0676deg, no persistent one-sided lean.65 saved action samples. No walk edit/approval inferred."
   },
   "sprint_posture_correction": {
-    "review": "review/sprint_posture_r43",
-    "source_action": "Sentinel_Sprint_R42",
-    "spine_pitch_back_deg": 12,
-    "mean_trunk_pitch_before_deg": 35.72494,
-    "mean_trunk_pitch_after_deg": 27.90603,
+    "review": "review/sprint_elbow_r44",
+    "source_action": "Sentinel_Sprint_R43",
+    "measured_trunk_pitch_reduction_deg": 16,
+    "mean_trunk_pitch_before_deg": 27.900664199573747,
+    "mean_trunk_pitch_after_deg": 11.90066735148057,
+    "right_elbow_deg": 55,
+    "upperarm_swing_deg": [
+      34,
+      46
+    ],
+    "source_chest_yaw_reduction_fraction": 0.9,
     "scope_samples": 129,
-    "unchanged": "All other pose locals, hips/legs, cadence, walking and original gear/grip",
-    "right_shoulder_forward_compensation_deg": 16
+    "unchanged": "All other locals, wrists/fingers, hips/legs, cadence, walking and original gear/grip",
+    "shoulder_yaw_before_deg": [
+      -26.583173349220118,
+      28.35494856985018
+    ],
+    "shoulder_yaw_after_deg": [
+      -7.798674170451716,
+      10.100566704018371
+    ]
   }
 }

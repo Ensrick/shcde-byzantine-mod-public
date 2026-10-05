@@ -1,0 +1,915 @@
+{
+  "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
+  "samples": 129,
+  "allowed_local_joints": [
+    "spine_01",
+    "upperarm_r",
+    "lowerarm_r"
+  ],
+  "rows": [
+    {
+      "phase": 0.0,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.000026023988617,
+      "right_elbow_deg": 55.000291922587415
+    },
+    {
+      "phase": 0.0078125,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 1.7881393432617188e-07,
+      "pitch_reduction_deg": 16.0000707336717,
+      "right_elbow_deg": 55.000261355653144
+    },
+    {
+      "phase": 0.015625,
+      "protected_local_error": 3.1013041734695435e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999981458879951,
+      "right_elbow_deg": 55.00022463648584
+    },
+    {
+      "phase": 0.0234375,
+      "protected_local_error": 3.1484432838624343e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000046682499715,
+      "right_elbow_deg": 55.000254921986645
+    },
+    {
+      "phase": 0.03125,
+      "protected_local_error": 4.73272393719526e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999979989907242,
+      "right_elbow_deg": 55.00019441993244
+    },
+    {
+      "phase": 0.0390625,
+      "protected_local_error": 2.682209014892578e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 16.000070294446957,
+      "right_elbow_deg": 55.00031940920366
+    },
+    {
+      "phase": 0.046875,
+      "protected_local_error": 3.0174851417541504e-07,
+      "lower_body_world_error": 2.682209014892578e-07,
+      "pitch_reduction_deg": 16.000013142722636,
+      "right_elbow_deg": 55.00041551310124
+    },
+    {
+      "phase": 0.0546875,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999537482592766,
+      "right_elbow_deg": 55.00039250135924
+    },
+    {
+      "phase": 0.0625,
+      "protected_local_error": 5.522742867469788e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999965446216146,
+      "right_elbow_deg": 55.000364104301234
+    },
+    {
+      "phase": 0.0703125,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 1.7881393432617188e-07,
+      "pitch_reduction_deg": 15.999275741050997,
+      "right_elbow_deg": 55.00040194359519
+    },
+    {
+      "phase": 0.078125,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000008122048527,
+      "right_elbow_deg": 55.00047601376813
+    },
+    {
+      "phase": 0.0859375,
+      "protected_local_error": 2.4260953068733215e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 15.999277849376405,
+      "right_elbow_deg": 55.000352423239384
+    },
+    {
+      "phase": 0.09375,
+      "protected_local_error": 3.3155083656311035e-07,
+      "lower_body_world_error": 2.682209014892578e-07,
+      "pitch_reduction_deg": 16.000028394307016,
+      "right_elbow_deg": 55.000269259827895
+    },
+    {
+      "phase": 0.1015625,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 15.99818581411102,
+      "right_elbow_deg": 55.00031143607094
+    },
+    {
+      "phase": 0.109375,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 6.258487701416016e-07,
+      "pitch_reduction_deg": 16.000012252075997,
+      "right_elbow_deg": 55.00032318749035
+    },
+    {
+      "phase": 0.1171875,
+      "protected_local_error": 3.0651244742330164e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 15.997325403865869,
+      "right_elbow_deg": 55.00033584656284
+    },
+    {
+      "phase": 0.125,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.000004905530137,
+      "right_elbow_deg": 55.000372847162716
+    },
+    {
+      "phase": 0.1328125,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 2.682209014892578e-07,
+      "pitch_reduction_deg": 15.99736793234527,
+      "right_elbow_deg": 55.000301153751394
+    },
+    {
+      "phase": 0.140625,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.00002219743537,
+      "right_elbow_deg": 55.000154621836366
+    },
+    {
+      "phase": 0.1484375,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.99785795166179,
+      "right_elbow_deg": 55.000167282314564
+    },
+    {
+      "phase": 0.15625,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 15.999967718147863,
+      "right_elbow_deg": 55.000117272255025
+    },
+    {
+      "phase": 0.1640625,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 15.998588463638258,
+      "right_elbow_deg": 55.000227714006016
+    },
+    {
+      "phase": 0.171875,
+      "protected_local_error": 6.556510925292969e-07,
+      "lower_body_world_error": 6.258487701416016e-07,
+      "pitch_reduction_deg": 16.000005822185692,
+      "right_elbow_deg": 55.00039802599855
+    },
+    {
+      "phase": 0.1796875,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 2.8870999813079834e-07,
+      "pitch_reduction_deg": 15.998626633050941,
+      "right_elbow_deg": 55.00031710141153
+    },
+    {
+      "phase": 0.1875,
+      "protected_local_error": 4.521571099758148e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 15.999994681552868,
+      "right_elbow_deg": 55.00027597492778
+    },
+    {
+      "phase": 0.1953125,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999220851897674,
+      "right_elbow_deg": 55.00030486028917
+    },
+    {
+      "phase": 0.203125,
+      "protected_local_error": 3.1851232051849365e-07,
+      "lower_body_world_error": 6.258487701416016e-07,
+      "pitch_reduction_deg": 15.999986346378671,
+      "right_elbow_deg": 55.00039585890518
+    },
+    {
+      "phase": 0.2109375,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 6.556510925292969e-07,
+      "pitch_reduction_deg": 16.001093845384606,
+      "right_elbow_deg": 55.00037711375666
+    },
+    {
+      "phase": 0.21875,
+      "protected_local_error": 4.7124922275543213e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 16.000011583787206,
+      "right_elbow_deg": 55.00030807782434
+    },
+    {
+      "phase": 0.2265625,
+      "protected_local_error": 2.998858690261841e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.00109709894891,
+      "right_elbow_deg": 55.00031115604273
+    },
+    {
+      "phase": 0.234375,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999960587551938,
+      "right_elbow_deg": 55.000327732719946
+    },
+    {
+      "phase": 0.2421875,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 6.556510925292969e-07,
+      "pitch_reduction_deg": 16.001057675166386,
+      "right_elbow_deg": 55.000219460143185
+    },
+    {
+      "phase": 0.25,
+      "protected_local_error": 5.681067705154419e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 15.999978736634816,
+      "right_elbow_deg": 55.000171899304945
+    },
+    {
+      "phase": 0.2578125,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 16.000626684225267,
+      "right_elbow_deg": 55.00029695751326
+    },
+    {
+      "phase": 0.265625,
+      "protected_local_error": 4.3585896492004395e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999946601518722,
+      "right_elbow_deg": 55.00041274940437
+    },
+    {
+      "phase": 0.2734375,
+      "protected_local_error": 2.868473529815674e-07,
+      "lower_body_world_error": 4.470348358154297e-07,
+      "pitch_reduction_deg": 16.00063531232378,
+      "right_elbow_deg": 55.000416281449546
+    },
+    {
+      "phase": 0.28125,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 4.470348358154297e-07,
+      "pitch_reduction_deg": 15.999992865706409,
+      "right_elbow_deg": 55.00043128487889
+    },
+    {
+      "phase": 0.2890625,
+      "protected_local_error": 3.688037395477295e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.000645089763232,
+      "right_elbow_deg": 55.00042327656495
+    },
+    {
+      "phase": 0.296875,
+      "protected_local_error": 5.140900611877441e-07,
+      "lower_body_world_error": 5.960464477539062e-07,
+      "pitch_reduction_deg": 15.999968337598398,
+      "right_elbow_deg": 55.00046548797793
+    },
+    {
+      "phase": 0.3046875,
+      "protected_local_error": 2.738088369369507e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000034419200475,
+      "right_elbow_deg": 55.000373127188865
+    },
+    {
+      "phase": 0.3125,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.000014778612744,
+      "right_elbow_deg": 55.000236316145504
+    },
+    {
+      "phase": 0.3203125,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999961795274551,
+      "right_elbow_deg": 55.00017553618037
+    },
+    {
+      "phase": 0.328125,
+      "protected_local_error": 5.699694156646729e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 16.00002486219338,
+      "right_elbow_deg": 55.000059498023134
+    },
+    {
+      "phase": 0.3359375,
+      "protected_local_error": 3.39350663125515e-07,
+      "lower_body_world_error": 3.2782554626464844e-07,
+      "pitch_reduction_deg": 15.999968227981494,
+      "right_elbow_deg": 55.00025695044807
+    },
+    {
+      "phase": 0.34375,
+      "protected_local_error": 3.5456105251796544e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 15.999996942417791,
+      "right_elbow_deg": 55.000493534669566
+    },
+    {
+      "phase": 0.3515625,
+      "protected_local_error": 3.367895260453224e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999936714959212,
+      "right_elbow_deg": 55.0003988315885
+    },
+    {
+      "phase": 0.359375,
+      "protected_local_error": 4.2188912630081177e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 15.999990408185976,
+      "right_elbow_deg": 55.000244255501215
+    },
+    {
+      "phase": 0.3671875,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 4.0978193283081055e-07,
+      "pitch_reduction_deg": 15.999951632171411,
+      "right_elbow_deg": 55.00026282545881
+    },
+    {
+      "phase": 0.375,
+      "protected_local_error": 6.426125764846802e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000011673941223,
+      "right_elbow_deg": 55.00024107314544
+    },
+    {
+      "phase": 0.3828125,
+      "protected_local_error": 3.4924596548080444e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999962560396446,
+      "right_elbow_deg": 55.000199699696836
+    },
+    {
+      "phase": 0.390625,
+      "protected_local_error": 4.0652230381965637e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 16.000015205769675,
+      "right_elbow_deg": 55.00021361960808
+    },
+    {
+      "phase": 0.3984375,
+      "protected_local_error": 3.6670826375484467e-07,
+      "lower_body_world_error": 4.470348358154297e-07,
+      "pitch_reduction_deg": 15.99994146477206,
+      "right_elbow_deg": 55.00024638809499
+    },
+    {
+      "phase": 0.40625,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 5.662441253662109e-07,
+      "pitch_reduction_deg": 15.999954041792455,
+      "right_elbow_deg": 55.00026167086222
+    },
+    {
+      "phase": 0.4140625,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 3.129243850708008e-07,
+      "pitch_reduction_deg": 15.99997462426678,
+      "right_elbow_deg": 55.000306294911354
+    },
+    {
+      "phase": 0.421875,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.000006288747066,
+      "right_elbow_deg": 55.00036599240199
+    },
+    {
+      "phase": 0.4296875,
+      "protected_local_error": 3.501772880554199e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999977922399255,
+      "right_elbow_deg": 55.00035906728759
+    },
+    {
+      "phase": 0.4375,
+      "protected_local_error": 3.762543201446533e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.00000388037936,
+      "right_elbow_deg": 55.000312345116505
+    },
+    {
+      "phase": 0.4453125,
+      "protected_local_error": 3.082677721977234e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999984979847865,
+      "right_elbow_deg": 55.0003241303212
+    },
+    {
+      "phase": 0.453125,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 16.00000318637882,
+      "right_elbow_deg": 55.00032563494828
+    },
+    {
+      "phase": 0.4609375,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 2.905726432800293e-07,
+      "pitch_reduction_deg": 16.000023757358534,
+      "right_elbow_deg": 55.00024512971682
+    },
+    {
+      "phase": 0.46875,
+      "protected_local_error": 3.8743019104003906e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 16.000028507450217,
+      "right_elbow_deg": 55.00019484068852
+    },
+    {
+      "phase": 0.4765625,
+      "protected_local_error": 2.7939677238464355e-07,
+      "lower_body_world_error": 4.470348358154297e-07,
+      "pitch_reduction_deg": 15.999984511919545,
+      "right_elbow_deg": 55.00026069181068
+    },
+    {
+      "phase": 0.484375,
+      "protected_local_error": 4.4517219066619873e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 15.999962377418093,
+      "right_elbow_deg": 55.000390158733325
+    },
+    {
+      "phase": 0.4921875,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 1.7881393432617188e-07,
+      "pitch_reduction_deg": 15.999969691120702,
+      "right_elbow_deg": 55.00025953686283
+    },
+    {
+      "phase": 0.5,
+      "protected_local_error": 3.427267074584961e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 15.999967885749868,
+      "right_elbow_deg": 55.00015759558926
+    },
+    {
+      "phase": 0.5078125,
+      "protected_local_error": 3.520399332046509e-07,
+      "lower_body_world_error": 2.60770320892334e-07,
+      "pitch_reduction_deg": 16.000094115906517,
+      "right_elbow_deg": 55.000239289534576
+    },
+    {
+      "phase": 0.515625,
+      "protected_local_error": 4.76837158203125e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999968596681873,
+      "right_elbow_deg": 55.000323396466705
+    },
+    {
+      "phase": 0.5234375,
+      "protected_local_error": 2.682209014892578e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 16.000110763436513,
+      "right_elbow_deg": 55.00034581332779
+    },
+    {
+      "phase": 0.53125,
+      "protected_local_error": 4.76837158203125e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 16.000015248347836,
+      "right_elbow_deg": 55.000364139131385
+    },
+    {
+      "phase": 0.5390625,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.000097925854387,
+      "right_elbow_deg": 55.00037291682335
+    },
+    {
+      "phase": 0.546875,
+      "protected_local_error": 3.632158041000366e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 16.000014739832984,
+      "right_elbow_deg": 55.0003942501386
+    },
+    {
+      "phase": 0.5546875,
+      "protected_local_error": 3.8370490074157715e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.997636280752145,
+      "right_elbow_deg": 55.00032710404959
+    },
+    {
+      "phase": 0.5625,
+      "protected_local_error": 4.544854164123535e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 16.0000030456943,
+      "right_elbow_deg": 55.00026104149701
+    },
+    {
+      "phase": 0.5703125,
+      "protected_local_error": 3.0174851417541504e-07,
+      "lower_body_world_error": 2.8312206268310547e-07,
+      "pitch_reduction_deg": 15.996625996182345,
+      "right_elbow_deg": 55.00028097537327
+    },
+    {
+      "phase": 0.578125,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 2.682209014892578e-07,
+      "pitch_reduction_deg": 16.00000412163991,
+      "right_elbow_deg": 55.00031122604978
+    },
+    {
+      "phase": 0.5859375,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 3.129243850708008e-07,
+      "pitch_reduction_deg": 15.996620911329092,
+      "right_elbow_deg": 55.00022505582711
+    },
+    {
+      "phase": 0.59375,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 6.556510925292969e-07,
+      "pitch_reduction_deg": 16.00000325749489,
+      "right_elbow_deg": 55.000182985129314
+    },
+    {
+      "phase": 0.6015625,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 15.996138323828166,
+      "right_elbow_deg": 55.00028160508889
+    },
+    {
+      "phase": 0.609375,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 6.556510925292969e-07,
+      "pitch_reduction_deg": 15.999984068357147,
+      "right_elbow_deg": 55.000376972360755
+    },
+    {
+      "phase": 0.6171875,
+      "protected_local_error": 3.3248215913772583e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.995811186675942,
+      "right_elbow_deg": 55.0001889642636
+    },
+    {
+      "phase": 0.625,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 15.999988180716844,
+      "right_elbow_deg": 55.00008334988342
+    },
+    {
+      "phase": 0.6328125,
+      "protected_local_error": 2.942979335784912e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.995800002963533,
+      "right_elbow_deg": 55.00025023464422
+    },
+    {
+      "phase": 0.640625,
+      "protected_local_error": 4.76837158203125e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999999494022418,
+      "right_elbow_deg": 55.00046111517893
+    },
+    {
+      "phase": 0.6484375,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.997014312984604,
+      "right_elbow_deg": 55.0004447143718
+    },
+    {
+      "phase": 0.65625,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 6.556510925292969e-07,
+      "pitch_reduction_deg": 15.999982226246058,
+      "right_elbow_deg": 55.00040662953802
+    },
+    {
+      "phase": 0.6640625,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.998498646412571,
+      "right_elbow_deg": 55.00046503345294
+    },
+    {
+      "phase": 0.671875,
+      "protected_local_error": 3.869645297527313e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.99995886224393,
+      "right_elbow_deg": 55.00043915386717
+    },
+    {
+      "phase": 0.6796875,
+      "protected_local_error": 3.119494067505002e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 15.998488126435982,
+      "right_elbow_deg": 55.000271918706204
+    },
+    {
+      "phase": 0.6875,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 16.000005124998825,
+      "right_elbow_deg": 55.00013328814875
+    },
+    {
+      "phase": 0.6953125,
+      "protected_local_error": 3.578606992959976e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 15.998812751636304,
+      "right_elbow_deg": 55.00026450423386
+    },
+    {
+      "phase": 0.703125,
+      "protected_local_error": 4.814937710762024e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 15.999981716285985,
+      "right_elbow_deg": 55.0004517432886
+    },
+    {
+      "phase": 0.7109375,
+      "protected_local_error": 5.513429641723633e-07,
+      "lower_body_world_error": 7.152557373046875e-07,
+      "pitch_reduction_deg": 15.999839030815798,
+      "right_elbow_deg": 55.00036987378695
+    },
+    {
+      "phase": 0.71875,
+      "protected_local_error": 3.950569862354314e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999963096782619,
+      "right_elbow_deg": 55.0003232564528
+    },
+    {
+      "phase": 0.7265625,
+      "protected_local_error": 3.096647560596466e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 15.999863145354269,
+      "right_elbow_deg": 55.00042880258157
+    },
+    {
+      "phase": 0.734375,
+      "protected_local_error": 4.386529326438904e-07,
+      "lower_body_world_error": 1.7881393432617188e-07,
+      "pitch_reduction_deg": 15.999996219786558,
+      "right_elbow_deg": 55.00046559213236
+    },
+    {
+      "phase": 0.7421875,
+      "protected_local_error": 2.9121292755007744e-07,
+      "lower_body_world_error": 2.086162567138672e-07,
+      "pitch_reduction_deg": 15.999889408041499,
+      "right_elbow_deg": 55.00039606857936
+    },
+    {
+      "phase": 0.75,
+      "protected_local_error": 3.8137659430503845e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 16.000017740907687,
+      "right_elbow_deg": 55.00030325326692
+    },
+    {
+      "phase": 0.7578125,
+      "protected_local_error": 2.514570951461792e-07,
+      "lower_body_world_error": 1.7881393432617188e-07,
+      "pitch_reduction_deg": 16.0003621114267,
+      "right_elbow_deg": 55.00042026870675
+    },
+    {
+      "phase": 0.765625,
+      "protected_local_error": 4.6193599700927734e-07,
+      "lower_body_world_error": 3.0547380447387695e-07,
+      "pitch_reduction_deg": 16.000005254438026,
+      "right_elbow_deg": 55.00050881811536
+    },
+    {
+      "phase": 0.7734375,
+      "protected_local_error": 2.384185791015625e-07,
+      "lower_body_world_error": 2.5331974029541016e-07,
+      "pitch_reduction_deg": 16.00035951412248,
+      "right_elbow_deg": 55.00033409743429
+    },
+    {
+      "phase": 0.78125,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 15.999992387391332,
+      "right_elbow_deg": 55.00018141118793
+    },
+    {
+      "phase": 0.7890625,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 5.960464477539062e-07,
+      "pitch_reduction_deg": 16.000336207234504,
+      "right_elbow_deg": 55.000363544940974
+    },
+    {
+      "phase": 0.796875,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 4.470348358154297e-07,
+      "pitch_reduction_deg": 15.999954487708226,
+      "right_elbow_deg": 55.00051861071999
+    },
+    {
+      "phase": 0.8046875,
+      "protected_local_error": 3.3527612686157227e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 16.00030624668952,
+      "right_elbow_deg": 55.000452581305545
+    },
+    {
+      "phase": 0.8125,
+      "protected_local_error": 4.4424086809158325e-07,
+      "lower_body_world_error": 9.5367431640625e-07,
+      "pitch_reduction_deg": 15.999991330673,
+      "right_elbow_deg": 55.00036375392184
+    },
+    {
+      "phase": 0.8203125,
+      "protected_local_error": 3.1711533665657043e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.00031191610026,
+      "right_elbow_deg": 55.000370469015785
+    },
+    {
+      "phase": 0.828125,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 15.999997086664747,
+      "right_elbow_deg": 55.00038130999859
+    },
+    {
+      "phase": 0.8359375,
+      "protected_local_error": 2.4586915969848633e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000313920967912,
+      "right_elbow_deg": 55.000348785664855
+    },
+    {
+      "phase": 0.84375,
+      "protected_local_error": 3.725872375071049e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 16.000003915127373,
+      "right_elbow_deg": 55.000333538770114
+    },
+    {
+      "phase": 0.8515625,
+      "protected_local_error": 3.748573362827301e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 16.00022682147228,
+      "right_elbow_deg": 55.00035780855386
+    },
+    {
+      "phase": 0.859375,
+      "protected_local_error": 5.573965609073639e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000048085375695,
+      "right_elbow_deg": 55.000332208987246
+    },
+    {
+      "phase": 0.8671875,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 16.000115335528122,
+      "right_elbow_deg": 55.000354871739944
+    },
+    {
+      "phase": 0.875,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 15.999939477116035,
+      "right_elbow_deg": 55.000372077436644
+    },
+    {
+      "phase": 0.8828125,
+      "protected_local_error": 4.172325134277344e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.000135713115178,
+      "right_elbow_deg": 55.00025485162786
+    },
+    {
+      "phase": 0.890625,
+      "protected_local_error": 5.085021257400513e-07,
+      "lower_body_world_error": 4.76837158203125e-07,
+      "pitch_reduction_deg": 16.000033027067687,
+      "right_elbow_deg": 55.000163155025824
+    },
+    {
+      "phase": 0.8984375,
+      "protected_local_error": 2.6472844183444977e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.000107444846755,
+      "right_elbow_deg": 55.000097898094715
+    },
+    {
+      "phase": 0.90625,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.470348358154297e-07,
+      "pitch_reduction_deg": 15.999996154812994,
+      "right_elbow_deg": 55.0000663531546
+    },
+    {
+      "phase": 0.9140625,
+      "protected_local_error": 2.8265640139579773e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000023592643117,
+      "right_elbow_deg": 55.00020393252559
+    },
+    {
+      "phase": 0.921875,
+      "protected_local_error": 4.2747706174850464e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 16.0000024657394,
+      "right_elbow_deg": 55.0003731975413
+    },
+    {
+      "phase": 0.9296875,
+      "protected_local_error": 2.577435225248337e-07,
+      "lower_body_world_error": 3.8743019104003906e-07,
+      "pitch_reduction_deg": 16.000024694140503,
+      "right_elbow_deg": 55.000245409395475
+    },
+    {
+      "phase": 0.9375,
+      "protected_local_error": 5.741603672504425e-07,
+      "lower_body_world_error": 5.960464477539062e-07,
+      "pitch_reduction_deg": 15.999986719390112,
+      "right_elbow_deg": 55.00017259725667
+    },
+    {
+      "phase": 0.9453125,
+      "protected_local_error": 3.2014213502407074e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000020949960952,
+      "right_elbow_deg": 55.000224495765
+    },
+    {
+      "phase": 0.953125,
+      "protected_local_error": 4.1816383600234985e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.000000084198312,
+      "right_elbow_deg": 55.0003494864262
+    },
+    {
+      "phase": 0.9609375,
+      "protected_local_error": 2.952292561531067e-07,
+      "lower_body_world_error": 5.066394805908203e-07,
+      "pitch_reduction_deg": 15.999986588450437,
+      "right_elbow_deg": 55.00024100348973
+    },
+    {
+      "phase": 0.96875,
+      "protected_local_error": 4.3137697502970695e-07,
+      "lower_body_world_error": 2.384185791015625e-07,
+      "pitch_reduction_deg": 16.00000195398684,
+      "right_elbow_deg": 55.00017833295831
+    },
+    {
+      "phase": 0.9765625,
+      "protected_local_error": 2.980232238769531e-07,
+      "lower_body_world_error": 2.980232238769531e-07,
+      "pitch_reduction_deg": 16.00000484106628,
+      "right_elbow_deg": 55.00019805610135
+    },
+    {
+      "phase": 0.984375,
+      "protected_local_error": 3.8929283618927e-07,
+      "lower_body_world_error": 5.364418029785156e-07,
+      "pitch_reduction_deg": 16.000017712548072,
+      "right_elbow_deg": 55.00026436421899
+    },
+    {
+      "phase": 0.9921875,
+      "protected_local_error": 2.682209014892578e-07,
+      "lower_body_world_error": 3.5762786865234375e-07,
+      "pitch_reduction_deg": 16.000030628326332,
+      "right_elbow_deg": 55.000266391978855
+    },
+    {
+      "phase": 1.0,
+      "protected_local_error": 3.5762786865234375e-07,
+      "lower_body_world_error": 4.172325134277344e-07,
+      "pitch_reduction_deg": 16.000026023988617,
+      "right_elbow_deg": 55.000291922587415
+    }
+  ],
+  "coverage": "Saved old/new at every key and midpoint; all other locals, actual hips/legs, sixteen-degree trunk pitch reduction and positive55degree right elbow. Contacts/pixels separate."
+}

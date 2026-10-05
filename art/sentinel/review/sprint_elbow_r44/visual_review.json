@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
+  "status": "reviewed",
+  "reviewer": "Codex full decoded pixel inspection, 2026-10-04",
+  "views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter",
+    "game"
+  ],
+  "samples_per_view": 32,
+  "observations": [
+    "Opened all32 final decoded phases in all six production views after the clearance rebake and final capture.",
+    "Opened the fixed right-side camera before/after; chest is straighter and right elbow visibly flexed while original hips and leg stride remain.",
+    "Right arm retains a stable55degree hinge through the full stride; hand stays below shoulder and follows a modest smooth forward swing without the extended waving silhouette.",
+    "Moderated chest counterrotation keeps both arms connected and the free arm clear of the quiver. Original bow grip, back shield, helmet, armor and quiver remain attached through the inspected phases.",
+    "Preserved full sprint cadence, heel recovery and flight; no visible loop join discontinuity in the complete decoded sequence.",
+    "Native game-angle pixels inspected in sprite framing; author and live game verdict remain pending."
+  ],
+  "remaining_defects": [],
+  "author_review": "pending",
+  "limitations": "Discrete pixels and sampled selected native contacts; not continuous collision, physical balance, cloth, every leg/skirt contact or live game/root-speed acceptance."
+}
