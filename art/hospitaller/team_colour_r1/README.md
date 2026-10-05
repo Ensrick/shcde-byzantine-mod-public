@@ -29,3 +29,19 @@ live engine execution. Author approval and full atlas preparation are pending.
 
 Review output is Hospitaller_Deep_Team_Cloth_R1.png in Downloads. Production
 scratch receipts retain source/script/palette hashes and frame coverage.
+
+## All Colours R2
+
+PROPOSED, 2026-10-05. Author: "all the team colors including black" and
+"Use the game's own RGB". compose.py now previews all eight native player-team
+entries: red, blue, orange, yellow, purple, black, cyan and green. No palette
+value is changed. Native black uses the game's 0.435 RGB multiplier, not zero,
+so the existing deep neutral cloth retains shading. White crosses remain untinted.
+
+The R2 run reuses the same sixteen Cycles beauty/mask renders without changing
+any source pixel, scene, mesh, material, animation or installed game file.
+Use --artifacts with a fresh output directory to retain the earlier R1 receipt.
+Coverage is 64 visually inspected colour/facing proofs of the starting ready
+frame, with byte-exact zero-mask RGB and alpha checks, plus sixteen unchanged
+input-render hash checks. Full-animation and live-engine acceptance remain
+pending. Review output: Hospitaller_All_Team_Colours_R2.png in Downloads.
