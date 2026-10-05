@@ -1,0 +1,269 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T01:07:33.347493+00:00",
+  "unit": "sentinel",
+  "request": "Reduce the excessive forward lean in sprint, preserving full stride, cadence and low carry",
+  "action_family": "locomotion",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_sprint_r42\\Sentinel_Sprint_R42.blend",
+    "sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
+    "reason": "Latest R42 sprint shown to author; user says he is leaning forward a bit too much. Scoped upper torso pitch correction; preserve current legs, walking and approved actions."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sprint_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "D:/CodexArtReviews/sentinel_locomotion_r40/donor/Sprint_Loop_all_frames.jpg",
+        "sha256": "eb554aa3883e34d8f7f0b2129519b51915e59ba9c21e0de7c6148d24431849bd",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "note": "Every decoded original source frame across five fixed views; entire cyclic motion."
+      }
+    ],
+    "equipment_mismatch": "Original Quaternius human mannequin has no bow, armor, quiver or back shield; donor swing is not an equipped carry.",
+    "adaptation_plan": "Local correction of equipped R42 sprint: rotate connected upper torso back12degrees at existing spine_01 base; all other locals, complete hips/legs/stride and2/3second cadence preserved. Equipment follows native parent/grip controls; check actual contacts and pixels separately. The first upright trial brushed the right quiver. Final upperarm_r compensates forward16degrees about world X, carrying the connected forearm/wrist/fingers; elbow and wrist locals remain fixed."
+  },
+  "allowed_changes": [
+    "One new sprint action; spine_01 local channel changes for reduced forward trunk pitch",
+    "Coupled upperarm_r forward rotation to preserve low carry clearance from the hip quiver"
+  ],
+  "protected_details": [
+    "All186 previous actions and complete saved assets/rest/weights/UV/materials/modes",
+    "All other pose locals including wrists/fingers, actual hips/legs matrices, timing and original bow mount",
+    "Unchanged R41 walk and previously approved actions; no sprites/runtime/deployment/game input"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/Sentinel_Sprint_Posture_R43.blend",
+    "sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+    "action": "Sentinel_Sprint_R43"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_front_complete.jpg",
+      "sha256": "c0790ecd0dd25f75e8d40f8f6c37102482afab585c2e2d667d09bb760c4394a7",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All32 decoded phases of complete final corrected sprint, production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_left_complete.jpg",
+      "sha256": "93bcb230fb600d712840a0248d70cb243371367c7d3c281a09c7b3c2c9114c1a",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All32 decoded phases of complete final corrected sprint, production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_right_complete.jpg",
+      "sha256": "69efb7b8cef1830911f4b020be1f1292b009589ea9a9c7d897fdaa9092909f7d",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All32 decoded phases of complete final corrected sprint, production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_rear_complete.jpg",
+      "sha256": "f370ded6b197a124884c98d5e7fcc3e07e97fa3fccaa29f9781f62e0284c315d",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All32 decoded phases of complete final corrected sprint, production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_quarter_complete.jpg",
+      "sha256": "0fdf878b3f65ef8915ede72351a1d9c98337709232ce1403bf247f803cbd8991",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All32 decoded phases of complete final corrected sprint, production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_game_complete.jpg",
+      "sha256": "40b756bfbacb64f7e0279eb96c46fa939647824340dd8b9b2ae7fd17bea87c84",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All32 decoded phases of complete final corrected sprint, production appearance."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "old_actions": 186,
+        "matrix_error": 8.344650268554688e-07,
+        "finger_error": 1.430511474609375e-06,
+        "length_error": 3.047255390797865e-07,
+        "scale_error": 4.76837158203125e-07
+      },
+      "limitations": "All 65 native key poses per complete loop; all186 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance.",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "report": {
+        "path": "art/sentinel/review/sprint_posture_r43/saved_scene_audit.json",
+        "sha256": "1c09ce2df86ef80b1907e06ef543a8c9bdf455c28bf7949027e881aa74795a79"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "loop_error": 0.0,
+        "largest_step_deg": 16.847185804855247
+      },
+      "limitations": "All native keys; not dynamic balance.",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "report": {
+        "path": "art/sentinel/review/sprint_posture_r43/saved_scene_audit.json",
+        "sha256": "1c09ce2df86ef80b1907e06ef543a8c9bdf455c28bf7949027e881aa74795a79"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "body_hits": 0,
+        "quiver_pairs": 0,
+        "bow_string_pairs": 0,
+        "sole_min_m": 0.0016531073488295078,
+        "plant_drift_m": 0.0019739841464923983
+      },
+      "limitations": "Every key and midpoint across the complete reopened sprint loop: selected dressed arm surfaces, capped torso containment, both arms/quiver, bow/string against body/back shield/quiver with 12cm grip exclusion; nonempty weighted boot-bottom selection, ankle plant drift in authored moving-ground frame. Not continuous collision, physical balance, cloth simulation, all leg/skirt contacts or live game acceptance. Run includes deliberate flight. Root metre-to-tile calibration is not proved by native previews.",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "report": {
+        "path": "art/sentinel/review/sprint_posture_r43/audit.json",
+        "sha256": "1a28a82d30ecff7d6d51d0281af9b59a302fd0b502ad6a4d9984bd6c6094b3c7"
+      }
+    },
+    {
+      "category": "scope_preservation",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "protected_local_error": 4.172325134277344e-07,
+        "lower_body_world_error": 8.493661880493164e-07
+      },
+      "limitations": "Saved source versus corrected action at every key and midpoint; every other local channel and actual hips/legs matrices preserved. Contacts and appearance checked separately.",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "report": {
+        "path": "art/sentinel/review/sprint_posture_r43/native_scope.json",
+        "sha256": "6f470fca088c1e780e3e8d8e4c22db4fe5dc6cab3c0a13e368d992e449ee1e1f"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+    "reviewer": "Codex full decoded pixel inspection, 2026-10-04",
+    "observations": [
+      "Every32 decoded phase opened in all six final production views after the final capture completed.",
+      "Side-view before/after image opened with identical camera/phase; reduced upper torso lean raises chest and head while retaining hip position and leg stride.",
+      "Complete sprint drive, heel recovery, flight, torso counterrotation and original2/3second cadence retained; no visible discontinuity at loop join.",
+      "Right shoulder compensation keeps the hand below the shoulder and clear of the quiver; left bow grip, shield attachment, helmet and torso armor remain connected throughout the reviewed loop.",
+      "Native game-angle sequence opened at its sprite framing, as a review only; no in-game or runtime deployment.",
+      "All other locals and complete hips/legs were independently compared in the saved native scope audit; pixels are distinct evidence."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+    "evidence": null
+  }
+}

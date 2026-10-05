@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_r42/Sentinel_Sprint_R42.blend",
-  "current_candidate_note": "R42 full original sprint instead of softened R41 jog. R41 walk preserved, still pending author review; approved R38/R39 idles and shooting unchanged.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_posture_r43/Sentinel_Sprint_Posture_R43.blend",
+  "current_candidate_note": "R43 reduced sprint forward lean; complete R42 stride/cadence/low carry and R41 walk retained. Pending author posture verdict.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "No no no, that's jog, sprint is what we want",
+  "request": "He's leaning forward a bit too much",
   "changed_actions": [
-    "Sentinel_Sprint_R42"
+    "Sentinel_Sprint_R43"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
   "preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_fixed_views.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
   "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_r42/out/decoded_run_quarter_complete.jpg",
+  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_posture_r43/out/decoded_run_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -401,14 +401,26 @@
       "review": "review/sprint_r42",
       "candidate": "D:/CodexArtReviews/sentinel_sprint_r42/Sentinel_Sprint_R42.blend",
       "candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
-      "status": "pending_author_sprint_review",
+      "status": "author_requests_reduced_forward_lean",
       "duration_s": 0.6666666666666666,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-sprint-r42/case.json",
-      "scope": "Original full Sprint body/cadence with supported full leg excursion, fixed original fingers/grip and low R41 right arm; all185 source actions and saved assets protected."
+      "scope": "Original full Sprint body/cadence with supported full leg excursion, fixed original fingers/grip and low R41 right arm; all185 source actions and saved assets protected.",
+      "author_feedback": "He's leaning forward a bit too much"
+    },
+    {
+      "action": "Sentinel_Sprint_R43",
+      "review": "review/sprint_posture_r43",
+      "candidate": "D:/CodexArtReviews/sentinel_sprint_posture_r43/Sentinel_Sprint_Posture_R43.blend",
+      "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+      "status": "pending_author_posture_review",
+      "duration_s": 0.6666666666666666,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-sprint-posture-r43/case.json",
+      "scope": "Reduced spine_01 torso lean with coupled upperarm_r low-carry clearance; all other locals and complete R42 hips/legs/time preserved, all186 previous actions/assets preserved."
     }
   ],
-  "status": "pending_author_full_sprint_review",
+  "status": "pending_author_sprint_posture_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -583,7 +595,7 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
+  "current_candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
   "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_front_r41.gif",
   "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_right_r41.gif",
   "source_shooting_adaptation": {
@@ -871,9 +883,9 @@
     "actions": [
       "sprint"
     ],
-    "status": "ready_for_author_review",
-    "review": "review/sprint_r42",
-    "candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f"
+    "status": "ready_for_author_posture_review",
+    "review": "review/sprint_posture_r43",
+    "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -937,6 +949,14 @@
       "author_words": "No no no, that's jog, sprint is what we want",
       "status": "author_rejected_as_jog_requests_full_sprint",
       "scope": "Restore original sprint body/stride/cadence. No walking verdict inferred from gait rejection or subsequent side-lean question."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Sprint_R42",
+      "candidate_sha256": "e787fd4cd5a6f6c20c1d46e9a31d307fa2811a7a4d0f27ba4f267bc7ea406f6f",
+      "author_words": "He's leaning forward a bit too much",
+      "status": "author_requests_reduced_forward_lean",
+      "scope": "Upper torso pitch only; no walking or complete sprint approval inferred."
     }
   ],
   "bow_opening_refinement": {
@@ -1064,13 +1084,23 @@
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
   "walking_action": "Sentinel_Walk_R41",
-  "running_action": "Sentinel_Sprint_R42",
+  "running_action": "Sentinel_Sprint_R43",
   "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_r41.gif",
-  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_r42/sentinel_sprint_r42.gif",
+  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_posture_r43/sentinel_sprint_r43.gif",
   "walking_side_check": {
     "review": "review/sprint_r42/walk_side_measurement.json",
     "native_source_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
     "author_words": "when walking is his body tilting to one side?",
     "result": "Alternating lateral trunk sway from-1.6404 to+1.5246deg; average-0.0676deg, no persistent one-sided lean.65 saved action samples. No walk edit/approval inferred."
+  },
+  "sprint_posture_correction": {
+    "review": "review/sprint_posture_r43",
+    "source_action": "Sentinel_Sprint_R42",
+    "spine_pitch_back_deg": 12,
+    "mean_trunk_pitch_before_deg": 35.72494,
+    "mean_trunk_pitch_after_deg": 27.90603,
+    "scope_samples": 129,
+    "unchanged": "All other pose locals, hips/legs, cadence, walking and original gear/grip",
+    "right_shoulder_forward_compensation_deg": 16
   }
 }

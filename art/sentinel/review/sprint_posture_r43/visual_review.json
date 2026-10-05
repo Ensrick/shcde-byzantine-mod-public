@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "d9cc419b0f781e328f387011e444033ee7879bdc319e66828f2aded04b2dbbc4",
+  "status": "reviewed",
+  "reviewer": "Codex full decoded pixel inspection, 2026-10-04",
+  "views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter",
+    "game"
+  ],
+  "samples_per_view": 32,
+  "observations": [
+    "Every32 decoded phase opened in all six final production views after the final capture completed.",
+    "Side-view before/after image opened with identical camera/phase; reduced upper torso lean raises chest and head while retaining hip position and leg stride.",
+    "Complete sprint drive, heel recovery, flight, torso counterrotation and original2/3second cadence retained; no visible discontinuity at loop join.",
+    "Right shoulder compensation keeps the hand below the shoulder and clear of the quiver; left bow grip, shield attachment, helmet and torso armor remain connected throughout the reviewed loop.",
+    "Native game-angle sequence opened at its sprite framing, as a review only; no in-game or runtime deployment.",
+    "All other locals and complete hips/legs were independently compared in the saved native scope audit; pixels are distinct evidence."
+  ],
+  "remaining_defects": [],
+  "author_review": "pending",
+  "limitations": "Discrete pixel poses and selected native surface contacts; not continuous collisions, dynamics, all leg/skirt contacts or live game/root speed acceptance."
+}
