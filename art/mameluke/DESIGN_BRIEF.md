@@ -2,6 +2,16 @@
 
 ## Current author direction
 
+**2026-10-04, R39 flat rearward bow/case:** author rejects the R38 bow angle.
+Broad bow/case plane must lie against the horse's side, with the exposed
+limb pointing behind the rider and clear of shield/arm. R39 explicitly maps
+native bow normal X to flank normal +X, exposed axis Z rearward +Y at 25
+degrees above horizontal. Only four prop frames and two suspension strap
+point sets change; all original mesh/rig/material/pose and other kit stays.
+Actual source-axis mistake and corrected frame assertions are documented in
+`design_r39/README.md`. Static contact checks and native side/rear reviews
+are recorded there; no game deployment or complete action fitting.
+
 **2026-10-04, R38 carried archery kit:** author approves the latest darker
 ruddy red and requests a matching sabre scabbard, bow, bow case and quiver.
 Reuse the Border Rider's native cavalry bow and refined riding quiver.

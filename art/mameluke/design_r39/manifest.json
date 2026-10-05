@@ -1,0 +1,432 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r38\\Mameluke_Darker_Red_Gold_Checked_Cavalry_Kit_R38.blend",
+  "source_sha256": "9c3abaa30af2670c853b539c18f42afcad68340af42b21801b2e558513d386da",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r39\\Mameluke_Bow_Flat_Aft_On_Flank_R39.blend",
+  "candidate_sha256": "d701be0a3d5281368a6af854251c68b07a4d93d222e787b3c2d32f94b107704f",
+  "added_objects": [
+    "Mameluke_R38_BR_Braced_Bowstring",
+    "Mameluke_R38_BR_Cavalry_Bow",
+    "Mameluke_R38_BR_Riding_Quiver",
+    "Mameluke_R38_Bow_Case_Rolled_Lip",
+    "Mameluke_R38_Curved_Leather_Bow_Case",
+    "Mameluke_R38_Kit_Suspension_1",
+    "Mameluke_R38_Kit_Suspension_2",
+    "Mameluke_R38_Kit_Suspension_3",
+    "Mameluke_R38_Kit_Suspension_4",
+    "Mameluke_R38_Kit_Suspension_5",
+    "Mameluke_R38_Matching_Sabre_Scabbard",
+    "Mameluke_R38_Scabbard_Suspension_Ring_1",
+    "Mameluke_R38_Scabbard_Suspension_Ring_2"
+  ],
+  "scabbard": "Exact prepared matching Scabbard + original rings, same 0.96 uniform size as the held sabre.",
+  "scabbard_source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r2\\_work\\sabre_source.blend",
+  "scabbard_source_sha256": "1545cb34bc8fc8ee5855f1d2e7b191065a08331c2176e2e8d4d315dd1de052e8",
+  "scabbard_world": [
+    [
+      0.0,
+      0.0,
+      0.9599999785423279,
+      0.3149999976158142
+    ],
+    [
+      0.5479402542114258,
+      0.7882649302482605,
+      0.0,
+      -0.3100000023841858
+    ],
+    [
+      -0.7882649302482605,
+      0.5479402542114258,
+      0.0,
+      1.600000023841858
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "quiver_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\border_rider\\candidates\\shared_mount\\quiver_r12.py",
+  "quiver_recipe_sha256": "d768d2eef1fbe30e8e5f50e003bd279fbc42f3b83ba8587b2ee1ebec412c4975",
+  "quiver": {
+    "parameters": {
+      "length_m": 0.4176,
+      "mouth_radii_m": [
+        0.048,
+        0.085
+      ],
+      "bottom_radii_m": [
+        0.028,
+        0.038
+      ],
+      "wall_m": 0.0035,
+      "arrows": 8,
+      "feather_length_m": 0.106,
+      "feather_max_width_m": 0.014,
+      "fan_degrees": 7
+    },
+    "original_vertices": 152,
+    "new_vertices": 2354,
+    "role_faces": {
+      "0": 336,
+      "1": 336,
+      "2": 432,
+      "3": 144,
+      "4": 960,
+      "5": 64
+    },
+    "nonmanifold_edges": 0,
+    "minimum_face_area_m2": 6.49996195534186e-07,
+    "arrow_tip_local_m": [
+      [
+        0.0361812561750412,
+        0.009184594266116619,
+        0.0861651748418808
+      ],
+      [
+        0.02074182778596878,
+        0.04575004428625107,
+        0.0762397050857544
+      ],
+      [
+        -0.005722415633499622,
+        0.05619115009903908,
+        0.0802098885178566
+      ],
+      [
+        -0.029712744057178497,
+        0.03374909982085228,
+        0.0861651748418808
+      ],
+      [
+        -0.03497812896966934,
+        -0.008990433998405933,
+        0.0762397050857544
+      ],
+      [
+        -0.021027207374572754,
+        -0.046145256608724594,
+        0.0802098885178566
+      ],
+      [
+        0.005838911514729261,
+        -0.05691302567720413,
+        0.0861651748418808
+      ],
+      [
+        0.028724711388349533,
+        -0.033035650849342346,
+        0.0762397050857544
+      ]
+    ],
+    "mount_preserved": true,
+    "materials": "Separate grain leather/lining; original feather and wood slots retained"
+  },
+  "native_bow_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\recurve_bow\\_source\\prepared\\recurve_bow.blend",
+  "native_bow_source_sha256": "c53850dce782b6813a3a75a712cabc8f050328a36acd0fb98eaae48fa5ba2410",
+  "native_bow_data": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\recurve_bow\\_source\\prepared\\recurve_bow.json",
+  "native_bow_data_sha256": "5af6e818e02ba045498de56cf702b196db04054593af93c022a1a44bf2024d56",
+  "native_bow_local_bounds": [
+    [
+      -0.015593616291880608,
+      -0.13449576497077942,
+      -0.5249999761581421
+    ],
+    [
+      0.01569639891386032,
+      0.03253660723567009,
+      0.5249999761581421
+    ]
+  ],
+  "bow_object": "Mameluke_R38_BR_Cavalry_Bow",
+  "native_bow_not_embedded": true,
+  "removed_native_bow_blocks": {
+    "meshes": [
+      "RecurveBow_Arrow_Mesh",
+      "RecurveBow_Cavalry_Mesh",
+      "RecurveBow_Foot_Mesh",
+      "RecurveBow_Quiver_Arrow_Mesh"
+    ],
+    "materials": [
+      "recurve_bow_arrow_leather",
+      "recurve_bow_arrow_metal",
+      "recurve_bow_arrow_wood",
+      "recurve_bow_bow_wood",
+      "recurve_bow_cord",
+      "recurve_bow_feather",
+      "recurve_bow_grip_leather"
+    ],
+    "images": []
+  },
+  "review_directory": "D:\\CodexArt\\shcde-mameluke-design\\design_r39\\review",
+  "closest_actual_surface_bow_case_fit_trials": [
+    {
+      "bow_grip_x_m": 0.345,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 100,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 72
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 512
+        }
+      }
+    },
+    {
+      "bow_grip_x_m": 0.375,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 53,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 44,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 141
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 530
+        }
+      }
+    },
+    {
+      "bow_grip_x_m": 0.395,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 51,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 120,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 46
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 544
+        }
+      }
+    },
+    {
+      "bow_grip_x_m": 0.415,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 46,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 113,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 490
+        }
+      }
+    },
+    {
+      "bow_grip_x_m": 0.435,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 155,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 56
+        }
+      }
+    },
+    {
+      "bow_grip_x_m": 0.455,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 43,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "bow_grip_x_m": 0.475,
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    }
+  ],
+  "bow_case_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.45500001311302185
+    ],
+    [
+      0.0,
+      0.4226182699203491,
+      0.9063078165054321,
+      0.019999999552965164
+    ],
+    [
+      0.0,
+      -0.9063078165054321,
+      0.4226182699203491,
+      1.3799999952316284
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "first_fit_rejected": "First kit was too far behind the rider; preserved in original review/ and Mameluke_Darker_Red_Gold_Cavalry_Kit_R38.blend. Move mouths beside hips, lower straps and tilt along thighs.",
+  "scope": "Only bow, case, lip and string rigid placement, plus two suspension straps. Native plane flat to left flank; upper exposed limb points rearward. Existing rider/hands/shield/scabbard/quiver/horse/materials exact.",
+  "author_review": "pending",
+  "installed": false,
+  "changed_world_objects": [
+    "Mameluke_R38_BR_Cavalry_Bow",
+    "Mameluke_R38_Curved_Leather_Bow_Case",
+    "Mameluke_R38_Bow_Case_Rolled_Lip",
+    "Mameluke_R38_BR_Braced_Bowstring"
+  ],
+  "changed_curve_points": [
+    "Mameluke_R38_Kit_Suspension_2",
+    "Mameluke_R38_Kit_Suspension_3"
+  ],
+  "flank_angle_above_horizontal_deg": 25,
+  "flank_fit_trials": [
+    {
+      "flank_origin_m": [
+        0.375,
+        0.02,
+        1.38
+      ],
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 16,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 434,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "flank_origin_m": [
+        0.395,
+        0.02,
+        1.38
+      ],
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 92,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 362,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "flank_origin_m": [
+        0.415,
+        0.02,
+        1.38
+      ],
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 58,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 270,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "flank_origin_m": [
+        0.435,
+        0.02,
+        1.38
+      ],
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 189,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "flank_origin_m": [
+        0.455,
+        0.02,
+        1.38
+      ],
+      "contacts": {
+        "Mameluke_R38_BR_Cavalry_Bow": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Mameluke_R38_Curved_Leather_Bow_Case": {
+          "Mameluke_Dark_Metal_Lamellar_R8": 0,
+          "Mameluke_Seljuk_Eagle_Shield_R28": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    }
+  ]
+}

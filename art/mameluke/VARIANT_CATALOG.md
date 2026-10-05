@@ -41,3 +41,6 @@ R38 adds a separate cavalry-kit fitting candidate on the darker red/gold R37
 model: native matching sabre scabbard, Border Rider bow and R12 riding quiver,
 fitted leather bow case. All previous finish checkpoints remain unchanged.
 See `design_r38/README.md` for private native bow injection and the kit review.
+R39 supersedes only that bow/case orientation, lying flat along the flank
+and pointing backward. Use its candidate/recipe for the latest kit review;
+all R38 and earlier finish sources remain preserved.
