@@ -3043,13 +3043,29 @@
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R86_Relaxed_Sword_Walk",
     "manifest": "walk_r86/manifest.json",
-    "status": "Complete sword walk reviewed in three angles; actual equipped contacts and protected authored asset data verified; pending author review",
+    "status": "Author rejected lowered shield and fixed sword arm; R87 separate guarded walk correction. Source scene preserved.",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
       "walk_r86/vanguard_walk_front_quarter_r86.gif",
       "walk_r86/vanguard_walk_side_r86.gif",
       "walk_r86/vanguard_walk_rear_quarter_r86.gif"
+    ]
+  },
+  "sword_walk_review_r87": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r87\\vanguard_walk_r87.blend",
+    "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R87_Guarded_Shield_Sword_Walk",
+    "status": "Guarded shield walk and source-driven arm swing; complete sampled clearance and protected data checks, multi-angle review completed; awaiting author review",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "manifest": "walk_r87/manifest.json",
+    "preview_gifs": [
+      "walk_r87/vanguard_walk_front_quarter_r87.gif",
+      "walk_r87/vanguard_walk_side_r87.gif",
+      "walk_r87/vanguard_walk_rear_quarter_r87.gif",
+      "walk_r87/vanguard_walk_sword_side_r87.gif"
     ]
   }
 }

@@ -1,0 +1,85 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T00:24:07.943375+00:00",
+  "unit": "vanguard",
+  "request": "Shield up when walking; add natural right arm swing",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r86\\vanguard_walk_r86.blend",
+    "sha256": "1753fcdbd4be0536bb80422f778cc14f63363d06292e8d64533f066ee0074048",
+    "reason": "Keep R86 complete gait, appearance and fittings; raised R69 left-arm guard and UAL1 original walk arm offsets"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "Complete current equipped frame sequence inspected; derivative source clip captured; no claim of fresh native UAL1 render audition.",
+    "evidence": [
+      "art/vanguard/animation_review/walk_r87/upper_capture.json",
+      "art/vanguard/animation_review/walk_r86/source_capture.json"
+    ]
+  },
+  "allowed_changes": [
+    "Left shoulder/elbow guard carry and straight anatomical shield wrist",
+    "Right clavicle/shoulder/elbow source-driven walk offsets; no wrist or finger edits"
+  ],
+  "protected_details": [
+    "Approved R85 throw scene and action remain immutable",
+    "All original meshes, UVs, skin weights, materials, packed images and original finger poses",
+    "Original guarded native skeleton and controls"
+  ],
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r87\\vanguard_walk_r87.blend",
+    "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015"
+  },
+  "required_views": [
+    "front_quarter",
+    "side",
+    "rear_quarter",
+    "sword_side"
+  ],
+  "required_phases": [
+    "left_support",
+    "right_swing",
+    "right_support",
+    "left_swing",
+    "loop_seam"
+  ],
+  "evidence": [
+    "art/vanguard/animation_review/walk_r87/media_review.json",
+    "art/vanguard/animation_review/walk_r87/scoped_preservation.json"
+  ],
+  "measurements": [
+    "art/vanguard/animation_review/walk_r87/saved_checks.json",
+    "art/vanguard/animation_review/walk_r87/leg_contact_checks.json"
+  ],
+  "visual_review": {
+    "status": "complete_frame_sequence_review",
+    "candidate_sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+    "reviewer": "Codex",
+    "observations": [
+      "Shield remains raised in front of the upper body throughout the complete walk loop.",
+      "Sword arm swings fore/aft with the gait; shoulder and elbow carry the motion while the wrist and original fist retain their equipped pose.",
+      "Sword-side view shows the swing without shield occlusion; no visible backward elbow bend or detached grip in inspected phases.",
+      "Original full pelvis/leg gait, armor, helmet, sleeve color and sword fittings remain consistent through all views.",
+      "No abrupt limb flip or visible phase discontinuity at the reviewed loop seam."
+    ],
+    "limits": [
+      "Author review pending; not exported or installed.",
+      "160 rendered poses at review cadence, not every continuous instant or native game timing.",
+      "Surface checks are sampled and cover named actual meshes; not universal anatomy or collision certification.",
+      "No fresh side-by-side native UAL1 render audition; provenance and source motion were captured locally."
+    ]
+  },
+  "author_review": {
+    "status": "pending",
+    "candidate_sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+    "evidence": null
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+  "samples": 17,
+  "donor_lower_body_comparison_samples": 129,
+  "donor_lower_body_max_matrix_error": 9.387731552124023e-07,
+  "mesh_preservation_count": 79,
+  "original_native_guard_unchanged": true,
+  "weighted_triangle_coverage": {
+    "Male_Peasant_Arms/hand_r": 141,
+    "Male_Peasant_Arms/lowerarm_r": 0,
+    "Byzantine_Padded_Sleeve_R/lowerarm_r": 256,
+    "Vanguard_Leather_Scale_Arms_R24_R/lowerarm_r": 0,
+    "Male_Peasant_Arms/hand_l": 141,
+    "Male_Peasant_Arms/lowerarm_l": 27,
+    "Byzantine_Padded_Sleeve_L/lowerarm_l": 1536,
+    "Vanguard_Leather_Scale_Arms_R24_L/lowerarm_l": 0
+  },
+  "loop_rotation_deg": 0.0,
+  "max_shield_wrist_deg": 0.0,
+  "max_joint_half_frame_step_deg": 46.83071734604511,
+  "max_mount_error": 0.0,
+  "contact_hit_frames": [],
+  "rows": [
+    {
+      "frame": 1,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 0,
+      "foot_min_z": -0.007086073514074087,
+      "left_ankle": [
+        0.09123759716749191,
+        -0.23466072976589203,
+        0.08319337666034698
+      ],
+      "right_ankle": [
+        -0.09879966080188751,
+        0.41859129071235657,
+        0.14016476273536682
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 6,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 16.979375805875463,
+      "foot_min_z": -0.0061894687823951244,
+      "left_ankle": [
+        0.09038318693637848,
+        -0.14909791946411133,
+        0.08191540092229843
+      ],
+      "right_ankle": [
+        -0.09668584913015366,
+        0.4256764054298401,
+        0.161415696144104
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 11,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 33.18985627157292,
+      "foot_min_z": -0.005430169869214296,
+      "left_ankle": [
+        0.08961590379476547,
+        -0.060536276549100876,
+        0.08213551342487335
+      ],
+      "right_ankle": [
+        -0.09327133744955063,
+        0.4362286329269409,
+        0.2357994168996811
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 16,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 24.79783870727573,
+      "foot_min_z": -0.0007594930939376354,
+      "left_ankle": [
+        0.0889202132821083,
+        0.025796761736273766,
+        0.0806623324751854
+      ],
+      "right_ankle": [
+        -0.09221368283033371,
+        0.3550138771533966,
+        0.30138304829597473
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 21,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 22.84488761316475,
+      "foot_min_z": -0.001634745392948389,
+      "left_ankle": [
+        0.08874057233333588,
+        0.10983668267726898,
+        0.08432720601558685
+      ],
+      "right_ankle": [
+        -0.09217535704374313,
+        0.19325287640094757,
+        0.33116236329078674
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 26,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 27.026326007951972,
+      "foot_min_z": -0.00110945338383317,
+      "left_ankle": [
+        0.08995896577835083,
+        0.1862618625164032,
+        0.10075432062149048
+      ],
+      "right_ankle": [
+        -0.0923423022031784,
+        0.02976117469370365,
+        0.29988163709640503
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 31,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 46.83071734604511,
+      "foot_min_z": 0.0011406837729737163,
+      "left_ankle": [
+        0.09289012849330902,
+        0.2573641538619995,
+        0.12258818745613098
+      ],
+      "right_ankle": [
+        -0.09253762662410736,
+        -0.11155321449041367,
+        0.21458329260349274
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 36,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 28.071986988745905,
+      "foot_min_z": 0.00279046967625618,
+      "left_ankle": [
+        0.09636277705430984,
+        0.3289058208465576,
+        0.1398327648639679
+      ],
+      "right_ankle": [
+        -0.09244955331087112,
+        -0.20544305443763733,
+        0.12325301766395569
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 41,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 12.423974935148856,
+      "foot_min_z": -0.007012059446424246,
+      "left_ankle": [
+        0.09859724342823029,
+        0.40886813402175903,
+        0.14743459224700928
+      ],
+      "right_ankle": [
+        -0.09179297834634781,
+        -0.23460599780082703,
+        0.08328498154878616
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 46,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 16.867087495920487,
+      "foot_min_z": -0.005784517154097557,
+      "left_ankle": [
+        0.09448059648275375,
+        0.4295554757118225,
+        0.15990705788135529
+      ],
+      "right_ankle": [
+        -0.0909610241651535,
+        -0.14978377521038055,
+        0.08423299342393875
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 51,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 32.42989208584794,
+      "foot_min_z": -0.005406604614108801,
+      "left_ankle": [
+        0.09208834916353226,
+        0.44817399978637695,
+        0.23394909501075745
+      ],
+      "right_ankle": [
+        -0.09067440778017044,
+        -0.0645485669374466,
+        0.08959454298019409
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 56,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 25.8763782838157,
+      "foot_min_z": 0.0011201107408851385,
+      "left_ankle": [
+        0.09225287288427353,
+        0.35547518730163574,
+        0.3013206422328949
+      ],
+      "right_ankle": [
+        -0.09104268997907639,
+        0.01727575622498989,
+        0.09595688432455063
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 61,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 22.95649973439193,
+      "foot_min_z": 4.549603909254074e-05,
+      "left_ankle": [
+        0.09212489426136017,
+        0.19332079589366913,
+        0.3311161696910858
+      ],
+      "right_ankle": [
+        -0.09212173521518707,
+        0.09843207150697708,
+        0.10312571376562119
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 66,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 27.025740319230643,
+      "foot_min_z": -0.0004975266056135297,
+      "left_ankle": [
+        0.09206860512495041,
+        0.027998268604278564,
+        0.29979199171066284
+      ],
+      "right_ankle": [
+        -0.09368496388196945,
+        0.17949475347995758,
+        0.11066147685050964
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 71,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 46.82972013842629,
+      "foot_min_z": 0.0007970654405653477,
+      "left_ankle": [
+        0.09214039146900177,
+        -0.11156177520751953,
+        0.21451321244239807
+      ],
+      "right_ankle": [
+        -0.09570984542369843,
+        0.26114964485168457,
+        0.1188778355717659
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 76,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 28.084855065142207,
+      "foot_min_z": 0.002206191187724471,
+      "left_ankle": [
+        0.0918857604265213,
+        -0.20120832324028015,
+        0.12327051162719727
+      ],
+      "right_ankle": [
+        -0.09759137779474258,
+        0.3416154980659485,
+        0.127738356590271
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    },
+    {
+      "frame": 81,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 13.033962908223415,
+      "foot_min_z": -0.007086068391799927,
+      "left_ankle": [
+        0.09123760461807251,
+        -0.23466075956821442,
+        0.08319337666034698
+      ],
+      "right_ankle": [
+        -0.09879965335130692,
+        0.4185912311077118,
+        0.14016476273536682
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    }
+  ],
+  "scope": "Actual visible evaluated-weighted hand/forearm triangles plus sword/shield against named feet/helmet/torso surfaces. Original meshes/fists and native guard preserved. 129 source lower-body matrices compared. No continuous collision or universal anatomy certification; foot grounding measured, not planted-foot no-slip proof."
+}

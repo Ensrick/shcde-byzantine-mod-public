@@ -3,7 +3,9 @@
 Next action after the author approved R85's shield wrist and spare fitting.
 This is a separate sword-and-shield walking review, not a change to the approved
 throw, not the javelin carry variant, and not a sprite export or game installation.
-Author review is pending. Digging remains deferred to the Hoplite correction.
+Author rejected this walk's lowered shield and fixed sword arm. See R87 for the
+shield-up carry and source-driven arm swing correction. This saved scene remains
+an immutable diagnostic checkpoint. Digging remains deferred to the Hoplite correction.
 
 ## Sources and allowed adaptation
 

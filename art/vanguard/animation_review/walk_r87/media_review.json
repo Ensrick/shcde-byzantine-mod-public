@@ -1,0 +1,20 @@
+{
+  "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+  "reviewer": "Codex",
+  "method": "All 20 contact sheets inspected, covering all 40 rendered poses in each of four views. Not a claim of realtime GIF playback.",
+  "views": ["front_quarter", "side", "rear_quarter", "sword_side"],
+  "rendered_frame_sequence": "1, 3, ..., 79; duplicate closing endpoint 81 omitted from GIF, included in numeric checks",
+  "observations": [
+    "Shield remains raised in front of the upper body throughout the complete walk loop.",
+    "Sword arm swings fore/aft with the gait; shoulder and elbow carry the motion while the wrist and original fist retain their equipped pose.",
+    "Sword-side view shows the swing without shield occlusion; no visible backward elbow bend or detached grip in inspected phases.",
+    "Original full pelvis/leg gait, armor, helmet, sleeve color and sword fittings remain consistent through all views.",
+    "No abrupt limb flip or visible phase discontinuity at the reviewed loop seam."
+  ],
+  "limits": [
+    "Author review pending; not exported or installed.",
+    "160 rendered poses at review cadence, not every continuous instant or native game timing.",
+    "Surface checks are sampled and cover named actual meshes; not universal anatomy or collision certification.",
+    "No fresh side-by-side native UAL1 render audition; provenance and source motion were captured locally."
+  ]
+}

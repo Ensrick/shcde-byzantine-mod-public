@@ -1,0 +1,52 @@
+{
+  "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+  "source_sha256": "1753fcdbd4be0536bb80422f778cc14f63363d06292e8d64533f066ee0074048",
+  "protected_categories_equal": true,
+  "category_hashes": {
+    "candidate": {
+      "meshes": "2d4004bdf0ab41fb95126ef88d6b2841ba70d3dc11d3e69de8c4f405604c1c38",
+      "materials": "47c794fa01a700ea532e6f451b3aba3d46fdfae674ebdf892f42fd2a464832b0",
+      "rig": "91f5c4af2014c9ccf7164bb821c5e5ad660a67344bd718d71da9ff9d00ad3268",
+      "authored_images": "c1d989191241ca10228e3ca2fe9c35952a9d215d7827c0558b7e646af20aa03c"
+    },
+    "source": {
+      "meshes": "2d4004bdf0ab41fb95126ef88d6b2841ba70d3dc11d3e69de8c4f405604c1c38",
+      "materials": "47c794fa01a700ea532e6f451b3aba3d46fdfae674ebdf892f42fd2a464832b0",
+      "rig": "91f5c4af2014c9ccf7164bb821c5e5ad660a67344bd718d71da9ff9d00ad3268",
+      "authored_images": "c1d989191241ca10228e3ca2fe9c35952a9d215d7827c0558b7e646af20aa03c"
+    }
+  },
+  "counts": {
+    "candidate": {
+      "meshes": 84,
+      "materials": 87,
+      "authored_images": 44,
+      "native_bones": 70
+    },
+    "source": {
+      "meshes": 84,
+      "materials": 87,
+      "authored_images": 44,
+      "native_bones": 70
+    }
+  },
+  "allowed_action_specific_mount_and_hidden_prop_track_differences": [],
+  "excluded_nonasset_buffer": "Render Result: generated scene render buffer, not an authored texture; pixels not hashed. No other unsupported asset fields accepted.",
+  "unsupported_features": {
+    "candidate": [
+      {
+        "path": "images/Render Result",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      }
+    ],
+    "source": [
+      {
+        "path": "images/Render Result",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      }
+    ]
+  },
+  "source_files_unchanged": true,
+  "full_generic_comparator_pass": false,
+  "scope": "Exact workbench semantic hashes of all saved authored meshes, UVs, weights, materials, packed asset images and original native rig. Hierarchy differences restricted to explicit action-specific mount/hidden-track transformations. Does not validate modifiers, constraints, motion, anatomy or author approval."
+}
