@@ -1,0 +1,297 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T03:15:02.640420+00:00",
+  "unit": "sentinel",
+  "request": "Reduce walking side-to-side upper-body sway and lower free right arm into natural swing; preserve current forward posture, footwork, cadence and approved sprint",
+  "action_family": "locomotion",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_sprint_smooth_swing_r45\\Sentinel_Sprint_Smooth_Swing_R45.blend",
+    "sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+    "reason": "Latest displayed R41 walk was rejected for sideways sway and raised right arm; author clarified lean means side-to-side. Use approved R45 appearance/native preservation checkpoint and exact preserved Sentinel_Walk_R41 action, not R45 sprint poses.",
+    "action": "Sentinel_Walk_R41"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "D:/CodexArtReviews/sentinel_locomotion_r40/donor/Walk_Loop_all_frames.jpg",
+        "sha256": "5b8b882a38197095cde41031e7cc8f7c4f6f1b0ee032f3487c5f98a9e656e18a",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "note": "Every decoded original source frame across five fixed views; entire cyclic motion."
+      }
+    ],
+    "equipment_mismatch": "Original Quaternius human mannequin has no bow, armor, quiver or back shield; donor swing is not an equipped carry.",
+    "adaptation_plan": "Original human-authored Quaternius Walk_Loop complete five-view sheet reopened. Correct the exact preserved R41 walk in the approved R45 appearance checkpoint. Retain exact original foot targets/support/cadence and original finger/wrist controls. Halve pelvis lateral excursion about the source cycle mean and compensate connected thigh/calf chains with native lengths, positive knees and restored source foot rotations. Reduce upper-body lateral trunk angle and shoulder-line roll to20percent using connected world Y spine_01/spine_03 rotations, preserve forward posture, and fit a lower free arm with positive15degree elbow and17-27degree walking swing around original quiver. Donor is unarmed and does not establish equipped fit. Actual complete native contacts and production pixels remain independent."
+  },
+  "allowed_changes": [
+    "One separate walking action; pelvis lateral shift, thigh/calf compensation and foot rotation compensation, spine_01/spine_03 lateral correction and right upperarm/lowerarm",
+    "Reduce upper-body side sway; preserve current forward posture as author clarified"
+  ],
+  "protected_details": [
+    "All189 old actions including explicitly approved Sentinel_Sprint_R45; all native meshes/rest/weights/UV/materials/modes/mounts",
+    "All other pose locals, original fists/wrists/fingers, left bow grip, original foot world targets/support and1.2s Crossbowman cadence; foot interpolation tolerance1mm",
+    "Approved idle/shots/appearance; no gear refitting, sprites, runtime, deployment or live game input"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/Sentinel_Walk_Sway_Arm_R46.blend",
+    "sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+    "action": "Sentinel_Walk_R46"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_front_complete.jpg",
+      "sha256": "384c80df7098f610858978287125d6533a74f74fba3281b57b7cf38e64919f42",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of complete final equipped walk in production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_left_complete.jpg",
+      "sha256": "340b57907350ead5c3e5f99661be283c820f0abde6965bfd50f9a5e6a6aa9e71",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of complete final equipped walk in production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_right_complete.jpg",
+      "sha256": "3ee117b8bb4eaa8123ff0cf7083166307224c692e5e359333fd43f92f240c355",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of complete final equipped walk in production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_rear_complete.jpg",
+      "sha256": "11deaddd00ef8a968c328d65109780d18fe01b098525d90e773d65be116a4603",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of complete final equipped walk in production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_quarter_complete.jpg",
+      "sha256": "9f0b6ae91e497fb6c3df50be93f225d849c90671fcb033ca16c7535dff3b2209",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of complete final equipped walk in production appearance."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_game_complete.jpg",
+      "sha256": "c534aa2f239389190379bb06805b2a864ee1d70dee763f5589e716d899ce6209",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of complete final equipped walk in production appearance."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "old_actions": 189,
+        "matrix_error": 7.748603820800781e-07,
+        "finger_error": 1.2516975402832031e-06,
+        "length_error": 2.2685378392450772e-07,
+        "scale_error": 3.5762786865234375e-07
+      },
+      "limitations": "All 65 native key poses per complete loop; all189 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance.",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "report": {
+        "path": "art/sentinel/review/walk_sway_arm_r46/saved_scene_audit.json",
+        "sha256": "2663a8f625cf67c735f7f739f5a673186dfdcce1ca048f51bcad466abe9c4c8b"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "loop_error": 0.0,
+        "largest_key_step_deg": 11.493844896618397
+      },
+      "limitations": "Complete saved native keys, not dynamics or artistic acceptance.",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "report": {
+        "path": "art/sentinel/review/walk_sway_arm_r46/saved_scene_audit.json",
+        "sha256": "2663a8f625cf67c735f7f739f5a673186dfdcce1ca048f51bcad466abe9c4c8b"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "body_hits": 0,
+        "arm_quiver_pairs": 0,
+        "bow_string_pairs": 0,
+        "sole_min_m": 0.0002510012127459049,
+        "plant_drift_m": 0.00021326579187343035
+      },
+      "limitations": "Every key and midpoint across the complete reopened R46 walk: selected dressed arm surfaces, capped torso containment, both arms/quiver, bow/string against body/back shield/quiver with 12cm grip exclusion; nonempty weighted boot-bottom selection, ankle plant drift in authored moving-ground frame. Not continuous collision, physical balance, cloth simulation, all leg/skirt contacts or live game acceptance.  Root metre-to-tile calibration is not proved by native previews.",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "report": {
+        "path": "art/sentinel/review/walk_sway_arm_r46/audit.json",
+        "sha256": "a179f4c146b148ee361f2e4a739e12049a866822efccc205e00bfe09a640145b"
+      }
+    },
+    {
+      "category": "scope_preservation",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "protected_local_error": 1.7881393432617188e-06,
+        "foot_world_error": 8.949394396040589e-05,
+        "forward_pitch_change_deg": 0.0001408754090533315
+      },
+      "limitations": "Saved R41/R46 at every key and midpoint: protected locals, actual foot matrices (midpoint tolerance1mm), measured reduced lateral head/shoulder/pelvis travel and side roll and preserved forward trunk pitch, actual right hand drop and positive elbow bend. Contacts/pixels and physical balance separate.",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "report": {
+        "path": "art/sentinel/review/walk_sway_arm_r46/native_scope.json",
+        "sha256": "598d19e75d39bc8027800754120d359ddc11b755186fb822615bdb07fdc44331"
+      }
+    },
+    {
+      "category": "lateral_sway_and_arm_lowering",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "old_max_trunk_side_deg": 1.6062197711332755,
+        "new_max_trunk_side_deg": 0.32123847363567376,
+        "old_max_shoulder_roll_deg": 4.000497830169747,
+        "new_max_shoulder_roll_deg": 0.800049415203631,
+        "old_head_travel_m": 0.049513474106788635,
+        "new_head_travel_m": 0.027992742136120796,
+        "old_shoulder_travel_m": 0.048019781708717346,
+        "new_shoulder_travel_m": 0.02992495894432068,
+        "minimum_hand_drop_m": 0.06439554691314697,
+        "maximum_hand_drop_m": 0.12077677249908447,
+        "minimum_right_elbow_deg": 14.999968906630397,
+        "maximum_right_elbow_deg": 15.000634237535445
+      },
+      "limitations": "Saved R41/R46 at every key and midpoint: protected locals, actual foot matrices (midpoint tolerance1mm), measured reduced lateral head/shoulder/pelvis travel and side roll and preserved forward trunk pitch, actual right hand drop and positive elbow bend. Contacts/pixels and physical balance separate.",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "report": {
+        "path": "art/sentinel/review/walk_sway_arm_r46/native_scope.json",
+        "sha256": "598d19e75d39bc8027800754120d359ddc11b755186fb822615bdb07fdc44331"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+    "reviewer": "Codex complete decoded pixel inspection,2026-10-04",
+    "observations": [
+      "Opened all40 decoded phases in six fixed production views and matched front before/after after the final lateral pelvis compensation rebake.",
+      "Front/rear shoulder lines remain substantially level and head/shoulder sideways translation is quieter across both steps. Native actual head excursion falls from4.95cm to2.80cm and shoulder midpoint from4.80cm to2.99cm; reducing tilt alone had increased head travel and that hypothesis was rejected.",
+      "The free right hand stays lower beside the skirt/hip with a soft elbow and small smooth swing. Both side views show the hand following the stride without a wrist flip or raised carry pose.",
+      "The feet retain original alternating swing/support positions. Leg chains remain connected; no new knee pop or torso separation observed in complete decoded views. Source forward posture and gaze retained.",
+      "Bow grip, back shield pattern, quiver, armor, helmet, hands and1.2second cadence retained. The front bow is nearly edge-on, clearly visible in left/quarter views.",
+      "All189 source actions including approved R45 sprint are independently preserved by the fresh native audit; new R46 walk remains pending author verdict."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+    "evidence": null
+  },
+  "author_clarification": "IBy lean, I mean he's swaying from side to side."
+}

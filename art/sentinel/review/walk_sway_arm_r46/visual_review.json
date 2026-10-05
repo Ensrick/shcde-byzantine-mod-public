@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+  "status": "reviewed",
+  "reviewer": "Codex complete decoded pixel inspection,2026-10-04",
+  "views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter",
+    "game"
+  ],
+  "samples_per_view": 40,
+  "observations": [
+    "Opened all40 decoded phases in six fixed production views and matched front before/after after the final lateral pelvis compensation rebake.",
+    "Front/rear shoulder lines remain substantially level and head/shoulder sideways translation is quieter across both steps. Native actual head excursion falls from4.95cm to2.80cm and shoulder midpoint from4.80cm to2.99cm; reducing tilt alone had increased head travel and that hypothesis was rejected.",
+    "The free right hand stays lower beside the skirt/hip with a soft elbow and small smooth swing. Both side views show the hand following the stride without a wrist flip or raised carry pose.",
+    "The feet retain original alternating swing/support positions. Leg chains remain connected; no new knee pop or torso separation observed in complete decoded views. Source forward posture and gaze retained.",
+    "Bow grip, back shield pattern, quiver, armor, helmet, hands and1.2second cadence retained. The front bow is nearly edge-on, clearly visible in left/quarter views.",
+    "All189 source actions including approved R45 sprint are independently preserved by the fresh native audit; new R46 walk remains pending author verdict."
+  ],
+  "remaining_defects": [],
+  "author_review": "pending",
+  "limitations": "Discrete40phase pixels and selected129phase arm/body/quiver and bow/string contacts. Native foot matrix interpolation error below0.09mm-equivalent matrix error, tolerance1mm; exact fitted targets retained. Does not certify continuous collision, dynamics, cloth, all leg/skirt contacts, inherited whole-quiver/body/shield clearance or live game/root speed."
+}

@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
-  "current_candidate_note": "R45 complete sprint approved by author; exact R41 corrected walk is next for final visual approval. Approved current appearance retained. Carrier/export/live-game acceptance remains separate.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/Sentinel_Walk_Sway_Arm_R46.blend",
+  "current_candidate_note": "R46 walking side-to-side sway reduced, free arm lower; forward posture/footwork/cadence and approved R45 sprint retained. Pending walk author verdict.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Good, I like it. Next animatoin!",
+  "request": "He's doing a bit too much of a lean when he walks, his right arm is up for no reason. IBy lean, I mean he's swaying from side to side.",
   "changed_actions": [
-    "Sentinel_Sprint_R45"
+    "Sentinel_Walk_R46"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
-  "preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_fixed_views.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_front_complete.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_quarter_complete.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/walk_right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/out/decoded_walk_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -378,11 +378,21 @@
       "review": "review/locomotion_r41",
       "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
       "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
-      "status": "pending_author_visual_review",
+      "status": "author_requests_less_side_sway_and_lower_right_arm",
       "duration_s": 1.2,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-walk-r41/case.json",
-      "scope": "Author-requested scoped R40 correction; all183 source actions and complete lower-body motion protected; no deployment."
+      "scope": "Author-requested scoped R40 correction; all183 source actions and complete lower-body motion protected; no deployment.",
+      "author_feedback": {
+        "date": "2026-10-04",
+        "action": "Sentinel_Walk_R41",
+        "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+        "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+        "author_words": "He's doing a bit too much of a lean when he walks, his right arm is up for no reason.",
+        "clarification": "IBy lean, I mean he's swaying from side to side.",
+        "status": "author_requests_less_side_sway_and_lower_right_arm",
+        "scope": "Walk lateral sway and free-arm correction; current forward posture is preserved. R45 sprint approval remains separate and unchanged."
+      }
     },
     {
       "action": "Sentinel_Run_R41",
@@ -458,6 +468,17 @@
         "status": "author_approved",
         "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
       }
+    },
+    {
+      "action": "Sentinel_Walk_R46",
+      "review": "review/walk_sway_arm_r46",
+      "candidate": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/Sentinel_Walk_Sway_Arm_R46.blend",
+      "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+      "status": "pending_author_walk_visual_review",
+      "duration_s": 1.2,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-walk-sway-arm-r46/case.json",
+      "scope": "Reduced walking side sway and lower soft-bent right arm; current forward posture, other protected locals, exact fitted foot targets (native midpoint tolerance1mm)/time,189 old actions including approved sprint and all source assets preserved."
     }
   ],
   "status": "pending_author_walk_visual_review",
@@ -531,7 +552,7 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/locomotion_r41",
+  "active_review": "review/walk_sway_arm_r46",
   "animation_preview": "review/direct_up_r31/sentinel_bow_close_r31.gif",
   "animation_game_preview": "review/direct_up_r31/sentinel_bow_game_r31.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
@@ -635,9 +656,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_front_r41.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_right_r41.gif",
+  "current_candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/sentinel_walk_front_r46.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/sentinel_walk_right_r46.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -725,19 +746,13 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-04",
-    "action": "Sentinel_Sprint_R45",
-    "review": "review/sprint_smooth_swing_r45",
-    "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
-    "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
-    "source_review_commit": "cb246a62",
-    "preview": {
-      "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
-      "sha256": "dd6c4a997744bf83e33836502f17d2ba73e55e98032b58c747d7bf4d185c7743",
-      "duration_ms": 660
-    },
-    "author_words": "Good, I like it. Next animatoin!",
-    "status": "author_approved",
-    "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
+    "action": "Sentinel_Walk_R41",
+    "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+    "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+    "author_words": "He's doing a bit too much of a lean when he walks, his right arm is up for no reason.",
+    "clarification": "IBy lean, I mean he's swaying from side to side.",
+    "status": "author_requests_less_side_sway_and_lower_right_arm",
+    "scope": "Walk lateral sway and free-arm correction; current forward posture is preserved. R45 sprint approval remains separate and unchanged."
   },
   "author_verdict_history": [
     {
@@ -882,6 +897,16 @@
       "author_words": "Good, I like it. Next animatoin!",
       "status": "author_approved",
       "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Walk_R41",
+      "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+      "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+      "author_words": "He's doing a bit too much of a lean when he walks, his right arm is up for no reason.",
+      "clarification": "IBy lean, I mean he's swaying from side to side.",
+      "status": "author_requests_less_side_sway_and_lower_right_arm",
+      "scope": "Walk lateral sway and free-arm correction; current forward posture is preserved. R45 sprint approval remains separate and unchanged."
     }
   ],
   "bow_continuity_refinement": {
@@ -947,14 +972,11 @@
     "actions": [
       "walk"
     ],
-    "action": "Sentinel_Walk_R41",
+    "action": "Sentinel_Walk_R46",
     "status": "ready_for_author_visual_review",
-    "review": "review/locomotion_r41",
-    "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
-    "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
-    "preview": "D:\\CodexArtReviews\\sentinel_locomotion_r41\\sentinel_walk_r41.gif",
-    "preview_sha256": "632327d28260601b87b551ab6cdf6bfaddfd94a8268edd999c1d469a95abdddc",
-    "note": "R40 walking was accepted except back/gaze; R41 correction has not received a final author verdict. No new motion edit."
+    "review": "review/walk_sway_arm_r46",
+    "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
+    "preview": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/sentinel_walk_r46.gif"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1042,6 +1064,16 @@
       "author_words": "He's jerking his head and shoulders too much, his right arm isn't swinging",
       "status": "author_requests_smooth_head_shoulders_and_visible_arm_swing",
       "scope": "Complete sprint upper-body correction; no walking or complete sprint approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Walk_R41",
+      "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+      "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+      "author_words": "He's doing a bit too much of a lean when he walks, his right arm is up for no reason.",
+      "clarification": "IBy lean, I mean he's swaying from side to side.",
+      "status": "author_requests_less_side_sway_and_lower_right_arm",
+      "scope": "Walk lateral sway and free-arm correction; current forward posture is preserved. R45 sprint approval remains separate and unchanged."
     }
   ],
   "bow_opening_refinement": {
@@ -1168,9 +1200,9 @@
     "run_preview_cycle_s": 0.6666666666666666,
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
-  "walking_action": "Sentinel_Walk_R41",
+  "walking_action": "Sentinel_Walk_R46",
   "running_action": "Sentinel_Sprint_R45",
-  "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_r41.gif",
+  "animation_walk_preview": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/sentinel_walk_r46.gif",
   "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
   "walking_side_check": {
     "review": "review/sprint_r42/walk_side_measurement.json",
@@ -1267,5 +1299,61 @@
     "author_words": "Good, I like it. Next animatoin!",
     "status": "author_approved",
     "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
+  },
+  "walking_sway_arm_correction": {
+    "review": "review/walk_sway_arm_r46",
+    "source_action": "Sentinel_Walk_R41",
+    "source_scene_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+    "allowed_joints": [
+      "pelvis",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "spine_01",
+      "spine_03",
+      "upperarm_r",
+      "lowerarm_r"
+    ],
+    "roll_retained_fraction": 0.2,
+    "pelvis_excursion_retained_fraction": 0.5,
+    "actual_lateral_travel_m": {
+      "old_head_side_m": 0.049513474106788635,
+      "head_side_m": 0.027992742136120796,
+      "old_shoulder_mid_side_m": 0.048019781708717346,
+      "shoulder_mid_side_m": 0.02992495894432068,
+      "old_pelvis_side_m": 0.06801735609769821,
+      "pelvis_side_m": 0.034008678048849106
+    },
+    "trunk_side_before_deg": [
+      -1.6062197711332755,
+      1.4657819748459229
+    ],
+    "trunk_side_after_deg": [
+      -0.32123847363567376,
+      0.2931630841836001
+    ],
+    "shoulder_roll_before_deg": [
+      -4.000497830169747,
+      3.84347752030636
+    ],
+    "shoulder_roll_after_deg": [
+      -0.800049415203631,
+      0.7687056994560363
+    ],
+    "hand_drop_m": [
+      0.06439554691314697,
+      0.12077677249908447
+    ],
+    "elbow_deg": 15,
+    "upperarm_inclination_deg": [
+      17,
+      27
+    ],
+    "scope_samples": 129,
+    "author_review": "pending",
+    "unchanged": "Forward posture, protected pose locals, original foot targets/support/cadence, current gear, approved R45 sprint and all189 old actions/native assets."
   }
 }
