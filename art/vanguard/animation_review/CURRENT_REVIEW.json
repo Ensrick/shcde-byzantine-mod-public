@@ -3089,7 +3089,7 @@
     "sha256": "a6cab0607651da0a37dede38de0457d800798c92f51002f15a7b1e7619ec9ce3",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R89_Elbow_Down_Shield_Pose",
-    "status": "Static elbow-down pose checkpoint, equipped surface and protected-appearance checks passed; author review pending. Full walk is not rebuilt.",
+    "status": "Author accepted R89 static elbow-down shield pose. Apply it to the complete R87 walk and recheck/review the loop; no full animation approval or installation.",
     "preview_stills": [
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\review\\pose_front_r89.png",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\review\\pose_shield_side_r89.png",
@@ -3099,6 +3099,7 @@
     "manifest": "walk_r89/manifest.json",
     "installed_in_game": false,
     "native_export_migration_done": false,
-    "scope": "static_pose_checkpoint"
+    "scope": "static_pose_checkpoint",
+    "author_review": "accepted_static_pose_only"
   }
 }
