@@ -1,0 +1,141 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r29\\Mameluke_Inward_Leaning_Rest_Shield_R29.blend",
+  "source_sha256": "78ad7285f8d935abdb39da88a9ba857944f4f492f937efc2a125fd897b454767",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r30\\Mameluke_Forearm_Centered_Rest_Shield_R30.blend",
+  "candidate_sha256": "529ffd77963dc20f6c359249c8e62ab9a151ea6d2fe7e244e2322db343699f74",
+  "changed_object": "Mameluke_Seljuk_Eagle_Shield_R28",
+  "tilt_degrees": -5,
+  "total_additional_inward_tilt_from_R28_degrees": 20,
+  "tilt_axis_world": [
+    0.18958067893981934,
+    0.9818651080131531,
+    -0.0
+  ],
+  "pivot_world": [
+    0.27746832370758057,
+    -0.625450074672699,
+    1.6171234846115112
+  ],
+  "forearm_elbow_world": [
+    0.2798967659473419,
+    -0.31067803502082825,
+    1.7370483875274658
+  ],
+  "forearm_wrist_world": [
+    0.2991272807121277,
+    -0.5366349816322327,
+    1.6577225923538208
+  ],
+  "forearm_midpoint_world": [
+    0.289512038230896,
+    -0.42365652322769165,
+    1.697385549545288
+  ],
+  "forearm_centering_fraction": 0.6,
+  "centering_shift_world": [
+    0.01055697351694107,
+    0.12043289095163345,
+    0.052161283791065216
+  ],
+  "centering_shift_m": 0.13166750089257045,
+  "extra_outward_clearance_m": 0.012,
+  "clearance_auditions": [
+    {
+      "extra_outward_m": 0,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 147,
+        "Mameluke_Original_Round_VikingShieldHandle_R16": 39
+      }
+    },
+    {
+      "extra_outward_m": 0.002,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 98,
+        "Mameluke_Original_Round_VikingShieldHandle_R16": 17
+      }
+    },
+    {
+      "extra_outward_m": 0.004,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 76
+      }
+    },
+    {
+      "extra_outward_m": 0.008,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 34
+      }
+    },
+    {
+      "extra_outward_m": 0.012,
+      "contacts": {}
+    }
+  ],
+  "shield_outward_before": [
+    0.9712285995483398,
+    -0.18752692639827728,
+    0.14679449796676636
+  ],
+  "shield_outward_after": [
+    0.9549708366394043,
+    -0.18438784778118134,
+    0.23244749009609222
+  ],
+  "original_world": [
+    [
+      0.011889069341123104,
+      -0.1842365711927414,
+      -0.04358302801847458,
+      0.33971112966537476
+    ],
+    [
+      0.15098515152931213,
+      0.03557279706001282,
+      -0.10918790847063065,
+      -0.6374678611755371
+    ],
+    [
+      0.11421936750411987,
+      -0.027846086770296097,
+      0.14887060225009918,
+      1.6212979555130005
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "transform_delta": [
+    [
+      0.996331512928009,
+      0.0007083250675350428,
+      -0.085575170814991,
+      0.16186317801475525
+    ],
+    [
+      0.0007083250675350428,
+      0.9998632073402405,
+      0.01652304269373417,
+      0.09121836721897125
+    ],
+    [
+      0.085575170814991,
+      -0.01652304269373417,
+      0.9961947202682495,
+      0.027025502175092697
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "review_directory": "D:/CodexArt/shcde-mameluke-design/design_r30/review",
+  "scope": "Rigid shield only; additional five degree top-inward lean and 60% shift toward forearm midpoint projected into shield plane. Original fist/arm/grip handle, shield size/maps and all woven cloth retained.",
+  "static_contacts": {},
+  "author_review": "pending",
+  "installed": false
+}

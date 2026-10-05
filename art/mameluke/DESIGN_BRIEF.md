@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-04, R30 forearm shield rest:** add another 5 degrees inward (20 total
+since R28) and center the shield more on the forearm. Use actual elbow/wrist
+landmarks, shift toward the forearm midpoint projected in the shield plane,
+retain original hand/arm and all cloth. R30 uses 60% centering (131.7 mm shift)
+and 12 mm additional seating clearance for zero static crossings. Original
+grip handle stays in the fist; forearm strap geometry/action fit not yet added.
+Review static front/side/quarter/rear before export.
+
 **2026-10-04, R29 inward shield rest:** author approves the cloth and requests
 the shield top lean inward about 15 degrees. Rotate the existing shield rigidly
 about the grip on a horizontal axis, keep the original hand/arm and material.
