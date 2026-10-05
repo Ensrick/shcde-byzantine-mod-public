@@ -2,6 +2,17 @@
 
 ## Current author direction
 
+**2026-10-05, R44 rejected; armor keeps its finishes; R45 fire-gilded:**
+"I don't like it, it's too much. I think we'll keep the colors for armor we
+already have, and let the team colors contrast with those as well as varying
+the gold and silver when recruiting them too." Team colour stays on cloth
+only (R43 cloth tint); armor uses the existing finishes, and recruitment
+varies finish and gold/silver trim. New: "a brassy gold variant for
+fire-gilded armor that's somewhat rare like we do for cataphracts" (the
+Cataphract's gold is one in seven: 8 of its 56-card cycle), "a bit
+desaturated so the gold lining still stands out". R45 previews it on the R42
+gold-trim scene in all eight palettes. See `design_r45/`.
+
 **2026-10-05, R44 armour tint:** author on R43: "That's good actually, just
 make sure the team color gets modified for the armor and is less saturated
 and darker." Team cloth keeps R43 (0.76 strength). Armour constants get their
