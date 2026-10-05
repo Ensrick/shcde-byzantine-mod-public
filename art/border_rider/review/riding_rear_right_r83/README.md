@@ -113,3 +113,10 @@ finger bases, native lengths, twist/bend, actual skin contacts and recovery.
 The added matched shield/torso regression distinguishes inherited entry/rest
 fitting from new interference; a maximum contact count alone cannot do that.
 This is a limited local result, not a universal human-motion solver.
+
+## Author approval
+
+2026-10-04: “Good! Next!” The shown R83 rear-right riding shot is accepted.
+Other aims/horse facings, cloth, export and runtime integration remain pending.
+Generation-time receipts retain their earlier pending status; this verdict
+and CURRENT_ART.json record the subsequent scoped author approval.

@@ -601,7 +601,7 @@
     "baseline": "Complete R80 curve/horse source; accepted R80/R81/R82 riding and R79 stationary rear remain protected",
     "aim": "rear_right",
     "relative_aim_degrees": -135,
-    "status": "R83 complete rear-right riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "status": "Shown R83 rear-right riding shot accepted by author on 2026-10-04: Good! Next! No export or installation.",
     "coverage": "120 complete primary native poses plus15 at three extra gait offsets; five fresh seam samples;240 native frames from fixed side/game cameras. Complete phase banks, matched R82/R83 phases and native full-draw images inspected.",
     "turn_rule": "Bounded120-degree trunk turn with15 degrees of paired native arm aim. Common bow/wrist target block, calibrated complete arm chains, original finger bases and source-relative forearm twist. No world-space outward roll or independent shield turn.",
     "max_torso_turn_deg": 120.0,
@@ -632,11 +632,16 @@
     "release_seconds": 2.05,
     "loop_pose_error": 1.5497207641601562e-06,
     "pending": [
-      "Author playback review of this rear-right riding action",
       "Other firing directions and horse facings",
       "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
       "Mantle/cloth, coats/loadouts and transitions",
       "Runtime timing/release events, sprite export and installation"
-    ]
+    ],
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "Good! Next!",
+      "scope": "Shown rear-right riding action only; remaining aims/horse facings still pending."
+    }
   }
 }
