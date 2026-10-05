@@ -2,6 +2,15 @@
 
 ## Current author direction
 
+**2026-10-05, R41 trim consistency across all finishes:** author approves
+R40 carried kit and requests matching scabbard color and sword hilt metal.
+Carry that approved kit into all ten finish scenes; match scabbard/rings,
+case lip and hilt metal to each armor trim's actual gold/silver palette.
+Keep native wear/physical maps, blade steel and grip leather. Identify hilt
+through native disconnected mesh parts, with a nondeforming FACE attribute;
+no mesh, hand, joint or placement changes. Exact recipes and verification in
+`design_r41/`; no game deployment.
+
 **2026-10-04, R40 bow elevation/scabbard roll:** author approves R39 flank
 orientation, requests slightly more upward bow angle and a 90-degree
 scabbard correction. Raise bow/case 25 to 35 degrees, with 20 mm outward

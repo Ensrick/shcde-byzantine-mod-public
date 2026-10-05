@@ -1,4 +1,15 @@
-# Mameluke static finish catalogue — 2026-10-04
+# Mameluke static finish catalogue — 2026-10-05
+
+**Current equipment checkpoint: R41.** All ten finishes now include the
+accepted R40 carried kit. Scabbard, suspension rings, bow-case rolled lip
+and sword hilt metal use each armor trim's actual gold/silver palette.
+Native blade steel, grip leather, surface wear/roughness/normal maps and
+all body/team-color detail stay unchanged. Final scene names end in
+`Matched_Kit_Isolated_Hilt_R41.blend` in
+`D:/CodexArt/shcde-mameluke-design/design_r41/`.
+Exact ten paths/hashes and source mapping: `design_r41/manifest.json`.
+Independent reopened preservation: `design_r41/verified.json`.
+Original no-kit checkpoints below remain preserved as historical sources.
 
 Ten independent art designs: five base finishes, each gold or silver trim.
 The red pair now also has a darker R37 revision for review, with both
