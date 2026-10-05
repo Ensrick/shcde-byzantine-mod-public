@@ -1,3 +1,3 @@
-# R94 ladder shoulder correction
+# R94 climb approved
 
-Complete four-angle climb ready for author review. Left elbow/shoulder lower, left grip 8cm lower, all other source curves exact. Check naturalness before next action. Original R93 source and approved R90/R92 remain protected. No export or installation.
+Preserve the exact scene and complete action. Remaining current-model reviews: ladder fall, deaths, victory, digging, pitch scooping, and javelin-kit carry/idles. Victory/dig require resolving the rejected Hoplite transfer before reuse. Native migration, eight-facing sprite export and installation remain separate.

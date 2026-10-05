@@ -5,7 +5,12 @@ from datetime import datetime,timezone
 HERE=Path(__file__).resolve().parent;REPO=HERE.parents[3]
 def read(p):return json.loads(p.read_text())
 def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
-m=read(HERE/'manifest.json');assert hashlib.sha256(Path(m['scene']).read_bytes()).hexdigest()==m['sha256'];names=('motion_checks.json','saved_checks.json','scoped_preservation.json','media_review.json');checks={n:read(HERE/n) for n in names};assert all(d['sha256']==m['sha256'] for d in checks.values())
+m=read(HERE/'manifest.json');assert hashlib.sha256(Path(m['scene']).read_bytes()).hexdigest()==m['sha256']
+if (HERE/'approval.json').exists():
+ assert read(HERE/'approval.json')['scene_sha256']==m['sha256']
+ print('Existing author approval retained; refusing to reset this approved preview to pending.')
+ raise SystemExit(0)
+names=('motion_checks.json','saved_checks.json','scoped_preservation.json','media_review.json');checks={n:read(HERE/n) for n in names};assert all(d['sha256']==m['sha256'] for d in checks.values())
 assert checks['motion_checks.json']['protected_fcurves_exact'] and checks['motion_checks.json']['maximum_grip_target_error_m']<.002 and checks['motion_checks.json']['maximum_hand_orientation_error_deg']<.3
 assert not checks['saved_checks.json']['contact_hit_frames'] and checks['scoped_preservation.json']['protected_categories_equal'] and checks['media_review.json']['status']=='complete_frame_sequence_review'
 views=('front_quarter','side','rear_quarter','sword_side');m.update(status='Complete lower-left-shoulder ladder correction checked and inspected from four angles; author review pending.',preview_gifs=[str(Path(m['raw_render_root'])/'review'/f'vanguard_ladder_{v}_r94.gif') for v in views]);write(HERE/'manifest.json',m)

@@ -411,7 +411,12 @@
     "art/vanguard/animation_review/ladder_arm_r94/scoped_preservation.json"
   ],
   "author_review": {
-    "status": "pending_lower_left_shoulder",
-    "candidate_sha256": "45e29d189196e2fb5a9c8399610edbecef24d7e43e57094b263ee94473f48c9b"
+    "status": "accepted_complete_ladder",
+    "author_quote": "Excellent! What else do we need?",
+    "scene_sha256": "45e29d189196e2fb5a9c8399610edbecef24d7e43e57094b263ee94473f48c9b",
+    "action": "Vanguard_R94_Lower_Free_Left_Shoulder_Climb",
+    "review_commit": "a4b669c2",
+    "recorded_utc": "2026-10-05T05:19:07.433503+00:00",
+    "scope": "Displayed R94 corrected complete climb only; native migration, export and in-game acceptance remain separate."
   }
 }

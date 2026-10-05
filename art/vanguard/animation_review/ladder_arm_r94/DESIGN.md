@@ -11,3 +11,7 @@ review before any native migration or deployment.
 Source: `../ladder_r93/manifest.json`, immutable R93 reviewed scene. Native
 Archer climb remains the independently inspected body reference in that case.
 R93 was not approved: this is the requested correction to its complete action.
+
+## Author approval
+
+"Excellent! What else do we need?" approves the displayed complete R94 climb at the recorded scene hash. Preserve the corrected shoulder and grip. Native migration/export and in-game review remain pending.
