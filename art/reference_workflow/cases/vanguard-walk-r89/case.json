@@ -1,0 +1,47 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T01:23:02.953889+00:00",
+  "unit": "vanguard",
+  "request": "Lower the shield-side bicep/elbow; do not keep the upper arm horizontal. Review static pose before rebuilding the walk.",
+  "action_family": "sword_shield",
+  "scope": "static_pose_checkpoint",
+  "source_resolution": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r87\\vanguard_walk_r87.blend",
+    "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+    "reason": "Preserved R87 walk and sword-arm swing; R88 upper-arm direction rejected."
+  },
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\vanguard_elbow_down_pose_r89.blend",
+    "sha256": "a6cab0607651da0a37dede38de0457d800798c92f51002f15a7b1e7619ec9ce3"
+  },
+  "allowed_changes": [
+    "Left upper-arm/elbow relationship and hinge-consistent forearm; original wrist/fingers and equipment sockets retained."
+  ],
+  "protected_details": [
+    "R85 approved throw",
+    "R87 full gait and sword-arm motion",
+    "Original meshes, skin weights, UVs, materials and packed images",
+    "Original native skeleton and controls"
+  ],
+  "required_views": [
+    "front",
+    "shield_side",
+    "rear",
+    "sword_side"
+  ],
+  "required_phases": [
+    "frame_1_pose_only"
+  ],
+  "evidence": [
+    "art/vanguard/animation_review/walk_r89/media_review.json"
+  ],
+  "measurements": [
+    "art/vanguard/animation_review/walk_r89/quick_checks.json",
+    "art/vanguard/animation_review/walk_r89/leg_contact_checks.json",
+    "art/vanguard/animation_review/walk_r89/scoped_preservation.json"
+  ],
+  "author_review": {
+    "status": "pending",
+    "candidate_sha256": "a6cab0607651da0a37dede38de0457d800798c92f51002f15a7b1e7619ec9ce3"
+  }
+}

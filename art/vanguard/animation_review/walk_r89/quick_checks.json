@@ -1,0 +1,48 @@
+{
+  "sha256": "a6cab0607651da0a37dede38de0457d800798c92f51002f15a7b1e7619ec9ce3",
+  "samples": 1,
+  "donor_lower_body_comparison_samples": 1,
+  "donor_lower_body_max_matrix_error": 3.5762786865234375e-07,
+  "mesh_preservation_count": 79,
+  "original_native_guard_unchanged": true,
+  "weighted_triangle_coverage": {
+    "Male_Peasant_Arms/hand_r": 141,
+    "Male_Peasant_Arms/lowerarm_r": 0,
+    "Byzantine_Padded_Sleeve_R/lowerarm_r": 256,
+    "Vanguard_Leather_Scale_Arms_R24_R/lowerarm_r": 0,
+    "Male_Peasant_Arms/hand_l": 141,
+    "Male_Peasant_Arms/lowerarm_l": 27,
+    "Byzantine_Padded_Sleeve_L/lowerarm_l": 1536,
+    "Vanguard_Leather_Scale_Arms_R24_L/lowerarm_l": 0
+  },
+  "loop_rotation_deg": 0.0,
+  "max_shield_wrist_deg": 0.0,
+  "max_joint_half_frame_step_deg": 0,
+  "max_mount_error": 0.0,
+  "contact_hit_frames": [],
+  "rows": [
+    {
+      "frame": 1,
+      "shield_wrist_deg": 0.0,
+      "finger_error_deg": 0.0,
+      "max_joint_step_deg": 0,
+      "foot_min_z": -0.007086073514074087,
+      "left_ankle": [
+        0.09123759716749191,
+        -0.23466072976589203,
+        0.08319337666034698
+      ],
+      "right_ankle": [
+        -0.09879966080188751,
+        0.41859129071235657,
+        0.14016476273536682
+      ],
+      "mount_error": {
+        "Vanguard_Kite_Shield": 0.0,
+        "Vanguard_Sword": 0.0
+      },
+      "surface_hits": {}
+    }
+  ],
+  "scope": "One static equipped pose only. Actual evaluated-weighted hand/forearm triangles plus sword/shield against named feet/helmet/torso surfaces. Original meshes/fists and native guard preserved; frame-1 donor lower-body matrices compared. This is not a motion, loop, continuous collision or universal anatomy certification."
+}

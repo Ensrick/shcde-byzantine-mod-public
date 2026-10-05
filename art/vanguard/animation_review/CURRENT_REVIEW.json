@@ -3073,7 +3073,7 @@
     "sha256": "46599c004c29da14bbc8960b19e90bb5454d98f8862e0c2c64a4aebf7d69064f",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R88_Closer_Lower_Shield_Walk",
-    "status": "Shield arm tucked closer and slightly lowered; complete equipped and unchanged-motion checks; multi-angle review complete, author approval pending",
+    "status": "Author rejected R88: shield-side bicep remains at approximately a right angle to the torso/shoulder; upper arm must come down instead of merely translating the hand.",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3083,5 +3083,22 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\review\\vanguard_walk_sword_side_r88.gif"
     ],
     "manifest": "walk_r88/manifest.json"
+  },
+  "sword_walk_review_r89": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\vanguard_elbow_down_pose_r89.blend",
+    "sha256": "a6cab0607651da0a37dede38de0457d800798c92f51002f15a7b1e7619ec9ce3",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R89_Elbow_Down_Shield_Pose",
+    "status": "Static elbow-down pose checkpoint, equipped surface and protected-appearance checks passed; author review pending. Full walk is not rebuilt.",
+    "preview_stills": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\review\\pose_front_r89.png",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\review\\pose_shield_side_r89.png",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\review\\pose_rear_r89.png",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\review\\pose_sword_side_r89.png"
+    ],
+    "manifest": "walk_r89/manifest.json",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "scope": "static_pose_checkpoint"
   }
 }
