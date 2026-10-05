@@ -10,7 +10,9 @@
   seven-variant Unity totals, and logging of native weapon clips previously omitted.
   Native axehit has two table entries referencing the same recording; its role
   in the reported repetition is unconfirmed. No audio mix/rate changes.
-- State: PROPOSED diagnostic update; root cause and listening fix remain pending.
+- State: INSTALLED diagnostic update from 6b1f7883; Release build and existing
+  production checks pass. Rollback: `backups/20261004-214511-164/`.
+  Root cause and listening fix remain pending.
 
 ## 0.1.4 (2026-10-04)
 
