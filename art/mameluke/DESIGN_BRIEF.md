@@ -2,6 +2,13 @@
 
 ## Current author direction
 
+**2026-10-05, R45 approved; R46 lance ornaments:** "Excellent! I like it. Now
+I think we're done with that." R45 fire-gilded (desaturated brassy plates,
+shield field in the base finish) is the approved rare gilded finish. Next:
+"a team colored ornament or pennons on the spear of some sort that's Arabic,
+maybe more than one different kind we can use for variants." R46 previews
+three: swallow-tailed pennon, long streamer, silk tassel. See `design_r46/`.
+
 **2026-10-05, R44 rejected; armor keeps its finishes; R45 fire-gilded:**
 "I don't like it, it's too much. I think we'll keep the colors for armor we
 already have, and let the team colors contrast with those as well as varying
