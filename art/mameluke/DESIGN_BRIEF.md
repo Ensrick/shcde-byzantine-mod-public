@@ -2,6 +2,13 @@
 
 ## Current author direction
 
+**2026-10-04, R29 inward shield rest:** author approves the cloth and requests
+the shield top lean inward about 15 degrees. Rotate the existing shield rigidly
+about the grip on a horizontal axis, keep the original hand/arm and material.
+Pure tilt clips the bracer; a minimum auditioned 20 mm seating clearance removes
+static intersections. Review actual matched front/side before/after before any
+animation/sprite export. Preserve all other accepted model details.
+
 **2026-10-04, R28 correct shield:** author supplied
 `Downloads/seljuk-shield-eagle-re-export.zip`, resolving the previously missing
 Seljuk eagle round shield. Fit the original mesh and supplied PBR maps to the
