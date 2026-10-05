@@ -1,5 +1,10 @@
 # Sentinel action placeholder
 
+**Current action approvals and remaining work:** [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md),
+reconciled 2026-10-05 from the measured Archer list and author receipts. The
+placeholder implementation below is historical. Next required review: axe stab,
+then axe swing. The out-of-scope R49 hit reaction is archived.
+
 `Sentinel_Actions.blend` starts from `art/outfits/outfit_sentinel.blend`, retaining
 the Hoplite appearance. The new editable props are a bow and string, a thick
 review arrow, a right-hip quiver, a small round shield in back and forearm

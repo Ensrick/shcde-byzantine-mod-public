@@ -4,6 +4,8 @@
 
 > **Hoplite approvals:** [authoritative ledger](hoplite/APPROVALS.md). Prior motion greenlights survive appearance refreshes.
 
+> **Sentinel approvals and required queue (2026-10-05):** [current checklist](sentinel/ANIMATION_CHECKLIST.md). Seven current animation groups approved; next review is the axe stab, then swing. R49 hit withdrawn because the Archer has no hit/flinch state. Historical Sentinel cells below are superseded by this checklist.
+
 > **Animation production snapshot.** Some `In-game preview` cells below predate later installs. See [CURRENT_STATUS.md](../CURRENT_STATUS.md) for the receipt-checked deployed status and live QA queue.
 
 One place to see which animations every Byzantine unit needs, which exist, and which are missing.

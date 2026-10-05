@@ -1,0 +1,241 @@
+{
+  "date": "2026-10-05",
+  "unit": "sentinel",
+  "carrier": "Archer",
+  "authority": [
+    "art/hoplite/CARRIER_ARCHER.md",
+    "art/ANIMATION_PLAYBOOK.md#63-sentinel-runs-on-the-archer",
+    "art/NIGHT_SHIFT.md#sentinel-sol"
+  ],
+  "carrier_sha256": "6caef78b64c7f2fec5e56963f16d18ff9e78a5ca5988c252b5df0ed9a3ba6464",
+  "scope": "Current Sentinel 3D animation approvals. Historical drafts/installs and live-game acceptance remain separate.",
+  "rows": [
+    {
+      "id": "walk",
+      "label": "Walk",
+      "slots": "0-127 and in-betweens",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Walk_R48",
+      "approval_key": "approved_walk",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "review": "review/walk_free_swing_r48",
+      "author_words": "That's good enough, next"
+    },
+    {
+      "id": "sprint",
+      "label": "Sprint (future faster-speed variant)",
+      "slots": "128-255 and in-betweens",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Sprint_R45",
+      "approval_key": "approved_sprint",
+      "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+      "review": "review/sprint_smooth_swing_r45",
+      "author_words": "Good, I like it. Next animatoin!"
+    },
+    {
+      "id": "shoot_level",
+      "label": "Level draw / aim / release",
+      "slots": "256-327, 384-447",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Rear_Foot_Bow_R27",
+      "approval_key": "approved_level_shooting",
+      "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+      "review": "review/rear_foot_r27",
+      "author_words": "Excellent! what's next?"
+    },
+    {
+      "id": "shoot_up",
+      "label": "Upward draw / aim / release",
+      "slots": "256-319, 448-543",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Direct_Up_Bow_R31",
+      "approval_key": "approved_upward_shooting",
+      "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
+      "review": "review/direct_up_r31",
+      "author_words": "Good, we can use this. Next"
+    },
+    {
+      "id": "shoot_down",
+      "label": "Downward draw / aim / release",
+      "slots": "256-319, 544-639",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Direct_Down_Bow_R31",
+      "approval_key": "approved_downward_shooting",
+      "candidate_sha256": "357fddab2c5cf0f98d299e08531268f61a39f838a8ce9614f255dd78a6a183e0",
+      "review": "review/direct_down_r31",
+      "author_words": "Good, we can use this. Next"
+    },
+    {
+      "id": "alert_idle",
+      "label": "Alert idle (bow up)",
+      "slots": "688-703",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Alert_Idle_R38",
+      "approval_key": "approved_alert_idle",
+      "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
+      "review": "review/alert_side_carry_r38",
+      "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+    },
+    {
+      "id": "relaxed_idle",
+      "label": "Relaxed idle (bow down)",
+      "slots": "688-703",
+      "status": "author_approved_3d",
+      "action": "Sentinel_Alert_Idle_R39",
+      "approval_key": "approved_relaxed_idle",
+      "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
+      "review": "review/alert_elbow_open_r39",
+      "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
+    },
+    {
+      "id": "melee_stab",
+      "label": "Hand-axe stab / primary melee (also building attack)",
+      "slots": "792-839",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": "Sentinel_Melee",
+      "historical_evidence": "art/sentinel/melee_b3_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "melee_swing",
+      "label": "Hand-axe swing / alternate melee",
+      "slots": "864-887",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": "Sentinel_Melee",
+      "historical_evidence": "art/sentinel/melee_b3_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "standing_rest",
+      "label": "Standing rest / settle and return (sit/rest block)",
+      "slots": "704-718",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": null,
+      "historical_evidence": "art/sentinel/standing_rest_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "celebrate",
+      "label": "Celebration",
+      "slots": "640-687; code requests 643-690",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": null,
+      "historical_evidence": "art/sentinel/celebrate_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "ladder_up",
+      "label": "Ladder climb up",
+      "slots": "888-983",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": null,
+      "historical_evidence": "art/shared_motions/README.md",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "ladder_down",
+      "label": "Ladder climb down (reverse climb)",
+      "slots": "888-983",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": null,
+      "historical_evidence": "art/shared_motions/README.md",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "ladder_fall",
+      "label": "Ladder fall",
+      "slots": "984-1047",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": "Sentinel_Death_Ladder",
+      "historical_evidence": "art/shared_motions/README.md",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "dig_moat",
+      "label": "Dig moat",
+      "slots": "1048-1175",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": null,
+      "historical_evidence": "art/shared_motions/HUMAN_MOTION_HANDOFF.md",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "fill_moat",
+      "label": "Fill moat (reverse dig)",
+      "slots": "1048-1175",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": null,
+      "historical_evidence": "art/shared_motions/HUMAN_MOTION_HANDOFF.md",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "death_arrow",
+      "label": "Arrow death",
+      "slots": "1176-1367",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": "Sentinel_Death_Arrow",
+      "historical_evidence": "art/sentinel/deaths_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "death_forward",
+      "label": "Forward death",
+      "slots": "1368-1559",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": "Sentinel_Death_Forward",
+      "historical_evidence": "art/sentinel/deaths_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    },
+    {
+      "id": "death_backward",
+      "label": "Backward death",
+      "slots": "1560-1751",
+      "status": "existing_draft_needs_current_sentinel_review",
+      "historical_action": "Sentinel_Death_Back",
+      "historical_evidence": "art/sentinel/deaths_report.json",
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+    }
+  ],
+  "review_order": [
+    "melee_stab",
+    "melee_swing",
+    "standing_rest",
+    "celebrate",
+    "ladder_up",
+    "ladder_down",
+    "ladder_fall",
+    "dig_moat",
+    "fill_moat",
+    "death_arrow",
+    "death_forward",
+    "death_backward"
+  ],
+  "next_required_review": "melee_stab",
+  "excluded": [
+    {
+      "date": "2026-10-05",
+      "action": "Sentinel_Hit_R49",
+      "status": "withdrawn_out_of_scope",
+      "required": false,
+      "author_words": "What? Are you retarded? We've been doing this awhile and we have guidance, a list of animations we need. This is not one of them you idiot.",
+      "followup": "Are you tracking what's completed and what needs doing?",
+      "reason": "Measured Archer carrier explicitly has no hit or flinch state. Agent selected an unrequired action without consulting the existing list.",
+      "authority": "art/hoplite/CARRIER_ARCHER.md#summary",
+      "preservation": "Archive R49 files and technical evidence; do not treat this scope correction as a quality approval or rejection. Approved R48 is the next-action baseline.",
+      "candidate": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6"
+    },
+    {
+      "id": "ready_to_shoot_idle_r32",
+      "required": false,
+      "status": "optional_not_in_required_queue",
+      "reason": "Author questioned necessity and selected alert/relaxed idles instead."
+    }
+  ],
+  "after_3d_approval": [
+    "Freeze current appearance and per-action render recipes",
+    "Carrier timing / facing / in-between mapping and shared-slot compatibility",
+    "Sprite render and atlas validation",
+    "Deployment receipt and author in-game review"
+  ]
+}

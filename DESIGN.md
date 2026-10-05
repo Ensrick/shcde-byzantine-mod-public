@@ -745,3 +745,6 @@ name each style. Existing movement, shadow-free climbing, deaths, audio,
 configuration and all unrelated installed files were retained. For rollback,
 close the game and use `art/hoplite/attacks_game_ready_r2/rollback.ps1`; it checks
 for later installation drift before restoring backup `C:\Users\danjo\source\repos\shcde-byzantine-mod\runtime\preview\backups\20261002-203741-hoplite-three-attacks-r2`.
+
+
+Sentinel required queue correction,2026-10-05: the author correctly withdrew R49 hit as out of scope. CARRIER_ARCHER.md explicitly has no hit/flinch state; the earlier R48/R49 journal statements selecting hit were the agent's error and are superseded. R49 files are archived, not approved or quality-rejected. Exact R48 walk baseline restored; all seven current 3D animation groups and the separately approved bow deformation remain unchanged. art/sentinel/ANIMATION_CHECKLIST.md and .json now reconcile all required states. Next required review: hand-axe stab, then swing. Historical drafts/installs do not approve the current Sentinel loadout.
