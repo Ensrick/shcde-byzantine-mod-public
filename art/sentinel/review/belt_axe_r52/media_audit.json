@@ -1,0 +1,31 @@
+{
+  "media": {
+    "idle_sheet": "sentinel_belt_axe_idle_r52.jpg",
+    "walk": {
+      "path": "sentinel_belt_axe_walk_r52.gif",
+      "ms": 1200,
+      "sha256": "6e5e3bb6c39d82ec9207e4910cb4dfb972397a401a194a87873fbe3b7fb6a941"
+    },
+    "walk_quarter": {
+      "path": "sentinel_belt_axe_walk_quarter_r52.gif",
+      "ms": 1200,
+      "sha256": "46d7ab804166684b6e2a244e6a5f2cabd8272b6c01edeaae7ea4c7d5446fb320"
+    },
+    "walk_game": {
+      "path": "sentinel_belt_axe_walk_game_r52.gif",
+      "ms": 1200,
+      "sha256": "9a279568700b0527593f8ecabe29f5e5ce5a206faa5da11b0b5f67937df04eb4"
+    },
+    "shot": {
+      "path": "sentinel_belt_axe_shot_r52.gif",
+      "ms": 3370,
+      "sha256": "701e2d0aa39e6a6fae45eb1208bd3cbadd634cf084f48441ea9dfb536b9bffda"
+    },
+    "shot_game": {
+      "path": "sentinel_belt_axe_shot_game_r52.gif",
+      "ms": 3370,
+      "sha256": "bbb9f4c4be59e0a0fbba6ad2258dc1c88a281c383e0039787dd343f269c737cb"
+    }
+  },
+  "coverage": "All rendered samples per view; GIF frame counts and total durations asserted after encoding. Static sheets need inspection."
+}

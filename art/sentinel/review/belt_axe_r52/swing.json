@@ -1,0 +1,5386 @@
+{
+  "mount": [
+    [
+      0.6889970898628235,
+      0.7247641682624817,
+      4.9400430413015783e-08,
+      -0.1627131849527359
+    ],
+    [
+      0.22486910223960876,
+      -0.21377187967300415,
+      0.9506500363349915,
+      -0.20368722081184387
+    ],
+    [
+      0.6889970898628235,
+      -0.6549950838088989,
+      -0.3102652430534363,
+      0.29922986030578613
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "pivot_pelvis": [
+    -0.1627131700515747,
+    0.21459880471229553,
+    0.1627131551504135
+  ],
+  "actions": {
+    "Sentinel_Walk_R48": {
+      "loop": true,
+      "times": [
+        0.0,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.3,
+        0.325,
+        0.35,
+        0.375,
+        0.4,
+        0.425,
+        0.45,
+        0.475,
+        0.5,
+        0.525,
+        0.55,
+        0.575,
+        0.6,
+        0.625,
+        0.65,
+        0.675,
+        0.7,
+        0.725,
+        0.75,
+        0.775,
+        0.8,
+        0.825,
+        0.85,
+        0.875,
+        0.9,
+        0.925,
+        0.95,
+        0.975
+      ],
+      "rotvec_pelvis": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0003357384994160384,
+          -5.7852808822644874e-05,
+          -0.00017726053192745894
+        ],
+        [
+          -0.0022201116662472486,
+          -0.0004492035659495741,
+          -0.0013763558818027377
+        ],
+        [
+          -0.006195091642439365,
+          0.002090307418256998,
+          0.006404681596904993
+        ],
+        [
+          -0.02373814582824707,
+          0.011178938671946526,
+          0.03425215929746628
+        ],
+        [
+          -0.4074852764606476,
+          0.22143888473510742,
+          0.6784862279891968
+        ],
+        [
+          -0.5481633543968201,
+          0.23999835550785065,
+          0.7353530526161194
+        ],
+        [
+          -0.8991518020629883,
+          0.27237391471862793,
+          0.8345508575439453
+        ],
+        [
+          -1.0666059255599976,
+          0.20615456998348236,
+          0.6316555142402649
+        ],
+        [
+          -1.0264239311218262,
+          0.17243073880672455,
+          0.528325617313385
+        ],
+        [
+          -0.8552854657173157,
+          0.2706809341907501,
+          0.8293638229370117
+        ],
+        [
+          -0.3720772862434387,
+          0.361054003238678,
+          1.1062657833099365
+        ],
+        [
+          -0.05431041121482849,
+          0.37868592143058777,
+          1.1602901220321655
+        ],
+        [
+          0.11994694173336029,
+          0.38811060786247253,
+          1.1891674995422363
+        ],
+        [
+          0.20763148367404938,
+          0.3405296504497528,
+          1.0433800220489502
+        ],
+        [
+          0.308142751455307,
+          0.36680570244789124,
+          1.123889446258545
+        ],
+        [
+          0.37758907675743103,
+          0.36050254106521606,
+          1.104576826095581
+        ],
+        [
+          0.49049466848373413,
+          0.3471701443195343,
+          1.0637263059616089
+        ],
+        [
+          0.6311324238777161,
+          0.3245643675327301,
+          0.9944625496864319
+        ],
+        [
+          0.7526201605796814,
+          0.29859527945518494,
+          0.9148931503295898
+        ],
+        [
+          0.832256555557251,
+          0.2775052785873413,
+          0.850273847579956
+        ],
+        [
+          0.890539288520813,
+          0.27508410811424255,
+          0.8428552746772766
+        ],
+        [
+          0.8367469310760498,
+          0.2908877432346344,
+          0.8912773132324219
+        ],
+        [
+          0.6244936585426331,
+          0.32579824328422546,
+          0.9982428550720215
+        ],
+        [
+          0.3257177770137787,
+          0.37656599283218384,
+          1.153794765472412
+        ],
+        [
+          0.03744804114103317,
+          0.38971778750419617,
+          1.1940913200378418
+        ],
+        [
+          -0.14195530116558075,
+          0.3149988353252411,
+          0.9651541709899902
+        ],
+        [
+          -0.2777293026447296,
+          0.2474420964717865,
+          0.7581606507301331
+        ],
+        [
+          -0.10595104843378067,
+          0.03446849808096886,
+          0.10561112314462662
+        ],
+        [
+          -0.01623021438717842,
+          0.0002770572027657181,
+          0.0008488980238325894
+        ],
+        [
+          -0.0069444067776203156,
+          -0.001315220375545323,
+          -0.004029824864119291
+        ],
+        [
+          -0.0019857462029904127,
+          -0.0003443697059992701,
+          -0.0010551458690315485
+        ],
+        [
+          -0.00033735987381078303,
+          -5.693756975233555e-05,
+          -0.0001744562468957156
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.021558495238423347
+        },
+        {
+          "t": 0.025,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.02148621715605259
+        },
+        {
+          "t": 0.05,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.02148282714188099
+        },
+        {
+          "t": 0.075,
+          "swing_deg": 0.022004010407197686,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.02151312120258808
+        },
+        {
+          "t": 0.1,
+          "swing_deg": 0.15186122179414924,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.021384628489613533
+        },
+        {
+          "t": 0.125,
+          "swing_deg": 0.5244003556483493,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.020092131569981575
+        },
+        {
+          "t": 0.15,
+          "swing_deg": 2.4721510173468584,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.015524208545684814
+        },
+        {
+          "t": 0.175,
+          "swing_deg": 47.08803365367692,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 442,
+            "Male_Peasant_Arms": 289
+          },
+          "near_m": 8.682502084411681e-05
+        },
+        {
+          "t": 0.2,
+          "swing_deg": 54.320098082421154,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 492,
+            "Male_Peasant_Arms": 333
+          },
+          "near_m": 7.441174966515973e-05
+        },
+        {
+          "t": 0.225,
+          "swing_deg": 71.99999853320456,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 353,
+            "Hoplite_Shoulder_Cover_R": 65,
+            "Male_Peasant_Arms": 320,
+            "Male_Peasant_Body": 99
+          },
+          "near_m": 1.3934011803939939e-05
+        },
+        {
+          "t": 0.25,
+          "swing_deg": 71.99999819349883,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 306,
+            "Hoplite_Shoulder_Cover_R": 165,
+            "Male_Peasant_Arms": 63,
+            "Male_Peasant_Body": 129
+          },
+          "near_m": 7.407739758491516e-05
+        },
+        {
+          "t": 0.275,
+          "swing_deg": 66.87687444447846,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 283,
+            "Byzantine_Quilted_Cuirass": 12,
+            "Hoplite_Shoulder_Cover_R": 61,
+            "Male_Peasant_Arms": 201,
+            "Male_Peasant_Body": 56,
+            "Hip_Quiver_Strap": 77
+          },
+          "near_m": 2.02566989173647e-05
+        },
+        {
+          "t": 0.3,
+          "swing_deg": 70.00000818222871,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 494,
+            "Male_Peasant_Arms": 438,
+            "Male_Peasant_Body": 75
+          },
+          "near_m": 0.0002863950503524393
+        },
+        {
+          "t": 0.325,
+          "swing_deg": 70.00000381458385,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 296,
+            "Male_Peasant_Arms": 331
+          },
+          "near_m": 3.294524140073918e-05
+        },
+        {
+          "t": 0.35,
+          "swing_deg": 70.0000110484955,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 350,
+            "Male_Peasant_Arms": 1056
+          },
+          "near_m": 4.830928082810715e-05
+        },
+        {
+          "t": 0.375,
+          "swing_deg": 71.99999488136768,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_L": 60,
+            "Byzantine_Padded_Sleeve_R": 182,
+            "Male_Peasant_Arms": 72
+          },
+          "near_m": 0.0005276512238197029
+        },
+        {
+          "t": 0.4,
+          "swing_deg": 64.00000524731247,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.005731427110731602
+        },
+        {
+          "t": 0.425,
+          "swing_deg": 70.00001115222706,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 48,
+            "Shared_Humanoid_Rectangular_Buckle": 14
+          },
+          "near_m": 0.001157657359726727
+        },
+        {
+          "t": 0.45,
+          "swing_deg": 70.00000346517226,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 231,
+            "Shared_Humanoid_Rectangular_Buckle": 24
+          },
+          "near_m": 0.00029840311617590487
+        },
+        {
+          "t": 0.475,
+          "swing_deg": 70.00000853164029,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 222,
+            "Male_Peasant_Legs": 194,
+            "Shared_Humanoid_Rectangular_Buckle": 32
+          },
+          "near_m": 0.00011433243344072253
+        },
+        {
+          "t": 0.5,
+          "swing_deg": 70.00001254987329,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 261,
+            "Male_Peasant_Legs": 222
+          },
+          "near_m": 1.5141046787903178e-05
+        },
+        {
+          "t": 0.525,
+          "swing_deg": 70.00000853164029,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 274,
+            "Male_Peasant_Legs": 195
+          },
+          "near_m": 0.00015207410615403205
+        },
+        {
+          "t": 0.55,
+          "swing_deg": 70.00000923046343,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 276,
+            "Male_Peasant_Legs": 166
+          },
+          "near_m": 0.0006944496999494731
+        },
+        {
+          "t": 0.575,
+          "swing_deg": 71.99999530599989,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 280,
+            "Male_Peasant_Legs": 152
+          },
+          "near_m": 0.0005519910482689738
+        },
+        {
+          "t": 0.6,
+          "swing_deg": 71.9999917390893,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 282,
+            "Male_Peasant_Legs": 175
+          },
+          "near_m": 4.533166793407872e-05
+        },
+        {
+          "t": 0.625,
+          "swing_deg": 70.0000064351708,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 258,
+            "Male_Peasant_Legs": 210,
+            "Shared_Humanoid_Rectangular_Buckle": 14
+          },
+          "near_m": 0.00021227405522949994
+        },
+        {
+          "t": 0.65,
+          "swing_deg": 71.99999190894219,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 17,
+            "Male_Peasant_Body": 44,
+            "Shared_Humanoid_Rectangular_Buckle": 26
+          },
+          "near_m": 4.44484430772718e-06
+        },
+        {
+          "t": 0.675,
+          "swing_deg": 71.99999292805951,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 350,
+            "Male_Peasant_Arms": 292
+          },
+          "near_m": 0.00033582476316951215
+        },
+        {
+          "t": 0.7,
+          "swing_deg": 58.7358071304271,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 518,
+            "Male_Peasant_Arms": 287
+          },
+          "near_m": 8.040343527682126e-05
+        },
+        {
+          "t": 0.725,
+          "swing_deg": 48.385895353878816,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 440,
+            "Male_Peasant_Arms": 326
+          },
+          "near_m": 1.1967116734012961e-05
+        },
+        {
+          "t": 0.75,
+          "swing_deg": 8.795865393215793,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.007417960092425346
+        },
+        {
+          "t": 0.775,
+          "swing_deg": 0.9313291664615505,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.00845626462250948
+        },
+        {
+          "t": 0.8,
+          "swing_deg": 0.4661569896415929,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.019804822281003
+        },
+        {
+          "t": 0.825,
+          "swing_deg": 0.13034142890964895,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.022535553202033043
+        },
+        {
+          "t": 0.85,
+          "swing_deg": 0.022004008038608656,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.022533614188432693
+        },
+        {
+          "t": 0.875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0223667211830616
+        },
+        {
+          "t": 0.9,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.02217031642794609
+        },
+        {
+          "t": 0.925,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.021990066394209862
+        },
+        {
+          "t": 0.95,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.021832823753356934
+        },
+        {
+          "t": 0.975,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.021690625697374344
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.021558495238423347
+        },
+        {
+          "t": 0.025,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.02148621715605259
+        },
+        {
+          "t": 0.05,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.02148282714188099
+        },
+        {
+          "t": 0.075,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.021556463092565536
+        },
+        {
+          "t": 0.1,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.021618645638227463
+        },
+        {
+          "t": 0.125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.02104157768189907
+        },
+        {
+          "t": 0.15,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.016206488013267517
+        },
+        {
+          "t": 0.175,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 2,
+          "near_m": 0.008141876198351383,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 38
+          }
+        },
+        {
+          "t": 0.2,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 6,
+          "near_m": 0.01068216934800148,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 192
+          }
+        },
+        {
+          "t": 0.225,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 104,
+            "Male_Peasant_Legs": 259
+          }
+        },
+        {
+          "t": 0.25,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 522
+          }
+        },
+        {
+          "t": 0.275,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.00836862064898014,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 93,
+            "Male_Peasant_Legs": 436
+          }
+        },
+        {
+          "t": 0.3,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 460,
+            "Male_Peasant_Legs": 502
+          }
+        },
+        {
+          "t": 0.325,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 56,
+            "Male_Peasant_Feet": 423,
+            "Male_Peasant_Legs": 440
+          }
+        },
+        {
+          "t": 0.35,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 56,
+            "Male_Peasant_Feet": 342,
+            "Male_Peasant_Legs": 457
+          }
+        },
+        {
+          "t": 0.375,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 344,
+            "Male_Peasant_Legs": 441
+          }
+        },
+        {
+          "t": 0.4,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 54,
+          "near_m": 0.004473590757697821,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 306,
+            "Male_Peasant_Legs": 392
+          }
+        },
+        {
+          "t": 0.425,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 52,
+            "Male_Peasant_Feet": 115,
+            "Male_Peasant_Legs": 181
+          }
+        },
+        {
+          "t": 0.45,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 74,
+            "Male_Peasant_Legs": 263
+          }
+        },
+        {
+          "t": 0.475,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 77,
+            "Male_Peasant_Legs": 307
+          }
+        },
+        {
+          "t": 0.5,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 81,
+            "Male_Peasant_Legs": 285
+          }
+        },
+        {
+          "t": 0.525,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 85,
+            "Male_Peasant_Legs": 415
+          }
+        },
+        {
+          "t": 0.55,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 96,
+            "Male_Peasant_Legs": 437
+          }
+        },
+        {
+          "t": 0.575,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 39,
+            "Male_Peasant_Legs": 455
+          }
+        },
+        {
+          "t": 0.6,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 43,
+            "Male_Peasant_Legs": 489
+          }
+        },
+        {
+          "t": 0.625,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 43,
+            "Male_Peasant_Legs": 494
+          }
+        },
+        {
+          "t": 0.65,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 83,
+            "Male_Peasant_Legs": 349
+          }
+        },
+        {
+          "t": 0.675,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 148,
+            "Male_Peasant_Legs": 154
+          }
+        },
+        {
+          "t": 0.7,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 6,
+          "near_m": 0.008261122740805149,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 200
+          }
+        },
+        {
+          "t": 0.725,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 4,
+          "near_m": 0.0054283710196614265,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 162
+          }
+        },
+        {
+          "t": 0.75,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 2,
+          "near_m": 0.005066229961812496,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 84
+          }
+        },
+        {
+          "t": 0.775,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0032980963587760925
+        },
+        {
+          "t": 0.8,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.01654728874564171
+        },
+        {
+          "t": 0.825,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.022793326526880264
+        },
+        {
+          "t": 0.85,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.02257710136473179
+        },
+        {
+          "t": 0.875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0223667211830616
+        },
+        {
+          "t": 0.9,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.02217031642794609
+        },
+        {
+          "t": 0.925,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.021990066394209862
+        },
+        {
+          "t": 0.95,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.021832823753356934
+        },
+        {
+          "t": 0.975,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.021690625697374344
+        }
+      ]
+    },
+    "Sentinel_Sprint_R45": {
+      "loop": true,
+      "times": [
+        0.0,
+        0.03125,
+        0.0625,
+        0.09375,
+        0.125,
+        0.15625,
+        0.1875,
+        0.21875,
+        0.25,
+        0.28125,
+        0.3125,
+        0.34375,
+        0.375,
+        0.40625,
+        0.4375,
+        0.46875,
+        0.5,
+        0.53125,
+        0.5625,
+        0.59375,
+        0.625,
+        0.65625,
+        0.6875,
+        0.71875,
+        0.75,
+        0.78125,
+        0.8125,
+        0.84375,
+        0.875,
+        0.90625,
+        0.9375,
+        0.96875
+      ],
+      "rotvec_pelvis": [
+        [
+          -0.022436603903770447,
+          0.37899670004844666,
+          1.1612422466278076
+        ],
+        [
+          -0.44158855080604553,
+          0.2826196551322937,
+          0.865943968296051
+        ],
+        [
+          -0.6627048850059509,
+          0.2515724003314972,
+          0.7708154916763306
+        ],
+        [
+          -0.688334584236145,
+          0.24485769867897034,
+          0.7502418160438538
+        ],
+        [
+          -0.5529814958572388,
+          0.27591538429260254,
+          0.8454024791717529
+        ],
+        [
+          0.8468104600906372,
+          -0.12836773693561554,
+          -0.39331692457199097
+        ],
+        [
+          0.9652729034423828,
+          -0.12598152458667755,
+          -0.386005699634552
+        ],
+        [
+          1.2238996028900146,
+          0.08841506391763687,
+          0.27090325951576233
+        ],
+        [
+          0.4671037495136261,
+          0.36195477843284607,
+          1.1090261936187744
+        ],
+        [
+          -0.08340618014335632,
+          0.3890311121940613,
+          1.1919875144958496
+        ],
+        [
+          -0.3829488754272461,
+          0.3713456988334656,
+          1.1378000974655151
+        ],
+        [
+          -0.6027519702911377,
+          0.34211257100105286,
+          1.048229694366455
+        ],
+        [
+          -0.8479514718055725,
+          0.28774741291999817,
+          0.8816553950309753
+        ],
+        [
+          -1.1985169649124146,
+          0.0735420361161232,
+          0.22533267736434937
+        ],
+        [
+          -0.10579940676689148,
+          -0.10320857912302017,
+          -0.31623002886772156
+        ],
+        [
+          0.16085907816886902,
+          -0.09611795842647552,
+          -0.2945041358470917
+        ],
+        [
+          0.20683591067790985,
+          0.3074527084827423,
+          0.9420323371887207
+        ],
+        [
+          0.11198616772890091,
+          0.37746483087539673,
+          1.1565486192703247
+        ],
+        [
+          0.15706513822078705,
+          0.3759150803089142,
+          1.1518003940582275
+        ],
+        [
+          0.3196130692958832,
+          0.37706929445266724,
+          1.1553367376327515
+        ],
+        [
+          0.5245887041091919,
+          0.3423383831977844,
+          1.0489215850830078
+        ],
+        [
+          0.7292155623435974,
+          0.31753066182136536,
+          0.9729107618331909
+        ],
+        [
+          0.8449519276618958,
+          0.288595587015152,
+          0.8842540383338928
+        ],
+        [
+          0.7777746915817261,
+          0.23456290364265442,
+          0.7186988592147827
+        ],
+        [
+          0.6455644369125366,
+          0.182929128408432,
+          0.560493528842926
+        ],
+        [
+          0.04234521463513374,
+          0.011695469729602337,
+          0.03583480790257454
+        ],
+        [
+          0.008129912428557873,
+          0.00236494280397892,
+          0.0072461627423763275
+        ],
+        [
+          -0.002296042861416936,
+          -0.00041525770211592317,
+          -0.0012723461259156466
+        ],
+        [
+          0.0009821414714679122,
+          0.0011409750441089272,
+          0.0034959367476403713
+        ],
+        [
+          0.013012072071433067,
+          0.0071645379066467285,
+          0.021952079609036446
+        ],
+        [
+          0.35541051626205444,
+          0.2151731699705124,
+          0.6592884063720703
+        ],
+        [
+          0.28728625178337097,
+          0.2516588270664215,
+          0.7710803151130676
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 70.00000230638142,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 251
+          },
+          "near_m": 0.00010956892219837755
+        },
+        {
+          "t": 0.03125,
+          "swing_deg": 58.000008415426734,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 92
+          },
+          "near_m": 7.814646232873201e-05
+        },
+        {
+          "t": 0.0625,
+          "swing_deg": 60.00000595678483,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.025154931470751762
+        },
+        {
+          "t": 0.09375,
+          "swing_deg": 59.99999556178931,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.022143810987472534
+        },
+        {
+          "t": 0.125,
+          "swing_deg": 60.000013294427646,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.025682810693979263
+        },
+        {
+          "t": 0.15625,
+          "swing_deg": 54.00000218372554,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.029710058122873306
+        },
+        {
+          "t": 0.1875,
+          "swing_deg": 60.00002261934742,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.01851751282811165
+        },
+        {
+          "t": 0.21875,
+          "swing_deg": 71.99998596409083,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 379,
+            "Male_Peasant_Legs": 230,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 109
+          },
+          "near_m": 4.182344582659425e-06
+        },
+        {
+          "t": 0.25,
+          "swing_deg": 71.99999038026617,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 344,
+            "Male_Peasant_Legs": 30
+          },
+          "near_m": 0.00012805026199202985
+        },
+        {
+          "t": 0.28125,
+          "swing_deg": 71.99998355430272,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Arms": 31,
+            "Male_Peasant_Body": 67,
+            "Male_Peasant_Legs": 24
+          },
+          "near_m": 0.0012978612212464213
+        },
+        {
+          "t": 0.3125,
+          "swing_deg": 71.99999547585278,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 116,
+            "Male_Peasant_Body": 62,
+            "Male_Peasant_Legs": 28
+          },
+          "near_m": 9.139890607912093e-05
+        },
+        {
+          "t": 0.34375,
+          "swing_deg": 71.99999496629412,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 288,
+            "Male_Peasant_Arms": 132,
+            "Male_Peasant_Body": 56
+          },
+          "near_m": 4.316838385420851e-06
+        },
+        {
+          "t": 0.375,
+          "swing_deg": 71.99999445673548,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 308,
+            "Male_Peasant_Arms": 186,
+            "Male_Peasant_Body": 28
+          },
+          "near_m": 0.00011236359569011256
+        },
+        {
+          "t": 0.40625,
+          "swing_deg": 70.00002020416977,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 40,
+            "Hip_Quiver_Strap": 213
+          },
+          "near_m": 0.00035508727887645364
+        },
+        {
+          "t": 0.4375,
+          "swing_deg": 19.99999919151531,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.023145275190472603
+        },
+        {
+          "t": 0.46875,
+          "swing_deg": 20.000001866697946,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.04150650277733803
+        },
+        {
+          "t": 0.5,
+          "swing_deg": 58.000005885204985,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 243,
+            "Male_Peasant_Arms": 19,
+            "Male_Peasant_Body": 292
+          },
+          "near_m": 1.3225961993157398e-05
+        },
+        {
+          "t": 0.53125,
+          "swing_deg": 70.00000021127664,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 335,
+            "Male_Peasant_Arms": 53
+          },
+          "near_m": 0.00013196180225349963
+        },
+        {
+          "t": 0.5625,
+          "swing_deg": 70.00001019134524,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Padded_Sleeve_R": 223,
+            "Male_Peasant_Body": 238
+          },
+          "near_m": 4.107750555704115e-06
+        },
+        {
+          "t": 0.59375,
+          "swing_deg": 72.00000091114475,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 379
+          },
+          "near_m": 1.2232256267452613e-05
+        },
+        {
+          "t": 0.625,
+          "swing_deg": 70.0000011939968,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 203,
+            "Male_Peasant_Legs": 272
+          },
+          "near_m": 1.3529151146940421e-05
+        },
+        {
+          "t": 0.65625,
+          "swing_deg": 71.99999360747105,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 202,
+            "Male_Peasant_Legs": 237
+          },
+          "near_m": 5.2085040806559846e-05
+        },
+        {
+          "t": 0.6875,
+          "swing_deg": 71.99999360747105,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 210,
+            "Male_Peasant_Legs": 168
+          },
+          "near_m": 0.0001243193109985441
+        },
+        {
+          "t": 0.71875,
+          "swing_deg": 62.14628198829728,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 154,
+            "Male_Peasant_Legs": 195
+          },
+          "near_m": 1.4085034308664035e-05
+        },
+        {
+          "t": 0.75,
+          "swing_deg": 50.0926843003168,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 176,
+            "Male_Peasant_Legs": 256
+          },
+          "near_m": 4.8591202357783914e-05
+        },
+        {
+          "t": 0.78125,
+          "swing_deg": 3.248238461405586,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.016963768750429153
+        },
+        {
+          "t": 0.8125,
+          "swing_deg": 0.638521054860291,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.03523070365190506
+        },
+        {
+          "t": 0.84375,
+          "swing_deg": 0.15227226753360198,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.03410836681723595
+        },
+        {
+          "t": 0.875,
+          "swing_deg": 0.21808552427042197,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.026531027629971504
+        },
+        {
+          "t": 0.90625,
+          "swing_deg": 1.518649932311079,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.005908743478357792
+        },
+        {
+          "t": 0.9375,
+          "swing_deg": 44.649455896650444,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 213,
+            "Male_Peasant_Legs": 176
+          },
+          "near_m": 0.00040811795042827725
+        },
+        {
+          "t": 0.96875,
+          "swing_deg": 49.302024731075456,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 159,
+            "Male_Peasant_Legs": 154
+          },
+          "near_m": 0.00029010596335865557
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 111
+          }
+        },
+        {
+          "t": 0.03125,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 18,
+          "near_m": 0.01161376666277647,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 243
+          }
+        },
+        {
+          "t": 0.0625,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 52,
+            "Male_Peasant_Legs": 316
+          }
+        },
+        {
+          "t": 0.09375,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 52,
+            "Male_Peasant_Feet": 54,
+            "Male_Peasant_Legs": 261
+          }
+        },
+        {
+          "t": 0.125,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 52,
+            "Male_Peasant_Feet": 376,
+            "Male_Peasant_Legs": 433
+          }
+        },
+        {
+          "t": 0.15625,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 54,
+          "near_m": 0.034633297473192215,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 712,
+            "Male_Peasant_Legs": 406
+          }
+        },
+        {
+          "t": 0.1875,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 30,
+          "near_m": 0.0499177910387516,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Feet": 599,
+            "Male_Peasant_Legs": 108
+          }
+        },
+        {
+          "t": 0.21875,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 46,
+          "near_m": 0.015782387927174568,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 56,
+            "Male_Peasant_Legs": 112
+          }
+        },
+        {
+          "t": 0.25,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 58,
+            "Male_Peasant_Legs": 114
+          }
+        },
+        {
+          "t": 0.28125,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 114
+          }
+        },
+        {
+          "t": 0.3125,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 58,
+            "Male_Peasant_Legs": 114
+          }
+        },
+        {
+          "t": 0.34375,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 56,
+            "Male_Peasant_Legs": 106
+          }
+        },
+        {
+          "t": 0.375,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 58,
+            "Male_Peasant_Legs": 92
+          }
+        },
+        {
+          "t": 0.40625,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 30,
+          "near_m": 9.0,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 58,
+            "Male_Peasant_Legs": 78
+          }
+        },
+        {
+          "t": 0.4375,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 20,
+          "near_m": 0.039087243378162384,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 108
+          }
+        },
+        {
+          "t": 0.46875,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 18,
+          "near_m": 0.037627387791872025,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 158
+          }
+        },
+        {
+          "t": 0.5,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 18,
+          "near_m": 0.03793705627322197,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 185
+          }
+        },
+        {
+          "t": 0.53125,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 242
+          }
+        },
+        {
+          "t": 0.5625,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 263
+          }
+        },
+        {
+          "t": 0.59375,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 54,
+            "Male_Peasant_Legs": 264
+          }
+        },
+        {
+          "t": 0.625,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 52,
+            "Male_Peasant_Feet": 572,
+            "Male_Peasant_Legs": 512
+          }
+        },
+        {
+          "t": 0.65625,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 52,
+            "Male_Peasant_Feet": 212,
+            "Male_Peasant_Legs": 177
+          }
+        },
+        {
+          "t": 0.6875,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 83,
+            "Male_Peasant_Legs": 199
+          }
+        },
+        {
+          "t": 0.71875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.033741775900125504
+        },
+        {
+          "t": 0.75,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.03421817719936371
+        },
+        {
+          "t": 0.78125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.034292370080947876
+        },
+        {
+          "t": 0.8125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.03435959294438362
+        },
+        {
+          "t": 0.84375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.03437551483511925
+        },
+        {
+          "t": 0.875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.027673613280057907
+        },
+        {
+          "t": 0.90625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.014544298872351646
+        },
+        {
+          "t": 0.9375,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 2,
+          "near_m": 0.007905930280685425,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 71
+          }
+        },
+        {
+          "t": 0.96875,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 6,
+          "near_m": 0.014357546344399452,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 224
+          }
+        }
+      ]
+    },
+    "Sentinel_Alert_Idle_R38": {
+      "loop": true,
+      "times": [
+        0.0,
+        0.03125,
+        0.0625,
+        0.09375,
+        0.125,
+        0.15625,
+        0.1875,
+        0.21875,
+        0.25,
+        0.28125,
+        0.3125,
+        0.34375,
+        0.375,
+        0.40625,
+        0.4375,
+        0.46875,
+        0.5,
+        0.53125,
+        0.5625,
+        0.59375,
+        0.625,
+        0.65625,
+        0.6875,
+        0.71875,
+        0.75,
+        0.78125,
+        0.8125,
+        0.84375,
+        0.875,
+        0.90625,
+        0.9375,
+        0.96875
+      ],
+      "rotvec_pelvis": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.03125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.0625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601632546633482
+        },
+        {
+          "t": 0.09375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601602278649807
+        },
+        {
+          "t": 0.125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601602278649807
+        },
+        {
+          "t": 0.15625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015945952385664
+        },
+        {
+          "t": 0.1875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601582022383809
+        },
+        {
+          "t": 0.21875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601582022383809
+        },
+        {
+          "t": 0.25,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015945952385664
+        },
+        {
+          "t": 0.28125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.3125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.34375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.40625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601668169721961
+        },
+        {
+          "t": 0.4375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016779486089945
+        },
+        {
+          "t": 0.46875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601695876568556
+        },
+        {
+          "t": 0.5,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036017061211168766
+        },
+        {
+          "t": 0.53125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036017061211168766
+        },
+        {
+          "t": 0.5625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036017061211168766
+        },
+        {
+          "t": 0.59375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601695876568556
+        },
+        {
+          "t": 0.625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601685632020235
+        },
+        {
+          "t": 0.65625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016704980283976
+        },
+        {
+          "t": 0.6875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016502417623997
+        },
+        {
+          "t": 0.71875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.75,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601622534915805
+        },
+        {
+          "t": 0.78125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016148515045643
+        },
+        {
+          "t": 0.8125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.84375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601622534915805
+        },
+        {
+          "t": 0.875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.90625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.9375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.96875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.03125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.0625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601632546633482
+        },
+        {
+          "t": 0.09375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601602278649807
+        },
+        {
+          "t": 0.125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601602278649807
+        },
+        {
+          "t": 0.15625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015945952385664
+        },
+        {
+          "t": 0.1875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601582022383809
+        },
+        {
+          "t": 0.21875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601582022383809
+        },
+        {
+          "t": 0.25,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015945952385664
+        },
+        {
+          "t": 0.28125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.3125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.34375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.40625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601668169721961
+        },
+        {
+          "t": 0.4375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016779486089945
+        },
+        {
+          "t": 0.46875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601695876568556
+        },
+        {
+          "t": 0.5,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036017061211168766
+        },
+        {
+          "t": 0.53125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036017061211168766
+        },
+        {
+          "t": 0.5625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036017061211168766
+        },
+        {
+          "t": 0.59375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601695876568556
+        },
+        {
+          "t": 0.625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601685632020235
+        },
+        {
+          "t": 0.65625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016704980283976
+        },
+        {
+          "t": 0.6875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016502417623997
+        },
+        {
+          "t": 0.71875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.75,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601622534915805
+        },
+        {
+          "t": 0.78125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016148515045643
+        },
+        {
+          "t": 0.8125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.84375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601622534915805
+        },
+        {
+          "t": 0.875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.90625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.9375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        },
+        {
+          "t": 0.96875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601629985496402
+        }
+      ]
+    },
+    "Sentinel_Alert_Idle_R39": {
+      "loop": true,
+      "times": [
+        0.0,
+        0.03125,
+        0.0625,
+        0.09375,
+        0.125,
+        0.15625,
+        0.1875,
+        0.21875,
+        0.25,
+        0.28125,
+        0.3125,
+        0.34375,
+        0.375,
+        0.40625,
+        0.4375,
+        0.46875,
+        0.5,
+        0.53125,
+        0.5625,
+        0.59375,
+        0.625,
+        0.65625,
+        0.6875,
+        0.71875,
+        0.75,
+        0.78125,
+        0.8125,
+        0.84375,
+        0.875,
+        0.90625,
+        0.9375,
+        0.96875
+      ],
+      "rotvec_pelvis": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601605072617531
+        },
+        {
+          "t": 0.03125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601617645472288
+        },
+        {
+          "t": 0.0625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.09375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015694495290518
+        },
+        {
+          "t": 0.15625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015694495290518
+        },
+        {
+          "t": 0.1875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601561998948455
+        },
+        {
+          "t": 0.21875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601561998948455
+        },
+        {
+          "t": 0.25,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601582022383809
+        },
+        {
+          "t": 0.28125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015694495290518
+        },
+        {
+          "t": 0.3125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.34375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015973892062902
+        },
+        {
+          "t": 0.375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601617645472288
+        },
+        {
+          "t": 0.40625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016430240124464
+        },
+        {
+          "t": 0.4375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601665608584881
+        },
+        {
+          "t": 0.46875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016758531332016
+        },
+        {
+          "t": 0.5,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601665608584881
+        },
+        {
+          "t": 0.53125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016732919961214
+        },
+        {
+          "t": 0.5625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601680975407362
+        },
+        {
+          "t": 0.59375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016833037137985
+        },
+        {
+          "t": 0.625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016579251736403
+        },
+        {
+          "t": 0.65625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016455851495266
+        },
+        {
+          "t": 0.6875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601617645472288
+        },
+        {
+          "t": 0.71875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.75,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601602278649807
+        },
+        {
+          "t": 0.78125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.8125,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.84375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.90625,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.9375,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601605072617531
+        },
+        {
+          "t": 0.96875,
+          "swing_deg": 0.0,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.003601605072617531
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601605072617531
+        },
+        {
+          "t": 0.03125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601617645472288
+        },
+        {
+          "t": 0.0625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.09375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015694495290518
+        },
+        {
+          "t": 0.15625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015694495290518
+        },
+        {
+          "t": 0.1875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601561998948455
+        },
+        {
+          "t": 0.21875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601561998948455
+        },
+        {
+          "t": 0.25,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601582022383809
+        },
+        {
+          "t": 0.28125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015694495290518
+        },
+        {
+          "t": 0.3125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.34375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015973892062902
+        },
+        {
+          "t": 0.375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601617645472288
+        },
+        {
+          "t": 0.40625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016430240124464
+        },
+        {
+          "t": 0.4375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601665608584881
+        },
+        {
+          "t": 0.46875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016758531332016
+        },
+        {
+          "t": 0.5,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601665608584881
+        },
+        {
+          "t": 0.53125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016732919961214
+        },
+        {
+          "t": 0.5625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601680975407362
+        },
+        {
+          "t": 0.59375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016833037137985
+        },
+        {
+          "t": 0.625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016579251736403
+        },
+        {
+          "t": 0.65625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016455851495266
+        },
+        {
+          "t": 0.6875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601617645472288
+        },
+        {
+          "t": 0.71875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.75,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601602278649807
+        },
+        {
+          "t": 0.78125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.8125,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.84375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036015897057950497
+        },
+        {
+          "t": 0.875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.90625,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.0036016099620610476
+        },
+        {
+          "t": 0.9375,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601605072617531
+        },
+        {
+          "t": 0.96875,
+          "rest_clear": true,
+          "pairs": {},
+          "near_m": 0.003601605072617531
+        }
+      ]
+    },
+    "Sentinel_Rear_Foot_Bow_R27": {
+      "loop": false,
+      "times": [
+        0.0,
+        0.03225806451612903,
+        0.06451612903225806,
+        0.0967741935483871,
+        0.12903225806451613,
+        0.16129032258064516,
+        0.1935483870967742,
+        0.22580645161290322,
+        0.25806451612903225,
+        0.2903225806451613,
+        0.3225806451612903,
+        0.3548387096774194,
+        0.3870967741935484,
+        0.41935483870967744,
+        0.45161290322580644,
+        0.4838709677419355,
+        0.5161290322580645,
+        0.5483870967741935,
+        0.5806451612903226,
+        0.6129032258064516,
+        0.6451612903225806,
+        0.6774193548387096,
+        0.7096774193548387,
+        0.7419354838709677,
+        0.7741935483870968,
+        0.8064516129032258,
+        0.8387096774193549,
+        0.8709677419354839,
+        0.9032258064516129,
+        0.9354838709677419,
+        0.967741935483871,
+        1.0
+      ],
+      "rotvec_pelvis": [
+        [
+          -0.15016822516918182,
+          0.07304857671260834,
+          0.22382016479969025
+        ],
+        [
+          -0.12864354252815247,
+          0.08717018365859985,
+          0.2670886516571045
+        ],
+        [
+          -0.13755354285240173,
+          0.10204458236694336,
+          0.3126637041568756
+        ],
+        [
+          -0.6228852272033691,
+          0.26118308305740356,
+          0.8002626299858093
+        ],
+        [
+          -1.0487533807754517,
+          0.0951819121837616,
+          0.2916364073753357
+        ],
+        [
+          -1.1720153093338013,
+          -0.10703276842832565,
+          -0.32794761657714844
+        ],
+        [
+          -1.0814423561096191,
+          -0.19857443869113922,
+          -0.6084301471710205
+        ],
+        [
+          -1.0109950304031372,
+          -0.23156383633613586,
+          -0.7095094323158264
+        ],
+        [
+          -0.9812663793563843,
+          -0.24356375634670258,
+          -0.7462769746780396
+        ],
+        [
+          -0.9466716051101685,
+          -0.23961608111858368,
+          -0.7341815233230591
+        ],
+        [
+          -0.9439992904663086,
+          -0.24062885344028473,
+          -0.7372845411300659
+        ],
+        [
+          -0.9776782989501953,
+          -0.24494881927967072,
+          -0.7505208253860474
+        ],
+        [
+          -1.007193684577942,
+          -0.23315304517745972,
+          -0.7143787741661072
+        ],
+        [
+          -1.0636755228042603,
+          -0.20760679244995117,
+          -0.636105477809906
+        ],
+        [
+          -1.1296221017837524,
+          -0.17081238329410553,
+          -0.523367702960968
+        ],
+        [
+          -1.1468369960784912,
+          -0.13067707419395447,
+          -0.40039336681365967
+        ],
+        [
+          -1.173891544342041,
+          -0.10503479838371277,
+          -0.32182568311691284
+        ],
+        [
+          -1.2250369787216187,
+          -0.08688534051179886,
+          -0.2662159204483032
+        ],
+        [
+          -1.2558399438858032,
+          -0.013884185813367367,
+          -0.04254087805747986
+        ],
+        [
+          0.9629486799240112,
+          0.23328876495361328,
+          0.714794933795929
+        ],
+        [
+          1.0839357376098633,
+          0.17488320171833038,
+          0.5358408093452454
+        ],
+        [
+          1.109279990196228,
+          0.18319687247276306,
+          0.5613134503364563
+        ],
+        [
+          0.9362480044364929,
+          0.2600637972354889,
+          0.7968330383300781
+        ],
+        [
+          -1.214124083518982,
+          0.042232777923345566,
+          0.12940068542957306
+        ],
+        [
+          -1.247838020324707,
+          -0.04605715721845627,
+          -0.1411188393831253
+        ],
+        [
+          -1.2157776355743408,
+          -0.037374962121248245,
+          -0.11451657116413116
+        ],
+        [
+          -1.2434310913085938,
+          0.05637551099061966,
+          0.1727341115474701
+        ],
+        [
+          -0.5971794724464417,
+          0.2669001519680023,
+          0.8177796006202698
+        ],
+        [
+          -0.06700506806373596,
+          0.3242432177066803,
+          0.9934783577919006
+        ],
+        [
+          -0.021921049803495407,
+          0.11002606898546219,
+          0.33711886405944824
+        ],
+        [
+          -0.07857581228017807,
+          0.08942735940217972,
+          0.27400457859039307
+        ],
+        [
+          -0.1362123042345047,
+          0.07563621550798416,
+          0.23174864053726196
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 15.999999544296735,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.006675610784441233
+        },
+        {
+          "t": 0.03225806451612903,
+          "swing_deg": 17.70468817776545,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.012002591975033283
+        },
+        {
+          "t": 0.06451612903225806,
+          "swing_deg": 20.42597875019287,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.01540034357458353
+        },
+        {
+          "t": 0.0967741935483871,
+          "swing_deg": 60.00000412237399,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.036875613033771515
+        },
+        {
+          "t": 0.12903225806451613,
+          "swing_deg": 62.607144933582326,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 326,
+            "Male_Peasant_Body": 110,
+            "Hip_Quiver_Strap": 142
+          },
+          "near_m": 1.982375579245854e-05
+        },
+        {
+          "t": 0.16129032258064516,
+          "swing_deg": 70.00000488465687,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 260,
+            "Male_Peasant_Body": 242
+          },
+          "near_m": 0.00013975799083709717
+        },
+        {
+          "t": 0.1935483870967742,
+          "swing_deg": 71.99999708945512,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 193,
+            "Male_Peasant_Body": 211
+          },
+          "near_m": 0.0003450066433288157
+        },
+        {
+          "t": 0.22580645161290322,
+          "swing_deg": 71.99999335269173,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 171,
+            "Male_Peasant_Body": 179
+          },
+          "near_m": 0.0001773915282683447
+        },
+        {
+          "t": 0.25806451612903225,
+          "swing_deg": 71.99999224864796,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 170,
+            "Male_Peasant_Body": 173
+          },
+          "near_m": 5.343454904505052e-05
+        },
+        {
+          "t": 0.2903225806451613,
+          "swing_deg": 70.00000329046645,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 163,
+            "Male_Peasant_Body": 181
+          },
+          "near_m": 7.943450327729806e-05
+        },
+        {
+          "t": 0.3225806451612903,
+          "swing_deg": 70.00000206752583,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 163,
+            "Male_Peasant_Body": 179
+          },
+          "near_m": 4.3801639549201354e-05
+        },
+        {
+          "t": 0.3548387096774194,
+          "swing_deg": 71.9999906350455,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 178,
+            "Male_Peasant_Body": 182
+          },
+          "near_m": 7.898778858361766e-05
+        },
+        {
+          "t": 0.3870967741935484,
+          "swing_deg": 71.99999539092633,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 180,
+            "Male_Peasant_Body": 192
+          },
+          "near_m": 3.64903735317057e-06
+        },
+        {
+          "t": 0.41935483870967744,
+          "swing_deg": 71.99999207879507,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 196,
+            "Male_Peasant_Body": 206
+          },
+          "near_m": 0.0005682826740667224
+        },
+        {
+          "t": 0.45161290322580644,
+          "swing_deg": 71.99999874552064,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 278,
+            "Male_Peasant_Body": 192
+          },
+          "near_m": 0.0004688094195444137
+        },
+        {
+          "t": 0.4838709677419355,
+          "swing_deg": 70.00002630795196,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 260,
+            "Male_Peasant_Body": 233
+          },
+          "near_m": 6.123729690443724e-05
+        },
+        {
+          "t": 0.5161290322580645,
+          "swing_deg": 70.0000019583347,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 277,
+            "Male_Peasant_Body": 247
+          },
+          "near_m": 0.0004800398601219058
+        },
+        {
+          "t": 0.5483870967741935,
+          "swing_deg": 71.99997458394542,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 290,
+            "Male_Peasant_Body": 235
+          },
+          "near_m": 0.0001802147162379697
+        },
+        {
+          "t": 0.5806451612903226,
+          "swing_deg": 71.99999557670293,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 270,
+            "Male_Peasant_Body": 238,
+            "Hip_Quiver_Strap": 230
+          },
+          "near_m": 0.0001456662721466273
+        },
+        {
+          "t": 0.6129032258064516,
+          "swing_deg": 70.00000599840632,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 326,
+            "Male_Peasant_Legs": 139,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 291,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 94
+          },
+          "near_m": 2.8261968054721365e-06
+        },
+        {
+          "t": 0.6451612903225806,
+          "swing_deg": 70.00001831516373,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 320,
+            "Male_Peasant_Legs": 138,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 228
+          },
+          "near_m": 2.9223501769592986e-05
+        },
+        {
+          "t": 0.6774193548387096,
+          "swing_deg": 71.99998392585596,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 336,
+            "Male_Peasant_Legs": 132,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 212
+          },
+          "near_m": 0.00011622813326539472
+        },
+        {
+          "t": 0.7096774193548387,
+          "swing_deg": 71.99999309791241,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 10,
+            "Male_Peasant_Body": 324,
+            "Male_Peasant_Legs": 134,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 287,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 48
+          },
+          "near_m": 0.00013052011490799487
+        },
+        {
+          "t": 0.7419354838709677,
+          "swing_deg": 70.0000009319381,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 288,
+            "Male_Peasant_Body": 153,
+            "Hip_Quiver_Strap": 207
+          },
+          "near_m": 0.0004503592208493501
+        },
+        {
+          "t": 0.7741935483870968,
+          "swing_deg": 71.999972280315,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 306,
+            "Male_Peasant_Body": 228,
+            "Hip_Quiver_Strap": 84
+          },
+          "near_m": 7.248470501508564e-05
+        },
+        {
+          "t": 0.8064516129032258,
+          "swing_deg": 70.00001822508106,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 308,
+            "Male_Peasant_Body": 216,
+            "Hip_Quiver_Strap": 138
+          },
+          "near_m": 5.8189925766782835e-05
+        },
+        {
+          "t": 0.8387096774193549,
+          "swing_deg": 71.9999874556116,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 310,
+            "Male_Peasant_Body": 124,
+            "Hip_Quiver_Strap": 166
+          },
+          "near_m": 3.4147196856793016e-05
+        },
+        {
+          "t": 0.8709677419354839,
+          "swing_deg": 59.999993523554686,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.018765714019536972
+        },
+        {
+          "t": 0.9032258064516129,
+          "swing_deg": 59.99999751085111,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0060001276433467865
+        },
+        {
+          "t": 0.9354838709677419,
+          "swing_deg": 20.356973422128146,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.018199574202299118
+        },
+        {
+          "t": 0.967741935483871,
+          "swing_deg": 17.11695672424237,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.016620485112071037
+        },
+        {
+          "t": 1.0,
+          "swing_deg": 16.00000011755018,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.008386672474443913
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.00173230713699013,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        },
+        {
+          "t": 0.03225806451612903,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.0023909800220280886,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 129,
+            "Male_Peasant_Body": 25
+          }
+        },
+        {
+          "t": 0.06451612903225806,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 10,
+          "near_m": 0.0019238375825807452,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 143,
+            "Male_Peasant_Body": 34
+          }
+        },
+        {
+          "t": 0.0967741935483871,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 60,
+          "near_m": 0.004399018362164497,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 138,
+            "Male_Peasant_Body": 37
+          }
+        },
+        {
+          "t": 0.12903225806451613,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.0038869064301252365,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 141,
+            "Male_Peasant_Body": 27
+          }
+        },
+        {
+          "t": 0.16129032258064516,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 136
+          }
+        },
+        {
+          "t": 0.1935483870967742,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 134
+          }
+        },
+        {
+          "t": 0.22580645161290322,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 127
+          }
+        },
+        {
+          "t": 0.25806451612903225,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 113
+          }
+        },
+        {
+          "t": 0.2903225806451613,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 96
+          }
+        },
+        {
+          "t": 0.3225806451612903,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 93
+          }
+        },
+        {
+          "t": 0.3548387096774194,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 88
+          }
+        },
+        {
+          "t": 0.3870967741935484,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 91
+          }
+        },
+        {
+          "t": 0.41935483870967744,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 32
+          }
+        },
+        {
+          "t": 0.45161290322580644,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 108
+          }
+        },
+        {
+          "t": 0.4838709677419355,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 235
+          }
+        },
+        {
+          "t": 0.5161290322580645,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 228
+          }
+        },
+        {
+          "t": 0.5483870967741935,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 220
+          }
+        },
+        {
+          "t": 0.5806451612903226,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 185
+          }
+        },
+        {
+          "t": 0.6129032258064516,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6451612903225806,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6774193548387096,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.7096774193548387,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 159
+          }
+        },
+        {
+          "t": 0.7419354838709677,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 187
+          }
+        },
+        {
+          "t": 0.7741935483870968,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 228
+          }
+        },
+        {
+          "t": 0.8064516129032258,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 201
+          }
+        },
+        {
+          "t": 0.8387096774193549,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 30,
+            "Male_Peasant_Body": 145
+          }
+        },
+        {
+          "t": 0.8709677419354839,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 59,
+            "Male_Peasant_Body": 62
+          }
+        },
+        {
+          "t": 0.9032258064516129,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 58,
+          "near_m": 0.0064952257089316845,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 103,
+            "Male_Peasant_Body": 62
+          }
+        },
+        {
+          "t": 0.9354838709677419,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.00978657603263855,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 129,
+            "Male_Peasant_Body": 36
+          }
+        },
+        {
+          "t": 0.967741935483871,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 10,
+          "near_m": 0.0032838566694408655,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 129,
+            "Male_Peasant_Body": 29
+          }
+        },
+        {
+          "t": 1.0,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.00173230713699013,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        }
+      ]
+    },
+    "Sentinel_Direct_Up_Bow_R31": {
+      "loop": false,
+      "times": [
+        0.0,
+        0.03225806451612903,
+        0.06451612903225806,
+        0.0967741935483871,
+        0.12903225806451613,
+        0.16129032258064516,
+        0.1935483870967742,
+        0.22580645161290322,
+        0.25806451612903225,
+        0.2903225806451613,
+        0.3225806451612903,
+        0.3548387096774194,
+        0.3870967741935484,
+        0.41935483870967744,
+        0.45161290322580644,
+        0.4838709677419355,
+        0.5161290322580645,
+        0.5483870967741935,
+        0.5806451612903226,
+        0.6129032258064516,
+        0.6451612903225806,
+        0.6774193548387096,
+        0.7096774193548387,
+        0.7419354838709677,
+        0.7741935483870968,
+        0.8064516129032258,
+        0.8387096774193549,
+        0.8709677419354839,
+        0.9032258064516129,
+        0.9354838709677419,
+        0.967741935483871,
+        1.0
+      ],
+      "rotvec_pelvis": [
+        [
+          -0.15016844868659973,
+          0.07304855436086655,
+          0.22382007539272308
+        ],
+        [
+          -0.12864379584789276,
+          0.08717017620801926,
+          0.26708856225013733
+        ],
+        [
+          -0.1375538855791092,
+          0.10204457491636276,
+          0.3126637041568756
+        ],
+        [
+          -0.6228857636451721,
+          0.2611829340457916,
+          0.8002622723579407
+        ],
+        [
+          -1.0487537384033203,
+          0.09518184512853622,
+          0.29163646697998047
+        ],
+        [
+          -1.1720153093338013,
+          -0.10703273862600327,
+          -0.3279474973678589
+        ],
+        [
+          -1.0514023303985596,
+          -0.1930585503578186,
+          -0.5915295481681824
+        ],
+        [
+          -0.9829117059707642,
+          -0.22513167560100555,
+          -0.6898013949394226
+        ],
+        [
+          -0.9812660217285156,
+          -0.24356381595134735,
+          -0.7462772130966187
+        ],
+        [
+          -0.9466715455055237,
+          -0.23961612582206726,
+          -0.7341816425323486
+        ],
+        [
+          -0.9439992904663086,
+          -0.2406288981437683,
+          -0.7372846603393555
+        ],
+        [
+          -0.9776782989501953,
+          -0.2449488639831543,
+          -0.750520646572113
+        ],
+        [
+          -1.0071934461593628,
+          -0.23315303027629852,
+          -0.714378833770752
+        ],
+        [
+          -1.0636790990829468,
+          -0.2076050341129303,
+          -0.6360998153686523
+        ],
+        [
+          -1.129636526107788,
+          -0.1708029955625534,
+          -0.5233388543128967
+        ],
+        [
+          -1.1468664407730103,
+          -0.13065220415592194,
+          -0.40031716227531433
+        ],
+        [
+          -1.2074737548828125,
+          -0.10798992961645126,
+          -0.33088019490242004
+        ],
+        [
+          -1.2250686883926392,
+          -0.08684264868497849,
+          -0.2660849988460541
+        ],
+        [
+          -1.255824327468872,
+          -0.014016919769346714,
+          -0.04294751584529877
+        ],
+        [
+          0.9916089773178101,
+          0.23949730396270752,
+          0.7338180541992188
+        ],
+        [
+          1.0844898223876953,
+          0.17455214262008667,
+          0.5348261594772339
+        ],
+        [
+          1.0790283679962158,
+          0.17778053879737854,
+          0.5447179079055786
+        ],
+        [
+          0.9374711513519287,
+          0.2596392035484314,
+          0.7955324053764343
+        ],
+        [
+          -1.2488807439804077,
+          0.04325098171830177,
+          0.13252060115337372
+        ],
+        [
+          -1.2478368282318115,
+          -0.0460614375770092,
+          -0.14113187789916992
+        ],
+        [
+          -1.2505191564559937,
+          -0.038425277918577194,
+          -0.11773471534252167
+        ],
+        [
+          -1.208884596824646,
+          0.05482487753033638,
+          0.16798289120197296
+        ],
+        [
+          -0.5971719026565552,
+          0.2669019103050232,
+          0.8177849054336548
+        ],
+        [
+          -0.06700443476438522,
+          0.3242432773113251,
+          0.9934783577919006
+        ],
+        [
+          -0.021920904517173767,
+          0.11002609878778458,
+          0.3371189534664154
+        ],
+        [
+          -0.07857578247785568,
+          0.08942736685276031,
+          0.27400460839271545
+        ],
+        [
+          -0.13621240854263306,
+          0.07563620060682297,
+          0.23174861073493958
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 16.000002267250405,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.006675602402538061
+        },
+        {
+          "t": 0.03225806451612903,
+          "swing_deg": 17.704689257052873,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.01200262550264597
+        },
+        {
+          "t": 0.06451612903225806,
+          "swing_deg": 20.425986234169866,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.015400386415421963
+        },
+        {
+          "t": 0.0967741935483871,
+          "swing_deg": 60.000005345314555,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.03687553107738495
+        },
+        {
+          "t": 0.12903225806451613,
+          "swing_deg": 62.60716412530589,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 326,
+            "Male_Peasant_Body": 110,
+            "Hip_Quiver_Strap": 142
+          },
+          "near_m": 1.9741570213227533e-05
+        },
+        {
+          "t": 0.16129032258064516,
+          "swing_deg": 70.0000029847313,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 260,
+            "Male_Peasant_Body": 242
+          },
+          "near_m": 0.0001397755549987778
+        },
+        {
+          "t": 0.1935483870967742,
+          "swing_deg": 70.00000660987659,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 194,
+            "Male_Peasant_Body": 208
+          },
+          "near_m": 0.00010360043233959004
+        },
+        {
+          "t": 0.22580645161290322,
+          "swing_deg": 70.00000687193528,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 170,
+            "Male_Peasant_Body": 187
+          },
+          "near_m": 5.2543735364452004e-05
+        },
+        {
+          "t": 0.25806451612903225,
+          "swing_deg": 71.9999847751205,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 170,
+            "Male_Peasant_Body": 173
+          },
+          "near_m": 5.345797762856819e-05
+        },
+        {
+          "t": 0.2903225806451613,
+          "swing_deg": 70.00000521223023,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 163,
+            "Male_Peasant_Body": 181
+          },
+          "near_m": 7.937333430163562e-05
+        },
+        {
+          "t": 0.3225806451612903,
+          "swing_deg": 70.0000066972295,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 163,
+            "Male_Peasant_Body": 179
+          },
+          "near_m": 4.380062819109298e-05
+        },
+        {
+          "t": 0.3548387096774194,
+          "swing_deg": 71.99998435048822,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 178,
+            "Male_Peasant_Body": 182
+          },
+          "near_m": 7.907467079348862e-05
+        },
+        {
+          "t": 0.3870967741935484,
+          "swing_deg": 71.99998570931147,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 180,
+            "Male_Peasant_Body": 192
+          },
+          "near_m": 3.6564231322699925e-06
+        },
+        {
+          "t": 0.41935483870967744,
+          "swing_deg": 71.99998494497339,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 196,
+            "Male_Peasant_Body": 206
+          },
+          "near_m": 0.0005680420435965061
+        },
+        {
+          "t": 0.45161290322580644,
+          "swing_deg": 71.99998201501072,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 278,
+            "Male_Peasant_Body": 192
+          },
+          "near_m": 0.00045849737944081426
+        },
+        {
+          "t": 0.4838709677419355,
+          "swing_deg": 70.00002556545255,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 261,
+            "Male_Peasant_Body": 240
+          },
+          "near_m": 0.00015965706552378833
+        },
+        {
+          "t": 0.5161290322580645,
+          "swing_deg": 71.99999388348199,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 271,
+            "Male_Peasant_Body": 235
+          },
+          "near_m": 6.117321026977152e-05
+        },
+        {
+          "t": 0.5483870967741935,
+          "swing_deg": 71.99998877727948,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 248,
+            "Male_Peasant_Body": 242
+          },
+          "near_m": 1.9581779270083643e-05
+        },
+        {
+          "t": 0.5806451612903226,
+          "swing_deg": 71.99997839535217,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 248,
+            "Male_Peasant_Body": 244,
+            "Hip_Quiver_Strap": 228
+          },
+          "near_m": 1.592466651345603e-05
+        },
+        {
+          "t": 0.6129032258064516,
+          "swing_deg": 71.99998919129591,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 52,
+            "Male_Peasant_Body": 300,
+            "Male_Peasant_Legs": 130,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 244
+          },
+          "near_m": 6.27963017905131e-05
+        },
+        {
+          "t": 0.6451612903225806,
+          "swing_deg": 70.00000595472986,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 51,
+            "Male_Peasant_Body": 310,
+            "Male_Peasant_Legs": 133,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 226
+          },
+          "near_m": 1.596629408595618e-05
+        },
+        {
+          "t": 0.6774193548387096,
+          "swing_deg": 70.00000957987501,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 53,
+            "Male_Peasant_Body": 312,
+            "Male_Peasant_Legs": 146,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 228
+          },
+          "near_m": 2.979559030791279e-05
+        },
+        {
+          "t": 0.7096774193548387,
+          "swing_deg": 71.99999564570565,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 53,
+            "Male_Peasant_Body": 312,
+            "Male_Peasant_Legs": 134,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 311,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 155
+          },
+          "near_m": 4.459468254935928e-05
+        },
+        {
+          "t": 0.7419354838709677,
+          "swing_deg": 71.9999718317971,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 346,
+            "Male_Peasant_Body": 197,
+            "Hip_Quiver_Strap": 171
+          },
+          "near_m": 1.87965742952656e-05
+        },
+        {
+          "t": 0.7741935483870968,
+          "swing_deg": 71.9999972327685,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 266,
+            "Male_Peasant_Body": 243,
+            "Hip_Quiver_Strap": 86
+          },
+          "near_m": 8.270917169284075e-05
+        },
+        {
+          "t": 0.8064516129032258,
+          "swing_deg": 71.99998746888137,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 279,
+            "Male_Peasant_Body": 239,
+            "Hip_Quiver_Strap": 124
+          },
+          "near_m": 0.0003431145451031625
+        },
+        {
+          "t": 0.8387096774193549,
+          "swing_deg": 70.00001412222528,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 258,
+            "Male_Peasant_Body": 139,
+            "Hip_Quiver_Strap": 202
+          },
+          "near_m": 2.2694131985190324e-05
+        },
+        {
+          "t": 0.8709677419354839,
+          "swing_deg": 60.00001023707657,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.023856312036514282
+        },
+        {
+          "t": 0.9032258064516129,
+          "swing_deg": 59.99999619873761,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.006000075489282608
+        },
+        {
+          "t": 0.9354838709677419,
+          "swing_deg": 20.35697824218986,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.01819944754242897
+        },
+        {
+          "t": 0.967741935483871,
+          "swing_deg": 17.116957795934592,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.0166204534471035
+        },
+        {
+          "t": 1.0,
+          "swing_deg": 16.000001216285884,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.008386642672121525
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.001732261967845261,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        },
+        {
+          "t": 0.03225806451612903,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.0023910177405923605,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 129,
+            "Male_Peasant_Body": 25
+          }
+        },
+        {
+          "t": 0.06451612903225806,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 10,
+          "near_m": 0.001923958770930767,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 143,
+            "Male_Peasant_Body": 34
+          }
+        },
+        {
+          "t": 0.0967741935483871,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 60,
+          "near_m": 0.0043992334976792336,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 138,
+            "Male_Peasant_Body": 37
+          }
+        },
+        {
+          "t": 0.12903225806451613,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.003886854276061058,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 141,
+            "Male_Peasant_Body": 27
+          }
+        },
+        {
+          "t": 0.16129032258064516,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 136
+          }
+        },
+        {
+          "t": 0.1935483870967742,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 134
+          }
+        },
+        {
+          "t": 0.22580645161290322,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 127
+          }
+        },
+        {
+          "t": 0.25806451612903225,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 113
+          }
+        },
+        {
+          "t": 0.2903225806451613,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 96
+          }
+        },
+        {
+          "t": 0.3225806451612903,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 93
+          }
+        },
+        {
+          "t": 0.3548387096774194,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 88
+          }
+        },
+        {
+          "t": 0.3870967741935484,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 91
+          }
+        },
+        {
+          "t": 0.41935483870967744,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 32
+          }
+        },
+        {
+          "t": 0.45161290322580644,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 108
+          }
+        },
+        {
+          "t": 0.4838709677419355,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 235
+          }
+        },
+        {
+          "t": 0.5161290322580645,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 228
+          }
+        },
+        {
+          "t": 0.5483870967741935,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 220
+          }
+        },
+        {
+          "t": 0.5806451612903226,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 185
+          }
+        },
+        {
+          "t": 0.6129032258064516,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6451612903225806,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6774193548387096,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.7096774193548387,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 159
+          }
+        },
+        {
+          "t": 0.7419354838709677,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 187
+          }
+        },
+        {
+          "t": 0.7741935483870968,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 228
+          }
+        },
+        {
+          "t": 0.8064516129032258,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 201
+          }
+        },
+        {
+          "t": 0.8387096774193549,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 145
+          }
+        },
+        {
+          "t": 0.8709677419354839,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 62
+          }
+        },
+        {
+          "t": 0.9032258064516129,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 58,
+          "near_m": 0.006495065055787563,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 103,
+            "Male_Peasant_Body": 62
+          }
+        },
+        {
+          "t": 0.9354838709677419,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.009786621667444706,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 129,
+            "Male_Peasant_Body": 36
+          }
+        },
+        {
+          "t": 0.967741935483871,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 10,
+          "near_m": 0.0032838580664247274,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 129,
+            "Male_Peasant_Body": 29
+          }
+        },
+        {
+          "t": 1.0,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.001732261967845261,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        }
+      ]
+    },
+    "Sentinel_Downward_Bow_R30": {
+      "loop": false,
+      "times": [
+        0.0,
+        0.03225806451612903,
+        0.06451612903225806,
+        0.0967741935483871,
+        0.12903225806451613,
+        0.16129032258064516,
+        0.1935483870967742,
+        0.22580645161290322,
+        0.25806451612903225,
+        0.2903225806451613,
+        0.3225806451612903,
+        0.3548387096774194,
+        0.3870967741935484,
+        0.41935483870967744,
+        0.45161290322580644,
+        0.4838709677419355,
+        0.5161290322580645,
+        0.5483870967741935,
+        0.5806451612903226,
+        0.6129032258064516,
+        0.6451612903225806,
+        0.6774193548387096,
+        0.7096774193548387,
+        0.7419354838709677,
+        0.7741935483870968,
+        0.8064516129032258,
+        0.8387096774193549,
+        0.8709677419354839,
+        0.9032258064516129,
+        0.9354838709677419,
+        0.967741935483871,
+        1.0
+      ],
+      "rotvec_pelvis": [
+        [
+          -0.14804397523403168,
+          0.07346481829881668,
+          0.22509551048278809
+        ],
+        [
+          -0.12973202764987946,
+          0.0818370059132576,
+          0.2507478594779968
+        ],
+        [
+          -0.17359326779842377,
+          0.08667220920324326,
+          0.26556283235549927
+        ],
+        [
+          -1.0699487924575806,
+          0.20448002219200134,
+          0.6265252828598022
+        ],
+        [
+          -1.2199294567108154,
+          -0.02057541161775589,
+          -0.06304281949996948
+        ],
+        [
+          -1.1170165538787842,
+          -0.15354202687740326,
+          -0.470451295375824
+        ],
+        [
+          -1.0177719593048096,
+          -0.20969107747077942,
+          -0.6424916386604309
+        ],
+        [
+          -0.9679604768753052,
+          -0.23128363490104675,
+          -0.7086508870124817
+        ],
+        [
+          -0.9795863628387451,
+          -0.24421390891075134,
+          -0.7482691407203674
+        ],
+        [
+          -0.9608838558197021,
+          -0.23410695791244507,
+          -0.7173015475273132
+        ],
+        [
+          -0.9987248182296753,
+          -0.21832945942878723,
+          -0.668959379196167
+        ],
+        [
+          -1.092214584350586,
+          -0.19281534850597382,
+          -0.5907841920852661
+        ],
+        [
+          -1.1249929666519165,
+          -0.14782971143722534,
+          -0.45294877886772156
+        ],
+        [
+          -1.1677484512329102,
+          -0.11143193393945694,
+          -0.34142646193504333
+        ],
+        [
+          -1.195098876953125,
+          -0.07871510088443756,
+          -0.24118228256702423
+        ],
+        [
+          -1.221079707145691,
+          0.012371260672807693,
+          0.03790546581149101
+        ],
+        [
+          0.977501392364502,
+          0.2450166493654251,
+          0.7507289052009583
+        ],
+        [
+          1.1250498294830322,
+          0.173692986369133,
+          0.5321937203407288
+        ],
+        [
+          1.1438777446746826,
+          0.16142159700393677,
+          0.49459415674209595
+        ],
+        [
+          1.148375391960144,
+          0.15831749141216278,
+          0.48508352041244507
+        ],
+        [
+          1.149006962776184,
+          0.15787576138973236,
+          0.4837297797203064
+        ],
+        [
+          1.1482657194137573,
+          0.1583939492702484,
+          0.48531755805015564
+        ],
+        [
+          1.145058035850525,
+          0.16061390936374664,
+          0.4921196699142456
+        ],
+        [
+          1.1351161003112793,
+          0.1672692894935608,
+          0.512511670589447
+        ],
+        [
+          1.0829461812973022,
+          0.19778384268283844,
+          0.6060078740119934
+        ],
+        [
+          0.05162431672215462,
+          0.25666704773902893,
+          0.7864255309104919
+        ],
+        [
+          -1.2100815773010254,
+          0.1051425114274025,
+          0.32215553522109985
+        ],
+        [
+          -1.174446940422058,
+          0.1386893391609192,
+          0.4249425530433655
+        ],
+        [
+          -0.808043897151947,
+          0.20666731894016266,
+          0.6332265734672546
+        ],
+        [
+          -0.19621318578720093,
+          0.09512642025947571,
+          0.2914664149284363
+        ],
+        [
+          -0.1394343227148056,
+          0.08643027395009995,
+          0.26482149958610535
+        ],
+        [
+          -0.14411002397537231,
+          0.07421401143074036,
+          0.22739098966121674
+        ]
+      ],
+      "checks": [
+        {
+          "t": 0.0,
+          "swing_deg": 16.000002983817083,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.006943102926015854
+        },
+        {
+          "t": 0.03225806451612903,
+          "swing_deg": 16.841663749300235,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.010103278793394566
+        },
+        {
+          "t": 0.06451612903225806,
+          "swing_deg": 18.84415536360041,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.00766146881505847
+        },
+        {
+          "t": 0.0967741935483871,
+          "swing_deg": 71.99999352254463,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 113,
+            "Hoplite_Shoulder_Cover_R": 363,
+            "Male_Peasant_Arms": 34,
+            "Male_Peasant_Body": 55
+          },
+          "near_m": 2.686975221877219e-06
+        },
+        {
+          "t": 0.12903225806451613,
+          "swing_deg": 70.00000544153158,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 293,
+            "Male_Peasant_Body": 221,
+            "Hip_Quiver_Strap": 276
+          },
+          "near_m": 5.013925147068221e-06
+        },
+        {
+          "t": 0.16129032258064516,
+          "swing_deg": 70.00000407664255,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 250,
+            "Male_Peasant_Body": 183
+          },
+          "near_m": 0.00017777469474822283
+        },
+        {
+          "t": 0.1935483870967742,
+          "swing_deg": 70.00000486281864,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 184,
+            "Male_Peasant_Body": 203
+          },
+          "near_m": 0.00011251499381614849
+        },
+        {
+          "t": 0.22580645161290322,
+          "swing_deg": 70.00000678458238,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 169,
+            "Male_Peasant_Body": 182
+          },
+          "near_m": 3.575539085431956e-05
+        },
+        {
+          "t": 0.25806451612903225,
+          "swing_deg": 71.99999708945512,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 172,
+            "Male_Peasant_Body": 180
+          },
+          "near_m": 4.151683606323786e-05
+        },
+        {
+          "t": 0.2903225806451613,
+          "swing_deg": 70.00000032046778,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 165,
+            "Male_Peasant_Body": 183
+          },
+          "near_m": 1.3711166502616834e-05
+        },
+        {
+          "t": 0.3225806451612903,
+          "swing_deg": 70.00000652252369,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 171,
+            "Male_Peasant_Body": 200
+          },
+          "near_m": 7.662101415917277e-05
+        },
+        {
+          "t": 0.3548387096774194,
+          "swing_deg": 71.99999420195616,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 209,
+            "Male_Peasant_Body": 210
+          },
+          "near_m": 1.91194503713632e-05
+        },
+        {
+          "t": 0.3870967741935484,
+          "swing_deg": 70.00000027679131,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 258,
+            "Male_Peasant_Body": 220
+          },
+          "near_m": 0.00023075896024238318
+        },
+        {
+          "t": 0.41935483870967744,
+          "swing_deg": 70.00000569267118,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 275,
+            "Male_Peasant_Body": 242
+          },
+          "near_m": 8.762922516325489e-05
+        },
+        {
+          "t": 0.45161290322580644,
+          "swing_deg": 70.0000206846106,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 286,
+            "Male_Peasant_Body": 245,
+            "Hip_Quiver_Strap": 26
+          },
+          "near_m": 0.00011859991354867816
+        },
+        {
+          "t": 0.4838709677419355,
+          "swing_deg": 70.00000504878477,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 275,
+            "Male_Peasant_Body": 237,
+            "Hip_Quiver_Strap": 198
+          },
+          "near_m": 1.0740111974882893e-05
+        },
+        {
+          "t": 0.5161290322580645,
+          "swing_deg": 71.99998324644432,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 8,
+            "Male_Peasant_Body": 324,
+            "Male_Peasant_Legs": 130,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 273,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 10
+          },
+          "near_m": 6.400735583156347e-05
+        },
+        {
+          "t": 0.5483870967741935,
+          "swing_deg": 71.99999730177122,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 340,
+            "Male_Peasant_Legs": 138,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 200
+          },
+          "near_m": 0.00012208269617985934
+        },
+        {
+          "t": 0.5806451612903226,
+          "swing_deg": 71.99999789625627,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 316,
+            "Male_Peasant_Legs": 136,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 212
+          },
+          "near_m": 7.674877997487783e-05
+        },
+        {
+          "t": 0.6129032258064516,
+          "swing_deg": 71.99999420195616,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 314,
+            "Male_Peasant_Legs": 137,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 202
+          },
+          "near_m": 3.187190668541007e-05
+        },
+        {
+          "t": 0.6451612903225806,
+          "swing_deg": 71.9999900830236,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 304,
+            "Male_Peasant_Legs": 138,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 210,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 68
+          },
+          "near_m": 0.0002047941234195605
+        },
+        {
+          "t": 0.6774193548387096,
+          "swing_deg": 71.99998133559906,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 304,
+            "Male_Peasant_Legs": 134,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 222,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 61
+          },
+          "near_m": 2.2516207536682487e-05
+        },
+        {
+          "t": 0.7096774193548387,
+          "swing_deg": 71.99999611280109,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 302,
+            "Male_Peasant_Legs": 136,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 232,
+            "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 53
+          },
+          "near_m": 0.0003441695589572191
+        },
+        {
+          "t": 0.7419354838709677,
+          "swing_deg": 71.99997810839362,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 300,
+            "Male_Peasant_Legs": 154,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 226
+          },
+          "near_m": 7.152143371058628e-05
+        },
+        {
+          "t": 0.7741935483870968,
+          "swing_deg": 71.99999335269173,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 322,
+            "Male_Peasant_Legs": 136,
+            "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 224
+          },
+          "near_m": 0.00015228216943796724
+        },
+        {
+          "t": 0.8064516129032258,
+          "swing_deg": 47.49015458010362,
+          "clear": false,
+          "pairs": {
+            "Male_Peasant_Body": 16,
+            "Male_Peasant_Legs": 410
+          },
+          "near_m": 0.00044359004823490977
+        },
+        {
+          "t": 0.8387096774193549,
+          "swing_deg": 71.99999649497005,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 60,
+            "Male_Peasant_Body": 91,
+            "Hip_Quiver_Strap": 158
+          },
+          "near_m": 0.00011525041190907359
+        },
+        {
+          "t": 0.8709677419354839,
+          "swing_deg": 71.99999619772751,
+          "clear": false,
+          "pairs": {
+            "Byzantine_Quilted_Cuirass": 62,
+            "Male_Peasant_Arms": 13,
+            "Male_Peasant_Body": 84,
+            "Hip_Quiver_Strap": 180
+          },
+          "near_m": 0.000299650157103315
+        },
+        {
+          "t": 0.9032258064516129,
+          "swing_deg": 59.99998689929166,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.004216358531266451
+        },
+        {
+          "t": 0.9354838709677419,
+          "swing_deg": 20.85608236378208,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.010493006557226181
+        },
+        {
+          "t": 0.967741935483871,
+          "swing_deg": 17.84858284643491,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.011411961168050766
+        },
+        {
+          "t": 1.0,
+          "swing_deg": 16.000002123937065,
+          "clear": true,
+          "pairs": {},
+          "near_m": 0.007431629579514265
+        }
+      ],
+      "solve": [
+        {
+          "t": 0.0,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.001732261967845261,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        },
+        {
+          "t": 0.03225806451612903,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 12,
+          "near_m": 0.0032008879352360964,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 128,
+            "Male_Peasant_Body": 24
+          }
+        },
+        {
+          "t": 0.06451612903225806,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 10,
+          "near_m": 0.0022915834560990334,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 138,
+            "Male_Peasant_Body": 34
+          }
+        },
+        {
+          "t": 0.0967741935483871,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 137,
+            "Male_Peasant_Body": 36
+          }
+        },
+        {
+          "t": 0.12903225806451613,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 136
+          }
+        },
+        {
+          "t": 0.16129032258064516,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        },
+        {
+          "t": 0.1935483870967742,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 126
+          }
+        },
+        {
+          "t": 0.22580645161290322,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 109
+          }
+        },
+        {
+          "t": 0.25806451612903225,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 98
+          }
+        },
+        {
+          "t": 0.2903225806451613,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 95
+          }
+        },
+        {
+          "t": 0.3225806451612903,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 91
+          }
+        },
+        {
+          "t": 0.3548387096774194,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 32
+          }
+        },
+        {
+          "t": 0.3870967741935484,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 141
+          }
+        },
+        {
+          "t": 0.41935483870967744,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 243
+          }
+        },
+        {
+          "t": 0.45161290322580644,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 212
+          }
+        },
+        {
+          "t": 0.4838709677419355,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 186
+          }
+        },
+        {
+          "t": 0.5161290322580645,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 159
+          }
+        },
+        {
+          "t": 0.5483870967741935,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.5806451612903226,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6129032258064516,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6451612903225806,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.6774193548387096,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.7096774193548387,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.7419354838709677,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 161
+          }
+        },
+        {
+          "t": 0.7741935483870968,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 163
+          }
+        },
+        {
+          "t": 0.8064516129032258,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 6,
+          "near_m": 0.0018217002507299185,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 212
+          }
+        },
+        {
+          "t": 0.8387096774193549,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Male_Peasant_Body": 187
+          }
+        },
+        {
+          "t": 0.8709677419354839,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 67,
+            "Male_Peasant_Body": 134
+          }
+        },
+        {
+          "t": 0.9032258064516129,
+          "rest_clear": false,
+          "solved": false,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 101,
+            "Male_Peasant_Body": 62
+          }
+        },
+        {
+          "t": 0.9354838709677419,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.016599681228399277,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 113,
+            "Male_Peasant_Body": 40
+          }
+        },
+        {
+          "t": 0.967741935483871,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 10,
+          "near_m": 0.0041235629469156265,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133,
+            "Male_Peasant_Body": 31
+          }
+        },
+        {
+          "t": 1.0,
+          "rest_clear": false,
+          "solved": true,
+          "deg": 16,
+          "near_m": 0.001732261967845261,
+          "pairs_at_rest": {
+            "Byzantine_Quilted_Cuirass": 133
+          }
+        }
+      ]
+    }
+  },
+  "gap_m": 0.0015,
+  "coverage": "Belt axe vs body, arms, legs, feet, cuirass, helmet, quiver, strap, shield at the listed samples; overlap pairs and sampled nearest distance. Bow, string and arrow not checked."
+}

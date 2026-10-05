@@ -1,0 +1,924 @@
+{
+  "variants": {
+    "35_forward_0": {
+      "mount": [
+        [
+          0.8051655292510986,
+          0.5930500626564026,
+          4.9400430413015783e-08,
+          -0.10021306574344635
+        ],
+        [
+          0.18400277197360992,
+          -0.24981491267681122,
+          0.9506500363349915,
+          -0.20368722081184387
+        ],
+        [
+          0.5637830495834351,
+          -0.7654306292533875,
+          -0.3102652430534363,
+          0.2796357572078705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.14471610504502574,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 35,
+      "bit": "forward",
+      "tilt": 0,
+      "pairs_total": 60785,
+      "pairs_by_target": {
+        "Hip_Quiver_Strap": 12951,
+        "Male_Peasant_Body": 18414,
+        "Male_Peasant_Legs": 6610,
+        "Male_Peasant_Feet": 2116,
+        "Byzantine_Quilted_Cuirass": 20694
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 38,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 263,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 462,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 67,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 282,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 537,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 691,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 197,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 261,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 158,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 197,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 261,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 158,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 263,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 76,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 170,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 263,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 76,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 164
+      }
+    },
+    "35_forward_6": {
+      "mount": [
+        [
+          0.8051655292510986,
+          0.5898011922836304,
+          0.06199059262871742,
+          -0.127488911151886
+        ],
+        [
+          0.18400278687477112,
+          -0.34781625866889954,
+          0.9193295240402222,
+          -0.18990617990493774
+        ],
+        [
+          0.5637830495834351,
+          -0.7288060188293457,
+          -0.3885747790336609,
+          0.3140919506549835
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.14471610504502574,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 35,
+      "bit": "forward",
+      "tilt": 6,
+      "pairs_total": 59492,
+      "pairs_by_target": {
+        "Hip_Quiver_Strap": 19092,
+        "Male_Peasant_Body": 8742,
+        "Male_Peasant_Legs": 5828,
+        "Male_Peasant_Feet": 2511,
+        "Byzantine_Quilted_Cuirass": 23319
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 251,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 206,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 498,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 147,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 232,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 510,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 678,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 226,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 164,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 226,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 164,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 345,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 266,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 168,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 345,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 266,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 177
+      }
+    },
+    "35_back_0": {
+      "mount": [
+        [
+          -0.8051655292510986,
+          -0.5930500626564026,
+          4.9400430413015783e-08,
+          -0.10021306574344635
+        ],
+        [
+          -0.18400277197360992,
+          0.24981491267681122,
+          0.9506500363349915,
+          -0.20368722081184387
+        ],
+        [
+          -0.5637830495834351,
+          0.7654306292533875,
+          -0.3102652430534363,
+          0.2796357572078705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.14471610504502574,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 35,
+      "bit": "back",
+      "tilt": 0,
+      "pairs_total": 94537,
+      "pairs_by_target": {
+        "Male_Peasant_Arms": 13274,
+        "Male_Peasant_Body": 25018,
+        "Hip_Quiver_Strap": 12831,
+        "Male_Peasant_Legs": 6609,
+        "Byzantine_Padded_Sleeve_R": 8530,
+        "Male_Peasant_Feet": 2119,
+        "Byzantine_Quilted_Cuirass": 25637,
+        "Hoplite_Shoulder_Cover_R": 519
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Male_Peasant_Arms": 184,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 394,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 38,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 464,
+        "Sentinel_Walk_R48:Byzantine_Padded_Sleeve_R": 103,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 67,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 280,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 529,
+        "Sentinel_Sprint_R45:Byzantine_Padded_Sleeve_R": 246,
+        "Sentinel_Sprint_R45:Male_Peasant_Arms": 240,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 692,
+        "Sentinel_Alert_Idle_R38:Byzantine_Padded_Sleeve_R": 72,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 221,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Arms": 130,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 342,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 158,
+        "Sentinel_Alert_Idle_R39:Byzantine_Padded_Sleeve_R": 72,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 221,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Arms": 130,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 342,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 158,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Padded_Sleeve_R": 148,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 351,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Arms": 167,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 96,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 166,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Padded_Sleeve_R": 148,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 359,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Arms": 167,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 181,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 157,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 154
+      }
+    },
+    "35_back_6": {
+      "mount": [
+        [
+          -0.8051655292510986,
+          -0.5898012518882751,
+          0.06199073791503906,
+          -0.12748897075653076
+        ],
+        [
+          -0.18400277197360992,
+          0.34781649708747864,
+          0.9193294644355774,
+          -0.18990615010261536
+        ],
+        [
+          -0.5637830495834351,
+          0.7288058996200562,
+          -0.3885749578475952,
+          0.3140920400619507
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.14471610504502574,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 35,
+      "bit": "back",
+      "tilt": 6,
+      "pairs_total": 89926,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 31164,
+        "Male_Peasant_Arms": 12148,
+        "Male_Peasant_Body": 14870,
+        "Hip_Quiver_Strap": 15788,
+        "Male_Peasant_Legs": 5831,
+        "Byzantine_Padded_Sleeve_R": 7188,
+        "Male_Peasant_Feet": 2512,
+        "Hoplite_Shoulder_Cover_R": 425
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 19,
+        "Sentinel_Walk_R48:Male_Peasant_Arms": 187,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 298,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 190,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 493,
+        "Sentinel_Walk_R48:Byzantine_Padded_Sleeve_R": 91,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 145,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 282,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 510,
+        "Sentinel_Sprint_R45:Male_Peasant_Arms": 209,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 695,
+        "Sentinel_Sprint_R45:Byzantine_Padded_Sleeve_R": 234,
+        "Sentinel_Alert_Idle_R38:Byzantine_Padded_Sleeve_R": 68,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 324,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Arms": 123,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 54,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 156,
+        "Sentinel_Alert_Idle_R39:Byzantine_Padded_Sleeve_R": 68,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 324,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Arms": 123,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 54,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 156,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Padded_Sleeve_R": 170,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 389,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Arms": 141,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 264,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 178,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Padded_Sleeve_R": 170,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 389,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Arms": 141,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 333,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 173,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 135
+      }
+    },
+    "50_forward_0": {
+      "mount": [
+        [
+          0.6235933303833008,
+          0.7817489504814148,
+          4.9400430413015783e-08,
+          -0.14483805000782013
+        ],
+        [
+          0.24254949390888214,
+          -0.19347935914993286,
+          0.9506500363349915,
+          -0.20368722081184387
+        ],
+        [
+          0.7431696653366089,
+          -0.5928190350532532,
+          -0.3102652430534363,
+          0.25805026292800903
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1590726299509866,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 50,
+      "bit": "forward",
+      "tilt": 0,
+      "pairs_total": 57978,
+      "pairs_by_target": {
+        "Hip_Quiver_Strap": 9335,
+        "Male_Peasant_Body": 17065,
+        "Male_Peasant_Legs": 7387,
+        "Male_Peasant_Feet": 2235,
+        "Byzantine_Quilted_Cuirass": 21956
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 96,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 254,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 496,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 387,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 281,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 490,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 50,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 637,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 226,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 224,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 82,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 226,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 224,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 82,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 272,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 94,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 58,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 295,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 94,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 178
+      }
+    },
+    "50_forward_6": {
+      "mount": [
+        [
+          0.6235933303833008,
+          0.7774664163589478,
+          0.08171498775482178,
+          -0.18079262971878052
+        ],
+        [
+          0.24254949390888214,
+          -0.29178935289382935,
+          0.9252181649208069,
+          -0.19249719381332397
+        ],
+        [
+          0.7431696653366089,
+          -0.5571399331092834,
+          -0.37053197622299194,
+          0.28456759452819824
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1590726299509866,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 50,
+      "bit": "forward",
+      "tilt": 6,
+      "pairs_total": 58231,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 25199,
+        "Hip_Quiver_Strap": 12264,
+        "Male_Peasant_Body": 9297,
+        "Male_Peasant_Legs": 8985,
+        "Male_Peasant_Feet": 2486
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 153,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 132,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 252,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 831,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 433,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 226,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 54,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 734,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 896,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 262,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 104,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 262,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 104,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 301,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 273,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 82,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 301,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 273,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 212
+      }
+    },
+    "50_back_0": {
+      "mount": [
+        [
+          -0.6235933303833008,
+          -0.7817489504814148,
+          4.9400430413015783e-08,
+          -0.14483805000782013
+        ],
+        [
+          -0.24254949390888214,
+          0.19347935914993286,
+          0.9506500363349915,
+          -0.20368722081184387
+        ],
+        [
+          -0.7431696653366089,
+          0.5928190350532532,
+          -0.3102652430534363,
+          0.25805026292800903
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1590726299509866,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 50,
+      "bit": "back",
+      "tilt": 0,
+      "pairs_total": 94414,
+      "pairs_by_target": {
+        "Male_Peasant_Arms": 14068,
+        "Male_Peasant_Body": 28033,
+        "Hip_Quiver_Strap": 10840,
+        "Male_Peasant_Legs": 7353,
+        "Male_Peasant_Feet": 2189,
+        "Byzantine_Padded_Sleeve_R": 7090,
+        "Byzantine_Quilted_Cuirass": 23904,
+        "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 152,
+        "Hoplite_Shoulder_Cover_R": 785
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Male_Peasant_Arms": 122,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 358,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 149,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 496,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 387,
+        "Sentinel_Walk_R48:Byzantine_Padded_Sleeve_R": 60,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 366,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 492,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 50,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 633,
+        "Sentinel_Sprint_R45:Male_Peasant_Arms": 146,
+        "Sentinel_Sprint_R45:Byzantine_Padded_Sleeve_R": 122,
+        "Sentinel_Alert_Idle_R38:Byzantine_Padded_Sleeve_R": 102,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 246,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Arms": 201,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 349,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 86,
+        "Sentinel_Alert_Idle_R39:Byzantine_Padded_Sleeve_R": 102,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 246,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Arms": 201,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 349,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 86,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Padded_Sleeve_R": 177,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 285,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Arms": 92,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 141,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 58,
+        "Sentinel_Rear_Foot_Bow_R27:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 38,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Padded_Sleeve_R": 177,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 393,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Arms": 109,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 175,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 182,
+        "Sentinel_Direct_Up_Bow_R31:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 38,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 161
+      }
+    },
+    "50_back_6": {
+      "mount": [
+        [
+          -0.6235933303833008,
+          -0.7774664163589478,
+          0.0817151591181755,
+          -0.1807927042245865
+        ],
+        [
+          -0.24254949390888214,
+          0.29178956151008606,
+          0.9252181053161621,
+          -0.1924971640110016
+        ],
+        [
+          -0.7431696653366089,
+          0.5571398735046387,
+          -0.3705320954322815,
+          0.284567654132843
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1590726299509866,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 50,
+      "bit": "back",
+      "tilt": 6,
+      "pairs_total": 97693,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 32270,
+        "Male_Peasant_Body": 20488,
+        "Hip_Quiver_Strap": 13218,
+        "Male_Peasant_Arms": 12649,
+        "Male_Peasant_Legs": 8969,
+        "Male_Peasant_Feet": 2604,
+        "Byzantine_Padded_Sleeve_R": 6501,
+        "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 284,
+        "Hoplite_Shoulder_Cover_R": 710
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 162,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 364,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 176,
+        "Sentinel_Walk_R48:Male_Peasant_Arms": 140,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 832,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 460,
+        "Sentinel_Walk_R48:Byzantine_Padded_Sleeve_R": 56,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 316,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 54,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 746,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 911,
+        "Sentinel_Sprint_R45:Male_Peasant_Arms": 143,
+        "Sentinel_Sprint_R45:Byzantine_Padded_Sleeve_R": 98,
+        "Sentinel_Alert_Idle_R38:Byzantine_Padded_Sleeve_R": 98,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 346,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Arms": 205,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 130,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 108,
+        "Sentinel_Alert_Idle_R39:Byzantine_Padded_Sleeve_R": 98,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 346,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Arms": 205,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 130,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 108,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 361,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 275,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 60,
+        "Sentinel_Rear_Foot_Bow_R27:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 71,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Padded_Sleeve_R": 204,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Arms": 80,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 379,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 318,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 206,
+        "Sentinel_Direct_Up_Bow_R31:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 71,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Padded_Sleeve_R": 204,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Arms": 95,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 179
+      }
+    },
+    "65_forward_0": {
+      "mount": [
+        [
+          0.4052611291408539,
+          0.914201021194458,
+          4.9400430413015783e-08,
+          -0.17780819535255432
+        ],
+        [
+          0.28364476561546326,
+          -0.1257384866476059,
+          0.9506500363349915,
+          -0.20368722081184387
+        ],
+        [
+          0.8690851926803589,
+          -0.38526150584220886,
+          -0.3102652430534363,
+          0.21943002939224243
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1661896127368131,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 65,
+      "bit": "forward",
+      "tilt": 0,
+      "pairs_total": 65022,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 26609,
+        "Male_Peasant_Body": 21103,
+        "Hip_Quiver_Strap": 6558,
+        "Male_Peasant_Legs": 9029,
+        "Male_Peasant_Feet": 1576,
+        "Hoplite_Shoulder_Cover_R": 147
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 283,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 475,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 52,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 697,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 408,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 312,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 460,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 48,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 541,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 273,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 144,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 44,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 273,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 144,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 44,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 254,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 153,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 44,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Legs": 307,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 328,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 189,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 44,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Legs": 307,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 41
+      }
+    },
+    "65_forward_6": {
+      "mount": [
+        [
+          0.4052611291408539,
+          0.9091928601264954,
+          0.0955599695444107,
+          -0.21985456347465515
+        ],
+        [
+          0.28364479541778564,
+          -0.22441956400871277,
+          0.932299017906189,
+          -0.19561275839805603
+        ],
+        [
+          0.8690851926803589,
+          -0.3507194519042969,
+          -0.34883633255958557,
+          0.2364012897014618
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1661896127368131,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 65,
+      "bit": "forward",
+      "tilt": 6,
+      "pairs_total": 67237,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 32328,
+        "Male_Peasant_Body": 23789,
+        "Hip_Quiver_Strap": 7884,
+        "Male_Peasant_Legs": 3031,
+        "Male_Peasant_Feet": 205
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 288,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 372,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 56,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 180,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 269,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 771,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 58,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 153,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 307,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 137,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 56,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 307,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 137,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 56,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 297,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 368,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 52,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Legs": 222,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 469,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 368,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 54,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Legs": 222
+      }
+    },
+    "65_back_0": {
+      "mount": [
+        [
+          -0.4052611291408539,
+          -0.914201021194458,
+          4.9400430413015783e-08,
+          -0.17780819535255432
+        ],
+        [
+          -0.28364476561546326,
+          0.1257384866476059,
+          0.9506500363349915,
+          -0.20368722081184387
+        ],
+        [
+          -0.8690851926803589,
+          0.38526150584220886,
+          -0.3102652430534363,
+          0.21943002939224243
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1661896127368131,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 65,
+      "bit": "back",
+      "tilt": 0,
+      "pairs_total": 92417,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 28070,
+        "Male_Peasant_Arms": 9464,
+        "Male_Peasant_Body": 33349,
+        "Hip_Quiver_Strap": 6558,
+        "Male_Peasant_Legs": 9026,
+        "Male_Peasant_Feet": 1611,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 654,
+        "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 1120,
+        "Byzantine_Padded_Sleeve_R": 854,
+        "Hoplite_Shoulder_Cover_R": 1711
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 284,
+        "Sentinel_Walk_R48:Male_Peasant_Arms": 106,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 524,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 52,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 693,
+        "Sentinel_Walk_R48:Male_Peasant_Feet": 419,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 446,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 459,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 48,
+        "Sentinel_Sprint_R45:Male_Peasant_Arms": 132,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 549,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 278,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Arms": 102,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 285,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 44,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 278,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Arms": 102,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 285,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 44,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 265,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 204,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 44,
+        "Sentinel_Rear_Foot_Bow_R27:Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 78,
+        "Sentinel_Rear_Foot_Bow_R27:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 78,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Padded_Sleeve_R": 184,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Arms": 177,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Legs": 294,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 436,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 338,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 44,
+        "Sentinel_Direct_Up_Bow_R31:Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 78,
+        "Sentinel_Direct_Up_Bow_R31:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 78,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Padded_Sleeve_R": 184,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Arms": 177,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Legs": 294,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 366
+      }
+    },
+    "65_back_6": {
+      "mount": [
+        [
+          -0.4052611291408539,
+          -0.9091928601264954,
+          0.09556017816066742,
+          -0.21985465288162231
+        ],
+        [
+          -0.28364476561546326,
+          0.22441978752613068,
+          0.9322989583015442,
+          -0.19561272859573364
+        ],
+        [
+          -0.8690851926803589,
+          0.3507193624973297,
+          -0.34883642196655273,
+          0.23640134930610657
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "info": {
+        "belt_radius_m": 0.1661896127368131,
+        "belt_top_y_m": 0.21459880471229553
+      },
+      "angle": 65,
+      "bit": "back",
+      "tilt": 6,
+      "pairs_total": 95330,
+      "pairs_by_target": {
+        "Byzantine_Quilted_Cuirass": 37070,
+        "Male_Peasant_Body": 36619,
+        "Hip_Quiver_Strap": 7884,
+        "Male_Peasant_Arms": 6238,
+        "Male_Peasant_Legs": 3066,
+        "Male_Peasant_Feet": 222,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 969,
+        "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 1340,
+        "Byzantine_Padded_Sleeve_R": 702,
+        "Hoplite_Shoulder_Cover_R": 1220
+      },
+      "worst_sample_by_action_target": {
+        "Sentinel_Walk_R48:Byzantine_Quilted_Cuirass": 326,
+        "Sentinel_Walk_R48:Male_Peasant_Body": 431,
+        "Sentinel_Walk_R48:Hip_Quiver_Strap": 56,
+        "Sentinel_Walk_R48:Male_Peasant_Arms": 70,
+        "Sentinel_Walk_R48:Male_Peasant_Legs": 190,
+        "Sentinel_Sprint_R45:Male_Peasant_Body": 378,
+        "Sentinel_Sprint_R45:Male_Peasant_Legs": 769,
+        "Sentinel_Sprint_R45:Hip_Quiver_Strap": 58,
+        "Sentinel_Sprint_R45:Male_Peasant_Feet": 170,
+        "Sentinel_Sprint_R45:Male_Peasant_Arms": 133,
+        "Sentinel_Sprint_R45:Byzantine_Quilted_Cuirass": 35,
+        "Sentinel_Alert_Idle_R38:Byzantine_Quilted_Cuirass": 333,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Arms": 74,
+        "Sentinel_Alert_Idle_R38:Male_Peasant_Body": 293,
+        "Sentinel_Alert_Idle_R38:Hip_Quiver_Strap": 56,
+        "Sentinel_Alert_Idle_R39:Byzantine_Quilted_Cuirass": 333,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Arms": 74,
+        "Sentinel_Alert_Idle_R39:Male_Peasant_Body": 293,
+        "Sentinel_Alert_Idle_R39:Hip_Quiver_Strap": 56,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Quilted_Cuirass": 326,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Body": 441,
+        "Sentinel_Rear_Foot_Bow_R27:Hip_Quiver_Strap": 52,
+        "Sentinel_Rear_Foot_Bow_R27:Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 95,
+        "Sentinel_Rear_Foot_Bow_R27:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 98,
+        "Sentinel_Rear_Foot_Bow_R27:Byzantine_Padded_Sleeve_R": 147,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Arms": 55,
+        "Sentinel_Rear_Foot_Bow_R27:Male_Peasant_Legs": 221,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Quilted_Cuirass": 578,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Body": 441,
+        "Sentinel_Direct_Up_Bow_R31:Hip_Quiver_Strap": 54,
+        "Sentinel_Direct_Up_Bow_R31:Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 95,
+        "Sentinel_Direct_Up_Bow_R31:Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": 98,
+        "Sentinel_Direct_Up_Bow_R31:Byzantine_Padded_Sleeve_R": 147,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Arms": 126,
+        "Sentinel_Direct_Up_Bow_R31:Hoplite_Shoulder_Cover_R": 198,
+        "Sentinel_Direct_Up_Bow_R31:Male_Peasant_Legs": 221
+      }
+    }
+  },
+  "ranking": [
+    "50_forward_0",
+    "50_forward_6",
+    "35_forward_6",
+    "35_forward_0",
+    "65_forward_0",
+    "65_forward_6",
+    "35_back_6",
+    "65_back_0",
+    "50_back_0",
+    "35_back_0",
+    "65_back_6",
+    "50_back_6"
+  ],
+  "actions": [
+    "Sentinel_Walk_R48",
+    "Sentinel_Sprint_R45",
+    "Sentinel_Alert_Idle_R38",
+    "Sentinel_Alert_Idle_R39",
+    "Sentinel_Rear_Foot_Bow_R27",
+    "Sentinel_Direct_Up_Bow_R31",
+    "Sentinel_Direct_Down_Bow_R31"
+  ],
+  "samples_per_action": 24,
+  "fitted_at": "Sentinel_Alert_Idle_R39 frame start",
+  "coverage": "Belt axe triangles vs body, arms, legs, cuirass, helmet, quiver, strap and shield at 24 samples per approved bow-mode action; bow, string and arrow not checked."
+}
