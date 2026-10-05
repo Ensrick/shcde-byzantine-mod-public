@@ -1,6 +1,6 @@
 # Border Rider animation checklist
 
-Updated 2026-10-04. Current task: prepare **front-left riding shot, R87**.
+Updated 2026-10-04. Current task: author review of the completed **front-left riding shot, R87**.
 The latest shown directly-left riding shot R86 was accepted with “That's good, next!”.
 
 This is the live review index. Older round READMEs describe their generation-time
@@ -26,11 +26,12 @@ attacks. Turning the whole model/camera to eight views is a separate export step
 | Rear, turning through left | 180° | [R84](review/riding_rear_r84/README.md) | Accepted: “Excellent! Next” | No |
 | Rear-left | +135° | [R85](review/riding_rear_left_r85/README.md) | Accepted: “Good, next!” | No |
 | Left | +90° | [R86](review/riding_left_r86/README.md) | Accepted: “That's good, next!” | No |
-| Front-left | +45° | [R87](review/riding_front_left_r87/README.md) | In progress; author review pending | No |
+| Front-left | +45° | [R87](review/riding_front_left_r87/README.md) | Complete preview ready; author review pending | No |
 
 **Seven of eight aims approved.** Do not count R87 as approved until the author
-reviews its actual complete preview. After the last aim, present one labelled
-eight-aim overview so the differences are visible together.
+reviews its actual complete preview. A [labelled eight-aim moving overview](review/riding_front_left_r87/eight_riding_aims.mp4)
+and [full-draw comparison](review/riding_front_left_r87/eight_riding_aims_full_draw.jpg)
+are ready alongside R87; only the final front-left aim awaits approval.
 
 ## Distinct action families
 
@@ -58,6 +59,8 @@ native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
 ## Remaining completion gates
 
 - [ ] Finish author review of the final front-left riding shot (seven others accepted).
+- [x] Prepare a labelled eight-aim moving overview from verified native frames.
+      Combined author playback review remains pending.
 - [ ] Show the combined corrected stationary/moving aim banks, clearly labelled.
 - [ ] Carry current shield fitting through idle, attentive posture, riding,
       both spear attacks, victory and deaths; preserve earlier accepted motion.
