@@ -1,8 +1,8 @@
 # Sentinel animation checklist
 
-**Stopped for now at author request.** See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md).
-The R50 axe swing is an unfinished failed-fit prototype, with no native candidate
-or complete candidate playback. It is not ready for author review.
+**R51 axe chop PROPOSED, author review pending** ([round](review/axe_chop_r51/README.md)): the author-approved
+Vanguard R53 overhead cut on the Sentinel with his axe and round shield. Codex's R50 failed-fit trial is kept
+as evidence; see [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md).
 
 Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.json) and [approval receipts](CURRENT_REVIEW.json).
 
@@ -17,7 +17,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Downward draw / aim / release | Author-approved in 3D | Sentinel_Direct_Down_Bow_R31 |
 | Alert idle (bow up) | Author-approved in 3D | Sentinel_Alert_Idle_R38 |
 | Relaxed idle (bow down) | Author-approved in 3D | Sentinel_Alert_Idle_R39 |
-| Hand-axe swing (primary / alternate carrier blocks) | Current Sentinel review pending | art/sentinel/melee_b3_report.json |
+| Hand-axe swing (primary / alternate carrier blocks) | PROPOSED R51, author review pending | Sentinel_Axe_Chop_R51 |
 | Standing rest / settle and return (sit/rest block) | Current Sentinel review pending | art/sentinel/standing_rest_report.json |
 | Celebration | Current Sentinel review pending | art/sentinel/celebrate_report.json |
 | Ladder climb up | Current Sentinel review pending | art/shared_motions/README.md |

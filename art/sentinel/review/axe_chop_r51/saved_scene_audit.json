@@ -1,0 +1,382 @@
+{
+  "candidate_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+  "source_action_count": 192,
+  "fresh_reopen": true,
+  "protected_assets_preserved": true,
+  "actions": {
+    "swing": {
+      "samples": 65,
+      "native_matrix_max_error": 8.344650268554688e-07,
+      "original_finger_error": 1.1324882507324219e-06,
+      "finger_details": {
+        "index_01_l": 5.960464477539062e-07,
+        "index_02_l": 9.5367431640625e-07,
+        "index_03_l": 3.939494490623474e-07,
+        "index_04_leaf_l": 6.221234798431396e-07,
+        "middle_01_l": 4.172325134277344e-07,
+        "middle_02_l": 7.152557373046875e-07,
+        "middle_03_l": 7.152557373046875e-07,
+        "middle_04_leaf_l": 6.384216248989105e-07,
+        "pinky_01_l": 5.960464477539062e-07,
+        "pinky_02_l": 7.152557373046875e-07,
+        "pinky_03_l": 7.748603820800781e-07,
+        "pinky_04_leaf_l": 6.612390279769897e-07,
+        "ring_01_l": 1.0132789611816406e-06,
+        "ring_02_l": 3.5762786865234375e-07,
+        "ring_03_l": 4.76837158203125e-07,
+        "ring_04_leaf_l": 8.386559784412384e-07,
+        "thumb_01_l": 7.152557373046875e-07,
+        "thumb_02_l": 5.960464477539062e-07,
+        "thumb_03_l": 5.960464477539062e-07,
+        "thumb_04_leaf_l": 5.960464477539062e-07,
+        "index_01_r": 5.960464477539062e-07,
+        "index_02_r": 8.940696716308594e-07,
+        "index_03_r": 4.7124922275543213e-07,
+        "index_04_leaf_r": 5.364418029785156e-07,
+        "middle_01_r": 5.960464477539062e-07,
+        "middle_02_r": 7.152557373046875e-07,
+        "middle_03_r": 8.344650268554688e-07,
+        "middle_04_leaf_r": 4.293397068977356e-07,
+        "pinky_01_r": 5.587935447692871e-07,
+        "pinky_02_r": 7.152557373046875e-07,
+        "pinky_03_r": 4.76837158203125e-07,
+        "pinky_04_leaf_r": 7.152557373046875e-07,
+        "ring_01_r": 9.5367431640625e-07,
+        "ring_02_r": 1.1324882507324219e-06,
+        "ring_03_r": 4.6938657760620117e-07,
+        "ring_04_leaf_r": 3.241002559661865e-07,
+        "thumb_01_r": 1.0132789611816406e-06,
+        "thumb_02_r": 4.6938657760620117e-07,
+        "thumb_03_r": 4.172325134277344e-07,
+        "thumb_04_leaf_r": 4.5821070671081543e-07
+      },
+      "step_details": [
+        {
+          "key": 1,
+          "joint": "upperarm_r",
+          "angle": 1.1176629140335024
+        },
+        {
+          "key": 2,
+          "joint": "thumb_01_r",
+          "angle": 2.3360324850672
+        },
+        {
+          "key": 3,
+          "joint": "middle_01_r",
+          "angle": 3.526282380731367
+        },
+        {
+          "key": 4,
+          "joint": "hand_r",
+          "angle": 4.625999186164072
+        },
+        {
+          "key": 5,
+          "joint": "index_01_r",
+          "angle": 6.000314355667031
+        },
+        {
+          "key": 6,
+          "joint": "middle_04_leaf_r",
+          "angle": 6.73196592710609
+        },
+        {
+          "key": 7,
+          "joint": "middle_02_r",
+          "angle": 7.372310675946772
+        },
+        {
+          "key": 8,
+          "joint": "hand_r",
+          "angle": 7.924598064686711
+        },
+        {
+          "key": 9,
+          "joint": "ring_01_r",
+          "angle": 8.474594778733756
+        },
+        {
+          "key": 10,
+          "joint": "index_02_r",
+          "angle": 8.65460953695132
+        },
+        {
+          "key": 11,
+          "joint": "hand_r",
+          "angle": 8.746006859556198
+        },
+        {
+          "key": 12,
+          "joint": "hand_r",
+          "angle": 8.749230708844445
+        },
+        {
+          "key": 13,
+          "joint": "ring_01_r",
+          "angle": 8.474780047614992
+        },
+        {
+          "key": 14,
+          "joint": "thumb_04_leaf_r",
+          "angle": 8.105020300304602
+        },
+        {
+          "key": 15,
+          "joint": "upperarm_r",
+          "angle": 7.710376865332076
+        },
+        {
+          "key": 16,
+          "joint": "upperarm_r",
+          "angle": 7.193034431933216
+        },
+        {
+          "key": 17,
+          "joint": "upperarm_r",
+          "angle": 6.109464193698421
+        },
+        {
+          "key": 18,
+          "joint": "lowerarm_r",
+          "angle": 5.219391080215971
+        },
+        {
+          "key": 19,
+          "joint": "lowerarm_r",
+          "angle": 4.082478345223845
+        },
+        {
+          "key": 20,
+          "joint": "lowerarm_r",
+          "angle": 3.007262495561033
+        },
+        {
+          "key": 21,
+          "joint": "thigh_l",
+          "angle": 1.8307145997021468
+        },
+        {
+          "key": 22,
+          "joint": "thigh_l",
+          "angle": 1.7100158722796184
+        },
+        {
+          "key": 23,
+          "joint": "lowerarm_r",
+          "angle": 3.916694286142003
+        },
+        {
+          "key": 24,
+          "joint": "lowerarm_r",
+          "angle": 6.421055289200287
+        },
+        {
+          "key": 25,
+          "joint": "lowerarm_r",
+          "angle": 8.81115576518072
+        },
+        {
+          "key": 26,
+          "joint": "hand_r",
+          "angle": 9.55647283760168
+        },
+        {
+          "key": 27,
+          "joint": "pinky_02_r",
+          "angle": 9.923663807381566
+        },
+        {
+          "key": 28,
+          "joint": "thumb_01_r",
+          "angle": 9.855437047762308
+        },
+        {
+          "key": 29,
+          "joint": "index_02_r",
+          "angle": 8.424250308135239
+        },
+        {
+          "key": 30,
+          "joint": "ring_03_r",
+          "angle": 8.091085633253064
+        },
+        {
+          "key": 31,
+          "joint": "middle_01_r",
+          "angle": 8.221129019955521
+        },
+        {
+          "key": 32,
+          "joint": "index_02_r",
+          "angle": 8.813200553063492
+        },
+        {
+          "key": 33,
+          "joint": "index_01_r",
+          "angle": 9.046839126454826
+        },
+        {
+          "key": 34,
+          "joint": "hand_r",
+          "angle": 8.767479266759427
+        },
+        {
+          "key": 35,
+          "joint": "index_01_r",
+          "angle": 8.274033103945502
+        },
+        {
+          "key": 36,
+          "joint": "middle_02_r",
+          "angle": 7.56423216143496
+        },
+        {
+          "key": 37,
+          "joint": "thumb_01_r",
+          "angle": 5.846709377648969
+        },
+        {
+          "key": 38,
+          "joint": "index_01_r",
+          "angle": 5.341569077202336
+        },
+        {
+          "key": 39,
+          "joint": "thumb_03_r",
+          "angle": 5.18462328290649
+        },
+        {
+          "key": 40,
+          "joint": "index_01_r",
+          "angle": 5.3743027587996215
+        },
+        {
+          "key": 41,
+          "joint": "hand_r",
+          "angle": 5.113767327343601
+        },
+        {
+          "key": 42,
+          "joint": "thumb_02_r",
+          "angle": 4.586226567740265
+        },
+        {
+          "key": 43,
+          "joint": "pinky_01_r",
+          "angle": 3.8757063209327565
+        },
+        {
+          "key": 44,
+          "joint": "ring_03_r",
+          "angle": 2.9866284940784245
+        },
+        {
+          "key": 45,
+          "joint": "upperarm_l",
+          "angle": 2.0913509898918368
+        },
+        {
+          "key": 46,
+          "joint": "upperarm_l",
+          "angle": 0.8604769966742853
+        },
+        {
+          "key": 47,
+          "joint": "upperarm_l",
+          "angle": 1.310428568214422
+        },
+        {
+          "key": 48,
+          "joint": "upperarm_l",
+          "angle": 2.783971658762269
+        },
+        {
+          "key": 49,
+          "joint": "upperarm_l",
+          "angle": 2.3567153650910564
+        },
+        {
+          "key": 50,
+          "joint": "upperarm_l",
+          "angle": 2.6005121373254916
+        },
+        {
+          "key": 51,
+          "joint": "upperarm_l",
+          "angle": 2.8294308365569347
+        },
+        {
+          "key": 52,
+          "joint": "upperarm_l",
+          "angle": 3.580913435364302
+        },
+        {
+          "key": 53,
+          "joint": "upperarm_l",
+          "angle": 2.8138957847331527
+        },
+        {
+          "key": 54,
+          "joint": "middle_02_r",
+          "angle": 2.498583516794099
+        },
+        {
+          "key": 55,
+          "joint": "thumb_01_r",
+          "angle": 2.5306450650883736
+        },
+        {
+          "key": 56,
+          "joint": "pinky_02_r",
+          "angle": 2.5325003152216783
+        },
+        {
+          "key": 57,
+          "joint": "lowerarm_l",
+          "angle": 2.7463221619532776
+        },
+        {
+          "key": 58,
+          "joint": "lowerarm_l",
+          "angle": 2.847906071374996
+        },
+        {
+          "key": 59,
+          "joint": "lowerarm_l",
+          "angle": 2.888840248844529
+        },
+        {
+          "key": 60,
+          "joint": "lowerarm_l",
+          "angle": 2.826662902395787
+        },
+        {
+          "key": 61,
+          "joint": "lowerarm_l",
+          "angle": 2.3666584129753026
+        },
+        {
+          "key": 62,
+          "joint": "lowerarm_l",
+          "angle": 1.9495628794681306
+        },
+        {
+          "key": 63,
+          "joint": "lowerarm_l",
+          "angle": 1.3717106262733632
+        },
+        {
+          "key": 64,
+          "joint": "lowerarm_l",
+          "angle": 0.8108364090862492
+        }
+      ],
+      "scale_error": 1.1920928955078125e-07,
+      "length_error_m": 1.344786572654577e-07,
+      "largest_step_deg": 9.923663807381566,
+      "loop_matrix_error": 1.1622905731201172e-06
+    }
+  },
+  "coverage": "All 65 native key poses per complete loop; all 181 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance."
+}

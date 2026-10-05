@@ -1,0 +1,59 @@
+{
+  "candidate_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+  "media": {
+    "front": {
+      "path": "sentinel_axe_chop_front_r51.gif",
+      "sha256": "da34d0c5627db8db53bb3145f1bddf978226ae6a19af8c22b643ec374b1e2d98",
+      "decoded_frames": 32,
+      "duration_ms": 1600,
+      "sheet": "decoded_front_complete.jpg"
+    },
+    "right": {
+      "path": "sentinel_axe_chop_right_r51.gif",
+      "sha256": "a901c08cc6245bef605a84ec19f9e06cb8fa7efcc30c99802f8418f48e3ba194",
+      "decoded_frames": 32,
+      "duration_ms": 1600,
+      "sheet": "decoded_right_complete.jpg"
+    },
+    "left": {
+      "path": "sentinel_axe_chop_left_r51.gif",
+      "sha256": "b735acb50e8fb2b04046b6f1ae0d653ef4fb71a52e4497abcec8254f2af66c8c",
+      "decoded_frames": 32,
+      "duration_ms": 1600,
+      "sheet": "decoded_left_complete.jpg"
+    },
+    "rear": {
+      "path": "sentinel_axe_chop_rear_r51.gif",
+      "sha256": "c004c05a73ce12ec1fa5f348c9e235c05fe214eb14af0ca1d19713a2f9f70de9",
+      "decoded_frames": 32,
+      "duration_ms": 1600,
+      "sheet": "decoded_rear_complete.jpg"
+    },
+    "quarter": {
+      "path": "sentinel_axe_chop_quarter_r51.gif",
+      "sha256": "509798b82be9a9fc18269c37224435416847d5ebe84702a67aeb7d13a0ea5f54",
+      "decoded_frames": 32,
+      "duration_ms": 1600,
+      "sheet": "decoded_quarter_complete.jpg"
+    },
+    "game": {
+      "path": "sentinel_axe_chop_game_r51.gif",
+      "sha256": "2572807dc0faa1c18cf95d501f3263940ce2196162a8ada8f40aaf0f7d7fe50d",
+      "decoded_frames": 32,
+      "duration_ms": 1600,
+      "sheet": "decoded_game_complete.jpg"
+    },
+    "pair": {
+      "path": "sentinel_axe_chop_r51.gif",
+      "sha256": "3e9e21f7e74a62b7b9c14f29ae69115f17f4a6042ced68d3d3ea9832b8603a0d",
+      "duration_ms": 1600
+    },
+    "vs_vanguard": {
+      "path": "sentinel_vs_vanguard_r51.gif",
+      "sha256": "6701b682dde5ac7f78cf79c7d4811043863873110660a1e3c160a5d3a5935acb",
+      "source": "vanguard_elbow_open_threequarter.gif",
+      "source_sha256": "f5bf50d0ba94edfb5c16a4718d9f89f2aeb05eb0d2dea9cd41cdfb5103cd47c6"
+    }
+  },
+  "coverage": "32 saved-action phases per view, uniform 50 ms; GIFs re-decoded and frame count/duration asserted. Static decoded sheets need inspection; not live game playback."
+}

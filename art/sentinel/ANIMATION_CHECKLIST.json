@@ -91,13 +91,14 @@
       "id": "melee_swing",
       "label": "Hand-axe swing (primary / alternate carrier blocks)",
       "slots": "792-839, 864-887",
-      "status": "unfinished_failed_fit_not_ready_for_review",
+      "status": "proposed_pending_author_review",
       "historical_action": "Sentinel_Melee",
       "historical_evidence": "art/sentinel/melee_b3_report.json",
       "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
-      "review": "review/axe_swing_r50",
-      "planned_action": "Sentinel_Axe_Swing_R50",
-      "native_candidate": null
+      "review": "review/axe_chop_r51",
+      "native_candidate": "D:/CodexArtReviews/sentinel_axe_chop_r51/Sentinel_Axe_Chop_R51.blend",
+      "action": "Sentinel_Axe_Chop_R51",
+      "superseded_trial": "review/axe_swing_r50 (failed fit, kept as evidence)"
     },
     {
       "id": "standing_rest",
@@ -257,7 +258,8 @@
     "finding": "Pikeman clean backward collapse is bloodless and also selected by some melee/siege writers. Notes do not prove disease as its cause. Do not add a disease motion merely from this hypothesis."
   },
   "work_state": {
-    "status": "stopped_at_author_request_unfinished_failed_fit",
-    "handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
+    "status": "r51_axe_chop_proposed_pending_author_review",
+    "review": "review/axe_chop_r51",
+    "previous_handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
   }
 }

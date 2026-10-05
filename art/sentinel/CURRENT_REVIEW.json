@@ -557,7 +557,7 @@
       "coverage": "17 fitted-key equipped trials and six-pose hypotheses; no saved candidate, native audits, complete playback or author verdict."
     }
   ],
-  "status": "stopped_for_now_unfinished_axe_swing_r50",
+  "status": "r51_axe_chop_proposed_pending_author_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -1106,12 +1106,16 @@
     "actions": [
       "melee_swing"
     ],
-    "status": "unfinished_failed_fit_not_ready_for_author_review",
-    "authority": "ANIMATION_CHECKLIST.json",
-    "review": "review/axe_swing_r50",
-    "action": "Sentinel_Axe_Swing_R50",
-    "native_candidate": null,
-    "handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
+    "status": "proposed_pending_author_review",
+    "review": "review/axe_chop_r51",
+    "action": "Sentinel_Axe_Chop_R51",
+    "native_candidate": "D:/CodexArtReviews/sentinel_axe_chop_r51/Sentinel_Axe_Chop_R51.blend",
+    "native_candidate_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+    "motion_source": "Vanguard_Mild_Elbow_Extension_Cut_R53 (author-approved 2026-10-02) transferred 1:1, same rig",
+    "previews": "D:/CodexArtReviews/sentinel_axe_chop_r51/sentinel_axe_chop_r51.gif and per-view GIFs",
+    "known_limits": "10-85 arm/body checker pairs per sample (armpit seam when raised, helmet skirt at top of raise, underarm at guard); axe/shield/quiver 0 at 129 saved samples",
+    "by": "Claude Code (Opus 5.5), 2026-10-05",
+    "authority": "ANIMATION_CHECKLIST.json"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1641,7 +1645,7 @@
   "active_candidate_preview": null,
   "author_work_state": {
     "date": "2026-10-05",
-    "status": "stopped_at_author_request_unfinished_failed_fit",
+    "status": "resumed_by_claude_r51_proposed",
     "author_words": "Prepare a hand-off claude doc, we're done for now",
     "handoff": "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md",
     "source": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
@@ -1853,6 +1857,7 @@
       "art/sentinel/review/axe_swing_r50/grid.json": "375fe026c2651a6434745e80e58f4c02465b9ce9c54573f99eee3104795d82a9",
       "art/sentinel/review/axe_swing_r50/README.md": "6705434280d467e7b7cdc2ca2b024bcfc31c074896a6dd4b4c662898475cfaaf",
       "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md": "292372ed5046a167fc04cd192e0d22252524248cb4a68bcf3ba65422d77491ef"
-    }
+    },
+    "resumed": "2026-10-05, Claude Code (Opus 5.5)"
   }
 }
