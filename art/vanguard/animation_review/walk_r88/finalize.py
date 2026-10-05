@@ -1,0 +1,20 @@
+"""Record completed scoped checks and review; no export or installation."""
+import json
+from pathlib import Path
+from datetime import datetime,timezone
+H=Path(__file__).resolve().parent;R=H.parents[3]
+m=json.loads((H/'manifest.json').read_text())
+reports={n:json.loads((H/n).read_text()) for n in ('saved_checks.json','leg_contact_checks.json','scoped_preservation.json','unchanged_motion_checks.json','media_review.json')}
+assert all(r['sha256']==m['sha256'] for r in reports.values())
+assert not reports['saved_checks.json']['contact_hit_frames']
+assert all(not r['leg_surface_hits'] and not r['sword_shield_surface_pairs'] for r in reports['leg_contact_checks.json']['rows'])
+assert reports['scoped_preservation.json']['protected_categories_equal'] and reports['unchanged_motion_checks.json']['maximum_matrix_error']<3e-5
+assert reports['media_review.json']['status']=='complete_frame_sequence_review'
+views=['front_quarter','side','rear_quarter','sword_side']
+m.update(status='Shield arm tucked closer and slightly lowered; complete equipped and unchanged-motion checks; multi-angle review complete, author approval pending',author_review='pending',preview_gifs=[str(Path(m['raw_render_root'])/'review'/f'vanguard_walk_{v}_r88.gif') for v in views]);(H/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+p=H.parent/'walk_r87/manifest.json';old=json.loads(p.read_text());old.update(author_review='accepted_with_minor_shield_arm_refinement_requested',status='Author likes R87 walk, shield readiness and sword-arm swing; requests arm closer to chest and slightly lower, reviewed separately in R88.');p.write_text(json.dumps(old,indent=2)+'\n')
+p=H.parent/'CURRENT_REVIEW.json';reviews=json.loads(p.read_text());reviews['sword_walk_review_r87']['status']=old['status'];reviews['sword_walk_review_r88']={k:m[k] for k in ('scene','sha256','rig','action','status','installed_in_game','native_export_migration_done','preview_gifs')};reviews['sword_walk_review_r88']['manifest']='walk_r88/manifest.json';p.write_text(json.dumps(reviews,indent=2)+'\n')
+p=R/'art/reference_workflow/cases/vanguard-walk-r87/case.json';case=json.loads(p.read_text());case['author_review'].update(status=old['author_review'],evidence='Author: That is good, I like it, but bring the arm a bit closer to the chest, lower his arm a bit.');p.write_text(json.dumps(case,indent=2)+'\n')
+(p.parent/'NEXT.md').write_text('# Vanguard walk R87\n\nAuthor likes the walk, shield-ready pose and sword-arm swing.\nMinor shield-arm tuck/lower is a separate R88 review.\nR87 source remains immutable; no export or installation.\n')
+case.update(created_utc=datetime.now(timezone.utc).isoformat(),request='Bring shield arm closer to chest and slightly lower; preserve accepted walking motion',source_resolution={'scene':m['source_scene'],'sha256':m['source_sha256'],'reason':'Accepted R87 complete walk; only a small coupled left-arm adjustment'},allowed_changes=['Small coordinated left shoulder/elbow pose correction and anatomically neutral wrist; original fingers and weapon fittings unchanged'],candidate={'path':m['scene'],'sha256':m['sha256']},evidence=['art/vanguard/animation_review/walk_r88/media_review.json','art/vanguard/animation_review/walk_r88/scoped_preservation.json'],measurements=[f'art/vanguard/animation_review/walk_r88/{n}' for n in reports if n!='media_review.json'],visual_review={'status':'complete_frame_sequence_review','candidate_sha256':m['sha256'],'reviewer':'Codex','observations':reports['media_review.json']['observations'],'limits':reports['media_review.json']['limits']},author_review={'status':'pending','candidate_sha256':m['sha256'],'evidence':None})
+d=p.parent.parent/'vanguard-walk-r88';d.mkdir(exist_ok=True);(d/'case.json').write_text(json.dumps(case,indent=2)+'\n');(d/'NEXT.md').write_text('# Vanguard walk R88\n\nComplete four-view review of the small shield-arm tuck/lower.\nSee art/vanguard/animation_review/walk_r88/manifest.json and README.md.\nNo export or installation until the unit animation reviews are complete.\n')

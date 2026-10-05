@@ -3057,7 +3057,7 @@
     "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R87_Guarded_Shield_Sword_Walk",
-    "status": "Guarded shield walk and source-driven arm swing; complete sampled clearance and protected data checks, multi-angle review completed; awaiting author review",
+    "status": "Author likes R87 walk, shield readiness and sword-arm swing; requests arm closer to chest and slightly lower, reviewed separately in R88.",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "manifest": "walk_r87/manifest.json",
@@ -3067,5 +3067,21 @@
       "walk_r87/vanguard_walk_rear_quarter_r87.gif",
       "walk_r87/vanguard_walk_sword_side_r87.gif"
     ]
+  },
+  "sword_walk_review_r88": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\vanguard_walk_r88.blend",
+    "sha256": "46599c004c29da14bbc8960b19e90bb5454d98f8862e0c2c64a4aebf7d69064f",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R88_Closer_Lower_Shield_Walk",
+    "status": "Shield arm tucked closer and slightly lowered; complete equipped and unchanged-motion checks; multi-angle review complete, author approval pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\review\\vanguard_walk_front_quarter_r88.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\review\\vanguard_walk_side_r88.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\review\\vanguard_walk_rear_quarter_r88.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\review\\vanguard_walk_sword_side_r88.gif"
+    ],
+    "manifest": "walk_r88/manifest.json"
   }
 }

@@ -1,0 +1,86 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T00:55:09.132929+00:00",
+  "unit": "vanguard",
+  "request": "Bring shield arm closer to chest and slightly lower; preserve accepted walking motion",
+  "action_family": "sword_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r87\\vanguard_walk_r87.blend",
+    "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+    "reason": "Accepted R87 complete walk; only a small coupled left-arm adjustment"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "Complete current equipped frame sequence inspected; derivative source clip captured; no claim of fresh native UAL1 render audition.",
+    "evidence": [
+      "art/vanguard/animation_review/walk_r87/upper_capture.json",
+      "art/vanguard/animation_review/walk_r86/source_capture.json"
+    ]
+  },
+  "allowed_changes": [
+    "Small coordinated left shoulder/elbow pose correction and anatomically neutral wrist; original fingers and weapon fittings unchanged"
+  ],
+  "protected_details": [
+    "Approved R85 throw scene and action remain immutable",
+    "All original meshes, UVs, skin weights, materials, packed images and original finger poses",
+    "Original guarded native skeleton and controls"
+  ],
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r88\\vanguard_walk_r88.blend",
+    "sha256": "46599c004c29da14bbc8960b19e90bb5454d98f8862e0c2c64a4aebf7d69064f"
+  },
+  "required_views": [
+    "front_quarter",
+    "side",
+    "rear_quarter",
+    "sword_side"
+  ],
+  "required_phases": [
+    "left_support",
+    "right_swing",
+    "right_support",
+    "left_swing",
+    "loop_seam"
+  ],
+  "evidence": [
+    "art/vanguard/animation_review/walk_r88/media_review.json",
+    "art/vanguard/animation_review/walk_r88/scoped_preservation.json"
+  ],
+  "measurements": [
+    "art/vanguard/animation_review/walk_r88/saved_checks.json",
+    "art/vanguard/animation_review/walk_r88/leg_contact_checks.json",
+    "art/vanguard/animation_review/walk_r88/scoped_preservation.json",
+    "art/vanguard/animation_review/walk_r88/unchanged_motion_checks.json"
+  ],
+  "visual_review": {
+    "status": "complete_frame_sequence_review",
+    "candidate_sha256": "46599c004c29da14bbc8960b19e90bb5454d98f8862e0c2c64a4aebf7d69064f",
+    "reviewer": "Codex",
+    "observations": [
+      "Shield remains raised and ready while the forearm sits slightly lower and closer to the chest.",
+      "Rear and sword-side views retain the straight fitted shield wrist and original grasp; no visible detached grip or reversed elbow.",
+      "Sword-arm swing, body and leg gait retain the reviewed R87 motion through both steps.",
+      "No visible shield tip/boot crossing in the formerly failing late-step neighborhood; full sampled surface checks recorded separately.",
+      "No new abrupt joint flip or discontinuity at the sampled loop seam; original armor, helmet, sleeve color and sword appearance retained."
+    ],
+    "limits": [
+      "Author approval pending; not exported or installed.",
+      "Review cadence and frame sequence, not continuous playback or native game timing.",
+      "Sampled actual surface checks are not continuous collision, containment or universal anatomical certification.",
+      "Current source-clip adaptation preserved; no new native donor render audition for this small local arm correction."
+    ]
+  },
+  "author_review": {
+    "status": "pending",
+    "candidate_sha256": "46599c004c29da14bbc8960b19e90bb5454d98f8862e0c2c64a4aebf7d69064f",
+    "evidence": null
+  }
+}

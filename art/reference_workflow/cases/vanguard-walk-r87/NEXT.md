@@ -1,5 +1,5 @@
-# Vanguard guarded walk R87
+# Vanguard walk R87
 
-Complete three-angle correction awaits author review.
-See art/vanguard/animation_review/walk_r87/manifest.json and README.md.
-No export or installation. R85 approved throw remains intact.
+Author likes the walk, shield-ready pose and sword-arm swing.
+Minor shield-arm tuck/lower is a separate R88 review.
+R87 source remains immutable; no export or installation.
