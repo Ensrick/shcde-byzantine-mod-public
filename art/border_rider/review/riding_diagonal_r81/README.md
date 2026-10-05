@@ -104,3 +104,11 @@ or to apply the old outward-roll rule again after a torso turn.
 Storage: completed ignored R75 native frames were also preserved at
 `D:\CodexArtReviews\border_rider_review_scratch\r75_frames` with a junction
 at their original path; tracked assets/source files were unchanged.
+
+## Author approval
+
+2026-10-04: “good, next.” The shown R81 diagonal riding shot is accepted.
+Acceptance is scoped to this forward-right action. Other aims, horse facings,
+cloth, export and runtime integration remain pending. Generation-time receipts
+retain their earlier pending status; this verdict and CURRENT_ART.json record
+the subsequent author approval.
