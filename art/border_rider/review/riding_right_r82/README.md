@@ -100,3 +100,10 @@ larger rear aims or arbitrary loadouts without fresh equipped review.
 Storage: completed ignored R78 frames were preserved at
 `D:\CodexArtReviews\border_rider_review_scratch\r78_frames`, with a junction
 at the original `_frames` path. Tracked review/source files were unchanged.
+
+## Author approval
+
+2026-10-04: “Excellent, next!” The shown R82 rightward riding shot is accepted.
+Other aims/horse facings, cloth, export and runtime integration remain pending.
+Generation-time receipts retain their earlier pending status; this verdict
+and CURRENT_ART.json record the subsequent scoped author approval.

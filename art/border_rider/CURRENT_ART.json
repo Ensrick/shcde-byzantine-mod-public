@@ -553,7 +553,7 @@
     "baseline": "R80 full forward riding shot through R81 connected turn recipe; accepted R80/R81 and R79 stationary rear preserved separately",
     "aim": "right",
     "relative_aim_degrees": -90,
-    "status": "R82 complete rightward riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "status": "Shown R82 rightward riding shot accepted by author on 2026-10-04: Excellent, next! Acceptance covers the shown rightward action only. No export or installation.",
     "coverage": "120 complete primary native poses plus 15 at each of three additional gait offsets; five fresh loop samples; 240 native images in fixed side/game cameras. Complete phase banks, matched R81/R82 views and native full-draw images inspected.",
     "turn_rule": "Connected spine yaw15/45/40 percent bottom-to-top; all arms/fingers/equipment carried by chest. No post-turn world-space roll/refit.",
     "native_fps": 30,
@@ -581,11 +581,16 @@
     "max_directional_lower_body_error": 0.0,
     "loop_pose_error": 1.5497207641601562e-06,
     "pending": [
-      "Author playback review of this rightward riding action",
       "Other firing directions and horse facings",
       "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
       "Mantle/cloth, other coats/loadouts and transitions",
       "Runtime timing/release events, sprite export and installation"
-    ]
+    ],
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "Excellent, next!",
+      "scope": "Shown rightward riding action; other aim/horse headings remain pending."
+    }
   }
 }
