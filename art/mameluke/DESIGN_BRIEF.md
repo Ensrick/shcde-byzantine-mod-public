@@ -2,6 +2,15 @@
 
 ## Current author direction
 
+**2026-10-05, R43 deep team-colour lamellar:** author approved the sheathed
+scabbard (no-bow/no-shield review) and asked for the lamellar finish in a
+deep, subdued, dark team colour, previewed in all team colours with shield
+and helmet, using the game's RGB values. R43 is a render-time preview on the
+R42 gold scene: the eleven ruddy armour constants and four team-cloth tints
+follow the game's eight `spriteLoader.defaultColours` palettes through the
+TeamColour multiply at 0.76 strength, red matched to the darker ruddy depth.
+No scene saved; review pending. See `design_r43/`.
+
 **2026-10-05, R42 lance family:** author approves trim-matched R41 and
 requests an Arabic-style lance with the sabre placed in its matching case.
 Future melee loadout is 50% sabre / 50% lance, independent of armor/horse/
