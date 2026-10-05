@@ -1,0 +1,289 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T04:14:31.651325+00:00",
+  "unit": "sentinel",
+  "request": "His free hand does not move much anymore; restore visible free right arm walking swing while keeping arms close to sides",
+  "action_family": "locomotion",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_walk_arms_in_r47\\Sentinel_Walk_Arms_In_R47.blend",
+    "sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+    "reason": "Latest displayed R47 walk has closer arms but author requests more free-hand motion. Preserve left bow chain and all other R47 controls, reduced sway, feet, posture and1.2s cadence; approved R45 sprint remains separate.",
+    "action": "Sentinel_Walk_R47"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "D:/CodexArtReviews/sentinel_locomotion_r40/donor/Walk_Loop_all_frames.jpg",
+        "sha256": "5b8b882a38197095cde41031e7cc8f7c4f6f1b0ee032f3487c5f98a9e656e18a",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "note": "Every decoded original source frame across five fixed views; entire cyclic motion."
+      }
+    ],
+    "equipment_mismatch": "Original Quaternius human mannequin has no bow, armor, quiver or back shield; donor swing is not an equipped carry.",
+    "adaptation_plan": "Original human-authored Quaternius Walk_Loop complete five-view sheet reopened. Correct exact displayed R47 walking free arm with a wider sagittal arc at the same gait support phase. Small connected right-shoulder protraction and upper-arm clearance adjustment retain narrow carry. Preserve original elbow/wrist/finger controls and all remaining local/world motion including left bow chain/grip, quiet trunk/head and footwork/cadence. Measure actual saved shoulder-relative hand travel separately from joint/contact passes. The unarmed donor does not establish equipped fit; complete native contacts and production pixels are independent."
+  },
+  "allowed_changes": [
+    "One separate walking action; clavicle_r/upperarm_r local rotations only: connected shoulder clearance and wider sagittal arm swing"
+  ],
+  "protected_details": [
+    "All191 source actions including approved R45 sprint and preserved R47 walk; native meshes/rest/weights/UV/materials/mounts/modes",
+    "All other local controls, original elbow/wrist/fists/fingers; left bow chain/grip, quiet trunk/head, hips/legs/feet and1.2s cadence",
+    "Narrow free-arm carry, hand within14cm laterally from shoulder; current gear/appearance; no geometry fitting, sprites, runtime, deployment or game input"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+    "sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "action": "Sentinel_Walk_R48"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_front_complete.jpg",
+      "sha256": "bc161144c7df99592711d36b54afacb3fb71a562d0ede61fe275dadf9350bb0c",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of final equipped walk in production materials."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_left_complete.jpg",
+      "sha256": "102141fe557a90e999493b131bfab8df0c17c6cd929dec9d1d949be091a576e9",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of final equipped walk in production materials."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_right_complete.jpg",
+      "sha256": "f1c8b336e789a661bf93820c0796a8602deb4d0a8f9d5c83e02bc86fb4dac54a",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of final equipped walk in production materials."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_rear_complete.jpg",
+      "sha256": "411c991766a48cc22e163db53c90e238f62cec7bcfcf54de9cc288711e54d7cd",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of final equipped walk in production materials."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_quarter_complete.jpg",
+      "sha256": "4e1c0cd539f578236d1ac0a51fe71831a62e67be8f4ce722d3cb602e26fbe1c7",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of final equipped walk in production materials."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_game_complete.jpg",
+      "sha256": "aef26969ad21472092fe05bb6a8b99bd9f90fd17981383e61d247b6d977acfa2",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "note": "All40 decoded phases of final equipped walk in production materials."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "old_actions": 191,
+        "matrix_error": 8.344650268554688e-07,
+        "finger_error": 1.2516975402832031e-06,
+        "length_error": 2.5387923335840057e-07,
+        "scale_error": 3.5762786865234375e-07
+      },
+      "limitations": "All 65 native key poses per complete loop; all191 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance.",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "report": {
+        "path": "art/sentinel/review/walk_free_swing_r48/saved_scene_audit.json",
+        "sha256": "9be54fdf3bb302c94f94142e6e53028f9b5473dbb2c2e7e02336a930469d0bb7"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "loop_error": 0.0,
+        "largest_key_step_deg": 11.493844896618397
+      },
+      "limitations": "Saved native65key continuity; dynamics/visual acceptance separate.",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "report": {
+        "path": "art/sentinel/review/walk_free_swing_r48/saved_scene_audit.json",
+        "sha256": "9be54fdf3bb302c94f94142e6e53028f9b5473dbb2c2e7e02336a930469d0bb7"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "body_hits": 0,
+        "arm_quiver_pairs": 0,
+        "bow_string_pairs": 0,
+        "sole_min_m": 0.0002508671022951603,
+        "plant_drift_m": 0.00021330806413674864
+      },
+      "limitations": "Every key and midpoint across complete R48 walk: selected dressed arm surfaces, capped torso containment, both arms/quiver, bow/string against body/back shield/quiver with 12cm grip exclusion; nonempty weighted boot-bottom selection, ankle plant drift in authored moving-ground frame. Not continuous collision, physical balance, cloth simulation, all leg/skirt contacts or live game acceptance.  Root metre-to-tile calibration is not proved by native previews.",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "report": {
+        "path": "art/sentinel/review/walk_free_swing_r48/audit.json",
+        "sha256": "f7ce1be18535aa39ad1645c3b95b0bdc924ef6e9671a61cc2abdf75c1be66238"
+      }
+    },
+    {
+      "category": "scope_preservation",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "protected_local_error": 7.217749953269958e-07,
+        "non_right_shoulder_arm_world_error": 1.1920928955078125e-06
+      },
+      "limitations": "Saved R47/R48 at every key/midpoint: all controls except clavicle_r/upperarm_r and all non-right-shoulder/arm world motion preserved. Actual shoulder-relative sagittal hand travel increases, narrow lateral offset under14cm from shoulder. Contacts/pixels and dynamics separate.",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "report": {
+        "path": "art/sentinel/review/walk_free_swing_r48/native_scope.json",
+        "sha256": "d060f8123b30b3f793b892f65858e2f1c5c869558bbab4e0c4fd38c834991577"
+      }
+    },
+    {
+      "category": "free_arm_motion",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "old_hand_forward_back_span_m": 0.059225067496299744,
+        "new_hand_forward_back_span_m": 0.2057623565196991,
+        "old_upperarm_forward_back_span_deg": 8.988402390651043,
+        "new_upperarm_forward_back_span_deg": 32.72904683393961,
+        "maximum_lateral_hand_offset_m": 0.12800616025924683,
+        "right_elbow_min_deg": 14.999873645979022,
+        "right_elbow_max_deg": 15.000678959235625
+      },
+      "limitations": "Saved R47/R48 at every key/midpoint: all controls except clavicle_r/upperarm_r and all non-right-shoulder/arm world motion preserved. Actual shoulder-relative sagittal hand travel increases, narrow lateral offset under14cm from shoulder. Contacts/pixels and dynamics separate.",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "report": {
+        "path": "art/sentinel/review/walk_free_swing_r48/native_scope.json",
+        "sha256": "d060f8123b30b3f793b892f65858e2f1c5c869558bbab4e0c4fd38c834991577"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "reviewer": "Codex complete decoded production pixel inspection,2026-10-04",
+    "observations": [
+      "Opened all40 decoded phases in six production views, matched before/after, four phase before/after extremes and four shield-hidden right-side diagnostic poses.",
+      "Right-side and quarter views show a clear continuous free right-arm arc: hand moves forward with left leg forward, lowers toward the hip at the opposite step, and returns smoothly. Actual shoulder-relative forward/back travel is0.205762m versus0.059225m in R47; saved upper-arm sagittal span32.729deg versus8.988deg.",
+      "Front/rear views retain a narrow carry through the entire cycle. The original soft15degree right elbow and straight wrist/finger pose remain; connected shoulder/upper-arm adjustment avoids torso intrusion without returning to the wide A-pose.",
+      "No shoulder snap, wrist flip, arm detachment or new body/head sway observed in these decoded phases. Left bow chain/grip, quiet trunk/head/hips, original leg/foot motion and1.2second cadence remain.",
+      "The original helmet, body armor, sleeve colors, belt, quiver, bow and diamond-pattern round shield remain. Shield-hidden images only aid visual review of the arm path; actual equipped views and contact checks are separate.",
+      "R47 received a request for more free-hand movement. Complete R48 walk awaits the author verdict; approved R45 sprint retains its separate approval."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "evidence": null
+  }
+}

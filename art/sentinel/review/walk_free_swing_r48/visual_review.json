@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+  "status": "reviewed",
+  "reviewer": "Codex complete decoded production pixel inspection,2026-10-04",
+  "views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter",
+    "game"
+  ],
+  "samples_per_view": 40,
+  "observations": [
+    "Opened all40 decoded phases in six production views, matched before/after, four phase before/after extremes and four shield-hidden right-side diagnostic poses.",
+    "Right-side and quarter views show a clear continuous free right-arm arc: hand moves forward with left leg forward, lowers toward the hip at the opposite step, and returns smoothly. Actual shoulder-relative forward/back travel is0.205762m versus0.059225m in R47; saved upper-arm sagittal span32.729deg versus8.988deg.",
+    "Front/rear views retain a narrow carry through the entire cycle. The original soft15degree right elbow and straight wrist/finger pose remain; connected shoulder/upper-arm adjustment avoids torso intrusion without returning to the wide A-pose.",
+    "No shoulder snap, wrist flip, arm detachment or new body/head sway observed in these decoded phases. Left bow chain/grip, quiet trunk/head/hips, original leg/foot motion and1.2second cadence remain.",
+    "The original helmet, body armor, sleeve colors, belt, quiver, bow and diamond-pattern round shield remain. Shield-hidden images only aid visual review of the arm path; actual equipped views and contact checks are separate.",
+    "R47 received a request for more free-hand movement. Complete R48 walk awaits the author verdict; approved R45 sprint retains its separate approval."
+  ],
+  "remaining_defects": [],
+  "author_review": "pending",
+  "limitations": "Discrete40phase production pixels and selected dressed arm/body containment, arm/quiver and bow/string contacts at129saved keys/midpoints; source preservation and native lengths/scales/support checked separately. No continuous collision, dynamics, cloth, every leg/skirt contact, inherited whole-quiver/body/shield clearance or live game/root-speed acceptance."
+}

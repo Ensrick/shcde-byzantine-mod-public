@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
-  "current_candidate_note": "R47 walking arms closer to sides; exact R46 spine/head/hip/leg/foot motion, reduced sway, posture/footwork/cadence and approved R45 sprint retained. Pending author walk verdict.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+  "current_candidate_note": "R48 clearer free right arm swing with narrow carry; left bow chain/grip, quiet body/head/feet/cadence and approved sprint retained. Pending author walk verdict.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "90% there. His arms are doing an A-pose while he walks. Bring them in more",
+  "request": "His free hand doesn't move much anymore",
   "changed_actions": [
-    "Sentinel_Walk_R47"
+    "Sentinel_Walk_R48"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
-  "preview": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/out/decoded_walk_front_complete.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_front_complete.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/out/decoded_walk_quarter_complete.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/walk_right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -494,11 +494,31 @@
       "review": "review/walk_arms_in_r47",
       "candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
       "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
-      "status": "pending_author_walk_visual_review",
+      "status": "author_requests_more_free_hand_walking_motion",
       "duration_s": 1.2,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-walk-arms-in-r47/case.json",
-      "scope": "Both walking arms closer to sides; only clavicle_l/r and upperarm_l/r locals change. Entire R46 non-shoulder/arm world motion and all other local controls,190 source actions including approved sprint and all source assets preserved."
+      "scope": "Both walking arms closer to sides; only clavicle_l/r and upperarm_l/r locals change. Entire R46 non-shoulder/arm world motion and all other local controls,190 source actions including approved sprint and all source assets preserved.",
+      "author_feedback": {
+        "date": "2026-10-04",
+        "action": "Sentinel_Walk_R47",
+        "candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
+        "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+        "author_words": "His free hand doesn't move much anymore",
+        "status": "author_requests_more_free_hand_walking_motion",
+        "scope": "Increase visible right-arm walking swing while retaining narrow carry and exact protected R47 motion. Complete walk approval remains pending; approved R45 sprint stays separate."
+      }
+    },
+    {
+      "action": "Sentinel_Walk_R48",
+      "review": "review/walk_free_swing_r48",
+      "candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+      "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "status": "pending_author_walk_visual_review",
+      "duration_s": 1.2,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-walk-free-swing-r48/case.json",
+      "scope": "Wider free-arm walking swing; only clavicle_r/upperarm_r locals change. Original elbow/wrist/fingers, all other local/world motion, left bow grip,191 source actions/assets including approved R45 sprint protected."
     }
   ],
   "status": "pending_author_walk_visual_review",
@@ -572,7 +592,7 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/walk_arms_in_r47",
+  "active_review": "review/walk_free_swing_r48",
   "animation_preview": "review/direct_up_r31/sentinel_bow_close_r31.gif",
   "animation_game_preview": "review/direct_up_r31/sentinel_bow_game_r31.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
@@ -676,9 +696,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/sentinel_walk_front_r47.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/sentinel_walk_right_r47.gif",
+  "current_candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_front_r48.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_right_r48.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -766,12 +786,12 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-04",
-    "action": "Sentinel_Walk_R46",
-    "candidate": "D:/CodexArtReviews/sentinel_walk_sway_arm_r46/Sentinel_Walk_Sway_Arm_R46.blend",
-    "candidate_sha256": "61c715dca3b10c68f7fec9cb1f5bd2f51ad41ffb7aeb0cd4707207d4cab05d35",
-    "author_words": "90% there. His arms are doing an A-pose while he walks. Bring them in more",
-    "status": "author_requests_both_walking_arms_closer_to_sides",
-    "scope": "Qualified90percent feedback, requiring arm correction; preserve R46 spine/head/hip/leg/foot motion and approved R45 sprint. Complete walk approval is pending."
+    "action": "Sentinel_Walk_R47",
+    "candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
+    "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+    "author_words": "His free hand doesn't move much anymore",
+    "status": "author_requests_more_free_hand_walking_motion",
+    "scope": "Increase visible right-arm walking swing while retaining narrow carry and exact protected R47 motion. Complete walk approval remains pending; approved R45 sprint stays separate."
   },
   "author_verdict_history": [
     {
@@ -935,6 +955,15 @@
       "author_words": "90% there. His arms are doing an A-pose while he walks. Bring them in more",
       "status": "author_requests_both_walking_arms_closer_to_sides",
       "scope": "Qualified90percent feedback, requiring arm correction; preserve R46 spine/head/hip/leg/foot motion and approved R45 sprint. Complete walk approval is pending."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Walk_R47",
+      "candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
+      "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+      "author_words": "His free hand doesn't move much anymore",
+      "status": "author_requests_more_free_hand_walking_motion",
+      "scope": "Increase visible right-arm walking swing while retaining narrow carry and exact protected R47 motion. Complete walk approval remains pending; approved R45 sprint stays separate."
     }
   ],
   "bow_continuity_refinement": {
@@ -1000,13 +1029,13 @@
     "actions": [
       "walk"
     ],
-    "action": "Sentinel_Walk_R47",
+    "action": "Sentinel_Walk_R48",
     "status": "ready_for_author_visual_review",
-    "review": "review/walk_arms_in_r47",
-    "candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
-    "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
-    "preview": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/sentinel_walk_r47.gif",
-    "preview_sha256": "70eb61dae2d844d73f570e0cabd06ef15b71eb59f8df9210fcc9016d7a27d8e2"
+    "review": "review/walk_free_swing_r48",
+    "candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+    "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_r48.gif",
+    "preview_sha256": "beacd72c9ce860595d58190f9378ff7b89adf63456300155d3122665c7b51ce1"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1113,6 +1142,15 @@
       "author_words": "90% there. His arms are doing an A-pose while he walks. Bring them in more",
       "status": "author_requests_both_walking_arms_closer_to_sides",
       "scope": "Qualified90percent feedback, requiring arm correction; preserve R46 spine/head/hip/leg/foot motion and approved R45 sprint. Complete walk approval is pending."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Walk_R47",
+      "candidate": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/Sentinel_Walk_Arms_In_R47.blend",
+      "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+      "author_words": "His free hand doesn't move much anymore",
+      "status": "author_requests_more_free_hand_walking_motion",
+      "scope": "Increase visible right-arm walking swing while retaining narrow carry and exact protected R47 motion. Complete walk approval remains pending; approved R45 sprint stays separate."
     }
   ],
   "bow_opening_refinement": {
@@ -1239,9 +1277,9 @@
     "run_preview_cycle_s": 0.6666666666666666,
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
-  "walking_action": "Sentinel_Walk_R47",
+  "walking_action": "Sentinel_Walk_R48",
   "running_action": "Sentinel_Sprint_R45",
-  "animation_walk_preview": "D:/CodexArtReviews/sentinel_walk_arms_in_r47/sentinel_walk_r47.gif",
+  "animation_walk_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_r48.gif",
   "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
   "walking_side_check": {
     "review": "review/sprint_r42/walk_side_measurement.json",
@@ -1447,5 +1485,41 @@
     "scope_samples": 129,
     "author_review": "pending",
     "unchanged": "Entire R46 non-shoulder/arm world motion, all other local controls, current gear, approved R45 sprint and all190 source actions/assets."
+  },
+  "walking_free_swing_correction": {
+    "review": "review/walk_free_swing_r48",
+    "source_action": "Sentinel_Walk_R47",
+    "source_scene_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+    "allowed_joints": [
+      "clavicle_r",
+      "upperarm_r"
+    ],
+    "recipe": {
+      "added_amplitude_deg": 12.0,
+      "forward_bias_deg": 0.0,
+      "additional_right_shoulder_protraction_deg": 8.0,
+      "small_upperarm_clearance_deg": 7.0,
+      "phase": "Same walking support phase: free right arm forward with left foot forward",
+      "allowed_local_joints": [
+        "clavicle_r",
+        "upperarm_r"
+      ],
+      "preserved": "All other local controls, all non-right-shoulder/arm world motion, narrow lateral hand offset from shoulder, original elbow/wrist/fingers/grip and191 source actions/assets."
+    },
+    "actual_motion_spans": {
+      "old": {
+        "hand_shoulder_y_m": 0.059225067496299744,
+        "hand_shoulder_z_m": 0.03763294219970703,
+        "upperarm_forward_deg": 8.988402390651043
+      },
+      "new": {
+        "hand_shoulder_y_m": 0.2057623565196991,
+        "hand_shoulder_z_m": 0.14282315969467163,
+        "upperarm_forward_deg": 32.72904683393961
+      }
+    },
+    "scope_samples": 129,
+    "author_review": "pending",
+    "unchanged": "Left bow chain/grip and all other protected local/world motion, original right elbow/wrist/fingers, body/head/feet/time, current gear and191 source actions/assets including approved R45 sprint."
   }
 }
