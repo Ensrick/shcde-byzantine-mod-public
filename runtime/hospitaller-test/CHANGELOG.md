@@ -1,0 +1,31 @@
+# Hospitaller Test Changelog
+
+## 0.1.3 (2026-10-05)
+
+- Add seventeen author-prepared Knight foot/shared recordings to exact local
+  Hospitaller test identities, including a coalesced editor placement bark.
+- Leave every mounted recording out of the installed package. Missing foot
+  ATKW1 temporarily uses foot ATKW2; the three dig-refusal slots share Moat1.
+- Compose with the installed managed voice API. ByzantinePreview remains the
+  single native speech owner; native carrier files and other plugins stay intact.
+- Validate WAV format, closed manifest and SHA256 before enabling custom speech.
+  Missing packs/API fall back to native speech without disabling the unit test.
+- Export and build only committed add-on source for installation, recording the
+  source commit and preserving the previous exact-owned package for rollback.
+- No outfit, animation, UI-position, stat or native combat timing changes in this
+  voice-only package. New team-colour/timing requests are recorded for review.
+
+## 0.1.2 (2026-10-05)
+
+- Move the compact placement button below Cheer, clearing the landscape control.
+- Remove the unused animation audition dropdown and its overrides.
+
+## 0.1.1 (2026-10-04)
+
+- Replace Unity JsonUtility with an explicit managed atlas parser and add extender metadata.
+- Provide the requested standalone placement button instead of a native troop tab.
+
+## 0.1.0 (2026-10-04)
+
+- Initial isolated exact-editor Swordsman-carrier test, fourteen frozen animation
+  banks, doubled HP/outgoing melee damage, native movement and combat cadence.

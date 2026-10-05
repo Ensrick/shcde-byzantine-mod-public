@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFrameworks>net8.0;net481</TargetFrameworks><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+  <ItemGroup><Compile Include="../src/Policy.cs" Link="Policy.cs"/><Compile Include="../src/Manifest.cs" Link="Manifest.cs"/><Compile Include="Tests.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="../src/VoicePolicy.cs" Link="VoicePolicy.cs"/><Compile Include="../src/VoicePack.cs" Link="VoicePack.cs"/><Compile Include="VoiceTests.cs"/></ItemGroup>
+  <PropertyGroup><ExtenderDir>C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition\BepInEx\plugins\000shcdese</ExtenderDir></PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
+    <Reference Include="System.Text.Json"><HintPath>$(ExtenderDir)\System.Text.Json.dll</HintPath></Reference>
+    <Reference Include="System.Memory"><HintPath>$(ExtenderDir)\System.Memory.dll</HintPath></Reference>
+    <Reference Include="System.Buffers"><HintPath>$(ExtenderDir)\System.Buffers.dll</HintPath></Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe"><HintPath>$(ExtenderDir)\System.Runtime.CompilerServices.Unsafe.dll</HintPath></Reference>
+    <Reference Include="System.Text.Encodings.Web"><HintPath>$(ExtenderDir)\System.Text.Encodings.Web.dll</HintPath></Reference>
+    <Reference Include="System.Threading.Tasks.Extensions"><HintPath>$(ExtenderDir)\System.Threading.Tasks.Extensions.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces"><HintPath>$(ExtenderDir)\Microsoft.Bcl.AsyncInterfaces.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
