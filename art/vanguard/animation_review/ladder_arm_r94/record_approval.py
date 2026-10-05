@@ -37,7 +37,7 @@ case = REPO / 'art/reference_workflow/cases/vanguard-ladder-arm-r94'
 d = read(case / 'case.json')
 d['author_review'] = e
 write(case / 'case.json', d)
-(case / 'NEXT.md').write_text('# R94 climb approved\n\nPreserve the exact scene and complete action. Remaining current-model reviews: ladder fall, deaths, victory, digging, pitch scooping, and javelin-kit carry/idles. Victory/dig require resolving the rejected Hoplite transfer before reuse. Native migration, eight-facing sprite export and installation remain separate.\n')
+(case / 'NEXT.md').write_text('# R94 climb approved\n\nPreserve the exact scene and complete action. Consult art/vanguard/animation_review/GAME_STATE_CHECKLIST.md for native coverage versus current-model reviews. Do not select a new action from the historical queue. Existing death sounds require no new recordings. Native migration, eight-facing sprite export and installation remain separate.\n')
 p = HERE / 'DESIGN.md'
 note = '\n## Author approval\n\n"Excellent! What else do we need?" approves the displayed complete R94 climb at the recorded scene hash. Preserve the corrected shoulder and grip. Native migration/export and in-game review remain pending.\n'
 s = p.read_text()
