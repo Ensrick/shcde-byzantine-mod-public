@@ -12,4 +12,18 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 | Voice lines ("icon" reworded to "banner") | sheets 2026-09-29; voice bank deployed 2026-10-02 by Codex | e640422, b3c209b; 9f921d6a, 2f6679ed | art/voices/ICON_BEARER.md | |
 | Recruit button and tab picture regenerated | INSTALLED with the full install 0.1.27 | e499bdc | receipt 5f0c3f1 | |
 
+## Animations on the current outfit (3D review, 2026-10-05)
+
+| Animation | State | Version | Evidence | Deferred |
+|---|---|---|---|---|
+| Alert idle: feet together, standard planted upright, stable cloak | 3D-APPROVED 2026-10-01 | R49 (on R47/R48) | review/cloak_stability_r49/; author: "Excellent!" | |
+| Attack-ready stance (start pose for the attacks) | 3D-APPROVED 2026-10-02 | R55 | review/attack_ready_r55/; accepted as the stab's start | a pose, not a loop |
+| Attack 1: stepping thrust (stab) | 3D-APPROVED 2026-10-02 | R61 | review/stab_r61/; author: "That's good, now a horizontal swing." | its own cloak fit was never fixed |
+| Attack 2: horizontal cut | 3D-APPROVED 2026-10-05 | body R82, banners R84D, cape R85W | R82: "That'll do"; R84D: "Excellent! Next"; R85W: "this actually looks good. Some clipping is unavoidable." | cape self-overlap in the cut folds and the loop join, waived by the author |
+| Attack 3 | TODO | | the author asked 2026-10-04 "is that all 3 attack animations?"; only two exist | |
+| Walk, run, relaxed idle, blessing, 3 deaths | REVIEW, old outfit | 2026-09-27 brass builds | installed art 0.1.18; never re-reviewed on the current outfit and cloth | |
+
+DESIGN.md still lists the Healer as the carrier, which has no melee states, so the attacks
+also need a carrier or runtime route before they can play in game.
+
 In-game ACCEPTED verdicts: none recorded here yet.
