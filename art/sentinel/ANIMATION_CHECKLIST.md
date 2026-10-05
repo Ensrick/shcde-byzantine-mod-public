@@ -1,12 +1,11 @@
 # Sentinel animation checklist
 
-**R51 axe chop PROPOSED, author review pending** ([round](review/axe_chop_r51/README.md)): the author-approved
-Vanguard R53 overhead cut on the Sentinel with his axe and round shield. Codex's R50 failed-fit trial is kept
-as evidence; see [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md).
+**R51 axe chop author-approved in 3D** (2026-10-05, "axe chop is good, what's next?"; [round](review/axe_chop_r51/README.md)).
+Next: standing rest / settle and return. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
 
 Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.json) and [approval receipts](CURRENT_REVIEW.json).
 
-**Next: axe swing. Two unit-specific deaths: melee and arrow.**
+**Next: standing rest. Two unit-specific deaths: melee and arrow.**
 
 | Animation | Status | Version / evidence |
 |---|---|---|
@@ -17,7 +16,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Downward draw / aim / release | Author-approved in 3D | Sentinel_Direct_Down_Bow_R31 |
 | Alert idle (bow up) | Author-approved in 3D | Sentinel_Alert_Idle_R38 |
 | Relaxed idle (bow down) | Author-approved in 3D | Sentinel_Alert_Idle_R39 |
-| Hand-axe swing (primary / alternate carrier blocks) | PROPOSED R51, author review pending | Sentinel_Axe_Chop_R51 |
+| Hand-axe swing (primary / alternate carrier blocks) | Author-approved in 3D | Sentinel_Axe_Chop_R51 |
 | Standing rest / settle and return (sit/rest block) | Current Sentinel review pending | art/sentinel/standing_rest_report.json |
 | Celebration | Current Sentinel review pending | art/sentinel/celebrate_report.json |
 | Ladder climb up | Current Sentinel review pending | art/shared_motions/README.md |

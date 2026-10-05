@@ -1,4 +1,6 @@
-# R51 Sentinel axe chop: PROPOSED, author review pending
+# R51 Sentinel axe chop: 3D-APPROVED 2026-10-05
+
+Author: "axe chop is good, what's next?" Receipt: [approval.json](approval.json).
 
 Resumes the Sentinel from Codex's [hand-off](../../HANDOFF_TO_CLAUDE_2026-10-05.md)
 (6f547b51). The author's last direction: "Axes don't stab. Let's see your attempt at

@@ -557,7 +557,7 @@
       "coverage": "17 fitted-key equipped trials and six-pose hypotheses; no saved candidate, native audits, complete playback or author verdict."
     }
   ],
-  "status": "r51_axe_chop_proposed_pending_author_review",
+  "status": "r51_axe_chop_approved_next_standing_rest",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -608,16 +608,8 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-05",
-    "action": "Sentinel_Hit_R49",
-    "status": "withdrawn_out_of_scope",
-    "required": false,
-    "author_words": "What? Are you retarded? We've been doing this awhile and we have guidance, a list of animations we need. This is not one of them you idiot.",
-    "followup": "Are you tracking what's completed and what needs doing?",
-    "reason": "Measured Archer carrier explicitly has no hit or flinch state. Agent selected an unrequired action without consulting the existing list.",
-    "authority": "art/hoplite/CARRIER_ARCHER.md#summary",
-    "preservation": "Archive R49 files and technical evidence; do not treat this scope correction as a quality approval or rejection. Approved R48 is the next-action baseline.",
-    "candidate": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
-    "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6"
+    "action": "Sentinel_Axe_Chop_R51",
+    "words": "axe chop is good, what's next?"
   },
   "timing": "Both complete native60fps actions200frames3.3167s; height reached during raise/draw,0.6s adjustment removed; carrier/game timing unverified.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
@@ -1104,17 +1096,9 @@
   },
   "next_review": {
     "actions": [
-      "melee_swing"
+      "standing_rest"
     ],
-    "status": "proposed_pending_author_review",
-    "review": "review/axe_chop_r51",
-    "action": "Sentinel_Axe_Chop_R51",
-    "native_candidate": "D:/CodexArtReviews/sentinel_axe_chop_r51/Sentinel_Axe_Chop_R51.blend",
-    "native_candidate_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
-    "motion_source": "Vanguard_Mild_Elbow_Extension_Cut_R53 (author-approved 2026-10-02) transferred 1:1, same rig",
-    "previews": "D:/CodexArtReviews/sentinel_axe_chop_r51/sentinel_axe_chop_r51.gif and per-view GIFs",
-    "known_limits": "10-85 arm/body checker pairs per sample (armpit seam when raised, helmet skirt at top of raise, underarm at guard); axe/shield/quiver 0 at 129 saved samples",
-    "by": "Claude Code (Opus 5.5), 2026-10-05",
+    "status": "preparing",
     "authority": "ANIMATION_CHECKLIST.json"
   },
   "upward_shooting": {
@@ -1859,5 +1843,26 @@
       "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md": "292372ed5046a167fc04cd192e0d22252524248cb4a68bcf3ba65422d77491ef"
     },
     "resumed": "2026-10-05, Claude Code (Opus 5.5)"
+  },
+  "approved_axe_chop": {
+    "date": "2026-10-05",
+    "action": "Sentinel_Axe_Chop_R51",
+    "review": "review/axe_chop_r51",
+    "candidate": "D:/CodexArtReviews/sentinel_axe_chop_r51/Sentinel_Axe_Chop_R51.blend",
+    "candidate_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+    "source_review_commit": "aec6eb56",
+    "preview": {
+      "path": "D:/CodexArtReviews/sentinel_axe_chop_r51/sentinel_axe_chop_r51.gif",
+      "sha256": "3e9e21f7e74a62b7b9c14f29ae69115f17f4a6042ced68d3d3ea9832b8603a0d",
+      "duration_ms": 1600,
+      "also_shown": [
+        "sentinel_axe_chop_quarter_r51.gif",
+        "sentinel_vs_vanguard_r51.gif",
+        "sentinel_axe_chop_game_r51.gif"
+      ]
+    },
+    "author_words": "axe chop is good, what's next?",
+    "status": "author_approved",
+    "scope": "Approval of the displayed complete R51 axe chop (guard, raise, downstroke, follow-through, return) with current appearance, axe and forearm shield. Residual arm/body contacts listed in README were disclosed. Carrier block mapping (primary/alternate), sprites, deployment and live-game acceptance remain separate."
   }
 }

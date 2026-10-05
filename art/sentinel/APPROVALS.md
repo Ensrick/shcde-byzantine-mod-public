@@ -27,3 +27,4 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 In-game ACCEPTED verdicts: none recorded here yet.
 
 | Complete current-look walking loop | 3D-APPROVED 2026-10-04 | Sentinel_Walk_R48 / d4f37870 | review/walk_free_swing_r48/approval.json; author: "That's good enough, next" | sprites, timing/root calibration, installation and live acceptance |
+| Axe chop (melee swing) | 3D-APPROVED 2026-10-05 | Sentinel_Axe_Chop_R51 / aec6eb56 | review/axe_chop_r51/approval.json; author: "axe chop is good, what's next?" | carrier block mapping, sprites, installation and live acceptance |
