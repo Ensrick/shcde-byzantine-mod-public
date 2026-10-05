@@ -26,6 +26,11 @@ sp.loader.exec_module(r51)
 r50, a, n, root = r51.r, r51.a, r51.n, r51.root
 root.old.show = r50.oldshow  # undo R50's melee override: bow-mode renderer
 
+_sp = importlib.util.spec_from_file_location('r52_axe_scale', HERE / 'axe_scale.py')
+axe_scale = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(axe_scale)
+SMALL = '--full-size' not in sys.argv   # author 2026-10-05: make the axe smaller
+
 MEDIA = Path('D:/CodexArtReviews/sentinel_belt_axe_r52')
 OUT = MEDIA / 'out'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -34,7 +39,7 @@ ACTIONS = ('Sentinel_Walk_R48', 'Sentinel_Sprint_R45', 'Sentinel_Alert_Idle_R38'
            'Sentinel_Rear_Foot_Bow_R27', 'Sentinel_Direct_Up_Bow_R31', 'Sentinel_Direct_Down_Bow_R31')
 SAMPLES = 24
 BELT_Y = (0.10, 0.22)      # pelvis-space height band of the belt line
-LOOP_Z = 0.44              # axe-local height on the haft that sits at the belt (head starts at 0.47)
+LOOP_Z = axe_scale.loop_z() if SMALL else 0.44   # haft height at the belt, just under the head
 CLEAR = 0.030              # haft centre outside the cuirass surface, metres
 ANGLES = (35, 50, 65)      # round the waist from front centre toward his right
 BITS = ('forward', 'back')
@@ -52,6 +57,8 @@ def read(name):
 def setup():
     sen = a.setup()
     sen.axe = bpy.data.objects['Sentinel_Hand_Axe']  # the author's iedalton axe, worn by setup
+    if SMALL:
+        axe_scale.apply(sen.axe)
     return sen
 
 
@@ -112,9 +119,11 @@ def mount(sen, p0, angle, bit, tilt, clear=CLEAR, rake=0):
     if rake:
         # Haft bottom raked back along the belt toward his side (about the radial axis).
         back = Vector((-math.cos(th), 0.0, -math.sin(th)))
-        r1 = Matrix.Rotation(math.radians(rake), 3, radial) @ z
-        r2 = Matrix.Rotation(-math.radians(rake), 3, radial) @ z
-        z = r1 if (-r1).dot(back) > (-r2).dot(back) else r2
+        # Positive rake sends the haft bottom back toward his side, negative forward.
+        r1 = Matrix.Rotation(math.radians(abs(rake)), 3, radial) @ z
+        r2 = Matrix.Rotation(-math.radians(abs(rake)), 3, radial) @ z
+        toward = back if rake > 0 else -back
+        z = r1 if (-r1).dot(toward) > (-r2).dot(toward) else r2
     x = (side - z * side.dot(z)).normalized()
     y = z.cross(x)
     belt = Vector(d) * (radius + clear) + Vector((0, top, 0))
@@ -625,6 +634,54 @@ def anchor_record():
     print('R52 ANCHOR', data['anchor_rest_object_space'], len(me.vertices), flush=True)
 
 
+def diag():
+    """Per-object contacts over the walk for one fit: belt.py -- diag <file> <key>."""
+    args = [x for x in sys.argv[sys.argv.index('--') + 2:] if not x.startswith('--')]
+    fit = read(args[0])['fits'][args[1]]
+    sen = setup()
+    sen.tt.rotation_euler.z = 0
+    objs = targets(sen)
+    play(sen, 'Sentinel_Alert_Idle_R39', 0.0)
+    holder = BeltRigid(sen, Matrix(fit['mount']))
+    for action in ('Sentinel_Walk_R48',):
+        for j in range(16):
+            t = j / 16
+            play(sen, action, t)
+            trees = sample_trees(sen, objs)
+            w, _ = holder.world()
+            tree, world = axe_tree(sen, w)
+            out = {}
+            for nme, tr in trees.items():
+                pairs = tree.overlap(tr)
+                if pairs:
+                    zs = [sum((sen._axe_local[0][i] for i in sen._axe_local[1][a]), Vector()).z / 3 for a, _ in pairs]
+                    out[nme] = (len(pairs), round(min(zs), 2), round(max(zs), 2))
+            print('R52 DIAG', args[1], round(t, 3), out, flush=True)
+
+
+def stills():
+    """Relaxed-idle stills for several fits: belt.py -- stills <file> <key> [<key> ...]."""
+    args = [x for x in sys.argv[sys.argv.index('--') + 2:] if not x.startswith('--')]
+    data = read(args[0])
+    sen = setup()
+    belt = belt_object(sen)
+    root.OUT = OUT
+    for key in args[1:]:
+        fit = data['fits'][key]
+        sen.tt.rotation_euler.z = 0
+        p = play(sen, 'Sentinel_Alert_Idle_R39', 0.0)
+        holder = BeltRigid(sen, Matrix(fit['mount']))
+        w, _ = holder.world()
+        m = tt_local(sen, w)
+        sen.rig.animation_data.action = None
+        f = a.frame(sen, p, 'walk', 0)
+        f['phase'] = 1
+        for view, angle in (('front', 0), ('right', 90), ('quarter', 45), ('rear', 180)):
+            belt.matrix_basis = m
+            root.render(sen, f, f'pos_{key}_{view}', angle)
+        print('R52 STILL', key, flush=True)
+
+
 def chosen_angle():
     sw = read('sweep.json')
     ok = [int(a_) for a_, r in sw['report'].items() if sum(r['hard'].values()) == 0]
@@ -795,4 +852,4 @@ def render():
 
 
 if __name__ == '__main__':
-    {'fit': fit, 'rest': rest, 'swing': swing, 'sweep': sweep, 'swing2': swing2, 'render2': render2, 'sweep3': sweep3, 'render3': render3, 'anchor_record': anchor_record, 'render': render}[sys.argv[sys.argv.index('--') + 1]]()
+    {'fit': fit, 'rest': rest, 'swing': swing, 'sweep': sweep, 'swing2': swing2, 'render2': render2, 'sweep3': sweep3, 'render3': render3, 'anchor_record': anchor_record, 'diag': diag, 'stills': stills, 'render': render}[sys.argv[sys.argv.index('--') + 1]]()

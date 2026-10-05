@@ -755,3 +755,5 @@ Sentinel author scope and Claude handoff,2026-10-05: the author requires axe swi
 Sentinel axe chop and rest block, 2026-10-05: the author approved the R51 axe chop, the Vanguard's approved R53 overhead cut carried over with the Sentinel's hand axe and the round shield on his forearm ("axe chop is good, what's next?"). For the Archer sit/rest block (slots 704-718) the author wants no separate standing rest: "We already have a rest idle. He just holds it down by his side." The block reuses the approved R39 relaxed idle (bow held down at his side); no new rest motion is authored.
 
 Sentinel belt axe, 2026-10-05 (author): "That axe also needs to hang from his belt right side front when the bow is out." In bow mode the hand axe hangs from the belt at his right front; in melee it is in his right hand.
+
+Sentinel belt axe review, 2026-10-05 (author, on R52): "The axe position needs to be closer to the quiver"; "I think the axe is too big too" / "Make it smaller". The axe size applies to both the belt carry and the melee chop.
