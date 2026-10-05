@@ -36,3 +36,8 @@ recipes are retained; no desktop control or game launch was performed.
 Reproduction: follow the README and manifest in each design directory.
 R36 extends the finish process with semantic plate-region guards so brass
 cannot be mistaken for gold by the older silver recoloring branch.
+
+R38 adds a separate cavalry-kit fitting candidate on the darker red/gold R37
+model: native matching sabre scabbard, Border Rider bow and R12 riding quiver,
+fitted leather bow case. All previous finish checkpoints remain unchanged.
+See `design_r38/README.md` for private native bow injection and the kit review.

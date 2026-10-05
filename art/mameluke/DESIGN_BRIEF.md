@@ -2,6 +2,16 @@
 
 ## Current author direction
 
+**2026-10-04, R38 carried archery kit:** author approves the latest darker
+ruddy red and requests a matching sabre scabbard, bow, bow case and quiver.
+Reuse the Border Rider's native cavalry bow and refined riding quiver.
+This supersedes the earlier no-bow ART brief below; it does not yet define
+ranged gameplay, stats or actions. R38 is a separate static kit fitting on
+R37 gold, with exact original sabre/scabbard scale and no body/hand/pose edits.
+Latest candidate, source receipts, preservation/contact checks and actual
+multi-angle review are in `art/mameluke/design_r38/`. Other armor finishes
+remain preserved; propagate the equipment after placement review.
+
 **2026-10-04, R31 subdued trouser ivory:** darken the white motifs on the pants
 and give the trouser fabric the same woven texture as the turban/sash. Use the
 existing packed R27 AI bitmap in the 3D trouser shader; preserve patterned gold
