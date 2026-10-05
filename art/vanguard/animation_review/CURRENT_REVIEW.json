@@ -3200,13 +3200,14 @@
     "sha256": "ea1799dbfacd0f7396c207389652b8ac3c39f7694b07050e11e6c7405abab5e4",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R95_Guided_Bullet_Arrow_Death",
-    "status": "Complete three-angle guided ragdoll arrow-death preview checked; author review pending. Not exported or installed.",
+    "status": "Author approved the motion 2026-10-05; requested visible blood on the final frame (R96) and a 3-javelin kit version (R97). Not exported or installed.",
     "preview_gifs": [
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_front_quarter_r95.gif",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_side_r95.gif",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_rear_quarter_r95.gif"
     ],
-    "author_review": "pending_complete_arrow_death",
+    "author_review": "accepted_complete_arrow_death_motion",
+    "approval": "death_arrow_r95/approval.json",
     "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
     "source_sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
     "body_method": "Reuse existing guided UAL1 onset and constrained Bullet body trajectory on exactly matching rest bones. Current carry arms blend into physical fall over frames 0..12. Not a new body simulation.",
