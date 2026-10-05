@@ -592,5 +592,51 @@
       "verdict": "Excellent, next!",
       "scope": "Shown rightward riding action; other aim/horse headings remain pending."
     }
+  },
+  "riding_rear_right_review": {
+    "review": "art/border_rider/review/riding_rear_right_r83/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/riding_rear_right_r83.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_riding_rear_right_r83.py",
+    "loop_probe": "art/border_rider/candidates/shared_mount/probe_riding_loop_r83.py",
+    "baseline": "Complete R80 curve/horse source; accepted R80/R81/R82 riding and R79 stationary rear remain protected",
+    "aim": "rear_right",
+    "relative_aim_degrees": -135,
+    "status": "R83 complete rear-right riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "coverage": "120 complete primary native poses plus15 at three extra gait offsets; five fresh seam samples;240 native frames from fixed side/game cameras. Complete phase banks, matched R82/R83 phases and native full-draw images inspected.",
+    "turn_rule": "Bounded120-degree trunk turn with15 degrees of paired native arm aim. Common bow/wrist target block, calibrated complete arm chains, original finger bases and source-relative forearm twist. No world-space outward roll or independent shield turn.",
+    "max_torso_turn_deg": 120.0,
+    "max_common_reach_correction_m": 0.0,
+    "max_hand_target_error": 1.6689300537109375e-06,
+    "max_original_finger_local_error": 1.039355993270874e-06,
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "contact_coverage": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 94,
+      "horse": 0
+    },
+    "shield_torso_contact_regression_pass": true,
+    "shield_torso_baseline_sha256": "0cf92d8379c51fad58c3a13ebe1c90735224bc8b341fa30b0989cb6143e43e8c",
+    "native_fps": 30,
+    "frame_count": 120,
+    "duration_seconds": 4,
+    "shot_seconds": 3.6,
+    "horse_cycle_seconds": 0.8,
+    "release_seconds": 2.05,
+    "loop_pose_error": 1.5497207641601562e-06,
+    "pending": [
+      "Author playback review of this rear-right riding action",
+      "Other firing directions and horse facings",
+      "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
+      "Mantle/cloth, coats/loadouts and transitions",
+      "Runtime timing/release events, sprite export and installation"
+    ]
   }
 }
