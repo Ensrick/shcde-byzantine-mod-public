@@ -1,6 +1,6 @@
 # R54 canter: real headwind on the cape and plume
 
-Status: **PROPOSED** (Claude, 2026-10-05). Author 3D review pending; not installed. Supersedes R53's cape and plume; R53 gait, rider, horse and heavy barding are reused unchanged.
+Status: **3D-APPROVED** shown clip (author 2026-10-05: "That's good, I like it.", [author_approval.json](author_approval.json)); not installed. Supersedes R53's cape and plume; R53 gait, rider, horse and heavy barding are reused unchanged.
 
 ## Author correction (R53 review, 2026-10-05)
 
