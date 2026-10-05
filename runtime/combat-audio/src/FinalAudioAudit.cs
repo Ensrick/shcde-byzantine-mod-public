@@ -13,6 +13,7 @@ namespace ByzantineCombatAudio
     {
         private delegate void OneShot(AudioSource source, AudioClip clip, float volume);
         private readonly ManualLogSource log;
+        private readonly CombatDiagnostics diagnostics;
         private readonly Dictionary<int, string> fingerprints = new Dictionary<int, string>();
         private readonly Dictionary<string, int> counts = new Dictionary<string, int>();
         private Hook hook;
@@ -22,7 +23,7 @@ namespace ByzantineCombatAudio
         private readonly int[] bowCounts = new int[8];
         private readonly int[] shieldCounts = new int[7];
         [ThreadStatic] private static Expected current;
-        internal FinalAudioAudit(ManualLogSource log) { this.log = log; }
+        internal FinalAudioAudit(ManualLogSource log, CombatDiagnostics diagnostics = null) { this.log = log; this.diagnostics = diagnostics; }
 
         internal void Install()
         {
@@ -35,6 +36,7 @@ namespace ByzantineCombatAudio
             original = hook.GenerateTrampoline<OneShot>();
             hook.Apply();
             installed = true;
+            diagnostics?.Sink.Record("final_hook_armed");
             log.LogInfo("Final audio audit armed at AudioSource.PlayOneShot; counters represent Unity dispatch, not speaker output.");
         }
 
@@ -77,6 +79,7 @@ namespace ByzantineCombatAudio
         private void Observe(AudioSource source, AudioClip clip, float volume)
         {
             original(source, clip, volume); // Original final audio call exactly once, with untouched parameters.
+            diagnostics?.Final(source, clip, volume); // Every final call, including clips outside the legacy whitelist.
             try
             {
                 if (clip == null) return;

@@ -1,5 +1,21 @@
 # Combat audio changelog
 
+## 0.1.6 (2026-10-04)
+
+- Add complete event-level JSONL diagnostics for the reported bang across any
+  attacker/defender: all melee matchups, native banks, every SFX request and final
+  Unity one-shot, unknown clip names, short PCM fingerprints, timing/repeats and
+  nominal overlap counts. Exact custom shield origins and rejection/skip reasons
+  connect chance decisions to actual playback. Native unit associations remain
+  explicitly unknown after the positional queue loses IDs.
+- Bounded nonblocking background writer, periodic per-clip totals, explicit
+  overflow/error reporting, normal-quit drain and offline JSON report tool.
+- State: PROPOSED; Release build passes with zero warnings/errors; 8,000 concurrent
+  writer events, JSON locale/escaping, loss accounting, repeat/overlap expiry and
+  installed bank signatures pass, alongside production audio checks. Two offline
+  report replay tests pass. Committed installation pending. Sound behavior
+  is unchanged; repeated bang diagnosis and listening fix remain unresolved.
+
 ## 0.1.5 (2026-10-04)
 
 - Trace the author's report of a shield bang on every hit with one repeated sound.

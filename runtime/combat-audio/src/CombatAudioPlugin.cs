@@ -7,7 +7,7 @@ using System.IO;
 
 namespace ByzantineCombatAudio
 {
-    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.5")]
+    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.6")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
@@ -18,6 +18,7 @@ namespace ByzantineCombatAudio
         private static MeleeHurtRoute route;
         private static BowShotAudioRuntime bows;
         private static FinalAudioAudit audit;
+        private static CombatDiagnostics diagnostics;
         private static RangedHurtRoute ranged;
         private static SwordShieldAudioRuntime shields;
         private static ManualLogSource log;
@@ -42,7 +43,10 @@ namespace ByzantineCombatAudio
 
         private static void Install(IntPtr module, ReadOnlySpan<byte> image)
         {
-            audit = new FinalAudioAudit(log);
+            try { diagnostics = new CombatDiagnostics(log, chance.Value, shieldChance.Value); diagnostics.Install(); }
+            catch (Exception ex) { log.LogWarning("Full combat diagnostic setup incomplete: " + ex); }
+            CombatAudioDriver.Run(() => { shields?.Tick(); diagnostics?.Tick(); }, () => diagnostics?.Dispose());
+            audit = new FinalAudioAudit(log, diagnostics);
             try { audit.Install(); }
             catch (Exception ex) { log.LogWarning("Final audio dispatch audit unavailable: " + ex.Message); }
             try
@@ -59,9 +63,8 @@ namespace ByzantineCombatAudio
             try
             {
                 string folder = Path.GetDirectoryName(typeof(CombatAudioPlugin).Assembly.Location);
-                shields = new SwordShieldAudioRuntime(log, Path.Combine(folder, "ShieldHits.dat"), shieldChance.Value, audit);
+                shields = new SwordShieldAudioRuntime(log, Path.Combine(folder, "ShieldHits.dat"), shieldChance.Value, audit, diagnostics);
                 shields.Install();
-                CombatAudioDriver.Run(() => shields?.Tick());
             }
             catch (Exception ex)
             { shields?.Dispose(); shields = null; log.LogWarning("Optional shield contacts unavailable; native blade audio retained: " + ex.Message); }

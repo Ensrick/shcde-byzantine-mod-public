@@ -188,7 +188,7 @@ try {
         installedAt = (Get-Date -Format o)
         dll = $dllTarget
         dllSha256 = $candidateHash
-        version = '0.1.5'
+        version = '0.1.6'
         sourceCommit = $sourceId
         buildFolder = $buildRelative
         config = $config
@@ -200,6 +200,7 @@ try {
         shield = [ordered]@{ path = $shieldTarget; sha256 = $shieldHash; clips = 7; defaultPercent = 50; scope = 'additional shield contact on confirmed nonfatal sword or axe damage against actual shield equipment'; activation = 'next game start; listening pending' }
         rangedHurt = [ordered]@{ rate = 'same NonfatalMeleeHurtPercent config as melee'; scope = 'ordinary nonfatal native projectile pain; arrows, bolts, sling stones and other projectiles'; siteRva = '0x19376c'; liveActivation = 'pending next game start' }
         finalAudit = 'AudioSource.PlayOneShot: expected/actual bow clip identity, PCM readback, volume/pan and final counts; live evidence pending'
+        diagnostics = [ordered]@{ version = '0.1.6'; directory = 'BepInEx/diagnostics/combat-audio'; scope = 'all melee matchups, sound banks, SFX requests and final OneShot clips'; eventLimit = 500000; queueCapacity = 32768; nativeUnitAssociation = 'not inferred from timing'; activation = 'next game start; capture pending' }
         validation = @('release build: zero warnings/errors', 'native DLL and complete sound function audit passed',
             'vocal/siege/silent classification and 0-100 percentage checks passed',
             'private RNG sample: 249509 of 1000000 at 25%', 'other BepInEx files unchanged by SHA256',
@@ -234,7 +235,7 @@ try {
     if (Test-Path -LiteralPath $pendingPath) { Remove-Item -LiteralPath $pendingPath }
     $pendingPath = Join-Path $PSScriptRoot 'out\audio_update_pending.json'
     if (Test-Path -LiteralPath $pendingPath) { Remove-Item -LiteralPath $pendingPath }
-    Write-Output "INSTALLED: combat audio 0.1.5; four native + four custom bow choices; hurt chance $($receipt.configuredHurtPercent)%; armor group correction=$FixArmorSelection. Protected files, existing config, sound packs and native DLL unchanged. Live acceptance pending next game start."
+    Write-Output "INSTALLED: combat audio 0.1.6; four native + four custom bow choices; hurt chance $($receipt.configuredHurtPercent)%; armor group correction=$FixArmorSelection. Protected files, existing config, sound packs and native DLL unchanged. Live acceptance pending next game start."
 } catch {
     if ($FixArmorSelection) {
         Copy-Item -LiteralPath (Join-Path $backup 'ByzantineUnits.dll') -Destination $unitsDllTarget -Force

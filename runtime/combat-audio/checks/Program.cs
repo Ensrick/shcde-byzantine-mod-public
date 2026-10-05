@@ -132,3 +132,4 @@ var fieldSignature=metadata.GetBlobReader(field.Signature);
 Check(fieldSignature.ReadByte()==6 && fieldSignature.ReadByte()==0x1d && ClassName(ref fieldSignature)=="UnityEngine.AudioSource" && fieldSignature.RemainingBytes==0,"native SFX channel array metadata");
 Console.WriteLine("PASS: installed managed playSFX and SFX-channel field signatures match the hook without loading game code.");
 ContactChecks.Run(args[2],args[3]);
+DiagnosticsChecks.Run();

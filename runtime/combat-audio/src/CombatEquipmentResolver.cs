@@ -42,16 +42,22 @@ namespace ByzantineCombatAudio
         }
 
         internal CombatEquipment Resolve(int id, uint global, int type, int shieldHealth)
+            => Resolve(id, global, type, shieldHealth, out _);
+
+        internal CombatEquipment Resolve(int id, uint global, int type, int shieldHealth, out string identity)
         {
+            identity = "stock:" + type;
             if (units != null && (type == 22 || type == 27 || type == 28 || type == 76 || type == 79 || type == 82))
             {
                 object owner = placement.GetValue(null);
-                if (owner == null) return default; // An optional owner loading/unloading cannot masquerade as stock.
+                if (owner == null) { identity = "owner-unavailable"; return default; }
                 object[] args = { id, 0, null, 0, 0 };
                 if ((bool)readTag.Invoke(owner, args))
                 {
-                    if ((uint)(int)args[1] != global) return default;
-                    return SwordShieldPolicy.Tagged((string)key.GetValue(args[2], null), (string)loadout.GetValue(args[2], null));
+                    if ((uint)(int)args[1] != global) { identity = "stale-identity"; return default; }
+                    string unitKey = (string)key.GetValue(args[2], null), unitLoadout = (string)loadout.GetValue(args[2], null);
+                    identity = unitKey + (unitLoadout == null ? "" : ":" + unitLoadout);
+                    return SwordShieldPolicy.Tagged(unitKey, unitLoadout);
                 }
             }
             if (preview != null && (type == 25 || type == 74))
@@ -59,12 +65,15 @@ namespace ByzantineCombatAudio
                 FieldInfo field = type == 25 ? hoplites : borderRiders;
                 MethodInfo method = type == 25 ? readHoplite : readBorder;
                 object owner = field.GetValue(null);
-                if (owner == null) return default;
+                if (owner == null) { identity = "owner-unavailable"; return default; }
                 object[] args = { id, 0, false };
                 method.Invoke(owner, args);
                 if ((bool)args[2])
+                {
+                    identity = (uint)(int)args[1] == global ? (type == 25 ? "byzantine:hoplite" : "byzantine:border_rider") : "stale-identity";
                     return (uint)(int)args[1] == global
                         ? SwordShieldPolicy.Tagged(type == 25 ? "byzantine:hoplite" : "byzantine:border_rider", null) : default;
+                }
             }
             return SwordShieldPolicy.Stock(type, shieldHealth);
         }
