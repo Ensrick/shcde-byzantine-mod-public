@@ -134,7 +134,7 @@
       0.002
     ],
     "coverage": "One forward relative aim, one galloping horse heading;120 complete primary samples and15 phases at three additional gait-clock offsets;240 native672-pixel images in side and game-angle cameras. Five fresh seam samples. Full phase banks and selected native entry/draw views inspected.",
-    "status": "R80 forward riding shot ready for author playback review,2026-10-04. Pose/source/media checks and fresh loop check pass. No export or installation.",
+    "status": "Shown R80 forward riding shot accepted by author on 2026-10-04: Looking good, next. Acceptance covers the shown forward riding action only. No export or installation.",
     "native_fps": 30,
     "frame_count": 120,
     "duration_seconds": 4,
@@ -148,14 +148,19 @@
     "contact_coverage": "Sampled shield/bow/string/arrow/horse contacts zero. Inherited entry/rest torso observations max94 retained, not called zero. Slung-spear overlap and occluded anatomy not newly certified.",
     "loop_pose_error": 1.5497207641601562e-06,
     "pending": [
-      "Author playback review of forward riding shot",
       "Other firing directions and horse facings",
       "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
       "Mantle and action cloth baking",
       "Other loadouts/coats and transitions",
       "Runtime shot/recovery timing and release-event integration; preview timing does not set unit stats",
       "Sprite export and installation"
-    ]
+    ],
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "Looking good, next",
+      "scope": "Shown forward riding shot; other firing/horse headings remain pending."
+    }
   },
   "shooting_directions_review": {
     "review": "art/border_rider/review/shoot_forearm_r79/README.md",
