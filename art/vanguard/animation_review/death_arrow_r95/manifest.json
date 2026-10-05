@@ -1,0 +1,163 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\vanguard_arrow_death_r95.blend",
+  "sha256": "ea1799dbfacd0f7396c207389652b8ac3c39f7694b07050e11e6c7405abab5e4",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R95_Guided_Bullet_Arrow_Death",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+  "source_sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+  "source_pose_frame": 1,
+  "physics_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r2\\death_back_arrow.json",
+  "physics_source_sha256": "32816a874c6d6cd556cb5ddbcf0ab50881751cfb3b63d1dc858dcb0bc50349d0",
+  "physics_receipt_sha256": "5086c20e46d35b5535edab83b2bd5fae3d72af9dc03c9940cb78f6170fd47338",
+  "body_method": "Reuse existing guided UAL1 onset and constrained Bullet body trajectory on exactly matching rest bones. Current carry arms blend into physical fall over frames 0..12. Not a new body simulation.",
+  "equipment_method": "Fresh static-mesh local coordinates, frozen release roll plus controlled outward tip, newly simulated Bullet drops; no body-equipment collision response.",
+  "original_fingers_preserved": true,
+  "rest_max_difference": 0,
+  "body_floor_max_lift_m": 0.010855034735053778,
+  "prop_floor_max_lift_m": {
+    "shield": 0.004066826323745772,
+    "sword": 0.002404763638973236
+  },
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled",
+  "native_phase_source_frames": [
+    0.0,
+    2.3684210526315788,
+    4.7368421052631575,
+    7.105263157894737,
+    9.473684210526315,
+    11.842105263157896,
+    14.210526315789474,
+    16.57894736842105,
+    18.94736842105263,
+    21.31578947368421,
+    23.68421052631579,
+    26.05263157894737,
+    28.42105263157895,
+    30.789473684210527,
+    33.1578947368421,
+    35.526315789473685,
+    37.89473684210526,
+    40.26315789473684,
+    42.63157894736842,
+    45.0,
+    51,
+    60,
+    70,
+    82
+  ],
+  "frames": [
+    0,
+    112
+  ],
+  "physics_fps": 30,
+  "arrow": {
+    "length_m": 0.44,
+    "embedded_m": 0.085,
+    "entry": [
+      -0.06806094944477081,
+      -0.07535901665687561,
+      1.2137130498886108
+    ]
+  },
+  "blood": "appears during settling, reaches full size at final frame",
+  "status": "Complete three-angle guided ragdoll arrow-death preview checked; author review pending. Not exported or installed.",
+  "author_review": "pending_complete_arrow_death",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_front_quarter_r95.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_side_r95.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_rear_quarter_r95.gif"
+  ],
+  "rejected_first_candidate": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\vanguard_arrow_death_r95.blend",
+    "sha256": "08b87fa8789515e7565f017120b8d9f660990363d5d7cae5c5da3e22926deea0",
+    "reason": "Independent reopening found wrong prop rotation modes for quaternion bake, arm-derived launch and floor penetration. Intake was also changed to static-mesh coordinates to avoid dependency-graph ambiguity."
+  },
+  "sheath": "Death-only copy rotates around upper belt anchor for floor clearance; original mesh/mount unchanged",
+  "pre_mode_fix": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\vanguard_arrow_death_r95.blend",
+    "sha256": "5ae08faeba055070e487d5c13abcec7e7bbd4aa7cab6b3ed0ae0b5c1308fe2a4"
+  },
+  "pre_guidance": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\vanguard_arrow_death_r95.blend",
+    "sha256": "7335099499d03970bfe872337f3d857d73d96c8b92bf376b95dc5f9fa9536965"
+  },
+  "shield_guidance": "Post-release +0.4m outward translation clears falling feet; post-impact equipment settle supersedes late Bullet wobble.",
+  "pre_settle": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\vanguard_arrow_death_r95.blend",
+    "sha256": "ec058acbceedcff039184e039b93474d8b5d47bc1ee7f59d74e196ec8c7e2371",
+    "reason": "Complete phase inspection shows excessive shield rocking after impact; not delivered as final."
+  },
+  "equipment_settle": {
+    "shield": {
+      "start_physics_frame": 24,
+      "held_from_frame": 44,
+      "flat_normal_world": [
+        -1.4901161193847656e-08,
+        5.960464477539063e-08,
+        -1.0000001192092896
+      ],
+      "target_matrix": [
+        [
+          0.3677440285682678,
+          -0.013178499415516853,
+          0.9298341870307922,
+          1.8209336996078491
+        ],
+        [
+          -0.9298571944236755,
+          0.007076931186020374,
+          0.36785367131233215,
+          -0.8096906542778015
+        ],
+        [
+          -0.011428279802203178,
+          -0.9998887777328491,
+          -0.009651723317801952,
+          0.07063847035169601
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "sword": {
+      "start_physics_frame": 24,
+      "held_from_frame": 44,
+      "flat_normal_world": [
+        3.3527612686157227e-08,
+        0.0,
+        0.9999999403953552
+      ],
+      "target_matrix": [
+        [
+          -0.9964463114738464,
+          -4.9215639563726654e-08,
+          -0.0842282846570015,
+          -0.9124641418457031
+        ],
+        [
+          0.08422833681106567,
+          -9.70279430134724e-08,
+          -0.9964457750320435,
+          -0.06386327743530273
+        ],
+        [
+          3.500315415294608e-08,
+          -1.000000238418579,
+          2.398470257958252e-07,
+          0.019500015303492546
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "kit": "sword_shield_default"
+}

@@ -1,0 +1,20 @@
+{
+  "correction": [
+    {
+      "name": "Vanguard_R95_Death_shield",
+      "before": "XYZ",
+      "after": "QUATERNION"
+    },
+    {
+      "name": "Vanguard_R95_Death_sword",
+      "before": "XYZ",
+      "after": "QUATERNION"
+    },
+    {
+      "name": "Vanguard_R95_Death_Scabbard",
+      "before": "XYZ",
+      "after": "QUATERNION"
+    }
+  ],
+  "reason": "Quaternion curves are ignored by Euler-mode death copies; floor checks using intended matrices alone did not verify playback."
+}

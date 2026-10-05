@@ -1,0 +1,170 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T05:59:50.354419+00:00",
+  "unit": "vanguard",
+  "action_family": "arrow_death",
+  "author_request": "Ok, let's see it. Use ragdolls and guidance. We have done many of these now.",
+  "source_appearance": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+    "sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+    "reason": "Approved R90 current-model carry/appearance; unchanged preservation checkpoint."
+  },
+  "source_motion": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r2\\death_back_arrow.json",
+    "sha256": "32816a874c6d6cd556cb5ddbcf0ab50881751cfb3b63d1dc858dcb0bc50349d0",
+    "method": "Reuse existing guided UAL1 onset and constrained Bullet body trajectory on exactly matching rest bones. Current carry arms blend into physical fall over frames 0..12. Not a new body simulation.",
+    "provenance": "Hoplite R2 guided UAL1 Death01 onset and constrained Bullet bake; R4 notes protect approved ranged R2. Adaptation independently checked; source is not evidence of universal quality."
+  },
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\vanguard_arrow_death_r95.blend",
+    "sha256": "ea1799dbfacd0f7396c207389652b8ac3c39f7694b07050e11e6c7405abab5e4",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R95_Guided_Bullet_Arrow_Death"
+  },
+  "allowed_changes": [
+    "New arrow death action",
+    "Original carry-arm blend into physical source fall",
+    "New Bullet equipment drops with outward shield guide",
+    "Death-only upper-belt-anchored sheath fit",
+    "Smaller chest arrow and late blood pool"
+  ],
+  "protected": [
+    "Original meshes, UVs, weights, materials/images, mounts, rest bones/scales and fingers",
+    "All earlier approved scenes and actions",
+    "Runtime code, atlases and installation"
+  ],
+  "visual_review": {
+    "sha256": "ea1799dbfacd0f7396c207389652b8ac3c39f7694b07050e11e6c7405abab5e4",
+    "status": "complete_phase_sequence_review",
+    "recorded_utc": "2026-10-05T05:58:53.641766+00:00",
+    "views": [
+      {
+        "view": "front_quarter",
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_front_quarter_r95.gif",
+        "gif_sha256": "675416c03776365abf3bacb3284f30f91342d50a837ffe531c9dd2fa4079c13a",
+        "frames": 24,
+        "durations_ms": [
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          1300
+        ],
+        "inspected_phase_sheets": [
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_front_quarter_1.jpg",
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_front_quarter_2.jpg",
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_front_quarter_3.jpg"
+        ],
+        "inspection": "Every phase in all three sheets visually inspected; GIF decoded pixels/durations verified by compose.py. Not a claim of tool playback."
+      },
+      {
+        "view": "side",
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_side_r95.gif",
+        "gif_sha256": "01d6d57af2b27fa0aa9622f851f6f98c2880c262f57bfe189e9b9cd1c2e6be76",
+        "frames": 24,
+        "durations_ms": [
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          1300
+        ],
+        "inspected_phase_sheets": [
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_side_1.jpg",
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_side_2.jpg",
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_side_3.jpg"
+        ],
+        "inspection": "Every phase in all three sheets visually inspected; GIF decoded pixels/durations verified by compose.py. Not a claim of tool playback."
+      },
+      {
+        "view": "rear_quarter",
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\vanguard_arrow_death_rear_quarter_r95.gif",
+        "gif_sha256": "cec9e551f06821020093b78bd50c9fa7834a7289a543c1fad6f6ad5b96c4d941",
+        "frames": 24,
+        "durations_ms": [
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          70,
+          80,
+          1300
+        ],
+        "inspected_phase_sheets": [
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_rear_quarter_1.jpg",
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_rear_quarter_2.jpg",
+          "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\review\\qa_rear_quarter_3.jpg"
+        ],
+        "inspection": "Every phase in all three sheets visually inspected; GIF decoded pixels/durations verified by compose.py. Not a claim of tool playback."
+      }
+    ],
+    "observations": [
+      "Current armor and helmet retained; no hand geometry/finger changes",
+      "Backward body fall settles supine with limbs clear in displayed views",
+      "Equipment separates during onset; guides suppress prolonged rocking and hold flat after impact",
+      "Smaller arrow remains chest-mounted and dark blood appears in the late settling poses"
+    ],
+    "scope": "Three-camera full 24-phase production-material review. Author verdict, eight-facing native export and game review remain pending."
+  },
+  "checks": [
+    "saved_checks.json",
+    "preservation.json"
+  ],
+  "author_review": "pending_complete_arrow_death",
+  "limits": "Sampled floor and named surface checks; no continuous mesh/anatomical certification. Body uses prior physics bake; equipment newly simulated and guided."
+}
