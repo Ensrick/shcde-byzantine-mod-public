@@ -1,0 +1,300 @@
+{
+  "variants": [
+    {
+      "finish": "ruddy_gold",
+      "trim": "gold",
+      "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r33\\Mameluke_warm_Alternating_Helmet_Gold_Eagles_R33.blend",
+      "source_sha256": "8cf3377ba5df502492986784454848dd0f504cc3475c4f27b4895cf480e23382",
+      "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r35\\Mameluke_Deep_Ruddy_Red_Gold_Trim_R35.blend",
+      "candidate_sha256": "7d8c8c75d75dc49c9bb955a6a8562ef0c0be0f6cc4f4bc6488a6dd5f5f71558d",
+      "changes": [
+        {
+          "original_material": "Mameluke_Darker_Ivory_Woven_Trousers_R31",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_Darker_Ivory_Woven_Trousers_R31",
+          "bindings": [
+            [
+              "Mameluke_Dark_Metal_Lamellar_R8",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+              1
+            ],
+            [
+              "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_bo",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel",
+          "bindings": [
+            [
+              "Cataphract_R6_Front_Quarter_Armor",
+              0
+            ],
+            [
+              "Cataphract_R7_Hind_Quarter_Armor",
+              0
+            ],
+            [
+              "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Helmet_Nongold_Palette_R8",
+              1
+            ],
+            [
+              "Helmet_Nongold_Palette_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_ne",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S",
+          "bindings": [
+            [
+              "Cataphract_R8_Fitted_Throat_Neck_Armor",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Helmet_Nongold_Palette_R8",
+              1
+            ],
+            [
+              "Helmet_Nongold_Palette_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_he",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_S.001",
+          "bindings": [
+            [
+              "Cataphract_R9_Joined_Poll_Face_Armor",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Helmet_Nongold_Palette_R8",
+              1
+            ],
+            [
+              "Helmet_Nongold_Palette_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Gold_Armor_Bindings_R15_limb",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_Gold_Armor_Bindings_R15_limb",
+          "bindings": [
+            [
+              "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+              0
+            ]
+          ],
+          "changed_inputs": []
+        },
+        {
+          "original_material": "Mameluke_warm_Alternating_Crown_R33",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_warm_Alternating_Crown_R33",
+          "bindings": [
+            [
+              "Mameluke_Lower_Helmet_R14",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Matching helmet steel R33",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_warm_Gold_Shield_Eagles_R33",
+          "candidate_material": "R35_Ruddy_gold_Mameluke_warm_Gold_Shield_Eagles_R33",
+          "bindings": [
+            [
+              "Mameluke_Seljuk_Eagle_Shield_R28",
+              0
+            ]
+          ],
+          "changed_inputs": []
+        }
+      ]
+    },
+    {
+      "finish": "ruddy_silver",
+      "trim": "silver",
+      "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r34\\Mameluke_warm_Silver_Trim_R34.blend",
+      "source_sha256": "a9f2ee345c8623ec9564b914869a1f06f8bc785844707909be2566e9e7ae2813",
+      "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r35\\Mameluke_Deep_Ruddy_Red_Silver_Trim_R35.blend",
+      "candidate_sha256": "347507c4aa7701214d47bc68fe582ab7e249c85f90bf792fc42f8abf7ba0c0a4",
+      "changes": [
+        {
+          "original_material": "R34_warm_Silver_Mameluke_Darker_Ivory_Woven_Trousers_R31",
+          "candidate_material": "R35_Ruddy_silver_R34_warm_Silver_Mameluke_Darker_Ivory_Woven_Tr",
+          "bindings": [
+            [
+              "Mameluke_Dark_Metal_Lamellar_R8",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+              1
+            ],
+            [
+              "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_bo",
+          "candidate_material": "R35_Ruddy_silver_Mameluke_Helmet_Metal_Cataphract_Varangian_Ste",
+          "bindings": [
+            [
+              "Cataphract_R6_Front_Quarter_Armor",
+              0
+            ],
+            [
+              "Cataphract_R7_Hind_Quarter_Armor",
+              0
+            ],
+            [
+              "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Helmet_Nongold_Palette_R8",
+              1
+            ],
+            [
+              "Helmet_Nongold_Palette_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_ne",
+          "candidate_material": "R35_Ruddy_silver_Mameluke_Helmet_Metal_Cataphract_Varangian",
+          "bindings": [
+            [
+              "Cataphract_R8_Fitted_Throat_Neck_Armor",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Helmet_Nongold_Palette_R8",
+              1
+            ],
+            [
+              "Helmet_Nongold_Palette_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_he",
+          "candidate_material": "R35_Ruddy_silver_Mameluke_Helmet_Metal_Cataphract_Varangian.001",
+          "bindings": [
+            [
+              "Cataphract_R9_Joined_Poll_Face_Armor",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Helmet_Nongold_Palette_R8",
+              1
+            ],
+            [
+              "Helmet_Nongold_Palette_R8",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "R34_warm_Silver_Mameluke_Gold_Armor_Bindings_R15_limb",
+          "candidate_material": "R35_Ruddy_silver_R34_warm_Silver_Mameluke_Gold_Armor_Bindings_R",
+          "bindings": [
+            [
+              "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+              0
+            ]
+          ],
+          "changed_inputs": []
+        },
+        {
+          "original_material": "R34_warm_Silver_Mameluke_warm_Alternating_Crown_R33",
+          "candidate_material": "R35_Ruddy_silver_R34_warm_Silver_Mameluke_warm_Alternating_Crow",
+          "bindings": [
+            [
+              "Mameluke_Lower_Helmet_R14",
+              0
+            ]
+          ],
+          "changed_inputs": [
+            [
+              "Matching helmet steel R33",
+              2
+            ]
+          ]
+        },
+        {
+          "original_material": "R34_warm_Silver_Mameluke_warm_Gold_Shield_Eagles_R33",
+          "candidate_material": "R35_Ruddy_silver_R34_warm_Silver_Mameluke_warm_Gold_Shield_Eagl",
+          "bindings": [
+            [
+              "Mameluke_Seljuk_Eagle_Shield_R28",
+              0
+            ]
+          ],
+          "changed_inputs": []
+        }
+      ]
+    }
+  ],
+  "plate_palette_linear": [
+    [
+      0.095,
+      0.023,
+      0.014,
+      1
+    ],
+    [
+      0.155,
+      0.04,
+      0.025,
+      1
+    ]
+  ],
+  "helmet_and_relief_mid_color": [
+    0.12,
+    0.03,
+    0.019,
+    1
+  ],
+  "review_directory": "D:\\CodexArt\\shcde-mameluke-design\\design_r35\\review",
+  "scope": "Two extra deep ruddy-red armor finishes, gold or silver trim. Rider and horse plate armor, helmet nongold regions/alternating crown steel, limb steel and shield plate become ruddy red. Trim/eagles, existing alternation, all cloth/team masks/yellow embroidery, geometry/pose/equipment fit and PBR maps preserved. R34 silver selector hardened to exclude red steel by green:red ratio. No sprite/game changes.",
+  "author_review": "pending",
+  "installed": false
+}

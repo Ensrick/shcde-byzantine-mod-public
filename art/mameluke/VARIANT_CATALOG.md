@@ -1,0 +1,33 @@
+# Mameluke static finish catalogue — 2026-10-04
+
+Ten independent art designs: five base finishes, each gold or silver trim.
+Current models share geometry, pose, cloth/team-color setup and equipment.
+Helmet alternates matching base metal with its trim; shield motifs follow
+trim. Gold/yellow cloth embroidery is independent of metal ornament.
+
+These are preserved offline art checkpoints, not installed game variants.
+Appearance awaits author selection; recruitment/spawn pools and animation
+exports are separate work. Every referenced candidate has a verified source
+preservation receipt and packed-scene backup.
+
+| Finish / trim | Scene | SHA256 |
+|---|---|---|
+| Warm metal / Gold | [Mameluke_warm_Alternating_Helmet_Gold_Eagles_R33.blend](D:/CodexArt/shcde-mameluke-design/design_r33/Mameluke_warm_Alternating_Helmet_Gold_Eagles_R33.blend) | `8cf3377ba5df502492986784454848dd0f504cc3475c4f27b4895cf480e23382` |
+| Blue-grey / Gold | [Mameluke_blue_grey_Alternating_Helmet_Gold_Eagles_R33.blend](D:/CodexArt/shcde-mameluke-design/design_r33/Mameluke_blue_grey_Alternating_Helmet_Gold_Eagles_R33.blend) | `1eb5d8e53cfbc4a0440993c32fb6863e803be0c4805837d86c5b98f61810bfde` |
+| Warm metal / Silver | [Mameluke_warm_Silver_Trim_R34.blend](D:/CodexArt/shcde-mameluke-design/design_r34/Mameluke_warm_Silver_Trim_R34.blend) | `a9f2ee345c8623ec9564b914869a1f06f8bc785844707909be2566e9e7ae2813` |
+| Blue-grey / Silver | [Mameluke_blue_grey_Silver_Trim_R34.blend](D:/CodexArt/shcde-mameluke-design/design_r34/Mameluke_blue_grey_Silver_Trim_R34.blend) | `85a3e0b50903f44192f5a5261031d3424fd1b5feee5a0152b5211fd3a531bfe3` |
+| Deep ruddy red / Gold | [Mameluke_Deep_Ruddy_Red_Gold_Trim_R35.blend](D:/CodexArt/shcde-mameluke-design/design_r35/Mameluke_Deep_Ruddy_Red_Gold_Trim_R35.blend) | `7d8c8c75d75dc49c9bb955a6a8562ef0c0be0f6cc4f4bc6488a6dd5f5f71558d` |
+| Deep ruddy red / Silver | [Mameluke_Deep_Ruddy_Red_Silver_Trim_R35.blend](D:/CodexArt/shcde-mameluke-design/design_r35/Mameluke_Deep_Ruddy_Red_Silver_Trim_R35.blend) | `347507c4aa7701214d47bc68fe582ab7e249c85f90bf792fc42f8abf7ba0c0a4` |
+| Muted brass / Gold | [Mameluke_Brass_Gold_Trim_R36.blend](D:/CodexArt/shcde-mameluke-design/design_r36/Mameluke_Brass_Gold_Trim_R36.blend) | `d34bac5bc14b8fef4776517d84296694896ec73182fba97696126dbdb0754a9f` |
+| Muted brass / Silver | [Mameluke_Brass_Silver_Trim_R36.blend](D:/CodexArt/shcde-mameluke-design/design_r36/Mameluke_Brass_Silver_Trim_R36.blend) | `9a2df85884d160cbcc4166a823eb5237efc6463a4c174e85628357ea9ede6d61` |
+| Charcoal black / Gold | [Mameluke_Charcoal_Gold_Trim_R36.blend](D:/CodexArt/shcde-mameluke-design/design_r36/Mameluke_Charcoal_Gold_Trim_R36.blend) | `6f3de757458b5d78cca98c8888d5f433cded1c33dc8e203c9f863e0ad61ece04` |
+| Charcoal black / Silver | [Mameluke_Charcoal_Silver_Trim_R36.blend](D:/CodexArt/shcde-mameluke-design/design_r36/Mameluke_Charcoal_Silver_Trim_R36.blend) | `2014418318422514f57952eabdaa1bf9980696171350eac0d481aab1ee5617f4` |
+
+R35/R36 author previews: `D:/CodexArt/shcde-mameluke-design/design_r36/review/`,
+separate mounted/detail boards for ruddy, brass and charcoal. Each board
+places gold trim on the left and silver on the right. All models and source
+recipes are retained; no desktop control or game launch was performed.
+
+Reproduction: follow the README and manifest in each design directory.
+R36 extends the finish process with semantic plate-region guards so brass
+cannot be mistaken for gold by the older silver recoloring branch.
