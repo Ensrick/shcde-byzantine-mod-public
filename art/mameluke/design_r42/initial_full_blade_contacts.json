@@ -1,0 +1,31 @@
+{
+  "saved_scenes_reopened": true,
+  "variants": [
+    {
+      "trim": "gold",
+      "candidate_sha256": "78bc6f14412249c979338533f07e3955830c711be08cb2f07eddbe0cd6ed5caa",
+      "all_original_mesh_uv_skin_normals_team_attributes_materials_maps_exact": true,
+      "rigs_hands_pose_exact": true,
+      "only_sabre_transform_parent_changed": true,
+      "lance_grip_drift_mm": 0.00032098083538618704,
+      "lance_triangle_contacts_nonzero": {
+        "Cataphract_Varangian_Gloved_Hands_R2": 89
+      },
+      "sword_case_triangle_crossings": 117,
+      "coverage": "Static design, actual visible mesh surfaces; local fist contact may be intentional. Enclosed sword/case fit requires visual review; no action clearance or runtime spawn implementation."
+    },
+    {
+      "trim": "silver",
+      "candidate_sha256": "cc2916212e049762ed15fcfb6a97712413e8bcc67f3e7a2ccfb66dddcf58a19c",
+      "all_original_mesh_uv_skin_normals_team_attributes_materials_maps_exact": true,
+      "rigs_hands_pose_exact": true,
+      "only_sabre_transform_parent_changed": true,
+      "lance_grip_drift_mm": 0.00032098083538618704,
+      "lance_triangle_contacts_nonzero": {
+        "Cataphract_Varangian_Gloved_Hands_R2": 89
+      },
+      "sword_case_triangle_crossings": 117,
+      "coverage": "Static design, actual visible mesh surfaces; local fist contact may be intentional. Enclosed sword/case fit requires visual review; no action clearance or runtime spawn implementation."
+    }
+  ]
+}

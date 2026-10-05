@@ -2,6 +2,15 @@
 
 ## Current author direction
 
+**2026-10-05, R42 lance family:** author approves trim-matched R41 and
+requests an Arabic-style lance with the sabre placed in its matching case.
+Future melee loadout is 50% sabre / 50% lance, independent of armor/horse/
+shield variants, using random-first/exhaust-pool selection. Start with static
+gold/silver darker-ruddy lance reviews, preserving R41 and original joints/
+hands/materials. Native sabre seats in the existing case; original modeled
+lance takes the former sword grip. See `design_r42/`. Weapon design review
+precedes finish propagation, animation and runtime implementation.
+
 **2026-10-05, R41 trim consistency across all finishes:** author approves
 R40 carried kit and requests matching scabbard color and sword hilt metal.
 Carry that approved kit into all ten finish scenes; match scabbard/rings,

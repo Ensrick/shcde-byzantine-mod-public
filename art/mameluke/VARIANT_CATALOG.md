@@ -1,5 +1,15 @@
 # Mameluke static finish catalogue — 2026-10-05
 
+**Weapon-design review: R42.** Darker-ruddy gold/silver lance prototypes
+have a sheathed native sabre and the new Arabic-style lance in the original
+right-hand grip. Minimal 60 mm sheath/ring offset clears the exposed hilt
+from the untouched shield arm; one strap refitted. Full blade is preserved
+but hidden in its stowed 3D display state. See `design_r42/manifest.json`
+for final scenes ending `Clear_Sheathed_Hilt_R42.blend`. Future melee pool:
+50% sabre, 50% lance, independent random-first/exhaust-pool rule. This is
+recorded art direction, not deployed spawn logic. All ten R41 scenes below
+remain preserved; propagate the reviewed weapon design later.
+
 **Current equipment checkpoint: R41.** All ten finishes now include the
 accepted R40 carried kit. Scabbard, suspension rings, bow-case rolled lip
 and sword hilt metal use each armor trim's actual gold/silver palette.
