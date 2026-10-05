@@ -1,6 +1,11 @@
-# Mameluke static finish catalogue — 2026-10-04
+# Mameluke static finish catalogue â€” 2026-10-04
 
 Ten independent art designs: five base finishes, each gold or silver trim.
+The red pair now also has a darker R37 revision for review, with both
+original R35 checkpoints preserved. R37 multiplies only the red armor
+palette by 0.78 in linear space; gold/silver trim and cloth stay unchanged.
+Its exact scene paths and hashes are in `design_r37/manifest.json`, with
+independent source-preservation checks in `design_r37/verified.json`.
 Current models share geometry, pose, cloth/team-color setup and equipment.
 Helmet alternates matching base metal with its trim; shield motifs follow
 trim. Gold/yellow cloth embroidery is independent of metal ornament.
