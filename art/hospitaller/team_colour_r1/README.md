@@ -1,7 +1,9 @@
 # Deep Team Cloth R1
 
-Current candidate: Original Black R3 below. R1/R2 brightness is rejected;
-their inputs and output previews are preserved as review history.
+Current candidate: [Unified Cloth R4](../team_colour_r4/README.md), addressing
+the author's follow-up black-depth and tabard/cape/mantle mismatch. R1/R2
+brightness is rejected; R3 raw-PNG equivalence did not settle the in-game look.
+Inputs and output previews are preserved as review history.
 
 PROPOSED, 2026-10-05. Author direction supersedes the fixed-black R1 export:
 deep team cloth (blood red for red) and unchanged white crosses.
