@@ -1,0 +1,43 @@
+{
+  "native_sha256": "2611c7cb1eac9382cd3bd04f18fb9ec3a3fc8445bfdc832cd09eeaf63df051ea",
+  "loop_sha256": "2c0226b5c2902b466b18210f824262100b41a96f7ab0760ea8dbd20670252952",
+  "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion. Then explicit cloak-only temporal damping; full final visual/collision checks required.",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "maximum_correction_mm": 12.868606550969105,
+      "maximum_added_frame_step_mm": 0.6306720070761217,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "maximum_correction_mm": 27.38595381457344,
+      "maximum_added_frame_step_mm": 1.3421464390509585,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "maximum_correction_mm": 62.87282622212485,
+      "maximum_added_frame_step_mm": 3.0813073153650516,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_Plume": {
+      "maximum_correction_mm": 12.821684265928535,
+      "maximum_added_frame_step_mm": 0.6283724129774194,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    }
+  },
+  "seam_closed_sha256_before_cloak_damping": "0f4d64220f9ae8c6560bb142b469d3fb7f13c32d85d78484e9d22effd37de001",
+  "cloak_temporal_damping": {
+    "method": "Two cyclic [1,4,6,4,1]/16 passes on native phase-relative residual; retain mean drape and 45% of filtered residual excursion. Original sewn roots unchanged.",
+    "maximum_displacement_mm": 59.366624477420046,
+    "protected_roots": 15,
+    "post_bake_collision_pushout": false,
+    "raw_solver_cache_unchanged": true
+  }
+}

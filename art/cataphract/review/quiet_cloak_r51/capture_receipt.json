@@ -1,0 +1,42 @@
+{
+  "source": {
+    "actor": "Cataphract",
+    "source": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Cataphract_Darker_Black_R42.blend",
+    "source_sha256": "8472cfe6ddfd4a8ac9b596de1db7c2c29c89ef2b525e116319415d0734164737",
+    "files": {
+      "before": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_before.png",
+        "sha256": "310fa83073260447624e2594a3f067f972fb6088f00f35240fc2e59bc8706798"
+      },
+      "after": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_after.png",
+        "sha256": "48f315f0d1d974f41c14de779343d2b9ea759316431106d5d2e81dc72bfd2e32"
+      }
+    },
+    "scene": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+    "scene_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+    "base_gain": 0.15,
+    "specular_gain": 0.35,
+    "checks": {
+      "meshes": 93,
+      "rigs": 2,
+      "protected_materials": 82,
+      "geometry_uv_weights_normals_and_poses_exact": true,
+      "other_materials_exact": true,
+      "non_black_shader_switches_exact": {
+        "Bay": true,
+        "IronGrey": true,
+        "Chestnut": true
+      },
+      "black_reapply_exact": true
+    }
+  },
+  "donor": "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend",
+  "donor_sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+  "gait_recipe_sha256": "3e3d38aefb0f8ead1b8569d4bfce5097d60c8210fb387349ccfcb5990296b8fe",
+  "samples": 32,
+  "fps": 40,
+  "period_seconds": 0.8,
+  "physics_cache_root": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50",
+  "complete_topology_receipt": "art/cataphract/review/heavy_walk_r50/capture_receipt.json"
+}

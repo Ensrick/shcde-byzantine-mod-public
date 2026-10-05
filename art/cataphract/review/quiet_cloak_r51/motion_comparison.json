@@ -1,0 +1,32 @@
+{
+  "Cataphract_R6_Front_Quarter_Armor": {
+    "exact_protected_R50_coordinates": true
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+    "exact_protected_R50_coordinates": true
+  },
+  "Cataphract_Native_Cloth_Cloak_R1": {
+    "before": {
+      "residual_step_rms_mm": 11.87744248033045,
+      "residual_second_difference_rms_mm": 17.733916200430336,
+      "residual_vertex_range_max_mm": 154.63164139244637
+    },
+    "after": {
+      "residual_step_rms_mm": 2.1308403471862065,
+      "residual_second_difference_rms_mm": 1.1051100488079932,
+      "residual_vertex_range_max_mm": 58.294296280245256
+    }
+  },
+  "Cataphract_Plume": {
+    "before": {
+      "residual_step_rms_mm": 3.677868300371013,
+      "residual_second_difference_rms_mm": 6.137693216018501,
+      "residual_vertex_range_max_mm": 27.731163279893156
+    },
+    "after": {
+      "residual_step_rms_mm": 4.133047135707857,
+      "residual_second_difference_rms_mm": 7.006703615832916,
+      "residual_vertex_range_max_mm": 28.66266685955456
+    }
+  }
+}

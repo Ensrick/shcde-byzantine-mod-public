@@ -1,0 +1,426 @@
+{
+  "status": "PROPOSED; local visual review complete, author verdict pending",
+  "installed": false,
+  "scope": "Current mace/small-round Black assembly, one native walking cycle only",
+  "artifacts": {
+    "mounted_source": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/horse/kenchoo_coats/darker_black_r43/_work/Cataphract_Darker_Black_R43.blend",
+      "sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db"
+    },
+    "native_walk_source": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend",
+      "sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51"
+    },
+    "gait_recipe": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/cataphract/review/walk_current_r49/render.py",
+      "sha256": "3e3d38aefb0f8ead1b8569d4bfce5097d60c8210fb387349ccfcb5990296b8fe"
+    },
+    "animated_preview": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/Cataphract_Quiet_Cloak_R51_Preview.blend",
+      "sha256": "2e7a204199e4132608a8bce1fd1b444ce73bd76b1dc99b64ee7b66c837ad06f3"
+    },
+    "raw_physics": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/native_physics_raw.npz",
+      "sha256": "2611c7cb1eac9382cd3bd04f18fb9ec3a3fc8445bfdc832cd09eeaf63df051ea"
+    },
+    "closed_loop_physics": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/native_physics_loop.npz",
+      "sha256": "2c0226b5c2902b466b18210f824262100b41a96f7ab0760ea8dbd20670252952"
+    }
+  },
+  "media": {
+    "back.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/back.png",
+      "bytes": 303845,
+      "sha256": "5ff26a387c3d0addbae4005ed2c43f9ac027b05843bc77f60b490d9da524c0b8"
+    },
+    "cataphract_heavy_walk_cloth.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/cataphract_heavy_walk_cloth.gif",
+      "bytes": 4907550,
+      "sha256": "fc4a01dc56c3e74711d0109e14072f5524fff39f7a4a9487e734205feb7972d5"
+    },
+    "cataphract_heavy_walk_game.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/cataphract_heavy_walk_game.gif",
+      "bytes": 2281530,
+      "sha256": "ac25f4def3c662e1033931328df3328017a898ccd12aedd592dffb1c633831b1"
+    },
+    "cataphract_heavy_walk_quarter.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/cataphract_heavy_walk_quarter.gif",
+      "bytes": 2428250,
+      "sha256": "a88f6ace7e973ef104938a616383e338bc06c44af3bf7a41bbb29ee48f8c3332"
+    },
+    "cataphract_heavy_walk_side.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/cataphract_heavy_walk_side.gif",
+      "bytes": 3012219,
+      "sha256": "093dfab69f9b9d5f8b6890e2ea9b49a634aae6081dd91a02930ebdda883b8484"
+    },
+    "color_small.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/color_small.jpg",
+      "bytes": 12992,
+      "sha256": "9d39c3a0934ecf98a27b05d9beb3c807465e5e5aa2067e6b9604dc04aad4ac68"
+    },
+    "comparison_cloth.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/comparison_cloth.gif",
+      "bytes": 4945345,
+      "sha256": "7d84abf3659ec69ee7acf963c669380fcfdf21fca36226b67bcd17dfa14d696a"
+    },
+    "comparison_side.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/comparison_side.gif",
+      "bytes": 3071512,
+      "sha256": "d6d3700fd690f7eba5eda6210c010ab1c59e12df1bc164117b2021069d171c75"
+    },
+    "front.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/front.png",
+      "bytes": 323302,
+      "sha256": "128aa6d4b735f99eb0f99ab4b2807d7b2e00b0e4572d3c265ab8970351a4de1d"
+    },
+    "plume_close.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/plume_close.gif",
+      "bytes": 3986049,
+      "sha256": "8fff835fabbcf906c41df988cefebb2bf657df391db305ca232a70bd58807f7d"
+    },
+    "team_after.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/team_after.png",
+      "bytes": 355049,
+      "sha256": "d01493a4cf1ce04aaf1178bdcf60a63d591d7c7b6c817d49277ed4439803d763"
+    },
+    "team_before.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/team_before.png",
+      "bytes": 356468,
+      "sha256": "d4eda2ebb6e6670c87a88bd0206619535adc716d1e0bb4e6720de547b35ed7bd"
+    },
+    "team_blue.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/team_blue.png",
+      "bytes": 353727,
+      "sha256": "09373bb58f984a0ebc0f2438c8cc797417728e621f21aa9283937365b6d1f404"
+    },
+    "team_comparison.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/team_comparison.jpg",
+      "bytes": 80482,
+      "sha256": "3939ea1b458eda49e3fb90f84996c21b9488f30191e4745067b018e75790be1c"
+    },
+    "team_red.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/team_red.png",
+      "bytes": 283210,
+      "sha256": "b5ee07401b7fb25c7184f438ecad471c2390796b4abb11d92555adc676492ce0"
+    },
+    "team_red_blue.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/team_red_blue.jpg",
+      "bytes": 78269,
+      "sha256": "30b64b74696019a379020daa3db2b47cc0807260d5d4b3d374b6d26bf98f89cc"
+    },
+    "timeline_cloth.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/timeline_cloth.jpg",
+      "bytes": 453749,
+      "sha256": "e51b2f1d6e9d92280dbd3316400dcf1c7a8e8fece16a5c77d886ac4315f330a1"
+    },
+    "timeline_game.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/timeline_game.jpg",
+      "bytes": 231841,
+      "sha256": "52a859d55c47c85eacdc2a54953712b2cc63057daf7c2d20a2d798cb3aa3c7e4"
+    },
+    "timeline_plume.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/timeline_plume.jpg",
+      "bytes": 349183,
+      "sha256": "9af985ba9ca166fcbef16f813927d6a24842e7334f64baa2ac6286bbf6264f19"
+    },
+    "timeline_quarter.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/timeline_quarter.jpg",
+      "bytes": 243193,
+      "sha256": "dcd9cc0118f30d866e93bc211a34f989762bb34ee8642a51fb1aeabd1b64bc2b"
+    },
+    "timeline_side.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/quiet_cloak_r51/review/timeline_side.jpg",
+      "bytes": 314508,
+      "sha256": "848a9d91b478c96fa3532d4cfdea63f0e91a1c3d884475bcbc401946e932dec2"
+    }
+  },
+  "evidence": {
+    "geometry_samples": 33,
+    "selected_leg_vertices": 4482,
+    "selected_leg_triangles": 7838,
+    "bard_leg_triangle_intersections": 0,
+    "production_renders": 128,
+    "maximum_post_render_pose_drift": 0,
+    "saved_scene_reopen_samples": 33,
+    "maximum_reopened_cloth_coordinate_error": 1.1920928955078125e-07,
+    "original_native_guards_pass": true,
+    "effective_source_materials_retained": {
+      "Cataphract_R6_Front_Quarter_Armor": {
+        "source_data_fallback": [
+          "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+        ],
+        "source_effective": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          }
+        ],
+        "uv_maps": [
+          "Fitted_armor_lamellae"
+        ]
+      },
+      "Cataphract_R7_Hind_Quarter_Armor": {
+        "source_data_fallback": [
+          "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+        ],
+        "source_effective": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          }
+        ],
+        "uv_maps": [
+          "Fitted_armor_lamellae"
+        ]
+      },
+      "Cataphract_Native_Cloth_Cloak_R1": {
+        "source_data_fallback": [
+          "Cataphract_Cloak_Team"
+        ],
+        "source_effective": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Cloak_Team"
+          }
+        ],
+        "uv_maps": [
+          "Cloak_wool"
+        ]
+      },
+      "Cataphract_Plume": {
+        "source_data_fallback": [
+          "Cataphract_Plume_Team"
+        ],
+        "source_effective": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Plume_Team"
+          }
+        ],
+        "uv_maps": []
+      }
+    },
+    "seam_edit": {
+      "native_sha256": "2611c7cb1eac9382cd3bd04f18fb9ec3a3fc8445bfdc832cd09eeaf63df051ea",
+      "loop_sha256": "2c0226b5c2902b466b18210f824262100b41a96f7ab0760ea8dbd20670252952",
+      "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion. Then explicit cloak-only temporal damping; full final visual/collision checks required.",
+      "surfaces": {
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "maximum_correction_mm": 12.868606550969105,
+          "maximum_added_frame_step_mm": 0.6306720070761217,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        },
+        "Cataphract_R7_Hind_Quarter_Armor": {
+          "maximum_correction_mm": 27.38595381457344,
+          "maximum_added_frame_step_mm": 1.3421464390509585,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        },
+        "Cataphract_Native_Cloth_Cloak_R1": {
+          "maximum_correction_mm": 62.87282622212485,
+          "maximum_added_frame_step_mm": 3.0813073153650516,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        },
+        "Cataphract_Plume": {
+          "maximum_correction_mm": 12.821684265928535,
+          "maximum_added_frame_step_mm": 0.6283724129774194,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        }
+      },
+      "seam_closed_sha256_before_cloak_damping": "0f4d64220f9ae8c6560bb142b469d3fb7f13c32d85d78484e9d22effd37de001",
+      "cloak_temporal_damping": {
+        "method": "Two cyclic [1,4,6,4,1]/16 passes on native phase-relative residual; retain mean drape and 45% of filtered residual excursion. Original sewn roots unchanged.",
+        "maximum_displacement_mm": 59.366624477420046,
+        "protected_roots": 15,
+        "post_bake_collision_pushout": false,
+        "raw_solver_cache_unchanged": true
+      }
+    },
+    "secondary_motion_comparison": {
+      "Cataphract_R6_Front_Quarter_Armor": {
+        "exact_protected_R50_coordinates": true
+      },
+      "Cataphract_R7_Hind_Quarter_Armor": {
+        "exact_protected_R50_coordinates": true
+      },
+      "Cataphract_Native_Cloth_Cloak_R1": {
+        "before": {
+          "residual_step_rms_mm": 11.87744248033045,
+          "residual_second_difference_rms_mm": 17.733916200430336,
+          "residual_vertex_range_max_mm": 154.63164139244637
+        },
+        "after": {
+          "residual_step_rms_mm": 2.1308403471862065,
+          "residual_second_difference_rms_mm": 1.1051100488079932,
+          "residual_vertex_range_max_mm": 58.294296280245256
+        }
+      },
+      "Cataphract_Plume": {
+        "before": {
+          "residual_step_rms_mm": 3.677868300371013,
+          "residual_second_difference_rms_mm": 6.137693216018501,
+          "residual_vertex_range_max_mm": 27.731163279893156
+        },
+        "after": {
+          "residual_step_rms_mm": 4.133047135707857,
+          "residual_second_difference_rms_mm": 7.006703615832916,
+          "residual_vertex_range_max_mm": 28.66266685955456
+        }
+      }
+    },
+    "plume_closeup": {
+      "camera_target": [
+        -0.006656892530952387,
+        -0.21897551425132272,
+        2.2368508976144312
+      ],
+      "orthographic_scale": 0.72,
+      "post_render_checks": [
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p00.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p01.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p02.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p03.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p04.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p05.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p06.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p07.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p08.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p09.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p10.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p11.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p12.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p13.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p14.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p15.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p16.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p17.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p18.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p19.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p20.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p21.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p22.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p23.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p24.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p25.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p26.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p27.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p28.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p29.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p30.png",
+          "pose_drift": 0.0
+        },
+        {
+          "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\quiet_cloak_r51\\frames\\plume\\p31.png",
+          "pose_drift": 0.0
+        }
+      ],
+      "status": "PROPOSED; tighter production view of the same complete new native plume cycle"
+    }
+  },
+  "visual_review": "All 32 frames from side, quarter, game and cloak/plume cameras inspected; front/back and red/blue stills checked. Lamellar texture restored; heavy silhouette and restrained secondary motion retained.",
+  "remaining": [
+    "Author gait/weight/wind/color verdict",
+    "Other equipment and actions",
+    "Sprite export and runtime team tint calibration",
+    "Game integration and QA"
+  ]
+}

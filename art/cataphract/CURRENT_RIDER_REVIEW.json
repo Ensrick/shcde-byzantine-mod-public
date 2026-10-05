@@ -14,9 +14,10 @@
   "appearance_combination_rules": "art/cataphract/shields/VARIANT_RULES.md",
   "deployed": false,
   "scope": "Nine model team materials darkened; accepted R35 carry retained. No sprite export, deployment or complete-action certification.",
-  "walk_review": "art/cataphract/review/heavy_walk_r50/README.md",
-  "walk_status": "R50 PROPOSED: current mace/small-round Black assembly on the unchanged R49 registered native walk, with native heavy barding Cloth, light headwind cloak/plume, deeper team tint and approved effective lamellar shader restored. All 33 phases have zero rendered body-barding intersections with 7,838 selected leg triangles; 128 production renders retain exact frozen poses. Raw solver cache is preserved separately from the explicit small loop-seam edit. Author visual verdict, other assemblies/actions and sprite/export integration pending; no deployment.",
+  "walk_review": "art/cataphract/review/quiet_cloak_r51/README.md",
+  "walk_status": "R51 PROPOSED: quieter cloak using separately documented temporal damping of stable R50 baked physics; new native plume with stronger headwind and 0.80 solver time scale. R50 body barding coordinates, original guarded gait/grips and deep team materials retained exactly. All 33 checked phases have zero rendered barding/leg intersections; 128 main renders plus 32 tighter plume renders retain frozen poses. Saved animated assembly reopened and tested. Author visual verdict and sprite/export integration pending; no deployment.",
   "walk_gait_source_review": "art/cataphract/review/walk_current_r49/README.md",
-  "walk_preview_scene_receipt": "art/cataphract/review/heavy_walk_r50/preview_scene.json",
-  "team_tint_candidate_review": "art/cataphract/review/heavy_walk_r50/README.md"
+  "walk_preview_scene_receipt": "art/cataphract/review/quiet_cloak_r51/preview_scene.json",
+  "team_tint_candidate_review": "art/cataphract/review/heavy_walk_r50/README.md",
+  "walk_secondary_motion_review": "art/cataphract/review/quiet_cloak_r51/README.md"
 }

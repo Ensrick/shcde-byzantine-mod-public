@@ -1,0 +1,23 @@
+{
+  "source_review": "art/cataphract/review/heavy_walk_r50/README.md",
+  "requests": [
+    "Reduce cloak wiggle",
+    "Stronger, slower visible plume wind response"
+  ],
+  "allowed_changes": [
+    "Native cloak/plume cloth settings and constant wind with separate weights",
+    "Explicit temporal damping of stable baked cloak physics"
+  ],
+  "protected": [
+    "Barding loop coordinates",
+    "Native rider/horse gait",
+    "Grips and original fists",
+    "Current materials and deeper team colors"
+  ],
+  "source_hashes": {
+    "Native_Physics_Setup_R50.blend": "b9668c5ccddd892782891d219a2c153dd674a54a4191c409db8d0f4ab917c3e3",
+    "native_physics_raw.npz": "c57bb939253ecb707b019a629b8cfe1335a5d816336def29e30647f4af434c28",
+    "native_physics_loop.npz": "f23275a0e726f29e86ac4f777da1e67b1507102b58a2acbf8d674721121d012c"
+  },
+  "status": "PROPOSED; offline secondary-motion correction, author review pending"
+}

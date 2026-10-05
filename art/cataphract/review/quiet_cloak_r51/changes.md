@@ -1,0 +1,4 @@
+- Reduced cloak wiggle with an explicit temporal damping pass on the stable native R50 bake; all 15 sewn roots and mean drape preserved.
+- New native plume simulation: doubled headwind, increased wind influence, solver time scale 0.80 and greater mass/damping.
+- Preserved the exact R50 barding loop, horse/rider gait, original guarded hands, current textures and deep team colors.
+- Kept both rejected cloak simulations and the untouched R50 checkpoint; no game deployment or sprite rebuild.
