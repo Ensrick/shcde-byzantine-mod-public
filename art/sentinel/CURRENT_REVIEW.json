@@ -1,8 +1,8 @@
 {
-  "date": "2026-10-04",
+  "date": "2026-10-05",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "Complete R48 walk approved; R45 sprint separately approved. Preparing the next unapproved current-look action.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
+  "current_candidate_note": "R49 complete current-look hit recoil/recovery pending author; R48 walk and R45 sprint are separately approved.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -14,13 +14,13 @@
   ],
   "request": "That's good enough, next",
   "changed_actions": [
-    "Sentinel_Walk_R48"
+    "Sentinel_Hit_R49"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
-  "preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_front_complete.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_front_complete.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/out/decoded_walk_quarter_complete.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_right_complete.jpg",
+  "whole_figure": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -535,9 +535,20 @@
         "status": "author_approved",
         "scope": "Approval of the displayed complete R48 walking loop with current appearance. Sprint retains its separate R45 approval. Other actions, sprites, carrier timing/root calibration, deployment and live-game acceptance remain separate."
       }
+    },
+    {
+      "action": "Sentinel_Hit_R49",
+      "review": "review/hit_r49",
+      "candidate": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "status": "pending_author_hit_visual_review",
+      "duration_s": 0.6,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-hit-r49/case.json",
+      "scope": "Complete chest recoil/return on accepted relaxed carry; supported planted feet, original elbow/wrist/fist/bow mount;192old actions/assets and approved walk/sprint protected."
     }
   ],
-  "status": "walking_approved_next_action_review",
+  "status": "pending_author_hit_visual_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -616,9 +627,9 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/walk_free_swing_r48",
-  "animation_preview": "review/direct_up_r31/sentinel_bow_close_r31.gif",
-  "animation_game_preview": "review/direct_up_r31/sentinel_bow_game_r31.gif",
+  "active_review": "review/hit_r49",
+  "animation_preview": "D:/CodexArtReviews/sentinel_hit_r49/sentinel_hit_r49.gif",
+  "animation_game_preview": "D:/CodexArtReviews/sentinel_hit_r49/sentinel_hit_game_r49.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
   "shooting_timing": "R31 direct up/down3.3167s; historical level/up/bow approvals retained separately.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
@@ -720,9 +731,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_front_r48.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_right_r48.gif",
+  "current_candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_hit_r49/sentinel_hit_front_r49.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_hit_r49/sentinel_hit_right_r49.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -1076,8 +1087,14 @@
     "actions": [
       "hit"
     ],
-    "status": "preparing_current_look_review",
-    "note": "Next unapproved action: hit reaction; historical ready-to-shoot idle is optional, alert and relaxed idle already accepted."
+    "action": "Sentinel_Hit_R49",
+    "status": "ready_for_author_visual_review",
+    "review": "review/hit_r49",
+    "candidate": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
+    "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+    "preview": "D:/CodexArtReviews/sentinel_hit_r49/sentinel_hit_r49.gif",
+    "preview_sha256": "00d53cf9134479a3bb75faa1e3d778765799b19f3a1683f2c930dd7c7f157208",
+    "timing_note": "0.6s native motion plus0.4s neutral interval between repeated hits."
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1579,5 +1596,6 @@
     "author_words": "That's good enough, next",
     "status": "author_approved",
     "scope": "Approval of the displayed complete R48 walking loop with current appearance. Sprint retains its separate R45 approval. Other actions, sprites, carrier timing/root calibration, deployment and live-game acceptance remain separate."
-  }
+  },
+  "hit_action": "Sentinel_Hit_R49"
 }

@@ -1,0 +1,326 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T04:44:07.427847+00:00",
+  "unit": "sentinel",
+  "request": "Preview the next unapproved animation: complete chest hit reaction and return to stance, with current approved appearance and preserved walk/sprint",
+  "action_family": "hit_reaction",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_walk_free_swing_r48\\Sentinel_Walk_Free_Swing_R48.blend",
+    "sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "reason": "Author accepted complete displayed R48 walk; record ef7f6d58 and CURRENT_REVIEW. R48 contains the protected current appearance and all192 old actions. Use accepted R39 relaxed carry as hit entry/recovery.",
+    "entry_action": "Sentinel_Alert_Idle_R39"
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Hit_Chest"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "D:/CodexArtReviews/sentinel_hit_r49/donor/Hit_Chest_all_frames.jpg",
+        "sha256": "7056b24bf2f5c5414e37446f1f0f103c6cbe5ef2519ef5d73b2fe459c82af7c0",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "views": [
+          "front",
+          "left",
+          "right",
+          "rear",
+          "quarter"
+        ],
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery",
+          "impact",
+          "recoil",
+          "settled"
+        ],
+        "note": "All11 original Quaternius CC0 Hit_Chest phases in five views inspected. Donor starts recoiled; preimpact preparation is absent and supplied by fitted target entry. Framework tags include inspection of absent preparation, not a claim that the donor supplies an attack windup or physical impact."
+      }
+    ],
+    "adaptation_plan": "Rest-aware source pelvis/spine/head deltas relative to final donor pose, on accepted R39 carry.0.1s source-derived recoil entry,0.4s recovery,0.1s settle. Native connected leg solve retains accepted supported foot targets. Free upper arm follows aggregate donor angular recoil intensity with8deg forward/4deg outward adjustment to clear upper-arm/body junction. Original elbows, wrists, fingers, left arm/bow mount remain. Original unarmed donor cannot establish equipped fit.",
+    "equipment_mismatch": "Unarmed Quaternius mannequin has no bow, armor, quiver or back shield; source begins recoiled rather than supplying a preimpact neutral entry. Target retains accepted equipped carry and supplies the entry/support adaptation."
+  },
+  "allowed_changes": [
+    "One separate complete hit action; pelvis/spine/head controls, supported native-length legs/feet and right upper-arm response only"
+  ],
+  "protected_details": [
+    "All192old actions/assets including author-approved R48 walk and R45 sprint; meshes/rest/weights/UV/materials/mounts/modes",
+    "Accepted R39 carry, original fists/elbows/wrists, left bow locals and grip, world foot targets; other controls protected",
+    "No geometry fitting, limb scale, donor edits, sprites, runtime or deployment"
+  ],
+  "candidate": {
+    "path": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
+    "sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+    "action": "Sentinel_Hit_R49"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery",
+    "impact",
+    "recoil",
+    "settled"
+  ],
+  "evidence": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_front_complete.jpg",
+      "sha256": "f21fe9ed5852e82d8b2246adc21007689aef531cf81e1eca4008cfc25a060828",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery",
+        "impact",
+        "recoil",
+        "settled"
+      ],
+      "note": "Complete decoded production action plus neutral display pause. All rendered phases included; identical settled poses may coalesce."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_left_complete.jpg",
+      "sha256": "27451a5a8a89e3673c6869bfab1ccdb12e87b2b2f86acc9bd67a071016e2da89",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery",
+        "impact",
+        "recoil",
+        "settled"
+      ],
+      "note": "Complete decoded production action plus neutral display pause. All rendered phases included; identical settled poses may coalesce."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_right_complete.jpg",
+      "sha256": "18eef26d191956d28d050c94488093217eb11ad34b02d3ca90a2ee0e5e87a5f1",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery",
+        "impact",
+        "recoil",
+        "settled"
+      ],
+      "note": "Complete decoded production action plus neutral display pause. All rendered phases included; identical settled poses may coalesce."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_rear_complete.jpg",
+      "sha256": "06dddeeac4f1bd1533cb5bcef3be4da54b8ef917a83cfd4de1f1ae8b0b5707e6",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery",
+        "impact",
+        "recoil",
+        "settled"
+      ],
+      "note": "Complete decoded production action plus neutral display pause. All rendered phases included; identical settled poses may coalesce."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_quarter_complete.jpg",
+      "sha256": "27d556b40bdefc208bded10ac822b53705cb2f364cec60417b0ebe727846d4bf",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery",
+        "impact",
+        "recoil",
+        "settled"
+      ],
+      "note": "Complete decoded production action plus neutral display pause. All rendered phases included; identical settled poses may coalesce."
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_hit_r49/out/decoded_hit_game_complete.jpg",
+      "sha256": "a4fc323ebb38ce562a44874d2800ae7f436c80359e7b4c38e7ec7cf353c980c1",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "opened": true,
+      "views": [
+        "game"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery",
+        "impact",
+        "recoil",
+        "settled"
+      ],
+      "note": "Complete decoded production action plus neutral display pause. All rendered phases included; identical settled poses may coalesce."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "old_actions": 192,
+        "matrix_error": 7.152557373046875e-07,
+        "finger_error": 1.1324882507324219e-06,
+        "length_error": 1.276813082484729e-07,
+        "scale_error": 1.1920928955078125e-07
+      },
+      "limitations": "All 65 native key poses per complete loop; all192 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance.",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "report": {
+        "path": "art/sentinel/review/hit_r49/saved_scene_audit.json",
+        "sha256": "18c0541fa68a7bf5769961edbf86d13e379db389c24b7b860ee761ecfb6fcef8"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 65,
+      "values": {
+        "loop_error": 2.2351741790771484e-08,
+        "largest_key_step_deg": 5.960773109901359
+      },
+      "limitations": "Saved65key motion; visual quality and dynamics separate.",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "report": {
+        "path": "art/sentinel/review/hit_r49/saved_scene_audit.json",
+        "sha256": "18c0541fa68a7bf5769961edbf86d13e379db389c24b7b860ee761ecfb6fcef8"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "body_hits": 0,
+        "arm_quiver_pairs": 0,
+        "bow_string_pairs": 0,
+        "sole_min_m": 0.0002502624411135912,
+        "plant_drift_m": 9.704363351803605e-06
+      },
+      "limitations": "Every key and midpoint across the complete hit reaction: selected dressed arm surfaces, capped torso containment, both arms/quiver, bow/string against body/back shield/quiver with 12cm grip exclusion; nonempty weighted boot-bottom selection, ankle plant drift in authored moving-ground frame. Not continuous collision, physical balance, cloth simulation, all leg/skirt contacts or live game acceptance.  Root metre-to-tile calibration is not proved by native previews.",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "report": {
+        "path": "art/sentinel/review/hit_r49/audit.json",
+        "sha256": "738c37d0989a0bd10a6897fdff7e0a36c82dbf08010f7333c7368a09f84e53ec"
+      }
+    },
+    {
+      "category": "scope_preservation",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "protected_local_error": 5.133915692567825e-07,
+        "foot_world_error": 4.909932613372803e-05,
+        "foot_position_error_m": 4.9265219829024704e-05,
+        "foot_rotation_error_deg": 0.0
+      },
+      "limitations": "Saved129keys/midpoints against canonical accepted R39 entry controls: all unlisted locals preserved; Exact fitted-key foot world targets; native interpolated midpoints measured against0.5mm positional/0.1degree orientation support bounds. Separate actual sole/contact/plant checks remain. Original fingers, soft elbows/wrists and left bow carry protected. Source R39 unit-quaternion normalization differs only at floating-point noise; original192source actions/assets unchanged.",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "report": {
+        "path": "art/sentinel/review/hit_r49/native_scope.json",
+        "sha256": "9b078d95b0f521a47e97a44f32f0eb57317c95600b0f4ac00e12621e7c36e193"
+      }
+    },
+    {
+      "category": "recoil_motion",
+      "status": "pass",
+      "sample_count": 129,
+      "values": {
+        "head_backward_m": 0.18830430135130882,
+        "pelvis_bob_m": 0.019854843616485596,
+        "trunk_pitch_span_deg": 13.400584593221575
+      },
+      "limitations": "Actual saved head/core recoil measured separately from contact/numerical passes.",
+      "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+      "report": {
+        "path": "art/sentinel/review/hit_r49/native_scope.json",
+        "sha256": "9b078d95b0f521a47e97a44f32f0eb57317c95600b0f4ac00e12621e7c36e193"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+    "reviewer": "Codex complete decoded production pixel inspection,2026-10-05",
+    "observations": [
+      "Opened all decoded phases from six complete production-material views. All31original rendered phases are included; identical settled frames may coalesce in the GIF.",
+      "Chest/head recoil backward into the impact with a small source-derived lateral turn, softened knees and connected hips/spine. The free arm responds smoothly with a modest forward/outward motion; original elbow bend, straight wrist and fingers remain.",
+      "Feet stay visibly planted through recoil and recovery. Actual native midpoint foot translation residual is at most0.0493mm; no visible heel or sole pop, slide or floating stance observed.",
+      "Left arm retains its accepted low bow carry and fixed grip; the bow moves with the connected body without an independent spin. No visible arm tangling, wrist flip, shoulder separation or new arm/torso penetration in these decoded phases.",
+      "The source-derived recovery returns to accepted R39 relaxed carry by0.5s and settles through0.6s. The preview adds0.4s neutral hold between repeated hits. Entry/recovery is complete rather than an isolated recoil pose.",
+      "Existing helmet/armor/sleeves/belt/quiver/bow and team-color diamond-pattern round shield retained. R48 walk/R45 sprint remain separately approved; this hit reaction awaits the author verdict."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+    "evidence": null
+  },
+  "phase_mapping": {
+    "ready": "Accepted relaxed entry",
+    "preparation": "Neutral entry; source has no preimpact windup",
+    "drive": "External-hit response into recoil, not an attack",
+    "contact": "Assumed external impact; no attacker or physical weapon contact simulated",
+    "follow_through": "Source recoil absorption",
+    "recovery": "Return to accepted relaxed stance"
+  }
+}

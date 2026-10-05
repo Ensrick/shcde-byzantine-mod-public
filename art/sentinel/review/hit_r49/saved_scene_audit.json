@@ -1,0 +1,382 @@
+{
+  "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6",
+  "source_action_count": 192,
+  "fresh_reopen": true,
+  "protected_assets_preserved": true,
+  "actions": {
+    "hit": {
+      "samples": 65,
+      "native_matrix_max_error": 7.152557373046875e-07,
+      "original_finger_error": 1.1324882507324219e-06,
+      "finger_details": {
+        "index_01_l": 5.364418029785156e-07,
+        "index_02_l": 9.5367431640625e-07,
+        "index_03_l": 2.384185791015625e-07,
+        "index_04_leaf_l": 5.960464477539062e-07,
+        "middle_01_l": 4.172325134277344e-07,
+        "middle_02_l": 7.152557373046875e-07,
+        "middle_03_l": 7.152557373046875e-07,
+        "middle_04_leaf_l": 4.76837158203125e-07,
+        "pinky_01_l": 5.364418029785156e-07,
+        "pinky_02_l": 6.556510925292969e-07,
+        "pinky_03_l": 7.748603820800781e-07,
+        "pinky_04_leaf_l": 3.5762786865234375e-07,
+        "ring_01_l": 1.0132789611816406e-06,
+        "ring_02_l": 3.5762786865234375e-07,
+        "ring_03_l": 4.76837158203125e-07,
+        "ring_04_leaf_l": 2.980232238769531e-07,
+        "thumb_01_l": 7.152557373046875e-07,
+        "thumb_02_l": 5.960464477539062e-07,
+        "thumb_03_l": 5.960464477539062e-07,
+        "thumb_04_leaf_l": 5.960464477539062e-07,
+        "index_01_r": 5.364418029785156e-07,
+        "index_02_r": 8.940696716308594e-07,
+        "index_03_r": 2.123415470123291e-07,
+        "index_04_leaf_r": 5.364418029785156e-07,
+        "middle_01_r": 4.76837158203125e-07,
+        "middle_02_r": 5.960464477539062e-07,
+        "middle_03_r": 8.344650268554688e-07,
+        "middle_04_leaf_r": 2.7567148208618164e-07,
+        "pinky_01_r": 4.76837158203125e-07,
+        "pinky_02_r": 7.152557373046875e-07,
+        "pinky_03_r": 4.76837158203125e-07,
+        "pinky_04_leaf_r": 4.76837158203125e-07,
+        "ring_01_r": 9.5367431640625e-07,
+        "ring_02_r": 1.1324882507324219e-06,
+        "ring_03_r": 4.172325134277344e-07,
+        "ring_04_leaf_r": 2.980232238769531e-07,
+        "thumb_01_r": 1.0132789611816406e-06,
+        "thumb_02_r": 2.980232238769531e-07,
+        "thumb_03_r": 3.5762786865234375e-07,
+        "thumb_04_leaf_r": 4.102475941181183e-07
+      },
+      "step_details": [
+        {
+          "key": 1,
+          "joint": "Head",
+          "angle": 1.0512634434606352
+        },
+        {
+          "key": 2,
+          "joint": "Head",
+          "angle": 2.873898783148303
+        },
+        {
+          "key": 3,
+          "joint": "Head",
+          "angle": 4.276163300178366
+        },
+        {
+          "key": 4,
+          "joint": "Head",
+          "angle": 5.2582488801778196
+        },
+        {
+          "key": 5,
+          "joint": "Head",
+          "angle": 5.819862465342587
+        },
+        {
+          "key": 6,
+          "joint": "Head",
+          "angle": 5.960773109901359
+        },
+        {
+          "key": 7,
+          "joint": "Head",
+          "angle": 5.6806977878904
+        },
+        {
+          "key": 8,
+          "joint": "Head",
+          "angle": 4.979886654988065
+        },
+        {
+          "key": 9,
+          "joint": "Head",
+          "angle": 3.8578910531432475
+        },
+        {
+          "key": 10,
+          "joint": "Head",
+          "angle": 2.314826882128426
+        },
+        {
+          "key": 11,
+          "joint": "Head",
+          "angle": 0.7088606709217539
+        },
+        {
+          "key": 12,
+          "joint": "Head",
+          "angle": 0.7380708286809596
+        },
+        {
+          "key": 13,
+          "joint": "Head",
+          "angle": 0.7370096413995219
+        },
+        {
+          "key": 14,
+          "joint": "Head",
+          "angle": 0.7370096413995219
+        },
+        {
+          "key": 15,
+          "joint": "Head",
+          "angle": 0.751730299886486
+        },
+        {
+          "key": 16,
+          "joint": "neck_01",
+          "angle": 0.8577438537892225
+        },
+        {
+          "key": 17,
+          "joint": "neck_01",
+          "angle": 0.935437522402382
+        },
+        {
+          "key": 18,
+          "joint": "neck_01",
+          "angle": 0.935437522402382
+        },
+        {
+          "key": 19,
+          "joint": "neck_01",
+          "angle": 0.9602108319654298
+        },
+        {
+          "key": 20,
+          "joint": "neck_01",
+          "angle": 1.2162577619196944
+        },
+        {
+          "key": 21,
+          "joint": "neck_01",
+          "angle": 1.31817037419522
+        },
+        {
+          "key": 22,
+          "joint": "neck_01",
+          "angle": 1.3175764679025461
+        },
+        {
+          "key": 23,
+          "joint": "neck_01",
+          "angle": 1.3175764679025461
+        },
+        {
+          "key": 24,
+          "joint": "neck_01",
+          "angle": 1.4171759939269646
+        },
+        {
+          "key": 25,
+          "joint": "neck_01",
+          "angle": 1.5034687106226114
+        },
+        {
+          "key": 26,
+          "joint": "neck_01",
+          "angle": 1.5034687106226114
+        },
+        {
+          "key": 27,
+          "joint": "neck_01",
+          "angle": 1.5039891923817075
+        },
+        {
+          "key": 28,
+          "joint": "neck_01",
+          "angle": 1.5008634203410747
+        },
+        {
+          "key": 29,
+          "joint": "Head",
+          "angle": 1.5122929948651507
+        },
+        {
+          "key": 30,
+          "joint": "Head",
+          "angle": 1.5122929948651507
+        },
+        {
+          "key": 31,
+          "joint": "Head",
+          "angle": 1.5122929948651507
+        },
+        {
+          "key": 32,
+          "joint": "Head",
+          "angle": 1.5122929948651507
+        },
+        {
+          "key": 33,
+          "joint": "Head",
+          "angle": 3.2376496854640293
+        },
+        {
+          "key": 34,
+          "joint": "Head",
+          "angle": 3.2376496854640293
+        },
+        {
+          "key": 35,
+          "joint": "Head",
+          "angle": 3.2383747527331086
+        },
+        {
+          "key": 36,
+          "joint": "Head",
+          "angle": 3.237166022693428
+        },
+        {
+          "key": 37,
+          "joint": "Head",
+          "angle": 3.3060747340126286
+        },
+        {
+          "key": 38,
+          "joint": "Head",
+          "angle": 3.3336620815137215
+        },
+        {
+          "key": 39,
+          "joint": "Head",
+          "angle": 3.3350708080300366
+        },
+        {
+          "key": 40,
+          "joint": "Head",
+          "angle": 3.3336620815137215
+        },
+        {
+          "key": 41,
+          "joint": "Head",
+          "angle": 2.3923166589226903
+        },
+        {
+          "key": 42,
+          "joint": "Head",
+          "angle": 1.3252765456963835
+        },
+        {
+          "key": 43,
+          "joint": "Head",
+          "angle": 1.3258670368944723
+        },
+        {
+          "key": 44,
+          "joint": "Head",
+          "angle": 1.3258670368944723
+        },
+        {
+          "key": 45,
+          "joint": "Head",
+          "angle": 1.1225542899745835
+        },
+        {
+          "key": 46,
+          "joint": "Head",
+          "angle": 0.6154827535401295
+        },
+        {
+          "key": 47,
+          "joint": "Head",
+          "angle": 0.5664806285569308
+        },
+        {
+          "key": 48,
+          "joint": "Head",
+          "angle": 0.5650972484457388
+        },
+        {
+          "key": 49,
+          "joint": "Head",
+          "angle": 0.506675545545152
+        },
+        {
+          "key": 50,
+          "joint": "Head",
+          "angle": 0.2130623617124058
+        },
+        {
+          "key": 51,
+          "joint": "Head",
+          "angle": 0.1312212074681015
+        },
+        {
+          "key": 52,
+          "joint": "calf_r",
+          "angle": 0.11869405356091633
+        },
+        {
+          "key": 53,
+          "joint": "Head",
+          "angle": 0.1312212074681015
+        },
+        {
+          "key": 54,
+          "joint": "calf_r",
+          "angle": 0.03956468118525214
+        },
+        {
+          "key": 55,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 56,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 57,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 58,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 59,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 60,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 61,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 62,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 63,
+          "joint": "root",
+          "angle": 0.0
+        },
+        {
+          "key": 64,
+          "joint": "root",
+          "angle": 0.0
+        }
+      ],
+      "scale_error": 1.1920928955078125e-07,
+      "length_error_m": 1.276813082484729e-07,
+      "largest_step_deg": 5.960773109901359,
+      "loop_matrix_error": 2.2351741790771484e-08
+    }
+  },
+  "coverage": "All 65 native key poses per complete loop; all192 old actions, meshes, weights, UV, rest, material and native mounts only when pose-only not requested. Limb lengths/scales and original fingers. Does not certify posed contacts, cloth or game acceptance."
+}
