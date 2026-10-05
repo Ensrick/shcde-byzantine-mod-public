@@ -1,0 +1,84 @@
+# Border Rider animation checklist
+
+Updated 2026-10-04. Current task: author review of the completed **leftward riding shot, R86**.
+The latest shown rear-left riding shot R85 was accepted with “Good, next!”.
+
+This is the live review index. Older round READMEs describe their generation-time
+status and can still say pending after later feedback. `CURRENT_ART.json` and
+the scoped approval entries identify accepted checkpoints. A numerical pass or
+an older installed atlas does not mean this newer assembly is game-ready.
+
+## Why recent previews look similar
+
+R80 onward reuse one complete draw, release and recovery. Each new round changes
+where the rider shoots **relative to the horse**, whose facing stays fixed in
+these close previews. These are direction variants of one action, not different
+attacks. Turning the whole model/camera to eight views is a separate export step.
+
+## Riding bow shot — eight relative aims
+
+| Relative aim | Angle | Current review | Author verdict | Exported/installed |
+| --- | ---: | --- | --- | --- |
+| Forward | 0° | [R80](review/riding_shot_r80/README.md) | Accepted: “Looking good, next” | No |
+| Front-right | −45° | [R81](review/riding_diagonal_r81/README.md) | Accepted: “good, next” | No |
+| Right | −90° | [R82](review/riding_right_r82/README.md) | Accepted: “Excellent, next!” | No |
+| Rear-right | −135° | [R83](review/riding_rear_right_r83/README.md) | Accepted: “Good! Next!” | No |
+| Rear, turning through left | 180° | [R84](review/riding_rear_r84/README.md) | Accepted: “Excellent! Next” | No |
+| Rear-left | +135° | [R85](review/riding_rear_left_r85/README.md) | Accepted: “Good, next!” | No |
+| Left | +90° | [R86](review/riding_left_r86/README.md) | Complete preview ready; author review pending | No |
+| Front-left | +45° | Next, after R86 review | Not yet prepared in this corrected bank | No |
+
+**Six of eight aims approved.** Do not count R86 as approved until the author
+reviews its actual complete preview. After the last aim, present one labelled
+eight-aim overview so the differences are visible together.
+
+## Distinct action families
+
+| Needed action | Existing work / authority | Current closure status |
+| --- | --- | --- |
+| Relaxed mounted idle / fidget | [R28](candidates/shared_mount/REST_FIDGET_R28.md); later shared-mount README records author's acceptance | Motion accepted earlier; final shield/mantle assembly and all facings still need checking |
+| Attentive / selected stance | [R34](candidates/shared_mount/UPRIGHT_SELECTED_R34.md) | Upright **static pose** exists; selection-aware routing and final equipped review pending. Do not claim a second animated native idle |
+| Riding / gallop | [R35](candidates/shared_mount/MOVEMENT_R35.md); moving horse/seat also checked throughout R80 onward | Full-horse preview exists; final independent facing/layer/cadence review pending |
+| Slower movement | R35 gait and [carrier audit](ANIMATION_COMPLETION_AUDIT.md) | Verify native slower-speed playback. A dedicated walk is not an independent native carrier block |
+| Stationary bow shot, all eight relative aims | [R67 forward](review/bow_elbow_r67/README.md), [base direction bank](review/shoot_directions_r75/README.md), [R79 rear override](review/shoot_forearm_r79/README.md) | Forward and corrected rear explicitly accepted; final combined current eight-aim bank/equipment coverage pending |
+| Bow shot while riding, all eight relative aims | R80–R86 table above | Six accepted, left under review, front-left next |
+| First / upper lance attack | [R40](review/melee_free_reins_r40/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Draft/all-side review exists; final current shield/mantle and combined native cycle pending |
+| Second / low lance thrust | [R47](review/straight_jab_r47/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Corrected full-action draft/all-side review exists; formal closure of current assembly pending. Rejected R41–R43/R45 probes are not approved substitutes |
+| Building attack | Carrier reuses melee | Include in combined melee-cycle routing/checks; no separate invented clip needed |
+| Victory / cheer | [R53](review/victory_head_r53/README.md), CURRENT_ART.victory | Shown motion accepted; custom game routing and eight-facing export pending |
+| Ordinary death + held corpse | [R56](review/death_spear_settle_r56/README.md), CURRENT_ART.ordinary_death | Shown motion/grounded spear accepted; native retiming, layer/hold and all-facing checks pending |
+| Arrow death + held corpse | [R56](review/arrow_size_spear_settle_r56/README.md), CURRENT_ART.arrow_death | Shown arrows, fall, spear settling and blood pools accepted; native layer/hold/export checks pending |
+
+The source audit finds **no separate native ladder, digging, flinch or high/low
+shooting block** for the Horse Archer carrier. Mounted ladder/dig animations
+are not missing Border Rider work. A separate jog is also not a native block.
+Custom selected stance and victory need explicit routing rather than presumed
+native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
+
+## Remaining completion gates
+
+- [ ] Finish author review of left and front-left riding shots.
+- [ ] Show the combined corrected stationary/moving aim banks, clearly labelled.
+- [ ] Carry current shield fitting through idle, attentive posture, riding,
+      both spear attacks, victory and deaths; preserve earlier accepted motion.
+- [ ] Finish waist-length mantle fit and real animation cloth caches, including
+      tack/sling/armor clearance. [R60](review/mantle_neck_r60/README.md) is a
+      stationary fitting candidate, **not** cloth integrated into these shots.
+- [ ] Combine the two chosen lance attacks into the native melee loop, with
+      actual hit events at native phases 8/17 and complete recovery/loop closure.
+- [ ] Check bow↔spear, idle↔ride, shot↔idle/ride and death-from-action transitions.
+- [ ] Check eight horse facings × eight relative shot aims for each standing and
+      moving bank, at independent gait/shot offsets, with correct two-layer
+      occlusion/pivots. This is export coverage, not 64 new unique performances.
+- [ ] Carry six horse coats, independent shield patterns, team color and shadow
+      through the final accepted assembly; check representative combinations.
+- [ ] Bind preview shot/recovery/release timing to native tables/events and verify
+      actual game cadence, slower-speed cases, corpse hold/fade and blood pools.
+- [ ] Export/repack the **new accepted** assembly and run private-unit/layer checks;
+      preserve ordinary Horse Archers and other stock units.
+- [ ] Stage/install with a receipt when allowed; then author in-game QA.
+
+No newer R80–R86 riding-shot preview has been exported or installed. The older
+2026-09-26 slot-complete staged package is a separate baseline, not completion
+of this checklist. Sound/stats/recruitment/editor work is outside this animation
+index and remains tracked in the runtime records.

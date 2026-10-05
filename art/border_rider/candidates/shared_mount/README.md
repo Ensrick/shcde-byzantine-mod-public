@@ -1,5 +1,10 @@
 # Shared cavalry mount review
 
+**Current animation progress:** use
+[ANIMATION_CHECKLIST.md](../../ANIMATION_CHECKLIST.md) and `../../CURRENT_ART.json`.
+The dated round-one checklist below is historical; later sections and scoped
+author approvals supersede its early pending statuses.
+
 Author direction, 2026-09-30: Border Rider and Cataphract use the same horse
 model, using the current Cataphract's nicer mount. Start with Border Rider
 animations and review one item at a time.

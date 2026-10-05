@@ -744,5 +744,51 @@
       "verdict": "Good, next!",
       "scope": "Shown rear-left riding action only; remaining aims/horse facings still pending."
     }
+  },
+  "riding_left_review": {
+    "review": "art/border_rider/review/riding_left_r86/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/riding_left_r86.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_riding_left_r86.py",
+    "loop_probe": "art/border_rider/candidates/shared_mount/probe_riding_loop_r86.py",
+    "baseline": "Complete R80 curve/horse source through R85 adapter with zero extra arm aim; accepted R80\u2013R85 actions preserved",
+    "aim": "left",
+    "relative_aim_degrees": 90,
+    "status": "R86 complete leftward riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "coverage": "120 complete primary native poses plus15 at three extra gait offsets; five fresh seam samples;240 native frames from fixed side/game cameras. Complete phase banks, matched R85/R86 phases and native full-draw images inspected.",
+    "turn_rule": "Connected90-degree trunk turn carries the complete native arms, original finger bases and weapon targets intact. No additional arm refit or axial correction. No world-space outward roll or independent shield turn.",
+    "max_torso_turn_deg": 90.0,
+    "max_common_reach_correction_m": 0.0,
+    "max_hand_target_error": 4.76837158203125e-07,
+    "max_original_finger_local_error": 7.566995918750763e-07,
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "contact_coverage": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 94,
+      "horse": 0
+    },
+    "shield_torso_contact_regression_pass": true,
+    "shield_torso_baseline_sha256": "9a78fc0b46f926fd7b8d829de9b689bc7d73bf7ec4dec9c7bc976d48106f1f2e",
+    "native_fps": 30,
+    "frame_count": 120,
+    "duration_seconds": 4,
+    "shot_seconds": 3.6,
+    "horse_cycle_seconds": 0.8,
+    "release_seconds": 2.05,
+    "loop_pose_error": 1.5497207641601562e-06,
+    "pending": [
+      "Author playback review of this leftward riding action",
+      "Other firing directions and horse facings",
+      "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
+      "Mantle/cloth, coats/loadouts and transitions",
+      "Runtime timing/release events, sprite export and installation"
+    ]
   }
 }

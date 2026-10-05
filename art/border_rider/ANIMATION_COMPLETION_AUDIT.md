@@ -1,5 +1,10 @@
 # Border Rider animation completion audit
 
+**Current review checklist (2026-10-04):**
+[ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md) separates current action
+approvals, eight relative riding-shot directions and remaining export/runtime
+gates. The historical slot inventory below is not approval of newer art.
+
 ## Current shared-mount review — 2026-10-02
 
 The September 26 inventory below describes an older staged atlas. It does not
