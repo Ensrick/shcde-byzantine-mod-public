@@ -1,0 +1,115 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r96\\vanguard_arrow_death_r96.blend",
+  "sha256": "80b34def922c54a195fa1343ac6da4ecf05891ad3ac4fae577f61a104e6608ed",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R95_Guided_Bullet_Arrow_Death",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\vanguard_arrow_death_r95.blend",
+  "source_sha256": "ea1799dbfacd0f7396c207389652b8ac3c39f7694b07050e11e6c7405abab5e4",
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r96",
+  "native_phase_source_frames": [
+    0.0,
+    2.3684210526315788,
+    4.7368421052631575,
+    7.105263157894737,
+    9.473684210526315,
+    11.842105263157896,
+    14.210526315789474,
+    16.57894736842105,
+    18.94736842105263,
+    21.31578947368421,
+    23.68421052631579,
+    26.05263157894737,
+    28.42105263157895,
+    30.789473684210527,
+    33.1578947368421,
+    35.526315789473685,
+    37.89473684210526,
+    40.26315789473684,
+    42.63157894736842,
+    45.0,
+    51,
+    60,
+    70,
+    82
+  ],
+  "change": "Hide R95 dark pool; add Vanguard_Death_Blood_R96 (main 1.12 x 0.72 m across the shoulders plus a 0.48 x 0.34 m lobe, irregular edge) in the Border Rider R54/R56 accepted blood material. Body, equipment, arrow, cameras and timing unchanged.",
+  "blood": {
+    "object": "Vanguard_Death_Blood_R96",
+    "material": {
+      "base_color": [
+        0.32,
+        0.015,
+        0.015,
+        1
+      ],
+      "roughness": 1,
+      "source": "art/border_rider/candidates/shared_mount/death_r54.py (R56 accepted)"
+    },
+    "lobes": [
+      {
+        "name": "main",
+        "rx": 0.56,
+        "ry": 0.36,
+        "offset": [
+          0,
+          0
+        ],
+        "z": 0.0015,
+        "n": 40,
+        "phase": 0.7
+      },
+      {
+        "name": "lobe",
+        "rx": 0.24,
+        "ry": 0.17,
+        "offset": [
+          0.42,
+          -0.16
+        ],
+        "z": 0.0018,
+        "n": 28,
+        "phase": 2.1
+      }
+    ],
+    "centre": [
+      0.10238924622535706,
+      1.0250041484832764,
+      0.0
+    ],
+    "lateral": [
+      -0.9942206740379333,
+      0.10735533386468887,
+      0.0
+    ],
+    "along": [
+      0.09120802581310272,
+      0.9958318471908569,
+      0.0
+    ],
+    "growth": [
+      [
+        0,
+        0
+      ],
+      [
+        51,
+        0
+      ],
+      [
+        70,
+        0.6
+      ],
+      [
+        82,
+        1
+      ],
+      [
+        112,
+        1
+      ]
+    ]
+  },
+  "unchanged_phases": "Native phases 1-20 (frames <= 45) render identically to R95; the pool is hidden until frame 51",
+  "status": "PROPOSED; author review pending; not exported or installed",
+  "author_review": "pending"
+}
