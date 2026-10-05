@@ -147,7 +147,9 @@ namespace ByzantineUnits
             // runs inside that engine lock and acquires pendingGate in the opposite order.
             foreach (Release release in queued)
             {
-                if (release.Generation != epoch || tick < release.Tick || tick - release.Tick >= profile.BurstTicks + profile.LifetimeTicks ||
+                int emittedTicks = profile.BurstTicks;
+                Combat?.TryGetEmission(release.Unit, release.Global, release.Tick, out emittedTicks);
+                if (release.Generation != epoch || FireStreamRule.Finished(tick - release.Tick, emittedTicks) ||
                     !placement.IsLiveFireSiphoner(release.Unit, release.Global, out _)) continue;
                 if (!emitters.TryGetValue(release.Unit, out Emitter emitter))
                 {
@@ -155,14 +157,17 @@ namespace ByzantineUnits
                     emitters.Add(release.Unit, emitter = new Emitter());
                 }
                 emitter.Global = release.Global; emitter.Started = release.Tick; emitter.Captured = false;
-                emitter.Profile.BurstTicks = profile.BurstTicks;
+                emitter.Profile.BurstTicks = emittedTicks;
             }
             removed.Clear();
             foreach (var pair in emitters)
             {
                 Emitter emitter = pair.Value;
                 long elapsed = tick - emitter.Started;
-                if (elapsed < 0 || elapsed >= emitter.Profile.BurstTicks + profile.LifetimeTicks ||
+                if (Combat != null && Combat.TryGetEmission(pair.Key, emitter.Global, emitter.Started, out int emittedTicks))
+                    emitter.Profile.BurstTicks = emittedTicks;
+                bool active = emitter.Profile.BurstTicks == int.MaxValue;
+                if (FireStreamRule.Finished(elapsed, emitter.Profile.BurstTicks) ||
                     !placement.IsLiveFireSiphoner(pair.Key, emitter.Global, out int state) ||
                     !(state == 0 || state == 4 || state == 5 || state == 6 || state == 8 || state == 11) ||
                     !UnitSprites.TryGetFireVisual(pair.Key, emitter.Global, out SpriteRenderer body, out int slot, out bool alternate))
@@ -176,7 +181,7 @@ namespace ByzantineUnits
                     if (!emitter.Captured || elapsed <= 0) { removed.Add(pair.Key); continue; }
                     emitter.Profile.BurstTicks = (int)Math.Min(emitter.Profile.BurstTicks, elapsed);
                 }
-                if (!emitter.Captured)
+                if (!emitter.Captured || (active && hasSocket && socket.Held))
                 {
                     emitter.Nozzle = body.transform.TransformPoint(socket.Offset);
                     Vector3 axis = body.transform.TransformVector(socket.Axis);
@@ -186,6 +191,9 @@ namespace ByzantineUnits
                 { emitter.Hide(); continue; }
                 if (emitter.Pool == null) emitter.Create();
                 FlamePlan.Sample(emitter.Profile, elapsed, emitter.Axis.x, emitter.Axis.y, emitter.Samples);
+                double stop = FireStreamRule.RangeFine;
+                if (Combat != null && Combat.TryGetStop(pair.Key, emitter.Global, emitter.Started, out double clippedStop))
+                    stop = clippedStop;
                 Vector2 normal = emitter.Axis.normalized;
                 Quaternion rotation = Quaternion.Euler(0, 0, Mathf.Atan2(normal.y, normal.x) * Mathf.Rad2Deg - 90);
                 for (int i = 0; i < emitter.Pool.Length; i++)
@@ -193,8 +201,7 @@ namespace ByzantineUnits
                     SpriteRenderer renderer = emitter.Pool[i];
                     if (i >= emitter.Samples.Count) { renderer.enabled = false; continue; }
                     FlameParticle p = emitter.Samples[i];
-                    if (Combat != null && Combat.TryGetStop(pair.Key, emitter.Global, emitter.Started, out double stop) &&
-                        p.Age * (double)FireStreamRule.RangeFine / FireStreamRule.TravelTicks > stop)
+                    if (p.Age * (double)FireStreamRule.RangeFine / FireStreamRule.TravelTicks > stop)
                     { renderer.enabled = false; continue; }
                     // Use the game's sprite AND material route, including its texture selection/fog shader.
                     SpriteMapping.SetBodySprite(renderer, FireGm, p.Sprite + 1, 0, false, 0, 0);

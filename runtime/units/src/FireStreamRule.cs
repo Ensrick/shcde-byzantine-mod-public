@@ -7,17 +7,26 @@ namespace ByzantineUnits
     {
         public const int RangeTiles = 14, RangeFine = RangeTiles * 8;
         public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 6;
-        public const int DamagePerPulse = 600, DamageTakenPercent = 10;
+        // The old three-contact burst was about 1,800 damage per 143-tick action.
+        // Continuous contact is 500 raw HP/s, independently of visual emission.
+        public const int DamagePerPulse = 75, DamageTakenPercent = 10;
         public const int IgnitionPercent = 20, MaxIgnitions = 2;
+        public const int IgnitionWindowTicks = 143, IgnitionTimePercent = 50;
+        public const int HoldCounter = 2, RecoveryCounter = 6;
         public static double Front(int age) => Math.Min(RangeFine, Math.Max(0, age) * (double)RangeFine / TravelTicks);
-        public static double Tail(int age) => Math.Max(0, age - EmitTicks) * (double)RangeFine / TravelTicks;
+        public static double Tail(int age, int emittedTicks = EmitTicks) => Math.Max(0L, (long)age - emittedTicks) * (double)RangeFine / TravelTicks;
+        public static bool Finished(long age, int emittedTicks) => age < 0 || age >= (long)emittedTicks + TravelTicks;
+        // One of every two original-cadence windows may create ground fire. This
+        // halves the old opportunities without multiplying rolls by particle rate.
+        public static bool IgnitionWindowEnabled(int global, long window) =>
+            ((window + ((unchecked((uint)global * 747796405u) >> 16) & 1)) & 1) == 0;
         public static double Width(double along) => 4 + 4 * Math.Max(0, Math.Min(1, along / RangeFine));
 
         public static bool Hits(double x, double y, double bottom, double sx, double sy, double sh,
-            double dx, double dy, double slope, double stop, int age)
+            double dx, double dy, double slope, double stop, int age, int emittedTicks = EmitTicks)
         {
             double along = (x - sx) * dx + (y - sy) * dy;
-            if (along < Math.Max(4, Tail(age)) || along > Math.Min(stop, Front(age))) return false;
+            if (along < Math.Max(4, Tail(age, emittedTicks)) || along > Math.Min(stop, Front(age))) return false;
             double across = Math.Abs((x - sx) * dy - (y - sy) * dx);
             double height = sh + slope * along;
             return across <= Width(along) && height >= bottom + 2 && height <= bottom + 48;

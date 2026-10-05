@@ -1,11 +1,12 @@
 <#
 .SYNOPSIS
-Builds the committed 0.1.42 runtime and installs only DLL/info for the Fire Siphoner stream combat test.
+Builds the committed 0.1.45 runtime and installs only DLL/info for the Fire Siphoner stream combat test.
 Never launches, closes or controls the game. Refuses an active game; backups and rollback
 cover only the two replaced files and the local receipt. Other art/audio/config stays intact.
 #>
 [CmdletBinding()]
-param([string]$GamePath, [switch]$DryRun)
+param([string]$GamePath, [switch]$DryRun,
+    [string]$BaselineSource = (Join-Path $PSScriptRoot '..\economy\recruitment-release\units-source-20261004-163020-237513\runtime\units\src'))
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
@@ -18,7 +19,12 @@ if ((Get-Sha $atlas) -cne 'A33678A6903D0365542024B742CA048A933A5D1D30F05A20C55CC
     throw 'Installed Fire Siphoner atlas differs from the reviewed nozzle source.'
 }
 $oldInfo = Get-Content -LiteralPath (Join-Path $paths.Target 'info.json') -Raw | ConvertFrom-Json
-if ($oldInfo.Version -notin @('0.1.39','0.1.41','0.1.42')) { throw 'Unexpected runtime version; refusing to overwrite a different update.' }
+if ($oldInfo.Version -cne '0.1.44') { throw 'Expected installed audio/Medium baseline 0.1.44; re-audit before overwriting another update.' }
+$installedDll = Join-Path $paths.Target 'ByzantineUnits.dll'
+$installedHash = Get-Sha $installedDll
+if ($installedHash -cne '67525D73378F2DE8FB8C4C1196CE3230BCF3B841F9621B00768CA588B60CB435') {
+    throw 'Installed runtime differs from the reviewed 0.1.44 baseline.'
+}
 if (-not $DryRun) { Assert-GameClosed }
 $sourcePaths = @('runtime/units','runtime/shared','runtime/preview/src','runtime/fire-siphoner-flame/FlamePlan.cs',
     'art/cataphract/lamellar/check_gold_atlases.py','art/cataphract/lamellar/recolor_lamellar.py',
@@ -35,6 +41,17 @@ if ($unpack.ExitCode -ne 0) { throw "Source unpack failed: $($unpack.Output)" }
 <Project><PropertyGroup><PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols></PropertyGroup></Project>
 '@, $Utf8NoBom)
 $units = Join-Path $source 'runtime\units'
+# Preserve the source snapshot that produced installed Medium/Garrison behavior.
+# These two inputs predate this release; never read the live shared working copies.
+$baselineFiles = @{
+    'GarrisonReceiptBridge.cs'='B8A62372AA671B74499D601B3CE2B149767CB94E80285A1D054E962A71036049';
+    'GarrisonEquipmentContract.cs'='C8DD3B45C287E227ED8B62D638ED3B3DCD58353622360762CAFBFACD72637784'
+}
+foreach ($name in $baselineFiles.Keys) {
+    $inputFile = Join-Path $BaselineSource $name
+    if ((Get-Sha $inputFile) -cne $baselineFiles[$name]) { throw "Pinned prior source differs: $name" }
+    Copy-Item -LiteralPath $inputFile -Destination (Join-Path $units ('src\' + $name)) -Force
+}
 foreach ($project in @('ByzantineUnits.csproj','checks\UnitsChecks.csproj')) {
     $build = Invoke-Native 'dotnet' @('build',(Join-Path $units $project),'-c','Release','--nologo','--no-incremental',"-p:GameDir=$($paths.Game)")
     [IO.File]::WriteAllText((Join-Path $run (($project -replace '[\\/]','_') + '.log')),$build.Output,$Utf8NoBom)
@@ -42,8 +59,13 @@ foreach ($project in @('ByzantineUnits.csproj','checks\UnitsChecks.csproj')) {
 }
 $dll = Join-Path $units 'bin\Release\net481\ByzantineUnits.dll'
 $info = Join-Path $units 'info.json'
-if ([Reflection.AssemblyName]::GetAssemblyName($dll).Version -ne [version]'0.1.42.0' -or
-    (Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version -cne '0.1.42') { throw 'Expected committed 0.1.42.' }
+if ([Reflection.AssemblyName]::GetAssemblyName($dll).Version -ne [version]'0.1.45.0' -or
+    (Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version -cne '0.1.45') { throw 'Expected committed 0.1.45.' }
+$scope = Invoke-Native 'dotnet' @('run','--project',(Join-Path $units 'flame-release-check\FlameReleaseCheck.csproj'),
+    '-c','Release',"-p:GameDir=$($paths.Game)",'--',$installedDll,$dll,$paths.Game,(Join-Path $run 'compiled-scope.json'))
+[IO.File]::WriteAllText((Join-Path $run 'compiled-scope.log'),$scope.Output,$Utf8NoBom)
+if ($scope.ExitCode -ne 0) { throw "Compiled preservation check failed: $($scope.Output)" }
+Write-Host $scope.Output
 $checksDll = Join-Path $units 'checks\bin\Release\net9.0\UnitsChecks.dll'
 $check = Invoke-Native 'dotnet' @($checksDll,$paths.Game,$units,(Join-Path $paths.Target 'units'),'installed')
 [IO.File]::WriteAllText((Join-Path $run 'preflight.log'),$check.Output,$Utf8NoBom)
@@ -69,8 +91,9 @@ foreach ($name in $changedPaths) { Copy-Item -LiteralPath (Join-Path $paths.Targ
 $changed = $false
 try {
     Assert-GameClosed
-    if ((Get-Sha $RecordPath) -cne $receiptHash -or (Get-Sha $atlas) -cne 'A33678A6903D0365542024B742CA048A933A5D1D30F05A20C55CC2368803174F') {
-        throw 'Receipt or atlas changed during preflight.'
+    if ((Get-Sha $RecordPath) -cne $receiptHash -or (Get-Sha $installedDll) -cne $installedHash -or
+        (Get-Sha $atlas) -cne 'A33678A6903D0365542024B742CA048A933A5D1D30F05A20C55CC2368803174F') {
+        throw 'Installed runtime, receipt or atlas changed during preflight.'
     }
     $changed = $true
     Copy-Item -LiteralPath $dll -Destination (Join-Path $paths.Target 'ByzantineUnits.dll') -Force
@@ -87,18 +110,18 @@ try {
         [pscustomobject]@{path=$_;sha256=Get-Sha $file.FullName;bytes=$file.Length}
     })
     $before.files = @($before.files | Where-Object { $_.path -notin $changedPaths }) + $entries
-    $before.version = '0.1.42'; $before.sourceCommit = $commit
+    $before.version = '0.1.45'; $before.sourceCommit = $commit
     $before.installedAt = (Get-Date).ToString('o'); $before.buildFolder = $source
-    $before.builtFrom = 'Committed export; DLL/info-only Fire Siphoner stream combat; exact grenades replaced, native burn deaths/ground fire'
+    $before.builtFrom = 'Committed flame export plus hash-pinned installed Medium/Garrison source snapshot; all unrelated compiled methods verified against installed 0.1.44'
     $before.gameStarted = $false
-    $event = [pscustomobject]@{at=(Get-Date).ToString('o');sourceCommit=$commit;version='0.1.42';
-        assemblySha256=Get-Sha $dll;backup=$backup;offlineChecks=$passed;gameStarted=$false;
-        continuousStreamDamage=$true;nativeFirepotCombat=$false;rangeTiles=14;fireDamageTakenPercent=10;ignitionPercentPerCell=20;maxIgnitionsPerBurst=2;liveAcceptance='pending author test'}
+    $event = [pscustomobject]@{at=(Get-Date).ToString('o');sourceCommit=$commit;version='0.1.45';
+        assemblySha256=Get-Sha $dll;backup=$backup;offlineChecks=$passed;gameStarted=$false;compiledScopeReport=(Join-Path $run 'compiled-scope.json');
+        continuousStreamDamage=$true;nativeFirepotCombat=$false;rangeTiles=14;fireDamageTakenPercent=10;ignitionPercentPerCell=20;ignitionTimePercent=50;ignitionWindowTicks=143;maxIgnitionsPerWindow=2;continuousEmission=$true;damagePerSecond=500;liveAcceptance='pending author test'}
     $history = @(if ($before.PSObject.Properties['fireSiphonerFlameUpdates']) { $before.fireSiphonerFlameUpdates })
     $before | Add-Member -NotePropertyName fireSiphonerFlameUpdates -NotePropertyValue @($history+$event) -Force
     Write-Json $RecordPath $before
     [IO.File]::WriteAllText((Join-Path $backup 'preflight.log'),$check.Output,$Utf8NoBom)
-    Write-Host "INSTALLED 0.1.42: stream combat test. Backup: $backup"
+    Write-Host "INSTALLED 0.1.45: stream combat test. Backup: $backup"
     Write-Host 'Every other installed troop asset, audio pack, icon and config verified unchanged. Game not launched.'
 }
 catch {

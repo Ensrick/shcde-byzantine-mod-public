@@ -86,9 +86,9 @@ namespace ByzantineUnits
                 if (manager == this.manager && ExactSource(source) && GameUnitManagerAPI.Instance.TryGetUnitById(source, out GameUnit* a) && a != null &&
                     GameUnitManagerAPI.Instance.TryGetUnitById(target, out GameUnit* b) && b != null)
                 {
-                    int dx = a->r_CurrentWorldPositionX / 8 - b->r_CurrentWorldPositionX / 8;
-                    int dy = a->r_CurrentWorldPositionY / 8 - b->r_CurrentWorldPositionY / 8;
-                    return dx * dx + dy * dy <= FireStreamRule.RangeTiles * FireStreamRule.RangeTiles ? (byte)1 : (byte)0;
+                    int dx = a->r_CurrentWorldPositionX - b->r_CurrentWorldPositionX;
+                    int dy = a->r_CurrentWorldPositionY - b->r_CurrentWorldPositionY;
+                    return dx * dx + dy * dy <= FireStreamRule.RangeFine * FireStreamRule.RangeFine ? (byte)1 : (byte)0;
                 }
             }
             catch (Exception ex) { Warn(ex); }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using ByzantineUnits;
+using ByzantineFlamePrototype;
 
 internal static class FireStreamChecks
 {
@@ -30,6 +31,29 @@ internal static class FireStreamChecks
         report(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent) == 60 &&
             AuraRule.Scale(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent), 70) == 42,
             "Fire stream: Siphoner takes 10% fire damage, composing with Icon Bearer resistance");
+        report(Enumerable.Range(30, 10000).All(age => FireStreamRule.Hits(180, 100, 0,
+            100, 100, 30, 1, 0, 0, 112, age, int.MaxValue)) && !FireStreamRule.Finished(10000, int.MaxValue),
+            "Fire stream: sustained contact has no burst gaps and continuous lifetime does not overflow");
+        report(FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 112, 1010, 1000) &&
+            !FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 112, 1030, 1000) &&
+            FireStreamRule.Finished(1030, 1000), "Fire stream: stop advances the tail and ends it after 30 ticks");
+        report(FireStreamRule.DamagePerPulse * 40.0 / FireStreamRule.PulseTicks == 500 &&
+            Math.Abs(1800 * 40.0 / FireStreamRule.IgnitionWindowTicks - 500) < 5,
+            "Fire stream: 500 raw HP/s approximates the old burst average, independently of particle frequency");
+        report(Enumerable.Range(1, 100).All(global => Enumerable.Range(0, 1000).Count(window =>
+            FireStreamRule.IgnitionWindowEnabled(global, window)) == 500),
+            "Fire stream: exactly half the original-cadence ignition windows, for every sampled unit identity");
+        var samples = new System.Collections.Generic.List<FlameParticle>();
+        var profile = new FlameProfile { BurstTicks = int.MaxValue, Speed = 9.65 };
+        bool bounded = new[] { 30, 600, 10000, 60000 }.All(age =>
+        {
+            FlamePlan.Sample(profile, age, 1, 0, samples);
+            return samples.Count == 30 && samples.All(p => p.Age >= 0 && p.Age < 30 && p.Sprite >= 0 && p.Sprite < 32);
+        });
+        report(bounded, "Fire stream: long-running visual emits every tick with only 30 live particles, no growing pool");
+        profile.BurstTicks = 1000;
+        FlamePlan.Sample(profile, 1030, 1, 0, samples);
+        report(samples.Count == 0, "Fire stream: visual particles all expire after continuous emission stops");
 
         string combat = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerCombat.cs"));
         string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
@@ -44,6 +68,11 @@ internal static class FireStreamChecks
         report(combat.Contains("b.GroundChecked.Add(tile)") && combat.Contains("obstruction > ground || gap < 0 || gap > 35") &&
             combat.Contains("b.Fires < FireStreamRule.MaxIgnitions") && combat.Contains("int id = i + 1;"),
             "Fire stream: ground-fire cap, support-height check and native span-to-ID mapping");
+        report(combat.Contains("source->r_RangedAttackTargetUnitId != b.Target") &&
+            combat.Contains("target->r_GlobalId != b.TargetGlobal") && combat.Contains("state != 6 || !KeepFiring(") &&
+            combat.Contains("source->r_AnimationTimer = FireStreamRule.RecoveryCounter;") &&
+            combat.Contains("b.GroundWindow != window") && combat.Contains("FireStreamRule.IgnitionWindowEnabled(b.Global, window)"),
+            "Fire stream: held channel validates target identity/order, exits into recovery, and gates ignition by time");
         report(range.Contains("private delegate byte RangeDelegate") && range.Contains("Registers = X64SmartCPUContextRegs.Volatile") &&
             range.Contains("registers->RAX = FireStreamRule.RangeTiles;") && range.Contains("return range.Original(manager, source, target);") &&
             !range.Contains("SetAttackRange"), "Fire stream: one-byte native bool ABI, exact search/distance hooks, vanilla range remains untouched");
@@ -67,5 +96,16 @@ internal static class FireStreamChecks
         }
         Pin(combat, "HeightSha256", 0x6B990, 64); Pin(combat, "IgniteSha256", 0x9C120, 64);
         Pin(range, "SearchSha256", 0x18EB2F, 16); Pin(range, "RangeSha256", 0x19B630, 64);
+        Pin(combat, "FiringSequenceSha256", 0x330820, 33);
+        byte[] sequence = native.AsSpan(Offset(0x330820), 33).ToArray();
+        var sockets = File.ReadAllLines(Path.Combine(units, "assets", "fire_siphoner_sockets.tsv"))
+            .Where(l => l.Length > 0 && l[0] != '#').Select(l => l.Split('\t')).Where(f => f[1] == "0")
+            .ToDictionary(f => int.Parse(f[0]), f => f[6] == "1");
+        report(sequence[FireStreamRule.HoldCounter] == 20 && sequence[FireStreamRule.HoldCounter + 1] == 21 &&
+            sequence[FireStreamRule.RecoveryCounter + 1] == 25 &&
+            new[] { 384, 2856, 3112 }.All(bank => new[] { 19, 20 }.All(phase =>
+                Enumerable.Range(0, 8).All(facing => sockets[bank + phase * 8 + facing]))) &&
+            new[] { 384, 2856, 3112 }.All(bank => Enumerable.Range(0, 8).All(facing => !sockets[bank + 24 * 8 + facing])),
+            "Fire stream: native hold stays within all eight facings/three held aim banks; recovery enters the first lowering pose");
     }
 }
