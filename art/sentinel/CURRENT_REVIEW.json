@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
-  "current_candidate_note": "R40 current-look walk and run: complete separate native actions and six fixed production views each; pending author locomotion approval. R39 relaxed and R38 alert remain explicitly approved.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+  "current_candidate_note": "R41 lowers only running right arm; straighter walking back/forward gaze, with R40 hips/legs/time preserved. Awaiting corrected-loop author review.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go",
+  "request": "Lower the excessive raised right arm during run; straighten the walking back and lift the downward gaze. Preserve the otherwise accepted motion, default Crossbowman walk and future faster-speed run.",
   "changed_actions": [
-    "Sentinel_Walk_R40",
-    "Sentinel_Run_R40"
+    "Sentinel_Walk_R41",
+    "Sentinel_Run_R41"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
-  "preview": "D:/CodexArtReviews/sentinel_locomotion_r40/out/walk_fixed_views.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_fixed_views.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_locomotion_r40/out/run_fixed_views.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_locomotion_r41/out/run_fixed_views.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -353,27 +353,51 @@
       "review": "review/locomotion_r40",
       "candidate": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
       "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
-      "status": "pending_author_visual_review",
+      "status": "walking_accepted_except_back_and_gaze",
       "duration_s": 1.2,
       "contact_samples": 129,
       "preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_quarter_r40.gif",
       "case": "art/reference_workflow/cases/sentinel-walk-r40/case.json",
-      "scope": "Complete current-look locomotion; original grip/fingers/rest/assets and all181 existing actions preserved. No installation/live game acceptance."
+      "scope": "Complete current-look locomotion; original grip/fingers/rest/assets and all181 existing actions preserved. No installation/live game acceptance.",
+      "author_feedback": "Walking is fine I suppose except he needs his back straighter and not to be looking down"
     },
     {
       "action": "Sentinel_Run_R40",
       "review": "review/locomotion_r40",
       "candidate": "D:/CodexArtReviews/sentinel_locomotion_r40/Sentinel_Locomotion_R40.blend",
       "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
-      "status": "pending_author_visual_review",
+      "status": "running_accepted_except_right_arm",
       "duration_s": 0.96,
       "contact_samples": 129,
       "preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_run_quarter_r40.gif",
       "case": "art/reference_workflow/cases/sentinel-run-r40/case.json",
-      "scope": "Complete current-look locomotion; original grip/fingers/rest/assets and all181 existing actions preserved. No installation/live game acceptance."
+      "scope": "Complete current-look locomotion; original grip/fingers/rest/assets and all181 existing actions preserved. No installation/live game acceptance.",
+      "author_feedback": "Running looks good, except that his right arm is up for some reason. Did you copy this from the Varangian?"
+    },
+    {
+      "action": "Sentinel_Walk_R41",
+      "review": "review/locomotion_r41",
+      "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+      "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+      "status": "pending_author_visual_review",
+      "duration_s": 1.2,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-walk-r41/case.json",
+      "scope": "Author-requested scoped R40 correction; all183 source actions and complete lower-body motion protected; no deployment."
+    },
+    {
+      "action": "Sentinel_Run_R41",
+      "review": "review/locomotion_r41",
+      "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+      "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+      "status": "pending_author_visual_review",
+      "duration_s": 0.96,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-run-r41/case.json",
+      "scope": "Author-requested scoped R40 correction; all183 source actions and complete lower-body motion protected; no deployment."
     }
   ],
-  "status": "pending_author_walk_run_review",
+  "status": "pending_author_locomotion_correction_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -548,9 +572,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_front_r40.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_right_r40.gif",
+  "current_candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_front_r41.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_right_r41.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -837,9 +861,9 @@
       "walk",
       "run"
     ],
-    "status": "ready_for_author_review",
-    "review": "review/locomotion_r40",
-    "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6"
+    "status": "ready_for_author_correction_review",
+    "review": "review/locomotion_r41",
+    "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -879,6 +903,22 @@
       "status": "approved_upward_shooting",
       "review": "review/recurve_unwind_r29",
       "work_commit": "0bfd910"
+    },
+    {
+      "date": "2026-10-04",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "action": "Sentinel_Run_R40",
+      "author_words": "Running looks good, except that his right arm is up for some reason. Did you copy this from the Varangian?",
+      "status": "running_accepted_except_right_arm",
+      "scope": "Preserve R40 run body/legs/timing; correct raised right arm. No full action approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "candidate_sha256": "297ed7a984272cd9fbecb53faf203af9170b0d339c17fbe3c220c8ea2b0722d6",
+      "action": "Sentinel_Walk_R40",
+      "author_words": "Walking is fine I suppose except he needs his back straighter and not to be looking down",
+      "status": "walking_accepted_except_back_and_gaze",
+      "scope": "Preserve footwork/cadence; correct walking spine/head. No full action approval inferred."
     }
   ],
   "bow_opening_refinement": {
@@ -1005,8 +1045,8 @@
     "run_preview_cycle_s": 0.96,
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
-  "walking_action": "Sentinel_Walk_R40",
-  "running_action": "Sentinel_Run_R40",
-  "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_walk_r40.gif",
-  "animation_run_preview": "D:/CodexArtReviews/sentinel_locomotion_r40/sentinel_run_r40.gif"
+  "walking_action": "Sentinel_Walk_R41",
+  "running_action": "Sentinel_Run_R41",
+  "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_r41.gif",
+  "animation_run_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_run_r41.gif"
 }

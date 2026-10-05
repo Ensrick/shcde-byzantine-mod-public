@@ -1,0 +1,24 @@
+{
+  "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+  "status": "reviewed",
+  "reviewer": "Codex static decoded full-cycle pixel review",
+  "observations": {
+    "walk": [
+      "Opened every decoded frame of front, left, right, rear, quarter and production sprite-camera loops after final encoding;32 phases per view,1.2s cadence.",
+      "Side views show a straighter back throughout both steps, with gaze ahead and no persistent downward head nod. Original foot travel and alternating support remain visible.",
+      "Current Sentinel helmet, shoulder armor, belt, dark strap, oval hip quiver, diamond back shield and held recurve/string remain coherent. Bow follows unchanged closed grip; no visible arm-body or equipment crossing.",
+      "All native key/midpoint lower-body and protected local control comparisons are separate measurements; pixel review is not live playback, physical balance or author approval."
+    ],
+    "run": [
+      "Opened every decoded frame of front, left, right, rear, quarter and production sprite-camera loops after final encoding;32 phases per view,.96s duration.",
+      "Right hand is visibly lower near hip level through swing, with a more open soft elbow and existing sprint coordination/flight preserved. No new sideways flare was retained.",
+      "Checked full backswing neighborhood around.3-.6s and loop join; current arm/quiver relation, unchanged left grip and bow, shoulder clothing and back shield reviewed. Final contact evidence remains a separate native sampled check.",
+      "Source human unarmed donor full-loop sheets were re-opened; original Quaternius provenance does not establish equipped clearance. Historical R40 acceptance except right arm is retained separately; this new correction is pending author approval."
+    ]
+  },
+  "opened_views": ["front", "left", "right", "rear", "quarter", "game"],
+  "decoded_phases_per_view": 32,
+  "remaining_defects": [],
+  "author_review": "pending_corrected_locomotion_review",
+  "limitations": "Static inspection of every decoded rendered phase, not real-time playback or live game QA; contact coverage and source preservation are separately measured. No author approval inferred."
+}
