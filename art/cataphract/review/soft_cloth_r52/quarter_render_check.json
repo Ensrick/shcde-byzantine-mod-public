@@ -1,0 +1,1611 @@
+{
+  "scene_sha256": "eebca8d9c50475e2804b491d5993f52d0f87243605883b5039fc2a838bbb5b05",
+  "render_checks": [
+    {
+      "phase": 0,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248139139730483,
+        "elbow_below_shoulder_m": 0.20143306255340576,
+        "elbow_sleeve_clearance_m": 0.04462595999240875,
+        "forearm_capsule_clearance_m": 0.054625959992408754,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034474655985832
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561500236392021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 2,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 693,
+        "elbow_outward_m": 0.10248136633890681,
+        "elbow_below_shoulder_m": 0.20068490505218506,
+        "elbow_sleeve_clearance_m": 0.04461835294961929,
+        "forearm_capsule_clearance_m": 0.054618352949619295,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034433677792549
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568221591413021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 4,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024815183627652,
+        "elbow_below_shoulder_m": 0.20102572441101074,
+        "elbow_sleeve_clearance_m": 0.04462278604507446,
+        "forearm_capsule_clearance_m": 0.054622786045074465,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050352104008197784
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551425188779831
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 6,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248119171956205,
+        "elbow_below_shoulder_m": 0.2015392780303955,
+        "elbow_sleeve_clearance_m": 0.04462742030620575,
+        "forearm_capsule_clearance_m": 0.05462742030620575,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036349967122078
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01352804247289896
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 8,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248137838584626,
+        "elbow_below_shoulder_m": 0.2019057273864746,
+        "elbow_sleeve_clearance_m": 0.044627785384655,
+        "forearm_capsule_clearance_m": 0.054627785384655,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037658289074898
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013506312854588032
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 10,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248122696793871,
+        "elbow_below_shoulder_m": 0.2021775245666504,
+        "elbow_sleeve_clearance_m": 0.044625952541828155,
+        "forearm_capsule_clearance_m": 0.05462595254182816,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503891222178936
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013487143442034721
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 12,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248145177320112,
+        "elbow_below_shoulder_m": 0.20232939720153809,
+        "elbow_sleeve_clearance_m": 0.04462227940559387,
+        "forearm_capsule_clearance_m": 0.054622279405593874,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05039920657873154
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013475258834660053
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 14,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248156660236418,
+        "elbow_below_shoulder_m": 0.20190691947937012,
+        "elbow_sleeve_clearance_m": 0.0446115580201149,
+        "forearm_capsule_clearance_m": 0.0546115580201149,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050410736352205276
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013489537872374058
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 16,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248118719027843,
+        "elbow_below_shoulder_m": 0.20103728771209717,
+        "elbow_sleeve_clearance_m": 0.04460116446018219,
+        "forearm_capsule_clearance_m": 0.05460116446018219,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050419747829437256
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509809039533138
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 18,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248142297496088,
+        "elbow_below_shoulder_m": 0.20112812519073486,
+        "elbow_sleeve_clearance_m": 0.04460231930017471,
+        "forearm_capsule_clearance_m": 0.054602319300174715,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041799321770668
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509846292436123
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 20,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248125160433119,
+        "elbow_below_shoulder_m": 0.20146000385284424,
+        "elbow_sleeve_clearance_m": 0.04460804134607315,
+        "forearm_capsule_clearance_m": 0.05460804134607315,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05040864273905754
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013505433686077595
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 22,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.10248126033184235,
+        "elbow_below_shoulder_m": 0.201798677444458,
+        "elbow_sleeve_clearance_m": 0.044617473781108856,
+        "forearm_capsule_clearance_m": 0.05461747378110886,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394657999277115
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013500608503818512
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 24,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248152312760794,
+        "elbow_below_shoulder_m": 0.20203626155853271,
+        "elbow_sleeve_clearance_m": 0.0446282622218132,
+        "forearm_capsule_clearance_m": 0.054628262221813204,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037985369563103
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013501103036105633
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 26,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248158533249807,
+        "elbow_below_shoulder_m": 0.2019861936569214,
+        "elbow_sleeve_clearance_m": 0.0446335968375206,
+        "forearm_capsule_clearance_m": 0.0546335968375206,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036623403429985
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013514080084860325
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 28,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.1024814232296194,
+        "elbow_below_shoulder_m": 0.20222878456115723,
+        "elbow_sleeve_clearance_m": 0.04464098036289215,
+        "forearm_capsule_clearance_m": 0.05464098036289215,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035676434636116
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013520722277462482
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 30,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024812769064738,
+        "elbow_below_shoulder_m": 0.20225274562835693,
+        "elbow_sleeve_clearance_m": 0.04464056313037872,
+        "forearm_capsule_clearance_m": 0.054640563130378725,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035082623362541
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01353514939546585
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 32,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248139139730483,
+        "elbow_below_shoulder_m": 0.20143306255340576,
+        "elbow_sleeve_clearance_m": 0.04462595999240875,
+        "forearm_capsule_clearance_m": 0.054625959992408754,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034474655985832
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561500236392021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 34,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 693,
+        "elbow_outward_m": 0.10248136633890681,
+        "elbow_below_shoulder_m": 0.20068490505218506,
+        "elbow_sleeve_clearance_m": 0.04461835294961929,
+        "forearm_capsule_clearance_m": 0.054618352949619295,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034433677792549
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568221591413021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 36,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024815183627652,
+        "elbow_below_shoulder_m": 0.20102572441101074,
+        "elbow_sleeve_clearance_m": 0.04462278604507446,
+        "forearm_capsule_clearance_m": 0.054622786045074465,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050352104008197784
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551425188779831
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 38,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248119171956205,
+        "elbow_below_shoulder_m": 0.2015392780303955,
+        "elbow_sleeve_clearance_m": 0.04462742030620575,
+        "forearm_capsule_clearance_m": 0.05462742030620575,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036349967122078
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01352804247289896
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 40,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248137838584626,
+        "elbow_below_shoulder_m": 0.2019057273864746,
+        "elbow_sleeve_clearance_m": 0.044627785384655,
+        "forearm_capsule_clearance_m": 0.054627785384655,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037658289074898
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013506312854588032
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 42,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248122696793871,
+        "elbow_below_shoulder_m": 0.2021775245666504,
+        "elbow_sleeve_clearance_m": 0.044625952541828155,
+        "forearm_capsule_clearance_m": 0.05462595254182816,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503891222178936
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013487143442034721
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 44,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248145177320112,
+        "elbow_below_shoulder_m": 0.20232939720153809,
+        "elbow_sleeve_clearance_m": 0.04462227940559387,
+        "forearm_capsule_clearance_m": 0.054622279405593874,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05039920657873154
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013475258834660053
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 46,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248156660236418,
+        "elbow_below_shoulder_m": 0.20190691947937012,
+        "elbow_sleeve_clearance_m": 0.0446115580201149,
+        "forearm_capsule_clearance_m": 0.0546115580201149,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050410736352205276
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013489537872374058
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 48,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248118719027843,
+        "elbow_below_shoulder_m": 0.20103728771209717,
+        "elbow_sleeve_clearance_m": 0.04460116446018219,
+        "forearm_capsule_clearance_m": 0.05460116446018219,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050419747829437256
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509809039533138
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 50,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248142297496088,
+        "elbow_below_shoulder_m": 0.20112812519073486,
+        "elbow_sleeve_clearance_m": 0.04460231930017471,
+        "forearm_capsule_clearance_m": 0.054602319300174715,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041799321770668
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509846292436123
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 52,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248125160433119,
+        "elbow_below_shoulder_m": 0.20146000385284424,
+        "elbow_sleeve_clearance_m": 0.04460804134607315,
+        "forearm_capsule_clearance_m": 0.05460804134607315,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05040864273905754
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013505433686077595
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 54,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.10248126033184235,
+        "elbow_below_shoulder_m": 0.201798677444458,
+        "elbow_sleeve_clearance_m": 0.044617473781108856,
+        "forearm_capsule_clearance_m": 0.05461747378110886,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394657999277115
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013500608503818512
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 56,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248152312760794,
+        "elbow_below_shoulder_m": 0.20203626155853271,
+        "elbow_sleeve_clearance_m": 0.0446282622218132,
+        "forearm_capsule_clearance_m": 0.054628262221813204,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037985369563103
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013501103036105633
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 58,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248158533249807,
+        "elbow_below_shoulder_m": 0.2019861936569214,
+        "elbow_sleeve_clearance_m": 0.0446335968375206,
+        "forearm_capsule_clearance_m": 0.0546335968375206,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036623403429985
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013514080084860325
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 60,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.1024814232296194,
+        "elbow_below_shoulder_m": 0.20222878456115723,
+        "elbow_sleeve_clearance_m": 0.04464098036289215,
+        "forearm_capsule_clearance_m": 0.05464098036289215,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035676434636116
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013520722277462482
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 62,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024812769064738,
+        "elbow_below_shoulder_m": 0.20225274562835693,
+        "elbow_sleeve_clearance_m": 0.04464056313037872,
+        "forearm_capsule_clearance_m": 0.054640563130378725,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035082623362541
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01353514939546585
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 64,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248139139730483,
+        "elbow_below_shoulder_m": 0.20143306255340576,
+        "elbow_sleeve_clearance_m": 0.04462595999240875,
+        "forearm_capsule_clearance_m": 0.054625959992408754,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034474655985832
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561500236392021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 66,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 693,
+        "elbow_outward_m": 0.10248136633890681,
+        "elbow_below_shoulder_m": 0.20068490505218506,
+        "elbow_sleeve_clearance_m": 0.04461835294961929,
+        "forearm_capsule_clearance_m": 0.054618352949619295,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034433677792549
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568221591413021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 68,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024815183627652,
+        "elbow_below_shoulder_m": 0.20102572441101074,
+        "elbow_sleeve_clearance_m": 0.04462278604507446,
+        "forearm_capsule_clearance_m": 0.054622786045074465,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050352104008197784
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551425188779831
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 70,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248119171956205,
+        "elbow_below_shoulder_m": 0.2015392780303955,
+        "elbow_sleeve_clearance_m": 0.04462742030620575,
+        "forearm_capsule_clearance_m": 0.05462742030620575,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036349967122078
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01352804247289896
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 72,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248137838584626,
+        "elbow_below_shoulder_m": 0.2019057273864746,
+        "elbow_sleeve_clearance_m": 0.044627785384655,
+        "forearm_capsule_clearance_m": 0.054627785384655,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037658289074898
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013506312854588032
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 74,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248122696793871,
+        "elbow_below_shoulder_m": 0.2021775245666504,
+        "elbow_sleeve_clearance_m": 0.044625952541828155,
+        "forearm_capsule_clearance_m": 0.05462595254182816,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503891222178936
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013487143442034721
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 76,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248145177320112,
+        "elbow_below_shoulder_m": 0.20232939720153809,
+        "elbow_sleeve_clearance_m": 0.04462227940559387,
+        "forearm_capsule_clearance_m": 0.054622279405593874,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05039920657873154
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013475258834660053
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 78,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248156660236418,
+        "elbow_below_shoulder_m": 0.20190691947937012,
+        "elbow_sleeve_clearance_m": 0.0446115580201149,
+        "forearm_capsule_clearance_m": 0.0546115580201149,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050410736352205276
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013489537872374058
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 80,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248118719027843,
+        "elbow_below_shoulder_m": 0.20103728771209717,
+        "elbow_sleeve_clearance_m": 0.04460116446018219,
+        "forearm_capsule_clearance_m": 0.05460116446018219,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050419747829437256
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509809039533138
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 82,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248142297496088,
+        "elbow_below_shoulder_m": 0.20112812519073486,
+        "elbow_sleeve_clearance_m": 0.04460231930017471,
+        "forearm_capsule_clearance_m": 0.054602319300174715,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041799321770668
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509846292436123
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 84,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248125160433119,
+        "elbow_below_shoulder_m": 0.20146000385284424,
+        "elbow_sleeve_clearance_m": 0.04460804134607315,
+        "forearm_capsule_clearance_m": 0.05460804134607315,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05040864273905754
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013505433686077595
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 86,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.10248126033184235,
+        "elbow_below_shoulder_m": 0.201798677444458,
+        "elbow_sleeve_clearance_m": 0.044617473781108856,
+        "forearm_capsule_clearance_m": 0.05461747378110886,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394657999277115
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013500608503818512
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 88,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248152312760794,
+        "elbow_below_shoulder_m": 0.20203626155853271,
+        "elbow_sleeve_clearance_m": 0.0446282622218132,
+        "forearm_capsule_clearance_m": 0.054628262221813204,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037985369563103
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013501103036105633
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 90,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248158533249807,
+        "elbow_below_shoulder_m": 0.2019861936569214,
+        "elbow_sleeve_clearance_m": 0.0446335968375206,
+        "forearm_capsule_clearance_m": 0.0546335968375206,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036623403429985
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013514080084860325
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 92,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.1024814232296194,
+        "elbow_below_shoulder_m": 0.20222878456115723,
+        "elbow_sleeve_clearance_m": 0.04464098036289215,
+        "forearm_capsule_clearance_m": 0.05464098036289215,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035676434636116
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013520722277462482
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 94,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024812769064738,
+        "elbow_below_shoulder_m": 0.20225274562835693,
+        "elbow_sleeve_clearance_m": 0.04464056313037872,
+        "forearm_capsule_clearance_m": 0.054640563130378725,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035082623362541
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01353514939546585
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 96,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248139139730483,
+        "elbow_below_shoulder_m": 0.20143306255340576,
+        "elbow_sleeve_clearance_m": 0.04462595999240875,
+        "forearm_capsule_clearance_m": 0.054625959992408754,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034474655985832
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561500236392021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 98,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 693,
+        "elbow_outward_m": 0.10248136633890681,
+        "elbow_below_shoulder_m": 0.20068490505218506,
+        "elbow_sleeve_clearance_m": 0.04461835294961929,
+        "forearm_capsule_clearance_m": 0.054618352949619295,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034433677792549
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568221591413021
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 100,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024815183627652,
+        "elbow_below_shoulder_m": 0.20102572441101074,
+        "elbow_sleeve_clearance_m": 0.04462278604507446,
+        "forearm_capsule_clearance_m": 0.054622786045074465,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050352104008197784
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551425188779831
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 102,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248119171956205,
+        "elbow_below_shoulder_m": 0.2015392780303955,
+        "elbow_sleeve_clearance_m": 0.04462742030620575,
+        "forearm_capsule_clearance_m": 0.05462742030620575,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036349967122078
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01352804247289896
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 104,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248137838584626,
+        "elbow_below_shoulder_m": 0.2019057273864746,
+        "elbow_sleeve_clearance_m": 0.044627785384655,
+        "forearm_capsule_clearance_m": 0.054627785384655,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037658289074898
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013506312854588032
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 106,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248122696793871,
+        "elbow_below_shoulder_m": 0.2021775245666504,
+        "elbow_sleeve_clearance_m": 0.044625952541828155,
+        "forearm_capsule_clearance_m": 0.05462595254182816,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503891222178936
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013487143442034721
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 108,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248145177320112,
+        "elbow_below_shoulder_m": 0.20232939720153809,
+        "elbow_sleeve_clearance_m": 0.04462227940559387,
+        "forearm_capsule_clearance_m": 0.054622279405593874,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05039920657873154
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013475258834660053
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 110,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248156660236418,
+        "elbow_below_shoulder_m": 0.20190691947937012,
+        "elbow_sleeve_clearance_m": 0.0446115580201149,
+        "forearm_capsule_clearance_m": 0.0546115580201149,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050410736352205276
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013489537872374058
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 112,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248118719027843,
+        "elbow_below_shoulder_m": 0.20103728771209717,
+        "elbow_sleeve_clearance_m": 0.04460116446018219,
+        "forearm_capsule_clearance_m": 0.05460116446018219,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050419747829437256
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509809039533138
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 114,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248142297496088,
+        "elbow_below_shoulder_m": 0.20112812519073486,
+        "elbow_sleeve_clearance_m": 0.04460231930017471,
+        "forearm_capsule_clearance_m": 0.054602319300174715,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041799321770668
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509846292436123
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 116,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248125160433119,
+        "elbow_below_shoulder_m": 0.20146000385284424,
+        "elbow_sleeve_clearance_m": 0.04460804134607315,
+        "forearm_capsule_clearance_m": 0.05460804134607315,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05040864273905754
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013505433686077595
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 118,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.10248126033184235,
+        "elbow_below_shoulder_m": 0.201798677444458,
+        "elbow_sleeve_clearance_m": 0.044617473781108856,
+        "forearm_capsule_clearance_m": 0.05461747378110886,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394657999277115
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013500608503818512
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 120,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248152312760794,
+        "elbow_below_shoulder_m": 0.20203626155853271,
+        "elbow_sleeve_clearance_m": 0.0446282622218132,
+        "forearm_capsule_clearance_m": 0.054628262221813204,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037985369563103
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013501103036105633
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 122,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248158533249807,
+        "elbow_below_shoulder_m": 0.2019861936569214,
+        "elbow_sleeve_clearance_m": 0.0446335968375206,
+        "forearm_capsule_clearance_m": 0.0546335968375206,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036623403429985
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013514080084860325
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 124,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.1024814232296194,
+        "elbow_below_shoulder_m": 0.20222878456115723,
+        "elbow_sleeve_clearance_m": 0.04464098036289215,
+        "forearm_capsule_clearance_m": 0.05464098036289215,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035676434636116
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013520722277462482
+          }
+        }
+      },
+      "pose_drift": 0.0
+    },
+    {
+      "phase": 126,
+      "guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024812769064738,
+        "elbow_below_shoulder_m": 0.20225274562835693,
+        "elbow_sleeve_clearance_m": 0.04464056313037872,
+        "forearm_capsule_clearance_m": 0.054640563130378725,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035082623362541
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01353514939546585
+          }
+        }
+      },
+      "pose_drift": 0.0
+    }
+  ],
+  "frames": 64,
+  "preview_fps": 20,
+  "resolution": [
+    480,
+    480
+  ]
+}

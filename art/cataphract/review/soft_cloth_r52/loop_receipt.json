@@ -1,0 +1,43 @@
+{
+  "method": "128-frame physical wind response; explicit half-cosine seam closure, followed by 12 cape / 6 plume cyclic binomial passes on source-relative residuals. Gain remains 1.0; root locations follow exact native carry. No collision pushout.",
+  "surfaces": {
+    "Cataphract_Plume": {
+      "native_seam_mm": 64.89378135174644,
+      "native_root_error_mm": 3.725290298461914e-06,
+      "smoothing_displacement_max_mm": 63.21859314468672,
+      "native_closed_motion": {
+        "step_rms_mm": 11.636853418502698,
+        "second_difference_rms_mm": 15.75839379683275,
+        "maximum_vertex_range_mm": 337.0356349510189
+      },
+      "smoothed_motion": {
+        "step_rms_mm": 4.027573776027542,
+        "second_difference_rms_mm": 1.1252154500262574,
+        "maximum_vertex_range_mm": 294.581986277094
+      },
+      "excursion_gain": 1.0,
+      "cyclic_binomial_passes": 6,
+      "protected_roots": 11
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "native_seam_mm": 83.63491348653729,
+      "native_root_error_mm": 1.862645149230957e-06,
+      "smoothing_displacement_max_mm": 107.15506020582448,
+      "native_closed_motion": {
+        "step_rms_mm": 16.098818441658278,
+        "second_difference_rms_mm": 23.787749338069535,
+        "maximum_vertex_range_mm": 334.9782994325122
+      },
+      "smoothed_motion": {
+        "step_rms_mm": 3.3209242639767753,
+        "second_difference_rms_mm": 0.9953858836761337,
+        "maximum_vertex_range_mm": 231.1587254161715
+      },
+      "excursion_gain": 1.0,
+      "cyclic_binomial_passes": 12,
+      "protected_roots": 15
+    }
+  },
+  "raw_sha256": "e3ee6659b6cda0c351271062e544a48dd9c17f133ebf38c7c9d6fee55d59a134",
+  "loop_sha256": "e253dc2b9db962d9a776dd4edeedb362ea431ec62bbaa0a69186d8d8e77c9088"
+}
