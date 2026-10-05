@@ -1,5 +1,37 @@
 # Hospitaller Editor Test R1
 
+## Proposed Appearance Choice (0.1.4)
+
+Not installed. The installed game remains at 0.1.3 with its original black kit.
+Templar R1 is a private material review, not a complete gameplay export yet.
+
+The proposed selector is **Options > Player > Military Order**, within the native
+scrollable Player page, after the Lord portraits. It is not a HUD control or an
+animation audition dropdown. Native Player-panel visibility owns its layout;
+multiplayer/lobbies/networked contexts hide it. Live placement/scrolling QA is pending.
+
+The preference is `[Appearance] Outfit = Hospitaller` or `Templar` in
+`BepInEx/config/HospitallerTest.cfg`. It is a client-wide appearance preference for
+the exact tagged test knights, not a new unit or a change to ordinary Swordsmen.
+The same stats, voices, saved identities and automatic action playback remain.
+
+The runtime accepts complete banks at `art/looks/hospitaller/atlas.json`,
+`art/looks/hospitaller-black/atlas.json` and `art/looks/templar/atlas.json` under the
+owned plugin directory. Their 14 actions, timing, loops, frame counts, cell sizes
+and pivots must match the original; page hashes are checked before use. Black
+selection uses the native remapped renderer colour, never a hardcoded player ID.
+The new Hospitaller banks load as a pair or retain the original. An unavailable
+Templar bank disables that menu option without erasing a saved preference or
+silently pretending Templar is displayed. The current installer ships only the
+original art: extend its reviewed-package manifest when full outfit exports are
+approved. Do not copy unreceipted banks into a live installation.
+
+Offline persistence check: build PolicyTests for net481 and pass a fresh config
+path as its third argument, after atlas.json and voices.json. This creates only
+the isolated test config and never loads Unity/the game. Full native-menu QA and
+all-action Templar export remain pending; public redistribution also requires
+completing the purchased donor licence record in the military-orders repository.
+
 Separate singleplayer test of the reviewed two-handed foot Hospitaller. The
 native Swordsman is the gameplay carrier, not a global sprite/stat replacement.
 Ordinary Swordsmen and exact Byzantine Varangians remain their own units.

@@ -1,5 +1,16 @@
 # Hospitaller Test Changelog
 
+## 0.1.4 (2026-10-05, PROPOSED, Not Installed)
+
+- Add a persistent appearance-only Hospitaller/Templar choice in the native
+  Options Player panel's scrollable flow, never on the editor HUD.
+- Preserve native team RGB, exact unit identities, stats, voices and action
+  playback. Recognize the remapped renderer's black, not a player ID.
+- Require complete, timing/framing-compatible outfit banks; missing or invalid
+  art retains the original. Templar is disabled until its full bank exists.
+- New Templar material review is ready; full animation exports and live UI QA
+  remain pending. The installed add-on is still 0.1.3.
+
 ## 0.1.3 (2026-10-05)
 
 - Add seventeen author-prepared Knight foot/shared recordings to exact local

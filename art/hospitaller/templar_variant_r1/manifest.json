@@ -1,0 +1,46 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "1f32c3b07536adb8411968354b5f4021449a12e1",
+  "inputs": [
+    {
+      "path": "../shcde-military-orders/out/hospitaller-trial/combat-ready-cloth-r1-ground/combat-ready-breeze-r1.blend",
+      "sha256": "575d2e49b81e4a36a84ec2a8283eccf17b67831fda8e93b3c40fb5d2a233b2c3",
+      "licence": "Purchased donor, licence record unresolved; private/local only"
+    },
+    {
+      "path": "../ranger-sprite-prototype/output/team-color-audit/native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    },
+    {
+      "logical_input": "Frozen R1 sources.json receipt, resolved by command argument",
+      "sha256": "b10c6e8668bc4c3e3ba3e691abf5726c4f7a6138ea38c632c38be11f01ed3edf"
+    }
+  ],
+  "tools": [
+    {"path": "art/hospitaller/team_colour_r1/render.py", "sha256": "f47a3247c480a19a482e2c7161858c3907d28cae6366230505bfda599bd14f39"},
+    {"path": "art/hospitaller/templar_variant_r1/material.py", "sha256": "7ffff62e8765b6012a391a91b31a3518dec6a0ab4f295cca1245bea56dcde986"},
+    {"path": "art/hospitaller/templar_variant_r1/compose.py", "sha256": "c0b8a09bd15cd0a9811850185592180009384de763dd770d8912ccb937db5f8f"}
+  ],
+  "blender_version": "5.2.0 LTS",
+  "candidate_sha256": "2569075d08d69f3edacd1924148c6cf084e24b26b8273fba66e7de67b9b68aeb",
+  "coverage": "Starting ready pose, frame 241; eight native facings; front, three-quarter and rear close comparisons",
+  "gates": [
+    {"name": "Team-colour mask", "status": "pass for shown pose", "tinted_proofs": 64, "rear_cape_red_mask_nonzero": 0, "palette_unchanged": true, "zero_mask_rgb_exact": true},
+    {"name": "Material preservation", "status": "pass for shown pose", "garment_uv_texels": 4518907, "noncloth_diffuse_exact": true, "source_hash_unchanged": true},
+    {"name": "Pose/geometry preservation", "status": "pass for shown pose", "max_bone_matrix_delta": 0, "geometry_counts_unchanged": true, "native_silhouettes_exact": 8},
+    {"name": "R4 optional-hook-off regression", "status": "16 native beauty/mask PNGs pixel-exact;22 of25 total PNGs exact;3 close-after views differ by7 one-byte RGB channels, all alpha exact; cause not isolated"},
+    {"name": "Other anatomical/contact/motion gates", "status": "not rerun; no geometry or motion changed; this is not all-action approval"},
+    {"name": "Runtime offline", "status": "pass", "net8_with_original_atlas_and_voices": 24584, "net481_with_original_atlas_voices_and_isolated_config": 24588, "build_warnings": 0, "build_errors": 0},
+    {"name": "Live menu/game appearance", "status": "pending; game not launched; installed 0.1.3's 70 owned files unchanged"}
+  ],
+  "media": [
+    {"private_location": "Downloads/Templar_White_Cloth_Team_Crosses_R1.png", "sha256": "3fe956149a3ce29ae3c48af01f540cf0ce928a1269f9bb25414c9cde88326252"},
+    {"private_location": "Downloads/Templar_White_Cloth_Team_Crosses_R1_Teams.png", "sha256": "a85cedab145666bcfd482eec79730b6ebe57a1fc638d7b41a3a1b2a7b04cf2cd"}
+  ],
+  "rounds_on_same_defect": 1,
+  "verdict": null,
+  "installed": false
+}

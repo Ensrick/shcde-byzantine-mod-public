@@ -54,6 +54,7 @@ if($atlas.schema -ne 1 -or @($atlas.clips).Count -ne 14 -or $export.frames -ne 7
 $plan=[Collections.Generic.List[object]]::new()
 $plan.Add([pscustomobject]@{source=$dll;path='HospitallerTest.dll';sha256=(Sha $dll)})
 $info=Join-Path $sourceRoot 'info.json'
+$version=(Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version
 $plan.Add([pscustomobject]@{source=$info;path='info.json';sha256=(Sha $info)})
 $plan.Add([pscustomobject]@{source=(Join-Path $ArtPath 'atlas.json');path='art\atlas.json';sha256=$export.atlas_sha256})
 foreach($page in $atlas.pages) {
@@ -124,13 +125,13 @@ try {
         -not (Test-Path -LiteralPath $_.path) -or (Sha $_.path) -cne $_.sha256
     })
     if($externalChanges.Count) { Write-Warning 'Other installed DLLs changed concurrently; this installer wrote only the HospitallerTest folder. See receipt.' }
-    $receipt=[ordered]@{schema=1;version='0.1.3';sourceCommit=$sourceCommit;buildExport=$buildRoot;installed=(Get-Date).ToString('o');target=$target;backup=$backup;
+    $receipt=[ordered]@{schema=1;version=$version;sourceCommit=$sourceCommit;buildExport=$buildRoot;installed=(Get-Date).ToString('o');target=$target;backup=$backup;
         stats='2x exact spawned Swordsman HP and outgoing melee damage; native movement/cadence/armour';
         frames=7760;actions=14;gameLaunched=$false;liveAcceptance='pending author';atlasSha=$export.atlas_sha256;
         footVoiceRecordings=17;mountedVoicesInstalled=$false;voiceManifestSha=(Sha $voiceManifest);
         files=@($plan|ForEach-Object { [ordered]@{path=$_.path;sha256=$_.sha256} });protectedDlls=$protected;concurrentExternalChanges=$externalChanges}
     $receipt | ConvertTo-Json -Depth 9 | Set-Content -LiteralPath $receiptPath -Encoding utf8
-    Write-Output "INSTALLED HospitallerTest 0.1.3: $($plan.Count) hashed files, 7760 frames, fourteen clips, seventeen foot voice recordings; mounted excluded. Game not launched."
+    Write-Output "INSTALLED HospitallerTest ${version}: $($plan.Count) hashed files, 7760 frames, fourteen clips, seventeen foot voice recordings; mounted excluded. Game not launched."
 } catch {
     # Preserve the failed package for inspection instead of recursively deleting anything.
     if(Test-Path -LiteralPath $stage) {

@@ -10,6 +10,10 @@ static class Tests
     static void Check(bool condition,string message) { assertions++; if(!condition) throw new Exception(message); }
     static void Main(string[] args)
     {
+        AppearanceTests.Run(Check);
+#if NETFRAMEWORK
+        if(args.Length>2) AppearanceConfigTests.Run(Check,args[2]);
+#endif
         var ids=new Identities();
         Check(!ids.Add(0),"zero global"); Check(ids.Add(123),"new exact tag");
         Check(!ids.Has(123,26) && !ids.Has(124,27),"carrier and global both required");

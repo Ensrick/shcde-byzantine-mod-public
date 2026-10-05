@@ -104,8 +104,11 @@ for obj in scene.objects:
             if not colour_source.inputs[1].is_linked:
                 break
             colour_source = colour_source.inputs[1].links[0].from_node
+        if recipe:
+            recipe["match_material"](mat, signal)
+            if "team_signal" in recipe:
+                signal = recipe["team_signal"](mat, signal)
         mask_signals[mat.name] = signal
-        if recipe: recipe["match_material"](mat, signal)
 
 roots = set()
 for obj in scene.objects:
@@ -174,6 +177,9 @@ if recipe:
     cam.data.ortho_scale = native_scale
     scene.render.resolution_x = scene.render.resolution_y = 384
 saved = []
+if recipe and recipe.get("MASK_WORLD_BLACK", False):
+    bg.inputs["Color"].default_value = (0, 0, 0, 1)
+    scene.render.dither_intensity = 0
 for mat in materials.values():
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
     out = next(n for n in nodes if n.type == "OUTPUT_MATERIAL")

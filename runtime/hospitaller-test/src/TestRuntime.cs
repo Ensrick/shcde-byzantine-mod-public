@@ -1,4 +1,5 @@
 using BepInEx.Logging;
+using BepInEx.Configuration;
 using MonoMod.RuntimeDetour;
 using R3;
 using SHCDESE.API;
@@ -29,6 +30,7 @@ namespace HospitallerTest
         }
         private readonly ManualLogSource log;
         private readonly Atlas art;
+        private readonly AppearanceBank appearances;
         private readonly Identities ids=new Identities();
         private readonly object gate=typeof(EngineInterface).GetField("threadLock",BindingFlags.Static|BindingFlags.NonPublic)
             ?.GetValue(null) ?? throw new MissingFieldException("EngineInterface.threadLock");
@@ -49,9 +51,10 @@ namespace HospitallerTest
         private readonly EditorPanel panel;
         private readonly Voices voices;
         internal bool PanelActive => panel.Active;
-        internal TestRuntime(ManualLogSource log,Atlas art,string directory)
+        internal TestRuntime(ManualLogSource log,Atlas art,string directory,ConfigEntry<Outfit> outfit)
         {
             this.log=log; this.art=art; panel=new EditorPanel(this,log);
+            appearances=new AppearanceBank(art,outfit,directory,log);
             try { voices=new Voices(log,directory,IsLocalVoice); }
             catch(Exception ex) { log.LogWarning("Hospitaller voice pack unavailable; native speech retained: "+ex.Message); }
         }
@@ -169,6 +172,7 @@ namespace HospitallerTest
         {
             if(failed) return;
             voices?.Tick();
+            appearances.Options.Update();
             panel.Update();
             if(!panel.Active || MainControls.instance==null || MainControls.instance.CurrentAction!=7 || MainControls.instance.CurrentSubAction!=275)
                 armed=false;
@@ -223,7 +227,7 @@ namespace HospitallerTest
                 if(armed && PanelActive && file==42)
                 {
                     ghosts[r]=Tuple.Create(r.sprite,r.sharedMaterial);
-                    art.Draw(r,"ready",0,3,chop);
+                    appearances.Draw(r,"ready",0,3,chop,r.color);
                 }
                 return;
             }
@@ -274,7 +278,7 @@ namespace HospitallerTest
                 c=art.Clips[key]; frame=Policy.Frame(t,c.seconds,c.count,c.loop);
             }
             else frame=Policy.Frame(seconds,c.seconds,c.count,c.loop);
-            art.Draw(r,key,frame,facing,b.Chop); r.color=b.NativeColour;
+            appearances.Draw(r,key,frame,facing,b.Chop,b.NativeColour); r.color=b.NativeColour;
             if(p.LastState==110 && now-p.Entered>40)
             { var colour=r.color; colour.a=0; r.color=colour; }
             b.Drawn=true;
@@ -310,6 +314,7 @@ namespace HospitallerTest
             if(failed) return;
             failed=true; armed=false;
             voices?.Dispose();
+            appearances.Options.Dispose();
             try { panel.Detach(); } catch(Exception cleanup) { log.LogWarning(cleanup.Message); }
             foreach(var pair in bindings)
                 try { if(pair.Value.Drawn) Restore(pair.Key,pair.Value); }
@@ -328,6 +333,7 @@ namespace HospitallerTest
             paintHook?.Dispose(); placeHook?.Dispose(); startHook?.Dispose();
             foreach(var e in events) e.Dispose(); events.Clear();
             if(registered) ModSaveDataAPI.Instance.UnregisterModDataHandler(SaveKey);
+            appearances.Dispose(); art.Dispose();
         }
     }
 }

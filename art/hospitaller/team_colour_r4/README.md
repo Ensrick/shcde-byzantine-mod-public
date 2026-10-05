@@ -1,5 +1,10 @@
 # Unified Cloth R4
 
+Author verdict, 2026-10-05: "That's good." The shown R4 starting-ready
+appearance is now 3D-APPROVED against commit 1f32c3b0 and the reviewed media
+hashes in ../APPROVALS.md. The PROPOSED history below records its build evidence;
+full-action export, installation and live acceptance are still pending.
+
 PROPOSED, 2026-10-05. Author: "Fix both" (black too grey and tabard/cape/mantle
 mismatch), and show the untouched original in the bottom row for comparison.
 Baseline is the frozen R1 starting-ready scene in the existing sources receipt;

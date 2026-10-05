@@ -1,0 +1,25 @@
+# Hospitaller Approvals
+
+This ledger starts with the current material decision; it is not a replacement
+for the historical per-action approvals in ANIMATION.md and their round folders.
+
+## Unified Cloth R4, 2026-10-05
+
+State: 3D-APPROVED, shown starting-ready appearance only.
+Author: "That's good." Candidate: 1f32c3b07536adb8411968354b5f4021449a12e1.
+Matched close red/black/original views and all eight native RGB/facings were shown.
+Files remain privately preserved in Downloads and the R4 scratch output.
+
+| Reviewed File | SHA256 |
+|---|---|
+| Hospitaller_Unified_Cloth_Teams_Original_R4.png | 31b3f4c1240fe647de3f70dbe05830ef273c8dc7ee64a457e199a5cc8c8ae547 |
+| Hospitaller_Unified_Cloth_Teams_Original_R4_Close.png | 08c83c60edc78ddcffb8975906e4d2452bc74e4dadc4e7d950b6822fc4e2187f |
+
+No full-action R4 atlas, new-menu acceptance, installation or live colour
+acceptance is implied. Installed 0.1.3 retains the original kit.
+
+## Templar Outfit R1, 2026-10-05
+
+State: PROPOSED. Author appearance verdict pending.
+See templar_variant_r1/manifest.json and its matched Cycles/native-RGB previews.
+Complete animation-bank render, receipted deployment and live QA are pending.
