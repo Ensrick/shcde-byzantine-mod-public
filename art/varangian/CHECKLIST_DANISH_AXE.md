@@ -8,17 +8,28 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 |---|---|---|---|---|---|---|
 | 1 | Walk | B3 placeholder walk | Walk R3, upright (3aa4a532) | 3D-APPROVED: "Good, next" | Garment fit, then render and install | [ ] |
 | 2 | Idle | B3 guard with breathing | Alert idle R1 (d804d1a9); relaxed idle R3 with the 70 degree axe turn (acd5f409) | 3D-APPROVED both: "Ok good, next!", "Good, next!" | Choose which loop fills the single native idle block (or build the rest/alert route, runtime/units/VARANGIAN_IDLE_ROUTE.md) | [ ] |
-| 3 | Melee 1, overhead chop | B3 Danish chop | Overhead R9 (eb8ed8de) | Accepted in principle: "That should work"; grip and contact fitting pending | Finish fitting, then render | [ ] |
-| 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Garment fit, then render | [ ] |
+| 3 | Melee 1, overhead chop | B3 Danish chop | Overhead R9 (eb8ed8de) | 3D-APPROVED: "That should work"; author 2026-10-05: the two swings are enough | Render and install (R9's 4.21 mm recovery grip error and haft/armour contacts noted, not blocking) | [ ] |
+| 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Render and install | [ ] |
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
 | 6 | Death A, backward | B3 backward fall | Ragdoll + cloth fall R2 (646afdc4) | PROPOSED, author review pending | Clipping verdicts below; fit 163 frames into 24 phases | [ ] |
 | 7 | Death C, forward | B3 forward fall | none | not started | Author on the current model | [ ] |
 | 8 | Death B, arrow | B3 arrow death | none | not started | Author on the current model | [ ] |
-| 9 | Ladder climb | none | none | not started | Author the climb; runtime ladder route | [ ] |
+| 9 | Ladder climb | none | none; source: the Vanguard's approved R94 climb (shield on back, hands free) | not started | Transfer R94, decide where the greataxe goes while climbing; runtime ladder route | [ ] |
 | 10 | Fall from a ladder | none (death A plays) | none | not started | Author after the climb | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 2 ladder blocks. Current-model
-approvals: 5 of 10 (walk, idle, melee 2, celebrate, plus melee 1 in principle).
+approvals: 5 of 10 (walk, idle, both swings, celebrate).
+
+## What is left (2026-10-05)
+
+1. Death A: your clipping verdicts and approval of R2 (below).
+2. Death C, forward: author on the current model.
+3. Death B, arrow: author on the current model.
+4. Ladder climb: transfer the Vanguard's R94 climb; choose the greataxe's carry while climbing.
+5. Fall from a ladder: after the climb.
+6. Production, after the animations: choose which approved idle fills the native idle block,
+   render the atlas from the approved scenes, install, then verify in game. Ladder climbing also
+   needs its runtime route.
 
 Also approved, outside the required set: sprint carry R8 (37bfc92b, "Ah, finally, good. Next
 animation!"; the Swordsman has no run block, routing not recorded) and the deeper red cloak
