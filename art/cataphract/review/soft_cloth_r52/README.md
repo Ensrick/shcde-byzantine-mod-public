@@ -111,3 +111,11 @@ Preview GIFs are reduced to 480 px for sharing; original production frames are
 640 px for the two main cameras and 480 px for rear-quarter plume. The fixed
 baseline cameras render R51's original 32-frame loop and repeat it four times
 for a same-duration comparison, with unchanged horse/body clocks. No sprites exported or game changes.
+
+
+## Author verdict — 2026-10-04
+
+“Excellent, next!” accepts the shown R52 walking cape/plume review.
+See `author_approval.json` for the exact shown assembly and deferred integration.
+The receipts above retain their pre-verdict PROPOSED status as historical evidence;
+this verdict does not approve unrelated actions or loadouts.
