@@ -1,5 +1,17 @@
 # Combat audio changelog
 
+## 0.1.5 (2026-10-04)
+
+- Trace the author's report of a shield bang on every hit with one repeated sound.
+  Observed 0.1.4 log: seven distinct custom PCM fingerprints reached Unity;
+  last submission checkpoint was 280 across 1,873 eligible hits, 40 per variant.
+  These are submission totals, not complete final-dispatch or listening evidence.
+- Add separate 50% roll acceptance/suppression and playback skip counters, final
+  seven-variant Unity totals, and logging of native weapon clips previously omitted.
+  Native axehit has two table entries referencing the same recording; its role
+  in the reported repetition is unconfirmed. No audio mix/rate changes.
+- State: PROPOSED diagnostic update; root cause and listening fix remain pending.
+
 ## 0.1.4 (2026-10-04)
 
 - Allow Sentinel beaked-axe attacks and both Varangian axe loadouts to trigger

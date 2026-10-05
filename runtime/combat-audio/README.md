@@ -1,5 +1,12 @@
 # Combat audio
 
+**0.1.5 diagnostic candidate, 2026-10-04:** the author reports a repeated bang
+on every hit. The 0.1.4 log shows seven distinct custom clips reaching Unity and
+280 submissions across 1,873 eligible hits at the last checkpoint. This rules out
+one custom clip being submitted on every hit. It does not identify the perceived
+bang. Added native weapon logging, shield roll/drop counters and full final
+shield dispatch totals. Sound behavior remains unchanged; diagnosis/listening pending.
+
 **0.1.4 installed and verified, 2026-10-04:** Sentinel and both Varangian axe loadouts now
 qualify as shield-contact attackers alongside swords. The configured chance,
 defender mapping and confirmed nonfatal melee guards are retained. Release build

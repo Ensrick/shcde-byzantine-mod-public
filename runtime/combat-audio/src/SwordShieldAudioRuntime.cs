@@ -33,7 +33,7 @@ namespace ByzantineCombatAudio
         private readonly CombatEquipmentResolver equipment;
         private readonly int[] counts;
         private AudioClip[] clips;
-        private int eligible, submitted;
+        private int eligible, submitted, kept, suppressed, queueFull, playbackSkipped;
         private bool installed, disposed, failed;
 
         internal SwordShieldAudioRuntime(ManualLogSource log, string pack, int percent, FinalAudioAudit audit)
@@ -51,7 +51,7 @@ namespace ByzantineCombatAudio
             if (Application.isBatchMode || percent == 0) return;
             installed = true;
             subscriptions.Add(UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Subscribe(OnMelee));
-            subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => Clear()));
+            subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => { ReportDecisions("map unload"); Clear(); }));
             log.LogInfo("Sword/shield contacts armed: " + samples.Length + " shuffled clips; " + percent +
                 "% of confirmed nonfatal sword/axe hits against equipped shields; native weapon/kill sounds retained. Exact mod loadouts checked.");
         }
@@ -93,7 +93,13 @@ namespace ByzantineCombatAudio
                         if (beats.TryGetValue(key, out int prior) && prior == c.Clock) return;
                         if (beats.Count > 100000) beats.Clear();
                         beats[key] = c.Clock; eligible++;
-                        if (chance.Keep(percent) && pending.Count < 96) pending.Enqueue(c);
+                        if (chance.Keep(percent))
+                        {
+                            kept++;
+                            if (pending.Count < 96) pending.Enqueue(c); else queueFull++;
+                        }
+                        else suppressed++;
+                        if (eligible <= 8 || eligible % 128 == 0) ReportDecisions("damage");
                     }
                 }
             }
@@ -110,6 +116,7 @@ namespace ByzantineCombatAudio
                 {
                     Contact c;
                     lock (queueLock) { if (pending.Count == 0) break; c = pending.Dequeue(); }
+                    playbackSkipped++; // Undo only after submitting an actual playback request.
                     if (MyAudioManager.Instance == null || Camera.main == null || GameMap.instance == null ||
                         ConfigSettings.Settings_SFXVolume * MyAudioManager.GetMasterVolume() <= 0) continue;
                     lock (engineLock)
@@ -126,6 +133,7 @@ namespace ByzantineCombatAudio
                     if (!free) continue;
                     int selected = shuffle.Next();
                     MyAudioManager.Instance.playSFX(clips[selected], .38f, Mathf.Clamp((view.x - .5f) * 2, -1, 1));
+                    playbackSkipped--;
                     counts[selected]++; submitted++;
                     if (submitted <= 8 || submitted % (samples.Length * 4) == 0)
                         log.LogInfo("Sword/shield submitted: " + submitted + "; per-clip=" + string.Join(",", counts) +
@@ -154,6 +162,13 @@ namespace ByzantineCombatAudio
         }
         private void Disable(string stage, Exception ex)
         { failed = true; Clear(); log.LogWarning("Sword/shield " + stage + " disabled; native audio retained: " + ex.Message); }
+        private void ReportDecisions(string stage)
+        {
+            lock (queueLock)
+                log.LogInfo("Shield contact decisions (" + stage + "): eligible=" + eligible + "; kept=" + kept +
+                    "; suppressed=" + suppressed + "; configured=" + percent + "%; queueFull=" + queueFull +
+                    "; playbackSkipped=" + playbackSkipped + "; submitted=" + submitted + "; pending=" + pending.Count);
+        }
         private void Clear() { lock (queueLock) { pending.Clear(); beats.Clear(); } }
         public void Dispose()
         {

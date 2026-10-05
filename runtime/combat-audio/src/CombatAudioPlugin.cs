@@ -7,7 +7,7 @@ using System.IO;
 
 namespace ByzantineCombatAudio
 {
-    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.4")]
+    [BepInPlugin("ByzantineCombatAudio", "Byzantine combat audio", "0.1.5")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]

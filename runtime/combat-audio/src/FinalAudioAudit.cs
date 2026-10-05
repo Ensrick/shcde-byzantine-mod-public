@@ -20,6 +20,7 @@ namespace ByzantineCombatAudio
         private int bowCalls, mismatches, noDispatch;
         private bool installed;
         private readonly int[] bowCounts = new int[8];
+        private readonly int[] shieldCounts = new int[7];
         [ThreadStatic] private static Expected current;
         internal FinalAudioAudit(ManualLogSource log) { this.log = log; }
 
@@ -97,14 +98,31 @@ namespace ByzantineCombatAudio
                     return;
                 }
                 string name = clip.name;
+                const string shieldPrefix = "Byzantine sword shield hit ";
+                if (name.StartsWith(shieldPrefix, StringComparison.Ordinal) &&
+                    int.TryParse(name.Substring(shieldPrefix.Length), out int variant) && variant >= 1 && variant <= shieldCounts.Length)
+                {
+                    shieldCounts[variant - 1]++;
+                    int total = 0; foreach (int value in shieldCounts) total += value;
+                    if (total <= 14 || total % 28 == 0)
+                        log.LogInfo("Shield FINAL dispatch #" + total + ": actual=" + name + "; pcm=" + Fingerprint(clip) +
+                            "; per-clip=" + string.Join(",", shieldCounts) + "; volume=" + volume + "; pan=" + source.panStereo);
+                }
+                // Native weapon clips were absent from earlier logs. Observe them without changing audio.
+                bool nativeWeapon = name.StartsWith("swclang", StringComparison.OrdinalIgnoreCase) ||
+                    name.StartsWith("swcombi", StringComparison.OrdinalIgnoreCase) || name.StartsWith("swhit", StringComparison.OrdinalIgnoreCase) ||
+                    name.StartsWith("swscrape", StringComparison.OrdinalIgnoreCase) || name.StartsWith("swish", StringComparison.OrdinalIgnoreCase) ||
+                    name.StartsWith("swordbasic", StringComparison.OrdinalIgnoreCase) || name.StartsWith("pikebasic", StringComparison.OrdinalIgnoreCase) ||
+                    name.StartsWith("spearbasic", StringComparison.OrdinalIgnoreCase) || name.StartsWith("axehit", StringComparison.OrdinalIgnoreCase) ||
+                    name.StartsWith("armourhit", StringComparison.OrdinalIgnoreCase) || name.StartsWith("bed_demolisher_shieldstruck", StringComparison.OrdinalIgnoreCase);
                 if (!name.StartsWith("Byzantine", StringComparison.OrdinalIgnoreCase) &&
                     !name.StartsWith("Hoplite", StringComparison.OrdinalIgnoreCase) &&
                     !name.StartsWith("hit_", StringComparison.OrdinalIgnoreCase) &&
                     name.IndexOf("arrowhit", StringComparison.OrdinalIgnoreCase) < 0 &&
-                    !BowShotPolicy.IsRelease(name, false)) return;
+                    !BowShotPolicy.IsRelease(name, false) && !nativeWeapon) return;
                 counts.TryGetValue(name, out int count); counts[name] = ++count;
                 if (count <= 2 || count % 64 == 0)
-                    log.LogInfo("Audio FINAL dispatch: clip=" + name + "; count=" + count +
+                    log.LogInfo((nativeWeapon ? "Native weapon FINAL dispatch: clip=" : "Audio FINAL dispatch: clip=") + name + "; count=" + count +
                         "; pcm=" + Fingerprint(clip) + "; volume=" + volume + "; pan=" + source.panStereo);
             }
             catch (Exception ex) { log.LogWarning("Final audio audit could not record a dispatched clip: " + ex.Message); }

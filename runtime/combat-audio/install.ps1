@@ -188,7 +188,7 @@ try {
         installedAt = (Get-Date -Format o)
         dll = $dllTarget
         dllSha256 = $candidateHash
-        version = '0.1.4'
+        version = '0.1.5'
         sourceCommit = $sourceId
         buildFolder = $buildRelative
         config = $config
@@ -234,7 +234,7 @@ try {
     if (Test-Path -LiteralPath $pendingPath) { Remove-Item -LiteralPath $pendingPath }
     $pendingPath = Join-Path $PSScriptRoot 'out\audio_update_pending.json'
     if (Test-Path -LiteralPath $pendingPath) { Remove-Item -LiteralPath $pendingPath }
-    Write-Output "INSTALLED: combat audio 0.1.4; four native + four custom bow choices; hurt chance $($receipt.configuredHurtPercent)%; armor group correction=$FixArmorSelection. Protected files, existing config, sound packs and native DLL unchanged. Live acceptance pending next game start."
+    Write-Output "INSTALLED: combat audio 0.1.5; four native + four custom bow choices; hurt chance $($receipt.configuredHurtPercent)%; armor group correction=$FixArmorSelection. Protected files, existing config, sound packs and native DLL unchanged. Live acceptance pending next game start."
 } catch {
     if ($FixArmorSelection) {
         Copy-Item -LiteralPath (Join-Path $backup 'ByzantineUnits.dll') -Destination $unitsDllTarget -Force
