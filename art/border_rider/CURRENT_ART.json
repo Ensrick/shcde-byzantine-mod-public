@@ -804,7 +804,7 @@
     "baseline": "Complete R80 curve/horse source with zero extra arm aim; accepted R80\u2013R86 actions preserved",
     "aim": "front_left",
     "relative_aim_degrees": 45,
-    "status": "R87 complete front-left riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "status": "Shown R87 front-left shot and combined eight-aim riding bank accepted by author, 2026-10-04. No export or installation.",
     "coverage": "120 complete primary native poses plus15 at three extra gait offsets; five fresh seam samples;240 native frames from fixed side/game cameras. Complete phase banks, matched R86/R87 phases and native full-draw images inspected.",
     "turn_rule": "Connected45-degree trunk turn carries the complete native arms, original finger bases and weapon targets intact. No additional arm refit or axial correction. No world-space outward roll or independent shield turn.",
     "max_torso_turn_deg": 45.0,
@@ -835,11 +835,28 @@
     "release_seconds": 2.05,
     "loop_pose_error": 1.5497207641601562e-06,
     "pending": [
-      "Author playback review of this front-left riding action",
-      "Combined eight-aim review and remaining horse facings",
+      "Remaining horse facings and native sprite-layer coverage",
       "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
       "Mantle/cloth, coats/loadouts and transitions",
       "Runtime timing/release events, sprite export and installation"
-    ]
+    ],
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "Didn't we do this one? Good, next! All 8 look good!",
+      "scope": "Shown front-left shot and complete combined R80\u2013R87 riding-aim overview; other horse facings, cloth, transitions and installation remain pending."
+    }
+  },
+  "riding_eight_aim_bank_review": {
+    "review": "art/border_rider/review/riding_front_left_r87/README.md",
+    "video": "art/border_rider/review/riding_front_left_r87/eight_riding_aims.mp4",
+    "video_sha256": "c9e796b95802aec13b4615752889ef2032c960a79d17e54e8e38b2230d0ff408",
+    "author_review": {
+      "status": "accepted_shown_bank",
+      "date": "2026-10-04",
+      "verdict": "Didn't we do this one? Good, next! All 8 look good!"
+    },
+    "scope": "Eight relative riding-shot aims with one horse facing. Does not approve 8\u00d78 sprite coverage, stationary assembly, mantle, transitions or runtime timing.",
+    "installed": false
   }
 }

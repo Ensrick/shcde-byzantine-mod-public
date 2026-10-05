@@ -109,3 +109,12 @@ twist/bend, actual skin contacts, zero extra arm aim and complete recovery.
 The added matched shield/torso regression distinguishes inherited entry/rest
 fitting from new interference; a maximum contact count alone cannot do that.
 This is a limited local result, not a universal human-motion solver.
+
+## Author approval
+
+2026-10-04: “Didn't we do this one? Good, next! All 8 look good!” R87 and the
+complete combined R80–R87 riding-aim overview are accepted. Keep this bank;
+do not restart individual direction reviews. Original media labels/receipts
+retain their generation-time pending status; CURRENT_ART and this verdict
+record subsequent approval. Other horse facings, stationary assembly, mantle,
+transitions, timing, sprite export and installation remain pending.

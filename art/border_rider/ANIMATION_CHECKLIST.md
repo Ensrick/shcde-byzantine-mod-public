@@ -1,7 +1,7 @@
 # Border Rider animation checklist
 
-Updated 2026-10-04. Current task: author review of the completed **front-left riding shot, R87**.
-The latest shown directly-left riding shot R86 was accepted with “That's good, next!”.
+Updated 2026-10-04. Current task: assemble the **stationary eight-aim shooting bank, R88**.
+The full R80–R87 riding bank was accepted: “Good, next! All 8 look good!”
 
 This is the live review index. Older round READMEs describe their generation-time
 status and can still say pending after later feedback. `CURRENT_ART.json` and
@@ -26,12 +26,13 @@ attacks. Turning the whole model/camera to eight views is a separate export step
 | Rear, turning through left | 180° | [R84](review/riding_rear_r84/README.md) | Accepted: “Excellent! Next” | No |
 | Rear-left | +135° | [R85](review/riding_rear_left_r85/README.md) | Accepted: “Good, next!” | No |
 | Left | +90° | [R86](review/riding_left_r86/README.md) | Accepted: “That's good, next!” | No |
-| Front-left | +45° | [R87](review/riding_front_left_r87/README.md) | Complete preview ready; author review pending | No |
+| Front-left | +45° | [R87](review/riding_front_left_r87/README.md) | Accepted: “All 8 look good!” | No |
 
-**Seven of eight aims approved.** Do not count R87 as approved until the author
-reviews its actual complete preview. A [labelled eight-aim moving overview](review/riding_front_left_r87/eight_riding_aims.mp4)
+**All eight riding aims and their combined overview are approved.** Preserve this
+bank; do not restart individual riding-direction reviews. The [labelled eight-aim moving overview](review/riding_front_left_r87/eight_riding_aims.mp4)
 and [full-draw comparison](review/riding_front_left_r87/eight_riding_aims_full_draw.jpg)
-are ready alongside R87; only the final front-left aim awaits approval.
+are accepted. Their generation-time labels/receipts still say R87 pending;
+the subsequent scoped approval in CURRENT_ART supersedes that label.
 
 ## Distinct action families
 
@@ -42,7 +43,7 @@ are ready alongside R87; only the final front-left aim awaits approval.
 | Riding / gallop | [R35](candidates/shared_mount/MOVEMENT_R35.md); moving horse/seat also checked throughout R80 onward | Full-horse preview exists; final independent facing/layer/cadence review pending |
 | Slower movement | R35 gait and [carrier audit](ANIMATION_COMPLETION_AUDIT.md) | Verify native slower-speed playback. A dedicated walk is not an independent native carrier block |
 | Stationary bow shot, all eight relative aims | [R67 forward](review/bow_elbow_r67/README.md), [base direction bank](review/shoot_directions_r75/README.md), [R79 rear override](review/shoot_forearm_r79/README.md) | Forward and corrected rear explicitly accepted; final combined current eight-aim bank/equipment coverage pending |
-| Bow shot while riding, all eight relative aims | R80–R87 table above | Seven accepted, front-left under review |
+| Bow shot while riding, all eight relative aims | R80–R87 table above | All eight and combined overview approved; retain these motions |
 | First / upper lance attack | [R40](review/melee_free_reins_r40/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Draft/all-side review exists; final current shield/mantle and combined native cycle pending |
 | Second / low lance thrust | [R47](review/straight_jab_r47/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Corrected full-action draft/all-side review exists; formal closure of current assembly pending. Rejected R41–R43/R45 probes are not approved substitutes |
 | Building attack | Carrier reuses melee | Include in combined melee-cycle routing/checks; no separate invented clip needed |
@@ -58,9 +59,9 @@ native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
 
 ## Remaining completion gates
 
-- [ ] Finish author review of the final front-left riding shot (seven others accepted).
+- [x] Finish author review of all eight relative riding-shot aims.
 - [x] Prepare a labelled eight-aim moving overview from verified native frames.
-      Combined author playback review remains pending.
+      Combined author playback review accepted: “All 8 look good!”
 - [ ] Show the combined corrected stationary/moving aim banks, clearly labelled.
 - [ ] Carry current shield fitting through idle, attentive posture, riding,
       both spear attacks, victory and deaths; preserve earlier accepted motion.
