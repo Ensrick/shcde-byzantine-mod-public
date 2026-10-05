@@ -2,6 +2,15 @@
 
 ## Current author direction
 
+**2026-10-04, R40 bow elevation/scabbard roll:** author approves R39 flank
+orientation, requests slightly more upward bow angle and a 90-degree
+scabbard correction. Raise bow/case 25 to 35 degrees, with 20 mm outward
+clearance to avoid the armored thigh; height and fore-aft origin stay fixed.
+roll original scabbard -90 degrees around native length X, preserving mouth,
+length and scale, with both suspension rings following. Preserve all body,
+rig, material, quiver and held sword details. See `design_r40/` for exact
+recipe, independent preservation/contact checks and native review previews.
+
 **2026-10-04, R39 flat rearward bow/case:** author rejects the R38 bow angle.
 Broad bow/case plane must lie against the horse's side, with the exposed
 limb pointing behind the rider and clear of shield/arm. R39 explicitly maps

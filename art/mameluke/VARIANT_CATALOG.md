@@ -44,3 +44,8 @@ See `design_r38/README.md` for private native bow injection and the kit review.
 R39 supersedes only that bow/case orientation, lying flat along the flank
 and pointing backward. Use its candidate/recipe for the latest kit review;
 all R38 and earlier finish sources remain preserved.
+
+R40 raises the accepted R39 bow/case to 35 degrees above horizontal at the
+same height/fore-aft origin (20 mm outward clearance) and rolls the matching scabbard 90 degrees around its
+native length, rings included. Latest kit review is in `design_r40/`;
+finish propagation still awaits equipment approval. Earlier scenes preserved.
