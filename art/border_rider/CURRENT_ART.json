@@ -653,7 +653,7 @@
     "aim": "rear",
     "relative_aim_degrees": 180,
     "turn_direction": "left",
-    "status": "R84 complete straight-rear riding shot verified for author playback review, 2026-10-04. Not exported or installed.",
+    "status": "Shown R84 straight-rear riding shot accepted by author on 2026-10-04: Excellent! Next. No export or installation.",
     "coverage": "120 primary equipped samples,15 at three additional gait offsets,5 fresh loop samples,240 native full-horse side/game frames. Complete phase banks and native draw stills inspected.",
     "source_rule": "Reconstruct original R79 rear keys and native continuous curve; carry all upper descendants and gear through the composed chest transform. Preserve original fingers and calibrated forearm correction; no post-turn outward roll.",
     "shield_recipe": [
@@ -682,11 +682,16 @@
     "max_upper_transport_error": 1.6689300537109375e-06,
     "loop_pose_error": 2.384185791015625e-06,
     "pending": [
-      "Author playback review of this straight-rear riding action",
       "Remaining firing directions and horse facings",
       "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
       "Mantle/cloth, coats/loadouts and transitions",
       "Runtime timing/release events, sprite export and installation"
-    ]
+    ],
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "Excellent! Next",
+      "scope": "Shown straight-rear leftward riding action only; remaining aims/horse facings still pending."
+    }
   }
 }

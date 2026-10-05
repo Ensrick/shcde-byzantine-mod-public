@@ -97,3 +97,10 @@ visible through entry, leftward turn, draw, release and recovery. Actual playbac
 and hidden anatomy remain for author review. MP4 decodes360 native frames at30fps,
 three complete four-second repetitions. GIFs preserve four seconds; no bitmap
 motion interpolation. This is a scoped local adaptation, not a universal solver.
+
+## Author approval
+
+2026-10-04: “Excellent! Next”. The shown R84 straight-rear riding shot,
+turning through the left, is accepted. Other aims/horse facings, cloth, export
+and runtime integration remain pending. Generation-time receipts retain their
+earlier pending status; this verdict and CURRENT_ART record subsequent approval.
