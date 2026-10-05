@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-04",
+  "reviewer": "Codex static native-image inspection",
+  "inspected_sha256": {
+    "side_phases.jpg": "4fa061aaa75c4aae92d241af1596c06159bc99bd8b0c4a065caf24b3d06f3f86",
+    "game_phases.jpg": "9b7e8301f7cf4e352c591b19ede2c8bfb937d45489a50b1a56d2a6a0582cc93b",
+    "matched_diagonal_right.jpg": "d90d830c0fe843350bcfe0f3c82b0a91d3d6370ae03c3bfe4c743e59b4b58c0c",
+    "_frames/side/056.png": "87a1ea9123c731d1676c28016ba39bae01d218d61379c177334abf400f3a22ad",
+    "_frames/game/056.png": "1df132644a7174c3ee5e3dd69f564908184b71ee42604bc9df6ad0f820f7b2e9"
+  },
+  "observations": [
+    "Both full native phase banks retain the horse within the fixed camera frame and a connected seated torso through the turn and recovery.",
+    "Matched R81/R82 views preserve entry/return and show the larger rightward turn at draw/release.",
+    "Native full-draw side/game views show the bow arm and shield following the equipped torso. Occluded anatomy is not certified.",
+    "Inherited entry/rest shield-body fitting and slung-spear overlap are retained separately, not called zero."
+  ],
+  "complete_playback_review": "Author review pending; complete phase-bank and native-still inspection is distinct from animation playback.",
+  "max_arm_transport_error": 4.76837158203125e-07,
+  "max_directional_lower_body_error": 0.0,
+  "author_review": "pending",
+  "installed": false
+}
