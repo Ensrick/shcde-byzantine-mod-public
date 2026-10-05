@@ -14,4 +14,15 @@ their session owes the rows here.
 | Sword-and-shield loadout in tester builds | BLOCKED: the CGTrader sword's licence is unverified | | TRACKING.md item 2; art/EVALUATED_SOURCES.md | the author pastes the licence line or switches to Kirhl's CC BY sword |
 | Random bare faces with blonde hair and beard | PROPOSED (tester repo issue #1) | | https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/1 | |
 
+| Danish horizontal chop R21 | 3D-APPROVED motion | 9186157b | review/danish_horizontal_arm_drive_r21; "Good! Next" | Garment fit and runtime timing |
+| Danish walk R3 | 3D-APPROVED motion | 3aa4a532 | review/danish_walk_upright_r3; "Good, next" | Garment fit and runtime cadence |
+| Danish sprint R8 | 3D-APPROVED motion/carry | 37bfc92b | review/danish_sprint_carry_r8; "Ah, finally, good. Next animation!" | Garment fit and runtime cadence |
+| Danish alert idle R1 | 3D-APPROVED motion | d804d1a9 | review/danish_alert_idle_r1; "Ok good, next!" | Garment fit and runtime transitions |
+
+| Danish relaxed idle R3 | 3D-APPROVED motion/axe orientation | acd5f409 | review/danish_relaxed_axe_angle_r3; "Good, next!";70degree axial turn | Garment/runtime fitting |
+
+| Danish victory cheer R1 | 3D-APPROVED motion | 0f5d2d9f | review/danish_cheer_r1; "Ok, good! next!" | Garment fit and runtime transitions |
+| Deeper red cloak R1 | 3D-APPROVED color | f4a0a2b7 | review/danish_cloak_deep_red_r1; "Ok, good! next!" | Source fitting and runtime validation |
+| Danish ragdoll + cloth death R2 (Bullet fall, back-strapped shield, axe drop, native Cloth cloak) | PROPOSED 2026-10-05; author review pending | 646afdc4 (blend SHA-256 prefix) | review/danish_death_physics_r2 (README, manifest, three GIFs); copies in the author's Downloads | Measured sleeve/hard-kit/garment contacts and the closed-finger release crossing; runtime timing; supersedes the keyed R1 death (8973c140, never approved) |
+
 In-game ACCEPTED verdicts: none recorded here yet.
