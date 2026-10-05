@@ -1,6 +1,6 @@
 # Border Rider R88 — stationary shooting, combined eight-aim review
 
-Status: verified complete stationary bank ready for author playback review. Not installed.
+Status: complete shown stationary bank accepted by the author on 2026-10-05. Not installed.
 The R80–R87 riding bank is approved; this is its distinct standing-horse
 assembly, not another set of changed upper actions or individual aim auditions.
 
@@ -111,3 +111,12 @@ Maintain the distinct approved rear key source when assembling
 direction banks. Combine full upper native subtree bases with the actual lower
 carrier pose, then recheck seat, contacts and complete recovery. A moving-bank
 approval alone does not prove stationary carrier fitting or game export.
+
+## Author approval — 2026-10-05
+
+The author accepted the complete shown stationary bank: “All good, what else?”
+This closes R88 playback review. Preserve the eight complete actions and their
+approved carrier fitting. Generation-time media/check receipts retain their
+original pending labels; the subsequent scoped approval in CURRENT_ART is current.
+This approval covers the shown one-facing bank, not mantle integration, other
+horse facings, native timing, sprite layers or installation.

@@ -863,7 +863,7 @@
     "review": "art/border_rider/review/stationary_bank_r88/README.md",
     "renderer": "art/border_rider/candidates/shared_mount/render_stationary_bank_r88.py",
     "video": "art/border_rider/review/stationary_bank_r88/stationary_eight_aims.mp4",
-    "status": "Complete R88 stationary eight-aim bank verified for author playback review; not exported or installed.",
+    "status": "Complete R88 stationary eight-aim bank accepted by the author on 2026-10-05; not exported or installed.",
     "source": "Exact approved R80\u2013R87 upper actions including R79/R84 rear keys, combined with synchronized native standing idle pose16 horse/seat/legs.",
     "scope": "Assembly of preserved motions; no new upper action, retiming, equipment or mesh edit.",
     "native_fps": 30,
@@ -896,10 +896,14 @@
       "author_review": "pending",
       "installed": false
     },
-    "author_review": "pending",
+    "author_review": {
+      "status": "accepted_shown_bank",
+      "date": "2026-10-05",
+      "verdict": "All good, what else?",
+      "scope": "Complete shown R88 stationary eight-aim bank with one horse facing. Does not approve mantle, other horse facings, sprite layers, native timing or installation."
+    },
     "installed": false,
     "pending": [
-      "Author complete stationary-bank playback review",
       "Mantle/cloth and current shield coverage through remaining action families",
       "Transitions, native clocks/events and sprite layers",
       "Horse facing/variant coverage, export and installation"
