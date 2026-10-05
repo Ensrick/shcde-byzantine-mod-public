@@ -1,0 +1,7 @@
+"""Record original renders/proofs and measured preview effect; no image edits."""
+from pathlib import Path
+import json,hashlib
+from PIL import Image
+import numpy as np
+H=Path(__file__).resolve().parent;m=json.loads((H/'manifest.json').read_text());d=Path(m['review_directory']);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();a=np.asarray(Image.open(d/'before_detail.png'))[:,:,:3].astype(float);b=np.asarray(Image.open(d/'after_detail.png'))[:,:,:3].astype(float);y,x=np.indices(a.shape[:2]);mask=(x>300)&(x<520)&(y>340)&(y<570)&(a[:,:,0]>120)&(np.max(a,axis=2)-np.min(a,axis=2)<50)
+receipt={'candidate_sha256':m['candidate_sha256'],'source_sha256':m['source_sha256'],'proof_render_hashes':{p.name:sha(p) for p in [d/'ivory_node_proof.png',d/'trouser_shader_proof.png']},'proof_method':'Unsaved candidate: pure magenta on actual ivory constant identifies visible white motifs; flat magenta trouser BSDF identifies actual trouser faces. Model never saved from proof context.','ivory_sample':{'pixel_count':int(mask.sum()),'bounds_xy':[300,340,520,570],'selection':'Source R>120, max(RGB)-min(RGB)<50 inside fixed cloth crop','mean_rgb_before':a[mask].mean(axis=0).tolist(),'mean_rgb_after':b[mask].mean(axis=0).tolist(),'mean_display_rgb_ratio':float(b[mask].mean()/a[mask].mean())},'comparison_sha256':sha(d/'trouser_comparison.jpg')};(H/'review_effect.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt['ivory_sample']))

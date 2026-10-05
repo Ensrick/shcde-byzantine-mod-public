@@ -1,0 +1,49 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r30\\Mameluke_Forearm_Centered_Rest_Shield_R30.blend",
+  "source_sha256": "529ffd77963dc20f6c359249c8e62ab9a151ea6d2fe7e244e2322db343699f74",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r31\\Mameluke_Darker_Ivory_Woven_Trousers_R31.blend",
+  "candidate_sha256": "937596f74efab663d2e56c001744d8c4f6f4e8ded791e3c5d2960727fe0b9775",
+  "changed_object": "Mameluke_Dark_Metal_Lamellar_R8",
+  "original_material": "Mameluke_Trouser_Accents_Reversed_R21",
+  "changed_material": "Mameluke_Darker_Ivory_Woven_Trousers_R31",
+  "actual_ivory_node": "Muted yellow trouser yarn R20",
+  "gold_node": "Warm white trouser yarn R20",
+  "ivory_color_before": [
+    0.7200000286102295,
+    0.6800000071525574,
+    0.5799999833106995,
+    1.0
+  ],
+  "ivory_color_after_before_weave": [
+    0.5040000200271606,
+    0.47600000500679013,
+    0.4059999883174896,
+    1
+  ],
+  "ivory_base_factor": 0.7,
+  "gold_albedo_preserved": [
+    0.5199999809265137,
+    0.33000001311302185,
+    0.07000000029802322,
+    1.0
+  ],
+  "shared_texture_image": "AI_Woven_Cloth_R27",
+  "texture_sha256": "a6c842de92ebcd2fdbf83542357941e23f363b379e4003da0fc308ee31bac907",
+  "team_mask_node": "Verified torso and trousers team mask R20",
+  "trouser_bsdf": "Matte woven trouser cloth R20",
+  "added_nodes": [
+    "Local trouser cloth coordinates R31",
+    "Shared 80mm woven tile R31",
+    "Same AI woven cloth as turban and sash R31",
+    "Woven yarn luminance R31",
+    "Ivory yarn albedo relief R31",
+    "Darker fixed warm ivory R31",
+    "Ivory times woven cloth R31",
+    "Same dry woven roughness R31",
+    "Same AI yarn relief on trousers R31"
+  ],
+  "review_directory": "D:/CodexArt/shcde-mameluke-design/design_r31/review",
+  "scope": "Copied combined shader only. Darken white trouser motifs, reuse R27 woven map for their albedo and trouser-only roughness/bump. Gold/team albedo and pattern/export mask preserved; all other BSDFs, mesh/UV/skin/pose/equipment including R30 shield and R27 turban/sash unchanged.",
+  "author_review": "pending",
+  "installed": false
+}

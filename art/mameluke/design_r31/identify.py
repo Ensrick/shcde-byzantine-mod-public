@@ -1,0 +1,11 @@
+"""Unsaved magenta part/shader identification. No model edits committed."""
+import bpy,json,sys,hashlib
+from pathlib import Path
+from mathutils import Vector
+H=Path(__file__).resolve().parent;R=H.parents[2];sys.path[:0]=[str(R/'art/tools'),str(R/'art/hoplite/sprites')];import gear_kit as gk,render_sprites as rs
+m=json.loads((H/'manifest.json').read_text());bpy.ops.wm.open_mainfile(filepath=m['candidate']);ob=bpy.data.objects[m['changed_object']];mat=ob.material_slots[0].material;nodes=mat.node_tree.nodes;record={'materials':[s.material.name for s in ob.material_slots],'tag_faces_by_material':{},'outputs':[{'name':n.name,'active':n.is_active_output,'links':[(l.from_node.name,l.from_socket.name) for l in n.inputs['Surface'].links]} for n in nodes if n.type=='OUTPUT_MATERIAL'],'visible_materials':[{'object':o.name,'slots':[s.material.name if s.material else None for s in o.material_slots]} for o in bpy.context.scene.objects if o.type=='MESH' and not o.hide_render]}
+for p in ob.data.polygons:
+ tag=ob.data.attributes['Mameluke_Trouser_Regions_R20'].data[p.index].value;k=f'{tag}:{p.material_index}';record['tag_faces_by_material'][k]=record['tag_faces_by_material'].get(k,0)+1
+record['white_links']=[(l.to_node.name,l.to_socket.name) for l in nodes[m['actual_ivory_node']].outputs[0].links];record['gold_links']=[(l.to_node.name,l.to_socket.name) for l in nodes[m['gold_node']].outputs[0].links];print('## identify',json.dumps(record),flush=True);(H/'identification.json').write_text(json.dumps(record,indent=2))
+cfg=json.loads((R/'art/hoplite/sprites/sprite_config.json').read_text());rs.setup_render(cfg,12);rs.setup_lights(cfg,'hoplite-b');cam=gk.ensure_camera('R31_Identification');gk.aim_camera(cam,Vector((.20,-.20,1.29)),Vector((-.6,1,-.14)).normalized(),1.18);out=Path(m['review_directory']);nodes['Darker fixed warm ivory R31'].outputs[0].default_value=(1,0,1,1);gk.render_png(cam,out/'ivory_node_proof.png',(650,650));print('## proof ivory node',flush=True)
+bs=nodes[m['trouser_bsdf']];[mat.node_tree.links.remove(l) for l in list(bs.inputs['Base Color'].links)];bs.inputs['Base Color'].default_value=(1,0,1,1);gk.render_png(cam,out/'trouser_shader_proof.png',(650,650));print('## proof trouser shader',flush=True)

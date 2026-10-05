@@ -2,6 +2,13 @@
 
 ## Current author direction
 
+**2026-10-04, R31 subdued trouser ivory:** darken the white motifs on the pants
+and give the trouser fabric the same woven texture as the turban/sash. Use the
+existing packed R27 AI bitmap in the 3D trouser shader; preserve patterned gold
+and team albedos, exact team mask and all other model details including R30
+shield. Identify actual white by its R21 swapped constant, not the stale node
+name. Matched close-up, mounted/rear and blue-team static reviews before export.
+
 **2026-10-04, R30 forearm shield rest:** add another 5 degrees inward (20 total
 since R28) and center the shield more on the forearm. Use actual elbow/wrist
 landmarks, shift toward the forearm midpoint projected in the shield plane,

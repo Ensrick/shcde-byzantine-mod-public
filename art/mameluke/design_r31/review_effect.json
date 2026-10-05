@@ -1,0 +1,31 @@
+{
+  "candidate_sha256": "937596f74efab663d2e56c001744d8c4f6f4e8ded791e3c5d2960727fe0b9775",
+  "source_sha256": "529ffd77963dc20f6c359249c8e62ab9a151ea6d2fe7e244e2322db343699f74",
+  "proof_render_hashes": {
+    "ivory_node_proof.png": "860f6486b63066291facdcce6702b844245b72acf084cfeba4283047535394f4",
+    "trouser_shader_proof.png": "8ae81f1e06525dc8f76c3be3af9eda2cce3a51bbe66d4943c71d523697e57ae7"
+  },
+  "proof_method": "Unsaved candidate: pure magenta on actual ivory constant identifies visible white motifs; flat magenta trouser BSDF identifies actual trouser faces. Model never saved from proof context.",
+  "ivory_sample": {
+    "pixel_count": 7920,
+    "bounds_xy": [
+      300,
+      340,
+      520,
+      570
+    ],
+    "selection": "Source R>120, max(RGB)-min(RGB)<50 inside fixed cloth crop",
+    "mean_rgb_before": [
+      162.60025252525253,
+      153.28699494949495,
+      143.3598484848485
+    ],
+    "mean_rgb_after": [
+      129.88939393939393,
+      120.15593434343434,
+      112.41679292929292
+    ],
+    "mean_display_rgb_ratio": 0.7892529411748533
+  },
+  "comparison_sha256": "2799ea99eae2d62a112a077f2d23dc4accf84c7fd91a6bc9eea1250cf65ffcc5"
+}

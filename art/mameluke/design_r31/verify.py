@@ -1,0 +1,22 @@
+"""Protect full assembly and inherited non-trouser shader in copied material."""
+import bpy,json,sys,hashlib,numpy as np
+from pathlib import Path
+from mathutils import Matrix
+H=Path(__file__).resolve().parent;R=H.parents[2];sys.path[:0]=[str(H.parent/'design_r15'),str(R/'art/tools')];import preservation as pv,gear_kit as gk
+definitions=(H.parent/'design_r23/verify.py').read_text().split("src=Path(m['source'])")[0];exec(compile(definitions,str(H.parent/'design_r23/verify.py'),'exec'))
+src=Path(m['source']);assert sha(src)==m['source_sha256'];bpy.ops.wm.open_mainfile(filepath=str(src));bpy.context.view_layer.update();geo=pv.geometry_snapshot();ns=normals();pose=pv.poses();world={o.name:o.matrix_world.copy() for o in bpy.context.scene.objects};flags={o.name:(o.hide_render,o.hide_viewport,o.hide_get()) for o in bpy.context.scene.objects};bindings={o.name:[s.material.name if s.material else None for s in o.material_slots] for o in bpy.context.scene.objects if o.type=='MESH'};mats={x.name:graph(x) for x in bpy.data.materials if x.use_nodes};rest={o.name:{b.name:list(map(list,b.matrix_local)) for b in o.data.bones} for o in bpy.context.scene.objects if o.type=='ARMATURE'}
+regions=[x.value for x in bpy.data.objects[m['changed_object']].data.attributes['Mameluke_Trouser_Regions_R20'].data];old=mats[m['original_material']];old_bs=bpy.data.materials[m['original_material']].node_tree.nodes[m['trouser_bsdf']];removed={(l.from_node.name,l.from_socket.name,l.to_node.name,l.to_socket.name) for name in ('Roughness','Normal') for l in old_bs.inputs[name].links}
+dst=Path(m['candidate']);assert sha(dst)==m['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(dst));bpy.context.view_layer.update();assert geo==pv.geometry_snapshot() and ns==normals() and pose==pv.poses();assert rest=={o.name:{b.name:list(map(list,b.matrix_local)) for b in o.data.bones} for o in bpy.context.scene.objects if o.type=='ARMATURE'}
+for n,w in world.items():assert gk.matrix_error(bpy.data.objects[n].matrix_world,w)<1e-6 and flags[n]==(bpy.data.objects[n].hide_render,bpy.data.objects[n].hide_viewport,bpy.data.objects[n].hide_get()),n
+for n,b in bindings.items():assert [s.material.name if s.material else None for s in bpy.data.objects[n].material_slots]==([m['changed_material']]+b[1:] if n==m['changed_object'] else b),n
+for n,g in mats.items():assert graph(bpy.data.materials[n])==g,n
+assert regions==[x.value for x in bpy.data.objects[m['changed_object']].data.attributes['Mameluke_Trouser_Regions_R20'].data]
+mat=bpy.data.materials[m['changed_material']];g=graph(mat);assert set(g['nodes'])-set(old['nodes'])==set(m['added_nodes']);assert old['links']-g['links']==removed
+for name,data in old['nodes'].items():
+ if name!=m['trouser_bsdf']:assert g['nodes'][name]==data,name
+ else:
+  new=g['nodes'][name];assert new[0]==data[0] and new[2:]==data[2:];assert [(n,v) for n,v in new[1] if n not in ('Specular IOR Level','Sheen Weight')]==[(n,v) for n,v in data[1] if n not in ('Specular IOR Level','Sheen Weight')]
+for l in g['links']-old['links']:assert l[0] in m['added_nodes'] or l[2] in m['added_nodes'],l
+assert tuple(mat.node_tree.nodes[m['gold_node']].inputs[1].default_value)==tuple(m['gold_albedo_preserved']);rgb=mat.node_tree.nodes['Darker fixed warm ivory R31'];assert max(abs(a-b) for a,b in zip(rgb.outputs[0].default_value,m['ivory_color_after_before_weave']))<1e-6
+tex=mat.node_tree.nodes['Same AI woven cloth as turban and sash R31'];assert tex.image==bpy.data.images[m['shared_texture_image']] and tex.image.packed_file;assert hashlib.sha256(tex.image.packed_file.data).hexdigest()==m['texture_sha256'];bs=mat.node_tree.nodes[m['trouser_bsdf']];assert abs(bs.inputs['Specular IOR Level'].default_value-.09)<1e-6 and bs.inputs['Sheen Weight'].default_value==0
+result={'candidate_sha256':m['candidate_sha256'],'saved_scene_reopened':True,'all_geometry_uv_skin_normals_exact':len(geo),'all_rig_pose_rest_transforms_flags_exact':True,'all_original_shader_graphs_exact':len(mats),'inherited_non_trouser_nodes_links_preserved':True,'original_trouser_face_tags_pattern_gold_team_albedo_export_mask_preserved':True,'same_packed_R27_AI_texture_sha256_verified':True,'only_shader_binding_changed':m['changed_object'],'scope':'Static trouser-material review, no geometry/pose/equipment changes; no sprites or game deployment.'};(H/'verified.json').write_text(json.dumps(result,indent=2));print('## R31 verified',json.dumps(result),flush=True)
