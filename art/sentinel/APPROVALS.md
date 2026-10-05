@@ -1,10 +1,14 @@
 # Sentinel: per-action approvals
 
+**Work stopped 2026-10-05:** [Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md).
+R50 axe swing remains an unfinished failed-fit trial; no new action approval.
+
 **Current animation queue (2026-10-05):** [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md)
 reconciles the required Archer states with the current author receipts. Seven
 animation groups are approved in 3D: R48 walk, R45 sprint, R27 level shot with R29
 recurve deformation, R31 up/down shots, R38 alert idle and R39 relaxed idle.
-Next required review is the hand-axe stab, followed by the swing. R49 hit is
+Author scope correction: next review is the **axe swing**. No axe stab or ladder
+fall; two unit-specific deaths, melee and arrow. Fire death is shared. R49 hit is
 withdrawn as out of scope: the Archer has no hit/flinch state. Earlier installed
 versions below remain historical evidence and do not approve the current look.
 

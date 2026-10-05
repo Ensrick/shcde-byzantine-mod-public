@@ -1,0 +1,216 @@
+{
+  "date": "2026-10-05",
+  "status": "stopped_at_author_request_unfinished_failed_fit",
+  "author_words": "Prepare a hand-off claude doc, we're done for now",
+  "handoff": "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md",
+  "source": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+  "source_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+  "native_candidate": null,
+  "planned_action": "Sentinel_Axe_Swing_R50",
+  "author_review": "not_presented_not_approved",
+  "fitted_recipe_samples": 17,
+  "failed_samples": [
+    {
+      "phase": 0.0,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.0625,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.125,
+      "body_hits": 306,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.1875,
+      "body_hits": 243,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.25,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.3125,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.375,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.4375,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.5,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.5625,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.625,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.6875,
+      "body_hits": 652,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.75,
+      "body_hits": 667,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.8125,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.875,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 0.9375,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    },
+    {
+      "phase": 1.0,
+      "body_hits": 0,
+      "axe": {},
+      "shield": {
+        "Byzantine_Padded_Sleeve_L": 252,
+        "Male_Peasant_Arms": 61
+      }
+    }
+  ],
+  "grid_hypotheses": [
+    {
+      "degrees": 10,
+      "hits": 1958
+    },
+    {
+      "degrees": 20,
+      "hits": 2121
+    },
+    {
+      "degrees": 30,
+      "hits": 2237
+    },
+    {
+      "degrees": 40,
+      "hits": 2473
+    }
+  ],
+  "not_run": [
+    "native build/preservation",
+    "fresh native reopen",
+    "129 saved key/midpoint contacts",
+    "complete six-view candidate playback",
+    "sprite export",
+    "runtime deployment",
+    "game test"
+  ],
+  "approved_records_unchanged": [
+    "approved_walk",
+    "approved_sprint",
+    "approved_level_shooting",
+    "approved_upward_shooting",
+    "approved_downward_shooting",
+    "approved_alert_idle",
+    "approved_relaxed_idle",
+    "approved_bow_deformation"
+  ],
+  "file_sha256": {
+    "art/sentinel/review/axe_swing_r50/r50.py": "1bd41fc3f78d53ebea107776afb29cecf8b7d744f4914b1e04484ce773083137",
+    "art/sentinel/review/axe_swing_r50/grid.py": "31eccad085f499064f71be657249efb32147039bb137e722c42bffd2e1ba78db",
+    "art/sentinel/review/axe_swing_r50/queue.py": "27e9ae1d11bfd4cf492d2d566269a8b1a8ff7aef91336a95ad72ee08e1f261d1",
+    "art/sentinel/review/axe_swing_r50/save_handoff.py": "4bf17f159b170a25120ae9a0e0cb1ceb5cb6eececfec5146e751c5f8b820f1fa",
+    "art/sentinel/review/axe_swing_r50/fitted.json": "a94f18e0300e73e4b7c6caec4a41f81ff1c8f1a63eb32da1d8a3fd07a183f054",
+    "art/sentinel/review/axe_swing_r50/raw_transfer.json": "3befda81be796258dd6282232f25984b27e560605982d30bd05c9d04b79d8bf9",
+    "art/sentinel/review/axe_swing_r50/recipe_contacts.json": "aa6926f34f88bef53c621b85219f2ebeb33c1fb63ee1d70166456f5b49f2c430",
+    "art/sentinel/review/axe_swing_r50/grid.json": "375fe026c2651a6434745e80e58f4c02465b9ce9c54573f99eee3104795d82a9",
+    "art/sentinel/review/axe_swing_r50/README.md": "6705434280d467e7b7cdc2ca2b024bcfc31c074896a6dd4b4c662898475cfaaf",
+    "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md": "292372ed5046a167fc04cd192e0d22252524248cb4a68bcf3ba65422d77491ef"
+  }
+}

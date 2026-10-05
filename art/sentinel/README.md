@@ -1,9 +1,13 @@
 # Sentinel action placeholder
 
+**Stopped for now (2026-10-05):** [Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md)
+records approved assets, corrected scope and the unfinished R50 axe-swing failures.
+
 **Current action approvals and remaining work:** [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md),
 reconciled 2026-10-05 from the measured Archer list and author receipts. The
-placeholder implementation below is historical. Next required review: axe stab,
-then axe swing. The out-of-scope R49 hit reaction is archived.
+placeholder implementation below is historical. Next required review: axe swing.
+The author excludes stab and ladder fall; deaths are melee and arrow, fire shared.
+The out-of-scope R49 hit reaction is archived.
 
 `Sentinel_Actions.blend` starts from `art/outfits/outfit_sentinel.blend`, retaining
 the Hoplite appearance. The new editable props are a bow and string, a thick

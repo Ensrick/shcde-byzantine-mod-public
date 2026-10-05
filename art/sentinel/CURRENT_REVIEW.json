@@ -2,7 +2,7 @@
   "date": "2026-10-05",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "Approved R48 baseline restored. R49 hit archived as out of scope; next required review is hand-axe stab. Seven approvals preserved.",
+  "current_candidate_note": "Exact approved R48 baseline retained. R50 has failed fitted-key trials only; no native candidate or complete animation preview. Stopped at author request; Claude handoff saved.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -546,9 +546,18 @@
       "scope": "Complete chest recoil/return on accepted relaxed carry; supported planted feet, original elbow/wrist/fist/bow mount;192old actions/assets and approved walk/sprint protected.",
       "required": false,
       "disposition": "review/scope_correction_2026_10_05/disposition.json"
+    },
+    {
+      "action": "Sentinel_Axe_Swing_R50",
+      "review": "review/axe_swing_r50",
+      "status": "unfinished_failed_fit_not_presented",
+      "native_candidate": null,
+      "source_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+      "handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md",
+      "coverage": "17 fitted-key equipped trials and six-pose hypotheses; no saved candidate, native audits, complete playback or author verdict."
     }
   ],
-  "status": "required_queue_reconciled_next_melee_stab",
+  "status": "stopped_for_now_unfinished_axe_swing_r50",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -624,7 +633,7 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": null,
+  "active_review": "review/axe_swing_r50",
   "animation_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_r48.gif",
   "animation_game_preview": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/sentinel_walk_game_r48.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
@@ -1095,12 +1104,14 @@
   },
   "next_review": {
     "actions": [
-      "melee_stab"
+      "melee_swing"
     ],
-    "action": "Sentinel_Melee",
-    "status": "current_look_review_required_not_yet_prepared",
+    "status": "unfinished_failed_fit_not_ready_for_author_review",
     "authority": "ANIMATION_CHECKLIST.json",
-    "note": "Primary axe stab first, alternate swing next; shield on forearm, bow stowed. Historical action name is not a current-look approval."
+    "review": "review/axe_swing_r50",
+    "action": "Sentinel_Axe_Swing_R50",
+    "native_candidate": null,
+    "handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1616,5 +1627,232 @@
     "preservation": "Archive R49 files and technical evidence; do not treat this scope correction as a quality approval or rejection. Approved R48 is the next-action baseline.",
     "candidate": "D:/CodexArtReviews/sentinel_hit_r49/Sentinel_Hit_R49.blend",
     "candidate_sha256": "1e9875b11272f66d8ddd88c916a6f3c3757a8767f6a0f023e5acc7e5667c56b6"
+  },
+  "last_author_scope_override": {
+    "date": "2026-10-05",
+    "author_words": [
+      "Axes don't stab. Let's see your attempt at an axe swing. There is no fall from ladder. That's nonsense.",
+      "There's only 2 deaths, melee and arrow",
+      "Fire deaths are the same for everyone.",
+      "Maybe it's disease death that has no blood?"
+    ],
+    "scope": "One axe-swing family; two unit-specific deaths, melee and arrow. Fire death is shared. No stab or ladder fall in this unit review queue. Bloodless disease-death attribution unconfirmed."
+  },
+  "active_candidate_preview": null,
+  "author_work_state": {
+    "date": "2026-10-05",
+    "status": "stopped_at_author_request_unfinished_failed_fit",
+    "author_words": "Prepare a hand-off claude doc, we're done for now",
+    "handoff": "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md",
+    "source": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+    "source_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "native_candidate": null,
+    "planned_action": "Sentinel_Axe_Swing_R50",
+    "author_review": "not_presented_not_approved",
+    "fitted_recipe_samples": 17,
+    "failed_samples": [
+      {
+        "phase": 0.0,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.0625,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.125,
+        "body_hits": 306,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.1875,
+        "body_hits": 243,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.25,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.3125,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.375,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.4375,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.5,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.5625,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.625,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.6875,
+        "body_hits": 652,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.75,
+        "body_hits": 667,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.8125,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.875,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 0.9375,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      },
+      {
+        "phase": 1.0,
+        "body_hits": 0,
+        "axe": {},
+        "shield": {
+          "Byzantine_Padded_Sleeve_L": 252,
+          "Male_Peasant_Arms": 61
+        }
+      }
+    ],
+    "grid_hypotheses": [
+      {
+        "degrees": 10,
+        "hits": 1958
+      },
+      {
+        "degrees": 20,
+        "hits": 2121
+      },
+      {
+        "degrees": 30,
+        "hits": 2237
+      },
+      {
+        "degrees": 40,
+        "hits": 2473
+      }
+    ],
+    "not_run": [
+      "native build/preservation",
+      "fresh native reopen",
+      "129 saved key/midpoint contacts",
+      "complete six-view candidate playback",
+      "sprite export",
+      "runtime deployment",
+      "game test"
+    ],
+    "approved_records_unchanged": [
+      "approved_walk",
+      "approved_sprint",
+      "approved_level_shooting",
+      "approved_upward_shooting",
+      "approved_downward_shooting",
+      "approved_alert_idle",
+      "approved_relaxed_idle",
+      "approved_bow_deformation"
+    ],
+    "file_sha256": {
+      "art/sentinel/review/axe_swing_r50/r50.py": "1bd41fc3f78d53ebea107776afb29cecf8b7d744f4914b1e04484ce773083137",
+      "art/sentinel/review/axe_swing_r50/grid.py": "31eccad085f499064f71be657249efb32147039bb137e722c42bffd2e1ba78db",
+      "art/sentinel/review/axe_swing_r50/queue.py": "27e9ae1d11bfd4cf492d2d566269a8b1a8ff7aef91336a95ad72ee08e1f261d1",
+      "art/sentinel/review/axe_swing_r50/save_handoff.py": "4bf17f159b170a25120ae9a0e0cb1ceb5cb6eececfec5146e751c5f8b820f1fa",
+      "art/sentinel/review/axe_swing_r50/fitted.json": "a94f18e0300e73e4b7c6caec4a41f81ff1c8f1a63eb32da1d8a3fd07a183f054",
+      "art/sentinel/review/axe_swing_r50/raw_transfer.json": "3befda81be796258dd6282232f25984b27e560605982d30bd05c9d04b79d8bf9",
+      "art/sentinel/review/axe_swing_r50/recipe_contacts.json": "aa6926f34f88bef53c621b85219f2ebeb33c1fb63ee1d70166456f5b49f2c430",
+      "art/sentinel/review/axe_swing_r50/grid.json": "375fe026c2651a6434745e80e58f4c02465b9ce9c54573f99eee3104795d82a9",
+      "art/sentinel/review/axe_swing_r50/README.md": "6705434280d467e7b7cdc2ca2b024bcfc31c074896a6dd4b4c662898475cfaaf",
+      "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md": "292372ed5046a167fc04cd192e0d22252524248cb4a68bcf3ba65422d77491ef"
+    }
   }
 }

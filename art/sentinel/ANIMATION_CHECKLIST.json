@@ -88,22 +88,16 @@
       "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
     },
     {
-      "id": "melee_stab",
-      "label": "Hand-axe stab / primary melee (also building attack)",
-      "slots": "792-839",
-      "status": "existing_draft_needs_current_sentinel_review",
-      "historical_action": "Sentinel_Melee",
-      "historical_evidence": "art/sentinel/melee_b3_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
-    },
-    {
       "id": "melee_swing",
-      "label": "Hand-axe swing / alternate melee",
-      "slots": "864-887",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "label": "Hand-axe swing (primary / alternate carrier blocks)",
+      "slots": "792-839, 864-887",
+      "status": "unfinished_failed_fit_not_ready_for_review",
       "historical_action": "Sentinel_Melee",
       "historical_evidence": "art/sentinel/melee_b3_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
+      "review": "review/axe_swing_r50",
+      "planned_action": "Sentinel_Axe_Swing_R50",
+      "native_candidate": null
     },
     {
       "id": "standing_rest",
@@ -142,15 +136,6 @@
       "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
     },
     {
-      "id": "ladder_fall",
-      "label": "Ladder fall",
-      "slots": "984-1047",
-      "status": "existing_draft_needs_current_sentinel_review",
-      "historical_action": "Sentinel_Death_Ladder",
-      "historical_evidence": "art/shared_motions/README.md",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
-    },
-    {
       "id": "dig_moat",
       "label": "Dig moat",
       "slots": "1048-1175",
@@ -178,39 +163,27 @@
       "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
     },
     {
-      "id": "death_forward",
-      "label": "Forward death",
-      "slots": "1368-1559",
+      "id": "death_melee",
+      "label": "Melee death",
+      "slots": "Melee-caused death blocks; mapping separate from number of authored motions",
       "status": "existing_draft_needs_current_sentinel_review",
       "historical_action": "Sentinel_Death_Forward",
-      "historical_evidence": "art/sentinel/deaths_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
-    },
-    {
-      "id": "death_backward",
-      "label": "Backward death",
-      "slots": "1560-1751",
-      "status": "existing_draft_needs_current_sentinel_review",
-      "historical_action": "Sentinel_Death_Back",
       "historical_evidence": "art/sentinel/deaths_report.json",
       "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
     }
   ],
   "review_order": [
-    "melee_stab",
     "melee_swing",
     "standing_rest",
     "celebrate",
     "ladder_up",
     "ladder_down",
-    "ladder_fall",
     "dig_moat",
     "fill_moat",
-    "death_arrow",
-    "death_forward",
-    "death_backward"
+    "death_melee",
+    "death_arrow"
   ],
-  "next_required_review": "melee_stab",
+  "next_required_review": "melee_swing",
   "excluded": [
     {
       "date": "2026-10-05",
@@ -230,6 +203,33 @@
       "required": false,
       "status": "optional_not_in_required_queue",
       "reason": "Author questioned necessity and selected alert/relaxed idles instead."
+    },
+    {
+      "id": "death_backward",
+      "required": false,
+      "status": "excluded_by_author_scope",
+      "evidence": [
+        "Axes don't stab. Let's see your attempt at an axe swing. There is no fall from ladder. That's nonsense.",
+        "There's only 2 deaths, melee and arrow"
+      ]
+    },
+    {
+      "id": "ladder_fall",
+      "required": false,
+      "status": "excluded_by_author_scope",
+      "evidence": [
+        "Axes don't stab. Let's see your attempt at an axe swing. There is no fall from ladder. That's nonsense.",
+        "There's only 2 deaths, melee and arrow"
+      ]
+    },
+    {
+      "id": "melee_stab",
+      "required": false,
+      "status": "excluded_by_author_scope",
+      "evidence": [
+        "Axes don't stab. Let's see your attempt at an axe swing. There is no fall from ladder. That's nonsense.",
+        "There's only 2 deaths, melee and arrow"
+      ]
     }
   ],
   "after_3d_approval": [
@@ -237,5 +237,27 @@
     "Carrier timing / facing / in-between mapping and shared-slot compatibility",
     "Sprite render and atlas validation",
     "Deployment receipt and author in-game review"
-  ]
+  ],
+  "author_scope_override": {
+    "date": "2026-10-05",
+    "author_words": [
+      "Axes don't stab. Let's see your attempt at an axe swing. There is no fall from ladder. That's nonsense.",
+      "There's only 2 deaths, melee and arrow",
+      "Fire deaths are the same for everyone.",
+      "Maybe it's disease death that has no blood?"
+    ],
+    "scope": "One axe-swing family; two unit-specific deaths, melee and arrow. Fire death is shared. No stab or ladder fall in this unit review queue. Bloodless disease-death attribution unconfirmed."
+  },
+  "shared_fire_death": {
+    "scope": "Shared for everyone per author; not a new Sentinel-specific motion"
+  },
+  "bloodless_death": {
+    "status": "cause_not_confirmed",
+    "evidence": "art/hoplite/CARRIER_PIKEMAN.md#deaths-states-111-116-and-the-corpse-state-110",
+    "finding": "Pikeman clean backward collapse is bloodless and also selected by some melee/siege writers. Notes do not prove disease as its cause. Do not add a disease motion merely from this hypothesis."
+  },
+  "work_state": {
+    "status": "stopped_at_author_request_unfinished_failed_fit",
+    "handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
+  }
 }

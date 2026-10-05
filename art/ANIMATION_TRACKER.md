@@ -4,7 +4,7 @@
 
 > **Hoplite approvals:** [authoritative ledger](hoplite/APPROVALS.md). Prior motion greenlights survive appearance refreshes.
 
-> **Sentinel approvals and required queue (2026-10-05):** [current checklist](sentinel/ANIMATION_CHECKLIST.md). Seven current animation groups approved; next review is the axe stab, then swing. R49 hit withdrawn because the Archer has no hit/flinch state. Historical Sentinel cells below are superseded by this checklist.
+> **Sentinel approvals and required queue (2026-10-05):** [current checklist](sentinel/ANIMATION_CHECKLIST.md). Seven current animation groups approved; next review is the axe swing. Author excludes stab and ladder fall; two unit-specific deaths, melee and arrow, with fire shared. R49 hit withdrawn because the Archer has no hit/flinch state. Historical Sentinel cells below are superseded by this checklist.
 
 > **Animation production snapshot.** Some `In-game preview` cells below predate later installs. See [CURRENT_STATUS.md](../CURRENT_STATUS.md) for the receipt-checked deployed status and live QA queue.
 

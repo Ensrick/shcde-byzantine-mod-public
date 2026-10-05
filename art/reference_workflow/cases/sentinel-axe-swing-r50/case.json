@@ -1,0 +1,78 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T05:41:24.881379+00:00",
+  "unit": "sentinel",
+  "request": "Preview a complete axe swing with current Sentinel appearance. Author excludes axe stab and ladder fall; two deaths melee and arrow, fire shared.",
+  "action_family": "one_hand_axe_shield",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "D:\\CodexArtReviews\\sentinel_walk_free_swing_r48\\Sentinel_Walk_Free_Swing_R48.blend",
+    "sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
+    "reason": "Exact author-approved R48 native baseline and current gear adapter; approved seven motion groups protected. Original UAL2 B + recovery audition selected for downward cutting motion; shield carry/grip must be adapted."
+  },
+  "reference": {
+    "id": "ual2",
+    "path": "art/shared_humanoid/assets/UAL2_Standard.glb",
+    "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "license": "CC0-1.0",
+    "actions": [
+      "Sword_Regular_B",
+      "Sword_Regular_B_Rec"
+    ],
+    "exact_equipment_match": null,
+    "visual_audition": "not_reviewed",
+    "evidence": []
+  },
+  "allowed_changes": [
+    "One complete equipped axe swing, body/support and arm adaptation in a separate candidate only. No approved action edits."
+  ],
+  "protected_details": [
+    "Exact approved R48 baseline and all192 existing actions/native assets",
+    "Current accepted armor/helmet/shield/quiver and original fist geometry",
+    "No stab, hit, ladder fall or separate backward death; fire shared",
+    "No sprite render, runtime or deployment"
+  ],
+  "candidate": {
+    "path": "art/reference_workflow/cases/sentinel-axe-swing-r50/candidate.blend",
+    "sha256": null
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [],
+  "measurements": [],
+  "visual_review": {
+    "status": "prototype_failed_fit_incomplete_candidate_review",
+    "candidate_sha256": null,
+    "reviewer": null,
+    "observations": [],
+    "remaining_defects": [
+      "Right arm/head/helmet contacts during downstroke",
+      "Left arm/body and held shield/forearm fit failures",
+      "No complete saved candidate or candidate playback"
+    ]
+  },
+  "author_review": {
+    "status": "not_presented",
+    "candidate_sha256": null,
+    "evidence": null
+  },
+  "work_state": {
+    "status": "stopped_at_author_request_unfinished_failed_fit",
+    "author_words": "Prepare a hand-off claude doc, we're done for now",
+    "handoff": "art/sentinel/HANDOFF_TO_CLAUDE_2026-10-05.md",
+    "failure_report": "art/sentinel/review/axe_swing_r50/recipe_contacts.json"
+  }
+}

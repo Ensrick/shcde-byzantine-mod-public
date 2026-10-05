@@ -22,6 +22,8 @@ def write(path, value):
 def main():
     tracker_path = UNIT / 'CURRENT_REVIEW.json'
     t = read(tracker_path)
+    if t.get('last_author_scope_override'):
+        raise RuntimeError('Later author scope supersedes this historical reconciliation. Read ANIMATION_CHECKLIST.json and the Claude handoff; do not restore stab/ladder fall/three deaths.')
     keys = ['approved_walk', 'approved_sprint', 'approved_level_shooting',
             'approved_upward_shooting', 'approved_downward_shooting',
             'approved_alert_idle', 'approved_relaxed_idle', 'approved_bow_deformation']
