@@ -1,0 +1,3193 @@
+{
+  "Mameluke_Black_Eyebrows_R11": {
+    "objects": [
+      "CC0_Eyebrows"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.008999999612569809,
+              0.007000000216066837,
+              0.006000000052154064,
+              1.0
+            ],
+            "links": []
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.699999988079071,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Quaternius_Brown_Eyes_R11": {
+    "objects": [
+      "CC0_Eyes"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.3799999952316284,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Deeper_Brown_Skin_R14": {
+    "objects": [
+      "CC0_Head_Only"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Source skin modest darkening R12",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.8199999928474426,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "mail": {
+    "objects": [
+      "Byzantine_Mail_Front_Slit_Liner"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.1259673833847046,
+              0.13286831974983215,
+              0.1473190039396286,
+              1.0
+            ],
+            "links": [
+              [
+                "mail_texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.44999998807907104,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.699999988079071,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "defaultMat": {
+    "objects": [
+      "Kenchoo_Body_CC0_Gaits_PROOF"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Mix",
+                "Result"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 1.0,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Material": {
+    "objects": [
+      "Kenchoo_Sphere"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.0,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Material.001": {
+    "objects": [
+      "Kenchoo_Sphere.001"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.0,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Gold_Armor_Bindings_R15_limb": {
+    "objects": [
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Gold only on leather armor bindings R15",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": [
+              [
+                "Math.038",
+                "Value"
+              ]
+            ]
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Math.041",
+                "Value"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_albedo_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_roughness_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_normal_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "RGB to BW",
+                "Val"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.02518686093389988,
+              0.021219011396169662,
+              0.010960095562040806,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.03071344830095768,
+              0.02518686093389988,
+              0.012983033433556557,
+              1.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Mix (Legacy).001",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Math.001",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Mix (Legacy)",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.001",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.002",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.003",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.004",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.004",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.005",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.005",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.006",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.006",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.007",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_bg_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.007",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Verified leather armor bindings mask R15",
+        "type": "ShaderNodeMath",
+        "blend": null,
+        "image": null,
+        "inputs": [
+          [
+            "Value",
+            0.5,
+            [
+              [
+                "Math.035",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Value",
+            1.0,
+            []
+          ],
+          [
+            "Value",
+            0.5,
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Warm aged gold trim R15",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Map Range",
+                "Result"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.2199999988079071,
+              0.10499999672174454,
+              0.017999999225139618,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.5799999833106995,
+              0.3400000035762787,
+              0.06499999761581421,
+              1.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Gold only on leather armor bindings R15",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Verified leather armor bindings mask R15",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Mix (Legacy).001",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Warm aged gold trim R15",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "Varangian_Armour_Glove": {
+    "objects": [
+      "Cataphract_Varangian_Gloved_Hands_R2",
+      "Cataphract_Varangian_Gloved_Hands_R2"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.05087608844041824,
+              0.03565232828259468,
+              0.02833668701350689,
+              1.0
+            ],
+            "links": []
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.6000000238418579,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_bo": {
+    "objects": [
+      "Cataphract_R6_Front_Quarter_Armor",
+      "Cataphract_R7_Hind_Quarter_Armor",
+      "Cataphract_R13_Upper_Tail_Lamellar_Closure"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Helmet_Nongold_Palette_R8",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.8999999761581421,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.30849674344062805,
+            "links": []
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_albedo_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_metallic_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_roughness_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_normal_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Helmet_Nongold_Palette_R8",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "RGB to BW",
+                "Val"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.02518686093389988,
+              0.021219011396169662,
+              0.010960095562040806,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.03071344830095768,
+              0.02518686093389988,
+              0.012983033433556557,
+              1.0
+            ],
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "br_iron": {
+    "objects": [
+      "Cataphract_R6_Original_Straps_Stirrups"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.41999998688697815,
+              0.4300000071525574,
+              0.44999998807907104,
+              1.0
+            ],
+            "links": []
+          },
+          "Metallic": {
+            "value": 0.8999999761581421,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.30000001192092896,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Cataphract_R6_Team_Blanket_Cloth": {
+    "objects": [
+      "Cataphract_R6_Team_Saddle_Blanket"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Mix (Legacy)",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.8600000143051147,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Cataphract_R6_Saddle_Leather": {
+    "objects": [
+      "Cataphract_R6_Curved_Saddle_Seat",
+      "Cataphract_R6_Curved_Pommel",
+      "Cataphract_R6_Curved_Cantle",
+      "Cataphract_R6_Curved_Leather_Flap_R",
+      "Cataphract_R6_Curved_Leather_Flap_L"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.07500000298023224,
+              0.03200000151991844,
+              0.013000000268220901,
+              1.0
+            ],
+            "links": []
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.7200000286102295,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_ne": {
+    "objects": [
+      "Cataphract_R8_Fitted_Throat_Neck_Armor"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Helmet_Nongold_Palette_R8",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.8999999761581421,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.30849674344062805,
+            "links": []
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_albedo_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_metallic_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_roughness_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_normal_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Helmet_Nongold_Palette_R8",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "RGB to BW",
+                "Val"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.02518686093389988,
+              0.021219011396169662,
+              0.010960095562040806,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.03071344830095768,
+              0.02518686093389988,
+              0.012983033433556557,
+              1.0
+            ],
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_he": {
+    "objects": [
+      "Cataphract_R9_Joined_Poll_Face_Armor"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Helmet_Nongold_Palette_R8",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.8999999761581421,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.30849674344062805,
+            "links": []
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_albedo_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_metallic_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_roughness_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Nordwar_Horse_Lamellar_normal_R4",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Source calibrated plate repeats",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Helmet_Nongold_Palette_R8",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "RGB to BW",
+                "Val"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.02518686093389988,
+              0.021219011396169662,
+              0.010960095562040806,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.03071344830095768,
+              0.02518686093389988,
+              0.012983033433556557,
+              1.0
+            ],
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "Cataphract_R10_Worn_Brown_Leather": {
+    "objects": [
+      "Cataphract_R10_Eye_Blinder_L",
+      "Cataphract_R10_Eye_Blinder_R",
+      "Cataphract_R10_Leather_Reins"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Mix",
+                "Result"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Cataphract_R10_Team_Leather_Bridle": {
+    "objects": [
+      "Cataphract_R10_Team_Leather_Bridle"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Mix (Legacy)",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Mix",
+                "Result"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Horse_Armor_Gold_Edging_R15": {
+    "objects": [
+      "Cataphract_R10_Hind_Leather_Hem",
+      "Cataphract_R12_Leather_Tail_Parting_Edges",
+      "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "Cataphract_R15_Split_Front_Leather_Hem",
+      "Cataphract_R15_Open_Front_Seam_Leather"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Source armor edging grain into gold R15",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.949999988079071,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.3499999940395355,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_AI_Deep_Woven_Team_Cloth_R27": {
+    "objects": [
+      "Mameluke_Fitted_Tapered_Sash_R4",
+      "Mameluke_Folded_Helmet_Rim_Wrap_R24"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Team tint times AI weave R27",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.8600000143051147,
+            "links": [
+              [
+                "Dry cloth roughness R27",
+                "Result"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Mameluke_Darker_Ivory_Woven_Trousers_R31": {
+    "objects": [
+      "Mameluke_Dark_Metal_Lamellar_R8"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Gold only on leather armor bindings R15",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": [
+              [
+                "Math.074",
+                "Value"
+              ]
+            ]
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Math.077",
+                "Value"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "name": "Matte padded woven cloth R17",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Warm white woven motifs R18",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Physical matte roughness map R17",
+                "Color"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "name": "Matte woven trouser cloth R20",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Mix (Legacy).001",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Same dry woven roughness R31",
+                "Result"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Varangian_Gold_Trim_Albedo",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_roughness_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_normal_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Map Range",
+                "Result"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.02518686093389988,
+              0.021219011396169662,
+              0.010960095562040806,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.03071344830095768,
+              0.02518686093389988,
+              0.012983033433556557,
+              1.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Dark_Metal_Only_On_Original_Plate_Fields_R8",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Math.031",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Dark_Metal_Roughness_Grain_R8",
+        "type": "ShaderNodeTexNoise",
+        "blend": null,
+        "image": null,
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ],
+          [
+            "W",
+            0.0,
+            []
+          ],
+          [
+            "Scale",
+            300.0,
+            []
+          ],
+          [
+            "Detail",
+            2.0,
+            []
+          ],
+          [
+            "Roughness",
+            0.5,
+            []
+          ],
+          [
+            "Lacunarity",
+            2.0,
+            []
+          ],
+          [
+            "Offset",
+            0.0,
+            []
+          ],
+          [
+            "Gain",
+            1.0,
+            []
+          ],
+          [
+            "Distortion",
+            0.0,
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.001",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.002",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.003",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.004",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.004",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.005",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.005",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.006",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.006",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Adjacent plate metallic for trim.007",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "varangian_armour_torso_metallic_1024",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.007",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Verified leather armor bindings mask R15",
+        "type": "ShaderNodeMath",
+        "blend": null,
+        "image": null,
+        "inputs": [
+          [
+            "Value",
+            0.5,
+            [
+              [
+                "Math.071",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Value",
+            1.0,
+            []
+          ],
+          [
+            "Value",
+            0.5,
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Warm aged gold trim R15",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Map Range.001",
+                "Result"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.2199999988079071,
+              0.10499999672174454,
+              0.017999999225139618,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.5799999833106995,
+              0.3400000035762787,
+              0.06499999761581421,
+              1.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Gold only on leather armor bindings R15",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Verified leather armor bindings mask R15",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Dark_Metal_Only_On_Original_Plate_Fields_R8",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Warm aged gold trim R15",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "AI Arabic weave R17",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Mameluke_AI_Plain_Woven_Overlay_R17",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Fine weave scale R17",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Physical matte roughness map R17",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Mameluke_Woven_Matte_Roughness_R17",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Fine weave scale R17",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Actual user geometric textile R17",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Mameluke_User_Arabic_Geometric_Textile_R17",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.009",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "All ornament shades follow team color R17",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "SHCDE_Team_Color",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Math.092",
+                "Value"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Muted yellow thread over team ground R18",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Yellow motif coverage R18",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "All ornament shades follow team color R17",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Yellow woven yarn R18",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Yellow woven yarn R18",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.5199999809265137,
+              0.33000001311302185,
+              0.07000000029802322,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Map Range.003",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Warm white woven motifs R18",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Ivory motif coverage R18",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Muted yellow thread over team ground R18",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Ivory woven yarn R18",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Ivory woven yarn R18",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.7200000286102295,
+              0.6800000071525574,
+              0.5799999833106995,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Map Range.003",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Actual latest downloaded trouser pattern R20",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Mameluke_User_Arabian_Trouser_Textile_R20",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Vector Math.012",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "All non-accent trouser colors follow team R20",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "SHCDE_Team_Color",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Map Range.013",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Trouser yellow coverage R20",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Woven trouser team ground R20",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Muted yellow trouser yarn R20",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Woven trouser team ground R20",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "All non-accent trouser colors follow team R20",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Map Range.014",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Muted yellow trouser yarn R20",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.7200000286102295,
+              0.6800000071525574,
+              0.5799999833106995,
+              1.0
+            ],
+            [
+              [
+                "Ivory times woven cloth R31",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Map Range.014",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Mix (Legacy).001",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MIX",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            0.5,
+            [
+              [
+                "Trouser ivory coverage R20",
+                "Value"
+              ]
+            ]
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Mix (Legacy)",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Warm white trouser yarn R20",
+                "Color"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Warm white trouser yarn R20",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.5199999809265137,
+              0.33000001311302185,
+              0.07000000029802322,
+              1.0
+            ],
+            []
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Map Range.014",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Same AI woven cloth as turban and sash R31",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "AI_Woven_Cloth_R27",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              [
+                "Shared 80mm woven tile R31",
+                "Vector"
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "Ivory times woven cloth R31",
+        "type": "ShaderNodeMixRGB",
+        "blend": "MULTIPLY",
+        "image": null,
+        "inputs": [
+          [
+            "Fac",
+            1.0,
+            []
+          ],
+          [
+            "Color1",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Darker fixed warm ivory R31",
+                "Color"
+              ]
+            ]
+          ],
+          [
+            "Color2",
+            [
+              0.5,
+              0.5,
+              0.5,
+              1.0
+            ],
+            [
+              [
+                "Ivory yarn albedo relief R31",
+                "Result"
+              ]
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "Varangian_Padded_Team": {
+    "objects": [
+      "Mameluke_Dark_Metal_Lamellar_R8"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Vector Math",
+                "Vector"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": [
+              [
+                "Math",
+                "Value"
+              ]
+            ]
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Mix",
+                "Result"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Sword": {
+    "objects": [
+      "Mameluke_Sabre_Roll_Corrected_R10"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ]
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Sword_albedo.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Sword_metallic.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Sword_roughness.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "Sword_normal.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "Hoplite_Black_Beard_0": {
+    "objects": [
+      "Mameluke_CC0_Black_Beard_R11"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Black hair strand tint",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5799999833106995,
+            "links": []
+          }
+        }
+      }
+    ]
+  },
+  "all-baked-mat": {
+    "objects": [
+      "Mameluke_Lower_Helmet_R14"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.8999999761581421,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Image Texture.003",
+                "Color"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "helmet Normal",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "helmet Roughness",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "helmet Base Color.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.003",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "helmet Roughness",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.004",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "helmet Normal",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "Mameluke_Original_Round_PBR_R16": {
+    "objects": [
+      "Mameluke_Original_Round_VikingShieldHandle_R16"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.0,
+            "links": [
+              [
+                "Image Texture.003",
+                "Color"
+              ]
+            ]
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Image Texture.002",
+                "Color"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "Seljuk_Shield_Original_PBR": {
+    "objects": [
+      "Mameluke_Seljuk_Eagle_Shield_R28"
+    ],
+    "bsdf": [
+      {
+        "name": "Principled BSDF",
+        "inputs": {
+          "Base Color": {
+            "value": [
+              0.800000011920929,
+              0.800000011920929,
+              0.800000011920929,
+              1.0
+            ],
+            "links": [
+              [
+                "Image Texture",
+                "Color"
+              ]
+            ]
+          },
+          "Metallic": {
+            "value": 0.30000001192092896,
+            "links": []
+          },
+          "Roughness": {
+            "value": 0.5,
+            "links": [
+              [
+                "Image Texture.001",
+                "Color"
+              ]
+            ]
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Image Texture",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "sheild-diffuse.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.001",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "sheild-mat Roughness.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "Image Texture.002",
+        "type": "ShaderNodeTexImage",
+        "blend": null,
+        "image": "sheild-mat Normal.png",
+        "inputs": [
+          [
+            "Vector",
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            []
+          ]
+        ]
+      }
+    ]
+  }
+}

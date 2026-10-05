@@ -1,0 +1,180 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r31\\Mameluke_Darker_Ivory_Woven_Trousers_R31.blend",
+  "source_sha256": "937596f74efab663d2e56c001744d8c4f6f4e8ded791e3c5d2960727fe0b9775",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r32\\Mameluke_Blue_Grey_Steel_Study_R32.blend",
+  "candidate_sha256": "84df3b5aaaf2c0dd65c6c9e424bd76bf7b251805ebdff6e0398ee375fa2f3feb",
+  "changes": [
+    {
+      "original": "Mameluke_Darker_Ivory_Woven_Trousers_R31",
+      "candidate": "R32_BlueGrey_Mameluke_Darker_Ivory_Woven_Trousers_R31",
+      "bindings": [
+        [
+          "Mameluke_Dark_Metal_Lamellar_R8",
+          0
+        ]
+      ],
+      "palette_node": "Original_Plate_Detail_Helmet_Dark_Metal_R8",
+      "palette": [
+        [
+          0.05999999865889549,
+          0.07999999821186066,
+          0.10499999672174454,
+          1.0
+        ],
+        [
+          0.0949999988079071,
+          0.125,
+          0.16500000655651093,
+          1.0
+        ]
+      ]
+    },
+    {
+      "original": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_bo",
+      "candidate": "R32_BlueGrey_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_L",
+      "bindings": [
+        [
+          "Cataphract_R6_Front_Quarter_Armor",
+          0
+        ],
+        [
+          "Cataphract_R7_Hind_Quarter_Armor",
+          0
+        ],
+        [
+          "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+          0
+        ]
+      ],
+      "palette_node": "Helmet_Nongold_Palette_R8",
+      "palette": [
+        [
+          0.05999999865889549,
+          0.07999999821186066,
+          0.10499999672174454,
+          1.0
+        ],
+        [
+          0.0949999988079071,
+          0.125,
+          0.16500000655651093,
+          1.0
+        ]
+      ]
+    },
+    {
+      "original": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_ne",
+      "candidate": "R32_BlueGrey_Mameluke_Helmet_Metal_Cataphract_Varangian_Ste",
+      "bindings": [
+        [
+          "Cataphract_R8_Fitted_Throat_Neck_Armor",
+          0
+        ]
+      ],
+      "palette_node": "Helmet_Nongold_Palette_R8",
+      "palette": [
+        [
+          0.05999999865889549,
+          0.07999999821186066,
+          0.10499999672174454,
+          1.0
+        ],
+        [
+          0.0949999988079071,
+          0.125,
+          0.16500000655651093,
+          1.0
+        ]
+      ]
+    },
+    {
+      "original": "Mameluke_Helmet_Metal_Cataphract_Varangian_Steel_Lamellae_R4_he",
+      "candidate": "R32_BlueGrey_Mameluke_Helmet_Metal_Cataphract_Varangian_Ste.001",
+      "bindings": [
+        [
+          "Cataphract_R9_Joined_Poll_Face_Armor",
+          0
+        ]
+      ],
+      "palette_node": "Helmet_Nongold_Palette_R8",
+      "palette": [
+        [
+          0.05999999865889549,
+          0.07999999821186066,
+          0.10499999672174454,
+          1.0
+        ],
+        [
+          0.0949999988079071,
+          0.125,
+          0.16500000655651093,
+          1.0
+        ]
+      ]
+    },
+    {
+      "original": "Mameluke_Gold_Armor_Bindings_R15_limb",
+      "candidate": "R32_BlueGrey_Mameluke_Gold_Armor_Bindings_R15_limb",
+      "bindings": [
+        [
+          "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+          0
+        ]
+      ]
+    },
+    {
+      "original": "Seljuk_Shield_Original_PBR",
+      "candidate": "R32_BlueGrey_Seljuk_Shield_Original_PBR",
+      "bindings": [
+        [
+          "Mameluke_Seljuk_Eagle_Shield_R28",
+          0
+        ]
+      ]
+    },
+    {
+      "original": "all-baked-mat",
+      "candidate": "R32_BlueGrey_all-baked-mat",
+      "bindings": [
+        [
+          "Mameluke_Lower_Helmet_R14",
+          0
+        ]
+      ]
+    },
+    {
+      "original": "Sword",
+      "candidate": "R32_BlueGrey_Sword",
+      "bindings": [
+        [
+          "Mameluke_Sabre_Roll_Corrected_R10",
+          0
+        ]
+      ]
+    },
+    {
+      "original": "mail",
+      "candidate": "R32_BlueGrey_mail",
+      "bindings": [
+        [
+          "Byzantine_Mail_Front_Slit_Liner",
+          0
+        ]
+      ]
+    },
+    {
+      "original": "br_iron",
+      "candidate": "R32_BlueGrey_br_iron",
+      "bindings": [
+        [
+          "Cataphract_R6_Original_Straps_Stirrups",
+          2
+        ]
+      ]
+    }
+  ],
+  "review_directory": "D:/CodexArt/shcde-mameluke-design/design_r32/review",
+  "scope": "Separate optional steel-color study. Blue-grey rider/horse plate armor, shield and eagle, nongold helmet/sabre, mail and stirrups. Original gold bindings, cloth, team masks, all roughness/metallic/normal maps, geometry and complete pose retained. No sprites or deployment.",
+  "author_review": "pending",
+  "installed": false
+}
