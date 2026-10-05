@@ -1,0 +1,354 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-05T01:43:59.218417+00:00",
+  "unit": "vanguard",
+  "request": "Show complete walking with approved R89 arm pose; use sprint, not jog, for the later running action.",
+  "scope": "complete_action",
+  "action_family": "sword_shield",
+  "source_resolution": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r87\\vanguard_walk_r87.blend",
+    "sha256": "3a791d905031f8e16e6206446795cdc3ecd1ced8804076515ce8ca1b14619015",
+    "reason": "Preserved R87 walk and right-arm swing plus explicitly accepted R89 coupled left-arm pose."
+  },
+  "approved_carry": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r89\\vanguard_elbow_down_pose_r89.blend",
+    "sha256": "a6cab0607651da0a37dede38de0457d800798c92f51002f15a7b1e7619ec9ce3",
+    "action": "Vanguard_R89_Elbow_Down_Shield_Pose",
+    "author_review": "accepted_static_pose_only"
+  },
+  "candidate": {
+    "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+    "sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d"
+  },
+  "allowed_changes": [
+    "Apply accepted R89 local upperarm_l/lowerarm_l/hand_l pose across complete R87 walk."
+  ],
+  "protected_details": [
+    "Approved throw",
+    "Original fists/meshes/UVs/weights/materials/images",
+    "Original shield and sword sockets",
+    "R87 full lower-body gait and right-arm sword swing",
+    "Original guarded native rig"
+  ],
+  "required_views": [
+    "front_quarter",
+    "side",
+    "rear_quarter",
+    "sword_side"
+  ],
+  "required_phases": [
+    "left_support",
+    "right_swing",
+    "right_support",
+    "left_swing",
+    "loop_seam"
+  ],
+  "measurements": [
+    "art/vanguard/animation_review/walk_r90/saved_checks.json",
+    "art/vanguard/animation_review/walk_r90/leg_contact_checks.json",
+    "art/vanguard/animation_review/walk_r90/scoped_preservation.json",
+    "art/vanguard/animation_review/walk_r90/unchanged_motion_checks.json"
+  ],
+  "visual_review": {
+    "sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+    "status": "complete_frame_sequence_review",
+    "reviewer": "Codex",
+    "views": [
+      {
+        "view": "front_quarter",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79
+        ],
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_front_quarter_r90.gif",
+        "gif_sha256": "676f66ae15a546fe3f8c6e78bfa348dba772bde477579e6b132242bb10603ecb",
+        "reviewed_contact_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_front_quarter_1.jpg",
+            "sha256": "34a291ae79fca68cfa1940f8ab186c86706e73a3c9996bd2f8277908d9b58205"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_front_quarter_2.jpg",
+            "sha256": "8a2ebbb12c64c95869409eff048ec6154cb37f7783dec95e623c461bb9b5b642"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_front_quarter_3.jpg",
+            "sha256": "832c5d8dfec35dd36b893a9d42681288d4fc6be1067b30a5f32ba29e765de4be"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_front_quarter_4.jpg",
+            "sha256": "e20640a53842afe29669383121a7475b5fb492f623d1d839b67a5f9bd688ab6b"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_front_quarter_5.jpg",
+            "sha256": "60add2ffc412e1aa17a3d51215977899370679e95f10a2e9410509d4d99a84a1"
+          }
+        ]
+      },
+      {
+        "view": "side",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79
+        ],
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_side_r90.gif",
+        "gif_sha256": "b1aea2f1f58923c9083630977504c877c96364eefedcad69f832265ff1dfc647",
+        "reviewed_contact_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_side_1.jpg",
+            "sha256": "306dc7bb0df6612022208195f81fe90ee8a070ff2ded19c9709db170d9424cc3"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_side_2.jpg",
+            "sha256": "c423db25f9af3115bad986f9bba55043a11acd8b61240b2be4f39d0c152f2987"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_side_3.jpg",
+            "sha256": "9e9415db9a73eba7ad54e2f99d73ea48974c8eeaefdf4fe2da597ee044e749d2"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_side_4.jpg",
+            "sha256": "f5fe710f8bba2375dbbade7c104d2c94643c0cdebde81aaaf5754022d38547c6"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_side_5.jpg",
+            "sha256": "1c0e0eb94eedf1a369a821eeeec29a7b47c043ce494d2e848665789ef8fffa3b"
+          }
+        ]
+      },
+      {
+        "view": "rear_quarter",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79
+        ],
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_rear_quarter_r90.gif",
+        "gif_sha256": "e8d6d8e1aac8ff0664916bc7890eff0a097625c285cdc59d7a1541a67d728f4e",
+        "reviewed_contact_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_rear_quarter_1.jpg",
+            "sha256": "98916fd5cbb6923341c4d80f5fe36ef4acff3d1723ba2981fcae914bd16fb855"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_rear_quarter_2.jpg",
+            "sha256": "730b454b6a50d334672d5c994cce30fdc02dd6f865d99db95f2bac23509f3cde"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_rear_quarter_3.jpg",
+            "sha256": "58f76722d31458236e86247a63b326b6a1db742e28dbba9e2b310e14a95cfaf6"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_rear_quarter_4.jpg",
+            "sha256": "9c3bf56cf47038f23b6566889798aad8d48bcad16a67d2e96354391194a0dc09"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_rear_quarter_5.jpg",
+            "sha256": "43fef77c8bd9744562c8c3d6666c3748ff6ac4f1e6d9eb956a122324b7f3ce4c"
+          }
+        ]
+      },
+      {
+        "view": "sword_side",
+        "frames": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65,
+          67,
+          69,
+          71,
+          73,
+          75,
+          77,
+          79
+        ],
+        "gif": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_sword_side_r90.gif",
+        "gif_sha256": "b9a1ecaa286ab637a642dfd5f0317cffbc04f86ead6db39dca4818e9449e47e6",
+        "reviewed_contact_sheets": [
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_sword_side_1.jpg",
+            "sha256": "ea07218efbdc308263efc6a56ccb716a9230339f61f4351dc2260e583b98c55f"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_sword_side_2.jpg",
+            "sha256": "be6a4a09d7cb3e29907e1c9f456c09ecefb67494da90d525a61562fa4943e7fd"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_sword_side_3.jpg",
+            "sha256": "26a76ae3424cfa2bc8d61a488e026d5608b56d984fde5f7dd9d4e5183e687bc5"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_sword_side_4.jpg",
+            "sha256": "105d78f516e3c74e84442a6945b927a1df4d706c422503d85097837476e5cd00"
+          },
+          {
+            "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\qa_sword_side_5.jpg",
+            "sha256": "e3d0842db2ad706214762281c590a8fd0e85604c14a47cfe568024304d7e30a9"
+          }
+        ]
+      }
+    ],
+    "rendered_frame_count": 160,
+    "reviewed_sheet_count": 20,
+    "observations": [
+      "The approved lowered elbow and upright shield persist across both steps.",
+      "Shield hand and forearm stay fitted; no visible detached grip or sudden wrist flip.",
+      "The right sword arm retains the accepted walking swing, with both legs carrying the stride.",
+      "Original helmet, armor, original fists, sleeves and sword appearance retained.",
+      "No obvious shield/foot or shield/leg crossing in the inspected frame sequence."
+    ],
+    "limits": [
+      "Frame-sheet review, not real-time GIF playback or native in-game timing.",
+      "161 half-frame sampled equipped checks are not continuous collision or universal anatomical certification.",
+      "Author accepted the static carry; the complete walk still needs author review.",
+      "No sprite export, game installation or new sprint has been performed."
+    ]
+  },
+  "author_review": {
+    "status": "pending_complete_walk",
+    "candidate_sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d"
+  }
+}

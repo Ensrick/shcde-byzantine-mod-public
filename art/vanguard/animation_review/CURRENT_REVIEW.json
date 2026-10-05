@@ -3101,5 +3101,27 @@
     "native_export_migration_done": false,
     "scope": "static_pose_checkpoint",
     "author_review": "accepted_static_pose_only"
+  },
+  "sword_walk_review_r90": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+    "sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R90_Approved_Elbow_Down_Walk",
+    "status": "Complete walking loop with author-approved R89 shield carry; full sampled equipped and preservation checks and four-angle frame review complete. Author full-walk review pending.",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_front_quarter_r90.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_side_r90.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_rear_quarter_r90.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\review\\vanguard_walk_sword_side_r90.gif"
+    ],
+    "author_review": "pending_complete_walk",
+    "manifest": "walk_r90/manifest.json",
+    "installed_in_game": false,
+    "native_export_migration_done": false
+  },
+  "running_animation_direction": {
+    "author_direction": "Use sprint, not jog, for running.",
+    "source_candidate": "UAL1 Sprint_Loop",
+    "status": "Separate action; source discovered, full equipped sprint not yet prepared."
   }
 }
