@@ -1,0 +1,1336 @@
+{
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "geometry": {
+    "Male_Peasant_Arms": "06e0d961668e157af2e313648087053dfd94663fba72bdf2cda4b8992bd403c9",
+    "Male_Peasant_Body": "b78ddd1c61bd61379d0c5dfbcf4754cb08d591df784bb900d3c9a9b1791326b9",
+    "Male_Peasant_Feet": "d6baef4b4ee6e7f2e7187e00138a7a89ea1d35302b67229298ca5abe8c8e1bf3",
+    "Male_Peasant_Legs": "24c01d3780aeba934ae940fe68782e70003b8614548043a400c4c0e59a17a04c",
+    "Shared_Humanoid_Rectangular_Buckle": "88e635378b269a4dd3cba66c2708b8d4124aa3dfcecfd272c4e97da8a53e9c7f",
+    "CC0_Eyebrows": "be7ebc694ca49a94ff2b3064bd6ad4275a0857cc88cc5c998e6756a8caac77f5",
+    "CC0_Eyes": "6c086727ff4f8a89b9f50753cc014f52312777216ff81ed8faca2ea729c116ff",
+    "CC0_Head_Only": "beceb2bc868ed0c3f1a3108eafa5db9884bbb2e81da20c38d7a3fe9fa2e1dc19",
+    "Ground": "65866f291f8bf9ad734bd4663b23b5222cd62ded0d4f12ef94032c787fc802f2",
+    "Byzantine_Padded_Sleeve_L": "78742a3eac2688b828de3cfa47d6fee569214321a4838125fb48d7f30fe4e56d",
+    "Byzantine_Padded_Sleeve_R": "b637420831df65c576758e189d964b14faaf3c496929bf59ad23828892374bbb",
+    "Byzantine_Quilted_Cuirass": "c6d491741086bf96ecd14752c0a79bf94492f8acd4759fdb59dbdf80d96f8080",
+    "Byzantine_Mail_Front_Slit_Liner": "e82fac2417a17106f127831bdc996d5791c592be08785c36f9ed363d3f25b65f",
+    "Byzantine_Right_Hand_Spear": "d8bc51eaf936d1963ab99bd86d125a465c74bd8dc2977b00b5c091e5a6b3818c",
+    "Byzantine_Left_Forearm_Shield": "5ca61456851b7aa1b8d9511caba46a22e56f07b8487fae3f221fe3e39c265be3",
+    "Byzantine_Fitted_Helmet": "86f1af4225b820d40fd51d1735adedc7fe08b4d8b5e506942b61b16a1e866795",
+    "Shield_Leather_Forearm_Band": "ba1b2b29bc1b2d4f773c1160d14f2555c28edf5091ab80ca2e61c42b669e3929",
+    "Shield_Band_lower_Rivet": "5239776ec7cf253fe380f445fda249ad8864c8b9e9597e6098d99be82223de6d",
+    "Shield_Band_upper_Rivet": "557be64d4abee789768e5847a4a2f4a83247ce31118745b55a300c38d0331cdf",
+    "Sol_Lamellar_Coat__r1_reference": "3580b2778aeb28757a646ae47789646b5a96091c82e9ed2423b3c3cbbb249041",
+    "Sol_Lamellar_Plates__r1_reference": "63621b8fc918168bc3ca0729e8244e42f409203768398e2aeca79fb09d36f4f1",
+    "Vanguard_Kite_Shield": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_Sword": "54f50e9f5c56f9bfb1b54471d37ad2a60263d3e1939423d13fc0f461718c5961",
+    "Vanguard_Javelin_Throw": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Javelin_Left_A": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Javelin_Left_B": "4e030c8eec584fd50b79e4b09647acff22c0f0393f1d241a4f75bb240c52d629",
+    "Vanguard_Javelin_Left_C": "fedd7fd75074fd5891754dc2d01544d4b2d50b99c87741a4a6156db138a1d473",
+    "Mannequin": "63be9602822333e24daef9d23a9b705e3a9439ff904dfb2d0839b42d6c335645",
+    "Mannequin.001": "8b35b09f5163e2de40733edafb3e427f50284636329835bf319e7b18232ab416",
+    "Mannequin.002": "2dca25cc419b2d88197c86273ddb74e84322561acd3a7712985102a21ae43d5a",
+    "Mannequin.003": "2d6518989e94a8e0352e3eb750ab46f18a3fb876ba5c87bfb12b6171647195ee",
+    "Mannequin.004": "8ad2b257092fbe36f0d0ceb34392f20c90f772fdb977daa268285e2940481139",
+    "Mannequin.005": "c9cce0e332d76b8f397b9efcc5bf44c850bd17d95b885e5b5e816d85aee6e0b7",
+    "Mannequin.006": "9c81e2cee108976c47899de465e2c1f84d68baf86391150549ca63f33118fb59",
+    "Vanguard_Death_Shield": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_Death_Sword": "b7dfa014da7c8fa84c0cfedaad97d6d4e7bb8f04f3a5cab98f524741bd4feaff",
+    "Vanguard_Death_Javelin": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Death_Spare_b": "4e030c8eec584fd50b79e4b09647acff22c0f0393f1d241a4f75bb240c52d629",
+    "Vanguard_Death_Spare_c": "fedd7fd75074fd5891754dc2d01544d4b2d50b99c87741a4a6156db138a1d473",
+    "Vanguard_Death_Arrow": "a34d8a63ca23d248c67b6d7afca32f57be2df55f5f9a580fbf9f5512b171ba36",
+    "Vanguard_Death_Blood": "851b582673ffed61e3d9cdbb6940258a23ffb5b0890a34c9f10b90072c414e7c",
+    "Vanguard_Kite_Shield_Melee": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_War_Helmet": "9cb68a335abc42fd3ef61632988848dcf202b046cdb3e17d732ce90f6b4f2107",
+    "Vanguard_Belt_Scabbard": "d64960e022ba140391aebd8c7381be1ca9a613192aa6140ef7bf4583496e7242",
+    "Vanguard_Sword_Sheathed": "b7dfa014da7c8fa84c0cfedaad97d6d4e7bb8f04f3a5cab98f524741bd4feaff",
+    "Sol_Lamellar_Coat": "cbe1633be5a3886540578049d39456fbde53f19e6a39b8b9f19bf7b49d2f9b46",
+    "Sol_Lamellar_Plates": "8b888c65059d90dd90cfefb5604e3170f1133a82f61978a3ad5299e5693528f1",
+    "Vanguard_r5_Scabbard_Suspension": "5e676cc40f44169f29ce7df8686754ee7a516688c6554fec3a558b4a87c6dcc0",
+    "Vanguard_r8_Padded_Coif": "eff36c18048da6a2fd519c2cb2140a8d4b83f89d34446de802ec23f806e58c8c",
+    "Vanguard_r8_Head_With_Coif": "15f5c6b1606a28b32a1d1b71d57d8ef51128d35b2565dd068175d4f19ed37156",
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": "ddb70c9732da112ae3f52afd232ccc4b5a12bdce2b04f4dc3616baa1d0c03109",
+    "Vanguard_Scale_Padded_Armhole_Lining_R17": "b08f5acd2822f95c5f73ba8b140bb612b20ba02cfb9f596dd7d94edacd0726de",
+    "Vanguard_Fitted_Padded_Shoulders_R21": "7fd3c48743e466295da3969b874b6bcc3cb6dfacf4ddcfa229a275c2df56351e",
+    "Vanguard_Fitted_Armhole_Lining_R21": "64a9f97e0f6bd7d1fd6b846423b945e478f079c69c16ae84bdebf0a4ac55bccb",
+    "Vanguard_Fitted_Padded_Shoulders_R22": "4133122ff207fd68590f6ac32c7f71d98fedb12f897a4d5b2d73a46cd80ec424",
+    "Vanguard_Fitted_Armhole_Lining_R22": "86e788d750023afd76d111e17cbaecaa52ebe7b934515707c6f26136fc989692",
+    "Vanguard_Donor_Upper_Section_R23_L": "4533c63de1a43f146af945eae1ca37978494c4f153e64a1d0a61b99e36c5f62e",
+    "Vanguard_Donor_Upper_Section_R23_R": "bb0197e9759645c59f722c588e52613b4443f6e5b80e868ec39201f2b5bb0bcd",
+    "Vanguard_Leather_Scale_Arms_R24_L": "af71f9a2ae54db4c3c8f1ca43a79732a03a937208b29646763094565deabdede",
+    "Vanguard_Leather_Scale_Arms_R24_R": "2a1ca1c1bc83949bde3a19e27f89825df1f05430c7c8d5cbc52757e56a134f97",
+    "Vanguard_Neck_Collar_Fit_R29": "c8984da550df837383862c99d46841e039914fd53245994baf8f3f1f0c0f1685",
+    "Mannequin.007": "48f98502b57d8b02f3683ad0abf0e95e20250f11575b681b502ba7df1c2c39d2",
+    "Mannequin.008": "89adcc91dae3974c5bc8c96d82eb03a3ddabcc0d3e0a4fa8c5d902e05b546ffe",
+    "Mannequin.009": "faa2617760613ec2ab5f961368e608ce5a461738983ebbbabdb483edcb079771",
+    "Mannequin.010": "91f74abf53ad9ea095fc2cbbaf6631552da38920468e3a3cf40a4593ff1c043d",
+    "Mannequin.011": "367468a805015fc6c5956275c322167a1909a4eadabf551d39ebda4731325f0f",
+    "Icosphere": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.001": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.002": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.003": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.004": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.005": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.006": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.007": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.008": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.009": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.010": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.011": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Vanguard_Closed_Brown_Torso_Lining_R60": "7a661038e635ffd9d806f0b5031367bc6a083c677a359aa1a0ae17967af67f9b"
+  },
+  "fingers": {
+    "index_01_l": [
+      1.0,
+      0.0,
+      -2.2351740014414645e-08,
+      2.2351736461700966e-08
+    ],
+    "index_02_l": [
+      1.0,
+      -4.4703494239684005e-08,
+      2.980232949312267e-08,
+      -2.2351745343485163e-08
+    ],
+    "index_03_l": [
+      1.0,
+      3.7252920748187535e-09,
+      -7.450581485102248e-09,
+      2.9802318834981634e-08
+    ],
+    "index_04_leaf_l": [
+      1.0,
+      -3.7252894102834944e-09,
+      0.0,
+      1.4901159417490817e-08
+    ],
+    "middle_01_l": [
+      1.0,
+      -7.450581485102248e-09,
+      -1.4901161193847656e-08,
+      1.4901160305669237e-08
+    ],
+    "middle_02_l": [
+      1.0,
+      -1.4901161193847656e-08,
+      0.0,
+      8.881784197001252e-16
+    ],
+    "middle_03_l": [
+      1.0,
+      -2.2351741790771484e-08,
+      -1.4901161193847656e-08,
+      -1.4901161193847656e-08
+    ],
+    "middle_04_leaf_l": [
+      1.0,
+      0.0,
+      7.450582373280668e-09,
+      2.9802322387695312e-08
+    ],
+    "pinky_01_l": [
+      1.0,
+      -1.862645149230957e-08,
+      -2.9802322387695312e-08,
+      1.862645149230957e-08
+    ],
+    "pinky_02_l": [
+      1.0,
+      7.4505797087454084e-09,
+      2.2351736461700966e-08,
+      -5.215405352032576e-08
+    ],
+    "pinky_03_l": [
+      1.0,
+      -1.1175872671742582e-08,
+      1.4901164746561335e-08,
+      -1.4901164746561335e-08
+    ],
+    "pinky_04_leaf_l": [
+      1.0,
+      0.0,
+      1.4901160305669237e-08,
+      1.4901161193847656e-08
+    ],
+    "ring_01_l": [
+      1.0,
+      0.0,
+      -7.450580596923828e-09,
+      2.9802322387695312e-08
+    ],
+    "ring_02_l": [
+      1.0,
+      -7.450580596923828e-09,
+      -1.4901158529312397e-08,
+      7.450580596923828e-09
+    ],
+    "ring_03_l": [
+      1.0,
+      -1.1175871783564162e-08,
+      0.0,
+      4.470348713425665e-08
+    ],
+    "ring_04_leaf_l": [
+      1.0,
+      -7.450580596923828e-09,
+      0.0,
+      0.0
+    ],
+    "thumb_01_l": [
+      1.0,
+      -3.725290298461914e-08,
+      -2.60770320892334e-08,
+      -1.862645149230957e-08
+    ],
+    "thumb_02_l": [
+      1.0,
+      2.980232594040899e-08,
+      9.313225746154785e-09,
+      -3.725290298461914e-09
+    ],
+    "thumb_03_l": [
+      1.0,
+      3.552713678800501e-15,
+      -7.450578820566989e-09,
+      3.7252896323280993e-09
+    ],
+    "thumb_04_leaf_l": [
+      1.0,
+      -3.725290298461914e-09,
+      -7.450580596923828e-09,
+      -2.2351741790771484e-08
+    ],
+    "index_01_r": [
+      1.0,
+      2.2351743567128324e-08,
+      -1.1920930376163597e-07,
+      -1.4901162970204496e-08
+    ],
+    "index_02_r": [
+      1.0,
+      -8.881784197001252e-16,
+      7.4505797087454084e-09,
+      2.2351741790771484e-08
+    ],
+    "index_03_r": [
+      1.0,
+      1.4901162970204496e-08,
+      -1.4901159417490817e-08,
+      -1.4901161193847656e-08
+    ],
+    "index_04_leaf_r": [
+      1.0,
+      7.450580596923828e-09,
+      -3.725293851175593e-09,
+      -1.4901161193847656e-08
+    ],
+    "middle_01_r": [
+      1.0,
+      -7.450580596923828e-09,
+      -7.4505820180093e-08,
+      -2.6077035641947077e-08
+    ],
+    "middle_02_r": [
+      1.0,
+      7.4505797087454084e-09,
+      7.4505797087454084e-09,
+      -7.450580596923828e-09
+    ],
+    "middle_03_r": [
+      1.0,
+      2.2351740014414645e-08,
+      -4.470348358154297e-08,
+      -1.7763568394002505e-15
+    ],
+    "middle_04_leaf_r": [
+      1.0,
+      -7.450580596923828e-09,
+      2.607702853651972e-08,
+      1.4901161193847656e-08
+    ],
+    "pinky_01_r": [
+      1.0,
+      2.2351743567128324e-08,
+      -1.1175872316471214e-07,
+      -1.4901164746561335e-08
+    ],
+    "pinky_02_r": [
+      1.0,
+      -7.450582373280668e-09,
+      -1.862644971595273e-08,
+      -7.4505734914964705e-09
+    ],
+    "pinky_03_r": [
+      1.0,
+      2.2351738238057806e-08,
+      -1.8626458597736928e-08,
+      -7.450583261459087e-09
+    ],
+    "pinky_04_leaf_r": [
+      1.0,
+      1.4901164746561335e-08,
+      -7.450577044210149e-09,
+      1.4901162970204496e-08
+    ],
+    "ring_01_r": [
+      1.0,
+      -8.881784197001252e-16,
+      -8.940698137394065e-08,
+      -2.980232949312267e-08
+    ],
+    "ring_02_r": [
+      1.0,
+      2.2351740014414645e-08,
+      0.0,
+      -7.450580596923828e-09
+    ],
+    "ring_03_r": [
+      1.0,
+      -7.450580596923828e-09,
+      0.0,
+      7.450578820566989e-09
+    ],
+    "ring_04_leaf_r": [
+      1.0,
+      7.450580596923828e-09,
+      -3.7252867457482353e-09,
+      -1.4901161193847656e-08
+    ],
+    "thumb_01_r": [
+      1.0,
+      -8.568169107547874e-08,
+      -7.078052988163108e-08,
+      -2.980232594040899e-08
+    ],
+    "thumb_02_r": [
+      1.0,
+      -1.4901161193847656e-08,
+      -3.7252894102834944e-09,
+      1.4901157641133977e-08
+    ],
+    "thumb_03_r": [
+      1.0,
+      7.450581485102248e-09,
+      -2.2351745343485163e-08,
+      -3.725290298461914e-09
+    ],
+    "thumb_04_leaf_r": [
+      1.0,
+      -3.725290742551124e-09,
+      2.0489096641540527e-08,
+      0.0
+    ]
+  },
+  "shield_mount": [
+    [
+      -0.02854311279952526,
+      -0.9993205070495605,
+      -0.02333519607782364,
+      -0.11578628420829773
+    ],
+    [
+      0.9975966215133667,
+      -0.027003848925232887,
+      -0.0638105571269989,
+      -0.04395259916782379
+    ],
+    [
+      0.06313703209161758,
+      -0.025100471451878548,
+      0.9976893067359924,
+      -0.0007709935307502747
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sword_mount": [
+    [
+      -0.2009314000606537,
+      0.978151261806488,
+      -0.05334994196891785,
+      -0.024495244026184082
+    ],
+    [
+      -0.9330629706382751,
+      -0.17451369762420654,
+      0.314543753862381,
+      0.04106391966342926
+    ],
+    [
+      0.2983610928058624,
+      0.11298060417175293,
+      0.9477423429489136,
+      0.0007626786828041077
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_clip": {
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "action": "Sprint_Loop",
+    "source_frames": [
+      0,
+      20
+    ],
+    "source_fps": 30,
+    "rig_audit": {
+      "source_bones": 65,
+      "target_bones": 66,
+      "matched_bones": 65,
+      "target_only": [
+        "VANGUARD_R55_ARM_R_Twist"
+      ],
+      "parent_mismatches": [],
+      "animated_translations": {
+        "pelvis": 0.13334696181118488
+      }
+    }
+  },
+  "constant_ground_shift_world": 0.04348789667710662,
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\vanguard_sprint_guard_r92.blend",
+  "sha256": "83eed1e2e9a8df758afa9ddfd294ced5f55f33ff1c06c76c58e53947a2b69e17",
+  "action": "Vanguard_R92_Upright_Guarded_Sprint",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\vanguard_sprint_r91.blend",
+  "source_sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4",
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92",
+  "frames": [
+    1,
+    41
+  ],
+  "fps": 60,
+  "duration_seconds": 0.6666666666666666,
+  "status": "Complete sprint correction checked and reviewed from four angles; author review pending.",
+  "author_review": "pending_complete_sprint",
+  "installed_in_game": false,
+  "counterpitch_degrees": -16,
+  "shield_yaw_gain": 0.2,
+  "construction_rows": [
+    {
+      "frame": 1.0,
+      "trunk_forward_pitch_before": 44.09264710418886,
+      "trunk_forward_pitch_after": 28.09264191928643,
+      "chest_yaw_before": 22.464739774529352,
+      "shield_carry_yaw_after": 4.4791556938839046
+    },
+    {
+      "frame": 1.3125,
+      "trunk_forward_pitch_before": 43.88047615904018,
+      "trunk_forward_pitch_after": 27.880464634929584,
+      "chest_yaw_before": 22.003317807412678,
+      "shield_carry_yaw_after": 4.3868713004605695
+    },
+    {
+      "frame": 1.625,
+      "trunk_forward_pitch_before": 43.66709508529346,
+      "trunk_forward_pitch_after": 27.667091040788257,
+      "chest_yaw_before": 21.54074153832627,
+      "shield_carry_yaw_after": 4.294356046643288
+    },
+    {
+      "frame": 1.9375,
+      "trunk_forward_pitch_before": 43.452482157680805,
+      "trunk_forward_pitch_after": 27.452470995683505,
+      "chest_yaw_before": 21.07698023141887,
+      "shield_carry_yaw_after": 4.201603785261807
+    },
+    {
+      "frame": 2.25,
+      "trunk_forward_pitch_before": 43.2366767630615,
+      "trunk_forward_pitch_after": 27.236668359776615,
+      "chest_yaw_before": 20.611982660271693,
+      "shield_carry_yaw_after": 4.108604271032372
+    },
+    {
+      "frame": 2.5625,
+      "trunk_forward_pitch_before": 43.01970674492001,
+      "trunk_forward_pitch_after": 27.01969389853561,
+      "chest_yaw_before": 20.145735164506405,
+      "shield_carry_yaw_after": 4.0153547718793146
+    },
+    {
+      "frame": 2.875,
+      "trunk_forward_pitch_before": 42.801572004416556,
+      "trunk_forward_pitch_after": 26.801557425441853,
+      "chest_yaw_before": 19.678176272420473,
+      "shield_carry_yaw_after": 3.921842993462129
+    },
+    {
+      "frame": 3.1875,
+      "trunk_forward_pitch_before": 42.545836043730496,
+      "trunk_forward_pitch_after": 26.54580691504002,
+      "chest_yaw_before": 18.80964941756165,
+      "shield_carry_yaw_after": 3.748137622490365
+    },
+    {
+      "frame": 3.5,
+      "trunk_forward_pitch_before": 42.26253929018908,
+      "trunk_forward_pitch_after": 26.26253151782665,
+      "chest_yaw_before": 17.676503958783613,
+      "shield_carry_yaw_after": 3.521508530734756
+    },
+    {
+      "frame": 3.8125,
+      "trunk_forward_pitch_before": 41.9756385146201,
+      "trunk_forward_pitch_after": 25.975640102373987,
+      "chest_yaw_before": 16.545175330324795,
+      "shield_carry_yaw_after": 3.2952428050429927
+    },
+    {
+      "frame": 4.125,
+      "trunk_forward_pitch_before": 41.68529724999967,
+      "trunk_forward_pitch_after": 25.685272792901536,
+      "chest_yaw_before": 15.414799513255195,
+      "shield_carry_yaw_after": 3.0691676416290727
+    },
+    {
+      "frame": 4.4375,
+      "trunk_forward_pitch_before": 41.39162991811674,
+      "trunk_forward_pitch_after": 25.391620743674903,
+      "chest_yaw_before": 14.284510781097513,
+      "shield_carry_yaw_after": 2.843109895197536
+    },
+    {
+      "frame": 4.75,
+      "trunk_forward_pitch_before": 41.09482557667775,
+      "trunk_forward_pitch_after": 25.094811248123726,
+      "chest_yaw_before": 13.153521100776256,
+      "shield_carry_yaw_after": 2.6169119591332852
+    },
+    {
+      "frame": 5.0625,
+      "trunk_forward_pitch_before": 40.87310510411845,
+      "trunk_forward_pitch_after": 24.873093149571538,
+      "chest_yaw_before": 11.951009094561213,
+      "shield_carry_yaw_after": 2.376409557890277
+    },
+    {
+      "frame": 5.375,
+      "trunk_forward_pitch_before": 40.961503699545155,
+      "trunk_forward_pitch_after": 24.961493018778818,
+      "chest_yaw_before": 10.478830974630311,
+      "shield_carry_yaw_after": 2.081973933904096
+    },
+    {
+      "frame": 5.6875,
+      "trunk_forward_pitch_before": 41.04813012621803,
+      "trunk_forward_pitch_after": 25.048120111031775,
+      "chest_yaw_before": 9.024294379551906,
+      "shield_carry_yaw_after": 1.7910666148884151
+    },
+    {
+      "frame": 6.0,
+      "trunk_forward_pitch_before": 41.132918494760695,
+      "trunk_forward_pitch_after": 25.132914852727616,
+      "chest_yaw_before": 7.585746403546854,
+      "shield_carry_yaw_after": 1.5033570196874046
+    },
+    {
+      "frame": 6.3125,
+      "trunk_forward_pitch_before": 41.215751132396065,
+      "trunk_forward_pitch_after": 25.215743724468336,
+      "chest_yaw_before": 6.161543532346122,
+      "shield_carry_yaw_after": 1.2185164454472581
+    },
+    {
+      "frame": 6.625,
+      "trunk_forward_pitch_before": 41.296583408697494,
+      "trunk_forward_pitch_after": 25.296572240149633,
+      "chest_yaw_before": 4.750055912059014,
+      "shield_carry_yaw_after": 0.9362189213898365
+    },
+    {
+      "frame": 6.9375,
+      "trunk_forward_pitch_before": 41.375318921062394,
+      "trunk_forward_pitch_after": 25.375301232934554,
+      "chest_yaw_before": 3.3496603055405956,
+      "shield_carry_yaw_after": 0.6561398000861529
+    },
+    {
+      "frame": 7.25,
+      "trunk_forward_pitch_before": 41.6951765133518,
+      "trunk_forward_pitch_after": 25.695167501647493,
+      "chest_yaw_before": 1.888316146293803,
+      "shield_carry_yaw_after": 0.3638709682367944
+    },
+    {
+      "frame": 7.5625,
+      "trunk_forward_pitch_before": 42.07157589008483,
+      "trunk_forward_pitch_after": 26.07154814854397,
+      "chest_yaw_before": 0.42713711220628087,
+      "shield_carry_yaw_after": 0.07163516141928994
+    },
+    {
+      "frame": 7.875,
+      "trunk_forward_pitch_before": 42.44313984013405,
+      "trunk_forward_pitch_after": 26.443129424868882,
+      "chest_yaw_before": -1.0160477351519899,
+      "shield_carry_yaw_after": -0.21700180805236421
+    },
+    {
+      "frame": 8.1875,
+      "trunk_forward_pitch_before": 42.80954027806218,
+      "trunk_forward_pitch_after": 26.809528648286005,
+      "chest_yaw_before": -2.4421187698124265,
+      "shield_carry_yaw_after": -0.5022160149844516
+    },
+    {
+      "frame": 8.5,
+      "trunk_forward_pitch_before": 43.170498612820865,
+      "trunk_forward_pitch_after": 27.17047227006277,
+      "chest_yaw_before": -3.852003430078697,
+      "shield_carry_yaw_after": -0.7841929470377057
+    },
+    {
+      "frame": 8.8125,
+      "trunk_forward_pitch_before": 43.5256860133372,
+      "trunk_forward_pitch_after": 27.525681648213524,
+      "chest_yaw_before": -5.246675124629233,
+      "shield_carry_yaw_after": -1.0631272859478127
+    },
+    {
+      "frame": 9.125,
+      "trunk_forward_pitch_before": 43.890035052789464,
+      "trunk_forward_pitch_after": 27.890030498856373,
+      "chest_yaw_before": -6.545680628343631,
+      "shield_carry_yaw_after": -1.3229283866906927
+    },
+    {
+      "frame": 9.4375,
+      "trunk_forward_pitch_before": 44.27134627990327,
+      "trunk_forward_pitch_after": 28.2713354388356,
+      "chest_yaw_before": -7.711450912579061,
+      "shield_carry_yaw_after": -1.5560824435377785
+    },
+    {
+      "frame": 9.75,
+      "trunk_forward_pitch_before": 44.64681844879402,
+      "trunk_forward_pitch_after": 28.64679832171558,
+      "chest_yaw_before": -8.86741688714776,
+      "shield_carry_yaw_after": -1.7872756384515185
+    },
+    {
+      "frame": 10.0625,
+      "trunk_forward_pitch_before": 45.01626349963794,
+      "trunk_forward_pitch_after": 29.01625024578574,
+      "chest_yaw_before": -10.013731804419232,
+      "shield_carry_yaw_after": -2.0165386219058123
+    },
+    {
+      "frame": 10.375,
+      "trunk_forward_pitch_before": 45.37951131504994,
+      "trunk_forward_pitch_after": 29.37950773647789,
+      "chest_yaw_before": -11.15058349459565,
+      "shield_carry_yaw_after": -2.243908959941096
+    },
+    {
+      "frame": 10.6875,
+      "trunk_forward_pitch_before": 45.73641580753413,
+      "trunk_forward_pitch_after": 29.736403296853275,
+      "chest_yaw_before": -12.278179424673056,
+      "shield_carry_yaw_after": -2.4694281459565772
+    },
+    {
+      "frame": 11.0,
+      "trunk_forward_pitch_before": 46.086772519244256,
+      "trunk_forward_pitch_after": 30.0867673730931,
+      "chest_yaw_before": -13.396744990894057,
+      "shield_carry_yaw_after": -2.693141259200778
+    },
+    {
+      "frame": 11.3125,
+      "trunk_forward_pitch_before": 46.250373541073095,
+      "trunk_forward_pitch_after": 30.25037142768098,
+      "chest_yaw_before": -14.209587874770703,
+      "shield_carry_yaw_after": -2.855709835976107
+    },
+    {
+      "frame": 11.625,
+      "trunk_forward_pitch_before": 46.41068345105117,
+      "trunk_forward_pitch_after": 30.4106854316261,
+      "chest_yaw_before": -15.020687352861703,
+      "shield_carry_yaw_after": -3.0179297315943074
+    },
+    {
+      "frame": 11.9375,
+      "trunk_forward_pitch_before": 46.567632918102426,
+      "trunk_forward_pitch_after": 30.567629330881108,
+      "chest_yaw_before": -15.830134778947208,
+      "shield_carry_yaw_after": -3.179819216811408
+    },
+    {
+      "frame": 12.25,
+      "trunk_forward_pitch_before": 46.72123097714971,
+      "trunk_forward_pitch_after": 30.721232157423234,
+      "chest_yaw_before": -16.638014676618194,
+      "shield_carry_yaw_after": -3.341395196345605
+    },
+    {
+      "frame": 12.5625,
+      "trunk_forward_pitch_before": 46.8713981413346,
+      "trunk_forward_pitch_after": 30.87141564147317,
+      "chest_yaw_before": -17.444420960975748,
+      "shield_carry_yaw_after": -3.502676453217116
+    },
+    {
+      "frame": 12.875,
+      "trunk_forward_pitch_before": 47.018158705725554,
+      "trunk_forward_pitch_after": 31.018148598253045,
+      "chest_yaw_before": -18.2494612074993,
+      "shield_carry_yaw_after": -3.6636845025218268
+    },
+    {
+      "frame": 13.1875,
+      "trunk_forward_pitch_before": 47.01193447026974,
+      "trunk_forward_pitch_after": 31.011920074036087,
+      "chest_yaw_before": -18.881076120807062,
+      "shield_carry_yaw_after": -3.790007485183379
+    },
+    {
+      "frame": 13.5,
+      "trunk_forward_pitch_before": 46.90473332674995,
+      "trunk_forward_pitch_after": 30.904707165014273,
+      "chest_yaw_before": -19.3999724222421,
+      "shield_carry_yaw_after": -3.8937867454703863
+    },
+    {
+      "frame": 13.8125,
+      "trunk_forward_pitch_before": 46.79674833099906,
+      "trunk_forward_pitch_after": 30.79673676846289,
+      "chest_yaw_before": -19.921754478601468,
+      "shield_carry_yaw_after": -3.9981431567422603
+    },
+    {
+      "frame": 14.125,
+      "trunk_forward_pitch_before": 46.68802421020598,
+      "trunk_forward_pitch_after": 30.688009582152638,
+      "chest_yaw_before": -20.44646497856748,
+      "shield_carry_yaw_after": -4.103085256735462
+    },
+    {
+      "frame": 14.4375,
+      "trunk_forward_pitch_before": 46.57853847714668,
+      "trunk_forward_pitch_after": 30.578529184633215,
+      "chest_yaw_before": -20.9741346579914,
+      "shield_carry_yaw_after": -4.2086191926202465
+    },
+    {
+      "frame": 14.75,
+      "trunk_forward_pitch_before": 46.46832101750772,
+      "trunk_forward_pitch_after": 30.468317851328003,
+      "chest_yaw_before": -21.504782299893446,
+      "shield_carry_yaw_after": -4.314748721000655
+    },
+    {
+      "frame": 15.0625,
+      "trunk_forward_pitch_before": 46.33139599844694,
+      "trunk_forward_pitch_after": 30.331384174289457,
+      "chest_yaw_before": -21.989157117715948,
+      "shield_carry_yaw_after": -4.411623684565156
+    },
+    {
+      "frame": 15.375,
+      "trunk_forward_pitch_before": 46.09036535833231,
+      "trunk_forward_pitch_after": 30.09035080826769,
+      "chest_yaw_before": -22.2791874404422,
+      "shield_carry_yaw_after": -4.469629749110406
+    },
+    {
+      "frame": 15.6875,
+      "trunk_forward_pitch_before": 45.849626895570744,
+      "trunk_forward_pitch_after": 29.8496033820046,
+      "chest_yaw_before": -22.571934470910822,
+      "shield_carry_yaw_after": -4.528179155204131
+    },
+    {
+      "frame": 16.0,
+      "trunk_forward_pitch_before": 45.609182465986414,
+      "trunk_forward_pitch_after": 29.609170016405287,
+      "chest_yaw_before": -22.867376011007018,
+      "shield_carry_yaw_after": -4.5872674632233705
+    },
+    {
+      "frame": 16.3125,
+      "trunk_forward_pitch_before": 45.36903175503724,
+      "trunk_forward_pitch_after": 29.36902698233677,
+      "chest_yaw_before": -23.165505230541612,
+      "shield_carry_yaw_after": -4.646893307130289
+    },
+    {
+      "frame": 16.625,
+      "trunk_forward_pitch_before": 45.12921395824669,
+      "trunk_forward_pitch_after": 29.129202165923953,
+      "chest_yaw_before": -23.466284563474172,
+      "shield_carry_yaw_after": -4.7070491737168005
+    },
+    {
+      "frame": 16.9375,
+      "trunk_forward_pitch_before": 44.889706981444476,
+      "trunk_forward_pitch_after": 28.88968503765283,
+      "chest_yaw_before": -23.76973279282491,
+      "shield_carry_yaw_after": -4.767738819586949
+    },
+    {
+      "frame": 17.25,
+      "trunk_forward_pitch_before": 44.61773284526983,
+      "trunk_forward_pitch_after": 28.61772085869571,
+      "chest_yaw_before": -23.931615106343383,
+      "shield_carry_yaw_after": -4.800115282290643
+    },
+    {
+      "frame": 17.5625,
+      "trunk_forward_pitch_before": 44.33791588248914,
+      "trunk_forward_pitch_after": 28.33789753718828,
+      "chest_yaw_before": -24.058892266431986,
+      "shield_carry_yaw_after": -4.8255707143083635
+    },
+    {
+      "frame": 17.875,
+      "trunk_forward_pitch_before": 44.05846320768251,
+      "trunk_forward_pitch_after": 28.058449232845533,
+      "chest_yaw_before": -24.18747740774665,
+      "shield_carry_yaw_after": -4.851287742571296
+    },
+    {
+      "frame": 18.1875,
+      "trunk_forward_pitch_before": 43.77936940079958,
+      "trunk_forward_pitch_after": 27.779360590297088,
+      "chest_yaw_before": -24.31734491707798,
+      "shield_carry_yaw_after": -4.8772612444375625
+    },
+    {
+      "frame": 18.5,
+      "trunk_forward_pitch_before": 43.50063431410711,
+      "trunk_forward_pitch_after": 27.500627612047417,
+      "chest_yaw_before": -24.44849650197327,
+      "shield_carry_yaw_after": -4.903491561416621
+    },
+    {
+      "frame": 18.8125,
+      "trunk_forward_pitch_before": 43.22228454301379,
+      "trunk_forward_pitch_after": 27.222262546476585,
+      "chest_yaw_before": -24.580909964317723,
+      "shield_carry_yaw_after": -4.9299742538855105
+    },
+    {
+      "frame": 19.125,
+      "trunk_forward_pitch_before": 42.96258255864344,
+      "trunk_forward_pitch_after": 26.96257782410211,
+      "chest_yaw_before": -24.671946140670237,
+      "shield_carry_yaw_after": -4.948181489156014
+    },
+    {
+      "frame": 19.4375,
+      "trunk_forward_pitch_before": 42.73055471126546,
+      "trunk_forward_pitch_after": 26.730543650516687,
+      "chest_yaw_before": -24.699613529450666,
+      "shield_carry_yaw_after": -4.9537149669121
+    },
+    {
+      "frame": 19.75,
+      "trunk_forward_pitch_before": 42.49864615673624,
+      "trunk_forward_pitch_after": 26.49862636245152,
+      "chest_yaw_before": -24.727574616365406,
+      "shield_carry_yaw_after": -4.959307184295048
+    },
+    {
+      "frame": 20.0625,
+      "trunk_forward_pitch_before": 42.26687291494922,
+      "trunk_forward_pitch_after": 26.266867723801816,
+      "chest_yaw_before": -24.755834524056333,
+      "shield_carry_yaw_after": -4.964959165833234
+    },
+    {
+      "frame": 20.375,
+      "trunk_forward_pitch_before": 42.03522725667326,
+      "trunk_forward_pitch_after": 26.035208926630997,
+      "chest_yaw_before": -24.784394960070742,
+      "shield_carry_yaw_after": -4.970671253036115
+    },
+    {
+      "frame": 20.6875,
+      "trunk_forward_pitch_before": 41.803675551329526,
+      "trunk_forward_pitch_after": 25.80367634033438,
+      "chest_yaw_before": -24.81324226403029,
+      "shield_carry_yaw_after": -4.976440713828025
+    },
+    {
+      "frame": 21.0,
+      "trunk_forward_pitch_before": 41.57228890008849,
+      "trunk_forward_pitch_after": 25.572282461432184,
+      "chest_yaw_before": -24.84239009631332,
+      "shield_carry_yaw_after": -4.982270280284631
+    },
+    {
+      "frame": 21.3125,
+      "trunk_forward_pitch_before": 41.394875690024236,
+      "trunk_forward_pitch_after": 25.394866128635762,
+      "chest_yaw_before": -24.115019345936567,
+      "shield_carry_yaw_after": -4.8367961302092795
+    },
+    {
+      "frame": 21.625,
+      "trunk_forward_pitch_before": 41.216171588632946,
+      "trunk_forward_pitch_after": 25.216158834318183,
+      "chest_yaw_before": -23.389188803217653,
+      "shield_carry_yaw_after": -4.691630021665497
+    },
+    {
+      "frame": 21.9375,
+      "trunk_forward_pitch_before": 41.03620407953327,
+      "trunk_forward_pitch_after": 25.03620210056502,
+      "chest_yaw_before": -22.664613307758728,
+      "shield_carry_yaw_after": -4.546714922573712
+    },
+    {
+      "frame": 22.25,
+      "trunk_forward_pitch_before": 40.85500288768041,
+      "trunk_forward_pitch_after": 24.854995394260584,
+      "chest_yaw_before": -21.941057218033425,
+      "shield_carry_yaw_after": -4.402003704628652
+    },
+    {
+      "frame": 22.5625,
+      "trunk_forward_pitch_before": 40.67264451811567,
+      "trunk_forward_pitch_after": 24.67264361486001,
+      "chest_yaw_before": -21.21824049628578,
+      "shield_carry_yaw_after": -4.257440360279122
+    },
+    {
+      "frame": 22.875,
+      "trunk_forward_pitch_before": 40.48914001810324,
+      "trunk_forward_pitch_after": 24.489133845289263,
+      "chest_yaw_before": -20.495944576462346,
+      "shield_carry_yaw_after": -4.1129811763144355
+    },
+    {
+      "frame": 23.1875,
+      "trunk_forward_pitch_before": 40.38499106990344,
+      "trunk_forward_pitch_after": 24.384987147272753,
+      "chest_yaw_before": -19.236908485997215,
+      "shield_carry_yaw_after": -3.8611739582214097
+    },
+    {
+      "frame": 23.5,
+      "trunk_forward_pitch_before": 40.333114407689244,
+      "trunk_forward_pitch_after": 24.333105250307124,
+      "chest_yaw_before": -17.634902984096357,
+      "shield_carry_yaw_after": -3.5407728578412376
+    },
+    {
+      "frame": 23.8125,
+      "trunk_forward_pitch_before": 40.27980301922566,
+      "trunk_forward_pitch_after": 24.279793595139797,
+      "chest_yaw_before": -16.04932579469667,
+      "shield_carry_yaw_after": -3.2236574199613006
+    },
+    {
+      "frame": 24.125,
+      "trunk_forward_pitch_before": 40.225059083327544,
+      "trunk_forward_pitch_after": 24.22506141320307,
+      "chest_yaw_before": -14.477538757231242,
+      "shield_carry_yaw_after": -2.909300012468215
+    },
+    {
+      "frame": 24.4375,
+      "trunk_forward_pitch_before": 40.16897656047768,
+      "trunk_forward_pitch_after": 24.168956124928012,
+      "chest_yaw_before": -12.916966036609328,
+      "shield_carry_yaw_after": -2.597185468343832
+    },
+    {
+      "frame": 24.75,
+      "trunk_forward_pitch_before": 40.111545992380925,
+      "trunk_forward_pitch_after": 24.11152311276281,
+      "chest_yaw_before": -11.36509497699001,
+      "shield_carry_yaw_after": -2.2868112564199685
+    },
+    {
+      "frame": 25.0625,
+      "trunk_forward_pitch_before": 40.087977010343835,
+      "trunk_forward_pitch_after": 24.087974763908818,
+      "chest_yaw_before": -9.797119185081447,
+      "shield_carry_yaw_after": -1.9732160980382558
+    },
+    {
+      "frame": 25.375,
+      "trunk_forward_pitch_before": 40.202468105670256,
+      "trunk_forward_pitch_after": 24.202469758140904,
+      "chest_yaw_before": -8.146975363683985,
+      "shield_carry_yaw_after": -1.6431873337587632
+    },
+    {
+      "frame": 25.6875,
+      "trunk_forward_pitch_before": 40.313393530607506,
+      "trunk_forward_pitch_after": 24.313386319026932,
+      "chest_yaw_before": -6.504187656022627,
+      "shield_carry_yaw_after": -1.3146297922264918
+    },
+    {
+      "frame": 26.0,
+      "trunk_forward_pitch_before": 40.420611885307,
+      "trunk_forward_pitch_after": 24.42059668276583,
+      "chest_yaw_before": -4.866829094977783,
+      "shield_carry_yaw_after": -0.9871580800175228
+    },
+    {
+      "frame": 26.3125,
+      "trunk_forward_pitch_before": 40.52396434849761,
+      "trunk_forward_pitch_after": 24.523945457519044,
+      "chest_yaw_before": -3.2329513690887066,
+      "shield_carry_yaw_after": -0.6603825348397077
+    },
+    {
+      "frame": 26.625,
+      "trunk_forward_pitch_before": 40.62333338825188,
+      "trunk_forward_pitch_after": 24.623330380620903,
+      "chest_yaw_before": -1.600577245312385,
+      "shield_carry_yaw_after": -0.3339077100844433
+    },
+    {
+      "frame": 26.9375,
+      "trunk_forward_pitch_before": 40.718624502712665,
+      "trunk_forward_pitch_after": 24.718607767387713,
+      "chest_yaw_before": 0.03228478342234289,
+      "shield_carry_yaw_after": -0.007335304337497672
+    },
+    {
+      "frame": 27.25,
+      "trunk_forward_pitch_before": 40.85300702069428,
+      "trunk_forward_pitch_after": 24.853002021262693,
+      "chest_yaw_before": 1.3580557974620382,
+      "shield_carry_yaw_after": 0.2578188984704414
+    },
+    {
+      "frame": 27.5625,
+      "trunk_forward_pitch_before": 40.9941344885597,
+      "trunk_forward_pitch_after": 24.99412838709276,
+      "chest_yaw_before": 2.606909463256855,
+      "shield_carry_yaw_after": 0.5075896316294047
+    },
+    {
+      "frame": 27.875,
+      "trunk_forward_pitch_before": 41.13110984341099,
+      "trunk_forward_pitch_after": 25.131097837664228,
+      "chest_yaw_before": 3.8564063407724163,
+      "shield_carry_yaw_after": 0.7574890071325171
+    },
+    {
+      "frame": 28.1875,
+      "trunk_forward_pitch_before": 41.26384635087095,
+      "trunk_forward_pitch_after": 25.263841419081594,
+      "chest_yaw_before": 5.107072461296519,
+      "shield_carry_yaw_after": 1.0076222312373377
+    },
+    {
+      "frame": 28.5,
+      "trunk_forward_pitch_before": 41.39231843246857,
+      "trunk_forward_pitch_after": 25.392300842502337,
+      "chest_yaw_before": 6.359437164489839,
+      "shield_carry_yaw_after": 1.2580951718760016
+    },
+    {
+      "frame": 28.8125,
+      "trunk_forward_pitch_before": 41.51641232716585,
+      "trunk_forward_pitch_after": 25.51640813323691,
+      "chest_yaw_before": 7.614054976335618,
+      "shield_carry_yaw_after": 1.5090187342451575
+    },
+    {
+      "frame": 29.125,
+      "trunk_forward_pitch_before": 41.64010776245003,
+      "trunk_forward_pitch_after": 25.64010976312249,
+      "chest_yaw_before": 8.73134927359735,
+      "shield_carry_yaw_after": 1.732477593697504
+    },
+    {
+      "frame": 29.4375,
+      "trunk_forward_pitch_before": 41.76665051234962,
+      "trunk_forward_pitch_after": 25.766642769727817,
+      "chest_yaw_before": 9.640098258704732,
+      "shield_carry_yaw_after": 1.91422739071898
+    },
+    {
+      "frame": 29.75,
+      "trunk_forward_pitch_before": 41.89061171052647,
+      "trunk_forward_pitch_after": 25.890588169939264,
+      "chest_yaw_before": 10.550063017484375,
+      "shield_carry_yaw_after": 2.0962203424749086
+    },
+    {
+      "frame": 30.0625,
+      "trunk_forward_pitch_before": 42.01193816159852,
+      "trunk_forward_pitch_after": 26.01191974221291,
+      "chest_yaw_before": 11.461439917874916,
+      "shield_carry_yaw_after": 2.2784957225530174
+    },
+    {
+      "frame": 30.375,
+      "trunk_forward_pitch_before": 42.130599567510046,
+      "trunk_forward_pitch_after": 26.13060186245982,
+      "chest_yaw_before": 12.374427889135935,
+      "shield_carry_yaw_after": 2.461093316805221
+    },
+    {
+      "frame": 30.6875,
+      "trunk_forward_pitch_before": 42.24660271642163,
+      "trunk_forward_pitch_after": 26.246598023026817,
+      "chest_yaw_before": 13.289237813358056,
+      "shield_carry_yaw_after": 2.6440553016496455
+    },
+    {
+      "frame": 31.0,
+      "trunk_forward_pitch_before": 42.35989121228752,
+      "trunk_forward_pitch_after": 26.35987406495211,
+      "chest_yaw_before": 14.206086549047425,
+      "shield_carry_yaw_after": 2.8274250487875188
+    },
+    {
+      "frame": 31.3125,
+      "trunk_forward_pitch_before": 42.46256484883041,
+      "trunk_forward_pitch_after": 26.46255364838917,
+      "chest_yaw_before": 14.82720687669546,
+      "shield_carry_yaw_after": 2.9516491143171257
+    },
+    {
+      "frame": 31.625,
+      "trunk_forward_pitch_before": 42.56384303656474,
+      "trunk_forward_pitch_after": 26.563820147882762,
+      "chest_yaw_before": 15.449006808165912,
+      "shield_carry_yaw_after": 3.0760091006112162
+    },
+    {
+      "frame": 31.9375,
+      "trunk_forward_pitch_before": 42.66368348871693,
+      "trunk_forward_pitch_after": 26.66367279292131,
+      "chest_yaw_before": 16.071559767992355,
+      "shield_carry_yaw_after": 3.200519692576505
+    },
+    {
+      "frame": 32.25,
+      "trunk_forward_pitch_before": 42.76212921067121,
+      "trunk_forward_pitch_after": 26.762112645371833,
+      "chest_yaw_before": 16.694899907120643,
+      "shield_carry_yaw_after": 3.325187720402163
+    },
+    {
+      "frame": 32.5625,
+      "trunk_forward_pitch_before": 42.859122570476295,
+      "trunk_forward_pitch_after": 26.85911974327867,
+      "chest_yaw_before": 17.319102357631646,
+      "shield_carry_yaw_after": 3.4500282105043634
+    },
+    {
+      "frame": 32.875,
+      "trunk_forward_pitch_before": 42.95468987012709,
+      "trunk_forward_pitch_after": 26.954696940715564,
+      "chest_yaw_before": 17.944228591227894,
+      "shield_carry_yaw_after": 3.575053457223613
+    },
+    {
+      "frame": 33.1875,
+      "trunk_forward_pitch_before": 43.0389506022986,
+      "trunk_forward_pitch_after": 27.038940101793944,
+      "chest_yaw_before": 18.42451895592673,
+      "shield_carry_yaw_after": 3.6711115301633797
+    },
+    {
+      "frame": 33.5,
+      "trunk_forward_pitch_before": 43.11588957646864,
+      "trunk_forward_pitch_after": 27.115871509889477,
+      "chest_yaw_before": 18.80793504007998,
+      "shield_carry_yaw_after": 3.7477947469940296
+    },
+    {
+      "frame": 33.8125,
+      "trunk_forward_pitch_before": 43.19218128883188,
+      "trunk_forward_pitch_after": 27.192178512144768,
+      "chest_yaw_before": 19.191552614813745,
+      "shield_carry_yaw_after": 3.8245182619407827
+    },
+    {
+      "frame": 34.125,
+      "trunk_forward_pitch_before": 43.26786761467132,
+      "trunk_forward_pitch_after": 27.267854726526263,
+      "chest_yaw_before": 19.57538021786449,
+      "shield_carry_yaw_after": 3.901283782550932
+    },
+    {
+      "frame": 34.4375,
+      "trunk_forward_pitch_before": 43.34292381251805,
+      "trunk_forward_pitch_after": 27.34292153807915,
+      "chest_yaw_before": 19.959434924705135,
+      "shield_carry_yaw_after": 3.9780947239190616
+    },
+    {
+      "frame": 34.75,
+      "trunk_forward_pitch_before": 43.41734868567904,
+      "trunk_forward_pitch_after": 27.41734312412267,
+      "chest_yaw_before": 20.343715027788395,
+      "shield_carry_yaw_after": 4.054950744535712
+    },
+    {
+      "frame": 35.0625,
+      "trunk_forward_pitch_before": 43.487253453957145,
+      "trunk_forward_pitch_after": 27.487252442632805,
+      "chest_yaw_before": 20.6911308923738,
+      "shield_carry_yaw_after": 4.124433917452794
+    },
+    {
+      "frame": 35.375,
+      "trunk_forward_pitch_before": 43.54113653531311,
+      "trunk_forward_pitch_after": 27.541127235142504,
+      "chest_yaw_before": 20.89024968969989,
+      "shield_carry_yaw_after": 4.1642576769180115
+    },
+    {
+      "frame": 35.6875,
+      "trunk_forward_pitch_before": 43.59479594336867,
+      "trunk_forward_pitch_after": 27.594791768864525,
+      "chest_yaw_before": 21.08935824174222,
+      "shield_carry_yaw_after": 4.204079387326479
+    },
+    {
+      "frame": 36.0,
+      "trunk_forward_pitch_before": 43.64829430747739,
+      "trunk_forward_pitch_after": 27.648285215046407,
+      "chest_yaw_before": 21.28845484095351,
+      "shield_carry_yaw_after": 4.243898707168736
+    },
+    {
+      "frame": 36.3125,
+      "trunk_forward_pitch_before": 43.70157269193297,
+      "trunk_forward_pitch_after": 27.701554176119167,
+      "chest_yaw_before": 21.487537779786457,
+      "shield_carry_yaw_after": 4.283715294935325
+    },
+    {
+      "frame": 36.625,
+      "trunk_forward_pitch_before": 43.75464986397725,
+      "trunk_forward_pitch_after": 27.754641808130597,
+      "chest_yaw_before": 21.686610473335648,
+      "shield_carry_yaw_after": 4.323529833645164
+    },
+    {
+      "frame": 36.9375,
+      "trunk_forward_pitch_before": 43.80754150901696,
+      "trunk_forward_pitch_after": 27.80752701930381,
+      "chest_yaw_before": 21.885671214053794,
+      "shield_carry_yaw_after": 4.363341981788793
+    },
+    {
+      "frame": 37.25,
+      "trunk_forward_pitch_before": 43.843823935307206,
+      "trunk_forward_pitch_after": 27.84382008616796,
+      "chest_yaw_before": 21.98450575889117,
+      "shield_carry_yaw_after": 4.383108890756268
+    },
+    {
+      "frame": 37.5625,
+      "trunk_forward_pitch_before": 43.875963567539685,
+      "trunk_forward_pitch_after": 27.875958387674153,
+      "chest_yaw_before": 22.058268386832722,
+      "shield_carry_yaw_after": 4.397861416344578
+    },
+    {
+      "frame": 37.875,
+      "trunk_forward_pitch_before": 43.90808804178367,
+      "trunk_forward_pitch_after": 27.90806689860167,
+      "chest_yaw_before": 22.131981495902792,
+      "shield_carry_yaw_after": 4.412604038158593
+    },
+    {
+      "frame": 38.1875,
+      "trunk_forward_pitch_before": 43.94015898888554,
+      "trunk_forward_pitch_after": 27.940143852827447,
+      "chest_yaw_before": 22.20569972761474,
+      "shield_carry_yaw_after": 4.427347684500982
+    },
+    {
+      "frame": 38.5,
+      "trunk_forward_pitch_before": 43.97220038889549,
+      "trunk_forward_pitch_after": 27.97218888908041,
+      "chest_yaw_before": 22.279388931022716,
+      "shield_carry_yaw_after": 4.442085525182577
+    },
+    {
+      "frame": 38.8125,
+      "trunk_forward_pitch_before": 44.00420338527718,
+      "trunk_forward_pitch_after": 28.00419582646011,
+      "chest_yaw_before": 22.35303544574838,
+      "shield_carry_yaw_after": 4.456814828127709
+    },
+    {
+      "frame": 39.125,
+      "trunk_forward_pitch_before": 44.027716111050886,
+      "trunk_forward_pitch_after": 28.027705574261763,
+      "chest_yaw_before": 22.40144953413272,
+      "shield_carry_yaw_after": 4.466497645804578
+    },
+    {
+      "frame": 39.4375,
+      "trunk_forward_pitch_before": 44.038536108773805,
+      "trunk_forward_pitch_after": 28.03853742455433,
+      "chest_yaw_before": 22.412000468853098,
+      "shield_carry_yaw_after": 4.468607832748654
+    },
+    {
+      "frame": 39.75,
+      "trunk_forward_pitch_before": 44.04936849765308,
+      "trunk_forward_pitch_after": 28.049360815821856,
+      "chest_yaw_before": 22.42254798847889,
+      "shield_carry_yaw_after": 4.470717336673812
+    },
+    {
+      "frame": 40.0625,
+      "trunk_forward_pitch_before": 44.06018998324644,
+      "trunk_forward_pitch_after": 28.060183768559583,
+      "chest_yaw_before": 22.43309550810468,
+      "shield_carry_yaw_after": 4.47282684059897
+    },
+    {
+      "frame": 40.375,
+      "trunk_forward_pitch_before": 44.07100935256082,
+      "trunk_forward_pitch_after": 28.07100391190571,
+      "chest_yaw_before": 22.44364644282506,
+      "shield_carry_yaw_after": 4.474937027543046
+    },
+    {
+      "frame": 40.6875,
+      "trunk_forward_pitch_before": 44.081829088582936,
+      "trunk_forward_pitch_after": 28.08180569857745,
+      "chest_yaw_before": 22.454188839808975,
+      "shield_carry_yaw_after": 4.477045506939828
+    },
+    {
+      "frame": 41.0,
+      "trunk_forward_pitch_before": 44.09264710418886,
+      "trunk_forward_pitch_after": 28.09264191928643,
+      "chest_yaw_before": 22.464736359434767,
+      "shield_carry_yaw_after": 4.479155010864988
+    }
+  ],
+  "allowed_changed_local_bones": [
+    "spine_01",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l"
+  ],
+  "protected_details": "R91 sword-arm local motion, full pelvis/leg gait and timing, meshes/fingers/materials/sockets and native guarded rig; R90 accepted walk unchanged.",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_front_quarter_r92.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_side_r92.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_rear_quarter_r92.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_sword_side_r92.gif"
+  ]
+}

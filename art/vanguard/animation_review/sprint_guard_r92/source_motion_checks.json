@@ -1,0 +1,614 @@
+{
+  "sha256": "83eed1e2e9a8df758afa9ddfd294ced5f55f33ff1c06c76c58e53947a2b69e17",
+  "source_sha256": "29532a945e0d4fac5ff1148a1ff4de99f7987a5fd75f14108aa118113445f8f4",
+  "samples": 129,
+  "maximum_matrix_error": 7.748603820800781e-07,
+  "protected_local_maximum_error": 1.7881393432617188e-07,
+  "protected_local_bones": [
+    "Head",
+    "VANGUARD_R55_ARM_R_Twist",
+    "ball_l",
+    "ball_leaf_l",
+    "ball_leaf_r",
+    "ball_r",
+    "calf_l",
+    "calf_r",
+    "clavicle_l",
+    "clavicle_r",
+    "foot_l",
+    "foot_r",
+    "hand_r",
+    "index_01_l",
+    "index_01_r",
+    "index_02_l",
+    "index_02_r",
+    "index_03_l",
+    "index_03_r",
+    "index_04_leaf_l",
+    "index_04_leaf_r",
+    "lowerarm_r",
+    "middle_01_l",
+    "middle_01_r",
+    "middle_02_l",
+    "middle_02_r",
+    "middle_03_l",
+    "middle_03_r",
+    "middle_04_leaf_l",
+    "middle_04_leaf_r",
+    "neck_01",
+    "pelvis",
+    "pinky_01_l",
+    "pinky_01_r",
+    "pinky_02_l",
+    "pinky_02_r",
+    "pinky_03_l",
+    "pinky_03_r",
+    "pinky_04_leaf_l",
+    "pinky_04_leaf_r",
+    "ring_01_l",
+    "ring_01_r",
+    "ring_02_l",
+    "ring_02_r",
+    "ring_03_l",
+    "ring_03_r",
+    "ring_04_leaf_l",
+    "ring_04_leaf_r",
+    "root",
+    "spine_02",
+    "spine_03",
+    "thigh_l",
+    "thigh_r",
+    "thumb_01_l",
+    "thumb_01_r",
+    "thumb_02_l",
+    "thumb_02_r",
+    "thumb_03_l",
+    "thumb_03_r",
+    "thumb_04_leaf_l",
+    "thumb_04_leaf_r",
+    "upperarm_r"
+  ],
+  "protected_leg_world_bones": [
+    "root",
+    "pelvis",
+    "thigh_l",
+    "thigh_r",
+    "calf_l",
+    "calf_r",
+    "foot_l",
+    "foot_r",
+    "ball_l",
+    "ball_r"
+  ],
+  "allowed_local_edits": [
+    "hand_l",
+    "lowerarm_l",
+    "spine_01",
+    "upperarm_l"
+  ],
+  "shield_rotation_excursion_before_deg": 47.3071642491596,
+  "shield_rotation_excursion_after_deg": 9.46137696756124,
+  "trunk_pitch_range_deg": [
+    24.087974763908818,
+    31.01813602158479
+  ],
+  "rows": [
+    {
+      "frame": 1.0,
+      "trunk_forward_pitch_degrees": 28.09264191928643
+    },
+    {
+      "frame": 1.3125,
+      "trunk_forward_pitch_degrees": 27.880466517671003
+    },
+    {
+      "frame": 1.625,
+      "trunk_forward_pitch_degrees": 27.667090857696486
+    },
+    {
+      "frame": 1.9375,
+      "trunk_forward_pitch_degrees": 27.45246910787055
+    },
+    {
+      "frame": 2.25,
+      "trunk_forward_pitch_degrees": 27.236670361603146
+    },
+    {
+      "frame": 2.5625,
+      "trunk_forward_pitch_degrees": 27.01969768443328
+    },
+    {
+      "frame": 2.875,
+      "trunk_forward_pitch_degrees": 26.801557425441853
+    },
+    {
+      "frame": 3.1875,
+      "trunk_forward_pitch_degrees": 26.545810712138422
+    },
+    {
+      "frame": 3.5,
+      "trunk_forward_pitch_degrees": 26.262523910332444
+    },
+    {
+      "frame": 3.8125,
+      "trunk_forward_pitch_degrees": 25.975642007617125
+    },
+    {
+      "frame": 4.125,
+      "trunk_forward_pitch_degrees": 25.685272792901536
+    },
+    {
+      "frame": 4.4375,
+      "trunk_forward_pitch_degrees": 25.391613095268205
+    },
+    {
+      "frame": 4.75,
+      "trunk_forward_pitch_degrees": 25.09481316370433
+    },
+    {
+      "frame": 5.0625,
+      "trunk_forward_pitch_degrees": 24.87309698587806
+    },
+    {
+      "frame": 5.375,
+      "trunk_forward_pitch_degrees": 24.961487267741994
+    },
+    {
+      "frame": 5.6875,
+      "trunk_forward_pitch_degrees": 25.048120111031775
+    },
+    {
+      "frame": 6.0,
+      "trunk_forward_pitch_degrees": 25.132918682357783
+    },
+    {
+      "frame": 6.3125,
+      "trunk_forward_pitch_degrees": 25.215741810706902
+    },
+    {
+      "frame": 6.625,
+      "trunk_forward_pitch_degrees": 25.29656841467004
+    },
+    {
+      "frame": 6.9375,
+      "trunk_forward_pitch_degrees": 25.37529549768306
+    },
+    {
+      "frame": 7.25,
+      "trunk_forward_pitch_degrees": 25.695163686125262
+    },
+    {
+      "frame": 7.5625,
+      "trunk_forward_pitch_degrees": 26.07155956684752
+    },
+    {
+      "frame": 7.875,
+      "trunk_forward_pitch_degrees": 26.443125628094517
+    },
+    {
+      "frame": 8.1875,
+      "trunk_forward_pitch_degrees": 26.80953054206574
+    },
+    {
+      "frame": 8.5,
+      "trunk_forward_pitch_degrees": 27.17047604853814
+    },
+    {
+      "frame": 8.8125,
+      "trunk_forward_pitch_degrees": 27.525677878668375
+    },
+    {
+      "frame": 9.125,
+      "trunk_forward_pitch_degrees": 27.890044100290474
+    },
+    {
+      "frame": 9.4375,
+      "trunk_forward_pitch_degrees": 28.2713354388356
+    },
+    {
+      "frame": 9.75,
+      "trunk_forward_pitch_degrees": 28.64680393444159
+    },
+    {
+      "frame": 10.0625,
+      "trunk_forward_pitch_degrees": 29.01624837930995
+    },
+    {
+      "frame": 10.375,
+      "trunk_forward_pitch_degrees": 29.37951146087444
+    },
+    {
+      "frame": 10.6875,
+      "trunk_forward_pitch_degrees": 29.73641683288666
+    },
+    {
+      "frame": 11.0,
+      "trunk_forward_pitch_degrees": 30.086771081392808
+    },
+    {
+      "frame": 11.3125,
+      "trunk_forward_pitch_degrees": 30.25037513292999
+    },
+    {
+      "frame": 11.625,
+      "trunk_forward_pitch_degrees": 30.410681729204892
+    },
+    {
+      "frame": 11.9375,
+      "trunk_forward_pitch_degrees": 30.56762563106328
+    },
+    {
+      "frame": 12.25,
+      "trunk_forward_pitch_degrees": 30.721232157423234
+    },
+    {
+      "frame": 12.5625,
+      "trunk_forward_pitch_degrees": 30.871403109792464
+    },
+    {
+      "frame": 12.875,
+      "trunk_forward_pitch_degrees": 31.01813602158479
+    },
+    {
+      "frame": 13.1875,
+      "trunk_forward_pitch_degrees": 31.011920074036087
+    },
+    {
+      "frame": 13.5,
+      "trunk_forward_pitch_degrees": 30.904716022036705
+    },
+    {
+      "frame": 13.8125,
+      "trunk_forward_pitch_degrees": 30.79673306540225
+    },
+    {
+      "frame": 14.125,
+      "trunk_forward_pitch_degrees": 30.688009582152638
+    },
+    {
+      "frame": 14.4375,
+      "trunk_forward_pitch_degrees": 30.57852176236801
+    },
+    {
+      "frame": 14.75,
+      "trunk_forward_pitch_degrees": 30.468314136124548
+    },
+    {
+      "frame": 15.0625,
+      "trunk_forward_pitch_degrees": 30.331386034180092
+    },
+    {
+      "frame": 15.375,
+      "trunk_forward_pitch_degrees": 30.090342763583422
+    },
+    {
+      "frame": 15.6875,
+      "trunk_forward_pitch_degrees": 29.849607114707812
+    },
+    {
+      "frame": 16.0,
+      "trunk_forward_pitch_degrees": 29.609177494549904
+    },
+    {
+      "frame": 16.3125,
+      "trunk_forward_pitch_degrees": 29.369030727717387
+    },
+    {
+      "frame": 16.625,
+      "trunk_forward_pitch_degrees": 29.129200290109683
+    },
+    {
+      "frame": 16.9375,
+      "trunk_forward_pitch_degrees": 28.88968127983734
+    },
+    {
+      "frame": 17.25,
+      "trunk_forward_pitch_degrees": 28.617717094374616
+    },
+    {
+      "frame": 17.5625,
+      "trunk_forward_pitch_degrees": 28.3379094425328
+    },
+    {
+      "frame": 17.875,
+      "trunk_forward_pitch_degrees": 28.0584567875494
+    },
+    {
+      "frame": 18.1875,
+      "trunk_forward_pitch_degrees": 27.779366265977085
+    },
+    {
+      "frame": 18.5,
+      "trunk_forward_pitch_degrees": 27.50063140221477
+    },
+    {
+      "frame": 18.8125,
+      "trunk_forward_pitch_degrees": 27.222252836233842
+    },
+    {
+      "frame": 19.125,
+      "trunk_forward_pitch_degrees": 26.962570087141334
+    },
+    {
+      "frame": 19.4375,
+      "trunk_forward_pitch_degrees": 26.730545554194357
+    },
+    {
+      "frame": 19.75,
+      "trunk_forward_pitch_degrees": 26.49863589341974
+    },
+    {
+      "frame": 20.0625,
+      "trunk_forward_pitch_degrees": 26.266869632501933
+    },
+    {
+      "frame": 20.375,
+      "trunk_forward_pitch_degrees": 26.03521466021309
+    },
+    {
+      "frame": 20.6875,
+      "trunk_forward_pitch_degrees": 25.803678254011942
+    },
+    {
+      "frame": 21.0,
+      "trunk_forward_pitch_degrees": 25.572293958340747
+    },
+    {
+      "frame": 21.3125,
+      "trunk_forward_pitch_degrees": 25.39487380044453
+    },
+    {
+      "frame": 21.625,
+      "trunk_forward_pitch_degrees": 25.216156914539937
+    },
+    {
+      "frame": 21.9375,
+      "trunk_forward_pitch_degrees": 25.03619299854551
+    },
+    {
+      "frame": 22.25,
+      "trunk_forward_pitch_degrees": 24.854993470756916
+    },
+    {
+      "frame": 22.5625,
+      "trunk_forward_pitch_degrees": 24.672629463316586
+    },
+    {
+      "frame": 22.875,
+      "trunk_forward_pitch_degrees": 24.48912613601502
+    },
+    {
+      "frame": 23.1875,
+      "trunk_forward_pitch_degrees": 24.384991004060293
+    },
+    {
+      "frame": 23.5,
+      "trunk_forward_pitch_degrees": 24.33311296599823
+    },
+    {
+      "frame": 23.8125,
+      "trunk_forward_pitch_degrees": 24.27979166565653
+    },
+    {
+      "frame": 24.125,
+      "trunk_forward_pitch_degrees": 24.22506141320307
+    },
+    {
+      "frame": 24.4375,
+      "trunk_forward_pitch_degrees": 24.168968848467113
+    },
+    {
+      "frame": 24.75,
+      "trunk_forward_pitch_degrees": 24.111530027951662
+    },
+    {
+      "frame": 25.0625,
+      "trunk_forward_pitch_degrees": 24.087974763908818
+    },
+    {
+      "frame": 25.375,
+      "trunk_forward_pitch_degrees": 24.202469758140904
+    },
+    {
+      "frame": 25.6875,
+      "trunk_forward_pitch_degrees": 24.313382462222034
+    },
+    {
+      "frame": 26.0,
+      "trunk_forward_pitch_degrees": 24.420600536534703
+    },
+    {
+      "frame": 26.3125,
+      "trunk_forward_pitch_degrees": 24.523945457519044
+    },
+    {
+      "frame": 26.625,
+      "trunk_forward_pitch_degrees": 24.623330380620903
+    },
+    {
+      "frame": 26.9375,
+      "trunk_forward_pitch_degrees": 24.718602304525078
+    },
+    {
+      "frame": 27.25,
+      "trunk_forward_pitch_degrees": 24.853002021262693
+    },
+    {
+      "frame": 27.5625,
+      "trunk_forward_pitch_degrees": 24.9941322241425
+    },
+    {
+      "frame": 27.875,
+      "trunk_forward_pitch_degrees": 25.131099754164556
+    },
+    {
+      "frame": 28.1875,
+      "trunk_forward_pitch_degrees": 25.263856305493533
+    },
+    {
+      "frame": 28.5,
+      "trunk_forward_pitch_degrees": 25.39230849320953
+    },
+    {
+      "frame": 28.8125,
+      "trunk_forward_pitch_degrees": 25.516404658074666
+    },
+    {
+      "frame": 29.125,
+      "trunk_forward_pitch_degrees": 25.64010594486811
+    },
+    {
+      "frame": 29.4375,
+      "trunk_forward_pitch_degrees": 25.766644677095016
+    },
+    {
+      "frame": 29.75,
+      "trunk_forward_pitch_degrees": 25.890599380894916
+    },
+    {
+      "frame": 30.0625,
+      "trunk_forward_pitch_degrees": 26.01192355024412
+    },
+    {
+      "frame": 30.375,
+      "trunk_forward_pitch_degrees": 26.130599960033972
+    },
+    {
+      "frame": 30.6875,
+      "trunk_forward_pitch_degrees": 26.246605626611693
+    },
+    {
+      "frame": 31.0,
+      "trunk_forward_pitch_degrees": 26.359877863806613
+    },
+    {
+      "frame": 31.3125,
+      "trunk_forward_pitch_degrees": 26.462549852171243
+    },
+    {
+      "frame": 31.625,
+      "trunk_forward_pitch_degrees": 26.563814457393637
+    },
+    {
+      "frame": 31.9375,
+      "trunk_forward_pitch_degrees": 26.66367279292131
+    },
+    {
+      "frame": 32.25,
+      "trunk_forward_pitch_degrees": 26.762120222931195
+    },
+    {
+      "frame": 32.5625,
+      "trunk_forward_pitch_degrees": 26.85911974327867
+    },
+    {
+      "frame": 32.875,
+      "trunk_forward_pitch_degrees": 26.954693156489757
+    },
+    {
+      "frame": 33.1875,
+      "trunk_forward_pitch_degrees": 27.038940101793944
+    },
+    {
+      "frame": 33.5,
+      "trunk_forward_pitch_degrees": 27.115860168303694
+    },
+    {
+      "frame": 33.8125,
+      "trunk_forward_pitch_degrees": 27.19218627773957
+    },
+    {
+      "frame": 34.125,
+      "trunk_forward_pitch_degrees": 27.267847172210395
+    },
+    {
+      "frame": 34.4375,
+      "trunk_forward_pitch_degrees": 27.342917504479445
+    },
+    {
+      "frame": 34.75,
+      "trunk_forward_pitch_degrees": 27.417354728852008
+    },
+    {
+      "frame": 35.0625,
+      "trunk_forward_pitch_degrees": 27.487244897592664
+    },
+    {
+      "frame": 35.375,
+      "trunk_forward_pitch_degrees": 27.541127235142504
+    },
+    {
+      "frame": 35.6875,
+      "trunk_forward_pitch_degrees": 27.594791768864525
+    },
+    {
+      "frame": 36.0,
+      "trunk_forward_pitch_degrees": 27.648279561243985
+    },
+    {
+      "frame": 36.3125,
+      "trunk_forward_pitch_degrees": 27.701554176119167
+    },
+    {
+      "frame": 36.625,
+      "trunk_forward_pitch_degrees": 27.754649342299253
+    },
+    {
+      "frame": 36.9375,
+      "trunk_forward_pitch_degrees": 27.80754020049123
+    },
+    {
+      "frame": 37.25,
+      "trunk_forward_pitch_degrees": 27.84381024782637
+    },
+    {
+      "frame": 37.5625,
+      "trunk_forward_pitch_degrees": 27.875958387674153
+    },
+    {
+      "frame": 37.875,
+      "trunk_forward_pitch_degrees": 27.908065016568163
+    },
+    {
+      "frame": 38.1875,
+      "trunk_forward_pitch_degrees": 27.940136325950238
+    },
+    {
+      "frame": 38.5,
+      "trunk_forward_pitch_degrees": 27.97218888908041
+    },
+    {
+      "frame": 38.8125,
+      "trunk_forward_pitch_degrees": 28.004205710563244
+    },
+    {
+      "frame": 39.125,
+      "trunk_forward_pitch_degrees": 28.027703693388823
+    },
+    {
+      "frame": 39.4375,
+      "trunk_forward_pitch_degrees": 28.038531782257266
+    },
+    {
+      "frame": 39.75,
+      "trunk_forward_pitch_degrees": 28.049360815821856
+    },
+    {
+      "frame": 40.0625,
+      "trunk_forward_pitch_degrees": 28.060187529663086
+    },
+    {
+      "frame": 40.375,
+      "trunk_forward_pitch_degrees": 28.071000151015248
+    },
+    {
+      "frame": 40.6875,
+      "trunk_forward_pitch_degrees": 28.081813472214943
+    },
+    {
+      "frame": 41.0,
+      "trunk_forward_pitch_degrees": 28.092632009935016
+    }
+  ],
+  "scope": "Exact saved R91 local transforms on every non-allowed bone, including the author-liked sword swing; exact pelvis/leg world matrices. Shield orientation measured on forearm attachment; numerical excursion is not pose-quality certification."
+}

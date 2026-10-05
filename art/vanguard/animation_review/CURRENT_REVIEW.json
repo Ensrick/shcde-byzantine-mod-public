@@ -3123,7 +3123,7 @@
   "running_animation_direction": {
     "author_direction": "Use sprint, not jog, for running.",
     "source_candidate": "UAL1 Sprint_Loop",
-    "status": "Full UAL1 Sprint_Loop adaptation prepared as R91; multi-angle author review pending."
+    "status": "R92 reduces torso lean and steadies guarded shield; complete four-angle author review pending; R91 sword-arm local motion preserved."
   },
   "sword_sprint_review_r91": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-r91\\clearance_r3\\vanguard_sprint_r91.blend",
@@ -3139,6 +3139,23 @@
     ],
     "author_review": "pending_complete_sprint",
     "manifest": "sprint_r91/manifest.json",
+    "installed_in_game": false,
+    "native_export_migration_done": false
+  },
+  "sword_sprint_review_r92": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\vanguard_sprint_guard_r92.blend",
+    "sha256": "83eed1e2e9a8df758afa9ddfd294ced5f55f33ff1c06c76c58e53947a2b69e17",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R92_Upright_Guarded_Sprint",
+    "status": "Complete sprint correction checked and reviewed from four angles; author review pending.",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_front_quarter_r92.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_side_r92.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_rear_quarter_r92.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\review\\vanguard_sprint_sword_side_r92.gif"
+    ],
+    "author_review": "pending_complete_sprint",
+    "manifest": "sprint_guard_r92/manifest.json",
     "installed_in_game": false,
     "native_export_migration_done": false
   }
