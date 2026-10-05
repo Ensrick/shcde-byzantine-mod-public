@@ -1,11 +1,12 @@
 # Sentinel animation checklist
 
 **R51 axe chop author-approved in 3D** (2026-10-05, "axe chop is good, what's next?"; [round](review/axe_chop_r51/README.md)).
-Next: standing rest / settle and return. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
+Rest block reuses the approved R39 relaxed idle (author: "We already have a rest idle. He just holds it down by his side").
+Next: celebration. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
 
 Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.json) and [approval receipts](CURRENT_REVIEW.json).
 
-**Next: standing rest. Two unit-specific deaths: melee and arrow.**
+**Next: celebration. Two unit-specific deaths: melee and arrow.**
 
 | Animation | Status | Version / evidence |
 |---|---|---|
@@ -17,7 +18,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Alert idle (bow up) | Author-approved in 3D | Sentinel_Alert_Idle_R38 |
 | Relaxed idle (bow down) | Author-approved in 3D | Sentinel_Alert_Idle_R39 |
 | Hand-axe swing (primary / alternate carrier blocks) | Author-approved in 3D | Sentinel_Axe_Chop_R51 |
-| Standing rest / settle and return (sit/rest block) | Current Sentinel review pending | art/sentinel/standing_rest_report.json |
+| Rest (sit/rest block 704-718) | Reuses approved R39 relaxed idle (author 2026-10-05) | Sentinel_Alert_Idle_R39 |
 | Celebration | Current Sentinel review pending | art/sentinel/celebrate_report.json |
 | Ladder climb up | Current Sentinel review pending | art/shared_motions/README.md |
 | Ladder climb down (reverse climb) | Current Sentinel review pending | art/shared_motions/README.md |
@@ -39,7 +40,7 @@ and siege causes. Preserve that finding without treating it as a confirmed disea
 
 Default movement uses walk at Crossbowman speed; approved sprint is for the faster-speed add-on.
 Approved level shot R27 retains separately approved R29 recurve deformation; up/down are R31.
-The carrier sit/rest block has a standing-rest replacement separate from relaxed idle.
+The carrier sit/rest block reuses the approved R39 relaxed idle; no separate rest motion (author 2026-10-05).
 
 After 3D approvals: freeze inputs, map carrier timing/facings/shared slots, render and validate
 sprites, then deployment and author in-game acceptance. Carrier data may expose additional

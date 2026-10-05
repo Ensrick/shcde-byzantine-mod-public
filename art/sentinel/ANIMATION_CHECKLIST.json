@@ -107,10 +107,12 @@
       "id": "standing_rest",
       "label": "Standing rest / settle and return (sit/rest block)",
       "slots": "704-718",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "mapped_to_approved_relaxed_idle",
       "historical_action": null,
       "historical_evidence": "art/sentinel/standing_rest_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "Author 2026-10-05: no separate standing rest; the sit/rest block reuses the approved R39 relaxed idle (bow down at his side). Mapping happens at sprite export.",
+      "action": "Sentinel_Alert_Idle_R39",
+      "author_words": "We already have a rest idle. He just holds it down by his side"
     },
     {
       "id": "celebrate",
@@ -178,7 +180,6 @@
   ],
   "review_order": [
     "melee_swing",
-    "standing_rest",
     "celebrate",
     "ladder_up",
     "ladder_down",
@@ -187,7 +188,7 @@
     "death_melee",
     "death_arrow"
   ],
-  "next_required_review": "standing_rest",
+  "next_required_review": "celebrate",
   "excluded": [
     {
       "date": "2026-10-05",
@@ -261,7 +262,7 @@
     "finding": "Pikeman clean backward collapse is bloodless and also selected by some melee/siege writers. Notes do not prove disease as its cause. Do not add a disease motion merely from this hypothesis."
   },
   "work_state": {
-    "status": "r51_axe_chop_approved_next_standing_rest",
+    "status": "r51_approved_rest_mapped_to_r39_next_celebrate",
     "review": "review/axe_chop_r51",
     "previous_handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
   }

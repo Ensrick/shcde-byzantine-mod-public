@@ -557,7 +557,7 @@
       "coverage": "17 fitted-key equipped trials and six-pose hypotheses; no saved candidate, native audits, complete playback or author verdict."
     }
   ],
-  "status": "r51_axe_chop_approved_next_standing_rest",
+  "status": "r51_approved_rest_mapped_to_r39_next_celebrate",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -1096,7 +1096,7 @@
   },
   "next_review": {
     "actions": [
-      "standing_rest"
+      "celebrate"
     ],
     "status": "preparing",
     "authority": "ANIMATION_CHECKLIST.json"
@@ -1864,5 +1864,12 @@
     "author_words": "axe chop is good, what's next?",
     "status": "author_approved",
     "scope": "Approval of the displayed complete R51 axe chop (guard, raise, downstroke, follow-through, return) with current appearance, axe and forearm shield. Residual arm/body contacts listed in README were disclosed. Carrier block mapping (primary/alternate), sprites, deployment and live-game acceptance remain separate."
+  },
+  "rest_block_decision": {
+    "date": "2026-10-05",
+    "author_words": "We already have a rest idle. He just holds it down by his side",
+    "slots": "704-718",
+    "maps_to": "Sentinel_Alert_Idle_R39 (approved relaxed idle)",
+    "new_motion": false
   }
 }
