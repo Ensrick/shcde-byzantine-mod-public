@@ -748,3 +748,7 @@ Review: `review/dig_wrist_r4_2026-10-03/`; equipped scene under
 `art/shared_motions/banks/dig_r4.json`. Exact375-sample Vanguard body transfer
 passed in a disposable FK scene; equipped receiving-model review remains separate.
 R4 author verdict PENDING. No sprite export, installation, runtime change or game launch.
+
+### 2026-10-05 Hoplite dig R17 start pose and sleeve join R1
+
+Author on R16: "He has a gap between the sleeves and the arms. The model needs to be repaired. The right arm's elbow needs to point up higher, the left arms elbow is pointing in toward the chest too much. The hand's grip is correctly oriented on the shovel for both hands, but the body, arms, and stance will need tweaking". Sleeve join R1 extends each padded forearm sleeve under the tunic sleeve (open coverage rays 129/148 -> 0/0 in the R16 pose, 0/0 in R17). R17 keeps both grasps exactly relative to the shovel and refits body/clavicles/neck/legs/shovel placement: right elbow 12.7 -> 2.4 cm below the shoulder, left elbow from 5.6 cm inside to 0.5 cm outside the shoulder line, lean 42.6 -> 46.6 deg. All guards pass on the reopened file. PROPOSED: no author verdict, motion, sprites or installation; sleeve join applied to the dig branch only. See actions/dig_r17/README.md and sleeve_join_r1/README.md.
