@@ -1,0 +1,80 @@
+{
+  "reason": "R90 gallery loop rendered hidden objects for the Chi-Rho tile",
+  "superseded": "chi_rho_gold.png",
+  "control": "chevrons_white_r90b.png vs chevrons_white.png",
+  "fitting": {
+    "height": 0.7,
+    "pitch": 0,
+    "outward": 0.04
+  },
+  "fits": {
+    "almond_kite/chi_rho_gold": {
+      "uniform_scale": 1.2085212495033986,
+      "root_local_matrix": [
+        [
+          1.2085212469100952,
+          0.0,
+          0.0,
+          -0.5235313773155212
+        ],
+        [
+          0.0,
+          9.12408211206639e-08,
+          1.2085212469100952,
+          -0.37073415517807007
+        ],
+        [
+          0.0,
+          -1.2085212469100952,
+          9.12408211206639e-08,
+          0.04746175557374954
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "almond_kite/chevrons_white": {
+      "uniform_scale": 1.2085212495033986,
+      "root_local_matrix": [
+        [
+          1.2085212469100952,
+          0.0,
+          0.0,
+          -0.5235313773155212
+        ],
+        [
+          0.0,
+          9.12408211206639e-08,
+          1.2085212469100952,
+          -0.37073415517807007
+        ],
+        [
+          0.0,
+          -1.2085212469100952,
+          9.12408211206639e-08,
+          0.04746175557374954
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "images": {
+    "chi_rho_gold_r90b.png": "34e56ba388a92e743ee7a34c8ba3786b9569c146dd520fec6af521f75cc63c8e",
+    "chevrons_white_r90b.png": "26088575160d7907de1f1069945ade15fbc8be4574b542003d18d02c410b1102"
+  },
+  "catalog_sha256": "997701058eb38b087ae93853daaafce4d8240c155d0cf8ff7ff3f78d8ae37058",
+  "protected_geometry_preserved": true,
+  "protected_materials_preserved": true,
+  "new_motion": false,
+  "author_review": "pending",
+  "installed": false
+}

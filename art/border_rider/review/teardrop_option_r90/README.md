@@ -47,3 +47,19 @@ This is representative clearance, not a claim that all actions, variants or
 cloth are finished. The R89 moving-cape audition adds this option by transporting
 its face with the exact original round-shield carrier transforms. The round
 shape stays available in the source bank; runtime shape selection is separate.
+
+## R90b: Chi-Rho gallery tile re-rendered (Claude, 2026-10-05)
+
+`chi_rho_gold.png` (and so `pattern_gallery.jpg`) showed only the forearm strap.
+Cause: the catalog loop hid the Chi-Rho objects on the first tile, and on the
+Chi-Rho turn rendered the previous tile's already-hidden objects. The fitting
+itself was unaffected; `chi_rho_front/side/quarter` and `fitting_views.jpg` are
+correct. R90 files and receipts are left byte-identical.
+
+`teardrop_chi_tile_r90b.py` (same blend and wrapper as above) renders
+`chi_rho_gold_r90b.png` plus a control `chevrons_white_r90b.png`; protected
+geometry and material signatures pass. `compose_teardrop_r90b.py` (system
+Python) verifies every R90 tile hash, checks the control against R90's tile
+(max channel delta 1, no pixel over 8) and writes `pattern_gallery_r90b.jpg`,
+which supersedes `pattern_gallery.jpg`. Receipts: `chi_tile_r90b_receipt.json`,
+`media_receipt_r90b.json`. Author appearance review pending; not installed.
