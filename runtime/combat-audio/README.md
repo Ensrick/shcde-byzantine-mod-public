@@ -1,11 +1,13 @@
 # Combat audio
 
-**0.1.6 full diagnostic candidate:** captures every melee matchup and final Unity
+**0.1.6 full diagnostics installed, 2026-10-04:** captures every melee matchup and final Unity
 one-shot, including unknown clip names. Records native banks, requests, actual
 clips/short PCM fingerprints, repeated/overlapping sounds, exact custom shield
 origins and all shield chance/skip reasons in a bounded background JSONL trace.
-See [diagnostic coverage and limits](DIAGNOSTICS.md). Installation and live capture
-pending; audio behavior is unchanged and the reported bang remains unresolved.
+Installed from 6049c0fd; build, production checks and diagnostic writer/report
+checks pass. Receipt/DLL hashes verified; rollback: `backups/20261004-220351-950/`.
+See [diagnostic coverage and limits](DIAGNOSTICS.md). Live capture starts next
+game start; audio behavior is unchanged and the reported bang remains unresolved.
 
 **0.1.5 diagnostic installed, 2026-10-04:** the author reports a repeated bang
 on every hit. The 0.1.4 log shows seven distinct custom clips reaching Unity and

@@ -10,10 +10,11 @@
   explicitly unknown after the positional queue loses IDs.
 - Bounded nonblocking background writer, periodic per-clip totals, explicit
   overflow/error reporting, normal-quit drain and offline JSON report tool.
-- State: PROPOSED; Release build passes with zero warnings/errors; 8,000 concurrent
+- State: INSTALLED from 6049c0fd; Release build passes with zero warnings/errors; 8,000 concurrent
   writer events, JSON locale/escaping, loss accounting, repeat/overlap expiry and
   installed bank signatures pass, alongside production audio checks. Two offline
-  report replay tests pass. Committed installation pending. Sound behavior
+  report replay tests pass. Receipt/DLL hashes verified; rollback
+  `backups/20261004-220351-950/`. Live trace capture pending. Sound behavior
   is unchanged; repeated bang diagnosis and listening fix remain unresolved.
 
 ## 0.1.5 (2026-10-04)

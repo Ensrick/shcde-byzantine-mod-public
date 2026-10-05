@@ -1,6 +1,8 @@
 # Complete combat audio trace, 0.1.6
 
-State: PROPOSED; the author reports the repeated bang for any attacker/defender.
+State: INSTALLED from 6049c0fd; audio 0.1.6. Receipt/DLL hashes verified;
+rollback: `backups/20261004-220351-950/`. Live capture pending the next game start.
+The author reports the repeated bang for any attacker/defender.
 Earlier seven-clip custom dispatch evidence does not resolve that report.
 
 Each game start creates `BepInEx/diagnostics/combat-audio/combat-<UTC>-<id>.jsonl`.
