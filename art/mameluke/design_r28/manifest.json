@@ -1,0 +1,131 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r27\\Mameluke_Lowered_Turban_AI_Woven_Team_Cloth_R27.blend",
+  "source_sha256": "c691b5b560e5b3e1c100e0b4f77d48f098293a48d424c7bf4ccb91809875d64f",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r28\\Mameluke_Woven_Team_Cloth_Seljuk_Eagle_Shield_R28.blend",
+  "candidate_sha256": "43ddace4f149166e6ed4324d4dff6cec603d2f2fad30d46262823dbb8a8cb21b",
+  "added_objects": [
+    "Mameluke_Seljuk_Eagle_Shield_R28"
+  ],
+  "old_shield_hidden": [
+    "Mameluke_Original_Round_VikingShieldMiddle_R16",
+    "Mameluke_Original_Round_VikingShieldWood_R16",
+    "Mameluke_Original_Round_VikingShielRIm_R16"
+  ],
+  "retained_handle": "Mameluke_Original_Round_VikingShieldHandle_R16",
+  "shield_diameter_m": 0.52,
+  "shield_rotation_about_grip_deg": -15,
+  "shield_plane_offset_from_grip_m": 0.044,
+  "rig": "Shared_Humanoid_CC0_Rig",
+  "parent_bone": "hand_l",
+  "hand_grip_local": [
+    0.029604597017169,
+    0.09541167318820953,
+    -0.005070516839623451
+  ],
+  "hand_grip_axis_local": [
+    -0.026050619781017303,
+    -0.28578290343284607,
+    -0.9579402804374695
+  ],
+  "anchor_world": [
+    0.27746832370758057,
+    -0.625450074672699,
+    1.6171234846115112
+  ],
+  "shield_outward_world": [
+    0.9754390716552734,
+    -0.18833976984024048,
+    -0.11422264575958252
+  ],
+  "fit_matrix": [
+    [
+      0.04148219898343086,
+      -0.18503528833389282,
+      -0.005012050271034241,
+      0.3203876316547394
+    ],
+    [
+      0.14527125656604767,
+      0.035726990550756454,
+      -0.11663530766963959,
+      -0.6337370276451111
+    ],
+    [
+      0.1147145926952362,
+      0.021667391061782837,
+      0.1495160162448883,
+      1.6120977401733398
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "shield_import_probe": {
+    "source": "D:\\CodexArt\\shcde-mameluke-design\\seljuk_shield_source\\fbx\\seljuk-sheild-eagle.fbx",
+    "sha256": "88147733ed289ba354ef5c8e82391db9188886c0d5e702249688a8b1c4dc256b",
+    "prepared": "D:\\CodexArt\\shcde-mameluke-design\\seljuk_shield_source\\prepared.blend",
+    "objects": [
+      {
+        "object": "sheild.002",
+        "vertices": 77068,
+        "polygons": 76784,
+        "world_min": [
+          -1.3706258535385132,
+          -0.49990054965019226,
+          -1.3706257343292236
+        ],
+        "world_max": [
+          1.3706258535385132,
+          0.05311451479792595,
+          1.3706258535385132
+        ],
+        "matrix": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.6292067073209182e-07,
+            0.0
+          ],
+          [
+            0.0,
+            -1.6292067073209182e-07,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "center": [
+      0.0,
+      -0.2233930230140686,
+      5.960464477539063e-08
+    ],
+    "size": 3.2895020484924316,
+    "textures": "User download supplied diffuse, roughness, normal; original maps reconstructed from local files"
+  },
+  "source_archive_receipt": {
+    "archive": "C:\\Users\\danjo\\Downloads\\seljuk-shield-eagle-re-export.zip",
+    "sha256": "2e46b17b4016e5d62857108f43f0d26c10d4d033f5a2fbcc5271a643bc7a1683",
+    "license_in_archive": false,
+    "status": "User supplied model, local design preview; source attribution/license confirmation pending"
+  },
+  "review_directory": "D:/CodexArt/shcde-mameluke-design/design_r28/review",
+  "scope": "New original Seljuk shield, original map reconstruction and rigid hand attachment only; no arm, wrist, hand mesh, other poses/geometry/material edits. Old rejected shell hidden; retain its central grip handle. R27 lowered woven turban and sash preserved.",
+  "author_review": "pending",
+  "installed": false
+}

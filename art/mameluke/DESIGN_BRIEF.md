@@ -2,6 +2,13 @@
 
 ## Current author direction
 
+**2026-10-04, R28 correct shield:** author supplied
+`Downloads/seljuk-shield-eagle-re-export.zip`, resolving the previously missing
+Seljuk eagle round shield. Fit the original mesh and supplied PBR maps to the
+existing verified hand grip; keep the R19 natural arm and original fist. No
+random substitute shield or wrist/mesh deformation. Preserve the R27 lowered
+turban and deeper AI woven team cloth. Static preview first; no deployment.
+
 **2026-10-04, R27 lowered turban and richer woven team cloth:** lower the
 turban nearer the forehead, deepen both its and the sash's team color (red
 currently appears pink), and use an AI-generated cloth texture map for stronger
