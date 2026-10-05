@@ -282,8 +282,16 @@
     "remaining_defects": []
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "approved",
     "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "Good, I like it. Next animatoin!",
+      "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate.",
+      "receipt": {
+        "path": "art/sentinel/review/sprint_smooth_swing_r45/approval.json",
+        "sha256": "22bb021c6a078fd4fa20798ef7cceb22c434df468b454436b88a8acee461cc9a"
+      }
+    }
   }
 }

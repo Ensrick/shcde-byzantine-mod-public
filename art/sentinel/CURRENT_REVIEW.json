@@ -2,7 +2,7 @@
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
-  "current_candidate_note": "R45 steadier head/shoulders, visible bent right arm pump; exact sprint hips/legs/cadence and R41 walk retained. Pending author verdict.",
+  "current_candidate_note": "R45 complete sprint approved by author; exact R41 corrected walk is next for final visual approval. Approved current appearance retained. Carrier/export/live-game acceptance remains separate.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,7 +12,7 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "He's jerking his head and shoulders too much, his right arm isn't swinging",
+  "request": "Good, I like it. Next animatoin!",
   "changed_actions": [
     "Sentinel_Sprint_R45"
   ],
@@ -437,14 +437,30 @@
       "review": "review/sprint_smooth_swing_r45",
       "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
       "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
-      "status": "pending_author_sprint_motion_review",
+      "status": "author_approved",
       "duration_s": 0.6666666666666666,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-sprint-smooth-swing-r45/case.json",
-      "scope": "Smooth connected head/neck/spine world motion and12-54degree bent free arm pump; original quiver attachment preserved. All other pose locals, exact hips/legs/cadence, R41 walk and188 old actions/native assets preserved."
+      "scope": "Smooth connected head/neck/spine world motion and12-54degree bent free arm pump; original quiver attachment preserved. All other pose locals, exact hips/legs/cadence, R41 walk and188 old actions/native assets preserved.",
+      "author_verdict": {
+        "date": "2026-10-04",
+        "action": "Sentinel_Sprint_R45",
+        "review": "review/sprint_smooth_swing_r45",
+        "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
+        "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+        "source_review_commit": "cb246a62",
+        "preview": {
+          "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
+          "sha256": "dd6c4a997744bf83e33836502f17d2ba73e55e98032b58c747d7bf4d185c7743",
+          "duration_ms": 660
+        },
+        "author_words": "Good, I like it. Next animatoin!",
+        "status": "author_approved",
+        "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
+      }
     }
   ],
-  "status": "pending_author_sprint_motion_review",
+  "status": "pending_author_walk_visual_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -515,7 +531,7 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/direct_up_r31",
+  "active_review": "review/locomotion_r41",
   "animation_preview": "review/direct_up_r31/sentinel_bow_close_r31.gif",
   "animation_game_preview": "review/direct_up_r31/sentinel_bow_game_r31.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
@@ -709,11 +725,19 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-04",
-    "author_words": "Ok, the angle of the elbow is not increased so his hand is not at his side, we're back where we started",
-    "status": "alert_elbow_opening_and_side_hand_requested",
-    "candidate": "D:/CodexArtReviews/sentinel_alert_side_carry_r38/Sentinel_Alert_Idle_R38.blend",
-    "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
-    "scope": "Open left elbow so hand hangs at side; no additional wrist/arm roll to turn bow inward. No whole-action approval inferred."
+    "action": "Sentinel_Sprint_R45",
+    "review": "review/sprint_smooth_swing_r45",
+    "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
+    "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+    "source_review_commit": "cb246a62",
+    "preview": {
+      "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
+      "sha256": "dd6c4a997744bf83e33836502f17d2ba73e55e98032b58c747d7bf4d185c7743",
+      "duration_ms": 660
+    },
+    "author_words": "Good, I like it. Next animatoin!",
+    "status": "author_approved",
+    "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
   },
   "author_verdict_history": [
     {
@@ -842,6 +866,22 @@
         "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go"
       },
       "scope": "Author assigns the displayed bow-up R38 to alert, and accepts bow-down R39 as relaxed idle; historical rejection of R38 as lowered/relaxed pose remains recorded."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Sprint_R45",
+      "review": "review/sprint_smooth_swing_r45",
+      "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
+      "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+      "source_review_commit": "cb246a62",
+      "preview": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
+        "sha256": "dd6c4a997744bf83e33836502f17d2ba73e55e98032b58c747d7bf4d185c7743",
+        "duration_ms": 660
+      },
+      "author_words": "Good, I like it. Next animatoin!",
+      "status": "author_approved",
+      "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
     }
   ],
   "bow_continuity_refinement": {
@@ -905,11 +945,16 @@
   },
   "next_review": {
     "actions": [
-      "sprint"
+      "walk"
     ],
-    "status": "ready_for_author_motion_review",
-    "review": "review/sprint_smooth_swing_r45",
-    "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3"
+    "action": "Sentinel_Walk_R41",
+    "status": "ready_for_author_visual_review",
+    "review": "review/locomotion_r41",
+    "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+    "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+    "preview": "D:\\CodexArtReviews\\sentinel_locomotion_r41\\sentinel_walk_r41.gif",
+    "preview_sha256": "632327d28260601b87b551ab6cdf6bfaddfd94a8268edd999c1d469a95abdddc",
+    "note": "R40 walking was accepted except back/gaze; R41 correction has not received a final author verdict. No new motion edit."
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1118,7 +1163,7 @@
     "run_usage": "Author future higher-than-crossbowman-speed add-on/stat-editor variant; prepared separate run, not enabled or deployed here.",
     "runtime_deployment": "Not changed by art review",
     "native_speed_tier": 2,
-    "timing_note": "Default Crossbowman walk1.2s unchanged. Separate full sprint2/3s native, GIF670ms quantized, future high-speed stat-editor selector/root binding still pending.",
+    "timing_note": "Default Crossbowman walk1.2s unchanged. Separate author-approved R45 sprint2/3s native, GIF660ms quantized; future high-speed stat-editor selector/root binding still pending.",
     "walk_cycle_s": 1.2,
     "run_preview_cycle_s": 0.6666666666666666,
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
@@ -1204,6 +1249,23 @@
     },
     "quiver_rear_offset_m": 0,
     "scope_samples": 129,
-    "unchanged": "All other locals, wrists/fingers, actual hips/legs, cadence, walking and original native assets/attachments; original current-gear adapter required."
+    "unchanged": "All other locals, wrists/fingers, actual hips/legs, cadence, walking and original native assets/attachments; original current-gear adapter required.",
+    "author_review": "approved"
+  },
+  "approved_sprint": {
+    "date": "2026-10-04",
+    "action": "Sentinel_Sprint_R45",
+    "review": "review/sprint_smooth_swing_r45",
+    "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
+    "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+    "source_review_commit": "cb246a62",
+    "preview": {
+      "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
+      "sha256": "dd6c4a997744bf83e33836502f17d2ba73e55e98032b58c747d7bf4d185c7743",
+      "duration_ms": 660
+    },
+    "author_words": "Good, I like it. Next animatoin!",
+    "status": "author_approved",
+    "scope": "Approval of the displayed complete R45 sprint with current appearance. Walking and other actions retain their own review status; carrier speed/root calibration, sprites, installation and live-game acceptance remain separate."
   }
 }

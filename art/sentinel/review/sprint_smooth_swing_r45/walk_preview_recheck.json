@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-04",
+  "action": "Sentinel_Walk_R41",
+  "candidate": "D:/CodexArtReviews/sentinel_locomotion_r41/Sentinel_Locomotion_R41.blend",
+  "candidate_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
+  "status": "ready_for_author_final_visual_verdict",
+  "motion_edited": false,
+  "reviewer": "Codex reinspection of all32 decoded phases in front,left,right,rear,quarter and game views",
+  "preview": {
+    "path": "D:\\CodexArtReviews\\sentinel_locomotion_r41\\sentinel_walk_r41.gif",
+    "sha256": "632327d28260601b87b551ab6cdf6bfaddfd94a8268edd999c1d469a95abdddc",
+    "views": [
+      "quarter",
+      "right"
+    ],
+    "duration_ms": 1200
+  },
+  "verification": [
+    "All seven GIF hashes match the original R41 media receipt; all six views and paired display decode to32phases and1.2seconds.",
+    "R41 recorded equipped contacts_pass at129poses; reused that audit, no new Blender pose/contact run.",
+    "Native protected asset, material and mount snapshots in R41/R45 are equal. Approved R45 also preserved every earlier action, including R41 walking.",
+    "Opened all six full decoded sheets, including entry/recovery/loop neighborhoods. Walk correction remains pending the author; sprint approval is separate."
+  ],
+  "limitations": "Saved evidence consistency and complete decoded visual reinspection; no newly authored motion, continuous contacts or live-game acceptance."
+}
