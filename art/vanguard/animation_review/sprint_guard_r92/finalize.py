@@ -5,6 +5,10 @@ HERE=Path(__file__).resolve().parent;REPO=HERE.parents[3]
 def read(p):return json.loads(p.read_text())
 def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
 m=read(HERE/'manifest.json');assert hashlib.sha256(Path(m['scene']).read_bytes()).hexdigest()==m['sha256']
+if (HERE/'approval.json').exists():
+ assert read(HERE/'approval.json')['scene_sha256']==m['sha256']
+ print('Existing author approval retained; refusing to reset this approved preview to pending.')
+ raise SystemExit(0)
 names=('ground_clearance.json','source_motion_checks.json','saved_checks.json','leg_contact_checks.json','scoped_preservation.json','media_review.json');checks={n:read(HERE/n) for n in names}
 assert all(d['sha256']==m['sha256'] for d in checks.values())
 assert checks['source_motion_checks.json']['maximum_matrix_error']<3e-5 and checks['source_motion_checks.json']['protected_local_maximum_error']<3e-5

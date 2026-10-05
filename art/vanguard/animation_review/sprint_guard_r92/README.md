@@ -15,7 +15,7 @@ Reproduction, from repository root (all Blender jobs headless):
 
 `setup_review.py` was the one-time helper initializer; it refuses to overwrite existing helpers. Do not rerun it. `source_capture.json` captures the exact R91 source action for independent scoped checks. Keep source scenes immutable.
 
-Actual measurements and reviewed previews are in the manifest and adjacent reports. Surface sampling does not certify continuous collision or universal anatomical validity. This candidate requires author review. R90 walking and all earlier actions remain unchanged; no native-rig migration, sprite export or game installation in this round.
+Actual measurements and reviewed previews are in the manifest and adjacent reports. Surface sampling does not certify continuous collision or universal anatomical validity. The author approved this complete sprint preview: "That's good. Next animation"; exact scene/commit evidence is in `approval.json`. R90 walking and all earlier actions remain unchanged; no native-rig migration, sprite export or game installation in this round.
 
 Saved-scene measurements: trunk forward pitch changed from 40.09–47.02° to 24.09–31.02°. Shield/forearm rotational excursion changed from 47.31° to 9.46°. Across 129 samples, protected local-transform error is under 1.8e-7 and pelvis/leg world-matrix error under 7.8e-7. The independent 81-pose equipped checks found no tested surface crossings; sword/shield minimum floor clearances are 0.272/0.158 model world units. Authored geometry (84 meshes), materials (87), images (44) and original native rig (70 bones) match exactly.
 

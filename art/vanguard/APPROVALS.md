@@ -18,3 +18,13 @@ tracker (art/NIGHT_2026-09-27.md) and the receipts; the owner (OWNERS.md) keeps 
 
 In-game ACCEPTED verdicts: none recorded here yet. The author judged look 2 "looks good" from the
 sheet (2026-09-27); nothing above has an in-game acceptance row in ISSUES.md.
+
+## Current-model 3D review, 2026-10-04
+
+These approvals concern displayed motion on the revised armor/helmet, not the legacy installed atlas.
+
+| Action | State | Frozen review | Author evidence | Remaining |
+|---|---|---|---|---|
+| Sword/shield walk | 3D-APPROVED | animation_review/walk_r90/manifest.json, scene SHA256 2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d | "Good! Next!" | Native migration, export and in-game review |
+| Sword/shield sprint | 3D-APPROVED | animation_review/sprint_guard_r92/approval.json, scene SHA256 83eed1e2e9a8df758afa9ddfd294ced5f55f33ff1c06c76c58e53947a2b69e17; review commit 88e75a6a | "That's good. Next animation" | Native migration, export and in-game review |
+| Ladder climb, shield on back and sword sheathed | PROPOSED; complete 3D candidate ready for review | animation_review/ladder_r93/manifest.json | Next action after approved sprint; 97 equipped samples and exact original asset preservation pass | Author verdict, native migration, export and in-game review |
