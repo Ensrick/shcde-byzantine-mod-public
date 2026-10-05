@@ -1,0 +1,59 @@
+{
+  "candidate_sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421",
+  "media": {
+    "front": {
+      "path": "sentinel_axe_sweep_front_r53.gif",
+      "sha256": "5f2e99ba7052d6d2c1de616ca65f9cf81d96e1d205077b117ad686c02fb4fef3",
+      "decoded_frames": 44,
+      "duration_ms": 2200,
+      "sheet": "decoded_front_complete.jpg"
+    },
+    "right": {
+      "path": "sentinel_axe_sweep_right_r53.gif",
+      "sha256": "9ef21f4aea0df41fe91e3afa094940bf72cf0fed52bf0725da9ed9184e0075f5",
+      "decoded_frames": 44,
+      "duration_ms": 2200,
+      "sheet": "decoded_right_complete.jpg"
+    },
+    "left": {
+      "path": "sentinel_axe_sweep_left_r53.gif",
+      "sha256": "1707bd798030f324abf059d61fa1d4bae283211a4d5558847b9bf436f6c05c2b",
+      "decoded_frames": 44,
+      "duration_ms": 2200,
+      "sheet": "decoded_left_complete.jpg"
+    },
+    "rear": {
+      "path": "sentinel_axe_sweep_rear_r53.gif",
+      "sha256": "f4996623e1d8c1e0807e3f043c003ace4011d09eae4f5ccda3eaea801fe4e103",
+      "decoded_frames": 44,
+      "duration_ms": 2200,
+      "sheet": "decoded_rear_complete.jpg"
+    },
+    "quarter": {
+      "path": "sentinel_axe_sweep_quarter_r53.gif",
+      "sha256": "1878e6a0f82a793aba5c5f881e164d274244e1e7f0881e7ef2f3e2f5a697e945",
+      "decoded_frames": 44,
+      "duration_ms": 2200,
+      "sheet": "decoded_quarter_complete.jpg"
+    },
+    "game": {
+      "path": "sentinel_axe_sweep_game_r53.gif",
+      "sha256": "922acb42bdc63c0e9a3a430fede8325f98b01a1e9f94762011aff27f91f7016d",
+      "decoded_frames": 44,
+      "duration_ms": 2200,
+      "sheet": "decoded_game_complete.jpg"
+    },
+    "pair": {
+      "path": "sentinel_axe_sweep_r53.gif",
+      "sha256": "f38b86cb3c4396c101445aa89c897b499caa48345f2a6084e06bfe1d82be5dca",
+      "duration_ms": 2200
+    },
+    "vs_vanguard": {
+      "path": "sentinel_vs_vanguard_r53.gif",
+      "sha256": "a0b80fbe8429b95ddd762d5735b6689e35a4607e4880713d4e1eeffaf220ff4c",
+      "source": "vanguard_longer_accelerating_cut_threequarter.gif",
+      "source_sha256": "66f8b367e8ae0517e8c7d537ce95a625e8d29c23810e54587497f9c9c592e3d6"
+    }
+  },
+  "coverage": "44 saved-action phases per view, uniform 50 ms; GIFs re-decoded and frame count/duration asserted. Static decoded sheets need inspection; not live game playback."
+}

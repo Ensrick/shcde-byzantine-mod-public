@@ -1875,10 +1875,28 @@
   "belt_axe": {
     "date": "2026-10-05",
     "author_words": "That axe also needs to hang from his belt right side front when the bow is out",
-    "status": "proposed_pending_author_review",
+    "status": "position_choice_pending (A 48 / B 54 / C 66 deg sent)",
     "review": "review/belt_axe_r52",
     "carry": "42 deg round the waist from front, head over the belt, bit forward, haft raked 15 deg back; belt-held via cuirass anchor",
     "previews": "D:/CodexArtReviews/sentinel_belt_axe_r52/ (idle stills, walk, R27 level shot)",
     "open": "sprint R45 not solved; native bake and sprite export pending"
+  },
+  "horizontal_swing": {
+    "date": "2026-10-05",
+    "author_words": "now a horizontal swing, we have done this too for the vanguard",
+    "status": "proposed_pending_author_review",
+    "review": "review/axe_sweep_r53",
+    "action": "Sentinel_Axe_Sweep_R53",
+    "native_candidate": "D:/CodexArtReviews/sentinel_axe_sweep_r53/Sentinel_Axe_Sweep_R53.blend",
+    "native_candidate_sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421",
+    "motion_source": "Vanguard_Longer_Accelerating_Cut_R69",
+    "role": "second melee attack (alternate carrier block)"
+  },
+  "axe_size": {
+    "date": "2026-10-05",
+    "scale": 0.75,
+    "author_words": "Excellent (after the 75% size comparison)",
+    "helper": "review/belt_axe_r52/axe_scale.py",
+    "status": "accepted_in_review; gear module not yet changed"
   }
 }
