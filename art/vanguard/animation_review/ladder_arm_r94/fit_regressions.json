@@ -1,0 +1,19 @@
+{
+  "scope": "Retained actual rejected diagnostic results; no author verdict inferred",
+  "coarse_curve_candidate": {
+    "scene": "D:/Codex-art-work/shcde-byzantine-mod/vanguard-ladder-arm-r94/curve_preserved/vanguard_ladder_arm_r94.blend",
+    "sha256": "f806e52aac2bad13289894cca25207e7aea7b8c46f3ca07d7495a02aecabef45",
+    "log": "art/varangian/_scratch/logs/r94_retained_source_checks.err",
+    "rejection": "Halfway between three-frame keys, hand position/orientation deviated from fitted target",
+    "maximum_protected_local_error": 0,
+    "maximum_grip_target_error_m": 0.0032568320728354042,
+    "maximum_hand_orientation_error_deg": 0.9851556433096683,
+    "correction": "Denser arm-only fitting and finer independent between-key sampling; unchanged original curve data and tolerances"
+  },
+  "missing_saved_source_action": {
+    "sha256": "14f6b038858e315630a3343389a321b92c2a4645003852facd7ed55a04d63e4e",
+    "log": "art/varangian/_scratch/logs/r94_curve_checks.err",
+    "rejection": "Unused source action pruned when saving; saved comparison coverage absent",
+    "correction": "Retain original copied action with use_fake_user=True and require it on reopen"
+  }
+}

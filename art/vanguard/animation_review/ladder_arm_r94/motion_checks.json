@@ -1,0 +1,5399 @@
+{
+  "sha256": "45e29d189196e2fb5a9c8399610edbecef24d7e43e57094b263ee94473f48c9b",
+  "protected_fcurve_count": 648,
+  "protected_fcurves_exact": true,
+  "samples": 769,
+  "maximum_protected_local_error": 0,
+  "maximum_grip_target_error_m": 0.0008173281823706975,
+  "maximum_hand_orientation_error_deg": 0.24066259585947197,
+  "elbow_lowering_range_m": [
+    0.11405730331743769,
+    0.1661039452982327
+  ],
+  "rows": [
+    {
+      "frame": 1.0,
+      "elbow_lowering_m": 0.1400138924016563,
+      "grip_target_error_m": 1.2377834115800373e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 1.375,
+      "elbow_lowering_m": 0.14010761473737698,
+      "grip_target_error_m": 0.0003438475463115185,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 1.75,
+      "elbow_lowering_m": 0.14072769598478008,
+      "grip_target_error_m": 1.2489448945403256e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 2.125,
+      "elbow_lowering_m": 0.1411481416547673,
+      "grip_target_error_m": 9.206084394060725e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 2.5,
+      "elbow_lowering_m": 0.14142079200112878,
+      "grip_target_error_m": 1.210576058124894e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 2.875,
+      "elbow_lowering_m": 0.14174059336564415,
+      "grip_target_error_m": 2.4618708265488786e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 3.25,
+      "elbow_lowering_m": 0.14209350092303907,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 3.625,
+      "elbow_lowering_m": 0.14242730519098679,
+      "grip_target_error_m": 6.629861372045384e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 4.0,
+      "elbow_lowering_m": 0.14274571498972044,
+      "grip_target_error_m": 1.257802770743827e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 4.375,
+      "elbow_lowering_m": 0.14306280724559173,
+      "grip_target_error_m": 1.8211755170123479e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 4.75,
+      "elbow_lowering_m": 0.1433775380250868,
+      "grip_target_error_m": 1.3181422660465637e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 5.125,
+      "elbow_lowering_m": 0.14368623055182805,
+      "grip_target_error_m": 3.240788455446295e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 5.5,
+      "elbow_lowering_m": 0.1439890960503849,
+      "grip_target_error_m": 1.2731557704981462e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 5.875,
+      "elbow_lowering_m": 0.1442871709239011,
+      "grip_target_error_m": 1.6408201713521212e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 6.25,
+      "elbow_lowering_m": 0.14458035797648083,
+      "grip_target_error_m": 2.9802322387695312e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 6.625,
+      "elbow_lowering_m": 0.14486842545604617,
+      "grip_target_error_m": 1.292627421982398e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 7.0,
+      "elbow_lowering_m": 0.14515147464463318,
+      "grip_target_error_m": 1.4919776018337002e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 7.375,
+      "elbow_lowering_m": 0.14542938656473225,
+      "grip_target_error_m": 1.645887049613485e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 7.75,
+      "elbow_lowering_m": 0.1457024080611795,
+      "grip_target_error_m": 4.2146848510894035e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 8.125,
+      "elbow_lowering_m": 0.14597042714881958,
+      "grip_target_error_m": 9.06402249678704e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 8.5,
+      "elbow_lowering_m": 0.14623342533449346,
+      "grip_target_error_m": 1.1076084336130698e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 8.875,
+      "elbow_lowering_m": 0.1464912838855721,
+      "grip_target_error_m": 2.356080457693621e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 9.25,
+      "elbow_lowering_m": 0.14674436515738165,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 9.625,
+      "elbow_lowering_m": 0.14699288891755558,
+      "grip_target_error_m": 7.339861869949306e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 10.0,
+      "elbow_lowering_m": 0.14723583598427403,
+      "grip_target_error_m": 1.1944189326376765e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 10.375,
+      "elbow_lowering_m": 0.14747284327666765,
+      "grip_target_error_m": 2.957270499899744e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 10.75,
+      "elbow_lowering_m": 0.1477072225727296,
+      "grip_target_error_m": 2.1542358837725164e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 11.125,
+      "elbow_lowering_m": 0.14793967449686907,
+      "grip_target_error_m": 1.0668117931937192e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 11.5,
+      "elbow_lowering_m": 0.14815926986723582,
+      "grip_target_error_m": 1.2310379476739693e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 11.875,
+      "elbow_lowering_m": 0.14836268694374155,
+      "grip_target_error_m": 3.975279602635895e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 12.25,
+      "elbow_lowering_m": 0.14859157842574877,
+      "grip_target_error_m": 1.6924465733171325e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 12.625,
+      "elbow_lowering_m": 0.1488573360618073,
+      "grip_target_error_m": 0.00014803221903752898,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 13.0,
+      "elbow_lowering_m": 0.14900440316566943,
+      "grip_target_error_m": 1.5857664237762066e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 13.375,
+      "elbow_lowering_m": 0.14926031343333346,
+      "grip_target_error_m": 7.859763494372835e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 13.75,
+      "elbow_lowering_m": 0.14940164208034723,
+      "grip_target_error_m": 1.4466410755327046e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 14.125,
+      "elbow_lowering_m": 0.1495836464535465,
+      "grip_target_error_m": 2.126496598685937e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 14.5,
+      "elbow_lowering_m": 0.14979499452163658,
+      "grip_target_error_m": 1.55572690202453e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 14.875,
+      "elbow_lowering_m": 0.14999432779119193,
+      "grip_target_error_m": 5.5481967944519544e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 15.25,
+      "elbow_lowering_m": 0.15018458036985383,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 15.625,
+      "elbow_lowering_m": 0.1503769078167947,
+      "grip_target_error_m": 1.6083593029471415e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 16.0,
+      "elbow_lowering_m": 0.15057038887241792,
+      "grip_target_error_m": 1.1662003280593849e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 16.375,
+      "elbow_lowering_m": 0.15076197318615936,
+      "grip_target_error_m": 4.056292053704321e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 16.75,
+      "elbow_lowering_m": 0.15095209849458513,
+      "grip_target_error_m": 1.4370159448672764e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 17.125,
+      "elbow_lowering_m": 0.15114156722283756,
+      "grip_target_error_m": 2.0390647923058285e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 17.5,
+      "elbow_lowering_m": 0.15133016561915458,
+      "grip_target_error_m": 1.228781230931777e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 17.875,
+      "elbow_lowering_m": 0.15151797803860712,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 18.25,
+      "elbow_lowering_m": 0.15170447844426205,
+      "grip_target_error_m": 1.3348812510944096e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 18.625,
+      "elbow_lowering_m": 0.15189020571924683,
+      "grip_target_error_m": 6.143906154658885e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 19.0,
+      "elbow_lowering_m": 0.15207482010869855,
+      "grip_target_error_m": 1.454295314546163e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 19.375,
+      "elbow_lowering_m": 0.15225868188940161,
+      "grip_target_error_m": 1.3265381615433736e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 19.75,
+      "elbow_lowering_m": 0.15244119375075327,
+      "grip_target_error_m": 5.21540641784668e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 20.125,
+      "elbow_lowering_m": 0.15262306217491206,
+      "grip_target_error_m": 1.2310379476739693e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 20.5,
+      "elbow_lowering_m": 0.15280370395085008,
+      "grip_target_error_m": 3.332000937312528e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 20.875,
+      "elbow_lowering_m": 0.15298348463127986,
+      "grip_target_error_m": 1.8907453925087333e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 21.25,
+      "elbow_lowering_m": 0.1531623737510981,
+      "grip_target_error_m": 1.739355553676002e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 21.625,
+      "elbow_lowering_m": 0.1533405541379369,
+      "grip_target_error_m": 3.2791020102300326e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 22.0,
+      "elbow_lowering_m": 0.1535170048096477,
+      "grip_target_error_m": 1.257802770743827e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 22.375,
+      "elbow_lowering_m": 0.153691616959041,
+      "grip_target_error_m": 1.4374987320285095e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 22.75,
+      "elbow_lowering_m": 0.15386786481137316,
+      "grip_target_error_m": 3.725290298461914e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 23.125,
+      "elbow_lowering_m": 0.15404657943827882,
+      "grip_target_error_m": 5.214985975280189e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 23.5,
+      "elbow_lowering_m": 0.154214479856575,
+      "grip_target_error_m": 1.423431424389988e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 23.875,
+      "elbow_lowering_m": 0.1543678002189015,
+      "grip_target_error_m": 1.9621888723270317e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 24.25,
+      "elbow_lowering_m": 0.15455735948257043,
+      "grip_target_error_m": 1.3758380198940178e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 24.625,
+      "elbow_lowering_m": 0.15479685175030733,
+      "grip_target_error_m": 7.289043432788827e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 25.0,
+      "elbow_lowering_m": 0.15489618427356877,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 25.375,
+      "elbow_lowering_m": 0.15486222482757883,
+      "grip_target_error_m": 0.00014966790393979249,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 25.75,
+      "elbow_lowering_m": 0.15469050815498786,
+      "grip_target_error_m": 1.1920928955078125e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 26.125,
+      "elbow_lowering_m": 0.15456830079701223,
+      "grip_target_error_m": 4.0034365642187294e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 26.5,
+      "elbow_lowering_m": 0.1544817256665747,
+      "grip_target_error_m": 1.4975481660844222e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 26.875,
+      "elbow_lowering_m": 0.15438118674583756,
+      "grip_target_error_m": 1.0788700545360297e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 27.25,
+      "elbow_lowering_m": 0.15427009180785745,
+      "grip_target_error_m": 1.3265381615433736e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 27.625,
+      "elbow_lowering_m": 0.15416192378624416,
+      "grip_target_error_m": 2.8095308612791456e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 28.0,
+      "elbow_lowering_m": 0.154055519687872,
+      "grip_target_error_m": 1.666000468656264e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 28.375,
+      "elbow_lowering_m": 0.15394748888528642,
+      "grip_target_error_m": 7.275674114068569e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 28.75,
+      "elbow_lowering_m": 0.15383795263561095,
+      "grip_target_error_m": 4.470348358154297e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 29.125,
+      "elbow_lowering_m": 0.1537280137087626,
+      "grip_target_error_m": 2.1400163496054816e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 29.5,
+      "elbow_lowering_m": 0.1536175090670015,
+      "grip_target_error_m": 2.6863450374185958e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 29.875,
+      "elbow_lowering_m": 0.15350613482076625,
+      "grip_target_error_m": 9.06402249678704e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 30.25,
+      "elbow_lowering_m": 0.15339395219393667,
+      "grip_target_error_m": 1.7201001019202465e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 30.625,
+      "elbow_lowering_m": 0.15328104224467975,
+      "grip_target_error_m": 2.6151431761360534e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 31.0,
+      "elbow_lowering_m": 0.15316755247033476,
+      "grip_target_error_m": 1.4975481660844222e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 31.375,
+      "elbow_lowering_m": 0.15305305121281676,
+      "grip_target_error_m": 2.568019619526578e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 31.75,
+      "elbow_lowering_m": 0.15293800358928655,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 32.125,
+      "elbow_lowering_m": 0.15282228283642474,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 32.5,
+      "elbow_lowering_m": 0.15270551889868123,
+      "grip_target_error_m": 1.2036781326982014e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 32.875,
+      "elbow_lowering_m": 0.15258827177815637,
+      "grip_target_error_m": 2.666641796853137e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 33.25,
+      "elbow_lowering_m": 0.1524703141600241,
+      "grip_target_error_m": 1.4370159448672764e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 33.625,
+      "elbow_lowering_m": 0.15235204349516196,
+      "grip_target_error_m": 7.200900385723853e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 34.0,
+      "elbow_lowering_m": 0.15223228723904025,
+      "grip_target_error_m": 4.012260442327338e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 34.375,
+      "elbow_lowering_m": 0.15211111703039037,
+      "grip_target_error_m": 2.6760448547414924e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 34.75,
+      "elbow_lowering_m": 0.1519912413604585,
+      "grip_target_error_m": 1.3838839248572819e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 35.125,
+      "elbow_lowering_m": 0.15187332387972718,
+      "grip_target_error_m": 9.841382197383706e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 35.5,
+      "elbow_lowering_m": 0.15174714644366416,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 35.875,
+      "elbow_lowering_m": 0.1516101562041725,
+      "grip_target_error_m": 3.694927337442676e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 36.25,
+      "elbow_lowering_m": 0.1515003690712855,
+      "grip_target_error_m": 1.7881393432617188e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 36.625,
+      "elbow_lowering_m": 0.15142749409310596,
+      "grip_target_error_m": 0.00013730452926371568,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 37.0,
+      "elbow_lowering_m": 0.15125051047796356,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 37.375,
+      "elbow_lowering_m": 0.15140641172863267,
+      "grip_target_error_m": 0.0001680170490658832,
+      "hand_orientation_error_deg": 0.08846931922527276,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 37.75,
+      "elbow_lowering_m": 0.15138631928643154,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 38.125,
+      "elbow_lowering_m": 0.1514275555129716,
+      "grip_target_error_m": 4.537949437238808e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 38.5,
+      "elbow_lowering_m": 0.15151376029593422,
+      "grip_target_error_m": 1.2731557704981462e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 38.875,
+      "elbow_lowering_m": 0.1515805799757013,
+      "grip_target_error_m": 1.2322649921173126e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 39.25,
+      "elbow_lowering_m": 0.15163256256473456,
+      "grip_target_error_m": 1.7201001019202465e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 39.625,
+      "elbow_lowering_m": 0.15168668582816291,
+      "grip_target_error_m": 3.242843272384511e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 40.0,
+      "elbow_lowering_m": 0.15174227136625618,
+      "grip_target_error_m": 1.3657139822709083e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 40.375,
+      "elbow_lowering_m": 0.1517942476723131,
+      "grip_target_error_m": 9.425794266035524e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 40.75,
+      "elbow_lowering_m": 0.15184298016372733,
+      "grip_target_error_m": 1.5359765386647212e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 41.125,
+      "elbow_lowering_m": 0.15188977352528532,
+      "grip_target_error_m": 2.3806907696530905e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 41.5,
+      "elbow_lowering_m": 0.1519346070779034,
+      "grip_target_error_m": 2.5506679368948475e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 41.875,
+      "elbow_lowering_m": 0.15197658597706765,
+      "grip_target_error_m": 1.7265424469495516e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 42.25,
+      "elbow_lowering_m": 0.15201615999947402,
+      "grip_target_error_m": 2.076828459615462e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 42.625,
+      "elbow_lowering_m": 0.15205345000085196,
+      "grip_target_error_m": 1.257802770743827e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 43.0,
+      "elbow_lowering_m": 0.15208824278852695,
+      "grip_target_error_m": 6.143906154658885e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 43.375,
+      "elbow_lowering_m": 0.15212049725106647,
+      "grip_target_error_m": 9.335550730035951e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 43.75,
+      "elbow_lowering_m": 0.15215021961049224,
+      "grip_target_error_m": 1.6118070224511577e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 44.125,
+      "elbow_lowering_m": 0.1521773123465333,
+      "grip_target_error_m": 1.8491854736195292e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 44.5,
+      "elbow_lowering_m": 0.15220178729209977,
+      "grip_target_error_m": 1.5359765386647212e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 44.875,
+      "elbow_lowering_m": 0.1522239547896027,
+      "grip_target_error_m": 2.4620758953479386e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 45.25,
+      "elbow_lowering_m": 0.1522429953538751,
+      "grip_target_error_m": 4.470348358154297e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 45.625,
+      "elbow_lowering_m": 0.152258840958996,
+      "grip_target_error_m": 6.192951992844449e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 46.0,
+      "elbow_lowering_m": 0.15227342493994955,
+      "grip_target_error_m": 1.2644054553268208e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 46.375,
+      "elbow_lowering_m": 0.15228784887931157,
+      "grip_target_error_m": 2.3406802628875762e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 46.75,
+      "elbow_lowering_m": 0.15229335661737187,
+      "grip_target_error_m": 1.3265381615433736e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 47.125,
+      "elbow_lowering_m": 0.15228737310134832,
+      "grip_target_error_m": 8.587197364899068e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 47.5,
+      "elbow_lowering_m": 0.15230188168626313,
+      "grip_target_error_m": 6.869095904598301e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 47.875,
+      "elbow_lowering_m": 0.1523453215049253,
+      "grip_target_error_m": 3.219336819062929e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 48.25,
+      "elbow_lowering_m": 0.1522991918801777,
+      "grip_target_error_m": 1.2489448945403256e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 48.625,
+      "elbow_lowering_m": 0.15213126643710417,
+      "grip_target_error_m": 0.00011977172212166978,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 49.0,
+      "elbow_lowering_m": 0.1522850475142521,
+      "grip_target_error_m": 3.332000937312528e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 49.375,
+      "elbow_lowering_m": 0.15256989560137235,
+      "grip_target_error_m": 0.000124416009269935,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 49.75,
+      "elbow_lowering_m": 0.1531411896565995,
+      "grip_target_error_m": 1.4389461216202353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 50.125,
+      "elbow_lowering_m": 0.1536079900442875,
+      "grip_target_error_m": 3.318872312369195e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 50.5,
+      "elbow_lowering_m": 0.1539979696908631,
+      "grip_target_error_m": 1.5910086411284374e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 50.875,
+      "elbow_lowering_m": 0.1544163196736843,
+      "grip_target_error_m": 8.838979577815989e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 51.25,
+      "elbow_lowering_m": 0.15485537107409053,
+      "grip_target_error_m": 2.7516760397880357e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 51.625,
+      "elbow_lowering_m": 0.15528701766171382,
+      "grip_target_error_m": 2.317166500640854e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 52.0,
+      "elbow_lowering_m": 0.1557133819757519,
+      "grip_target_error_m": 2.6749555872404934e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 52.375,
+      "elbow_lowering_m": 0.1561415818130465,
+      "grip_target_error_m": 7.636027321409558e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 52.75,
+      "elbow_lowering_m": 0.1565715744665206,
+      "grip_target_error_m": 2.928561569308273e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 53.125,
+      "elbow_lowering_m": 0.1570009697281911,
+      "grip_target_error_m": 2.430305843099965e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 53.5,
+      "elbow_lowering_m": 0.15743009366828575,
+      "grip_target_error_m": 6.006850114687196e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 53.875,
+      "elbow_lowering_m": 0.1578595664570357,
+      "grip_target_error_m": 2.7069303579009994e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 54.25,
+      "elbow_lowering_m": 0.15828878718239814,
+      "grip_target_error_m": 6.143906154658885e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 54.625,
+      "elbow_lowering_m": 0.1587180973459783,
+      "grip_target_error_m": 1.4389461216202353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 55.0,
+      "elbow_lowering_m": 0.1591473769051921,
+      "grip_target_error_m": 1.4901161193847656e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 55.375,
+      "elbow_lowering_m": 0.1595766342929411,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 55.75,
+      "elbow_lowering_m": 0.1600061033006293,
+      "grip_target_error_m": 1.7772406998092776e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 56.125,
+      "elbow_lowering_m": 0.16043531243477016,
+      "grip_target_error_m": 1.228781230931777e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 56.5,
+      "elbow_lowering_m": 0.1608643306155128,
+      "grip_target_error_m": 1.4370159448672764e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 56.875,
+      "elbow_lowering_m": 0.16129298053435592,
+      "grip_target_error_m": 6.539980277010333e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 57.25,
+      "elbow_lowering_m": 0.1617221568067314,
+      "grip_target_error_m": 2.4755668231600746e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 57.625,
+      "elbow_lowering_m": 0.16215190946503588,
+      "grip_target_error_m": 2.2209854591061153e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 58.0,
+      "elbow_lowering_m": 0.16257945775220461,
+      "grip_target_error_m": 1.343172518709298e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 58.375,
+      "elbow_lowering_m": 0.16300388189262227,
+      "grip_target_error_m": 8.108494624408278e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 58.75,
+      "elbow_lowering_m": 0.16343616399953453,
+      "grip_target_error_m": 1.9443017766922547e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 59.125,
+      "elbow_lowering_m": 0.1638793951522488,
+      "grip_target_error_m": 3.0763959744680495e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 59.5,
+      "elbow_lowering_m": 0.16429204644057238,
+      "grip_target_error_m": 6.006850114687196e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 59.875,
+      "elbow_lowering_m": 0.1646631215823331,
+      "grip_target_error_m": 0.00011370218052081382,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 60.25,
+      "elbow_lowering_m": 0.16514707752858993,
+      "grip_target_error_m": 2.0047462056687042e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 60.625,
+      "elbow_lowering_m": 0.16578522917943506,
+      "grip_target_error_m": 0.0004241463370691231,
+      "hand_orientation_error_deg": 0.06852804166478502,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 61.0,
+      "elbow_lowering_m": 0.16600075157557326,
+      "grip_target_error_m": 1.0133885226201597e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 61.375,
+      "elbow_lowering_m": 0.1661039452982327,
+      "grip_target_error_m": 0.0003304587971735996,
+      "hand_orientation_error_deg": 0.03956468118525214,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 61.75,
+      "elbow_lowering_m": 0.1659908595583004,
+      "grip_target_error_m": 1.6049041769309353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 62.125,
+      "elbow_lowering_m": 0.1659541684719934,
+      "grip_target_error_m": 8.838225693824074e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 62.5,
+      "elbow_lowering_m": 0.1659722067383238,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 62.875,
+      "elbow_lowering_m": 0.16596725773168464,
+      "grip_target_error_m": 2.3583120227203038e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 63.25,
+      "elbow_lowering_m": 0.1659448821763707,
+      "grip_target_error_m": 8.024520884654677e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 63.625,
+      "elbow_lowering_m": 0.16592594581237208,
+      "grip_target_error_m": 6.051582450634852e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 64.0,
+      "elbow_lowering_m": 0.1659086557979168,
+      "grip_target_error_m": 1.341104507446289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 64.375,
+      "elbow_lowering_m": 0.16588791316030704,
+      "grip_target_error_m": 1.7533418249694092e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 64.75,
+      "elbow_lowering_m": 0.1658637338067548,
+      "grip_target_error_m": 1.7772406998092776e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 65.125,
+      "elbow_lowering_m": 0.16583792594495228,
+      "grip_target_error_m": 3.1043092393874615e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 65.5,
+      "elbow_lowering_m": 0.16581003573842024,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 65.875,
+      "elbow_lowering_m": 0.16577985774458903,
+      "grip_target_error_m": 2.443972150513042e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 66.25,
+      "elbow_lowering_m": 0.16574727319862737,
+      "grip_target_error_m": 7.77863451012265e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 66.625,
+      "elbow_lowering_m": 0.165712604270305,
+      "grip_target_error_m": 1.2036781326982014e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 67.0,
+      "elbow_lowering_m": 0.16567551711527606,
+      "grip_target_error_m": 4.712160915387242e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 67.375,
+      "elbow_lowering_m": 0.16563648931046482,
+      "grip_target_error_m": 1.284009809763289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 67.75,
+      "elbow_lowering_m": 0.16559513477010912,
+      "grip_target_error_m": 2.385349660155493e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 68.125,
+      "elbow_lowering_m": 0.16555153078658205,
+      "grip_target_error_m": 3.6010283153040923e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 68.5,
+      "elbow_lowering_m": 0.16550551741525693,
+      "grip_target_error_m": 5.819089469244073e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 68.875,
+      "elbow_lowering_m": 0.16545720116438212,
+      "grip_target_error_m": 4.85203866814522e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 69.25,
+      "elbow_lowering_m": 0.1654072804886948,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 69.625,
+      "elbow_lowering_m": 0.16535571695819085,
+      "grip_target_error_m": 1.9147847180615676e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 70.0,
+      "elbow_lowering_m": 0.16529957376959692,
+      "grip_target_error_m": 2.4177105336767364e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 70.375,
+      "elbow_lowering_m": 0.1652385391175497,
+      "grip_target_error_m": 6.323734871445402e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 70.75,
+      "elbow_lowering_m": 0.16518307363997753,
+      "grip_target_error_m": 2.1073424255447017e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 71.125,
+      "elbow_lowering_m": 0.16513663991970895,
+      "grip_target_error_m": 2.4462905530641316e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 71.5,
+      "elbow_lowering_m": 0.16505745207354838,
+      "grip_target_error_m": 3.332000937312528e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 71.875,
+      "elbow_lowering_m": 0.16493473159220606,
+      "grip_target_error_m": 9.09003959823065e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 72.25,
+      "elbow_lowering_m": 0.16492286660447508,
+      "grip_target_error_m": 1.519626234052415e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 72.625,
+      "elbow_lowering_m": 0.16506278705283073,
+      "grip_target_error_m": 0.00033863800869830276,
+      "hand_orientation_error_deg": 0.03956468118525214,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 73.0,
+      "elbow_lowering_m": 0.16477918191037588,
+      "grip_target_error_m": 0.0,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 73.375,
+      "elbow_lowering_m": 0.1638882118337115,
+      "grip_target_error_m": 0.0004881407801658471,
+      "hand_orientation_error_deg": 0.08846931922527276,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 73.75,
+      "elbow_lowering_m": 0.16253500620031325,
+      "grip_target_error_m": 3.332000937312528e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 74.125,
+      "elbow_lowering_m": 0.1613373580252142,
+      "grip_target_error_m": 0.00013062221677563138,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 74.5,
+      "elbow_lowering_m": 0.16025028804957198,
+      "grip_target_error_m": 1.2128666487410446e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 74.875,
+      "elbow_lowering_m": 0.159109242249865,
+      "grip_target_error_m": 3.494545651376059e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 75.25,
+      "elbow_lowering_m": 0.15792646230960372,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 75.625,
+      "elbow_lowering_m": 0.15674610669534972,
+      "grip_target_error_m": 9.394165820921801e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 76.0,
+      "elbow_lowering_m": 0.15556502398483485,
+      "grip_target_error_m": 1.3738191809196602e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 76.375,
+      "elbow_lowering_m": 0.15437165133636788,
+      "grip_target_error_m": 2.5706554586668858e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 76.75,
+      "elbow_lowering_m": 0.15316730687384805,
+      "grip_target_error_m": 2.5636927089222153e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 77.125,
+      "elbow_lowering_m": 0.15195513913947634,
+      "grip_target_error_m": 5.301966331797002e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 77.5,
+      "elbow_lowering_m": 0.1507349834449122,
+      "grip_target_error_m": 4.2146848510894035e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 77.875,
+      "elbow_lowering_m": 0.14950640363016904,
+      "grip_target_error_m": 2.481166393361496e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 78.25,
+      "elbow_lowering_m": 0.14826948282900537,
+      "grip_target_error_m": 1.4901161193847656e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 78.625,
+      "elbow_lowering_m": 0.1470249328342934,
+      "grip_target_error_m": 8.688795409866125e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 79.0,
+      "elbow_lowering_m": 0.14577263453919165,
+      "grip_target_error_m": 1.2489448945403256e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 79.375,
+      "elbow_lowering_m": 0.1445129829990024,
+      "grip_target_error_m": 6.869095904598301e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 79.75,
+      "elbow_lowering_m": 0.14324612261930292,
+      "grip_target_error_m": 4.012260442327338e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 80.125,
+      "elbow_lowering_m": 0.14197195513522654,
+      "grip_target_error_m": 2.808582309629137e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 80.5,
+      "elbow_lowering_m": 0.1406914460334172,
+      "grip_target_error_m": 0.0,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 80.875,
+      "elbow_lowering_m": 0.13940451455772207,
+      "grip_target_error_m": 4.1995110127454855e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 81.25,
+      "elbow_lowering_m": 0.138110496174229,
+      "grip_target_error_m": 1.4975481660844222e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 81.625,
+      "elbow_lowering_m": 0.13680919082165577,
+      "grip_target_error_m": 1.948953542785937e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 82.0,
+      "elbow_lowering_m": 0.13550510845963082,
+      "grip_target_error_m": 1.399837004248495e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 82.375,
+      "elbow_lowering_m": 0.13419952906257837,
+      "grip_target_error_m": 6.705427334692437e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 82.75,
+      "elbow_lowering_m": 0.13287726017136636,
+      "grip_target_error_m": 1.2377834115800373e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 83.125,
+      "elbow_lowering_m": 0.1315344150416946,
+      "grip_target_error_m": 2.579808046502577e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 83.5,
+      "elbow_lowering_m": 0.13022845785831594,
+      "grip_target_error_m": 1.6272313645364013e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 83.875,
+      "elbow_lowering_m": 0.1289747025988981,
+      "grip_target_error_m": 9.745437913580006e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 84.25,
+      "elbow_lowering_m": 0.12756087957347706,
+      "grip_target_error_m": 1.7201001019202465e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 84.625,
+      "elbow_lowering_m": 0.125930731345397,
+      "grip_target_error_m": 0.00036926559587063075,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 85.0,
+      "elbow_lowering_m": 0.12487627889199882,
+      "grip_target_error_m": 1.2780514954334827e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 85.375,
+      "elbow_lowering_m": 0.1242937527421164,
+      "grip_target_error_m": 0.0008173250141339264,
+      "hand_orientation_error_deg": 0.11190581936148891,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 85.75,
+      "elbow_lowering_m": 0.12437680177784127,
+      "grip_target_error_m": 7.77863451012265e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 86.125,
+      "elbow_lowering_m": 0.12419888089680065,
+      "grip_target_error_m": 0.0002163409208847863,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 86.5,
+      "elbow_lowering_m": 0.12382823229629025,
+      "grip_target_error_m": 1.316562074949763e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 86.875,
+      "elbow_lowering_m": 0.1235133522400953,
+      "grip_target_error_m": 5.7341223038766843e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 87.25,
+      "elbow_lowering_m": 0.12323696430061659,
+      "grip_target_error_m": 2.84905564859493e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 87.625,
+      "elbow_lowering_m": 0.12293347813915823,
+      "grip_target_error_m": 1.5049346580110142e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 88.0,
+      "elbow_lowering_m": 0.12260874505132491,
+      "grip_target_error_m": 7.450580596923828e-09,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 88.375,
+      "elbow_lowering_m": 0.12228141012292948,
+      "grip_target_error_m": 4.07249035304755e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 88.75,
+      "elbow_lowering_m": 0.1219505405374619,
+      "grip_target_error_m": 7.598131170262075e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 89.125,
+      "elbow_lowering_m": 0.12161291588019751,
+      "grip_target_error_m": 9.887961906460523e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 89.5,
+      "elbow_lowering_m": 0.12126977573193976,
+      "grip_target_error_m": 1.7504900879369274e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 89.875,
+      "elbow_lowering_m": 0.12092280372167115,
+      "grip_target_error_m": 3.2544627290728025e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 90.25,
+      "elbow_lowering_m": 0.12057349759751151,
+      "grip_target_error_m": 1.341104507446289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 90.625,
+      "elbow_lowering_m": 0.12022219351302543,
+      "grip_target_error_m": 3.7342202920143806e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 91.0,
+      "elbow_lowering_m": 0.11987047295462872,
+      "grip_target_error_m": 1.543187735766767e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 91.375,
+      "elbow_lowering_m": 0.11951895857046257,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 91.75,
+      "elbow_lowering_m": 0.11916907092292472,
+      "grip_target_error_m": 1.8966081829902314e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 92.125,
+      "elbow_lowering_m": 0.11882180545913479,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 92.5,
+      "elbow_lowering_m": 0.11847813064175639,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 92.875,
+      "elbow_lowering_m": 0.11813924619421234,
+      "grip_target_error_m": 9.289353292290604e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 93.25,
+      "elbow_lowering_m": 0.11780743924244419,
+      "grip_target_error_m": 1.9428737179048804e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 93.625,
+      "elbow_lowering_m": 0.11748390044791313,
+      "grip_target_error_m": 3.4739845087284575e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 94.0,
+      "elbow_lowering_m": 0.1171665655684313,
+      "grip_target_error_m": 1.3758380198940178e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 94.375,
+      "elbow_lowering_m": 0.11685550974027414,
+      "grip_target_error_m": 1.2165319771371974e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 94.75,
+      "elbow_lowering_m": 0.11656588584372507,
+      "grip_target_error_m": 1.884864366154897e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 95.125,
+      "elbow_lowering_m": 0.11630248421080891,
+      "grip_target_error_m": 4.4748028898173967e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 95.5,
+      "elbow_lowering_m": 0.11601622685055135,
+      "grip_target_error_m": 1.4919776018337002e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 95.875,
+      "elbow_lowering_m": 0.11569625430042496,
+      "grip_target_error_m": 0.00016512100637037366,
+      "hand_orientation_error_deg": 0.055952909680744456,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 96.25,
+      "elbow_lowering_m": 0.11552794080377415,
+      "grip_target_error_m": 1.2377834115800373e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 96.625,
+      "elbow_lowering_m": 0.11555660205448826,
+      "grip_target_error_m": 0.0006093224405547082,
+      "hand_orientation_error_deg": 0.2373881338022591,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 97.0,
+      "elbow_lowering_m": 0.11511222300459245,
+      "grip_target_error_m": 1.744136200952474e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 97.375,
+      "elbow_lowering_m": 0.11531074072440006,
+      "grip_target_error_m": 0.00029992702635594647,
+      "hand_orientation_error_deg": 0.12511451142200766,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 97.75,
+      "elbow_lowering_m": 0.1150594771746789,
+      "grip_target_error_m": 2.3180766680991717e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 98.125,
+      "elbow_lowering_m": 0.11497590709647376,
+      "grip_target_error_m": 8.17439485041434e-05,
+      "hand_orientation_error_deg": 0.03956468118525214,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 98.5,
+      "elbow_lowering_m": 0.11501691106861056,
+      "grip_target_error_m": 8.195638656616211e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 98.875,
+      "elbow_lowering_m": 0.11501525409194624,
+      "grip_target_error_m": 2.2168797857331294e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 99.25,
+      "elbow_lowering_m": 0.11498203629361603,
+      "grip_target_error_m": 1.3348812510944096e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 99.625,
+      "elbow_lowering_m": 0.1149621555053777,
+      "grip_target_error_m": 5.901499494407431e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 100.0,
+      "elbow_lowering_m": 0.11495216309719547,
+      "grip_target_error_m": 1.341104507446289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 100.375,
+      "elbow_lowering_m": 0.11493943769861392,
+      "grip_target_error_m": 1.7201001019202463e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 100.75,
+      "elbow_lowering_m": 0.11492481695878665,
+      "grip_target_error_m": 1.2128666487410446e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 101.125,
+      "elbow_lowering_m": 0.11491109031852398,
+      "grip_target_error_m": 5.283612207022726e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 101.5,
+      "elbow_lowering_m": 0.11489764136842995,
+      "grip_target_error_m": 1.645887049613485e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 101.875,
+      "elbow_lowering_m": 0.11488319012523007,
+      "grip_target_error_m": 1.3328003749250113e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 102.25,
+      "elbow_lowering_m": 0.1148679477898491,
+      "grip_target_error_m": 1.666000468656264e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 102.625,
+      "elbow_lowering_m": 0.11485182323554533,
+      "grip_target_error_m": 2.4665810700128747e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 103.0,
+      "elbow_lowering_m": 0.11483399042317011,
+      "grip_target_error_m": 1.1076084336130698e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 103.375,
+      "elbow_lowering_m": 0.1148144881858637,
+      "grip_target_error_m": 4.998001405968792e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 103.75,
+      "elbow_lowering_m": 0.11479273070227158,
+      "grip_target_error_m": 7.337970883992392e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 104.125,
+      "elbow_lowering_m": 0.11476911192872397,
+      "grip_target_error_m": 1.6272313645364013e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 104.5,
+      "elbow_lowering_m": 0.11474303094432692,
+      "grip_target_error_m": 7.450580596923828e-09,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 104.875,
+      "elbow_lowering_m": 0.11471422922126662,
+      "grip_target_error_m": 4.185608597155851e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 105.25,
+      "elbow_lowering_m": 0.11468204496507095,
+      "grip_target_error_m": 3.725290298461914e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 105.625,
+      "elbow_lowering_m": 0.11464597684978672,
+      "grip_target_error_m": 1.4585641431855938e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 106.0,
+      "elbow_lowering_m": 0.11460824332804398,
+      "grip_target_error_m": 2.585254843964796e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 106.375,
+      "elbow_lowering_m": 0.11456890877972503,
+      "grip_target_error_m": 5.442907926857564e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 106.75,
+      "elbow_lowering_m": 0.11451935625721843,
+      "grip_target_error_m": 7.337970883992392e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 107.125,
+      "elbow_lowering_m": 0.11445720683325522,
+      "grip_target_error_m": 1.9920996750358482e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 107.5,
+      "elbow_lowering_m": 0.114414068877424,
+      "grip_target_error_m": 1.7120130796843852e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 107.875,
+      "elbow_lowering_m": 0.11439840699871495,
+      "grip_target_error_m": 7.5536937457477e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 108.25,
+      "elbow_lowering_m": 0.1142905974102657,
+      "grip_target_error_m": 8.429369702178807e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 108.625,
+      "elbow_lowering_m": 0.1140577685483457,
+      "grip_target_error_m": 0.0002841089156270424,
+      "hand_orientation_error_deg": 0.10467831195095843,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 109.0,
+      "elbow_lowering_m": 0.11414720175799875,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 109.375,
+      "elbow_lowering_m": 0.11450740173989704,
+      "grip_target_error_m": 0.00016350448826874548,
+      "hand_orientation_error_deg": 0.03956468118525214,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 109.75,
+      "elbow_lowering_m": 0.11517861714025068,
+      "grip_target_error_m": 3.182017282256875e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 110.125,
+      "elbow_lowering_m": 0.11573783878679023,
+      "grip_target_error_m": 4.344705635151478e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 110.5,
+      "elbow_lowering_m": 0.11621594429106374,
+      "grip_target_error_m": 7.598131170262075e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 110.875,
+      "elbow_lowering_m": 0.11672586917413241,
+      "grip_target_error_m": 1.1721721675460273e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 111.25,
+      "elbow_lowering_m": 0.11725946194518944,
+      "grip_target_error_m": 1.6049041769309353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 111.625,
+      "elbow_lowering_m": 0.11778656963217449,
+      "grip_target_error_m": 3.0299231327915595e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 112.0,
+      "elbow_lowering_m": 0.11830933945411726,
+      "grip_target_error_m": 1.2753339684474237e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 112.375,
+      "elbow_lowering_m": 0.11883549214218636,
+      "grip_target_error_m": 8.425417508618342e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 112.75,
+      "elbow_lowering_m": 0.1193648101345075,
+      "grip_target_error_m": 1.3493575361575808e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 113.125,
+      "elbow_lowering_m": 0.11989488335475285,
+      "grip_target_error_m": 2.6373371512335327e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 113.5,
+      "elbow_lowering_m": 0.12042632365643469,
+      "grip_target_error_m": 1.1638178938488147e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 113.875,
+      "elbow_lowering_m": 0.12095919483017026,
+      "grip_target_error_m": 1.5141368979887348e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 114.25,
+      "elbow_lowering_m": 0.12149345043119064,
+      "grip_target_error_m": 1.50678667546486e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 114.625,
+      "elbow_lowering_m": 0.1220293397302683,
+      "grip_target_error_m": 3.0719530773294423e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 115.0,
+      "elbow_lowering_m": 0.12256662045440736,
+      "grip_target_error_m": 9.541398640621973e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 115.375,
+      "elbow_lowering_m": 0.1231050528960882,
+      "grip_target_error_m": 1.2644054553268208e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 115.75,
+      "elbow_lowering_m": 0.12364532303300768,
+      "grip_target_error_m": 2.1073424255447017e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 116.125,
+      "elbow_lowering_m": 0.1241865135685325,
+      "grip_target_error_m": 1.5269146510898468e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 116.5,
+      "elbow_lowering_m": 0.12472930323364384,
+      "grip_target_error_m": 1.3838839248572819e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 116.875,
+      "elbow_lowering_m": 0.1252735695689715,
+      "grip_target_error_m": 2.5331974029541016e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 117.25,
+      "elbow_lowering_m": 0.12581925550726458,
+      "grip_target_error_m": 1.1920928955078125e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 117.625,
+      "elbow_lowering_m": 0.12636642029304523,
+      "grip_target_error_m": 1.2784640537978202e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 118.0,
+      "elbow_lowering_m": 0.12691422182842205,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 118.375,
+      "elbow_lowering_m": 0.12746261224859712,
+      "grip_target_error_m": 4.45034224437226e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 118.75,
+      "elbow_lowering_m": 0.12801455285079033,
+      "grip_target_error_m": 1.0133885226201597e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 119.125,
+      "elbow_lowering_m": 0.12857083836151162,
+      "grip_target_error_m": 1.6686433147717237e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 119.5,
+      "elbow_lowering_m": 0.12912024478197104,
+      "grip_target_error_m": 7.450580596923828e-09,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 119.875,
+      "elbow_lowering_m": 0.12966038004276736,
+      "grip_target_error_m": 6.20556151944026e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 120.25,
+      "elbow_lowering_m": 0.13023103560509242,
+      "grip_target_error_m": 2.6151431761360534e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 120.625,
+      "elbow_lowering_m": 0.1308442945231434,
+      "grip_target_error_m": 0.00023275482516828315,
+      "hand_orientation_error_deg": 0.03956468118525214,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 121.0,
+      "elbow_lowering_m": 0.1313469971072445,
+      "grip_target_error_m": 1.284009809763289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 121.375,
+      "elbow_lowering_m": 0.13157794299063497,
+      "grip_target_error_m": 0.00010097339340963391,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 121.75,
+      "elbow_lowering_m": 0.13169698579990996,
+      "grip_target_error_m": 1.7504900879369274e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 122.125,
+      "elbow_lowering_m": 0.13185650820726913,
+      "grip_target_error_m": 2.7141392397946055e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 122.5,
+      "elbow_lowering_m": 0.13204564424517518,
+      "grip_target_error_m": 1.475139697881291e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 122.875,
+      "elbow_lowering_m": 0.13222332724779928,
+      "grip_target_error_m": 7.109993461661e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 123.25,
+      "elbow_lowering_m": 0.13239280324861324,
+      "grip_target_error_m": 1.40774575082147e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 123.625,
+      "elbow_lowering_m": 0.13256480554683003,
+      "grip_target_error_m": 2.089844694091327e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 124.0,
+      "elbow_lowering_m": 0.13273872482205817,
+      "grip_target_error_m": 1.4901161193847656e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 124.375,
+      "elbow_lowering_m": 0.13291124667866772,
+      "grip_target_error_m": 4.973506709420275e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 124.75,
+      "elbow_lowering_m": 0.1330830097779745,
+      "grip_target_error_m": 1.3657139822709083e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 125.125,
+      "elbow_lowering_m": 0.13325435412839637,
+      "grip_target_error_m": 2.666641796853137e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 125.5,
+      "elbow_lowering_m": 0.1334258251886511,
+      "grip_target_error_m": 1.5997074956881917e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 125.875,
+      "elbow_lowering_m": 0.13359652888526607,
+      "grip_target_error_m": 1.341104507446289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 126.25,
+      "elbow_lowering_m": 0.13376720352090699,
+      "grip_target_error_m": 1.4370159448672764e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 126.625,
+      "elbow_lowering_m": 0.13393733556923326,
+      "grip_target_error_m": 4.712160915387242e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 127.0,
+      "elbow_lowering_m": 0.13410700322182567,
+      "grip_target_error_m": 1.3328003749250113e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 127.375,
+      "elbow_lowering_m": 0.1342764989363765,
+      "grip_target_error_m": 7.77863451012265e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 127.75,
+      "elbow_lowering_m": 0.1344452379233585,
+      "grip_target_error_m": 1.7504900879369274e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 128.125,
+      "elbow_lowering_m": 0.13461394448992792,
+      "grip_target_error_m": 1.9443017766922547e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 128.5,
+      "elbow_lowering_m": 0.13478212665875455,
+      "grip_target_error_m": 1.5341684432308377e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 128.875,
+      "elbow_lowering_m": 0.13495015075106065,
+      "grip_target_error_m": 3.207213170831037e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 129.25,
+      "elbow_lowering_m": 0.13511741809489708,
+      "grip_target_error_m": 1.55572690202453e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 129.625,
+      "elbow_lowering_m": 0.13528431400408758,
+      "grip_target_error_m": 6.592395641870393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 130.0,
+      "elbow_lowering_m": 0.13545140675766654,
+      "grip_target_error_m": 2.1073424255447017e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 130.375,
+      "elbow_lowering_m": 0.13561797317775104,
+      "grip_target_error_m": 3.1597577639750073e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 130.75,
+      "elbow_lowering_m": 0.13578364452737854,
+      "grip_target_error_m": 8.059035112255788e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 131.125,
+      "elbow_lowering_m": 0.13594751196028232,
+      "grip_target_error_m": 1.1459458004378211e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 131.5,
+      "elbow_lowering_m": 0.13611418205610024,
+      "grip_target_error_m": 7.450580596923828e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 131.875,
+      "elbow_lowering_m": 0.1362843835439989,
+      "grip_target_error_m": 4.314855790247419e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 132.25,
+      "elbow_lowering_m": 0.13644333578320988,
+      "grip_target_error_m": 1.6118070224511577e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 132.625,
+      "elbow_lowering_m": 0.13658732041093158,
+      "grip_target_error_m": 0.0001611446405725305,
+      "hand_orientation_error_deg": 0.03956468118525214,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 133.0,
+      "elbow_lowering_m": 0.13677103064227158,
+      "grip_target_error_m": 1.2644054553268208e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 133.375,
+      "elbow_lowering_m": 0.1368832196216866,
+      "grip_target_error_m": 0.0001035276605855347,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 133.75,
+      "elbow_lowering_m": 0.13697804094893065,
+      "grip_target_error_m": 1.6118070224511577e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 134.125,
+      "elbow_lowering_m": 0.13707920575548738,
+      "grip_target_error_m": 2.7835153728464596e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 134.5,
+      "elbow_lowering_m": 0.13718476550679948,
+      "grip_target_error_m": 1.341104507446289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 134.875,
+      "elbow_lowering_m": 0.13728841334259811,
+      "grip_target_error_m": 7.271919336826826e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 135.25,
+      "elbow_lowering_m": 0.13739063569713827,
+      "grip_target_error_m": 1.423431424389988e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 135.625,
+      "elbow_lowering_m": 0.13749320233536189,
+      "grip_target_error_m": 2.2919710432979713e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 136.0,
+      "elbow_lowering_m": 0.13759625434163092,
+      "grip_target_error_m": 2.124395583478101e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 136.375,
+      "elbow_lowering_m": 0.13769854425930794,
+      "grip_target_error_m": 2.02266454108033e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 136.75,
+      "elbow_lowering_m": 0.13780096521991747,
+      "grip_target_error_m": 2.9839552036674004e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 137.125,
+      "elbow_lowering_m": 0.137903124242011,
+      "grip_target_error_m": 2.3713455293833537e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 137.5,
+      "elbow_lowering_m": 0.13800506964824732,
+      "grip_target_error_m": 1.6118070224511577e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 137.875,
+      "elbow_lowering_m": 0.1381071935434668,
+      "grip_target_error_m": 1.7265424469495516e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 138.25,
+      "elbow_lowering_m": 0.13820890283407472,
+      "grip_target_error_m": 1.9213254687529247e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 138.625,
+      "elbow_lowering_m": 0.1383104200907499,
+      "grip_target_error_m": 1.9082797281243946e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 139.0,
+      "elbow_lowering_m": 0.13841163142899893,
+      "grip_target_error_m": 1.2665987014770508e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 139.375,
+      "elbow_lowering_m": 0.13851301583431752,
+      "grip_target_error_m": 1.475139697881291e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 139.75,
+      "elbow_lowering_m": 0.1386140821556472,
+      "grip_target_error_m": 1.4975481660844222e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 140.125,
+      "elbow_lowering_m": 0.13871506265971867,
+      "grip_target_error_m": 2.9802322387695312e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 140.5,
+      "elbow_lowering_m": 0.13881613041062657,
+      "grip_target_error_m": 4.470348358154297e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 140.875,
+      "elbow_lowering_m": 0.1389167495335224,
+      "grip_target_error_m": 1.7881393432617188e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 141.25,
+      "elbow_lowering_m": 0.1390169466362421,
+      "grip_target_error_m": 2.3144818197204272e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 141.625,
+      "elbow_lowering_m": 0.1391169897942497,
+      "grip_target_error_m": 6.217999423654772e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 142.0,
+      "elbow_lowering_m": 0.13921773039482144,
+      "grip_target_error_m": 1.7071424778386353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 142.375,
+      "elbow_lowering_m": 0.13931933590703416,
+      "grip_target_error_m": 1.7785052455104827e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 142.75,
+      "elbow_lowering_m": 0.13941764756480346,
+      "grip_target_error_m": 1.959941750461743e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 143.125,
+      "elbow_lowering_m": 0.13951187303434143,
+      "grip_target_error_m": 7.054688771213559e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 143.5,
+      "elbow_lowering_m": 0.13961702881407323,
+      "grip_target_error_m": 9.685754776000977e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 143.875,
+      "elbow_lowering_m": 0.13973724708229085,
+      "grip_target_error_m": 2.5677429156365926e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 144.25,
+      "elbow_lowering_m": 0.13981578411699758,
+      "grip_target_error_m": 1.5141368979887348e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 144.625,
+      "elbow_lowering_m": 0.1398369322252231,
+      "grip_target_error_m": 9.639920971931723e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 145.0,
+      "elbow_lowering_m": 0.14001389142975018,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 145.375,
+      "elbow_lowering_m": 0.14024302947019418,
+      "grip_target_error_m": 0.00018588987821806032,
+      "hand_orientation_error_deg": 0.055952909680744456,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 145.75,
+      "elbow_lowering_m": 0.14072757622845078,
+      "grip_target_error_m": 1.8431718463976653e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 146.125,
+      "elbow_lowering_m": 0.14111185584876296,
+      "grip_target_error_m": 4.96904663497928e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 146.5,
+      "elbow_lowering_m": 0.1414207882613283,
+      "grip_target_error_m": 6.664001874625056e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 146.875,
+      "elbow_lowering_m": 0.1417503505683868,
+      "grip_target_error_m": 1.3278625739278703e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 147.25,
+      "elbow_lowering_m": 0.14209349999817533,
+      "grip_target_error_m": 1.4370159448672764e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 147.625,
+      "elbow_lowering_m": 0.1424247752595278,
+      "grip_target_error_m": 3.5012655702340052e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 148.0,
+      "elbow_lowering_m": 0.14274571332059782,
+      "grip_target_error_m": 2.2413743967549985e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 148.375,
+      "elbow_lowering_m": 0.14306337591565566,
+      "grip_target_error_m": 9.616734266437622e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 148.75,
+      "elbow_lowering_m": 0.14337753858759328,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 149.125,
+      "elbow_lowering_m": 0.1436861151866511,
+      "grip_target_error_m": 2.6066386229598374e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 149.5,
+      "elbow_lowering_m": 0.14398909235719515,
+      "grip_target_error_m": 1.7881393432617188e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 149.875,
+      "elbow_lowering_m": 0.14428716814817122,
+      "grip_target_error_m": 2.699743350147223e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 150.25,
+      "elbow_lowering_m": 0.14458035650529943,
+      "grip_target_error_m": 2.6624751665004546e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 150.625,
+      "elbow_lowering_m": 0.1448683029141984,
+      "grip_target_error_m": 1.5840151626966372e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 151.0,
+      "elbow_lowering_m": 0.14515159052670157,
+      "grip_target_error_m": 1.221986075256521e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 151.375,
+      "elbow_lowering_m": 0.1454295033380859,
+      "grip_target_error_m": 1.284009809763289e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 151.75,
+      "elbow_lowering_m": 0.1457024074888036,
+      "grip_target_error_m": 1.3348812510944096e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 152.125,
+      "elbow_lowering_m": 0.1459704233606356,
+      "grip_target_error_m": 6.365778852490731e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 152.5,
+      "elbow_lowering_m": 0.14623353874647727,
+      "grip_target_error_m": 1.6676656369566464e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 152.875,
+      "elbow_lowering_m": 0.14649115795698453,
+      "grip_target_error_m": 4.1295309247228556e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 153.25,
+      "elbow_lowering_m": 0.14674459886751468,
+      "grip_target_error_m": 1.8745281734182126e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 153.625,
+      "elbow_lowering_m": 0.14699276709549824,
+      "grip_target_error_m": 6.541677650586022e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 154.0,
+      "elbow_lowering_m": 0.1472357141254772,
+      "grip_target_error_m": 3.332000937312528e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 154.375,
+      "elbow_lowering_m": 0.1474728421119531,
+      "grip_target_error_m": 2.9557308708296424e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 154.75,
+      "elbow_lowering_m": 0.14770722420198368,
+      "grip_target_error_m": 1.8143349382111313e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 155.125,
+      "elbow_lowering_m": 0.14793979470546414,
+      "grip_target_error_m": 1.0619709562801744e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 155.5,
+      "elbow_lowering_m": 0.14815926811622404,
+      "grip_target_error_m": 1.3738191809196602e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 155.875,
+      "elbow_lowering_m": 0.1483626861776246,
+      "grip_target_error_m": 3.9756312028040284e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 156.25,
+      "elbow_lowering_m": 0.1485916975634911,
+      "grip_target_error_m": 1.9443017766922547e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 156.625,
+      "elbow_lowering_m": 0.1488572143080411,
+      "grip_target_error_m": 0.00014769937842790712,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 157.0,
+      "elbow_lowering_m": 0.1490046348443217,
+      "grip_target_error_m": 3.332000937312528e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 157.375,
+      "elbow_lowering_m": 0.14926042705183917,
+      "grip_target_error_m": 7.859908560891053e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 157.75,
+      "elbow_lowering_m": 0.14940164144133217,
+      "grip_target_error_m": 1.8189185285171422e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 158.125,
+      "elbow_lowering_m": 0.14958352604897218,
+      "grip_target_error_m": 2.1154439406169424e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 158.5,
+      "elbow_lowering_m": 0.14979511157749492,
+      "grip_target_error_m": 7.77863451012265e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 158.875,
+      "elbow_lowering_m": 0.14999444169361809,
+      "grip_target_error_m": 5.636604279781342e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 159.25,
+      "elbow_lowering_m": 0.15018457859888645,
+      "grip_target_error_m": 6.365778852490731e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 159.625,
+      "elbow_lowering_m": 0.15037679101664292,
+      "grip_target_error_m": 1.5457037067282128e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 160.0,
+      "elbow_lowering_m": 0.15057015752806713,
+      "grip_target_error_m": 1.7504900879369274e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 160.375,
+      "elbow_lowering_m": 0.15076185819002408,
+      "grip_target_error_m": 2.736504029066407e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 160.75,
+      "elbow_lowering_m": 0.15095221465765807,
+      "grip_target_error_m": 2.366659071187465e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 161.125,
+      "elbow_lowering_m": 0.151141681535643,
+      "grip_target_error_m": 3.397987559733206e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 161.5,
+      "elbow_lowering_m": 0.15133039919789937,
+      "grip_target_error_m": 1.8491854736195292e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 161.875,
+      "elbow_lowering_m": 0.1515178564034163,
+      "grip_target_error_m": 1.5857664237762066e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 162.25,
+      "elbow_lowering_m": 0.1517044777932779,
+      "grip_target_error_m": 3.725290298461914e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 162.625,
+      "elbow_lowering_m": 0.15189020971526324,
+      "grip_target_error_m": 3.725290298461914e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 163.0,
+      "elbow_lowering_m": 0.15207482306829379,
+      "grip_target_error_m": 1.2377834115800373e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 163.375,
+      "elbow_lowering_m": 0.1522586818893954,
+      "grip_target_error_m": 2.6863450374185958e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 163.75,
+      "elbow_lowering_m": 0.15244118953139285,
+      "grip_target_error_m": 1.4901161193847656e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 164.125,
+      "elbow_lowering_m": 0.15262306386941615,
+      "grip_target_error_m": 1.257802770743827e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 164.5,
+      "elbow_lowering_m": 0.15280382115772273,
+      "grip_target_error_m": 2.075491588888186e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 164.875,
+      "elbow_lowering_m": 0.15298348323430533,
+      "grip_target_error_m": 3.737934826198498e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 165.25,
+      "elbow_lowering_m": 0.1531623713417365,
+      "grip_target_error_m": 2.1126042125758269e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 165.625,
+      "elbow_lowering_m": 0.15334054978942202,
+      "grip_target_error_m": 2.1490760299348766e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 166.0,
+      "elbow_lowering_m": 0.15351723651504834,
+      "grip_target_error_m": 2.1606683731079102e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 166.375,
+      "elbow_lowering_m": 0.15369173030987504,
+      "grip_target_error_m": 1.544715778282729e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 166.75,
+      "elbow_lowering_m": 0.15386762462139458,
+      "grip_target_error_m": 7.450580596923828e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 167.125,
+      "elbow_lowering_m": 0.15404670049297486,
+      "grip_target_error_m": 5.333996524053535e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 167.5,
+      "elbow_lowering_m": 0.1542144797918268,
+      "grip_target_error_m": 1.228781230931777e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 167.875,
+      "elbow_lowering_m": 0.15436804018059735,
+      "grip_target_error_m": 1.9589564337992297e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 168.25,
+      "elbow_lowering_m": 0.15455759293195026,
+      "grip_target_error_m": 2.3324006561187697e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 168.625,
+      "elbow_lowering_m": 0.15479685268028964,
+      "grip_target_error_m": 7.275948777789472e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 169.0,
+      "elbow_lowering_m": 0.15489618520338855,
+      "grip_target_error_m": 1.4845176670827922e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 169.375,
+      "elbow_lowering_m": 0.15486210836001835,
+      "grip_target_error_m": 0.00014979436445070328,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 169.75,
+      "elbow_lowering_m": 0.15469062363948094,
+      "grip_target_error_m": 1.7504900879369274e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 170.125,
+      "elbow_lowering_m": 0.15456817269106038,
+      "grip_target_error_m": 4.007570620282072e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 170.5,
+      "elbow_lowering_m": 0.15448183861747156,
+      "grip_target_error_m": 2.421152116249788e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 170.875,
+      "elbow_lowering_m": 0.1543810652896691,
+      "grip_target_error_m": 1.0847832985026807e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 171.25,
+      "elbow_lowering_m": 0.1542702108032057,
+      "grip_target_error_m": 1.4994004217906377e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 171.625,
+      "elbow_lowering_m": 0.15416192585205524,
+      "grip_target_error_m": 2.8720611115294863e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 172.0,
+      "elbow_lowering_m": 0.15405540045816135,
+      "grip_target_error_m": 1.3181422660465637e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 172.375,
+      "elbow_lowering_m": 0.15394737254612312,
+      "grip_target_error_m": 8.357944287288284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 172.75,
+      "elbow_lowering_m": 0.15383783755471014,
+      "grip_target_error_m": 9.996002811937585e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 173.125,
+      "elbow_lowering_m": 0.15372777698812468,
+      "grip_target_error_m": 1.6340398937062404e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 173.5,
+      "elbow_lowering_m": 0.1536172742302207,
+      "grip_target_error_m": 7.028863677424642e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 173.875,
+      "elbow_lowering_m": 0.15350613564972496,
+      "grip_target_error_m": 8.024520884654677e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 174.25,
+      "elbow_lowering_m": 0.15339394989269925,
+      "grip_target_error_m": 1.0457388198091238e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 174.625,
+      "elbow_lowering_m": 0.15328116515778323,
+      "grip_target_error_m": 2.951220023682469e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 175.0,
+      "elbow_lowering_m": 0.15316731773041836,
+      "grip_target_error_m": 1.0745380149674383e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 175.375,
+      "elbow_lowering_m": 0.15305291433532398,
+      "grip_target_error_m": 1.6049041769309353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 175.75,
+      "elbow_lowering_m": 0.1529380009697625,
+      "grip_target_error_m": 1.4136482746161726e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 176.125,
+      "elbow_lowering_m": 0.15282228166771827,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 176.5,
+      "elbow_lowering_m": 0.1527057568818455,
+      "grip_target_error_m": 9.094592642585711e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 176.875,
+      "elbow_lowering_m": 0.15258851400165385,
+      "grip_target_error_m": 1.838648718484203e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 177.25,
+      "elbow_lowering_m": 0.1524704356715374,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 177.625,
+      "elbow_lowering_m": 0.15235216400611717,
+      "grip_target_error_m": 6.555240816943088e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 178.0,
+      "elbow_lowering_m": 0.15223228679431333,
+      "grip_target_error_m": 1.292627421982398e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 178.375,
+      "elbow_lowering_m": 0.152111118813282,
+      "grip_target_error_m": 2.6386944097006455e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 178.75,
+      "elbow_lowering_m": 0.15199124032238176,
+      "grip_target_error_m": 1.9443017766922547e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 179.125,
+      "elbow_lowering_m": 0.1518734470046259,
+      "grip_target_error_m": 9.987872199653448e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 179.5,
+      "elbow_lowering_m": 0.15174715050508158,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 179.875,
+      "elbow_lowering_m": 0.1516101590763861,
+      "grip_target_error_m": 3.6954206798947926e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 180.25,
+      "elbow_lowering_m": 0.15150024870154333,
+      "grip_target_error_m": 1.8189185285171422e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 180.625,
+      "elbow_lowering_m": 0.15142749558788582,
+      "grip_target_error_m": 0.00013734542137416763,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 181.0,
+      "elbow_lowering_m": 0.1512505181127355,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 181.375,
+      "elbow_lowering_m": 0.15140653337115362,
+      "grip_target_error_m": 0.00016793350306167754,
+      "hand_orientation_error_deg": 0.08846931922527276,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 181.75,
+      "elbow_lowering_m": 0.1513863177419954,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 182.125,
+      "elbow_lowering_m": 0.1514274364878907,
+      "grip_target_error_m": 4.5295679582062044e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 182.5,
+      "elbow_lowering_m": 0.15151376072371647,
+      "grip_target_error_m": 1.210576058124894e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 182.875,
+      "elbow_lowering_m": 0.1515805804716468,
+      "grip_target_error_m": 1.2312546003068054e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 183.25,
+      "elbow_lowering_m": 0.15163268084269932,
+      "grip_target_error_m": 1.343172518709298e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 183.625,
+      "elbow_lowering_m": 0.15168692479715395,
+      "grip_target_error_m": 3.2721877840505936e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 184.0,
+      "elbow_lowering_m": 0.1517422723877,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 184.375,
+      "elbow_lowering_m": 0.1517944819844983,
+      "grip_target_error_m": 9.061572429842217e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 184.75,
+      "elbow_lowering_m": 0.15184297655764545,
+      "grip_target_error_m": 1.5997074956881917e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 185.125,
+      "elbow_lowering_m": 0.15188966840417173,
+      "grip_target_error_m": 3.227056239203768e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 185.5,
+      "elbow_lowering_m": 0.15193436974973662,
+      "grip_target_error_m": 2.1126042125758269e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 185.875,
+      "elbow_lowering_m": 0.1519764710800965,
+      "grip_target_error_m": 2.6749555872404934e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 186.25,
+      "elbow_lowering_m": 0.15201604156670007,
+      "grip_target_error_m": 7.450580596923828e-09,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 186.625,
+      "elbow_lowering_m": 0.15205344564273138,
+      "grip_target_error_m": 5.819089469244073e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 187.0,
+      "elbow_lowering_m": 0.15208835640975327,
+      "grip_target_error_m": 1.8431718463976653e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 187.375,
+      "elbow_lowering_m": 0.15212061459748538,
+      "grip_target_error_m": 2.928561569308273e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 187.75,
+      "elbow_lowering_m": 0.15214998352008713,
+      "grip_target_error_m": 9.06402249678704e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 188.125,
+      "elbow_lowering_m": 0.15217718708700323,
+      "grip_target_error_m": 3.129243850708008e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 188.5,
+      "elbow_lowering_m": 0.15220190230683395,
+      "grip_target_error_m": 3.336163338607268e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 188.875,
+      "elbow_lowering_m": 0.15222395432328062,
+      "grip_target_error_m": 7.487740830422111e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 189.25,
+      "elbow_lowering_m": 0.15224287893841604,
+      "grip_target_error_m": 7.598131170262075e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 189.625,
+      "elbow_lowering_m": 0.1522586056088544,
+      "grip_target_error_m": 6.302680367993295e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 190.0,
+      "elbow_lowering_m": 0.15227342498275132,
+      "grip_target_error_m": 1.9428737179048804e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 190.375,
+      "elbow_lowering_m": 0.15228772981018812,
+      "grip_target_error_m": 2.2332486163372765e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 190.75,
+      "elbow_lowering_m": 0.1522932363797147,
+      "grip_target_error_m": 3.3593774788366247e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 191.125,
+      "elbow_lowering_m": 0.1522871361872422,
+      "grip_target_error_m": 8.931468756184684e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 191.5,
+      "elbow_lowering_m": 0.15230199950266066,
+      "grip_target_error_m": 2.6749555872404934e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 191.875,
+      "elbow_lowering_m": 0.15234531971085818,
+      "grip_target_error_m": 3.2295945694891e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 192.25,
+      "elbow_lowering_m": 0.15229916249838116,
+      "grip_target_error_m": 2.6863450374185958e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 192.625,
+      "elbow_lowering_m": 0.1521313872232568,
+      "grip_target_error_m": 0.00011963936963512162,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 193.0,
+      "elbow_lowering_m": 0.15228504991265712,
+      "grip_target_error_m": 2.1073424255447017e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 193.375,
+      "elbow_lowering_m": 0.1525696494523494,
+      "grip_target_error_m": 0.00012458926727118376,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 193.75,
+      "elbow_lowering_m": 0.15314104801189377,
+      "grip_target_error_m": 1.862645149230957e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 194.125,
+      "elbow_lowering_m": 0.1536079889319053,
+      "grip_target_error_m": 3.314785999192346e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 194.5,
+      "elbow_lowering_m": 0.15399797157941109,
+      "grip_target_error_m": 2.9802322387695312e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 194.875,
+      "elbow_lowering_m": 0.15441632110635428,
+      "grip_target_error_m": 8.878232013169814e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 195.25,
+      "elbow_lowering_m": 0.15485525356893692,
+      "grip_target_error_m": 1.4901161193847656e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 195.625,
+      "elbow_lowering_m": 0.15528713645664816,
+      "grip_target_error_m": 2.333400042291654e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 196.0,
+      "elbow_lowering_m": 0.15571338329862572,
+      "grip_target_error_m": 2.5474013384101925e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 196.375,
+      "elbow_lowering_m": 0.15614158030516823,
+      "grip_target_error_m": 6.343065695104826e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 196.75,
+      "elbow_lowering_m": 0.15657157741094085,
+      "grip_target_error_m": 1.4994004217906377e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 197.125,
+      "elbow_lowering_m": 0.15700109325792644,
+      "grip_target_error_m": 3.0719530773294423e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 197.5,
+      "elbow_lowering_m": 0.15743009898042137,
+      "grip_target_error_m": 1.6340398937062404e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 197.875,
+      "elbow_lowering_m": 0.15785932729869923,
+      "grip_target_error_m": 2.0267770452403194e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 198.25,
+      "elbow_lowering_m": 0.15828878435344063,
+      "grip_target_error_m": 2.1073424255447017e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 198.625,
+      "elbow_lowering_m": 0.15871809447745644,
+      "grip_target_error_m": 1.2128666487410446e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 199.0,
+      "elbow_lowering_m": 0.1591476144472166,
+      "grip_target_error_m": 2.653076323086747e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 199.375,
+      "elbow_lowering_m": 0.15957675175628894,
+      "grip_target_error_m": 1.9428737179048804e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 199.75,
+      "elbow_lowering_m": 0.16000610124002695,
+      "grip_target_error_m": 3.2442124272998035e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 200.125,
+      "elbow_lowering_m": 0.16043531601176036,
+      "grip_target_error_m": 2.585254843964796e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 200.5,
+      "elbow_lowering_m": 0.16086433795499333,
+      "grip_target_error_m": 4.712160915387242e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 200.875,
+      "elbow_lowering_m": 0.16129310408419772,
+      "grip_target_error_m": 5.337965335875144e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 201.25,
+      "elbow_lowering_m": 0.16172227900879588,
+      "grip_target_error_m": 2.803636747930464e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 201.625,
+      "elbow_lowering_m": 0.1621521478779464,
+      "grip_target_error_m": 2.1939145154175683e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 202.0,
+      "elbow_lowering_m": 0.16257945818059683,
+      "grip_target_error_m": 1.5503653918716917e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 202.375,
+      "elbow_lowering_m": 0.16300387790125304,
+      "grip_target_error_m": 8.025727930850809e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 202.75,
+      "elbow_lowering_m": 0.16343616394261407,
+      "grip_target_error_m": 8.971687092477304e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 203.125,
+      "elbow_lowering_m": 0.16387939278900232,
+      "grip_target_error_m": 3.0761841280866645e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 203.5,
+      "elbow_lowering_m": 0.16429216617830633,
+      "grip_target_error_m": 1.5359765386647212e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 203.875,
+      "elbow_lowering_m": 0.1646631205384863,
+      "grip_target_error_m": 0.0001139276423474912,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 204.25,
+      "elbow_lowering_m": 0.16514709338007316,
+      "grip_target_error_m": 2.407356265396403e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 204.625,
+      "elbow_lowering_m": 0.1657851099579526,
+      "grip_target_error_m": 0.00042407411279475117,
+      "hand_orientation_error_deg": 0.07912936237050427,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 205.0,
+      "elbow_lowering_m": 0.16600063262894071,
+      "grip_target_error_m": 4.7706993203109864e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 205.375,
+      "elbow_lowering_m": 0.1661037941828405,
+      "grip_target_error_m": 0.00033069604614138586,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 205.75,
+      "elbow_lowering_m": 0.16599097639997895,
+      "grip_target_error_m": 2.7677678497145637e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 206.125,
+      "elbow_lowering_m": 0.16595417395060474,
+      "grip_target_error_m": 8.840502945098259e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 206.5,
+      "elbow_lowering_m": 0.16597221282279628,
+      "grip_target_error_m": 1.1348386266624791e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 206.875,
+      "elbow_lowering_m": 0.16596747863455308,
+      "grip_target_error_m": 2.3832957461634267e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 207.25,
+      "elbow_lowering_m": 0.16594488251655726,
+      "grip_target_error_m": 2.497889789080651e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 207.625,
+      "elbow_lowering_m": 0.16592594801587346,
+      "grip_target_error_m": 6.303424561747858e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 208.0,
+      "elbow_lowering_m": 0.16590877451720765,
+      "grip_target_error_m": 1.2128666487410446e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 208.375,
+      "elbow_lowering_m": 0.16588779325605074,
+      "grip_target_error_m": 1.7667147510085394e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 208.75,
+      "elbow_lowering_m": 0.1658637344242031,
+      "grip_target_error_m": 3.725290298461914e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 209.125,
+      "elbow_lowering_m": 0.16583792865335023,
+      "grip_target_error_m": 1.6118070224511577e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 209.5,
+      "elbow_lowering_m": 0.16580991914705367,
+      "grip_target_error_m": 1.6049041769309353e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 209.875,
+      "elbow_lowering_m": 0.16577985497507153,
+      "grip_target_error_m": 2.573418027038953e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 210.25,
+      "elbow_lowering_m": 0.16574727019761015,
+      "grip_target_error_m": 2.9839552036674004e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 210.625,
+      "elbow_lowering_m": 0.16571246926171734,
+      "grip_target_error_m": 2.5863282319470916e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 211.0,
+      "elbow_lowering_m": 0.16567584349041597,
+      "grip_target_error_m": 1.666000468656264e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 211.375,
+      "elbow_lowering_m": 0.16563660632341093,
+      "grip_target_error_m": 1.666000468656264e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 211.75,
+      "elbow_lowering_m": 0.1655948971075084,
+      "grip_target_error_m": 4.470348358154297e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 212.125,
+      "elbow_lowering_m": 0.16555129768225427,
+      "grip_target_error_m": 9.424321830774485e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 212.5,
+      "elbow_lowering_m": 0.16550551726727925,
+      "grip_target_error_m": 1.1348386266624791e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 212.875,
+      "elbow_lowering_m": 0.1654569600681649,
+      "grip_target_error_m": 7.178896349934282e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 213.25,
+      "elbow_lowering_m": 0.16540703714219235,
+      "grip_target_error_m": 8.688795409866125e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 213.625,
+      "elbow_lowering_m": 0.16535592761136886,
+      "grip_target_error_m": 2.147525656259524e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 214.0,
+      "elbow_lowering_m": 0.16529969902894792,
+      "grip_target_error_m": 1.4919776018337002e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 214.375,
+      "elbow_lowering_m": 0.1652383045022725,
+      "grip_target_error_m": 6.449104814150774e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 214.75,
+      "elbow_lowering_m": 0.16518295691579965,
+      "grip_target_error_m": 1.4901161193847656e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 215.125,
+      "elbow_lowering_m": 0.16513675653416704,
+      "grip_target_error_m": 2.4580701851900425e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 215.5,
+      "elbow_lowering_m": 0.16505780504910073,
+      "grip_target_error_m": 2.3992720526612725e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 215.875,
+      "elbow_lowering_m": 0.16493472852727153,
+      "grip_target_error_m": 9.09027666153142e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 216.25,
+      "elbow_lowering_m": 0.16492263303233878,
+      "grip_target_error_m": 2.1073424255447017e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 216.625,
+      "elbow_lowering_m": 0.1650626735500209,
+      "grip_target_error_m": 0.00033851964614535984,
+      "hand_orientation_error_deg": 0.055952909680744456,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 217.0,
+      "elbow_lowering_m": 0.16477906391265984,
+      "grip_target_error_m": 2.4027400458748785e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 217.375,
+      "elbow_lowering_m": 0.16388820822755878,
+      "grip_target_error_m": 0.0004881157120937058,
+      "hand_orientation_error_deg": 0.07912936237050427,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 217.75,
+      "elbow_lowering_m": 0.16253512276084692,
+      "grip_target_error_m": 2.9540401103495075e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 218.125,
+      "elbow_lowering_m": 0.16133735417818462,
+      "grip_target_error_m": 0.00013075191907566946,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 218.5,
+      "elbow_lowering_m": 0.16025040715645078,
+      "grip_target_error_m": 1.6408201713521212e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 218.875,
+      "elbow_lowering_m": 0.1591095953832622,
+      "grip_target_error_m": 3.504075145753385e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 219.25,
+      "elbow_lowering_m": 0.15792681434958467,
+      "grip_target_error_m": 2.9737058346681454e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 219.625,
+      "elbow_lowering_m": 0.15674610161160007,
+      "grip_target_error_m": 9.395347568422782e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 220.0,
+      "elbow_lowering_m": 0.1555650066513259,
+      "grip_target_error_m": 1.698993779866603e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 220.375,
+      "elbow_lowering_m": 0.15437177532759339,
+      "grip_target_error_m": 2.7047146899183437e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 220.75,
+      "elbow_lowering_m": 0.15316707010023756,
+      "grip_target_error_m": 7.598131170262075e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 221.125,
+      "elbow_lowering_m": 0.15195502442912945,
+      "grip_target_error_m": 5.217534720901131e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 221.5,
+      "elbow_lowering_m": 0.15073486988425866,
+      "grip_target_error_m": 2.1073424255447017e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 221.875,
+      "elbow_lowering_m": 0.14950617147565115,
+      "grip_target_error_m": 2.611957213723377e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 222.25,
+      "elbow_lowering_m": 0.14826924879829573,
+      "grip_target_error_m": 1.2818463544611077e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 222.625,
+      "elbow_lowering_m": 0.14702481841041048,
+      "grip_target_error_m": 7.450580596923828e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 223.0,
+      "elbow_lowering_m": 0.14577264252083877,
+      "grip_target_error_m": 8.33000234328132e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 223.375,
+      "elbow_lowering_m": 0.14451298306586713,
+      "grip_target_error_m": 9.094592642585711e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 223.75,
+      "elbow_lowering_m": 0.1432458839490054,
+      "grip_target_error_m": 1.5359765386647212e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 224.125,
+      "elbow_lowering_m": 0.14197183116338952,
+      "grip_target_error_m": 2.1086591032273927e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 224.5,
+      "elbow_lowering_m": 0.14069132362734993,
+      "grip_target_error_m": 1.043081283569336e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 224.875,
+      "elbow_lowering_m": 0.1394046246708307,
+      "grip_target_error_m": 7.614551691403033e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 225.25,
+      "elbow_lowering_m": 0.13811037663492387,
+      "grip_target_error_m": 5.3726900748371916e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 225.625,
+      "elbow_lowering_m": 0.13680907035670264,
+      "grip_target_error_m": 1.8166129003029364e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 226.0,
+      "elbow_lowering_m": 0.13550511291668466,
+      "grip_target_error_m": 2.590617336439149e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 226.375,
+      "elbow_lowering_m": 0.13419941228644738,
+      "grip_target_error_m": 6.533139640253421e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 226.75,
+      "elbow_lowering_m": 0.13287736570084574,
+      "grip_target_error_m": 1.4057727354849284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 227.125,
+      "elbow_lowering_m": 0.13153453497363543,
+      "grip_target_error_m": 2.5901388101499663e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 227.5,
+      "elbow_lowering_m": 0.13022833817997137,
+      "grip_target_error_m": 8.971687092477304e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 227.875,
+      "elbow_lowering_m": 0.12897458362933012,
+      "grip_target_error_m": 9.720630967300213e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 228.25,
+      "elbow_lowering_m": 0.1275607612251899,
+      "grip_target_error_m": 3.2818517817910057e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 228.625,
+      "elbow_lowering_m": 0.12593040265308808,
+      "grip_target_error_m": 0.00036950092092064837,
+      "hand_orientation_error_deg": 0.055952909680744456,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 229.0,
+      "elbow_lowering_m": 0.12487605110310707,
+      "grip_target_error_m": 1.398349134558697e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 229.375,
+      "elbow_lowering_m": 0.12429363932698045,
+      "grip_target_error_m": 0.0008173281823706975,
+      "hand_orientation_error_deg": 0.11190581936148891,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 229.75,
+      "elbow_lowering_m": 0.12437668092325094,
+      "grip_target_error_m": 9.094592642585711e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 230.125,
+      "elbow_lowering_m": 0.12419887585046396,
+      "grip_target_error_m": 0.00021628533406217252,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 230.5,
+      "elbow_lowering_m": 0.12382834437863766,
+      "grip_target_error_m": 1.2202813740193247e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 230.875,
+      "elbow_lowering_m": 0.12351335291834875,
+      "grip_target_error_m": 5.743178166741427e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 231.25,
+      "elbow_lowering_m": 0.12323684302145033,
+      "grip_target_error_m": 2.0624116861323131e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 231.625,
+      "elbow_lowering_m": 0.12293336091976848,
+      "grip_target_error_m": 1.5068912995625925e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 232.0,
+      "elbow_lowering_m": 0.12260863386240617,
+      "grip_target_error_m": 1.9670097205704578e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 232.375,
+      "elbow_lowering_m": 0.12228105394304212,
+      "grip_target_error_m": 4.0482097359810716e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 232.75,
+      "elbow_lowering_m": 0.12195053791445765,
+      "grip_target_error_m": 0.0,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 233.125,
+      "elbow_lowering_m": 0.12161304837078457,
+      "grip_target_error_m": 1.0221153878952572e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 233.5,
+      "elbow_lowering_m": 0.1212696566477362,
+      "grip_target_error_m": 7.598131170262075e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 233.875,
+      "elbow_lowering_m": 0.12092304638232174,
+      "grip_target_error_m": 3.625608998714816e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 234.25,
+      "elbow_lowering_m": 0.12057337529808765,
+      "grip_target_error_m": 2.980232238769531e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 234.625,
+      "elbow_lowering_m": 0.1202221917751587,
+      "grip_target_error_m": 2.425733297482089e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 235.0,
+      "elbow_lowering_m": 0.1198703374715242,
+      "grip_target_error_m": 1.82653228523303e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 235.375,
+      "elbow_lowering_m": 0.11951872216845749,
+      "grip_target_error_m": 2.846862848779976e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 235.75,
+      "elbow_lowering_m": 0.11916872089706265,
+      "grip_target_error_m": 2.1490760299348766e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 236.125,
+      "elbow_lowering_m": 0.11882170634579392,
+      "grip_target_error_m": 4.998001405968792e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 236.5,
+      "elbow_lowering_m": 0.11847789362439731,
+      "grip_target_error_m": 4.817594039537671e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 236.875,
+      "elbow_lowering_m": 0.11813912316015607,
+      "grip_target_error_m": 5.899147455935945e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 237.25,
+      "elbow_lowering_m": 0.11780731916743559,
+      "grip_target_error_m": 7.920075813483186e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 237.625,
+      "elbow_lowering_m": 0.1174837879243773,
+      "grip_target_error_m": 3.379674025989568e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 238.0,
+      "elbow_lowering_m": 0.11716644555434597,
+      "grip_target_error_m": 2.4177105336767364e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 238.375,
+      "elbow_lowering_m": 0.11685563041299218,
+      "grip_target_error_m": 1.2025036276147553e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 238.75,
+      "elbow_lowering_m": 0.11656600356220315,
+      "grip_target_error_m": 2.568019619526578e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 239.125,
+      "elbow_lowering_m": 0.11630235987936821,
+      "grip_target_error_m": 4.511588575395013e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 239.5,
+      "elbow_lowering_m": 0.11601622755637742,
+      "grip_target_error_m": 1.1076084336130698e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 239.875,
+      "elbow_lowering_m": 0.11569613430503001,
+      "grip_target_error_m": 0.00016530734857127824,
+      "hand_orientation_error_deg": 0.055952909680744456,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 240.25,
+      "elbow_lowering_m": 0.11552793725102406,
+      "grip_target_error_m": 5.3726900748371916e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 240.625,
+      "elbow_lowering_m": 0.11555660024676317,
+      "grip_target_error_m": 0.0006093409509618154,
+      "hand_orientation_error_deg": 0.24066259585947197,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 241.0,
+      "elbow_lowering_m": 0.11511197822936925,
+      "grip_target_error_m": 2.403894931808364e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 241.375,
+      "elbow_lowering_m": 0.1153107375193656,
+      "grip_target_error_m": 0.0002998744543343607,
+      "hand_orientation_error_deg": 0.12511451142200766,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 241.75,
+      "elbow_lowering_m": 0.11505924078918861,
+      "grip_target_error_m": 2.502330485544602e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 242.125,
+      "elbow_lowering_m": 0.11497578331570324,
+      "grip_target_error_m": 8.166377299160049e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 242.5,
+      "elbow_lowering_m": 0.1150167808284488,
+      "grip_target_error_m": 2.4177105336767364e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 242.875,
+      "elbow_lowering_m": 0.11501524763102555,
+      "grip_target_error_m": 2.2080088177209616e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 243.25,
+      "elbow_lowering_m": 0.11498168384713692,
+      "grip_target_error_m": 2.691506127743191e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 243.625,
+      "elbow_lowering_m": 0.11496215364273255,
+      "grip_target_error_m": 6.060359231220504e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 244.0,
+      "elbow_lowering_m": 0.11495215161202843,
+      "grip_target_error_m": 1.645887049613485e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 244.375,
+      "elbow_lowering_m": 0.11493943406389295,
+      "grip_target_error_m": 1.6676656369566464e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 244.75,
+      "elbow_lowering_m": 0.11492482356923617,
+      "grip_target_error_m": 2.0553341841896955e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 245.125,
+      "elbow_lowering_m": 0.1149106350735738,
+      "grip_target_error_m": 4.761381539306181e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 245.5,
+      "elbow_lowering_m": 0.11489741598836112,
+      "grip_target_error_m": 2.736504029066407e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 245.875,
+      "elbow_lowering_m": 0.11488342109271965,
+      "grip_target_error_m": 2.7161428531346e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 246.25,
+      "elbow_lowering_m": 0.11486817975514363,
+      "grip_target_error_m": 1.2013700229374393e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 246.625,
+      "elbow_lowering_m": 0.1148517078183735,
+      "grip_target_error_m": 8.688795409866125e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 247.0,
+      "elbow_lowering_m": 0.11483375915812788,
+      "grip_target_error_m": 7.337970883992392e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 247.375,
+      "elbow_lowering_m": 0.11481437374046477,
+      "grip_target_error_m": 2.430305843099965e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 247.75,
+      "elbow_lowering_m": 0.1147926106762327,
+      "grip_target_error_m": 2.507870298580354e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 248.125,
+      "elbow_lowering_m": 0.11476922369036391,
+      "grip_target_error_m": 2.928561569308273e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 248.5,
+      "elbow_lowering_m": 0.11474279362839823,
+      "grip_target_error_m": 2.6151431761360534e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 248.875,
+      "elbow_lowering_m": 0.11471399835851459,
+      "grip_target_error_m": 2.808582309629137e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 249.25,
+      "elbow_lowering_m": 0.11468180280948381,
+      "grip_target_error_m": 7.450580596923828e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 249.625,
+      "elbow_lowering_m": 0.11464573172069636,
+      "grip_target_error_m": 1.4973257414230349e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 250.0,
+      "elbow_lowering_m": 0.11460813677183879,
+      "grip_target_error_m": 1.862645149230957e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 250.375,
+      "elbow_lowering_m": 0.11456866485072847,
+      "grip_target_error_m": 5.209037604629453e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 250.75,
+      "elbow_lowering_m": 0.11451934786865614,
+      "grip_target_error_m": 1.367744784853296e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 251.125,
+      "elbow_lowering_m": 0.11445718916356151,
+      "grip_target_error_m": 2.0014744705127624e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 251.5,
+      "elbow_lowering_m": 0.11441416965958195,
+      "grip_target_error_m": 1.1638178938488147e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 251.875,
+      "elbow_lowering_m": 0.11439840432046866,
+      "grip_target_error_m": 7.547301488177669e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 252.25,
+      "elbow_lowering_m": 0.11429036746081156,
+      "grip_target_error_m": 2.507870298580354e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 252.625,
+      "elbow_lowering_m": 0.11405730331743769,
+      "grip_target_error_m": 0.000284272449573912,
+      "hand_orientation_error_deg": 0.09691328732904647,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 253.0,
+      "elbow_lowering_m": 0.11414709228314734,
+      "grip_target_error_m": 1.844677091112725e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 253.375,
+      "elbow_lowering_m": 0.11450706316365178,
+      "grip_target_error_m": 0.00016365966707966933,
+      "hand_orientation_error_deg": 0.055952909680744456,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 253.75,
+      "elbow_lowering_m": 0.11517826051274449,
+      "grip_target_error_m": 2.502330485544602e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 254.125,
+      "elbow_lowering_m": 0.11573772091887058,
+      "grip_target_error_m": 4.3536597986276515e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 254.5,
+      "elbow_lowering_m": 0.11621593438704991,
+      "grip_target_error_m": 4.712160915387242e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 254.875,
+      "elbow_lowering_m": 0.11672573912922024,
+      "grip_target_error_m": 1.169122164649684e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 255.25,
+      "elbow_lowering_m": 0.11725945173213104,
+      "grip_target_error_m": 1.0667607980427409e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 255.625,
+      "elbow_lowering_m": 0.11778657065194809,
+      "grip_target_error_m": 3.01968272271299e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 256.0,
+      "elbow_lowering_m": 0.11830898697094039,
+      "grip_target_error_m": 5.00077730254824e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 256.375,
+      "elbow_lowering_m": 0.11883559442520042,
+      "grip_target_error_m": 7.9032365120507e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 256.75,
+      "elbow_lowering_m": 0.11936481559625411,
+      "grip_target_error_m": 1.4901161193847656e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 257.125,
+      "elbow_lowering_m": 0.119894758532062,
+      "grip_target_error_m": 3.545881520000337e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 257.5,
+      "elbow_lowering_m": 0.12042620069945853,
+      "grip_target_error_m": 4.712160915387242e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 257.875,
+      "elbow_lowering_m": 0.12095919015354628,
+      "grip_target_error_m": 2.481166393361496e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 258.25,
+      "elbow_lowering_m": 0.12149333213263436,
+      "grip_target_error_m": 2.5506679368948475e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 258.625,
+      "elbow_lowering_m": 0.12202934333636328,
+      "grip_target_error_m": 4.7706993203109864e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 259.0,
+      "elbow_lowering_m": 0.12256626263041737,
+      "grip_target_error_m": 2.6066386229598374e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 259.375,
+      "elbow_lowering_m": 0.12310481191667089,
+      "grip_target_error_m": 2.425733297482089e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 259.75,
+      "elbow_lowering_m": 0.12364520135397328,
+      "grip_target_error_m": 6.006850114687196e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 260.125,
+      "elbow_lowering_m": 0.12418650841959789,
+      "grip_target_error_m": 9.996002811937585e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 260.5,
+      "elbow_lowering_m": 0.12472917797997374,
+      "grip_target_error_m": 8.940696716308594e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 260.875,
+      "elbow_lowering_m": 0.12527321238996159,
+      "grip_target_error_m": 5.473008058132814e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 261.25,
+      "elbow_lowering_m": 0.12581890379174432,
+      "grip_target_error_m": 2.897116854075131e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 261.625,
+      "elbow_lowering_m": 0.12636619244451275,
+      "grip_target_error_m": 1.3797059099758519e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 262.0,
+      "elbow_lowering_m": 0.1269140997495697,
+      "grip_target_error_m": 1.745726840773222e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 262.375,
+      "elbow_lowering_m": 0.12746261614372845,
+      "grip_target_error_m": 4.378051437150842e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 262.75,
+      "elbow_lowering_m": 0.12801455192328248,
+      "grip_target_error_m": 1.5341684432308377e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 263.125,
+      "elbow_lowering_m": 0.12857048154149808,
+      "grip_target_error_m": 1.655217370119721e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 263.5,
+      "elbow_lowering_m": 0.12912024177910641,
+      "grip_target_error_m": 1.5840151626966372e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 263.875,
+      "elbow_lowering_m": 0.12966026901037342,
+      "grip_target_error_m": 6.198757864130345e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 264.25,
+      "elbow_lowering_m": 0.1302311445698363,
+      "grip_target_error_m": 3.0719530773294423e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 264.625,
+      "elbow_lowering_m": 0.13084417255775893,
+      "grip_target_error_m": 0.00023284770187832307,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 265.0,
+      "elbow_lowering_m": 0.13134676415319024,
+      "grip_target_error_m": 6.365778852490731e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 265.375,
+      "elbow_lowering_m": 0.1315778283204585,
+      "grip_target_error_m": 0.00010100469849876563,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 265.75,
+      "elbow_lowering_m": 0.13169686832877314,
+      "grip_target_error_m": 6.365778852490731e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 266.125,
+      "elbow_lowering_m": 0.1318562737272888,
+      "grip_target_error_m": 2.7041338026622115e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 266.5,
+      "elbow_lowering_m": 0.13204541040873607,
+      "grip_target_error_m": 4.791598078850963e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 266.875,
+      "elbow_lowering_m": 0.13222332991670083,
+      "grip_target_error_m": 7.219854795893104e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 267.25,
+      "elbow_lowering_m": 0.1323929186509325,
+      "grip_target_error_m": 1.9082797281243946e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 267.625,
+      "elbow_lowering_m": 0.1325646826115756,
+      "grip_target_error_m": 2.068472260461916e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 268.0,
+      "elbow_lowering_m": 0.13273860369679458,
+      "grip_target_error_m": 2.476687750010887e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 268.375,
+      "elbow_lowering_m": 0.13291135859681136,
+      "grip_target_error_m": 5.080072263995047e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 268.75,
+      "elbow_lowering_m": 0.13308300248673932,
+      "grip_target_error_m": 6.664001874625056e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 269.125,
+      "elbow_lowering_m": 0.13325446380983497,
+      "grip_target_error_m": 3.1372164594273715e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 269.5,
+      "elbow_lowering_m": 0.13342582472298803,
+      "grip_target_error_m": 1.737759081973225e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 269.875,
+      "elbow_lowering_m": 0.13359653295089302,
+      "grip_target_error_m": 3.725290298461914e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 270.25,
+      "elbow_lowering_m": 0.13376708422952,
+      "grip_target_error_m": 2.4665810700128747e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 270.625,
+      "elbow_lowering_m": 0.13393722745365055,
+      "grip_target_error_m": 6.006850114687196e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 271.0,
+      "elbow_lowering_m": 0.13410701019296667,
+      "grip_target_error_m": 1.6272313645364013e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 271.375,
+      "elbow_lowering_m": 0.1342761404158419,
+      "grip_target_error_m": 4.969598694340078e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 271.75,
+      "elbow_lowering_m": 0.13444535201021512,
+      "grip_target_error_m": 1.0745380149674383e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 272.125,
+      "elbow_lowering_m": 0.13461417145191024,
+      "grip_target_error_m": 6.365778852490731e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 272.5,
+      "elbow_lowering_m": 0.13478236499474017,
+      "grip_target_error_m": 1.55572690202453e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 272.875,
+      "elbow_lowering_m": 0.1349501483071538,
+      "grip_target_error_m": 1.758400160253934e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 273.25,
+      "elbow_lowering_m": 0.1351175304686183,
+      "grip_target_error_m": 9.094592642585711e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 273.625,
+      "elbow_lowering_m": 0.13528431385050022,
+      "grip_target_error_m": 7.440515514595304e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 274.0,
+      "elbow_lowering_m": 0.13545117121271943,
+      "grip_target_error_m": 1.1076084336130698e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 274.375,
+      "elbow_lowering_m": 0.13561786269597237,
+      "grip_target_error_m": 3.1121406030859487e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 274.75,
+      "elbow_lowering_m": 0.13578364634924714,
+      "grip_target_error_m": 8.33000234328132e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 275.125,
+      "elbow_lowering_m": 0.1359475102239722,
+      "grip_target_error_m": 1.1541928123757416e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 275.5,
+      "elbow_lowering_m": 0.13611429787837978,
+      "grip_target_error_m": 1.698993779866603e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 275.875,
+      "elbow_lowering_m": 0.1362842661970185,
+      "grip_target_error_m": 4.338549083754472e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 276.25,
+      "elbow_lowering_m": 0.13644333086253466,
+      "grip_target_error_m": 1.4675941767984784e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 276.625,
+      "elbow_lowering_m": 0.1365871987085321,
+      "grip_target_error_m": 0.00016107960059318126,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 277.0,
+      "elbow_lowering_m": 0.1367707911229874,
+      "grip_target_error_m": 2.467706078541159e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 277.375,
+      "elbow_lowering_m": 0.13688322474398362,
+      "grip_target_error_m": 0.00010337221316927151,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 277.75,
+      "elbow_lowering_m": 0.13697804094891947,
+      "grip_target_error_m": 1.3738191809196602e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 278.125,
+      "elbow_lowering_m": 0.13707896733723257,
+      "grip_target_error_m": 2.81361743253123e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 278.5,
+      "elbow_lowering_m": 0.13718452777541135,
+      "grip_target_error_m": 2.430305843099965e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 278.875,
+      "elbow_lowering_m": 0.13728853945425723,
+      "grip_target_error_m": 7.268132069472493e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 279.25,
+      "elbow_lowering_m": 0.1373905196260275,
+      "grip_target_error_m": 4.865748246686368e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 279.625,
+      "elbow_lowering_m": 0.13749343909096712,
+      "grip_target_error_m": 1.9301462072682926e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 280.0,
+      "elbow_lowering_m": 0.13759601613918582,
+      "grip_target_error_m": 4.917383193969727e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 280.375,
+      "elbow_lowering_m": 0.13769878407520286,
+      "grip_target_error_m": 2.951220023682469e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 280.75,
+      "elbow_lowering_m": 0.13780099534391743,
+      "grip_target_error_m": 1.6743097494724565e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 281.125,
+      "elbow_lowering_m": 0.13790288698110098,
+      "grip_target_error_m": 5.331722099427833e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 281.5,
+      "elbow_lowering_m": 0.13800518922384608,
+      "grip_target_error_m": 1.5341684432308377e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 281.875,
+      "elbow_lowering_m": 0.13810695862715683,
+      "grip_target_error_m": 7.450580596923828e-09,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 282.25,
+      "elbow_lowering_m": 0.1382089047249897,
+      "grip_target_error_m": 1.1076084336130698e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 282.625,
+      "elbow_lowering_m": 0.13830982886585108,
+      "grip_target_error_m": 7.624387029091139e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 283.0,
+      "elbow_lowering_m": 0.13841162976948151,
+      "grip_target_error_m": 3.1680303253932744e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 283.375,
+      "elbow_lowering_m": 0.13851289546698364,
+      "grip_target_error_m": 5.004660971089203e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 283.75,
+      "elbow_lowering_m": 0.1386140767510997,
+      "grip_target_error_m": 2.666641796853137e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 284.125,
+      "elbow_lowering_m": 0.13871517905134123,
+      "grip_target_error_m": 2.467706078541159e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 284.5,
+      "elbow_lowering_m": 0.13881601120769327,
+      "grip_target_error_m": 1.1638178938488147e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 284.875,
+      "elbow_lowering_m": 0.13891652024061063,
+      "grip_target_error_m": 3.075565016351684e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 285.25,
+      "elbow_lowering_m": 0.13901694975501666,
+      "grip_target_error_m": 2.6373371512335327e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 285.625,
+      "elbow_lowering_m": 0.13911803274269552,
+      "grip_target_error_m": 8.031435595877091e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 286.0,
+      "elbow_lowering_m": 0.13921785057992686,
+      "grip_target_error_m": 6.869095904598301e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 286.375,
+      "elbow_lowering_m": 0.13931670282888664,
+      "grip_target_error_m": 2.519761684044262e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 286.75,
+      "elbow_lowering_m": 0.1394175341860926,
+      "grip_target_error_m": 5.21540641784668e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 287.125,
+      "elbow_lowering_m": 0.13952124999380455,
+      "grip_target_error_m": 8.533595269965311e-06,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 287.5,
+      "elbow_lowering_m": 0.13961667213528806,
+      "grip_target_error_m": 2.640492490927778e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 287.875,
+      "elbow_lowering_m": 0.13970104477172196,
+      "grip_target_error_m": 3.267077467867684e-05,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 288.25,
+      "elbow_lowering_m": 0.13981530966341715,
+      "grip_target_error_m": 4.806057638785284e-07,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 288.625,
+      "elbow_lowering_m": 0.139971917989139,
+      "grip_target_error_m": 0.00012172388643960961,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    },
+    {
+      "frame": 289.0,
+      "elbow_lowering_m": 0.14001365169967972,
+      "grip_target_error_m": 8.971687092477304e-08,
+      "hand_orientation_error_deg": 0.0,
+      "protected_local_error": 0.0
+    }
+  ],
+  "scope": "All unedited source F-curves exact; source-relative saved motion checked every 6.25ms, including between fitted keys. Left shoulder/elbow/hand rotations only; 8cm lower grip, original hand orientation/finger locals retained. No anatomical certificate or exact guide-rung grasp claim."
+}

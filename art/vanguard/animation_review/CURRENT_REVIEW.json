@@ -3165,7 +3165,7 @@
     "sha256": "4ad208f2c76a6d5f5d3a8f78de34bf6f34694b61b3e7e860edacbb7b79bee1ca",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R93_Stowed_Ladder_Two_Rungs",
-    "status": "Complete current-model ladder preview checked and inspected from four angles; author review pending.",
+    "status": "Author requests lower left arm/shoulder; R93 source preserved, R94 correction pending review.",
     "preview_gifs": [
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-r93\\stow_fit_visible\\review\\vanguard_ladder_front_quarter_r93.gif",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-r93\\stow_fit_visible\\review\\vanguard_ladder_side_r93.gif",
@@ -3174,6 +3174,23 @@
     ],
     "author_review": "pending_complete_ladder",
     "manifest": "ladder_r93/manifest.json",
+    "installed_in_game": false,
+    "native_export_migration_done": false
+  },
+  "ladder_review_r94": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\vanguard_ladder_arm_r94.blend",
+    "sha256": "45e29d189196e2fb5a9c8399610edbecef24d7e43e57094b263ee94473f48c9b",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R94_Lower_Free_Left_Shoulder_Climb",
+    "status": "Complete lower-left-shoulder ladder correction checked and inspected from four angles; author review pending.",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_front_quarter_r94.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_side_r94.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_rear_quarter_r94.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_sword_side_r94.gif"
+    ],
+    "author_review": "pending_lower_left_shoulder",
+    "manifest": "ladder_arm_r94/manifest.json",
     "installed_in_game": false,
     "native_export_migration_done": false
   }

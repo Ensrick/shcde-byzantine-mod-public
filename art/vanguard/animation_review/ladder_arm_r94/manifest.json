@@ -1,0 +1,782 @@
+{
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "geometry": {
+    "Male_Peasant_Arms": "06e0d961668e157af2e313648087053dfd94663fba72bdf2cda4b8992bd403c9",
+    "Male_Peasant_Body": "b78ddd1c61bd61379d0c5dfbcf4754cb08d591df784bb900d3c9a9b1791326b9",
+    "Male_Peasant_Feet": "d6baef4b4ee6e7f2e7187e00138a7a89ea1d35302b67229298ca5abe8c8e1bf3",
+    "Male_Peasant_Legs": "24c01d3780aeba934ae940fe68782e70003b8614548043a400c4c0e59a17a04c",
+    "Shared_Humanoid_Rectangular_Buckle": "88e635378b269a4dd3cba66c2708b8d4124aa3dfcecfd272c4e97da8a53e9c7f",
+    "CC0_Eyebrows": "be7ebc694ca49a94ff2b3064bd6ad4275a0857cc88cc5c998e6756a8caac77f5",
+    "CC0_Eyes": "6c086727ff4f8a89b9f50753cc014f52312777216ff81ed8faca2ea729c116ff",
+    "CC0_Head_Only": "beceb2bc868ed0c3f1a3108eafa5db9884bbb2e81da20c38d7a3fe9fa2e1dc19",
+    "Ground": "65866f291f8bf9ad734bd4663b23b5222cd62ded0d4f12ef94032c787fc802f2",
+    "Byzantine_Padded_Sleeve_L": "78742a3eac2688b828de3cfa47d6fee569214321a4838125fb48d7f30fe4e56d",
+    "Byzantine_Padded_Sleeve_R": "b637420831df65c576758e189d964b14faaf3c496929bf59ad23828892374bbb",
+    "Byzantine_Quilted_Cuirass": "c6d491741086bf96ecd14752c0a79bf94492f8acd4759fdb59dbdf80d96f8080",
+    "Byzantine_Mail_Front_Slit_Liner": "e82fac2417a17106f127831bdc996d5791c592be08785c36f9ed363d3f25b65f",
+    "Byzantine_Right_Hand_Spear": "d8bc51eaf936d1963ab99bd86d125a465c74bd8dc2977b00b5c091e5a6b3818c",
+    "Byzantine_Left_Forearm_Shield": "5ca61456851b7aa1b8d9511caba46a22e56f07b8487fae3f221fe3e39c265be3",
+    "Byzantine_Fitted_Helmet": "86f1af4225b820d40fd51d1735adedc7fe08b4d8b5e506942b61b16a1e866795",
+    "Shield_Leather_Forearm_Band": "ba1b2b29bc1b2d4f773c1160d14f2555c28edf5091ab80ca2e61c42b669e3929",
+    "Shield_Band_lower_Rivet": "5239776ec7cf253fe380f445fda249ad8864c8b9e9597e6098d99be82223de6d",
+    "Shield_Band_upper_Rivet": "557be64d4abee789768e5847a4a2f4a83247ce31118745b55a300c38d0331cdf",
+    "Sol_Lamellar_Coat__r1_reference": "3580b2778aeb28757a646ae47789646b5a96091c82e9ed2423b3c3cbbb249041",
+    "Sol_Lamellar_Plates__r1_reference": "63621b8fc918168bc3ca0729e8244e42f409203768398e2aeca79fb09d36f4f1",
+    "Vanguard_Kite_Shield": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_Sword": "54f50e9f5c56f9bfb1b54471d37ad2a60263d3e1939423d13fc0f461718c5961",
+    "Vanguard_Javelin_Throw": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Javelin_Left_A": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Javelin_Left_B": "4e030c8eec584fd50b79e4b09647acff22c0f0393f1d241a4f75bb240c52d629",
+    "Vanguard_Javelin_Left_C": "fedd7fd75074fd5891754dc2d01544d4b2d50b99c87741a4a6156db138a1d473",
+    "Mannequin": "63be9602822333e24daef9d23a9b705e3a9439ff904dfb2d0839b42d6c335645",
+    "Mannequin.001": "8b35b09f5163e2de40733edafb3e427f50284636329835bf319e7b18232ab416",
+    "Mannequin.002": "2dca25cc419b2d88197c86273ddb74e84322561acd3a7712985102a21ae43d5a",
+    "Mannequin.003": "2d6518989e94a8e0352e3eb750ab46f18a3fb876ba5c87bfb12b6171647195ee",
+    "Mannequin.004": "8ad2b257092fbe36f0d0ceb34392f20c90f772fdb977daa268285e2940481139",
+    "Mannequin.005": "c9cce0e332d76b8f397b9efcc5bf44c850bd17d95b885e5b5e816d85aee6e0b7",
+    "Mannequin.006": "9c81e2cee108976c47899de465e2c1f84d68baf86391150549ca63f33118fb59",
+    "Vanguard_Death_Shield": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_Death_Sword": "b7dfa014da7c8fa84c0cfedaad97d6d4e7bb8f04f3a5cab98f524741bd4feaff",
+    "Vanguard_Death_Javelin": "5f595cf98cfbf54acfdb68f658db55f21f73006bae64fe95045c863c8a3c6408",
+    "Vanguard_Death_Spare_b": "4e030c8eec584fd50b79e4b09647acff22c0f0393f1d241a4f75bb240c52d629",
+    "Vanguard_Death_Spare_c": "fedd7fd75074fd5891754dc2d01544d4b2d50b99c87741a4a6156db138a1d473",
+    "Vanguard_Death_Arrow": "a34d8a63ca23d248c67b6d7afca32f57be2df55f5f9a580fbf9f5512b171ba36",
+    "Vanguard_Death_Blood": "851b582673ffed61e3d9cdbb6940258a23ffb5b0890a34c9f10b90072c414e7c",
+    "Vanguard_Kite_Shield_Melee": "d1f492326df1d2ac479d3f21552c071e08a2136afead5c4a3428de054702c995",
+    "Vanguard_War_Helmet": "9cb68a335abc42fd3ef61632988848dcf202b046cdb3e17d732ce90f6b4f2107",
+    "Vanguard_Belt_Scabbard": "d64960e022ba140391aebd8c7381be1ca9a613192aa6140ef7bf4583496e7242",
+    "Vanguard_Sword_Sheathed": "b7dfa014da7c8fa84c0cfedaad97d6d4e7bb8f04f3a5cab98f524741bd4feaff",
+    "Sol_Lamellar_Coat": "cbe1633be5a3886540578049d39456fbde53f19e6a39b8b9f19bf7b49d2f9b46",
+    "Sol_Lamellar_Plates": "8b888c65059d90dd90cfefb5604e3170f1133a82f61978a3ad5299e5693528f1",
+    "Vanguard_r5_Scabbard_Suspension": "5e676cc40f44169f29ce7df8686754ee7a516688c6554fec3a558b4a87c6dcc0",
+    "Vanguard_r8_Padded_Coif": "eff36c18048da6a2fd519c2cb2140a8d4b83f89d34446de802ec23f806e58c8c",
+    "Vanguard_r8_Head_With_Coif": "15f5c6b1606a28b32a1d1b71d57d8ef51128d35b2565dd068175d4f19ed37156",
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": "ddb70c9732da112ae3f52afd232ccc4b5a12bdce2b04f4dc3616baa1d0c03109",
+    "Vanguard_Scale_Padded_Armhole_Lining_R17": "b08f5acd2822f95c5f73ba8b140bb612b20ba02cfb9f596dd7d94edacd0726de",
+    "Vanguard_Fitted_Padded_Shoulders_R21": "7fd3c48743e466295da3969b874b6bcc3cb6dfacf4ddcfa229a275c2df56351e",
+    "Vanguard_Fitted_Armhole_Lining_R21": "64a9f97e0f6bd7d1fd6b846423b945e478f079c69c16ae84bdebf0a4ac55bccb",
+    "Vanguard_Fitted_Padded_Shoulders_R22": "4133122ff207fd68590f6ac32c7f71d98fedb12f897a4d5b2d73a46cd80ec424",
+    "Vanguard_Fitted_Armhole_Lining_R22": "86e788d750023afd76d111e17cbaecaa52ebe7b934515707c6f26136fc989692",
+    "Vanguard_Donor_Upper_Section_R23_L": "4533c63de1a43f146af945eae1ca37978494c4f153e64a1d0a61b99e36c5f62e",
+    "Vanguard_Donor_Upper_Section_R23_R": "bb0197e9759645c59f722c588e52613b4443f6e5b80e868ec39201f2b5bb0bcd",
+    "Vanguard_Leather_Scale_Arms_R24_L": "af71f9a2ae54db4c3c8f1ca43a79732a03a937208b29646763094565deabdede",
+    "Vanguard_Leather_Scale_Arms_R24_R": "2a1ca1c1bc83949bde3a19e27f89825df1f05430c7c8d5cbc52757e56a134f97",
+    "Vanguard_Neck_Collar_Fit_R29": "c8984da550df837383862c99d46841e039914fd53245994baf8f3f1f0c0f1685",
+    "Mannequin.007": "48f98502b57d8b02f3683ad0abf0e95e20250f11575b681b502ba7df1c2c39d2",
+    "Mannequin.008": "89adcc91dae3974c5bc8c96d82eb03a3ddabcc0d3e0a4fa8c5d902e05b546ffe",
+    "Mannequin.009": "faa2617760613ec2ab5f961368e608ce5a461738983ebbbabdb483edcb079771",
+    "Mannequin.010": "91f74abf53ad9ea095fc2cbbaf6631552da38920468e3a3cf40a4593ff1c043d",
+    "Mannequin.011": "367468a805015fc6c5956275c322167a1909a4eadabf551d39ebda4731325f0f",
+    "Icosphere": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.001": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.002": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.003": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.004": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.005": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.006": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.007": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.008": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.009": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.010": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Icosphere.011": "453ad55d48a592115747c1136ce92de32c8b5c7e5a5dc34b3a6d234f7ea49f25",
+    "Vanguard_Closed_Brown_Torso_Lining_R60": "7a661038e635ffd9d806f0b5031367bc6a083c677a359aa1a0ae17967af67f9b"
+  },
+  "fingers": {
+    "index_01_l": [
+      1.0,
+      0.0,
+      -2.2351740014414645e-08,
+      2.2351736461700966e-08
+    ],
+    "index_02_l": [
+      1.0,
+      -4.4703494239684005e-08,
+      2.980232949312267e-08,
+      -2.2351745343485163e-08
+    ],
+    "index_03_l": [
+      1.0,
+      3.7252920748187535e-09,
+      -7.450581485102248e-09,
+      2.9802318834981634e-08
+    ],
+    "index_04_leaf_l": [
+      1.0,
+      -3.7252894102834944e-09,
+      0.0,
+      1.4901159417490817e-08
+    ],
+    "middle_01_l": [
+      1.0,
+      -7.450581485102248e-09,
+      -1.4901161193847656e-08,
+      1.4901160305669237e-08
+    ],
+    "middle_02_l": [
+      1.0,
+      -1.4901161193847656e-08,
+      0.0,
+      8.881784197001252e-16
+    ],
+    "middle_03_l": [
+      1.0,
+      -2.2351741790771484e-08,
+      -1.4901161193847656e-08,
+      -1.4901161193847656e-08
+    ],
+    "middle_04_leaf_l": [
+      1.0,
+      0.0,
+      7.450582373280668e-09,
+      2.9802322387695312e-08
+    ],
+    "pinky_01_l": [
+      1.0,
+      -1.862645149230957e-08,
+      -2.9802322387695312e-08,
+      1.862645149230957e-08
+    ],
+    "pinky_02_l": [
+      1.0,
+      7.4505797087454084e-09,
+      2.2351736461700966e-08,
+      -5.215405352032576e-08
+    ],
+    "pinky_03_l": [
+      1.0,
+      -1.1175872671742582e-08,
+      1.4901164746561335e-08,
+      -1.4901164746561335e-08
+    ],
+    "pinky_04_leaf_l": [
+      1.0,
+      0.0,
+      1.4901160305669237e-08,
+      1.4901161193847656e-08
+    ],
+    "ring_01_l": [
+      1.0,
+      0.0,
+      -7.450580596923828e-09,
+      2.9802322387695312e-08
+    ],
+    "ring_02_l": [
+      1.0,
+      -7.450580596923828e-09,
+      -1.4901158529312397e-08,
+      7.450580596923828e-09
+    ],
+    "ring_03_l": [
+      1.0,
+      -1.1175871783564162e-08,
+      0.0,
+      4.470348713425665e-08
+    ],
+    "ring_04_leaf_l": [
+      1.0,
+      -7.450580596923828e-09,
+      0.0,
+      0.0
+    ],
+    "thumb_01_l": [
+      1.0,
+      -3.725290298461914e-08,
+      -2.60770320892334e-08,
+      -1.862645149230957e-08
+    ],
+    "thumb_02_l": [
+      1.0,
+      2.980232594040899e-08,
+      9.313225746154785e-09,
+      -3.725290298461914e-09
+    ],
+    "thumb_03_l": [
+      1.0,
+      3.552713678800501e-15,
+      -7.450578820566989e-09,
+      3.7252896323280993e-09
+    ],
+    "thumb_04_leaf_l": [
+      1.0,
+      -3.725290298461914e-09,
+      -7.450580596923828e-09,
+      -2.2351741790771484e-08
+    ],
+    "index_01_r": [
+      1.0,
+      2.2351743567128324e-08,
+      -1.1920930376163597e-07,
+      -1.4901162970204496e-08
+    ],
+    "index_02_r": [
+      1.0,
+      -8.881784197001252e-16,
+      7.4505797087454084e-09,
+      2.2351741790771484e-08
+    ],
+    "index_03_r": [
+      1.0,
+      1.4901162970204496e-08,
+      -1.4901159417490817e-08,
+      -1.4901161193847656e-08
+    ],
+    "index_04_leaf_r": [
+      1.0,
+      7.450580596923828e-09,
+      -3.725293851175593e-09,
+      -1.4901161193847656e-08
+    ],
+    "middle_01_r": [
+      1.0,
+      -7.450580596923828e-09,
+      -7.4505820180093e-08,
+      -2.6077035641947077e-08
+    ],
+    "middle_02_r": [
+      1.0,
+      7.4505797087454084e-09,
+      7.4505797087454084e-09,
+      -7.450580596923828e-09
+    ],
+    "middle_03_r": [
+      1.0,
+      2.2351740014414645e-08,
+      -4.470348358154297e-08,
+      -1.7763568394002505e-15
+    ],
+    "middle_04_leaf_r": [
+      1.0,
+      -7.450580596923828e-09,
+      2.607702853651972e-08,
+      1.4901161193847656e-08
+    ],
+    "pinky_01_r": [
+      1.0,
+      2.2351743567128324e-08,
+      -1.1175872316471214e-07,
+      -1.4901164746561335e-08
+    ],
+    "pinky_02_r": [
+      1.0,
+      -7.450582373280668e-09,
+      -1.862644971595273e-08,
+      -7.4505734914964705e-09
+    ],
+    "pinky_03_r": [
+      1.0,
+      2.2351738238057806e-08,
+      -1.8626458597736928e-08,
+      -7.450583261459087e-09
+    ],
+    "pinky_04_leaf_r": [
+      1.0,
+      1.4901164746561335e-08,
+      -7.450577044210149e-09,
+      1.4901162970204496e-08
+    ],
+    "ring_01_r": [
+      1.0,
+      -8.881784197001252e-16,
+      -8.940698137394065e-08,
+      -2.980232949312267e-08
+    ],
+    "ring_02_r": [
+      1.0,
+      2.2351740014414645e-08,
+      0.0,
+      -7.450580596923828e-09
+    ],
+    "ring_03_r": [
+      1.0,
+      -7.450580596923828e-09,
+      0.0,
+      7.450578820566989e-09
+    ],
+    "ring_04_leaf_r": [
+      1.0,
+      7.450580596923828e-09,
+      -3.7252867457482353e-09,
+      -1.4901161193847656e-08
+    ],
+    "thumb_01_r": [
+      1.0,
+      -8.568169107547874e-08,
+      -7.078052988163108e-08,
+      -2.980232594040899e-08
+    ],
+    "thumb_02_r": [
+      1.0,
+      -1.4901161193847656e-08,
+      -3.7252894102834944e-09,
+      1.4901157641133977e-08
+    ],
+    "thumb_03_r": [
+      1.0,
+      7.450581485102248e-09,
+      -2.2351745343485163e-08,
+      -3.725290298461914e-09
+    ],
+    "thumb_04_leaf_r": [
+      1.0,
+      -3.725290742551124e-09,
+      2.0489096641540527e-08,
+      0.0
+    ]
+  },
+  "sword_mount": [
+    [
+      -0.2009314000606537,
+      0.978151261806488,
+      -0.05334994196891785,
+      -0.024495244026184082
+    ],
+    [
+      -0.9330629706382751,
+      -0.17451369762420654,
+      0.314543753862381,
+      0.04106391966342926
+    ],
+    [
+      0.2983610928058624,
+      0.11298060417175293,
+      0.9477423429489136,
+      0.0007626786828041077
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\vanguard_ladder_arm_r94.blend",
+  "sha256": "45e29d189196e2fb5a9c8399610edbecef24d7e43e57094b263ee94473f48c9b",
+  "action": "Vanguard_R94_Lower_Free_Left_Shoulder_Climb",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-r93\\stow_fit_visible\\vanguard_ladder_r93.blend",
+  "source_sha256": "4ad208f2c76a6d5f5d3a8f78de34bf6f34694b61b3e7e860edacbb7b79bee1ca",
+  "motion_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_motions\\data\\ladder.json",
+  "motion_sha256": "87cb2d218f985c9e9903a469b110a5fe0f3e9fd5fae7daab56cb3ee7b223a8f1",
+  "motion_action": "Shared_Ladder_Climb",
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved",
+  "frames": [
+    1,
+    289
+  ],
+  "fps": 60,
+  "duration_seconds": 4.8,
+  "phase_frames": [
+    1,
+    13,
+    25,
+    37,
+    49,
+    61,
+    73,
+    85,
+    97,
+    109,
+    121,
+    133,
+    145,
+    157,
+    169,
+    181,
+    193,
+    205,
+    217,
+    229,
+    241,
+    253,
+    265,
+    277
+  ],
+  "source_scales": {
+    "root": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pelvis": [
+      0.9999999403953552,
+      1.0,
+      1.0
+    ],
+    "spine_01": [
+      1.0,
+      1.0,
+      0.9999999403953552
+    ],
+    "spine_02": [
+      1.0,
+      1.0000001192092896,
+      1.0
+    ],
+    "spine_03": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "neck_01": [
+      0.9999999403953552,
+      0.9999998211860657,
+      1.0
+    ],
+    "Head": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0000001192092896
+    ],
+    "clavicle_l": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "upperarm_l": [
+      0.9999998807907104,
+      1.0,
+      0.9999998211860657
+    ],
+    "lowerarm_l": [
+      1.0000003576278687,
+      1.0000001192092896,
+      0.9999998807907104
+    ],
+    "hand_l": [
+      0.9999998807907104,
+      1.0000001192092896,
+      1.0
+    ],
+    "index_01_l": [
+      1.000000238418579,
+      1.000000238418579,
+      1.0
+    ],
+    "index_02_l": [
+      0.9999996423721313,
+      0.9999998807907104,
+      0.9999997615814209
+    ],
+    "index_03_l": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0
+    ],
+    "index_04_leaf_l": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0000001192092896
+    ],
+    "middle_01_l": [
+      1.0,
+      1.0000001192092896,
+      1.0
+    ],
+    "middle_02_l": [
+      1.0,
+      0.9999999403953552,
+      1.0
+    ],
+    "middle_03_l": [
+      1.0,
+      1.0,
+      1.000000238418579
+    ],
+    "middle_04_leaf_l": [
+      1.0,
+      0.9999998807907104,
+      0.9999998807907104
+    ],
+    "pinky_01_l": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pinky_02_l": [
+      1.000000238418579,
+      1.0000001192092896,
+      1.0000001192092896
+    ],
+    "pinky_03_l": [
+      0.9999998211860657,
+      0.9999999403953552,
+      0.9999998211860657
+    ],
+    "pinky_04_leaf_l": [
+      1.0000001192092896,
+      1.0,
+      1.0
+    ],
+    "ring_01_l": [
+      1.0,
+      0.9999999403953552,
+      0.9999999403953552
+    ],
+    "ring_02_l": [
+      1.0000001192092896,
+      1.0,
+      1.0000001192092896
+    ],
+    "ring_03_l": [
+      1.0,
+      0.9999999403953552,
+      1.0
+    ],
+    "ring_04_leaf_l": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "thumb_01_l": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "thumb_02_l": [
+      0.9999999403953552,
+      0.9999999403953552,
+      1.0
+    ],
+    "thumb_03_l": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0
+    ],
+    "thumb_04_leaf_l": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "clavicle_r": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "upperarm_r": [
+      1.0,
+      0.9999997019767761,
+      0.9999998807907104
+    ],
+    "lowerarm_r": [
+      1.0000001192092896,
+      0.9999999403953552,
+      1.0000001192092896
+    ],
+    "hand_r": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0000001192092896
+    ],
+    "index_01_r": [
+      0.9999998807907104,
+      1.0,
+      0.9999999403953552
+    ],
+    "index_02_r": [
+      1.0,
+      1.0,
+      0.9999999403953552
+    ],
+    "index_03_r": [
+      1.0,
+      1.0000001192092896,
+      0.9999998807907104
+    ],
+    "index_04_leaf_r": [
+      1.0,
+      1.0,
+      1.0000001192092896
+    ],
+    "middle_01_r": [
+      0.9999997615814209,
+      1.0,
+      0.9999998211860657
+    ],
+    "middle_02_r": [
+      1.0,
+      1.0,
+      0.9999998807907104
+    ],
+    "middle_03_r": [
+      1.0,
+      1.0000001192092896,
+      1.0
+    ],
+    "middle_04_leaf_r": [
+      1.0,
+      1.0,
+      1.0000001192092896
+    ],
+    "pinky_01_r": [
+      0.9999997615814209,
+      1.0,
+      0.9999998807907104
+    ],
+    "pinky_02_r": [
+      1.0000001192092896,
+      0.9999998807907104,
+      1.0
+    ],
+    "pinky_03_r": [
+      0.9999999403953552,
+      1.0000001192092896,
+      1.0000001192092896
+    ],
+    "pinky_04_leaf_r": [
+      1.0,
+      0.9999998211860657,
+      0.9999999403953552
+    ],
+    "ring_01_r": [
+      0.9999997615814209,
+      0.9999998807907104,
+      0.9999997615814209
+    ],
+    "ring_02_r": [
+      1.0,
+      1.0,
+      1.0000001192092896
+    ],
+    "ring_03_r": [
+      1.0,
+      1.0000001192092896,
+      1.0
+    ],
+    "ring_04_leaf_r": [
+      1.0000001192092896,
+      1.0,
+      1.0
+    ],
+    "thumb_01_r": [
+      0.9999999403953552,
+      0.9999998807907104,
+      0.9999997615814209
+    ],
+    "thumb_02_r": [
+      1.0000001192092896,
+      1.0,
+      1.0000001192092896
+    ],
+    "thumb_03_r": [
+      0.9999999403953552,
+      0.9999998807907104,
+      0.9999999403953552
+    ],
+    "thumb_04_leaf_r": [
+      0.9999999403953552,
+      0.9999998807907104,
+      1.0
+    ],
+    "VANGUARD_R55_ARM_R_Twist": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "thigh_l": [
+      1.0000042915344238,
+      1.0000163316726685,
+      1.0000065565109253
+    ],
+    "calf_l": [
+      0.9999733567237854,
+      1.0002168416976929,
+      0.9997882843017578
+    ],
+    "foot_l": [
+      1.0000221729278564,
+      1.000176191329956,
+      0.9997968673706055
+    ],
+    "ball_l": [
+      0.9999999403953552,
+      1.0,
+      1.0
+    ],
+    "ball_leaf_l": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0
+    ],
+    "thigh_r": [
+      1.0,
+      0.9999996423721313,
+      1.0000001192092896
+    ],
+    "calf_r": [
+      0.999995768070221,
+      0.999998152256012,
+      1.0000001192092896
+    ],
+    "foot_r": [
+      1.0000040531158447,
+      1.0,
+      1.0000016689300537
+    ],
+    "ball_r": [
+      0.9999999403953552,
+      1.0,
+      0.9999999403953552
+    ],
+    "ball_leaf_r": [
+      0.9999999403953552,
+      1.0,
+      1.0
+    ]
+  },
+  "shield_mount": [
+    [
+      0.9999991655349731,
+      0.0009211866999976337,
+      0.0010122641688212752,
+      0.006416324060410261
+    ],
+    [
+      -0.0010893383296206594,
+      0.08792329579591751,
+      0.9961265921592712,
+      -0.3576822280883789
+    ],
+    [
+      0.0008286170195788145,
+      -0.9961269497871399,
+      0.08792420476675034,
+      -0.24023360013961792
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "status": "Complete lower-left-shoulder ladder correction checked and inspected from four angles; author review pending.",
+  "author_review": "pending_lower_left_shoulder",
+  "installed_in_game": false,
+  "rigid_ladder_tilt_degrees": 30,
+  "preview_only_additions": [
+    "R93_Ladder_Guide",
+    "R93_Ladder_Lean"
+  ],
+  "loop_note": "Two ascending rungs; preview resets height when GIF restarts. Runtime ladder progression/alignment not validated.",
+  "head_gaze_counterpitch_degrees": -20,
+  "allowed_body_rotation_edits": [
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l"
+  ],
+  "stowed_shield": "Vanguard_Stowed_Kite_Shield_R93",
+  "stowed_shield_geometry": "9298a84e82d63b508baa6db8e6fe528a230829daa872e0380cf50e688f599cfa",
+  "stowed_shield_fit": {
+    "up": 0,
+    "back": 0
+  },
+  "removed_arm_strap_faces_in_derived_copy": 844,
+  "source_action": "Vanguard_R93_Stowed_Ladder_Two_Rungs",
+  "hand_lowering_m": 0.08,
+  "maximum_elbow_swivel_degrees": 60,
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_front_quarter_r94.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_side_r94.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_rear_quarter_r94.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-ladder-arm-r94\\dense_curve_preserved\\review\\vanguard_ladder_sword_side_r94.gif"
+  ]
+}
