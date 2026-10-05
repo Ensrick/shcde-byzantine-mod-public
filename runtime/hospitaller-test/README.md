@@ -174,3 +174,9 @@ rights; plan-tier/date clearance is still outstanding for a public voice build.
 
 The author's subsequent timing/team-colour corrections are separate review work;
 see FOLLOW_UP.md. R1.3 changes neither approved art nor attack pacing.
+
+R1.3 is INSTALLED from6f87e43b: all70 package files match their receipt,
+including17 recordings and their manifest;93 other DLLs are unchanged. The
+R1.2 atlas hash and all existing art file hashes are preserved. The former
+package is recoverable at the backup path in installed.json. No game launch or
+desktop input; actual audible voice acceptance remains pending the author.
