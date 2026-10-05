@@ -1,0 +1,53 @@
+{
+  "candidate_sha256": "21314b86a95efbbaeb7b064433b12a6d868e12edd63851a3384e965a32aa461e",
+  "views": [
+    {
+      "state": "before",
+      "view": "quarter",
+      "sha256": "2fa0074c8ffa9a4c7e6ccaf225751e9206f59104ffb189b5c66006d3047a57df",
+      "source_sha256": "0c4da6f33169eca93dcdb208189c4748c1c8e3d24db01b2db7a68e6ec797d6d0"
+    },
+    {
+      "state": "before",
+      "view": "sash",
+      "sha256": "1917c4d201a354dc4ad887bdf3ee914b933a64a8853e97ce01afde552b11a395",
+      "source_sha256": "0c4da6f33169eca93dcdb208189c4748c1c8e3d24db01b2db7a68e6ec797d6d0"
+    },
+    {
+      "state": "after",
+      "view": "quarter",
+      "sha256": "b5d9f83daeaa1a925f62db0053045327c5ae0a3bc59a3971ab530342f72369c7"
+    },
+    {
+      "state": "after",
+      "view": "sash",
+      "sha256": "fb5d5dad021d2191be17dfe26415a5927aeb6d7d78fcb5d79a95c88ffa627a83"
+    },
+    {
+      "state": "after",
+      "view": "front",
+      "sha256": "16e5d5ccbb72239eeaf5da1df2aeec3c05ca1b015e0a5ad7b0f828f75683c737"
+    },
+    {
+      "state": "after",
+      "view": "side",
+      "sha256": "24d93b80e93cc489074a9ac6690f574570daf756b5e3ccb22c1eabd3f66c0b35"
+    },
+    {
+      "state": "after",
+      "view": "rear",
+      "sha256": "16f0b181c2b33c6e34f39ce542c738b91b8fb5a988c651f0716a207280dfc502"
+    },
+    {
+      "state": "after",
+      "view": "mounted",
+      "sha256": "82fbf626364a3d41edeca2879379c34be7ece0b57fdde1b169553b08c3fcf337"
+    },
+    {
+      "state": "after",
+      "view": "blue",
+      "sha256": "417423e3b68155c32c96db4eb176e1743bcbae2b609201bee0a478a515f57902"
+    }
+  ],
+  "renderer": "Cycles12 samples, production hoplite-b lights; rejected shield hidden only in unsaved review"
+}

@@ -2,6 +2,24 @@
 
 ## Current author direction
 
+**2026-10-04, R25–R26 helmet refinement:** tighten the cloth wrap's width,
+increase its vertical extent and use team color matching the darker sash.
+Also shrink the helmet uniformly by 10% and remove the belt/buckle showing
+through the sash. Protect the original head/face, all other outfit materials,
+rig poses, boots and patterned trousers. Refit the cloth to the smaller crown
+rather than leaving a gap; show a combined multi-angle review before sprites.
+Saved R25 increases band height 72→90 mm and reduces radial fullness 36→22 mm;
+it shares the exact R23 sash cloth/team shader. R26 additionally scales the
+helmet uniformly to 90%, with a 5 mm forward seat to clear the nose. The apparent
+buckle is proven to be the upper front mail-slit liner; 9 covered vertices are
+masked while original lower mail stays. Actual waist belt is already masked.
+Reopened R26 preserves 110 unrelated meshes and all original topology/UV/skin,
+127 transforms, rig poses/rests and 87 shader graphs. Nasal/eyes/wrap contact
+counts are all zero. Combined static appearance review pending; no deployment.
+Rear review also identified exposed scalp after the shrink. Only 158 helmet-
+covered rear scalp vertices are masked; original head coordinates/skin, front
+face, lateral ears and lower neck are retained. Actual rear review is required.
+
 **2026-10-04, R23 darker sash and R24 helmet wrap:** the author approves R22
 boots ("Good, I think that all works good") and requests deeper, less bright
 team color on the sash. Change only the active sash shader; retain cloth grain,

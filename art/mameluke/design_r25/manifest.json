@@ -1,0 +1,58 @@
+{
+  "source": "D:\\CodexArt\\shcde-mameluke-design\\design_r24\\Mameluke_Helmet_Rim_Turban_R24.blend",
+  "source_sha256": "0c4da6f33169eca93dcdb208189c4748c1c8e3d24db01b2db7a68e6ec797d6d0",
+  "candidate": "D:\\CodexArt\\shcde-mameluke-design\\design_r25\\Mameluke_Tighter_Taller_Team_Helmet_Wrap_R25.blend",
+  "candidate_sha256": "23ca30b8a022eb3dc50e0f765505f328f94c410e7b279449b6a65ce06e0a42e6",
+  "changed_object": "Mameluke_Folded_Helmet_Rim_Wrap_R24",
+  "selected_vertices": 52992,
+  "selected_faces": 52992,
+  "head_frame": [
+    [
+      0.9814345836639404,
+      -0.19166284799575806,
+      -0.007177269551903009,
+      -0.0002918755344580859
+    ],
+    [
+      0.1898731291294098,
+      0.9761960506439209,
+      -0.1048305332660675,
+      -0.32680708169937134
+    ],
+    [
+      0.027098529040813446,
+      0.10152149200439453,
+      0.9944642782211304,
+      2.1061851978302
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "baseline_selection_review": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r24\\review\\helmet_angles.jpg",
+  "baseline_review_scene_sha256": "0c4da6f33169eca93dcdb208189c4748c1c8e3d24db01b2db7a68e6ec797d6d0",
+  "old_material": "Mameluke_Ivory_Woven_Helmet_Wrap_R24",
+  "changed_material": "Mameluke_Deeper_Woven_Sash_Team_R23",
+  "sash_object": "Mameluke_Fitted_Tapered_Sash_R4",
+  "team_color_node": "SHCDE_Team_Color",
+  "export_team_region": "Entire wrap surface; shares original darker sash material/team RGB; preserve its shader shading when neutralizing for atlas export. No fixed ivory accents on wrap.",
+  "z_anchor_m": 0.14,
+  "vertical_extent_scale": 1.25,
+  "head_local_band_z": [
+    0.14,
+    0.23000000000000004
+  ],
+  "radial_cloth_width_before_m": 0.036,
+  "radial_cloth_width_after_m": 0.022,
+  "sampled_crown_clearance_m": 0.0025,
+  "seat_ray_misses": 0,
+  "donor_archive": "C:/Users/danjo/Downloads/turban.zip",
+  "donor_archive_sha256": "d427dc1eec7fd50d8a10ba6c57747b6639450725784928f98a29d1b8ea8f8160",
+  "donor_license": "Not embedded in zip; author/source/license identification pending; local design preview only",
+  "scope": "Existing wrap coordinates and material binding only. Lower rim height anchored; folds refitted to helmet at every new height. Same actual cloth/team material as sash. All other geometry/rigs/materials/poses unchanged.",
+  "author_review": "pending",
+  "installed": false
+}

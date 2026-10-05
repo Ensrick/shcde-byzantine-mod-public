@@ -1,0 +1,20 @@
+import bpy,json,hashlib,sys,numpy as np
+from pathlib import Path
+from mathutils import Matrix
+H=Path(__file__).resolve().parent;R=H.parents[2];sys.path[:0]=[str(H.parent/'design_r15'),str(R/'art/tools')]
+import preservation as pv,gear_kit as gk
+definitions=(H.parent/'design_r23/verify.py').read_text().split('src=Path(m[\'source\'])')[0];exec(compile(definitions,str(H.parent/'design_r23/verify.py'),'exec'))
+def surface(o):
+ me=o.data;return {'polygons':[(tuple(p.vertices),p.material_index,p.use_smooth) for p in me.polygons],'uvs':{u.name:[tuple(x.uv) for x in u.data] for u in me.uv_layers},'weights':[[(g.group,g.weight) for g in v.groups] for v in me.vertices]}
+src=Path(m['source']);assert sha(src)==m['source_sha256'];bpy.ops.wm.open_mainfile(filepath=str(src));bpy.context.view_layer.update();geo=pv.geometry_snapshot();pose=pv.poses();ns=normals();world={o.name:o.matrix_world.copy() for o in bpy.context.scene.objects};rest={o.name:{b.name:list(map(list,b.matrix_local)) for b in o.data.bones} for o in bpy.context.scene.objects if o.type=='ARMATURE'};flags={o.name:(o.hide_render,o.hide_viewport,o.hide_get()) for o in bpy.context.scene.objects};bindings={o.name:[s.material.name if s.material else None for s in o.material_slots] for o in bpy.context.scene.objects if o.type=='MESH'};mats={x.name:graph(x) for x in bpy.data.materials if x.use_nodes};oldsurface=surface(bpy.data.objects[m['changed_object']]);oldcoords=[tuple(v.co) for v in bpy.data.objects[m['changed_object']].data.vertices]
+dst=Path(m['candidate']);assert sha(dst)==m['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(dst));bpy.context.view_layer.update();newgeo=pv.geometry_snapshot();newnorm=normals();assert set(newgeo)==set(geo) and pose==pv.poses();assert rest=={o.name:{b.name:list(map(list,b.matrix_local)) for b in o.data.bones} for o in bpy.context.scene.objects if o.type=='ARMATURE'}
+for n,g in geo.items():
+ if n!=m['changed_object']:assert newgeo[n]==g and newnorm[n]==ns[n],n
+for n,w in world.items():
+ o=bpy.data.objects[n];assert gk.matrix_error(o.matrix_world,w)<1e-6 and flags[n]==(o.hide_render,o.hide_viewport,o.hide_get()),n
+for n,b in bindings.items():assert [s.material.name if s.material else None for s in bpy.data.objects[n].material_slots]==([m['changed_material']]+b[1:] if n==m['changed_object'] else b),n
+for n,g in mats.items():assert graph(bpy.data.materials[n])==g,n
+wrap=bpy.data.objects[m['changed_object']];assert surface(wrap)==oldsurface;assert wrap.material_slots[0].material==bpy.data.objects[m['sash_object']].material_slots[0].material;assert wrap.parent_bone=='Head';F=Matrix(m['head_frame']);Fi=F.inverted();pts=[Fi@wrap.matrix_world@v.co for v in wrap.data.vertices];zlo=min(p.z for p in pts);zhi=max(p.z for p in pts);assert abs(zlo-m['head_local_band_z'][0])<1e-6 and abs(zhi-m['head_local_band_z'][1])<1e-6
+tree=gk.world_bvh(wrap);counts={name:len(tree.overlap(gk.world_bvh(bpy.data.objects[name]))) for name in ['CC0_Head_Only','CC0_Eyes']};assert all(x==0 for x in counts.values()),counts;wrap.data.calc_loop_triangles();areas=[((wrap.data.vertices[t.vertices[1]].co-wrap.data.vertices[t.vertices[0]].co).cross(wrap.data.vertices[t.vertices[2]].co-wrap.data.vertices[t.vertices[0]].co)).length*.5 for t in wrap.data.loop_triangles];assert min(areas)>1e-12
+result={'candidate_sha256':m['candidate_sha256'],'saved_scene_reopened':True,'unchanged_meshes_uv_weights_normals':len(geo)-1,'wrap_topology_uvs_weights_exact':True,'changed_wrap_vertices':sum(tuple(v.co)!=c for v,c in zip(wrap.data.vertices,oldcoords)),'original_rig_pose_rest_exact':True,'original_transforms_exact':len(world),'original_shader_graphs_exact':len(mats),'wrap_uses_exact_sash_material':True,'face_eye_triangle_crossings':counts,'head_local_height_m':zhi-zlo,'minimum_triangle_area_m2':min(areas),'coverage':'Static surface/assembly preservation and face/eye checks. Full motion and author appearance review pending; no sprites/deployment.'}
+(H/'verified.json').write_text(json.dumps(result,indent=2));print('## R25 verification',json.dumps(result),flush=True)
