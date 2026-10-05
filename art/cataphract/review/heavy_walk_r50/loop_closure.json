@@ -1,0 +1,35 @@
+{
+  "native_sha256": "c57bb939253ecb707b019a629b8cfe1335a5d816336def29e30647f4af434c28",
+  "loop_sha256": "f23275a0e726f29e86ac4f777da1e67b1507102b58a2acbf8d674721121d012c",
+  "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion.",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "maximum_correction_mm": 12.868606550969105,
+      "maximum_added_frame_step_mm": 0.6306720070761217,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "maximum_correction_mm": 27.38595381457344,
+      "maximum_added_frame_step_mm": 1.3421464390509585,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "maximum_correction_mm": 62.87282622212485,
+      "maximum_added_frame_step_mm": 3.0813073153650516,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_Plume": {
+      "maximum_correction_mm": 9.666036346110452,
+      "maximum_added_frame_step_mm": 0.4737186204836716,
+      "position_seam_mm": 0.0,
+      "source": "unmodified native_physics_raw.npz",
+      "post_bake_collision_pushout": false
+    }
+  }
+}

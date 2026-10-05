@@ -1,0 +1,2535 @@
+{
+  "source": {
+    "actor": "Cataphract",
+    "source": "art\\horse\\kenchoo_coats\\darker_black_r42\\_work\\Cataphract_Darker_Black_R42.blend",
+    "source_sha256": "8472cfe6ddfd4a8ac9b596de1db7c2c29c89ef2b525e116319415d0734164737",
+    "files": {
+      "before": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_before.png",
+        "sha256": "310fa83073260447624e2594a3f067f972fb6088f00f35240fc2e59bc8706798"
+      },
+      "after": {
+        "path": "art\\horse\\kenchoo_coats\\darker_black_r43\\review\\Cataphract_after.png",
+        "sha256": "48f315f0d1d974f41c14de779343d2b9ea759316431106d5d2e81dc72bfd2e32"
+      }
+    },
+    "scene": "art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+    "scene_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+    "base_gain": 0.15,
+    "specular_gain": 0.35,
+    "checks": {
+      "meshes": 93,
+      "rigs": 2,
+      "protected_materials": 82,
+      "geometry_uv_weights_normals_and_poses_exact": true,
+      "other_materials_exact": true,
+      "non_black_shader_switches_exact": {
+        "Bay": true,
+        "IronGrey": true,
+        "Chestnut": true
+      },
+      "black_reapply_exact": true
+    }
+  },
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "vertices": 4274,
+      "faces": 3086,
+      "bounds": [
+        [
+          -0.2851533591747284,
+          -1.4130462408065796,
+          0.5699999928474426
+        ],
+        [
+          0.28515318036079407,
+          0.6936216354370117,
+          1.8025492429733276
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        [
+          "R6_Curved_Saddle_Opening",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ],
+      "groups": {
+        "Body": 1309,
+        "Torso": 176,
+        "Torso2": 563,
+        "BackShoulder.L": 309,
+        "Torso3": 45,
+        "BackShoulder.R": 309,
+        "Back": 32,
+        "FrontShoulder.L": 164,
+        "FrontShoulder.R": 164,
+        "Neck1": 9,
+        "Neck2": 6,
+        "Neck3": 3,
+        "Head": 12,
+        "Ear1.R": 0,
+        "Ear1.L": 0,
+        "BackLeg.L": 72,
+        "BackLeg.R": 72,
+        "FrontUpperLeg.L": 0,
+        "FrontUpperLeg.R": 0,
+        "Full_upper_barding": 2064,
+        "Tail_parting_edges": 66,
+        "Free_lower_hem": 260,
+        "Saddle_cut_boundary": 1079,
+        "Neck_overlap_boundary": 100,
+        "R6_Anatomical_Front": 535,
+        "R15_Upper_Armor_Attachment": 2064,
+        "R15_Free_Split_Edges": 34
+      },
+      "keys": {},
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "effective_materials": [
+        {
+          "link": "OBJECT",
+          "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+        }
+      ],
+      "uv_maps": [
+        "Fitted_armor_lamellae"
+      ]
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "vertices": 4257,
+      "faces": 3086,
+      "bounds": [
+        [
+          -0.2851533591747284,
+          -1.4130462408065796,
+          0.5699999928474426
+        ],
+        [
+          0.28515318036079407,
+          0.6936216354370117,
+          1.8025492429733276
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        [
+          "R7_Rear_Leading_Edge_Trim",
+          "MASK",
+          true,
+          true
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          true
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          true
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ],
+      "groups": {
+        "Body": 1309,
+        "Torso": 176,
+        "Torso2": 563,
+        "BackShoulder.L": 309,
+        "Torso3": 45,
+        "BackShoulder.R": 309,
+        "Back": 32,
+        "FrontShoulder.L": 164,
+        "FrontShoulder.R": 164,
+        "Neck1": 9,
+        "Neck2": 6,
+        "Neck3": 3,
+        "Head": 12,
+        "Ear1.R": 0,
+        "Ear1.L": 0,
+        "BackLeg.L": 72,
+        "BackLeg.R": 72,
+        "FrontUpperLeg.L": 0,
+        "FrontUpperLeg.R": 0,
+        "Full_upper_barding": 2064,
+        "Tail_parting_edges": 66,
+        "Free_lower_hem": 258,
+        "Saddle_cut_boundary": 1079,
+        "Neck_overlap_boundary": 100,
+        "R6_Anatomical_Hind": 2068
+      },
+      "keys": {},
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "effective_materials": [
+        {
+          "link": "OBJECT",
+          "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+        }
+      ],
+      "uv_maps": [
+        "Fitted_armor_lamellae"
+      ]
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "vertices": 285,
+      "faces": 252,
+      "bounds": [
+        [
+          -0.3373755216598511,
+          -0.2268834263086319,
+          1.059268593788147
+        ],
+        [
+          0.4489871561527252,
+          0.5216757655143738,
+          2.0883798599243164
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        [
+          "Native_Blender_Cloth_no_wind",
+          "CLOTH",
+          false,
+          false
+        ],
+        [
+          "Wool_thickness_after_physics",
+          "SOLIDIFY",
+          true,
+          true
+        ],
+        [
+          "Cloak_surface_smoothing",
+          "SUBSURF",
+          true,
+          true
+        ]
+      ],
+      "groups": {
+        "Sewn_top_edge_15_vertices": 15,
+        "Sewn_seam_contact_exclusion": 30
+      },
+      "keys": {},
+      "materials": [
+        "Cataphract_Cloak_Team"
+      ],
+      "effective_materials": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_Cloak_Team"
+        }
+      ],
+      "uv_maps": [
+        "Cloak_wool"
+      ]
+    },
+    "Cataphract_Plume": {
+      "vertices": 52,
+      "faces": 60,
+      "bounds": [
+        [
+          -0.05127234756946564,
+          -0.44795259833335876,
+          2.279698371887207
+        ],
+        [
+          0.03871612623333931,
+          -0.1696660965681076,
+          2.4967527389526367
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [],
+      "groups": {},
+      "keys": {},
+      "materials": [
+        "Cataphract_Plume_Team"
+      ],
+      "effective_materials": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_Plume_Team"
+        }
+      ],
+      "uv_maps": []
+    },
+    "Kenchoo_Body_CC0_Gaits_PROOF": {
+      "vertices": 7422,
+      "faces": 13443,
+      "bounds": [
+        [
+          -0.26489558815956116,
+          -1.396256446838379,
+          -0.00416040513664484
+        ],
+        [
+          0.264895498752594,
+          0.7007790207862854,
+          1.9048993587493896
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          true
+        ]
+      ],
+      "groups": {
+        "Back": 450,
+        "BackLeg.L": 230,
+        "BackLeg.R": 232,
+        "BackLowerLeg.L": 332,
+        "BackLowerLeg.R": 332,
+        "BackShoulder.L": 80,
+        "BackShoulder.R": 80,
+        "BackUpperLeg.L": 180,
+        "BackUpperLeg.R": 180,
+        "Body": 270,
+        "Ear1.L": 190,
+        "Ear1.R": 190,
+        "Ear4.L": 166,
+        "Ear4.R": 165,
+        "FF.L": 319,
+        "FF.R": 323,
+        "FFB.L": 351,
+        "FFB.R": 355,
+        "FrontLowerLeg.L": 265,
+        "FrontLowerLeg.R": 265,
+        "FrontShoulder.L": 87,
+        "FrontShoulder.R": 86,
+        "FrontUpperLeg.L": 327,
+        "FrontUpperLeg.R": 325,
+        "Head": 852,
+        "Neck1": 72,
+        "Neck2": 112,
+        "Neck3": 102,
+        "Torso": 25,
+        "Torso2": 64,
+        "Torso3": 51
+      },
+      "keys": {},
+      "materials": [
+        "KenchooCoat_Black"
+      ],
+      "effective_materials": [
+        {
+          "link": "DATA",
+          "material": "KenchooCoat_Black"
+        }
+      ],
+      "uv_maps": [
+        "UVMap"
+      ]
+    }
+  },
+  "team_materials": [
+    {
+      "name": "Cataphract_Cloak_Team",
+      "users": [
+        "Cataphract_Native_Cloth_Cloak_R1"
+      ],
+      "diffuse": [
+        0.4630953073501587,
+        0.05947029963135719,
+        0.0949404239654541,
+        1.0
+      ],
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            [
+              "Base Color",
+              true,
+              [
+                0.4630953073501587,
+                0.05947029963135719,
+                0.0949404239654541,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              false,
+              0.0
+            ],
+            [
+              "Roughness",
+              false,
+              0.8500000238418579
+            ],
+            [
+              "IOR",
+              false,
+              1.5
+            ],
+            [
+              "Alpha",
+              false,
+              1.0
+            ],
+            [
+              "Normal",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              false,
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              false,
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              false,
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              false,
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              false,
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              false,
+              0.5
+            ],
+            [
+              "Specular Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              false,
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              false,
+              0.0
+            ],
+            [
+              "Tangent",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              false,
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              false,
+              1.5
+            ],
+            [
+              "Coat Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              false,
+              0.0
+            ],
+            [
+              "Sheen Roughness",
+              false,
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              false,
+              1.3300000429153442
+            ]
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            [
+              "Displacement",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              false,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "R36_Team_Depth",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              false,
+              [
+                0.4630953073501587,
+                0.05947029963135719,
+                0.0949404239654541
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.5600000023841858,
+                0.5600000023841858,
+                0.5600000023841858
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cataphract_Plume_Team",
+      "users": [
+        "Cataphract_Plume"
+      ],
+      "diffuse": [
+        0.25933337211608887,
+        0.03330336883664131,
+        0.05316663905978203,
+        1.0
+      ],
+      "nodes": []
+    },
+    {
+      "name": "Cataphract_R10_Team_Leather_Bridle",
+      "users": [
+        "Cataphract_R10_Team_Leather_Bridle"
+      ],
+      "diffuse": [
+        0.03737647831439972,
+        0.026895806193351746,
+        0.02315463498234749,
+        1.0
+      ],
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            [
+              "Base Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              false,
+              0.0
+            ],
+            [
+              "Roughness",
+              true,
+              0.5
+            ],
+            [
+              "IOR",
+              false,
+              1.5
+            ],
+            [
+              "Alpha",
+              false,
+              1.0
+            ],
+            [
+              "Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              false,
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              false,
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              false,
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              false,
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              false,
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              false,
+              0.5
+            ],
+            [
+              "Specular Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              false,
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              false,
+              0.0
+            ],
+            [
+              "Tangent",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              false,
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              false,
+              1.5
+            ],
+            [
+              "Coat Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              false,
+              0.0
+            ],
+            [
+              "Sheen Roughness",
+              false,
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              false,
+              1.3300000429153442
+            ]
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            [
+              "Displacement",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              false,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Math",
+          "type": "MATH",
+          "inputs": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value",
+              false,
+              0.6000000238418579
+            ],
+            [
+              "Value",
+              false,
+              0.5
+            ]
+          ]
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "inputs": [
+            [
+              "Factor",
+              true,
+              0.5
+            ],
+            [
+              "Factor",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5
+              ]
+            ],
+            [
+              "A",
+              true,
+              0.0
+            ],
+            [
+              "B",
+              false,
+              0.44999998807907104
+            ],
+            [
+              "A",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "A",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "B",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "A",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": [
+            [
+              "Strength",
+              false,
+              1.0
+            ],
+            [
+              "Color",
+              true,
+              [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD",
+          "inputs": []
+        },
+        {
+          "name": "Vector Math",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "Vector Math.001",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.1220703125,
+                0.044921875,
+                1.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "Vector Math.002",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.46875,
+                0.3896484375,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "RGB to BW",
+          "type": "RGBTOBW",
+          "inputs": [
+            [
+              "Color",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Map Range",
+          "type": "MAP_RANGE",
+          "inputs": [
+            [
+              "Value",
+              true,
+              1.0
+            ],
+            [
+              "From Min",
+              false,
+              0.02500000037252903
+            ],
+            [
+              "From Max",
+              false,
+              0.1899999976158142
+            ],
+            [
+              "To Min",
+              false,
+              0.5199999809265137
+            ],
+            [
+              "To Max",
+              false,
+              0.8799999952316284
+            ],
+            [
+              "Steps",
+              false,
+              4.0
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "From Min",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "From Max",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "To Min",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "To Max",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Steps",
+              false,
+              [
+                4.0,
+                4.0,
+                4.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "R10_Team_Tint",
+          "type": "RGB",
+          "inputs": []
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "inputs": [
+            [
+              "Fac",
+              false,
+              1.0
+            ],
+            [
+              "Color1",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "Color2",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "R36_Team_Depth",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.5600000023841858,
+                0.5600000023841858,
+                0.5600000023841858
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cataphract_R6_Team_Blanket_Cloth",
+      "users": [
+        "Cataphract_R6_Team_Saddle_Blanket"
+      ],
+      "diffuse": [
+        0.3185499906539917,
+        0.010022999718785286,
+        0.010022999718785286,
+        1.0
+      ],
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            [
+              "Base Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              false,
+              0.0
+            ],
+            [
+              "Roughness",
+              false,
+              0.8600000143051147
+            ],
+            [
+              "IOR",
+              false,
+              1.5
+            ],
+            [
+              "Alpha",
+              false,
+              1.0
+            ],
+            [
+              "Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              false,
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              false,
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              false,
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              false,
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              false,
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              false,
+              0.5
+            ],
+            [
+              "Specular Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              false,
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              false,
+              0.0
+            ],
+            [
+              "Tangent",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              false,
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              false,
+              1.5
+            ],
+            [
+              "Coat Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              false,
+              0.15000000596046448
+            ],
+            [
+              "Sheen Roughness",
+              false,
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              false,
+              1.3300000429153442
+            ]
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            [
+              "Displacement",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              false,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "R6_Team_Tint",
+          "type": "RGB",
+          "inputs": []
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "TEX_COORD",
+          "inputs": []
+        },
+        {
+          "name": "Noise Texture",
+          "type": "TEX_NOISE",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "W",
+              false,
+              0.0
+            ],
+            [
+              "Scale",
+              false,
+              250.0
+            ],
+            [
+              "Detail",
+              false,
+              2.0
+            ],
+            [
+              "Roughness",
+              false,
+              0.5
+            ],
+            [
+              "Lacunarity",
+              false,
+              2.0
+            ],
+            [
+              "Offset",
+              false,
+              0.0
+            ],
+            [
+              "Gain",
+              false,
+              1.0
+            ],
+            [
+              "Distortion",
+              false,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "Map Range",
+          "type": "MAP_RANGE",
+          "inputs": [
+            [
+              "Value",
+              true,
+              1.0
+            ],
+            [
+              "From Min",
+              false,
+              0.0
+            ],
+            [
+              "From Max",
+              false,
+              1.0
+            ],
+            [
+              "To Min",
+              false,
+              0.7400000095367432
+            ],
+            [
+              "To Max",
+              false,
+              0.9800000190734863
+            ],
+            [
+              "Steps",
+              false,
+              4.0
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "From Min",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "From Max",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "To Min",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "To Max",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Steps",
+              false,
+              [
+                4.0,
+                4.0,
+                4.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "MIX_RGB",
+          "inputs": [
+            [
+              "Fac",
+              false,
+              1.0
+            ],
+            [
+              "Color1",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "Color2",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Bump",
+          "type": "BUMP",
+          "inputs": [
+            [
+              "Strength",
+              false,
+              0.18000000715255737
+            ],
+            [
+              "Distance",
+              false,
+              0.00039999998989515007
+            ],
+            [
+              "Height",
+              true,
+              1.0
+            ],
+            [
+              "Normal",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "R36_Team_Depth",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.5600000023841858,
+                0.5600000023841858,
+                0.5600000023841858
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Varangian_Padded_Team",
+      "users": [
+        "Cataphract_Varangian_Torso_R1"
+      ],
+      "diffuse": [
+        0.03737647831439972,
+        0.026895806193351746,
+        0.02315463498234749,
+        1.0
+      ],
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "inputs": [
+            [
+              "Base Color",
+              true,
+              [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ]
+            ],
+            [
+              "Metallic",
+              true,
+              0.0
+            ],
+            [
+              "Roughness",
+              true,
+              0.5
+            ],
+            [
+              "IOR",
+              false,
+              1.5
+            ],
+            [
+              "Alpha",
+              false,
+              1.0
+            ],
+            [
+              "Normal",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Weight",
+              false,
+              0.0
+            ],
+            [
+              "Diffuse Roughness",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Weight",
+              false,
+              0.0
+            ],
+            [
+              "Subsurface Radius",
+              false,
+              [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ]
+            ],
+            [
+              "Subsurface Scale",
+              false,
+              0.05000000074505806
+            ],
+            [
+              "Subsurface IOR",
+              false,
+              1.399999976158142
+            ],
+            [
+              "Subsurface Anisotropy",
+              false,
+              0.0
+            ],
+            [
+              "Specular IOR Level",
+              false,
+              0.5
+            ],
+            [
+              "Specular Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Anisotropic",
+              false,
+              0.0
+            ],
+            [
+              "Anisotropic Rotation",
+              false,
+              0.0
+            ],
+            [
+              "Tangent",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Transmission Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Weight",
+              false,
+              0.0
+            ],
+            [
+              "Coat Roughness",
+              false,
+              0.029999999329447746
+            ],
+            [
+              "Coat IOR",
+              false,
+              1.5
+            ],
+            [
+              "Coat Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Coat Normal",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Sheen Weight",
+              false,
+              0.0
+            ],
+            [
+              "Sheen Roughness",
+              false,
+              0.5
+            ],
+            [
+              "Sheen Tint",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Color",
+              false,
+              [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            ],
+            [
+              "Emission Strength",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film Thickness",
+              false,
+              0.0
+            ],
+            [
+              "Thin Film IOR",
+              false,
+              1.3300000429153442
+            ]
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "inputs": [
+            [
+              "Displacement",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Thickness",
+              false,
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "inputs": [
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Math",
+          "type": "MATH",
+          "inputs": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value",
+              false,
+              0.6000000238418579
+            ],
+            [
+              "Value",
+              false,
+              0.5
+            ]
+          ]
+        },
+        {
+          "name": "Mix",
+          "type": "MIX",
+          "inputs": [
+            [
+              "Factor",
+              true,
+              0.5
+            ],
+            [
+              "Factor",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5
+              ]
+            ],
+            [
+              "A",
+              true,
+              0.0
+            ],
+            [
+              "B",
+              false,
+              0.44999998807907104
+            ],
+            [
+              "A",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "A",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "B",
+              false,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ],
+            [
+              "A",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "B",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "inputs": [
+            [
+              "Strength",
+              false,
+              1.0
+            ],
+            [
+              "Color",
+              true,
+              [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "RGB to BW",
+          "type": "RGBTOBW",
+          "inputs": [
+            [
+              "Color",
+              true,
+              [
+                0.5,
+                0.5,
+                0.5,
+                1.0
+              ]
+            ]
+          ]
+        },
+        {
+          "name": "Math.001",
+          "type": "MATH",
+          "inputs": [
+            [
+              "Value",
+              true,
+              0.5
+            ],
+            [
+              "Value",
+              false,
+              4.5
+            ],
+            [
+              "Value",
+              false,
+              0.5
+            ]
+          ]
+        },
+        {
+          "name": "Vector Math",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.7799999713897705,
+                0.10999999940395355,
+                0.10999999940395355
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "R36_Team_Depth",
+          "type": "VECT_MATH",
+          "inputs": [
+            [
+              "Vector",
+              true,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.5600000023841858,
+                0.5600000023841858,
+                0.5600000023841858
+              ]
+            ],
+            [
+              "Vector",
+              false,
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Scale",
+              false,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

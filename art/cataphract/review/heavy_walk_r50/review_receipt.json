@@ -1,0 +1,227 @@
+{
+  "status": "PROPOSED; local visual review complete, author verdict pending",
+  "installed": false,
+  "scope": "Current mace/small-round Black assembly, one native walking cycle only",
+  "artifacts": {
+    "mounted_source": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/horse/kenchoo_coats/darker_black_r43/_work/Cataphract_Darker_Black_R43.blend",
+      "sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db"
+    },
+    "native_walk_source": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend",
+      "sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51"
+    },
+    "gait_recipe": {
+      "path": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/cataphract/review/walk_current_r49/render.py",
+      "sha256": "3e3d38aefb0f8ead1b8569d4bfce5097d60c8210fb387349ccfcb5990296b8fe"
+    },
+    "animated_preview": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/Cataphract_Heavy_Walk_R50_Preview.blend",
+      "sha256": "cc7f0e72327eb3fbdd7fb07b9f3180465a2e1f03bf595422e5dff60859fdab42"
+    },
+    "raw_physics": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/native_physics_raw.npz",
+      "sha256": "c57bb939253ecb707b019a629b8cfe1335a5d816336def29e30647f4af434c28"
+    },
+    "closed_loop_physics": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/native_physics_loop.npz",
+      "sha256": "f23275a0e726f29e86ac4f777da1e67b1507102b58a2acbf8d674721121d012c"
+    }
+  },
+  "media": {
+    "back.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/back.png",
+      "bytes": 303995,
+      "sha256": "98355ba8f5e6894b57353a78715d26b4c3650bd90d7d731a2f08fa0df4c446fa"
+    },
+    "cataphract_heavy_walk_cloth.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/cataphract_heavy_walk_cloth.gif",
+      "bytes": 4917671,
+      "sha256": "3fb8979caf4999468ac2dee0af0abab15434023159b4063d074870299732bbf1"
+    },
+    "cataphract_heavy_walk_game.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/cataphract_heavy_walk_game.gif",
+      "bytes": 2281968,
+      "sha256": "1b3aa74bd76f0e260085c08423290e663fa4e25cd561292efdd4a4157275afd5"
+    },
+    "cataphract_heavy_walk_quarter.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/cataphract_heavy_walk_quarter.gif",
+      "bytes": 2428827,
+      "sha256": "1378a56c8166b38346af80cd201e1888504c760036614a4a7cfe5216176ec7e9"
+    },
+    "cataphract_heavy_walk_side.gif": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/cataphract_heavy_walk_side.gif",
+      "bytes": 3012844,
+      "sha256": "93dce6010551a1ae06839df88fa33fe75fe68a6cca64fb19fd99c67af777f42b"
+    },
+    "color_small.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/color_small.jpg",
+      "bytes": 12992,
+      "sha256": "9d39c3a0934ecf98a27b05d9beb3c807465e5e5aa2067e6b9604dc04aad4ac68"
+    },
+    "front.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/front.png",
+      "bytes": 323338,
+      "sha256": "20a1dc83044073235b3e640bc9202d2e0a767a775d7e731544eea5bd89191628"
+    },
+    "team_after.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/team_after.png",
+      "bytes": 355049,
+      "sha256": "d01493a4cf1ce04aaf1178bdcf60a63d591d7c7b6c817d49277ed4439803d763"
+    },
+    "team_before.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/team_before.png",
+      "bytes": 356468,
+      "sha256": "d4eda2ebb6e6670c87a88bd0206619535adc716d1e0bb4e6720de547b35ed7bd"
+    },
+    "team_blue.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/team_blue.png",
+      "bytes": 354422,
+      "sha256": "7e1d8cfd55a20ab91552538487f753f4d4230796a5aef2da51b2aeea9e6ce84c"
+    },
+    "team_comparison.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/team_comparison.jpg",
+      "bytes": 80482,
+      "sha256": "3939ea1b458eda49e3fb90f84996c21b9488f30191e4745067b018e75790be1c"
+    },
+    "team_red.png": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/team_red.png",
+      "bytes": 283450,
+      "sha256": "20595c4b6c200c3a0dc7ae75d06c930beaa1301370f13ae73c045519f2ee5714"
+    },
+    "team_red_blue.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/team_red_blue.jpg",
+      "bytes": 78456,
+      "sha256": "dda8a38242149ddbe0a6d3e0399964e1cbfb636d4657ff204854f0ef8f813789"
+    },
+    "timeline_cloth.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/timeline_cloth.jpg",
+      "bytes": 454342,
+      "sha256": "1d78b7f4cab1933da62770e9f138afae34995a74d05e828cbfe470bddc6afcd6"
+    },
+    "timeline_game.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/timeline_game.jpg",
+      "bytes": 232092,
+      "sha256": "8f1b51152d45b9bf99370ee48e307e36650b66f4e3293962270ef811bb1d721a"
+    },
+    "timeline_quarter.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/timeline_quarter.jpg",
+      "bytes": 243658,
+      "sha256": "a6da250398e3e72b9d94bfec0e0a8c13d577b6f9776d41aa0bc8b489c249090b"
+    },
+    "timeline_side.jpg": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/heavy_walk_r50/review/timeline_side.jpg",
+      "bytes": 314895,
+      "sha256": "c5aab17b5226cf418b891fdd5d7eaed9a91114ca6aa50f9c74b4ed2412b552ee"
+    }
+  },
+  "evidence": {
+    "geometry_samples": 33,
+    "selected_leg_vertices": 4482,
+    "selected_leg_triangles": 7838,
+    "bard_leg_triangle_intersections": 0,
+    "production_renders": 128,
+    "maximum_post_render_pose_drift": 0,
+    "saved_scene_reopen_samples": 33,
+    "maximum_reopened_cloth_coordinate_error": 1.1920928955078125e-07,
+    "original_native_guards_pass": true,
+    "effective_source_materials_retained": {
+      "Cataphract_R6_Front_Quarter_Armor": {
+        "source_data_fallback": [
+          "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+        ],
+        "source_effective": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          }
+        ],
+        "uv_maps": [
+          "Fitted_armor_lamellae"
+        ]
+      },
+      "Cataphract_R7_Hind_Quarter_Armor": {
+        "source_data_fallback": [
+          "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+        ],
+        "source_effective": [
+          {
+            "link": "OBJECT",
+            "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+          }
+        ],
+        "uv_maps": [
+          "Fitted_armor_lamellae"
+        ]
+      },
+      "Cataphract_Native_Cloth_Cloak_R1": {
+        "source_data_fallback": [
+          "Cataphract_Cloak_Team"
+        ],
+        "source_effective": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Cloak_Team"
+          }
+        ],
+        "uv_maps": [
+          "Cloak_wool"
+        ]
+      },
+      "Cataphract_Plume": {
+        "source_data_fallback": [
+          "Cataphract_Plume_Team"
+        ],
+        "source_effective": [
+          {
+            "link": "DATA",
+            "material": "Cataphract_Plume_Team"
+          }
+        ],
+        "uv_maps": []
+      }
+    },
+    "seam_edit": {
+      "native_sha256": "c57bb939253ecb707b019a629b8cfe1335a5d816336def29e30647f4af434c28",
+      "loop_sha256": "f23275a0e726f29e86ac4f777da1e67b1507102b58a2acbf8d674721121d012c",
+      "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion.",
+      "surfaces": {
+        "Cataphract_R6_Front_Quarter_Armor": {
+          "maximum_correction_mm": 12.868606550969105,
+          "maximum_added_frame_step_mm": 0.6306720070761217,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        },
+        "Cataphract_R7_Hind_Quarter_Armor": {
+          "maximum_correction_mm": 27.38595381457344,
+          "maximum_added_frame_step_mm": 1.3421464390509585,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        },
+        "Cataphract_Native_Cloth_Cloak_R1": {
+          "maximum_correction_mm": 62.87282622212485,
+          "maximum_added_frame_step_mm": 3.0813073153650516,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        },
+        "Cataphract_Plume": {
+          "maximum_correction_mm": 9.666036346110452,
+          "maximum_added_frame_step_mm": 0.4737186204836716,
+          "position_seam_mm": 0.0,
+          "source": "unmodified native_physics_raw.npz",
+          "post_bake_collision_pushout": false
+        }
+      }
+    }
+  },
+  "visual_review": "All 32 frames from side, quarter, game and cloak/plume cameras inspected; front/back and red/blue stills checked. Lamellar texture restored; heavy silhouette and restrained secondary motion retained.",
+  "remaining": [
+    "Author gait/weight/wind/color verdict",
+    "Other equipment and actions",
+    "Sprite export and runtime team tint calibration",
+    "Game integration and QA"
+  ]
+}

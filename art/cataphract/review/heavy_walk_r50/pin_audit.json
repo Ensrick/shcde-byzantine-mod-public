@@ -1,0 +1,38 @@
+{
+  "Cataphract_R6_Front_Quarter_Armor": {
+    "actual_pin_group": "R50_Upper_Sewn_Attachment",
+    "pins": 57,
+    "max_error_mm": 7.450580596923828e-06,
+    "target": "Actual fitted input sewing targets from Native_Walk keys (not uncorrected historical source)",
+    "worst_frame": 15,
+    "basis_shape_error_mm": 0.0,
+    "dynamic_mesh": false
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+    "actual_pin_group": "R50_Upper_Sewn_Attachment",
+    "pins": 2072,
+    "max_error_mm": 1.4901161193847656e-05,
+    "target": "Actual fitted input sewing targets from Native_Walk keys (not uncorrected historical source)",
+    "worst_frame": 19,
+    "basis_shape_error_mm": 0.0,
+    "dynamic_mesh": false
+  },
+  "Cataphract_Native_Cloth_Cloak_R1": {
+    "actual_pin_group": "Sewn_top_edge_15_vertices",
+    "pins": 15,
+    "max_error_mm": 1.862645149230957e-06,
+    "target": "Actual fitted input sewing targets from Native_Walk keys (not uncorrected historical source)",
+    "worst_frame": 12,
+    "basis_shape_error_mm": 0.0,
+    "dynamic_mesh": false
+  },
+  "Cataphract_Plume": {
+    "actual_pin_group": "R50_Plume_Root",
+    "pins": 11,
+    "max_error_mm": 3.725290298461914e-06,
+    "target": "Actual fitted input sewing targets from Native_Walk keys (not uncorrected historical source)",
+    "worst_frame": 15,
+    "basis_shape_error_mm": 0.0,
+    "dynamic_mesh": false
+  }
+}

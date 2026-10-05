@@ -1,0 +1,37 @@
+{
+  "scope": "All raw native vertices at all 33 final-cycle samples; no fitting or numerical correction. Visual and anatomical collision review remains separate.",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "vertices": 591,
+      "raw_loop_join_mm": 12.868606550969105,
+      "maximum_frame_step_mm": 109.68269492698712,
+      "residual_centroid_motion_mm": 1.781821618270601,
+      "residual_vertex_range_mm": 57.601219800754514,
+      "finite": true
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "vertices": 3854,
+      "raw_loop_join_mm": 27.38595381457344,
+      "maximum_frame_step_mm": 110.97915923568286,
+      "residual_centroid_motion_mm": 1.855955133394265,
+      "residual_vertex_range_mm": 251.68668761309343,
+      "finite": true
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "vertices": 285,
+      "raw_loop_join_mm": 62.87282622212485,
+      "maximum_frame_step_mm": 62.542987878470086,
+      "residual_centroid_motion_mm": 7.081123813254086,
+      "residual_vertex_range_mm": 153.22312463469748,
+      "finite": true
+    },
+    "Cataphract_Plume": {
+      "vertices": 52,
+      "raw_loop_join_mm": 9.666036346110452,
+      "maximum_frame_step_mm": 29.574068512890296,
+      "residual_centroid_motion_mm": 4.667234224378303,
+      "residual_vertex_range_mm": 27.084120866511775,
+      "finite": true
+    }
+  }
+}

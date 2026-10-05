@@ -1,0 +1,5 @@
+- Native Cloth for heavy barding, light headwind cloak and supported plume; no wind noise.
+- Refined fitted crown and matching simulated leather edging; zero rendered barding/leg crossings in all 33 samples.
+- Deeper 3D team tint; approved lamellar object-material overrides, texture grain and white shield art retained.
+- Four complete 32-frame views, 128 exact frozen-pose checks; saved animated assembly reopened against the loop cache.
+- PROPOSED for author review; explicit small seam edit separate from raw physics; no sprite export or deployment.

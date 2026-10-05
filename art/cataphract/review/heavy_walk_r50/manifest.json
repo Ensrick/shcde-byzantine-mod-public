@@ -1,0 +1,1761 @@
+{
+  "installed": false,
+  "status": "PROPOSED; native physics with explicit measured seam closure when loop cache exists, visual and collision review required",
+  "palette": {
+    "team": "red",
+    "cloth_red_linear": [
+      0.24,
+      0.003,
+      0.0015
+    ],
+    "cloth_blue_linear": [
+      0.003,
+      0.024,
+      0.24
+    ],
+    "changed_materials": [
+      "Cataphract_Cloak_Team",
+      "Cataphract_Plume_Team",
+      "Cataphract_R10_Team_Leather_Bridle",
+      "Cataphract_R6_Team_Blanket_Cloth",
+      "Sentinel_Shield_Pattern_R11",
+      "Sentinel_Shield_Team_Paint_R9",
+      "Varangian_Padded_Team"
+    ],
+    "scope": "Only team-color shader branches. Original cloth/paint texture, fixed motif colors, UVs, metal and horse coat retained."
+  },
+  "checks": [
+    {
+      "phase": 0,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 1,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 2,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 3,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 4,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 5,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 6,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 7,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 8,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 9,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 10,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 11,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 12,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 13,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 14,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 15,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 16,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 17,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 18,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 19,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 20,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 21,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 22,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 23,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 24,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 25,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 26,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 27,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 28,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 29,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 30,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 31,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 32,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    }
+  ],
+  "protected_pose_checks": [
+    {
+      "phase": 0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814573538606,
+        "elbow_below_shoulder_m": 0.20143330097198486,
+        "elbow_sleeve_clearance_m": 0.04462615370750427,
+        "forearm_capsule_clearance_m": 0.054626153707504274,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503450445830822
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561852276325226
+          }
+        }
+      }
+    },
+    {
+      "phase": 1,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248118871822953,
+        "elbow_below_shoulder_m": 0.20090866088867188,
+        "elbow_sleeve_clearance_m": 0.04462005913257599,
+        "forearm_capsule_clearance_m": 0.05462005913257599,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05034346133470535
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568094000220299
+          }
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 693,
+        "elbow_outward_m": 0.1024812087562168,
+        "elbow_below_shoulder_m": 0.20068466663360596,
+        "elbow_sleeve_clearance_m": 0.044618442356586456,
+        "forearm_capsule_clearance_m": 0.05461844235658646,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503445602953434
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013568419963121414
+          }
+        }
+      }
+    },
+    {
+      "phase": 3,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248100672470173,
+        "elbow_below_shoulder_m": 0.20077776908874512,
+        "elbow_sleeve_clearance_m": 0.04461947798728943,
+        "forearm_capsule_clearance_m": 0.05461947798728943,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050347328186035156
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013560929335653782
+          }
+        }
+      }
+    },
+    {
+      "phase": 4,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024815699129249,
+        "elbow_below_shoulder_m": 0.20102524757385254,
+        "elbow_sleeve_clearance_m": 0.04462280839681625,
+        "forearm_capsule_clearance_m": 0.054622808396816255,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050352197140455246
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551312498748302
+          }
+        }
+      }
+    },
+    {
+      "phase": 5,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248150403640466,
+        "elbow_below_shoulder_m": 0.20129525661468506,
+        "elbow_sleeve_clearance_m": 0.04462578862905502,
+        "forearm_capsule_clearance_m": 0.054625788629055025,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035783722996712
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013540695421397686
+          }
+        }
+      }
+    },
+    {
+      "phase": 6,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.10248142923228443,
+        "elbow_below_shoulder_m": 0.20153844356536865,
+        "elbow_sleeve_clearance_m": 0.044627673625946045,
+        "forearm_capsule_clearance_m": 0.05462767362594605,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036386847496033
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01352787297219038
+          }
+        }
+      }
+    },
+    {
+      "phase": 7,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.1024812525647576,
+        "elbow_below_shoulder_m": 0.2017425298690796,
+        "elbow_sleeve_clearance_m": 0.044627964198589325,
+        "forearm_capsule_clearance_m": 0.05462796419858933,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036978796124458
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013515906408429146
+          }
+        }
+      }
+    },
+    {
+      "phase": 8,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 687,
+        "elbow_outward_m": 0.1024814082074954,
+        "elbow_below_shoulder_m": 0.2019057273864746,
+        "elbow_sleeve_clearance_m": 0.04462791949510574,
+        "forearm_capsule_clearance_m": 0.054627919495105745,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050376687198877335
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013506299816071987
+          }
+        }
+      }
+    },
+    {
+      "phase": 9,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 689,
+        "elbow_outward_m": 0.10248143102035101,
+        "elbow_below_shoulder_m": 0.2020423412322998,
+        "elbow_sleeve_clearance_m": 0.044627040326595306,
+        "forearm_capsule_clearance_m": 0.05462704032659531,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038323998451233
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013496650382876396
+          }
+        }
+      }
+    },
+    {
+      "phase": 10,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248165168013657,
+        "elbow_below_shoulder_m": 0.20217740535736084,
+        "elbow_sleeve_clearance_m": 0.044626243114471435,
+        "forearm_capsule_clearance_m": 0.05462624311447144,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038939043879509
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01348734088242054
+          }
+        }
+      }
+    },
+    {
+      "phase": 11,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 694,
+        "elbow_outward_m": 0.10248111546388827,
+        "elbow_below_shoulder_m": 0.2022918462753296,
+        "elbow_sleeve_clearance_m": 0.04462441027164459,
+        "forearm_capsule_clearance_m": 0.054624410271644594,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394024699926376
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013478506356477737
+          }
+        }
+      }
+    },
+    {
+      "phase": 12,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248149647304672,
+        "elbow_below_shoulder_m": 0.20232903957366943,
+        "elbow_sleeve_clearance_m": 0.04462240606546402,
+        "forearm_capsule_clearance_m": 0.05462240606546402,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050399310886859894
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01347506046295166
+          }
+        }
+      }
+    },
+    {
+      "phase": 13,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024817101933877,
+        "elbow_below_shoulder_m": 0.20222413539886475,
+        "elbow_sleeve_clearance_m": 0.04461800277233124,
+        "forearm_capsule_clearance_m": 0.05461800277233124,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05040483921766281
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013479067012667656
+          }
+        }
+      }
+    },
+    {
+      "phase": 14,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024812686155201,
+        "elbow_below_shoulder_m": 0.20190715789794922,
+        "elbow_sleeve_clearance_m": 0.04461128979921341,
+        "forearm_capsule_clearance_m": 0.05461128979921341,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041040852665901
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013489312492311
+          }
+        }
+      }
+    },
+    {
+      "phase": 15,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024816614080919,
+        "elbow_below_shoulder_m": 0.20142555236816406,
+        "elbow_sleeve_clearance_m": 0.04460559010505676,
+        "forearm_capsule_clearance_m": 0.054605590105056764,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041665583848953
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01350192166864872
+          }
+        }
+      }
+    },
+    {
+      "phase": 16,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248121825861745,
+        "elbow_below_shoulder_m": 0.20103788375854492,
+        "elbow_sleeve_clearance_m": 0.04460130602121353,
+        "forearm_capsule_clearance_m": 0.05460130602121353,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05041991174221039
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013510271906852722
+          }
+        }
+      }
+    },
+    {
+      "phase": 17,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248159138427582,
+        "elbow_below_shoulder_m": 0.20096421241760254,
+        "elbow_sleeve_clearance_m": 0.04460086643695831,
+        "forearm_capsule_clearance_m": 0.054600866436958315,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0504206046462059
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013511945493519306
+          }
+        }
+      }
+    },
+    {
+      "phase": 18,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248119322932325,
+        "elbow_below_shoulder_m": 0.20112836360931396,
+        "elbow_sleeve_clearance_m": 0.044601998925209045,
+        "forearm_capsule_clearance_m": 0.05460199892520905,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050417665392160416
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013509763404726982
+          }
+        }
+      }
+    },
+    {
+      "phase": 19,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814827251248,
+        "elbow_below_shoulder_m": 0.20131933689117432,
+        "elbow_sleeve_clearance_m": 0.044604859948158264,
+        "forearm_capsule_clearance_m": 0.054604859948158266,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050413839519023895
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013507205992937088
+          }
+        }
+      }
+    },
+    {
+      "phase": 20,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 696,
+        "elbow_outward_m": 0.10248171243438264,
+        "elbow_below_shoulder_m": 0.20145940780639648,
+        "elbow_sleeve_clearance_m": 0.04460831701755524,
+        "forearm_capsule_clearance_m": 0.05460831701755524,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050408851355314255
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013505435548722744
+          }
+        }
+      }
+    },
+    {
+      "phase": 21,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 694,
+        "elbow_outward_m": 0.10248150072584394,
+        "elbow_below_shoulder_m": 0.20160698890686035,
+        "elbow_sleeve_clearance_m": 0.04461242973804474,
+        "forearm_capsule_clearance_m": 0.05461242973804474,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0504024401307106
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013503700494766235
+          }
+        }
+      }
+    },
+    {
+      "phase": 22,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.1024814837728627,
+        "elbow_below_shoulder_m": 0.20179903507232666,
+        "elbow_sleeve_clearance_m": 0.04461780160665512,
+        "forearm_capsule_clearance_m": 0.05461780160665512,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050394944846630096
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013501000590622425
+          }
+        }
+      }
+    },
+    {
+      "phase": 23,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248151533596683,
+        "elbow_below_shoulder_m": 0.20196747779846191,
+        "elbow_sleeve_clearance_m": 0.04462347149848938,
+        "forearm_capsule_clearance_m": 0.05462347149848938,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05038706958293915
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01349844690412283
+          }
+        }
+      }
+    },
+    {
+      "phase": 24,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248141839292657,
+        "elbow_below_shoulder_m": 0.20203566551208496,
+        "elbow_sleeve_clearance_m": 0.04462812066078186,
+        "forearm_capsule_clearance_m": 0.05462812066078186,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05037979409098625
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013500696048140526
+          }
+        }
+      }
+    },
+    {
+      "phase": 25,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248158904187221,
+        "elbow_below_shoulder_m": 0.20200884342193604,
+        "elbow_sleeve_clearance_m": 0.044631167948246,
+        "forearm_capsule_clearance_m": 0.054631167948246004,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050372928380966187
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013507002033293247
+          }
+        }
+      }
+    },
+    {
+      "phase": 26,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 688,
+        "elbow_outward_m": 0.10248151797168248,
+        "elbow_below_shoulder_m": 0.20198583602905273,
+        "elbow_sleeve_clearance_m": 0.044633604288101196,
+        "forearm_capsule_clearance_m": 0.0546336042881012,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036623403429985
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013513965532183647
+          }
+        }
+      }
+    },
+    {
+      "phase": 27,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248145994410152,
+        "elbow_below_shoulder_m": 0.20207393169403076,
+        "elbow_sleeve_clearance_m": 0.044636659026145935,
+        "forearm_capsule_clearance_m": 0.05463665902614594,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05036050081253052
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013518165796995163
+          }
+        }
+      }
+    },
+    {
+      "phase": 28,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.10248165361190331,
+        "elbow_below_shoulder_m": 0.20222866535186768,
+        "elbow_sleeve_clearance_m": 0.04464124858379364,
+        "forearm_capsule_clearance_m": 0.05464124858379364,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035685375332832
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013520749285817146
+          }
+        }
+      }
+    },
+    {
+      "phase": 29,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248121812401223,
+        "elbow_below_shoulder_m": 0.2023146152496338,
+        "elbow_sleeve_clearance_m": 0.044642716348171234,
+        "forearm_capsule_clearance_m": 0.054642716348171236,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035354569554329
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013525407761335373
+          }
+        }
+      }
+    },
+    {
+      "phase": 30,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248153840075247,
+        "elbow_below_shoulder_m": 0.20225250720977783,
+        "elbow_sleeve_clearance_m": 0.044640779197216034,
+        "forearm_capsule_clearance_m": 0.054640779197216036,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035104975104332
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013535345904529095
+          }
+        }
+      }
+    },
+    {
+      "phase": 31,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248118818708463,
+        "elbow_below_shoulder_m": 0.2019643783569336,
+        "elbow_sleeve_clearance_m": 0.04463382035493851,
+        "forearm_capsule_clearance_m": 0.05463382035493851,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050347570329904556
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013549248687922955
+          }
+        }
+      }
+    },
+    {
+      "phase": 32,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814573538606,
+        "elbow_below_shoulder_m": 0.20143330097198486,
+        "elbow_sleeve_clearance_m": 0.04462615370750427,
+        "forearm_capsule_clearance_m": 0.054626153707504274,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503450445830822
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561852276325226
+          }
+        }
+      }
+    },
+    {
+      "phase": 0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.1024814573538606,
+        "elbow_below_shoulder_m": 0.20143330097198486,
+        "elbow_sleeve_clearance_m": 0.04462615370750427,
+        "forearm_capsule_clearance_m": 0.054626153707504274,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.0503450445830822
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561852276325226
+          }
+        }
+      }
+    }
+  ],
+  "post_render_checks": [
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p00.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p00.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p00.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p00.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p01.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p01.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p01.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p01.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p02.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p02.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p02.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p02.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p03.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p03.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p03.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p03.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p04.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p04.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p04.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p04.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p05.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p05.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p05.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p05.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p06.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p06.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p06.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p06.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p07.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p07.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p07.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p07.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p08.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p08.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p08.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p08.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p09.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p09.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p09.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p09.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p10.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p10.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p10.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p10.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p11.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p11.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p11.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p11.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p12.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p12.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p12.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p12.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p13.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p13.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p13.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p13.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p14.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p14.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p14.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p14.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p15.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p15.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p15.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p15.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p16.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p16.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p16.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p16.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p17.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p17.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p17.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p17.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p18.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p18.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p18.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p18.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p19.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p19.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p19.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p19.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p20.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p20.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p20.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p20.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p21.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p21.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p21.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p21.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p22.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p22.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p22.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p22.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p23.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p23.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p23.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p23.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p24.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p24.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p24.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p24.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p25.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p25.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p25.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p25.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p26.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p26.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p26.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p26.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p27.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p27.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p27.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p27.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p28.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p28.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p28.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p28.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p29.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p29.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p29.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p29.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p30.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p30.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p30.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p30.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\game\\p31.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\quarter\\p31.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\side\\p31.png",
+      "pose_drift": 0.0
+    },
+    {
+      "image": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\frames\\cloth\\p31.png",
+      "pose_drift": 0.0
+    }
+  ],
+  "cache": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\native_physics_loop.npz",
+  "geometry": "Raw native cache retained. Optional explicit seam correction in loop_closure.json; render-only subdivision, thickness and leather boundary strips. No post-bake collision pushout."
+}
