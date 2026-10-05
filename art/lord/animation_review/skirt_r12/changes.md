@@ -1,0 +1,5 @@
+- Bind a private armor-skirt copy to the native pelvis/thigh rig and rig root.
+- Add bounded rear-panel clearance while retaining donor topology, UVs and trim.
+- Verify saved native following and zero trouser crossings in 13 small leg probes.
+- Preserve original outfit/body/fists/actions; full action and outfit review remain.
+- Deliver matched stills and a short attachment-test GIF for author review.

@@ -1,0 +1,5 @@
+- Left palm changed from underneath the haft to an overhand layout at the same target.
+- Added isolated distal forearm rotation; preserved elbow hinge and original fingers.
+- Kept the rigid metal bracer intact; transferred only existing left forearm skin weights.
+- Mace, right arm, body, original geometry/UVs and approved materials preserved.
+- Static author review pending; no closed-glove pose, moving animation or game install.

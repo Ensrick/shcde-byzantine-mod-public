@@ -1,0 +1,186 @@
+"""Fresh gravity-only Lord cape simulation with deforming fitted colliders.
+
+Run on the motion candidate. Raw native solver capture and setup are retained;
+the deterministic review bake is derived directly from the solver, not painted.
+"""
+import bpy,bmesh,json,sys,hashlib,math
+import numpy as np
+from pathlib import Path
+from mathutils import Matrix,Vector
+from mathutils.bvhtree import BVHTree
+P=Path(__file__).parent;ART=P.parents[2];sys.path[:0]=[str(ART/'tools'),str(P.parent)]
+import gear_kit as gk,anim_cookbook as ac,guard_attachment_bindings as bindings
+OUT=Path('D:/CodexArtBackups/lord-attack-r21');OUT.mkdir(exist_ok=True)
+if sys.argv[-1] in ['trial','trial3','trial4','trial5','trial6','trial7','trial8','trial9']:OUT=OUT/({'trial':'cloth_trial_2','trial3':'cloth_trial_3','trial4':'cloth_trial_4','trial5':'cloth_trial_5','trial6':'cloth_trial_6','trial7':'cloth_trial_7','trial8':'cloth_trial_8','trial9':'cloth_trial_9'}[sys.argv[-1]]);OUT.mkdir(exist_ok=True)
+scene=bpy.context.scene;rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];old=bpy.data.objects['Lord_R43_Settled_Cape']
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+source=bpy.data.filepath;source_sha=sha(source)
+WARM=60;DURATION=scene.frame_end-scene.frame_start;END=WARM+DURATION
+scene.frame_set(scene.frame_start);bpy.context.view_layer.update()
+# R43 snapshot positions were baked in world space at the fitted model. R20's
+# inherited rigid transform is the rejected placement; never bake it twice or
+# inverse-bind that lowered/rotated placement as a new cloth rest authority.
+co=np.array([list(v.co) for v in old.data.vertices]);live=bpy.data.objects['Lord_R43_Gravity_Cape'];N=len(live.data.vertices);assert len(co)==2*N
+data=live.data.copy();data.name='R21 visible settled single-sheet cape';data.vertices.foreach_set('co',co[:N].ravel());data.update()
+cape=bpy.data.objects.new('Lord_R21_Cloth_Solver_Cape',data);scene.collection.objects.link(cape)
+for group in live.vertex_groups:
+ if group.name not in cape.vertex_groups:cape.vertex_groups.new(name=group.name)
+pin=cape.vertex_groups['R43 neck seam and chest clasp anchors']
+initial_pin_ids=[v.index for v in cape.data.vertices if any(g.group==pin.index and g.weight>.99 for g in v.groups)]
+anchors=np.array([cape.data.vertices[i].co[:] for i in initial_pin_ids]);print('## R21 initial pinned seam',len(anchors),flush=True);assert len(anchors)>=37
+for ob in bpy.context.selected_objects:ob.select_set(False)
+cape.select_set(True);bpy.context.view_layer.objects.active=cape
+dec=cape.modifiers.new('R21 restore original physical sheet resolution','DECIMATE');dec.decimate_type='UNSUBDIV';dec.iterations=2
+bpy.ops.object.modifier_apply(modifier=dec.name);N=len(cape.data.vertices)
+pin=cape.vertex_groups['R43 neck seam and chest clasp anchors'];xyz=np.array([v.co[:] for v in cape.data.vertices]);distance=np.linalg.norm(xyz[:,None]-anchors[None,:],axis=2).min(1);pin_ids=np.flatnonzero(distance<.002).tolist()
+pin.remove(list(range(N)));pin.add(pin_ids,1,'REPLACE');print('## R21 coarse cloth',N,'fixed collar anchors',len(pin_ids),flush=True);assert len(pin_ids)>=20
+# Store actual collar goal bindings, without deforming the free rest sheet.
+chest=rig.pose.bones['spine_03'];T=rig.matrix_world@chest.matrix@chest.bone.matrix_local.inverted()@rig.matrix_world.inverted()
+coll=bpy.data.collections.new('R21 active deforming actual cape colliders');scene.collection.children.link(coll)
+names=['Male_Peasant_Arms','Male_Peasant_Legs','Lord_R14_Lamellar_Torso','Lord_R12_Articulated_Lamellar_Skirt','Lord_Varangian_Bracer_L','Lord_Varangian_Bracer_R']
+names += [o.name for o in bpy.data.objects if not o.hide_render and (o.name.startswith('Lord_Helmet_') or o.name.startswith('Lord_Guard_R3_Bound_Sleeve_'))]
+colliders=[]
+proxy_names=['Lord_R14_Lamellar_Torso','Lord_Guard_R3_Bound_Sleeve_L','Lord_Guard_R3_Bound_Sleeve_R']
+proxy_data={}
+for name in proxy_names:
+ src=bpy.data.objects.get(name)
+ if not src or src.hide_render:continue
+ if 'Sleeve' in name:
+  proxy_data[name]=dict(mode='live_hull',frames=[],polys_frames=[],scale=[]);continue
+ q,_=gk.world_mesh(src);bm=bmesh.new();tag=bm.verts.layers.int.new('source_vertex');verts=[]
+ for i,p in enumerate(q):v=bm.verts.new(p);v[tag]=i;verts.append(v)
+ h=bmesh.ops.convex_hull(bm,input=verts,use_existing_faces=False);faces=[x for x in h['geom'] if isinstance(x,bmesh.types.BMFace)];used=list({v for f in faces for v in f.verts});idx={v:i for i,v in enumerate(used)};polys=[[idx[v] for v in f.verts] for f in faces];ids=np.array([v[tag] for v in used]);bm.free();assert len(polys)>8
+ proxy_data[name]=dict(mode='hull',ids=ids,polys=polys,frames=[],scale=[])
+for f in range(DURATION+1):
+ scene.frame_set(f);bpy.context.view_layer.update()
+ for name,d in proxy_data.items():
+  q,visible_tri=gk.world_mesh(bpy.data.objects[name])
+  if d['mode']=='live_hull':
+   bm=bmesh.new();verts=[bm.verts.new(p) for p in q[np.unique(visible_tri)]];h=bmesh.ops.convex_hull(bm,input=verts,use_existing_faces=False);faces=[v for v in h['geom'] if isinstance(v,bmesh.types.BMFace)];used=list({v for face in faces for v in face.verts});idx={v:i for i,v in enumerate(used)};bm.normal_update();p=np.array([list(v.co+v.normal*.008) for v in used]);polys=[[idx[v] for v in face.verts] for face in faces];bm.free();d['frames'].append(p);d['polys_frames'].append(polys);d['scale'].append(1);continue
+  p=q[d['ids']];center=p.mean(0);normals=[];offset=[]
+  for face in d['polys']:
+   a,b,c=p[face[:3]];n=np.cross(b-a,c-a);n/=np.linalg.norm(n)
+   if n@(a-center)<0:n=-n
+   normals.append(n);offset.append(n@(a-center))
+  normals=np.array(normals);offset=np.array(offset);assert offset.min()>.001
+  scale=max(1.01,float(np.max(((q-center)@normals.T).max(0)/offset+.006/offset)));assert scale<1.4,(name,f,scale)
+  d['frames'].append(center+(p-center)*scale);d['scale'].append(scale)
+scene.frame_set(0);bpy.context.view_layer.update()
+# Fit the initial mantle outside the actual torso's closed outer envelope.
+# This is a documented initial fitting change, never an offset on solver output.
+fitting=[]
+def shell(frame):
+ result=[]
+ for name,d in proxy_data.items():
+  q=d['frames'][frame];polys=d['polys_frames'][frame] if d['mode']=='live_hull' else d['polys'];tree=BVHTree.FromPolygons(q.tolist(),polys);center=q.mean(0);planes=[]
+  for face in polys:
+   a,b,c=q[face[:3]];n=np.cross(b-a,c-a);n/=np.linalg.norm(n)
+   if n@(a-center)<0:n=-n
+   planes.append((n,n@a))
+  result.append((name,tree,center,planes))
+ return result
+def fit_outside(point,envelopes,sign=None):
+ original=Vector(point);p=original.copy()
+ for iteration in range(10):
+  changed=False
+  for name,tree,center,planes in envelopes:
+   if all(n@np.array(p[:])-h<.004 for n,h in planes):
+    near,normal,index,distance=tree.find_nearest(p)
+    if normal.dot(near-Vector(center))<0:normal=-normal
+    p=near+normal*.012;changed=True
+  if not changed:break
+ assert (p-original).length<.12,('Mantle fitting exceeds local garment scope',(p-original).length,list(original),list(p))
+ return p
+initial_shell=shell(0)
+pin_sides={i:1 if i<925 else -1 for i in pin_ids}
+for v in cape.data.vertices:
+ fit=fit_outside(v.co,initial_shell,1 if v.index<925 else -1);move=(fit-v.co).length
+ if move>1e-7:fitting.append(dict(vertex=v.index,displacement_m=move));v.co=fit
+cape.data.update();pin_bind={i:T.inverted()@bindings.inverse_height(cape.data.vertices[i].co) for i in pin_ids}
+for name in names:
+ src=bpy.data.objects.get(name)
+ if src is None or src.hide_render:continue
+ if name in proxy_data and proxy_data[name]['mode']!='live_hull':
+  d=proxy_data[name];mesh=bpy.data.meshes.new('R21 actual evaluated outer envelope '+name);mesh.from_pydata(d['frames'][0].tolist(),[],d['polys']);mesh.update();ob=bpy.data.objects.new('R21 collision '+name,mesh);coll.objects.link(ob);ob.shape_key_add(name='Basis')
+  for f,q in enumerate(d['frames']):
+   key=ob.shape_key_add(name=f'R21 actual envelope {f:03d}');key.data.foreach_set('co',q.ravel());key.value=0;key.keyframe_insert('value',frame=WARM+f-1);key.value=1;key.keyframe_insert('value',frame=WARM+f);key.value=0;key.keyframe_insert('value',frame=WARM+f+1)
+  for fc in ac.channelbag(ob.data.shape_keys.animation_data.action).fcurves:
+   for k in fc.keyframe_points:k.interpolation='LINEAR'
+ else:
+  ob=src.copy();ob.name='R21 collision '+name;coll.objects.link(ob)
+  if name in proxy_data:
+   ng=bpy.data.node_groups.new('R21 actual deforming sleeve closed hull '+name,'GeometryNodeTree');ng.interface.new_socket(name='Geometry',in_out='INPUT',socket_type='NodeSocketGeometry');ng.interface.new_socket(name='Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry');ns=ng.nodes;ls=ng.links;inp=ns.new('NodeGroupInput');out=ns.new('NodeGroupOutput');hull_node=ns.new('GeometryNodeConvexHull');position=ns.new('GeometryNodeSetPosition');normal=ns.new('GeometryNodeInputNormal');scale_node=ns.new('ShaderNodeVectorMath');scale_node.operation='SCALE';scale_node.inputs['Scale'].default_value=.008/min(ob.matrix_world.to_scale());ls.new(inp.outputs['Geometry'],hull_node.inputs['Geometry']);ls.new(hull_node.outputs['Convex Hull'],position.inputs['Geometry']);ls.new(normal.outputs['Normal'],scale_node.inputs[0]);ls.new(scale_node.outputs['Vector'],position.inputs['Offset']);ls.new(position.outputs['Geometry'],out.inputs['Geometry']);ob.modifiers.new('R21 actual deforming closed sleeve volume','NODES').node_group=ng
+ ob.hide_render=True;ob.hide_viewport=False;ob.hide_set(False);ob.display_type='WIRE'
+ if name in ['Lord_Helmet_Cylinder.001','Lord_Helmet_Plane','Lord_Helmet_Lips_Jan_27']:
+  ob.data=src.data.copy();bm=bmesh.new();bm.from_mesh(ob.data);h=bmesh.ops.convex_hull(bm,input=list(bm.verts),use_existing_faces=True);keep={v for v in h['geom'] if isinstance(v,bmesh.types.BMFace)};assert len(keep)>8
+  bmesh.ops.delete(bm,geom=[f for f in bm.faces if f not in keep],context='FACES_ONLY');bm.normal_update();bm.to_mesh(ob.data);bm.free();ob.data.update();ob['R21_collision_scope']='Closed outer convex torso envelope, original skin weights/modifiers; compare cloth against actual display armor separately'
+ for m in list(ob.modifiers):
+  if m.type in ['COLLISION','CLOTH']:ob.modifiers.remove(m)
+  else:m.show_viewport=m.show_render
+ ob.modifiers.new('R21 enabled deforming collision','COLLISION');ob.collision.thickness_outer=.004;ob.collision.thickness_inner=.002;ob.collision.cloth_friction=8
+ colliders.append(ob)
+assert len(colliders)>=10
+# Historical hidden cloth jobs must be disabled before the pin-input pass.
+for ob in bpy.data.objects:
+ for mod in ob.modifiers:
+  if mod.type=='CLOTH':mod.show_viewport=mod.show_render=False
+# Animate only the seam goals. Full rest lengths are frozen explicitly to the
+# Basis key; no skinning/height modifier can alter the free panel's rest shape.
+cape.shape_key_add(name='R21 Fixed World Rest Shape')
+for f in range(DURATION+1):
+ scene.frame_set(f);bpy.context.view_layer.update();pb=rig.pose.bones['spine_03'];now=rig.matrix_world@pb.matrix@pb.bone.matrix_local.inverted()@rig.matrix_world.inverted()
+ key=cape.shape_key_add(name=f'R21 collar goals {f:03d}')
+ envelopes=shell(f)
+ for i,p in pin_bind.items():key.data[i].co=fit_outside(bindings.forward_height(now@p),envelopes,pin_sides[i])
+ key.value=0;key.keyframe_insert('value',frame=WARM+f-1);key.value=1;key.keyframe_insert('value',frame=WARM+f);key.value=0;key.keyframe_insert('value',frame=WARM+f+1)
+for fc in ac.channelbag(cape.data.shape_keys.animation_data.action).fcurves:
+ for k in fc.keyframe_points:k.interpolation='LINEAR'
+scene.frame_set(0);bpy.context.view_layer.update()
+cloth=cape.modifiers.new('R21 actual animated gravity cloth','CLOTH');s=cloth.settings;s.rest_shape_key=cape.data.shape_keys.key_blocks[0];s.quality=18;s.mass=.02;s.air_damping=3;s.vertex_group_mass=pin.name;s.pin_stiffness=1
+s.tension_stiffness=s.compression_stiffness=40;s.shear_stiffness=25;s.bending_stiffness=.4;s.tension_damping=s.compression_damping=10;s.shear_damping=10;s.bending_damping=4
+for p in s.effector_weights.bl_rna.properties:
+ if p.type=='FLOAT' and not p.is_readonly:setattr(s.effector_weights,p.identifier,1 if p.identifier in ['all','gravity'] else 0)
+c=cloth.collision_settings;c.use_collision=True;c.collection=coll;c.collision_quality=5;c.distance_min=.008;c.use_self_collision=True;c.self_distance_min=.003;c.self_friction=5
+cloth.point_cache.frame_start=1;cloth.point_cache.frame_end=END
+solid=cape.modifiers.new('R21 cloth thickness 2 mm','SOLIDIFY');solid.thickness=.002;solid.offset=0
+old.hide_render=True;old.hide_set(True)
+# Disable other historical hidden cloth jobs explicitly. Only R21 is simulated.
+for ob in bpy.data.objects:
+ if ob==cape:continue
+ for mod in ob.modifiers:
+  if mod.type=='CLOTH':mod.show_viewport=mod.show_render=False
+# Copy active motion curves before shifting the solver clock; keep old actions.
+shifted=[]
+for ob in [rig,bpy.data.objects['Lord_Drawn_Spathion']]:
+ a=ob.animation_data.action;copy=a.copy();copy.name='R21 cloth clock '+a.name;ac.play(ob,copy)
+ for fc in ac.channelbag(copy).fcurves:
+  for k in fc.keyframe_points:k.co.x+=WARM;k.handle_left.x+=WARM;k.handle_right.x+=WARM
+ shifted.append(copy.name)
+scene.frame_start=1;scene.frame_end=END;scene.render.fps=30
+bpy.context.preferences.filepaths.save_version=0
+setup=OUT/'Lord_R21_Native_Cloth_Setup.blend';scene.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=str(setup),compress=True)
+captured=[];checks=[];tri=None
+solid.show_viewport=False
+for f in range(1,END+1):
+ scene.frame_set(f);bpy.context.view_layer.update();ev=cape.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh();q=np.array([list(ev.matrix_world@v.co) for v in me.vertices]);assert len(q)==N and np.isfinite(q).all();ev.to_mesh_clear();captured.append(q)
+ if f%10==0 or f in [1,WARM,END]:
+  capeTree=gk.world_bvh(cape);counts={ob.name:len(capeTree.overlap(gk.world_bvh(ob))) for ob in colliders};actual={n:len(capeTree.overlap(gk.world_bvh(bpy.data.objects[n]))) for n in names};checks.append(dict(frame=f,crossings=counts,actual_display_crossings=actual));print('## R21 fresh cloth',f,'/',END,'crossing pairs',sum(counts.values()),'display',sum(actual.values()),flush=True)
+  np.savez_compressed(OUT/'cloth_latest.npz',frame=f,positions=q)
+  (OUT/'cloth_progress.json').write_text(json.dumps(checks,indent=2))
+raw=np.array(captured);np.savez_compressed(OUT/'cloth_raw.npz',positions=raw,pins=np.array(pin_ids))
+# Preserve editable solver disabled; bake its direct output into a separate
+# display object. No smoothing/offset can conceal solver-body intersections.
+cloth.show_viewport=cloth.show_render=False;solid.show_viewport=solid.show_render=True;cape.hide_render=True;cape.hide_set(True)
+display=bpy.data.objects.new('Lord_R21_Simulated_Cape_Bake',data.copy());scene.collection.objects.link(display)
+assert not display.data.shape_keys or display.data.shape_keys!=cape.data.shape_keys
+display.shape_key_clear()
+display.data.vertices.foreach_set('co',raw[WARM-1].ravel());display.data.update();display.shape_key_add(name='Basis')
+for i in range(WARM-1,END):
+ key=display.shape_key_add(name=f'R21 cloth solver frame {i+1:03d}');key.data.foreach_set('co',raw[i].ravel());key.value=0;key.keyframe_insert('value',frame=i);key.value=1;key.keyframe_insert('value',frame=i+1);key.value=0;key.keyframe_insert('value',frame=i+2)
+for fc in ac.channelbag(display.data.shape_keys.animation_data.action).fcurves:
+ for k in fc.keyframe_points:k.interpolation='LINEAR'
+display.modifiers.new('R21 cloth thickness 2 mm','SOLIDIFY').thickness=.002
+scene.frame_start=WARM;scene.frame_end=END;scene.frame_set(WARM);bpy.context.view_layer.update()
+candidate=OUT/'Lord_R21_Cloth_Attack_REVIEW.blend';bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True)
+report=dict(source=source,source_sha256=source_sha,candidate=str(candidate),candidate_sha256=sha(candidate),setup=str(setup),setup_sha256=sha(setup),raw_capture_sha256=sha(OUT/'cloth_raw.npz'),warmup_frames=WARM,duration_frames=DURATION,frame_start=WARM,frame_end=END,fps=30,solver='Blender 4.4 Cloth; gravity only; no wind/noise; 18 solver / 5 collision quality; closed weighted convex torso envelope, actual remaining colliders',solver_vertices=N,pin_count=len(pin_ids),active_colliders=[ob.name for ob in colliders],checks=checks,all_sampled_surfaces_clear=all(not any(r['actual_display_crossings'].values()) for r in checks if r['frame']>=WARM),author_review=False)
+(OUT/'cloth_report.json').write_text(json.dumps(report,indent=2));print('## R21 cloth saved; sampled clear',report['all_sampled_surfaces_clear'],flush=True)

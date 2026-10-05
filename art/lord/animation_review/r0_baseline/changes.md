@@ -1,0 +1,5 @@
+- No model or motion edits: reopened isolated assembly of the current Lord costume and mace.
+- All 6 action fingerprints preserved; 1,936-slot contract checked; 474 keyed/half samples have finite transforms and unchanged local poses on 40 finger bones.
+- Largest measured arm/leg length delta: 0.00036 mm; signed joint validity, palm calibration, collisions, strain and planted-foot drift remain untested.
+- Cycles multi-angle standing-guard review shows the lower hand beside the haft; grip correction is the first pending task.
+- Author review pending; no sprites compiled, game launched, or installed files changed.
