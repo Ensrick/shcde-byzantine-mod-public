@@ -282,8 +282,16 @@
     "remaining_defects": []
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "approved",
     "candidate_sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "That's good enough, next",
+      "scope": "Approval of the displayed complete R48 walking loop with current appearance. Sprint retains its separate R45 approval. Other actions, sprites, carrier timing/root calibration, deployment and live-game acceptance remain separate.",
+      "receipt": {
+        "path": "art/sentinel/review/walk_free_swing_r48/approval.json",
+        "sha256": "0bd255e93c325e7282a8cc4e41644a5f3171b93ff879009c52ea042e1ef86648"
+      }
+    }
   }
 }

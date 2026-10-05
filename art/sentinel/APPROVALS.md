@@ -13,3 +13,5 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 | Shield (a different one from the Chi-Rho) | PROPOSED, the shield still to be chosen by the author | | DESIGN.md 061b01a | |
 
 In-game ACCEPTED verdicts: none recorded here yet.
+
+| Complete current-look walking loop | 3D-APPROVED 2026-10-04 | Sentinel_Walk_R48 / d4f37870 | review/walk_free_swing_r48/approval.json; author: "That's good enough, next" | sprites, timing/root calibration, installation and live acceptance |
