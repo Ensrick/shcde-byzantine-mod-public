@@ -1,5 +1,10 @@
 # Byzantine Lord — hand-off to Claude, 2026-10-05
 
+> **Status 2026-10-05 (Claude):** continued in
+> [strike_r18/R21_CLOTH_TRIAL_19.md](strike_r18/R21_CLOTH_TRIAL_19.md). Trial 19 is PROPOSED
+> and awaiting author review. Checklist items 1-5 are done there; item 7 is its Lessons section.
+> This note is kept as written, apart from one personal path removed in d8cf35ff.
+
 ## Start here
 
 The author has stopped Codex's work and handed this Lord to Claude. Do not

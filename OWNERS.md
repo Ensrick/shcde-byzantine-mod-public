@@ -12,7 +12,7 @@ usually the lead plus a named helper agent; `author` is the user.
 |---|---|---|---|---|---|
 | Hoplite (art, actions) | Sol | art/hoplite/APPROVALS.md | 2026-09-26 | DRAFT | HANDOFF.md and ACTIVE_SCOPE.md split; Claude's "hoplite" agent built the relaxed idle D3 on the author's 2026-09-29 instruction and recorded it in APPROVALS.md |
 | Border Rider (art, Warrior outfit, horse) | Claude (Opus 5.5) | art/border_rider/CLAUDE_HANDOFF_2026-10-05.md | 2026-10-05 | DRAFT | Sol hand-off e7ca907d; author directed Claude to resume 2026-10-05. Sol owned it 2026-09-26 to 10-05 |
-| Lord (art) | Sol | art/lord/ | 2026-09-26 | DRAFT | ACTIVE_SCOPE.md |
+| Lord (art) | Claude (Opus 5.5) | art/lord/animation_review/CLAUDE_HANDOFF_2026-10-05.md | 2026-10-05 | DRAFT | Codex hand-off recorded in d8cf35ff; the author directed Claude to resume 2026-10-05. Sol (Codex) owned it 2026-09-26 to 10-05 |
 | Hospitaller, Mameluke (new units) | Codex (Sol or Astra; unknown which) | art/hospitaller/, art/mameluke/, worktree shcde-mameluke-design | 2026-10-01 | DRAFT | commits of 2026-10-01 to 10-03 carry no agent trailer |
 | Vanguard (art) | Claude | art/vanguard/APPROVALS.md | 2026-09-26 | DRAFT | look 2 and the melee rework came from Claude agents; voice deployment on 2026-10-02 came from Codex |
 | Sentinel (art) | Claude | art/sentinel/APPROVALS.md | 2026-09-26 | DRAFT | look 2 from Claude agents; Sol installed the jog on the author's word (2026-09-27) |
