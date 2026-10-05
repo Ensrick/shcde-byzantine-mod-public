@@ -1,0 +1,4 @@
+# These receipts and the rejected source are hashed as exact bytes.
+*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+diagnosis/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+diagnosis/rejected_rest_renderer.py.txt -text

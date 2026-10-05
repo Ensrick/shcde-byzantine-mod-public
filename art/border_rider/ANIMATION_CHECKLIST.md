@@ -1,6 +1,7 @@
 # Border Rider animation checklist
 
-Updated 2026-10-04. Current task: assemble the **stationary eight-aim shooting bank, R88**.
+Updated 2026-10-04. Current review: **stationary eight-aim shooting bank, R88**,
+verified and ready for author playback review.
 The full R80–R87 riding bank was accepted: “Good, next! All 8 look good!”
 
 This is the live review index. Older round READMEs describe their generation-time
@@ -42,7 +43,7 @@ the subsequent scoped approval in CURRENT_ART supersedes that label.
 | Attentive / selected stance | [R34](candidates/shared_mount/UPRIGHT_SELECTED_R34.md) | Upright **static pose** exists; selection-aware routing and final equipped review pending. Do not claim a second animated native idle |
 | Riding / gallop | [R35](candidates/shared_mount/MOVEMENT_R35.md); moving horse/seat also checked throughout R80 onward | Full-horse preview exists; final independent facing/layer/cadence review pending |
 | Slower movement | R35 gait and [carrier audit](ANIMATION_COMPLETION_AUDIT.md) | Verify native slower-speed playback. A dedicated walk is not an independent native carrier block |
-| Stationary bow shot, all eight relative aims | [R67 forward](review/bow_elbow_r67/README.md), [base direction bank](review/shoot_directions_r75/README.md), [R79 rear override](review/shoot_forearm_r79/README.md) | Forward and corrected rear explicitly accepted; final combined current eight-aim bank/equipment coverage pending |
+| Stationary bow shot, all eight relative aims | [R88 complete bank](review/stationary_bank_r88/README.md); preserves accepted R80–R87 upper actions and R79 rear turn | Verified standing-horse assembly and full phase/side proofs ready; combined stationary playback approval pending. Original forward/rear approvals remain scoped to those earlier clips |
 | Bow shot while riding, all eight relative aims | R80–R87 table above | All eight and combined overview approved; retain these motions |
 | First / upper lance attack | [R40](review/melee_free_reins_r40/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Draft/all-side review exists; final current shield/mantle and combined native cycle pending |
 | Second / low lance thrust | [R47](review/straight_jab_r47/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Corrected full-action draft/all-side review exists; formal closure of current assembly pending. Rejected R41–R43/R45 probes are not approved substitutes |
@@ -62,7 +63,11 @@ native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
 - [x] Finish author review of all eight relative riding-shot aims.
 - [x] Prepare a labelled eight-aim moving overview from verified native frames.
       Combined author playback review accepted: “All 8 look good!”
-- [ ] Show the combined corrected stationary/moving aim banks, clearly labelled.
+- [x] Prepare both combined corrected stationary/moving aim banks, clearly labelled.
+      Moving bank is approved; [R88 stationary bank](review/stationary_bank_r88/stationary_eight_aims.mp4)
+      is verified and ready for playback review. All 968 equipped samples and 1008
+      native frames verify; complete phase banks and critical side/game proofs inspected.
+- [ ] Author approval of the complete R88 stationary-bank playback.
 - [ ] Carry current shield fitting through idle, attentive posture, riding,
       both spear attacks, victory and deaths; preserve earlier accepted motion.
 - [ ] Finish waist-length mantle fit and real animation cloth caches, including

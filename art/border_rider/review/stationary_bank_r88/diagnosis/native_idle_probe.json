@@ -1,0 +1,2266 @@
+{
+  "source_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\probe_stationary_horse_r88.py": "88891b5afbd1909681a158160dd57449def4e5ad7e8840c0e07bc6bf0009f34a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\render_stationary_bank_r88.py": "1b57bc9f9a050df1a719fa9790a9dc0930d15ff0ed335535072d3df2658e042c"
+  },
+  "checks": [
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 2.980232238769532e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 8.046627044677734e-07,
+      "lower_body_error": 2.384185791015625e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 2.488826578439518e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588868653771196,
+          "twist_deg": 59.828172504573324
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465703469919,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8461130857467651,
+          -0.26556164026260376
+        ],
+        "anatomical_outward": [
+          0.18844173848628998,
+          -0.9820843935012817,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.0037512779235839844
+      },
+      "wrist_bend_deg": {
+        "l": 7.588868653771196,
+        "r": 9.607992954511086
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691846430301666,
+          "nearest_face_signed_distance_m": 0.23691846430301666,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.2365362022537738,
+          "elbow_capsule_clearance_m": 0.18653620225377382
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.15950481593608856,
+          "nearest_face_signed_distance_m": 0.15950481593608856,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.15486497431993484,
+          "elbow_capsule_clearance_m": 0.10486497431993484
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 10
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "idle_index": 0,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 2.980232238769532e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.1336122751235962,
+          -0.46273764967918396,
+          0.0324833057820797
+        ],
+        "string_length_m": 1.0476297859353298,
+        "string_error_m": 6.813269726180238e-09,
+        "centreline_length_error_m": 3.885780586188048e-16,
+        "tip_travel_m": 0.1537538158420068,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65511735563744,
+        "unroll_fraction": 0.9266301041665026,
+        "outer_reverse_turn_deg": {
+          "1": 0.012827820371086558,
+          "-1": 0.012826949997311201
+        },
+        "max_source_segment_rotation_deg": 74.20732122996208
+      },
+      "original_fist_error_m": 1.8887221813201904e-06,
+      "lower_body_error": 2.384185791015625e-07,
+      "upper_transport_error": 5.960464477539062e-07,
+      "limb_length_error_m": 8.132135508875926e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21897132652697,
+          "twist_deg": 63.626218457741544
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56206885971287,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.369821161031723,
+          -0.8992184400558472,
+          -0.23374894261360168
+        ],
+        "anatomical_outward": [
+          0.13702592253684998,
+          -0.9905675053596497,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.037081241607666016
+      },
+      "wrist_bend_deg": {
+        "l": 21.21897132652697,
+        "r": 14.68125427186875
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.235274538397789,
+          "nearest_face_signed_distance_m": 0.235274538397789,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.23443580965977162,
+          "elbow_capsule_clearance_m": 0.18443580965977163
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330534100532532,
+          "nearest_face_signed_distance_m": 0.13330534100532532,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034422788769007,
+          "elbow_capsule_clearance_m": 0.08034422788769006
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 50
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 0,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 2.980232238769532e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.1337418109178543,
+          -0.4605003893375397,
+          0.03599538654088974
+        ],
+        "string_length_m": 1.0476297964171828,
+        "string_error_m": 1.7295122667349005e-08,
+        "centreline_length_error_m": 3.3306690738754696e-16,
+        "tip_travel_m": 0.1529877169813067,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28771196060629,
+        "unroll_fraction": 0.9217794151954356,
+        "outer_reverse_turn_deg": {
+          "1": 0.05011318599162905,
+          "-1": 0.05011088467915262
+        },
+        "max_source_segment_rotation_deg": 73.8109525117958
+      },
+      "original_fist_error_m": 1.4621764421463013e-06,
+      "lower_body_error": 2.384185791015625e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 6.193886097072276e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.05002543121431,
+          "twist_deg": 63.60204496652929
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.268883660176,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9142147898674011,
+          -0.2369726598262787
+        ],
+        "anatomical_outward": [
+          0.07371211051940918,
+          -0.9972795248031616,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04216015338897705
+      },
+      "wrist_bend_deg": {
+        "l": 20.05002543121431,
+        "r": 16.119782611079938
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429608345031738,
+          "nearest_face_signed_distance_m": 0.23429608345031738,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.23351512994850054,
+          "elbow_capsule_clearance_m": 0.18351512994850055
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000017404556274,
+          "nearest_face_signed_distance_m": 0.13000017404556274,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.1273167608305812,
+          "elbow_capsule_clearance_m": 0.07731676083058119
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 50
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 0,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 2.980232238769671e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 1.0831281542778015e-06,
+      "lower_body_error": 2.980232238769531e-07,
+      "upper_transport_error": 1.1920928955078125e-06,
+      "limb_length_error_m": 2.685650684897123e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588971960382392,
+          "twist_deg": 59.82809126285394
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49462294307065,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.07912936904061088,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8465741276741028,
+          -0.26408830285072327
+        ],
+        "anatomical_outward": [
+          0.18843528628349304,
+          -0.982085645198822,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.003331422805786133
+      },
+      "wrist_bend_deg": {
+        "l": 7.588971960382392,
+        "r": 9.608156879051167
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.2369186133146286,
+          "nearest_face_signed_distance_m": 0.2369186133146286,
+          "torso_hull_planes": 388,
+          "elbow_hull_plane_separation_m": 0.23653638025280088,
+          "elbow_capsule_clearance_m": 0.1865363802528009
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.15950483083724976,
+          "nearest_face_signed_distance_m": 0.15950483083724976,
+          "torso_hull_planes": 388,
+          "elbow_hull_plane_separation_m": 0.15486510563641787,
+          "elbow_capsule_clearance_m": 0.10486510563641786
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 6
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "idle_index": 4,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 2.980232238769671e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.1336122453212738,
+          -0.4627375304698944,
+          0.03248351067304611
+        ],
+        "string_length_m": 1.0476298044021122,
+        "string_error_m": 2.5280052051712687e-08,
+        "centreline_length_error_m": 2.220446049250313e-16,
+        "tip_travel_m": 0.15375376284121534,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65509174242806,
+        "unroll_fraction": 0.9266298492342341,
+        "outer_reverse_turn_deg": {
+          "1": 0.0128292660722813,
+          "-1": 0.012828395695325389
+        },
+        "max_source_segment_rotation_deg": 74.20729417414164
+      },
+      "original_fist_error_m": 1.7005950212478638e-06,
+      "lower_body_error": 2.980232238769531e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 8.616697617369606e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21903792087138,
+          "twist_deg": 63.62622417225124
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56205926670752,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.07661667984915939,
+        "shield_face_normal": [
+          0.36982104182243347,
+          -0.8996239900588989,
+          -0.2321830838918686
+        ],
+        "anatomical_outward": [
+          0.13702239096164703,
+          -0.9905679821968079,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.036666035652160645
+      },
+      "wrist_bend_deg": {
+        "l": 21.21903792087138,
+        "r": 14.681201337902683
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.2352747768163681,
+          "nearest_face_signed_distance_m": 0.2352747768163681,
+          "torso_hull_planes": 384,
+          "elbow_hull_plane_separation_m": 0.2344358817790635,
+          "elbow_capsule_clearance_m": 0.1844358817790635
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330532610416412,
+          "nearest_face_signed_distance_m": 0.13330532610416412,
+          "torso_hull_planes": 384,
+          "elbow_hull_plane_separation_m": 0.1303442269563675,
+          "elbow_capsule_clearance_m": 0.08034422695636749
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 49
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 4,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 2.980232238769671e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374179601669312,
+          -0.4605003893375397,
+          0.03599528968334198
+        ],
+        "string_length_m": 1.0476297844859301,
+        "string_error_m": 5.363870014818417e-09,
+        "centreline_length_error_m": 3.3306690738754696e-16,
+        "tip_travel_m": 0.15298772839548946,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28771260093653,
+        "unroll_fraction": 0.9217794151954356,
+        "outer_reverse_turn_deg": {
+          "1": 0.050113179944942965,
+          "-1": 0.05011087863415222
+        },
+        "max_source_segment_rotation_deg": 73.81095314404376
+      },
+      "original_fist_error_m": 1.6186386346817017e-06,
+      "lower_body_error": 2.980232238769531e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 5.961296062617638e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.050006648194092,
+          "twist_deg": 63.60202662369921
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.26886867155282,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.07912936904061088,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9146259427070618,
+          -0.23538075387477875
+        ],
+        "anatomical_outward": [
+          0.07371021062135696,
+          -0.997279703617096,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04174625873565674
+      },
+      "wrist_bend_deg": {
+        "l": 20.050006648194092,
+        "r": 16.119820177120374
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429608345031738,
+          "nearest_face_signed_distance_m": 0.23429608345031738,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.23351498052943498,
+          "elbow_capsule_clearance_m": 0.183514980529435
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000014424324036,
+          "nearest_face_signed_distance_m": 0.13000014424324036,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.12731671519577503,
+          "elbow_capsule_clearance_m": 0.07731671519577503
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 47
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 4,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 7.450580596923977e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 9.229406714439392e-07,
+      "lower_body_error": 1.7881393432617188e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 3.274746250836458e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588894266980583,
+          "twist_deg": 59.8281423285428
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465182147131,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.048456643664523236,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8463908433914185,
+          -0.26467522978782654
+        ],
+        "anatomical_outward": [
+          0.1884377896785736,
+          -0.9820850491523743,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.003498673439025879
+      },
+      "wrist_bend_deg": {
+        "l": 7.588894266980583,
+        "r": 9.608033935646107
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691855370998383,
+          "nearest_face_signed_distance_m": 0.23691855370998383,
+          "torso_hull_planes": 388,
+          "elbow_hull_plane_separation_m": 0.23653622897109017,
+          "elbow_capsule_clearance_m": 0.18653622897109018
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1595049500465393,
+          "nearest_face_signed_distance_m": 0.1595049500465393,
+          "torso_hull_planes": 388,
+          "elbow_hull_plane_separation_m": 0.1548648737370968,
+          "elbow_capsule_clearance_m": 0.10486487373709678
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 6
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "idle_index": 8,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 7.450580596923977e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.1336122751235962,
+          -0.462737500667572,
+          0.03248341381549835
+        ],
+        "string_length_m": 1.0476297742916922,
+        "string_error_m": -4.830367883457143e-09,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.15375376284121534,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.6550886474986,
+        "unroll_fraction": 0.9266297855011079,
+        "outer_reverse_turn_deg": {
+          "1": 0.01282960995064746,
+          "-1": 0.012828739572107634
+        },
+        "max_source_segment_rotation_deg": 74.20729067679217
+      },
+      "original_fist_error_m": 1.9297003746032715e-06,
+      "lower_body_error": 1.7881393432617188e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 8.170900481219157e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.219008892567405,
+          "twist_deg": 63.62620544792096
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56206885971287,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.04423465961263638,
+        "shield_face_normal": [
+          0.36982110142707825,
+          -0.8994628190994263,
+          -0.23280692100524902
+        ],
+        "anatomical_outward": [
+          0.13702376186847687,
+          -0.9905678033828735,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.03683149814605713
+      },
+      "wrist_bend_deg": {
+        "l": 21.219008892567405,
+        "r": 14.681201337902683
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23527473211288452,
+          "nearest_face_signed_distance_m": 0.23527473211288452,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.23443585773929954,
+          "elbow_capsule_clearance_m": 0.18443585773929955
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330531120300293,
+          "nearest_face_signed_distance_m": 0.13330531120300293,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034420367330313,
+          "elbow_capsule_clearance_m": 0.08034420367330312
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 49
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 8,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 7.450580596923977e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374173641204834,
+          -0.46050044894218445,
+          0.035995401442050934
+        ],
+        "string_length_m": 1.0476297531589351,
+        "string_error_m": -2.5963124983263697e-08,
+        "centreline_length_error_m": 1.6653345369377348e-16,
+        "tip_travel_m": 0.15298772839548946,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.2877176595454,
+        "unroll_fraction": 0.9217795461813217,
+        "outer_reverse_turn_deg": {
+          "1": 0.05011196865116894,
+          "-1": 0.050109667341440504
+        },
+        "max_source_segment_rotation_deg": 73.81095904615353
+      },
+      "original_fist_error_m": 1.7825514078140259e-06,
+      "lower_body_error": 1.7881393432617188e-07,
+      "upper_transport_error": 1.1920928955078125e-06,
+      "limb_length_error_m": 5.767471016604464e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.05002543121431,
+          "twist_deg": 63.60206940507983
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.26887408053521,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.048456643664523236,
+        "shield_face_normal": [
+          0.32871749997138977,
+          -0.9144624471664429,
+          -0.2360149621963501
+        ],
+        "anatomical_outward": [
+          0.07371094822883606,
+          -0.9972796440124512,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04191112518310547
+      },
+      "wrist_bend_deg": {
+        "l": 20.05002543121431,
+        "r": 16.119794563910986
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429597914218903,
+          "nearest_face_signed_distance_m": 0.23429597914218903,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.23351503131561913,
+          "elbow_capsule_clearance_m": 0.18351503131561914
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000011444091797,
+          "nearest_face_signed_distance_m": 0.13000011444091797,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.12731671333312988,
+          "elbow_capsule_clearance_m": 0.07731671333312988
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 47
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 8,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156388,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 1.0617077350616455e-06,
+      "lower_body_error": 2.980232238769531e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 2.488826578439518e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588842186788162,
+          "twist_deg": 59.828167217731725
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465703469919,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8461130857467651,
+          -0.26556164026260376
+        ],
+        "anatomical_outward": [
+          0.18844173848628998,
+          -0.9820843935012817,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.0037512779235839844
+      },
+      "wrist_bend_deg": {
+        "l": 7.588842186788162,
+        "r": 9.607992954511086
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691853880882263,
+          "nearest_face_signed_distance_m": 0.23691853880882263,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.23653627006569877,
+          "elbow_capsule_clearance_m": 0.18653627006569878
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.15950478613376617,
+          "nearest_face_signed_distance_m": 0.15950478613376617,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.15486483369022608,
+          "elbow_capsule_clearance_m": 0.10486483369022608
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "idle_index": 12,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156388,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.13361230492591858,
+          -0.462737500667572,
+          0.032483287155628204
+        ],
+        "string_length_m": 1.0476298060964604,
+        "string_error_m": 2.6974400268997556e-08,
+        "centreline_length_error_m": 2.220446049250313e-16,
+        "tip_travel_m": 0.15375376284121534,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65508928782884,
+        "unroll_fraction": 0.9266297855011079,
+        "outer_reverse_turn_deg": {
+          "1": 0.012829606555882422,
+          "-1": 0.012828736174874485
+        },
+        "max_source_segment_rotation_deg": 74.20729130903894
+      },
+      "original_fist_error_m": 1.5264376997947693e-06,
+      "lower_body_error": 2.980232238769531e-07,
+      "upper_transport_error": 5.960464477539062e-07,
+      "limb_length_error_m": 8.132135508875926e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21897132652697,
+          "twist_deg": 63.626218457741544
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56206885971287,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.369821161031723,
+          -0.8992184400558472,
+          -0.23374894261360168
+        ],
+        "anatomical_outward": [
+          0.13702592253684998,
+          -0.9905675053596497,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.037081241607666016
+      },
+      "wrist_bend_deg": {
+        "l": 21.21897132652697,
+        "r": 14.68125427186875
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23527458310127258,
+          "nearest_face_signed_distance_m": 0.23527458310127258,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.23443585401400924,
+          "elbow_capsule_clearance_m": 0.18443585401400925
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330531120300293,
+          "nearest_face_signed_distance_m": 0.13330531120300293,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034420274198055,
+          "elbow_capsule_clearance_m": 0.08034420274198055
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 20
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 12,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156388,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374179601669312,
+          -0.4605003297328949,
+          0.03599526733160019
+        ],
+        "string_length_m": 1.0476297593825696,
+        "string_error_m": -1.9739490486614386e-08,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.15298768654348183,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28769964492145,
+        "unroll_fraction": 0.9217792842094563,
+        "outer_reverse_turn_deg": {
+          "1": 0.05011446580266133,
+          "-1": 0.05011216448877909
+        },
+        "max_source_segment_rotation_deg": 73.8109394442262
+      },
+      "original_fist_error_m": 1.562759280204773e-06,
+      "lower_body_error": 2.980232238769531e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 6.193886097072276e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.049916148187588,
+          "twist_deg": 63.60203046414298
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.268883660176,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9142147898674011,
+          -0.2369726598262787
+        ],
+        "anatomical_outward": [
+          0.07371211051940918,
+          -0.9972795248031616,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04216015338897705
+      },
+      "wrist_bend_deg": {
+        "l": 20.049916148187588,
+        "r": 16.119794563910986
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.234296053647995,
+          "nearest_face_signed_distance_m": 0.234296053647995,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.2335150244180113,
+          "elbow_capsule_clearance_m": 0.18351502441801132
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000023365020752,
+          "nearest_face_signed_distance_m": 0.13000023365020752,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.1273168083280325,
+          "elbow_capsule_clearance_m": 0.07731680832803249
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 30
+      },
+      "failures": [
+        "shield_equipment"
+      ],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 12,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 1.0989606380462646e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 2.488826578439518e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588842186788162,
+          "twist_deg": 59.828167217731725
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465703469919,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8461130857467651,
+          -0.26556164026260376
+        ],
+        "anatomical_outward": [
+          0.18844176828861237,
+          -0.9820843935012817,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.0037512779235839844
+      },
+      "wrist_bend_deg": {
+        "l": 7.588842186788162,
+        "r": 9.607992954511086
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691846430301666,
+          "nearest_face_signed_distance_m": 0.23691846430301666,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.23653625656152144,
+          "elbow_capsule_clearance_m": 0.18653625656152145
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1595047265291214,
+          "nearest_face_signed_distance_m": 0.1595047265291214,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.15486455149948597,
+          "elbow_capsule_clearance_m": 0.10486455149948597
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "idle_index": 16,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.13361229002475739,
+          -0.4627375900745392,
+          0.03248347342014313
+        ],
+        "string_length_m": 1.0476297897953684,
+        "string_error_m": 1.0673308237230117e-08,
+        "centreline_length_error_m": 3.3306690738754696e-16,
+        "tip_travel_m": 0.1537538044846959,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65510559490548,
+        "unroll_fraction": 0.9266299767004157,
+        "outer_reverse_turn_deg": {
+          "1": 0.012828537672735564,
+          "-1": 0.012827667298406793
+        },
+        "max_source_segment_rotation_deg": 74.20730873472043
+      },
+      "original_fist_error_m": 1.6577541828155518e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 5.960464477539062e-07,
+      "limb_length_error_m": 8.132135508875926e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21897132652697,
+          "twist_deg": 63.626218457741544
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56206885971287,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.369821161031723,
+          -0.8992184400558472,
+          -0.23374894261360168
+        ],
+        "anatomical_outward": [
+          0.13702592253684998,
+          -0.9905675053596497,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.037081241607666016
+      },
+      "wrist_bend_deg": {
+        "l": 21.21897132652697,
+        "r": 14.68125427186875
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23527459800243378,
+          "nearest_face_signed_distance_m": 0.23527459800243378,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.2344357645488344,
+          "elbow_capsule_clearance_m": 0.18443576454883442
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330531120300293,
+          "nearest_face_signed_distance_m": 0.13330531120300293,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034419994801283,
+          "elbow_capsule_clearance_m": 0.08034419994801283
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 16,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374187052249908,
+          -0.46050047874450684,
+          0.03599529340863228
+        ],
+        "string_length_m": 1.0476297771325507,
+        "string_error_m": -1.989509446076454e-09,
+        "centreline_length_error_m": 1.6653345369377348e-16,
+        "tip_travel_m": 0.1529877945977327,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28773102110296,
+        "unroll_fraction": 0.9217796116742301,
+        "outer_reverse_turn_deg": {
+          "1": 0.050111260730476906,
+          "-1": 0.05010895942573558
+        },
+        "max_source_segment_rotation_deg": 73.81097269270919
+      },
+      "original_fist_error_m": 1.4398247003555298e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 6.193886097072276e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.050015185930555,
+          "twist_deg": 63.602051843699485
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.268883660176,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9142147898674011,
+          -0.2369726598262787
+        ],
+        "anatomical_outward": [
+          0.07371211796998978,
+          -0.9972795844078064,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04216015338897705
+      },
+      "wrist_bend_deg": {
+        "l": 20.050015185930555,
+        "r": 16.119794563910986
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429609835147858,
+          "nearest_face_signed_distance_m": 0.23429609835147858,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.23351507459301502,
+          "elbow_capsule_clearance_m": 0.18351507459301503
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000020384788513,
+          "nearest_face_signed_distance_m": 0.13000020384788513,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.12731676269322634,
+          "elbow_capsule_clearance_m": 0.07731676269322633
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 16,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 1.0989606380462646e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 2.488826578439518e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588842186788162,
+          "twist_deg": 59.828167217731725
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465703469919,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8461130857467651,
+          -0.26556164026260376
+        ],
+        "anatomical_outward": [
+          0.18844176828861237,
+          -0.9820843935012817,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.0037512779235839844
+      },
+      "wrist_bend_deg": {
+        "l": 7.588842186788162,
+        "r": 9.607992954511086
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691846430301666,
+          "nearest_face_signed_distance_m": 0.23691846430301666,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.23653625656152144,
+          "elbow_capsule_clearance_m": 0.18653625656152145
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1595047265291214,
+          "nearest_face_signed_distance_m": 0.1595047265291214,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.15486455149948597,
+          "elbow_capsule_clearance_m": 0.10486455149948597
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "idle_index": 20,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.13361229002475739,
+          -0.4627375900745392,
+          0.03248347342014313
+        ],
+        "string_length_m": 1.0476297897953684,
+        "string_error_m": 1.0673308237230117e-08,
+        "centreline_length_error_m": 3.3306690738754696e-16,
+        "tip_travel_m": 0.1537538044846959,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65510559490548,
+        "unroll_fraction": 0.9266299767004157,
+        "outer_reverse_turn_deg": {
+          "1": 0.012828537672735564,
+          "-1": 0.012827667298406793
+        },
+        "max_source_segment_rotation_deg": 74.20730873472043
+      },
+      "original_fist_error_m": 1.6577541828155518e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 5.960464477539062e-07,
+      "limb_length_error_m": 8.132135508875926e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21897132652697,
+          "twist_deg": 63.626218457741544
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56206885971287,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.369821161031723,
+          -0.8992184400558472,
+          -0.23374894261360168
+        ],
+        "anatomical_outward": [
+          0.13702592253684998,
+          -0.9905675053596497,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.037081241607666016
+      },
+      "wrist_bend_deg": {
+        "l": 21.21897132652697,
+        "r": 14.68125427186875
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23527459800243378,
+          "nearest_face_signed_distance_m": 0.23527459800243378,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.2344357645488344,
+          "elbow_capsule_clearance_m": 0.18443576454883442
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330531120300293,
+          "nearest_face_signed_distance_m": 0.13330531120300293,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034419994801283,
+          "elbow_capsule_clearance_m": 0.08034419994801283
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 20,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374187052249908,
+          -0.46050047874450684,
+          0.03599529340863228
+        ],
+        "string_length_m": 1.0476297771325507,
+        "string_error_m": -1.989509446076454e-09,
+        "centreline_length_error_m": 1.6653345369377348e-16,
+        "tip_travel_m": 0.1529877945977327,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28773102110296,
+        "unroll_fraction": 0.9217796116742301,
+        "outer_reverse_turn_deg": {
+          "1": 0.050111260730476906,
+          "-1": 0.05010895942573558
+        },
+        "max_source_segment_rotation_deg": 73.81097269270919
+      },
+      "original_fist_error_m": 1.4398247003555298e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 6.193886097072276e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.050015185930555,
+          "twist_deg": 63.602051843699485
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.268883660176,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9142147898674011,
+          -0.2369726598262787
+        ],
+        "anatomical_outward": [
+          0.07371211796998978,
+          -0.9972795844078064,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04216015338897705
+      },
+      "wrist_bend_deg": {
+        "l": 20.050015185930555,
+        "r": 16.119794563910986
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429609835147858,
+          "nearest_face_signed_distance_m": 0.23429609835147858,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.23351507459301502,
+          "elbow_capsule_clearance_m": 0.18351507459301503
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000020384788513,
+          "nearest_face_signed_distance_m": 0.13000020384788513,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.12731676269322634,
+          "elbow_capsule_clearance_m": 0.07731676269322633
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 20,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 1.0989606380462646e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 2.488826578439518e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588842186788162,
+          "twist_deg": 59.828167217731725
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465703469919,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8461130857467651,
+          -0.26556164026260376
+        ],
+        "anatomical_outward": [
+          0.18844176828861237,
+          -0.9820843935012817,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.0037512779235839844
+      },
+      "wrist_bend_deg": {
+        "l": 7.588842186788162,
+        "r": 9.607992954511086
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691846430301666,
+          "nearest_face_signed_distance_m": 0.23691846430301666,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.23653625656152144,
+          "elbow_capsule_clearance_m": 0.18653625656152145
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1595047265291214,
+          "nearest_face_signed_distance_m": 0.1595047265291214,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.15486455149948597,
+          "elbow_capsule_clearance_m": 0.10486455149948597
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "idle_index": 24,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.13361229002475739,
+          -0.4627375900745392,
+          0.03248347342014313
+        ],
+        "string_length_m": 1.0476297897953684,
+        "string_error_m": 1.0673308237230117e-08,
+        "centreline_length_error_m": 3.3306690738754696e-16,
+        "tip_travel_m": 0.1537538044846959,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65510559490548,
+        "unroll_fraction": 0.9266299767004157,
+        "outer_reverse_turn_deg": {
+          "1": 0.012828537672735564,
+          "-1": 0.012827667298406793
+        },
+        "max_source_segment_rotation_deg": 74.20730873472043
+      },
+      "original_fist_error_m": 1.6577541828155518e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 5.960464477539062e-07,
+      "limb_length_error_m": 8.132135508875926e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21897132652697,
+          "twist_deg": 63.626218457741544
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.56206885971287,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.369821161031723,
+          -0.8992184400558472,
+          -0.23374894261360168
+        ],
+        "anatomical_outward": [
+          0.13702592253684998,
+          -0.9905675053596497,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.037081241607666016
+      },
+      "wrist_bend_deg": {
+        "l": 21.21897132652697,
+        "r": 14.68125427186875
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23527459800243378,
+          "nearest_face_signed_distance_m": 0.23527459800243378,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.2344357645488344,
+          "elbow_capsule_clearance_m": 0.18443576454883442
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330531120300293,
+          "nearest_face_signed_distance_m": 0.13330531120300293,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034419994801283,
+          "elbow_capsule_clearance_m": 0.08034419994801283
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 24,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00014057727354849288,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374187052249908,
+          -0.46050047874450684,
+          0.03599529340863228
+        ],
+        "string_length_m": 1.0476297771325507,
+        "string_error_m": -1.989509446076454e-09,
+        "centreline_length_error_m": 1.6653345369377348e-16,
+        "tip_travel_m": 0.1529877945977327,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28773102110296,
+        "unroll_fraction": 0.9217796116742301,
+        "outer_reverse_turn_deg": {
+          "1": 0.050111260730476906,
+          "-1": 0.05010895942573558
+        },
+        "max_source_segment_rotation_deg": 73.81097269270919
+      },
+      "original_fist_error_m": 1.4398247003555298e-06,
+      "lower_body_error": 4.76837158203125e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 6.193886097072276e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.050015185930555,
+          "twist_deg": 63.602051843699485
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.268883660176,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9142147898674011,
+          -0.2369726598262787
+        ],
+        "anatomical_outward": [
+          0.07371211796998978,
+          -0.9972795844078064,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04216015338897705
+      },
+      "wrist_bend_deg": {
+        "l": 20.050015185930555,
+        "r": 16.119794563910986
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429609835147858,
+          "nearest_face_signed_distance_m": 0.23429609835147858,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.23351507459301502,
+          "elbow_capsule_clearance_m": 0.18351507459301503
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000020384788513,
+          "nearest_face_signed_distance_m": 0.13000020384788513,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.12731676269322634,
+          "elbow_capsule_clearance_m": 0.07731676269322633
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 24,
+      "aim": "right"
+    },
+    {
+      "time_s": 2.1,
+      "source_phase": 21.333333333333336,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309317813,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 21.333333333333336,
+        "active_draw": false,
+        "nock_local": [
+          0.0,
+          -0.13899999856948853,
+          0.0
+        ],
+        "string_length_m": 1.0476297791220601,
+        "string_error_m": 0.0,
+        "centreline_length_error_m": 1.1102230246251565e-16,
+        "tip_travel_m": 0.0,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 0.0,
+        "unroll_fraction": 0,
+        "outer_reverse_turn_deg": {
+          "1": 54.73690850070657,
+          "-1": 54.73689969244754
+        },
+        "max_source_segment_rotation_deg": 7.347081314180724e-13
+      },
+      "original_fist_error_m": 1.0970979928970337e-06,
+      "lower_body_error": 4.172325134277344e-07,
+      "upper_transport_error": 7.152557373046875e-07,
+      "limb_length_error_m": 2.488826578439518e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 7.588868653771196,
+          "twist_deg": 59.828156455144644
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -80.49465182147131,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.4621359705924988,
+          -0.8461130857467651,
+          -0.26556164026260376
+        ],
+        "anatomical_outward": [
+          0.18844176828861237,
+          -0.9820843935012817,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.0037512779235839844
+      },
+      "wrist_bend_deg": {
+        "l": 7.588868653771196,
+        "r": 9.607992954511086
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23691850900650024,
+          "nearest_face_signed_distance_m": 0.23691850900650024,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.23653627739986405,
+          "elbow_capsule_clearance_m": 0.18653627739986406
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.1595047414302826,
+          "nearest_face_signed_distance_m": 0.1595047414302826,
+          "torso_hull_planes": 390,
+          "elbow_hull_plane_separation_m": 0.1548646418377757,
+          "elbow_capsule_clearance_m": 0.1048646418377757
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "idle_index": 28,
+      "aim": "forward"
+    },
+    {
+      "time_s": 1.0666666666666667,
+      "source_phase": 13.48,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309317813,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.48,
+        "active_draw": true,
+        "nock_local": [
+          0.1336122453212738,
+          -0.4627376198768616,
+          0.032483749091625214
+        ],
+        "string_length_m": 1.0476297503747394,
+        "string_error_m": -2.8747320746091987e-08,
+        "centreline_length_error_m": 1.6653345369377348e-16,
+        "tip_travel_m": 0.1537538158420068,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.65511426070799,
+        "unroll_fraction": 0.926630040433471,
+        "outer_reverse_turn_deg": {
+          "1": 0.01282816424952269,
+          "-1": 0.012827293874112529
+        },
+        "max_source_segment_rotation_deg": 74.20731773261387
+      },
+      "original_fist_error_m": 1.2777745723724365e-06,
+      "lower_body_error": 4.172325134277344e-07,
+      "upper_transport_error": 5.960464477539062e-07,
+      "limb_length_error_m": 7.356835931837669e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 21.21894400577029,
+          "twist_deg": 63.6262318085924
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -76.5620934072953,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.369821161031723,
+          -0.8992184400558472,
+          -0.23374894261360168
+        ],
+        "anatomical_outward": [
+          0.13702592253684998,
+          -0.9905675053596497,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.037081241607666016
+      },
+      "wrist_bend_deg": {
+        "l": 21.21894400577029,
+        "r": 14.681228658659363
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.235274538397789,
+          "nearest_face_signed_distance_m": 0.235274538397789,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.2344356522662565,
+          "elbow_capsule_clearance_m": 0.18443565226625652
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13330529630184174,
+          "nearest_face_signed_distance_m": 0.13330529630184174,
+          "torso_hull_planes": 382,
+          "elbow_hull_plane_separation_m": 0.13034419249743223,
+          "elbow_capsule_clearance_m": 0.08034419249743223
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -10.65154919065008,
+      "arm_transport_error": 1.1920928955078125e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 28,
+      "aim": "front_right"
+    },
+    {
+      "time_s": 1.0333333333333334,
+      "source_phase": 13.280000000000001,
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309317813,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "bow": {
+        "phase": 13.280000000000001,
+        "active_draw": true,
+        "nock_local": [
+          0.13374187052249908,
+          -0.4605003893375397,
+          0.03599533438682556
+        ],
+        "string_length_m": 1.047629805158319,
+        "string_error_m": 2.6036258926609435e-08,
+        "centreline_length_error_m": 3.3306690738754696e-16,
+        "tip_travel_m": 0.15298772839548946,
+        "grip_vertex_error_m": 0,
+        "bend_parameter_deg": 68.28771260093653,
+        "unroll_fraction": 0.9217794151954356,
+        "outer_reverse_turn_deg": {
+          "1": 0.050113179944942965,
+          "-1": 0.05011087863415222
+        },
+        "max_source_segment_rotation_deg": 73.81095314404376
+      },
+      "original_fist_error_m": 1.62515789270401e-06,
+      "lower_body_error": 4.172325134277344e-07,
+      "upper_transport_error": 9.5367431640625e-07,
+      "limb_length_error_m": 6.930421057871339e-07,
+      "forearm": {
+        "physical_wrist": {
+          "bend_deg": 20.05004592178182,
+          "twist_deg": 63.60203427675135
+        },
+        "elbow_hinge_error_deg": 0.0,
+        "forearm_axial_roll_deg": -75.26886867155282,
+        "forearm_off_axis_swing_deg": 0.0,
+        "shield_outward_error_deg": 0.0,
+        "shield_face_normal": [
+          0.3287174701690674,
+          -0.9142147898674011,
+          -0.2369726598262787
+        ],
+        "anatomical_outward": [
+          0.07371211796998978,
+          -0.9972795844078064,
+          0.0
+        ],
+        "shoulder_relative_elbow_height_m": -0.04216015338897705
+      },
+      "wrist_bend_deg": {
+        "l": 20.05004592178182,
+        "r": 16.119856035613516
+      },
+      "elbow_contacts": {
+        "l": {
+          "elbow_triangles": 235,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.23429612815380096,
+          "nearest_face_signed_distance_m": 0.23429612815380096,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.2335150692379102,
+          "elbow_capsule_clearance_m": 0.18351506923791022
+        },
+        "r": {
+          "elbow_triangles": 245,
+          "torso_triangles": 936,
+          "elbow_torso_pairs": 0,
+          "elbow_center_signed_distance_m": 0.13000023365020752,
+          "nearest_face_signed_distance_m": 0.13000023365020752,
+          "torso_hull_planes": 380,
+          "elbow_hull_plane_separation_m": 0.1273168083280325,
+          "elbow_capsule_clearance_m": 0.07731680832803249
+        }
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      },
+      "failures": [],
+      "aim_yaw_deg": -15.454119592745108,
+      "arm_transport_error": 2.384185791015625e-07,
+      "turn_lower_error": 0.0,
+      "idle_index": 28,
+      "aim": "right"
+    }
+  ],
+  "scores": {
+    "0": 110,
+    "4": 102,
+    "8": 102,
+    "12": 50,
+    "16": 0,
+    "20": 0,
+    "24": 0,
+    "28": 0
+  },
+  "best_native_idle_index": 16,
+  "frames": {
+    "idle00_forward_side.png": "e1f2695ea599f0827871a634671a7e60fbc633ebf0ecd377ed9861db69c2e7fd",
+    "idle00_forward_game.png": "d4acde663a115a0f2296f5ae9b352d809b60225b9a0b37bd4bc3d13beac074e6",
+    "idle00_front_right_side.png": "e7ee2ed126f66b1483f807be1b3cdbc1d9b1d6e2ba317734da5a8b0dff7f13a6",
+    "idle00_front_right_game.png": "85de6db371b5a13c493ed9f271fc59cc6ff6cf6a883e278a3cb25c86c470c9c7",
+    "idle00_right_side.png": "7d6d6f9c73507ed719a379fc8d111dcc5e1e8d14e5d053ae5e376f7fc97e766c",
+    "idle00_right_game.png": "defbd23c9ac58c61939eb4ac2ba632202405578cc6cc48a6eac80808e0c7b5c0",
+    "idle16_forward_side.png": "3a9c37bec806334a646beb5c9eccf9e5354c00e2cc65e7e212b095715d306a79",
+    "idle16_forward_game.png": "91f0bdb57749c7a25b67f69c5e385fcd1c10e5c0a4cf1355e20ad59c641a3b09",
+    "idle16_front_right_side.png": "91483c85c986479c224b081333f4fe239d4430c9ed9ec7a3661b53573b34a50f",
+    "idle16_front_right_game.png": "760d6734df37dcaf058bb1504b43220c92a023619572302fd0cc0553c62a9be1",
+    "idle16_right_side.png": "7eda563d94d91b43fe3dadb508e13fba2ce88d6dc8309a3d7514d2f50cc4d726",
+    "idle16_right_game.png": "0fd806afad9f11bc3f7e7a77e43c17ba4e1221df70d026bb5797bc7c68ca2ff4"
+  },
+  "candidate_only": true,
+  "author_review": "pending",
+  "installed": false
+}
