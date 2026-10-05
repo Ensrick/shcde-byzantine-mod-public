@@ -1,0 +1,3496 @@
+{
+  "candidate_sha256": "ca9119e763df8f2a822e308fd64ae36075c03b3d4ce5a328f511cdc8b1988ea4",
+  "samples": 129,
+  "allowed_local_joints": [
+    "clavicle_l",
+    "clavicle_r",
+    "upperarm_l",
+    "upperarm_r"
+  ],
+  "rows": [
+    {
+      "phase": 0.0,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2610517144203186,
+          "upperarm_side_angle_deg": 36.274340051997825
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196791172027588,
+          "upperarm_side_angle_deg": 31.68621000874879
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16910305619239807,
+          "upperarm_side_angle_deg": 25.83640903733037
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1063324511051178,
+          "upperarm_side_angle_deg": 16.46665044393958
+        }
+      },
+      "protected_local_error": 3.5390257835388184e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000215330102662,
+      "left_elbow_deg": 19.99995315499646
+    },
+    {
+      "phase": 0.0078125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.261302649974823,
+          "upperarm_side_angle_deg": 36.266903106450854
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967875957489014,
+          "upperarm_side_angle_deg": 31.683473073029646
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16960817575454712,
+          "upperarm_side_angle_deg": 25.858233242281983
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10633763670921326,
+          "upperarm_side_angle_deg": 16.466204486225205
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000115401741894,
+      "left_elbow_deg": 19.9999464801085
+    },
+    {
+      "phase": 0.015625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2615478038787842,
+          "upperarm_side_angle_deg": 36.25894786459678
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967869997024536,
+          "upperarm_side_angle_deg": 31.68081287683193
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.170106902718544,
+          "upperarm_side_angle_deg": 25.879385872354504
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10634315013885498,
+          "upperarm_side_angle_deg": 16.465827816971473
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000004017874131,
+      "left_elbow_deg": 19.999954068620678
+    },
+    {
+      "phase": 0.0234375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26173797249794006,
+          "upperarm_side_angle_deg": 36.25125997392388
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967847645282745,
+          "upperarm_side_angle_deg": 31.672506836420055
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17053595185279846,
+          "upperarm_side_angle_deg": 25.89912916806496
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10635942220687866,
+          "upperarm_side_angle_deg": 16.464421522768603
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000040106059567,
+      "left_elbow_deg": 19.999988989393763
+    },
+    {
+      "phase": 0.03125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26192378997802734,
+          "upperarm_side_angle_deg": 36.243248927978094
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967895328998566,
+          "upperarm_side_angle_deg": 31.66434349179701
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1709604114294052,
+          "upperarm_side_angle_deg": 25.91843071426642
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10637640953063965,
+          "upperarm_side_angle_deg": 16.463134860309538
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000093196926516,
+      "left_elbow_deg": 20.00002004474488
+    },
+    {
+      "phase": 0.0390625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2620338499546051,
+          "upperarm_side_angle_deg": 36.23629670556637
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196783870458603,
+          "upperarm_side_angle_deg": 31.650757745485688
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17128412425518036,
+          "upperarm_side_angle_deg": 25.936034182319503
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10640348494052887,
+          "upperarm_side_angle_deg": 16.46094824622274
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 1.862645149230957e-07,
+      "right_elbow_deg": 15.00013520370791,
+      "left_elbow_deg": 20.00002298104815
+    },
+    {
+      "phase": 0.046875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2621414065361023,
+          "upperarm_side_angle_deg": 36.229215167077086
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967867016792297,
+          "upperarm_side_angle_deg": 31.637352229756406
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17160531878471375,
+          "upperarm_side_angle_deg": 25.953463523020364
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1064312756061554,
+          "upperarm_side_angle_deg": 16.458893757490237
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000161579836554,
+      "left_elbow_deg": 20.000044023322957
+    },
+    {
+      "phase": 0.0546875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2621691823005676,
+          "upperarm_side_angle_deg": 36.22675543566541
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967855095863342,
+          "upperarm_side_angle_deg": 31.61873984087249
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17178860306739807,
+          "upperarm_side_angle_deg": 25.96877185912729
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1064697802066803,
+          "upperarm_side_angle_deg": 16.456031969393283
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.3096799850463867e-07,
+      "right_elbow_deg": 15.000097483975036,
+      "left_elbow_deg": 20.000001845122345
+    },
+    {
+      "phase": 0.0625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26219671964645386,
+          "upperarm_side_angle_deg": 36.22441774544998
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967877447605133,
+          "upperarm_side_angle_deg": 31.600222869816065
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17197151482105255,
+          "upperarm_side_angle_deg": 25.984145991273035
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10650861263275146,
+          "upperarm_side_angle_deg": 16.453254409516976
+        }
+      },
+      "protected_local_error": 3.723980626091361e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.0000226092204,
+      "left_elbow_deg": 19.999970825905145
+    },
+    {
+      "phase": 0.0703125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2621955871582031,
+          "upperarm_side_angle_deg": 36.2250749779899
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788191795349,
+          "upperarm_side_angle_deg": 31.576844245561812
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17209556698799133,
+          "upperarm_side_angle_deg": 25.998993960535575
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10655806958675385,
+          "upperarm_side_angle_deg": 16.44983187136482
+        }
+      },
+      "protected_local_error": 2.7084024623036385e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000040642809118,
+      "left_elbow_deg": 19.999952024570707
+    },
+    {
+      "phase": 0.078125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26219475269317627,
+          "upperarm_side_angle_deg": 36.225922741028434
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967890858650208,
+          "upperarm_side_angle_deg": 31.553537543306213
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17221970856189728,
+          "upperarm_side_angle_deg": 26.013950871780374
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10660755634307861,
+          "upperarm_side_angle_deg": 16.44644753503669
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000041653642251,
+      "left_elbow_deg": 19.999944495032484
+    },
+    {
+      "phase": 0.0859375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2621597647666931,
+          "upperarm_side_angle_deg": 36.23376226733346
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967929601669312,
+          "upperarm_side_angle_deg": 31.525788374602165
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17224524915218353,
+          "upperarm_side_angle_deg": 26.028339607063366
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10666845738887787,
+          "upperarm_side_angle_deg": 16.442722946457696
+        }
+      },
+      "protected_local_error": 4.079047357663512e-07,
+      "protected_world_error": 1.7881393432617188e-07,
+      "right_elbow_deg": 15.000063383532947,
+      "left_elbow_deg": 19.999932476987084
+    },
+    {
+      "phase": 0.09375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2621254324913025,
+          "upperarm_side_angle_deg": 36.24174615285264
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967898309230804,
+          "upperarm_side_angle_deg": 31.498070672137093
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17227087914943695,
+          "upperarm_side_angle_deg": 26.042783507916127
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10672865808010101,
+          "upperarm_side_angle_deg": 16.438907944536734
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 2.1606683731079102e-07,
+      "right_elbow_deg": 15.000095236560233,
+      "left_elbow_deg": 19.99993298506433
+    },
+    {
+      "phase": 0.1015625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2620737850666046,
+          "upperarm_side_angle_deg": 36.25581021759221
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967972815036774,
+          "upperarm_side_angle_deg": 31.466410044162114
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17222687602043152,
+          "upperarm_side_angle_deg": 26.057098930897737
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10680106282234192,
+          "upperarm_side_angle_deg": 16.435021014275193
+        }
+      },
+      "protected_local_error": 2.8405338525772095e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000113853727584,
+      "left_elbow_deg": 19.999975019466675
+    },
+    {
+      "phase": 0.109375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26202213764190674,
+          "upperarm_side_angle_deg": 36.269902502670064
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967889368534088,
+          "upperarm_side_angle_deg": 31.43465240530548
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17218194901943207,
+          "upperarm_side_angle_deg": 26.071331550880068
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10687193274497986,
+          "upperarm_side_angle_deg": 16.43091280089149
+        }
+      },
+      "protected_local_error": 5.364418029785156e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000143610083462,
+      "left_elbow_deg": 20.000012949539634
+    },
+    {
+      "phase": 0.1171875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2619609832763672,
+          "upperarm_side_angle_deg": 36.28818087318957
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968024969100952,
+          "upperarm_side_angle_deg": 31.399465238799774
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17209190130233765,
+          "upperarm_side_angle_deg": 26.085533948965843
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10695511102676392,
+          "upperarm_side_angle_deg": 16.42687215921469
+        }
+      },
+      "protected_local_error": 4.470348358154297e-07,
+      "protected_world_error": 1.4901161193847656e-07,
+      "right_elbow_deg": 15.000055165171224,
+      "left_elbow_deg": 19.999991651386996
+    },
+    {
+      "phase": 0.125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2618989944458008,
+          "upperarm_side_angle_deg": 36.3063816445108
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967923641204834,
+          "upperarm_side_angle_deg": 31.36410111908011
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17199978232383728,
+          "upperarm_side_angle_deg": 26.09950517632681
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1070360392332077,
+          "upperarm_side_angle_deg": 16.42252679388974
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.129243850708008e-07,
+      "right_elbow_deg": 14.999971299238997,
+      "left_elbow_deg": 19.999959958189233
+    },
+    {
+      "phase": 0.1328125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2618451714515686,
+          "upperarm_side_angle_deg": 36.334456252595494
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968097984790802,
+          "upperarm_side_angle_deg": 31.325991902712357
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17183919250965118,
+          "upperarm_side_angle_deg": 26.114142389254045
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10713042318820953,
+          "upperarm_side_angle_deg": 16.418796230039707
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 1.7881393432617188e-07,
+      "right_elbow_deg": 15.000124369181806,
+      "left_elbow_deg": 20.000003888440485
+    },
+    {
+      "phase": 0.140625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26178812980651855,
+          "upperarm_side_angle_deg": 36.36216159987002
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196790874004364,
+          "upperarm_side_angle_deg": 31.287579510914846
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1716739535331726,
+          "upperarm_side_angle_deg": 26.12821077013948
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10722152888774872,
+          "upperarm_side_angle_deg": 16.414631753053573
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 1.7881393432617188e-07,
+      "right_elbow_deg": 15.000245116394158,
+      "left_elbow_deg": 20.000047143978442
+    },
+    {
+      "phase": 0.1484375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2617478668689728,
+          "upperarm_side_angle_deg": 36.39388441644558
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968117356300354,
+          "upperarm_side_angle_deg": 31.24691354107311
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1714974343776703,
+          "upperarm_side_angle_deg": 26.14286088658145
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10732600092887878,
+          "upperarm_side_angle_deg": 16.410995888239118
+        }
+      },
+      "protected_local_error": 2.384185791015625e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.00022598553754,
+      "left_elbow_deg": 19.999995280103363
+    },
+    {
+      "phase": 0.15625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26170337200164795,
+          "upperarm_side_angle_deg": 36.42512645479671
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967904269695282,
+          "upperarm_side_angle_deg": 31.20594095011119
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17131522297859192,
+          "upperarm_side_angle_deg": 26.156822609297162
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1074269562959671,
+          "upperarm_side_angle_deg": 16.40689684955483
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.00018119963078,
+      "left_elbow_deg": 19.999937581237162
+    },
+    {
+      "phase": 0.1640625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26168009638786316,
+          "upperarm_side_angle_deg": 36.46196651098962
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968142688274384,
+          "upperarm_side_angle_deg": 31.16361474956978
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1711127609014511,
+          "upperarm_side_angle_deg": 26.171323137965377
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10754159092903137,
+          "upperarm_side_angle_deg": 16.404061353246398
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000194101209177,
+      "left_elbow_deg": 20.00002520429065
+    },
+    {
+      "phase": 0.171875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26165103912353516,
+          "upperarm_side_angle_deg": 36.498176494988606
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196790874004364,
+          "upperarm_side_angle_deg": 31.120928762872392
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17090283334255219,
+          "upperarm_side_angle_deg": 26.18498585142169
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1076519638299942,
+          "upperarm_side_angle_deg": 16.400674463512946
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000216274098731,
+      "left_elbow_deg": 20.00010812129407
+    },
+    {
+      "phase": 0.1796875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2616567015647888,
+          "upperarm_side_angle_deg": 36.54159364329788
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968184411525726,
+          "upperarm_side_angle_deg": 31.077243178278394
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17066814005374908,
+          "upperarm_side_angle_deg": 26.19846007464368
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10777591168880463,
+          "upperarm_side_angle_deg": 16.398411454361554
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000081367965,
+      "left_elbow_deg": 20.000046813622273
+    },
+    {
+      "phase": 0.1875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26165392994880676,
+          "upperarm_side_angle_deg": 36.58413507051853
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967904269695282,
+          "upperarm_side_angle_deg": 31.033139051106016
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.17042386531829834,
+          "upperarm_side_angle_deg": 26.210931331642023
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10789522528648376,
+          "upperarm_side_angle_deg": 16.39557192154392
+        }
+      },
+      "protected_local_error": 3.6407436709851027e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 14.999989013657821,
+      "left_elbow_deg": 19.999993109216536
+    },
+    {
+      "phase": 0.1953125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26166388392448425,
+          "upperarm_side_angle_deg": 36.629825653898834
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968190371990204,
+          "upperarm_side_angle_deg": 30.988573096245275
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1701621413230896,
+          "upperarm_side_angle_deg": 26.222810879980752
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10802765190601349,
+          "upperarm_side_angle_deg": 16.39404883601524
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 5.662441253662109e-07,
+      "right_elbow_deg": 15.00008969580731,
+      "left_elbow_deg": 19.99994452822949
+    },
+    {
+      "phase": 0.203125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2616642117500305,
+          "upperarm_side_angle_deg": 36.67459898023134
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967893838882446,
+          "upperarm_side_angle_deg": 30.943622707890977
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16988982260227203,
+          "upperarm_side_angle_deg": 26.23361041736279
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10815531015396118,
+          "upperarm_side_angle_deg": 16.391981245323702
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.818422555923462e-07,
+      "right_elbow_deg": 15.000229674019918,
+      "left_elbow_deg": 19.99989926699008
+    },
+    {
+      "phase": 0.2109375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26168912649154663,
+          "upperarm_side_angle_deg": 36.72520786404697
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196822613477707,
+          "upperarm_side_angle_deg": 30.898847848579063
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16958250105381012,
+          "upperarm_side_angle_deg": 26.242836235302445
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10829538106918335,
+          "upperarm_side_angle_deg": 16.39127540963878
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000220748965662,
+      "left_elbow_deg": 19.999980272658654
+    },
+    {
+      "phase": 0.21875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2617020010948181,
+          "upperarm_side_angle_deg": 36.774773862154184
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967904269695282,
+          "upperarm_side_angle_deg": 30.853624136824102
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16926242411136627,
+          "upperarm_side_angle_deg": 26.250848980503186
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10843011736869812,
+          "upperarm_side_angle_deg": 16.389970862898863
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000221785976969,
+      "left_elbow_deg": 20.000062879225553
+    },
+    {
+      "phase": 0.2265625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26171809434890747,
+          "upperarm_side_angle_deg": 36.82670144712731
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968227624893188,
+          "upperarm_side_angle_deg": 30.80915179960343
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1689099222421646,
+          "upperarm_side_angle_deg": 26.25671263067311
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10857640206813812,
+          "upperarm_side_angle_deg": 16.390292300230623
+        }
+      },
+      "protected_local_error": 3.6114215617999434e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000092109802162,
+      "left_elbow_deg": 20.00002290804612
+    },
+    {
+      "phase": 0.234375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2617207467556,
+          "upperarm_side_angle_deg": 36.87757717268501
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967872977256775,
+          "upperarm_side_angle_deg": 30.76422976193085
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16854335367679596,
+          "upperarm_side_angle_deg": 26.26130118832695
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10871744155883789,
+          "upperarm_side_angle_deg": 16.390048279087424
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 14.999963972100822,
+      "left_elbow_deg": 19.99999540840905
+    },
+    {
+      "phase": 0.2421875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2617188096046448,
+          "upperarm_side_angle_deg": 36.92969785315373
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968232095241547,
+          "upperarm_side_angle_deg": 30.72047365823419
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16814883053302765,
+          "upperarm_side_angle_deg": 26.264006332184074
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10886937379837036,
+          "upperarm_side_angle_deg": 16.391368239324667
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000074593988801,
+      "left_elbow_deg": 19.999987492486653
+    },
+    {
+      "phase": 0.25,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26170217990875244,
+          "upperarm_side_angle_deg": 36.98070926543511
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196790874004364,
+          "upperarm_side_angle_deg": 30.676264139765827
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16773942112922668,
+          "upperarm_side_angle_deg": 26.265395571585223
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10901571810245514,
+          "upperarm_side_angle_deg": 16.392085421415867
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 2.60770320892334e-07,
+      "right_elbow_deg": 15.00019308487839,
+      "left_elbow_deg": 19.99999493205551
+    },
+    {
+      "phase": 0.2578125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2616783380508423,
+          "upperarm_side_angle_deg": 37.03369937589977
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968254446983337,
+          "upperarm_side_angle_deg": 30.633617577932586
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1672770380973816,
+          "upperarm_side_angle_deg": 26.26286589334328
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10917103290557861,
+          "upperarm_side_angle_deg": 16.394296835378956
+        }
+      },
+      "protected_local_error": 3.507593646645546e-07,
+      "protected_world_error": 4.172325134277344e-07,
+      "right_elbow_deg": 15.000224098112467,
+      "left_elbow_deg": 20.000009849535235
+    },
+    {
+      "phase": 0.265625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26163744926452637,
+          "upperarm_side_angle_deg": 37.085556977195594
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967889368534088,
+          "upperarm_side_angle_deg": 30.59047216143184
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1667979657649994,
+          "upperarm_side_angle_deg": 26.258922000166788
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10932068526744843,
+          "upperarm_side_angle_deg": 16.395925829449418
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.00025351979994,
+      "left_elbow_deg": 20.000029105103906
+    },
+    {
+      "phase": 0.2734375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26157647371292114,
+          "upperarm_side_angle_deg": 37.136503521767786
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968276798725128,
+          "upperarm_side_angle_deg": 30.549263846807687
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16628633439540863,
+          "upperarm_side_angle_deg": 26.252253972686002
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10947884619235992,
+          "upperarm_side_angle_deg": 16.398980754519172
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000458911710828,
+      "left_elbow_deg": 20.000007443417992
+    },
+    {
+      "phase": 0.28125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2614978849887848,
+          "upperarm_side_angle_deg": 37.18636819603272
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967966854572296,
+          "upperarm_side_angle_deg": 30.507622284603052
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1657576709985733,
+          "upperarm_side_angle_deg": 26.244188371101103
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10963138937950134,
+          "upperarm_side_angle_deg": 16.401457998496458
+        }
+      },
+      "protected_local_error": 4.808280209545046e-07,
+      "protected_world_error": 8.344650268554688e-07,
+      "right_elbow_deg": 15.000667958766867,
+      "left_elbow_deg": 19.999985451377587
+    },
+    {
+      "phase": 0.2890625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2613968253135681,
+          "upperarm_side_angle_deg": 37.235484431251955
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196827083826065,
+          "upperarm_side_angle_deg": 30.468355552573136
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16518786549568176,
+          "upperarm_side_angle_deg": 26.232724051905674
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10978920757770538,
+          "upperarm_side_angle_deg": 16.405427866212186
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000386959966008,
+      "left_elbow_deg": 20.00000226248928
+    },
+    {
+      "phase": 0.296875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2612772285938263,
+          "upperarm_side_angle_deg": 37.283490577220405
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967895328998566,
+          "upperarm_side_angle_deg": 30.42862811776804
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16460028290748596,
+          "upperarm_side_angle_deg": 26.21981366580342
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1099414974451065,
+          "upperarm_side_angle_deg": 16.408843089178724
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000096809491788,
+      "left_elbow_deg": 19.99999467618059
+    },
+    {
+      "phase": 0.3046875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2611256539821625,
+          "upperarm_side_angle_deg": 37.32940684845309
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968241035938263,
+          "upperarm_side_angle_deg": 30.391570974219245
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16396619379520416,
+          "upperarm_side_angle_deg": 26.20262755623731
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11009849607944489,
+          "upperarm_side_angle_deg": 16.413634045958
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000185622440892,
+      "left_elbow_deg": 20.00001338828877
+    },
+    {
+      "phase": 0.3125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2609547972679138,
+          "upperarm_side_angle_deg": 37.374261510287006
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967917680740356,
+          "upperarm_side_angle_deg": 30.354067535961676
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16331402957439423,
+          "upperarm_side_angle_deg": 26.184018369656545
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11025010049343109,
+          "upperarm_side_angle_deg": 16.417854252698703
+        }
+      },
+      "protected_local_error": 4.470348358154297e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.0002987224162,
+      "left_elbow_deg": 20.000044316069896
+    },
+    {
+      "phase": 0.3203125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26075583696365356,
+          "upperarm_side_angle_deg": 37.417067270342024
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968239545822144,
+          "upperarm_side_angle_deg": 30.319404141602238
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16263018548488617,
+          "upperarm_side_angle_deg": 26.162467101649707
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11040392518043518,
+          "upperarm_side_angle_deg": 16.423197128890823
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.00021814917841,
+      "left_elbow_deg": 20.000026479981884
+    },
+    {
+      "phase": 0.328125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26053738594055176,
+          "upperarm_side_angle_deg": 37.45884064554767
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967922151088715,
+          "upperarm_side_angle_deg": 30.284309277793056
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16192802786827087,
+          "upperarm_side_angle_deg": 26.13943995957262
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11055250465869904,
+          "upperarm_side_angle_deg": 16.42799375016795
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.6838824851438403e-07,
+      "right_elbow_deg": 15.000136207979262,
+      "left_elbow_deg": 20.000004086801322
+    },
+    {
+      "phase": 0.3359375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2602808475494385,
+          "upperarm_side_angle_deg": 37.497083139542596
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196819931268692,
+          "upperarm_side_angle_deg": 30.252232153756076
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1611851155757904,
+          "upperarm_side_angle_deg": 26.112128986530866
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11070121824741364,
+          "upperarm_side_angle_deg": 16.433782227640453
+        }
+      },
+      "protected_local_error": 5.020992830395699e-07,
+      "protected_world_error": 2.738088369369507e-07,
+      "right_elbow_deg": 15.00011819561182,
+      "left_elbow_deg": 19.999958571889746
+    },
+    {
+      "phase": 0.34375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2600046992301941,
+          "upperarm_side_angle_deg": 37.53429954009909
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967890858650208,
+          "upperarm_side_angle_deg": 30.21974283641143
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16042402386665344,
+          "upperarm_side_angle_deg": 26.08338191992235
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1108449250459671,
+          "upperarm_side_angle_deg": 16.4390649228858
+        }
+      },
+      "protected_local_error": 5.364418029785156e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000078627914672,
+      "left_elbow_deg": 19.999909443755893
+    },
+    {
+      "phase": 0.3515625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2596951723098755,
+          "upperarm_side_angle_deg": 37.56787217307801
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968159079551697,
+          "upperarm_side_angle_deg": 30.190432156660652
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15963584184646606,
+          "upperarm_side_angle_deg": 26.051361434825548
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11098664999008179,
+          "upperarm_side_angle_deg": 16.44507700235455
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 4.470348358154297e-07,
+      "right_elbow_deg": 15.000037326057152,
+      "left_elbow_deg": 19.999984941100273
+    },
+    {
+      "phase": 0.359375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2593664526939392,
+          "upperarm_side_angle_deg": 37.60044072834344
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788489818573,
+          "upperarm_side_angle_deg": 30.160711839160417
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1588299721479416,
+          "upperarm_side_angle_deg": 26.017896665723953
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11112375557422638,
+          "upperarm_side_angle_deg": 16.450593907967974
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 14.999998719577922,
+      "left_elbow_deg": 20.00004967544623
+    },
+    {
+      "phase": 0.3671875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25900766253471375,
+          "upperarm_side_angle_deg": 37.62999567726575
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968138217926025,
+          "upperarm_side_angle_deg": 30.134226068763855
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15799956023693085,
+          "upperarm_side_angle_deg": 25.981678677157745
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11125661432743073,
+          "upperarm_side_angle_deg": 16.456591766923147
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000144017882894,
+      "left_elbow_deg": 20.000011745375456
+    },
+    {
+      "phase": 0.375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25862979888916016,
+          "upperarm_side_angle_deg": 37.65857106758193
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967899799346924,
+          "upperarm_side_angle_deg": 30.107350919894746
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15715175867080688,
+          "upperarm_side_angle_deg": 25.94401042738743
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11138524115085602,
+          "upperarm_side_angle_deg": 16.462151428637846
+        }
+      },
+      "protected_local_error": 3.7194695323705673e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000280992004562,
+      "left_elbow_deg": 19.999978593615538
+    },
+    {
+      "phase": 0.3828125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2582155466079712,
+          "upperarm_side_angle_deg": 37.6804380357606
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968117356300354,
+          "upperarm_side_angle_deg": 30.083891444151725
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1562906801700592,
+          "upperarm_side_angle_deg": 25.90252422746935
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11150732636451721,
+          "upperarm_side_angle_deg": 16.46805216989164
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000314961371801,
+      "left_elbow_deg": 19.999989974551525
+    },
+    {
+      "phase": 0.390625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.257783442735672,
+          "upperarm_side_angle_deg": 37.70131969389677
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967892348766327,
+          "upperarm_side_angle_deg": 30.060053074386833
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15541347861289978,
+          "upperarm_side_angle_deg": 25.85964593725785
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11162568628787994,
+          "upperarm_side_angle_deg": 16.473534946242022
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000357423444756,
+      "left_elbow_deg": 20.000005583709967
+    },
+    {
+      "phase": 0.3984375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25732916593551636,
+          "upperarm_side_angle_deg": 37.718456953806786
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196808010339737,
+          "upperarm_side_angle_deg": 30.039696943309156
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1545308232307434,
+          "upperarm_side_angle_deg": 25.81493055311099
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11173531413078308,
+          "upperarm_side_angle_deg": 16.479151371042644
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000291194291945,
+      "left_elbow_deg": 19.99999515106128
+    },
+    {
+      "phase": 0.40625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25685790181159973,
+          "upperarm_side_angle_deg": 37.73463861995918
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788787841797,
+          "upperarm_side_angle_deg": 30.018959049077424
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15363280475139618,
+          "upperarm_side_angle_deg": 25.768852980826487
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1118416041135788,
+          "upperarm_side_angle_deg": 16.484388477771418
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000208243510812,
+      "left_elbow_deg": 19.99999048335636
+    },
+    {
+      "phase": 0.4140625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25636541843414307,
+          "upperarm_side_angle_deg": 37.74574111854118
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968059241771698,
+          "upperarm_side_angle_deg": 30.00168844833072
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15273670852184296,
+          "upperarm_side_angle_deg": 25.72068765361213
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11193759739398956,
+          "upperarm_side_angle_deg": 16.48951911210234
+        }
+      },
+      "protected_local_error": 2.395881892880425e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000178506829295,
+      "left_elbow_deg": 19.999961524421057
+    },
+    {
+      "phase": 0.421875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25585734844207764,
+          "upperarm_side_angle_deg": 37.7558913064604
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967919170856476,
+          "upperarm_side_angle_deg": 29.984119261298332
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15182624757289886,
+          "upperarm_side_angle_deg": 25.671187710063407
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11203059554100037,
+          "upperarm_side_angle_deg": 16.494305151545465
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.023313522338867e-07,
+      "right_elbow_deg": 15.000166250728796,
+      "left_elbow_deg": 19.999942122108546
+    },
+    {
+      "phase": 0.4296875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25533998012542725,
+          "upperarm_side_angle_deg": 37.759147380639796
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196803241968155,
+          "upperarm_side_angle_deg": 29.969913132581492
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15094910562038422,
+          "upperarm_side_angle_deg": 25.620913731373857
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11211079359054565,
+          "upperarm_side_angle_deg": 16.498667189824477
+        }
+      },
+      "protected_local_error": 3.7834979593753815e-07,
+      "protected_world_error": 2.6263296604156494e-07,
+      "right_elbow_deg": 15.000146112794718,
+      "left_elbow_deg": 19.9999933282223
+    },
+    {
+      "phase": 0.4375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25480931997299194,
+          "upperarm_side_angle_deg": 37.761499380690324
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788638830185,
+          "upperarm_side_angle_deg": 29.955422102985153
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1500595510005951,
+          "upperarm_side_angle_deg": 25.56936663074571
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11218853294849396,
+          "upperarm_side_angle_deg": 16.50272171899522
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.172325134277344e-07,
+      "right_elbow_deg": 15.000127360132867,
+      "left_elbow_deg": 20.000044059454737
+    },
+    {
+      "phase": 0.4453125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2542722821235657,
+          "upperarm_side_angle_deg": 37.75994882921002
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967998147010803,
+          "upperarm_side_angle_deg": 29.94440289196609
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1491883546113968,
+          "upperarm_side_angle_deg": 25.517390168271376
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11225257813930511,
+          "upperarm_side_angle_deg": 16.506342695192718
+        }
+      },
+      "protected_local_error": 3.0687078833580017e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000147687311584,
+      "left_elbow_deg": 19.999988588251316
+    },
+    {
+      "phase": 0.453125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2537229061126709,
+          "upperarm_side_angle_deg": 37.75751943726595
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967920660972595,
+          "upperarm_side_angle_deg": 29.933140582968054
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14830593764781952,
+          "upperarm_side_angle_deg": 25.46422995992119
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1123146265745163,
+          "upperarm_side_angle_deg": 16.509708500223585
+        }
+      },
+      "protected_local_error": 4.6420609578490257e-07,
+      "protected_world_error": 8.344650268554688e-07,
+      "right_elbow_deg": 15.000159071059782,
+      "left_elbow_deg": 19.9999325669553
+    },
+    {
+      "phase": 0.4609375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25318580865859985,
+          "upperarm_side_angle_deg": 37.748073323309214
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967969834804535,
+          "upperarm_side_angle_deg": 29.925362460831142
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1474880427122116,
+          "upperarm_side_angle_deg": 25.412169408295565
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11236076056957245,
+          "upperarm_side_angle_deg": 16.512435928114833
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 3.2798561733216047e-07,
+      "right_elbow_deg": 15.000195001249399,
+      "left_elbow_deg": 19.999944676435582
+    },
+    {
+      "phase": 0.46875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25263911485671997,
+          "upperarm_side_angle_deg": 37.737829491427576
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967868506908417,
+          "upperarm_side_angle_deg": 29.917347048585082
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1466611921787262,
+          "upperarm_side_angle_deg": 25.359062362409045
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11240540444850922,
+          "upperarm_side_angle_deg": 16.51498706018396
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000209966314936,
+      "left_elbow_deg": 19.999946098134252
+    },
+    {
+      "phase": 0.4765625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2521093487739563,
+          "upperarm_side_angle_deg": 37.722285336968056
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967925131320953,
+          "upperarm_side_angle_deg": 29.912609694817064
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14589351415634155,
+          "upperarm_side_angle_deg": 25.307394815513927
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1124335527420044,
+          "upperarm_side_angle_deg": 16.51659208740159
+        }
+      },
+      "protected_local_error": 2.814340405166149e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000207706942811,
+      "left_elbow_deg": 19.999999127088902
+    },
+    {
+      "phase": 0.484375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25157201290130615,
+          "upperarm_side_angle_deg": 37.705991385064095
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788340806961,
+          "upperarm_side_angle_deg": 29.90774346437668
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14511866867542267,
+          "upperarm_side_angle_deg": 25.254823181914176
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11246068775653839,
+          "upperarm_side_angle_deg": 16.5180486189029
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000187996902307,
+      "left_elbow_deg": 20.000051282970553
+    },
+    {
+      "phase": 0.4921875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2510460615158081,
+          "upperarm_side_angle_deg": 37.68617529337088
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196790874004364,
+          "upperarm_side_angle_deg": 29.90623935916479
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1443832367658615,
+          "upperarm_side_angle_deg": 25.203164106081758
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11247026920318604,
+          "upperarm_side_angle_deg": 16.518677635846796
+        }
+      },
+      "protected_local_error": 2.384185791015625e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000206248806652,
+      "left_elbow_deg": 19.999994822184433
+    },
+    {
+      "phase": 0.5,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2505139410495758,
+          "upperarm_side_angle_deg": 37.66571569522457
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967880427837372,
+          "upperarm_side_angle_deg": 29.90463686675528
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14364174008369446,
+          "upperarm_side_angle_deg": 25.150738638031353
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11247928440570831,
+          "upperarm_side_angle_deg": 16.51923866633231
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000209701060756,
+      "left_elbow_deg": 19.999936287841606
+    },
+    {
+      "phase": 0.5078125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2500452399253845,
+          "upperarm_side_angle_deg": 37.63835305549263
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196790874004364,
+          "upperarm_side_angle_deg": 29.90620358747069
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.143040269613266,
+          "upperarm_side_angle_deg": 25.10410040540092
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11247022449970245,
+          "upperarm_side_angle_deg": 16.518667514263907
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.421438694000244e-07,
+      "right_elbow_deg": 15.00019828088236,
+      "left_elbow_deg": 19.99990791145445
+    },
+    {
+      "phase": 0.515625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2495735138654709,
+          "upperarm_side_angle_deg": 37.61060212157956
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967896819114685,
+          "upperarm_side_angle_deg": 29.907742120172614
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14243562519550323,
+          "upperarm_side_angle_deg": 25.05699650722163
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11246097087860107,
+          "upperarm_side_angle_deg": 16.518078456259452
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.6193599700927734e-07,
+      "right_elbow_deg": 15.0002020075098,
+      "left_elbow_deg": 19.999880959699535
+    },
+    {
+      "phase": 0.5234375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24914313852787018,
+          "upperarm_side_angle_deg": 37.58081155780356
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967896819114685,
+          "upperarm_side_angle_deg": 29.912494263205083
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.141910120844841,
+          "upperarm_side_angle_deg": 25.01414886481687
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11243319511413574,
+          "upperarm_side_angle_deg": 16.51647505286425
+        }
+      },
+      "protected_local_error": 2.392553142271936e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.00024125362884,
+      "left_elbow_deg": 19.999979434240636
+    },
+    {
+      "phase": 0.53125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24871106445789337,
+          "upperarm_side_angle_deg": 37.550800609805634
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967896819114685,
+          "upperarm_side_angle_deg": 29.917270063468163
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14138270914554596,
+          "upperarm_side_angle_deg": 24.97097564747036
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11240556836128235,
+          "upperarm_side_angle_deg": 16.51491096360197
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000281070818154,
+      "left_elbow_deg": 20.000057372367817
+    },
+    {
+      "phase": 0.5390625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24834609031677246,
+          "upperarm_side_angle_deg": 37.51815235586221
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967902779579163,
+          "upperarm_side_angle_deg": 29.92514900969915
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14097869396209717,
+          "upperarm_side_angle_deg": 24.93460640109263
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11235997080802917,
+          "upperarm_side_angle_deg": 16.51226584204399
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000380593151826,
+      "left_elbow_deg": 20.000019516033344
+    },
+    {
+      "phase": 0.546875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2479809820652008,
+          "upperarm_side_angle_deg": 37.48544540599011
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196793109178543,
+          "upperarm_side_angle_deg": 29.93313106543512
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14057444036006927,
+          "upperarm_side_angle_deg": 24.898146319074293
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11231473088264465,
+          "upperarm_side_angle_deg": 16.50969748524121
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000490299636189,
+      "left_elbow_deg": 19.999974253314953
+    },
+    {
+      "phase": 0.5546875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24775585532188416,
+          "upperarm_side_angle_deg": 37.451844578611855
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196793556213379,
+          "upperarm_side_angle_deg": 29.944136567361817
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1404057741165161,
+          "upperarm_side_angle_deg": 24.87656440098027
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11225183308124542,
+          "upperarm_side_angle_deg": 16.506104014213403
+        }
+      },
+      "protected_local_error": 5.029723979532719e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000394761141733,
+      "left_elbow_deg": 20.000018895147488
+    },
+    {
+      "phase": 0.5625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24753215909004211,
+          "upperarm_side_angle_deg": 37.418508394158664
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967953443527222,
+          "upperarm_side_angle_deg": 29.955257737559258
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14023858308792114,
+          "upperarm_side_angle_deg": 24.855214480193922
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11218926310539246,
+          "upperarm_side_angle_deg": 16.502588598532853
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.00029119680982,
+      "left_elbow_deg": 20.000042274965033
+    },
+    {
+      "phase": 0.5703125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2473880797624588,
+          "upperarm_side_angle_deg": 37.38561987326618
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967913210391998,
+          "upperarm_side_angle_deg": 29.969621043486885
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14020226895809174,
+          "upperarm_side_angle_deg": 24.84257229047852
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11210969090461731,
+          "upperarm_side_angle_deg": 16.49839391067868
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000238753535605,
+      "left_elbow_deg": 20.000048324537858
+    },
+    {
+      "phase": 0.578125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24724529683589935,
+          "upperarm_side_angle_deg": 37.3530784044773
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967875957489014,
+          "upperarm_side_angle_deg": 29.984110688585613
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1401677131652832,
+          "upperarm_side_angle_deg": 24.830266785708634
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11203046143054962,
+          "upperarm_side_angle_deg": 16.494314720537577
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000191951460428,
+      "left_elbow_deg": 20.000055694057615
+    },
+    {
+      "phase": 0.5859375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2472808063030243,
+          "upperarm_side_angle_deg": 37.32299445945016
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967904269695282,
+          "upperarm_side_angle_deg": 30.00150798007534
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1404195874929428,
+          "upperarm_side_angle_deg": 24.83757384787424
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1119360625743866,
+          "upperarm_side_angle_deg": 16.489332396439814
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000209178776721,
+      "left_elbow_deg": 20.00005398183286
+    },
+    {
+      "phase": 0.59375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24731609225273132,
+          "upperarm_side_angle_deg": 37.2934262191499
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967880427837372,
+          "upperarm_side_angle_deg": 30.019033830063936
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14067232608795166,
+          "upperarm_side_angle_deg": 24.845292510216602
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1118415892124176,
+          "upperarm_side_angle_deg": 16.484429011462062
+        }
+      },
+      "protected_local_error": 3.8743019104003906e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000188874262717,
+      "left_elbow_deg": 20.000060361760042
+    },
+    {
+      "phase": 0.6015625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24745582044124603,
+          "upperarm_side_angle_deg": 37.265172200530856
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967945992946625,
+          "upperarm_side_angle_deg": 30.039474053210466
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14110001921653748,
+          "upperarm_side_angle_deg": 24.865041215102075
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11173400282859802,
+          "upperarm_side_angle_deg": 16.47894211399559
+        }
+      },
+      "protected_local_error": 2.384185791015625e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000180257361727,
+      "left_elbow_deg": 20.000009266256445
+    },
+    {
+      "phase": 0.609375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2475929707288742,
+          "upperarm_side_angle_deg": 37.23746525103091
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967920660972595,
+          "upperarm_side_angle_deg": 30.059995906001
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14152689278125763,
+          "upperarm_side_angle_deg": 24.885141219640623
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11162599921226501,
+          "upperarm_side_angle_deg": 16.473524728680303
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 1.7881393432617188e-07,
+      "right_elbow_deg": 15.000144100918837,
+      "left_elbow_deg": 19.999947011023412
+    },
+    {
+      "phase": 0.6171875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24779367446899414,
+          "upperarm_side_angle_deg": 37.21078055340999
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967971324920654,
+          "upperarm_side_angle_deg": 30.083670421410424
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14206533133983612,
+          "upperarm_side_angle_deg": 24.913108245167393
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11150582134723663,
+          "upperarm_side_angle_deg": 16.46780756448549
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000058811159333,
+      "left_elbow_deg": 19.9999746927971
+    },
+    {
+      "phase": 0.625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24798952043056488,
+          "upperarm_side_angle_deg": 37.184572295874794
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967869997024536,
+          "upperarm_side_angle_deg": 30.107364188613275
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14260131120681763,
+          "upperarm_side_angle_deg": 24.94133798879214
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11138492822647095,
+          "upperarm_side_angle_deg": 16.462145427037992
+        }
+      },
+      "protected_local_error": 3.698514774441719e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 14.999975708779415,
+      "left_elbow_deg": 20.00001218338736
+    },
+    {
+      "phase": 0.6328125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24829456210136414,
+          "upperarm_side_angle_deg": 37.16014722569113
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196800410747528,
+          "upperarm_side_angle_deg": 30.13406795823754
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1433216631412506,
+          "upperarm_side_angle_deg": 24.981977339929685
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11125509440898895,
+          "upperarm_side_angle_deg": 16.456404994012075
+        }
+      },
+      "protected_local_error": 3.2782554626464844e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000048042741179,
+      "left_elbow_deg": 20.0000112350987
+    },
+    {
+      "phase": 0.640625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24858969449996948,
+          "upperarm_side_angle_deg": 37.135969005384744
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.219679057598114,
+          "upperarm_side_angle_deg": 30.16074355441533
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14403551816940308,
+          "upperarm_side_angle_deg": 25.022523855632894
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11112385988235474,
+          "upperarm_side_angle_deg": 16.450618355192997
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000125930103914,
+      "left_elbow_deg": 19.999999019427417
+    },
+    {
+      "phase": 0.6484375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24889695644378662,
+          "upperarm_side_angle_deg": 37.11228573229816
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968041360378265,
+          "upperarm_side_angle_deg": 30.190268220008974
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1447717696428299,
+          "upperarm_side_angle_deg": 25.064175620536766
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11098527908325195,
+          "upperarm_side_angle_deg": 16.44488836820023
+        }
+      },
+      "protected_local_error": 3.708901203935966e-07,
+      "protected_world_error": 1.341104507446289e-07,
+      "right_elbow_deg": 15.000074319446867,
+      "left_elbow_deg": 19.999976515637044
+    },
+    {
+      "phase": 0.65625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24919302761554718,
+          "upperarm_side_angle_deg": 37.08869401304306
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967896819114685,
+          "upperarm_side_angle_deg": 30.219767690429858
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14550012350082397,
+          "upperarm_side_angle_deg": 25.10559273372188
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11084502935409546,
+          "upperarm_side_angle_deg": 16.439080862586216
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000027254310693,
+      "left_elbow_deg": 19.99994270612249
+    },
+    {
+      "phase": 0.6640625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24951079487800598,
+          "upperarm_side_angle_deg": 37.06565276321969
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196808010339737,
+          "upperarm_side_angle_deg": 30.25214154352861
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14626435935497284,
+          "upperarm_side_angle_deg": 25.148750728780804
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11069993674755096,
+          "upperarm_side_angle_deg": 16.433678351107126
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000065256229586,
+      "left_elbow_deg": 19.999957551334074
+    },
+    {
+      "phase": 0.671875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.24981510639190674,
+          "upperarm_side_angle_deg": 37.04242895196125
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967904269695282,
+          "upperarm_side_angle_deg": 30.2843705287461
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1470184326171875,
+          "upperarm_side_angle_deg": 25.1913895203274
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11055253446102142,
+          "upperarm_side_angle_deg": 16.42810902418021
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 6.705522537231445e-07,
+      "right_elbow_deg": 15.000094299227873,
+      "left_elbow_deg": 19.999967579896758
+    },
+    {
+      "phase": 0.6796875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25012776255607605,
+          "upperarm_side_angle_deg": 37.02033367276036
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196808010339737,
+          "upperarm_side_angle_deg": 30.319305598691816
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14776179194450378,
+          "upperarm_side_angle_deg": 25.23156175685563
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11040244996547699,
+          "upperarm_side_angle_deg": 16.42311254149524
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000139223171908,
+      "left_elbow_deg": 19.999948833864558
+    },
+    {
+      "phase": 0.6875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.250425785779953,
+          "upperarm_side_angle_deg": 36.99767358316021
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967828273773193,
+          "upperarm_side_angle_deg": 30.354065577585104
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14849317073822021,
+          "upperarm_side_angle_deg": 25.27092267335033
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11024941504001617,
+          "upperarm_side_angle_deg": 16.417878382383034
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000176497484174,
+      "left_elbow_deg": 19.999949451809176
+    },
+    {
+      "phase": 0.6953125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2507149279117584,
+          "upperarm_side_angle_deg": 36.974922581314104
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196809947490692,
+          "upperarm_side_angle_deg": 30.39155655567355
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1492011696100235,
+          "upperarm_side_angle_deg": 25.307495716933094
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.11009721457958221,
+          "upperarm_side_angle_deg": 16.413642462637117
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000179515621278,
+      "left_elbow_deg": 19.999962400442772
+    },
+    {
+      "phase": 0.703125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2509893774986267,
+          "upperarm_side_angle_deg": 36.95148521991639
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967892348766327,
+          "upperarm_side_angle_deg": 30.428830965743153
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.14989648759365082,
+          "upperarm_side_angle_deg": 25.343121951393773
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10994173586368561,
+          "upperarm_side_angle_deg": 16.409095778696894
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 4.172325134277344e-07,
+      "right_elbow_deg": 15.000196499259395,
+      "left_elbow_deg": 19.999980161316465
+    },
+    {
+      "phase": 0.7109375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2512626051902771,
+          "upperarm_side_angle_deg": 36.92905119004975
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196817696094513,
+          "upperarm_side_angle_deg": 30.468407140703565
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15054944157600403,
+          "upperarm_side_angle_deg": 25.37351953628796
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10978822410106659,
+          "upperarm_side_angle_deg": 16.4055152067428
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 5.364418029785156e-07,
+      "right_elbow_deg": 15.000361455810465,
+      "left_elbow_deg": 20.000014954514082
+    },
+    {
+      "phase": 0.71875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25152143836021423,
+          "upperarm_side_angle_deg": 36.90570201098594
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196791023015976,
+          "upperarm_side_angle_deg": 30.507652039826137
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15118926763534546,
+          "upperarm_side_angle_deg": 25.402778266183923
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10963064432144165,
+          "upperarm_side_angle_deg": 16.401512443237273
+        }
+      },
+      "protected_local_error": 5.327165126800537e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000535457115165,
+      "left_elbow_deg": 20.00004180008217
+    },
+    {
+      "phase": 0.7265625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2517778277397156,
+          "upperarm_side_angle_deg": 36.88300703218693
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968203783035278,
+          "upperarm_side_angle_deg": 30.549198915887033
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15179523825645447,
+          "upperarm_side_angle_deg": 25.428060248034868
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10947802662849426,
+          "upperarm_side_angle_deg": 16.398917653538806
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000378099313947,
+      "left_elbow_deg": 20.000000333462566
+    },
+    {
+      "phase": 0.734375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25202053785324097,
+          "upperarm_side_angle_deg": 36.85930714924253
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967899799346924,
+          "upperarm_side_angle_deg": 30.590358652117754
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15238811075687408,
+          "upperarm_side_angle_deg": 25.45207892346309
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10932083427906036,
+          "upperarm_side_angle_deg": 16.395819902003414
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000221454699691,
+      "left_elbow_deg": 19.999952225876495
+    },
+    {
+      "phase": 0.7421875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2522572875022888,
+          "upperarm_side_angle_deg": 36.83556809685655
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968206763267517,
+          "upperarm_side_angle_deg": 30.633470562097255
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1529533416032791,
+          "upperarm_side_angle_deg": 25.47287688168598
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10917060077190399,
+          "upperarm_side_angle_deg": 16.394202646181782
+        }
+      },
+      "protected_local_error": 2.60770320892334e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000258691448161,
+      "left_elbow_deg": 19.999984427879202
+    },
+    {
+      "phase": 0.75,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25248104333877563,
+          "upperarm_side_angle_deg": 36.810773177932205
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788787841797,
+          "upperarm_side_angle_deg": 30.676181109899957
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15350565314292908,
+          "upperarm_side_angle_deg": 25.492411577274076
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10901540517807007,
+          "upperarm_side_angle_deg": 16.39201213771258
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000294983470098,
+      "left_elbow_deg": 20.00002877917727
+    },
+    {
+      "phase": 0.7578125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25271934270858765,
+          "upperarm_side_angle_deg": 36.78806701884084
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196822166442871,
+          "upperarm_side_angle_deg": 30.720476189384573
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15402576327323914,
+          "upperarm_side_angle_deg": 25.50762873430553
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1088692843914032,
+          "upperarm_side_angle_deg": 16.39139450163934
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000226645358579,
+      "left_elbow_deg": 19.999990739967366
+    },
+    {
+      "phase": 0.765625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25294625759124756,
+          "upperarm_side_angle_deg": 36.76432317693124
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788787841797,
+          "upperarm_side_angle_deg": 30.764271588972115
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15453384816646576,
+          "upperarm_side_angle_deg": 25.521548529923333
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10871760547161102,
+          "upperarm_side_angle_deg": 16.39010771723009
+        }
+      },
+      "protected_local_error": 5.504407454282045e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000125690123161,
+      "left_elbow_deg": 19.999947410697327
+    },
+    {
+      "phase": 0.7734375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2531755268573761,
+          "upperarm_side_angle_deg": 36.74118830640958
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968260407447815,
+          "upperarm_side_angle_deg": 30.8092262844068
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15502934157848358,
+          "upperarm_side_angle_deg": 25.533879711954363
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10857692360877991,
+          "upperarm_side_angle_deg": 16.39041068225099
+        }
+      },
+      "protected_local_error": 5.197653081268072e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000225833658796,
+      "left_elbow_deg": 19.99996415248642
+    },
+    {
+      "phase": 0.78125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2533941864967346,
+          "upperarm_side_angle_deg": 36.717030961780345
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967943012714386,
+          "upperarm_side_angle_deg": 30.853596997303
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15551303327083588,
+          "upperarm_side_angle_deg": 25.544932644778456
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10843048989772797,
+          "upperarm_side_angle_deg": 16.389982414334433
+        }
+      },
+      "protected_local_error": 4.77073626825586e-07,
+      "protected_world_error": 7.152557373046875e-07,
+      "right_elbow_deg": 15.000314686596237,
+      "left_elbow_deg": 19.999975711881
+    },
+    {
+      "phase": 0.7890625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25362300872802734,
+          "upperarm_side_angle_deg": 36.69417548219587
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968279778957367,
+          "upperarm_side_angle_deg": 30.89888642097861
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15598450601100922,
+          "upperarm_side_angle_deg": 25.55420826355898
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10829588770866394,
+          "upperarm_side_angle_deg": 16.391328786644035
+        }
+      },
+      "protected_local_error": 3.8743019104003906e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000427341270889,
+      "left_elbow_deg": 19.99999511713772
+    },
+    {
+      "phase": 0.796875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2538423538208008,
+          "upperarm_side_angle_deg": 36.67034660038315
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967923641204834,
+          "upperarm_side_angle_deg": 30.943575907941955
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15644501149654388,
+          "upperarm_side_angle_deg": 25.562253667838704
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10815531015396118,
+          "upperarm_side_angle_deg": 16.39188848940707
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.172325134277344e-07,
+      "right_elbow_deg": 15.0005445839412,
+      "left_elbow_deg": 20.000007262018453
+    },
+    {
+      "phase": 0.8046875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25408267974853516,
+          "upperarm_side_angle_deg": 36.649030862437776
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968285739421844,
+          "upperarm_side_angle_deg": 30.988622685270286
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.156905397772789,
+          "upperarm_side_angle_deg": 25.569806043026507
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10802853107452393,
+          "upperarm_side_angle_deg": 16.394079400764333
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 4.172325134277344e-07,
+      "right_elbow_deg": 15.000521622514931,
+      "left_elbow_deg": 20.000010761691456
+    },
+    {
+      "phase": 0.8125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25431451201438904,
+          "upperarm_side_angle_deg": 36.62677670718694
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967944502830505,
+          "upperarm_side_angle_deg": 31.033026300986148
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15735553205013275,
+          "upperarm_side_angle_deg": 25.576173330759257
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10789546370506287,
+          "upperarm_side_angle_deg": 16.39544747500054
+        }
+      },
+      "protected_local_error": 4.959292709827423e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000495544604412,
+      "left_elbow_deg": 20.00003457804395
+    },
+    {
+      "phase": 0.8203125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25455430150032043,
+          "upperarm_side_angle_deg": 36.605512583484
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968254446983337,
+          "upperarm_side_angle_deg": 31.07734043897345
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15780432522296906,
+          "upperarm_side_angle_deg": 25.58216774792472
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10777679085731506,
+          "upperarm_side_angle_deg": 16.39853249826758
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.682209014892578e-07,
+      "right_elbow_deg": 15.000372179508261,
+      "left_elbow_deg": 19.999989061659537
+    },
+    {
+      "phase": 0.828125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25478607416152954,
+          "upperarm_side_angle_deg": 36.58336572536844
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967898309230804,
+          "upperarm_side_angle_deg": 31.12101108161499
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1582433581352234,
+          "upperarm_side_angle_deg": 25.586991750798877
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1076519638299942,
+          "upperarm_side_angle_deg": 16.400768795245174
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000274181057586,
+      "left_elbow_deg": 19.99993825668661
+    },
+    {
+      "phase": 0.8359375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2550429701805115,
+          "upperarm_side_angle_deg": 36.564220840432455
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968220174312592,
+          "upperarm_side_angle_deg": 31.163891975460796
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1586950421333313,
+          "upperarm_side_angle_deg": 25.592982510425283
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10754247009754181,
+          "upperarm_side_angle_deg": 16.404353707047072
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000186101612075,
+      "left_elbow_deg": 20.000009959406725
+    },
+    {
+      "phase": 0.84375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2552926540374756,
+          "upperarm_side_angle_deg": 36.54423179490883
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967890858650208,
+          "upperarm_side_angle_deg": 31.206115271731115
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1591375470161438,
+          "upperarm_side_angle_deg": 25.597828219759933
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10742686688899994,
+          "upperarm_side_angle_deg": 16.407081420785325
+        }
+      },
+      "protected_local_error": 3.427267074584961e-07,
+      "protected_world_error": 2.5331974029541016e-07,
+      "right_elbow_deg": 15.000126544908413,
+      "left_elbow_deg": 20.0000656149584
+    },
+    {
+      "phase": 0.8515625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25555866956710815,
+          "upperarm_side_angle_deg": 36.52620625846873
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196820229291916,
+          "upperarm_side_angle_deg": 31.247170184139346
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.15959282219409943,
+          "upperarm_side_angle_deg": 25.604014390840796
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10732710361480713,
+          "upperarm_side_angle_deg": 16.411245870438677
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000258647975933,
+      "left_elbow_deg": 20.00007116016638
+    },
+    {
+      "phase": 0.859375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2558179199695587,
+          "upperarm_side_angle_deg": 36.507394908749646
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967896819114685,
+          "upperarm_side_angle_deg": 31.287561706980235
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1600392609834671,
+          "upperarm_side_angle_deg": 25.60908570429905
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1072215735912323,
+          "upperarm_side_angle_deg": 16.41459506845595
+        }
+      },
+      "protected_local_error": 4.837529559154063e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000419395278536,
+      "left_elbow_deg": 20.000060581505753
+    },
+    {
+      "phase": 0.8671875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25608789920806885,
+          "upperarm_side_angle_deg": 36.48991352202838
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968194842338562,
+          "upperarm_side_angle_deg": 31.326143102714283
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1604939103126526,
+          "upperarm_side_angle_deg": 25.614948623549374
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10713176429271698,
+          "upperarm_side_angle_deg": 16.418986917426885
+        }
+      },
+      "protected_local_error": 3.6701430872199126e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.000327303509298,
+      "left_elbow_deg": 20.000046429437916
+    },
+    {
+      "phase": 0.875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25635144114494324,
+          "upperarm_side_angle_deg": 36.4716518452992
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967923641204834,
+          "upperarm_side_angle_deg": 31.36407032052634
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1609400361776352,
+          "upperarm_side_angle_deg": 25.619733513471978
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10703647136688232,
+          "upperarm_side_angle_deg": 16.422596288017886
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 4.76837158203125e-07,
+      "right_elbow_deg": 15.000223172811625,
+      "left_elbow_deg": 20.000012111122512
+    },
+    {
+      "phase": 0.8828125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25664377212524414,
+          "upperarm_side_angle_deg": 36.4571418488977
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968163549900055,
+          "upperarm_side_angle_deg": 31.399672336551017
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16142019629478455,
+          "upperarm_side_angle_deg": 25.628589343285366
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10695639252662659,
+          "upperarm_side_angle_deg": 16.427108724021952
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 5.960464477539062e-07,
+      "right_elbow_deg": 15.00007330859365,
+      "left_elbow_deg": 20.000039208877222
+    },
+    {
+      "phase": 0.890625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25692981481552124,
+          "upperarm_side_angle_deg": 36.44183101652275
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196788489818573,
+          "upperarm_side_angle_deg": 31.43466901073109
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1618920862674713,
+          "upperarm_side_angle_deg": 25.63636390914133
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10687150061130524,
+          "upperarm_side_angle_deg": 16.43089294363466
+        }
+      },
+      "protected_local_error": 3.371387720108032e-07,
+      "protected_world_error": 2.8312206268310547e-07,
+      "right_elbow_deg": 14.999928633777662,
+      "left_elbow_deg": 20.00004851184485
+    },
+    {
+      "phase": 0.8984375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2572222352027893,
+          "upperarm_side_angle_deg": 36.42743131235615
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196809947490692,
+          "upperarm_side_angle_deg": 31.466679370954264
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16237598657608032,
+          "upperarm_side_angle_deg": 25.645552399171518
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10680215060710907,
+          "upperarm_side_angle_deg": 16.43527724203413
+        }
+      },
+      "protected_local_error": 2.6653287932276726e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000016997037786,
+      "left_elbow_deg": 20.000002993245516
+    },
+    {
+      "phase": 0.90625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25750845670700073,
+          "upperarm_side_angle_deg": 36.412272593213245
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967875957489014,
+          "upperarm_side_angle_deg": 31.498156942407174
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16285179555416107,
+          "upperarm_side_angle_deg": 25.653704319708847
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10672849416732788,
+          "upperarm_side_angle_deg": 16.43903827017597
+        }
+      },
+      "protected_local_error": 4.76837158203125e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000077435475003,
+      "left_elbow_deg": 19.99996265631661
+    },
+    {
+      "phase": 0.9140625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25780627131462097,
+          "upperarm_side_angle_deg": 36.39881512987449
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968071162700653,
+          "upperarm_side_angle_deg": 31.526141055667555
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16334831714630127,
+          "upperarm_side_angle_deg": 25.66447061774886
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10666994750499725,
+          "upperarm_side_angle_deg": 16.44308932355852
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 3.0547380447387695e-07,
+      "right_elbow_deg": 15.000080883844198,
+      "left_elbow_deg": 19.99994106541847
+    },
+    {
+      "phase": 0.921875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25809770822525024,
+          "upperarm_side_angle_deg": 36.38462858273148
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967892348766327,
+          "upperarm_side_angle_deg": 31.55368224686911
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1638367772102356,
+          "upperarm_side_angle_deg": 25.674224860193224
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10660777986049652,
+          "upperarm_side_angle_deg": 16.446602842368932
+        }
+      },
+      "protected_local_error": 3.085151547566056e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000071349053107,
+      "left_elbow_deg": 19.999932311082492
+    },
+    {
+      "phase": 0.9296875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25839751958847046,
+          "upperarm_side_angle_deg": 36.372045875682694
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196802943944931,
+          "upperarm_side_angle_deg": 31.577156844335462
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16435371339321136,
+          "upperarm_side_angle_deg": 25.687831045266726
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10655947029590607,
+          "upperarm_side_angle_deg": 16.450163010197034
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000247301532632,
+      "left_elbow_deg": 19.999975093939582
+    },
+    {
+      "phase": 0.9375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2586904466152191,
+          "upperarm_side_angle_deg": 36.358685149897326
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196786254644394,
+          "upperarm_side_angle_deg": 31.600234687478235
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16486230492591858,
+          "upperarm_side_angle_deg": 25.700419642177398
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10650832951068878,
+          "upperarm_side_angle_deg": 16.453300546235056
+        }
+      },
+      "protected_local_error": 4.172325134277344e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000411643567917,
+      "left_elbow_deg": 20.000026518327324
+    },
+    {
+      "phase": 0.9453125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2589861750602722,
+          "upperarm_side_angle_deg": 36.346145215803794
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196800708770752,
+          "upperarm_side_angle_deg": 31.61893555036512
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.1653815507888794,
+          "upperarm_side_angle_deg": 25.714586375114425
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10647118091583252,
+          "upperarm_side_angle_deg": 16.456260084046164
+        }
+      },
+      "protected_local_error": 3.6306300899013877e-07,
+      "protected_world_error": 2.384185791015625e-07,
+      "right_elbow_deg": 15.000365130949815,
+      "left_elbow_deg": 19.99999947587375
+    },
+    {
+      "phase": 0.953125,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.25927501916885376,
+          "upperarm_side_angle_deg": 36.332821077664455
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967923641204834,
+          "upperarm_side_angle_deg": 31.637315117468475
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16589245200157166,
+          "upperarm_side_angle_deg": 25.727717382158815
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10643187165260315,
+          "upperarm_side_angle_deg": 16.458889254338484
+        }
+      },
+      "protected_local_error": 3.5762786865234375e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.00032549314679,
+      "left_elbow_deg": 19.999958025478406
+    },
+    {
+      "phase": 0.9609375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2595749497413635,
+          "upperarm_side_angle_deg": 36.32215874068138
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21968010067939758,
+          "upperarm_side_angle_deg": 31.650974207932496
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16642680764198303,
+          "upperarm_side_angle_deg": 25.744752516872673
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10640500485897064,
+          "upperarm_side_angle_deg": 16.46113831260502
+        }
+      },
+      "protected_local_error": 3.618652044679038e-07,
+      "protected_world_error": 1.9744038581848145e-07,
+      "right_elbow_deg": 15.000251271178458,
+      "left_elbow_deg": 19.999960541468838
+    },
+    {
+      "phase": 0.96875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2598680853843689,
+          "upperarm_side_angle_deg": 36.31074830684342
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967943012714386,
+          "upperarm_side_angle_deg": 31.664400225040016
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16695289313793182,
+          "upperarm_side_angle_deg": 25.760785404122835
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10637669265270233,
+          "upperarm_side_angle_deg": 16.463170560540686
+        }
+      },
+      "protected_local_error": 4.3492764234542847e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000181857647945,
+      "left_elbow_deg": 19.999965025568006
+    },
+    {
+      "phase": 0.9765625,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26016965508461,
+          "upperarm_side_angle_deg": 36.30184357449139
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.219679594039917,
+          "upperarm_side_angle_deg": 31.672647062204472
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16749440133571625,
+          "upperarm_side_angle_deg": 25.779837246658115
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10636046528816223,
+          "upperarm_side_angle_deg": 16.464564363313123
+        }
+      },
+      "protected_local_error": 2.476735971868038e-07,
+      "protected_world_error": 1.7881393432617188e-07,
+      "right_elbow_deg": 15.000234946030035,
+      "left_elbow_deg": 19.999964552893868
+    },
+    {
+      "phase": 0.984375,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2604645788669586,
+          "upperarm_side_angle_deg": 36.2922073768001
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967890858650208,
+          "upperarm_side_angle_deg": 31.680755092793927
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16802814602851868,
+          "upperarm_side_angle_deg": 25.797938129006177
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.10634340345859528,
+          "upperarm_side_angle_deg": 16.465816875366247
+        }
+      },
+      "protected_local_error": 3.4831464290618896e-07,
+      "protected_world_error": 2.980232238769531e-07,
+      "right_elbow_deg": 15.000299667618075,
+      "left_elbow_deg": 19.999948614859257
+    },
+    {
+      "phase": 0.9921875,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.26076143980026245,
+          "upperarm_side_angle_deg": 36.28362150193439
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.21967917680740356,
+          "upperarm_side_angle_deg": 31.683508402312285
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16856946051120758,
+          "upperarm_side_angle_deg": 25.817640819880666
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1063380092382431,
+          "upperarm_side_angle_deg": 16.466243958661536
+        }
+      },
+      "protected_local_error": 2.980232238769531e-07,
+      "protected_world_error": 1.7881393432617188e-07,
+      "right_elbow_deg": 15.00025403539524,
+      "left_elbow_deg": 19.999960504600487
+    },
+    {
+      "phase": 1.0,
+      "old": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.2610517144203186,
+          "upperarm_side_angle_deg": 36.274340051997825
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.2196791172027588,
+          "upperarm_side_angle_deg": 31.68621000874879
+        }
+      },
+      "new": {
+        "l": {
+          "hand_side_from_shoulder_m": 0.16910305619239807,
+          "upperarm_side_angle_deg": 25.83640903733037
+        },
+        "r": {
+          "hand_side_from_shoulder_m": 0.1063324511051178,
+          "upperarm_side_angle_deg": 16.46665044393958
+        }
+      },
+      "protected_local_error": 3.5390257835388184e-07,
+      "protected_world_error": 3.5762786865234375e-07,
+      "right_elbow_deg": 15.000215330102662,
+      "left_elbow_deg": 19.99995315499646
+    }
+  ],
+  "coverage": "Saved R46/R47 at every key and midpoint: only clavicle_l/r and upperarm_l/r locals change; all non-shoulder/arm world motion and remaining locals protected. Actual hand spread and upper-arm side angle measured. Contacts/pixels separate."
+}
