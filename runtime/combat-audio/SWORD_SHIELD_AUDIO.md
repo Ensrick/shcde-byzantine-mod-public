@@ -1,6 +1,7 @@
 # Sword and axe against shield contacts — 2026-10-04
 
-Version 0.1.4 extends the installed sword rule to axes; installation pending.
+Version 0.1.4 is installed from 3d531c6d and extends the sword rule to axes.
+Receipt/DLL hashes verified; rollback: `backups/20261004-203036-503/`.
 Live event activation, audible balance and acceptance remain pending. The seven
 author-supplied Downloads WAVs are documented by `out/ShieldHits.json` with source
 hashes, crops, gains and packed PCM hashes. The builder preserves the originals,

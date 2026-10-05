@@ -1,9 +1,10 @@
 # Combat audio
 
-**0.1.4 candidate, 2026-10-04:** Sentinel and both Varangian axe loadouts now
+**0.1.4 installed and verified, 2026-10-04:** Sentinel and both Varangian axe loadouts now
 qualify as shield-contact attackers alongside swords. The configured chance,
-defender mapping and confirmed nonfatal melee guards are retained. Offline checks
-and installation pending; in-game acceptance requires the author's listening result.
+defender mapping and confirmed nonfatal melee guards are retained. Release build
+and eligibility/resource checks passed. Installed from 3d531c6d; rollback backup:
+`backups/20261004-203036-503/`. In-game listening acceptance remains pending.
 
 **0.1.3 installed and verified, 2026-10-04:** restore four native bow clips alongside four
 custom clips in one shuffled eight-choice rotation. The latest 0.1.2 log confirms

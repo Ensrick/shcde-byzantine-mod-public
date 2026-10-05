@@ -6,10 +6,10 @@
   shield contacts against the existing shield defenders. Sword rules remain active.
 - Keep the configured 50% chance, nonfatal melee damage/identity/swing guards,
   seven-clip rotation and native weapon/kill audio. Spear and mace attacks remain excluded.
-- State: PROPOSED; Release build passes with zero warnings/errors. Checks pass for
+- State: INSTALLED from 3d531c6d; Release build passes with zero warnings/errors. Checks pass for
   8,100 native sword/defender pairs, 270 axe/native defender pairs, exact mod
   loadouts, fatal/identity/broken-shield exclusions and existing sound rotations.
-  Committed installation and in-game listening pending.
+  Installed with receipt/hash verification and rollback backup. In-game listening pending.
 
 ## 0.1.3 (2026-10-04)
 
