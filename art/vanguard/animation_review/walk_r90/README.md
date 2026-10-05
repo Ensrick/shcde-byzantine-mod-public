@@ -25,8 +25,8 @@ unrelated motion and original data with R87. Render and inspect the complete
 loop from four angles, including both sides; a single pose is insufficient.
 These sampled checks do not certify continuous collision or universal anatomy.
 
-Full walking author approval is pending. No sprite export, native-rig migration
-or game installation is part of this review.
+The author accepted the complete walk with "Good! Next!" No sprite export,
+native-rig migration or game installation is part of this review.
 
 ## Reproduce the review
 
