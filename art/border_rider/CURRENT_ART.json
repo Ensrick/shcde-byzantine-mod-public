@@ -643,5 +643,50 @@
       "verdict": "Good! Next!",
       "scope": "Shown rear-right riding action only; remaining aims/horse facings still pending."
     }
+  },
+  "riding_rear_review": {
+    "review": "art/border_rider/review/riding_rear_r84/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/riding_rear_r84.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_riding_rear_r84.py",
+    "loop_probe": "art/border_rider/candidates/shared_mount/probe_riding_loop_r84.py",
+    "baseline": "Exact accepted R79 stationary rear action composed over R80 connected gallop; prior actions preserved",
+    "aim": "rear",
+    "relative_aim_degrees": 180,
+    "turn_direction": "left",
+    "status": "R84 complete straight-rear riding shot verified for author playback review, 2026-10-04. Not exported or installed.",
+    "coverage": "120 primary equipped samples,15 at three additional gait offsets,5 fresh loop samples,240 native full-horse side/game frames. Complete phase banks and native draw stills inspected.",
+    "source_rule": "Reconstruct original R79 rear keys and native continuous curve; carry all upper descendants and gear through the composed chest transform. Preserve original fingers and calibrated forearm correction; no post-turn outward roll.",
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "contact_coverage": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 94,
+      "horse": 0
+    },
+    "shield_torso_contact_regression_pass": true,
+    "shield_torso_baseline_sha256": "92f7f43b5404cd8cb6ad6ce864f378b1900d92eed58427c9a0faf7f8f28449a6",
+    "native_fps": 30,
+    "frame_count": 120,
+    "duration_seconds": 4,
+    "shot_seconds": 3.6,
+    "horse_cycle_seconds": 0.8,
+    "release_seconds": 2.05,
+    "max_torso_turn_deg": 120,
+    "max_upper_transport_error": 1.6689300537109375e-06,
+    "loop_pose_error": 2.384185791015625e-06,
+    "pending": [
+      "Author playback review of this straight-rear riding action",
+      "Remaining firing directions and horse facings",
+      "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
+      "Mantle/cloth, coats/loadouts and transitions",
+      "Runtime timing/release events, sprite export and installation"
+    ]
   }
 }
