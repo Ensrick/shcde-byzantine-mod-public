@@ -1,4 +1,4 @@
-# Border Rider R80 â€” forward shooting while riding
+# Border Rider R80 — forward shooting while riding
 
 Next review after the author accepted R79's stationary rear action with its visible slung-spear overlap. R79 remains a separate protected checkpoint. This candidate covers one forward relative firing direction and one horse heading; it is not the finished directional bank or installed game art.
 
@@ -6,7 +6,7 @@ Next review after the author accepted R79's stationary rear action with its visi
 
 The existing R67 full shooting action supplies the coordinated source poses. Installed UAL1/UAL2/KayKit discovery contains no mounted bow donor. The inherited human-authored rider, bow, shield and horse files remain unchanged, with paths/hashes frozen in the receipt. The gallop comes from the existing registered Kenchoo horse/seat preparation. Its original 32 native gait samples are interpolated with normalized rotations, retaining their source translation/scale. This is an in-place gallop preview; world travel is supplied by the game later.
 
-An initial draft retained R67's 1.95-second playback table and used piecewise native interpolation. The probe found sharp arm jumps at native samples12â€“13 and was stopped before any final images. `rejected_linear_probe.log` records those observations; it is an incomplete diagnostic, not a full passing check or frozen runnable candidate.
+An initial draft retained R67's 1.95-second playback table and used piecewise native interpolation. The probe found sharp arm jumps at native samples12–13 and was stopped before any final images. `rejected_linear_probe.log` records those observations; it is an incomplete diagnostic, not a full passing check or frozen runnable candidate.
 
 The current candidate instead fits straight R67 source keys to R79's continuous native rotation curves, without the rear yaw cache or rear-aim transform. It preserves the original fists/fingers and calibrated complete arm chains. Timing changes to a3.6-second shot and.4-second settled recovery, matching five existing.8-second horse cycles for the preview. The two clocks remain distinct. The exact R74 shield fitting follows the evaluated forearm; no independent shield rotation is added.
 

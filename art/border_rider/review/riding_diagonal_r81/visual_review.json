@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-04",
+  "reviewer": "Codex static native-image inspection",
+  "inspected_sha256": {
+    "side_phases.jpg": "c1be982a17d84012f034b92ef8498d2b9a9f07df19a5dfb4a7abc61557a8b600",
+    "game_phases.jpg": "90c58e1eab09c605d478571a0d1f3eb20fba9768720194c6070348a75c792670",
+    "matched_forward_diagonal.jpg": "f65a2f0cffbf0e9b7851318c9bc43fe623994c64eee5d33699f75fcf5f8eee7d",
+    "_frames/side/056.png": "7b761ad88c8ee759586f294ba049cf7b5163b27779aa34538ee22769c26871e8",
+    "_frames/game/056.png": "671262cb0ecb6bb345c72fa17a7cd2609c58f39aac697485da17173a5335f9e0"
+  },
+  "observations": [
+    "Complete side and game phase banks retain the full horse in frame, connected seated body and complete recovery.",
+    "Matched R80/R81 views retain the same entry/return while the equipped upper body turns diagonally at draw/release.",
+    "Native full-draw side and game views show the shield with the bow arm and a connected draw arm. Occluded anatomy is not certified by these views.",
+    "Back-spear overlap and inherited shield-body fitting observations are retained separately; not called zero."
+  ],
+  "complete_playback_review": "Author review pending; phase-bank/native-still inspection is distinct from watching animation playback.",
+  "max_arm_transport_error": 4.76837158203125e-07,
+  "max_directional_lower_body_error": 0.0,
+  "author_review": "pending",
+  "installed": false
+}

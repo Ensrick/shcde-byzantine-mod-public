@@ -1,0 +1,41 @@
+{
+  "checked_poses": 165,
+  "complete_primary_samples": 120,
+  "additional_offset_samples_each": 15,
+  "horse_phase_offsets_s": [
+    0,
+    0.2,
+    0.4,
+    0.6
+  ],
+  "native_frames": 240,
+  "source_hashes_verified": true,
+  "media_hashes_verified": true,
+  "author_review": "pending",
+  "installed": false,
+  "max_seat_position_error_mm": 0.0004851502351514272,
+  "max_seat_rotation_error_deg": 0.0,
+  "max_source_fist_error_m": 2.1513551473617554e-06,
+  "max_upper_transport_error": 1.430511474609375e-06,
+  "max_string_length_error_m": 6.244402039889962e-08,
+  "max_bow_centreline_length_error_m": 4.996003610813204e-16,
+  "max_forearm_axial_roll_deg": 81.76733978082925,
+  "max_wrist_twist_deg": 65.57992399621772,
+  "max_wrist_bend_deg": {
+    "l": 28.06175878046381,
+    "r": 25.687332307968088
+  },
+  "max_shield_contacts": {
+    "bow": 0,
+    "string": 0,
+    "arrow": 0,
+    "torso": 94,
+    "horse": 0
+  },
+  "max_native_step_deg": 16.212150674320604,
+  "extra_loop_samples": 5,
+  "loop_pose_error": 1.5497207641601562e-06,
+  "loop_horse_error": 0.0,
+  "loop_weapon_error": 5.364418029785156e-07,
+  "max_near_seam_step_deg": 2.7468920558621504
+}

@@ -496,5 +496,48 @@
     "rear_entry_ms": 50,
     "rear_duration_ms": 4150,
     "apply_rule": "Seven unchanged aims retain the base R76 adapter. Use the R77 rear-specific source cache/time map and complete native renderer only for the rear override. R77 is not a generic all-aim apply adapter; do not feed its already-turned frames through the base directional solver. Runtime release/timing integration is required after author review."
+  },
+  "riding_diagonal_review": {
+    "review": "art/border_rider/review/riding_diagonal_r81/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/riding_diagonal_r81.py",
+    "renderer": "art/border_rider/candidates/shared_mount/render_riding_diagonal_r81.py",
+    "loop_probe": "art/border_rider/candidates/shared_mount/probe_riding_loop_r81.py",
+    "baseline": "Author-accepted R80 forward riding action; R79 stationary rear preserved separately",
+    "aim": "forward_right",
+    "relative_aim_degrees": -45,
+    "status": "R81 complete forward-right riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "coverage": "120 complete primary native poses plus 15 at each of three additional gait offsets; five fresh loop seam samples; 240 native images from fixed full-horse side and game cameras; complete phase banks, matched R80 comparison and native full-draw views inspected.",
+    "turn_rule": "Connected spine yaw,15/45/40 percent bottom-to-top; complete arms/fingers/equipment carried by chest. No post-turn world-space arm roll/refit.",
+    "native_fps": 30,
+    "frame_count": 120,
+    "duration_seconds": 4,
+    "shot_seconds": 3.6,
+    "horse_cycle_seconds": 0.8,
+    "release_seconds": 2.05,
+    "shield_recipe": [
+      13,
+      0.01,
+      -4,
+      0.004,
+      0.002
+    ],
+    "checks": "R80 native seat/fist/limb/bend/twist/elbow/equipment/string/continuity guards plus arm-transport and unchanged-lower-body turn guards; source and media hashes verified.",
+    "contact_coverage": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 94,
+      "horse": 0
+    },
+    "max_arm_transport_error": 4.76837158203125e-07,
+    "max_directional_lower_body_error": 0.0,
+    "loop_pose_error": 1.5497207641601562e-06,
+    "pending": [
+      "Author playback review of this diagonal riding action",
+      "Other firing directions and horse facings",
+      "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
+      "Mantle and cloth baking; other coats/loadouts and transitions",
+      "Runtime timing/release event integration, sprite export and installation"
+    ]
   }
 }
