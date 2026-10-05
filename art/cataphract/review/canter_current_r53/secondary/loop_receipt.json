@@ -1,0 +1,46 @@
+{
+  "method": "128-frame native physical response; unchanged half-cosine closure and 12 cape / 6 plume cyclic binomial passes on source-relative residuals. Gain 1. Cape phase-rotated by 64 (two complete horse strides) to share the selected plume wind phase 64. Exact garment roots retained; no collision pushout.",
+  "surfaces": {
+    "Cataphract_Plume": {
+      "native_seam_mm": 78.27773635531085,
+      "native_root_error_mm": 9.313225746154785e-07,
+      "smoothing_displacement_max_mm": 104.67774274205125,
+      "native_closed_motion": {
+        "step_rms_mm": 37.906750820810615,
+        "second_difference_rms_mm": 63.8260327618721,
+        "maximum_vertex_range_mm": 293.90214290845654
+      },
+      "smoothed_motion": {
+        "step_rms_mm": 4.753219949380225,
+        "second_difference_rms_mm": 1.8941152424945815,
+        "maximum_vertex_range_mm": 148.40674245444075
+      },
+      "excursion_gain": 1.0,
+      "cyclic_binomial_passes": 6,
+      "protected_roots": 11,
+      "wind_phase_alignment_frames": 0
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "native_seam_mm": 114.63118369645366,
+      "native_root_error_mm": 7.450580596923828e-06,
+      "smoothing_displacement_max_mm": 193.18976280071806,
+      "native_closed_motion": {
+        "step_rms_mm": 26.817883052575006,
+        "second_difference_rms_mm": 36.36131698590521,
+        "maximum_vertex_range_mm": 827.5791285082959
+      },
+      "smoothed_motion": {
+        "step_rms_mm": 6.37195447586701,
+        "second_difference_rms_mm": 1.3543937058594957,
+        "maximum_vertex_range_mm": 638.6276428641904
+      },
+      "excursion_gain": 1.0,
+      "cyclic_binomial_passes": 12,
+      "protected_roots": 15,
+      "wind_phase_alignment_frames": 64
+    }
+  },
+  "raw_sha256": "6abc076f61575a74c8e505372bc8078d2829b090646df793c143e1a1d73093eb",
+  "loop_sha256": "2165155277fe51c54519b72ccb79a2587248c13899cbaf79e3c17c2a0325ae40",
+  "common_wind_start_phase_frames": 64
+}

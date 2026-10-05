@@ -1,0 +1,81 @@
+{
+  "status": "PROPOSED; author 3D review pending",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\secondary\\Cataphract_Canter_R53_Preview.blend",
+  "scene_sha256": "72c62cbd2a9256228236d9a942284194e2349a4c805ff0563db084926db2fb5a",
+  "media": {
+    "side": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\secondary\\review\\side_soft_r53.gif",
+      "sha256": "92d5f7ea53342482647c9c0553cf2afdcd59e82dc65bfdb2c05d380218e41ab3",
+      "encoded_frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        480,
+        480
+      ]
+    },
+    "quarter": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\secondary\\review\\quarter_soft_r53.gif",
+      "sha256": "1da861e21c4f95e9aaf5f65713d2ed2b762dc11eaf6b71ebcefa8334e0de98b8",
+      "encoded_frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        480,
+        480
+      ]
+    },
+    "plume_close": {
+      "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\secondary\\review\\plume_close_soft_r53.gif",
+      "sha256": "ed190c4fda169c84704c1e12ca59d8ef6f73a7396abf2fc8d18ce54052df006e",
+      "encoded_frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        480,
+        480
+      ]
+    }
+  },
+  "full_horse_framing": {
+    "side": {
+      "render_size": [
+        640,
+        640
+      ],
+      "all_frame_alpha_bounds": [
+        114,
+        78,
+        633,
+        561
+      ],
+      "frames": 64,
+      "full_horse_not_cropped": true
+    },
+    "quarter": {
+      "render_size": [
+        640,
+        640
+      ],
+      "all_frame_alpha_bounds": [
+        92,
+        98,
+        492,
+        584
+      ],
+      "frames": 64,
+      "full_horse_not_cropped": true
+    }
+  },
+  "complete_production_renders": 192,
+  "full_horse_renders": 128,
+  "detail_renders": 64,
+  "reopened_cloth_samples": 129,
+  "guarded_saved_samples": 129,
+  "other_mesh_signatures_preserved": 97,
+  "visible_appearance_comparisons": 38,
+  "armor_leg_samples": 33,
+  "armor_leg_triangle_pairs": 0,
+  "leg_vertices": 4482,
+  "leg_triangles": 7838,
+  "common_wind_start_phase_frames": 64,
+  "visual_review": "Inspected all three timestamped 64-frame sheets and full-resolution stride/cape/plume neighborhoods, including entry/loop join. Interactive animated playback was not observed by the agent; GIFs supplied for author playback.",
+  "scope": "Shown mace/small-round floral/Black candidate only; static appearance and guarded native gait preserved. Numerical checks do not certify all garment contacts or other combinations. No sprite export or game installation."
+}

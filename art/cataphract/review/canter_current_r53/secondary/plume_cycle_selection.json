@@ -1,0 +1,150 @@
+{
+  "candidates": [
+    {
+      "start_index": 0,
+      "start_source_frame": 769,
+      "settled_wind_cycles": 6.0,
+      "wind_start_phase_frames": 0,
+      "gait_start_phase": 0,
+      "seam_mm": 160.5752348248869
+    },
+    {
+      "start_index": 32,
+      "start_source_frame": 801,
+      "settled_wind_cycles": 6.25,
+      "wind_start_phase_frames": 32,
+      "gait_start_phase": 0,
+      "seam_mm": 91.62249932016516
+    },
+    {
+      "start_index": 64,
+      "start_source_frame": 833,
+      "settled_wind_cycles": 6.5,
+      "wind_start_phase_frames": 64,
+      "gait_start_phase": 0,
+      "seam_mm": 102.50088150375802
+    },
+    {
+      "start_index": 96,
+      "start_source_frame": 865,
+      "settled_wind_cycles": 6.75,
+      "wind_start_phase_frames": 96,
+      "gait_start_phase": 0,
+      "seam_mm": 129.40397562544538
+    },
+    {
+      "start_index": 128,
+      "start_source_frame": 897,
+      "settled_wind_cycles": 7.0,
+      "wind_start_phase_frames": 0,
+      "gait_start_phase": 0,
+      "seam_mm": 135.4674363903252
+    },
+    {
+      "start_index": 160,
+      "start_source_frame": 929,
+      "settled_wind_cycles": 7.25,
+      "wind_start_phase_frames": 32,
+      "gait_start_phase": 0,
+      "seam_mm": 117.56948879672802
+    },
+    {
+      "start_index": 192,
+      "start_source_frame": 961,
+      "settled_wind_cycles": 7.5,
+      "wind_start_phase_frames": 64,
+      "gait_start_phase": 0,
+      "seam_mm": 78.27773635531085
+    },
+    {
+      "start_index": 224,
+      "start_source_frame": 993,
+      "settled_wind_cycles": 7.75,
+      "wind_start_phase_frames": 96,
+      "gait_start_phase": 0,
+      "seam_mm": 123.75751293784022
+    },
+    {
+      "start_index": 256,
+      "start_source_frame": 1025,
+      "settled_wind_cycles": 8.0,
+      "wind_start_phase_frames": 0,
+      "gait_start_phase": 0,
+      "seam_mm": 149.6711915232171
+    },
+    {
+      "start_index": 288,
+      "start_source_frame": 1057,
+      "settled_wind_cycles": 8.25,
+      "wind_start_phase_frames": 32,
+      "gait_start_phase": 0,
+      "seam_mm": 129.50024588077147
+    },
+    {
+      "start_index": 320,
+      "start_source_frame": 1089,
+      "settled_wind_cycles": 8.5,
+      "wind_start_phase_frames": 64,
+      "gait_start_phase": 0,
+      "seam_mm": 105.31344772171512
+    },
+    {
+      "start_index": 352,
+      "start_source_frame": 1121,
+      "settled_wind_cycles": 8.75,
+      "wind_start_phase_frames": 96,
+      "gait_start_phase": 0,
+      "seam_mm": 136.96800960069922
+    },
+    {
+      "start_index": 384,
+      "start_source_frame": 1153,
+      "settled_wind_cycles": 9.0,
+      "wind_start_phase_frames": 0,
+      "gait_start_phase": 0,
+      "seam_mm": 114.58466496425483
+    },
+    {
+      "start_index": 416,
+      "start_source_frame": 1185,
+      "settled_wind_cycles": 9.25,
+      "wind_start_phase_frames": 32,
+      "gait_start_phase": 0,
+      "seam_mm": 144.26419385215092
+    },
+    {
+      "start_index": 448,
+      "start_source_frame": 1217,
+      "settled_wind_cycles": 9.5,
+      "wind_start_phase_frames": 64,
+      "gait_start_phase": 0,
+      "seam_mm": 153.84927124626947
+    },
+    {
+      "start_index": 480,
+      "start_source_frame": 1249,
+      "settled_wind_cycles": 9.75,
+      "wind_start_phase_frames": 96,
+      "gait_start_phase": 0,
+      "seam_mm": 194.9969373581141
+    },
+    {
+      "start_index": 512,
+      "start_source_frame": 1281,
+      "settled_wind_cycles": 10.0,
+      "wind_start_phase_frames": 0,
+      "gait_start_phase": 0,
+      "seam_mm": 100.678281146325
+    }
+  ],
+  "chosen": {
+    "start_index": 192,
+    "start_source_frame": 961,
+    "settled_wind_cycles": 7.5,
+    "wind_start_phase_frames": 64,
+    "gait_start_phase": 0,
+    "seam_mm": 78.27773635531085
+  },
+  "native_trajectory_sha256": "4622133f1e9cd3e57f13acf21f8a3ab27a66216ab97357c1dfb51f170c032b20",
+  "method": "Select one complete 128-frame native wind cycle beginning at a 32-frame gait boundary. Wind start phase may vary; rider/horse gait phase remains zero. No blend, gain change or seam threshold change."
+}

@@ -1,0 +1,9 @@
+{
+  "archive": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\rejected_first_armor",
+  "front_raw_seam_mm": 67.1208755780607,
+  "hind_raw_seam_mm": 29.261430788820462,
+  "rendered_leg_contacts": 323,
+  "input_sewn_face_contacts": 86,
+  "diagnosis": "All localized hind contact faces are fully pinned. More solver settling cannot move them outside the leg; refine sewn crown and fit its input targets before rebaking. Front armor additionally needs longer settling.",
+  "correction": "Sewn crown: four subdivision cuts instead of two; input target clearance 55 mm instead of 45 mm. All 32 phases must have zero pinned-face/leg intersections before simulation. Ten settling cycles. No output pushout or lowered acceptance thresholds."
+}

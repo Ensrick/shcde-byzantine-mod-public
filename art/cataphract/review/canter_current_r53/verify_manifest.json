@@ -1,0 +1,1304 @@
+{
+  "installed": false,
+  "status": "PROPOSED; native physics with explicit measured seam closure when loop cache exists, visual and collision review required",
+  "palette": {
+    "team": "red",
+    "cloth_red_linear": [
+      0.24,
+      0.003,
+      0.0015
+    ],
+    "cloth_blue_linear": [
+      0.003,
+      0.024,
+      0.24
+    ],
+    "changed_materials": [
+      "Cataphract_Cloak_Team",
+      "Cataphract_Plume_Team",
+      "Cataphract_R10_Team_Leather_Bridle",
+      "Cataphract_R6_Team_Blanket_Cloth",
+      "Sentinel_Shield_Pattern_R11",
+      "Sentinel_Shield_Team_Paint_R9",
+      "Varangian_Padded_Team"
+    ],
+    "scope": "Only team-color shader branches. Original cloth/paint texture, fixed motif colors, UVs, metal and horse coat retained."
+  },
+  "effective_material_bindings": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "source_data_fallback": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "source_effective": [
+        {
+          "link": "OBJECT",
+          "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+        }
+      ],
+      "uv_maps": [
+        "Fitted_armor_lamellae"
+      ]
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "source_data_fallback": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "source_effective": [
+        {
+          "link": "OBJECT",
+          "material": "Cataphract_Varangian_Steel_Lamellae_R4_body"
+        }
+      ],
+      "uv_maps": [
+        "Fitted_armor_lamellae"
+      ]
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "source_data_fallback": [
+        "Cataphract_Cloak_Team"
+      ],
+      "source_effective": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_Cloak_Team"
+        }
+      ],
+      "uv_maps": [
+        "Cloak_wool"
+      ]
+    },
+    "Cataphract_Plume": {
+      "source_data_fallback": [
+        "Cataphract_Plume_Team"
+      ],
+      "source_effective": [
+        {
+          "link": "DATA",
+          "material": "Cataphract_Plume_Team"
+        }
+      ],
+      "uv_maps": []
+    }
+  },
+  "checks": [
+    {
+      "phase": 0,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 1,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 2,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 3,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 4,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 5,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 6,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 7,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 8,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 9,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 10,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 11,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 12,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 13,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 14,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 15,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 16,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 17,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 18,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 19,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 20,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 21,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 22,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 23,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 24,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 25,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 26,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 27,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 28,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 29,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 30,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 31,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    },
+    {
+      "phase": 32,
+      "armor_vs_leg_triangle_pairs": {
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0
+      },
+      "leg_vertices": 4482,
+      "leg_triangles": 7838,
+      "scope": "All front/rear upper/lower legs, feet and shoulder-weighted triangles (>50% limb weight on all vertices); actual rendered armor subdivision and thickness. Rest of body contacts are not leg penetration evidence."
+    }
+  ],
+  "protected_pose_checks": [
+    {
+      "phase": 0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 672,
+        "elbow_outward_m": 0.10248147472520941,
+        "elbow_below_shoulder_m": 0.2024308443069458,
+        "elbow_sleeve_clearance_m": 0.04460149973630905,
+        "forearm_capsule_clearance_m": 0.05460149973630905,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035184323787689
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013598072342574596
+          }
+        }
+      }
+    },
+    {
+      "phase": 1,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 673,
+        "elbow_outward_m": 0.1024811599181703,
+        "elbow_below_shoulder_m": 0.20247304439544678,
+        "elbow_sleeve_clearance_m": 0.04460483759641647,
+        "forearm_capsule_clearance_m": 0.054604837596416475,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035188049077988
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013594044372439384
+          }
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 679,
+        "elbow_outward_m": 0.10248125725092905,
+        "elbow_below_shoulder_m": 0.20251190662384033,
+        "elbow_sleeve_clearance_m": 0.04461121529340744,
+        "forearm_capsule_clearance_m": 0.05461121529340744,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050353433936834335
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01358916237950325
+          }
+        }
+      }
+    },
+    {
+      "phase": 3,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 682,
+        "elbow_outward_m": 0.10248135772462774,
+        "elbow_below_shoulder_m": 0.2025134563446045,
+        "elbow_sleeve_clearance_m": 0.044617764353752136,
+        "forearm_capsule_clearance_m": 0.05461776435375214,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035523325204849
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01358169037848711
+          }
+        }
+      }
+    },
+    {
+      "phase": 4,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 682,
+        "elbow_outward_m": 0.1024815314785883,
+        "elbow_below_shoulder_m": 0.20250535011291504,
+        "elbow_sleeve_clearance_m": 0.04462340444326401,
+        "forearm_capsule_clearance_m": 0.05462340444326401,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035702511668205
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01357534434646368
+          }
+        }
+      }
+    },
+    {
+      "phase": 5,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 683,
+        "elbow_outward_m": 0.1024813422045554,
+        "elbow_below_shoulder_m": 0.2025153636932373,
+        "elbow_sleeve_clearance_m": 0.04462686896324158,
+        "forearm_capsule_clearance_m": 0.05462686896324158,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035758391022682
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013570763170719147
+          }
+        }
+      }
+    },
+    {
+      "phase": 6,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 686,
+        "elbow_outward_m": 0.10248146491497323,
+        "elbow_below_shoulder_m": 0.20253002643585205,
+        "elbow_sleeve_clearance_m": 0.04462894767522812,
+        "forearm_capsule_clearance_m": 0.05462894767522812,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050358112901449203
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01356828585267067
+          }
+        }
+      }
+    },
+    {
+      "phase": 7,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 689,
+        "elbow_outward_m": 0.10248125682483078,
+        "elbow_below_shoulder_m": 0.20251131057739258,
+        "elbow_sleeve_clearance_m": 0.044629051983356476,
+        "forearm_capsule_clearance_m": 0.05462905198335648,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050357792526483536
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013567634858191013
+          }
+        }
+      }
+    },
+    {
+      "phase": 8,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 695,
+        "elbow_outward_m": 0.1024810645612888,
+        "elbow_below_shoulder_m": 0.20242512226104736,
+        "elbow_sleeve_clearance_m": 0.04462785243988037,
+        "forearm_capsule_clearance_m": 0.05462785243988037,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035685747861862
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013567833229899406
+          }
+        }
+      }
+    },
+    {
+      "phase": 9,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 702,
+        "elbow_outward_m": 0.10248129514729953,
+        "elbow_below_shoulder_m": 0.20226144790649414,
+        "elbow_sleeve_clearance_m": 0.044626727402210235,
+        "forearm_capsule_clearance_m": 0.05462672740221024,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035650357604027
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01356979925185442
+          }
+        }
+      }
+    },
+    {
+      "phase": 10,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 704,
+        "elbow_outward_m": 0.10248156541638309,
+        "elbow_below_shoulder_m": 0.20203256607055664,
+        "elbow_sleeve_clearance_m": 0.04462541610002518,
+        "forearm_capsule_clearance_m": 0.05462541610002518,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035591498017311
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013571605086326599
+          }
+        }
+      }
+    },
+    {
+      "phase": 11,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 705,
+        "elbow_outward_m": 0.1024812529940391,
+        "elbow_below_shoulder_m": 0.2017500400543213,
+        "elbow_sleeve_clearance_m": 0.044624618887901306,
+        "forearm_capsule_clearance_m": 0.05462461888790131,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035504326224327
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013571520335972309
+          }
+        }
+      }
+    },
+    {
+      "phase": 12,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 702,
+        "elbow_outward_m": 0.10248146752564935,
+        "elbow_below_shoulder_m": 0.20144474506378174,
+        "elbow_sleeve_clearance_m": 0.044625371396541595,
+        "forearm_capsule_clearance_m": 0.0546253713965416,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035531893372536
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013571515679359436
+          }
+        }
+      }
+    },
+    {
+      "phase": 13,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248145094374195,
+        "elbow_below_shoulder_m": 0.20119845867156982,
+        "elbow_sleeve_clearance_m": 0.04462679445743561,
+        "forearm_capsule_clearance_m": 0.05462679445743561,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035559460520744
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013569517992436886
+          }
+        }
+      }
+    },
+    {
+      "phase": 14,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 691,
+        "elbow_outward_m": 0.10248139704344794,
+        "elbow_below_shoulder_m": 0.20115816593170166,
+        "elbow_sleeve_clearance_m": 0.04462969273328781,
+        "forearm_capsule_clearance_m": 0.05462969273328781,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050356317311525345
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013565100729465485
+          }
+        }
+      }
+    },
+    {
+      "phase": 15,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 689,
+        "elbow_outward_m": 0.10248145883088,
+        "elbow_below_shoulder_m": 0.20138096809387207,
+        "elbow_sleeve_clearance_m": 0.04463423013687134,
+        "forearm_capsule_clearance_m": 0.05463423013687134,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050357405096292496
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013558668084442616
+          }
+        }
+      }
+    },
+    {
+      "phase": 16,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.10248126109217992,
+        "elbow_below_shoulder_m": 0.20169401168823242,
+        "elbow_sleeve_clearance_m": 0.044639199674129486,
+        "forearm_capsule_clearance_m": 0.05463919967412949,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035899952054024
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013551922515034676
+          }
+        }
+      }
+    },
+    {
+      "phase": 17,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 692,
+        "elbow_outward_m": 0.10248156516172457,
+        "elbow_below_shoulder_m": 0.20186161994934082,
+        "elbow_sleeve_clearance_m": 0.044640317261219024,
+        "forearm_capsule_clearance_m": 0.054640317261219026,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035943165421486
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013550407253205776
+          }
+        }
+      }
+    },
+    {
+      "phase": 18,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 697,
+        "elbow_outward_m": 0.10248150704137515,
+        "elbow_below_shoulder_m": 0.20177960395812988,
+        "elbow_sleeve_clearance_m": 0.04463306039571762,
+        "forearm_capsule_clearance_m": 0.05463306039571762,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035755783319473
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013561173342168331
+          }
+        }
+      }
+    },
+    {
+      "phase": 19,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 705,
+        "elbow_outward_m": 0.10248145670630038,
+        "elbow_below_shoulder_m": 0.20142841339111328,
+        "elbow_sleeve_clearance_m": 0.044618926644325256,
+        "forearm_capsule_clearance_m": 0.05461892664432526,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035365745425224
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013579349033534527
+          }
+        }
+      }
+    },
+    {
+      "phase": 20,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 702,
+        "elbow_outward_m": 0.10248147229140159,
+        "elbow_below_shoulder_m": 0.20100831985473633,
+        "elbow_sleeve_clearance_m": 0.04460462152957916,
+        "forearm_capsule_clearance_m": 0.054604621529579164,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.050350263714790344
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013594151474535465
+          }
+        }
+      }
+    },
+    {
+      "phase": 21,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 690,
+        "elbow_outward_m": 0.1024813602125505,
+        "elbow_below_shoulder_m": 0.20095574855804443,
+        "elbow_sleeve_clearance_m": 0.04459637373685837,
+        "forearm_capsule_clearance_m": 0.05459637373685837,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035006254911423
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013600465841591358
+          }
+        }
+      }
+    },
+    {
+      "phase": 22,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 686,
+        "elbow_outward_m": 0.10248133674031124,
+        "elbow_below_shoulder_m": 0.2014446258544922,
+        "elbow_sleeve_clearance_m": 0.04459679841995239,
+        "forearm_capsule_clearance_m": 0.054596798419952394,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035028234124184
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01360059343278408
+          }
+        }
+      }
+    },
+    {
+      "phase": 23,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 683,
+        "elbow_outward_m": 0.10248144374781987,
+        "elbow_below_shoulder_m": 0.20209026336669922,
+        "elbow_sleeve_clearance_m": 0.04460225224494934,
+        "forearm_capsule_clearance_m": 0.05460225224494934,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035083740949631
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013595965690910816
+          }
+        }
+      }
+    },
+    {
+      "phase": 24,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 682,
+        "elbow_outward_m": 0.10248146117555734,
+        "elbow_below_shoulder_m": 0.20243990421295166,
+        "elbow_sleeve_clearance_m": 0.044608466029167175,
+        "forearm_capsule_clearance_m": 0.05460846602916718,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035257712006569
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013592051342129707
+          }
+        }
+      }
+    },
+    {
+      "phase": 25,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 678,
+        "elbow_outward_m": 0.10248121693348367,
+        "elbow_below_shoulder_m": 0.20251333713531494,
+        "elbow_sleeve_clearance_m": 0.04461105138063431,
+        "forearm_capsule_clearance_m": 0.05461105138063431,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035310983657837
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.01358878519386053
+          }
+        }
+      }
+    },
+    {
+      "phase": 26,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 672,
+        "elbow_outward_m": 0.10248127106319771,
+        "elbow_below_shoulder_m": 0.20251214504241943,
+        "elbow_sleeve_clearance_m": 0.044610984325408935,
+        "forearm_capsule_clearance_m": 0.05461098432540894,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035342276096344
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013588926754891872
+          }
+        }
+      }
+    },
+    {
+      "phase": 27,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 673,
+        "elbow_outward_m": 0.10248136679058462,
+        "elbow_below_shoulder_m": 0.20251142978668213,
+        "elbow_sleeve_clearance_m": 0.0446091291308403,
+        "forearm_capsule_clearance_m": 0.0546091291308403,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035296827554703
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013591267168521881
+          }
+        }
+      }
+    },
+    {
+      "phase": 28,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 673,
+        "elbow_outward_m": 0.10248127181785094,
+        "elbow_below_shoulder_m": 0.20250916481018066,
+        "elbow_sleeve_clearance_m": 0.044606744945049286,
+        "forearm_capsule_clearance_m": 0.05460674494504929,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035236105322838
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013592788949608803
+          }
+        }
+      }
+    },
+    {
+      "phase": 29,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 673,
+        "elbow_outward_m": 0.10248127186423517,
+        "elbow_below_shoulder_m": 0.2024974822998047,
+        "elbow_sleeve_clearance_m": 0.0446045246720314,
+        "forearm_capsule_clearance_m": 0.054604524672031404,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035198852419853
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.0135951554402709
+          }
+        }
+      }
+    },
+    {
+      "phase": 30,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 673,
+        "elbow_outward_m": 0.10248132659216935,
+        "elbow_below_shoulder_m": 0.20246756076812744,
+        "elbow_sleeve_clearance_m": 0.04460208088159561,
+        "forearm_capsule_clearance_m": 0.05460208088159561,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035184696316719
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013596859760582447
+          }
+        }
+      }
+    },
+    {
+      "phase": 31,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 672,
+        "elbow_outward_m": 0.10248121792938036,
+        "elbow_below_shoulder_m": 0.20243299007415771,
+        "elbow_sleeve_clearance_m": 0.04460034489631653,
+        "forearm_capsule_clearance_m": 0.05460034489631653,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035153403878212
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013598152436316013
+          }
+        }
+      }
+    },
+    {
+      "phase": 32,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 672,
+        "elbow_outward_m": 0.10248147472520941,
+        "elbow_below_shoulder_m": 0.2024308443069458,
+        "elbow_sleeve_clearance_m": 0.04460149973630905,
+        "forearm_capsule_clearance_m": 0.05460149973630905,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035184323787689
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013598072342574596
+          }
+        }
+      }
+    },
+    {
+      "phase": 0,
+      "protected_limb_basis_error": 1.6391277313232422e-07,
+      "native_horse_basis_error": 0.0,
+      "arm_guard": {
+        "pass": true,
+        "failures": [],
+        "chest_core_vertices": 672,
+        "elbow_outward_m": 0.10248147472520941,
+        "elbow_below_shoulder_m": 0.2024308443069458,
+        "elbow_sleeve_clearance_m": 0.04460149973630905,
+        "forearm_capsule_clearance_m": 0.05460149973630905,
+        "visible_forearm": {
+          "Male_Peasant_Arms": {
+            "vertices": 205,
+            "inside": 0,
+            "minimum_m": 0.05035184323787689
+          },
+          "Cataphract_Varangian_Torso_R1": {
+            "vertices": 217,
+            "inside": 0,
+            "minimum_m": 0.013598072342574596
+          }
+        }
+      }
+    }
+  ],
+  "post_render_checks": [],
+  "cache": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\native_physics_loop.npz",
+  "geometry": "Raw native cache retained. Optional explicit seam correction in loop_closure.json; render-only subdivision, thickness and leather boundary strips. No post-bake collision pushout."
+}

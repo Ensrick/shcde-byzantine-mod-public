@@ -1,0 +1,35 @@
+{
+  "native_sha256": "f687091e94937ee247f3e6b3b07f59008cabd204d1d7f79bbb840e76845a339e",
+  "loop_sha256": "a912a7669fb9175d2e3b457405b22ebbcc54aa3d20d827278081ea370f383b29",
+  "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion.",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "maximum_correction_mm": 23.960882886628006,
+      "maximum_added_frame_step_mm": 1.1742886101593948,
+      "position_seam_mm": 0.0,
+      "source": "native canter armor; cape/plume are temporary carry targets pending secondary stage",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "maximum_correction_mm": 25.629185724377912,
+      "maximum_added_frame_step_mm": 1.2560497468393632,
+      "position_seam_mm": 0.0,
+      "source": "native canter armor; cape/plume are temporary carry targets pending secondary stage",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "maximum_correction_mm": 0.0,
+      "maximum_added_frame_step_mm": 0.0,
+      "position_seam_mm": 0.0,
+      "source": "native canter armor; cape/plume are temporary carry targets pending secondary stage",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_Plume": {
+      "maximum_correction_mm": 0.0,
+      "maximum_added_frame_step_mm": 0.0,
+      "position_seam_mm": 0.0,
+      "source": "native canter armor; cape/plume are temporary carry targets pending secondary stage",
+      "post_bake_collision_pushout": false
+    }
+  }
+}

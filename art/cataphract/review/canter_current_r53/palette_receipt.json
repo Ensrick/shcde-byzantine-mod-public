@@ -1,0 +1,23 @@
+{
+  "team": "red",
+  "cloth_red_linear": [
+    0.24,
+    0.003,
+    0.0015
+  ],
+  "cloth_blue_linear": [
+    0.003,
+    0.024,
+    0.24
+  ],
+  "changed_materials": [
+    "Cataphract_Cloak_Team",
+    "Cataphract_Plume_Team",
+    "Cataphract_R10_Team_Leather_Bridle",
+    "Cataphract_R6_Team_Blanket_Cloth",
+    "Sentinel_Shield_Pattern_R11",
+    "Sentinel_Shield_Team_Paint_R9",
+    "Varangian_Padded_Team"
+  ],
+  "scope": "Only team-color shader branches. Original cloth/paint texture, fixed motif colors, UVs, metal and horse coat retained."
+}

@@ -1,0 +1,29 @@
+{
+  "request": "Author approved R52 shown cloth and requested next action; next is registered canter for ordinary Knight movement",
+  "appearance_checkpoint": {
+    "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_cloth_r52\\Cataphract_Soft_Cloth_R52_Preview.blend",
+    "sha256": "eebca8d9c50475e2804b491d5993f52d0f87243605883b5039fc2a838bbb5b05"
+  },
+  "approved_secondary_settings": "art/cataphract/review/soft_cloth_r52/physics_settings.json",
+  "horse_action": "Kenchoo_Proof_Canter_Registered",
+  "period_seconds": 0.8,
+  "allowed": [
+    "Registered complete horse canter",
+    "Seat following and connected torso/head stabilization",
+    "New action-specific native barding/cape/plume physics and explicit loop closure"
+  ],
+  "protected": [
+    "Original fists, grips and limb bases",
+    "Current armor/shield/horse textures and material overrides",
+    "R48 idle and R52 walking review"
+  ],
+  "reused_recipes": {
+    "art\\cataphract\\review\\heavy_walk_r50\\driver.py": "2adb6cf15d82e3762f1c1265720db5b4759fd03e13a12918badf618ad2757a46",
+    "art\\cataphract\\review\\heavy_walk_r50\\capture.py": "e31c319cb99af32e7d476dd7e1854dcc8b986142a5249f5e430d6278402f199f",
+    "art\\cataphract\\review\\heavy_walk_r50\\native_physics.py": "b7c732c34a01df13485030d93b1f49948991727de5c02cacb98af906b0572f45",
+    "art\\cataphract\\review\\heavy_walk_r50\\render.py": "af853aabd966d9866b52b4c8f2183a66fd49c61e831b880dde32501ff5c37603",
+    "art\\cataphract\\review\\heavy_walk_r50\\colors.py": "a5ed1f4dc8a355cda3744f431d3f98e8365784b9ef3004e4641c7b1ca8574871",
+    "art\\cataphract\\review\\heavy_walk_r50\\build_preview.py": "80d202d10cc0d713f02b61aead68522dc58eaa9909b873371786f40fc91e386c"
+  },
+  "status": "PROPOSED; complete offline canter preview and checks; author review pending"
+}

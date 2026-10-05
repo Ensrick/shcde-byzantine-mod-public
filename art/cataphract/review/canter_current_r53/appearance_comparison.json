@@ -1,0 +1,23 @@
+{
+  "source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_cloth_r52\\Cataphract_Soft_Cloth_R52_Preview.blend",
+  "candidate": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_current_r53\\Cataphract_Canter_Armor_R53_Preview.blend",
+  "compared_visible_meshes": 38,
+  "missing": [],
+  "added": [],
+  "differences": {},
+  "refined_sewn_crown_uv_checks": {
+    "R50_Physics_Cataphract_R7_Hind_Quarter_Armor": {
+      "Fitted_armor_lamellae": {
+        "max_bound_or_material_area_difference": 1.3886169991650377e-10,
+        "array_sha_changed_for_documented_refinement": true
+      }
+    },
+    "R50_Physics_Cataphract_R6_Front_Quarter_Armor": {
+      "Fitted_armor_lamellae": {
+        "max_bound_or_material_area_difference": 0.0,
+        "array_sha_changed_for_documented_refinement": true
+      }
+    }
+  },
+  "scope": "Effective shader hashes, UV arrays (refined/triangulated sewn crowns: UV-domain bounds and per-material areas), static non-garment mesh/weights compared with R52. Garment/edge coordinates may change for new native canter physics."
+}

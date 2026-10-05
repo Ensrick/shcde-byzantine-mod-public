@@ -1,0 +1,679 @@
+{
+  "solver": "Blender 4.4 native CLOTH, sequential scene evaluation",
+  "fps": 40,
+  "period_frames": 128,
+  "settle_cycles": 10,
+  "simulation_end": 1409,
+  "wind": {
+    "range": [
+      0.2,
+      0.8
+    ],
+    "period_seconds": 3.2,
+    "world_yaw_degrees": 8,
+    "noise": 0,
+    "turbulence": 0,
+    "description": "Smooth deterministic headwind strength/direction cycle; cloth responds through native physics, not keyed garment shapes"
+  },
+  "garments": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "vertices": 591,
+      "pinned_vertices": 57,
+      "topology": {
+        "fully_sewn_panels_triangulated_before_fit": true
+      },
+      "distributed_goal_weight": 0.35,
+      "total_mass_kg": 7.5,
+      "mass_per_vertex": 0.012690355069935322,
+      "bending_stiffness": 80.0,
+      "bending_damping": 30.0,
+      "structural_stiffness": 2500.0,
+      "wind_weight": 0.029999999329447746,
+      "collision_collection": "R50_Horse_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.017999999225139618,
+      "self_collision": true,
+      "initial_fit": {
+        "adjusted_initial_vertices": 47,
+        "initial_adjustment_max_m": 0.036443582115117314,
+        "post_bake_pushout": false,
+        "moving_sewn_target_fits": 1824,
+        "moving_sewn_target_max_shift_m": 0.08700007518297195,
+        "target_clearance_m": 0.055,
+        "sewn_face_envelope": [
+          {
+            "phase": 0,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 1,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 2,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 3,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 4,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 5,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 6,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 7,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 8,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 9,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 10,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 11,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 12,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 13,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 14,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 15,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 16,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 17,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 18,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 19,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 20,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 21,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 22,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 23,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 24,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 25,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 26,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 27,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 28,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 29,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 30,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 31,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          }
+        ]
+      },
+      "output_object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+      "raw_loop_join_mm": 23.960882886628006
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "vertices": 3857,
+      "pinned_vertices": 2075,
+      "topology": {
+        "original_vertices": 2162,
+        "simulation_vertices": 3857,
+        "refinement": "Two cuts on sewn-crown edges only; UVs and native per-phase targets interpolate, lower curtains unchanged.",
+        "fully_sewn_panels_triangulated_before_fit": true
+      },
+      "distributed_goal_weight": 0.35,
+      "total_mass_kg": 7.5,
+      "mass_per_vertex": 0.0019445164361968637,
+      "bending_stiffness": 80.0,
+      "bending_damping": 30.0,
+      "structural_stiffness": 2500.0,
+      "wind_weight": 0.029999999329447746,
+      "collision_collection": "R50_Horse_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.017999999225139618,
+      "self_collision": true,
+      "initial_fit": {
+        "adjusted_initial_vertices": 152,
+        "initial_adjustment_max_m": 0.046344660600058665,
+        "post_bake_pushout": false,
+        "moving_sewn_target_fits": 67438,
+        "moving_sewn_target_max_shift_m": 0.11119876803949795,
+        "target_clearance_m": 0.055,
+        "sewn_face_envelope": [
+          {
+            "phase": 0,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 1,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 2,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 3,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 4,
+            "fit_iterations": 1,
+            "shifted_sewn_vertices": 4,
+            "max_input_shift_m": 0.021999999999999992,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 5,
+            "fit_iterations": 21,
+            "shifted_sewn_vertices": 5,
+            "max_input_shift_m": 0.06200000000000003,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 6,
+            "fit_iterations": 2,
+            "shifted_sewn_vertices": 3,
+            "max_input_shift_m": 0.023999999999999994,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 7,
+            "fit_iterations": 12,
+            "shifted_sewn_vertices": 6,
+            "max_input_shift_m": 0.04400000000000001,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 8,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 9,
+            "fit_iterations": 19,
+            "shifted_sewn_vertices": 5,
+            "max_input_shift_m": 0.05800000000000005,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 10,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 11,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 12,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 13,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 14,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 15,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 16,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 17,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 18,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 19,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 20,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 21,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 22,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 23,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 24,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 25,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 26,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 27,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 28,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 29,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 30,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          },
+          {
+            "phase": 31,
+            "fit_iterations": 0,
+            "shifted_sewn_vertices": 0,
+            "max_input_shift_m": 0.0,
+            "remaining_sewn_surface_pairs": 0
+          }
+        ]
+      },
+      "output_object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+      "raw_loop_join_mm": 25.629185724377912
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "vertices": 285,
+      "pinned_vertices": 15,
+      "topology": {},
+      "distributed_goal_weight": 0.16,
+      "total_mass_kg": 0.75,
+      "mass_per_vertex": 0.0026315790601074696,
+      "bending_stiffness": 0.054999999701976776,
+      "bending_damping": 4.0,
+      "structural_stiffness": 80.0,
+      "wind_weight": 0.11999999731779099,
+      "collision_collection": "R50_Cloak_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.012000000104308128,
+      "self_collision": true,
+      "initial_fit": {
+        "initial_fitted_to_horse_armor": true,
+        "post_bake_pushout": false
+      },
+      "output_object": "R50_Physics_Cataphract_Native_Cloth_Cloak_R1",
+      "raw_loop_join_mm": 114.63118369645366,
+      "air_damping": 0.05999999865889549,
+      "structural_damping": 4.0,
+      "shear_stiffness": 45.0,
+      "internal_springs": false,
+      "time_scale": 1,
+      "solver_quality": 16,
+      "protected_root_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "settle_cycles": 6,
+      "reused_cape_from_first_pass": true,
+      "maximum_frame_step_mm": 282.91296667829545,
+      "raw_bbox_m": [
+        [
+          -0.318970650434494,
+          -0.3621089458465576,
+          1.0384488105773926
+        ],
+        [
+          0.5262428522109985,
+          0.6438186168670654,
+          2.1261799335479736
+        ]
+      ]
+    },
+    "Cataphract_Plume": {
+      "vertices": 52,
+      "pinned_vertices": 11,
+      "topology": {},
+      "distributed_goal_weight": 0.04,
+      "total_mass_kg": 0.16,
+      "mass_per_vertex": 0.003076923079788685,
+      "bending_stiffness": 0.054999999701976776,
+      "bending_damping": 25.0,
+      "structural_stiffness": 100.0,
+      "wind_weight": 0.6499999761581421,
+      "collision_collection": "R50_Plume_Collision",
+      "collision_quality": 16,
+      "collision_gap": 0.008999999612569809,
+      "self_collision": false,
+      "initial_fit": {},
+      "output_object": "R50_Physics_Cataphract_Plume",
+      "raw_loop_join_mm": 78.27773635531085,
+      "air_damping": 8.0,
+      "structural_damping": 35.0,
+      "shear_stiffness": 60.0,
+      "internal_springs": false,
+      "time_scale": 1,
+      "solver_quality": 64,
+      "protected_root_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        50
+      ],
+      "settle_cycles": 7.5,
+      "reused_cape_from_first_pass": false,
+      "selected_cycle": {
+        "start_index": 192,
+        "start_source_frame": 961,
+        "settled_wind_cycles": 7.5,
+        "wind_start_phase_frames": 64,
+        "gait_start_phase": 0,
+        "seam_mm": 78.27773635531085
+      },
+      "maximum_frame_step_mm": 155.31927359969882,
+      "raw_bbox_m": [
+        [
+          -0.075302854180336,
+          -0.7454806566238403,
+          2.397759437561035
+        ],
+        [
+          0.11670948565006256,
+          -0.35945406556129456,
+          2.6783928871154785
+        ]
+      ]
+    }
+  },
+  "hidden_old_independent_trims": [
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather"
+  ],
+  "collider_sources": {
+    "Horse": [
+      "Kenchoo_Body_CC0_Gaits_PROOF"
+    ],
+    "Rider": [
+      "Cataphract_Varangian_Torso_R1",
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "Cataphract_Varangian_Gloved_Hands_R2"
+    ],
+    "Helmet": [
+      "Cataphract_Helmet"
+    ],
+    "Saddle": [
+      "Cataphract_R6_Curved_Saddle_Seat",
+      "Cataphract_R6_Curved_Pommel",
+      "Cataphract_R6_Curved_Cantle"
+    ]
+  },
+  "post_bake_fitting": false,
+  "status": "PROPOSED; simulation and visual review pending",
+  "scope": "Only cape/plume native physics; current R53 canter armor loop coordinates unchanged",
+  "raw_cache_sha256": "6abc076f61575a74c8e505372bc8078d2829b090646df793c143e1a1d73093eb"
+}
