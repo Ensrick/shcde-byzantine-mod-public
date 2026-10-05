@@ -1,0 +1,401 @@
+{
+  "chosen": {
+    "height": 0.7,
+    "pitch": 0,
+    "outward": 0.04
+  },
+  "passing": 9,
+  "limits": {
+    "height_m": [
+      0.67,
+      0.7
+    ],
+    "pitch_deg": [
+      0,
+      12
+    ],
+    "outward_m": [
+      0.02,
+      0.05
+    ]
+  },
+  "body_pose_changed": false,
+  "full_action_clearance": false,
+  "candidates": [
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 0,
+        "outward": 0.02
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 74
+      },
+      "failed_samples": 16
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 0,
+        "outward": 0.03
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 58
+      },
+      "failed_samples": 1
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 0,
+        "outward": 0.05
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 6,
+        "outward": 0.02
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 76
+      },
+      "failed_samples": 16
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 6,
+        "outward": 0.03
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 62
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 6,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 6,
+        "outward": 0.05
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 181,
+        "torso": 0
+      },
+      "failed_samples": 1
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 12,
+        "outward": 0.02
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 285,
+        "torso": 70
+      },
+      "failed_samples": 18
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 12,
+        "outward": 0.03
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 267,
+        "torso": 50
+      },
+      "failed_samples": 2
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 12,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 432,
+        "torso": 0
+      },
+      "failed_samples": 2
+    },
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 12,
+        "outward": 0.05
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 308,
+        "torso": 0
+      },
+      "failed_samples": 2
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 0,
+        "outward": 0.02
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 70
+      },
+      "failed_samples": 14
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 0,
+        "outward": 0.03
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 0,
+        "outward": 0.05
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 6,
+        "outward": 0.02
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 72
+      },
+      "failed_samples": 16
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 6,
+        "outward": 0.03
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 10
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 6,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0
+      },
+      "failed_samples": 0
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 6,
+        "outward": 0.05
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 68,
+        "torso": 0
+      },
+      "failed_samples": 1
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 12,
+        "outward": 0.02
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 282,
+        "torso": 72
+      },
+      "failed_samples": 18
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 12,
+        "outward": 0.03
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 259,
+        "torso": 12
+      },
+      "failed_samples": 2
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 12,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 272,
+        "torso": 0
+      },
+      "failed_samples": 2
+    },
+    {
+      "parameters": {
+        "height": 0.67,
+        "pitch": 12,
+        "outward": 0.05
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 234,
+        "torso": 0
+      },
+      "failed_samples": 2
+    }
+  ],
+  "diagnostic": [
+    {
+      "aim": "rear",
+      "parameters": {
+        "height": 0.7,
+        "pitch": 6,
+        "outward": 0.03
+      },
+      "torso_by_part": {
+        "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": 0,
+        "Cataphract_Variant_Board": 0,
+        "Cataphract_Variant_Paint": 0
+      }
+    }
+  ]
+}

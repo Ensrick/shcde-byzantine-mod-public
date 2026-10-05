@@ -73,8 +73,10 @@ native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
 - [ ] Carry current shield fitting through idle, attentive posture, riding,
       both spear attacks, victory and deaths; preserve earlier accepted motion.
 - [ ] Finish waist-length mantle fit and real animation cloth caches, including
-      tack/sling/armor clearance. [R60](review/mantle_neck_r60/README.md) is a
-      stationary fitting candidate, **not** cloth integrated into these shots.
+      tack/sling/armor clearance. [R89](review/mantle_motion_r89/README.md) now has
+      real six-cycle cloth and an explicit 3D loop fit on one forward riding shot;
+      collar/shoulder intersections and preservation audit remain unresolved.
+      Author approval, standing cape and all other action coverage are pending.
 - [ ] Combine the two chosen lance attacks into the native melee loop, with
       actual hit events at native phases 8/17 and complete recovery/loop closure.
 - [ ] Check bow↔spear, idle↔ride, shot↔idle/ride and death-from-action transitions.
@@ -93,3 +95,12 @@ No newer R80–R87 riding-shot preview has been exported or installed. The older
 2026-09-26 slot-complete staged package is a separate baseline, not completion
 of this checklist. Sound/stats/recruitment/editor work is outside this animation
 index and remains tracked in the runtime records.
+
+## Stopped for Claude hand-off — 2026-10-05
+
+[Claude hand-off](CLAUDE_HANDOFF_2026-10-05.md) records current scenes/previews,
+reproduction limits, rejected trials and next steps. R89 cape and R90 alternate
+teardrop are unapproved drafts; no new sprite export, staging or installation.
+R90 passes 64 representative stationary-aim samples; it does not close the all-action
+shield gate. R89 loop has 148 peak armor crossing pairs; fresh-file material audit
+and clean refactored rebuild remain pending. Existing approved banks are preserved.

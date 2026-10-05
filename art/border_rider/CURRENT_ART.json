@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-04",
+  "date": "2026-10-05",
   "scope": "Current shared-mount art review; separate from installed production sprites",
   "shield": {
     "model": "Approved Sentinel three-piece round shield, no central boss",
@@ -908,5 +908,41 @@
       "Transitions, native clocks/events and sprite layers",
       "Horse facing/variant coverage, export and installation"
     ]
+  },
+  "claude_handoff": "art/border_rider/CLAUDE_HANDOFF_2026-10-05.md",
+  "mantle_motion_r89": {
+    "review": "art/border_rider/review/mantle_motion_r89/README.md",
+    "video": "art/border_rider/review/mantle_motion_r89/riding_loop_cloth.mp4",
+    "status": "Stopped for hand-off; one forward riding shot draft, author approval pending; not exported or installed",
+    "raw_cloth_samples": 811,
+    "raw_seam_mm": 61.962,
+    "display_loop_seam_mm": 0,
+    "display_loop_method": "Explicit smoothstep blend of adjacent same-body-phase native cloth cycles; raw cache preserved",
+    "max_loop_deviation_mm": 103.238,
+    "max_loop_armor_crossing_pairs": 148,
+    "pending": [
+      "Collar/shoulder armor clearance",
+      "Fresh-file effective material preservation audit failed on Arms pointer comparison; semantic equality unresolved",
+      "Loop fresh-file audit",
+      "Refactored clean capture/loader not exercised",
+      "Author review; standing cape and all other action/facing/variant coverage"
+    ],
+    "installed": false
+  },
+  "teardrop_option_r90": {
+    "review": "art/border_rider/review/teardrop_option_r90/README.md",
+    "status": "Alternate option preserves original round shield; new Border Rider appearance review pending; not exported or installed",
+    "face_height_m": 0.7,
+    "normal_clearance_m": 0.04,
+    "representative_stationary_aim_samples": 64,
+    "sampled_shield_contacts": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 0,
+      "horse": 0
+    },
+    "scope": "Representative equipped sample checks and protected geometry/material signatures pass; exhaustive action/gait/cloth clearance pending",
+    "installed": false
   }
 }
