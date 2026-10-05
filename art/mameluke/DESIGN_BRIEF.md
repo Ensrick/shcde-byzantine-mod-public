@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-05, R44 armour tint:** author on R43: "That's good actually, just
+make sure the team color gets modified for the armor and is less saturated
+and darker." Team cloth keeps R43 (0.76 strength). Armour constants get their
+own tint: mask strength 0.50 and red-team luminance 0.70 x the darker ruddy
+(`design_r43/team_tint.py` ARMOR_STRENGTH, ARMOR_DEPTH). Standing rule: "I
+want to see ALL the team colors as we experiment with this": every team-colour
+round shows all eight game palettes. See `design_r44/`.
+
 **2026-10-05, R43 deep team-colour lamellar:** author approved the sheathed
 scabbard (no-bow/no-shield review) and asked for the lamellar finish in a
 deep, subdued, dark team colour, previewed in all team colours with shield
