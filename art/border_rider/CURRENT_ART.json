@@ -753,7 +753,7 @@
     "baseline": "Complete R80 curve/horse source through R85 adapter with zero extra arm aim; accepted R80\u2013R85 actions preserved",
     "aim": "left",
     "relative_aim_degrees": 90,
-    "status": "R86 complete leftward riding shot verified for author playback review, 2026-10-04. No export or installation.",
+    "status": "Shown R86 leftward riding shot accepted by author on 2026-10-04: That's good, next! No export or installation.",
     "coverage": "120 complete primary native poses plus15 at three extra gait offsets; five fresh seam samples;240 native frames from fixed side/game cameras. Complete phase banks, matched R85/R86 phases and native full-draw images inspected.",
     "turn_rule": "Connected90-degree trunk turn carries the complete native arms, original finger bases and weapon targets intact. No additional arm refit or axial correction. No world-space outward roll or independent shield turn.",
     "max_torso_turn_deg": 90.0,
@@ -784,11 +784,16 @@
     "release_seconds": 2.05,
     "loop_pose_error": 1.5497207641601562e-06,
     "pending": [
-      "Author playback review of this leftward riding action",
       "Other firing directions and horse facings",
       "Exhaustive asynchronous clock/occlusion and native sprite-layer coverage",
       "Mantle/cloth, coats/loadouts and transitions",
       "Runtime timing/release events, sprite export and installation"
-    ]
+    ],
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "That's good, next!",
+      "scope": "Shown directly-left riding action only; final front-left aim/horse facings and integration remain pending."
+    }
   }
 }

@@ -1,7 +1,7 @@
 # Border Rider animation checklist
 
-Updated 2026-10-04. Current task: author review of the completed **leftward riding shot, R86**.
-The latest shown rear-left riding shot R85 was accepted with “Good, next!”.
+Updated 2026-10-04. Current task: prepare **front-left riding shot, R87**.
+The latest shown directly-left riding shot R86 was accepted with “That's good, next!”.
 
 This is the live review index. Older round READMEs describe their generation-time
 status and can still say pending after later feedback. `CURRENT_ART.json` and
@@ -25,10 +25,10 @@ attacks. Turning the whole model/camera to eight views is a separate export step
 | Rear-right | −135° | [R83](review/riding_rear_right_r83/README.md) | Accepted: “Good! Next!” | No |
 | Rear, turning through left | 180° | [R84](review/riding_rear_r84/README.md) | Accepted: “Excellent! Next” | No |
 | Rear-left | +135° | [R85](review/riding_rear_left_r85/README.md) | Accepted: “Good, next!” | No |
-| Left | +90° | [R86](review/riding_left_r86/README.md) | Complete preview ready; author review pending | No |
-| Front-left | +45° | Next, after R86 review | Not yet prepared in this corrected bank | No |
+| Left | +90° | [R86](review/riding_left_r86/README.md) | Accepted: “That's good, next!” | No |
+| Front-left | +45° | [R87](review/riding_front_left_r87/README.md) | In progress; author review pending | No |
 
-**Six of eight aims approved.** Do not count R86 as approved until the author
+**Seven of eight aims approved.** Do not count R87 as approved until the author
 reviews its actual complete preview. After the last aim, present one labelled
 eight-aim overview so the differences are visible together.
 
@@ -41,7 +41,7 @@ eight-aim overview so the differences are visible together.
 | Riding / gallop | [R35](candidates/shared_mount/MOVEMENT_R35.md); moving horse/seat also checked throughout R80 onward | Full-horse preview exists; final independent facing/layer/cadence review pending |
 | Slower movement | R35 gait and [carrier audit](ANIMATION_COMPLETION_AUDIT.md) | Verify native slower-speed playback. A dedicated walk is not an independent native carrier block |
 | Stationary bow shot, all eight relative aims | [R67 forward](review/bow_elbow_r67/README.md), [base direction bank](review/shoot_directions_r75/README.md), [R79 rear override](review/shoot_forearm_r79/README.md) | Forward and corrected rear explicitly accepted; final combined current eight-aim bank/equipment coverage pending |
-| Bow shot while riding, all eight relative aims | R80–R86 table above | Six accepted, left under review, front-left next |
+| Bow shot while riding, all eight relative aims | R80–R87 table above | Seven accepted, front-left under review |
 | First / upper lance attack | [R40](review/melee_free_reins_r40/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Draft/all-side review exists; final current shield/mantle and combined native cycle pending |
 | Second / low lance thrust | [R47](review/straight_jab_r47/README.md), [R48 all-side preview](review/all_sides_r48/README.md) | Corrected full-action draft/all-side review exists; formal closure of current assembly pending. Rejected R41–R43/R45 probes are not approved substitutes |
 | Building attack | Carrier reuses melee | Include in combined melee-cycle routing/checks; no separate invented clip needed |
@@ -57,7 +57,7 @@ native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
 
 ## Remaining completion gates
 
-- [ ] Finish author review of left and front-left riding shots.
+- [ ] Finish author review of the final front-left riding shot (seven others accepted).
 - [ ] Show the combined corrected stationary/moving aim banks, clearly labelled.
 - [ ] Carry current shield fitting through idle, attentive posture, riding,
       both spear attacks, victory and deaths; preserve earlier accepted motion.
@@ -78,7 +78,7 @@ native slots. See the [carrier audit](ANIMATION_COMPLETION_AUDIT.md).
       preserve ordinary Horse Archers and other stock units.
 - [ ] Stage/install with a receipt when allowed; then author in-game QA.
 
-No newer R80–R86 riding-shot preview has been exported or installed. The older
+No newer R80–R87 riding-shot preview has been exported or installed. The older
 2026-09-26 slot-complete staged package is a separate baseline, not completion
 of this checklist. Sound/stats/recruitment/editor work is outside this animation
 index and remains tracked in the runtime records.

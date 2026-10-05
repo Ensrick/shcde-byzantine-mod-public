@@ -100,3 +100,10 @@ twist/bend, actual skin contacts, zero extra arm aim and complete recovery.
 The added matched shield/torso regression distinguishes inherited entry/rest
 fitting from new interference; a maximum contact count alone cannot do that.
 This is a limited local result, not a universal human-motion solver.
+
+## Author approval
+
+2026-10-04: “That's good, next!” The shown R86 directly-left riding shot is
+accepted. Final front-left aim, horse facings, cloth, transitions, export and
+runtime integration remain pending. Generation-time receipts retain their
+earlier pending status; this verdict and CURRENT_ART record subsequent approval.
