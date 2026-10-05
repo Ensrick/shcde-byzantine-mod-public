@@ -1,28 +1,42 @@
 {
-  "schema": "byzantine_combat_audio/1",
-  "installedAt": "2026-10-01T22:19:58.2267578-05:00",
-  "dll": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineCombatAudio\\ByzantineCombatAudio.dll",
-  "dllSha256": "08e8eaed5ff1ba036df0ca566a95929952b348a87ead055ef83b63898cfe54b3",
-  "config": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\config\\ByzantineCombatAudio.cfg",
-  "configSha256": "f8e550d74bc223c26933a3892f55163da786cc60bad3030d9941e453e9844b41",
-  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\combat-audio\\backups\\20261001-221951-633",
-  "nativeDllSha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
-  "validation": [
-    "release build: zero warnings/errors",
-    "native DLL and complete sound function audit passed",
-    "vocal/siege/silent classification and 0-100 percentage checks passed",
-    "private RNG sample: 249509 of 1000000 at 25%",
-    "other BepInEx files unchanged by SHA256",
-    "25% native hook activation confirmed in game startup log",
-    "author observed reduction at 25%; next 10% listening trial pending"
+  "schema": "byzantine_combat_audio_reset/1",
+  "state": "DISABLED",
+  "resetAt": "2026-10-04T22:27:26.4191000-05:00",
+  "sourceCommit": "a5bc6cf426b2da76b5ebb1281b93b7e2968b1b80",
+  "removedVersion": "0.1.6",
+  "removedSourceCommit": "6049c0fd9c9f3a0ec7f0c6a573768d4afdf51ef4",
+  "backup": "runtime/combat-audio/backups/20261004-222725-684-reset",
+  "pluginPresent": false,
+  "configPresent": false,
+  "archivedFiles": [
+    {
+      "path": "BowShots.dat",
+      "sha256": "d4e0758c5c6719e10b421f93aae3a9095c65a8f488278645698583758cff02fb",
+      "bytes": 119292
+    },
+    {
+      "path": "ByzantineCombatAudio.dll",
+      "sha256": "ce1a3b2a76f8140c73ff4539b1fb7dfce6b212221588c6a9123146a09a9bff2d",
+      "bytes": 66560
+    },
+    {
+      "path": "ShieldHits.dat",
+      "sha256": "c7f138a217cd0edb63f7dbef557646fb13dd329a2188d7d05819191864cae7dd",
+      "bytes": 217056
+    }
   ],
-  "configuredHurtPercent": 10,
-  "latestConfigAdjustment": {
-    "at": "2026-10-01T22:43:26.6699947-05:00",
-    "previousPercent": 25,
-    "percent": 10,
-    "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\combat-audio\\backups\\20261001-224326-639-chance",
-    "activation": "next game start",
-    "previousTrial": "25% hook activation confirmed in latest log; author reports working but still too frequent"
-  }
+  "nativeDllSha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "protectedPluginDlls": 92,
+  "removedLayers": [
+    "custom shield contacts",
+    "bow-release overrides",
+    "melee/projectile hurt filters",
+    "managed audio hooks and diagnostics"
+  ],
+  "retainedLayers": [
+    "ByzantinePreview spear impacts and Hoplite kill mix",
+    "ByzantineUnits armor order accents",
+    "unit art, identities, stats and voiced lines"
+  ],
+  "listening": "pending user test; removal is not proof that every external audio issue is resolved"
 }

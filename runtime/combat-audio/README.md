@@ -1,5 +1,12 @@
 # Combat audio
 
+**DISABLED at the author's request, 2026-10-04.** The current melee audio was
+rejected as broken: an overlapping repeated sound obscured native sword clanking.
+The standalone plugin/config were removed from the game load paths and archived.
+Prior test results are historical checks, not audible acceptance.
+See [reset status and handoff](RESET_HANDOFF.md) before any new work.
+The sections below describe the rejected implementation; they are not active.
+
 **0.1.6 full diagnostics installed, 2026-10-04:** captures every melee matchup and final Unity
 one-shot, including unknown clip names. Records native banks, requests, actual
 clips/short PCM fingerprints, repeated/overlapping sounds, exact custom shield

@@ -1,5 +1,15 @@
 # Combat audio changelog
 
+## Reset (2026-10-04)
+
+- DISABLED the standalone combat-audio plugin at the author's request. The author
+  rejects native sword clanking being obscured by an overlapping repeated effect.
+  Their audible report is the acceptance result; offline checks do not overrule it.
+- Archived exact plugin, packs, config, receipt and latest log outside BepInEx.
+  No loadable standalone plugin remains. Unit/voice assets and separate existing
+  spear/armor order sound layers are retained and documented in the handoff.
+- Source/evidence is preserved for a fresh implementation by the next session.
+
 ## 0.1.6 (2026-10-04)
 
 - Add complete event-level JSONL diagnostics for the reported bang across any

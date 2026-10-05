@@ -24,8 +24,12 @@ all mod audio or prove a completely vanilla soundscape. Voices, art and gameplay
 work stay intact. The next session must explicitly account for these remaining
 audio owners before implementing any new contact layer.
 
-Status: reset script prepared; deployment removal pending. Use `reset.ps1` only
-with the game closed. Its receipt records source commit, archived file hashes,
+Status: DISABLED on 2026-10-04 using committed reset script a5bc6cf4.
+The standalone plugin folder and config were archived outside BepInEx to
+`runtime/combat-audio/backups/20261004-222725-684-reset`. No loadable copy remains.
+The native game DLL and 92 unrelated plugin DLLs were verified unchanged.
+The current `installed.json` is a reset receipt, not an active deployment.
+Use `reset.ps1` only with the game closed. Its receipt records archived file hashes,
 native DLL hash and verification that unrelated plugin DLLs stayed unchanged.
 Prior source commits remain in Git; local audio assets remain in ignored output
 and Downloads. In-game baseline listening is the author's task.
