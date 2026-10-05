@@ -41,3 +41,9 @@ Matched Cycles16 close-ups, full mounted view, rear cloth and blue-team proof
 are on D: with the scene/backup; exact paths/hashes in manifest/receipts.
 Static appearance awaits author review. No geometry/pose edits, game launch,
 new animations, sprite export or deployment in this round.
+
+Author review: `render_all_sides.py` renders the unchanged packed R31 scene
+from eight angles with the full horse visible. Run through the same headless
+wrapper, then bundled Python `compose_all_sides.py` to make two labeled boards
+and a CRC-verified preview ZIP on D:. `all_sides_receipt.json` records paths,
+hashes and the immutable source scene hash. This review adds no model changes.

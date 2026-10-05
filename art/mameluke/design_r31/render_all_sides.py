@@ -1,0 +1,9 @@
+"""Eight actual full-mounted static views of immutable approved R31 scene."""
+import bpy,json,sys,hashlib,math
+from pathlib import Path
+from mathutils import Vector
+H=Path(__file__).resolve().parent;R=H.parents[2];sys.path[:0]=[str(R/'art/tools'),str(R/'art/hoplite/sprites')];import gear_kit as gk,render_sprites as rs
+m=json.loads((H/'manifest.json').read_text());src=Path(m['candidate']);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();assert sha(src)==m['candidate_sha256'];bpy.ops.wm.open_mainfile(filepath=str(src));cfg=json.loads((R/'art/hoplite/sprites/sprite_config.json').read_text());rs.setup_render(cfg,24);rs.setup_lights(cfg,'hoplite-b');sc=bpy.context.scene;sc.render.threads=2;sc.render.use_motion_blur=False;sc.render.use_border=False;cam=gk.ensure_camera('Mameluke_R31_All_Sides_Review');out=Path(m['review_directory'])/'all_sides';out.mkdir(parents=True,exist_ok=True);views=[]
+for label,angle in [('front',0),('front_right',45),('right',90),('back_right',135),('back',180),('back_left',225),('left',270),('front_left',315)]:
+ r=math.radians(angle);d=Vector((math.sin(r),math.cos(r),-.08)).normalized();gk.aim_camera(cam,Vector((0,-.05,1.36)),d,3.4);dest=out/f'{label}.png';gk.render_png(cam,dest,(800,950));views.append({'view':label,'camera_direction':list(d),'path':str(dest),'sha256':sha(dest)});print('## rendered all sides',label,flush=True)
+assert sha(src)==m['candidate_sha256'];receipt={'scene':str(src),'scene_sha256':m['candidate_sha256'],'unchanged_scene_verified':True,'geometry_materials_pose':'Exact saved R31 red team rest; only unsaved review camera/lights/render settings','renderer':'Cycles24, 2 CPU threads, production hoplite-b lights, Standard display; 800x950 full-horse views','views':views};(out/'receipt.json').write_text(json.dumps(receipt,indent=2));print('## all sides complete',flush=True)
