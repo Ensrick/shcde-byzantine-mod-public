@@ -1,0 +1,61 @@
+{
+  "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+  "actions": {
+    "run": {
+      "front": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_front_r45.gif",
+        "sha256": "fab5ed12d587733f6dd53c84d3f929fe86e2d9f9b4a640a2c42d4432a747ce18",
+        "decoded_frames": 33,
+        "duration_ms": 660,
+        "sheet": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_front_complete.jpg",
+        "sheet_sha256": "c2897795f9f969afed712cf27f36d4a2e5b143112f8bbdb7670c12b2808b2743"
+      },
+      "left": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_left_r45.gif",
+        "sha256": "767cdf4c792404881ec1ea4c7e3f5236721c2990892a8b6e79e69276650bc33b",
+        "decoded_frames": 33,
+        "duration_ms": 660,
+        "sheet": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_left_complete.jpg",
+        "sheet_sha256": "27ff3ec97d9bf6d26a724e1f5074799fb179b4fe9abcc86386b3a5f08dafa630"
+      },
+      "right": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_right_r45.gif",
+        "sha256": "c7c262ff7b1efd0eb2a40df192b920b7ddc71641f66084cf017beee4e378de7b",
+        "decoded_frames": 33,
+        "duration_ms": 660,
+        "sheet": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_right_complete.jpg",
+        "sheet_sha256": "0fe27473f7ce8052448c09f8464240a49242334c8971c533663f71c296dcd6e7"
+      },
+      "rear": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_rear_r45.gif",
+        "sha256": "3436092920bf795ad796ff34530ae3f4682b491b70bdde25b5bb724343ed03d1",
+        "decoded_frames": 33,
+        "duration_ms": 660,
+        "sheet": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_rear_complete.jpg",
+        "sheet_sha256": "d8a9401dbd9ecda8d80534cdec402ba9658d957d67ac2e0ff258a0d10b293c0c"
+      },
+      "quarter": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_quarter_r45.gif",
+        "sha256": "d674a87c33bbfc863e403e34fbf6e53bdbf44e0b12dc44589249ad73c5fdcddc",
+        "decoded_frames": 33,
+        "duration_ms": 660,
+        "sheet": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_quarter_complete.jpg",
+        "sheet_sha256": "23685f4fef0f2a03e978cf33ca28190c8dace1582339dad79b5df5864f9721b3"
+      },
+      "game": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_game_r45.gif",
+        "sha256": "cee8b9a5fbb4ea67d72ffa1d83e5e2dc2a26ccc48fc51954946d3e5344f2582e",
+        "decoded_frames": 33,
+        "duration_ms": 660,
+        "sheet": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_game_complete.jpg",
+        "sheet_sha256": "18f9ad71da1841755780f9f4bda19b858826818fcefa50fb638b719ec134c272"
+      },
+      "display": {
+        "path": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
+        "sha256": "dd6c4a997744bf83e33836502f17d2ba73e55e98032b58c747d7bf4d185c7743",
+        "duration_ms": 660
+      }
+    }
+  },
+  "coverage": "All33 decoded phases in six fixed production views, uniform20ms preview cadence.660ms GIF versus exact2/3second native loop; root/game speed remains separate."
+}

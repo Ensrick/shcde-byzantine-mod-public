@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/Sentinel_Sprint_Elbow_R44.blend",
-  "current_candidate_note": "R44 further16degree trunk lean reduction, moderated chest twist and natural bent right elbow; complete sprint stride/cadence and R41 walk retained. Pending author verdict.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
+  "current_candidate_note": "R45 steadier head/shoulders, visible bent right arm pump; exact sprint hips/legs/cadence and R41 walk retained. Pending author verdict.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,15 +12,15 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "His right arm needs a natural bend in the elbow, it's sticking straight out making his hand wave oddly. Reduce his forward leaning by another 16 degrees",
+  "request": "He's jerking his head and shoulders too much, his right arm isn't swinging",
   "changed_actions": [
-    "Sentinel_Sprint_R44"
+    "Sentinel_Sprint_R45"
   ],
   "standing_action": "Sentinel_Alert_Idle_R39",
   "preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_fixed_views.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
   "side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/out/walk_right_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/out/decoded_run_quarter_complete.jpg",
+  "whole_figure": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/out/decoded_run_quarter_complete.jpg",
   "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_elbow_open_r39/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
@@ -425,14 +425,26 @@
       "review": "review/sprint_elbow_r44",
       "candidate": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/Sentinel_Sprint_Elbow_R44.blend",
       "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
-      "status": "pending_author_posture_review",
+      "status": "author_requests_smooth_head_shoulders_and_visible_arm_swing",
       "duration_s": 0.6666666666666666,
       "contact_samples": 129,
       "case": "art/reference_workflow/cases/sentinel-sprint-elbow-r44/case.json",
-      "scope": "Measured another16degree torso lean reduction and natural55degree right elbow; only spine_01/upperarm_r/lowerarm_r change, including moderated chest twist for arm clearance; all other locals and complete hips/legs/time and187 old actions/assets preserved."
+      "scope": "Measured another16degree torso lean reduction and natural55degree right elbow; only spine_01/upperarm_r/lowerarm_r change, including moderated chest twist for arm clearance; all other locals and complete hips/legs/time and187 old actions/assets preserved.",
+      "author_feedback": "He's jerking his head and shoulders too much, his right arm isn't swinging"
+    },
+    {
+      "action": "Sentinel_Sprint_R45",
+      "review": "review/sprint_smooth_swing_r45",
+      "candidate": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/Sentinel_Sprint_Smooth_Swing_R45.blend",
+      "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
+      "status": "pending_author_sprint_motion_review",
+      "duration_s": 0.6666666666666666,
+      "contact_samples": 129,
+      "case": "art/reference_workflow/cases/sentinel-sprint-smooth-swing-r45/case.json",
+      "scope": "Smooth connected head/neck/spine world motion and12-54degree bent free arm pump; original quiver attachment preserved. All other pose locals, exact hips/legs/cadence, R41 walk and188 old actions/native assets preserved."
     }
   ],
-  "status": "pending_author_sprint_posture_review",
+  "status": "pending_author_sprint_motion_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -607,7 +619,7 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
+  "current_candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3",
   "animation_front_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_front_r41.gif",
   "animation_side_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_right_r41.gif",
   "source_shooting_adaptation": {
@@ -895,9 +907,9 @@
     "actions": [
       "sprint"
     ],
-    "status": "ready_for_author_posture_review",
-    "review": "review/sprint_elbow_r44",
-    "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70"
+    "status": "ready_for_author_motion_review",
+    "review": "review/sprint_smooth_swing_r45",
+    "candidate_sha256": "c3d9703eb8eb62bb54697a8b281b444a3339647b98c535e8cf1c2fefe63817c3"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -977,6 +989,14 @@
       "author_words": "His right arm needs a natural bend in the elbow, it's sticking straight out making his hand wave oddly. Reduce his forward leaning by another 16 degrees",
       "status": "author_requests_bent_elbow_and_another16deg_less_lean",
       "scope": "Upper torso and right elbow correction; no walking or complete sprint approval inferred."
+    },
+    {
+      "date": "2026-10-04",
+      "action": "Sentinel_Sprint_R44",
+      "candidate_sha256": "e73aae011d102d6211f7520287350b7fc968f3f4a71f06621fbf30181daa0c70",
+      "author_words": "He's jerking his head and shoulders too much, his right arm isn't swinging",
+      "status": "author_requests_smooth_head_shoulders_and_visible_arm_swing",
+      "scope": "Complete sprint upper-body correction; no walking or complete sprint approval inferred."
     }
   ],
   "bow_opening_refinement": {
@@ -1104,9 +1124,9 @@
     "runtime_evidence": "runtime/roster-balance/README.md: other infantry already use instance movement scheduler at Crossbowman pace. Carrier gait selector and future editor hook remain separate from speed and art authoring."
   },
   "walking_action": "Sentinel_Walk_R41",
-  "running_action": "Sentinel_Sprint_R44",
+  "running_action": "Sentinel_Sprint_R45",
   "animation_walk_preview": "D:/CodexArtReviews/sentinel_locomotion_r41/sentinel_walk_r41.gif",
-  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_elbow_r44/sentinel_sprint_r44.gif",
+  "animation_run_preview": "D:/CodexArtReviews/sentinel_sprint_smooth_swing_r45/sentinel_sprint_r45.gif",
   "walking_side_check": {
     "review": "review/sprint_r42/walk_side_measurement.json",
     "native_source_sha256": "d0e1d493238aca0ebe0238e2e852357f07b3811f02217051416daabb27c2b73e",
@@ -1135,5 +1155,55 @@
       -7.798674170451716,
       10.100566704018371
     ]
+  },
+  "sprint_motion_correction": {
+    "review": "review/sprint_smooth_swing_r45",
+    "source_action": "Sentinel_Sprint_R44",
+    "allowed_joints": [
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "neck_01",
+      "Head",
+      "upperarm_r",
+      "lowerarm_r"
+    ],
+    "mean_trunk_pitch_deg": 12.380746086529129,
+    "right_elbow_deg": 55,
+    "upperarm_inclination_deg": [
+      12,
+      54
+    ],
+    "right_hand_forward_travel_m": 0.12311705946922302,
+    "old_right_hand_forward_travel_m": 0.0197315514087677,
+    "world_head_chest_rotation": {
+      "R44": {
+        "spine_03": {
+          "largest_halfkey_step_deg": 1.4182801366949795,
+          "largest_halfkey_rotation_second_difference_deg": 0.7085972591105151,
+          "loop_angle_deg": 0.0
+        },
+        "Head": {
+          "largest_halfkey_step_deg": 1.7458014744971366,
+          "largest_halfkey_rotation_second_difference_deg": 0.855818055626788,
+          "loop_angle_deg": 0.0
+        }
+      },
+      "R45": {
+        "spine_03": {
+          "largest_halfkey_step_deg": 0.2683407902126115,
+          "largest_halfkey_rotation_second_difference_deg": 0.08478462133935513,
+          "loop_angle_deg": 0.0
+        },
+        "Head": {
+          "largest_halfkey_step_deg": 0.06852804166478502,
+          "largest_halfkey_rotation_second_difference_deg": 0.07350491368780748,
+          "loop_angle_deg": 0.0
+        }
+      }
+    },
+    "quiver_rear_offset_m": 0,
+    "scope_samples": 129,
+    "unchanged": "All other locals, wrists/fingers, actual hips/legs, cadence, walking and original native assets/attachments; original current-gear adapter required."
   }
 }
