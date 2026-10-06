@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-05, R47 ornaments:** on R46, "Excellent, I like both. Make them a
+bit bigger, especially the tassel one, and they must have cloth physics."
+R47 enlarges the swallow-tail (0.36 x 0.80 m) and streamer (0.30 x 1.30 m)
+and settles them with position-based cloth (the Cataphract R54 cape method)
+against the lance. Then: "Bigger tassel, the pennons are good." The tassel
+grows to 0.42 m strands under a 3.2 cm knop, shaped by a pendulum and
+strand chains. Physics will run per animation in the action pass.
+
 **2026-10-05, R45 approved; R46 lance ornaments:** "Excellent! I like it. Now
 I think we're done with that." R45 fire-gilded (desaturated brassy plates,
 shield field in the base finish) is the approved rare gilded finish. Next:
