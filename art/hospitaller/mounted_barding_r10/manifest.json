@@ -1,0 +1,579 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "68f849826dac62a6f5fa09ef8f4ff10cc23b2f83",
+  "inputs": [
+    {
+      "role": "protected_source",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r9/templar-b/templar_stirrups_prints_r9.blend",
+      "sha256": "9a5fd742f59267f1447978dee3dfc7b0ec7e7acbcb3ccf0a8ad5cb94700d01d9"
+    },
+    {
+      "role": "candidate_render",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/templar-c/templar_equal_crosses_r10.blend",
+      "sha256": "b1d176b0a47432eca294e95146c75d634e2879f0a75800232d4098e9d29d25d6"
+    },
+    {
+      "role": "protected_source",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r9/jerusalem-b/jerusalem_stirrups_prints_r9.blend",
+      "sha256": "f7b643870b7f3bb45848b2ed607a055ca3047b740ca85a7e161445494b91c03f"
+    },
+    {
+      "role": "candidate_render",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/jerusalem_equal_crosses_r10.blend",
+      "sha256": "4992c2fa41a1420d36f4e23210f2c213bfa4f03694966b9a8e73120441fc2ae1"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r10/build.py",
+      "path_base": "repo",
+      "sha256": "2e7ccd1d9e1e9697c32551059684519d7c9a77bd8b145cf6ed76f4dcc7266e25"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r10/verify.py",
+      "path_base": "repo",
+      "sha256": "71622d708e8dc65c3bbd1223622524aabe2b792053fd9e89acc9b8308eae22df"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r10/render.py",
+      "path_base": "repo",
+      "sha256": "f0900ce9a073d25deefe07ff85899b8858fc3d33c1731bc164dc80c1cf0032c3"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r10/compose.py",
+      "path_base": "repo",
+      "sha256": "718a962e718532d07747e62ae134f85ce521c41bd82b64bab127816068e5b397"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r10/settings.json",
+      "path_base": "repo",
+      "sha256": "82bb3fa723d19031ff57dd0df7a6434cefc00c49798cfbadc7638228e786fcd3"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/verify.py",
+      "path_base": "repo",
+      "sha256": "da5970bfef10293e6a1d19cad43b7905e5a91101ea6fbb7b986132772814a2ee"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/settings.json",
+      "path_base": "repo",
+      "sha256": "100f6018770ecb40c447a09ce7ee9e5378f8336630b94ce8caf775e6cf12a7c3"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r8/render.py",
+      "path_base": "repo",
+      "sha256": "761460c4a6f800822461edbada0626f5dc341f212e39b0dfd80a787bef27daaa"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r8/tack.py",
+      "path_base": "repo",
+      "sha256": "0a43b04197d4ae3754730c8f934d2e0ac14afc97808b2ae9cde5db1c649e5462"
+    },
+    {
+      "path": "hospitaller-mounted-barding-r9/templar-b/render/print_side.png",
+      "path_base": "private_scratch",
+      "sha256": "3a7b18f9d8cf84bd0ea5f6716574bab9950bdad884e934c9e4a108d3ed2ebeff"
+    },
+    {
+      "path": "hospitaller-mounted-barding-r9/jerusalem-b/render/print_side.png",
+      "path_base": "private_scratch",
+      "sha256": "8d14715ce44cfd3c11683cdb10cfdc3f4f19ffe5b6a587325d5d6664af15eccd"
+    },
+    {
+      "path": "segoeui.ttf",
+      "path_base": "windows_fonts",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e"
+    }
+  ],
+  "input_path_note": "Private licensed scenes and media are not tracked. Paths with private_scratch/downloads/windows_fonts bases are logical names relative to caller-supplied roots; repo paths are relative to the checkout. Scene SHA-256 includes packed glyph textures, materials and inherited sprite lighting. Font is composition-only, not distributed.",
+  "tools": {
+    "blender": "5.2.0 LTS",
+    "blender_build": "fbe6228777e7",
+    "composition": "Pillow 12.3.0",
+    "scripts": [
+      "art/hospitaller/mounted_barding_r10/build.py",
+      "art/hospitaller/mounted_barding_r10/verify.py",
+      "art/hospitaller/mounted_barding_r10/render.py",
+      "art/hospitaller/mounted_barding_r10/compose.py",
+      "art/hospitaller/mounted_barding_r10/settings.json",
+      "art/hospitaller/mounted_barding_r9/verify.py",
+      "art/hospitaller/mounted_barding_r9/settings.json",
+      "art/hospitaller/mounted_barding_r8/render.py",
+      "art/hospitaller/mounted_barding_r8/tack.py"
+    ],
+    "probe_reuse": "R9 function definitions/imports selected through AST; no R9 entry point executed."
+  },
+  "proposed_sizes": {
+    "visible_glyph_max_extent_m": 0.36,
+    "front_rear_equal": true,
+    "cross_style_widths_m": [
+      0.36,
+      0.36
+    ],
+    "source_glyph_aspect_ratios_retained": true,
+    "jerusalem_map_axes_m": [
+      0.48,
+      0.48
+    ],
+    "front_center_y_m": -0.615,
+    "rear_center_y_m": 0.3975,
+    "center_z_m": 0.865,
+    "templar_map_axes_m": [
+      0.36,
+      0.36
+    ]
+  },
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 64,
+    "lighting": "inherited sprite key/fill",
+    "materials": "unchanged original flags and deep native red Templar / blue Jerusalem dyes",
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "transparent": true,
+    "views_per_style": 8,
+    "construction_views": "Rider-only accessories hidden as in R9 matched cameras; full mounted views retain cape/mantle."
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Whole-garment/boot fit not remeasured. R9 right/left iron-body crossings 54/26 remain unresolved; no full contact pass."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new prop geometry; registry clearance not remeasured."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No rider pose edits; wrist-angle test not run."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Rig rest/pose/scale snapshot delta zero, but registry bone-length gate not run."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new motion or joint pose; registry direction test not run."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Cloth geometry preserved exactly; registry skin-edge strain thresholds not measured."
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new motion or joint pose; anatomical limit gate not run."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static fitting round, no action sampled."
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static fitting round, no loop."
+    },
+    {
+      "name": "Balance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Riding balance not measured."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Boot enclosure and retained weapon grips not certified."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Existing dyes retained and visually reviewed; no game mask exported."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No sprite-scale metal-region pixel count performed."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No action facings or hit phase rendered."
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No sprite atlas or carrier slots changed."
+    }
+  ],
+  "local_checks": {
+    "implementation": "art/hospitaller/mounted_barding_r10/verify.py",
+    "status": "scoped_print_and_preservation_tests_pass",
+    "coverage": "Fresh-open source fingerprints, evaluated standing coordinates, actual glyph bounds and every-fourth foreground pixel on both garment flanks; side rays against saddle/blanket/riding tack.",
+    "limits": "Not universal registry gates, exhaustive antialiased edges, physical contact, all-camera or motion certification.",
+    "variants": [
+      {
+        "style": "templar",
+        "source_meshes_exact": 65,
+        "source_world_delta_m": 1.1920928955078125e-7,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 25,
+        "unrelated_evaluated_drift_m": 0,
+        "front_rear_glyph_extent_exact": true,
+        "cloth_and_glyph_extents": {
+          "Crusader R10 | front cloth equal larger print": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0,
+            "map_axes_m": [
+              0.36,
+              0.36
+            ],
+            "glyph_extent_yz_m": [
+              0.36,
+              0.35737226277372264
+            ]
+          },
+          "Crusader R10 | rear cloth equal larger print": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0,
+            "map_axes_m": [
+              0.36,
+              0.36
+            ],
+            "glyph_extent_yz_m": [
+              0.36,
+              0.35737226277372264
+            ]
+          }
+        },
+        "emblems": [
+          {
+            "object": "Crusader R10 | front cloth equal larger print",
+            "side": "right",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.1255721682723096e-7,
+            "minimum_kit_distance_m": 0.08691711723804474
+          },
+          {
+            "object": "Crusader R10 | front cloth equal larger print",
+            "side": "left",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.9835007254514977e-7,
+            "minimum_kit_distance_m": 0.056320395320653915
+          },
+          {
+            "object": "Crusader R10 | rear cloth equal larger print",
+            "side": "right",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.0809448934502247e-7,
+            "minimum_kit_distance_m": 0.033549629151821136
+          },
+          {
+            "object": "Crusader R10 | rear cloth equal larger print",
+            "side": "left",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.324550579966069e-7,
+            "minimum_kit_distance_m": 0.033548906445503235
+          }
+        ]
+      },
+      {
+        "style": "jerusalem",
+        "source_meshes_exact": 65,
+        "source_world_delta_m": 1.1920928955078125e-7,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 25,
+        "unrelated_evaluated_drift_m": 0,
+        "front_rear_glyph_extent_exact": true,
+        "cloth_and_glyph_extents": {
+          "Crusader R10 | front cloth equal larger print": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0,
+            "map_axes_m": [
+              0.48,
+              0.48
+            ],
+            "glyph_extent_yz_m": [
+              0.36,
+              0.36
+            ]
+          },
+          "Crusader R10 | rear cloth equal larger print": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0,
+            "map_axes_m": [
+              0.48,
+              0.48
+            ],
+            "glyph_extent_yz_m": [
+              0.36,
+              0.36
+            ]
+          }
+        },
+        "emblems": [
+          {
+            "object": "Crusader R10 | front cloth equal larger print",
+            "side": "right",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.1788901627429593e-7,
+            "minimum_kit_distance_m": 0.08763796836137772
+          },
+          {
+            "object": "Crusader R10 | front cloth equal larger print",
+            "side": "left",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.1115865535811943e-7,
+            "minimum_kit_distance_m": 0.05622206628322601
+          },
+          {
+            "object": "Crusader R10 | rear cloth equal larger print",
+            "side": "right",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.503281545213325e-7,
+            "minimum_kit_distance_m": 0.031979966908693314
+          },
+          {
+            "object": "Crusader R10 | rear cloth equal larger print",
+            "side": "left",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.0900757732884364e-7,
+            "minimum_kit_distance_m": 0.031979262828826904
+          }
+        ]
+      }
+    ]
+  },
+  "native_rendered_views": [
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/construction_front.png",
+      "path_base": "private_scratch",
+      "sha256": "1ff8ea069f2af82fcf28ee70507ffd5701cfc643d73187d525fc85d1029cec11",
+      "bytes": 585024
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/construction_left.png",
+      "path_base": "private_scratch",
+      "sha256": "4ef1933c6742c6d01c62d2598124305662ad7b5dc489b75286bb26bc6331799e",
+      "bytes": 690152
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/construction_rear.png",
+      "path_base": "private_scratch",
+      "sha256": "e9227f681ca680d4bcaaeed9ab760692ac7f5f9ec6651327a7df496278316e3f",
+      "bytes": 528897
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/construction_right.png",
+      "path_base": "private_scratch",
+      "sha256": "5c153acf59fc940323976762525346c61e587ba2095a540cbf45696ea2a9dbdd",
+      "bytes": 736329
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/mounted_opposite.png",
+      "path_base": "private_scratch",
+      "sha256": "a3a6b1e974599f5ad31ff347c0eaf3a6a9c24b16b1ef160356ef4a48ae384bf6",
+      "bytes": 483492
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/mounted_quarter.png",
+      "path_base": "private_scratch",
+      "sha256": "87a7e58e82f905413a1e22c90000b71968c0cd9dddd73f905b34fdac73b281a8",
+      "bytes": 466516
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/print_side.png",
+      "path_base": "private_scratch",
+      "sha256": "e518a868015cd631d04ebfdae5fb292e9a2271d78655ec15adfd51ed05b608b2",
+      "bytes": 900021
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/rear_quarter.png",
+      "path_base": "private_scratch",
+      "sha256": "b943b8977f328660f5b089cd38b388751167b8944c26d1c05ffe43f4e5244ab8",
+      "bytes": 879704
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/construction_front.png",
+      "path_base": "private_scratch",
+      "sha256": "d35e75931d7c08cba36e9f8aca67c87b65e176cb2b790a93a9b4f6e031850d19",
+      "bytes": 587877
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/construction_left.png",
+      "path_base": "private_scratch",
+      "sha256": "11ce3d21e87be35f46c3b7e5be80a6c7b2d5acae728b5cec03c0660151033382",
+      "bytes": 688200
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/construction_rear.png",
+      "path_base": "private_scratch",
+      "sha256": "faf1a292981df4fac0cad35358d3ade0b6a5a203e5466e2c0509605fe838e3ad",
+      "bytes": 536323
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/construction_right.png",
+      "path_base": "private_scratch",
+      "sha256": "fbbb5d8cdb94f25645a83ff6c90266a2d5392a754dad94fc6e25f63b22a7dda7",
+      "bytes": 733859
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/mounted_opposite.png",
+      "path_base": "private_scratch",
+      "sha256": "ce1f7e107710210a0d828454b7841744e3f51704b5b5f7b0509b37c82ea15add",
+      "bytes": 481683
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/mounted_quarter.png",
+      "path_base": "private_scratch",
+      "sha256": "c189cf5cd881ab857dad53d9a62b513a14355ba2924e152599676cd9ab8acbdb",
+      "bytes": 470761
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/print_side.png",
+      "path_base": "private_scratch",
+      "sha256": "711ac51601518e62792af7b464b57516392fa5dce2393029a85c66bce1d3d849",
+      "bytes": 896305
+    },
+    {
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/rear_quarter.png",
+      "path_base": "private_scratch",
+      "sha256": "73fadb04f8a6b315a14e4aff8356372ce58f5bda820ca8229ca995635c328d20",
+      "bytes": 887871
+    }
+  ],
+  "media": [
+    {
+      "filename": "Mounted_Crusader_Barding_R10_Barding.png",
+      "path_base": "downloads",
+      "sha256": "c93cabf795029ba4342d1cf5fe8f8efacbda4c6ea9f79e0bbf5f2a94c15204ba",
+      "bytes": 1148964,
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R10_Comparison.png",
+      "path_base": "downloads",
+      "sha256": "6d6de9798125fbbb2da9aeb771c38de9d346131651c4251ce5ea5203975a449a",
+      "bytes": 938209,
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R10_Turnaround.png",
+      "path_base": "downloads",
+      "sha256": "1e0dc21c09657ce1bc1c44852b65b5b70a6049b68ea4fca3908ca2929b556131",
+      "bytes": 716595,
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R10_Mounted.png",
+      "path_base": "downloads",
+      "sha256": "8b07ada07bf2b2e660d33e526cebcfd8f444ba212a94ffa038cac2da639d9e4a",
+      "bytes": 432146,
+      "inspected": true
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "trials": [
+    {
+      "id": "A",
+      "result": "rejected",
+      "method": "0.38 m map axes, rear center Y 0.420 m",
+      "measured": "247 missing Templar rear surface samples per flank; front passed."
+    },
+    {
+      "id": "B",
+      "result": "superseded",
+      "method": "0.36 m common map axes, rear center Y 0.3975 m",
+      "measured": "Both styles passed sampled support/occlusion, but Jerusalem ink remained only 0.27 m wide because of image margins."
+    },
+    {
+      "id": "C",
+      "result": "PROPOSED",
+      "method": "Normalize foreground span to a shared visible 0.36 m width; retain source glyph aspect ratios",
+      "measured": "Equal front/rear and cross-style widths; all sampled surface support/kit occlusion counts zero."
+    }
+  ],
+  "verdict": null,
+  "limitations": [
+    "Author verdict pending.",
+    "No new gait/cloth bake or boot-fit correction.",
+    "Inherited whole-garment and tack contacts remain unqualified.",
+    "No sprite export, installation, game launch or desktop control.",
+    "Private composite licensing/provenance remains as recorded in R9 and linked source rounds; not all-CC0 or release-cleared."
+  ],
+  "reports": {
+    "path_base": "private_scratch",
+    "templar": "hospitaller-mounted-barding-r10/templar-c/verify.json",
+    "jerusalem": "hospitaller-mounted-barding-r10/jerusalem-c/verify.json"
+  }
+}
