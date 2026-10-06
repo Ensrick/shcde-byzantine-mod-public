@@ -1,0 +1,53 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "author_facing": true,
+  "renderer": "cycles-atlas",
+  "baseline_commit": "6e70b30db5ae8ad57f379ea0ffb8d9f44d94b839",
+  "private_path_convention": "Logical scratch and Downloads paths only; binaries remain private and untracked",
+  "inputs": [
+    {"path": "scratch/hospitaller-mounted-barding-r4/templar-d/templar_neckline_split_r4.blend", "sha256": "2ac168b00d4721db590f7bd7548db517816e2fddf8f65c912a210f12ed792eae"},
+    {"path": "scratch/hospitaller-mounted-barding-r4/jerusalem-d/jerusalem_neckline_split_r4.blend", "sha256": "5d1bf26bcbeac7419605c5112c79df480cdbb0beaa9228ce8683ef65c0445eea"},
+    {"path": "scratch/hospitaller-mounted-barding-r5/templar-e/templar_close_clasped_barding_r5.blend", "sha256": "740ea61d224d70ebdc7cb826a4a3eadbb9846a54935079fb51c2b96e12af2a63"},
+    {"path": "scratch/hospitaller-mounted-barding-r5/jerusalem-e/jerusalem_close_clasped_barding_r5.blend", "sha256": "337b7980049e87291e894ff746bca1f3c80f5da002bb0066734ad088b43063ac"},
+    {"path": "art/hospitaller/mounted_barding_r5/settings.json", "sha256": "4c60f40b9e15b4e934649406c64ad3cc099ff92577fc26abadfcfb3b092e26a4"}
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "build": {"path": "art/hospitaller/mounted_barding_r5/build.py", "sha256": "53253afa54122b64122d3d71fc7441ee0ed16fbce5b63f4307d2f42e4f8a2fc9"},
+    "verify": {"path": "art/hospitaller/mounted_barding_r5/verify.py", "sha256": "c874a9157935579360709c7a92eb1b5ab5a996f15ffab774dc7f7b25dfb0bcc8"},
+    "render": {"path": "art/hospitaller/mounted_barding_r4/render.py", "sha256": "437d427f96eb7d5afd5e4960e41bdaf4962d1d2190f7d7241d9d3c660a0eb133"},
+    "compose": {"path": "art/hospitaller/mounted_barding_r5/compose.py", "sha256": "19103d08f94502546e9f887a6ea5c4bc326a6217325c15fb2f0f2e3796112da4"}
+  },
+  "receipts": [
+    {"path": "scratch/hospitaller-mounted-barding-r5/templar-e/build_receipt.json", "sha256": "43167add84c28dc604ca25a30f2b20dc1ab1a349dcc583a1b1af6949ef041578"},
+    {"path": "scratch/hospitaller-mounted-barding-r5/jerusalem-e/build_receipt.json", "sha256": "512bf2523cf5599d13ddaae5815d94934ebf625f7e756227db91bde2642cde15"},
+    {"path": "scratch/hospitaller-mounted-barding-r5/templar-e/verify.json", "sha256": "dff00710de47b44ecad9e5fcae4e1ffcff5ef0acf3af4e00d51672b2d087449c"},
+    {"path": "scratch/hospitaller-mounted-barding-r5/jerusalem-e/verify.json", "sha256": "54f29d5b4a19f773eb13f82722b99795dff35f0624c7e0cf5975e6ffe04f8840"}
+  ],
+  "render_config": {"samples": 48, "device": "CUDA", "lighting": "Inherited sprite lighting", "view_transform": "Standard", "look": "None", "exposure": 0, "views_per_style": 8, "retouching": "None; composition and resize only"},
+  "gates": [
+    {"name": "Source preservation", "status": "pass", "meshes_exact_per_style": 48, "rig_rest_pose_scale_delta": 0, "source_world_delta_m": 0},
+    {"name": "Hood geometry and retained tack weights", "status": "pass", "hood_vertices_exact": 5941, "retained_tack_vertices_exact": 7488, "covered_tack_vertices_masked": 476},
+    {"name": "Garment construction", "status": "pass", "components": 1, "vertices": 6798, "faces": 6616, "nonmanifold_edges": 0, "cross_lip_edges": 0, "unweighted_vertices": 0},
+    {"name": "Centre-front closure", "status": "static_only", "closed_upper_pairs": 31, "closed_upper_gap_m": 0.002, "clasps": 5, "free_lower_pairs": 26, "free_lower_gap_m": 0.012, "added_circumferential_bands": 0},
+    {"name": "Closer hanging profile", "status": "measured_not_approval", "half_width_rows_16_24_32_m": 0.2818636894226074, "front_y_rows_16_24_32_m": -0.8500000238418579},
+    {"name": "Static prop and garment intersections", "status": "incomplete_fail", "cloth_body_pairs": 0, "cloth_lining_pairs": 0, "cloth_clasps_pairs": 0, "inherited_hood_join_pairs": 649, "retained_tack_pairs": 791, "containment_not_checked": true},
+    {"name": "Lower split visibility", "status": "pass_static", "clear_center_rays": 3, "heights_m": [0.55, 0.70, 0.85]},
+    {"name": "Head print removal", "status": "pass_static", "hood_emblem_uv_disabled": true, "visuals_inspected": true},
+    {"name": "Native cloth closure and complete gait", "status": "not_run", "reason": "Static fitting first; new clasped shape needs a fresh native bake and complete motion review"},
+    {"name": "Author review", "status": "pending"}
+  ],
+  "media": [
+    {"path": "Downloads/Mounted_Crusader_Barding_R5_Centre_Seam.png", "sha256": "2b2bbe9ebbb0e7e4892389be4ccf53164cc1b7870fb43cfccaa9f6f7822b286b", "bytes": 403427, "inspected": true},
+    {"path": "Downloads/Mounted_Crusader_Barding_R5_Comparison.png", "sha256": "7051d2d7a7e14b1c462bf955ac416400b918725eb9847c77acb35cb9479b2cb4", "bytes": 535812, "inspected": true},
+    {"path": "Downloads/Mounted_Crusader_Barding_R5_Turnaround.png", "sha256": "c3aa650b75dce7b7bf972af928db77951cb27be24b010eba0fc1068ee4046cf0", "bytes": 515927, "inspected": true},
+    {"path": "Downloads/Mounted_Crusader_Barding_R5_Mounted.png", "sha256": "361fc3ae115ff002bce5b128a5f98487693fa12b97fa3e7a53e1d38b1cf3ee73", "bytes": 286821, "inspected": true}
+  ],
+  "rounds_on_same_defect": 2,
+  "method_change": "Replace the expanding R4 neck-to-hem cone with a shoulder transition and vertical drape; longitudinal clasped neck opening rather than circumferential closure",
+  "motion_bake": false,
+  "sprite_export": false,
+  "installed": false,
+  "verdict": null
+}

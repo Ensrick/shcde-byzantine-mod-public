@@ -1,0 +1,5 @@
+- PROPOSED: reduced the forepart flare; the shoulder transition reaches its width early, then hangs vertically instead of widening toward the hem.
+- One centre-front seam continues from the free breast split up the throat, held closed by five small brass clasps; no added circumferential band or collar seam.
+- Removed the head print on a separate hood copy; rider/flank prints, deep dyes, saddle, weapons and source scenes retained. Three covered breast-tack islands masked on the derived copy only.
+- Both variants: 48 original meshes exact, rig/world delta0, one garment component, 31 closed lip pairs/26 free pairs, no cross-split edges or unweighted vertices; static cloth/body, lining and clasp triangle pairs0.
+- Four Downloads sheets inspected. Inherited hood join649 and retained tack791 triangle pairs remain; static fitting only, no native cloth rebake, atlas, installation or author approval.
