@@ -24,7 +24,9 @@ def src0(n,t):
 def src(n,t):return src0(n,min(t,82))
 RB=m['ragdoll']['handoff_frame']
 fidelity=0.;arm_after=0.
-for t in [i*.25 for i in range(int(RB*4)+1)]:   # the approved R4 until the ragdoll handoff
+# straps/kneelpush/impulse: the body blends from R4 into the rigid tip over RB-3..RB (build.py S0); R4 holds until then
+RF=RB-3 if m.get('variant') in ('straps','kneelpush','impulse') else RB
+for t in [i*.25 for i in range(int(RF*4)+1)]:   # the approved R4 until the ragdoll handoff
  scene.frame_set(int(t),subframe=t%1);bpy.context.view_layer.update()
  for n in body:
   # Compare rotations, not raw components: keyed quaternions may be non-unit (Blender normalizes them when posing).

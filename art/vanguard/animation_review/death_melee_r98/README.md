@@ -8,11 +8,12 @@ approved R90 walk scene. Source R4 `death_forward.json` is byte-identical to app
 
 ## Motion
 
-From frame 20, R4's guided Bullet trajectory on exactly matching rest bones (difference 0); not a new body
-simulation (frames 0-20: see Kneel rebuilt). The R90 sword carry is held through the kneel and blends into the source fall over
-frames 14-26. `verify.py`: every non-arm body bone (legs and pelvis from frame 20), and the arms after the blend, equal the R4
-source rotations at 329 quarter-frame samples (0.0 deg). Keyed quaternions on some toe bones are
-non-unit (also in R95); Blender normalizes them when posing, so the check compares rotation angles.
+Current candidate: the `straps` build (default; `manifest.json`). Frames 0-14 are the rebuilt kneel on R4's upper
+body (see Kneel rebuilt); from 14 the body blends into a forward tip and a new Vanguard ragdoll takes over at 17 (see
+Straps). `verify.py`: every non-arm body bone (legs and pelvis to frame 14 outside the rebuilt kneel) equals the R4
+source rotations at every quarter frame to the start of the handoff blend (0.0 deg). Keyed quaternions on some toe bones
+are non-unit (also in R95); Blender normalizes them when posing, so the check compares rotation angles. The earlier
+`ragdoll` build (R4 to frame 24, then the arms-first ragdoll below) is kept as `-ScriptArgs ragdoll`.
 
 ## Kneel rebuilt (frames 0-20)
 
@@ -34,7 +35,37 @@ The approved Hoplite R4 has the same onset. Rebuilt here:
 Rejected kneel passes: planting the toes at R4's instep-down kneel stood him on backward-pointing feet;
 R4's standing toe angle on the steeper standing foot put the toe tips 5 cm under the floor.
 
-## Ragdoll topple, arms first (from frame 24)
+## Straps: no pause at the knees, shield strapped to the arm (current)
+
+Author, 2026-10-06: "When his knees hit the ground, there's a visible pause, and his shield kinda pops off his arm in an
+odd fashion. Can we try some ragdoll physics after apply a reasonable force to the body to let it fall more natural and
+like the shield is strapped to the arm." Choice: "Straps give on impact".
+
+- Frames 0-15: the planted-feet kneel; the right hand reaches forward and down over 9-16. While he sinks each arm lifts
+  just enough (left up to 23 deg, right 5 deg, solved per quarter frame on the prop mesh) to keep the shield and sword
+  5 mm above the floor.
+- Frames 14-17: as the knees land (15) the body blends into a rigid forward tip about the knees, 0.9 m/s at head height,
+  and at 17 hands over to the Bullet ragdoll below (same bodies, limits and arm-first collision; heavier limbs, 80
+  substeps, 250 iterations). There is no kneeling hold: he keeps falling forward from the moment his knees touch.
+- Shield: strapped, it follows the forearm exactly until it first meets the ground (frame 18). There the straps give:
+  it tips outward 6 deg over that frame and drops on its own (Bullet, floor only), falls flat beside his left side and
+  gets R95's flat settle 26-46. It is not a ragdoll body, so it cannot lever the arm.
+- Sword: dropped flat as the ragdoll takes over (17), thrown to his right at 1.4 m/s. The build simulates nine throws
+  (0-90 deg back from his right, 0.8-2.0 m/s) in one world, each in its own collision group with the floor, and keeps
+  the first whose surface never intersects the baked body or the shield (straight right, 1.4 m/s); settle 25-45.
+- Head: helmet peak drop 2.3 m/s, rests 1.6 cm above the floor at 82, no rebound (reported, not gated).
+
+Rejected straps passes:
+1. Shove at frame 3 from standing (`impulse`): knees buckled under physics, but the standing body had no support beat.
+2. A non-rigid push displacement stretched joints; joint pivots taken at the wrong frame jerked the handoff.
+3. Props held through the kneel ended 18 cm (sword) and 15 cm (shield) under the floor and Bullet threw him 4 m.
+4. Shield as a ragdoll body: FIXED to the forearm it levered the arm overhead; a breakable strap broke at once or never;
+   once broken it launched out of the forearm. Released upright it balanced on its point; then rocked on its curve.
+5. Sword in the ragdoll with the hand: it lay through his arm (14 native phases). Tipped outward as it dropped, its
+   hilt levered up and it stood on its point (it is held nearly flat, 7 deg); dropped flat beside him, his arm and
+   helmet fell through it; thrown forward, it hit the still-strapped shield and flew 3.8 m.
+
+## Ragdoll topple, arms first (from frame 24; `ragdoll` build)
 
 Author, 2026-10-05/06: the head "hit[s] the ground so fast as he's falling. It makes for an awkward fall"; a
 retimed fall "no longer looks like he's ragdolling at all, it looks robotic"; choice: "Arms/shoulder land first".
@@ -56,7 +87,7 @@ Rejected: a speed-capped retime (robotic); a neck-only guide (38-70 deg of neck 
 a looser ragdoll without arm support (head 2.8-3.3 m/s, faster than R4); capsule bodies thinner than the armour and
 unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the body).
 
-## Equipment
+## Equipment (`ragdoll` build)
 
 - Shield: released as he sinks (frame 12), outward 1.4 m/s, guided +0.4 m outward over frames
   12-24 (as R95's shield), flat settle 24-44. It rocks once on its curved face (phases 14-16).
@@ -64,7 +95,7 @@ unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the bod
 - Bullet at 4x time resolution (every quarter-frame key simulated), sword and shield collide with
   each other and the floor. Scabbard: R95's belt-anchored floor fit. Blood: R96 pool and timing.
 
-## Rejected passes
+## Rejected passes (`ragdoll` build)
 
 1. Both props released at frame 21: the arm blend pulled the strapped shield into the skirt
    (phases 10-11) and the falling arm then cut through the dropped shield (phases 16-19).
@@ -74,15 +105,15 @@ unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the bod
 
 ## Checks (saved_checks.json, preservation.json)
 
-Floor minimum 4.0 mm over 169 half-frame samples; fingers 0; corpse hold 6.0e-7. No surface
-intersections of sword or shield with torso, helmet, legs, feet, arms or each other at any native
-phase (grip inside the fist while held excepted). Scabbard contacts reported, not gated. Original
+Straps build: floor minimum 4.0 mm over half-frame samples; fingers 0; corpse hold 6.6e-7; R4 fidelity 0.0 deg; no
+surface intersections of sword or shield with torso, helmet, legs, feet, arms or each other at any native phase (grip
+inside the fist to 3 frames after release excepted); every dropped prop's centre never rises after release. Scabbard contacts reported, not gated. Original
 meshes/materials/images/hierarchy and native rest rig equal R90. Not a continuous-collision certificate.
 
 ## Reproduce
 
-From the repository root with `../victory_dig_r70/run.ps1`: `build.py` on the R90 walk scene,
-`verify.py` and `render.py` on the saved scene, then `py -3 compose.py`.
-Output: `D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98/`.
+From the repository root with `../victory_dig_r70/run.ps1`: `build.py` on the R90 walk scene (
+`-ScriptArgs straps` is the default), `verify.py` and `render.py` on the saved scene, then `py -3 compose.py`.
+Output: `D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98/variant_straps/`.
 
 State: PROPOSED, author review pending; javelin kit to follow after review; not exported or installed.

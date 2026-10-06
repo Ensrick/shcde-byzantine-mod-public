@@ -26,12 +26,15 @@ data=next(iter(json.loads(source.read_text())['actions'].values()))
 receipt=json.loads((source.parent/'forward_build.json').read_text())
 assert receipt['physics']['engine']=='Blender 4.4 Bullet' and receipt['physics']['head_fall_m']>.65
 phases=json.loads((source.parent/'death_forward_phases.json').read_text())['meta']['phase_source_frames']
-VARIANT=(sys.argv[sys.argv.index('--')+1] if '--' in sys.argv and len(sys.argv)>sys.argv.index('--')+1 else 'ragdoll')
-assert VARIANT in ('kneelpush','impulse','ragdoll','r4soft'),VARIANT
+VARIANT=(sys.argv[sys.argv.index('--')+1] if '--' in sys.argv and len(sys.argv)>sys.argv.index('--')+1 else 'straps')
+assert VARIANT in ('straps','kneelpush','impulse','ragdoll','r4soft'),VARIANT
 # Default 'ragdoll' = the reviewed arms-first version. 'impulse' (shove from standing) and 'kneelpush' (shove at knee
 # contact, strapped shield) are unadopted 2026-10-06 experiments: joint separation under landing loads, the strapped
 # kite shield propping the body, whipping the arm overhead or (when held into the floor) launching the body.
-IMP=VARIANT in ('impulse','kneelpush')
+IMP=VARIANT in ('impulse','kneelpush','straps')
+# straps (author choice 2026-10-06, "Straps give on impact"): kneel, hand-off as the knees land with a gentle tip; the
+# shield is held to the forearm by a breakable FIXED joint that gives when the shield strikes the ground.
+KP=VARIANT in ('kneelpush','straps')
 out=Path('D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98')/('variant_'+VARIANT);out.mkdir(parents=True,exist_ok=True)
 rig=bpy.data.objects[m['rig']];scene=bpy.context.scene
 ac.play(rig,bpy.data.actions[m['action']]);scene.frame_set(1);bpy.context.view_layer.update()
@@ -186,7 +189,7 @@ TOE_PITCH=best[1];kneel_record['planted_toe_pitch_deg']=math.degrees(TOE_PITCH);
 # and like the shield is strapped to the arm." impulse: the ragdoll takes over at frame 3 with a forward shove (PUSH at
 # head height, scaled down to zero at the feet) and a small hip sag; knees buckle under physics, no scripted kneel or
 # pause. The shield is a body FIXED to the forearm; the sword drops at the blow; both collide with body and floor.
-RB={'impulse':3,'kneelpush':17}.get(VARIANT,24);RSIM_END=82;helm=bpy.data.objects['Vanguard_War_Helmet'];PUSH,SAG=1.2,.35
+RB={'impulse':3,'kneelpush':17,'straps':17}.get(VARIANT,24);STRAP_BREAK=10.;RSIM_END=82;helm=bpy.data.objects['Vanguard_War_Helmet'];PUSH,SAG=1.2,.35
 RSPEC={'pelvis':(.14,12),'spine_01':(.12,8),'spine_02':(.135,8),'spine_03':(.15,12),'neck_01':(.052,1),'Head':(.13,5)}
 for side in 'lr':
     for part,r,mass in [('clavicle',.045,.6),('upperarm',.06,2.5),('lowerarm',.047,1.5),('hand',.04,.5),('thigh',.079,7),('calf',.058,3.5),('foot',.041,1),('ball',.03,.25)]:RSPEC[f'{part}_{side}']=(r,mass)
@@ -204,11 +207,11 @@ DAMP_LIN=.3;DAMP_ANG={'neck_01':.9,'Head':.9};DAMP_ANG_DEFAULT=.5
 # Ragdoll run 6 review: the arms held him propped up through phase 20, so he settled flat in the compressed phases 21-24;
 # softer shoulders and elbows let them give way sooner.
 SPRING={'upperarm':(2.,.4),'lowerarm':(.8,.3),'neck_01':(8.,1.),'Head':(6.,.8)}
-REACH=(9,RB-1) if VARIANT=='kneelpush' else (16,RB-1);REACH_FWD,REACH_DOWN,REACH_OUT=.36,.36,.06
+REACH=(9,RB-1) if KP else (16,RB-1);REACH_FWD,REACH_DOWN,REACH_OUT=.36,.36,.06
 def reach(t):
     w=smooth(*REACH,t)
     if w<=0:return
-    for s_ in ('r' if VARIANT=='kneelpush' else 'lr'):
+    for s_ in ('r' if KP else 'lr'):
         up,lo_,ha=PB['upperarm_'+s_],PB['lowerarm_'+s_],PB['hand_'+s_]
         S_=W@up.head;side=(S_-(W@PB['spine_03'].head)).dot(lat);side=lat if side>=0 else -lat
         tgt=S_+fwd*REACH_FWD+Vector((0,0,-REACH_DOWN))+side*REACH_OUT
@@ -236,11 +239,11 @@ def arm_clear(t):
 def rag_pose(t):
     apply_source(t);shift_pelvis(DELTA)
     if t<KF:kneel(t)
-    if VARIANT in ('ragdoll','kneelpush'):reach(t)
-    if VARIANT=='kneelpush':arm_clear(t)
+    if VARIANT=='ragdoll' or KP:reach(t)
+    if KP:arm_clear(t)
 bw=lambda n:W@PB[n].matrix
 arm_record=None
-if VARIANT=='kneelpush':
+if KP:
     for side in 'lr':
         apply_source(10);shift_pelvis(DELTA);kneel(10);reach(10);z0=prop_low(side);arm_raise(side,math.radians(10))
         ARM_SIGN[side]=1. if prop_low(side)>z0 else -1.
@@ -311,7 +314,7 @@ for gi,(n,(radius,mass)) in enumerate(RSPEC.items()):
     rb=o.rigid_body;rb.mass=mass;rb.collision_shape=shape;rb.use_margin=True;rb.collision_margin=.002;rb.friction=.8;rb.restitution=0.
     rb.linear_damping=DAMP_LIN;rb.angular_damping=DAMP_ANG.get(n,DAMP_ANG_DEFAULT)
     o.rotation_mode='QUATERNION';o.hide_render=True;rag[n]=o;roff[n]=off
-PROPSRC=({'sword':'Vanguard_Sword'} if STRAP else {'shield':'Vanguard_Kite_Shield','sword':'Vanguard_Sword'}) if IMP else {}
+PROPSRC=({} if VARIANT=='straps' else {'sword':'Vanguard_Sword'} if STRAP else {'shield':'Vanguard_Kite_Shield','sword':'Vanguard_Sword'}) if IMP else {}
 for k,n_ in PROPSRC.items():
     src_=bpy.data.objects[n_];cl=sum((v.co for v in src_.data.vertices),Vector())/len(src_.data.vertices)
     mesh=bpy.data.meshes.new('R98 rag '+k);mesh.from_pydata([list(v.co-cl) for v in src_.data.vertices],[],[])
@@ -328,7 +331,7 @@ def tip(f):return T(PIVOT)@Matrix.Rotation(OMEGA*max(0,f-S0)/30,4,TIP_AXIS)@T(-P
 # Kneelpush run 1: a single hand-off frame gave Bullet no usable release velocity (head 5.5 m/s). Three frames again,
 # but the body holds its frame-RB pose and only tips rigidly, so the joints (anchored at S0) match it exactly at release.
 S0=RB-3
-PUSH=.8 if VARIANT=='kneelpush' else PUSH
+PUSH={'kneelpush':.8,'straps':.9}.get(VARIANT,PUSH)
 hk={n:{} for n in rag}
 if IMP:
     rag_pose(RB);PIVOT=((bw('foot_l').translation+bw('foot_r').translation) if VARIANT=='impulse' else (bw('calf_l').translation+bw('calf_r').translation))/2;head_h=bw('Head').translation.z-PIVOT.z;OMEGA=PUSH/head_h
@@ -380,7 +383,7 @@ for n in RSPEC:
             x_=lat_rb.copy();y_=u;x_=(x_-y_*x_.dot(y_)).normalized();z_=x_.cross(y_);q=Matrix((x_,y_,z_)).transposed().to_quaternion()
             flex=1 if ((Matrix.Rotation(math.radians(10),3,x_)@v)-v).dot(fwd)<0 else -1
             lim=[(-3,125) if flex>0 else (-125,3),(-3,3),(-3,3)]
-    elif n.startswith('upperarm'):q=body_frame(par);lim=[(-50,50),(-35,35),(-35,35)] if (n=='upperarm_l' and VARIANT=='kneelpush') else [(-80,80),(-50,50),(-60,60)]
+    elif n.startswith('upperarm'):q=body_frame(par);lim=[(-50,50),(-35,35),(-35,35)] if (n=='upperarm_l' and KP) else [(-80,80),(-50,50),(-60,60)]
     elif n.startswith('thigh'):q=body_frame(par);lim=[(-90,90) if IMP else HIP,(-12,12),(-10,10)]
     elif n.startswith('foot') and IMP:lim=[(-50,50),(-15,15),(-15,15)]
     elif n.startswith(('hand','foot')):lim=[(-15,15),(-10,10),(-12,12)]
@@ -390,7 +393,7 @@ for n in RSPEC:
     elif n.startswith('spine_'):q=body_frame(par);lim=[SPINE_FLEX[n],(-4,4),(-4,4)]
     elif n.startswith('clavicle_'):lim=[(-8,8),(-6,6),(-6,6)]
     sp_=SPRING.get(n.split('_')[0] if n.startswith(('upperarm','lowerarm')) else n)
-    if n=='upperarm_l' and VARIANT=='kneelpush':sp_=(3.5,.7)   # kneelpush run 4: the strapped shield whipped the loose arm
+    if n=='upperarm_l' and KP:sp_=(3.5,.7)   # kneelpush run 4: the strapped shield whipped the loose arm
     e=joint(par,n,bwS(n).translation,q,lim,sp_)
     if n.startswith('calf_') and VARIANT=='ragdoll':
         # (kneelpush run 2: forcing the knees open from an upright tucked-toe kneel threw the body, head 9.5 m/s)
@@ -400,6 +403,16 @@ if 'shield' in rag:
     e=bpy.data.objects.new('R98 rag strap shield',None);rag_col.objects.link(e);e.location=bwS('lowerarm_l').translation;e.hide_render=True
     bpy.context.view_layer.objects.active=e;bpy.ops.rigidbody.constraint_add();c=e.rigid_body_constraint
     c.type='FIXED';c.object1=rag['lowerarm_l'];c.object2=rag['shield'];c.disable_collisions=True;c.use_override_solver_iterations=True;c.solver_iterations=100;rag_joints.append(e)
+    if VARIANT=='straps':
+        # straps run 3-4: kneeling, the kite shield's point rests on the ground; held unbreakable past release it levered the
+        # arm overhead as he pitched forward. Breakable from the start: the point taking his weight is the impact that
+        # makes the straps give, and the shield topples on its own.
+        c.use_breaking=True;c.breaking_threshold=STRAP_BREAK
+        # straps run 5: once the strap broke, its collision exclusion went with it and the forearm, nested in the shield's
+        # hollow, blasted the shield into the air. A separate permanent no-collide keeps them apart after the break.
+        e2=bpy.data.objects.new('R98 rag nocollide lowerarm_l shield',None);rag_col.objects.link(e2);e2.hide_render=True
+        bpy.context.view_layer.objects.active=e2;bpy.ops.rigidbody.constraint_add();c2=e2.rigid_body_constraint
+        c2.type='GENERIC';c2.object1=rag['lowerarm_l'];c2.object2=rag['shield'];c2.disable_collisions=True;rag_joints.append(e2)
 import bmesh
 from mathutils.bvhtree import BVHTree
 def hull_tree(o):
@@ -427,6 +440,11 @@ RAGT={}
 for f in range(S0,RSIM_END+1):
     setf(f);dg=bpy.context.evaluated_depsgraph_get();RAGT[f]={n:o.evaluated_get(dg).matrix_world@roff[n].inverted() for n,o in rag.items()}
 head_drop=[(RAGT[f]['Head'].translation.z-RAGT[f+1]['Head'].translation.z)*30 for f in range(RB,RSIM_END)]
+strap_broke=None
+if 'shield' in RAGT[S0]:
+    fit0=RAGT[S0]['lowerarm_l'].inverted()@RAGT[S0]['shield'].translation
+    strap_broke=next((f for f in range(S0,RSIM_END+1) if ((RAGT[f]['lowerarm_l']@fit0)-RAGT[f]['shield'].translation).length>.02),None)
+    print('## R98 strap gives at frame',strap_broke,flush=True)
 # Joint gaps in the simulation itself: the child's head in its parent's frame should stay where it was at S0.
 joint_gap={}
 for n in RSPEC:
@@ -500,7 +518,7 @@ kneel_lift=0.;kneel_dips=[];rag_lift=0.;rag_dips=[]
 for t in times:
     apply_source(t);shift_pelvis(DELTA)
     if t<KF:kneel(t)
-    if VARIANT=='kneelpush' and t<=RB:reach(t);arm_clear(t)
+    if KP and t<=RB:reach(t);arm_clear(t)
     if VARIANT=='ragdoll':
         if t<=RB:reach(t)
         else:rag_apply(t)
@@ -548,11 +566,86 @@ held=lambda k,t:(setf(t),rig.matrix_world@rig.pose.bones[names[k][1]].matrix@mou
 SUB=4;SIDE={'shield':1,'sword':-1};MASS={'shield':3,'sword':1.3};SPEED={'shield':1.4,'sword':1.2}
 ROLL={'shield':4,'sword':4};ANGDAMP={'shield':.65,'sword':.65};GUIDE={'shield':(.4,12,24)}
 if IMP:
-    REL={'shield':None,'sword':RB};samples={};floor_lift={}
+    REL={'shield':None,'sword':RB};samples={};floor_lift={};strap_record=None
+    if VARIANT=='straps':
+        # straps run 7 (author choice "Straps give on impact"): the shield is strapped (follows the forearm exactly) until
+        # its first ground contact, then the straps give: a separate Blender 4.4 Bullet drop from that frame, starting
+        # with the forearm's motion (kinematic over the two frames before), at 4x time resolution, floor only.
+        TC=next((f for f in range(RB+1,RSIM_END+1) if min((held('shield',f)@v).z for v in localcoords['shield'])<=0.),RSIM_END)   # first frame the strapped shield meets the ground
+        # straps runs 11-14: held nearly flat (7 deg), any outward tip levered the sword's hilt up and stood it on its point
+        # (63 deg); dropped flat beside him his right arm and helmet fell through it (frames 28-40), and thrown forward it
+        # toppled into the still-strapped shield (kinematic), which batted it 3.8 m up. Each prop drops in its own
+        # collision group (floor only, so nothing kinematic can bat it); the sword is dropped flat (no tip) and the build
+        # simulates several throws to his right and back in one world, keeping the first that never intersects the
+        # baked body or the shield.
+        SCAN=[(0,.8),(30,.8),(60,.8),(0,1.4),(30,1.4),(60,1.4),(90,1.),(-30,1.2),(45,2.)]
+        DROP={'shield':dict(prop='shield',at=TC,speed=0.,tip=6.,out=None)}
+        for i_,(ang,spd) in enumerate(SCAN):
+            dr_=(lat_rb*math.cos(math.radians(ang))-fwd*math.sin(math.radians(ang)));dr_.z=0;DROP['sword%d'%i_]=dict(prop='sword',at=RB,speed=spd,tip=0.,out=dr_.normalized(),angle_deg=ang)
+        dprox={};doff={}
+        for gi_,(k,dk) in enumerate(DROP.items()):
+            pr_=dk['prop'];sc_=localcoords[pr_];cen=sum(sc_,Vector())/len(sc_);doff[k]=Matrix.Translation(cen);Tk=dk['at']
+            mesh=bpy.data.meshes.new('R98 '+k+' drop collider');mesh.from_pydata([list(v-cen) for v in sc_],[],[])
+            sp=bpy.data.objects.new('R98 '+k+' drop',mesh);scene.collection.objects.link(sp);sp.matrix_world=held(pr_,Tk-2)@doff[k]
+            bpy.context.view_layer.objects.active=sp;bpy.ops.rigidbody.object_add();sp.rotation_mode='QUATERNION';rb=sp.rigid_body
+            rb.collision_shape='CONVEX_HULL';rb.mass={'shield':3,'sword':1.3}[pr_];rb.friction=.9;rb.restitution=.01;rb.linear_damping=.45;rb.angular_damping=.3;rb.use_margin=True;rb.collision_margin=.002
+            rb.collision_collections=[j_==gi_ for j_ in range(20)]
+            # straps run 9: released upright on its point the shield balanced for ~1 s; it tips outward (away from the
+            # body) about its lowest point over the last kinematic frame.
+            out_=dk['out'] or (held(pr_,Tk)@cen)-bw('pelvis').translation;out_=out_.copy();out_.z=0;out_.normalize()
+            tax=Vector((0,0,1)).cross(out_).normalized()
+            pk={};last=None
+            for P in range(SUB*(Tk-2),SUB*Tk+1):
+                # straps run 8: the forearm path dips under the floor before contact; unclamped keys started the drop inside it
+                Mh=held(pr_,P/SUB);Mh.translation.z+=max(0,.004-min((Mh@v).z for v in sc_))
+                if P>SUB*(Tk-1):
+                    x_=(P-SUB*(Tk-1))/SUB;low_=min((Mh@v for v in sc_),key=lambda q_:q_.z)
+                    Mh=T(out_*dk['speed']*x_/30)@T(low_)@Matrix.Rotation(math.radians(dk['tip'])*x_,4,tax)@T(-low_)@Mh
+                    Mh.translation.z+=max(0,.004-min((Mh@v).z for v in sc_))
+                loc,q,sc=(Mh@doff[k]).decompose()
+                if last:q.make_compatible(last)
+                last=q.copy();put(pk,'location',loc,P);put(pk,'rotation_quaternion',q,P);put(pk,'scale',sc,P)
+            ac.write_keys('R98 '+k+' release',sp,pk);rb.kinematic=True;sp.keyframe_insert('rigid_body.kinematic',frame=SUB*Tk-1);rb.kinematic=False;sp.keyframe_insert('rigid_body.kinematic',frame=SUB*Tk);dprox[k]=sp
+        bpy.ops.mesh.primitive_cube_add(size=2,location=(0,0,-.25));fl=bpy.context.object;fl.scale=(6,6,.25);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);bpy.ops.rigidbody.object_add();fl.rigid_body.type='PASSIVE';fl.rigid_body.friction=.9;fl.hide_render=True
+        fl.rigid_body.collision_collections=[True]*20
+        P0=SUB*(min(d['at'] for d in DROP.values())-2)
+        wd=scene.rigidbody_world;wd.substeps_per_frame=20;wd.solver_iterations=100;wd.time_scale=1/SUB;wd.point_cache.frame_start=P0;wd.point_cache.frame_end=SUB*82
+        STRJ={k:{} for k in DROP}
+        for P in range(P0,SUB*82+1):
+            setf(P);dg=bpy.context.evaluated_depsgraph_get()
+            for k,sp in dprox.items():STRJ[k][P]=sp.evaluated_get(dg).matrix_world@doff[k].inverted()
+        for sp in list(dprox.values())+[fl]:bpy.data.objects.remove(sp,do_unlink=True)
+        bpy.ops.rigidbody.world_remove()
+        drop_rise={k:max((STRJ[k][P]@cen_).z for P in range(SUB*DROP[k]['at'],SUB*82+1))-(STRJ[k][SUB*DROP[k]['at']]@cen_).z for k,cen_ in ((k,sum(localcoords[DROP[k]['prop']],Vector())/len(localcoords[DROP[k]['prop']])) for k in DROP)}
+        # surface intersections of each sword throw with the baked body meshes and the shield (verify.py's test, every frame)
+        BODYM=('Vanguard_Fantasy_Scale_Torso_Skirt_R17','Vanguard_War_Helmet','Male_Peasant_Legs','Male_Peasant_Feet','Male_Peasant_Arms')
+        def wtree(o_,dg_):
+            e_=o_.evaluated_get(dg_);me_=e_.to_mesh();M_=e_.matrix_world;tr_=BVHTree.FromPolygons([M_@v.co for v in me_.vertices],[list(f_.vertices) for f_ in me_.polygons],all_triangles=False);e_.to_mesh_clear();return tr_
+        polys_={k_:[list(f_.vertices) for f_ in copies[k_].data.polygons] for k_ in copies}
+        ptree=lambda pr_,M_:BVHTree.FromPolygons([M_@v for v in localcoords[pr_]],polys_[pr_],all_triangles=False)
+        hits_={k:0 for k in DROP if k!='shield'}
+        for f in range(RB,83):
+            setf(f);dg=bpy.context.evaluated_depsgraph_get();bt_=[wtree(bpy.data.objects[n_],dg) for n_ in BODYM]
+            Msh=held('shield',f) if f<TC else STRJ['shield'][SUB*f]
+            st_=ptree('shield',Msh)
+            for k in hits_:
+                # as verify.py: the grip is inside the fist until 3 frames after the release
+                tr_=ptree('sword',STRJ[k][SUB*f]);hits_[k]+=sum(len(tr_.overlap(t_)) for i_,t_ in enumerate(bt_+[st_]) if not (BODYM[i_:i_+1]==('Male_Peasant_Arms',) and f<RB+3))
+        ok_=[k for k in hits_ if hits_[k]==0 and drop_rise[k]<.05]
+        pick=ok_[0] if ok_ else min(hits_,key=lambda k:(hits_[k],drop_rise[k]))
+        print('## R98 sword scan',json.dumps({k:dict(angle_deg=DROP[k]['angle_deg'],speed=DROP[k]['speed'],hits=hits_[k],rise=round(drop_rise[k],3)) for k in hits_}),'pick',pick,flush=True)
+        assert drop_rise['shield']<.05 and drop_rise[pick]<.05,drop_rise
+        SPEED={'shield':0.,'sword':DROP[pick]['speed']};ROLL={'shield':6.,'sword':0.};ANGDAMP={'shield':.3,'sword':.3};GUIDE={}   # manifest record
+        STRJ['sword']=STRJ[pick];sword_throw=dict(angle_back_from_right_deg=DROP[pick]['angle_deg'],speed_mps=DROP[pick]['speed'],scan_hits=hits_[pick])
+        REL['sword']=RB
+        REL['shield']=TC;strap_record=dict(gave_at_frame=TC,method='follows the baked forearm until first ground contact, then a separate Bullet drop',sword_throw=sword_throw)
+        print('## R98 straps give at',TC,'sword drops at',RB,flush=True)
     for k in copies:
         rows=[];lf=[]
         for t in times:
-            if t<S0 or (k=='shield' and STRAP):matrix=held(k,t)
+            if t<S0 or (k=='shield' and STRAP) or (VARIANT=='straps' and t<REL[k]):matrix=held(k,t)
+            elif VARIANT=='straps':
+                P_=min(t,82)*SUB;a_=int(P_);b_=min(a_+1,SUB*82);la,qa,sa=STRJ[k][a_].decompose();lb,qb,sb=STRJ[k][b_].decompose();matrix=Matrix.LocRotScale(la.lerp(lb,P_-a_),qa.slerp(qb,P_-a_),sa.lerp(sb,P_-a_))
             else:
                 f_=min(t,RSIM_END);a_=int(f_);b_=min(a_+1,RSIM_END);la,qa,sa=RAGT[a_][k].decompose();lb,qb,sb=RAGT[b_][k].decompose()
                 matrix=Matrix.LocRotScale(la.lerp(lb,f_-a_),qa.slerp(qb,f_-a_),sa.lerp(sb,f_-a_))
@@ -608,7 +701,7 @@ else:
     bpy.ops.rigidbody.world_remove()
 settle={}
 for k,rows in samples.items():
-    if IMP:
+    if IMP and VARIANT!='straps':
         pk={};last=None
         for i,matrix in enumerate(rows):
             loc,q,s_=matrix.decompose()
@@ -616,7 +709,7 @@ for k,rows in samples.items():
             last=q.copy();put(pk,'location',loc,i*.25);put(pk,'rotation_quaternion',q,i*.25);put(pk,'scale',s_,i*.25)
         ac.write_keys('Vanguard_R98_'+k+'_Ragdoll',copies[k],pk);continue
     # Run 4: the curved shield rolled back onto its edge at phases 15-16; settle from 12 frames after release (R95: 20).
-    SETTLE=(REL[k]+12,REL[k]+32)
+    SETTLE=(REL[k]+8,REL[k]+28) if VARIANT=='straps' else (REL[k]+12,REL[k]+32)   # straps run 10: the loose shield rocked on its curve
     coords=localcoords[k];arr=np.asarray([list(v) for v in coords]);vals,axes=np.linalg.eigh(np.cov(arr.T));normal=Vector(axes[:,0])
     ref=rows[int(SETTLE[0]*4)];baseq=ref.to_quaternion();wn=baseq@normal;targetq=wn.rotation_difference(Vector((0,0,1 if wn.z>=0 else -1)))@baseq
     target=Matrix.LocRotScale(rows[82*4].translation.copy(),targetq,rows[82*4].to_scale());target.translation.z+=.004-min((target@v).z for v in coords)
@@ -675,11 +768,11 @@ scene.frame_start=0;scene.frame_end=112;setf(0)
 dest=out/'vanguard_melee_death_r98.blend';bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
 manifest=dict(scene=str(dest),sha256=sha(dest),rig=rig.name,action=action.name,kit='sword_shield_default',source_scene=m['scene'],source_sha256=m['sha256'],source_pose_frame=1,
     physics_source=str(source),physics_source_sha256=sha(source),physics_receipt_sha256=sha(source.parent/'forward_build.json'),physics_approval='Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a',
-    body_method=('Frames 0-15: planted-feet kneel (toes planted, heels rise onto tucked toes, knees forward and down, hips only go down). At frame 15, as the knees reach the floor, a forward shove (1.0 m/s at head height, a rigid tip about the knees) hands the body to a new Blender 4.4 Bullet ragdoll of the Vanguard (22 mesh-hull bodies, self-collision, sprung shoulders/elbows/neck, no restitution). Shield fixed to the forearm (strapped); sword dropped at the shove; both simulated with the body.' if VARIANT=='kneelpush' else None) or ('Frames 0-3: standing start of the planted-feet stance. From frame 3: a forward shove (1.2 m/s at head height, scaled to zero at the feet, 0.35 m/s hip sag) hands the body to a new Blender 4.4 Bullet ragdoll of the Vanguard (22 mesh-hull bodies, self-collision, sprung shoulders/elbows/neck, no restitution); knees buckle under physics. Shield fixed to the forearm (strapped); sword dropped at the blow; both simulated with the body.' if IMP else None) or 'Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). Frames 20-24: R4 kneeling support beat on exactly matching rest bones, shifted so the start sits where R4 starts. From frame 24: new Blender 4.4 Bullet ragdoll of the Vanguard from that kneel (R4 bodies and masses; looser spine and hips, damped neck/head, no restitution). R90 sword carry blended into the source over frames 14-26 up to the handoff.',kneel=kneel_record,**({'ragdoll':dict(rag_record,max_floor_lift_after_handoff_m=rag_lift,floor_dips=rag_dips[:30],bone_reconstruction_max_m=RECON[0],bone_reconstruction_by_bone={k:[round(v[0],4),v[1]] for k,v in RECON_BONE.items()})} if VARIANT in ('ragdoll','impulse','kneelpush') else {'soft_head':dict(soft_record,phi_deg_by_quarter_frame={str(k):math.degrees(v) for k,v in SOFT_PHI.items()})}),
+    body_method=('Frames 0-14: planted-feet kneel (toes planted, heels rise onto tucked toes, knees forward and down, hips only go down); the right arm reaches forward and down over frames 9-16 and each arm lifts just enough to keep its prop 5 mm above the floor. Over frames 14-17, as the knees reach the floor (15), the body blends into a rigid forward tip about the knees (0.9 m/s at head height) and at frame 17 hands over to a new Blender 4.4 Bullet ragdoll of the Vanguard (22 mesh-hull bodies, self-collision, sprung shoulders/elbows/neck, no restitution); no pause at the knees. Shield and sword are not ragdoll bodies.' if VARIANT=='straps' else None) or ('Frames 0-15: planted-feet kneel (toes planted, heels rise onto tucked toes, knees forward and down, hips only go down). At frame 15, as the knees reach the floor, a forward shove (1.0 m/s at head height, a rigid tip about the knees) hands the body to a new Blender 4.4 Bullet ragdoll of the Vanguard (22 mesh-hull bodies, self-collision, sprung shoulders/elbows/neck, no restitution). Shield fixed to the forearm (strapped); sword dropped at the shove; both simulated with the body.' if VARIANT=='kneelpush' else None) or ('Frames 0-3: standing start of the planted-feet stance. From frame 3: a forward shove (1.2 m/s at head height, scaled to zero at the feet, 0.35 m/s hip sag) hands the body to a new Blender 4.4 Bullet ragdoll of the Vanguard (22 mesh-hull bodies, self-collision, sprung shoulders/elbows/neck, no restitution); knees buckle under physics. Shield fixed to the forearm (strapped); sword dropped at the blow; both simulated with the body.' if IMP else None) or 'Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). Frames 20-24: R4 kneeling support beat on exactly matching rest bones, shifted so the start sits where R4 starts. From frame 24: new Blender 4.4 Bullet ragdoll of the Vanguard from that kneel (R4 bodies and masses; looser spine and hips, damped neck/head, no restitution). R90 sword carry blended into the source over frames 14-26 up to the handoff.',kneel=kneel_record,**({'ragdoll':dict(rag_record,max_floor_lift_after_handoff_m=rag_lift,floor_dips=rag_dips[:30],bone_reconstruction_max_m=RECON[0],bone_reconstruction_by_bone={k:[round(v[0],4),v[1]] for k,v in RECON_BONE.items()})} if VARIANT in ('ragdoll','impulse','kneelpush','straps') else {'soft_head':dict(soft_record,phi_deg_by_quarter_frame={str(k):math.degrees(v) for k,v in SOFT_PHI.items()})}),
     arm_blend_frames=list(ARM),rest_max_difference=max(rest.values()),body_floor_max_lift_m=max(lifts),
-    equipment_method='Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
-    prop_release_frames=REL,prop_release_speed_mps=SPEED,prop_release_roll_deg_per_frame=ROLL,prop_angular_damping=ANGDAMP,prop_outward_guide=GUIDE,prop_floor_max_lift_m=floor_lift,equipment_settle=settle,native_phase_source_frames=phases,raw_render_root=str(out),blood=dict(object=pool.name,from_r96=True,lobes=LOBES),
+    equipment_method='Shield strapped: follows the baked forearm exactly until its first ground contact (frame 18), then the straps give: tipped outward 6 deg over the last kinematic frame and dropped. Sword dropped flat at the handoff (frame 17), thrown to his right at 1.4 m/s (the first of 9 scanned throws with no surface intersection with the baked body or the shield). Each a separate Blender 4.4 Bullet drop at 4x time resolution (20 substeps, 100 iterations), floor only, in its own collision group; R95 flat settle 8-28 frames after release. Scabbard: R95 belt-anchored floor fit.' if VARIANT=='straps' else 'Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
+    prop_release_frames=REL,strap=strap_record if IMP else None,prop_release_speed_mps=SPEED,prop_release_roll_deg_per_frame=ROLL,prop_angular_damping=ANGDAMP,prop_outward_guide=GUIDE,prop_floor_max_lift_m=floor_lift,equipment_settle=settle,native_phase_source_frames=phases,raw_render_root=str(out),blood=dict(object=pool.name,from_r96=True,lobes=LOBES),
     status='PROPOSED; pending checks and complete review; not exported or installed',author_review='pending')
 manifest['variant']=VARIANT
-(HERE/('manifest.json' if VARIANT=='ragdoll' else f'manifest_{VARIANT}.json')).write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+(HERE/('manifest.json' if VARIANT=='straps' else f'manifest_{VARIANT}.json')).write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 print('## R98 melee death saved',manifest['sha256'],'rest',max(rest.values()),'lift',max(lifts),flush=True)

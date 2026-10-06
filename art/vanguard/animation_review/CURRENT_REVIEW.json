@@ -3252,19 +3252,19 @@
     "native_export_migration_done": false
   },
   "melee_death_r98": {
-    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_ragdoll\\vanguard_melee_death_r98.blend",
-    "sha256": "d588b152e0d42f0c213869e51feaf0f3976e89ddd8c90ad2494bd6c0b9c502df",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
+    "sha256": "8d508c01fb13376d48f962e3981b32a05650e005a8bb23b7656fcbb5f17e610e",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
     "kit": "sword_shield_default",
     "manifest": "death_melee_r98/manifest.json",
     "native_blocks": "Backward death without arrow 1944-2135 and forward death 2172-2363 (Hoplite precedent: R4 fills both non-arrow blocks)",
-    "status": "PROPOSED: planted-feet kneel, arms reach as he sinks, then a new Vanguard ragdoll from frame 24 in which hands and forearms land first and the head settles on the arms (author choice: arms/shoulder first); sword kit, R96 blood; checks pass; author review pending. Not exported or installed.",
+    "status": "PROPOSED: planted-feet kneel; as the knees land (15) he keeps tipping forward into a new Vanguard ragdoll from frame 17 (no pause at the knees), arms first; the shield stays strapped to the forearm until it meets the ground (18), then the straps give and it drops flat beside him; the sword drops flat to his right at 17 (author choice: straps give on impact); sword kit, R96 blood; checks pass; author review pending. Not exported or installed.",
     "author_review": "pending",
     "preview_gifs": [
-      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_ragdoll\\review\\vanguard_melee_death_front_quarter_r98.gif",
-      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_ragdoll\\review\\vanguard_melee_death_side_r98.gif",
-      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_ragdoll\\review\\vanguard_melee_death_rear_quarter_r98.gif"
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\review\\vanguard_melee_death_front_quarter_r98.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\review\\vanguard_melee_death_side_r98.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\review\\vanguard_melee_death_rear_quarter_r98.gif"
     ],
     "installed_in_game": false,
     "native_export_migration_done": false
