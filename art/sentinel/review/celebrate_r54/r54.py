@@ -182,6 +182,56 @@ def fit_into(sen):
     print('R54 FIT V short', short, 'elbow bend', bend, flush=True)
 
 
+# Fist targets from each shoulder (armature space: x out to his side, -y forward, +z up),
+# mirrored per side. Arms lift out to the side; wrists keep R39's pose throughout.
+ARC = {2: (0.33, -0.10, -0.28), 3: (0.44, -0.10, -0.02), 4: (0.36, -0.06, 0.27), 12: (0.22, -0.05, 0.46)}
+POLES = {2: (1.0, 0.15, -0.7), 3: (1.0, 0.2, -0.7), 4: (1.0, 0.25, -0.6), 12: (1.0, 0.4, -0.3)}
+
+
+def lerp3(a_, b_, t):
+    return tuple(x + (y - x) * t for x, y in zip(a_, b_))
+
+
+def fit2():
+    """Natural raise: each arm solved to a fist target per phase; wrists never turn."""
+    sen = belt.setup()
+    rig = sen.rig
+    Pose = belt.a.c.br.Pose
+    rest39 = basis_at(sen, 'Sentinel_Alert_Idle_R39', 1)
+    digits = {n: Matrix(a.MOUNT['basis'][n]) for n in sen.digits if n in a.MOUNT['basis']}
+    base = dict(rest39)
+    base.update({n: m.copy() for n, m in digits.items()})
+    rows, info = [], []
+    for k in range(1, 13):
+        b = dict(base)
+        lift = ease((k - 1) / 11)
+        for n, deg in (('spine_02', CHEST_LIFT / 2), ('spine_03', CHEST_LIFT / 2), ('Head', HEAD_LIFT)):
+            b[n] = b[n] @ Quaternion(Vector((1, 0, 0)), math.radians(-deg * lift)).to_matrix().to_4x4()
+        q = Pose(rig).fk(b)
+        rec = {'phase': k}
+        if k > 1:
+            if k <= 4:
+                tgt, pole = ARC[k], POLES[k]
+            else:
+                t = ease((k - 4) / 8)
+                tgt, pole = lerp3(ARC[4], ARC[12], t), lerp3(POLES[4], POLES[12], t)
+            for side, sx in (('r', -1.0), ('l', 1.0)):
+                hand_local = b['hand_' + side].copy()
+                sh = q.head('upperarm_' + side)
+                target = sh + Vector((sx * tgt[0], tgt[1], tgt[2]))
+                pv = Vector((sx * pole[0], pole[1], pole[2]))
+                short, bend = belt.a.c.br.hinge_limb(q, 'upperarm_' + side, 'lowerarm_' + side, target, pv,
+                                                     sen.signs['upperarm_' + side])
+                rec[side] = {'short_m': short, 'elbow_bend_deg': bend}
+                q = Pose(rig).fk({**clean(q.basis()), 'hand_' + side: hand_local})
+        rows.append(clean(q.basis()))
+        info.append(rec)
+    write('fitted.json', {'basis': rows, 'method': 'fit2: per-phase two-bone IK fist targets, wrists kept at R39',
+                          'arc': ARC, 'poles': POLES, 'chest_lift_deg': CHEST_LIFT, 'head_lift_deg': HEAD_LIFT,
+                          'phases': info})
+    print('R54 FIT2', [(r['phase'], {s: round(r[s]['elbow_bend_deg']) for s in 'lr' if s in r}) for r in info], flush=True)
+
+
 def keys():
     sen = belt.setup()
     rig = sen.rig
@@ -271,11 +321,17 @@ def check():
         bh = bow_hits(sen, f, objs)
         hits, regions = a.a.totals(sen, sel, allowed)
         arm = {s: {n: v for n, v in regions[s]['surface_pairs'].items() if v} for s in 'lr'}
-        out.append({'phase': k, 'bow': bh, 'arm_body_hits': hits, 'arm_regions': arm})
-        print('R54 CHECK', k, 'bow', bh, 'arms', hits, arm, flush=True)
+        # Joint sanity: wrist relative to the forearm and its change from R39 (no impossible turns).
+        wrist = {}
+        for s_ in 'lr':
+            rel = rows[k - 1]['hand_' + s_].to_quaternion()
+            rel0 = rows[0]['hand_' + s_].to_quaternion()
+            wrist[s_] = round(math.degrees(rel0.rotation_difference(rel).angle), 1)
+        out.append({'phase': k, 'bow': bh, 'arm_body_hits': hits, 'arm_regions': arm, 'wrist_change_from_r39_deg': wrist})
+        print('R54 CHECK', k, 'bow', bh, 'arms', hits, arm, 'wrist change', wrist, flush=True)
     write('contacts.json', {'rows': out, 'coverage': '12 native phases; bow and string vs body, helmet, arms, quiver, '
                                                      'strap, shield; arm/body checker with seam permissions.'})
 
 
 if __name__ == '__main__':
-    {'fit': fit, 'keys': keys, 'check': check, 'tune': tune, 'clips': clips}[sys.argv[sys.argv.index('--') + 1]]()
+    {'fit': fit, 'fit2': fit2, 'keys': keys, 'check': check, 'tune': tune, 'clips': clips}[sys.argv[sys.argv.index('--') + 1]]()

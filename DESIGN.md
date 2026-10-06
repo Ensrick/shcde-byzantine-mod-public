@@ -759,3 +759,5 @@ Sentinel belt axe, 2026-10-05 (author): "That axe also needs to hang from his be
 Sentinel belt axe review, 2026-10-05 (author, on R52): "The axe position needs to be closer to the quiver"; "I think the axe is too big too" / "Make it smaller". The axe size applies to both the belt carry and the melee chop.
 
 Sentinel axe size and horizontal swing, 2026-10-05: after the size comparison and three belt positions the author said "Excellent, now a horizontal swing, we have done this too for the vanguard". The axe is 75% of its earlier size (about 60 cm) in hand and on the belt; the belt position choice is still open. The Sentinel's second melee attack is the Vanguard's accepted R69 horizontal cut carried over with his axe and round shield (review R53).
+
+Sentinel celebrate, 2026-10-05: the author rejected the first R54 cheer ("what the heck is that animation? He's shoving his hand around and into his back"): its bow hand turned about 270 deg at the wrist and its arm path came from the look-2 cheer. Rebuilt with the arms lifting out to the sides into a V, wrists unchanged from the relaxed idle, bow held level overhead.
