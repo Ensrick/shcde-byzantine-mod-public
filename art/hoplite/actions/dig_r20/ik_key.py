@@ -214,11 +214,11 @@ for s_ in 'lr':
              end_rot=Matrix.Rotation(math.radians(P.get('foot_yaw_' + s_, 0)), 3, 'Z') @ foot_rot, twist_share=0.0)
 targets = {}
 for s_ in 'lr':
-    rolls = range(-90, 91, 10) if P.get('auto_roll_' + s_) else [P.get('grip_roll_' + s_, 0.0)]
+    rolls = range(-180, 180, 10) if P.get('auto_roll_' + s_) else [P.get('grip_roll_' + s_, 0.0)]
     best = None
     for roll in rolls:
         Mh, thumb, palm_up, ok = make_grip(s_, roll)
-        if not ok or (s_ == 'r' and palm_up > -0.15) or (s_ == 'l' and palm_up < 0.15):
+        if (s_ == 'r' and palm_up > P.get('right_palm_up_max', -0.15)) or (s_ == 'l' and palm_up < 0.15):
             continue
         two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, Mh.translation, Vector(P['pole_' + s_]),
                  end_rot=Mh.to_3x3(), twist_share=P.get('twist_share', 0.5))
