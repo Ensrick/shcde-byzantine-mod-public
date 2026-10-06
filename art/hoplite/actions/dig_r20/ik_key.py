@@ -76,8 +76,8 @@ pb['pelvis'].location = Vector(pb['pelvis'].location)  # keep
 pel = pb['pelvis']
 pel.matrix = W.inverted() @ (Matrix.Translation(Vector(P['pelvis_offset'])) @ (W @ pel.matrix))
 bpy.context.view_layer.update()
-side = Vector((1, 0, 0))
 world_rot('pelvis', (0, 0, 1), P.get('turn_deg', 0))
+side = Matrix.Rotation(math.radians(P.get('turn_deg', 0)), 3, 'Z') @ Vector((1, 0, 0))   # bend about the TURNED body's side axis
 world_rot('pelvis', side, P['pelvis_bend_deg'])
 for n, d in zip(('spine_01', 'spine_02', 'spine_03'), P['spine_bend_deg']):
     world_rot(n, side, d)
