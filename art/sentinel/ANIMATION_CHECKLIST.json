@@ -120,10 +120,13 @@
       "id": "celebrate",
       "label": "Celebration",
       "slots": "640-687; code requests 643-690",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "author_approved_3d",
       "historical_action": null,
       "historical_evidence": "art/sentinel/celebrate_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
+      "review": "review/celebrate_r54",
+      "approval": "review/celebrate_r54/approval.json",
+      "author_words": "Good! Next"
     },
     {
       "id": "ladder_up",
@@ -190,7 +193,7 @@
     "death_melee",
     "death_arrow"
   ],
-  "next_required_review": "celebrate",
+  "next_required_review": "ladder_up",
   "excluded": [
     {
       "date": "2026-10-05",

@@ -1,4 +1,6 @@
-# Sentinel R54 celebrate: PROPOSED, author review pending
+# Sentinel R54 celebrate: 3D-APPROVED 2026-10-05 (fit2)
+
+Author: "Good! Next". Receipt: [approval.json](approval.json).
 
 The Archer celebrate block (640-687: 12 phases x 4 facings) plays
 `art/sentinel/celebrate_table.json`: 1-3 on the way in and out, then 4-12-4 three times

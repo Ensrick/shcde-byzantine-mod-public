@@ -608,8 +608,8 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-05",
-    "action": "Sentinel_Axe_Sweep_R53",
-    "words": "Excellent! I like it. That should cover melee then. What's next?"
+    "action": "celebrate R54",
+    "words": "Good! Next"
   },
   "timing": "Both complete native60fps actions200frames3.3167s; height reached during raise/draw,0.6s adjustment removed; carrier/game timing unverified.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
@@ -1096,9 +1096,10 @@
   },
   "next_review": {
     "actions": [
-      "celebrate"
+      "ladder_up",
+      "ladder_down"
     ],
-    "status": "proposed",
+    "status": "preparing",
     "authority": "ANIMATION_CHECKLIST.json"
   },
   "upward_shooting": {
@@ -1924,9 +1925,11 @@
   },
   "celebrate": {
     "date": "2026-10-05",
-    "status": "proposed_pending_author_review",
+    "status": "author_approved_3d",
     "review": "review/celebrate_r54",
     "design": "both arms up together (bow in left fist, right fist punch), phase 1 = R39, 4 = fists by the head, 12 = V",
-    "previews": "D:/CodexArtReviews/sentinel_celebrate_r54/ (native 155-entry table order)"
+    "previews": "D:/CodexArtReviews/sentinel_celebrate_r54/ (native 155-entry table order)",
+    "author_verdict": "Good! Next",
+    "approval": "review/celebrate_r54/approval.json"
   }
 }
