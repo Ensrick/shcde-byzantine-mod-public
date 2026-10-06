@@ -1,5 +1,7 @@
 # Icon Bearer: per-action approvals
 
+Current checklist: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md).
+
 One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INSTALLED, ACCEPTED
 (CONVENTIONS.md section 3). Started 2026-10-04 from the night tracker and the receipts; the owner
 (OWNERS.md) keeps it current.
@@ -26,7 +28,7 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 | Run: Sprint_Loop at 0.9 s, raised standard, sword forward | REJECTED 2026-10-05 ("Body upright and banner upright while running isn't working ... so it doesn't look like he's frolicking") | R87e `icon_bearer_run_r87e_LOCAL.blend` 27c7456c | review/run_r87/README.md | cape gets headwind + air drag 10 + scabbard collider (R85W inputs alone do not loop); stride vs game travel open |
 | Run R88: native-speed sprint, 25 deg lean, standard tipped 30 deg forward, sword out to the right | 3D-APPROVED 2026-10-05 ("Excellent! Next?") | R88 `icon_bearer_run_r88_LOCAL.blend` fc83c15a | review/run_r87/README.md (R88 section) | pole grazes the left cuff; stride vs game travel open |
 | Idle (both carrier idle states): approved R48 motion with current cape and banners | 3D-APPROVED 2026-10-06 ("Good, let's get the death's done") | R89 `icon_bearer_idle_r89_LOCAL.blend` c4e97791 | review/idle_r89/README.md | |
-| Deaths: two unit-specific, melee and arrow (author 2026-10-06, as the Sentinel); melee also fills the carrier's doubled-over slot 113; fire shared | Arrow 3D-APPROVED 2026-10-06 ("The ranged death is fine"); melee approved except "the head seems to bend down and hit the ground first" (R91 fixing) | R90 arrow / melee (`icon_bearer_death_*_r90d_LOCAL.blend`) | review/deaths_r90/README.md | cape-body contacts while lying, cape bunching, banner shimmer (shown before the verdict) | 2026-09-27 brass builds | installed art 0.1.18; never re-reviewed on the current outfit and cloth | |
+| Deaths: two unit-specific, melee and arrow (author 2026-10-06, as the Sentinel); melee also fills the carrier's doubled-over slot 113; fire shared | Arrow 3D-APPROVED 2026-10-06 ("The ranged death is fine"); melee R91 3D-APPROVED 2026-10-06 ("Excellent!", head fix) | R90 arrow (`icon_bearer_death_arrow_r90d_LOCAL.blend` b8074156), R91 melee (`icon_bearer_death_melee_r91_LOCAL.blend` fdb63853) | review/deaths_r90/README.md | cape-body contacts while lying, cape bunching, banner shimmer (shown before the verdict) | 2026-09-27 brass builds | installed art 0.1.18; never re-reviewed on the current outfit and cloth | |
 
 DESIGN.md still lists the Healer as the carrier, which has no melee states, so the attacks
 also need a carrier or runtime route before they can play in game.

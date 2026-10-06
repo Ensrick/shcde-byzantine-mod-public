@@ -68,7 +68,11 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 
 | ID | Issue | State and acceptance |
 | --- | --- | --- |
-| I-01 | Icon Bearer final gold/brass gear, icon motif/team-color decision, and animations. | **Review/open.** Current atlas is installed; final look and motif need acceptance. |
+| I-01 | Icon Bearer final gold/brass gear, icon motif/team-color decision, and animations. | **3D-approved (2026-10-06): idle, walk, run, cut, arrow and melee deaths on the current outfit**; see art/icon_bearer/ANIMATION_CHECKLIST.md. Installed atlas is still the 2026-09-27 brass build; no new sprites yet. |
+| I-03 | Icon Bearer thrust (attack 1, R61): re-simulate the current cape (R85W) and banner (R84D) recipes on the approved motion. | **Open** art, Claude. Motion approved 2026-10-02; its cloak was never fitted. |
+| I-04 | Icon Bearer one frozen sprite export (FINAL) of every 3D-approved action. | **Open** art, after I-03. Needs the atlas renderer adapted to the new per-action scenes and cloth caches. |
+| I-05 | Icon Bearer attacks on the healer carrier: the carrier has no melee states (no 106/107), so the two attacks need a runtime route; keep him out of heal state 7 (no blessing art, author 2026-10-05) or map its slots to the idle. | **Open** runtime, implementation owner. Asked by Claude 2026-10-06. |
+| I-06 | Icon Bearer run: 4.1 m stride per 0.67 s cycle vs the game's travel per run cycle (same open item as the Hoplite run). | **Open** runtime, implementation owner. |
 | I-02 | Icon Bearer nearby armor/support aura, costs, and exact-ID stats. | **Open** gameplay. |
 | F-01 | Fire Siphoner helmet/armor sheen, gloves, fire projectile, and complete art/team color. | **QA/open.** Current atlas is installed; projectile remap and final polish remain. |
 | F-02 | Fire Siphoner spray, clear line of sight, pitch/resource cost, damage, and risk. | **Open** gameplay. |

@@ -6,6 +6,8 @@
 
 > **Sentinel approvals and required queue (2026-10-05):** [current checklist](sentinel/ANIMATION_CHECKLIST.md). Seven current animation groups approved; next review is the axe swing. Author excludes stab and ladder fall; two unit-specific deaths, melee and arrow, with fire shared. R49 hit withdrawn because the Archer has no hit/flinch state. Historical Sentinel cells below are superseded by this checklist.
 
+> **Icon Bearer approvals (2026-10-06):** [current checklist](icon_bearer/ANIMATION_CHECKLIST.md). Idle, walk, run, horizontal cut, arrow and melee deaths approved in 3D on the current outfit; the thrust's cloth refresh and the frozen sprite export are next. Two attacks only, no blessing (author). Historical Icon Bearer cells below are superseded by this checklist.
+
 > **Animation production snapshot.** Some `In-game preview` cells below predate later installs. See [CURRENT_STATUS.md](../CURRENT_STATUS.md) for the receipt-checked deployed status and live QA queue.
 
 One place to see which animations every Byzantine unit needs, which exist, and which are missing.
