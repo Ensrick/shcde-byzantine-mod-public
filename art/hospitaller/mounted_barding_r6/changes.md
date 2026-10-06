@@ -1,0 +1,5 @@
+- Tucked the front beneath the unchanged blanket and fitted a derived saddle underside; original placement/checkpoint retained.
+- Rump-following rear arc and close vertical curtains replace the oversized floating shell; crosses retain square mapping.
+- Scoped static cloth/body/blanket/saddle and lining pairs: all 0; 54 original meshes and 5,470 front points exact.
+- Matched R5/R6, both-style turnarounds, saddle close-ups and full-mounted sheets rendered and inspected.
+- PROPOSED; retained hood/tack and saddle/blanket overlaps unresolved, gait/native cloth bake and installation deferred.

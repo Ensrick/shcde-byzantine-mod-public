@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "state": "PROPOSED",
+  "scope": "Static saddle layering and close rear drape only",
+  "author_review": "pending",
+  "baseline_commit": "1603ee4dc3f6cfaac6f49f40a901b26ae4320216",
+  "software": "Blender 5.2.0 LTS",
+  "renderer": {
+    "engine": "Cycles",
+    "device": "CUDA",
+    "samples": 64,
+    "lighting": "Inherited sprite scene; unchanged",
+    "views_per_variant": 11
+  },
+  "settings_file": "settings.json",
+  "variants": [
+    {
+      "style": "templar",
+      "source": "hospitaller-mounted-barding-r5/templar-e/templar_close_clasped_barding_r5.blend",
+      "source_sha256": "740ea61d224d70ebdc7cb826a4a3eadbb9846a54935079fb51c2b96e12af2a63",
+      "candidate": "hospitaller-mounted-barding-r6/templar-j/templar_saddle_rear_fit_r6.blend",
+      "candidate_sha256": "57b73006ae07314cbb164ba958f742c866d7ab9304c1e82be2c6ad86e6c02820",
+      "source_meshes_exact": 54,
+      "source_world_delta_m": 1.1920928955078125e-7,
+      "rig_delta": 0,
+      "protected_front_points": 5470,
+      "protected_front_delta_m": 0,
+      "contacts": {
+        "Crusader R6 | saddle-tucked forepart and clasped neck": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "Crusader R6 | saddle-tucked front split mail hem": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "Crusader R6 | rump-fitted rear cloth": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "Crusader R6 | rump-fitted rear mail": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "cloth_lining": {
+          "front": 0,
+          "rear": 0
+        },
+        "source_gear_body": {
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "saddle_blanket": 548,
+        "retained_accessories": {
+          "hood_forepart": 649,
+          "tack_forepart": 316,
+          "tack_rear": 348
+        }
+      },
+      "rear_bounds": {
+        "minimum": [
+          -0.28277164697647095,
+          0.07737456262111664,
+          0.42514610290527344
+        ],
+        "maximum": [
+          0.28277164697647095,
+          0.5915510654449463,
+          1.411388635635376
+        ]
+      },
+      "rear_upper_samples": 1092,
+      "rear_upper_skin_distance_m": {
+        "minimum": 0.0057871113531291485,
+        "median": 0.023999977856874466,
+        "p95": 0.0240001380443573,
+        "maximum": 0.024996686726808548
+      },
+      "underside_fit": {
+        "moved_vertices": 96,
+        "maximum_displacement_m": 0.12303683830380942
+      },
+      "concealed_face_relief": {
+        "Crusader R6 | saddle-tucked forepart and clasped neck": 310,
+        "Crusader R6 | rump-fitted rear cloth": 528
+      }
+    },
+    {
+      "style": "jerusalem",
+      "source": "hospitaller-mounted-barding-r5/jerusalem-e/jerusalem_close_clasped_barding_r5.blend",
+      "source_sha256": "337b7980049e87291e894ff746bca1f3c80f5da002bb0066734ad088b43063ac",
+      "candidate": "hospitaller-mounted-barding-r6/jerusalem-j/jerusalem_saddle_rear_fit_r6.blend",
+      "candidate_sha256": "a0e70afacc610c7e66c6c4d52338168750260990e4a190268d713534851e3878",
+      "source_meshes_exact": 54,
+      "source_world_delta_m": 1.1920928955078125e-7,
+      "rig_delta": 0,
+      "protected_front_points": 5470,
+      "protected_front_delta_m": 0,
+      "contacts": {
+        "Crusader R6 | saddle-tucked forepart and clasped neck": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "Crusader R6 | saddle-tucked front split mail hem": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "Crusader R6 | rump-fitted rear cloth": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "Crusader R6 | rump-fitted rear mail": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "cloth_lining": {
+          "front": 0,
+          "rear": 0
+        },
+        "source_gear_body": {
+          "Naminoff_Gear_01": 0,
+          "Crusader R6 | layered saddle underside": 0
+        },
+        "saddle_blanket": 548,
+        "retained_accessories": {
+          "hood_forepart": 649,
+          "tack_forepart": 316,
+          "tack_rear": 348
+        }
+      },
+      "rear_bounds": {
+        "minimum": [
+          -0.28277164697647095,
+          0.07737456262111664,
+          0.42514610290527344
+        ],
+        "maximum": [
+          0.28277164697647095,
+          0.5915510654449463,
+          1.411388635635376
+        ]
+      },
+      "rear_upper_samples": 1092,
+      "rear_upper_skin_distance_m": {
+        "minimum": 0.0057871113531291485,
+        "median": 0.023999977856874466,
+        "p95": 0.0240001380443573,
+        "maximum": 0.024996686726808548
+      },
+      "underside_fit": {
+        "moved_vertices": 96,
+        "maximum_displacement_m": 0.12303683830380942
+      },
+      "concealed_face_relief": {
+        "Crusader R6 | saddle-tucked forepart and clasped neck": 310,
+        "Crusader R6 | rump-fitted rear cloth": 528
+      }
+    }
+  ],
+  "review_sheets": [
+    {
+      "filename": "Mounted_Crusader_Barding_R6_Fit.png",
+      "sha256": "2acf98113ee0eebea3633257c09ac9952eeffc5b059761c521af2d2e79d76e68",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R6_Comparison.png",
+      "sha256": "da074e6e08f480492a7915e6d0bddc20b8b8495b40490c8009060f7856155db5",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R6_Saddle.png",
+      "sha256": "0c17db78b31b543d7c8e11b5b0081748bb82e8cbef552e0d5e6f3fd3e62dd1a5",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R6_Mounted.png",
+      "sha256": "1347d97b3bd89b539197e0f83946e1708f36265cb96b00b818b09d5452b94814",
+      "inspected": true
+    }
+  ],
+  "source_saddle_blanket_pairs": 524,
+  "coverage": "Scoped static triangle crossings; preservation hashes; matched front, sides, rear, saddle close-ups and mounted quarters",
+  "limitations": [
+    "Triangle overlap is not full containment or physical contact validation",
+    "Retained hood/tack and saddle/blanket overlaps unresolved",
+    "Rear cloth retains single Back-bone parent; gait/native cloth bake not performed",
+    "No sprites, deployment, game or desktop actions",
+    "Private restricted horse composite; not release-cleared"
+  ]
+}
