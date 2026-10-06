@@ -3,6 +3,25 @@
 Only decisions the author has confirmed go in this file. Suggestions stay in conversation until the
 author picks them.
 
+## Lord built on the Varangian model - author direction, 2026-10-06
+
+After the rebuilt Lord's armour flickered and his mace grip was wrong, the author asked: "I don't
+understand why this model requires 10x the effort of all the other models. Should we start
+completely from scratch? [...] starting with a more complete model like the Varangian?" Claude
+proposed the Varangian, dressed with the Lord pieces that already behave (helmet, cuirass, belt,
+boots and mace), with new cloth built the way the other units' cloth is built. The author:
+
+> Yes, take the Varangian model and animations using the two-handed axe. Replace the axe with
+> this mace. No need to scale up the model, we'll just have to make sure the mace fits the hands.
+
+> In-game to make the model bigger, we'll simply render it's sprites at a larger size
+
+- The Lord is the Varangian model with the Varangian's approved Danish greataxe animations; the
+  Lord's mace replaces the axe and must fit his hands.
+- No 3D scale-up: his larger size comes from rendering his sprites larger.
+- Dress him with the Lord pieces that already behave; build his cloth like the other units'.
+- The rebuilt Lord of 2026-10-05 and its rigged mantle stay only as an archive.
+
 ## Lord rebuilt from scratch on a fresh Quaternius base — author direction, 2026-10-05
 
 After reviewing the R23 strike ("It's jarringly not smooth and continuous. It's very unnatural"),
