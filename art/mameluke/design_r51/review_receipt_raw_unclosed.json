@@ -1,0 +1,691 @@
+{
+ "variant": "lance",
+ "cache": "raw",
+ "form": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "boundary_edges": 140,
+   "leather_edges_below_z": 123,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "boundary_edges": 422,
+   "leather_edges_below_z": 172,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  }
+ },
+ "old_trims_hidden": [
+  "Cataphract_R10_Hind_Leather_Hem",
+  "Cataphract_R15_Open_Front_Seam_Leather",
+  "Cataphract_R15_Split_Front_Leather_Hem"
+ ],
+ "material_bindings": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  }
+ },
+ "leg_vertices": 4482,
+ "leg_triangles": 7838,
+ "checks": [
+  {
+   "phase": 0,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 1,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 2,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 3,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 4,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 5
+   }
+  },
+  {
+   "phase": 5,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 6,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 7,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 8,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 9,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 10,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 11,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 12,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 13,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 14,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 15,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 16,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 17,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 18,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 19,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 20,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 21,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 22,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 23,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 24,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 25,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 26,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 27,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 28,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 29,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 30,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 31,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  },
+  {
+   "phase": 32,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0
+   }
+  }
+ ],
+ "total_leg_contacts": 5,
+ "opening": {
+  "slit_pairs": [
+   [
+    505,
+    534
+   ],
+   [
+    480,
+    533
+   ],
+   [
+    455,
+    532
+   ],
+   [
+    430,
+    531
+   ],
+   [
+    405,
+    530
+   ],
+   [
+    380,
+    529
+   ],
+   [
+    355,
+    528
+   ],
+   [
+    330,
+    527
+   ],
+   [
+    305,
+    526
+   ],
+   [
+    280,
+    525
+   ],
+   [
+    255,
+    524
+   ],
+   [
+    230,
+    523
+   ],
+   [
+    205,
+    522
+   ],
+   [
+    180,
+    521
+   ],
+   [
+    155,
+    520
+   ],
+   [
+    130,
+    519
+   ],
+   [
+    106,
+    518
+   ]
+  ],
+  "slit_pair_count": 17,
+  "rest_gap_mm": 4.999999152488361,
+  "after_hem_opening_mm_per_phase": [
+   118.3,
+   144.1,
+   104.0,
+   98.8,
+   129.9,
+   107.1,
+   128.8,
+   116.9,
+   112.1,
+   145.3,
+   129.5,
+   156.5,
+   166.5,
+   189.1,
+   225.7,
+   239.9,
+   229.4,
+   249.3,
+   244.3,
+   214.0,
+   219.7,
+   230.7,
+   260.7,
+   252.8,
+   229.0,
+   227.7,
+   239.6,
+   208.7,
+   204.2,
+   174.3,
+   122.8,
+   126.3
+  ],
+  "after_max_opening_any_pair_mm_per_phase": [
+   118.3,
+   144.1,
+   104.0,
+   98.8,
+   129.9,
+   107.1,
+   128.8,
+   116.9,
+   133.6,
+   175.4,
+   175.2,
+   191.0,
+   213.8,
+   210.1,
+   232.6,
+   243.2,
+   229.4,
+   249.3,
+   244.3,
+   214.0,
+   219.7,
+   230.7,
+   260.7,
+   252.8,
+   229.0,
+   227.7,
+   239.6,
+   208.7,
+   204.2,
+   174.3,
+   122.8,
+   126.3
+  ],
+  "before_r50_hem_opening_mm_per_phase": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "before_r50_max_opening_any_pair_mm": 4.999995524894991,
+  "widest_phase_by_hem": 22,
+  "widest_hem_opening_mm": 260.6753600139972,
+  "widest_any_pair_mm": 260.6753600139972,
+  "widest_any_pair_phase": 22
+ },
+ "upper_t_for_checks": 0.0,
+ "frames": {
+  "frames\\shot\\game\\001.png": "fb4a8a8ec78041846f9822878fdde0bc06caee8c6e082385ce3be7104ab421b9",
+  "frames\\shot\\side\\001.png": "bd6fa05d113293aeb2c434528cb46022234944e927aafa9030ec49e94e739d14",
+  "frames\\shot\\game\\003.png": "deea2234851d9a2568881bbab3d35aaf59571561bd6a0d80a1a35e678ee815f0",
+  "frames\\shot\\side\\003.png": "df36b65c290a7176f12c9bb04a65a250aae408713c5ff903e037d3a7a607c9ea",
+  "frames\\shot\\game\\005.png": "ccb3cb71b2ba5844491d99ff4b6af2a339ef91ee36480df695f7739268711741",
+  "frames\\shot\\side\\005.png": "65d20698fc03d575e57e0524d49e56563a3b8a442f6ab0fdbfa93a23957c7716",
+  "frames\\shot\\game\\007.png": "0ff098f4ff2284b78d48a154d8c41d5d454c6adf927ad99d61d8f379ae408053",
+  "frames\\shot\\side\\007.png": "d5856cc29eb3727a00af89ad40027ce314a97515a8a620c169ba4de06e553697",
+  "frames\\shot\\game\\009.png": "52e1b36671937eeabf82bffea840ff28dca6448c13e528db8e40c874e0cfa81c",
+  "frames\\shot\\side\\009.png": "6bb3864471d5723fc6e3c53537f8573419d401d3587a43259b91470cb34bcd67",
+  "frames\\shot\\game\\011.png": "58f559bc7d8b84707364be2c1750529bd72eff21c013d38a35c8f521620de125",
+  "frames\\shot\\side\\011.png": "9d0392e037f07086b293ae6c507c307d52aaffb0dbbbcdb7cc638d75731fc2bc",
+  "frames\\shot\\game\\013.png": "b2588cf4b36ee1f8251a5c9d8a09ae5875b8d26bb7ebd04c94629e3cdc0be166",
+  "frames\\shot\\side\\013.png": "248639161f76b670d9ba264e239d66c2b5bce55f80d4ff7273096489666f2ddd",
+  "frames\\shot\\game\\015.png": "3f7499e679cabb24e8acbabbfb4b300edf3396d5a430665c6ca07bf03bcd4a78",
+  "frames\\shot\\side\\015.png": "8bfe52de2456904e996f12b16c46b55a7bd8bc03db4823601b18d3dbf243fbce",
+  "frames\\shot\\game\\017.png": "be21cb4380765b4714ecfb0591705956caa107844289b83361c4080f0e7462fa",
+  "frames\\shot\\side\\017.png": "0ad2fae73624ff843b18764dd48cfb929cb209268a0b68ef50499553ba5d12c0",
+  "frames\\shot\\game\\019.png": "b46b8ac2ff6486d0aeb68d2ef295e3aaebb792623a6e7a121bd0effdd3044a34",
+  "frames\\shot\\side\\019.png": "3863d1b9e3f55b60a0250a0fdc07fc74204d7de8ff5b0c4f56a3b09e7a1a44a3",
+  "frames\\shot\\game\\021.png": "7c56a2db140cc129ebceef49f223382c0326ff9a29e8a916ef54ce788b1abf0e",
+  "frames\\shot\\side\\021.png": "edf20cfa13ae4379ee1b77603df30c32478034e15a5fe8e7b046a38c7c02f6d9",
+  "frames\\shot\\game\\023.png": "0600b6572eb6f31211412c2ecb50f32bea816683a7ca0cbdaa0ffe0c801605ee",
+  "frames\\shot\\side\\023.png": "6b64661b152cd768dbf1b4226963df4af96227d7853dbe9582e249e57853862a",
+  "frames\\shot\\game\\025.png": "a73735e2197ee72c1784d39b55b2566b3eeec611e85851636424a3521ffcc9aa",
+  "frames\\shot\\side\\025.png": "f289705597ddf4891926406ce373f5ba64653224c0e5b7150b79da24666dc674",
+  "frames\\shot\\game\\027.png": "4b2c9294b2a9ec80a2e7298633f46565c2721888434e0f68b6b7d789d348251a",
+  "frames\\shot\\side\\027.png": "5f692cff3f2279ec83e6678d2f38e4535840eff0ad257ba4b4d2ddc74aebeea3",
+  "frames\\shot\\game\\029.png": "a1b55165375fefae80b1d1b8fdcb2d8160da1656efbbc7d41e719ba0990ffa77",
+  "frames\\shot\\side\\029.png": "c36f0356b99a18c7b5b3c91a799028e44e26e684346500d98e36d522a730044d",
+  "frames\\shot\\game\\031.png": "c5e473b675b38a3d5d59c4a26dbaea3ec78a64b7d8dd297bf2859fb18a3e00e7",
+  "frames\\shot\\side\\031.png": "4a72a3e1f414f016bc91f637caf1d3dfafd4cc941bd259373cf9a4dd9aac0eeb",
+  "frames\\shot\\game\\033.png": "247a425d6c2c715686be9cece26fb705b451ce321db2adfa436f4670fda7aeab",
+  "frames\\shot\\side\\033.png": "34a73d7f169cb7bb8703ea2037be8e5b8cce7cadf87b1a77887056b0362fa85f",
+  "frames\\shot\\game\\035.png": "517304b25d7088c944e70b550edd71fc267bf0f127516c4f70507563bbeda0a5",
+  "frames\\shot\\side\\035.png": "8e69bb71302588f27bbd32850e3f65409aaf5e874dbcdb217ccd8248fe5ce8ce",
+  "frames\\shot\\game\\037.png": "e7b208e161238a7806f62b64a200ef248a2645e36d95e553f96f90457a79574b",
+  "frames\\shot\\side\\037.png": "82f8a2af0b423516ab9ba44e103a6a669c207fbbe2c649875a688cc23fee06f6",
+  "frames\\shot\\game\\039.png": "05c6a27bf33172996b804ae3bf2fa5ef9d49bbd35d1f3947f36c1e4a5ef47c71",
+  "frames\\shot\\side\\039.png": "c931aec2ed5be4a75b5b6a1870c41d1896f1615548e93ee7e0aefbaa94c0ed0c",
+  "frames\\shot\\game\\041.png": "6ed9c91dc0a80951b7013058b0ac5ec9e7deab42a9d744e4ab4f9e127104bf79",
+  "frames\\shot\\side\\041.png": "37353af4abe710b205a9f50bbc9c7938a34c0f9a4b2e4b65a8d458ae808274fc",
+  "frames\\shot\\game\\043.png": "898db9727d60a600af502a4d0d8b8ac26682ab161f8d13daae7a6416ab37ef5c",
+  "frames\\shot\\side\\043.png": "55cc95450afc62755e85ed82e41132b8041ad73c27d81d3b32065fc0a1c5fc8d",
+  "frames\\shot\\game\\045.png": "92519efda14923583aa242c7dcc0479b1077773e29090991e2a9aad181a3e5df",
+  "frames\\shot\\side\\045.png": "a7f1f627efb12ef86fa2072e43ba2a7391e86eb37b2aafa3c1cefc2f31f46949",
+  "frames\\shot\\game\\047.png": "fb31150f4ab0153874bafecdd7ffa2de3ce313f1db22549d59bbb7daaac8e9b6",
+  "frames\\shot\\side\\047.png": "9dd0d109fd3b36a01729100f962f302049ec13cf1a8b02ceebb9530bdebcd315",
+  "frames\\shot\\game\\049.png": "d3ee02a38cf0db82a78b2ccb60f896e56aab1cf7b974f6a4105e3c7e99791637",
+  "frames\\shot\\side\\049.png": "a09fa6309710d0834b985d3f2f765a77330b5c92f52ef2949d8e3dc2d8d2345c",
+  "frames\\shot\\game\\051.png": "76b0adb1f87432df8e1ac6a3eb3dcd4399c5e6a07f8495eeba37d70a4b13fcfc",
+  "frames\\shot\\side\\051.png": "8f973779fcad9da3bfd5ba42a449775ab667ca8b3b2566ef828791c1ed086f61",
+  "frames\\shot\\game\\053.png": "b49ce8678393748ed89c35f62c248f9838151fbf44700dcadf734b353095cbbc",
+  "frames\\shot\\side\\053.png": "fe400ab4962a451d962a6d4960334f2d4594b7b450ef77592b72071a6ece952b",
+  "frames\\shot\\game\\055.png": "4ba8f4c1e84ab1a80b0fe0436dc129e102e57b365a87f7a33851622ebdd28795",
+  "frames\\shot\\side\\055.png": "77a25a91db053c9c4091509d8d87cc942a97cb1f015e64f58b059a47f7023dab",
+  "frames\\shot\\game\\057.png": "399ed6d4eee4bf0535b0f19860bf2a4fbc433f3948bfd9eeb92a104f33bf9a6e",
+  "frames\\shot\\side\\057.png": "3cd8711544b3f127e0d24006d23dd92c353d4b7442b100019bf60e0ae40e4236",
+  "frames\\shot\\game\\059.png": "41fa6e5385e1fa9f52559f7375a07aef9e6a1a2fdf1d11d3ca78d0cebeaf77d9",
+  "frames\\shot\\side\\059.png": "0a2c50d664b64720e5a4cbc6fc3730a7346590dffa702563c7d57d89d5e73f86",
+  "frames\\shot\\game\\061.png": "428ed107a159cba34be9984f4e78ae56a1a37909b2ff4de5b2176203338a89ee",
+  "frames\\shot\\side\\061.png": "5fd2e93d959db42f75e9790c554420b08ed36511e46347ea5749cd200f7a4b48",
+  "frames\\shot\\game\\063.png": "153d367ba45b5e7560f3111f2da3f5bf89e611f773be19d70a3d9e7a8a8b8766",
+  "frames\\shot\\side\\063.png": "dfff87cde773fac1c16bc8e0afb59a9cfe4ff10e4695db034c9f29bdc8fb5d0d",
+  "frames\\shot\\game\\065.png": "919afeb96b9d6dc58c8e8e33a8287a4c4b13bdd3af38f254bbd54f9a4be430c1",
+  "frames\\shot\\side\\065.png": "9928fbebfa9cc022b3758d5602027b7703b78ad14703d6ac025bcb93712b4094",
+  "frames\\shot\\game\\067.png": "c1d378c84845652c4f83ab9efa922276cbf2c0d390e1e4b3b3c959e31b0222a4",
+  "frames\\shot\\side\\067.png": "afaa7d49fa57794e2ac7dcd2a3f186a99073ff619ac57e14fc07746fa29e0c0d",
+  "frames\\shot\\game\\069.png": "80efc199fc2332805080e2838b53718e4672b2a5b2dd0d079901e1cb167dcfad",
+  "frames\\shot\\side\\069.png": "da3d5f927bd41ef5a250da7c496d228d77114ecc6e92d578a04b579aca007f60",
+  "frames\\shot\\game\\071.png": "df2122bd88712a8cb4e85f0ff1fdbe40b3a5ecb96ea013a58e1bf99309fcbe6b",
+  "frames\\shot\\side\\071.png": "243134580567405bdd4eea9d6199aef9982105d39d2b30e72a30b0325daaad6e",
+  "frames\\shot\\game\\073.png": "44660b968339daaf2e2757f45c66686ba574444609af77d0516bfb25622ed5dd",
+  "frames\\shot\\side\\073.png": "22cf51f99ec710bbf0ec345639bcb27ce086511d4a9e4917e31ce9cf54c284e4",
+  "frames\\shot\\game\\075.png": "31bb6008bc3675411514e3729ac99378575ebe3541da9f22ea6377db4b0091d5",
+  "frames\\shot\\side\\075.png": "bfa28aadc7223c536e6d5e9259b0cc7e91e46a2a0a9ae1ef901e5b3c879173e7",
+  "frames\\shot\\game\\077.png": "6a59c0324636a28c62fd7a8d442d071954b5ad7b8f45e47f96123f8ce193f33d",
+  "frames\\shot\\side\\077.png": "83ff2f3f2ae14fef4bf652c46efa16508e2ffe4150cafda64f12177236b0c06f",
+  "frames\\shot\\game\\079.png": "22204682559eafd367f9d834b4ca57ff10b18e9b6a3a36a5a2507784cb8c2129",
+  "frames\\shot\\side\\079.png": "9e547cd19416d8f5a4231e71740561430e21f8430f3edfd6c93e1d18e89a9d56",
+  "frames\\shot\\game\\081.png": "4789989db738b4f64cbb3443e8e4b2d0f4ee96efdbbfec92137029a6d98ea811",
+  "frames\\shot\\side\\081.png": "9ffff920e926b730a9a69e3985fb6cd6a746905e954440c5735b8e26a038d84d",
+  "frames\\shot\\game\\083.png": "1dee4b8a8b0d639dbd1e9f3863f33c8b2433a26398be86e85cc851061e3c35fb",
+  "frames\\shot\\side\\083.png": "dd23aebf1cb4473a42b3d3da53f4855ddcb125a9c711eab074e5a39dd17f2755",
+  "frames\\shot\\game\\085.png": "4b5991429ce5fb392e39a0dcb3a73721de67608bf35f520f99fd88e2999c2ecb",
+  "frames\\shot\\side\\085.png": "b98058e17c3f620c3a05607c3563b2fcf0325357953b8c9a43e9036b75f9a1e2",
+  "frames\\shot\\game\\087.png": "e319ad52d843d10edef1af61f23358d5a13225edd0f68a297d9d23708d95b647",
+  "frames\\shot\\side\\087.png": "2da94e659728dcf4d05af94d28c3f015430ec2a682d9ac2fe26ebf757a2602c2",
+  "frames\\shot\\game\\089.png": "549b445ab71e67499fabbf4d3aa90a517128278533730a6e95431676351bc42a",
+  "frames\\shot\\side\\089.png": "3ced6d8b38de14291b2cbe77eb5a746c02f04b7f4b3433053ac5f9e722ee908e",
+  "frames\\shot\\game\\091.png": "1290cc18d26539084dbda9880d58f93fe163a3ccf3a6b3c85e79c6221163a37b",
+  "frames\\shot\\side\\091.png": "12bee73d6c70e72c86d0d4d742068e08e1e2cc434b82e2796f26f113e0793952",
+  "frames\\shot\\game\\093.png": "ed4a2a615629efc7f60c2d95cab4c4f0ed6be1403bb7c3da4b132ae6c8c55233",
+  "frames\\shot\\side\\093.png": "340d96b7f32c368867ecfdafc774db48ec7dda87796869a4fa632f9ff4f0c288",
+  "frames\\shot\\game\\095.png": "81f4c0daaf5ee0dc8f17eeb98653d100ef03eee3345b5888e782aef6bdcd4e85",
+  "frames\\shot\\side\\095.png": "c6c5e88731e13b7ea1a90da7e543bf1ee6bbb3866ccdd54c4de8301e911f5d03",
+  "frames\\shot\\game\\097.png": "5472c885c7b3a41dea4e323102ad39f960a7ea8b49f90745e20dc571e2d7e2ac",
+  "frames\\shot\\side\\097.png": "8960b6c04683fc3cf102aff07629098c80060d0456972994b52edfe0748e4a94",
+  "frames\\shot\\game\\099.png": "1d45bf44bdecd735a2d30fd61981d6f0ebc8233da78517e19318b2aee41351ae",
+  "frames\\shot\\side\\099.png": "9314d0cf12407f80dafb30e727d06e840950fbd947716b424c4985cebd884a38",
+  "frames\\shot\\game\\101.png": "ce3704f21ff8e14b5792a96658910796d51656594bd98f6979cb481c07908dbb",
+  "frames\\shot\\side\\101.png": "8a364a031792dccadc323085b13f5abbe8206ac1a0369b778ef2bb83f316d902",
+  "frames\\shot\\game\\103.png": "bb36848759c726be6d6768c617c4f8471917ee9b0b239cfae5caf0ce4128ac12",
+  "frames\\shot\\side\\103.png": "ad57a476750d0113bd8581fdf7ff8edd7a4ad619672b1f514805e86b996354b8",
+  "frames\\shot\\game\\105.png": "291521880e383e6e99ab9acf40be8bb585ac384eab42c22b0f4cc6a31acace6b",
+  "frames\\shot\\side\\105.png": "9219691ec1cb1c022af6170b248675c4081563b147118f8e53782c27f971514b",
+  "frames\\shot\\game\\107.png": "827fec1710f501579201831225a673a77bdfb828e7241bca7a25bda204b9617c",
+  "frames\\shot\\side\\107.png": "77bf54ec726199c2f5d232fb0c9ccbfa4cfd1114f8c57cf3b290821e0806c686",
+  "frames\\shot\\game\\109.png": "d8f983a8d5627514a669fb3022f2d6c3c5612007e3a261ab9d0ca86fecce5749",
+  "frames\\shot\\side\\109.png": "83b6b9c76800deff63fc91a8879f2a1d42605241c18369ce9e366eb9ce82b691",
+  "frames\\shot\\game\\111.png": "d567f24e74ee650dbffb90359f043ab6ee1577d6e0f887e2180c43da76a7a8e9",
+  "frames\\shot\\side\\111.png": "8e85054064302bc13840e49779c0e2a20d360e2340a490e715e417886b76ae6b",
+  "frames\\shot\\game\\113.png": "ab69b0430740777b7d775e0048d81f570f28805ef450883219f176edf4e38b43",
+  "frames\\shot\\side\\113.png": "5a664d6f573221a28b813fe3a82a1dcb92dcb7a4b1035b2be59e3972216e3baf",
+  "frames\\shot\\game\\115.png": "4dd9eea1c7a2125601ca3e7ac552831d0df5d600f258904c406d884b78da0035",
+  "frames\\shot\\side\\115.png": "73dc6d9cf92dbd2d9b12d150d63cbd7e8719d79ce4387b3afc51ae353f580465",
+  "frames\\shot\\game\\117.png": "a0c97d539081445f95054a98dae4f594c08fb9ccff33c22f56fa6a0ff649727c",
+  "frames\\shot\\side\\117.png": "239e2cc55426a77c6823a743a2d30ba58fd5dfbc9d34e269acbe6fefaafb4b8c",
+  "frames\\shot\\game\\119.png": "bcb44a03460192e901b281b2a6080248f293cdf162b72cc73ac5974d9a99c255",
+  "frames\\shot\\side\\119.png": "4b24071918430b34ea9bca12a22f2e4d0379ef356eadbf901f65bd2ada0a9874",
+  "frames\\cycle\\game\\00.png": "eb7e164cc1ece9c0353333ad5e70daaeaa67edbdb97493e28f89297b487d1030",
+  "frames\\cycle\\side\\00.png": "04462d9e8514683e21d16903e314a57878866f765d57e079a95c9dcfdc166c7c",
+  "frames\\cycle\\front\\00.png": "78de035ab40286ab0ad73fccf9759b094f4e9542a4f9a3728dfc7b06d63b9ee6",
+  "frames\\cycle\\game\\01.png": "17d458ecaf449613fc90975d573bc40322ac7eb100e24e8d74d951a67045f329",
+  "frames\\cycle\\side\\01.png": "2196ef38485285413575fe7f2d055219e8ba5124ef629d35360125686010d1ae",
+  "frames\\cycle\\front\\01.png": "4ca748432c23fef1a5d3e67a41f52d3f5cff4024910a1c881a1f4bc80956ead5",
+  "frames\\cycle\\game\\02.png": "3b4a8166e65da57e4464a9d816820a846f8f2805186c37d32659b27e5c988134",
+  "frames\\cycle\\side\\02.png": "09e7aafc7095877ce3347d882aa13382d8529f91dcba3f4bf9c0bea71457e43d",
+  "frames\\cycle\\front\\02.png": "2b591c3106a4488bbb92548124f0343d630cd526f9ae03d93780b3e5539d18d6",
+  "frames\\cycle\\game\\03.png": "482382446ab2b197620f19aba9688f5669ea642b52421244e6e9298e1dc5615c",
+  "frames\\cycle\\side\\03.png": "a89b634b677434c9295c7184e3b4e0606c7b639418e1e4d4723964c625f62165",
+  "frames\\cycle\\front\\03.png": "d7424da10b52c7407b81aacaebb92b626414d96281961ddce380eb122c07b380",
+  "frames\\cycle\\game\\04.png": "b56cee972bbe5a06beb2421b9d163c9ca54127e7aedfe689f1f2470418a14afa",
+  "frames\\cycle\\side\\04.png": "e0457bd8c7ad4a341ecca76d57a3460f2190971b61c2fe1f444104b3a194e733",
+  "frames\\cycle\\front\\04.png": "8086392bf8aa2a01b416364b0c300786ad2449bb9ff9a99e372a7dc8461a67fe",
+  "frames\\cycle\\game\\05.png": "f92ddbd77f82f4de112e968da5647f4d72a26fb39d825a64bfd0b6cf90d52948",
+  "frames\\cycle\\side\\05.png": "53e2837ff30c2f34b1011de0f32ebadfa9cf7747bd648a09e94a3178a1154d0f",
+  "frames\\cycle\\front\\05.png": "a68df67cac3f7c215edba52a95adde1bc27699100a344c1b59642f03a8d723fa",
+  "frames\\cycle\\game\\06.png": "a63eb02c9a334c38c738250e6f38030866a564b8063487d8a041d01b64994e16",
+  "frames\\cycle\\side\\06.png": "334047098ec0ca99d0dd9cf5a78c02d28c4c2517469e81635624cdea4d44be54",
+  "frames\\cycle\\front\\06.png": "023bd1663a97f1f3f19c57945790b8d284d8744c7b74e62f7b1c9709c43549d2",
+  "frames\\cycle\\game\\07.png": "37b5e871df6b1cc371fb6a597faca86b505fc59cbc2408e23158b61cc9853a31",
+  "frames\\cycle\\side\\07.png": "0a8f7517c99ec69f7fc2086af3db797c843ef03a54fed7d9def4137efcc87354",
+  "frames\\cycle\\front\\07.png": "90e8022e8dabd5c0855d042d59150de657080406167ff0c767fb57924255b862",
+  "frames\\cycle\\game\\08.png": "3c867df055c0bc0583c1ec6847dc3cfb0f5e13d3d897881480d637ad80910c1b",
+  "frames\\cycle\\side\\08.png": "af4832901c5ac8654115fd4d84d593d557d0f979c249ef402b9309083fe88d7d",
+  "frames\\cycle\\front\\08.png": "6186a4a31ce3e3a2306d0ece444723127533b9b614e5e624d81875880e4eadfb",
+  "frames\\cycle\\game\\09.png": "b94fcb00b6d54adb6e8975ffe0e3efba122b8027a9763914cb829fd9fb017f84",
+  "frames\\cycle\\side\\09.png": "3eb51384ce752c56b0b02703fb4bb0c1f9085a9201d307e0b4b313242019a122",
+  "frames\\cycle\\front\\09.png": "7cc5ae65f77c6d0129f94bdd18f9f05adfa7cacd24d34825cb69f5dc4ff036cf",
+  "frames\\cycle\\game\\10.png": "a5b428d1abfd0341ecb3990eac8f5531b042d57cbdeb5f5c837412f497ab151d",
+  "frames\\cycle\\side\\10.png": "272fa26f6dd2648e08bc1566c9b4a96ea9bdfb1871a185a702e8172f83020860",
+  "frames\\cycle\\front\\10.png": "533cd8047f29341928d5fc8e26edbaab7eb39ddae42f5339783d053c98c00874",
+  "frames\\cycle\\game\\11.png": "4bc2f80ab9f7316e696afce43cf6d7eb4efe55a1ae631f2881c07329b1612790",
+  "frames\\cycle\\side\\11.png": "287eaf47a41b1a162a2515fec438bc2d9d76416f50a33d38a0fd07e1459dee10",
+  "frames\\cycle\\front\\11.png": "2d9fcbfdda05c3fc105d73dea36d6a57e6686e9e68c1d7e45c527c6641cd4dc2",
+  "frames\\cycle\\game\\12.png": "cacffebfd90551c338127747e77d5da1b1674908bbe300d6484b126b0372fde1",
+  "frames\\cycle\\side\\12.png": "b5b0810dfd064d6aa36bf6e72abd04fe52d1d4d375918ed59127199f1ed13552",
+  "frames\\cycle\\front\\12.png": "96ca423767e92b500ea72064faa66c00608bda2778f7299f69db6a0cf13f3584",
+  "frames\\cycle\\game\\13.png": "47bf9b8a3ad1eaf4a10ffaa42ba832c9f79a6818c1eeb59167327d3dfa8b86d8",
+  "frames\\cycle\\side\\13.png": "7aa36259fd0c4e53d99bca1e59820cf01c34f05c0fa983d692a9731a2ed079a3",
+  "frames\\cycle\\front\\13.png": "3b28dd048c09c9a40bb5a48a462bf0e71dc905b9765078088f3e642c5d5bf795",
+  "frames\\cycle\\game\\14.png": "d1697f5119baee52e4457b9852fe2fb5faeaae4c1c7fa9ed7a7f991fbcece998",
+  "frames\\cycle\\side\\14.png": "752d2f8d6ad49b479fc9a49a1fa6b7d929f29c82096182f796fbfd77aebb1598",
+  "frames\\cycle\\front\\14.png": "1027b28b2a89ca5a6f10a330d2d0b034936b0b42acaa93297c18b575b9fd1ac4",
+  "frames\\cycle\\game\\15.png": "899def6a26fa74cee3b155ad0e8a0280d9d181050305b1f6b24123dcdcae6784",
+  "frames\\cycle\\side\\15.png": "e42b44758d66ff2aa80fb9e03cd0d4a27ac2df01aafee4d15f15b80a0fa5da15",
+  "frames\\cycle\\front\\15.png": "26dbb1ab8a840c11005fa88ccf0f9e4eb1ef918eaed4089c7147d55a99fd57ae",
+  "frames\\cycle\\game\\16.png": "1b9997ff9f2f6972002f058576c2ac538a381691921212200e363676cd1eb390",
+  "frames\\cycle\\side\\16.png": "e3ad4629b7ba0fe97254d461fc56dc740f1ad54c17ce0aff4710e3fae8701ac5",
+  "frames\\cycle\\front\\16.png": "edaa671839b24e653a3079d0b16eaadc9923965610950c58233b7c32a26e51dd",
+  "frames\\cycle\\game\\17.png": "168337ed8110798285dbaa7f744813576468a03382d9883fda55ee4cf2ff6fd5",
+  "frames\\cycle\\side\\17.png": "046095cdfeb620ecffb27425c71729eac6ecb8aec888d4aa26bd5eeb76289bd5",
+  "frames\\cycle\\front\\17.png": "0c38e6df5f974a827a644d9bc28e819a000bcfd8de01df9c19adb600eef5a228",
+  "frames\\cycle\\game\\18.png": "7b6228cda2cada2309acddcf4988597cc5a346be3c1a9dbdc7bbfa6051bb9f7e",
+  "frames\\cycle\\side\\18.png": "a5f8678dbe1776590f6f755eea6669d69d043c4af407fd47d3fbe19a8a8c80f8",
+  "frames\\cycle\\front\\18.png": "5e7ef87c12ed4477ac74db6d6d8bd7932ea94a32c07cd6b6a5801c44ccad756e",
+  "frames\\cycle\\game\\19.png": "023e1a06cf984271da11376ffce1e246860998e01dbf4b326e04c64ebf774e6f",
+  "frames\\cycle\\side\\19.png": "7a0f990fb45f284ac56ef46d8fdb34384f15cb872a037e24eaf26b71aede4aad",
+  "frames\\cycle\\front\\19.png": "007a07a4cc0501818e86e305e3b944a39b0899aa9e5f09e8f8d371fe23748c92",
+  "frames\\cycle\\game\\20.png": "a8f5bb913591f6e290c745cfa6f5585f7db135f13fac7f4b175ec8517f1eb1f0",
+  "frames\\cycle\\side\\20.png": "21e8991bd5389ef9fcc6ccb9d0459557f8337297044ddbede213177909d0b765",
+  "frames\\cycle\\front\\20.png": "bb498263962709af1e3350d515fdf63e28b43572e29774571d690a52c5129106",
+  "frames\\cycle\\game\\21.png": "4651393b03eaa6bd71f6afb678efa12ea4bea0be2419cb7691518dcc609e263b",
+  "frames\\cycle\\side\\21.png": "89fa36d6d07b91d792afabd61b2c6d41c73b9e87b5cb714ff1cc3f9bbdf68e8f",
+  "frames\\cycle\\front\\21.png": "50bcbb12331386dadcf78145c0d1a8c11c508e21a0c55ccb59f82032de637d03",
+  "frames\\cycle\\game\\22.png": "fbd94ced0cdddcdff00482cee1d62165facb0278611860b69967f0d178e4b6c7",
+  "frames\\cycle\\side\\22.png": "f88d97e77d1ddc95c05b1339a80873ca11e291f0b61da099126f23aea0f7d286",
+  "frames\\cycle\\front\\22.png": "1d1e0a156314bd9c1609e837163636da54ec9d3f639a5eac04cf39f066b055b8",
+  "frames\\cycle\\game\\23.png": "b2a0abe0e159f9ca47b85ada5fb5ab10382c08d6883b467c220b3f1fd3ae64e5",
+  "frames\\cycle\\side\\23.png": "cbc1b881e916b87ac1c2162adaa2266362ac12f2d35efe750621e9363e4dbf1e",
+  "frames\\cycle\\front\\23.png": "ae75cc093d3d9a54bc5372653f8b46024492392ab3375e6e43488907ea9edadc",
+  "frames\\cycle\\game\\24.png": "4ab67aa8b6ec3dc3da3a73dcb11074ac6c403d0f97013aade13332bd5422f2f7",
+  "frames\\cycle\\side\\24.png": "1e9253926d1104f183e9eaf31aeafbb95cfc21d2bfd98173838a825741e468d7",
+  "frames\\cycle\\front\\24.png": "554a7d50faac8ad5a11358d86ee99eb0a94a7a8f7f3974e03fddc33eace55b8a",
+  "frames\\cycle\\game\\25.png": "e2ae6dd0317e2c80cebdaa3610870ebe86f8cf6ed306b7fb087d9ec1e2600999",
+  "frames\\cycle\\side\\25.png": "b1859365d5f078aa84bc49fcc90e77a3f0bd4bb4f62c3b7687045f2eb6392a9a",
+  "frames\\cycle\\front\\25.png": "b55129e06e06c1d0206de7a9f06bf1ebb98075b1c383b46de675aa510d8ffc63",
+  "frames\\cycle\\game\\26.png": "1c20ddf1b6d5149464d752002dd1d668de5c9d5fc3997c3832f3376a67295667",
+  "frames\\cycle\\side\\26.png": "0683897eb87a6d9ed7ace6f4a4b28a26c7338c7ec9385a48454d1aeb69839d66",
+  "frames\\cycle\\front\\26.png": "e653f92f59d9bd91c682fd8443a8722366c443e11e36944ed74fdc2ad8895130",
+  "frames\\cycle\\game\\27.png": "7d1421462dd48120eb000523aaf0090828dd92c4991d86db8287d9c2450b1187",
+  "frames\\cycle\\side\\27.png": "cd0b095558ff11ab8aeaa1c5dd9787ddcf1bddb607ad531fcbe2f4d04efdd0fd",
+  "frames\\cycle\\front\\27.png": "c3240e5a8b5df752962b9153744a639448497bb79007cb833dba6d7f54328b01",
+  "frames\\cycle\\game\\28.png": "2430f9fa0249064fc7780f460790511a15085c6c9ca4b976b2db089b0b37f48f",
+  "frames\\cycle\\side\\28.png": "9d81df30f36fb7385f15bea247dff06e81b18bf79ff57857187cd33fdf22f143",
+  "frames\\cycle\\front\\28.png": "86bebd6ccb19d47b1987c5973ff2d2b10534e8a21e74e508c896ee231939e884",
+  "frames\\cycle\\game\\29.png": "edac2cc5b4318c9abc5ecb8f411e9a6a9e1857d98b2b7f6b66b2b0ef47674dc2",
+  "frames\\cycle\\side\\29.png": "8fdeebf22ec2d633df8865bd42ad8124bc2b10d78f6f0ab1d0a22dbd2c3ee850",
+  "frames\\cycle\\front\\29.png": "dad6e61187f89f56809e66f448ef88bc650f9d33b887350d6e64a2999f49455a",
+  "frames\\cycle\\game\\30.png": "83aed0ca7d40132b1b1c5fac67e23d07445086a6b6931080564712ce5cdeac28",
+  "frames\\cycle\\side\\30.png": "b41dc07a90a52661826f4d5030e284a05afb788435931744fa099338cb7efe21",
+  "frames\\cycle\\front\\30.png": "a8bb6f953c73772758fe5834a91151d7d2fe23fda1d5b5fb6777fe23154e0ebe",
+  "frames\\cycle\\game\\31.png": "d275b11ed4e36d195d8c5d3d9f23b1ce51cb5c7697b03855918d837ba0984e21",
+  "frames\\cycle\\side\\31.png": "a4b194c4db104ffbcf13d4e85ecbe7b2d8945032a2ae5e1cd02ee8abaf3da12a",
+  "frames\\cycle\\front\\31.png": "112c79f24ab227e3c75595a03f2a0ee79bd570613f87a36876f8bb15960ffcd6",
+  "stills\\before_r50_game_p22.png": "e630a53358b1d6b35cef6a7f2d69d36513e7de1b6acf911b897a093f5948c523",
+  "stills\\before_r50_side_p22.png": "483112e94cd0d96acbf0b0b72ef71cd4e8c3b92382776d92efb9e6a5a01f3753",
+  "stills\\before_r50_front_p22.png": "b317c63b94bebf13710fc5b187f7099e99524b4668c5db55a6ea2b4c4169a443",
+  "stills\\after_r51_game_p22.png": "82399cfe0b0e2b71a9da4f40f32a49dd3405e37fd048d4d7a6aece2bcf5a8abc",
+  "stills\\after_r51_side_p22.png": "1d893e6c417aa9c5a2ebb7ce6bef94869e261458696cfd7f369847e840a60d7b",
+  "stills\\after_r51_front_p22.png": "da588c9fe28be5cf26d6c9358ca865e5d200ea3644e748a5850efb16b6f4d7ed"
+ }
+}

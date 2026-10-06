@@ -1,0 +1,165 @@
+{
+ "variant": "lance",
+ "samples": 32,
+ "fps": 40,
+ "period_seconds": 0.8,
+ "phase_times_s": [
+  0.0,
+  0.025,
+  0.05,
+  0.07500000000000001,
+  0.1,
+  0.125,
+  0.15000000000000002,
+  0.17500000000000002,
+  0.2,
+  0.225,
+  0.25,
+  0.275,
+  0.30000000000000004,
+  0.325,
+  0.35000000000000003,
+  0.375,
+  0.4,
+  0.42500000000000004,
+  0.45,
+  0.47500000000000003,
+  0.5,
+  0.525,
+  0.55,
+  0.5750000000000001,
+  0.6000000000000001,
+  0.625,
+  0.65,
+  0.675,
+  0.7000000000000001,
+  0.7250000000000001,
+  0.75,
+  0.775
+ ],
+ "lower": "riding_shot_r80.lower(s, t, 0) = Border Rider Horse_Gallop, 32 native phases",
+ "upper": "riding_shot_r80.upper(s, 0.0) held for every phase (loopable colliders)",
+ "armor": [
+  "Cataphract_R6_Front_Quarter_Armor",
+  "Cataphract_R7_Hind_Quarter_Armor"
+ ],
+ "templates": {
+  "Cataphract_R6_Front_Quarter_Armor": "R50_Template_Cataphract_R6_Front_Quarter_Armor",
+  "Cataphract_R7_Hind_Quarter_Armor": "R50_Template_Cataphract_R7_Hind_Quarter_Armor"
+ },
+ "templates_blend": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\Captured_Gallop_R51_Templates.blend",
+ "armor_vertices": {
+  "Cataphract_R6_Front_Quarter_Armor": 591,
+  "Cataphract_R7_Hind_Quarter_Armor": 2162
+ },
+ "armor_faces": {
+  "Cataphract_R6_Front_Quarter_Armor": 472,
+  "Cataphract_R7_Hind_Quarter_Armor": 1910
+ },
+ "collider_sources": {
+  "Horse": [
+   "Kenchoo_Body_CC0_Gaits_PROOF"
+  ],
+  "Rider": [
+   "Mameluke_Dark_Metal_Lamellar_R8",
+   "Byzantine_Mail_Front_Slit_Liner.001",
+   "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+   "Cataphract_Varangian_Gloved_Hands_R2"
+  ],
+  "Saddle": [
+   "Cataphract_R6_Curved_Saddle_Seat",
+   "Cataphract_R6_Curved_Pommel",
+   "Cataphract_R6_Curved_Cantle"
+  ]
+ },
+ "collider_vertices": {
+  "Horse": 7422,
+  "Rider": 11401,
+  "Saddle": 3718
+ },
+ "collider_faces": {
+  "Horse": 13443,
+  "Rider": 15908,
+  "Saddle": 3780
+ },
+ "barding_collider_binding": {
+  "object": "Kenchoo_Barding_Collider",
+  "in_scene": false,
+  "old_parent": "Horse_Turntable.001",
+  "old_armature": [
+   "AnimalArmature.001"
+  ],
+  "new_parent": "Horse_Turntable",
+  "new_armature": [
+   "AnimalArmature"
+  ],
+  "phase8_max_distance_to_scene_horse_body_mm": 0.0
+ },
+ "liner_faces": 8,
+ "trunk_skin": [
+  {
+   "name": "Cataphract_R6_Front_Quarter_Armor",
+   "changed_vertices": 3589,
+   "fallback_vertices": 499,
+   "protected_rest_fit_error": 4.440892098500626e-16
+  },
+  {
+   "name": "Cataphract_R7_Hind_Quarter_Armor",
+   "changed_vertices": 3572,
+   "fallback_vertices": 482,
+   "protected_rest_fit_error": 4.440892098500626e-16
+  }
+ ],
+ "trunk_skin_armature_stage_rest_change_m": {
+  "Cataphract_R6_Front_Quarter_Armor": 0.0001506209373474121,
+  "Cataphract_R7_Hind_Quarter_Armor": 1.3500452041625977e-05
+ },
+ "trunk_skin_shrinkwrap_flip_at_rest": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "max_mm": 0.5234806761601696,
+   "vertices_over_1mm": 0
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "max_mm": 6.711496787138193,
+   "vertices_over_1mm": 5
+  }
+ },
+ "armor_world_bbox_phase0": {
+  "Cataphract_R6_Front_Quarter_Armor": [
+   [
+    -0.2368585169315338,
+    -1.519774079322815,
+    0.49841296672821045
+   ],
+   [
+    0.2688792943954468,
+    -0.31017374992370605,
+    1.5779356956481934
+   ]
+  ],
+  "Cataphract_R7_Hind_Quarter_Armor": [
+   [
+    -0.2829347252845764,
+    -0.12709607183933258,
+    0.5782718062400818
+   ],
+   [
+    0.3311443626880646,
+    0.7116270661354065,
+    1.5064208507537842
+   ]
+  ]
+ },
+ "mameluke_sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc",
+ "back_carry": {
+  "back_surface_out_m": 0.21258527299639315,
+  "shield_inner_m": -0.010075493015392567,
+  "shield_shift_m": 0.2426607660117857,
+  "shield_scale": 0.1896943747997284,
+  "br_spear_length_m": 2.4000646371382657,
+  "lance_push_m": 0.15671247996389867,
+  "lance_tilt_from_vertical_deg": 32.45827129447827
+ },
+ "rest_matrix_error": 7.599592208862305e-07,
+ "cache_root": "D:\\CodexArt\\shcde-mameluke-design\\design_r51"
+}

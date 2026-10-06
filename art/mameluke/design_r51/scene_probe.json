@@ -1,0 +1,230 @@
+{
+ "scene_objects_named_barding_collider": [],
+ "all_barding_collider_datablocks": [
+  "Kenchoo_Barding_Collider"
+ ],
+ "front_driver_datablocks": [
+  "Cataphract_R15_Unthickened_Front_Driver"
+ ],
+ "horse_armatures": [
+  "AnimalArmature",
+  "AnimalArmature.001"
+ ],
+ "armor": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "object": "Cataphract_R6_Front_Quarter_Armor",
+   "armature_modifiers": [
+    [
+     "Follow_verified_horse_skin",
+     "AnimalArmature"
+    ]
+   ],
+   "shrinkwrap_targets": [
+    [
+     "Evaluated_upper_surface_fit",
+     "Kenchoo_Barding_Collider",
+     false
+    ]
+   ]
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "object": "Cataphract_R7_Hind_Quarter_Armor",
+   "armature_modifiers": [
+    [
+     "Follow_verified_horse_skin",
+     "AnimalArmature"
+    ]
+   ],
+   "shrinkwrap_targets": [
+    [
+     "Evaluated_upper_surface_fit",
+     "Kenchoo_Barding_Collider",
+     false
+    ]
+   ]
+  }
+ },
+ "trims": {
+  "Cataphract_R10_Hind_Leather_Hem": [
+   [
+    "Cataphract_R7_Hind_Quarter_Armor",
+    true,
+    [
+     [
+      "Follow_verified_horse_skin",
+      "AnimalArmature"
+     ]
+    ]
+   ]
+  ],
+  "Cataphract_R10_Leather_Reins": [
+   [
+    "Kenchoo_Body_CC0_Gaits_PROOF.001",
+    false,
+    [
+     [
+      "CC0_Gait_Rig",
+      "AnimalArmature.001"
+     ]
+    ]
+   ]
+  ],
+  "Cataphract_R15_Open_Front_Seam_Leather": [
+   [
+    "Cataphract_R15_Unthickened_Front_Driver",
+    false,
+    [
+     [
+      "Follow_verified_horse_skin",
+      "AnimalArmature.001"
+     ]
+    ]
+   ]
+  ],
+  "Cataphract_R15_Split_Front_Leather_Hem": [
+   [
+    "Cataphract_R15_Unthickened_Front_Driver",
+    false,
+    [
+     [
+      "Follow_verified_horse_skin",
+      "AnimalArmature.001"
+     ]
+    ]
+   ]
+  ]
+ },
+ "dependency_objects": {
+  "Cataphract_R15_Unthickened_Front_Driver": {
+   "in_scene": false,
+   "parent": "AnimalArmature.001",
+   "armature_modifiers": [
+    [
+     "Follow_verified_horse_skin",
+     "AnimalArmature.001"
+    ]
+   ],
+   "modifiers": [
+    [
+     "MASK",
+     "R6_Curved_Saddle_Opening",
+     null
+    ],
+    [
+     "ARMATURE",
+     "Follow_verified_horse_skin",
+     null
+    ],
+    [
+     "SUBSURF",
+     "Dense_upper_fit",
+     null
+    ],
+    [
+     "SHRINKWRAP",
+     "Evaluated_upper_surface_fit",
+     "Kenchoo_Barding_Collider"
+    ]
+   ],
+   "vertices": 4274,
+   "hide_render": true
+  },
+  "Kenchoo_Barding_Collider": {
+   "in_scene": false,
+   "parent": "Horse_Turntable.001",
+   "armature_modifiers": [
+    [
+     "Armature",
+     "AnimalArmature.001"
+    ]
+   ],
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature",
+     null
+    ]
+   ],
+   "vertices": 7422,
+   "hide_render": true
+  }
+ },
+ "horse_body": {
+  "armature_modifiers": [
+   [
+    "CC0_Gait_Rig",
+    "AnimalArmature"
+   ]
+  ],
+  "evaluated_vertices": 7422,
+  "leg_vertices": 4482
+ },
+ "standing": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "vertices": 591,
+   "bbox": [
+    [
+     -0.2529,
+     -1.4253,
+     0.5531
+    ],
+    [
+     0.2529,
+     -0.3169,
+     1.7669
+    ]
+   ],
+   "shrinkwrap_effect_max_mm": 104.74919912994432
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "vertices": 2162,
+   "bbox": [
+    [
+     -0.3016,
+     -0.0758,
+     0.5503
+    ],
+    [
+     0.3016,
+     0.7432,
+     1.4173
+    ]
+   ],
+   "shrinkwrap_effect_max_mm": 59.85138305806714
+  }
+ },
+ "gallop_phase_08": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "vertices": 591,
+   "bbox": [
+    [
+     -0.2378,
+     -1.4239,
+     0.5553
+    ],
+    [
+     0.2689,
+     -0.3364,
+     1.6971
+    ]
+   ],
+   "shrinkwrap_effect_max_mm": 148.14091819375784
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "vertices": 2162,
+   "bbox": [
+    [
+     -0.2815,
+     -0.0915,
+     0.5637
+    ],
+    [
+     0.4728,
+     0.6637,
+     1.4189
+    ]
+   ],
+   "shrinkwrap_effect_max_mm": 73.55644274741209
+  }
+ }
+}

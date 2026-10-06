@@ -1,0 +1,1138 @@
+{
+ "mameluke_scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+ "mameluke_sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc",
+ "cataphract_scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\kenchoo_coats\\darker_black_r43\\_work\\Cataphract_Darker_Black_R43.blend",
+ "cataphract_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+ "mameluke": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "vertices": 4274,
+   "edges": 6360,
+   "faces": 3086,
+   "face_sizes": {
+    "4": 3086
+   },
+   "boundary_edges": 376,
+   "nonmanifold_edges_over_2_faces": 0,
+   "evaluated_without_subsurf_solidify": {
+    "vertices": 591,
+    "faces": 472
+   },
+   "evaluated_world_bbox_m": [
+    [
+     -0.2529,
+     -1.4186,
+     0.57
+    ],
+    [
+     0.2529,
+     -0.385,
+     1.8181
+    ]
+   ],
+   "parent": "AnimalArmature",
+   "parent_type": "OBJECT",
+   "matrix_world_is_identity": true,
+   "modifiers": [
+    {
+     "name": "R6_Curved_Saddle_Opening",
+     "type": "MASK",
+     "show_render": true,
+     "show_viewport": true,
+     "vertex_group": "R6_Anatomical_Front"
+    },
+    {
+     "name": "Follow_verified_horse_skin",
+     "type": "ARMATURE",
+     "show_render": true,
+     "show_viewport": true,
+     "object": "AnimalArmature",
+     "vertex_group": "",
+     "use_deform_preserve_volume": false
+    },
+    {
+     "name": "Dense_upper_fit",
+     "type": "SUBSURF",
+     "show_render": true,
+     "show_viewport": true,
+     "levels": 1,
+     "render_levels": 1,
+     "subdivision_type": "SIMPLE"
+    },
+    {
+     "name": "Evaluated_upper_surface_fit",
+     "type": "SHRINKWRAP",
+     "show_render": true,
+     "show_viewport": true,
+     "target": "Kenchoo_Barding_Collider",
+     "offset": 0.03200000151991844,
+     "vertex_group": "Full_upper_barding",
+     "wrap_method": "NEAREST_SURFACEPOINT"
+    },
+    {
+     "name": "Armor_thickness",
+     "type": "SOLIDIFY",
+     "show_render": true,
+     "show_viewport": true,
+     "thickness": 0.004999999888241291,
+     "offset": 0.0,
+     "use_even_offset": false,
+     "use_rim": true,
+     "vertex_group": ""
+    }
+   ],
+   "vertex_groups": {
+    "Body": {
+     "vertices": 3292,
+     "over_half": 1309
+    },
+    "Torso": {
+     "vertices": 2535,
+     "over_half": 176
+    },
+    "Torso2": {
+     "vertices": 2889,
+     "over_half": 563
+    },
+    "BackShoulder.L": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Torso3": {
+     "vertices": 1526,
+     "over_half": 45
+    },
+    "BackShoulder.R": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Back": {
+     "vertices": 258,
+     "over_half": 32
+    },
+    "FrontShoulder.L": {
+     "vertices": 702,
+     "over_half": 164
+    },
+    "FrontShoulder.R": {
+     "vertices": 703,
+     "over_half": 164
+    },
+    "Neck1": {
+     "vertices": 274,
+     "over_half": 9
+    },
+    "Neck2": {
+     "vertices": 78,
+     "over_half": 6
+    },
+    "Neck3": {
+     "vertices": 15,
+     "over_half": 3
+    },
+    "Head": {
+     "vertices": 17,
+     "over_half": 12
+    },
+    "Ear1.R": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "Ear1.L": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "BackLeg.L": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "BackLeg.R": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "FrontUpperLeg.L": {
+     "vertices": 220,
+     "over_half": 0
+    },
+    "FrontUpperLeg.R": {
+     "vertices": 185,
+     "over_half": 0
+    },
+    "Full_upper_barding": {
+     "vertices": 2064,
+     "over_half": 2064
+    },
+    "Tail_parting_edges": {
+     "vertices": 66,
+     "over_half": 66
+    },
+    "Free_lower_hem": {
+     "vertices": 260,
+     "over_half": 260
+    },
+    "Saddle_cut_boundary": {
+     "vertices": 1079,
+     "over_half": 1079
+    },
+    "Neck_overlap_boundary": {
+     "vertices": 100,
+     "over_half": 100
+    },
+    "R6_Anatomical_Front": {
+     "vertices": 649,
+     "over_half": 535
+    },
+    "R15_Upper_Armor_Attachment": {
+     "vertices": 2324,
+     "over_half": 2064
+    },
+    "R15_Free_Split_Edges": {
+     "vertices": 34,
+     "over_half": 34
+    }
+   },
+   "pin_source_group": "R15_Upper_Armor_Attachment",
+   "pin_source_group_present": true,
+   "trunk_groups_present": [
+    "Body",
+    "Torso",
+    "Torso2",
+    "Torso3",
+    "Back"
+   ],
+   "uv_layers": [
+    "Fitted_armor_lamellae"
+   ],
+   "shape_keys": false,
+   "materials_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "row129_rule_applicable": true
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "vertices": 4257,
+   "edges": 6343,
+   "faces": 3086,
+   "face_sizes": {
+    "4": 3086
+   },
+   "boundary_edges": 342,
+   "nonmanifold_edges_over_2_faces": 0,
+   "evaluated_without_subsurf_solidify": {
+    "vertices": 2162,
+    "faces": 1910
+   },
+   "evaluated_world_bbox_m": [
+    [
+     -0.2909,
+     -0.1436,
+     0.5697
+    ],
+    [
+     0.2909,
+     0.6937,
+     1.4165
+    ]
+   ],
+   "parent": "AnimalArmature",
+   "parent_type": "OBJECT",
+   "matrix_world_is_identity": true,
+   "modifiers": [
+    {
+     "name": "R7_Rear_Leading_Edge_Trim",
+     "type": "MASK",
+     "show_render": true,
+     "show_viewport": true,
+     "vertex_group": "R6_Anatomical_Hind"
+    },
+    {
+     "name": "Follow_verified_horse_skin",
+     "type": "ARMATURE",
+     "show_render": true,
+     "show_viewport": true,
+     "object": "AnimalArmature",
+     "vertex_group": "",
+     "use_deform_preserve_volume": false
+    },
+    {
+     "name": "Dense_upper_fit",
+     "type": "SUBSURF",
+     "show_render": true,
+     "show_viewport": true,
+     "levels": 1,
+     "render_levels": 1,
+     "subdivision_type": "SIMPLE"
+    },
+    {
+     "name": "Evaluated_upper_surface_fit",
+     "type": "SHRINKWRAP",
+     "show_render": true,
+     "show_viewport": true,
+     "target": "Kenchoo_Barding_Collider",
+     "offset": 0.03200000151991844,
+     "vertex_group": "Full_upper_barding",
+     "wrap_method": "NEAREST_SURFACEPOINT"
+    },
+    {
+     "name": "Armor_thickness",
+     "type": "SOLIDIFY",
+     "show_render": true,
+     "show_viewport": true,
+     "thickness": 0.004999999888241291,
+     "offset": 0.0,
+     "use_even_offset": false,
+     "use_rim": true,
+     "vertex_group": ""
+    }
+   ],
+   "vertex_groups": {
+    "Body": {
+     "vertices": 3292,
+     "over_half": 1309
+    },
+    "Torso": {
+     "vertices": 2535,
+     "over_half": 176
+    },
+    "Torso2": {
+     "vertices": 2889,
+     "over_half": 563
+    },
+    "BackShoulder.L": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Torso3": {
+     "vertices": 1526,
+     "over_half": 45
+    },
+    "BackShoulder.R": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Back": {
+     "vertices": 258,
+     "over_half": 32
+    },
+    "FrontShoulder.L": {
+     "vertices": 685,
+     "over_half": 164
+    },
+    "FrontShoulder.R": {
+     "vertices": 686,
+     "over_half": 164
+    },
+    "Neck1": {
+     "vertices": 257,
+     "over_half": 9
+    },
+    "Neck2": {
+     "vertices": 61,
+     "over_half": 6
+    },
+    "Neck3": {
+     "vertices": 15,
+     "over_half": 3
+    },
+    "Head": {
+     "vertices": 17,
+     "over_half": 12
+    },
+    "Ear1.R": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "Ear1.L": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "BackLeg.L": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "BackLeg.R": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "FrontUpperLeg.L": {
+     "vertices": 203,
+     "over_half": 0
+    },
+    "FrontUpperLeg.R": {
+     "vertices": 185,
+     "over_half": 0
+    },
+    "Full_upper_barding": {
+     "vertices": 2064,
+     "over_half": 2064
+    },
+    "Tail_parting_edges": {
+     "vertices": 66,
+     "over_half": 66
+    },
+    "Free_lower_hem": {
+     "vertices": 258,
+     "over_half": 258
+    },
+    "Saddle_cut_boundary": {
+     "vertices": 1079,
+     "over_half": 1079
+    },
+    "Neck_overlap_boundary": {
+     "vertices": 100,
+     "over_half": 100
+    },
+    "R6_Anatomical_Hind": {
+     "vertices": 2564,
+     "over_half": 2068
+    }
+   },
+   "pin_source_group": "Full_upper_barding",
+   "pin_source_group_present": true,
+   "trunk_groups_present": [
+    "Body",
+    "Torso",
+    "Torso2",
+    "Torso3",
+    "Back"
+   ],
+   "uv_layers": [
+    "Fitted_armor_lamellae"
+   ],
+   "shape_keys": false,
+   "materials_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "row129_rule_applicable": true
+  }
+ },
+ "cataphract_r43": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "vertices": 4274,
+   "edges": 6360,
+   "faces": 3086,
+   "face_sizes": {
+    "4": 3086
+   },
+   "boundary_edges": 376,
+   "nonmanifold_edges_over_2_faces": 0,
+   "evaluated_without_subsurf_solidify": {
+    "vertices": 591,
+    "faces": 472
+   },
+   "evaluated_world_bbox_m": [
+    [
+     -0.2529,
+     -1.4186,
+     0.57
+    ],
+    [
+     0.2529,
+     -0.385,
+     1.8181
+    ]
+   ],
+   "parent": "AnimalArmature.001",
+   "parent_type": "OBJECT",
+   "matrix_world_is_identity": true,
+   "modifiers": [
+    {
+     "name": "R6_Curved_Saddle_Opening",
+     "type": "MASK",
+     "show_render": true,
+     "show_viewport": true,
+     "vertex_group": "R6_Anatomical_Front"
+    },
+    {
+     "name": "Follow_verified_horse_skin",
+     "type": "ARMATURE",
+     "show_render": true,
+     "show_viewport": true,
+     "object": "AnimalArmature.001",
+     "vertex_group": "",
+     "use_deform_preserve_volume": false
+    },
+    {
+     "name": "Dense_upper_fit",
+     "type": "SUBSURF",
+     "show_render": true,
+     "show_viewport": true,
+     "levels": 1,
+     "render_levels": 1,
+     "subdivision_type": "SIMPLE"
+    },
+    {
+     "name": "Evaluated_upper_surface_fit",
+     "type": "SHRINKWRAP",
+     "show_render": true,
+     "show_viewport": true,
+     "target": "Kenchoo_Barding_Collider.001",
+     "offset": 0.03200000151991844,
+     "vertex_group": "Full_upper_barding",
+     "wrap_method": "NEAREST_SURFACEPOINT"
+    },
+    {
+     "name": "Armor_thickness",
+     "type": "SOLIDIFY",
+     "show_render": true,
+     "show_viewport": true,
+     "thickness": 0.004999999888241291,
+     "offset": 0.0,
+     "use_even_offset": false,
+     "use_rim": true,
+     "vertex_group": ""
+    }
+   ],
+   "vertex_groups": {
+    "Body": {
+     "vertices": 3292,
+     "over_half": 1309
+    },
+    "Torso": {
+     "vertices": 2535,
+     "over_half": 176
+    },
+    "Torso2": {
+     "vertices": 2889,
+     "over_half": 563
+    },
+    "BackShoulder.L": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Torso3": {
+     "vertices": 1526,
+     "over_half": 45
+    },
+    "BackShoulder.R": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Back": {
+     "vertices": 258,
+     "over_half": 32
+    },
+    "FrontShoulder.L": {
+     "vertices": 702,
+     "over_half": 164
+    },
+    "FrontShoulder.R": {
+     "vertices": 703,
+     "over_half": 164
+    },
+    "Neck1": {
+     "vertices": 274,
+     "over_half": 9
+    },
+    "Neck2": {
+     "vertices": 78,
+     "over_half": 6
+    },
+    "Neck3": {
+     "vertices": 15,
+     "over_half": 3
+    },
+    "Head": {
+     "vertices": 17,
+     "over_half": 12
+    },
+    "Ear1.R": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "Ear1.L": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "BackLeg.L": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "BackLeg.R": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "FrontUpperLeg.L": {
+     "vertices": 220,
+     "over_half": 0
+    },
+    "FrontUpperLeg.R": {
+     "vertices": 185,
+     "over_half": 0
+    },
+    "Full_upper_barding": {
+     "vertices": 2064,
+     "over_half": 2064
+    },
+    "Tail_parting_edges": {
+     "vertices": 66,
+     "over_half": 66
+    },
+    "Free_lower_hem": {
+     "vertices": 260,
+     "over_half": 260
+    },
+    "Saddle_cut_boundary": {
+     "vertices": 1079,
+     "over_half": 1079
+    },
+    "Neck_overlap_boundary": {
+     "vertices": 100,
+     "over_half": 100
+    },
+    "R6_Anatomical_Front": {
+     "vertices": 649,
+     "over_half": 535
+    },
+    "R15_Upper_Armor_Attachment": {
+     "vertices": 2324,
+     "over_half": 2064
+    },
+    "R15_Free_Split_Edges": {
+     "vertices": 34,
+     "over_half": 34
+    }
+   },
+   "pin_source_group": "R15_Upper_Armor_Attachment",
+   "pin_source_group_present": true,
+   "trunk_groups_present": [
+    "Body",
+    "Torso",
+    "Torso2",
+    "Torso3",
+    "Back"
+   ],
+   "uv_layers": [
+    "Fitted_armor_lamellae"
+   ],
+   "shape_keys": false,
+   "materials_effective": [
+    {
+     "link": "OBJECT",
+     "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+    }
+   ],
+   "row129_rule_applicable": true
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "vertices": 4257,
+   "edges": 6343,
+   "faces": 3086,
+   "face_sizes": {
+    "4": 3086
+   },
+   "boundary_edges": 342,
+   "nonmanifold_edges_over_2_faces": 0,
+   "evaluated_without_subsurf_solidify": {
+    "vertices": 2162,
+    "faces": 1910
+   },
+   "evaluated_world_bbox_m": [
+    [
+     -0.2909,
+     -0.1436,
+     0.5697
+    ],
+    [
+     0.2909,
+     0.6937,
+     1.4165
+    ]
+   ],
+   "parent": "AnimalArmature.001",
+   "parent_type": "OBJECT",
+   "matrix_world_is_identity": true,
+   "modifiers": [
+    {
+     "name": "R7_Rear_Leading_Edge_Trim",
+     "type": "MASK",
+     "show_render": true,
+     "show_viewport": true,
+     "vertex_group": "R6_Anatomical_Hind"
+    },
+    {
+     "name": "Follow_verified_horse_skin",
+     "type": "ARMATURE",
+     "show_render": true,
+     "show_viewport": true,
+     "object": "AnimalArmature.001",
+     "vertex_group": "",
+     "use_deform_preserve_volume": false
+    },
+    {
+     "name": "Dense_upper_fit",
+     "type": "SUBSURF",
+     "show_render": true,
+     "show_viewport": true,
+     "levels": 1,
+     "render_levels": 1,
+     "subdivision_type": "SIMPLE"
+    },
+    {
+     "name": "Evaluated_upper_surface_fit",
+     "type": "SHRINKWRAP",
+     "show_render": true,
+     "show_viewport": true,
+     "target": "Kenchoo_Barding_Collider.001",
+     "offset": 0.03200000151991844,
+     "vertex_group": "Full_upper_barding",
+     "wrap_method": "NEAREST_SURFACEPOINT"
+    },
+    {
+     "name": "Armor_thickness",
+     "type": "SOLIDIFY",
+     "show_render": true,
+     "show_viewport": true,
+     "thickness": 0.004999999888241291,
+     "offset": 0.0,
+     "use_even_offset": false,
+     "use_rim": true,
+     "vertex_group": ""
+    }
+   ],
+   "vertex_groups": {
+    "Body": {
+     "vertices": 3292,
+     "over_half": 1309
+    },
+    "Torso": {
+     "vertices": 2535,
+     "over_half": 176
+    },
+    "Torso2": {
+     "vertices": 2889,
+     "over_half": 563
+    },
+    "BackShoulder.L": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Torso3": {
+     "vertices": 1526,
+     "over_half": 45
+    },
+    "BackShoulder.R": {
+     "vertices": 1263,
+     "over_half": 309
+    },
+    "Back": {
+     "vertices": 258,
+     "over_half": 32
+    },
+    "FrontShoulder.L": {
+     "vertices": 685,
+     "over_half": 164
+    },
+    "FrontShoulder.R": {
+     "vertices": 686,
+     "over_half": 164
+    },
+    "Neck1": {
+     "vertices": 257,
+     "over_half": 9
+    },
+    "Neck2": {
+     "vertices": 61,
+     "over_half": 6
+    },
+    "Neck3": {
+     "vertices": 15,
+     "over_half": 3
+    },
+    "Head": {
+     "vertices": 17,
+     "over_half": 12
+    },
+    "Ear1.R": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "Ear1.L": {
+     "vertices": 4,
+     "over_half": 0
+    },
+    "BackLeg.L": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "BackLeg.R": {
+     "vertices": 550,
+     "over_half": 72
+    },
+    "FrontUpperLeg.L": {
+     "vertices": 203,
+     "over_half": 0
+    },
+    "FrontUpperLeg.R": {
+     "vertices": 185,
+     "over_half": 0
+    },
+    "Full_upper_barding": {
+     "vertices": 2064,
+     "over_half": 2064
+    },
+    "Tail_parting_edges": {
+     "vertices": 66,
+     "over_half": 66
+    },
+    "Free_lower_hem": {
+     "vertices": 258,
+     "over_half": 258
+    },
+    "Saddle_cut_boundary": {
+     "vertices": 1079,
+     "over_half": 1079
+    },
+    "Neck_overlap_boundary": {
+     "vertices": 100,
+     "over_half": 100
+    },
+    "R6_Anatomical_Hind": {
+     "vertices": 2564,
+     "over_half": 2068
+    }
+   },
+   "pin_source_group": "Full_upper_barding",
+   "pin_source_group_present": true,
+   "trunk_groups_present": [
+    "Body",
+    "Torso",
+    "Torso2",
+    "Torso3",
+    "Back"
+   ],
+   "uv_layers": [
+    "Fitted_armor_lamellae"
+   ],
+   "shape_keys": false,
+   "materials_effective": [
+    {
+     "link": "OBJECT",
+     "material": "Cataphract_Varangian_Steel_Lamellae_R4_body.001"
+    }
+   ],
+   "row129_rule_applicable": true
+  }
+ },
+ "comparison": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "same_vertex_count": true,
+   "same_face_list": true,
+   "max_local_coordinate_difference_m": 0.0,
+   "same_uv": true,
+   "max_vertex_weight_difference": 0.0,
+   "group_names_only_in_mameluke": [],
+   "group_names_only_in_cataphract": []
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "same_vertex_count": true,
+   "same_face_list": true,
+   "max_local_coordinate_difference_m": 0.0,
+   "same_uv": true,
+   "max_vertex_weight_difference": 0.0,
+   "group_names_only_in_mameluke": [],
+   "group_names_only_in_cataphract": []
+  }
+ },
+ "trims": {
+  "Cataphract_R10_Front_Leather_Hem": {
+   "from_cataphract_append": false,
+   "in_scene": true,
+   "hide_render": true,
+   "surface_deform_targets": [
+    "Cataphract_R6_Front_Quarter_Armor"
+   ],
+   "target_modifiers": {
+    "Cataphract_R6_Front_Quarter_Armor": [
+     {
+      "name": "R6_Curved_Saddle_Opening",
+      "type": "MASK",
+      "show_render": true,
+      "show_viewport": true,
+      "vertex_group": "R6_Anatomical_Front"
+     },
+     {
+      "name": "Follow_verified_horse_skin",
+      "type": "ARMATURE",
+      "show_render": true,
+      "show_viewport": true,
+      "object": "AnimalArmature",
+      "vertex_group": "",
+      "use_deform_preserve_volume": false
+     },
+     {
+      "name": "Dense_upper_fit",
+      "type": "SUBSURF",
+      "show_render": true,
+      "show_viewport": true,
+      "levels": 1,
+      "render_levels": 1,
+      "subdivision_type": "SIMPLE"
+     },
+     {
+      "name": "Evaluated_upper_surface_fit",
+      "type": "SHRINKWRAP",
+      "show_render": true,
+      "show_viewport": true,
+      "target": "Kenchoo_Barding_Collider",
+      "offset": 0.03200000151991844,
+      "vertex_group": "Full_upper_barding",
+      "wrap_method": "NEAREST_SURFACEPOINT"
+     },
+     {
+      "name": "Armor_thickness",
+      "type": "SOLIDIFY",
+      "show_render": true,
+      "show_viewport": true,
+      "thickness": 0.004999999888241291,
+      "offset": 0.0,
+      "use_even_offset": false,
+      "use_rim": true,
+      "vertex_group": ""
+     }
+    ]
+   },
+   "target_in_scene": {
+    "Cataphract_R6_Front_Quarter_Armor": true
+   }
+  },
+  "Cataphract_R10_Hind_Leather_Hem": {
+   "from_cataphract_append": false,
+   "in_scene": true,
+   "hide_render": false,
+   "surface_deform_targets": [
+    "Cataphract_R7_Hind_Quarter_Armor"
+   ],
+   "target_modifiers": {
+    "Cataphract_R7_Hind_Quarter_Armor": [
+     {
+      "name": "R7_Rear_Leading_Edge_Trim",
+      "type": "MASK",
+      "show_render": true,
+      "show_viewport": true,
+      "vertex_group": "R6_Anatomical_Hind"
+     },
+     {
+      "name": "Follow_verified_horse_skin",
+      "type": "ARMATURE",
+      "show_render": true,
+      "show_viewport": true,
+      "object": "AnimalArmature",
+      "vertex_group": "",
+      "use_deform_preserve_volume": false
+     },
+     {
+      "name": "Dense_upper_fit",
+      "type": "SUBSURF",
+      "show_render": true,
+      "show_viewport": true,
+      "levels": 1,
+      "render_levels": 1,
+      "subdivision_type": "SIMPLE"
+     },
+     {
+      "name": "Evaluated_upper_surface_fit",
+      "type": "SHRINKWRAP",
+      "show_render": true,
+      "show_viewport": true,
+      "target": "Kenchoo_Barding_Collider",
+      "offset": 0.03200000151991844,
+      "vertex_group": "Full_upper_barding",
+      "wrap_method": "NEAREST_SURFACEPOINT"
+     },
+     {
+      "name": "Armor_thickness",
+      "type": "SOLIDIFY",
+      "show_render": true,
+      "show_viewport": true,
+      "thickness": 0.004999999888241291,
+      "offset": 0.0,
+      "use_even_offset": false,
+      "use_rim": true,
+      "vertex_group": ""
+     }
+    ]
+   },
+   "target_in_scene": {
+    "Cataphract_R7_Hind_Quarter_Armor": true
+   }
+  },
+  "Cataphract_R12_Paired_Front_Leather_Seam": {
+   "from_cataphract_append": false,
+   "in_scene": true,
+   "hide_render": true,
+   "surface_deform_targets": [
+    "Cataphract_R6_Front_Quarter_Armor"
+   ],
+   "target_modifiers": {
+    "Cataphract_R6_Front_Quarter_Armor": [
+     {
+      "name": "R6_Curved_Saddle_Opening",
+      "type": "MASK",
+      "show_render": true,
+      "show_viewport": true,
+      "vertex_group": "R6_Anatomical_Front"
+     },
+     {
+      "name": "Follow_verified_horse_skin",
+      "type": "ARMATURE",
+      "show_render": true,
+      "show_viewport": true,
+      "object": "AnimalArmature",
+      "vertex_group": "",
+      "use_deform_preserve_volume": false
+     },
+     {
+      "name": "Dense_upper_fit",
+      "type": "SUBSURF",
+      "show_render": true,
+      "show_viewport": true,
+      "levels": 1,
+      "render_levels": 1,
+      "subdivision_type": "SIMPLE"
+     },
+     {
+      "name": "Evaluated_upper_surface_fit",
+      "type": "SHRINKWRAP",
+      "show_render": true,
+      "show_viewport": true,
+      "target": "Kenchoo_Barding_Collider",
+      "offset": 0.03200000151991844,
+      "vertex_group": "Full_upper_barding",
+      "wrap_method": "NEAREST_SURFACEPOINT"
+     },
+     {
+      "name": "Armor_thickness",
+      "type": "SOLIDIFY",
+      "show_render": true,
+      "show_viewport": true,
+      "thickness": 0.004999999888241291,
+      "offset": 0.0,
+      "use_even_offset": false,
+      "use_rim": true,
+      "vertex_group": ""
+     }
+    ]
+   },
+   "target_in_scene": {
+    "Cataphract_R6_Front_Quarter_Armor": true
+   }
+  },
+  "Cataphract_R15_Open_Front_Seam_Leather": {
+   "from_cataphract_append": false,
+   "in_scene": true,
+   "hide_render": false,
+   "surface_deform_targets": [
+    "Cataphract_R15_Unthickened_Front_Driver"
+   ],
+   "target_modifiers": {
+    "Cataphract_R15_Unthickened_Front_Driver": [
+     {
+      "name": "R6_Curved_Saddle_Opening",
+      "type": "MASK",
+      "show_render": true,
+      "show_viewport": true,
+      "vertex_group": "R6_Anatomical_Front"
+     },
+     {
+      "name": "Follow_verified_horse_skin",
+      "type": "ARMATURE",
+      "show_render": true,
+      "show_viewport": true,
+      "object": "AnimalArmature",
+      "vertex_group": "",
+      "use_deform_preserve_volume": false
+     },
+     {
+      "name": "Dense_upper_fit",
+      "type": "SUBSURF",
+      "show_render": true,
+      "show_viewport": true,
+      "levels": 1,
+      "render_levels": 1,
+      "subdivision_type": "SIMPLE"
+     },
+     {
+      "name": "Evaluated_upper_surface_fit",
+      "type": "SHRINKWRAP",
+      "show_render": true,
+      "show_viewport": true,
+      "target": "Kenchoo_Barding_Collider",
+      "offset": 0.03200000151991844,
+      "vertex_group": "Full_upper_barding",
+      "wrap_method": "NEAREST_SURFACEPOINT"
+     }
+    ]
+   },
+   "target_in_scene": {
+    "Cataphract_R15_Unthickened_Front_Driver": true
+   }
+  },
+  "Cataphract_R15_Split_Front_Leather_Hem": {
+   "from_cataphract_append": false,
+   "in_scene": true,
+   "hide_render": false,
+   "surface_deform_targets": [
+    "Cataphract_R15_Unthickened_Front_Driver"
+   ],
+   "target_modifiers": {
+    "Cataphract_R15_Unthickened_Front_Driver": [
+     {
+      "name": "R6_Curved_Saddle_Opening",
+      "type": "MASK",
+      "show_render": true,
+      "show_viewport": true,
+      "vertex_group": "R6_Anatomical_Front"
+     },
+     {
+      "name": "Follow_verified_horse_skin",
+      "type": "ARMATURE",
+      "show_render": true,
+      "show_viewport": true,
+      "object": "AnimalArmature",
+      "vertex_group": "",
+      "use_deform_preserve_volume": false
+     },
+     {
+      "name": "Dense_upper_fit",
+      "type": "SUBSURF",
+      "show_render": true,
+      "show_viewport": true,
+      "levels": 1,
+      "render_levels": 1,
+      "subdivision_type": "SIMPLE"
+     },
+     {
+      "name": "Evaluated_upper_surface_fit",
+      "type": "SHRINKWRAP",
+      "show_render": true,
+      "show_viewport": true,
+      "target": "Kenchoo_Barding_Collider",
+      "offset": 0.03200000151991844,
+      "vertex_group": "Full_upper_barding",
+      "wrap_method": "NEAREST_SURFACEPOINT"
+     }
+    ]
+   },
+   "target_in_scene": {
+    "Cataphract_R15_Unthickened_Front_Driver": true
+   }
+  }
+ },
+ "mameluke_horse_armature": {
+  "name": "AnimalArmature",
+  "trunk_bones_present": [
+   "Body",
+   "Torso",
+   "Torso2",
+   "Torso3",
+   "Back"
+  ],
+  "bones": 50
+ }
+}
