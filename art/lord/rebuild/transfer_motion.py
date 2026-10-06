@@ -120,8 +120,33 @@ if MODE == 'apply':
             mace.matrix_world = hand @ M(row['weapon_in_hand']) @ T
             for p in ('location', 'rotation_quaternion', 'scale'):
                 mace.keyframe_insert(p, frame=row['frame'])
+        # Slide the mace along its own haft so the hands hold the shaft, not the head (author
+        # 2026-10-05: "bring the head of the mace up a bit for the rest position, keeping his hand
+        # from clipping into the head"). One constant slide for the whole action: the upper palm
+        # stays MARGIN below where the head flares, the lower palm MARGIN above the butt.
+        MARGIN = .07  # palm centre to the head's flare: half a fist (~4.5 cm) plus clearance
+        co = np.array([v.co[:] for v in mace.data.vertices]); ax = np.array(dst['axis']); b0 = np.array(dst['butt'])
+        t = (co - b0) @ ax; rad = np.linalg.norm((co - b0) - np.outer(t, ax), axis=1)
+        bins = np.linspace(0, dst['length'], 61); prof = np.array([rad[(t >= lo) & (t < hi)].max() if ((t >= lo) & (t < hi)).any() else 0 for lo, hi in zip(bins[:-1], bins[1:])])
+        haft_r = np.median(prof[5:40]); head_start = float(bins[int(np.argmax(prof[30:] > 1.8 * haft_r)) + 30])
+        def palm(side):
+            return (rig.matrix_world @ ((rig.pose.bones['hand_' + side].head + rig.pose.bones['middle_01_' + side].head) / 2))
+        tr, tl = [], []
+        for row in data['frames']:
+            sc.frame_set(row['frame']); bpy.context.view_layer.update(); inv = mace.matrix_world.inverted()
+            tr.append(float((np.array(inv @ palm('r')) - b0) @ ax)); tl.append(float((np.array(inv @ palm('l')) - b0) @ ax))
+        need = max(tr) - head_start + MARGIN; room = min(tl) - MARGIN
+        slide = max(0.0, min(need, room))
+        for row in data['frames']:
+            sc.frame_set(row['frame']); bpy.context.view_layer.update()
+            hand = rig.matrix_world @ rig.pose.bones['hand_r'].matrix
+            mace.matrix_world = hand @ M(row['weapon_in_hand']) @ T @ Matrix.Translation(Vector(-slide * ax))
+            for p in ('location', 'rotation_quaternion', 'scale'):
+                mace.keyframe_insert(p, frame=row['frame'])
         mace.hide_render = False; mace.hide_viewport = False
-        report.update(mace_haft_m=dst['length'] * scale, source_haft_m=src['length'], source_weapon=data['weapon']['name'])
+        report.update(mace_haft_m=dst['length'] * scale, source_haft_m=src['length'], source_weapon=data['weapon']['name'],
+                      mace_head_start_m=head_start * scale, mace_slide_m=slide * scale, slide_needed_m=need * scale, slide_room_m=room * scale,
+                      upper_palm_on_haft_m=[min(tr) * scale, max(tr) * scale], lower_palm_on_haft_m=[min(tl) * scale, max(tl) * scale])
     sc.frame_set(sc.frame_start)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)

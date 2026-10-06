@@ -57,13 +57,76 @@ then "Even the belt and mid section are off by quite a bit."
 - **Copy accuracy.** The Lord's hand positions equal the source's scaled by 1.112.
 - **Mace.** Haft 1.10 m against the axe's 1.38 m, placed butt to butt on the axe's haft line.
 
+### Mace grip (author 2026-10-05)
+
+"Bring the head of the mace up a bit for the rest position, keeping his hand from clipping into
+the head." `transfer_motion.py apply` slides the mace along its own haft by one constant amount
+for the whole action, so the upper palm stays 7 cm below where the head flares (slide 8.4 cm).
+
 ### Not yet checked
 
 - Palm-to-haft grip error.
 - Mace and arm against the armour.
-- Cloth on the cape (it is skinned, not simulated).
 - Native melee timing and slots.
 - Sprite export.
+
+## Rigged mantle (author 2026-10-06)
+
+The author: "his cape also clips into his torso a lot". Asked to choose between cloth and a
+rigged mantle, the author chose "Rigged mantle": no physics, the shoulder parts follow the arms.
+Then: "Make sure the mantle is rightly attached and rigged at the right points."
+
+Script: `rig_cape.py` on `Lord_Rebuild_Base.blend` with the R43 A-pose (`pose_r43_apose.json`,
+extracted from the R43 scene's `Lord_Model_Review_APose_R13_FlatFeet`).
+
+### Causes found (measured)
+
+- **Wrong drape.** The library took the mantle from the R20 animation scene. That copy is not
+  where R43 draped it: 8.5 cm off on average, 4.6 cm low at the shoulders. On the rebuilt body
+  the jacket's shoulders covered it. The drape now comes from the R43 scene itself.
+- **Bound in the wrong pose.** The R43 drape belongs to R43's A-pose, not the rig's rest pose
+  (forearms forward). The mantle is now bound in that A-pose.
+- **Pushing tears it.** R43's mantle tucks under the cuirass and jacket edges in places (about
+  300 points more than 1 cm under each, in R43 itself). Pushing those points out (first trials)
+  tore the mantle into flaps. The fit now only clears points that are deeper than they were in R43.
+- **Hollow sleeves.** The sleeves and bracers are two-wall shells, so a nearest-surface test
+  flips between the inner and outer wall. Arm pieces now collide only through faces that face
+  away from the arm bone.
+
+### How it is rigged
+
+1. R43 drape, mapped like the other pieces (inverse R5 height, then the uniform scale).
+2. Carried onto this body: each point keeps its offset from the R43 piece it lay on (the frozen
+   R43 cloth collision copies). The cuirass, belt and cushion are identical (gap 0 mm). The
+   rebuilt sleeves differ (left 33 mm, right 16 mm on average).
+3. Fit (Gaussian-spread pushes, 4, 2 then 1 cm): worst residual 4 mm.
+4. **Attachment.** The 67 sewn neck-seam and chest-clasp points of the approved R43 cape are bound
+   100% to the chest bone `spine_03`, blending out over 8 cm. The gold clasp, emblem and concealed
+   pin are rigid on `spine_03`, so the clasp and the sewn points move as one.
+5. **Weights.** Taken from the piece the mantle lies on (cuirass, jacket, sleeves), with no leg
+   influence. Upper-arm share capped at 0.5 (the rest goes to the collarbone), smoothed over the
+   mantle, 4 influences.
+6. The skinning is inverted, so the rig reproduces the fitted drape in the A-pose (error
+   0.0003 mm).
+7. `KEEP_OUTSIDE`, two Geometry Nodes passes after the Armature modifier, runs on every frame with
+   no baking. A point is pushed out of the jacket, arms, sleeves, cuirass, cushion or bracers only
+   when the pose takes it deeper than it was at the bind. Its bind-pose movement is 0 mm, because
+   the bind depths are measured by the same nodes.
+8. The bare arms' faces that R43 had deleted under the sleeves are hidden the same way (face
+   attribute `r43_hidden`, a reversible modifier). The jacket is kept whole: hiding its
+   R43-deleted faces opened holes at the shoulders once the arms rose.
+
+### Trials that made no visible difference
+
+Upper-arm cap 1.0, seam falloff 3 cm, half the weight smoothing, per-frame reach 10 cm.
+
+### Known remaining
+
+On the overhead raise (frames 30-63) the mantle slides off the top of the raised right shoulder
+and some jacket shows there. The jacket's own collar shows inside the mantle's V-neck, as in R43.
+
+Cloth simulation on the rebuild was tried first and abandoned (`cloth_r21_t10.py` rebuild
+trials): colliders tangled from frame 1 and pushed the mantle to the wrong side.
 
 ### Known differences from the approved R20 look
 
@@ -80,5 +143,7 @@ then "Even the belt and mid section are off by quite a bit."
   - `Lord_Rebuild_Base.blend`
   - `Lord_Rebuild_Overhead_Chop.blend`
   - `review_overhead_v3/` (after the armour fix)
+  - `Lord_Rebuild_Base_RigCape.blend` and `Lord_Rebuild_Overhead_Chop_RigCape.blend` (rigged mantle)
+  - `review_overhead_v4_mantle/`, `closeup_v4/`, `closeup_v4_A/` (rigged mantle)
   - `look_compare/`
 - Superseded builds keep `_v1` names.

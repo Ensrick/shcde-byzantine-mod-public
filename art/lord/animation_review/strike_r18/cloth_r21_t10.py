@@ -54,9 +54,32 @@ TRIALS={'trial10':dict(folder='cloth_trial_10',friction=8),'trial11':dict(folder
  'r23t5':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_5',friction=3,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15),
  'r23t6':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_6',friction=5,bending=6,waist_hull=True,body=True,quality=30,collision_quality=15),
  'r23t7':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_7',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15,distance_min=.015),
- 'r23t8':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_8',friction=4,bending=4,waist_hull=True,body=True,quality=40,collision_quality=20)}
+ 'r23t8':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_8',friction=4,bending=4,waist_hull=True,body=True,quality=40,collision_quality=20),
+ # Rebuilt Lord (art/lord/rebuild, 2026-10-05): no height stretch, cape starts from its skinned
+ # position in the first pose, collar pins from the approved R20 cape. Settings of R22 t6 / R23 t2.
+ 'rb1':dict(folder='D:/CodexArtBackups/lord-rebuild/cloth_chop_1',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15,rebuild=True),
+ 'rb2':dict(folder='D:/CodexArtBackups/lord-rebuild/cloth_chop_2',friction=6,bending=4,waist_hull=True,body=True,quality=24,collision_quality=12,rebuild=True)}
 def body_tree():
  q,t=gk.world_mesh(bpy.data.objects['Male_Peasant_Body']);return BVHTree.FromPolygons(q.tolist(),t.tolist(),all_triangles=True)
+# Rebuild: also keep the cape outside the actual armour and arm surfaces (the fixed-shape
+# shells cannot follow the skinned cuirass/belt). Nearest-face test, outward normals assumed.
+SURFACES=['Male_Peasant_Body','Lord_R14_Lamellar_Torso','Lord_R14_Belt','Lord_R14_Waist_Cushion','Lord_Guard_R3_Bound_Sleeve_L','Lord_Guard_R3_Bound_Sleeve_R','Male_Peasant_Arms','Lord_Varangian_Bracer_L','Lord_Varangian_Bracer_R','Lord_R12_Articulated_Lamellar_Skirt','CC0_Head_Only']
+def surface_trees():
+ out=[]
+ for n in SURFACES:
+  ob=bpy.data.objects.get(n)
+  if ob is not None and not ob.hide_render:
+   q,t=gk.world_mesh(ob);out.append(BVHTree.FromPolygons(q.tolist(),t.tolist(),all_triangles=True))
+ return out
+def outside_all(p,trees,reach=.08,margin=.010):
+ p=Vector(p)
+ for _ in range(3):
+  moved=False
+  for tree in trees:
+   near,n,i,d=tree.find_nearest(p)
+   if near is not None and d<reach and n.dot(p-near)<margin:p=near+n*margin;moved=True
+  if not moved:break
+ return p
 def outside_body(p,tree):
  # Only near-surface points under the jacket move, 8 mm out along the face normal.
  p=Vector(p);near,n,i,d=tree.find_nearest(p)
@@ -66,6 +89,10 @@ CFG=TRIALS.get(sys.argv[-1])
 if CFG:OUT=OUT/CFG['folder'];OUT.mkdir(exist_ok=True)
 elif sys.argv[-1] in ['trial','trial3','trial4','trial5','trial6','trial7','trial8','trial9']:OUT=OUT/({'trial':'cloth_trial_2','trial3':'cloth_trial_3','trial4':'cloth_trial_4','trial5':'cloth_trial_5','trial6':'cloth_trial_6','trial7':'cloth_trial_7','trial8':'cloth_trial_8','trial9':'cloth_trial_9'}[sys.argv[-1]]);OUT.mkdir(exist_ok=True)
 scene=bpy.context.scene;rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];old=bpy.data.objects['Lord_R43_Settled_Cape']
+REBUILD=bool(CFG and CFG.get('rebuild'))
+if REBUILD:
+ # The rebuilt Lord has no height stretch: both mappings are the identity.
+ bindings.forward_height=bindings.inverse_height=lambda point:Vector(point)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 source=bpy.data.filepath;source_sha=sha(source)
 WARM=60;DURATION=scene.frame_end-scene.frame_start;END=WARM+DURATION
@@ -73,11 +100,23 @@ scene.frame_set(scene.frame_start);bpy.context.view_layer.update()
 # R43 snapshot positions were baked in world space at the fitted model. R20's
 # inherited rigid transform is the rejected placement; never bake it twice or
 # inverse-bind that lowered/rotated placement as a new cloth rest authority.
-co=np.array([list(v.co) for v in old.data.vertices]);live=bpy.data.objects['Lord_R43_Gravity_Cape'];N=len(live.data.vertices);assert len(co)==2*N
+if REBUILD:
+ # Rebuilt Lord: the R43 cape was settled by cloth in the R43 A-pose; the pre-roll scene starts
+ # in that pose (make_preroll.py with the extracted A-pose), so start from the stored drape
+ # (already un-stretched by extract_assets.py), placed with the Lord's uniform scale.
+ co=np.array([list(old.matrix_world@v.co) for v in old.data.vertices])
+else:
+ co=np.array([list(v.co) for v in old.data.vertices])
+live=bpy.data.objects['Lord_R43_Gravity_Cape'];N=len(live.data.vertices);assert len(co)==2*N
 data=live.data.copy();data.name='R21 visible settled single-sheet cape';data.vertices.foreach_set('co',co[:N].ravel());data.update()
 cape=bpy.data.objects.new('Lord_R21_Cloth_Solver_Cape',data);scene.collection.objects.link(cape)
 for group in live.vertex_groups:
  if group.name not in cape.vertex_groups:cape.vertex_groups.new(name=group.name)
+if REBUILD and 'R43 neck seam and chest clasp anchors' not in cape.vertex_groups:
+ # The rebuild re-skinned the cape, so read the sewn collar from the approved R20 cape (same vertex order).
+ with bpy.data.libraries.load('D:/CodexArtBackups/lord-attack-r20/Lord_R20_Soft_Crouched_Attack_REVIEW.blend') as (_s,_d):_d.objects=['Lord_R43_Gravity_Cape']
+ _src=_d.objects[0];_g=_src.vertex_groups['R43 neck seam and chest clasp anchors'];_ids=[v.index for v in _src.data.vertices if any(x.group==_g.index and x.weight>.99 for x in v.groups)];bpy.data.objects.remove(_src)
+ cape.vertex_groups.new(name='R43 neck seam and chest clasp anchors').add(_ids,1.0,'REPLACE')
 pin=cape.vertex_groups['R43 neck seam and chest clasp anchors']
 initial_pin_ids=[v.index for v in cape.data.vertices if any(g.group==pin.index and g.weight>.99 for g in v.groups)]
 anchors=np.array([cape.data.vertices[i].co[:] for i in initial_pin_ids]);print('## R21 initial pinned seam',len(anchors),flush=True);assert len(anchors)>=37
@@ -96,6 +135,10 @@ names += [o.name for o in bpy.data.objects if not o.hide_render and (o.name.star
 colliders=[]
 proxy_names=['Lord_R14_Lamellar_Torso','Lord_Guard_R3_Bound_Sleeve_L','Lord_Guard_R3_Bound_Sleeve_R']
 if CFG and CFG.get('waist_hull'):proxy_names+=['Lord_R14_Belt','Lord_R14_Waist_Cushion']
+if REBUILD:
+ # The rebuilt cuirass is skinned and bends with the spine and collarbones, so a fixed-shape
+ # hull cannot contain it (needed x1.51). Collide with the actual cuirass mesh instead.
+ proxy_names=[n for n in proxy_names if n not in ('Lord_R14_Lamellar_Torso','Lord_R14_Belt','Lord_R14_Waist_Cushion')]  # belt/waist bend with the hips too
 proxy_data={}
 for name in proxy_names:
  src=bpy.data.objects.get(name)
@@ -157,6 +200,14 @@ if CFG and CFG.get('body'):
   fit=outside_body(v.co,tree);move=(fit-v.co).length
   if move>1e-7:body_fit.append(dict(vertex=v.index,displacement_m=move));v.co=fit
  assert all(r['displacement_m']<.07 for r in body_fit);fitting+=body_fit;print('## jacket fit moved',len(body_fit),'max',max([r['displacement_m'] for r in body_fit] or [0]),flush=True)
+if REBUILD:
+ strees=surface_trees();extra=[]
+ # Puff the R43 drape out 3.5 cm from every surface: it was settled on the old modified body,
+ # so it crosses the clean rebuilt body; the settle frames drape it back down onto the new body.
+ for v in cape.data.vertices:
+  fit=outside_all(v.co,strees,reach=.15,margin=.035);move=(fit-v.co).length
+  if move>1e-7:extra.append(move);v.co=fit
+ print('## rebuild surface fit moved',len(extra),'max',max(extra or [0]),flush=True)
 cape.data.update();pin_bind={i:T.inverted()@bindings.inverse_height(cape.data.vertices[i].co) for i in pin_ids}
 for name in names:
  src=bpy.data.objects.get(name)
@@ -191,9 +242,9 @@ for f in range(DURATION+1):
  scene.frame_set(f);bpy.context.view_layer.update();pb=rig.pose.bones['spine_03'];now=rig.matrix_world@pb.matrix@pb.bone.matrix_local.inverted()@rig.matrix_world.inverted()
  key=cape.shape_key_add(name=f'R21 collar goals {f:03d}')
  envelopes=shell(f)
- tree=body_tree() if CFG and CFG.get('body') else None
+ tree=body_tree() if CFG and CFG.get('body') else None;strees=surface_trees() if REBUILD else []
  for i,p in pin_bind.items():
-  g=fit_outside(bindings.forward_height(now@p),envelopes,pin_sides[i]);key.data[i].co=outside_body(g,tree) if tree else g
+  g=fit_outside(bindings.forward_height(now@p),envelopes,pin_sides[i]);g=outside_body(g,tree) if tree else g;key.data[i].co=outside_all(g,strees) if strees else g
  key.value=0;key.keyframe_insert('value',frame=WARM+f-1);key.value=1;key.keyframe_insert('value',frame=WARM+f);key.value=0;key.keyframe_insert('value',frame=WARM+f+1)
 for fc in ac.channelbag(cape.data.shape_keys.animation_data.action).fcurves:
  for k in fc.keyframe_points:k.interpolation='LINEAR'
