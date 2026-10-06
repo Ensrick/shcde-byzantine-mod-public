@@ -33,6 +33,7 @@ in-game test. One command builds each cape action:
 | Standing shot, rear-right | [R104](review/stand_rear_right_r104/README.md) | Sent for review |
 | Standing shot, rear | [R105](review/stand_rear_r105/README.md) | Sent for review |
 | Standing shot, rear-left | [R106](review/stand_rear_left_r106/README.md) | Sent for review |
+| Standing shot, left | [R107](review/stand_left_r107/README.md) | Sent for review |
 | Standing shot, other seven aims | R102-R108, in progress | |
 | Relaxed idle / fidget | to do | |
 | Attentive / selected stance | to do | |
