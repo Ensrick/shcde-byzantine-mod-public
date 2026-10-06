@@ -41,7 +41,7 @@ def main():
     # with the original round shield as collider and no R90 teardrop.
     mode=sys.argv[sys.argv.index('--')+1];assert mode in ('probe','full','round')
     recipe_sha=recipe.sha(Path(__file__))
-    candidates=[OUT/'riding_shot_capture_receipt.json',OUT/'rejected_full_hull_receipt.json']
+    candidates=[OUT/(recipe.SHOT+'_capture_receipt.json'),OUT/'rejected_full_hull_receipt.json']
     old=next((json.loads(p.read_text()) for p in candidates if p.exists() and
         json.loads(p.read_text())['candidate_sha256']==recipe.sha(bpy.data.filepath)),None)
     assert old is not None,'Open the hash-linked protected riding capture, not an arbitrary model scene'
@@ -190,7 +190,7 @@ def main():
         scene.frame_set(0);scene.frame_set(1)
     cloth.point_cache.frame_start=1;cloth.point_cache.frame_end=end;cloth.point_cache.use_disk_cache=True
     cloth.point_cache.name='R89_Segmented_'+mode+'_'+recipe.sha(Path(__file__))[:8]
-    WORK.mkdir(parents=True,exist_ok=True);stem='riding_probe' if mode=='probe' else 'riding_full_cycles6'
+    WORK.mkdir(parents=True,exist_ok=True);pre=recipe.SHOT.split('_')[0];stem=pre+('_probe' if mode=='probe' else '_full_cycles6')
     candidate=WORK/(stem+'.blend')
     bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True)
     with bpy.context.temp_override(object=cape,active_object=cape,point_cache=cloth.point_cache):bpy.ops.ptcache.bake(bake=True)
@@ -229,10 +229,10 @@ def main():
     result.update(fps=30,native_cache_baked=True,exact_native_samples=True,wind=0,turbulence=0)
     scene.frame_start=start;scene.frame_set(start);bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True)
     result['candidate_sha256']=recipe.sha(candidate)
-    destination=OUT/('riding_shot_preflight_receipt.json' if mode=='probe' else 'riding_shot_receipt.json')
+    destination=OUT/(recipe.SHOT+('_preflight_receipt.json' if mode=='probe' else '_receipt.json'))
     destination.write_text(json.dumps(result,indent=2))
     print('## R89 segmented native cloth',mode,result['max_contacts'],'seam',result['cloth_loop_seam_m'],flush=True)
-    if mode!='probe':recipe.render('riding_shot',result)
+    if mode!='probe':recipe.render(recipe.SHOT,result)
     else:
         base.rs.setup_render(base.CFG,12);base.rs.setup_lights(base.CFG,base.CFG['lighting']['preset'])
         prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices()
@@ -240,6 +240,6 @@ def main():
         scene.cycles.device='GPU';cam=base.hc.gk.ensure_camera('R89_Refit_Review')
         for view,d in {'front':(0,1,-.16),'back':(0,-1,-.16),'quarter':(-.8,-.6,-.16)}.items():
             base.hc.gk.aim_camera(cam,Vector((0,-.2,1.95)),Vector(d),1.75)
-            base.hc.gk.render_png(cam,OUT/f'riding_shot_preflight_{view}.png',(640,640))
+            base.hc.gk.render_png(cam,OUT/f'{recipe.SHOT}_preflight_{view}.png',(640,640))
 
 if __name__=='__main__':main()

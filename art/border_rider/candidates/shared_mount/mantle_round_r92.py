@@ -30,11 +30,16 @@ def redirect():
     assert (OUT/'_work').exists(),'create the _work junction to D: first'
 
 def main():
-    stage=sys.argv[sys.argv.index('--')+1];assert stage in ('capture','refit','loop')
+    args=sys.argv[sys.argv.index('--')+1:];stage=args[0];assert stage in ('capture','refit','loop')
+    # Optional: shot and review folder (R94 standing cape: stationary_shot standing_cape_r94).
+    global OUT,WORK
+    if len(args)>1:recipe.SHOT=args[1]
+    if len(args)>2:OUT=HERE.parents[1]/'review'/args[2];WORK=OUT/'_work/segmented'
+    if len(args)>3:loop.LOOP_CYCLE=int(args[3])
     redirect()
     if stage=='capture':
         WORK.mkdir(parents=True,exist_ok=True)
-        recipe.prepare_capture(recipe.motion.setup(),'riding_shot')
+        recipe.prepare_capture(recipe.motion.setup(),recipe.SHOT)
     elif stage=='refit':
         sys.argv[sys.argv.index('--')+1]='round';refit.main()
     else:

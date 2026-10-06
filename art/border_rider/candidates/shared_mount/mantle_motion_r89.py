@@ -13,6 +13,9 @@ import mantle_r58 as garment
 base=motion.base
 OUT=HERE.parents[1]/'review/mantle_motion_r89';WORK=OUT/'_work/segmented'
 FPS=30;COUNT=120;WARM=90;CYCLES=3
+# Shot the refit/loop stages read and write (R94: 'stationary_shot'); file
+# names use its first word ('riding', 'stationary').
+SHOT='riding_shot'
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()

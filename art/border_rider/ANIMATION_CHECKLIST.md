@@ -116,3 +116,5 @@ exercised, loop peak armour crossings 66 (R89: 148), shield/arms/horse/spear/qui
 clearance and armour crossings on this shot, then the standing cape.
 R93 clearance trials ([README](review/collar_clearance_r93/README.md)): three collider
 changes all made the crossings worse; R92 stays the current cape. Next: standing cape.
+**R94 standing cape** ([README](review/standing_cape_r94/README.md)): forward stationary
+shot, loop armour peak 75, other contacts 0; author review pending.

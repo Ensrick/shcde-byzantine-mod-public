@@ -6,12 +6,17 @@ from mathutils import Vector
 HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE))
 import mantle_motion_r89 as recipe
 OUT=recipe.OUT;WORK=recipe.WORK;base=recipe.base
+# Optional cycle k (1-5) to blend with k-1; None blends the last two (R89/R92).
+# R94 standing cape uses 1: probe_loop_cycle_r94.py found later pairs touch the shield.
+LOOP_CYCLE=None
 
 def main():
-    source_path=OUT/'riding_shot_receipt.json';source=json.loads(source_path.read_text())
+    pre=recipe.SHOT.split('_')[0]
+    source_path=OUT/(recipe.SHOT+'_receipt.json');source=json.loads(source_path.read_text())
     assert recipe.sha(bpy.data.filepath)==source['candidate_sha256']
     raw_path=Path(source['native_samples']);assert recipe.sha(raw_path)==source['native_samples_sha256']
     raw=np.load(raw_path)['world'];start,end=source['start'],source['end']
+    if LOOP_CYCLE is not None:start=91+120*LOOP_CYCLE;end=start+120
     current=raw[start-1:end];previous=raw[start-121:end-120]
     assert current.shape==previous.shape==(121,735,3)
     t=np.linspace(0,1,121);weight=(t*t*(3-2*t))[:,None,None]
@@ -19,7 +24,7 @@ def main():
     assert np.array_equal(loop[0],loop[-1])
     pin_error=float(np.abs(loop[:,:49]-current[:,:49]).max());assert pin_error<5e-6
     fit_error=np.linalg.norm(loop-current,axis=2)
-    npz=WORK/'riding_loop_fit.npz';np.savez_compressed(npz,world=loop)
+    npz=WORK/(pre+'_loop_fit.npz');np.savez_compressed(npz,world=loop)
     native=bpy.data.objects['BR_R89_Native_Cloth_Display'];mesh=native.data.copy()
     obj=bpy.data.objects.new('BR_R89_Loop_Fitted_Cloth',mesh);bpy.context.scene.collection.objects.link(obj)
     obj.shape_key_clear();obj.data.vertices.foreach_set('co',loop[0].ravel());obj.data.update()
@@ -45,20 +50,21 @@ def main():
         contacts.append(dict(index=i,triangle_pairs={k:base.bm.crossings([obj],base.bm.tree_of([o])) for k,o in targets.items()}))
     maximum={k:max(r['triangle_pairs'][k] for r in contacts) for k in targets}
     assert all(maximum[k]==0 for k in ('arms','horse','spear','quiver','shield')),maximum
-    candidate=WORK/'riding_loop_fit.blend';bpy.context.scene.frame_set(start)
+    candidate=WORK/(pre+'_loop_fit.blend');bpy.context.scene.frame_set(start)
     bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True)
     result={**source,'candidate':str(candidate),'candidate_sha256':recipe.sha(candidate),
         'source_physics_receipt_sha256':recipe.sha(source_path),'source_physics_candidate_sha256':source['candidate_sha256'],
         'source_native_samples':str(raw_path),'source_native_samples_sha256':recipe.sha(raw_path),
-        'native_samples':str(npz),'native_samples_sha256':recipe.sha(npz),
+        'native_samples':str(npz),'native_samples_sha256':recipe.sha(npz),'start':start,'end':end,
+        'loop_cycle':LOOP_CYCLE if LOOP_CYCLE is not None else 'last',
         'exact_native_samples':False,'native_physics_source_preserved':True,'native_cache_baked':True,
         'loop_fitted_in_3d':True,'loop_method':'smoothstep between adjacent same-phase simulated cycles; not sprite interpolation or collision inflation',
         'maximum_loop_fit_m':float(fit_error.max()),'pin_error_m':pin_error,'cloth_loop_seam_m':0,
         'contacts':contacts,'max_contacts':maximum,'frames':{},'loop_native_mesh':obj.name,
         'loop_keys':121,'native_frame_count':121,'residual_armor_clearance_pending':maximum['armor']>0,
         'author_review':'pending','installed':False}
-    (OUT/'riding_loop_receipt.json').write_text(json.dumps(result,indent=2))
+    (OUT/(pre+'_loop_receipt.json')).write_text(json.dumps(result,indent=2))
     print('## R89 3D cloth loop',result['maximum_loop_fit_m'],maximum,'pin',pin_error,flush=True)
-    recipe.render('riding_loop',result)
+    recipe.render(pre+'_loop',result)
 
 if __name__=='__main__':main()
