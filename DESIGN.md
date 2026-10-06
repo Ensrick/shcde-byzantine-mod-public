@@ -3,6 +3,28 @@
 Only decisions the author has confirmed go in this file. Suggestions stay in conversation until the
 author picks them.
 
+## Lord rebuilt from scratch on a fresh Quaternius base — author direction, 2026-10-05
+
+After reviewing the R23 strike ("It's jarringly not smooth and continuous. It's very unnatural"),
+the author decided:
+
+> Keep all the assets from this. Scrap all animation, and rebuild on a brand new quaternions
+> model. Research what is working for all my other models and rebuild from scratch. [...]
+> Ideally, all the models should be using the quarternions base and any animation that works on
+> one can be used with the others. I also have the Varangian with good greataxe attacks.
+
+The author also said: "This one is lagging so far behind, all the others will be done by the time
+we get one animation complete."
+
+- Keep every Lord visual asset: armour, helmet, cape and clasp, mace, jacket, purple trousers,
+  colours.
+- Scrap all Lord animation: R1-R23, the native control bones and the R16 trial guard. They stay
+  only as an archive, never as a base.
+- Rebuild the Lord on a fresh Quaternius humanoid, built the same way as the working units.
+- Goal for every unit: one shared Quaternius base, so an animation that works on one unit can be
+  reused on the others. The Varangian's greataxe attacks are a candidate for the Lord's strike.
+- Priority: catch the Lord up with the other units quickly.
+
 ## Scope
 
 - **8 new combat units** (raised from 7 on 2026-09-24), costed as a **hybrid of the mercenary
