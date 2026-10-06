@@ -63,5 +63,7 @@ palettes had made the gold shimmer ("the model and armor are flickering again").
 Review: `lord_dressed_reel_r1.gif` (all nine actions), `lord_dressed_look_r1.png`, and
 `lord_dressed_overhead_closeup_r1.png`, in the author's Downloads (`lord_varangian`).
 
-Known: in side views a dark patch shows through the cuirass arm hole on the overhead raise. The
-Varangian's body is masked away under his old plates.
+Arm-hole fix (same round): in side views a dark hole showed through the cuirass arm hole on the
+overhead raise, because the Varangian's body was masked away under his old plates. The body
+above the belt is shown again (vertex group `Lord_Body_Shown`). Below the belt it stays masked,
+or his tunic would cover the red skirt. Check: `lord_dressed_overhead_closeup_r2.png`.

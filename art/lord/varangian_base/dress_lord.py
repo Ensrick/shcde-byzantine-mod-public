@@ -84,6 +84,17 @@ for idx in plates:
 dl = ng.nodes.new('GeometryNodeDeleteGeometry'); dl.domain = 'FACE'
 ng.links.new(gi.outputs[0], dl.inputs['Geometry']); ng.links.new(sel, dl.inputs['Selection']); ng.links.new(dl.outputs['Geometry'], go.inputs[0])
 armour.modifiers.new('Lord: hide Varangian plates', 'NODES').node_group = ng
+# The Varangian's body was masked away under his plates; with the plates gone, a dark hole showed
+# through the cuirass arm hole on raised arms. Show the body above the belt again (the cuirass
+# covers it); below the belt it stays masked, or his tunic would cover the red skirt.
+BELT_Z = .98
+for m in body.modifiers:
+    if m.type == 'MASK' and m.vertex_group and not m.invert_vertex_group:
+        src = body.vertex_groups[m.vertex_group]; shown = body.vertex_groups.new(name='Lord_Body_Shown')
+        rest_z = [(body.matrix_world @ v.co).z for v in body.data.vertices]  # stored coordinates = rest pose
+        for v in body.data.vertices:
+            if rest_z[v.index] > BELT_Z or any(g.group == src.index and g.weight > 0 for g in v.groups): shown.add([v.index], 1.0, 'REPLACE')
+        m.vertex_group = shown.name
 # Purple trousers: the Varangian's trousers share the plates' material and went with them, so his
 # base legs (masked under those trousers) are shown whole, in the Lord's purple, as on the Lord.
 legs = bpy.data.objects['Male_Peasant_Legs']; purple = legs_src.data.materials[0]
