@@ -12,8 +12,8 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Lance tassel, fanned strands | Awaiting review | R48 |
 | Bow: Border Rider forward shot on the Mameluke | Shown, good | R49 |
 | Shield and lance on the back while shooting | Shown | R50 |
-| Gallop barding: Cataphract cloth physics, rigid top, hanging curtains | In progress (bake running) | R51d |
-| Cataphract barding: same rigid-top rule + poll armour clip | Next, after R51d | - |
+| Gallop barding: Cataphract cloth physics, rigid top, hanging curtains | Shown; last hip-fold touch-up in progress | R51d-e |
+| Cataphract barding: same rigid-top rule + poll armour clip | In progress (agent) | main repo, new round |
 | Lance ornaments re-simulated with the lance on the back | Open | - |
 | Other seven bow aims, melee (sabre, lance), idle, deaths, walk | Open | - |
 | Sprites, runtime, recruitment, in-game test | Not started | - |
