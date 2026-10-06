@@ -23,9 +23,35 @@ H = Path(__file__).resolve().parent
 W = Path('D:/CodexArt/shcde-mameluke-design/design_r51')
 meta = json.loads((H / 'capture_receipt.json').read_text())
 meta.update(json.loads((W / 'capture_topology.json').read_text()))
-cache = np.load(W / 'capture.npz')
+cache = dict(np.load(W / 'capture.npz'))
 ARGS = dict(a.split('=', 1) for a in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []))
 SETUP_ONLY = ARGS.get('setup_only') == '1'
+# colliders=nolegs (R51b, author 2026-10-06: "why can't it just ignore his leg?"): drop every Rider-collider vertex
+# whose dominant rig bone is in the thigh_l/thigh_r subtrees (rider_labels.py), and every face touching one. Horse,
+# saddle, armour inputs and all cloth settings are unchanged. Outputs carry the suffix '_nolegs'.
+COLLIDERS = ARGS.get('colliders', 'faithful')
+# partition=fitted (R51c): see the armour loop. Default 'r53' keeps the Cataphract's pinned/free partition.
+# partition=fitted53 (R51d): the same fitted region (Full_upper_barding + neck) and its own skinned + shrinkwrapped
+# surface as targets, all pinned, but given the R53 recipe's full pinned-region treatment (sewn-crown refinement on
+# the hind, triangulation, initial fit, 55 mm moving sewn-target fit with the hind topmost-surface rule, sewn-face
+# envelope fit). R51c skipped those fits and R50's own surface then entered the horse body at the cantle and tail root.
+PARTITION = ARGS.get('partition', 'r53'); assert PARTITION in ('r53', 'fitted', 'fitted53'), PARTITION
+SUFFIX = ARGS.get('suffix', ('' if COLLIDERS == 'faithful' else '_' + COLLIDERS) if PARTITION == 'r53' else '_r51c' if PARTITION == 'fitted' else '_r51d')
+FW = np.load(W / 'capture_fitted.npz') if PARTITION in ('fitted', 'fitted53') else None
+# cycles=N: settle N cycles (R53: 10). keep_cycles=1 also stores every 33-sample window from cycle 10 on.
+CYCLES_RUN = int(ARGS.get('cycles', '10')); KEEP_CYCLES = ARGS.get('keep_cycles', '0') == '1'
+rider_filter = None
+if COLLIDERS == 'nolegs':
+    lab = np.load(W / 'rider_collider_labels.npz'); keep = ~lab['leg']
+    assert keep.shape[0] == cache['collider_Rider'].shape[1]
+    new_index = -np.ones(len(keep), dtype=int); new_index[keep] = np.arange(int(keep.sum()))
+    faces = [tuple(int(new_index[i]) for i in f) for f in meta['collider_faces']['Rider'] if all(keep[i] for i in f)]
+    rider_filter = {'removed_vertices': int((~keep).sum()), 'kept_vertices': int(keep.sum()),
+                    'removed_faces': len(meta['collider_faces']['Rider']) - len(faces), 'kept_faces': len(faces),
+                    'rule': 'dominant deform bone in thigh_l/thigh_r subtrees (rider_labels.json)'}
+    cache['collider_Rider'] = cache['collider_Rider'][:, keep]; meta['collider_faces']['Rider'] = faces
+else:
+    assert COLLIDERS == 'faithful', COLLIDERS
 
 # Empty factory scene: drop the startup cube/camera/light (memory only).
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -35,6 +61,8 @@ template_by = dict(zip(meta['armor'], dst.objects))
 scene = bpy.context.scene; scene.render.fps = 40; scene.use_gravity = True; scene.gravity = (0, 0, -9.81)
 scene.render.threads = 2
 PERIOD = 32; SETTLE = 10; END = 1 + (SETTLE + 1) * PERIOD     # simulate_armor.py: SETTLE=10, END=353
+CYC = int(dict(a.split('=', 1) for a in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])).get('cycles', '10'))
+END = 1 + (max(CYC, SETTLE) + 1) * PERIOD
 scene.frame_start = 1; scene.frame_end = END
 
 
@@ -139,65 +167,105 @@ for source_name in meta['armor']:
     for x in list(ob.modifiers): ob.modifiers.remove(x)
     q = cache['cloth_' + source_name]
     pin_name = 'R50_Upper_Sewn_Attachment'
-    source_group = ob.vertex_groups.get('R15_Upper_Armor_Attachment' if 'Front' in source_name else 'Full_upper_barding')
-    assert source_group is not None
-    eligible = [v.index for v in ob.data.vertices if any(g.group == source_group.index and g.weight > .5 for g in v.groups)]
-    assert len(eligible) > 15, ('Empty upper attachment', source_name)
-    cutoff = float(np.quantile(q[0, eligible, 2], .50))
-    upper = ob.vertex_groups[pin_name]; upper.remove(list(range(len(q[0]))))
-    for i in eligible:
-        w = 1. if q[0, i, 2] >= cutoff else .08 if q[0, i, 2] > cutoff - .025 else 0.
-        if w: upper.add([i], w, 'REPLACE')
-    group = ob.vertex_groups[pin_name]; pinned = {v.index for v in ob.data.vertices if any(g.group == group.index and g.weight >= .99 for g in v.groups)}
-    assert len(pinned) > 5, (source_name, len(pinned))
-    for v in ob.data.vertices:
-        if v.index not in pinned: group.add([v.index], .35, 'REPLACE')
-    topology_note = {}
-    if 'Hind_Quarter_Armor' in source_name:
+    if PARTITION == 'fitted':
+        # R51c (author 2026-10-06): parts fastened tightly to the horse get no physics. Every vertex of the
+        # shrink-fitted upper barding (Full_upper_barding > .5) and every neck-weighted vertex is pinned (weight 1,
+        # which Blender Cloth moves exactly with its target) to its own R50 stack surface per phase (original skin +
+        # shrinkwrap onto the galloping collider; capture_fitted.py). Only the free curtain is simulated, with the
+        # R53 settings and trunk-carried goals. The R53 moving sewn-target fit, envelope fit and hind crown
+        # refinement served pinned targets moved 55 mm off the horse; they are not applied to the fitted surface.
+        a = source_name.split('_')[1]
+        neck = sum(FW[f'w_{a}_{b}'] for b in ('Neck1', 'Neck2', 'Neck3', 'Head') if f'w_{a}_{b}' in FW.files) > .5
+        fitted_mask = (FW[f'w_{a}_Full_upper_barding'] > .5) | neck
+        Fq = FW['fitted_' + source_name]; assert Fq.shape == q.shape, (Fq.shape, q.shape)
+        q = q.copy(); q[:, fitted_mask] = Fq[:, fitted_mask]
+        pinned = set(np.where(fitted_mask)[0].tolist())
+        group = ob.vertex_groups[pin_name]; group.remove(list(range(len(q[0])))); group.add(sorted(pinned), 1., 'REPLACE')
+        for v in ob.data.vertices:
+            if v.index not in pinned: group.add([v.index], .35, 'REPLACE')
+        eligible = sorted(pinned); cutoff = None
+        topology_note = {'partition': 'R51c fitted/free', 'fitted_vertices': int(fitted_mask.sum()), 'neck_vertices': int(neck.sum()),
+                         'free_vertices': int((~fitted_mask).sum()), 'hind_crown_refinement': 'not applied'}
         bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table()
-        layers = [bm.verts.layers.float_vector.new(f'R50_Captured_Phase_{i:02d}') for i in range(32)]
-        for v in bm.verts:
-            for i, layer in enumerate(layers): v[layer] = Vector(q[i, v.index])
-        sew_edges = [e for e in bm.edges if all(v.index in pinned for v in e.verts)]
-        old_count = len(bm.verts); assert len(sew_edges) > 100
-        bmesh.ops.subdivide_edges(bm, edges=sew_edges, cuts=2, use_grid_fill=True)
-        bm.verts.ensure_lookup_table(); bm.verts.index_update()
-        q = np.array([[list(v[layer]) for v in bm.verts] for layer in layers])
-        assert np.isfinite(q).all() and q[:, :, 2].min() > .1, 'Target layers failed to interpolate'
-        for layer in layers: bm.verts.layers.float_vector.remove(layer)
+        fixed = [face for face in bm.faces if all(v.index in pinned for v in face.verts)]
+        bmesh.ops.triangulate(bm, faces=fixed, quad_method='FIXED', ngon_method='EAR_CLIP')
         bm.to_mesh(ob.data); bm.free(); ob.data.update()
-        actual = np.array([list(v.co) for v in ob.data.vertices]); assert np.max(np.abs(actual - q[0])) < 1e-5
-        pinned = {v.index for v in ob.data.vertices if any(g.group == group.index and g.weight >= .99 for g in v.groups)}
-        topology_note = {'original_vertices': old_count, 'simulation_vertices': len(q[0]), 'refinement': 'Two cuts on sewn-crown edges only; UVs and native per-phase targets interpolate, lower curtains unchanged.'}
-    bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table()
-    fixed = [face for face in bm.faces if all(v.index in pinned for v in face.verts)]
-    bmesh.ops.triangulate(bm, faces=fixed, quad_method='FIXED', ngon_method='EAR_CLIP')
-    bm.to_mesh(ob.data); bm.free(); ob.data.update()
-    topology_note['fully_sewn_panels_triangulated_before_fit'] = True
-    initial = q[0].copy(); fit = {}
-    initial, fit = initial_fit(initial, 'armor', pinned)
-    ob.data.vertices.foreach_set('co', initial.ravel()); ob.data.update()
-    targets = q + (initial - q[0])[None, :, :]
-    anchor_max = 0.; anchor_count = 0
-    for phase in range(32):
-        ht = tree(cache['collider_Horse'][phase], meta['collider_faces']['Horse'])
-        for i in pinned:
-            pos = Vector(targets[phase, i]); near = ht.find_nearest(pos)
-            if near[0] is None: continue
-            p, n, _, dist = near
-            if (pos - p).dot(n) < .05:
-                fitpos = np.array(p + n * .055); shift = float(np.linalg.norm(fitpos - targets[phase, i]))
-                assert shift < .12, ('Invalid sewing fit', source_name, phase, i, shift)
-                targets[phase, i] = fitpos; anchor_count += 1; anchor_max = max(anchor_max, shift)
-            if 'Hind' in source_name:
-                pos = targets[phase, i]
-                hit = ht.ray_cast(Vector((float(pos[0]), float(pos[1]), 3.0)), Vector((0, 0, -1)))
-                if hit[0] is not None and hit[0].z + .055 > pos[2]:
-                    shift = float(hit[0].z + .055 - pos[2]); assert shift < .15, ('Crown envelope fit too large', phase, i, shift)
-                    targets[phase, i, 2] = hit[0].z + .055; anchor_count += 1; anchor_max = max(anchor_max, shift)
-    initial = targets[0].copy(); ob.data.vertices.foreach_set('co', initial.ravel()); ob.data.update()
-    fit.update({'moving_sewn_target_fits': anchor_count, 'moving_sewn_target_max_shift_m': anchor_max, 'target_clearance_m': .055})
-    fit['sewn_face_envelope'] = fit_sewn_envelope(targets, ob, pinned, cache['collider_Horse'], meta['collider_faces']['Horse'])
+        topology_note['fully_sewn_panels_triangulated_before_fit'] = True
+        initial = q[0].copy()
+        adjusted, fit = initial_fit(initial, 'armor', pinned)
+        free_idx = np.where(~fitted_mask)[0]; initial[free_idx] = adjusted[free_idx]
+        fit.update({'initial_fit_applied_to': 'free vertices only',
+                    'adjusted_free_vertices': int(np.any(adjusted[free_idx] != q[0][free_idx], axis=1).sum()),
+                    'moving_sewn_target_fits': 0, 'sewn_face_envelope': 'not applied: fitted vertices keep their own shrinkwrapped surface'})
+        ob.data.vertices.foreach_set('co', initial.ravel()); ob.data.update()
+        targets = q + (initial - q[0])[None, :, :]
+    else:
+        source_group = ob.vertex_groups.get('R15_Upper_Armor_Attachment' if 'Front' in source_name else 'Full_upper_barding')
+        assert source_group is not None
+        eligible = [v.index for v in ob.data.vertices if any(g.group == source_group.index and g.weight > .5 for g in v.groups)]
+        assert len(eligible) > 15, ('Empty upper attachment', source_name)
+        cutoff = float(np.quantile(q[0, eligible, 2], .50))
+        if PARTITION == 'fitted53':
+            a = source_name.split('_')[1]
+            neck = sum(FW[f'w_{a}_{b}'] for b in ('Neck1', 'Neck2', 'Neck3', 'Head') if f'w_{a}_{b}' in FW.files) > .5
+            fitted_mask = (FW[f'w_{a}_Full_upper_barding'] > .5) | neck
+            q = q.copy(); q[:, fitted_mask] = FW['fitted_' + source_name][:, fitted_mask]
+            eligible = np.where(fitted_mask)[0].tolist(); cutoff = -1e9          # every fitted vertex: weight 1
+            ob.data.vertices.foreach_set('co', q[0].ravel()); ob.data.update()     # mesh starts on the fitted surface
+        upper = ob.vertex_groups[pin_name]; upper.remove(list(range(len(q[0]))))
+        for i in eligible:
+            w = 1. if q[0, i, 2] >= cutoff else .08 if q[0, i, 2] > cutoff - .025 else 0.
+            if w: upper.add([i], w, 'REPLACE')
+        group = ob.vertex_groups[pin_name]; pinned = {v.index for v in ob.data.vertices if any(g.group == group.index and g.weight >= .99 for g in v.groups)}
+        assert len(pinned) > 5, (source_name, len(pinned))
+        for v in ob.data.vertices:
+            if v.index not in pinned: group.add([v.index], .35, 'REPLACE')
+        topology_note = {'partition': 'R51d fitted region pinned, R53 pinned-region treatment'} if PARTITION == 'fitted53' else {}
+        if 'Hind_Quarter_Armor' in source_name:
+            bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table()
+            layers = [bm.verts.layers.float_vector.new(f'R50_Captured_Phase_{i:02d}') for i in range(32)]
+            for v in bm.verts:
+                for i, layer in enumerate(layers): v[layer] = Vector(q[i, v.index])
+            sew_edges = [e for e in bm.edges if all(v.index in pinned for v in e.verts)]
+            old_count = len(bm.verts); assert len(sew_edges) > 100
+            bmesh.ops.subdivide_edges(bm, edges=sew_edges, cuts=2, use_grid_fill=True)
+            bm.verts.ensure_lookup_table(); bm.verts.index_update()
+            q = np.array([[list(v[layer]) for v in bm.verts] for layer in layers])
+            assert np.isfinite(q).all() and q[:, :, 2].min() > .1, 'Target layers failed to interpolate'
+            for layer in layers: bm.verts.layers.float_vector.remove(layer)
+            bm.to_mesh(ob.data); bm.free(); ob.data.update()
+            actual = np.array([list(v.co) for v in ob.data.vertices]); assert np.max(np.abs(actual - q[0])) < 1e-5
+            pinned = {v.index for v in ob.data.vertices if any(g.group == group.index and g.weight >= .99 for g in v.groups)}
+            topology_note = {'original_vertices': old_count, 'simulation_vertices': len(q[0]), 'refinement': 'Two cuts on sewn-crown edges only; UVs and native per-phase targets interpolate, lower curtains unchanged.'}
+        bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table()
+        fixed = [face for face in bm.faces if all(v.index in pinned for v in face.verts)]
+        bmesh.ops.triangulate(bm, faces=fixed, quad_method='FIXED', ngon_method='EAR_CLIP')
+        bm.to_mesh(ob.data); bm.free(); ob.data.update()
+        topology_note['fully_sewn_panels_triangulated_before_fit'] = True
+        initial = q[0].copy(); fit = {}
+        initial, fit = initial_fit(initial, 'armor', pinned)
+        ob.data.vertices.foreach_set('co', initial.ravel()); ob.data.update()
+        targets = q + (initial - q[0])[None, :, :]
+        anchor_max = 0.; anchor_count = 0
+        for phase in range(32):
+            ht = tree(cache['collider_Horse'][phase], meta['collider_faces']['Horse'])
+            for i in pinned:
+                pos = Vector(targets[phase, i]); near = ht.find_nearest(pos)
+                if near[0] is None: continue
+                p, n, _, dist = near
+                if (pos - p).dot(n) < .05:
+                    fitpos = np.array(p + n * .055); shift = float(np.linalg.norm(fitpos - targets[phase, i]))
+                    assert shift < .12, ('Invalid sewing fit', source_name, phase, i, shift)
+                    targets[phase, i] = fitpos; anchor_count += 1; anchor_max = max(anchor_max, shift)
+                if 'Hind' in source_name:
+                    pos = targets[phase, i]
+                    hit = ht.ray_cast(Vector((float(pos[0]), float(pos[1]), 3.0)), Vector((0, 0, -1)))
+                    if hit[0] is not None and hit[0].z + .055 > pos[2]:
+                        shift = float(hit[0].z + .055 - pos[2]); assert shift < .15, ('Crown envelope fit too large', phase, i, shift)
+                        targets[phase, i, 2] = hit[0].z + .055; anchor_count += 1; anchor_max = max(anchor_max, shift)
+        initial = targets[0].copy(); ob.data.vertices.foreach_set('co', initial.ravel()); ob.data.update()
+        fit.update({'moving_sewn_target_fits': anchor_count, 'moving_sewn_target_max_shift_m': anchor_max, 'target_clearance_m': .055})
+        fit['sewn_face_envelope'] = fit_sewn_envelope(targets, ob, pinned, cache['collider_Horse'], meta['collider_faces']['Horse'])
     shape_cycle(ob, targets)
     native_inputs[source_name] = targets
     mod = ob.modifiers.new('R50_Native_Heavy_Cloth', 'CLOTH')
@@ -229,17 +297,18 @@ for source_name in meta['armor']:
 report = {'solver': 'Blender 4.4 native CLOTH, sequential scene evaluation', 'fps': 40, 'period_frames': PERIOD,
           'settle_cycles': SETTLE, 'simulation_end': END, 'kept_samples': 'frames 321..353 (33 samples)',
           'wind': {'strength': .15, 'world_direction': [0, 1, 0], 'noise': 0, 'turbulence': 0},
-          'garments': reports, 'collider_sources': meta['collider_sources'], 'post_bake_fitting': False,
+          'garments': reports, 'collider_sources': meta['collider_sources'], 'collider_set': COLLIDERS, 'partition': PARTITION,
+          'rider_filter': rider_filter, 'post_bake_fitting': False,
           'recipe': 'shcde-byzantine-mod art/cataphract/review/canter_current_r53 native_physics.py (armour branch) + simulate_armor.py + fit_sewn_envelope.py',
           'status': 'baking; not reviewed'}
-(H / 'physics_settings.json').write_text(json.dumps(report, indent=1))
+(H / f'physics_settings{SUFFIX}.json').write_text(json.dumps(report, indent=1))
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(W / 'Native_Physics_Setup_R51.blend'), compress=True)
-np.savez_compressed(W / 'physics_input.npz', **native_inputs)
+bpy.ops.wm.save_as_mainfile(filepath=str(W / f'Native_Physics_Setup_R51{SUFFIX}.blend'), compress=True)
+np.savez_compressed(W / f'physics_input{SUFFIX}.npz', **native_inputs)
 if SETUP_ONLY:
     print('## setup only', flush=True); sys.exit(0)
 
-raw = {n: [] for n in garments}
+raw = {n: [] for n in garments}; every = {n: [] for n in garments}
 start = 1 + SETTLE * PERIOD
 for frame in range(1, END + 1):
     scene.frame_set(frame); bpy.context.view_layer.update()
@@ -247,10 +316,12 @@ for frame in range(1, END + 1):
         e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh()
         q = np.array([list(e.matrix_world @ v.co) for v in me.vertices]); e.to_mesh_clear()
         assert q.shape == native_inputs[n][0].shape and np.isfinite(q).all(), ('Invalid native cloth', n, frame, q.shape)
-        if frame >= start: raw[n].append(q)
+        if start <= frame <= start + PERIOD: raw[n].append(q)
+        if KEEP_CYCLES and frame >= start: every[n].append(q)
     if (frame - 1) % 32 == 0: print('## gallop armour', frame, 'of', END, flush=True)
 data = {n: np.array(v) for n, v in raw.items()}
-np.savez_compressed(W / 'native_physics_raw.npz', **data)
+if KEEP_CYCLES: np.savez_compressed(W / f'native_physics_cycles{SUFFIX}.npz', **{n: np.array(v) for n, v in every.items()})
+np.savez_compressed(W / f'native_physics_raw{SUFFIX}.npz', **data)
 for n, values in data.items():
     ob, mod = garments[n]
     for x in ob.modifiers:
@@ -267,6 +338,6 @@ for o in proxy.values():
         if x.type == 'COLLISION': x.show_viewport = x.show_render = False
 scene.frame_set(1)
 report['status'] = 'native output complete; loop closure, collision and visual review pending'
-(H / 'physics_settings.json').write_text(json.dumps(report, indent=1))
-bpy.ops.wm.save_as_mainfile(filepath=str(W / 'Native_Physics_Baked_R51.blend'), compress=True)
+(H / f'physics_settings{SUFFIX}.json').write_text(json.dumps(report, indent=1))
+bpy.ops.wm.save_as_mainfile(filepath=str(W / f'Native_Physics_Baked_R51{SUFFIX}.blend'), compress=True)
 print('## gallop armour seams', json.dumps({n: reports[n]['raw_loop_join_mm'] for n in reports}), flush=True)

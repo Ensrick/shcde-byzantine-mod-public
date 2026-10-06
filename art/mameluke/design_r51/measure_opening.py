@@ -6,6 +6,7 @@ same R6 mesh, same MASK). Opening = lip-pair distance; 'hem' = lowest pair.
   mameluke_r50_before   : R50 barding as render_back_carry.py evaluates it in the Border Rider gallop
   mameluke_r51_raw_unclosed : R51 native gallop bake, last 33 samples, no seam closure
   mameluke_r51_after    : R51 closed native gallop loop (only when the closure gate passed)
+  mameluke_r51b_nolegs_closed : R51b closed loop, rider legs not in the collision set
     py -3 art/mameluke/design_r51/measure_opening.py   -> opening_comparison.json
 """
 import json
@@ -47,6 +48,8 @@ if (W / 'native_physics_raw.npz').exists():                   # last 33 native s
     result['mameluke_r51_raw_unclosed'] = summary(np.load(W / 'native_physics_raw.npz')[N], A, B)
 if (W / 'native_physics_loop.npz').exists():
     result['mameluke_r51_after'] = summary(np.load(W / 'native_physics_loop.npz')[N], A, B)
+if (W / 'native_physics_loop_nolegs.npz').exists():            # R51b: rider legs removed from the collision set
+    result['mameluke_r51b_nolegs_closed'] = summary(np.load(W / 'native_physics_loop_nolegs.npz')[N], A, B)
 result['slit_pairs'] = [[int(a), int(b)] for a, b in zip(A, B)]
 (HERE / 'opening_comparison.json').write_text(json.dumps(result, indent=1))
 for k, v in result.items():

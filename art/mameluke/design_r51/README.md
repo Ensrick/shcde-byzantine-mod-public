@@ -112,8 +112,8 @@ collider, so its riding renders have the same binding.
 | Mameluke R51 native gallop, unclosed | **175.7 mm (fails 60 mm)** | 56.9 mm | 178 mm | 99-261 mm | phase 22 |
 
 - No NaNs and no explosion: collider loops are continuous across the 31-to-0 wrap, and frame steps are comparable to R53.
-- 197 of 591 front vertices drift more than 60 mm between cycle end and start. All are on the right front panel
-  (x 0.04-0.40, y -0.86 to -0.42, z 0.66-1.20). At every sampled phase the rider's right lower leg/boot
+- 197 of 591 front vertices drift more than 60 mm between cycle end and start. All are on the left (+x) front panel
+  (x 0.04-0.40, y -0.86 to -0.42, z 0.66-1.20). At every sampled phase the rider's left lower leg/boot
   (x 0.25-0.38, y -0.63 to -0.38, z 0.80-1.14) is within 40 mm of them. Rider legs (z < 1.3) are within 30 mm of
   3-16 front vertices per phase, against 0-2 for the Cataphract (rider collider below z 1.3 spans x -0.35 to 0.38 in
   the Border Rider seat; the Cataphract's spans -0.45 to 0.48). Mean front departure from its pin targets is 73 mm (Cataphract 18.9 mm).
@@ -127,6 +127,9 @@ The hind swings between 30 and 108 mm and is under 60 mm in only 9 of those 19 c
 (front 103.5 mm, hind 104.0 mm) also differs from the approved-settings bake (175.7 / 56.9 mm) on identical inputs.
 The contact-driven state is sensitive to run-to-run solver differences, so the hind's 56.9 mm pass is not robust either.
 
+Side convention, corrected 2026-10-06: the first R51 report called this the right leg. `rider_labels.json` shows
+`thigh_l` at x = +0.09 m, so +x is the rider's (and horse's) left.
+
 ## 5. Review files (D:/CodexArt/shcde-mameluke-design/design_r51/review_raw_unclosed/)
 
 - `mameluke_gallop_barding_shot.gif`: R50 forward shot riding, game (0,.866,-.5) + side (-1,0,-.12), target
@@ -138,10 +141,85 @@ The contact-driven state is sensitive to run-to-run solver differences, so the h
 
 ## 6. Unresolved
 
-- The closure gate blocks a reviewable loop. The evidence points to persistent contact between the Mameluke's right
-  leg/boot and the right front panel. Possible directions all change the approved recipe or the rider fit, so they
+- The closure gate blocks a reviewable loop. The evidence points to persistent contact between the Mameluke's left
+  leg/boot and the left (+x) front panel. Possible directions all change the approved recipe or the rider fit, so they
   are the author's/lead's decision: rider leg clearance from the front panel, a rider collider without the legs, or a
   different rider pose. More settling alone does not help (see the diagnostic).
 - Hind rendered-surface contact at phase 4 (5 pairs).
 - Lance variant only. Sabre variant, other actions (stationary, walk, other aims), bow case/scabbard against the moving
   barding, and sprite export are not checked. The R50/R49 binding defect (section 1) is reported, not fixed.
+
+## 7. R51b, author decision 2026-10-06: rider legs out of the collision set
+
+Author: "why can't it just ignore his leg?" Deviation: `rider_labels.py` tags every Rider-collider vertex by dominant rig
+bone, and `physics.py colliders=nolegs` drops the 3,884 vertices in the `thigh_l`/`thigh_r` subtrees (lamellar 1,008,
+greaves/boots 2,876) and the 5,641 faces touching them. Horse, saddle, armour inputs and all cloth settings are
+unchanged. Seams: front 35.8 mm, hind 53.0 mm, both under 60 mm, closed (`loop_closure_nolegs.json`); slit 12-246 mm.
+Superseded by R51c after further author feedback.
+
+## 8. R51c, author 2026-10-06: fastened parts get no physics; legs/feet out of collision; feet in the stirrups
+
+Author: "The parts of the horse armor fastened to surfaces tightly don't need physics. The neck part is clipping through
+the horses neck. ... The foot is outside the stirrup now too. Probably would've just been better if the physics
+ignored his foot"; then "The horses leg is clipping through the armor too".
+
+Why the Mameluke differs from the approved Cataphract canter (`investigation.json`, `investigate_*.py`, read-only on
+the Cataphract):
+- The feet don't sit in the R6 stirrups. In the Cataphract the ball of each foot is 16 mm from its R6 tread at every
+  canter phase. The Mameluke's legs follow the Border Rider gait pose, whose balls sit 84 mm (left) and 116 mm (right)
+  inboard of the R6 irons at every gallop phase.
+- The boots sit closer to the horse. Mameluke boot x spans 0.15-0.38 (left) and -0.37 to -0.14 (right), against the
+  Cataphract's 0.24-0.48 and -0.47 to -0.22. The minimum boot-to-front-panel distance per phase is 26-36 mm, against
+  35-58 mm for the Cataphract. The collision gap is 18 mm plus 9 mm collider thickness, so this is constant contact.
+- Seat and gait: pelvis mean (0.014, -0.268, 1.499) vs (0.014, -0.268, 1.493). Pelvis bounce is 60 vs 94 mm, Torso2
+  bounce 88 vs 127 mm (gallop vs canter). Fore-hoof reach is similar; hind lower-leg heads rise to 0.90 m vs 0.84-0.88 m.
+- Pin partition (identical meshes): front 115 shrink-fitted vertices, of which R53 pins 57 (median-z cutoff) and
+  simulates 58; hind 760 fitted, 380 pinned, 380 simulated, in both units. The Cataphract therefore also simulates
+  part of the fitted upper barding, including 7 of the 36 neck-weighted front vertices.
+- Neck clip: R6 vertex 46 is 100% `Head`-weighted, below the pin cutoff (z 1.143 < 1.189), and simulated toward a
+  trunk-carried target 218 mm from its head-skinned place. It was 16.7 mm inside the neck at phase 24 (1.3 mm at
+  phase 4). The Cataphract canter loop has no detected clip with the same structure (`clip_analysis.json`).
+
+R51c changes (`physics.py colliders=nolegs,partition=fitted`; `render.py cache=r51c*`):
+1. Fitted region = `Full_upper_barding` (> 0.5) plus neck-weighted vertices: front 115, hind 760. They are pinned at
+   weight 1 to their own R50 stack surface per phase (original skin + shrinkwrap). Blender moves weight-1 pins exactly
+   (measured 7e-6 mm), so they carry no physics. `capture_fitted.py` records that surface with the binding fix.
+2. Free curtain (front 476, hind 1,402) is simulated with the unchanged R53 settings; legs/feet are out of collision.
+3. R50 binding defect fixed for this render (`mameluke_scene.fix_bindings`): `Kenchoo_Barding_Collider`,
+   `Cataphract_R15_Unthickened_Front_Driver` and the reins' `Kenchoo_Body_CC0_Gaits_PROOF.001` are re-pointed to
+   `AnimalArmature` / `Horse_Turntable`. Measured at phase 8: collider vs galloping body 0.0 mm, driver vs R6 0.0 mm.
+4. Stirrups: the Border Rider leg motion is untouched. Each frame, each R6 iron moves rigidly so that ball minus tread
+   equals the Cataphract's mean offset (iron shift about 100 mm inward per side). Its leather shears from the
+   unchanged saddle anchor (weight 0 at the top to 1 at the iron), and the original tack is hidden. Ball-to-tread is
+   16.0 mm at every phase, both sides (was 84 / 116 mm).
+
+Results (`physics_settings_r51c*.json`, `window_selection_r51c20.json`, `review_receipt_r51c20_raw_unclosed.json`):
+- Seams: front closes (24.1 mm in the first bake; 17-28 mm in cycles 11-20 of a 20-cycle run). **Hind never passes
+  60 mm**: 96.9 mm, then 66.7-129.7 mm in all 11 windows of cycles 10-20. The drifting hind vertices (26 over 60 mm)
+  are free curtain on the horse's right hind (x -0.28 to -0.08, y 0.28-0.71, z 0.74-1.14), within 30-37 mm of the
+  right hind leg at every phase, i.e. in constant collision contact. The review renders use the best window
+  (cycle 18: front 19.7 mm, hind 66.7 mm), UNCLOSED, so the hind jumps up to 67 mm at each 0.8 s wrap.
+- Horse-leg gate (R53 leg set, rendered subdivided/thickened surfaces and leather strips; triangle pairs plus
+  inside-vertex test): **0 at all 33 samples, front and hind**. The R51 review bake had 5 hind pairs and 1 vertex
+  0.5 mm inside the leg/hip region at phase 4.
+- Neck: rendered clearance to the horse body is 29.7-31.1 mm at every phase (no clip).
+- Body (non-leg) penetration remains on the fitted, unsimulated hind surface, i.e. R50's own skinned + shrinkwrapped
+  shell: saddle-cut edge under the cantle, up to 4.4 mm (phases 14-20), and tail-parting edge at the tail root, up to
+  18 mm simulated / 21.7 mm rendered (phases 21-23). Applying R53's pinned-region fits to the whole fitted region was
+  tried (R51d) and stopped by the recipe's own guard: the hind topmost-surface rule asks 216 mm at vertex 703, phase 4
+  (limit 150 mm).
+- Boots: with legs out of collision, 15-21 barding vertices per phase lie inside his greave/boot meshes, max 29.6 mm
+  (left) and 34.4 mm (right). This is approximate: the boot meshes are open (876 open edges per side).
+- Slit at hem 256 mm at its widest (phase 23).
+
+Media (D:/CodexArt/shcde-mameluke-design/design_r51/review_r51c20_raw_unclosed/): `mameluke_gallop_barding_shot.gif`
+(forward shot, game + side, shield and lance on the back), `mameluke_gallop_barding_cycle.gif` (32 phases, game/side/
+front), `mameluke_r51c_closeups.png` (leg before/after at phase 4, neck side/front at phase 29, both feet in the
+re-hung stirrups), with the single stills in `stills/`.
+
+Needs an author/lead decision:
+1. Hind loop: the best window misses the gate by 6.7 mm. Options: allow 70 mm hind closure; or keep the hind curtain
+   off the right hind leg (R53's 55 mm crown clearance, or a larger hind collision gap). Each changes approved values.
+2. R50's fitted hind shell enters the body at the cantle (4.4 mm) and tail root (up to 21.7 mm) in the gallop.
+   Options: a larger shrinkwrap offset on those edge groups, or including them in the simulated curtain.
+3. Ignoring his legs lets the front curtain pass through his boots by up to 34 mm.

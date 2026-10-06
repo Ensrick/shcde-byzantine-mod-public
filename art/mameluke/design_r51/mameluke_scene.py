@@ -181,6 +181,45 @@ def build(variant='lance'):
         forward.apply(s, f); enforce(); bpy.context.view_layer.update(); carry(); bpy.context.view_layer.update()
         return f
 
+    def fix_bindings():
+        """R51b fix of the R50 binding defect (opt-in; R50 itself is unchanged).
+
+        R50 appends gear whose modifiers reference objects it does not append (R6/R7 SHRINKWRAP ->
+        'Kenchoo_Barding_Collider'; the R15 hem/seam SURFACE_DEFORM -> 'Cataphract_R15_Unthickened_Front_Driver';
+        the reins -> the R42 horse body copy). Those arrive as hidden dependencies still deformed by the R42 file's own
+        armatures. Walk every modifier reference of the appended gear (recursively) and re-point each such dependency
+        exactly as retarget() re-points appended objects: armature modifiers -> scene rig/horse, parent -> scene
+        armature or turntable."""
+        scene_objs = set(bpy.context.scene.objects)
+        refs = ('object', 'target', 'auxiliary_target', 'origin', 'mirror_object', 'offset_object', 'start_cap', 'end_cap')
+        seen, queue = [], list(loaded)
+        while queue:
+            o = queue.pop()
+            for mod in o.modifiers:
+                for attr in refs:
+                    ref = getattr(mod, attr, None)
+                    if isinstance(ref, bpy.types.Object) and ref.type == 'MESH' and ref not in scene_objs and ref not in loaded and ref not in seen:
+                        seen.append(ref); queue.append(ref)
+        rows = []
+        for d in seen:
+            row = {'object': d.name, 'armature_before': [], 'armature_after': [], 'parent_before': d.parent.name if d.parent else None}
+            for mod in d.modifiers:
+                if mod.type == 'ARMATURE' and mod.object is not None and mod.object not in scene_objs:
+                    row['armature_before'].append(mod.object.name)
+                    mod.object = rig if 'MAM_R19_ARM_L_Twist' in mod.object.data.bones else horse
+                    row['armature_after'].append(mod.object.name)
+            p = d.parent
+            if p is not None and p not in scene_objs:
+                mw = d.matrix_world.copy()
+                if p.type == 'ARMATURE': d.parent = rig if 'MAM_R19_ARM_L_Twist' in p.data.bones else horse
+                else:
+                    key = next((k for k in targets if p.name.startswith(k)), None); assert key, (d.name, p.name); d.parent = targets[key]
+                row['parent_after'] = d.parent.name
+                row['parent_world_matrix_change'] = float(np.abs(np.array(mw) - np.array(d.matrix_world)).max())
+            rows.append(row)
+        bpy.context.view_layer.update()
+        return rows
+
     return dict(forward=forward, base=base, s=s, rig=rig, horse=horse, loaded=loaded, by_name=by_name, stand=stand,
                 enforce=enforce, carry=carry, pose=pose, extra_hidden=extra_hidden, back_carry=INFO,
-                rest_matrix_error=rest_err, fold=FOLD, variant=variant)
+                rest_matrix_error=rest_err, fold=FOLD, variant=variant, fix_bindings=fix_bindings)

@@ -1,0 +1,85 @@
+{
+ "thigh_roots": [
+  "thigh_l",
+  "thigh_r"
+ ],
+ "thigh_head_world_x": {
+  "l": 0.09059999883174896,
+  "r": -0.09059999883174896
+ },
+ "leg_bones": [
+  "ball_l",
+  "ball_leaf_l",
+  "ball_leaf_r",
+  "ball_r",
+  "calf_l",
+  "calf_r",
+  "foot_l",
+  "foot_r",
+  "thigh_l",
+  "thigh_r"
+ ],
+ "per_object": {
+  "Mameluke_Dark_Metal_Lamellar_R8": {
+   "source": "Mameluke_Dark_Metal_Lamellar_R8",
+   "vertices": 3381,
+   "leg_l": 538,
+   "leg_r": 470,
+   "parent": "Shared_Humanoid_CC0_Rig",
+   "parent_bone": ""
+  },
+  "Byzantine_Mail_Front_Slit_Liner.001": {
+   "source": "Byzantine_Mail_Front_Slit_Liner",
+   "vertices": 15,
+   "leg_l": 0,
+   "leg_r": 0,
+   "parent": "Shared_Humanoid_CC0_Rig",
+   "parent_bone": ""
+  },
+  "Cataphract_Varangian_Bracers_Greaves_Boots_R2": {
+   "source": "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+   "vertices": 5455,
+   "leg_l": 1438,
+   "leg_r": 1438,
+   "parent": "Shared_Humanoid_CC0_Rig",
+   "parent_bone": ""
+  },
+  "Cataphract_Varangian_Gloved_Hands_R2": {
+   "source": "Cataphract_Varangian_Gloved_Hands_R2",
+   "vertices": 2550,
+   "leg_l": 0,
+   "leg_r": 0,
+   "parent": "Shared_Humanoid_CC0_Rig",
+   "parent_bone": ""
+  }
+ },
+ "rider_vertices": 11401,
+ "leg_vertices": 3884,
+ "capture_match_max_error_m": 0.0,
+ "leg_vertex_bbox_phase0": {
+  "l": [
+   [
+    0.028,
+    -0.576,
+    0.793
+   ],
+   [
+    0.384,
+    -0.1,
+    1.658
+   ]
+  ],
+  "r": [
+   [
+    -0.351,
+    -0.559,
+    0.794
+   ],
+   [
+    0.003,
+    -0.089,
+    1.658
+   ]
+  ]
+ }
+}

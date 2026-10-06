@@ -1,0 +1,99 @@
+{
+ "windows": [
+  {
+   "cycle": 10,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 56.97790250597042,
+    "Cataphract_R7_Hind_Quarter_Armor": 86.19315852353317
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 11,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 27.803806950505802,
+    "Cataphract_R7_Hind_Quarter_Armor": 95.46806561503587
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 12,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 19.00461167887256,
+    "Cataphract_R7_Hind_Quarter_Armor": 67.40124008952615
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 13,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 23.332716423434423,
+    "Cataphract_R7_Hind_Quarter_Armor": 129.66902588209456
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 14,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 21.06572951419776,
+    "Cataphract_R7_Hind_Quarter_Armor": 127.00382042843661
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 15,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 19.007440869829676,
+    "Cataphract_R7_Hind_Quarter_Armor": 89.7092495065
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 16,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 23.3578723916818,
+    "Cataphract_R7_Hind_Quarter_Armor": 91.67084929094952
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 17,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 19.618668805274275,
+    "Cataphract_R7_Hind_Quarter_Armor": 104.81314188750574
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 18,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 19.660292619610527,
+    "Cataphract_R7_Hind_Quarter_Armor": 66.74880239139543
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 19,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 19.35513469874644,
+    "Cataphract_R7_Hind_Quarter_Armor": 113.66904604959649
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 20,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 17.223865788119394,
+    "Cataphract_R7_Hind_Quarter_Armor": 68.97838692425366
+   },
+   "passes_60mm": false
+  }
+ ],
+ "chosen_cycle": null,
+ "deviation": "No window passes the 60 mm gate; the window with the smallest worst seam is written for UNCLOSED review only",
+ "best_unclosed_cycle": 18,
+ "best_unclosed_seam_mm": {
+  "Cataphract_R6_Front_Quarter_Armor": 19.660292619610527,
+  "Cataphract_R7_Hind_Quarter_Armor": 66.74880239139543
+ }
+}

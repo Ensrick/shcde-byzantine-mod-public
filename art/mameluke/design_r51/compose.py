@@ -11,11 +11,15 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 import sys
 RAW = 'raw' in sys.argv[1:]                                  # py -3 compose.py raw  -> review_raw_unclosed/
-ROOT = Path('D:/CodexArt/shcde-mameluke-design/design_r51') / ('review_raw_unclosed' if RAW else ''); FR = ROOT / 'frames'
+NOLEGS = 'nolegs' in sys.argv[1:]                            # py -3 compose.py nolegs -> review_nolegs/ (R51b)
+R51C = 'r51c' in sys.argv[1:]                                # py -3 compose.py r51c   -> review_r51c/ (R51c)
+C20 = 'r51c20' in sys.argv[1:]                               # py -3 compose.py r51c20 -> review_r51c20_raw_unclosed/
+R51C = R51C or C20
+ROOT = Path('D:/CodexArt/shcde-mameluke-design/design_r51') / ('review_raw_unclosed' if RAW else 'review_nolegs' if NOLEGS else 'review_r51c20_raw_unclosed' if C20 else 'review_r51c' if R51C else ''); FR = ROOT / 'frames'
 font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 20); small = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 16)
 BG = (32, 33, 37)
-rec = json.loads((HERE / ('review_receipt_raw_unclosed.json' if RAW else 'review_receipt.json')).read_text()); op = rec['opening']
-TAG = '  UNCLOSED native bake: front seam fails the 60 mm gate' if RAW else ''
+rec = json.loads((HERE / ('review_receipt_raw_unclosed.json' if RAW else 'review_receipt_nolegs.json' if NOLEGS else 'review_receipt_r51c20_raw_unclosed.json' if C20 else 'review_receipt_r51c.json' if R51C else 'review_receipt.json')).read_text()); op = rec['opening']
+TAG = '  UNCLOSED native bake: front seam fails the 60 mm gate' if RAW else '  (R51b: rider legs not colliding, closed loop)' if NOLEGS else '  R51c: fitted parts skinned, curtains simulated, stirrups re-hung; UNCLOSED (hind seam 67 mm > 60)' if C20 else '  (R51c: fitted parts skinned, curtain physics, stirrups re-hung)' if R51C else ''
 
 
 def tile(path):
@@ -64,4 +68,18 @@ if (st / f'after_r51_side_p{p:02d}.png').exists():
     y = 64
     for r in rows: sheet.paste(r, (0, y)); y += r.size[1]
     path = ROOT / 'mameluke_front_opening_before_after.png'; sheet.save(path); out.append(path)
+if R51C and (ROOT / 'stills').exists():
+    # Close-up sheet: leg before (R51 review bake) / after, neck side / front, left / right foot in the stirrup.
+    st = ROOT / 'stills'; before = sorted((ROOT.parent / 'review_raw_unclosed' / 'stills').glob('before_r51_leg_p*.png'))
+    pairs = [('Leg contact, before: R51 bake as reviewed', before[0] if before else None),
+             ('Leg contact, after: R51c', next(iter(sorted(st.glob('after_r51c*_leg_p*.png'))), None)),
+             ('Neck part, side (no physics, skinned + shrinkwrapped)', next(iter(sorted(st.glob('neck_side_p*.png'))), None)),
+             ('Neck part, front', next(iter(sorted(st.glob('neck_front_p*.png'))), None)),
+             ('Left foot in re-hung R6 stirrup', st / 'foot_stirrup_l_p00.png'),
+             ('Right foot in re-hung R6 stirrup', st / 'foot_stirrup_r_p00.png')]
+    tiles = [(lab, tile(pth).resize((480, 480))) for lab, pth in pairs if pth is not None and Path(pth).exists()]
+    sheet = Image.new('RGB', (2 * 480, ((len(tiles) + 1) // 2) * 514), BG); d = ImageDraw.Draw(sheet)
+    for k, (lab, im) in enumerate(tiles):
+        x, y = (k % 2) * 480, (k // 2) * 514; sheet.paste(im, (x, y + 34)); d.text((x + 8, y + 8), lab, font=small, fill='white')
+    path = ROOT / 'mameluke_r51c_closeups.png'; sheet.save(path); out.append(path)
 for o in out: print(o)

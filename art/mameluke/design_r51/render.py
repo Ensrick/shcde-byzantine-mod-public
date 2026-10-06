@@ -32,17 +32,32 @@ ARMOR = ['Cataphract_R6_Front_Quarter_Armor', 'Cataphract_R7_Hind_Quarter_Armor'
 EDGE_MAX_Z = 1.18
 sha = ms.sha
 
-settings = json.loads((HERE / 'physics_settings.json').read_text())
 # cache=loop (default): the closed loop, hash-checked against loop_closure.json.
 # cache=raw : the last 33 native samples WITHOUT seam closure (review evidence when the closure gate refuses);
 #             outputs go to review_raw_unclosed/ and sample 32 != sample 0 (visible jump at each 0.8 s wrap).
+# cache=nolegs : R51b closed loop of the bake without the rider's legs in the collision set (physics.py
+#             colliders=nolegs), hash-checked against loop_closure_nolegs.json; outputs in review_nolegs/.
 CACHE = ARGS.get('cache', 'loop')
-if CACHE == 'raw':
+# cache=r51c : R51c closed loop (fitted parts pinned to their skinned + shrinkwrapped surface, free curtain simulated,
+#             rider legs out of collision); outputs in review_r51c/, stirrups re-hung to his feet.
+# cache=<name>_raw (e.g. r51c_raw): that bake's last 33 native samples, unclosed, for measurement (review_<name>_raw/).
+SUFFIX = {'nolegs': '_nolegs', 'r51c': '_r51c', 'r51c_raw': '_r51c', 'r51c20': '_r51c20', 'r51c20_raw': '_r51c20'}.get(CACHE, '')
+settings = json.loads((HERE / f'physics_settings{SUFFIX}.json').read_text())
+if CACHE.endswith('_raw'):
+    loop = np.load(W / f'native_physics_raw{SUFFIX}.npz'); OUT = W / f'review{SUFFIX}_raw_unclosed'; RECEIPT = HERE / f'review_receipt{SUFFIX}_raw_unclosed.json'
+elif CACHE == 'raw':
     loop = np.load(W / 'native_physics_raw.npz'); OUT = W / 'review_raw_unclosed'; RECEIPT = HERE / 'review_receipt_raw_unclosed.json'
 else:
-    closure = json.loads((HERE / 'loop_closure.json').read_text())
-    assert sha(W / 'native_physics_raw.npz') == closure['native_sha256'] and sha(W / 'native_physics_loop.npz') == closure['loop_sha256'], 'Stale loop cache'
-    loop = np.load(W / 'native_physics_loop.npz'); OUT = W; RECEIPT = HERE / 'review_receipt.json'
+    closure = json.loads((HERE / f'loop_closure{SUFFIX}.json').read_text())
+    assert sha(W / f'native_physics_raw{SUFFIX}.npz') == closure['native_sha256'] and sha(W / f'native_physics_loop{SUFFIX}.npz') == closure['loop_sha256'], 'Stale loop cache'
+    loop = np.load(W / f'native_physics_loop{SUFFIX}.npz')
+    OUT = W / f'review{SUFFIX}' if SUFFIX else W; RECEIPT = HERE / f'review_receipt{SUFFIX}.json'
+if 'tag' in ARGS: RECEIPT = RECEIPT.with_name(RECEIPT.stem + '_' + ARGS['tag'] + '.json')
+# fix_bindings=1 re-points R50's hidden gear dependencies to the scene horse/rider (mameluke_scene.fix_bindings).
+# Default on for nolegs; off for the earlier modes, whose 'before' stills show R50 as rendered.
+FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw') else '0') == '1'
+# stirrups=rehang (default for r51c): the R6 irons and leathers follow the balls of his (Border Rider) feet.
+STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw') else 'r6')
 capture = np.load(W / 'capture.npz')
 receipt = json.loads((HERE / 'capture_receipt.json').read_text())
 UPPER_T = float(receipt['upper'].split('(s, ')[1].split(')')[0])
@@ -50,9 +65,11 @@ UPPER_T = float(receipt['upper'].split('(s, ')[1].split(')')[0])
 m = ms.build(VARIANT)
 by, scene, rig, horse = m['by_name'], bpy.context.scene, m['rig'], m['horse']
 forward, base = m['forward'], m['base']
+bindings = m['fix_bindings']() if FIX else None
+print('## bindings fixed', json.dumps(bindings), flush=True)
 
 names = [settings['garments'][n]['output_object'] for n in ARMOR]
-with bpy.data.libraries.load(str(W / 'Native_Physics_Baked_R51.blend'), link=False) as (src, dst):
+with bpy.data.libraries.load(str(W / f'Native_Physics_Baked_R51{SUFFIX}.blend'), link=False) as (src, dst):
     dst.objects = names
 garments = {}; edges = {}; material_bindings = {}; edge_info = {}
 for source, ob in zip(ARMOR, dst.objects):
@@ -97,6 +114,43 @@ for source, ob in zip(ARMOR, dst.objects):
 OLD_TRIMS = [o for o in m['loaded'] if any(x.type == 'SURFACE_DEFORM' and x.target and ('Quarter_Armor' in x.target.name or 'Front_Driver' in x.target.name) for x in o.modifiers)]
 print('## form', json.dumps(edge_info), 'old trims', [o.name for o in OLD_TRIMS], flush=True)
 
+# ---- R51c: re-hang the R6 stirrups on his feet --------------------------------------------------------------------
+# The Mameluke's legs keep the Border Rider gait pose (balls of the feet on the BR tread, 84/116 mm inboard of the R6
+# irons at every phase; investigation.json). Least invasive fix: leave the legs alone; per frame, move each R6 iron
+# rigidly so that ball - tread equals the approved Cataphract's mean offset for that side, and shear its leather from
+# the unchanged saddle anchor (weight 0 at the top, 1 at the iron). The original tack is hidden in the after state.
+import measure_common as mcm
+tack = by['Cataphract_R6_Original_Straps_Stirrups']
+CAT_OFF = {s: np.array(json.loads((HERE / 'investigation.json').read_text())['cataphract_r53_canter'][f'ball_{s}_minus_tread_mean_m']) for s in 'lr'}
+comp = mcm.components(tack); tack_parts = {}
+for k in np.unique(comp):
+    sel = comp == k; side = 'l' if np.array([list(tack.matrix_world @ tack.data.vertices[i].co) for i in np.where(sel)[0]])[:, 0].mean() > 0 else 'r'
+    tack_parts[('iron' if sel.sum() == 20 else 'leather', side)] = sel
+assert len(tack_parts) == 4, list(tack_parts)
+rehung = tack.copy(); rehung.data = tack.data.copy(); rehung.name = 'R51c_Rehung_R6_Straps_Stirrups'
+scene.collection.objects.link(rehung); rehung.parent = None; rehung.matrix_world = Matrix.Identity(4); rehung.hide_render = True
+stirrup_rows = {}
+
+
+def tread(q):
+    low = q[q[:, 2] < q[:, 2].min() + .015]; return low.mean(0)
+
+
+def stirrup_update():
+    q = np.array([list(tack.matrix_world @ v.co) for v in tack.data.vertices]); out = q.copy(); rows = {}
+    for s in 'lr':
+        ball = np.array(rig.matrix_world @ rig.pose.bones['ball_' + s].head)
+        iron, leather = tack_parts[('iron', s)], tack_parts[('leather', s)]
+        delta = (ball - tread(q[iron])) - CAT_OFF[s]
+        out[iron] = q[iron] + delta
+        L = q[leather]; w = (L[:, 2].max() - L[:, 2]) / max(L[:, 2].max() - L[:, 2].min(), 1e-9)
+        out[leather] = L + w[:, None] * delta
+        rows[s] = {'ball_to_r6_tread_mm': float(np.linalg.norm(ball - tread(q[iron])) * 1000),
+                   'ball_to_rehung_tread_mm': float(np.linalg.norm(ball - tread(out[iron])) * 1000),
+                   'iron_shift_mm': float(np.linalg.norm(delta) * 1000), 'iron_shift_m': delta.round(4).tolist()}
+    rehung.data.vertices.foreach_set('co', out.ravel()); rehung.data.update()
+    stirrup_rows.update(rows); return rows
+
 PAIRS = None                                                  # front-slit lip pairs, found once from the capture
 
 
@@ -123,6 +177,8 @@ def opening(q):
 def state(after):
     m['extra_hidden'].clear()
     if after: m['extra_hidden'].update([by[n] for n in ARMOR] + OLD_TRIMS)
+    if after and STIRRUPS == 'rehang': m['extra_hidden'].add(tack)
+    rehung.hide_render = not (after and STIRRUPS == 'rehang')
     for ob in garments.values(): ob.hide_render = not after
     for trim, _ in edges.values(): trim.hide_render = not after
     m['enforce']()
@@ -142,6 +198,7 @@ def set_barding(position):
                 inside = center - (p + r) * .5; inside /= max(np.linalg.norm(inside), 1e-9)
                 off = normal * .002; v.extend([p + off, r + off, r + inside * .018 + off, p + inside * .018 + off])
             trim.data.vertices.foreach_set('co', np.array(v).ravel()); trim.data.update()
+    if STIRRUPS == 'rehang': stirrup_update()
     bpy.context.view_layer.update()
 
 
@@ -166,14 +223,154 @@ def mesh_tree(ob):
     return BVHTree.FromPolygons(q, faces, all_triangles=True)
 
 
+# ---- R51c: horse-body penetration of the RENDERED barding (subdivided, thickened surface and leather strips) -----
+FWZ = np.load(W / 'capture_fitted.npz') if (W / 'capture_fitted.npz').exists() else None
+NECK_IDS = np.where(sum(FWZ[f'w_R6_{b}'] for b in ('Neck1', 'Neck2', 'Neck3', 'Head')) > .5)[0] if FWZ is not None else np.array([], int)
+
+
+def body_tree():
+    e = horse_mesh.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh(); me.calc_loop_triangles()
+    q = [e.matrix_world @ v.co for v in me.vertices]; tris = [tuple(x.vertices) for x in me.loop_triangles]; e.to_mesh_clear()
+    legflag = [all(i in leg_vertices for i in x) for x in tris]
+    return BVHTree.FromPolygons(q, tris, all_triangles=True), legflag
+
+
+def surface(ob):
+    e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh(); me.calc_loop_triangles()
+    q = np.array([list(e.matrix_world @ v.co) for v in me.vertices]); tris = [tuple(x.vertices) for x in me.loop_triangles]; e.to_mesh_clear()
+    return q, tris
+
+
+def body_hits(tree, legflag, q):
+    out = {'leg': [0, 0.], 'body': [0, 0.]}; where = {'leg': [], 'body': []}
+    for x in q:
+        loc, nrm, fi, dist = tree.find_nearest(Vector(x))
+        if loc is None or dist > .35 or (Vector(x) - loc).dot(nrm) >= 0: continue
+        votes = 0
+        for d in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+            n, o, dv = 0, Vector(x), Vector(d)
+            for _ in range(64):
+                hit = tree.ray_cast(o, dv)
+                if hit[0] is None: break
+                n += 1; o = hit[0] + dv * 1e-5
+            votes += n % 2
+        if votes < 2: continue
+        k = 'leg' if legflag[fi] else 'body'; out[k][0] += 1; out[k][1] = max(out[k][1], dist * 1000); where[k].append(list(x))
+    return {k: {'vertices': v[0], 'max_depth_mm': round(v[1], 1)} for k, v in out.items()}, where
+
+
+def signed_clearance(tree, pts):
+    best = 1e9
+    for x in pts:
+        loc, nrm, fi, dist = tree.find_nearest(Vector(x))
+        if loc is None: continue
+        best = min(best, dist if (Vector(x) - loc).dot(nrm) >= 0 else -dist)
+    return best
+
+
+# ---- R51b: rider boot/greave penetration by the simulated barding vertices ------------------------------------------
+# The rider's left/right boot+greave surfaces are the triangles of 'Cataphract_Varangian_Bracers_Greaves_Boots_R2'
+# whose three vertices are leg-labelled (rider_labels.py: dominant bone in the thigh_l / thigh_r subtree; thigh_l is at
+# +x). A barding vertex is inside when the nearest-face normal says so AND a ray-parity vote (+x, +y, +z) agrees.
+labels = np.load(W / 'rider_collider_labels.npz')
+boot_ob = by['Cataphract_Varangian_Bracers_Greaves_Boots_R2']
+boot_side = labels['side'][labels['object_index'] == receipt['collider_sources']['Rider'].index(boot_ob.name)]
+
+
+def boot_trees():
+    dg = bpy.context.evaluated_depsgraph_get(); e = boot_ob.evaluated_get(dg); me = e.to_mesh(); me.calc_loop_triangles()
+    q = np.array([list(e.matrix_world @ v.co) for v in me.vertices]); tris = [tuple(x.vertices) for x in me.loop_triangles]; e.to_mesh_clear()
+    assert len(q) == len(boot_side), (len(q), len(boot_side))
+    out = {}
+    for s in 'lr':
+        f = [x for x in tris if all(boot_side[i] == s for i in x)]
+        edges = {}
+        for a, b, c in f:
+            for k in ((a, b), (b, c), (c, a)):
+                k = tuple(sorted(k)); edges[k] = edges.get(k, 0) + 1
+        sel = q[boot_side == s]
+        out[s] = {'tree': BVHTree.FromPolygons(q.tolist(), f, all_triangles=True), 'lo': sel.min(0) - .01, 'hi': sel.max(0) + .01,
+                  'triangles': len(f), 'open_edges': sum(1 for v in edges.values() if v == 1)}
+    return out
+
+
+def crossings(tree, p, d):
+    n, o = 0, Vector(p)
+    for _ in range(64):
+        hit = tree.ray_cast(o, d)
+        if hit[0] is None: break
+        n += 1; o = hit[0] + d * 1e-5
+    return n
+
+
+def boot_hits(trees, q):
+    rows = {}
+    for s, b in trees.items():
+        idx = np.where(np.all((q > b['lo']) & (q < b['hi']), axis=1))[0]; inside = []; depth = 0.; normal_only = parity_only = 0
+        for i in idx:
+            loc, nrm, _, dist = b['tree'].find_nearest(Vector(q[i]))
+            if loc is None: continue
+            by_n = (Vector(q[i]) - loc).dot(nrm) < 0
+            by_p = sum(crossings(b['tree'], q[i], Vector(d)) % 2 for d in ((1, 0, 0), (0, 1, 0), (0, 0, 1))) >= 2
+            normal_only += by_n and not by_p; parity_only += by_p and not by_n
+            if by_n and by_p: inside.append(int(i)); depth = max(depth, dist)
+        rows[s] = {'inside_vertices': len(inside), 'max_depth_mm': depth * 1000, 'vertex_ids': inside,
+                   'disagreeing_normal_only': int(normal_only), 'disagreeing_parity_only': int(parity_only)}
+    return rows
+
+
 # ---- checks over the 33 loop samples (R53 render.py --verify-only) -------------------------------------------------
 state(True)
-checks = []
+checks = []; boots = []; boot_mesh_info = None
 for phase in range(33):
     m['pose'](phase * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(phase)
     legs = leg_tree()
-    overlaps = {n: len(mesh_tree(ob).overlap(legs)) for n, ob in garments.items()}
-    checks.append({'phase': phase, 'armor_vs_leg_triangle_pairs': overlaps})
+    overlaps = {}; contact_pts = []
+    surfaces = {n: surface(ob) for n, ob in garments.items()}
+    surfaces.update({n + '_leather_edges': surface(trim) for n, (trim, _) in edges.items()})
+    for n, (q, tris) in surfaces.items():
+        pairs = BVHTree.FromPolygons(q.tolist(), tris, all_triangles=True).overlap(legs)
+        overlaps[n] = len(pairs); contact_pts.extend(q[list(tris[a])].mean(0).tolist() for a, _ in pairs)
+    btree, legflag = body_tree(); inside = {}; inside_pts = []
+    for n, (q, tris) in surfaces.items():
+        inside[n], where = body_hits(btree, legflag, q); inside_pts.extend(where['leg'])
+    row = {'phase': phase, 'armor_vs_leg_triangle_pairs': overlaps, 'rendered_inside_horse': inside,
+           'leg_contact_centroid': np.array(contact_pts + inside_pts).mean(0).round(3).tolist() if contact_pts or inside_pts else None}
+    if len(NECK_IDS):
+        neck_now = loop[ARMOR[0]][phase][NECK_IDS]; qf = surfaces[ARMOR[0]][0]
+        near = qf[np.sqrt(((qf[:, None, :] - neck_now[None, :, :]) ** 2).sum(2)).min(1) < .03]
+        row['neck_rendered_min_clearance_mm'] = round(signed_clearance(btree, near) * 1000, 1)
+        row['neck_centre'] = neck_now.mean(0).round(3).tolist()
+    if STIRRUPS == 'rehang': row['stirrups'] = {s: dict(v) for s, v in stirrup_rows.items()}
+    checks.append(row)
+    if phase < 32:
+        trees = boot_trees()
+        if boot_mesh_info is None: boot_mesh_info = {s: {k: v[k] for k in ('triangles', 'open_edges')} for s, v in trees.items()}
+        boots.append({'phase': phase, **{n.split('_')[1]: boot_hits(trees, loop[n][phase]) for n in ARMOR}})
+boot_total = {f'{a}_{s}': sum(b[a][s]['inside_vertices'] for b in boots) for a in ('R6', 'R7') for s in 'lr'}
+boot_depth = {f'{a}_{s}': max(b[a][s]['max_depth_mm'] for b in boots) for a in ('R6', 'R7') for s in 'lr'}
+boot_per_phase = [sum(b[a][s]['inside_vertices'] for a in ('R6', 'R7') for s in 'lr') for b in boots]
+worst_boot = int(np.argmax(boot_per_phase))
+print('## boot penetration totals', boot_total, 'max depth mm', {k: round(v, 1) for k, v in boot_depth.items()},
+      'per phase', boot_per_phase, 'worst', worst_boot, 'boot mesh', boot_mesh_info, flush=True)
+
+# ---- R51b: verify the binding fix (dependencies now follow the galloping horse) ------------------------------------
+binding_check = None
+if FIX:
+    m['pose'](8 * .8 / 32, 'riding', upper_t=UPPER_T)
+
+    def ev(o):
+        dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); me = e.to_mesh()
+        q = np.array([list(e.matrix_world @ v.co) for v in me.vertices]); e.to_mesh_clear(); return q
+    col = next(x.target for x in by[ARMOR[0]].modifiers if x.type == 'SHRINKWRAP')
+    drv = next(x.target for x in by['Cataphract_R15_Split_Front_Leather_Hem'].modifiers if x.type == 'SURFACE_DEFORM')
+    sol = [x for x in by[ARMOR[0]].modifiers if x.type == 'SOLIDIFY']
+    for x in sol: x.show_viewport = False
+    r6 = ev(by[ARMOR[0]]); dq = ev(drv)
+    for x in sol: x.show_viewport = True
+    binding_check = {'phase': 8, 'barding_collider': col.name, 'collider_vs_horse_body_max_mm': float(np.abs(ev(col) - ev(horse_mesh)).max() * 1000),
+                     'front_driver': drv.name, 'driver_vs_R6_without_solidify_max_mm': float(np.abs(dq - r6).max() * 1000) if dq.shape == r6.shape else None}
+    print('## binding check', binding_check, flush=True)
 after_open = opening(loop[ARMOR[0]])                          # (33, pairs) mm
 before_open = opening(capture['r50_before_' + ARMOR[0]])      # (32, pairs) mm
 widest = int(np.argmax(after_open[:32, 0]))                   # hem pair
@@ -186,11 +383,24 @@ metrics = {'slit_pairs': [list(map(int, ab)) for ab in PAIRS], 'slit_pair_count'
            'widest_phase_by_hem': widest, 'widest_hem_opening_mm': float(after_open[widest, 0]),
            'widest_any_pair_mm': float(after_open[:32].max()), 'widest_any_pair_phase': int(after_open[:32].max(1).argmax())}
 total_contacts = sum(sum(c['armor_vs_leg_triangle_pairs'].values()) for c in checks)
+leg_gate = [{'phase': c['phase'], 'triangle_pairs': sum(c['armor_vs_leg_triangle_pairs'].values()),
+             'inside_leg_vertices': sum(v['leg']['vertices'] for v in c['rendered_inside_horse'].values()),
+             'inside_leg_max_depth_mm': max(v['leg']['max_depth_mm'] for v in c['rendered_inside_horse'].values()),
+             'inside_body_vertices': sum(v['body']['vertices'] for v in c['rendered_inside_horse'].values()),
+             'inside_body_max_depth_mm': max(v['body']['max_depth_mm'] for v in c['rendered_inside_horse'].values())} for c in checks]
+worst_leg = max(leg_gate, key=lambda r: (r['triangle_pairs'] + r['inside_leg_vertices'], r['inside_leg_max_depth_mm']))
+leg_gate_pass = all(r['triangle_pairs'] == 0 and r['inside_leg_vertices'] == 0 for r in leg_gate)
+print('## leg gate', 'PASS' if leg_gate_pass else 'FAIL', json.dumps(leg_gate), flush=True)
+if len(NECK_IDS): print('## neck rendered min clearance mm per phase', [c['neck_rendered_min_clearance_mm'] for c in checks], flush=True)
+if STIRRUPS == 'rehang': print('## stirrups', json.dumps(stirrup_rows), flush=True)
 print('## leg contacts over 33 samples', total_contacts, 'widest phase', widest, 'hem opening mm', metrics['widest_hem_opening_mm'],
       'max any pair', metrics['widest_any_pair_mm'], flush=True)
 report = {'variant': VARIANT, 'cache': CACHE, 'form': edge_info, 'old_trims_hidden': [o.name for o in OLD_TRIMS], 'material_bindings': material_bindings,
           'leg_vertices': len(leg_vertices), 'leg_triangles': len(leg_faces), 'checks': checks, 'total_leg_contacts': total_contacts,
-          'opening': metrics, 'upper_t_for_checks': UPPER_T, 'frames': {}}
+          'opening': metrics, 'upper_t_for_checks': UPPER_T, 'bindings_fixed': bindings, 'binding_check': binding_check,
+          'boot_mesh': boot_mesh_info, 'boot_inside_vertex_phase_sum': boot_total, 'boot_max_depth_mm': boot_depth,
+          'boot_inside_per_phase': boot_per_phase, 'worst_boot_phase': worst_boot, 'boots': boots,
+          'leg_gate': leg_gate, 'leg_gate_pass': leg_gate_pass, 'worst_leg_phase': worst_leg, 'stirrups': STIRRUPS, 'frames': {}}
 RECEIPT.write_text(json.dumps(report, indent=1))
 if VERIFY: sys.exit(0)
 
@@ -228,6 +438,42 @@ if 'stills' in MODES:
     for label, after in (('before_r50', False), ('after_r51', True)):
         state(after); m['pose'](widest * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(widest)
         for view in ('game', 'side', 'front'): shoot(OUT / 'stills' / f'{label}_{view}_p{widest:02d}.png', view, 640)
+if 'bootstill' in MODES and boot_per_phase[worst_boot] > 0:
+    b = boots[worst_boot]; pts = []; sides = []
+    for a, n in (('R6', ARMOR[0]), ('R7', ARMOR[1])):
+        for s in 'lr':
+            ids = b[a][s]['vertex_ids']; pts.extend(loop[n][worst_boot][ids].tolist()); sides.extend([s] * len(ids))
+    c = np.array(pts).mean(0); s = max('lr', key=sides.count)
+    # thigh_l is at +x: view the left boot from +x, the right boot from -x, slightly from the front.
+    VIEWS['boot'] = (Vector(tuple(float(x) for x in c)), (-.9, .35, -.15) if s == 'l' else (.9, .35, -.15), 1.1)
+    state(True); m['pose'](worst_boot * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(worst_boot)
+    shoot(OUT / 'stills' / f'boot_closeup_p{worst_boot:02d}_{s}.png', 'boot', 640)
+    report['boot_closeup'] = {'phase': worst_boot, 'side': s, 'target': c.round(3).tolist()}
+def legcam():
+    # The camera of the 'before' leg still (cache=raw, modes=legstill, tag=legstill) is reused for the 'after' one.
+    src = HERE / 'review_receipt_raw_unclosed_legstill.json'
+    if CACHE != 'raw' and src.exists(): return json.loads(src.read_text())['legcam']
+    c = checks[worst_leg['phase']]; tgt = c['leg_contact_centroid'] or [0., 0., .9]
+    return {'phase': worst_leg['phase'], 'target': tgt, 'direction': [-1, .25, -.15] if tgt[0] > 0 else [1, .25, -.15], 'ortho': 1.2}
+
+
+if 'legstill' in MODES:
+    cam_spec = legcam(); report['legcam'] = cam_spec
+    VIEWS['leg'] = (Vector(cam_spec['target']), tuple(cam_spec['direction']), cam_spec['ortho'])
+    state(True); m['pose'](cam_spec['phase'] * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(cam_spec['phase'])
+    shoot(OUT / 'stills' / f"{'before_r51' if CACHE == 'raw' else 'after_' + CACHE}_leg_p{cam_spec['phase']:02d}.png", 'leg', 640)
+if 'closeups' in MODES:
+    state(True)
+    if len(NECK_IDS):
+        ph = int(np.argmin([c['neck_rendered_min_clearance_mm'] for c in checks[:32]])); c = checks[ph]
+        VIEWS['neck_side'] = (Vector(c['neck_centre']), (-1, .1, -.25), .9); VIEWS['neck_front'] = (Vector(c['neck_centre']), (-.45, .85, -.3), .9)
+        m['pose'](ph * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(ph)
+        for v in ('neck_side', 'neck_front'): shoot(OUT / 'stills' / f'{v}_p{ph:02d}.png', v, 640)
+        report['neck_closeup_phase'] = ph
+    m['pose'](0., 'riding', upper_t=UPPER_T); set_barding(0)
+    for s, d in (('l', (-1, .2, -.1)), ('r', (1, .2, -.1))):
+        VIEWS['foot_' + s] = (rig.matrix_world @ rig.pose.bones['ball_' + s].head + Vector((0, 0, .12)), d, .8)
+        shoot(OUT / 'stills' / f'foot_stirrup_{s}_p00.png', 'foot_' + s, 640)
 state(False)
 assert sha(ms.MAM) == ms.MAM_SHA
 RECEIPT.write_text(json.dumps(report, indent=1))

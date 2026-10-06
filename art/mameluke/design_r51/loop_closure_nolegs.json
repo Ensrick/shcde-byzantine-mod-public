@@ -1,0 +1,21 @@
+{
+  "native_sha256": "e8737f5fa90381a44d2ee477dda5afd3ed1eaefe91e80cff332b97b4b6fe91a4",
+  "loop_sha256": "750944acb180ebf2fdb52ef155cec893f4eaa3d52bb6ada8244f4e0e441d2101",
+  "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion.",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "maximum_correction_mm": 35.76681324173063,
+      "maximum_added_frame_step_mm": 1.752880376327952,
+      "position_seam_mm": 0.0,
+      "source": "native gallop armour (Mameluke R51_nolegs)",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "maximum_correction_mm": 53.00290988356764,
+      "maximum_added_frame_step_mm": 2.5975968279663557,
+      "position_seam_mm": 0.0,
+      "source": "native gallop armour (Mameluke R51_nolegs)",
+      "post_bake_collision_pushout": false
+    }
+  }
+}

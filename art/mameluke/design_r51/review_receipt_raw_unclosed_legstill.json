@@ -1,0 +1,3628 @@
+{
+ "variant": "lance",
+ "cache": "raw",
+ "form": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "boundary_edges": 140,
+   "leather_edges_below_z": 123,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "boundary_edges": 422,
+   "leather_edges_below_z": 172,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  }
+ },
+ "old_trims_hidden": [
+  "Cataphract_R10_Hind_Leather_Hem",
+  "Cataphract_R15_Open_Front_Seam_Leather",
+  "Cataphract_R15_Split_Front_Leather_Hem"
+ ],
+ "material_bindings": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  }
+ },
+ "leg_vertices": 4482,
+ "leg_triangles": 7838,
+ "checks": [
+  {
+   "phase": 0,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.8,
+   "neck_centre": [
+    -0.001,
+    -1.049,
+    1.321
+   ]
+  },
+  {
+   "phase": 1,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 28.5,
+   "neck_centre": [
+    -0.0,
+    -1.052,
+    1.34
+   ]
+  },
+  {
+   "phase": 2,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 31.8,
+   "neck_centre": [
+    -0.0,
+    -1.046,
+    1.351
+   ]
+  },
+  {
+   "phase": 3,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 27.6,
+   "neck_centre": [
+    -0.004,
+    -1.039,
+    1.358
+   ]
+  },
+  {
+   "phase": 4,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 5,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 2,
+      "max_depth_mm": 5.3
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 1,
+      "max_depth_mm": 0.5
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": [
+    0.002,
+    0.421,
+    1.483
+   ],
+   "neck_rendered_min_clearance_mm": -5.3,
+   "neck_centre": [
+    -0.001,
+    -1.041,
+    1.365
+   ]
+  },
+  {
+   "phase": 5,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.001,
+    -1.032,
+    1.36
+   ]
+  },
+  {
+   "phase": 6,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 31.0,
+   "neck_centre": [
+    -0.002,
+    -1.024,
+    1.369
+   ]
+  },
+  {
+   "phase": 7,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 26.0,
+   "neck_centre": [
+    -0.001,
+    -1.018,
+    1.375
+   ]
+  },
+  {
+   "phase": 8,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 31.7,
+   "neck_centre": [
+    -0.0,
+    -1.011,
+    1.378
+   ]
+  },
+  {
+   "phase": 9,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.7,
+   "neck_centre": [
+    -0.004,
+    -1.008,
+    1.384
+   ]
+  },
+  {
+   "phase": 10,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 28.0,
+   "neck_centre": [
+    -0.004,
+    -1.006,
+    1.393
+   ]
+  },
+  {
+   "phase": 11,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 28.9,
+   "neck_centre": [
+    -0.004,
+    -1.006,
+    1.4
+   ]
+  },
+  {
+   "phase": 12,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.2,
+   "neck_centre": [
+    -0.003,
+    -1.007,
+    1.411
+   ]
+  },
+  {
+   "phase": 13,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 31.0,
+   "neck_centre": [
+    -0.008,
+    -1.009,
+    1.425
+   ]
+  },
+  {
+   "phase": 14,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.9,
+   "neck_centre": [
+    -0.011,
+    -1.009,
+    1.44
+   ]
+  },
+  {
+   "phase": 15,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.3,
+   "neck_centre": [
+    -0.017,
+    -1.011,
+    1.454
+   ]
+  },
+  {
+   "phase": 16,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.9,
+   "neck_centre": [
+    -0.019,
+    -1.016,
+    1.467
+   ]
+  },
+  {
+   "phase": 17,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.2,
+   "neck_centre": [
+    -0.021,
+    -1.018,
+    1.473
+   ]
+  },
+  {
+   "phase": 18,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.023,
+    -1.022,
+    1.476
+   ]
+  },
+  {
+   "phase": 19,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 24.7,
+   "neck_centre": [
+    -0.02,
+    -1.039,
+    1.472
+   ]
+  },
+  {
+   "phase": 20,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 21.9,
+   "neck_centre": [
+    -0.015,
+    -1.069,
+    1.46
+   ]
+  },
+  {
+   "phase": 21,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.011,
+    -1.105,
+    1.439
+   ]
+  },
+  {
+   "phase": 22,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.4,
+   "neck_centre": [
+    0.0,
+    -1.132,
+    1.415
+   ]
+  },
+  {
+   "phase": 23,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 25.8,
+   "neck_centre": [
+    -0.001,
+    -1.143,
+    1.392
+   ]
+  },
+  {
+   "phase": 24,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 2,
+      "max_depth_mm": 18.5
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": -18.5,
+   "neck_centre": [
+    0.001,
+    -1.146,
+    1.37
+   ]
+  },
+  {
+   "phase": 25,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 24.0,
+   "neck_centre": [
+    -0.002,
+    -1.144,
+    1.348
+   ]
+  },
+  {
+   "phase": 26,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 23.8,
+   "neck_centre": [
+    -0.001,
+    -1.134,
+    1.321
+   ]
+  },
+  {
+   "phase": 27,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 9.5,
+   "neck_centre": [
+    -0.001,
+    -1.118,
+    1.299
+   ]
+  },
+  {
+   "phase": 28,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": -35.9,
+   "neck_centre": [
+    -0.002,
+    -1.099,
+    1.294
+   ]
+  },
+  {
+   "phase": 29,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 22.2,
+   "neck_centre": [
+    -0.001,
+    -1.072,
+    1.294
+   ]
+  },
+  {
+   "phase": 30,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 12.0,
+   "neck_centre": [
+    -0.0,
+    -1.059,
+    1.299
+   ]
+  },
+  {
+   "phase": 31,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.4,
+   "neck_centre": [
+    0.002,
+    -1.052,
+    1.305
+   ]
+  },
+  {
+   "phase": 32,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.8,
+   "neck_centre": [
+    -0.001,
+    -1.049,
+    1.322
+   ]
+  }
+ ],
+ "total_leg_contacts": 5,
+ "opening": {
+  "slit_pairs": [
+   [
+    505,
+    534
+   ],
+   [
+    480,
+    533
+   ],
+   [
+    455,
+    532
+   ],
+   [
+    430,
+    531
+   ],
+   [
+    405,
+    530
+   ],
+   [
+    380,
+    529
+   ],
+   [
+    355,
+    528
+   ],
+   [
+    330,
+    527
+   ],
+   [
+    305,
+    526
+   ],
+   [
+    280,
+    525
+   ],
+   [
+    255,
+    524
+   ],
+   [
+    230,
+    523
+   ],
+   [
+    205,
+    522
+   ],
+   [
+    180,
+    521
+   ],
+   [
+    155,
+    520
+   ],
+   [
+    130,
+    519
+   ],
+   [
+    106,
+    518
+   ]
+  ],
+  "slit_pair_count": 17,
+  "rest_gap_mm": 4.999999152488361,
+  "after_hem_opening_mm_per_phase": [
+   118.3,
+   144.1,
+   104.0,
+   98.8,
+   129.9,
+   107.1,
+   128.8,
+   116.9,
+   112.1,
+   145.3,
+   129.5,
+   156.5,
+   166.5,
+   189.1,
+   225.7,
+   239.9,
+   229.4,
+   249.3,
+   244.3,
+   214.0,
+   219.7,
+   230.7,
+   260.7,
+   252.8,
+   229.0,
+   227.7,
+   239.6,
+   208.7,
+   204.2,
+   174.3,
+   122.8,
+   126.3
+  ],
+  "after_max_opening_any_pair_mm_per_phase": [
+   118.3,
+   144.1,
+   104.0,
+   98.8,
+   129.9,
+   107.1,
+   128.8,
+   116.9,
+   133.6,
+   175.4,
+   175.2,
+   191.0,
+   213.8,
+   210.1,
+   232.6,
+   243.2,
+   229.4,
+   249.3,
+   244.3,
+   214.0,
+   219.7,
+   230.7,
+   260.7,
+   252.8,
+   229.0,
+   227.7,
+   239.6,
+   208.7,
+   204.2,
+   174.3,
+   122.8,
+   126.3
+  ],
+  "before_r50_hem_opening_mm_per_phase": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "before_r50_max_opening_any_pair_mm": 4.999995524894991,
+  "widest_phase_by_hem": 22,
+  "widest_hem_opening_mm": 260.6753600139972,
+  "widest_any_pair_mm": 260.6753600139972,
+  "widest_any_pair_phase": 22
+ },
+ "upper_t_for_checks": 0.0,
+ "bindings_fixed": null,
+ "binding_check": null,
+ "boot_mesh": {
+  "l": {
+   "triangles": 1916,
+   "open_edges": 876
+  },
+  "r": {
+   "triangles": 1916,
+   "open_edges": 876
+  }
+ },
+ "boot_inside_vertex_phase_sum": {
+  "R6_l": 0,
+  "R6_r": 0,
+  "R7_l": 0,
+  "R7_r": 0
+ },
+ "boot_max_depth_mm": {
+  "R6_l": 0.0,
+  "R6_r": 0.0,
+  "R7_l": 0.0,
+  "R7_r": 0.0
+ },
+ "boot_inside_per_phase": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "worst_boot_phase": 0,
+ "boots": [
+  {
+   "phase": 0,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 4,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 1,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 2,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 3,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 4,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 4,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 5,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 4,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 6,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 7,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 4,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 8,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 9,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 4,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 10,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 11,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 12,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 13,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 14,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 15,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 16,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 17,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 18,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 19,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 20,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 21,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 22,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 23,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 24,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 6,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 25,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 26,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 6,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 27,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 28,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 6,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 29,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 30,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 31,
+   "R6": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  }
+ ],
+ "leg_gate": [
+  {
+   "phase": 0,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 1,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 2,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 3,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 4,
+   "triangle_pairs": 5,
+   "inside_leg_vertices": 1,
+   "inside_leg_max_depth_mm": 0.5,
+   "inside_body_vertices": 2,
+   "inside_body_max_depth_mm": 5.3
+  },
+  {
+   "phase": 5,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 6,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 7,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 8,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 9,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 10,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 11,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 12,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 13,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 14,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 15,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 16,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 17,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 18,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 19,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 20,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 21,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 22,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 23,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 24,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 2,
+   "inside_body_max_depth_mm": 18.5
+  },
+  {
+   "phase": 25,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 26,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 27,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 28,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 29,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 30,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 31,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 32,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  }
+ ],
+ "leg_gate_pass": false,
+ "worst_leg_phase": {
+  "phase": 4,
+  "triangle_pairs": 5,
+  "inside_leg_vertices": 1,
+  "inside_leg_max_depth_mm": 0.5,
+  "inside_body_vertices": 2,
+  "inside_body_max_depth_mm": 5.3
+ },
+ "stirrups": "r6",
+ "frames": {
+  "stills\\before_r51_leg_p04.png": "9c3d82f9c35a8166dcc26fe644f9ce992b7c669c005ffd8ec58e9083edfa5e58"
+ },
+ "legcam": {
+  "phase": 4,
+  "target": [
+   0.002,
+   0.421,
+   1.483
+  ],
+  "direction": [
+   -1,
+   0.25,
+   -0.15
+  ],
+  "ortho": 1.2
+ }
+}
