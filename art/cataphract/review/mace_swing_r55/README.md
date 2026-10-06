@@ -1,0 +1,83 @@
+# R55 Cataphract melee: two mace blows from the saddle
+
+Status: **PROPOSED** (Claude, 2026-10-05). Motion preview and cape/plume version sent; author review pending; not installed.
+
+Author direction (2026-10-05, after approving the R54 canter): "Ok, let's see a mace swing".
+
+## Game role
+
+Knight carrier melee (state 106, also used for attacking a building, 107; `art/hoplite/CARRIER_KNIGHT.md`):
+18 phases x 4 updates = 72 frames at 40 fps = 1.8 s per loop, hit sounds at phases 8 and 17. Two blows per
+loop land at frames 28 and 64 (0.70 s and 1.60 s; `KEYS` in [melee.py](melee.py)).
+
+## Source and what is protected
+
+- Scene: the approved R43 appearance (`art/horse/kenchoo_coats/darker_black_r43/receipt.json`), the same one
+  the approved R48 idle and R52 walk use: mace, small round white floral shield, Black horse, steel armour.
+- Horse: its native `Idle`, on the approved idle's 1.8 s body clock (frames 0-30-0, cosine). Standing.
+- Rider seat: rides the horse's Torso2 with R49's steadying, unchanged.
+- Right arm: only the guarded native controls of `art/cataphract/candidates/right_arm_guard_r1` (shoulder,
+  elbow hinge, forearm twist, wrist), within their unchanged bounds. Original fists, grip and mace socket kept.
+- Left arm and shield: the approved R35 carry, riding the torso.
+
+## Method
+
+No mounted-combat clip is installed (`tools/animation.ps1 sources`; the combat guide lists only a paid Malbers
+candidate), and the guide rules out a foot attack with frozen hips. The blow is keyed from the saddle:
+
+- Measured arm (axes probe in melee.py): shoulder-elbow 0.227 m, elbow-grip 0.237 m; the fist holds the mace
+  69 deg off the forearm on the thumb side, 54-84 deg with the wrist. Shoulder forward raise and side raise
+  stop at 20 and 10 deg above horizontal, so the cock is a high guard beside the helmet, not fully overhead.
+- Each key is a hammer stroke in a vertical plane through the shoulder, turned out to the right 45-90 deg:
+  cock (mace straight back behind the right shoulder, wrist cocked), release (mace back and up), over the top,
+  impact (arm whipped down, wrist snapped, mace level and moving down beside the horse's front-right at about a
+  man's head height), follow-through out to the side, rebound. The second blow lands further out.
+- Torso turn, side lean and pitch into the blow (distributed over spine_01-03); head looks at the target.
+- Keys are solved to about 1 mm and 0.1 deg (`keys.json`), then interpolated (periodic Catmull-Rom on the
+  control values).
+
+Probe rounds (probe1-4 in the work folder): a 20-35 deg plane put the fist in front of the face mask and the
+mace along the horse's neck; the in-plane cock swung the mace behind the rider's back to the left; a hanging
+follow-through put the fist on the knee. All fixed before the full render.
+
+## Checks (attack profile)
+
+The right-arm guard's README requires a separate profile for an overhead attack. Every native rest-guard
+check applies except "rest elbow too high"; added: mace vs rider torso, helmet, shield, horse and lamellar,
+and the gloved hands vs the helmet, as triangle intersections at every checked frame.
+
+Work files: `D:/CodexScratch/shcde-byzantine-mod/cataphract/mace_swing_r55/`.
+
+## Cape and plume
+
+Solved with adapted copies of the R54 solvers ([cape_pbd.py](cape_pbd.py), [plume_chain.py](plume_chain.py);
+the approved R54 recipe files are unchanged). Inputs come from `melee.py capture`: cape and plume carried by the
+chest/head and every collider (horse, saddle, rider, helmet, front and rear lamellar) at all 72 frames. The horse
+stands, so the air is a light 1.5 m/s breeze with the same gust/yaw/wobble clock, repeating every 72 frames.
+
+- **Cape:** a standing cape drapes over the rump and hangs down its sides. Top-down height fields could not see
+  those walls and yanked hem points up (edges stretched to 2.35x), so the R55 copy adds right, left and rear wall
+  fields, pushes the top only for shallow penetration, adds contact friction on the barding top (0.6) and a weak
+  pull toward the captured rest drape (0.003 per substep, far weaker than R52's 0.16 pin). Without friction the
+  cape slid around the rump and never repeated (seam 112 mm); friction alone left 22 mm.
+  Result (cape_r55_f6g3): hem 34-55 deg from vertical (rest 46), sideways -8 to +16 deg, 95th-percentile edge
+  0.8 % over rest, worst 13 %; at least 35 mm above the lamellar top on every frame; seam 0.15 mm.
+- **Plume:** the R54 chain with the breeze (plume_r55): trails back on every frame, 24 deg below horizontal on
+  average, swings -54 to +16 deg sideways with the blows; seam 0.03 mm.
+- **Plume on the helmet:** with no headwind the plume rests on the dome, as in the approved idle. On render
+  geometry the approved rigid rest plume already has 11 plume-helmet triangle pairs beyond 4 cm of the root
+  on every frame; the solved plume has 8-15. Same contact, not new clipping.
+
+## Verification (full_checks*.json)
+
+All 72 frames (front run) plus 36 each from the right and rear-right runs: native arm guard (attack profile)
+passes; 0 mace intersections with rider, helmet, shield, horse or lamellar; 0 hand-helmet; 0 cape-lamellar.
+Plume-helmet beyond the root: 8-18 pairs, the resting contact described above (approved idle: 11).
+Not covered: lance variant, other loadouts and gold armour, sprite/carrier export, in-game look. The agent
+inspected all 36 timeline phases per view; it did not watch animated playback.
+
+Reproduce (repository root, `art/varangian/gear/run_blender.ps1 -Script art/cataphract/review/mace_swing_r55/<script>`):
+`melee.py solve`, `melee.py capture`, `plume_chain.py` with `tag=plume_r55,bend_root=0.001,bend_tip=0.0002,drag_rate=12,damp=0.05,wind_speed=1.5,flutter_period=12,cycles=12`,
+`cape_pbd.py` with `tag=cape_r55_f6g3,iters=20,wind_speed=1.5,flutter_period=12,cycles=14,friction=0.6,goal=0.003`,
+combine both into `cloth_loop.npz` (cape, plume; endpoint = frame 0), then `melee.py review,cloth=cloth_loop.npz,views=front,out=full`
+(and `probe` runs for `right`, `rear_right`), `py -3 compose.py full cloth`.

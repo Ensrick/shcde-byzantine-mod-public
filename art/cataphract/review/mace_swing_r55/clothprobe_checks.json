@@ -1,0 +1,135 @@
+{
+  "checks": [
+    {
+      "frame": 10,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0,
+        "cape vs lamellar": 0,
+        "plume vs helmet beyond root": 15
+      },
+      "elbow_above_shoulder_m": 0.0700157880783081,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.134,
+          -0.187,
+          1.976
+        ],
+        "left_shoulder": [
+          0.213,
+          -0.334,
+          1.947
+        ],
+        "hand": [
+          -0.158,
+          -0.212,
+          2.198
+        ],
+        "mace_head": [
+          -0.218,
+          0.43,
+          1.912
+        ],
+        "horse_head": [
+          -0.007,
+          -1.074,
+          1.707
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0,
+        "cape vs lamellar": 0,
+        "plume vs helmet beyond root": 12
+      },
+      "elbow_above_shoulder_m": -0.1988530158996582,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.218,
+          -0.358,
+          1.932
+        ],
+        "left_shoulder": [
+          0.146,
+          -0.285,
+          2.0
+        ],
+        "hand": [
+          -0.428,
+          -0.471,
+          1.535
+        ],
+        "mace_head": [
+          -1.015,
+          -0.855,
+          1.453
+        ],
+        "horse_head": [
+          -0.034,
+          -1.072,
+          1.708
+        ]
+      }
+    },
+    {
+      "frame": 64,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0,
+        "cape vs lamellar": 0,
+        "plume vs helmet beyond root": 8
+      },
+      "elbow_above_shoulder_m": -0.19531047344207764,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.226,
+          -0.38,
+          1.917
+        ],
+        "left_shoulder": [
+          0.127,
+          -0.284,
+          2.009
+        ],
+        "hand": [
+          -0.465,
+          -0.459,
+          1.528
+        ],
+        "mace_head": [
+          -1.112,
+          -0.736,
+          1.471
+        ],
+        "horse_head": [
+          -0.003,
+          -1.075,
+          1.707
+        ]
+      }
+    }
+  ],
+  "frames_with_problems": [
+    10,
+    28,
+    64
+  ]
+}
