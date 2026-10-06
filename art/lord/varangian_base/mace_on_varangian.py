@@ -73,21 +73,26 @@ for f in range(sc.frame_start, sc.frame_end + 1):
 mace_head_m = m_head / LORD_SCALE; mace_len_m = m_len / LORD_SCALE
 # Where the mace butt may sit along the axe haft (metres from the axe butt) on each frame:
 #  two hands on the haft: butt BUTT_MARGIN below the lower hand at most, head HEAD_MARGIN above
-#  the upper hand at least; preferred as low on the shaft as allowed (author: the grip was "too
-#  high up the shaft in both hands").
+#  the upper hand at least (the preferred place is set below);
+#
 #  one hand only (the relaxed idle leans on the axe): the hand ONE_HAND_HEAD below the head (the
 #  author on the old rest pose: "bring the head of the mace up a bit ... keeping his hand from
 #  clipping into the head").
 ONE_HAND_HEAD = .12
-# Two-handed: preferred palm-to-butt distance. R1 used the minimum (6 cm, the fist right at the end);
-# author 2026-10-06 on R1: "that grip is a bit too low". 16 cm leaves about a fist of shaft below.
-TWO_HAND_BUTT = .16
+# Two-handed: the hands centred on the handle (butt to where the head flares), as placed in the
+# first frame, which is his rest stance in every Danish action; the same placement then carries
+# through the action (sliding only where the hands travel too far), so the mace does not jump
+# between actions. History, author 2026-10-06: R1 put the butt at the lower fist ("that grip is a bit
+# too low"); R3 left a fist of shaft below ("it's too raised in his hands, his hands should be
+# positioned closer to the center of the shaft at rest, but not by moving his arms or hands, just
+# the mace's position in them").
 held = [[row[s][0] for s in 'rl' if row[s][1] < ON_HAFT] for row in rows]
 assert any(held), 'no frame has a hand on the haft'
 two_handed = any(len(h) == 2 for h in held)
 lo = np.array([max(h) - mace_head_m + HEAD_MARGIN if h else -np.inf for h in held])
 hi = np.array([min(h) - BUTT_MARGIN if h else np.inf for h in held])
-want = (np.min(hi[np.isfinite(hi)]) + BUTT_MARGIN - TWO_HAND_BUTT if two_handed else
+first_two = next((h for h in held if len(h) == 2), None)
+want = (float(np.mean(first_two)) - mace_head_m / 2 if two_handed else
         float(np.median([max(h) - mace_head_m + ONE_HAND_HEAD for h in held if h])))
 s = np.clip(np.full(len(rows), want), lo, hi)
 tight = lo > hi                                               # the hands span more than the mace allows

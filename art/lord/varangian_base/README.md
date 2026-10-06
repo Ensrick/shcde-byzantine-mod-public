@@ -85,3 +85,20 @@ or his tunic would cover the red skirt. Check: `lord_dressed_overhead_closeup_r2
     overrode its hands.
   - Scene: `dressed/Lord_Rest_Idle.blend`.
 - The required list of Lord animations is in `CHECKLIST.md`.
+- Superseded by round 4: the one-handed at-rest stance.
+
+## Round 4: rest stance and centred grip (author 2026-10-06)
+
+The author on round 3: "His relaxed animation isn't right. I want him holding it like he does in
+the top row. I don't need the Varangian-style rest animation at all. However it's too raised in his
+hands, his hands should be positioned closer to the center of the shaft at rest, but not by moving
+his arms or hands, just the mace's position in them."
+
+- His rest stance is the two-handed stance (alert idle). The one-handed rest (`rest_idle.py`) is
+  removed; its scene is set aside as `dressed/Lord_Rest_Idle.blend.bak.v1`.
+- Two-handed actions centre the hands on the handle (butt to where the head flares). The
+  placement is taken from the first frame, his rest stance in every Danish action, and kept through
+  the action, sliding only where the hands travel too far (the overhead chop and the sweeping
+  swing). The mace therefore does not jump between actions. Arms and hands are unchanged.
+- Review: `lord_rest_grip_centred_r4.png` and `lord_reel_r4.gif` (rest stance, armed walk, both
+  attacks, death) in the author's Downloads (`lord_varangian`).
