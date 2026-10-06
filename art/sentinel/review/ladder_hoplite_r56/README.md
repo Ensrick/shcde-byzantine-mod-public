@@ -1,4 +1,6 @@
-# Sentinel R56 ladder climb (Hoplite method): PROPOSED, author review pending
+# Sentinel R56 ladder climb (Hoplite method): 3D-APPROVED 2026-10-05, the chosen climb
+
+Author: "Ok, that's good, next?" Receipt: [approval.json](approval.json). R56 replaces R55.
 
 Author, 2026-10-05, after approving R55: "They only go up, and it looks good", then "Oh
 crap, I just realized his bow is on his back, and we can just hide it", "Same with the axe

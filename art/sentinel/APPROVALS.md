@@ -32,3 +32,4 @@ In-game ACCEPTED verdicts: none recorded here yet.
 | Horizontal axe swing (second melee attack) | 3D-APPROVED 2026-10-05 | Sentinel_Axe_Sweep_R53 / dd6ac13f | review/axe_sweep_r53/approval.json; author: "Excellent! I like it. That should cover melee then." | carrier block mapping, sprites, installation and live acceptance |
 | Celebrate (bow and fist raised together) | 3D-APPROVED 2026-10-05 | celebrate R54 fit2 / 83ff7198 | review/celebrate_r54/approval.json; author: "Good! Next" | native scene save, sprites, installation |
 | Ladder climb (up only) | 3D-APPROVED 2026-10-05 | ladder R55 / 657c6267 | review/ladder_r55/approval.json; author: "They only go up, and it looks good." | quiver-rim touch, native save, sprites, installation |
+| Ladder climb, Hoplite three-limb method (replaces R55) | 3D-APPROVED 2026-10-05 | ladder R56 / ced0249c | review/ladder_hoplite_r56/approval.json; author: "Ok, that's good, next?" | native save, sprites, installation |

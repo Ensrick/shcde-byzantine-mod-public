@@ -135,10 +135,10 @@
       "status": "author_approved_3d",
       "historical_action": null,
       "historical_evidence": "art/shared_motions/README.md",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
-      "review": "review/ladder_r55",
-      "approval": "review/ladder_r55/approval.json",
-      "author_words": "They only go up, and it looks good. next?"
+      "note": "R56 Hoplite three-limb method replaces R55.",
+      "review": "review/ladder_hoplite_r56",
+      "approval": "review/ladder_hoplite_r56/approval.json",
+      "author_words": "Ok, that's good, next?"
     },
     {
       "id": "ladder_down",
@@ -195,7 +195,7 @@
     "death_melee",
     "death_arrow"
   ],
-  "next_required_review": "dig_moat",
+  "next_required_review": "death_melee",
   "excluded": [
     {
       "date": "2026-10-05",
