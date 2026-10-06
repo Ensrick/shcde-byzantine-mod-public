@@ -1,6 +1,6 @@
 {
   "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r97\\vanguard_arrow_death_r97.blend",
-  "sha256": "0f2efafe74001b6fe67390a3bf3a1b2b38163e678b9bc787b40d2b7b7bf14eab",
+  "sha256": "dd284623b63c8e781361028fec2d749e74038234f2aceb0913de34e74520c170",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R97_Javelin3_Arrow_Death",
   "kit": "javelin3",
@@ -62,7 +62,7 @@
   "fit_check": {
     "hand_r_world_vs_r85_m": 0.04693959217473574
   },
-  "equipment_method": "R95 shield drop unchanged. New Blender 4.4 Bullet drops for javelin (right, like R95 sword) and spares B/C (left, like R95 shield): held to 4, controlled release 4-6, free from 7, 20 substeps/100 iterations, javelins collide with each other and the floor; R95 flat settle 24-44. Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; +0.3 m outward guide over frames 4-14 clears the feet. Sheathed sword follows R95 scabbard copy.",
+  "equipment_method": "R95 shield drop unchanged. New Blender 4.4 Bullet drops for javelin (right, like R95 sword, released at 1.4 m/s outward) and spares B/C (left, like R95 shield): held to 4, controlled release 4-6, free from 7, physics at 4x time resolution (time_scale 1/4, 20 substeps per quarter frame)/100 iterations, javelins collide with each other and the floor; R95 flat settle 24-44. Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; spares released outward at 1.9 m/s with low spin damping (linear .3, angular .2) and simulated against the R95 shield path as an animated mesh collider; no post-hoc guide or settle for the spares. Sheathed sword follows R95 scabbard copy.",
   "spare_tilt": {
     "degrees": 25,
     "frames": [
@@ -80,11 +80,19 @@
       0.14134567975997925
     ]
   },
-  "spare_guide_m": 0.3,
+  "spare_guide_m": 0.0,
+  "spare_topple": {
+    "spare_b": {
+      "method": "Bullet only; no post-impact settle"
+    },
+    "spare_c": {
+      "method": "Bullet only; no post-impact settle"
+    }
+  },
   "prop_floor_max_lift_m": {
-    "javelin": 0.0023741118339821697,
-    "spare_b": 0.0043105545474682,
-    "spare_c": 0.0024764615073800088
+    "javelin": 0.0025357541590929032,
+    "spare_b": 0.002147766338661313,
+    "spare_c": 0.002152573243714869
   },
   "equipment_settle": {
     "javelin": {
@@ -92,82 +100,22 @@
       "held_from_frame": 44,
       "target_matrix": [
         [
-          0.29821568727493286,
-          -0.00029902264941483736,
-          0.9544991254806519,
-          -0.8813390135765076
+          -0.28075534105300903,
+          0.0002640219172462821,
+          0.9597802758216858,
+          -1.147741436958313
         ],
         [
-          0.954498291015625,
-          -0.0009252611198462546,
-          -0.2982160151004791,
-          -0.23944048583507538
+          -0.9597793221473694,
+          0.0009358057286590338,
+          -0.2807554602622986,
+          -0.41463837027549744
         ],
         [
-          0.000972310546785593,
-          0.9999991655349731,
-          9.471822522755247e-06,
-          0.01950051635503769
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "spare_b": {
-      "start_physics_frame": 24,
-      "held_from_frame": 44,
-      "target_matrix": [
-        [
-          0.07250884920358658,
-          -7.98235705588013e-05,
-          0.9973670840263367,
-          1.428351879119873
-        ],
-        [
-          0.9973669052124023,
-          -0.0009691216400824487,
-          -0.07250890135765076,
-          -0.20107600092887878
-        ],
-        [
-          0.0009723256807774305,
-          0.9999995231628418,
-          9.313162991020363e-06,
-          0.019468428567051888
-        ],
-        [
-          0.0,
-          0.0,
-          0.0,
-          1.0
-        ]
-      ]
-    },
-    "spare_c": {
-      "start_physics_frame": 24,
-      "held_from_frame": 44,
-      "target_matrix": [
-        [
-          0.4238582253456116,
-          -0.00042058996041305363,
-          0.905728280544281,
-          1.3867188692092896
-        ],
-        [
-          0.9057275652885437,
-          -0.0008768473053351045,
-          -0.4238587021827698,
-          -0.4530906081199646
-        ],
-        [
-          0.0009723645634949207,
-          0.9999994039535522,
-          9.222684639098588e-06,
-          0.019532594829797745
+          -0.0009724255069158971,
+          -0.9999992251396179,
+          -9.50604589888826e-06,
+          0.019500482827425003
         ],
         [
           0.0,

@@ -113,47 +113,73 @@ fit_check=dict(hand_r_world_vs_r85_m=(bonew('hand_r').translation-M(hold['bones'
 # ---- Bullet drops, as R95 fix_drops.py: held to frame 4, controlled release 4-6, free from 7
 out=Path('D:/Codex-art-work/shcde-byzantine-mod/vanguard-arrow-death-r97');out.mkdir(parents=True,exist_ok=True)
 proxies={};offsets={};first={}
+# The physics runs at SUB x the animation's time resolution (time_scale 1/SUB), so every quarter-frame key is a
+# simulated pose: interpolating whole-frame results let spare B slide through the moving shield (R97 run 7).
+SUB=4
 SIDE={'javelin':-1,'spare_b':1,'spare_c':1};MASS={'javelin':.9,'spare_b':.9,'spare_c':.9}
+# The spares' outward clearance is release speed inside the simulation (a post-hoc shift broke contact with the
+# shield collider); low spin damping lets them topple instead of standing on their butts (R97 run 5).
+SPEED={'javelin':1.4,'spare_b':1.9,'spare_c':1.9};DAMP={'javelin':(.45,.75),'spare_b':(.3,.2),'spare_c':(.3,.2)}
 for k in mount:
     first[k]=held(k,4);center=sum(localcoords[k],Vector())/len(localcoords[k]);offsets[k]=Matrix.Translation(center)
     mesh=bpy.data.meshes.new('R97 '+k+' collider');mesh.from_pydata([list(v-center) for v in localcoords[k]],[],[])
     proxy=bpy.data.objects.new('R97 '+k+' physics',mesh);scene.collection.objects.link(proxy);proxy.matrix_world=first[k]@offsets[k]
     bpy.context.view_layer.objects.active=proxy;bpy.ops.rigidbody.object_add();proxy.rotation_mode='QUATERNION';proxy.hide_render=True;rb=proxy.rigid_body
-    rb.collision_shape='CONVEX_HULL';rb.mass=MASS[k];rb.friction=.9;rb.restitution=.01;rb.linear_damping=.45;rb.angular_damping=.75;rb.use_margin=True;rb.collision_margin=.002
+    rb.collision_shape='CONVEX_HULL';rb.mass=MASS[k];rb.friction=.9;rb.restitution=.01;rb.linear_damping,rb.angular_damping=DAMP[k];rb.use_margin=True;rb.collision_margin=.002
     pk={};last=None;s=SIDE[k]
     for f in range(4,7):
         mat=first[k].copy();rotation=Quaternion(Vector((0,1,0)),math.radians(s*4*(f-4)))
         mat=Matrix.Translation(mat.translation)@rotation.to_matrix().to_4x4()@Matrix.Translation(-mat.translation)@mat
-        mat.translation+=Vector((s*.9*(f-4)/30,0,-.5*9.81*((f-4)/30)**2))
+        mat.translation+=Vector((s*SPEED[k]*(f-4)/30,0,-.5*9.81*((f-4)/30)**2))
         low=min((mat@v).z for v in localcoords[k]);mat.translation.z+=max(0,.008-low)
         loc,q,sc=(mat@offsets[k]).decompose()
         if last:q.make_compatible(last)
-        last=q.copy();put(pk,'location',loc,f);put(pk,'rotation_quaternion',q,f);put(pk,'scale',sc,f)
-    ac.write_keys('R97 controlled '+k+' release',proxy,pk);rb.kinematic=True;proxy.keyframe_insert('rigid_body.kinematic',frame=6);rb.kinematic=False;proxy.keyframe_insert('rigid_body.kinematic',frame=7);proxies[k]=proxy
+        last=q.copy();put(pk,'location',loc,SUB*f);put(pk,'rotation_quaternion',q,SUB*f);put(pk,'scale',sc,SUB*f)
+    ac.write_keys('R97 controlled '+k+' release',proxy,pk);rb.kinematic=True;proxy.keyframe_insert('rigid_body.kinematic',frame=SUB*6);rb.kinematic=False;proxy.keyframe_insert('rigid_body.kinematic',frame=SUB*7);proxies[k]=proxy
 bpy.ops.mesh.primitive_cube_add(size=2,location=(0,0,-.25));floor=bpy.context.object;floor.scale=(6,6,.25);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);bpy.ops.rigidbody.object_add();floor.rigid_body.type='PASSIVE';floor.rigid_body.friction=.9;floor.hide_render=True
-world=scene.rigidbody_world;world.substeps_per_frame=20;world.solver_iterations=100;world.point_cache.frame_start=4;world.point_cache.frame_end=82;scene.gravity=(0,0,-9.81);trajectory={}
-for f in range(4,83):
+# R95's approved shield drop rides along as an animated triangle-mesh collider (no convex hull over its hollow).
+shield=bpy.data.objects['Vanguard_R95_Death_shield'];sp=bpy.data.objects.new('R97 shield collider',shield.data);scene.collection.objects.link(sp)
+sp.rotation_mode='QUATERNION';pk={};last=None
+for i in range(16,329):
+    t=i*.25;setf(t);loc,q,sc=shield.matrix_world.decompose()
+    if last:q.make_compatible(last)
+    last=q.copy();put(pk,'location',loc,i);put(pk,'rotation_quaternion',q,i);put(pk,'scale',sc,i)
+ac.write_keys('R97 shield collider path',sp,pk)
+bpy.context.view_layer.objects.active=sp;bpy.ops.rigidbody.object_add();sp.rigid_body.type='PASSIVE';sp.rigid_body.kinematic=True;sp.rigid_body.collision_shape='MESH';sp.rigid_body.mesh_source='BASE'
+sp.rigid_body.friction=.9;sp.rigid_body.use_margin=True;sp.rigid_body.collision_margin=.002;sp.hide_render=True
+world=scene.rigidbody_world;world.substeps_per_frame=20;world.solver_iterations=100;world.time_scale=1/SUB;world.point_cache.frame_start=SUB*4;world.point_cache.frame_end=SUB*82;scene.gravity=(0,0,-9.81);trajectory={}
+for f in range(SUB*4,SUB*82+1):
     setf(f);dg=bpy.context.evaluated_depsgraph_get();trajectory[f]={k:[list(r) for r in p.evaluated_get(dg).matrix_world] for k,p in proxies.items()}
-assert len(world.collection.objects)==len(proxies)+1
+assert len(world.collection.objects)==len(proxies)+2
 (out/'equipment_trajectory.json').write_text(json.dumps(trajectory)+'\n')
-samples={};floor_lift={};GUIDE=.3
+samples={};floor_lift={};GUIDE=0.
 for k in mount:
     rows=[];lifts=[]
     for i in range(449):
         t=i*.25
         if t<4:matrix=held(k,t)
         else:
-            ft=min(t,82);a=int(ft);b=min(a+1,82);la,qa,sa=M(trajectory[a][k]).decompose();lb,qb,sb=M(trajectory[b][k]).decompose()
+            ft=min(t,82)*SUB;a=int(ft);b=min(a+1,SUB*82);la,qa,sa=M(trajectory[a][k]).decompose();lb,qb,sb=M(trajectory[b][k]).decompose()
             matrix=Matrix.LocRotScale(la.lerp(lb,ft-a),qa.slerp(qb,ft-a),sa.lerp(sb,ft-a))@offsets[k].inverted()
         if k.startswith('spare'):matrix.translation.x+=GUIDE*smooth(4,14,t)
         lift=max(0,.004-min((matrix@v).z for v in localcoords[k]));matrix.translation.z+=lift;lifts.append(lift);rows.append(matrix)
     samples[k]=rows;floor_lift[k]=max(lifts)
-for p in list(proxies.values())+[floor]:bpy.data.objects.remove(p,do_unlink=True)
+for p in list(proxies.values())+[floor,sp]:bpy.data.objects.remove(p,do_unlink=True)
 bpy.ops.rigidbody.world_remove()
 
-# ---- post-impact flat settle, as R95 settle_equipment.py (blend over physics frames 24-44, then hold)
+# ---- spares: Bullet only, colliding with the floor, each other, the javelin and the shield; no flat settle.
+topple={k:dict(method='Bullet only; no post-impact settle') for k in ('spare_b','spare_c')}
+
+# ---- post-impact flat settle for the javelin, as R95 settle_equipment.py (blend 24-44, then hold)
 settle={}
 for k,rows in samples.items():
+    if k in topple:
+        pk={};last=None
+        for i,matrix in enumerate(rows):
+            loc,q,sc=matrix.decompose()
+            if last:q.make_compatible(last)
+            last=q.copy();put(pk,'location',loc,i*.25);put(pk,'rotation_quaternion',q,i*.25);put(pk,'scale',sc,i*.25)
+        ac.write_keys('Vanguard_R97_'+k+'_Drop_Topple',copies[k],pk);continue
     coords=localcoords[k];arr=np.asarray([list(v) for v in coords]);vals,axes=np.linalg.eigh(np.cov(arr.T));normal=Vector(axes[:,0])
     ref=rows[24*4];baseq=ref.to_quaternion();wn=baseq@normal;targetq=wn.rotation_difference(Vector((0,0,1 if wn.z>=0 else -1)))@baseq
     target=Matrix.LocRotScale(rows[82*4].translation.copy(),targetq,rows[82*4].to_scale());target.translation.z+=.004-min((target@v).z for v in coords)
@@ -190,7 +216,7 @@ m=dict(scene=str(dest),sha256=sha(dest),rig=rig.name,action=body.name,kit='javel
     physics_source=r95['physics_source'],physics_source_sha256=r95['physics_source_sha256'],native_phase_source_frames=r95['native_phase_source_frames'],raw_render_root=str(out),
     body_method='R95 keys for every bone; right arm before frame 12 re-blended from the R85 javelin-ready hold into the same source fall with R95 smooth(0,12). Not a new body simulation.',
     right_arm_max_change_deg=arm_change,r95_key_reconstruction_max_quat_delta=construction_check,fit_check=fit_check,
-    equipment_method='R95 shield drop unchanged. New Blender 4.4 Bullet drops for javelin (right, like R95 sword) and spares B/C (left, like R95 shield): held to 4, controlled release 4-6, free from 7, 20 substeps/100 iterations, javelins collide with each other and the floor; R95 flat settle 24-44. Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; +0.3 m outward guide over frames 4-14 clears the feet. Sheathed sword follows R95 scabbard copy.',spare_tilt=dict(degrees=TILT_DEG,frames=TILT,pivot_hand_local=list(FIST),axis_hand_local=list(AXIS)),spare_guide_m=GUIDE,
+    equipment_method='R95 shield drop unchanged. New Blender 4.4 Bullet drops for javelin (right, like R95 sword, released at 1.4 m/s outward) and spares B/C (left, like R95 shield): held to 4, controlled release 4-6, free from 7, physics at 4x time resolution (time_scale 1/4, 20 substeps per quarter frame)/100 iterations, javelins collide with each other and the floor; R95 flat settle 24-44. Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; spares released outward at 1.9 m/s with low spin damping (linear .3, angular .2) and simulated against the R95 shield path as an animated mesh collider; no post-hoc guide or settle for the spares. Sheathed sword follows R95 scabbard copy.',spare_tilt=dict(degrees=TILT_DEG,frames=TILT,pivot_hand_local=list(FIST),axis_hand_local=list(AXIS)),spare_guide_m=GUIDE,spare_topple=topple,
     prop_floor_max_lift_m=floor_lift,equipment_settle=settle,blood='R96 Vanguard_Death_Blood_R96',
     status='PROPOSED; pending checks and complete review; not exported or installed',author_review='pending')
 (HERE/'manifest.json').write_text(json.dumps(m,indent=2)+'\n',encoding='utf-8')
