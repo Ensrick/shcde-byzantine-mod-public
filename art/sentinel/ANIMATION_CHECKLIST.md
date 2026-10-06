@@ -17,7 +17,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Downward draw / aim / release | Author-approved in 3D | Sentinel_Direct_Down_Bow_R31 |
 | Alert idle (bow up) | Author-approved in 3D | Sentinel_Alert_Idle_R38 |
 | Relaxed idle (bow down) | Author-approved in 3D | Sentinel_Alert_Idle_R39 |
-| Hand-axe swing (primary / alternate carrier blocks) | Author-approved in 3D | Sentinel_Axe_Chop_R51 |
+| Hand-axe swing (primary / alternate carrier blocks) | Author-approved in 3D (both) | Sentinel_Axe_Chop_R51, Sentinel_Axe_Sweep_R53 |
 | Rest (sit/rest block 704-718) | Reuses approved R39 relaxed idle (author 2026-10-05) | Sentinel_Alert_Idle_R39 |
 | Celebration | Current Sentinel review pending | art/sentinel/celebrate_report.json |
 | Ladder climb up | Current Sentinel review pending | art/shared_motions/README.md |

@@ -608,8 +608,8 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-05",
-    "action": "Sentinel_Axe_Chop_R51",
-    "words": "axe chop is good, what's next?"
+    "action": "Sentinel_Axe_Sweep_R53",
+    "words": "Excellent! I like it. That should cover melee then. What's next?"
   },
   "timing": "Both complete native60fps actions200frames3.3167s; height reached during raise/draw,0.6s adjustment removed; carrier/game timing unverified.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
@@ -1884,13 +1884,15 @@
   "horizontal_swing": {
     "date": "2026-10-05",
     "author_words": "now a horizontal swing, we have done this too for the vanguard",
-    "status": "proposed_pending_author_review",
+    "status": "author_approved_3d",
     "review": "review/axe_sweep_r53",
     "action": "Sentinel_Axe_Sweep_R53",
     "native_candidate": "D:/CodexArtReviews/sentinel_axe_sweep_r53/Sentinel_Axe_Sweep_R53.blend",
     "native_candidate_sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421",
     "motion_source": "Vanguard_Longer_Accelerating_Cut_R69",
-    "role": "second melee attack (alternate carrier block)"
+    "role": "second melee attack (alternate carrier block)",
+    "author_verdict": "Excellent! I like it. That should cover melee then. What's next?",
+    "approval": "review/axe_sweep_r53/approval.json"
   },
   "axe_size": {
     "date": "2026-10-05",
@@ -1898,5 +1900,26 @@
     "author_words": "Excellent (after the 75% size comparison)",
     "helper": "review/belt_axe_r52/axe_scale.py",
     "status": "accepted_in_review; gear module not yet changed"
+  },
+  "approved_horizontal_swing": {
+    "date": "2026-10-05",
+    "action": "Sentinel_Axe_Sweep_R53",
+    "review": "review/axe_sweep_r53",
+    "candidate": "D:/CodexArtReviews/sentinel_axe_sweep_r53/Sentinel_Axe_Sweep_R53.blend",
+    "candidate_sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421",
+    "source_review_commit": "dd6ac13f",
+    "preview": {
+      "path": "D:/CodexArtReviews/sentinel_axe_sweep_r53/sentinel_axe_sweep_r53.gif",
+      "sha256": "f38b86cb3c4396c101445aa89c897b499caa48345f2a6084e06bfe1d82be5dca",
+      "duration_ms": 2200,
+      "also_shown": [
+        "sentinel_axe_sweep_quarter_r53.gif",
+        "sentinel_vs_vanguard_r53.gif",
+        "sentinel_axe_sweep_game_r53.gif"
+      ]
+    },
+    "author_words": "Excellent! I like it. That should cover melee then. What's next?",
+    "status": "author_approved",
+    "scope": "Approval of the displayed complete R53 horizontal swing with the 75% axe. Together with R51 the author considers melee covered. Disclosed: 33.1 deg key step (R69 has 32.0), arm/body residual 0-66. Carrier block mapping, sprites, install and live acceptance remain separate."
   }
 }

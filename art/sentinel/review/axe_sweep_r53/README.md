@@ -1,4 +1,6 @@
-# Sentinel R53 horizontal axe swing: PROPOSED, author review pending
+# Sentinel R53 horizontal axe swing: 3D-APPROVED 2026-10-05
+
+Author: "Excellent! I like it. That should cover melee then." Receipt: [approval.json](approval.json).
 
 Author, 2026-10-05: "now a horizontal swing, we have done this too for the vanguard".
 This is the Sentinel's second melee attack (the Archer carrier has primary and
