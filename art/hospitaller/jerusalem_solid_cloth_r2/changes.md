@@ -1,0 +1,5 @@
+- PROPOSED: solid team-coloured mantle/cloak, existing white Jerusalem shoulder cross; tabard quartering retained.
+- Use approved Hospitaller R4 dye depth on all team-coloured fabric/prints and mounted quartered kit; native RGB unchanged.
+- Four candidates: mesh coordinates/indices exact, posed matrix delta 0, six source hashes unchanged, twelve alpha comparisons delta 0.
+- Reviewed blue/red/black from front, quarter, true side and rear, mounted stills, matched before/after and six native renders.
+- No animation, physics, atlas or installation changes; author review and in-game acceptance pending.

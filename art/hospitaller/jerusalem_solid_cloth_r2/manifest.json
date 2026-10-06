@@ -1,0 +1,52 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "d9b770ff4610dc20dae66dbfc2b95a3aec29ddaf",
+  "approved_dye_reference_commit": "1f32c3b07536adb8411968354b5f4021449a12e1",
+  "inputs": [
+    {"logical_input": "Templar R1 ready material-candidate.blend, private scratch, supplied by argument", "sha256": "2569075d08d69f3edacd1924148c6cf084e24b26b8273fba66e7de67b9b68aeb", "rights": "Existing private purchased donor; no redistribution, R1 licence limitations retained"},
+    {"logical_input": "R1 jerusalem-foot-d/jerusalem_blue_foot.blend", "sha256": "353a71cb519f72d09415ef6e43b6050e19a2da2c0151baf1661f95e92122bba2"},
+    {"logical_input": "R1 jerusalem-foot-d/jerusalem_red_foot.blend", "sha256": "5c5bd28004c1f31985d52b5b23d6a36eec2a917f9d4bdcd4d93242697a7eb62f"},
+    {"logical_input": "R1 jerusalem-foot-d/jerusalem_black_foot.blend", "sha256": "40f51feb6763426420d2c9788463df9da907cd56d9b2aef6a4742dd050160b80"},
+    {"logical_input": "R1 trial-g/jerusalem_blue_mounted.blend", "sha256": "7162a971b4616724dd3068a56295a69e2d824c7c41e7ffcd841ac654a9863697", "rights": "Existing private rider/horse/tack composite; R1 attribution and licence limitations retained"},
+    {"path": "../ranger-sprite-prototype/output/team-color-audit/native-palette.json", "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"}
+  ],
+  "tools": ["art/hospitaller/jerusalem_solid_cloth_r2/material.py", "art/hospitaller/jerusalem_solid_cloth_r2/render.py", "art/hospitaller/jerusalem_solid_cloth_r2/compose.py"],
+  "reused_helpers": ["art/hospitaller/team_colour_r4/material.py::neutral_pixels", "art/hospitaller/mounted_lance_r1/looks.py", "art/hospitaller/mounted_lance_r1/compose.py"],
+  "blender_version": "5.2.0 LTS",
+  "coverage": "Material-only: four unchanged static poses; 12 foot after stills, 7 mounted after stills, 12 matched before stills, 6 native foot renders; five review sheets visually inspected",
+  "gates": [
+    {"name": "Geometry preservation", "status": "pass for all four in-memory candidates", "mesh_vertex_coordinates_loop_indices_sha256_exact": true},
+    {"name": "Pose preservation", "status": "pass for all four in-memory candidates", "all_source_pose_bones_compared": true, "pose_matrix_max_delta": 0},
+    {"name": "Silhouette preservation", "status": "pass for twelve matched front/quarter/rear buffers", "pairs": 12, "alpha_max_delta_bytes": 0},
+    {"name": "Input preservation", "status": "pass", "files": 6, "all_hashes_unchanged": true},
+    {"name": "Deep dye texture", "status": "pass for recipe and selected texels; appearance visually reviewed", "cloth_texels_per_texture": 4518907, "non_cloth_texels_exact": true, "neutral_base_encoded_rgb": 0.26, "black_base_encoded_rgb": 0.13, "native_palette_unchanged": true, "tint_application": "native encoded RGB multiplication before texture decoding, not post-render tint", "not_claimed": "Byte-identical to R4 rendered/post-tinted beauty pixels"},
+    {"name": "Team-colour masks", "status": "visual blue/red/black proof only; not a native atlas-mask gate", "native_foot_renders": 6, "pixels_per_source_scene_unit": 20.55307408667557},
+    {"name": "Anatomy, grip/contact, motion and cloth simulation", "status": "not requalified; untouched by this material-only round; R1 limitations retained"},
+    {"name": "Metal clipping", "status": "unchanged material, visual only; dedicated pixel gate not run"},
+    {"name": "In-game acceptance", "status": "pending; no game launch, atlas, runtime change or installation"}
+  ],
+  "candidates": [
+    {"private_name": "render-b/foot_blue_r2.blend", "sha256": "8178590df89545c436dd4dfe8727f4a8da19bd3c5e4b30daa01e790e2b93b6b5"},
+    {"private_name": "render-b/foot_red_r2.blend", "sha256": "cd5e5853e0e1eb8cd4ccbb39ce68fe79a09fb2a5be4e14849dea28d4b957ac99"},
+    {"private_name": "render-b/foot_black_r2.blend", "sha256": "990ab3095b4967263d8a7b1a2b1f4cb5a1e6d37e4d8e18274df185f5c0aefe73"},
+    {"private_name": "render-b/mounted_blue_r2.blend", "sha256": "9ddf0a21869498414168cce62557494e7ee3650d8b18eb1153e4593a10384474"}
+  ],
+  "receipts": [
+    {"private_name": "render-b/receipt.json", "sha256": "43ac58434d7303ac342bf248136686072c169f22b1c05150a60b0eec9ef82e2b"},
+    {"private_name": "render-b/pixel_checks.json", "sha256": "28be1a52c37ced8ca9569623f877c3d41f8458444cf05711817539e08e1adb8d"}
+  ],
+  "media": [
+    {"private_location": "Downloads/Jerusalem_Deep_Team_Solid_Cloak_R2.png", "sha256": "11107cb6256187ed28da92b6d22e50c8e34c86411482470f865f2ba86c5a3d85"},
+    {"private_location": "Downloads/Jerusalem_Deep_Team_Solid_Cloak_R2_All_Angles.png", "sha256": "25eabc71c24993f9c86e0011b5a690ea861986b6ec5ccc472aa205928731dd39"},
+    {"private_location": "Downloads/Jerusalem_Deep_Team_Solid_Cloak_R2_Before_After.png", "sha256": "4ea5bc5a7a96fe863fb11ff116bcfdcb357ff37176dfb00e9af27a8fb83c1ab4"},
+    {"private_location": "Downloads/Jerusalem_Deep_Team_Mounted_R2.png", "sha256": "af97c001a6ee2408b701eded44515a9896f7b3836af26cd60e7214ec094d635c"},
+    {"private_location": "Downloads/Jerusalem_Deep_Team_Solid_Cloak_R2_Native.png", "sha256": "a186c8fd22dc289a02022b6a1d48d820fb8e049118b61a59a68a84ac52c58af6"}
+  ],
+  "rounds_on_same_defect": 1,
+  "local_iteration_notes": "First render attempt stopped after three before stills because a raw texture name was absent. Final recipe reads the packed original white material's diffuse image. R1 and R4 source files preserved; no image generator used.",
+  "verdict": null,
+  "installed": false
+}
