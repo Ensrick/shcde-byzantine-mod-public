@@ -2,6 +2,35 @@
 
 ## Current author direction
 
+**2026-10-06, R51c decisions:** hind loop seam (~67 mm) "I don't see a
+significant issue"; curtain into his boots with legs ignored: "Accept it".
+Tail-root dip: "that is a slight issue, this will need to be fixed on the
+Cataphract too. If you can. make the armor resting on the surfaces of the top
+of the horse rigid (like they're securely fastened/rigged) and then let the
+hanging parts hang naturally. We're very close." Rule for both units: barding
+resting on the horse's top surfaces is rigid and never inside the body; only
+the hanging parts are cloth. R51d applies it to the Mameluke; the Cataphract
+follows with the same partition rule.
+
+**2026-10-06, R51 barding review:** "This is strange, we don't get this on the
+Cataphract, look into it. The parts of the horse armor fastened to surfaces
+tightly don't need physics. The neck part is clipping through the horses
+neck. It shouldn't even have physics there on the cataphract or the this one.
+The foot is outside the stirrup now too. Probably would've just been better if
+the physics ignored his foot." "The horses leg is clipping through the armor
+too." "I might need to review the cataphract gallop and get it's animations
+closer." "I don't know which of these issues may exist on the cataphract."
+Rules: cloth physics only on free-hanging barding; tightly fastened parts and
+the neck stay fitted to the horse; feet in the stirrups; zero horse-leg
+clipping; barding ignores his feet. A read-only Cataphract audit checks which
+issues it shares.
+
+**2026-10-06, R51 barding loop:** the faithful Cataphract gallop bake opens
+the front (99-261 mm at the hem) but its front seam drifts 176 mm per cycle
+because his right boot rubs the right front panel. Author: "why can't it just
+ignore his leg?" Decision: re-bake with the rider's legs out of the barding
+collision, then measure any boot penetration before review.
+
 **2026-10-05, R50/R51 shooting carry and gallop barding:** on R49, "Good, if
 he's a lance variant, I need to see the lance on his back when he's shooting.
 I also need to see his shield on his back while shooting, unlike the border
