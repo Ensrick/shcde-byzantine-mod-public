@@ -94,16 +94,28 @@ def pose_rows(sen, rows):
 LET_GO = (1.0, 0.35)   # share of the stored fist kept at the release phase (still holding), then after it (relaxed curl)
 
 
-def let_go(sen, full, release):
-    """A released grip relaxes: from the release phase the releasing hand's digits ease from the stored
+# Author, 2026-10-06: "The axe should fall from his hand before he hits the ground" (the Hoplite's
+# release at phase 12 had him lay it on the ground). Phase 7: still falling, knees not yet down.
+AXE_RELEASE_PHASE = 7
+
+
+def releases(release):
+    """Release index per item and per hand."""
+    if KIND == 'melee':
+        return {'axe': AXE_RELEASE_PHASE - 1, 'shield': release}, {'_r': AXE_RELEASE_PHASE - 1, '_l': release}
+    return {'bow': release}, {'_l': release}
+
+
+def let_go(sen, full, hands):
+    """A released grip relaxes: from its release phase the releasing hand's digits ease from the stored
     fist toward the rig rest (open), ending in a loose dead-hand curl."""
-    sides = ('_r', '_l') if KIND == 'melee' else ('_l',)
-    for j in range(release, len(full)):
-        w = LET_GO[0] if j == release else LET_GO[1]
-        for n in sen.digits:
-            if n.endswith(sides) and n in full[j]:
-                q = full[j][n].to_quaternion()
-                full[j][n] = Quaternion().slerp(q, w).to_matrix().to_4x4()
+    for side, release in hands.items():
+        for j in range(release, len(full)):
+            w = LET_GO[0] if j == release else LET_GO[1]
+            for n in sen.digits:
+                if n.endswith(side) and n in full[j]:
+                    q = full[j][n].to_quaternion()
+                    full[j][n] = Quaternion().slerp(q, w).to_matrix().to_4x4()
     return full
 
 
@@ -177,7 +189,7 @@ def drop(m_rel, m_prev, dt_prev, times, pts, corpse_tree):
     """Kinematic drop: hand velocity + gravity, turning to lie flat as it lands; kept off the corpse."""
     p0 = m_rel.translation.copy()
     v0 = (m_rel.translation - m_prev.translation) / max(dt_prev, 1e-3)
-    v0.z = max(v0.z, 0.0) * 0.5                 # no upward throw; it is let go
+    v0.z = v0.z * 0.5 if v0.z > 0 else v0.z    # let go: no upward throw, but it falls on with the hand
     v0.x *= 0.6
     v0.y *= 0.6
     q0 = m_rel.to_quaternion()
@@ -229,11 +241,10 @@ def drop(m_rel, m_prev, dt_prev, times, pts, corpse_tree):
         d = (final.translation + shift)
         d.z = 0
         shift += (d.normalized() if d.length > 1e-6 else Vector((1, 0, 0))) * 0.02
-    if shift.length:
-        n = len(out)
-        for i in range(n):
-            w = (i + 1) / n
-            out[i] = Matrix.Translation(shift * w) @ out[i]
+    if shift.length:   # the push happens during the fall: still in the hand at release, at rest once landed
+        for i, t in enumerate(times):
+            w = min(1.0, max(0.0, t / t_land))
+            out[i] = Matrix.Translation(shift * w * w * (3 - 2 * w)) @ out[i]
     return out, {'land_s': t_land, 'v0_mps': list(v0), 'corpse_push_m': shift.length}
 
 
@@ -243,7 +254,8 @@ def fit():
     full = pose_rows(sen, rows)
     if KIND == 'arrow':
         full = bow_at_side(sen, full, release)
-    full = let_go(sen, full, release)
+    item_release, hand_release = releases(release)
+    full = let_go(sen, full, hand_release)
     Pose = belt.a.c.br.Pose
     poses = [Pose(sen.rig).fk(b) for b in full]
     times = [f / 30.0 for f in d['meta']['phase_source_frames']]
@@ -262,10 +274,12 @@ def fit():
     items = [dict(h) for h in hands]
     info = {}
     for k in hands[0]:
+        r_ = item_release[k]
         pts = item_points(sen, k)
-        path, info[k] = drop(hands[release][k], hands[release - 1][k], times[release] - times[release - 1],
-                             [t - times[release] for t in times[release:]], pts, corpse)
-        for j, m in zip(range(release, len(poses)), path):
+        path, info[k] = drop(hands[r_][k], hands[r_ - 1][k], times[r_] - times[r_ - 1],
+                             [t - times[r_] for t in times[r_:]], pts, corpse)
+        info[k]['release_phase'] = r_ + 1
+        for j, m in zip(range(r_, len(poses)), path):
             items[j][k] = m
     out = {'basis': [{n: m for n, m in b.items()} for b in full], 'items': items,
            'release_phase': release + 1, 'source': SRC.relative_to(REPO).as_posix(),
@@ -279,7 +293,7 @@ def fit():
                        f'with shares {ARM_BLEND}') if KIND == 'arrow' else None}
     write(f'fitted_{KIND}.json', out)
     write(f'fitted_{KIND}_raw.json', out)        # refine always restarts from this
-    print('R57 FIT', KIND, 'release phase', release + 1, 'drop', info, flush=True)
+    print('R57 FIT', KIND, 'drop', info, flush=True)
 
 
 SWIVELS = (0, -8, 8, -16, 16, -24, 24, -32, 32, -40, 40)

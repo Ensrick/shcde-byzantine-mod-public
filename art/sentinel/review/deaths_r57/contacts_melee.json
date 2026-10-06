@@ -73,9 +73,7 @@
     {
       "phase": 8,
       "lowest_z_m": {},
-      "item_contacts": {
-        "Male_Peasant_Arms": 223
-      },
+      "item_contacts": {},
       "arm_body": 50
     },
     {
@@ -84,9 +82,7 @@
         "Male_Peasant_Legs": 0.0025,
         "Male_Peasant_Feet": 0.0081
       },
-      "item_contacts": {
-        "Male_Peasant_Arms": 223
-      },
+      "item_contacts": {},
       "arm_body": 25
     },
     {
@@ -95,9 +91,7 @@
         "Male_Peasant_Legs": 0.0025,
         "Male_Peasant_Feet": 0.0094
       },
-      "item_contacts": {
-        "Male_Peasant_Arms": 223
-      },
+      "item_contacts": {},
       "arm_body": 16
     },
     {
@@ -105,9 +99,7 @@
       "lowest_z_m": {
         "Male_Peasant_Legs": 0.0031
       },
-      "item_contacts": {
-        "Male_Peasant_Arms": 223
-      },
+      "item_contacts": {},
       "arm_body": 0
     },
     {
@@ -116,9 +108,7 @@
         "Male_Peasant_Legs": 0.0025,
         "Male_Peasant_Feet": 0.0074
       },
-      "item_contacts": {
-        "Male_Peasant_Arms": 223
-      },
+      "item_contacts": {},
       "arm_body": 0
     },
     {
@@ -126,9 +116,7 @@
       "lowest_z_m": {
         "Male_Peasant_Feet": 0.0075
       },
-      "item_contacts": {
-        "Male_Peasant_Arms": 643
-      },
+      "item_contacts": {},
       "arm_body": 0
     },
     {
@@ -168,7 +156,10 @@
       "lowest_z_m": {
         "Male_Peasant_Feet": 0.0022
       },
-      "item_contacts": {},
+      "item_contacts": {
+        "CC0_Head_Only": 22,
+        "Look2_Helmet": 29
+      },
       "arm_body": 0
     },
     {
@@ -176,7 +167,10 @@
       "lowest_z_m": {
         "Male_Peasant_Arms": -0.0023
       },
-      "item_contacts": {},
+      "item_contacts": {
+        "Look2_Helmet_Skirt": 252,
+        "Male_Peasant_Body": 38
+      },
       "arm_body": 5
     },
     {
