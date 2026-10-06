@@ -1,0 +1,1459 @@
+{
+  "round": "R91",
+  "reason": "Author 2026-10-05: \"That teardrop shield is too small\"",
+  "design": "almond_kite/chi_rho_gold",
+  "source": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chi_rho_gold.blend",
+  "source_sha256": "43f67a2bdec5e48f192d600f647da3164329ff75aa517758fd793b00bcc27927",
+  "catalog_sha256": "997701058eb38b087ae93853daaafce4d8240c155d0cf8ff7ff3f78d8ae37058",
+  "r90_fit": {
+    "height": 0.7,
+    "pitch": 0,
+    "outward": 0.04
+  },
+  "cataphract_carried": {
+    "face_height_m": 1.1700000271801552,
+    "face_width_m": 0.5269684686524939
+  },
+  "scale_check": {
+    "border_rider_horse_height_m": 1.791982650756836,
+    "cataphract_scene_horse_height_m": 1.9090598821640015
+  },
+  "grid": {
+    "heights": [
+      0.85,
+      1.0,
+      1.17
+    ],
+    "pitch_deg": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "outward_m": [
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12
+    ]
+  },
+  "coverage": "64 native equipped poses per candidate: eight stationary aims x eight phases; zero contact required against bow, string, arrow, horse, torso and legs/skirts. Not riding aims, gaits, melee, deaths or cloth.",
+  "chosen": {
+    "0.70": {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "passes": true,
+      "passing_candidates": 1,
+      "failed_samples": 0,
+      "failed_aims": [],
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0,
+        "legs": 0
+      }
+    },
+    "0.85": {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 0,
+        "outward": 0.06
+      },
+      "passes": false,
+      "passing_candidates": 0,
+      "failed_samples": 1,
+      "failed_aims": [
+        "forward"
+      ],
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 68,
+        "torso": 0,
+        "legs": 0
+      }
+    },
+    "1.00": {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 0,
+        "outward": 0.06
+      },
+      "passes": false,
+      "passing_candidates": 0,
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ],
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 238,
+        "torso": 0,
+        "legs": 0
+      }
+    },
+    "1.17": {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 0,
+        "outward": 0.08
+      },
+      "passes": false,
+      "passing_candidates": 0,
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ],
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 290,
+        "torso": 0,
+        "legs": 0
+      }
+    }
+  },
+  "candidates": [
+    {
+      "parameters": {
+        "height": 0.7,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 0,
+      "failed_aims": []
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 0,
+        "torso": 72,
+        "legs": 0
+      },
+      "failed_samples": 28,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 0,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 68,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 1,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 0,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 255,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 0,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 326,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 0,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 460,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 6,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 302,
+        "torso": 66,
+        "legs": 0
+      },
+      "failed_samples": 31,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 6,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 382,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 6,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 578,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 6,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 709,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 6,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 594,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 12,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 636,
+        "torso": 50,
+        "legs": 0
+      },
+      "failed_samples": 30,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 12,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 597,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 12,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 555,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 12,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 418,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 12,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 375,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 18,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 474,
+        "torso": 58,
+        "legs": 0
+      },
+      "failed_samples": 28,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 18,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 341,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 18,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 318,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 18,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 359,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 0.85,
+        "pitch": 18,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 407,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 238,
+        "torso": 68,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 0,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 238,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 0,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 272,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 0,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 338,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 0,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 453,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 6,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 282,
+        "torso": 220,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 6,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 387,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 6,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 532,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 6,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 654,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 6,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 715,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 12,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 600,
+        "torso": 509,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 12,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 674,
+        "torso": 30,
+        "legs": 0
+      },
+      "failed_samples": 27,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 12,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 693,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 12,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 622,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 12,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 573,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 18,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 638,
+        "torso": 742,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 18,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 578,
+        "torso": 340,
+        "legs": 0
+      },
+      "failed_samples": 27,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 18,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 505,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 18,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 481,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.0,
+        "pitch": 18,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 368,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 0,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 278,
+        "torso": 413,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 0,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 274,
+        "torso": 24,
+        "legs": 0
+      },
+      "failed_samples": 27,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 0,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 290,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 0,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 371,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 0,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 486,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 6,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 323,
+        "torso": 615,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 6,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 424,
+        "torso": 349,
+        "legs": 0
+      },
+      "failed_samples": 30,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 6,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 569,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 6,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 591,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 6,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 606,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 12,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 104,
+        "string": 108,
+        "arrow": 0,
+        "horse": 578,
+        "torso": 758,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 12,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 10,
+        "arrow": 0,
+        "horse": 562,
+        "torso": 535,
+        "legs": 0
+      },
+      "failed_samples": 31,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 12,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 544,
+        "torso": 333,
+        "legs": 0
+      },
+      "failed_samples": 27,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 12,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 546,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 12,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 541,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 18,
+        "outward": 0.04
+      },
+      "maximum": {
+        "bow": 628,
+        "string": 112,
+        "arrow": 0,
+        "horse": 498,
+        "torso": 688,
+        "legs": 0
+      },
+      "failed_samples": 64,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 18,
+        "outward": 0.06
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 104,
+        "arrow": 0,
+        "horse": 524,
+        "torso": 642,
+        "legs": 0
+      },
+      "failed_samples": 29,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 18,
+        "outward": 0.08
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 30,
+        "arrow": 0,
+        "horse": 530,
+        "torso": 514,
+        "legs": 0
+      },
+      "failed_samples": 28,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 18,
+        "outward": 0.1
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 518,
+        "torso": 300,
+        "legs": 0
+      },
+      "failed_samples": 27,
+      "failed_aims": [
+        "forward",
+        "front_right",
+        "right",
+        "rear_right",
+        "rear",
+        "rear_left",
+        "left",
+        "front_left"
+      ]
+    },
+    {
+      "parameters": {
+        "height": 1.17,
+        "pitch": 18,
+        "outward": 0.12
+      },
+      "maximum": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "horse": 451,
+        "torso": 0,
+        "legs": 0
+      },
+      "failed_samples": 3,
+      "failed_aims": [
+        "forward"
+      ]
+    }
+  ],
+  "images": {
+    "teardrop_070_quarter.png": "fe87d30cf01d11a8137443517788757ee64f929ef723b96903e2aeabd4b6760b",
+    "teardrop_070_front.png": "e13d6e7a29247a88cb6a3adf8fa4a999a46c9c5efeeed17fe11231e4f1b64de7",
+    "teardrop_070_side.png": "298846f3f419a105288dc02a89cc86c40c8a9acc7e42f1e456428e44ed90fc0b",
+    "teardrop_085_quarter.png": "a3ee54ce422b02b9ecd6624a3f727638d7ee9e46c209fc4943efd10a2049a4b7",
+    "teardrop_085_front.png": "051d12e8f45c93f3f639b7851faf143b389f44e6387600b37afb6fbf9a3de382",
+    "teardrop_085_side.png": "7cac5904a88db4a67d62d1fa06fafbcde78d82ad3bbaf2a6050678d4559ba723",
+    "teardrop_100_quarter.png": "1b7ba89439e56f1126c77581bbdc6fd6edbb4f5e5cbdd3e6d497ff48b7774b23",
+    "teardrop_100_front.png": "ef7e46061dd287b5add6dee13613568dd6b4da19a1ebf90b1fb5b685dc3d5c91",
+    "teardrop_100_side.png": "e0b3493ba330e58b0b9b2f55288274d28b90e0b251d2b73b847cf8dae476fc2e",
+    "teardrop_117_quarter.png": "e3583071ca8a37c7483428d3f7fb17b7a7240c31ae00ad15d60e448d5a2d57f3",
+    "teardrop_117_front.png": "31d4eac73b611fe573c4f5c38b3037bebe999f2a41d3885146d43bfa65388fd5",
+    "teardrop_117_side.png": "a671da8af81d1fae43e32bbb10d7120f818ecbaecc446e1b3df461f523cdbc42"
+  },
+  "arm_pose_changed": false,
+  "protected_geometry": {
+    "Warrior_Outfit": "ff43a10a886a234cbb9dbd8a476c7c2dd063e2e2727dc074bae339d2a2ca6e80",
+    "Male_Peasant_Arms": "897ae0342ab52752f96472a78eaa2151e5cf7cb49afbdb3011237a5e723754ec",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "078718325ee1070d56352159112e35afabd10ff53b4f9c12d6c7858ed0686652",
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": "2aa387080f499e01888917b7b38ea73c84d9d5a79caf79fe4c9b371b963733ed",
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": "a611a3a4f1c9f9298778acaf88a4a4277f48e85365cbc9f9f0417c9863a8a613",
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "7b174186f3b152d2418faa3e00075725efc3b24396ab2392b8a9df32a0f87adb"
+  },
+  "protected_geometry_preserved": true,
+  "protected_materials_preserved": true,
+  "author_review": "pending",
+  "installed": false
+}

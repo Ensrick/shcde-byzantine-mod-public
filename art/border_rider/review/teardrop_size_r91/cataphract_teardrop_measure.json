@@ -1,0 +1,99 @@
+{
+  "blend": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\teardrop_designs_r37\\_work\\chi_rho_gold.blend",
+  "board_local_long_span": 0.9041400253772736,
+  "board_local_width_span": 0.40722499787807465,
+  "board_world_axis_scale_long": 1.294047375783353,
+  "board_world_axis_scale_width": 1.294047446493624,
+  "carried_face_height_m": 1.1700000271801552,
+  "carried_face_width_m": 0.5269684686524939,
+  "world_bbox_min": [
+    0.27065160870552063,
+    -0.8150551319122314,
+    0.8534365296363831
+  ],
+  "world_bbox_max": [
+    0.5676695108413696,
+    -0.3044987618923187,
+    2.0108959674835205
+  ],
+  "parent_chain": [
+    {
+      "name": "Cataphract_Variant_Board",
+      "type": "MESH",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "scale": [
+        1.294047474861145,
+        1.294047236442566,
+        1.2940473556518555
+      ]
+    },
+    {
+      "name": "Cataphract_Shield_Anchor",
+      "type": "EMPTY",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "scale": [
+        1.294047474861145,
+        1.294047236442566,
+        1.2940473556518555
+      ]
+    },
+    {
+      "name": "Cataphract_Shield",
+      "type": "MESH",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "scale": [
+        1.294047474861145,
+        1.294047236442566,
+        1.2940473556518555
+      ]
+    },
+    {
+      "name": "Review_Turntable",
+      "type": "EMPTY",
+      "parent_type": "OBJECT",
+      "parent_bone": "",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "tallest_meshes": [
+    [
+      "Cataphract_Lance",
+      3.3000001907348633
+    ],
+    [
+      "Byzantine_Right_Hand_Spear",
+      2.859999895095825
+    ],
+    [
+      "Native_cloak_collider_Rider_torso_helmet_limbs",
+      1.9499999284744263
+    ],
+    [
+      "Native_cloak_collider_Horse_barding_saddle",
+      1.9259577989578247
+    ],
+    [
+      "Kenchoo_Barding_Collider",
+      1.9090598821640015
+    ],
+    [
+      "Kenchoo_Body_CC0_Gaits_PROOF",
+      1.9090598821640015
+    ],
+    [
+      "Cataphract_Shield",
+      1.3001140356063843
+    ],
+    [
+      "Native_cloak_collider_Shield",
+      1.2847729921340942
+    ]
+  ]
+}
