@@ -67,3 +67,21 @@ Arm-hole fix (same round): in side views a dark hole showed through the cuirass 
 overhead raise, because the Varangian's body was masked away under his old plates. The body
 above the belt is shown again (vertex group `Lord_Body_Shown`). Below the belt it stays masked,
 or his tunic would cover the red skirt. Check: `lord_dressed_overhead_closeup_r2.png`.
+
+## Round 3: grip, skirt, at-rest stance (author 2026-10-06)
+
+- **Grip** (author: "that grip is a bit too low", then "Position the mace better"): two-handed holds
+  now leave about a fist of shaft below the lower hand (`TWO_HAND_BUTT` 16 cm palm to butt).
+  Before, the butt sat at the minimum 6 cm.
+- **Skirt** (author: "We'll also need the armored skirt from the previous model"): the Lord's
+  armoured skirt, skinned from legs, feet and body, replaces the Varangian's padded skirt below the
+  belt. The padded faces are flagged `lord_hidden` in the rest pose.
+- **At-rest stance** (author: "The at rest idle doesn't work either"): `rest_idle.py`.
+  - Whole body and the mace arm from the Varangian's approved one-handed rest
+    (axe_shared_rest/outward_head_r2), mace head-down in the right hand.
+  - The left hand at the hip from the relaxed idle, carried relative to the pelvis.
+  - The Danish scenes' anatomical guard (VG_ANAT helper bones driving hands and feet) is muted in
+    this scene: the rest clip was authored and approved without it, and the guard otherwise
+    overrode its hands.
+  - Scene: `dressed/Lord_Rest_Idle.blend`.
+- The required list of Lord animations is in `CHECKLIST.md`.

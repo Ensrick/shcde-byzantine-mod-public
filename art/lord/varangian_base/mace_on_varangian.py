@@ -79,12 +79,15 @@ mace_head_m = m_head / LORD_SCALE; mace_len_m = m_len / LORD_SCALE
 #  author on the old rest pose: "bring the head of the mace up a bit ... keeping his hand from
 #  clipping into the head").
 ONE_HAND_HEAD = .12
+# Two-handed: preferred palm-to-butt distance. R1 used the minimum (6 cm, the fist right at the end);
+# author 2026-10-06 on R1: "that grip is a bit too low". 16 cm leaves about a fist of shaft below.
+TWO_HAND_BUTT = .16
 held = [[row[s][0] for s in 'rl' if row[s][1] < ON_HAFT] for row in rows]
 assert any(held), 'no frame has a hand on the haft'
 two_handed = any(len(h) == 2 for h in held)
 lo = np.array([max(h) - mace_head_m + HEAD_MARGIN if h else -np.inf for h in held])
 hi = np.array([min(h) - BUTT_MARGIN if h else np.inf for h in held])
-want = (np.min(hi[np.isfinite(hi)]) if two_handed else
+want = (np.min(hi[np.isfinite(hi)]) + BUTT_MARGIN - TWO_HAND_BUTT if two_handed else
         float(np.median([max(h) - mace_head_m + ONE_HAND_HEAD for h in held if h])))
 s = np.clip(np.full(len(rows), want), lo, hi)
 tight = lo > hi                                               # the hands span more than the mace allows

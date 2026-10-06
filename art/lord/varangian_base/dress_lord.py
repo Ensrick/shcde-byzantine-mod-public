@@ -10,7 +10,9 @@ shared base's rest pose, the same skeleton and scale as the Varangian).
   of the Varangian's helmet, coif and mail.
 - Cuirass, belt, buckle and waist cushion: skinned from the Varangian's body with no arm
   influence (as the Lord rebuild did), in place of the lamellar plates of the Varangian's armour;
-  the Varangian's padded red layer (sleeves and skirt) stays.
+  the Varangian's padded red sleeves stay.
+- Skirt: the Lord's armoured skirt (skinned from legs, feet and body) in place of the Varangian's
+  padded skirt below the belt.
 - Trousers: the Lord's purple on the Varangian's legs (same base mesh and UVs).
 - The back shield and its paint are removed from view.
 """
@@ -29,7 +31,7 @@ sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
 HELMET = ['Lord_Helmet_Circle', 'Lord_Helmet_Cylinder', 'Lord_Helmet_Cylinder.001', 'Lord_Helmet_Lips_Jan_27', 'Lord_Helmet_Plane',
           'Lord_Helmet_Sphere', 'Lord_Helmet_Sphere.001', 'Lord_Helmet_Sphere.002']
 TORSO = ['Lord_R14_Lamellar_Torso', 'Lord_R14_Belt', 'Lord_R14_Buckle', 'Lord_R14_Waist_Cushion']
-with bpy.data.libraries.load(LIB) as (_s, _d): _d.objects = ['Rest_' + n for n in HELMET + TORSO + ['Male_Peasant_Legs']]
+with bpy.data.libraries.load(LIB) as (_s, _d): _d.objects = ['Rest_' + n for n in HELMET + TORSO + ['Lord_R12_Articulated_Lamellar_Skirt', 'Male_Peasant_Legs']]
 lib = {ob.name[len('Rest_'):]: ob for ob in _d.objects}
 legs_src = lib.pop('Male_Peasant_Legs')
 for n, ob in lib.items():
@@ -68,22 +70,31 @@ rig.data.pose_position = pose_was
 for ob in bpy.data.objects:
     if ob.name.startswith('Varangian_Helmet_') or ob.name in ('Varangian_Core_danish_axe_Shield', 'Composite_Only_Petal_Paint_danish_axe'):
         ob.hide_render = True; ob.hide_set(True)
-# The Varangian armour's lamellar plates go; its padded layer stays (non-destructive face mask).
+# The Varangian armour's lamellar plates go, and so does its padded skirt below the belt, which the
+# Lord's armoured skirt replaces (author 2026-10-06: "We'll also need the armored skirt from the
+# previous model"); the padded sleeves stay. Faces are flagged in the rest pose (face attribute
+# lord_hidden) and removed by a reversible modifier.
+SKIRT_Z = .95
 armour = bpy.data.objects['Varangian_Armour_Torso']
-plates = [i for i, m in enumerate(armour.data.materials) if m and m.name.startswith('varangian_armour_torso')]
-ng = bpy.data.node_groups.new('Lord_Hide_Material_Faces', 'GeometryNodeTree')
+plates = {i for i, m in enumerate(armour.data.materials) if m and m.name.startswith('varangian_armour_torso')}
+hidden = [p.material_index in plates or (armour.matrix_world @ p.center).z < SKIRT_Z for p in armour.data.polygons]
+if 'lord_hidden' in armour.data.attributes: armour.data.attributes.remove(armour.data.attributes['lord_hidden'])
+armour.data.attributes.new('lord_hidden', 'BOOLEAN', 'FACE').data.foreach_set('value', hidden)
+ng = bpy.data.node_groups.new('Lord_Hide_Flagged_Faces', 'GeometryNodeTree')
 ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
 ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
 gi, go = ng.nodes.new('NodeGroupInput'), ng.nodes.new('NodeGroupOutput')
-sel = None
-for idx in plates:
-    mi = ng.nodes.new('GeometryNodeMaterialSelection'); mi.inputs['Material'].default_value = armour.data.materials[idx]
-    if sel is None: sel = mi.outputs[0]
-    else:
-        orr = ng.nodes.new('FunctionNodeBooleanMath'); orr.operation = 'OR'; ng.links.new(sel, orr.inputs[0]); ng.links.new(mi.outputs[0], orr.inputs[1]); sel = orr.outputs[0]
+na = ng.nodes.new('GeometryNodeInputNamedAttribute'); na.data_type = 'BOOLEAN'; na.inputs['Name'].default_value = 'lord_hidden'
 dl = ng.nodes.new('GeometryNodeDeleteGeometry'); dl.domain = 'FACE'
-ng.links.new(gi.outputs[0], dl.inputs['Geometry']); ng.links.new(sel, dl.inputs['Selection']); ng.links.new(dl.outputs['Geometry'], go.inputs[0])
-armour.modifiers.new('Lord: hide Varangian plates', 'NODES').node_group = ng
+ng.links.new(gi.outputs[0], dl.inputs['Geometry']); ng.links.new(next(s for s in na.outputs if s.name == 'Attribute' and s.enabled), dl.inputs['Selection'])
+ng.links.new(dl.outputs['Geometry'], go.inputs[0])
+armour.modifiers.new('Lord: hide Varangian plates and padded skirt', 'NODES').node_group = ng
+# The Lord's armoured skirt, skinned from the legs and body as on the Lord.
+skirt = lib['Lord_R12_Articulated_Lamellar_Skirt']
+rig.data.pose_position = 'REST'; bpy.context.view_layer.update()
+gk.ensure_skinned(skirt, rig)
+gk.transfer_weights(skirt, [bpy.data.objects[n] for n in ('Male_Peasant_Legs', 'Male_Peasant_Feet', 'Male_Peasant_Body')])
+rig.data.pose_position = pose_was; bpy.context.view_layer.update()
 # The Varangian's body was masked away under his plates; with the plates gone, a dark hole showed
 # through the cuirass arm hole on raised arms. Show the body above the belt again (the cuirass
 # covers it); below the belt it stays masked, or his tunic would cover the red skirt.
