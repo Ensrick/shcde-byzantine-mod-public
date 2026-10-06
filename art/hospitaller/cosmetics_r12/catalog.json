@@ -1,0 +1,20 @@
+{
+  "schema": "crusader_cosmetic_catalog/1",
+  "state": "PROPOSED",
+  "appearance_only": true,
+  "crosses": ["hospitaller", "templar", "jerusalem"],
+  "patterns": ["white_on_team", "team_on_white", "quartered"],
+  "shield_shapes": ["kite", "heater", "cataphract_kite_no_boss"],
+  "metal_finishes": ["steel", "gold"],
+  "neck_ornaments": [false, true],
+  "outer_cloth": {
+    "white_on_team": "solid_team_white_cross",
+    "team_on_white": "solid_white_team_cross",
+    "quartered": "solid_team_white_cross"
+  },
+  "neutral_cloth_srgb": {"original_colored": 0.26, "candidate_colored": 0.32, "black": 0.13},
+  "defaults": {"cross": "hospitaller", "pattern": "white_on_team", "shield_shape": "kite", "metal_finish": "steel", "neck_ornaments": false},
+  "mixed_shields": {"kite": 1, "heater": 1, "cataphract_kite_no_boss": 1},
+  "selection_contract": "Persist cross, pattern, shield selection mode/weights, finish and ornaments as separate cosmetic axes. Do not derive any axis from the order name or change combat stats.",
+  "runtime_status": "Not connected to a game menu, sprites or save handler in this static candidate round."
+}

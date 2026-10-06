@@ -1,0 +1,1038 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "485f6fd4801dec94dff81e722c627c1145bf9330",
+  "scope": "Independent cross/pattern static appearance bank, two new shield shapes, optional bridle ornaments and steel/gold fittings; colored-dye A/B; no motion/runtime/install.",
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "role": "recipe",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "role": "recipe",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/build.py",
+      "role": "recipe",
+      "sha256": "b203af30c910b180575c13dbe5d3c6fda79e976e4d174a3f527b92cfd82db311",
+      "bytes": 6298
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/render.py",
+      "role": "recipe",
+      "sha256": "7ba2791b4f981fece0f54fd44324ab6850ef8e158fa4a97d7264466c57154466",
+      "bytes": 6516
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/compose.py",
+      "role": "recipe",
+      "sha256": "2ac9533f8452cdea96c5a6178ec5f03af6198248880ed6f972198783dda99271",
+      "bytes": 6228
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/verify.py",
+      "role": "recipe",
+      "sha256": "f6cbdb9620ac44a6685fb125a762ad458612dc2bc21792e6c682dbe8a5c8abbe",
+      "bytes": 7559
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/test_options.py",
+      "role": "test",
+      "sha256": "4af2e9cdc23227a2d23be91d1741cb7639039afb378fb0bf827212913f89dc42",
+      "bytes": 2958
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/audit_pixels.py",
+      "role": "pixel_audit",
+      "sha256": "bd3d68f179c70493d6627550b20a33b1ba38ef8967a7336844997ed831b64194",
+      "bytes": 3255
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/inspect_scene.py",
+      "role": "inventory_recipe",
+      "sha256": "8d0ce1c61e0ef1a65b1ba7434f0ebd7328d2fa71f6d957f6ce43ea7763da81fe",
+      "bytes": 6236
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/catalog.json",
+      "role": "option_contract",
+      "sha256": "fba04692b15ec3dc46d2da73c41fdb38bb4fd6bc95fc09bbda6599948e05c835",
+      "bytes": 1130
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r9/verify.py",
+      "role": "probe_helper",
+      "sha256": "da5970bfef10293e6a1d19cad43b7905e5a91101ea6fbb7b986132772814a2ee",
+      "bytes": 11317
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r10/settings.json",
+      "role": "retained_print_parameters",
+      "sha256": "82bb3fa723d19031ff57dd0df7a6434cefc00c49798cfbadc7638228e786fcd3",
+      "bytes": 519
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/hospitaller_red_current_barding_r11.blend",
+      "role": "protected_source",
+      "sha256": "081462058e34e60d6f1769e8af12fec7430b23873e91e83eaa1474a7a708b8fa",
+      "bytes": 81663383
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/hospitaller_black_current_barding_r11.blend",
+      "role": "protected_black_comparison",
+      "sha256": "3d7d2e1fa54cd3354f732254514ee90e3f538d1ded62ed0a6edce24ae3fb2b19",
+      "bytes": 81157647
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/jerusalem_equal_crosses_r10.blend",
+      "role": "glyph_donor",
+      "sha256": "4992c2fa41a1420d36f4e23210f2c213bfa4f03694966b9a8e73120441fc2ae1",
+      "bytes": 79635147
+    },
+    {
+      "path_base": "repo",
+      "path": "art/cataphract/b3/gear/_source/prepared/shield.blend",
+      "role": "shield_donor",
+      "sha256": "d42f00bf06eefa493a59bf5e03e6fb36cbd8b2420a9afc27713d278e28d32c1b",
+      "bytes": 3822367
+    },
+    {
+      "path_base": "repos_root",
+      "path": "ranger-sprite-prototype/output/team-color-audit/native-palette.json",
+      "role": "native_palette",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "windows_fonts",
+      "path": "segoeui.ttf",
+      "role": "composition_font",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+      "bytes": 960076
+    },
+    {
+      "path_base": "downloads",
+      "path": "s-l400.jpg",
+      "role": "author_ornament_reference",
+      "sha256": "5b4ee2715e6e1b52f35ac2eb8ae482eff78a637b7dcd7b9834dfe7277782ada6",
+      "bytes": 18181
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/crusader_cosmetics_bank_r12.blend",
+      "role": "candidate",
+      "sha256": "b9b4c4ae7c332e3ed14251bd4e647502bda807ff02c50bfc9701eb7049fd1517",
+      "bytes": 256297031
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/build_receipt.json",
+      "role": "build_receipt",
+      "sha256": "a6bdcd82feae365abfac0a04ded42826993d337c9d192a34e26f6622b52cbbf3",
+      "bytes": 25976
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/verify.json",
+      "role": "fresh_open_probes",
+      "sha256": "baa5d8255089240ccebcde517e7b84ad519cd6866ac7e1c2478a7a47c32b9595",
+      "bytes": 6099
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/tinted/mounted_close.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "a50d73fcf0f3220932b375fe1bac845a0d19c2820a37d9bb1bbfa9d29cafb986",
+      "bytes": 290066
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/tinted/construction_left.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "ef0c5def7726e93d36a33626d1343f8402a82bdb9b95e95b63d5c4e21fe34e12",
+      "bytes": 322316
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/tinted/mounted_close.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "09e562a406d15309c83e6c143a36174afd2095163cce7a9647f9a9dac3ebde19",
+      "bytes": 231713
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/tinted/construction_left.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "c9168ba73e6b90776c69141dfcca2e0ed9ddbff95f4151ada781ba6ecf3f6f0e",
+      "bytes": 266353
+    },
+    {
+      "path_base": "repo",
+      "path": "art/horse/candidates/kenchoo_gear/_work/textures/02___Default_albedo.jpeg",
+      "role": "external_image_packed",
+      "sha256": "2efe59f8e984b43fd9afb8b2de16ce360ac4f166f33644ac61cb1556449a5e68",
+      "bytes": 239320
+    },
+    {
+      "path_base": "repo",
+      "path": "art/horse/candidates/kenchoo_gear/_work/textures/07___Default_albedo.jpeg",
+      "role": "external_image_packed",
+      "sha256": "fc683e83c5e1d12e401518d6a8d470ae7fa2921b1d6ac33302fb99899c474775",
+      "bytes": 528578
+    },
+    {
+      "path_base": "repo",
+      "path": "art/horse/candidates/kenchoo_gear/_work/textures/08___Default_albedo.jpeg",
+      "role": "external_image_packed",
+      "sha256": "08c424d6e2b189b1802e3f6484c8ca1f95d87f7f64990da10dd5ffda1d9006b6",
+      "bytes": 275699
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/swords/2-handed-norman-sword/textures/2HNorman Sword_baseColor.png",
+      "role": "external_image_packed",
+      "sha256": "de9431a3505b49ebe6d2c6283c7cfa4c8321237eb6a8b02c0da6109bcf673a30",
+      "bytes": 8975976
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/swords/2-handed-norman-sword/textures/2HNorman Sword_metallic.png",
+      "role": "external_image_packed",
+      "sha256": "0fadb49537d4392c08cad2e69f0cf6687b76b45c1982d3b0e4dc1c1fa0822bd7",
+      "bytes": 1662802
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/swords/2-handed-norman-sword/textures/2HNorman Sword_normalOPGL.png",
+      "role": "external_image_packed",
+      "sha256": "3b4f8633a4d47e0e73888b0371f4984fa6e5aa317fb2c26b1d4246daa2f2d8b1",
+      "bytes": 16328244
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/swords/2-handed-norman-sword/textures/2HNorman Sword_roughness.png",
+      "role": "external_image_packed",
+      "sha256": "99f41846cc35ff231a3a804444d6f7b3de4720bc1694bf834bf7aacf95af587c",
+      "bytes": 5560764
+    },
+    {
+      "path_base": "downloads",
+      "path": "Cross_of_the_Knights_Hospitaller.svg.webp",
+      "role": "external_image_packed",
+      "sha256": "cfccb97c5251e1f630eb6e12377dea79676dc69f876e1eeb4d0b0916afa7e420",
+      "bytes": 12058
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Sword_and_Shield_Base_color.png",
+      "role": "external_image_packed",
+      "sha256": "dc9dcc06532fa8c849b2331c92ccadb1fb1bb0cc6971b310008a0e0df1739b5f",
+      "bytes": 2727604
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/hospitaller-trial/Sword_and_Shield_Hospitaller_trial.png",
+      "role": "external_image_packed",
+      "sha256": "da44802fc717d34685a77dbb94859bfe40c71ce1ea9c875dcb4f4dffddc38deb",
+      "bytes": 411585
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Sword_and_Shield_Metallic.png",
+      "role": "external_image_packed",
+      "sha256": "e7d996a0b458c9249f7490fdd14e81c3aaf8c9e9b175d0e3372e5e457ac06d13",
+      "bytes": 790045
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Sword_and_Shield_Normal_OpenGL.png",
+      "role": "external_image_packed",
+      "sha256": "9ddb30456b2ebc6ec4177ab1d96a5dfe1e86641d45cad104d81197c82dc03430",
+      "bytes": 1798071
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Sword_and_Shield_Roughness.png",
+      "role": "external_image_packed",
+      "sha256": "6a0cf692a6074d10e125ea1c334831b333b0d3f05b38dcd6ff1a7e31554dcb33",
+      "bytes": 1634367
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Templar_Base_color.png",
+      "role": "external_image_packed",
+      "sha256": "13f10c1880fa4c9ea1aab9943e0fbdb195a6aceca7c144fe9bd83d1b1b8a4c39",
+      "bytes": 19589625
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Templar_Metallic.png",
+      "role": "external_image_packed",
+      "sha256": "2a593539626cffadb6de2d779b5f919b199f5ce2aa761502ebc2c484fe6f0e92",
+      "bytes": 3161573
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Templar_Normal_OpenGL.png",
+      "role": "external_image_packed",
+      "sha256": "50063506c18af7236a361bca1812dec6e78dd1574558def546f2a97e8feb22f4",
+      "bytes": 23906565
+    },
+    {
+      "path_base": "repos_root",
+      "path": "shcde-military-orders/out/source/crusader-knights/textures/Templar_Roughness.png",
+      "role": "external_image_packed",
+      "sha256": "a37e5b4ddbe9753af260173a5821ea661521d54edf142432c4a84c33483b0d07",
+      "bytes": 8134531
+    }
+  ],
+  "input_path_note": "Logical roots are caller supplied. R11 had external image references: 23 datablocks/17 unique files are hashed here and packed in R12. Original packed textures are covered by donor scene hashes. Licensed binaries stay private. Font is composition-only.",
+  "tools": {
+    "blender": "5.2.0 LTS",
+    "blender_build": "fbe6228777e7",
+    "renderer": "Cycles CPU",
+    "samples": 32,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "inherited_sprite_lighting": true,
+    "composition": "Pillow 12.3.0",
+    "native_tint_formula": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)",
+    "scripts": [
+      "art/hospitaller/cosmetics_r12/appearance.py",
+      "art/hospitaller/cosmetics_r12/gear.py",
+      "art/hospitaller/cosmetics_r12/build.py",
+      "art/hospitaller/cosmetics_r12/render.py",
+      "art/hospitaller/cosmetics_r12/compose.py",
+      "art/hospitaller/cosmetics_r12/verify.py",
+      "art/hospitaller/cosmetics_r12/test_options.py",
+      "art/hospitaller/cosmetics_r12/audit_pixels.py",
+      "art/hospitaller/cosmetics_r12/inspect_scene.py",
+      "art/hospitaller/mounted_barding_r9/verify.py"
+    ]
+  },
+  "choices": {
+    "crosses": 3,
+    "patterns_per_cross": 3,
+    "shield_shapes": 3,
+    "finishes": 2,
+    "ornaments": 2,
+    "selection_combinations_fresh_open_checked": 108,
+    "rendered_pairs": 42,
+    "rendered_combination_limit": "108 selection checks; representative choices rendered, not 108 complete rendered combinations.",
+    "original_neutral_colored_srgb": 0.26,
+    "candidate_neutral_colored_srgb": 0.32,
+    "preserved_black_neutral_srgb": 0.13,
+    "red_specific_darkening": false,
+    "black_limit": "Original black bank and comparison kept unchanged; this new modular bank is for colored teams. Other black pattern banks and runtime black routing remain to be prepared.",
+    "mixed_shield_weights": {
+      "kite": 1,
+      "heater": 1,
+      "cataphract_kite_no_boss": 1
+    }
+  },
+  "preservation": {
+    "source_meshes_exact": 76,
+    "source_world_delta_m": 0,
+    "rig_matrix_delta": 0,
+    "derived_cloth_kit_copies_exact": 9,
+    "unrelated_visible_objects_exact": 16,
+    "unpacked_file_images": 0
+  },
+  "gear": {
+    "heater": {
+      "native_handle_vertices_reused_before_mount_fit": 28,
+      "native_handle_faces": 12,
+      "new_board_vertices": 60,
+      "new_board_height_local": 2.53,
+      "paint_size_m": 0.3,
+      "clearance": {
+        "outward_board_adjustment_m": 0.01,
+        "left_hand_board_crossings": 0,
+        "crossings_by_10mm_step": [
+          37,
+          0
+        ],
+        "hand_and_rig_changed": false,
+        "scope": "Static board clearance only; handle enclosure and whole-body contact remain unqualified"
+      }
+    },
+    "cataphract": {
+      "donor_vertices": 2381,
+      "removed_front_boss_vertices": 315,
+      "remaining_vertices": 2066,
+      "native_grip_anchor_world": [
+        0.3944858908653259,
+        -0.1878221035003662,
+        1.7899165153503418
+      ],
+      "uniform_world_scale": 1.0152404108204163,
+      "paint_size_m": 0.36,
+      "front_shader": "New paint branch without source boss AO/normal imprint",
+      "clearance": {
+        "outward_board_adjustment_m": 0.19,
+        "left_hand_board_crossings": 0,
+        "crossings_by_10mm_step": [
+          4,
+          8,
+          13,
+          12,
+          12,
+          12,
+          12,
+          15,
+          37,
+          52,
+          59,
+          50,
+          47,
+          50,
+          49,
+          49,
+          47,
+          31,
+          20,
+          0
+        ],
+        "hand_and_rig_changed": false,
+        "scope": "Static board clearance only; handle enclosure and whole-body contact remain unqualified"
+      }
+    },
+    "helmet_front_gate_faces": 56,
+    "ornament_plates": 14,
+    "neck_clasps": 5,
+    "source_kite_hand_board_crossings": 20,
+    "limits": "Static new-board clearance only. Whole riding/garment/prop contacts and donor strap/grip enclosure unqualified."
+  },
+  "sampled_prints": [
+    {
+      "cross": "hospitaller",
+      "probes": 4,
+      "glyph_samples_per_probe": 29127,
+      "missing_surface_samples": 0,
+      "kit_occluded_samples": 0,
+      "maximum_projection_error_m": 2.3693786316220944e-7,
+      "minimum_kit_distance_m": 0.020072592422366142
+    },
+    {
+      "cross": "templar",
+      "probes": 4,
+      "glyph_samples_per_probe": 3678,
+      "missing_surface_samples": 0,
+      "kit_occluded_samples": 0,
+      "maximum_projection_error_m": 2.324550579966069e-7,
+      "minimum_kit_distance_m": 0.03354891762137413
+    },
+    {
+      "cross": "jerusalem",
+      "probes": 4,
+      "glyph_samples_per_probe": 3443,
+      "missing_surface_samples": 0,
+      "kit_occluded_samples": 0,
+      "maximum_projection_error_m": 2.1115865535811943e-7,
+      "minimum_kit_distance_m": 0.031979210674762726
+    }
+  ],
+  "tests": {
+    "unit_tests": 4,
+    "counterchange_truth_table_cases": 18,
+    "independent_saved_tint_views": 84,
+    "formula_error": 0,
+    "alpha_error": 0,
+    "zero_mask_error": 0,
+    "paired_alpha_error": 0,
+    "red_side_team_pixel_median_before": 18,
+    "red_side_team_pixel_median_after": 23,
+    "brightness_limit": "Pixel median over solid team regions, not calibrated perceptual brightness; resolutions differ."
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "partial_failure",
+      "pass": false,
+      "measured": {
+        "static_left_hand_board_crossings": {
+          "kite": 20,
+          "heater": 0,
+          "cataphract_kite_no_boss": 0
+        },
+        "hand_vertices": 138,
+        "hand_triangles": 262
+      },
+      "reason": "Retained kite has a measured defect. New-board-only tests do not certify layered kit, straps, sleeve/board, body, spear or all action phases."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No all-phase ground/prop test."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Source pose is preserved, not a measured anatomical wrist gate."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": {
+        "source_rig_matrix_delta": 0
+      },
+      "reason": "Fingerprint preservation is not rest-length/scale qualification."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new anatomical direction test."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": {
+        "copied_evaluated_drift_m": 0
+      },
+      "reason": "Preservation is not approved-action strain acceptance."
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No joint-angle qualification."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No action phases authored."
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No loop authored."
+    },
+    {
+      "name": "Balance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No support-polygon test."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Protected fingers; new board clearance does not certify Cataphract strap/handle enclosure."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "partial_local_only",
+      "pass": null,
+      "measured": {
+        "static_tinted_views": 84,
+        "native_formula_rgb_error": 0,
+        "alpha_error": 0,
+        "zero_mask_rgb_error": 0,
+        "paired_alpha_error": 0
+      },
+      "reason": "Red/blue static sheets inspected and saved tint files re-read; not an in-game atlas or player-ID acceptance."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Close-ups inspected; no game-scale region/glint count."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No six-of-eight facings ready/hit motion test."
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No carrier or atlas change."
+    }
+  ],
+  "rendered_path_base": "private_scratch",
+  "rendered_root": "hospitaller-cosmetics-r12/light-g/review-cpu",
+  "rendered_path_formula": {
+    "beauty": "{set}/neutral_{view}.png",
+    "mask": "{set}/mask_{view}.png",
+    "red": "{set}/tinted/red_{view}.png",
+    "blue": "{set}/tinted/blue_{view}.png"
+  },
+  "rendered_views": [
+    {
+      "set": "matrix",
+      "view": "hospitaller_quartered_mounted",
+      "beauty_sha256": "7be3c762bae2811d7e0af19790e73657f4792a6d9068c05402a6541e0dfb611d",
+      "mask_sha256": "666179917e566d918f300aeca125f0cbf68308eb18f31c3d4008c80641831827",
+      "red_sha256": "069e8cc981b6e5499f37d83cb67cdf222ed05ab35f90773573c69371e82d15e8",
+      "blue_sha256": "46dd4abb1567310b7983a1e5401065e42692c912efd9e35cce1f03774b99ff4f"
+    },
+    {
+      "set": "matrix",
+      "view": "hospitaller_quartered_side",
+      "beauty_sha256": "59911d74f86b9f523851fd50e4f209a96f95952b73a193f2982596887b036e5c",
+      "mask_sha256": "2deecb692006e650a51295fbfdee4fcd1a78890d992ed08ccd7add0d5eebcb43",
+      "red_sha256": "7c3c69515247e5b26559a1eeecd810dcca0ecb219bff150ed1d9ed0b636d7b0e",
+      "blue_sha256": "cb5884973683694b74947d24267b6deb0e5abb1f35322c3f739e8c3c61b82883"
+    },
+    {
+      "set": "matrix",
+      "view": "hospitaller_team_on_white_mounted",
+      "beauty_sha256": "87b0f8368fdddb6853488e4283b906ffe792377163b457a27b0ecb2810fcb13a",
+      "mask_sha256": "2b79ee6ca428b733f3b2b311638a72af81cc9c7297888b101bd7f4c716bc1634",
+      "red_sha256": "ed555d89d3605d5fdcb7ef1c95a1ad71c59c08a2b0a6aebdd75870fba6fcc978",
+      "blue_sha256": "51ca9b6f43c9af8639e334fc489cd1c6a638bf342953dcd667f96331a43347bf"
+    },
+    {
+      "set": "matrix",
+      "view": "hospitaller_team_on_white_side",
+      "beauty_sha256": "1f17daf53a8dde328c54b1e9e67e0dcbae9257a601046b6c95d80d90116f5d3a",
+      "mask_sha256": "6e2b02a802d1afa5c2e4a787bff9f2af4f63c53b427d6497fb80471c90f4e086",
+      "red_sha256": "ca85358646a6d7a5fb044a8be1e2f9d26a92099a3b3e72b4b59562922baa88df",
+      "blue_sha256": "ae205be41ea98720b67562315aa039a62f8852bd526db16da2e834466e57a467"
+    },
+    {
+      "set": "matrix",
+      "view": "hospitaller_white_on_team_mounted",
+      "beauty_sha256": "f577b4a7e3ce36022c53edffecd8ed321e7ca453dd30f7f0a2ecf98d23e983e8",
+      "mask_sha256": "22dab3bc74da5b24c9e281179e3403e16c0461f05de3aba55aeda2a83d09399a",
+      "red_sha256": "b6957f1f0b7a21f1f02182d5b8a8589ca257fd4fab8aaffe47fcc7a7a3ebd452",
+      "blue_sha256": "90dadc24674bdecf843568df7ee98a5543c2f728812603c024545bb72a13dcb6"
+    },
+    {
+      "set": "matrix",
+      "view": "hospitaller_white_on_team_side",
+      "beauty_sha256": "575e136a63b501a36301df98f2a82882ce3d4d9fa48151784a5817c03ddcfc5b",
+      "mask_sha256": "63bd5c908e9c077463b8139106f6b61ffa39422e949fe9a3bd3d6cd4bc8c3858",
+      "red_sha256": "44c16ee3a3a12b27fe4f5fc0a4c2fb3839c27d7f285382932216dcd5a92d84a7",
+      "blue_sha256": "b78902c3e8862273da847d8bb3409713edfc8e6f79443c1d5138432c2c286432"
+    },
+    {
+      "set": "matrix",
+      "view": "jerusalem_quartered_mounted",
+      "beauty_sha256": "9b4ce66fe899dbec5072e07a0741cb150bc48058ad4d12472db2de847a453765",
+      "mask_sha256": "af502d9c726554583ed6edf0b260782ce9c162fb20075f226b66461776405173",
+      "red_sha256": "0d92394359af93fbabecda5c770aafe6efef65f2093aee697eaa9fb59580c078",
+      "blue_sha256": "5f57ae2122eae64d4eef54e58b36cfade331254f71621b38f96d1919af4bf463"
+    },
+    {
+      "set": "matrix",
+      "view": "jerusalem_quartered_side",
+      "beauty_sha256": "d4ea8da003053ae883704eba37437ee954cecefa0f691cb37e89feb39eaa9993",
+      "mask_sha256": "8131bc7c3c9cda209ebadb4b8f158735427d957442e0b7c108c841bdc1165f20",
+      "red_sha256": "481e7d768f56c1f5b2c548a22024983e0a95023c751552b0922556202d563af0",
+      "blue_sha256": "a0c65a623a7dad6216bd38b651fd49e6160d7534f2cc1321449220a161a8e77e"
+    },
+    {
+      "set": "matrix",
+      "view": "jerusalem_team_on_white_mounted",
+      "beauty_sha256": "1a714f9b79be9e7138008aacd6268584cde67837314a404780f1dcec6a39f3b4",
+      "mask_sha256": "a246f304090f547117dd9d5771afedb3f639d4aa07553bc2cc965126085f5449",
+      "red_sha256": "3e5fdc6fe2c064becc3fbcc852468fdf24a5ed1ae018dae0ae778e921b472dc6",
+      "blue_sha256": "de9f3015bd205fe5371921bc61ca2ee655dac328e28f12d4d62dcf39d481054a"
+    },
+    {
+      "set": "matrix",
+      "view": "jerusalem_team_on_white_side",
+      "beauty_sha256": "f09ef8580132f8c1e0eb064aa79d2c07045a0d0df7df1a8371890b8eb3e9381f",
+      "mask_sha256": "27b58ab03a3cd89ed6aa97092f9cd5bef401949577598f69efa991544455eec0",
+      "red_sha256": "17537f77ff58e3baf59c8502728dc070fd3e31bd9862024ffc37be722b15a955",
+      "blue_sha256": "a232b7acc7cbc39935929b46f572812c635cc9b2203ffd35ba9e1227585e5cae"
+    },
+    {
+      "set": "matrix",
+      "view": "jerusalem_white_on_team_mounted",
+      "beauty_sha256": "1c1ad26060d216a52e73bc61a0bbc4c42bbf4da78d51011fabc09648981ff493",
+      "mask_sha256": "fddc68e056040b02080e340600fb5600096b0f6cd09973a29652b20b3453c322",
+      "red_sha256": "d089f26f10221b309969da936dc8333678d9aee7fdf1e2f56564cedc97e5a99d",
+      "blue_sha256": "e9e70ae633997c8037fe6aeca9afa7e3512375c5210be8eff1d4db9984e36f7a"
+    },
+    {
+      "set": "matrix",
+      "view": "jerusalem_white_on_team_side",
+      "beauty_sha256": "4d51692522c664e35309c0dd694d934febd28d6a355fd49bcb3a704867bdb751",
+      "mask_sha256": "c9cf8245d0be906692ce2cc39e6d46abad0c7c5cfbda0445e56be23d43c1ac75",
+      "red_sha256": "39bd515de01899e60cc1c335667805f82203921231bead81dbf82ea8c553f8d0",
+      "blue_sha256": "b91bec6910495569651827513f61bd7f2a7927ef34594b3d1ec7643ec8fa67f2"
+    },
+    {
+      "set": "matrix",
+      "view": "templar_quartered_mounted",
+      "beauty_sha256": "6ba503085600127a94beaebfa427c8ca3695467ae1df85203f05974e762eb4f2",
+      "mask_sha256": "f182abb85cf5504a036eedd4e2ed71bd17807eeaf004dd57802e6cf3cff252d6",
+      "red_sha256": "b33837dfcda77c16bbb7e035a67e78ed7d32fab5499cd34f2e47372768668175",
+      "blue_sha256": "3c65c752742dbf0e70ef470cd1b89b24671d5f618438c80c184edfe70765f58f"
+    },
+    {
+      "set": "matrix",
+      "view": "templar_quartered_side",
+      "beauty_sha256": "a7b19a453488d8ad5eb97f1a7633f16961f3e17c9de131e171341b939cf31949",
+      "mask_sha256": "67d3f7d303091b3e9eabea5df584d252d71de3a9c3f8d053375641868b418400",
+      "red_sha256": "8698ed37e8ec459968fff18786f63341d66372f00e2a8fd89272149661ebb58a",
+      "blue_sha256": "e0dccf6d25e19ced7af0e583d7b4c78bbe127bed05531cbc13160807b991c744"
+    },
+    {
+      "set": "matrix",
+      "view": "templar_team_on_white_mounted",
+      "beauty_sha256": "838ded18b1d37ec988c88c4bf592c498e92bca727a1c80b2c4b2a09a8c96a721",
+      "mask_sha256": "071bf27928a02adb016a3feb0e75b039a58ddc28f44903205d6fe03c4c573df2",
+      "red_sha256": "2fac02c4586e66d5405baaa5dc60ca5010f281972e81cfbe9b150b3f1e307511",
+      "blue_sha256": "58bac1e1d7d5099615a61fd431d99ccf6827c300a2bf079a4d95397621921aa7"
+    },
+    {
+      "set": "matrix",
+      "view": "templar_team_on_white_side",
+      "beauty_sha256": "b23b81f65c12c6b58d57f6a04623753e0747b2535d1c8c558729f0d0a208ec78",
+      "mask_sha256": "d2c91a3b57ea4e8e23ff79da1ea57df32a206b217f3b93f9256348650b295ddd",
+      "red_sha256": "4c864e574116125f33ce40defc0cd0d17c0105ea35ae29d9a2a205059eb2d0f8",
+      "blue_sha256": "9507f8ec54618bd823e66ba90cc5bff069ab881a19edf5316dd536e3372aa6f2"
+    },
+    {
+      "set": "matrix",
+      "view": "templar_white_on_team_mounted",
+      "beauty_sha256": "798d6761420f560d5eec8b08dee6f05cdc2139dd6a0aced67adddd334c272c9e",
+      "mask_sha256": "fdf98cec2dd60a8eebf7021d0247034d6d12cc643f0198b41e5289369294af80",
+      "red_sha256": "bb267ec88728af6bc8c9443cbf77ac6df348802eb854416af7d853d3d66ec33d",
+      "blue_sha256": "dffa4706073f11125fbe53a48614e72df61fc920de55c395e08589fa39477df5"
+    },
+    {
+      "set": "matrix",
+      "view": "templar_white_on_team_side",
+      "beauty_sha256": "0eb97de018ca5614fb7ba5cf4902a17fd445e6ac5692f2ba669002272d1aca42",
+      "mask_sha256": "29c3a3c26e9973a1d363585bddf738a291068c4f6655332ae4ab60116a0a1c4a",
+      "red_sha256": "12b6da6a24d0795ba5c7bb72a1a4023a03bd402b283205a2f2a2d269d6b29e58",
+      "blue_sha256": "9f5cd4b31c68ec36e49591fc8f6af448ba31ea620dd93f11fd79f41b4216d1c7"
+    },
+    {
+      "set": "details",
+      "view": "cataphract_kite_no_boss_mounted",
+      "beauty_sha256": "8351f0fdc82ff29ff1a5e60880e4226c74c331590fd747db63492e8dbe436308",
+      "mask_sha256": "adb2edef985bddcf6f3132a17d93699b778f9a7308b7ae37c5fc3841fc8d2f49",
+      "red_sha256": "fd89565c10eef2b12b11d88606c1e864b31ab3e9175c0e144193226c96e8ec2b",
+      "blue_sha256": "bc69a5224d427151504390ef5a8a5ce69c36fd7cb329897316d4df9112715a37"
+    },
+    {
+      "set": "details",
+      "view": "cataphract_kite_no_boss_shield_back",
+      "beauty_sha256": "9762dc1edd50a627510c1f39b9896e03df45641f83430482bad5a36caf9c1872",
+      "mask_sha256": "d183d81fe022ace771aefac56a443c4ac229c977191e69729e0a72951cac42af",
+      "red_sha256": "128ce5bf0c9ee232704bdc820d0b6eaa6a1e6d4249997f840f73f3162ef0e8e8",
+      "blue_sha256": "36fa1c8520463e891adc8eb1278c1329cf24b3b3c1b1c9af289c151e2fedf921"
+    },
+    {
+      "set": "details",
+      "view": "cataphract_kite_no_boss_shield_front",
+      "beauty_sha256": "4bd3adcd45b8843f1088eb91cd7c736bb586631b306ec25408397be9156872ed",
+      "mask_sha256": "b692f396fca694dddcf66630f1b3be10da3ab6abed9ea4c47a82d0e98ed45a08",
+      "red_sha256": "a8eb9ccef9e9bf1989834c2dc96bd649bc71151ac239475c4388b3c968fa2b56",
+      "blue_sha256": "79de76a55af680b38319a20ac3e0e13b72bf6cec6217c925654e19d874d97674"
+    },
+    {
+      "set": "details",
+      "view": "gold_helm",
+      "beauty_sha256": "7e83ba15fce0b9f5732ae2da93574d94999d80b55e4a110b328a68baf6ff83ea",
+      "mask_sha256": "599da9eb4f32fa08c71ededd1a3c22d8d9cfe4fd75599eec5748799da1f3894b",
+      "red_sha256": "048ea0100ad263bdde3721b2238ec99372728ac3092e4cf78acd354045cb278b",
+      "blue_sha256": "42c144eec38eef2493358f2553eb29193b8a93c307ac48af7e046fd0606cba49"
+    },
+    {
+      "set": "details",
+      "view": "gold_mounted",
+      "beauty_sha256": "488661fc82b4a1a7d56a0794f43574b56cb3afea8b85bb04ca82aaf78ad4609c",
+      "mask_sha256": "f9a704314adb7a677151b86f8aeb9b1eeb94d7550a740c3fe551fbf15c5df63d",
+      "red_sha256": "9d815418d4c31c48646484e2c43213b146a212e5397b5480b8605c56da7bdeef",
+      "blue_sha256": "1acf842c7fd018bc6d20f05f764dc0c8f2e259f89722afb07d87e9f27f0c898e"
+    },
+    {
+      "set": "details",
+      "view": "gold_neck",
+      "beauty_sha256": "4c4ccc6fa3004b66f89ce66b641b7eb2ede69043931870e871cf1a51c758081d",
+      "mask_sha256": "5f478b1e3703de1f9612d94f11d5f27103822f99d53a1258d70d7351f7d50527",
+      "red_sha256": "04f986ed16e8a2fbc2f4226a784cb96e26b4b4adc32e8d0f996a3dc09e215db0",
+      "blue_sha256": "c247711274db56e06288c53fc9efc38cdec0f6c93b88dbf359122754521cb5f0"
+    },
+    {
+      "set": "details",
+      "view": "heater_mounted",
+      "beauty_sha256": "e628ff98940a460fe1724f889674c9c955b09657483738da42953b5f8013ebab",
+      "mask_sha256": "6bf2ab72e8f833eb5d7d2cb09b50cfce4897e3cf6020bae18c79dc0074d67ef3",
+      "red_sha256": "8193675121620a9685102abcc902244a6f12c5d036fb97cbcc8312c74028e1db",
+      "blue_sha256": "e9104cdea28b68bfbf5a735a124d699434b6e0501c699b55c15a0b43792c88aa"
+    },
+    {
+      "set": "details",
+      "view": "heater_shield_back",
+      "beauty_sha256": "cb4ee6a03a927156c79382e9ce9e588314fbc8f34cd6e9e02ebdf7b059cd3cf4",
+      "mask_sha256": "16c9d68526d871caa099a5844f857791adc4be0057604b906fdee907e6e3999b",
+      "red_sha256": "fe1b958895ea65f4adeef92ba31ef7c55ee786095918dc68284098cc06314df3",
+      "blue_sha256": "b5db79937f72f4d5fe72bf29f5c7ef75f9b6f2474c80c257aaf5417a6adb2eef"
+    },
+    {
+      "set": "details",
+      "view": "heater_shield_front",
+      "beauty_sha256": "b905c5428766324c4c17ed293669a4e763fbd5f5542065ee49c65ea9a66ce6e4",
+      "mask_sha256": "86a4f081196dedd990dfed3c917a6742094a80ec46f7306f004e324274d1e8d8",
+      "red_sha256": "dcad3c37606b0a9914da757b49f4704bae260c66d8384faf4618a79fa72d17e5",
+      "blue_sha256": "c5e0d494db0883ab5da2604cfbb3d96ba9f2b42e23fe61ad02c7499ed46f0117"
+    },
+    {
+      "set": "details",
+      "view": "kite_mounted",
+      "beauty_sha256": "ecf69e4b73326f59f62b7e8cfc3bf478a99f8b419d2e0f4b567e3416a79010d5",
+      "mask_sha256": "d1fc70d3c9d9c80eecc0abcf95c0e4fe516e5bb4f6a12be5f15e0b7cc78e7823",
+      "red_sha256": "b6957f1f0b7a21f1f02182d5b8a8589ca257fd4fab8aaffe47fcc7a7a3ebd452",
+      "blue_sha256": "90dadc24674bdecf843568df7ee98a5543c2f728812603c024545bb72a13dcb6"
+    },
+    {
+      "set": "details",
+      "view": "kite_shield_back",
+      "beauty_sha256": "a88ef19baa9eb0a69053547d1b5ebc363bdb07740afa012736ef180dfcc31e20",
+      "mask_sha256": "cbcff2c5f4697189b15ccd94f90df19766340730fb4d1dfdeb6b42526a60fe29",
+      "red_sha256": "b2195cd78faf6ace053720fc62a2405f35539e424e23bb26b0a1c2346b89698b",
+      "blue_sha256": "688e30af451d3d2b152642e2d88425725f4da5e2d76bc0fa2db71480a70d6be7"
+    },
+    {
+      "set": "details",
+      "view": "kite_shield_front",
+      "beauty_sha256": "5ebd40355bad05f75a7e1e8d5daabf020aee3bde720390436f3fee409218566a",
+      "mask_sha256": "5586bb9a44645455c62a10d049d9434a312d558168f7d7d1b27381d2e3b54f84",
+      "red_sha256": "45e3c5d3da3df841a88c2ea5f1dc110584c70749f444644f4eaf3418839185c1",
+      "blue_sha256": "d4da4ccc10ed128bd54697c76d0c6d06893d10f79b4836d37ed2e5a650c1118f"
+    },
+    {
+      "set": "details",
+      "view": "steel_helm",
+      "beauty_sha256": "2a47122e0d6c346f3df2f93f9e5195432fb838702f3495d4aaed2f46ebe1e6f7",
+      "mask_sha256": "55b2ea12a8e96170e77db1037812aaa67094454b331371cc859e79131fd37a1c",
+      "red_sha256": "384d4de1efd1661a7185fc86ff24167169998403f4d9011509c8241ea0114f74",
+      "blue_sha256": "3f83d3fec56828e41689f1d4a8d2f3e2e26d3e0377641360d315c6791754e94f"
+    },
+    {
+      "set": "details",
+      "view": "steel_mounted",
+      "beauty_sha256": "c08ec95932601f7fe6f21db65116c308858453a6016c459671b221a9ec9fa2ba",
+      "mask_sha256": "c850769b9b7c43738a96d475dbe62055bd77cf327fc835ddabfe6c0750aa665c",
+      "red_sha256": "b3909e2ca8327696767381dbbfc4dec0d6266e19708676159616dbed9b0691ff",
+      "blue_sha256": "68378c39bdaea65dd5b6d5c1e838c3a553cbe3def5bcbcf2d186c71103e05d0d"
+    },
+    {
+      "set": "details",
+      "view": "steel_neck",
+      "beauty_sha256": "1d00796bf086b1a0a0bdb40f197e566e2c49d1c688e1403365fe04d103551427",
+      "mask_sha256": "85030cd2963add1a0a60c3ae5a4690a0eef361cda00110c6438db2e4ec2bb04a",
+      "red_sha256": "c605afcebd85b8ba86a281e07ee0a24222414317267a80877800b7079bffff82",
+      "blue_sha256": "7d605f9fa76a029d9d0e2be5ab2934dba7ee8a177ba6413004637e4e46fcd93c"
+    },
+    {
+      "set": "riders",
+      "view": "hospitaller_quartered_rider",
+      "beauty_sha256": "3d5000269cb272cb85445ee2acbff8f12d5edccc19c001fe18827e9dbff2aac7",
+      "mask_sha256": "11a3397e47fe2ae78b00106f227eca0eb954164cbd0087b08e67c57a1c3f5785",
+      "red_sha256": "d1a3965a4f01590455bc6995bd1cd5f81bc98f4eb55ffb0deb59e888da711bc0",
+      "blue_sha256": "f1d0a72c46d5f03f232fb8f8b615cf6acf11dab3d32c864f7b59761178c640ca"
+    },
+    {
+      "set": "riders",
+      "view": "hospitaller_team_on_white_rider",
+      "beauty_sha256": "cbfc247adbc3efb334d5ff5717f789880a3df49289ee6add6a4dfa63b1340bc4",
+      "mask_sha256": "525e85b444181067983c3be9bbf4042584881096637214ce77a93fac8d380c6c",
+      "red_sha256": "86569e148e5f3ac95df070f43d3cce9e7f8f5a37b33ddfd774adcc54fb42f79d",
+      "blue_sha256": "64fac2699a2a710f39d756af2b564e4d2c0c023c218cc71d2d82bddd30167c95"
+    },
+    {
+      "set": "riders",
+      "view": "hospitaller_white_on_team_rider",
+      "beauty_sha256": "706a77e694c3624c56afe67f077686174d9907b329eb799643f086720b60f702",
+      "mask_sha256": "267b0cf20a25ed9df6fced1a53cf286f81755937d62b7da615c749e587ae4415",
+      "red_sha256": "918893eefb3d8838ecf19d5eebee342125becf9bf804f41499a747a2659d646f",
+      "blue_sha256": "b5545a010013aaed054e65958aa35dd6e8c254239f12457508f1cda0e4962a70"
+    },
+    {
+      "set": "riders",
+      "view": "jerusalem_quartered_rider",
+      "beauty_sha256": "2671980c73ef1097e535bb5c7f0da118b3cf700c59b6811df72e5a713e028d62",
+      "mask_sha256": "7d885c18a55234cab0e20e01d821c881650b3e33ba07b1f103317eb27e4c9c58",
+      "red_sha256": "445b2379a30f90c483fee7598d8343ea7ca8ff5e94b815d4174b80671707a0b4",
+      "blue_sha256": "c7a7d26ff9d1127b3eb148a09f0ae71f3feb8a3dbe77e804fc9f498e1905e436"
+    },
+    {
+      "set": "riders",
+      "view": "jerusalem_team_on_white_rider",
+      "beauty_sha256": "a5700908dddf2ae3763ce1055e1f7f7072cd291ad166fb1363b597a0f709141f",
+      "mask_sha256": "372e39a98232e3dbcacb39eafd13d208ff2bc1198b529749f35fa7b51bbc955d",
+      "red_sha256": "eea685a0880b611584ddc9639c5158b048663d8c810d55de3a9192449234b365",
+      "blue_sha256": "7b3821494e0ca35ac212a1de7f4328a9c7a0bb20e2249fc7e75cb831f86c9801"
+    },
+    {
+      "set": "riders",
+      "view": "jerusalem_white_on_team_rider",
+      "beauty_sha256": "ddb99908ae2a8f1e861bc754cfd608a6a8b7834f38d1527e972307343fa1f3b5",
+      "mask_sha256": "8f937680f6d84408a4865a426f11acd3ef6f59b95f5e3b998b52918cb5f54af8",
+      "red_sha256": "e7763484dbb2ae5045e1309887b2a431cc38d6e216ee09abed0c01a2394d365c",
+      "blue_sha256": "243eba3d93867f14b3db425feda59b9d24b64279a363b1264339cd4c2d033cc9"
+    },
+    {
+      "set": "riders",
+      "view": "templar_quartered_rider",
+      "beauty_sha256": "e2d6c3259c77d2a170143e1c1c08bdce4ec8fb76201ac8509c810667a6ab1dcf",
+      "mask_sha256": "9a49719f355cc196cb90f77b47359fbfa686625ffaf419c69a941981a6c72dc8",
+      "red_sha256": "8782e58a0e647c75ba0d7f27a92b7863609e35d889d998a3a4ce67e5d14bfa76",
+      "blue_sha256": "79821d4f29110e07953375698ff261df0290e33d9bc1b3f697b337cffdf83979"
+    },
+    {
+      "set": "riders",
+      "view": "templar_team_on_white_rider",
+      "beauty_sha256": "b53c8097fa49897d6e17922c7e6b09909a4489a09127bee5d9c03a664cd0a6e2",
+      "mask_sha256": "ba2f9c5889d484dd3cb23bdd4f30da76cd77a119103d22a03d3ebf27fb708f05",
+      "red_sha256": "b81c214e26455b5371da78f2c090c27e14647d9fc9efa54b05e71c6360b27046",
+      "blue_sha256": "044a8fde77ee201fc58fddfeb8366b99ce22c56196cbee0ebb69ac4f33f05efc"
+    },
+    {
+      "set": "riders",
+      "view": "templar_white_on_team_rider",
+      "beauty_sha256": "aee0b00887e12c155df888d0bb5ba127ec6c1dc2db99fd9a0680f21da588a5a7",
+      "mask_sha256": "f7d4d7cb26a341759e4a7d37bb9576534c47c1a1fd7fbd1290b1b675223f90b6",
+      "red_sha256": "83985988b32bc99aba524d2e5f8c309b3a4fb7763876ef40dd9409d69c2c1813",
+      "blue_sha256": "3bd4c4b0ac1942b05803a9448adbf3c2bf40a80030a264583ea6c64c3b83fcf3"
+    }
+  ],
+  "proof_reports": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/matrix/render_receipt.json",
+      "sha256": "3d732d01b315b59ec8d0bb42cf3433541a50fa66193ed0c4f2cff98eb4b5e724",
+      "bytes": 4308
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/details/render_receipt.json",
+      "sha256": "5c1fe26543d8c25371e3b8749a23585a3e6893791b8663e42e9244fad674b5cc",
+      "bytes": 3829
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/riders/render_receipt.json",
+      "sha256": "6cc06d14132ee8885b53422270488253296dd42859fb5fbeda9d7e23905f0081",
+      "bytes": 3063
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/matrix/tint_checks.json",
+      "sha256": "069cb530c0bf0224556b751b2edbc2668060fb03b7e5d7924c7ee195ab069a49",
+      "bytes": 21103
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/details/tint_checks.json",
+      "sha256": "b97a4da28fc51ea0bb8d15526163500ffcf9ae9505b68edf335109eab66cd664",
+      "bytes": 17294
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/riders/tint_checks.json",
+      "sha256": "0cbdfd3e5676b4c2d6dadfc0887aa271c907acd57910ec13e30ad3905511f5b5",
+      "bytes": 10586
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/pixel_audit.json",
+      "sha256": "a2755f90a66a9b36addd8dfd61c2949ddac57c2dd77c61812cf73f874319e824",
+      "bytes": 16918
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Patterns_R12_Red.png",
+      "sha256": "4c829b2271548f29b43d5be232e7e7b272b0ad7ba4b3911a61041326dac0cb21",
+      "bytes": 909428,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Patterns_R12_Blue.png",
+      "sha256": "c50d6a1aac2d41ff2f00f69a9773295cd65532c683f9310316a04ba1bf87b122",
+      "bytes": 919598,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Red_Brightness_R12.png",
+      "sha256": "d6352f9817e036dca2340d7d1aad69427d797b2e42b3e817ca35d06c609d6c3e",
+      "bytes": 468310,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Shield_Shapes_R12.png",
+      "sha256": "4bc2ca988c90998586ab756140f9f747d398ee598301dc4269f447cea9c2e59a",
+      "bytes": 1126991,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Fittings_R12.png",
+      "sha256": "a73be2f698713cb0c75e94c75d11d78b104be72d6e576f95e9362c1d432e4c4a",
+      "bytes": 912346,
+      "visually_inspected": true
+    }
+  ],
+  "provenance": {
+    "shield": "Existing sheffrator CC BY 4.0 original prepared Cataphract shield; source and modifications recorded in README; no new download.",
+    "reference": "Author supplied mounted Templar figurine photograph, private visual reference only; not painted into textures.",
+    "rights": "Horse CC BY-NC-SA; tack CC BY; purchased rider redistribution unresolved. Not all-CC0 or release-cleared."
+  },
+  "rounds_on_same_defect": 1,
+  "verdict": null,
+  "deferred": [
+    "Author review of brighter dye, nine cross/pattern choices, shield shapes and fittings",
+    "Retained kite hand-board contact defect and complete riding fit, anatomy, grips, boots and layered contacts",
+    "Black modular banks/routing; other colored teams beyond inspected red/blue",
+    "Mounted actions, cloth/gait bake and recovery",
+    "Game menu/config persistence, shield distribution, sprites, carrier frames and installation",
+    "Redistribution clearance"
+  ],
+  "runtime_effect": "None; no game, Steam, desktop, atlas, DLL or installed config changes."
+}

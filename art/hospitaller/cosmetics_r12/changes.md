@@ -1,0 +1,5 @@
+- PROPOSED: separate three cross glyphs from three patterns; keep cloak/mantle solid.
+- Compare shared colored neutral dye 0.32 against 0.26; leave black source and native RGB untouched.
+- Add a heater and boss-free Cataphract kite alongside the retained kite, with protected hand pose.
+- Add independent gold/steel helm-face trim, neck clasps and optional bridle ornaments.
+- Pack option materials/textures; fresh-open selection, scoped contact/print probes, paired Cycles red/blue review; no runtime/install.
