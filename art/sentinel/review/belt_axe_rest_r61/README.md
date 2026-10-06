@@ -1,4 +1,6 @@
-# Sentinel R61 belt axe, head resting on the belt: PROPOSED 2026-10-06
+# Sentinel R61 belt axe, head resting on the belt: 3D-APPROVED 2026-10-06
+
+Author: "yes, that's good, next?" Receipt: [approval.json](approval.json).
 
 Author, 2026-10-06, on R60: "There is now a large gap between the top of the axe and where it
 should be resting on the belt".
