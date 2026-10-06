@@ -1,0 +1,13 @@
+{
+  "tack_source": "Crusader R8 | bridle reins girth and stirrups only",
+  "tack_candidate": "Crusader R9 | quarter-turned stirrup irons",
+  "stirrups": [
+    {"id": 3226, "vertices": 186, "side": "right", "rotation_z_degrees": 90},
+    {"id": 3412, "vertices": 186, "side": "left", "rotation_z_degrees": -90}
+  ],
+  "upper_attachment_band_m": 0.008,
+  "panels": [
+    {"source": "Crusader R6 | saddle-tucked forepart and clasped neck", "candidate": "Crusader R9 | front cloth with refitted flank prints", "center_y_m": -0.630, "center_z_m": 0.865, "emblem_size_m": 0.34, "quarter_width_m": 0.72, "quarter_height_m": 1.2},
+    {"source": "Crusader R7 | wrapped tail-parted rear cloth", "candidate": "Crusader R9 | rear cloth with refitted flank prints", "center_y_m": 0.420, "center_z_m": 0.865, "emblem_size_m": 0.29, "quarter_width_m": 0.49, "quarter_height_m": 1.2, "flank_source_vertex_limit": 2793}
+  ]
+}

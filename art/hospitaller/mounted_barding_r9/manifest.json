@@ -1,0 +1,512 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "91d0388341f123145d0d7883f76e406c98f40480",
+  "inputs": [
+    {
+      "role": "protected_source_and_baseline_render",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r8/templar-a/templar_clean_harness_r8.blend",
+      "sha256": "8623acd8a4d8190c7f87ba77a0e9bc2944ab65df922c9c0d9e0fab14e91bae88"
+    },
+    {
+      "role": "candidate_render",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r9/templar-b/templar_stirrups_prints_r9.blend",
+      "sha256": "9a5fd742f59267f1447978dee3dfc7b0ec7e7acbcb3ccf0a8ad5cb94700d01d9"
+    },
+    {
+      "role": "protected_source_and_baseline_render",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r8/jerusalem-a/jerusalem_clean_harness_r8.blend",
+      "sha256": "c2bc146e1b8f9caa45951819f5f5af0ce47e1ae6355797ee92420131859c30d1"
+    },
+    {
+      "role": "candidate_render",
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r9/jerusalem-b/jerusalem_stirrups_prints_r9.blend",
+      "sha256": "f7b643870b7f3bb45848b2ed607a055ca3047b740ca85a7e161445494b91c03f"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/build.py",
+      "sha256": "caa89996431d56216c6739ea734a91bf268390a42bcfba51c90767b3e14c74d9",
+      "path_base": "repo"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/inspect.py",
+      "sha256": "7b266be98e5f0a2d72c43178ea0d0a2cf1d6e21ac9434c8ba174a827513d9cb1",
+      "path_base": "repo"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/render.py",
+      "sha256": "81b6da8deefcf4a1dc34612237deb8fd2fd62993098ecaa78cb40d6fc751ae00",
+      "path_base": "repo"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/verify.py",
+      "sha256": "da5970bfef10293e6a1d19cad43b7905e5a91101ea6fbb7b986132772814a2ee",
+      "path_base": "repo"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/compose.py",
+      "sha256": "af3aa9379dc6c72bc4966f1fbf0e22d63a5241a475992f88e1a1718dc666c796",
+      "path_base": "repo"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r9/settings.json",
+      "sha256": "100f6018770ecb40c447a09ce7ee9e5378f8336630b94ce8caf775e6cf12a7c3",
+      "path_base": "repo"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r8/render.py",
+      "path_base": "repo",
+      "sha256": "761460c4a6f800822461edbada0626f5dc341f212e39b0dfd80a787bef27daaa"
+    },
+    {
+      "path": "art/hospitaller/mounted_barding_r8/tack.py",
+      "path_base": "repo",
+      "sha256": "0a43b04197d4ae3754730c8f934d2e0ac14afc97808b2ae9cde5db1c649e5462"
+    }
+  ],
+  "input_path_note": "Private licensed composite scenes and outputs are not tracked. Private paths are logical names relative to the caller-supplied scratch root; scene hashes include packed textures, material nodes and inherited sprite lighting. No personal paths are stored.",
+  "tools": {
+    "blender": "5.2",
+    "scripts": [
+      "art/hospitaller/mounted_barding_r9/build.py",
+      "art/hospitaller/mounted_barding_r9/inspect.py",
+      "art/hospitaller/mounted_barding_r9/render.py",
+      "art/hospitaller/mounted_barding_r9/verify.py",
+      "art/hospitaller/mounted_barding_r9/compose.py",
+      "art/hospitaller/mounted_barding_r9/settings.json"
+    ],
+    "dependencies": [
+      "art/hospitaller/mounted_barding_r8/render.py",
+      "art/hospitaller/mounted_barding_r8/tack.py"
+    ],
+    "composition": "Pillow; layout only, no repaint"
+  },
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 64,
+    "lighting": "inherited sprite key/fill",
+    "material_flags": "inherited",
+    "team_dyes": "retained native deep red Templar / deep blue Jerusalem",
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "transparent": true,
+    "boot_diagnostic": "Only cape/mantle hidden after original visibility restored; full mounted renders retain both."
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "fail_in_measured_subset",
+      "pass": false,
+      "threshold_triangle_pairs": 0,
+      "measured": {
+        "right_iron_rider_body": 54,
+        "left_iron_rider_body": 26,
+        "baseline_right": 70,
+        "baseline_left": 74,
+        "iron_vs_horse_front_rear_cloth_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "implementation": "art/hospitaller/mounted_barding_r9/verify.py",
+      "coverage": "Both styles, standing pose only. Whole-garment and inherited accessory contacts not remeasured; not an all-phase gate pass."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static prop ground clearance was not remeasured."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No rider pose edits; wrist angles were not measured."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Rig matrices/scales match baseline, but the registry rest-length test was not run."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new motion or joint pose; anatomical direction gate not run."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Unchanged garment coordinates verified, but registry strain thresholds were not measured."
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new rider pose; joint-limit gate not run."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static fitting round, no action sampled."
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static fitting round, no action or loop."
+    },
+    {
+      "name": "Balance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Riding balance was not measured."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Stirrup/boot enclosure and retained weapon grips not certified."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Existing shader dyes retained and visually reviewed; no game sprite mask exported."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No sprite-scale metal-region pixel count performed."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No action facings or hit phase rendered."
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No sprite atlas or carrier slots changed."
+    }
+  ],
+  "local_checks": {
+    "status": "scoped_tests_pass_boot_fit_unresolved",
+    "implementation": "art/hospitaller/mounted_barding_r9/verify.py",
+    "calibration": "Original-source preservation and independent target-coordinate/UV samples. Not new universal registry gates.",
+    "glyph_sampling": "Every fourth packed glyph pixel with max RGB > 0.5; actual posed base-cloth UV triangles, physical Y/Z projection and side rays against saddle/blanket/tack. Not exhaustive antialiased edge, containment or motion proof.",
+    "variants": [
+      {
+        "style": "templar",
+        "render_pngs": 12,
+        "source_meshes_exact": 62,
+        "source_world_delta_m": 1.1920928955078125e-7,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 24,
+        "unrelated_evaluated_drift_m": 0,
+        "unrotated_tack_points": 7116,
+        "unrotated_tack_delta_m": 0,
+        "tack_topology_uv_weights_materials_exact": true,
+        "stirrups": {
+          "right": {
+            "rotation_z_degrees": 90,
+            "selected_points": 186,
+            "pivot_world": [
+              -0.359972208738327,
+              -0.20223933458328247,
+              0.8635518550872803
+            ],
+            "target_error_m": 0,
+            "contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 54,
+              "Crusader R9 | front cloth with refitted flank prints": 0,
+              "Crusader R9 | rear cloth with refitted flank prints": 0
+            },
+            "baseline_contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 70,
+              "Crusader R6 | saddle-tucked forepart and clasped neck": 0,
+              "Crusader R7 | wrapped tail-parted rear cloth": 0
+            }
+          },
+          "left": {
+            "rotation_z_degrees": -90,
+            "selected_points": 186,
+            "pivot_world": [
+              0.36106356978416443,
+              -0.20026791095733643,
+              0.8633558750152588
+            ],
+            "target_error_m": 0,
+            "contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 26,
+              "Crusader R9 | front cloth with refitted flank prints": 0,
+              "Crusader R9 | rear cloth with refitted flank prints": 0
+            },
+            "baseline_contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 74,
+              "Crusader R6 | saddle-tucked forepart and clasped neck": 0,
+              "Crusader R7 | wrapped tail-parted rear cloth": 0
+            }
+          }
+        },
+        "cloth_preservation": {
+          "Crusader R9 | front cloth with refitted flank prints": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0
+          },
+          "Crusader R9 | rear cloth with refitted flank prints": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0
+          }
+        },
+        "emblems": [
+          {
+            "object": "Crusader R9 | front cloth with refitted flank prints",
+            "side": "right",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.1017716778221477e-7,
+            "minimum_kit_distance_m": 0.09818130731582642
+          },
+          {
+            "object": "Crusader R9 | front cloth with refitted flank prints",
+            "side": "left",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.986543318711376e-7,
+            "minimum_kit_distance_m": 0.059547100216150284
+          },
+          {
+            "object": "Crusader R9 | rear cloth with refitted flank prints",
+            "side": "right",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.8038161825411843e-7,
+            "minimum_kit_distance_m": 0.08288125693798065
+          },
+          {
+            "object": "Crusader R9 | rear cloth with refitted flank prints",
+            "side": "left",
+            "glyph_samples": 3678,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.917463913230683e-7,
+            "minimum_kit_distance_m": 0.08288164436817169
+          }
+        ]
+      },
+      {
+        "style": "jerusalem",
+        "render_pngs": 12,
+        "source_meshes_exact": 62,
+        "source_world_delta_m": 1.1920928955078125e-7,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 24,
+        "unrelated_evaluated_drift_m": 0,
+        "unrotated_tack_points": 7116,
+        "unrotated_tack_delta_m": 0,
+        "tack_topology_uv_weights_materials_exact": true,
+        "stirrups": {
+          "right": {
+            "rotation_z_degrees": 90,
+            "selected_points": 186,
+            "pivot_world": [
+              -0.359972208738327,
+              -0.20223933458328247,
+              0.8635518550872803
+            ],
+            "target_error_m": 0,
+            "contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 54,
+              "Crusader R9 | front cloth with refitted flank prints": 0,
+              "Crusader R9 | rear cloth with refitted flank prints": 0
+            },
+            "baseline_contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 70,
+              "Crusader R6 | saddle-tucked forepart and clasped neck": 0,
+              "Crusader R7 | wrapped tail-parted rear cloth": 0
+            }
+          },
+          "left": {
+            "rotation_z_degrees": -90,
+            "selected_points": 186,
+            "pivot_world": [
+              0.36106356978416443,
+              -0.20026791095733643,
+              0.8633558750152588
+            ],
+            "target_error_m": 0,
+            "contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 26,
+              "Crusader R9 | front cloth with refitted flank prints": 0,
+              "Crusader R9 | rear cloth with refitted flank prints": 0
+            },
+            "baseline_contacts": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Body": 74,
+              "Crusader R6 | saddle-tucked forepart and clasped neck": 0,
+              "Crusader R7 | wrapped tail-parted rear cloth": 0
+            }
+          }
+        },
+        "cloth_preservation": {
+          "Crusader R9 | front cloth with refitted flank prints": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0
+          },
+          "Crusader R9 | rear cloth with refitted flank prints": {
+            "control_geometry_weights_groups_exact": true,
+            "fabric_uv_exact": true,
+            "evaluated_geometry_delta_m": 0
+          }
+        },
+        "emblems": [
+          {
+            "object": "Crusader R9 | front cloth with refitted flank prints",
+            "side": "right",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.9698050086631665e-7,
+            "minimum_kit_distance_m": 0.1418183147907257
+          },
+          {
+            "object": "Crusader R9 | front cloth with refitted flank prints",
+            "side": "left",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 2.116023654591649e-7,
+            "minimum_kit_distance_m": 0.10326837003231049
+          },
+          {
+            "object": "Crusader R9 | rear cloth with refitted flank prints",
+            "side": "right",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.727342194615697e-7,
+            "minimum_kit_distance_m": 0.11997796595096588
+          },
+          {
+            "object": "Crusader R9 | rear cloth with refitted flank prints",
+            "side": "left",
+            "glyph_samples": 3443,
+            "missing_surface_samples": 0,
+            "kit_occluded_samples": 0,
+            "missing_uv_bounds": null,
+            "maximum_projection_error_m": 1.8475901632351256e-7,
+            "minimum_kit_distance_m": 0.11997786164283752
+          }
+        ]
+      }
+    ]
+  },
+  "media": [
+    {
+      "filename": "Mounted_Crusader_Barding_R9_Barding.png",
+      "sha256": "4e9afa49353f3e128a18102c046b8f7f2b48779c41c56552ab1cd0b17ac3a716",
+      "bytes": 968356,
+      "inspected": true,
+      "path_base": "downloads"
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R9_Comparison.png",
+      "sha256": "705458f863e36e276e71e11f9b3f6af6dbd2444beda08e6b67f31d0504fb08e3",
+      "bytes": 997999,
+      "inspected": true,
+      "path_base": "downloads"
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R9_Stirrups.png",
+      "sha256": "463d6952660bf70ff7bee78ee59c4b163d37e9789be95febfae663e4ef2715e5",
+      "bytes": 2288735,
+      "inspected": true,
+      "path_base": "downloads"
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R9_Turnaround.png",
+      "sha256": "285004815b8807e41447dc68dacb24820333cdded90fc5cf85598a5b49588850",
+      "bytes": 709697,
+      "inspected": true,
+      "path_base": "downloads"
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R9_Mounted.png",
+      "sha256": "3523b22c1104713cf6901871b32eb5fdaca3a929910f19260946d9cd399874f6",
+      "bytes": 427175,
+      "inspected": true,
+      "path_base": "downloads"
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "trials": {
+    "rejected": "A: front Y=-0.655 m caused 136 missing Templar surface samples per flank; initial boot close-ups were cloak-obstructed.",
+    "revised_method": "B: front Y=-0.630 m, equal 0.340 m axes unchanged; strict surface support and kit-occlusion checks rerun. Boot diagnostic restores source visibility then hides cape/mantle only."
+  },
+  "verdict": null,
+  "limitations": [
+    "Author review pending.",
+    "Boot/iron triangle contacts remain; no physical foot enclosure claim.",
+    "Retained accessory fit and gait/cloth simulation not requalified.",
+    "No sprite export, installation, game launch or desktop control.",
+    "Private source composite is not all-CC0 or release-cleared; provenance/restrictions inherited from R8 and its linked source rounds."
+  ],
+  "reports": {
+    "path_base": "private_scratch",
+    "templar": "hospitaller-mounted-barding-r9/templar-b/verify-b.json",
+    "jerusalem": "hospitaller-mounted-barding-r9/jerusalem-b/verify.json"
+  }
+}
