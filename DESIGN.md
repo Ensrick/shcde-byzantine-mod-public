@@ -785,3 +785,5 @@ Sentinel axe size and horizontal swing, 2026-10-05: after the size comparison an
 Sentinel celebrate, 2026-10-05: the author rejected the first R54 cheer ("what the heck is that animation? He's shoving his hand around and into his back"): its bow hand turned about 270 deg at the wrist and its arm path came from the look-2 cheer. Rebuilt with the arms lifting out to the sides into a V, wrists unchanged from the relaxed idle, bow held level overhead.
 
 Sentinel stowed kit, 2026-10-05 (author, after approving the R55 climb): "Oh crap, I just realized his bow is on his back, and we can just hide it." In the ladder climb (and the stowed dig kit) the bow is hidden instead of slung across the back shield.
+
+Sentinel belt axe hiding, 2026-10-05 (author): "Same with the axe clipping into his body" (after "we can just hide it" for the bow). Where the belt-hung axe would clip into his body it is hidden: the ladder climb, the dig, and the sprint (unsolved in the R52 sweep).
