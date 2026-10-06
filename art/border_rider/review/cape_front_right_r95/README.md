@@ -2,7 +2,7 @@
 
 The approved R92 cape on the accepted R81 front-right riding aim. Built with
 `run_cape_action.ps1 -Shot riding_shot -Folder cape_front_right_r95 -Aim riding_diagonal_r81`.
-Author review pending; not exported or installed.
+**3D-APPROVED, author 2026-10-06: "That's good".** Not exported or installed.
 
 The first bake (round shield at the R92 default collision thickness) let the
 cape's left edge touch the inner face of the shield at rest and in recovery, in
