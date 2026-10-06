@@ -1,6 +1,7 @@
 """Sentinel R55 ladder climb: the Vanguard's approved R94 climb on the Sentinel.
 
-r94_motion.json holds R94's rig-space bone matrices for one rung (12 native phases).
+r94_motion.json holds R94's bone matrices for one rung (12 native phases) in the upright
+base frame, so the shared ladder convention's 30 deg lean of body and ladder is kept.
 The two rigs share bones, lengths and parents but not their rest pose, so the Sentinel's
 local channels are solved so its bones take the same rig-space matrices:
 basis = (parent matrix @ parent_rest^-1 @ rest)^-1 @ target. `test` checks this on the
@@ -137,7 +138,7 @@ def bow_slung(sen, p_stand):
 
 
 def ladder_object(sen):
-    lad = SRC['ladder_rig_space']
+    lad = SRC['ladder_base_space']
     me = bpy.data.meshes.new('R55_Ladder_Guide')
     me.from_pydata([tuple(v) for v in lad['verts']], [], [tuple(t) for t in lad['tris']])
     me.update()
