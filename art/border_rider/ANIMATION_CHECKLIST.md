@@ -10,6 +10,31 @@ status and can still say pending after later feedback. `CURRENT_ART.json` and
 the scoped approval entries identify accepted checkpoints. A numerical pass or
 an older installed atlas does not mean this newer assembly is game-ready.
 
+## Road to in-game (live tracker)
+
+**Not ready for in-game yet.** Remaining, in order: cape + round shield on every
+action below, then the eight-facing sprite export, then install for the author's
+in-game test. One command builds each cape action:
+`candidates/shared_mount/run_cape_action.ps1` (details in each review README).
+
+| Action | Cape + round shield | Author |
+| --- | --- | --- |
+| Riding shot, forward | [R92](review/mantle_round_r92/README.md) | Approved: "Great! I like it." |
+| Standing shot, forward | [R94](review/standing_cape_r94/README.md) | Approved: "The video looks good." |
+| Riding shot, front-right | [R95](review/cape_front_right_r95/README.md) | Sent for review |
+| Riding shot, right / rear-right / rear / rear-left / left / front-left | to do | |
+| Standing shot, other seven aims | to do | |
+| Relaxed idle / fidget | to do | |
+| Attentive / selected stance | to do | |
+| Riding / gallop movement | to do | |
+| Upper lance attack | to do | |
+| Low lance thrust | to do | |
+| Victory / cheer | to do | |
+| Ordinary death + corpse | to do | |
+| Arrow death + corpse | to do | |
+| Eight-facing sprite export (layers, team colour, shadows) | not started | |
+| Install + in-game test | not started | |
+
 ## Why recent previews look similar
 
 R80 onward reuse one complete draw, release and recovery. Each new round changes

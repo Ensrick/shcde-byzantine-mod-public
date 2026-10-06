@@ -15,9 +15,13 @@ HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE))
 import mantle_motion_r89 as recipe
 base=recipe.base
 OUT=HERE.parents[1]/'review/standing_cape_r94'
+# Optional script args: shot and review folder (used for every cape action).
+if '--' in sys.argv and len(sys.argv)>sys.argv.index('--')+2:
+    SHOT,FOLDER=sys.argv[sys.argv.index('--')+1:sys.argv.index('--')+3];OUT=HERE.parents[1]/'review'/FOLDER
+else:SHOT='stationary_shot'
 
 def main():
-    source=json.loads((OUT/'stationary_shot_receipt.json').read_text())
+    source=json.loads((OUT/(SHOT+'_receipt.json')).read_text())
     assert recipe.sha(bpy.data.filepath)==source['candidate_sha256']
     raw=np.load(source['native_samples'])['world'];end=source['end']
     native=bpy.data.objects['BR_R89_Native_Cloth_Display']
@@ -46,7 +50,7 @@ def main():
         rows.append(dict(cycle=k,start=start,raw_seam_m=float(np.linalg.norm(current[-1]-current[0],axis=1).max()),
             loop_deviation_m=float(np.linalg.norm(loop-current,axis=2).max()),maximum=maximum,
             clean=all(maximum[x]==0 for x in ('arms','horse','spear','quiver','shield'))))
-        print('## R94 loop cycle',k,rows[-1]['maximum'],round(rows[-1]['loop_deviation_m'],4),flush=True)
+        print('## loop cycle',k,rows[-1]['maximum'],round(rows[-1]['loop_deviation_m'],4),flush=True)
     (OUT/'loop_cycle_probe.json').write_text(json.dumps(dict(candidate_sha256=source['candidate_sha256'],cycles=rows),indent=2),encoding='utf-8')
 
 if __name__=='__main__':main()

@@ -3,7 +3,8 @@
 The approved R92 cape (author, 2026-10-05: "Great! I like it.") carried onto the
 standing forward shot, with the round Chi-Rho shield. Same garment, solver
 settings, colliders and approved motion; the horse stands (R88 stationary
-lower body). Author review pending; not exported or installed.
+lower body). **3D-APPROVED, author 2026-10-06: "The video looks good."**
+Not exported or installed.
 
 ## Review
 

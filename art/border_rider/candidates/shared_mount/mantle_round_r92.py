@@ -16,13 +16,17 @@ From the repository root, one stage per headless Blender run, in order:
       -Script art/border_rider/candidates/shared_mount/mantle_round_r92.py -ScriptArgs loop
 Then: py -3 art/border_rider/candidates/shared_mount/compose_round_r92.py
 """
-import sys
+import sys,os,importlib
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE))
 import mantle_motion_r89 as recipe
 import refit_saved_mantle_r89 as refit
 import loop_mantle_r89 as loop
 OUT=HERE.parents[1]/'review/mantle_round_r92';WORK=OUT/'_work/segmented'
+
+class Aim:
+    def __init__(self,edit,forward):self.edit,self.forward=edit,forward
+    def __getattr__(self,name):return getattr(self.edit,name) if hasattr(self.edit,name) else getattr(self.forward,name)
 
 def redirect():
     for module in (recipe,refit,loop):
@@ -35,7 +39,12 @@ def main():
     global OUT,WORK
     if len(args)>1:recipe.SHOT=args[1]
     if len(args)>2:OUT=HERE.parents[1]/'review'/args[2];WORK=OUT/'_work/segmented'
-    if len(args)>3:loop.LOOP_CYCLE=int(args[3])
+    if len(args)>3 and args[3]!='-':loop.LOOP_CYCLE=int(args[3])
+    # Optional relative aim module (R95+: riding_diagonal_r81 ...): its upper body,
+    # everything else from the forward shot it was built on.
+    if len(args)>4:recipe.motion=Aim(importlib.import_module(args[4]),recipe.motion)
+    # run_cape_action.ps1 sets BR_SHIELD_CLEARANCE (R95+): extra room off the round shield.
+    if os.environ.get('BR_SHIELD_CLEARANCE'):refit.COLLISION_THICKNESS={'VikingShiel':float(os.environ['BR_SHIELD_CLEARANCE'])}
     redirect()
     if stage=='capture':
         WORK.mkdir(parents=True,exist_ok=True)

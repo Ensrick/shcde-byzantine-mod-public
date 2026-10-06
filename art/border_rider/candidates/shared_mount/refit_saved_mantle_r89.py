@@ -12,6 +12,9 @@ base=recipe.base;OUT=recipe.OUT;WORK=recipe.WORK
 # colliders outside the input-fit hulls. None keeps the R89/R92 colliders.
 ARMOUR_SELECTIONS=None
 EXTRA_COLLIDERS=None
+# Optional per-collider outer thickness by name fragment (R95: the round shield
+# 'VikingShiel' 0.02 m keeps the cape off its inner face). Empty = 0.004 for all.
+COLLISION_THICKNESS={}
 
 def rigid(a,b):
     ac=a.mean(axis=0);bc=b.mean(axis=0);u,d,vt=np.linalg.svd((a-ac).T@(b-bc))
@@ -78,7 +81,7 @@ def main():
     def enable(o,kind):
         if o.name not in collection.objects:collection.objects.link(o)
         m=o.modifiers.new('R89 actual enabled cloth collision','COLLISION');m.show_viewport=m.show_render=True
-        o.collision.thickness_outer=.004;o.collision.thickness_inner=.002;o.collision.cloth_friction=.15
+        o.collision.thickness_outer=next((v for k,v in COLLISION_THICKNESS.items() if k in o.name),.004);o.collision.thickness_inner=.002;o.collision.cloth_friction=.15
         o.collision.use_culling=False
         o.hide_render=False;o.hide_set(False)
         colliders.append(dict(name=o.name,kind=kind,vertices=len(o.data.vertices)))
