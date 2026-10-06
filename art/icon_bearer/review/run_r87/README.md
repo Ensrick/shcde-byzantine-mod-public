@@ -2,7 +2,7 @@
 
 Author: "Excellent, next!" (2026-10-05, after the R86 walk). The Bedouin healer carrier RUNS on an
 ordinary move (state 101) and walks only with a walk flag (`art/hoplite/CARRIER_BEDOUIN_HEALER.md`), so the
-run is the gait seen most. Status: **3D review candidate, author review pending.** No sprites or game files.
+run is the gait seen most. Status: **R87 REJECTED by the author 2026-10-05; current candidate is R88 below.** No sprites or game files.
 
 ## Choices
 
@@ -66,3 +66,36 @@ down at the back swing), banners sway. Author review pending.
 
 Open: the 4.15 m stride vs the game's travel per run cycle (runtime travel matching, open for the Hoplite
 too); the carrier doc estimates ~1.2 s per healer run cycle, the art follows the Hoplite's approved 0.9 s.
+
+## R88 (after the author's R87 rejection)
+
+Author on R87, 2026-10-05: "Body upright and banner upright while running isn't working. Have him carry the
+banner at an angle such that it wouldn't risk getting the butt of it stuck on the ground while he moves, and
+lean forward while running. Use the sprint animations so it doesn't look like he's frolicking. The jog is
+terrible." Status: **3D review candidate, author review pending.**
+
+Changes (spec `icon_bearer_run_r88` in `build_walk_r86.py`):
+1. Sprint_Loop at its own 0.667 s (20 frames at 30 fps), not slowed to 0.9 s.
+2. The donor's own sprint posture kept (it leans 41.49 deg; R87 straightened it to 6), eased
+   to a 25 deg lean with the eyes up ahead (gaze -8 deg); spine and neck keep all of the donor's motion.
+3. Standard tipped 30 deg top-forward; the butt trails behind and stays 95-289 mm
+   off the ground. Fist 8 cm further out and 4 cm higher than the walk carry so the tipped pole clears the forearm.
+4. Sword: the sprint's knee drive rises to hip height, through a low blade (rejected body builds `.bak.v1`-`.bak.v4`
+   in `D:/CodexArtReviews/icon_bearer_run_r88/`). Right arm abducted 20 deg, shoulder 30 / elbow 60 deg flexion,
+   15 percent of the donor's arm swing: carried out to his right side and forward, lowest point 0.74 m.
+5. Cape: R87e's run inputs (banner headwind, air drag 10, scabbard collider).
+
+Candidate `D:/CodexArtReviews/icon_bearer_run_r88/icon_bearer_run_r88_LOCAL.blend`, SHA-256 `fc83c15a1ceffdceb11d55a7408f71b8e5fe8262b6e80851c33241868ef0a1ab`;
+loop frames 121-141; media `run_review.gif`, `run_sheet_*.png`.
+
+| Check | Result |
+|---|---|
+| Feet | drift 0.0 mm, pelvis drop 5.1 mm, stride 4.147 m a cycle |
+| Left grip | wrist 0.7-7.81 deg (kit measure) |
+| Sword vs body, legs, feet, sleeve, head, helmet, beard, lamellar | 0 at all 32 samples |
+| Pole vs left sleeve cuff | at most 36 triangle pairs, 12 of 32 samples (cuff beside the gripping fist) |
+| Cape vs body and gear, 11 sampled frames | 0, except 18 pairs with the right sleeve at frame 141, the seam frame outside the shown loop |
+| Cape self-contact | at most 52 raw pairs |
+| Loop seam | cape 34.9 mm RMS vs 31.41 mm frame step; banners 2.3-3.6 mm |
+
+Visual review (agent): all 80 frames opened (four views x 20). Author review pending.

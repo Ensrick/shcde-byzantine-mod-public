@@ -36,6 +36,14 @@ SPECS = {
     'icon_bearer_run_r87': dict(clip='Sprint_Loop', cycle_frames=27, prefix='IB_R87_Run_', action='IB_R87_Raised_Standard_Run',
                                 keep={'core': 1.0, 'legs': 1.0, 'spine': 0.6, 'neck': 0.4, 'arm_r': 0.4, 'arm_l': 0.0}, lean=8.0,
                                 arm_r_lift=(5.0, 35.0)),   # shoulder, elbow flexion (deg): sword clear of the ground
+    # R88 run (author on R87, 2026-10-05: upright body and banner "isn't working"; lean forward; banner at an angle so
+    # the butt cannot catch the ground; "Use the sprint animations so it doesn't look like he's frolicking"):
+    # Sprint_Loop at its own 0.667 s (20 frames), the donor's sprint posture eased to a 25 deg lean with the eyes
+    # up ahead, the standard tipped 30 deg top-forward so the butt trails behind and up.
+    'icon_bearer_run_r88': dict(clip='Sprint_Loop', cycle_frames=20, prefix='IB_R88_Run_', action='IB_R88_Leaning_Sprint',
+                                keep={'core': 1.0, 'legs': 1.0, 'spine': 1.0, 'neck': 1.0, 'arm_r': 0.15, 'arm_l': 0.0},
+                                posture='donor', lean=25.0, gaze=-8.0, tilt=30.0, arm_r_lift=(30.0, 60.0), arm_r_abduct=20.0,   # hand up and out: clear of the knee drive
+                                fist_offset=(0.08, 0.0, 0.04)),   # fist 8 cm out, 4 cm up: the tipped pole clears the forearm
 }
 SPEC = SPECS[OUT.name]; CLIP = SPEC['clip']; PFX = SPEC['prefix']
 BODY = OUT / (OUT.name + '_BODY.blend')
@@ -106,7 +114,10 @@ times = [first + (last - first) * k / SAMPLES for k in range(SAMPLES)]
 donor = b1.sample(ctx, raw, times)
 seam_deg = b1.pose_angle(b1.sample(ctx, raw, [first])[0], b1.sample(ctx, raw, [last])[0])
 ref = donor[b1.closest_to_mean(donor)]
-pres, upright = b1.upright_full(ctx, ref, chain_rot)
+if SPEC.get('posture') == 'donor':      # keep the donor's own spine/neck (its sprint drive); lean eased below
+    b1.apply_pose(ctx, ref); pres, upright = {}, {'mode': 'donor posture', 'lean_before': round(b1.lean_deg(rig), 2), 'gaze_before': round(b1.gaze_pitch_deg(rig), 2)}
+else:
+    pres, upright = b1.upright_full(ctx, ref, chain_rot)
 posture = b1.posture_from(ref, pres, arms=arm_q)
 layered = [b1.layer(p, ref, posture, KEEP) for p in donor]
 
@@ -127,10 +138,12 @@ def ground_speed(poses, plant_height=0.02):            # as art/icon_bearer/ib_w
 speed = ground_speed(layered)
 locked, lock = b1.lock_feet(ctx, layered, step_world=(0.0, speed, 0.0), cyclic=True, ease=3, plant_height=0.02)
 if SPEC['lean'] is not None:            # forward lean of the torso (spine only), gaze kept at the alert's
-    locked = [b1.set_lean(ctx, p, SPEC['lean'], alert_gaze) for p in locked]
+    locked = [b1.set_lean(ctx, p, SPEC['lean'], SPEC.get('gaze', alert_gaze)) for p in locked]
 if SPEC['arm_r_lift']:                 # right arm: forward shoulder lift and elbow flexion about the side axis
     def lift(pose):
         b1.apply_pose(ctx, pose)
+        if SPEC.get('arm_r_abduct'):   # out to his right (-X): about +Y in armature space
+            b1.rotate_local(rig, 'upperarm_r', Vector((0.0, 1.0, 0.0)), math.radians(SPEC['arm_r_abduct']))
         b1.rotate_local(rig, 'upperarm_r', b1.LAT, -math.radians(SPEC['arm_r_lift'][0]))
         b1.rotate_local(rig, 'lowerarm_r', b1.LAT, -math.radians(SPEC['arm_r_lift'][1]))
         return b1.capture(rig)
@@ -141,11 +154,12 @@ def chest(pose):
     b1.apply_pose(ctx, pose); return mw @ rig.pose.bones['spine_03'].matrix
 def point(pose, bone):
     b1.apply_pose(ctx, pose); return mw @ rig.pose.bones[bone].head
-grip_local = chest_alert.inverted() @ (S_alert.translation + FIST)
+grip_local = chest_alert.inverted() @ (S_alert.translation + FIST + Vector(SPEC.get('fist_offset', (0.0, 0.0, 0.0))))
 UP_POLE = Matrix.Translation((0.0, 0.0, SLIDE))       # standard origin above the fist (pole axis is local Z)
 swing_src = [b1.layer(p, ref, posture, dict(KEEP, arm_l=1.0)) for p in donor]
 rel = np.array([-(point(p, 'hand_l') - point(p, 'spine_03')).y for p in swing_src]); rel -= rel.mean()
-frames = [Matrix.Translation(chest(p) @ grip_local + Vector((0.0, -SWING_L * float(rel[k]), 0.0))) for k, p in enumerate(locked)]
+TILT = Matrix.Rotation(math.radians(SPEC.get('tilt', 0.0)), 4, (1.0, 0.0, 0.0))   # + tips the top forward (-Y)
+frames = [Matrix.Translation(chest(p) @ grip_local + Vector((0.0, -SWING_L * float(rel[k]), 0.0))) @ TILT for k, p in enumerate(locked)]
 poses, reps, first_pass = ib.smooth_left(ctx, locked, frames)
 std_frames = [F @ UP_POLE for F in frames]           # where the standard itself goes
 
@@ -176,10 +190,12 @@ for k, (p, F, S) in enumerate(zip(poses, frames, std_frames)):
     hits = {f'{a}|{b}': overl(a, b) for a, b in [('IB_Spathion', 'Male_Peasant_Legs'), ('IB_Spathion', 'Male_Peasant_Feet'),
             ('IB_Spathion', 'Male_Peasant_Body'), ('IB_Icon_Standard', 'Male_Peasant_Arms'), ('IB_Icon_Standard', 'Male_Peasant_Legs'),
             ('IB_Icon_Standard', 'Male_Peasant_Body'), ('IB_Icon_Standard', 'IB_Varangian_Lamellar_Torso'),
-            ('IB_Icon_Standard', 'Byzantine_Padded_Sleeve_L'), ('IB_Icon_Standard', 'IB_Helmet10_shell'), ('IB_Spathion', 'Byzantine_Padded_Sleeve_R')]}
+            ('IB_Icon_Standard', 'Byzantine_Padded_Sleeve_L'), ('IB_Icon_Standard', 'IB_Helmet10_shell'), ('IB_Spathion', 'Byzantine_Padded_Sleeve_R'),
+            ('IB_Icon_Standard', 'Male_Peasant_Feet'), ('IB_Standard_Ornaments', 'IB_Helmet10_shell'), ('IB_Standard_Ornaments', 'IB_Helmet10_plume'),
+            ('IB_Spathion', 'CC0_Head_Only'), ('IB_Spathion', 'IB_Helmet10_shell'), ('IB_Spathion', 'IB_CC0_Black_Beard'), ('IB_Spathion', 'IB_Varangian_Lamellar_Torso')]}
     rows.append({'sample': k, 'wrist_l_deg': round(b2.wrist_bend(ctx, 'l'), 2), 'roll_about_pole_deg': round(roll, 2),
                  'mount_point_error_mm': round(pos_err * 1000, 3), 'mount_axis_error_deg': round(axis_err, 3), 'alert_wrist_l_deg': round(alert_wrist_l, 2),
-                 'butt_clearance_mm': round((S.translation.z + butt_local - b1.GROUND_Z) * 1000, 1),
+                 'butt_clearance_mm': round(((S @ Vector((0.0, 0.0, butt_local))).z - b1.GROUND_Z) * 1000, 1),
                  'sword_low_z_m': round(tip, 3), 'overlaps': {h: n for h, n in hits.items() if n},
                  'lowest_mm': b1.lowest_mm(ctx, p)})
 print('## R86 samples', json.dumps(rows[:4]), flush=True)
@@ -245,7 +261,7 @@ sc['review_stage'] = OUT.name + ', body stage (no cloth yet)'
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(BODY), compress=True)
 elbow = b3.elbow_path(ctx, poses, side='l')
-rep = {'stage': 'body', 'stem': OUT.name, 'prefix': PFX, 'lean_deg': SPEC['lean'], 'arm_r_lift_deg': SPEC['arm_r_lift'], 'source_scene': str(SOURCE), 'source_sha256': SOURCE_SHA, 'body_file': BODY.name, 'body_sha256': sha(BODY),
+rep = {'stage': 'body', 'stem': OUT.name, 'prefix': PFX, 'lean_deg': SPEC['lean'], 'gaze_deg': SPEC.get('gaze'), 'standard_tilt_deg': SPEC.get('tilt', 0.0), 'fist_offset_m': SPEC.get('fist_offset'), 'posture_mode': SPEC.get('posture', 'alert'), 'arm_r_lift_deg': SPEC['arm_r_lift'], 'arm_r_abduct_deg': SPEC.get('arm_r_abduct'), 'source_scene': str(SOURCE), 'source_sha256': SOURCE_SHA, 'body_file': BODY.name, 'body_sha256': sha(BODY),
        'action': walk.name, 'socket_action': PFX + 'Standard_Socket', 'fastener_actions': [PFX + 'Fastener_' + n for n in FAST],
        'frames': {'lead_in': [1, WALK0], 'walk': [WALK0, END], 'cycle_frames': CYCLE_FRAMES, 'cycles': CYCLES, 'samples_per_cycle': SAMPLES, 'fps': 30},
        'donor': {'asset': str(LIB.relative_to(ROOT)), 'sha256': LIB_SHA, 'author': 'Quaternius', 'license': 'CC0 1.0', 'clip': clip.name,

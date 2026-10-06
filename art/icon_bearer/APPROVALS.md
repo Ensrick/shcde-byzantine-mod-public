@@ -23,7 +23,8 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 | Attack 3 | NOT NEEDED (author 2026-10-05: "Two attacks will be enough") | | | |
 | Blessing | NOT NEEDED (author 2026-10-05: "He has an aura he's not healing like the healer") | | | |
 | Walk: raised standard one-handed, drawn sword, cape and banner cloth | 3D-APPROVED 2026-10-05 ("Excellent, next!") | R86 `icon_bearer_walk_r86_LOCAL.blend` 9be13287 | review/walk_r86/README.md | cape loop seam 31 mm RMS at the hem, shown before the verdict and not raised |
-| Run: Sprint_Loop at 0.9 s, raised standard, sword forward | PROPOSED 2026-10-05, author review pending | R87e `icon_bearer_run_r87e_LOCAL.blend` 27c7456c | review/run_r87/README.md | cape gets headwind + air drag 10 + scabbard collider (R85W inputs alone do not loop); stride vs game travel open |
+| Run: Sprint_Loop at 0.9 s, raised standard, sword forward | REJECTED 2026-10-05 ("Body upright and banner upright while running isn't working ... so it doesn't look like he's frolicking") | R87e `icon_bearer_run_r87e_LOCAL.blend` 27c7456c | review/run_r87/README.md | cape gets headwind + air drag 10 + scabbard collider (R85W inputs alone do not loop); stride vs game travel open |
+| Run R88: native-speed sprint, 25 deg lean, standard tipped 30 deg forward, sword out to the right | PROPOSED 2026-10-05, author review pending | R88 `icon_bearer_run_r88_LOCAL.blend` fc83c15a | review/run_r87/README.md (R88 section) | pole grazes the left cuff; stride vs game travel open |
 | Relaxed idle, 3 deaths | REVIEW, old outfit | 2026-09-27 brass builds | installed art 0.1.18; never re-reviewed on the current outfit and cloth | |
 
 DESIGN.md still lists the Healer as the carrier, which has no melee states, so the attacks
