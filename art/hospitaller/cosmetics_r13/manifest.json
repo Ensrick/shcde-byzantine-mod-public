@@ -1,0 +1,673 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "7e2a2ad94a4740a8ba588f0c917694f8f3f0dee8",
+  "scope": "Gold helm to the base and around actual eye slits; remove diamonds/hanging rein decorations; four small round bridle junction fittings; preserve five neck clasps, all cloth and shields, and riding pose.",
+  "inputs": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/crusader_cosmetics_bank_r12.blend",
+      "sha256": "b9b4c4ae7c332e3ed14251bd4e647502bda807ff02c50bfc9701eb7049fd1517",
+      "bytes": 256297031
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/crusader_helm_junctions_r13.blend",
+      "sha256": "e1390a7c5b146c3efea04e566cd29f21e72379ea84b3d9ab7ad1971b3401e796",
+      "bytes": 256480102
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/details/render_receipt.json",
+      "sha256": "5c1fe26543d8c25371e3b8749a23585a3e6893791b8663e42e9244fad674b5cc",
+      "bytes": 3829
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/details/tinted/red_gold_helm.png",
+      "sha256": "048ea0100ad263bdde3721b2238ec99372728ac3092e4cf78acd354045cb278b",
+      "bytes": 437200
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r12/light-g/review-cpu/details/tinted/red_gold_neck.png",
+      "sha256": "04f986ed16e8a2fbc2f4226a784cb96e26b4b4adc32e8d0f996a3dc09e215db0",
+      "bytes": 362831
+    },
+    {
+      "path_base": "palette_repo",
+      "path": "output/team-color-audit/native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "system_font",
+      "path": "segoeui.ttf",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+      "bytes": 960076
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/build.py",
+      "sha256": "4849632202c8ae57ced5e522642d77c5c7d83409b67b472be610d6efa987cfd3",
+      "bytes": 9822
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/changes.md",
+      "sha256": "3b87b4714399972bc81a643488372a6d3e40a12e67931fbd8f4dae1b22e1844b",
+      "bytes": 664
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/compose.py",
+      "sha256": "849b443e658eb008ea64a22a140924bbbbfaeb1e6a1222e1e714c6e00459f451",
+      "bytes": 5663
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/DESIGN.md",
+      "sha256": "d3f9d3a0109a3f68c862204618ae42cf8e9cd5f6c6b10be62359c9a902407512",
+      "bytes": 1342
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/inspect_scene.py",
+      "sha256": "ca7bb3faa440a0461f1880d09f0370b141dab4391481a0a2202095f678401ac1",
+      "bytes": 1989
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/README.md",
+      "sha256": "4cf7b017de7637aae2158c58120262f12f699209e5ceadf378f0c4e1e7c9d9f9",
+      "bytes": 4410
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/render.py",
+      "sha256": "1f25dba1d43d61714474c37cdec376f018be9f3ef607cb4bc404ea173e5630d1",
+      "bytes": 5346
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/test_eye_rims.py",
+      "sha256": "0044c745545da8fce05fa8ed6b49a90dd3f5cb7d53a179acec81b315129187fc",
+      "bytes": 1925
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/verify.py",
+      "sha256": "ac50868539df92396b7a7e7e08d96461b1c14a3b57cd190e421e9713795df338",
+      "bytes": 8172
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/compose.py",
+      "sha256": "2ac9533f8452cdea96c5a6178ec5f03af6198248880ed6f972198783dda99271",
+      "bytes": 6228
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/render.py",
+      "sha256": "7ba2791b4f981fece0f54fd44324ab6850ef8e158fa4a97d7264466c57154466",
+      "bytes": 6516
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/manifest.json",
+      "sha256": "b8c1700694063ea8f9a5a45c21719a8ae5cdccbf1afe537d8f6913400d006337",
+      "bytes": 43221
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r3/manifest.json",
+      "sha256": "0528b359cdc55516e2a1a65841c39f3e99ed151eb8b1bea39594599b2dce535a",
+      "bytes": 6709
+    }
+  ],
+  "tools": [
+    "art/hospitaller/cosmetics_r13/build.py",
+    "art/hospitaller/cosmetics_r13/compose.py",
+    "art/hospitaller/cosmetics_r13/inspect_scene.py",
+    "art/hospitaller/cosmetics_r13/render.py",
+    "art/hospitaller/cosmetics_r13/test_eye_rims.py",
+    "art/hospitaller/cosmetics_r13/verify.py"
+  ],
+  "reused_helpers": [
+    "art/hospitaller/cosmetics_r12/appearance.py",
+    "art/hospitaller/cosmetics_r12/gear.py",
+    "art/hospitaller/cosmetics_r12/compose.py::tint"
+  ],
+  "blender_version": "5.2.0 LTS fbe6228777e7",
+  "python_version": "Bundled workspace Python; Pillow 12.3.0",
+  "render_parameters": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "threads": 4,
+    "samples": 32,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "inherited_lights": true,
+    "paired_beauty_masks": 15,
+    "team_shader": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)",
+    "native_density_reference": "art/hospitaller/mounted_barding_r3/manifest.json",
+    "native_pixels_per_metre": 57.37
+  },
+  "preservation": {
+    "source_meshes_exact": 90,
+    "source_world_and_evaluated_delta_m": 0,
+    "rig_delta": 0,
+    "derived_helmet_geometry_delta_m": 0,
+    "allowed_source_material_change": "Five neck clasps choose the existing gold material instead of steel; positions/shape unchanged.",
+    "unpacked_file_images": 0,
+    "source_sha_unchanged": true
+  },
+  "semantic_checks": {
+    "anterior_eye_rims": 2,
+    "edges_per_eye": 8,
+    "mask_samples": 48,
+    "minimum_rim_mask": 1,
+    "base_stem_mask": 1,
+    "nonfront_faces_excluded_from_gold": 111,
+    "original_metal_maps_preserved": [
+      "Metallic",
+      "Roughness",
+      "Normal",
+      "Specular IOR Level"
+    ],
+    "new_studs": 4,
+    "stud_diameter_m": 0.014,
+    "source_skin_weights_exact": true,
+    "stud_center_to_posed_source_vertex_m": [
+      0.0027499981224536896,
+      0.002749994397163391,
+      0.0027499981224536896,
+      0.002750001847743988
+    ],
+    "appearance_choices_checked": 108,
+    "diamonds_hidden_all_choices": true,
+    "original_helmet_retained_hidden": true
+  },
+  "tests": {
+    "eye_rim_topology_cases": 3,
+    "known_bad_cases_rejected": 2,
+    "case_names": [
+      "Two closed anterior rims with branched inset candidates",
+      "Missing rim edge",
+      "Extra closed opening"
+    ]
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "DEFERRED",
+      "measurement": {
+        "fresh_source_evaluated_drift_m": 0,
+        "inherited_R12_kite_hand_board_pairs": 20,
+        "inherited_R12_kite_hand_full_pairs": 33,
+        "inherited_R12_heater_hand_board_pairs": 0,
+        "inherited_R12_heater_hand_full_pairs": 14,
+        "inherited_R12_cataphract_kite_hand_board_pairs": 0,
+        "inherited_R12_cataphract_kite_hand_full_pairs": 0
+      },
+      "scope": "R12 static contacts are historical, not rerun. Riding/garment/shield fit remains deferred. Round-stud centers are 2.75 mm from copied source vertices; not a whole-contact certificate."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "PRESERVATION_ONLY",
+      "measurement": {
+        "rig_matrix_rest_and_scale_delta": 0
+      },
+      "scope": "Original rig preserved exactly; absolute source bone-length/scale eligibility was not requalified."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Joint limits",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "NOT_APPLICABLE_CURRENT_CHANGE",
+      "measurement": {
+        "authored_frames": 0
+      },
+      "scope": "No motion or new keyframes."
+    },
+    {
+      "name": "Loop seam",
+      "status": "NOT_APPLICABLE_CURRENT_CHANGE",
+      "measurement": {
+        "authored_loops": 0
+      },
+      "scope": "No new animation loop."
+    },
+    {
+      "name": "Balance",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static cosmetic correction; source pose/geometry preserved, not an anatomy/contact/motion pass."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "PASS_SCOPED",
+      "measurement": {
+        "red_blue_tints": 30,
+        "formula_errors": 0,
+        "alpha_errors": 0,
+        "zero_mask_RGB_errors": 0,
+        "native_helmet_mask_nonzero_values": 0
+      },
+      "scope": "Existing cloth assignments preserved. All new metal remains un-tinted; native red/blue sheets inspected. Not a full mounted sprite-mask audit."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "PASS_SCOPED",
+      "measurement": {
+        "native_pixels_per_metre": 57.37,
+        "metal_pixels_per_helmet": 356,
+        "opaque_metal_pixels_per_helmet": 299,
+        "visible_any_channel_at_250_before_gold": 1,
+        "visible_any_channel_at_250_after_gold": 1,
+        "visible_near_white_pixels_after_gold": 0,
+        "visible_any_channel_at_250_steel": 0,
+        "native_steel_pixel_error": 0
+      },
+      "scope": "Four isolated static Cycles helmets at native density; any-alpha-visible pixels counted, one single-pixel glint, no white blocks. Not complete horse/fittings atlas shine coverage."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "NOT_APPLICABLE_CURRENT_CHANGE",
+      "measurement": {
+        "native_helmet_proofs": 4
+      },
+      "scope": "Static readability visually inspected. No ready/hit frames or six-of-eight action test; registry animation-tip gate remains a proposal."
+    },
+    {
+      "name": "Frame budget",
+      "status": "NOT_APPLICABLE_CURRENT_CHANGE",
+      "measurement": {
+        "exported_frames": 0
+      },
+      "scope": "No sprite export/packer/runtime."
+    }
+  ],
+  "receipts": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/build_receipt.json",
+      "sha256": "e780cfb44e05bc9810db901b0226330b93774ccee293db89c54f65c5af772db6",
+      "bytes": 3561
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/verify.json",
+      "sha256": "5a153f809f65b7c38132a0231d2bdc3a8def04ef1340ddc2a4a89fc5e8ecaaac",
+      "bytes": 1249
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/compose_receipt.json",
+      "sha256": "10cbd676f2c9154a8f4596438e04b7d5dce717dae108f77efd99f5e266254545",
+      "bytes": 2172
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/render_receipt.json",
+      "sha256": "1de9947731c538bc3d355e98958110a603bcf129a81a0604d676b08231ebbb29",
+      "bytes": 2505
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/tint_checks.json",
+      "sha256": "671bb96f39ee8125fab1311eebb8c65cdc44f2033b1fc3ae516c0d27dbf46be6",
+      "bytes": 12602
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_before_final/render_receipt.json",
+      "sha256": "f56c23f190214ec9ce6ed02b896b2ef6c1cb3927c59a8b69cc6917a3bb6ff250",
+      "bytes": 2057
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_before_final/tint_checks.json",
+      "sha256": "40ea0c1adc283cd08c9a1dd91d8a5041485e6c28bb55bf2624af45dfa23ee4b0",
+      "bytes": 2333
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_after/render_receipt.json",
+      "sha256": "acc0186dd44afc1f75e3df8697584d60208835674e08380ff1e7082d6cbba580",
+      "bytes": 2057
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_after/tint_checks.json",
+      "sha256": "cce3bfd0e55c5b3fbff9a5733329bafafb8a43cfbb0d96550e52eef171a6e5dc",
+      "bytes": 2333
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/inspection.json",
+      "sha256": "571b36246233247f9e2150d4d2e89b4afa807576d34e81b104e045f53335aac9",
+      "bytes": 779506
+    }
+  ],
+  "render_proofs": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_helm_back.png",
+      "sha256": "9a21934b1e31e7930f548c63ea2b4dc3cd12799ce030d109a3ec3800213f7146",
+      "bytes": 28973
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_helm_front.png",
+      "sha256": "d4ad7925ebff56505915a6aa50d64eda7a62fc0ad62228aec3a4efd53251200d",
+      "bytes": 37428
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_helm_profile.png",
+      "sha256": "8c58cad82069fc6c6dae7cda4bb52c83d30bd49b66cccfe17132b478cba10acc",
+      "bytes": 33987
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_helm_quarter.png",
+      "sha256": "d3d197902963b5eb2c26c480482e6509b005c6903f3fe83f92e7c9bd235e2baa",
+      "bytes": 34458
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_helm.png",
+      "sha256": "5895a34d6b9483f10f70040c76540018f7f9b1ff4cbb654b4fd3982b3d55814c",
+      "bytes": 34186
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_mounted.png",
+      "sha256": "c2b2c3a5c8d3a3047f0b1af50257dadbd00d59ea890e486bc1fffb62259435e6",
+      "bytes": 65035
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_neck_front.png",
+      "sha256": "7412fb76bc5afc0b6a08237c8c48be5183c2481b100ea27fcdf4d7a7f9919b52",
+      "bytes": 66813
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_neck_other.png",
+      "sha256": "b5a209e35c396d3f1a0309ce79c43035324a526e5a824ee7a0971dac97e3ec9d",
+      "bytes": 59027
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_gold_neck.png",
+      "sha256": "c548eaaa6d4a00fcd52397ef72ed388b3d847cb143d082bf8d6b1047b8ea68fa",
+      "bytes": 61779
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_steel_helm.png",
+      "sha256": "c92ee9513dafa45057e576a6d6f0fc8f2c18cd7bfb2c286cb600ee8a9ff70008",
+      "bytes": 34186
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/mask_steel_neck.png",
+      "sha256": "73fd8933bf74e34eecff61794e48870752fd2886566e76127a509c2f16ec3380",
+      "bytes": 61779
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_helm_back.png",
+      "sha256": "eca62ed8ba115c394efe3684b9d7984d90cde3960a8b703583852a9070dcee9e",
+      "bytes": 387644
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_helm_front.png",
+      "sha256": "f5676f1e76ec8d32cd8903a98278bf7c464f5086ff1a766d359931e28a57ca64",
+      "bytes": 531159
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_helm_profile.png",
+      "sha256": "cb98185e562f008f4ddd02922497791ffe7bd3de8f1b99474d5f100be17e7d9a",
+      "bytes": 377839
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_helm_quarter.png",
+      "sha256": "522f744fd9a55734b230bc3b8b7606034a29e008164710507152b7575e92b4ae",
+      "bytes": 445300
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_helm.png",
+      "sha256": "3c3e0f28dc9ea8f63cbee48e4b7866625af9577c5afe5e942126f2cff4f3ae3e",
+      "bytes": 472089
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_mounted.png",
+      "sha256": "10a0f7511e767fbc5dbf26c8f1bb1dcfc0a963e75160809bede67b51f01603a6",
+      "bytes": 272314
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_neck_front.png",
+      "sha256": "647e940222eaad377f59e8b04d97e18c680601d85718690ba9a7cad8831e2039",
+      "bytes": 417894
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_neck_other.png",
+      "sha256": "d9f5083b1bf4b3bbc6b6e58250b715270ee4ebae770d6d3479cb003c885370a2",
+      "bytes": 445634
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_gold_neck.png",
+      "sha256": "5fdacf5149b222302f22c2f6e511e9faa9a698b23c7b0dc60716bc6aa47b4a5d",
+      "bytes": 423504
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_steel_helm.png",
+      "sha256": "d530370c88efd4e2e65dbc88dd34ec78e1788207c358f0efa63c419102db7a1f",
+      "bytes": 454896
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/review/neutral_steel_neck.png",
+      "sha256": "08deb19d14ee304159bacf7272f0a730dd0d645555f7b3d835080774bebb415b",
+      "bytes": 421397
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_before_final/mask_gold_native.png",
+      "sha256": "f86483c7f2ad9f7e3b7e144c7833b2747920b3adf6deaa6b41be32eae74ea46c",
+      "bytes": 2664
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_before_final/mask_steel_native.png",
+      "sha256": "46848d8b1ab9395d2b0c707f2ed635ce9a7dd0d11a7612f636b2b0787a58d563",
+      "bytes": 2664
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_before_final/neutral_gold_native.png",
+      "sha256": "5fe68c2e10df092a1a0a6bf6ba930e5446bc63665fdad1b859139b12bb888b2b",
+      "bytes": 3793
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_before_final/neutral_steel_native.png",
+      "sha256": "7e1c2f19e98f0ea165d79a24d970ddf01293abd601ad8fdf9bb857d34714467e",
+      "bytes": 3755
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_after/mask_gold_native.png",
+      "sha256": "8bf09fa5eece3f549ebfe387f5b370f53e954dd36296836f17718642bbb9f35e",
+      "bytes": 2658
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_after/mask_steel_native.png",
+      "sha256": "8c49aaf62ff71d6bd5358a45b26ebfff72062056dea5fceab35cbef7c7af10d4",
+      "bytes": 2658
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_after/neutral_gold_native.png",
+      "sha256": "49947d78aad4267951bca225ab0080eb751cc86a89c230414b178ce50dfed562",
+      "bytes": 3796
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/native_after/neutral_steel_native.png",
+      "sha256": "14a6f94ef67c844eba1483a2b5e9b395088eda39e3b13f370baa388aaa228730",
+      "bytes": 3749
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Helm_Trim_R13.png",
+      "sha256": "a451b855d3c4c50b4fead6fccf7516a87399fccc58d039a4c0657d91f761b13e",
+      "bytes": 740470,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Bridle_Junctions_R13.png",
+      "sha256": "71fad7b6d455dd3c0f990729735efefe1b801bfa5ab41c8a34a151e226e9dda0",
+      "bytes": 676333,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mounted_Fittings_R13.png",
+      "sha256": "cd15e1e66e04adc407ebb0a1cadee109f580aee8b2dfc355b8f158fdfe451d9f",
+      "bytes": 269905,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Helm_Native_R13.png",
+      "sha256": "8771befb72ee884cc1ce2d5501d997a0446a41d707cbe6eb67e0fe0963dd6101",
+      "bytes": 16357,
+      "visually_inspected": true
+    }
+  ],
+  "native_metal_readonly_audit": [
+    {
+      "folder": "native_before_final",
+      "filename": "neutral_steel_native.png",
+      "visible_pixels": 356,
+      "any_channel_250": 0,
+      "near_white": 0,
+      "mask_nonzero": 0
+    },
+    {
+      "folder": "native_before_final",
+      "filename": "neutral_gold_native.png",
+      "visible_pixels": 356,
+      "any_channel_250": 1,
+      "near_white": 0,
+      "mask_nonzero": 0
+    },
+    {
+      "folder": "native_after",
+      "filename": "neutral_steel_native.png",
+      "visible_pixels": 356,
+      "any_channel_250": 0,
+      "near_white": 0,
+      "mask_nonzero": 0
+    },
+    {
+      "folder": "native_after",
+      "filename": "neutral_gold_native.png",
+      "visible_pixels": 356,
+      "any_channel_250": 1,
+      "near_white": 0,
+      "mask_nonzero": 0
+    }
+  ],
+  "comparison": {
+    "matched_R12_views": [
+      "helm",
+      "neck"
+    ],
+    "geometry_frame_lights_and_camera_preserved": true,
+    "native_steel_pixels_identical": true,
+    "recipe_note": "Details render predates the optional native-mode entry added to the same recipe; detailed job logic/cameras unchanged. Native-mode receipts record actual 300x300 images."
+  },
+  "rights": {
+    "new_downloads_or_ai_images": 0,
+    "source": "Existing private packed R12 composite, with R12/CREDITS provenance retained.",
+    "limitations": "Purchased rider private-use provenance and Kenchoo horse noncommercial limits retained; no public licensed binary redistribution approval."
+  },
+  "rounds_on_same_defect": 1,
+  "local_iteration_notes": "Bounds-only eye candidates included inset wall edges; build stopped before saving. Two closed anterior eight-edge components now identify rims. Incomplete/extra loops reject; failed private trial retained. Round studs use copied actual source skin weights, not world-free plates. Static binding is not a gait review.",
+  "deferred": [
+    "Author review of this cosmetic correction",
+    "Riding stance/garment/saddle/stirrup/boot and reins/hand contacts",
+    "Shield grip, board and riding-arm fit",
+    "New fitting motion and horse gaits",
+    "All animation, sprite export, installation and in-game acceptance"
+  ],
+  "verdict": null,
+  "installed": false
+}

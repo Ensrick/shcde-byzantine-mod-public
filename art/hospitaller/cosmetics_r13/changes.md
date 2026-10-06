@@ -1,0 +1,5 @@
+- PROPOSED: gold helm face trim reaches the base and outlines both actual eye slits.
+- Removed all 14 selectable diamonds; no hanging ornaments; four round bridle junction fittings with source skin weights; five neck clasps retained.
+- Fresh-open: 90 source meshes exact, world/evaluated/rig drift 0; 108 options checked; 48 rim samples covered; three negative/positive topology tests.
+- Cycles/native tint: 11 close/context pairs and four native helmet pairs; steel pixels identical; four review sheets inspected.
+- Riding pose, shield geometry/grips, team dye and original black unchanged; riding/contact/motion, author approval and installation remain pending.

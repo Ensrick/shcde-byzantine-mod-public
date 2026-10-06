@@ -26,9 +26,9 @@ in-game test. One command builds each cape action:
 | Riding shot, rear-right | [R97](review/cape_rear_right_r97/README.md) | Approved: "Excellent! Next?" (batch of four) |
 | Riding shot, rear | [R98](review/cape_rear_r98/README.md) | Approved: "Excellent! Next?" (batch of four) |
 | Riding shot, rear-left | [R99](review/cape_rear_left_r99/README.md) | Approved: "Excellent! Next?" (batch of four) |
-| Riding shot, left | [R100](review/cape_left_r100/README.md) | Sent for review |
-| Riding shot, front-left | [R101](review/cape_front_left_r101/README.md) | Sent for review |
-| Standing shot, front-right | [R102](review/stand_front_right_r102/README.md) | Sent for review |
+| Riding shot, left | [R100](review/cape_left_r100/README.md) | Approved: "Excellent! next?" (after left, front-left riding and front-right standing) |
+| Riding shot, front-left | [R101](review/cape_front_left_r101/README.md) | Approved: "Excellent! next?" (after left, front-left riding and front-right standing) |
+| Standing shot, front-right | [R102](review/stand_front_right_r102/README.md) | Approved: "Excellent! next?" (after left, front-left riding and front-right standing) |
 | Standing shot, other seven aims | R102-R108, in progress | |
 | Relaxed idle / fidget | to do | |
 | Attentive / selected stance | to do | |
