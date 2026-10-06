@@ -1,0 +1,4 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=crlf
+fitted.json filter=lfs diff=lfs merge=lfs -text

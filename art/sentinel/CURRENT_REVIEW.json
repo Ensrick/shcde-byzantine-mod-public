@@ -1098,7 +1098,7 @@
     "actions": [
       "celebrate"
     ],
-    "status": "preparing",
+    "status": "proposed",
     "authority": "ANIMATION_CHECKLIST.json"
   },
   "upward_shooting": {
@@ -1921,5 +1921,12 @@
     "author_words": "Excellent! I like it. That should cover melee then. What's next?",
     "status": "author_approved",
     "scope": "Approval of the displayed complete R53 horizontal swing with the 75% axe. Together with R51 the author considers melee covered. Disclosed: 33.1 deg key step (R69 has 32.0), arm/body residual 0-66. Carrier block mapping, sprites, install and live acceptance remain separate."
+  },
+  "celebrate": {
+    "date": "2026-10-05",
+    "status": "proposed_pending_author_review",
+    "review": "review/celebrate_r54",
+    "design": "both arms up together (bow in left fist, right fist punch), phase 1 = R39, 4 = fists by the head, 12 = V",
+    "previews": "D:/CodexArtReviews/sentinel_celebrate_r54/ (native 155-entry table order)"
   }
 }
