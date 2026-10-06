@@ -21,7 +21,8 @@ if probe:
     sheet.save(OUT / 'probe_sheet.png'); print('probe sheet'); sys.exit(0)
 palette = tiles[0].quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
 q = [t.quantize(palette=palette, dither=Image.Dither.NONE) for t in tiles]
-duration = [30 if i % 3 != 2 else 40 for i in range(len(q))]          # 24 frames ~ 0.8 s: the game's walk cycle
+step = rr.get('step', 1)                                              # real time: 1000/30 ms per source frame
+duration = [round((i + 1) * step * 1000 / 30 / 10) * 10 - round(i * step * 1000 / 30 / 10) * 10 for i in range(len(q))]
 gif = OUT / 'walk_review.gif'; q[0].save(gif, save_all=True, append_images=q[1:], duration=duration, loop=0, disposal=1, optimize=False)
 with Image.open(gif) as im: decoded = [x.convert('RGB').copy() for x in ImageSequence.Iterator(im)]
 assert len(decoded) == len(frames)

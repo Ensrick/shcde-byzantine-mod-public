@@ -46,7 +46,8 @@ def camera(az, elev):
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat('-Z', 'Y').to_euler()
     scene.camera.data.type = 'ORTHO'; scene.camera.data.ortho_scale = 3.6
 a0, a1 = rep['frames']['review_cycle']
-frames = list(range(a0, a1))
+STEP = next((int(x.split('=', 1)[1]) for x in sys.argv if x.startswith('--step=')), 1)   # every Nth frame (long idles)
+frames = list(range(a0, a1, STEP))
 if '--probe' in sys.argv: frames = frames[::6]
 FR = OUT / ('probe' if '--probe' in sys.argv else 'frames'); FR.mkdir(exist_ok=True)
 for view, az, elev in VIEWS:
@@ -56,5 +57,5 @@ for view, az, elev in VIEWS:
         scene.render.filepath = str(FR / f'{view}_{i:03}.png'); bpy.ops.render.render(write_still=True)
     print('## R86 rendered', view, flush=True)
 (OUT / ('render_probe.json' if '--probe' in sys.argv else 'render_receipt.json')).write_text(json.dumps({
-    'candidate_sha256': rep['candidate_sha256'], 'frames': frames, 'fps': 30, 'views': {v: [az, el] for v, az, el in VIEWS},
+    'candidate_sha256': rep['candidate_sha256'], 'frames': frames, 'fps': 30, 'step': STEP, 'views': {v: [az, el] for v, az, el in VIEWS},
     'method': 'Cycles 8 samples, denoised, fixed seed; source production lights/materials, red team tint. Native cloth caches; no painted or generated motion.'}, indent=1))
