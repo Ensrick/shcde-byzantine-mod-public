@@ -37,7 +37,7 @@ from ib_common import b1
 SOURCE = Path('D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend')
 SOURCE_SHA = '8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53'
 OUT = Path(bpy.data.filepath).parent
-KIND = {'icon_bearer_death_arrow_r90': 'arrow', 'icon_bearer_death_melee_r90': 'melee'}[OUT.name]
+KIND = {'icon_bearer_death_arrow_r90': 'arrow', 'icon_bearer_death_melee_r90': 'melee', 'icon_bearer_death_melee_r91': 'melee'}[OUT.name]   # R91: melee head fix
 SRC = {'arrow': ROOT / 'art/hoplite/actions/death_physics_r2/death_back_arrow_phases.json',
        'melee': ROOT / 'art/hoplite/actions/death_physics_r4/death_forward_phases.json'}[KIND]
 UNIFORM = ROOT / 'art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend'
@@ -115,6 +115,26 @@ for j in range(n_ph):
                 if n.endswith('_' + s):
                     full[n] = Quaternion().slerp(idle[n].to_quaternion(), share).to_matrix().to_4x4()
     phases.append(full)
+
+# ---- melee head: author 2026-10-06, "the head seems to bend down and hit the ground first". In the source's forward
+# topple the neck folds 45-50 deg (phases 15-18) and the head lands ahead of the chest (phase 17: head 0.10 m, chest
+# 0.25 m off the ground). Cap the head's bend from the chest line during the topple, then ease to the source's resting
+# angle (27 deg) once the chest is down. Spread over neck_01 and Head; the ranged death is accepted as it is.
+HEAD_CAP = {13: 15.0, 14: 15.0, 15: 15.0, 16: 15.0, 17: 15.0, 18: 15.0, 19: 20.0, 20: 24.0} if KIND == 'melee' else {}
+head_fix = []
+for j, cap in HEAD_CAP.items():
+    full = phases[j - 1]
+    for n, pb in rig.pose.bones.items(): pb.matrix_basis = full[n]
+    bpy.context.view_layer.update()
+    P = rig.pose.bones; cy = P['spine_03'].matrix.col[1].xyz.normalized(); hy = P['Head'].matrix.col[1].xyz.normalized()
+    bend = math.degrees(cy.angle(hy))
+    if bend > cap:
+        axis = hy.cross(cy).normalized(); excess = math.radians(bend - cap)
+        for n, share in (('neck_01', 0.5), ('Head', 0.5)):
+            b1.rotate_local(rig, n, axis, excess * share)
+        for n in ('neck_01', 'Head'): full[n] = rig.pose.bones[n].matrix_basis.copy()
+        hy2 = rig.pose.bones['Head'].matrix.col[1].xyz.normalized()
+        head_fix.append({'phase': j, 'bend_before_deg': round(bend, 1), 'bend_after_deg': round(math.degrees(cy.angle(hy2)), 1)})
 
 # ---- keys
 rig.animation_data.action = None
@@ -327,7 +347,7 @@ bm = bmesh.new(); ringv = [bm.verts.new((c.x + radii[j] * math.cos(2 * math.pi *
 bm.faces.new(ringv); me = bpy.data.meshes.new(PFX + 'Blood'); bm.to_mesh(me); bm.free(); me.materials.append(flat_material('IB_R90_Blood', tuple(B['colour'])))
 blood = bpy.data.objects.new(PFX + 'Blood', me); sc.collection.objects.link(blood); blood.parent = rig; blood.matrix_parent_inverse = Matrix.Identity(4)
 B24 = int(math.floor(PF[-1]))
-ib.b1.ac.write_keys(PFX + 'Blood_Phase24', blood, {('hide_render', 0): [1, 1.0, B24, 1.0, B24 + 1, 0.0], ('hide_viewport', 0): [1, 1.0, B24, 1.0, B24 + 1, 0.0]}, interpolation='CONSTANT')
+ib.b1.ac.write_keys(PFX + 'Blood_Phase24', blood, {('hide_render', 0): [1, 1.0, B24 - 1, 1.0, B24, 0.0], ('hide_viewport', 0): [1, 1.0, B24 - 1, 1.0, B24, 0.0]}, interpolation='CONSTANT')   # visible AT phase 24
 
 # ---- checks on the saved tracks
 def world_pts(o):
@@ -352,7 +372,7 @@ rep = {'stage': 'body', 'stem': OUT.name, 'prefix': PFX, 'kind': KIND, 'oneshot'
        'standard_lean_at_release_deg': TIP_DEG, 'standard_lean_dir': list(TIP_DIR), 'sword_lean_out_deg': SWORD_LEAN, 'handoff_velocity': handoff,
        'standard_planted_lift_max_mm': round(max(planted_lift.values(), default=0.0) * 1000, 1), 'standard_edge_lift_max_mm': round(max(edge_lift.values(), default=0.0) * 1000, 1),
        'items_final_lowest_mm': {k: round((v - b1.GROUND_Z) * 1000, 1) for k, v in lowest.items()},
-       'arrow': arrow_info, 'blood_visible_from_frame': B24 + 1, 'phases': rows,
+       'arrow': arrow_info, 'blood_visible_from_frame': B24, 'head_fix': head_fix, 'phases': rows,
        'carrier': {'arrow': 'state 111, slots 896-1087, 24 phases at 3 updates (75 ms), 24 held', 'melee': 'states 114-116 (slots 1088-1279) and 113 (1280-1471), 24 phases at about 4 updates (100 ms)'}[KIND],
        'limits': ['Rigid-body item drops are a Bullet simulation against a 20 m ground box and deforming copies of the body, legs, feet and lamellar (not the arms); convex hulls; gravity only.',
                   'Lead-in and settle frames are a cloth warm-up, not reviewed motion.', 'No cloth in this stage.']}
