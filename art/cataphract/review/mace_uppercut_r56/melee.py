@@ -173,33 +173,44 @@ def rest_controls():
     p, h, t, e = out; return np.array([p[0], p[1], p[2], h[0] + setup['rest_flex_deg'], t[1], e[0], e[2]])
 
 EXTRA_STARTS = []   # every solved/copied key so far + the rest pose: several basins for Nelder-Mead
+# R56d, author 2026-10-06: "Now his wrist isn't rotated correctly". R56c's solve rolled the forearm to -80 (pronated,
+# palm back/down: negative Twist turns the thumb-side mace inward, axes probe). An underhand swing is supinated:
+# palm forward, turning up as it rises. The uppercut keys keep forearm roll on that side.
+TWIST_RANGE = {'draw': (0, 80), 'low': (0, 80), 'scoop': (0, 80), 'uppercut': (0, 80), 'finish': (0, 80)}
+KEY_NAME = [None]
 def solve_key(seat, plane, upper, fore, grip, start):
     S = rig.matrix_world @ rig.pose.bones['upperarm_r'].head      # current shoulder, after the torso pose
     eo, ho, md = stroke(plane, upper, fore, grip)
     target = S + seat.to_3x3() @ ho; etarget = S + seat.to_3x3() @ eo; tdir = (seat.to_3x3() @ md).normalized()
+    tr = TWIST_RANGE.get(KEY_NAME[0])
+    def clamp_key(v):
+        v = clamp(v)
+        if tr: v = v.copy(); v[4] = min(max(v[4], tr[0]), tr[1])
+        return v
     def cost(v):
-        set_arm(clamp(v)); p, d = hand_state(); el = rig.matrix_world @ rig.pose.bones['lowerarm_r'].head
+        set_arm(clamp_key(v)); p, d = hand_state(); el = rig.matrix_world @ rig.pose.bones['lowerarm_r'].head
         return ((p - target).length / .02) ** 2 + ((el - etarget).length / .03) ** 2 + (math.degrees(d.angle(tdir)) / 8) ** 2 + 1e-4 * float(((v - start) ** 2).sum())
     # Nelder-Mead from several starts.
     best = None
     for s0 in [start, start + np.array([30, 0, 0, 0, 0, 0, 0]), start + np.array([-30, 0, 0, 0, 0, 0, 0]), start + np.array([0, 0, 40, -20, 0, 0, 0]), start + np.array([0, 0, -40, 20, 0, 0, 0])] + EXTRA_STARTS:
-        n = 7; simplex = [clamp(s0)] + [clamp(s0 + np.eye(n)[i] * (15 if i < 4 else 10)) for i in range(n)]
+        n = 7; simplex = [clamp_key(s0)] + [clamp_key(s0 + np.eye(n)[i] * (15 if i < 4 else 10)) for i in range(n)]
         vals = [cost(x) for x in simplex]
         for it in range(500):
             order = np.argsort(vals); simplex = [simplex[i] for i in order]; vals = [vals[i] for i in order]
             if vals[-1] - vals[0] < 1e-4: break
-            cen = np.mean(simplex[:-1], axis=0); xr = clamp(cen + (cen - simplex[-1])); fr = cost(xr)
+            cen = np.mean(simplex[:-1], axis=0); xr = clamp_key(cen + (cen - simplex[-1])); fr = cost(xr)
             if fr < vals[0]:
-                xe = clamp(cen + 2 * (cen - simplex[-1])); fe = cost(xe)
+                xe = clamp_key(cen + 2 * (cen - simplex[-1])); fe = cost(xe)
                 simplex[-1], vals[-1] = (xe, fe) if fe < fr else (xr, fr)
             elif fr < vals[-2]: simplex[-1], vals[-1] = xr, fr
             else:
-                xc = clamp(cen + .5 * (simplex[-1] - cen)); fc = cost(xc)
+                xc = clamp_key(cen + .5 * (simplex[-1] - cen)); fc = cost(xc)
                 if fc < vals[-1]: simplex[-1], vals[-1] = xc, fc
                 else:
-                    simplex = [simplex[0]] + [clamp(simplex[0] + .5 * (x - simplex[0])) for x in simplex[1:]]; vals = [vals[0]] + [cost(x) for x in simplex[1:]]
+                    simplex = [simplex[0]] + [clamp_key(simplex[0] + .5 * (x - simplex[0])) for x in simplex[1:]]; vals = [vals[0]] + [cost(x) for x in simplex[1:]]
         i = int(np.argmin(vals))
         if best is None or vals[i] < best[1]: best = (simplex[i].copy(), vals[i])
+    best = (clamp_key(best[0]), best[1])
     set_arm(best[0]); p, d = hand_state(); el = rig.matrix_world @ rig.pose.bones['lowerarm_r'].head
     return best[0], {'hand_error_m': (p - target).length, 'elbow_error_m': (el - etarget).length, 'mace_angle_error_deg': math.degrees(d.angle(tdir)), 'cost': best[1]}
 
@@ -241,6 +252,23 @@ if MODE == 'axes':
             v = r0.copy(); v[i] = val; report(f'{name}={val}', v)
     fast(False); sys.exit(0)
 
+def palm_frame(seat):
+    """Palm normal (out of the palm), thumb direction and finger direction of the right hand, in seat R,F,U."""
+    W_ = rig.matrix_world; pb = rig.pose.bones
+    wrist = W_ @ pb['hand_r'].head; mid = W_ @ pb['middle_01_r'].head; idx = W_ @ pb['index_01_r'].head; pk = W_ @ pb['pinky_01_r'].head
+    fingers = (mid - wrist).normalized(); across = (idx - pk).normalized()          # pinky -> index (thumb side)
+    normal = fingers.cross(across).normalized()
+    to_seat = lambda v: (lambda w: (round(-w.x, 2), round(-w.y, 2), round(w.z, 2)))(seat.inverted().to_3x3() @ v)
+    return {'palm_normal_RFU': to_seat(normal), 'thumb_side_RFU': to_seat(across), 'fingers_RFU': to_seat(fingers)}
+if MODE == 'palm':
+    fast(True); keys_ = json.loads((H / 'keys.json').read_text(encoding='utf-8'))['keys']
+    seat = apply_body(0, (0, 0, 0), (0, 0, 0)); rc = rest_controls(); set_arm(rc)
+    print('## palm rest', [round(float(x), 1) for x in rc], palm_frame(seat), flush=True)
+    for k in keys_:
+        seat = apply_body(k['frame'], k['torso'], k['head']); set_arm(clamp(np.array(k['controls'])))
+        print('## palm', k['name'], 'twist', round(k['controls'][4], 1), 'end', [round(k['controls'][5], 1), round(k['controls'][6], 1)], palm_frame(seat), flush=True)
+    fast(False); sys.exit(0)
+
 if MODE == 'solve':
     fast(True); start = rest_controls(); solved = []; EXTRA_STARTS.append(rest_controls())
     approved = {k['name']: k for k in json.loads((H.parent / 'mace_swing_r55/keys.json').read_text(encoding='utf-8'))['keys']}
@@ -257,6 +285,9 @@ if MODE == 'solve':
             v = np.array(a['controls']); start = v
             solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, 'copied_from': 'mace_swing_r55/keys.json (R55b, approved)'}); EXTRA_STARTS.append(v.copy())
             print('## key', name, 'copied from approved R55b', flush=True); continue
+        KEY_NAME[0] = name
+        if name in TWIST_RANGE:                # supinated starts for the underhand keys
+            for s in list(EXTRA_STARTS): q = s.copy(); q[4] = 40; EXTRA_STARTS.append(q)
         v, err = solve_key(seat, plane, upper, fore, grip, start); start = v; EXTRA_STARTS.append(v.copy())
         solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, **err})
         print('## key', name, json.dumps({k: round(float(x), 3) for k, x in err.items()}), [round(float(x), 1) for x in v], flush=True)

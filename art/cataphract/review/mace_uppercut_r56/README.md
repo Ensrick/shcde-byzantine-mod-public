@@ -1,6 +1,6 @@
 # R56 Cataphract melee: overhand blow, then an uppercut
 
-Status: **PROPOSED R56c** (Claude, 2026-10-05). Author review pending; not installed. R56b REVISE (author: "It might even be worse"). R55b (the two overhand
+Status: **PROPOSED R56d** (Claude, 2026-10-06). Author review pending; not installed. R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
 blows) stays the approved melee; R56 is an alternative.
 
 Author (2026-10-05, approving R55b): "Excellent, how about an uppercut attack?"
@@ -83,3 +83,17 @@ your arm for thrusts, and with an underhand swing like this his weapon will come
   forearm without collapse; not a substitute for the author's look.
 - Cloth (cape_r56c margin 50 mm, plume_r56c): seams 8.8 / 2.9 mm. All 72 frames (full_c_checks.json): arm guard at
   the widened bounds passes; 0 mace, hand or cape intersections; plume resting contact as in the approved idle.
+
+## Revision d (wrist rotation)
+
+Author on R56c (174684b8), 2026-10-06: "Now his wrist isn't rotated correctly".
+
+- **Cause (measured, `melee.py palm`):** R56c's solver rolled the forearm to -80 at the bottom (pronated: negative
+  Twist turns the thumb side, and the mace, inward and back; the palm faced back) because that reached the hanging
+  mace angle soonest.
+- **Fix:** the uppercut keys keep forearm roll on the supinated side (0 to +80) with supinated solver starts. Solved:
+  roll 0 at the bottom (thumb forward, palm toward the horse, wrist tilted fully forward, 30 ulnar, so the mace hangs
+  forward from under), 11 at contact (thumb up, mace upright in front), 33 at the finish.
+- Mace head path unchanged in shape: ~1.0 m hanging (44-52), 1.46 (60), 2.17 at contact (64), 2.88 (68).
+- Hand close-ups (probe_d/sheet.jpg, frames 48-66, two angles + side). All 72 frames (full_d_checks.json): guard
+  at the widened bounds passes; 0 mace, hand or cape intersections; plume resting contact as in the approved idle.
