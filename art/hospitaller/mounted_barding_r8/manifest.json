@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "state": "PROPOSED",
+  "scope": "Remove rear harness faces over existing barding; static appearance only",
+  "author_review": "pending",
+  "baseline_commit": "8a87bbfe969ed267572312e68ec3359c5ee6703a",
+  "software": "Blender 5.2.0 LTS",
+  "settings_file": "settings.json",
+  "installed": false,
+  "renderer": {
+    "engine": "Cycles",
+    "device": "CUDA",
+    "samples": 64,
+    "lighting": "Inherited sprite scene; unchanged",
+    "colour_management": "Standard/None, exposure 0",
+    "views_per_variant": 7,
+    "matched_baseline_views": 7,
+    "diagnostic_selection_views": 2,
+    "construction_visibility": "Hide rider and Belt_Buckle only in construction views; saved scenes unchanged"
+  },
+  "variants": [
+    {
+      "style": "templar",
+      "source": "hospitaller-mounted-barding-r7/templar-e/templar_rear_wrap_r7.blend",
+      "candidate": "hospitaller-mounted-barding-r8/templar-a/templar_clean_harness_r8.blend",
+      "render_pngs": 7,
+      "checks": {
+        "state": "PROPOSED",
+        "source_sha256": "0305e60450501c318fa2f744aeabcf182eb0862977cba9edc7cd644c8f58a0b5",
+        "candidate_sha256": "8623acd8a4d8190c7f87ba77a0e9bc2944ab65df922c9c0d9e0fab14e91bae88",
+        "source_meshes_exact": 61,
+        "source_world_delta_m": 0,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 26,
+        "unrelated_evaluated_drift_m": 0,
+        "removed_parts": 11,
+        "removed_vertices_selected": 978,
+        "removed_faces": 1080,
+        "retained_faces": 7540,
+        "derived_vertex_coordinates_weights_groups_exact": true,
+        "derived_retained_faces_uv_materials_exact": true,
+        "removed_region_rendered_faces": 0,
+        "retained_tack_evaluated_drift_m": 0,
+        "source_tack_contacts": {
+          "Crusader R7 | wrapped tail-parted rear cloth": 348,
+          "Crusader R6 | saddle-tucked forepart and clasped neck": 316,
+          "Crusader R5 | plain head cloth hood": 773
+        },
+        "retained_tack_contacts": {
+          "Crusader R7 | wrapped tail-parted rear cloth": 0,
+          "Crusader R6 | saddle-tucked forepart and clasped neck": 316,
+          "Crusader R5 | plain head cloth hood": 773
+        },
+        "garment_contacts": {
+          "Crusader R6 | saddle-tucked forepart and clasped neck": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R7 | wrapped tail-parted rear cloth": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R6 | saddle-tucked front split mail hem": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R7 | wrapped rear mail hem": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          }
+        },
+        "cloth_lining_contacts": {
+          "Crusader R6 | saddle-tucked forepart and clasped neck": 0,
+          "Crusader R7 | wrapped tail-parted rear cloth": 0
+        },
+        "limitations": "Static preservation and scoped triangle crossings only; retained accessory contacts and motion unresolved"
+      }
+    },
+    {
+      "style": "jerusalem",
+      "source": "hospitaller-mounted-barding-r7/jerusalem-e/jerusalem_rear_wrap_r7.blend",
+      "candidate": "hospitaller-mounted-barding-r8/jerusalem-a/jerusalem_clean_harness_r8.blend",
+      "render_pngs": 7,
+      "checks": {
+        "state": "PROPOSED",
+        "source_sha256": "148138d545f3ffcfd2e5724b8b100f3feb0b2f5f1d4fc0cf0493712f526add15",
+        "candidate_sha256": "c2bc146e1b8f9caa45951819f5f5af0ce47e1ae6355797ee92420131859c30d1",
+        "source_meshes_exact": 61,
+        "source_world_delta_m": 0,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 26,
+        "unrelated_evaluated_drift_m": 0,
+        "removed_parts": 11,
+        "removed_vertices_selected": 978,
+        "removed_faces": 1080,
+        "retained_faces": 7540,
+        "derived_vertex_coordinates_weights_groups_exact": true,
+        "derived_retained_faces_uv_materials_exact": true,
+        "removed_region_rendered_faces": 0,
+        "retained_tack_evaluated_drift_m": 0,
+        "source_tack_contacts": {
+          "Crusader R7 | wrapped tail-parted rear cloth": 348,
+          "Crusader R6 | saddle-tucked forepart and clasped neck": 316,
+          "Crusader R5 | plain head cloth hood": 773
+        },
+        "retained_tack_contacts": {
+          "Crusader R7 | wrapped tail-parted rear cloth": 0,
+          "Crusader R6 | saddle-tucked forepart and clasped neck": 316,
+          "Crusader R5 | plain head cloth hood": 773
+        },
+        "garment_contacts": {
+          "Crusader R6 | saddle-tucked forepart and clasped neck": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R7 | wrapped tail-parted rear cloth": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R6 | saddle-tucked front split mail hem": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R7 | wrapped rear mail hem": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          }
+        },
+        "cloth_lining_contacts": {
+          "Crusader R6 | saddle-tucked forepart and clasped neck": 0,
+          "Crusader R7 | wrapped tail-parted rear cloth": 0
+        },
+        "limitations": "Static preservation and scoped triangle crossings only; retained accessory contacts and motion unresolved"
+      }
+    }
+  ],
+  "selection_proofs": {
+    "folder": "hospitaller-mounted-barding-r8/selection-a",
+    "filenames": [
+      "selection_side.png",
+      "selection_rear.png"
+    ],
+    "inspected": true,
+    "presentation": "Orange diagnostic material applied in render memory only; never saved to source or candidate"
+  },
+  "review_sheets": [
+    {
+      "filename": "Mounted_Crusader_Barding_R8_Clean_Barding.png",
+      "sha256": "145361ca7cf1c585b2f2560949f219a32a3f6cc3a7cefbd49bbadfcc2586c6cb",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R8_Comparison.png",
+      "sha256": "6ecd840492e6de8b12be320cec344fe765540b2e52ade25ee9fd0fbca8bee5c2",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R8_Turnaround.png",
+      "sha256": "2b82cd896944c15e7e3443487bb50de9e22553291d72309e58b9c11af115ed31",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R8_Mounted.png",
+      "sha256": "2e3d0b6c7add695892473d5da5ff9f6407b7e6a80c4c3b88fa65426641536847",
+      "inspected": true
+    }
+  ],
+  "coverage": "Fresh-open source mesh fingerprints, rig and visible geometry preservation, exact surviving tack faces/UV/weights, disappearance of selected faces, scoped triangle crossing counts, inspected native Cycles multi-angle and matched comparisons",
+  "limitations": [
+    "Static crossing and preservation checks do not validate containment, self-intersection or physical contact",
+    "Retained tack/forepart 316 and tack/hood 773 overlaps unchanged and unresolved",
+    "Inherited hood/forepart and saddle/blanket contacts not remeasured; not a complete layered-tack pass",
+    "R7 rear retains single Back-bone parent without gait rebinding or native cloth bake",
+    "No animation, atlas, deployment, game or desktop actions",
+    "Private restricted horse/tack/rider composite; not all-CC0 or release-cleared"
+  ]
+}

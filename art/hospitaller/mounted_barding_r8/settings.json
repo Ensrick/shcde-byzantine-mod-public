@@ -1,0 +1,18 @@
+{
+  "tack_object": "Crusader R5 | retained neck and breast tack",
+  "derived_object": "Crusader R8 | bridle reins girth and stirrups only",
+  "removed_region": "Rear harness over cloth: rump bands, crupper loop, connecting straps and buckles",
+  "remove_parts": [
+    {"id": 468, "vertices": 110, "role": "rear rump band"},
+    {"id": 484, "vertices": 134, "role": "forward rump band"},
+    {"id": 712, "vertices": 86, "role": "crupper loop"},
+    {"id": 724, "vertices": 44, "role": "left forward connecting strap"},
+    {"id": 740, "vertices": 64, "role": "left rear connecting strap"},
+    {"id": 764, "vertices": 64, "role": "right rear connecting strap"},
+    {"id": 820, "vertices": 44, "role": "right forward connecting strap"},
+    {"id": 986, "vertices": 112, "role": "right forward buckle"},
+    {"id": 1098, "vertices": 112, "role": "left forward buckle"},
+    {"id": 1210, "vertices": 96, "role": "right rear buckle"},
+    {"id": 1306, "vertices": 112, "role": "left rear buckle"}
+  ]
+}
