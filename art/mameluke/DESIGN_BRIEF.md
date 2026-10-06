@@ -2,6 +2,12 @@
 
 ## Current author direction
 
+**2026-10-05, R49 bow animations:** "The border rider bow animations are
+finished. Can we use those?" Same rig, horse and bow, so R49 plays the
+approved Border Rider forward shot (stationary and riding) on the Mameluke
+unchanged. Open: lance carry while shooting, and his grip-held shield (in
+the bow hand; hidden in the preview). See `design_r49/`.
+
 **2026-10-05, R48 tassel:** on R47, "Good, can you fan the tassel out a bit
 and make each strand a bit more it's own thing so it's less like a thick
 noodle or wind chime hanging." R48: 96 thinner strands, individual fan
