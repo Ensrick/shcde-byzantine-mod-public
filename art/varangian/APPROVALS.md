@@ -27,6 +27,7 @@ their session owes the rows here.
 | Danish arrow death R1 (R2 motion + chest arrow) | PROPOSED 2026-10-05; author review pending | fcda90c9 | review/danish_arrow_death_r1 | Clipping verdicts (R2 list) |
 | Danish forward melee death R1 (ragdoll + cloth, forward) | Superseded 2026-10-05: "He's a bit too stiff" | 5df4e278 | review/danish_forward_death_r1 | Shield stands over the body in the game view; contact review |
 | Danish forward melee death R2 (looser joints, axe knocked loose) | Superseded 2026-10-05: "more like he had a heart attack" | 33fbe1aa | review/danish_forward_death_r2 | Shield lies over the body in the game view; contact review |
-| Danish forward melee death R3 (struck first: UAL1 Hit_Chest onset, then ragdoll) | PROPOSED 2026-10-05; author review pending | fa102123 | review/danish_forward_death_r3 | Shield over the body in the game view; contact review |
+| Danish forward melee death R3 (struck first: UAL1 Hit_Chest onset, then ragdoll) | Rejected 2026-10-05: "That hit is something terrible, It looks like a jumpcut" | fa102123 | review/danish_forward_death_r3 | Shield over the body in the game view; contact review |
+| Danish forward melee death R4 (eased strike, longer authored onset, ragdoll from frame 18) | PROPOSED 2026-10-05; author review pending | fd93c652 | review/danish_forward_death_r4 | Roll onto his side with a brief boot swing at 1.6-1.9 s; shield upright over the body; contact review |
 
 In-game ACCEPTED verdicts: none recorded here yet.

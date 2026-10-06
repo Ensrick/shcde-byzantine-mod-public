@@ -37,3 +37,21 @@ recheck it before relying on it.
 - Retarget with anim_cookbook.retarget_action onto a disposable proxy of the same rig and read local pose
   quaternions (danish_forward_death_r3/prepare_hit.py). Audition candidates first with
   `tools/animation.ps1 render --source ual1 --actions Hit_Chest`.
+
+## 2026-10-05: a strike that reads as a jump cut (Varangian forward melee death R3 to R4)
+
+- Do not snap into a hit clip's first frame. UAL Hit_Chest starts at the impact pose (games crossfade into it);
+  R3 reached it in 1.5 frames and the held axe jumped 297 mm in one frame. Drive the blow in over about five
+  frames on an ease-out curve, trail the head and neck by a frame, and keep the clip at 1.0x.
+- Review GIFs must sample at or below the game cadence (about every 2 frames for a 24-phase death). At every
+  6th frame a five-frame strike lands between two GIF frames and reads as a cut either way.
+- Inspect the onset at every frame and run a pop detector (danish_forward_death_r4/pop_detect.py: per-frame
+  world step of key bones and props against the surrounding nine frames) before showing a death.
+- At the kinematic-to-dynamic handoff this Bullet setup kept the uniform shove but not the keyed lean: the head
+  went from 69 to 31 mm per frame. Shape the authored onset to arrive at the speed the ragdoll continues with.
+- Bullet's generic-joint angle split reaches shoulder poses the native Proximal control cannot; at the native
+  +-110/75/100 the fitted right arm sat on three limits for 233 rows, missed by 115 mm and the floor fitting lifted
+  the whole body 101 mm. A margin (+-95/60/85) cut that to 51 mm and 47 mm. Watch the maximum floor lift: it
+  hides limb-fit failures as a whole-body float.
+- These pipeline scripts chain statements with semicolons on one line. A `#` comment added inside such a line
+  silently removes the rest of it; put comments on their own lines.
