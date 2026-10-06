@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "state": "PROPOSED",
+  "scope": "Static connected rear cloth wrap and tail parting only",
+  "author_review": "pending",
+  "baseline_commit": "49ef6c3bd1bb0f348eef1c55ca044013c9857567",
+  "software": "Blender 5.2.0 LTS",
+  "settings_file": "settings.json",
+  "installed": false,
+  "renderer": {
+    "engine": "Cycles",
+    "device": "CUDA",
+    "samples": 64,
+    "lighting": "Inherited sprite scene; unchanged",
+    "colour_management": "Standard/None, exposure 0",
+    "views_per_variant": 13
+  },
+  "reference": {
+    "kind": "Author-requested coverage comparator; not armor import or animation-quality evidence",
+    "image": "art/cataphract/review/barding_r3/cataphract_tail_split_r3.jpg",
+    "notes": "art/cataphract/candidates/tail_closure_r13/README.md"
+  },
+  "tail_surface": {
+    "native_island_vertices": 382,
+    "minimum": [
+      -0.0429486968,
+      0.5813577771,
+      0.4980449378
+    ],
+    "maximum": [
+      0.0429487005,
+      0.7007790208,
+      1.2070555687
+    ],
+    "dominant_weight": "Back"
+  },
+  "variants": [
+    {
+      "style": "templar",
+      "source": "hospitaller-mounted-barding-r6/templar-j/templar_saddle_rear_fit_r6.blend",
+      "candidate": "hospitaller-mounted-barding-r7/templar-e/templar_rear_wrap_r7.blend",
+      "new_cloth_faces": 2016,
+      "new_mail_faces": 224,
+      "rear_ray_hits": 1816,
+      "render_pngs": 13,
+      "checks": {
+        "state": "PROPOSED",
+        "source_sha256": "57b73006ae07314cbb164ba958f742c866d7ab9304c1e82be2c6ad86e6c02820",
+        "candidate_sha256": "0305e60450501c318fa2f744aeabcf182eb0862977cba9edc7cd644c8f58a0b5",
+        "source_meshes_exact": 59,
+        "source_world_delta_m": 1.1920928955078125e-7,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 25,
+        "unrelated_evaluated_drift_m": 0,
+        "original_rear_points": 2793,
+        "original_rear_point_delta_m": 0,
+        "connected_cloth_components": 1,
+        "edges_over_two_faces": 0,
+        "attachment_points": 57,
+        "open_tail_lip_pairs": 33,
+        "tail_lip_width_m": [
+          0.05580532178282738,
+          0.10000000149011612
+        ],
+        "center_rear_ray_hits": {
+          "1.31": true,
+          "1.28": true,
+          "1.26": true,
+          "1.2": false,
+          "1.1": false,
+          "0.8": false,
+          "0.6": false,
+          "0.52": false
+        },
+        "contacts": {
+          "Crusader R7 | wrapped tail-parted rear cloth": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R7 | wrapped rear mail hem": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "cloth_mail": 0
+        },
+        "contact_bounds": {
+          "Crusader R7 | wrapped tail-parted rear cloth / Kenchoo_Body_CC0_Gaits_PROOF": null,
+          "Crusader R7 | wrapped tail-parted rear cloth / Naminoff_Gear_01": null,
+          "Crusader R7 | wrapped tail-parted rear cloth / Crusader R6 | layered saddle underside": null,
+          "Crusader R7 | wrapped tail-parted rear cloth / Crusader R7 | wrapped rear mail hem": null,
+          "Crusader R7 | wrapped rear mail hem / Kenchoo_Body_CC0_Gaits_PROOF": null,
+          "Crusader R7 | wrapped rear mail hem / Naminoff_Gear_01": null,
+          "Crusader R7 | wrapped rear mail hem / Crusader R6 | layered saddle underside": null
+        },
+        "bounds": {
+          "Crusader R7 | wrapped tail-parted rear cloth": [
+            [
+              -0.28277164697647095,
+              0.0792798101902008,
+              0.42514610290527344
+            ],
+            [
+              0.28277164697647095,
+              0.7019626498222351,
+              1.411388635635376
+            ]
+          ],
+          "Crusader R7 | wrapped rear mail hem": [
+            [
+              -0.2767716348171234,
+              0.0795498788356781,
+              0.370138555765152
+            ],
+            [
+              0.2767716348171234,
+              0.6949626207351685,
+              0.7995161414146423
+            ]
+          ]
+        },
+        "limitations": "Static crossing/aperture/topology checks, not containment or motion; retained R6 accessory contacts unresolved"
+      }
+    },
+    {
+      "style": "jerusalem",
+      "source": "hospitaller-mounted-barding-r6/jerusalem-j/jerusalem_saddle_rear_fit_r6.blend",
+      "candidate": "hospitaller-mounted-barding-r7/jerusalem-e/jerusalem_rear_wrap_r7.blend",
+      "new_cloth_faces": 2016,
+      "new_mail_faces": 224,
+      "rear_ray_hits": 1816,
+      "render_pngs": 13,
+      "checks": {
+        "state": "PROPOSED",
+        "source_sha256": "a0e70afacc610c7e66c6c4d52338168750260990e4a190268d713534851e3878",
+        "candidate_sha256": "148138d545f3ffcfd2e5724b8b100f3feb0b2f5f1d4fc0cf0493712f526add15",
+        "source_meshes_exact": 59,
+        "source_world_delta_m": 1.1920928955078125e-7,
+        "rig_delta": 0,
+        "unrelated_visible_objects": 25,
+        "unrelated_evaluated_drift_m": 0,
+        "original_rear_points": 2793,
+        "original_rear_point_delta_m": 0,
+        "connected_cloth_components": 1,
+        "edges_over_two_faces": 0,
+        "attachment_points": 57,
+        "open_tail_lip_pairs": 33,
+        "tail_lip_width_m": [
+          0.05580532178282738,
+          0.10000000149011612
+        ],
+        "center_rear_ray_hits": {
+          "1.31": true,
+          "1.28": true,
+          "1.26": true,
+          "1.2": false,
+          "1.1": false,
+          "0.8": false,
+          "0.6": false,
+          "0.52": false
+        },
+        "contacts": {
+          "Crusader R7 | wrapped tail-parted rear cloth": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "Crusader R7 | wrapped rear mail hem": {
+            "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+            "Naminoff_Gear_01": 0,
+            "Crusader R6 | layered saddle underside": 0
+          },
+          "cloth_mail": 0
+        },
+        "contact_bounds": {
+          "Crusader R7 | wrapped tail-parted rear cloth / Kenchoo_Body_CC0_Gaits_PROOF": null,
+          "Crusader R7 | wrapped tail-parted rear cloth / Naminoff_Gear_01": null,
+          "Crusader R7 | wrapped tail-parted rear cloth / Crusader R6 | layered saddle underside": null,
+          "Crusader R7 | wrapped tail-parted rear cloth / Crusader R7 | wrapped rear mail hem": null,
+          "Crusader R7 | wrapped rear mail hem / Kenchoo_Body_CC0_Gaits_PROOF": null,
+          "Crusader R7 | wrapped rear mail hem / Naminoff_Gear_01": null,
+          "Crusader R7 | wrapped rear mail hem / Crusader R6 | layered saddle underside": null
+        },
+        "bounds": {
+          "Crusader R7 | wrapped tail-parted rear cloth": [
+            [
+              -0.28277164697647095,
+              0.0792798101902008,
+              0.42514610290527344
+            ],
+            [
+              0.28277164697647095,
+              0.7019626498222351,
+              1.411388635635376
+            ]
+          ],
+          "Crusader R7 | wrapped rear mail hem": [
+            [
+              -0.2767716348171234,
+              0.0795498788356781,
+              0.370138555765152
+            ],
+            [
+              0.2767716348171234,
+              0.6949626207351685,
+              0.7995161414146423
+            ]
+          ]
+        },
+        "limitations": "Static crossing/aperture/topology checks, not containment or motion; retained R6 accessory contacts unresolved"
+      }
+    }
+  ],
+  "review_sheets": [
+    {
+      "filename": "Mounted_Crusader_Barding_R7_Rear_Wrap.png",
+      "sha256": "1190e95a086a002d92243387959bc7ad45d2d862e4933ba084068dbb439f45fc",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R7_Comparison.png",
+      "sha256": "381fadf11150fb157403bd69003db2d045df1620cb9b05c9c50c5630ff11a1e8",
+      "inspected": true
+    },
+    {
+      "filename": "Mounted_Crusader_Barding_R7_Turnaround.png",
+      "sha256": "6b8704e5b0cbed114ddc810d81df55147a2dde28d274be0fda2f7a9fb985f2be",
+      "inspected": true
+    }
+  ],
+  "coverage": "Fresh-open checkpoint fingerprints, protected visible geometry/rig, connected cloth and sampled tail aperture, scoped static triangle crossings, matched front/sides/rear/quarter and close-up renders",
+  "limitations": [
+    "Triangle overlap is not full containment, self-intersection or physical contact validation",
+    "Retained R6 hood/tack and saddle/blanket contacts unresolved; not remeasured here",
+    "Original rear coordinates fixed; derived normals/thickness may change near the join",
+    "Rear cloth retains single Back-bone parent; no gait rebinding or native cloth bake",
+    "Dependent mail strips do not certify a connected lining or physical seam",
+    "No sprite export, deployment, game or desktop actions",
+    "Private restricted horse composite; not all-CC0 or release-cleared"
+  ]
+}
