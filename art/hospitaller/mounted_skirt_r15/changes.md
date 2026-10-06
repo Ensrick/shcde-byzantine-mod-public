@@ -1,0 +1,5 @@
+- Replace the rejected bell-shaped skirt with a closer seated tabard/mail profile; waist, hem height, topology, UVs and weights retained.
+- Width reduced from 1.129 to 0.872 m; last ten inner-mail/left-thigh pairs cleared by a localized 3 mm adjustment.
+- Roll the right forearm 15 degrees axially, transporting the original grip/lance; elbow/wrist positions, fingers and all other pose bases preserved.
+- Actual tabard/mail/lance/leg and adjoining garment checks added; scoped target crossings zero, 45 inherited upper mail/tunic junction crossings remain recorded.
+- Matched before/after, multi-angle native red/blue and 1x/4x static review; author verdict and mounted cloth/motion pending, no install.
