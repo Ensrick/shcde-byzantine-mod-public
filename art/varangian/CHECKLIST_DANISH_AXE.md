@@ -13,7 +13,7 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
 | 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
 | 7 | Death C (melee) | B3 forward fall | Forward melee death R4 (fd93c652): eased chest-blow recoil, hang, slump, ragdoll fall; axe knocked loose | 3D-APPROVED 2026-10-06: "Excellent!" | Blood version R1 (96f7030a) awaiting verdict; phase mapping, render and install | [ ] |
-| 8 | Death B (arrow) | B3 arrow death | Arrow death R2 in progress (R1 rejected: "terrible"): limp the instant the arrow hits, axe falls from his hands | PROPOSED soon | Author verdict | [ ] |
+| 8 | Death B (arrow) | B3 arrow death | Arrow death R2 (65680f6e): limp the instant the arrow hits, axe falls from his hands, back onto the shield | PROPOSED, author review pending (R1 rejected) | Author verdict | [ ] |
 | 9 | Ladder climb | none | none; source: the Vanguard's approved R94 climb (shield on back, hands free) | not started | Transfer R94, decide where the greataxe goes while climbing; runtime ladder route | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
