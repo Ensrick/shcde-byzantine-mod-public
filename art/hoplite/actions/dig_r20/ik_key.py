@@ -166,8 +166,10 @@ targets = {}
 # the intent is kept; an optional extra roll about the shaft fine-tunes it.
 zt = (W @ T).to_3x3() @ Vector((0, 0, 1))                      # top -> blade
 upp = (Vector((0, 0, 1)) - zt * zt.z).normalized()             # up, perpendicular to the shaft
-for s_ in 'lr':
-    st = 0.18 if s_ == 'r' else 0.54
+STATION = {'r': P.get('station_r', 0.18), 'l': P.get('station_l', 0.54)}
+
+
+def make_grip(s_, roll):
     C = Matrix(cal[s_]['channel_hand_local'])
     nrm = Vector(cal[s_]['normal_hand_local']).normalized()
     hb = rig.data.bones['hand_' + s_].matrix_local.inverted()
@@ -175,33 +177,60 @@ for s_ in 'lr':
     best = None
     for s1 in (1, -1):
         for s2 in (1, -1):
-            zc = zt * s1
-            xc = upp * s2
-            yc = zc.cross(xc)
+            zc = zt * s1; xc = upp * s2; yc = zc.cross(xc)
             Cw = Matrix((xc, yc, zc)).transposed().to_4x4()
-            Cw.translation = (W @ T) @ Vector((0, 0, st))
-            roll = P.get('grip_roll_' + s_, 0.0)
+            Cw.translation = (W @ T) @ Vector((0, 0, STATION[s_]))
             if roll:
                 Cw = Matrix.Translation(Cw.translation) @ Matrix.Rotation(math.radians(roll), 4, zt) @ Matrix.Translation(-Cw.translation) @ Cw
             Mh = Cw @ C.inverted()
             R3 = Mh.to_3x3()
-            thumb_to_blade = (R3 @ radial).normalized().dot(zt)
+            thumb = (R3 @ radial).normalized().dot(zt)
             palm_up = (R3 @ nrm).normalized().dot(Vector((0, 0, 1)))
-            ok = thumb_to_blade > 0 and (palm_up > 0 if s_ == 'l' else palm_up < 0)
+            ok = thumb > 0 and (palm_up > 0 if s_ == 'l' else palm_up < 0)
             score = (1 if ok else 0, abs(palm_up))
             if best is None or score > best[0]:
-                best = (score, Mh, thumb_to_blade, palm_up, s1, s2)
-    Mh = best[1] @ Matrix.Translation(-nrm * P.get('palm_offset_m', 0.0))
-    targets[s_] = Mh
-    print('GRIP', s_, 'thumb_to_blade %.2f palm_up %.2f signs %d %d ok %d' % (best[2], best[3], best[4], best[5], best[0][0]), flush=True)
-# legs first (feet planted, knees forward), then arms
+                best = (score, Mh, thumb, palm_up)
+    return best[1] @ Matrix.Translation(-nrm * P.get('palm_offset_m', 0.0)), best[2], best[3], best[0][0]
+
+
+REST3 = {n: rig.data.bones[n].matrix_local.to_3x3() for n in ('lowerarm_l', 'hand_l', 'lowerarm_r', 'hand_r')}
+
+
+def wrist_twist(s_):
+    h = heads(['lowerarm_' + s_, 'hand_' + s_])
+    lo = (W @ pb['lowerarm_' + s_].matrix).to_3x3(); ha = (W @ pb['hand_' + s_].matrix).to_3x3()
+    dq = ((REST3['lowerarm_' + s_].inverted() @ REST3['hand_' + s_]).inverted() @ (lo.inverted() @ ha)).to_quaternion()
+    fa = (lo.inverted() @ (h['hand_' + s_] - h['lowerarm_' + s_])).normalized()
+    v = Vector((dq.x, dq.y, dq.z))
+    tw = Quaternion((dq.w, *(fa * v.dot(fa)))).normalized()
+    a = math.degrees(tw.angle)
+    return a if a <= 180 else 360 - a
+
+
+# legs first (feet planted flat: the foot's REST world orientation plus yaw, knees forward), then arms
 for s_ in 'lr':
-    foot_rot = (W @ pb['foot_' + s_].matrix).to_3x3()
+    foot_rot = (W @ rig.data.bones['foot_' + s_].matrix_local).to_3x3()
     two_bone('thigh_' + s_, 'calf_' + s_, 'foot_' + s_, Vector(P['ankle_' + s_]), Vector(P['knee_pole_' + s_]),
              end_rot=Matrix.Rotation(math.radians(P.get('foot_yaw_' + s_, 0)), 3, 'Z') @ foot_rot, twist_share=0.0)
+targets = {}
 for s_ in 'lr':
-    two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, targets[s_].translation, Vector(P['pole_' + s_]),
-             end_rot=targets[s_].to_3x3(), twist_share=P.get('twist_share', 0.5))
+    rolls = range(-90, 91, 10) if P.get('auto_roll_' + s_) else [P.get('grip_roll_' + s_, 0.0)]
+    best = None
+    for roll in rolls:
+        Mh, thumb, palm_up, ok = make_grip(s_, roll)
+        if not ok or (s_ == 'r' and palm_up > -0.15) or (s_ == 'l' and palm_up < 0.15):
+            continue
+        two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, Mh.translation, Vector(P['pole_' + s_]),
+                 end_rot=Mh.to_3x3(), twist_share=P.get('twist_share', 0.5))
+        tw = wrist_twist(s_)
+        if best is None or tw < best[0]:
+            best = (tw, roll, Mh, thumb, palm_up)
+    assert best, 'no grip roll meets the intent for ' + s_
+    tw, roll, Mh, thumb, palm_up = best
+    targets[s_] = Mh
+    two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, Mh.translation, Vector(P['pole_' + s_]),
+             end_rot=Mh.to_3x3(), twist_share=P.get('twist_share', 0.5))
+    print('GRIP', s_, 'roll %d twist %.0f thumb_to_blade %.2f palm_up %.2f' % (roll, tw, thumb, palm_up), flush=True)
 empties = {}
 for s_ in 'lr':
     e = bpy.data.objects.new('grip_' + s_, None); scene.collection.objects.link(e); e.matrix_world = targets[s_]; empties[s_] = e
