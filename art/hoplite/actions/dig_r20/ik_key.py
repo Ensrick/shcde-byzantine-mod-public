@@ -36,6 +36,13 @@ for n in ('Byzantine_Right_Hand_Spear', 'Shield_Leather_Forearm_Band', 'Shield_B
     if n in bpy.data.objects:
         bpy.data.objects[n].hide_render = True
 shovel = bpy.data.objects['B3_Shovel']
+# Restore the shovel's own shaft thickness (R13 thinned it from 17 mm to 8 mm radius to fit the closed fist).
+_R = P.get('shaft_radius', 0.017)
+_wood = {i for f in shovel.data.polygons if shovel.data.materials[f.material_index].name == 'B2_Shovel_Wood' for i in f.vertices}
+_cur = max(math.hypot(shovel.data.vertices[i].co.x, shovel.data.vertices[i].co.y) for i in _wood)
+for i in _wood:
+    v = shovel.data.vertices[i]; v.co.x *= _R / _cur; v.co.y *= _R / _cur
+shovel.data.update()
 soil = bpy.data.objects['B3_Soil_Lump']
 soil.hide_render = not P.get('soil', False)
 
@@ -44,7 +51,8 @@ prof = json.loads((A / 'dig_complete_r13' / 'profile.json').read_text())
 for n in prof['fixed']:
     if n in pb and any(n.startswith(f) for f in ('thumb', 'index', 'middle', 'ring', 'pinky')):
         pb[n].rotation_mode = 'QUATERNION'
-        pb[n].matrix_basis = Matrix(prof['reference_basis'][n])
+        fist = Matrix(prof['reference_basis'][n]).to_quaternion()
+        pb[n].rotation_quaternion = Quaternion().slerp(fist, 1 - P.get('finger_open', 0.0))
 
 for b in pb:
     b.rotation_mode = 'QUATERNION'
@@ -150,7 +158,42 @@ def two_bone(upper, lower, end, target, pole, end_rot=None, twist_share=0.5):
 
 
 hrel = json.loads((A / 'dig_r17' / 'pose.json').read_text())['locked_grip']['hand_rel_tool']
-targets = {s_: W @ T @ Matrix(hrel[s_]) for s_ in 'lr'}
+cal = json.loads((A / 'dig_grip_r14' / 'surface_calibration.json').read_text())
+targets = {}
+# Grip from intent (author 2026-10-06): both thumbs (radial side) toward the blade; left palm UP under the
+# shaft (forearm turned up), right palm DOWN on top. The fist's calibrated channel (R14 surface calibration)
+# is aligned with the shaft; the four sign choices of channel axis / palm side are tried and the one meeting
+# the intent is kept; an optional extra roll about the shaft fine-tunes it.
+zt = (W @ T).to_3x3() @ Vector((0, 0, 1))                      # top -> blade
+upp = (Vector((0, 0, 1)) - zt * zt.z).normalized()             # up, perpendicular to the shaft
+for s_ in 'lr':
+    st = 0.18 if s_ == 'r' else 0.54
+    C = Matrix(cal[s_]['channel_hand_local'])
+    nrm = Vector(cal[s_]['normal_hand_local']).normalized()
+    hb = rig.data.bones['hand_' + s_].matrix_local.inverted()
+    radial = (hb @ rig.data.bones['index_01_' + s_].head_local) - (hb @ rig.data.bones['pinky_01_' + s_].head_local)
+    best = None
+    for s1 in (1, -1):
+        for s2 in (1, -1):
+            zc = zt * s1
+            xc = upp * s2
+            yc = zc.cross(xc)
+            Cw = Matrix((xc, yc, zc)).transposed().to_4x4()
+            Cw.translation = (W @ T) @ Vector((0, 0, st))
+            roll = P.get('grip_roll_' + s_, 0.0)
+            if roll:
+                Cw = Matrix.Translation(Cw.translation) @ Matrix.Rotation(math.radians(roll), 4, zt) @ Matrix.Translation(-Cw.translation) @ Cw
+            Mh = Cw @ C.inverted()
+            R3 = Mh.to_3x3()
+            thumb_to_blade = (R3 @ radial).normalized().dot(zt)
+            palm_up = (R3 @ nrm).normalized().dot(Vector((0, 0, 1)))
+            ok = thumb_to_blade > 0 and (palm_up > 0 if s_ == 'l' else palm_up < 0)
+            score = (1 if ok else 0, abs(palm_up))
+            if best is None or score > best[0]:
+                best = (score, Mh, thumb_to_blade, palm_up, s1, s2)
+    Mh = best[1] @ Matrix.Translation(-nrm * P.get('palm_offset_m', 0.0))
+    targets[s_] = Mh
+    print('GRIP', s_, 'thumb_to_blade %.2f palm_up %.2f signs %d %d ok %d' % (best[2], best[3], best[4], best[5], best[0][0]), flush=True)
 # legs first (feet planted, knees forward), then arms
 for s_ in 'lr':
     foot_rot = (W @ pb['foot_' + s_].matrix).to_3x3()
