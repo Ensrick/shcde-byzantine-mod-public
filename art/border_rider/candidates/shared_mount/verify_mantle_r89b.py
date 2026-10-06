@@ -18,6 +18,9 @@ sys.path.insert(0, str(HERE))
 from idle_padded_r6 import material_signature
 OUT = HERE.parents[1] / 'review/mantle_motion_r89'
 RAW = 'BR_R89_Native_Cloth_Display'
+# Optional second script argument: another review folder (R92 mantle_round_r92).
+if '--' in sys.argv and len(sys.argv) > sys.argv.index('--')+2:
+    OUT = HERE.parents[1] / 'review' / sys.argv[sys.argv.index('--')+2]
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()

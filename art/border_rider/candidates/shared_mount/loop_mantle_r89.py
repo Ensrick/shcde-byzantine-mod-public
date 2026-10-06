@@ -36,7 +36,9 @@ def main():
              'arms':bpy.data.objects['BR_R89_Display_'+base.warrior.ARMS]}
     for key,name in (('horse','Kenchoo_Body_CC0_Gaits_PROOF'),('spear','BR_Spear'),('quiver','BR_Quiver')):
         targets[key]=next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and o.get('source_object')==name)
-    targets['shield']=next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_Cataphract_Variant_Board'))
+    # R89 used the R90 teardrop; R92 keeps the original round shield.
+    targets['shield']=next((o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_Cataphract_Variant_Board')),None) \
+        or next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and 'VikingShieldWood' in o.name)
     contacts=[]
     for i in range(121):
         bpy.context.scene.frame_set(start+i)

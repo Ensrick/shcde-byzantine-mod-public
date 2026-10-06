@@ -32,7 +32,9 @@ def planes(o):
     return normal,offsets
 
 def main():
-    mode=sys.argv[sys.argv.index('--')+1];assert mode in ('probe','full')
+    # 'round' (R92, author 2026-10-05 kept the round shield): full six-cycle bake
+    # with the original round shield as collider and no R90 teardrop.
+    mode=sys.argv[sys.argv.index('--')+1];assert mode in ('probe','full','round')
     recipe_sha=recipe.sha(Path(__file__))
     candidates=[OUT/'riding_shot_capture_receipt.json',OUT/'rejected_full_hull_receipt.json']
     old=next((json.loads(p.read_text()) for p in candidates if p.exists() and
@@ -164,7 +166,7 @@ def main():
     cc=cloth.collision_settings;cc.use_collision=True;cc.collection=collection;cc.distance_min=.007
     cc.collision_quality=6;cc.friction=.15;cc.use_self_collision=True;cc.self_distance_min=.004
     cycles=6;end=91 if mode=='probe' else 91+cycles*120;scene.frame_start=1;scene.frame_end=end
-    if mode=='full':
+    if mode!='probe':
         # Repeat the exact existing native actor samples and visibility events;
         # never hold the final body pose while claiming later cloth cycles.
         visibility=[]
@@ -223,7 +225,7 @@ def main():
     destination=OUT/('riding_shot_preflight_receipt.json' if mode=='probe' else 'riding_shot_receipt.json')
     destination.write_text(json.dumps(result,indent=2))
     print('## R89 segmented native cloth',mode,result['max_contacts'],'seam',result['cloth_loop_seam_m'],flush=True)
-    if mode=='full':recipe.render('riding_shot',result)
+    if mode!='probe':recipe.render('riding_shot',result)
     else:
         base.rs.setup_render(base.CFG,12);base.rs.setup_lights(base.CFG,base.CFG['lighting']['preset'])
         prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices()
