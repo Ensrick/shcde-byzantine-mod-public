@@ -1,6 +1,6 @@
 # R56 Cataphract melee: overhand blow, then an uppercut
 
-Status: **PROPOSED** (Claude, 2026-10-05). Author review pending; not installed. R55b (the two overhand
+Status: **PROPOSED R56b** (Claude, 2026-10-05). Author review pending; not installed. R55b (the two overhand
 blows) stays the approved melee; R56 is an alternative.
 
 Author (2026-10-05, approving R55b): "Excellent, how about an uppercut attack?"
@@ -38,3 +38,23 @@ Same scene, horse idle, guarded right-arm controls and attack clearance profile 
   dome as in the approved idle (up to 18 pairs beyond the root; idle 11).
 - Not covered: lance variant, other loadouts, sprite/carrier export, in-game look. The agent inspected all 36
   timeline phases per view; it did not watch animated playback.
+
+## Revision b (wrist-turned uppercut)
+
+Author on R56 (9ccf0ad4): "Have the upswing turn the wrist more so it can follow an uppercut path You can turn the
+elbow in a bit".
+
+- Keeping the elbow by the side at the bottom puts the forearm inside the torso outline at the hip and the mace
+  butt in the thigh (probes b1/b2, guard and 60-300 triangle pairs), so the low draw-back keeps R56's elbow-out
+  position; the elbow comes in as the arm rises to contact (plane 28, upper arm -25: elbow in front).
+- With this grip the mace sits 54-84 deg off the forearm, so it cannot point up while the forearm still points down
+  (probe b3/b4 keys 15-21 cm off). The wrist turn happens as the forearm rises: forearm twist 50 -> 15 and wrist
+  cocked -25 -> -13 between the low key and contact, so the head sweeps up faster than the arm.
+- Path of the mace head: 1.59 m behind-right (frame 52), 1.82 m out right (56), 2.13 m forward-right (60), 2.40 m in
+  front at contact (64), curling over to 2.71 m (66).
+- Solver: Nelder-Mead now also starts from every solved key and the rest pose; from a single warm start the
+  contact key landed 31 cm off. The frame-34 key pinning R55b's path had been dropped by an edit and was restored.
+- Cloth (cape_r56b, margin 50 mm; plume_r56b): cape seam 16.7 mm, worst edge 29 % over rest, at least 50 mm above
+  the lamellar; plume seam 0.02 mm, trails back.
+- All 72 frames (full_b_checks.json): arm guard passes; 0 mace, hand or cape intersections; plume resting contact as
+  in the approved idle (max 18).

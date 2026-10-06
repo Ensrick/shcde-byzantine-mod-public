@@ -82,17 +82,23 @@ KEYS = [  # frame, name, plane, upper, fore, grip (deg off the forearm, in-plane
     (24, 'over',     25, -5, 40,   66,                 (6, 4, 10),    (6, -12)),
     (28, 'impact',   21, -56, -51, 54,                 (12, 5, 15),   (6, -18)),
     (31, 'follow',   38, -60, -53, 56,                 (12, 7, 17),   (8, -18)),
-    # Blow 2, uppercut: the arm swings back low beside the flank (mace trailing back), drives forward and up,
-    # and the mace head rises through about a man's head height in front of the horse at frame 64 (the
-    # carrier's second hit), finishing high so it flows into blow 1's cock.
-    # Probe 1: the 105/-75 low key put the mace butt in the right thigh and the forearm by the chest;
-    # the arm now hangs out to the side, mace pointing back-right.
+    # Blow 2, uppercut. R56b, author 2026-10-05: "Have the upswing turn the wrist more so it can follow an
+    # uppercut path You can turn the elbow in a bit". Near-sagittal plane just outside the right side (15-30
+    # deg, was 50-110), elbow by the side at the bottom; the in-plane thumb-side grip makes the mace head lead
+    # the rise: forward-down at the bottom, level mid-swing, forward-up at contact, back over the shoulder after.
+    # Probe b1/b2: any low key with the elbow by the side (plane 15-50, upper arm -70 to -100) puts the forearm
+    # inside the torso outline at the hip and the mace butt in the thigh. R56's low key (elbow out-back, passed)
+    # stays; the change is the upswing: the wrist turns the mace head up as the arm comes forward and in.
     # R55b's own curve at frame 34 (r55b_frame34.json), so the approved blow keeps its path through 28-31.
     (34, 'settle',   0, 0, 0,      0,                 (6.9120, 6.3520, 12.3440), (8.6720, -12.3360)),
     (40, 'draw',     80, -60, -54, (.60, -.60, -.20),  (-4, 8, 8),    (10, -10)),
     (52, 'low',     110, -60, -55, (.45, -.85, .15),   (-14, 10, 10), (8, -10)),
-    (64, 'uppercut', 28, -50, -44, 66,                 (14, 4, 4),    (6, -4)),   # 20 deg: forearm in the chest outline
-    (68, 'finish',   25, 5, 50,    70,                 (16, 0, -4),   (4, 4)),
+    # Probe b3/b4: a mace pointing up while the forearm still points down is beyond the 54-84 deg grip, and
+    # intermediate scoop/rise keys were unreachable (8-21 cm off). The wrist turn happens as the forearm rises
+    # from the low key to contact (grip 80: the head sweeps up faster than the arm, leading an uppercut arc);
+    # the arm interpolates between them; elbow in front at contact.
+    (64, 'uppercut', 28, -25, -15, 80,                 (12, 2, 2),    (6, 0)),
+    (68, 'finish',   22, -5, 65,   75,                 (14, -2, -6),  (4, 6)),
 ]
 def stroke(plane, upper, fore, grip=GRIP):
     a = Vector((-math.sin(math.radians(plane)), -math.cos(math.radians(plane)), 0)); up = Vector((0, 0, 1))
@@ -150,6 +156,7 @@ def rest_controls():
         e = rig.pose.bones[ctl[k]].rotation_euler; out.append([math.degrees(x) for x in e])
     p, h, t, e = out; return np.array([p[0], p[1], p[2], h[0] + setup['rest_flex_deg'], t[1], e[0], e[2]])
 
+EXTRA_STARTS = []   # every solved/copied key so far + the rest pose: several basins for Nelder-Mead
 def solve_key(seat, plane, upper, fore, grip, start):
     S = rig.matrix_world @ rig.pose.bones['upperarm_r'].head      # current shoulder, after the torso pose
     eo, ho, md = stroke(plane, upper, fore, grip)
@@ -159,7 +166,7 @@ def solve_key(seat, plane, upper, fore, grip, start):
         return ((p - target).length / .02) ** 2 + ((el - etarget).length / .03) ** 2 + (math.degrees(d.angle(tdir)) / 8) ** 2 + 1e-4 * float(((v - start) ** 2).sum())
     # Nelder-Mead from several starts.
     best = None
-    for s0 in [start, start + np.array([30, 0, 0, 0, 0, 0, 0]), start + np.array([-30, 0, 0, 0, 0, 0, 0]), start + np.array([0, 0, 40, -20, 0, 0, 0]), start + np.array([0, 0, -40, 20, 0, 0, 0])]:
+    for s0 in [start, start + np.array([30, 0, 0, 0, 0, 0, 0]), start + np.array([-30, 0, 0, 0, 0, 0, 0]), start + np.array([0, 0, 40, -20, 0, 0, 0]), start + np.array([0, 0, -40, 20, 0, 0, 0])] + EXTRA_STARTS:
         n = 7; simplex = [clamp(s0)] + [clamp(s0 + np.eye(n)[i] * (15 if i < 4 else 10)) for i in range(n)]
         vals = [cost(x) for x in simplex]
         for it in range(500):
@@ -219,7 +226,7 @@ if MODE == 'axes':
     fast(False); sys.exit(0)
 
 if MODE == 'solve':
-    fast(True); start = rest_controls(); solved = []
+    fast(True); start = rest_controls(); solved = []; EXTRA_STARTS.append(rest_controls())
     approved = {k['name']: k for k in json.loads((H.parent / 'mace_swing_r55/keys.json').read_text(encoding='utf-8'))['keys']}
     KEEP = ('chamber', 'release', 'over', 'impact', 'follow')     # R55b's approved blow 1
     for frame, name, plane, upper, fore, grip, torso, head in KEYS:
@@ -232,9 +239,9 @@ if MODE == 'solve':
         if name in KEEP:
             a = approved[name]; assert a['frame'] == frame and tuple(a['torso']) == tuple(torso) and tuple(a['head']) == tuple(head), name
             v = np.array(a['controls']); start = v
-            solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, 'copied_from': 'mace_swing_r55/keys.json (R55b, approved)'})
+            solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, 'copied_from': 'mace_swing_r55/keys.json (R55b, approved)'}); EXTRA_STARTS.append(v.copy())
             print('## key', name, 'copied from approved R55b', flush=True); continue
-        v, err = solve_key(seat, plane, upper, fore, grip, start); start = v
+        v, err = solve_key(seat, plane, upper, fore, grip, start); start = v; EXTRA_STARTS.append(v.copy())
         solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, **err})
         print('## key', name, json.dumps({k: round(float(x), 3) for k, x in err.items()}), [round(float(x), 1) for x in v], flush=True)
     fast(False)
