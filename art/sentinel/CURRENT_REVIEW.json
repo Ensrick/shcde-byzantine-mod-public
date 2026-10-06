@@ -1099,7 +1099,7 @@
       "ladder_up",
       "ladder_down"
     ],
-    "status": "preparing",
+    "status": "proposed",
     "authority": "ANIMATION_CHECKLIST.json"
   },
   "upward_shooting": {
@@ -1931,5 +1931,13 @@
     "previews": "D:/CodexArtReviews/sentinel_celebrate_r54/ (native 155-entry table order)",
     "author_verdict": "Good! Next",
     "approval": "review/celebrate_r54/approval.json"
+  },
+  "ladder": {
+    "date": "2026-10-05",
+    "status": "proposed_pending_author_review",
+    "review": "review/ladder_r55",
+    "source": "Vanguard_R94_Lower_Free_Left_Shoulder_Climb (approved)",
+    "previews": "D:/CodexArtReviews/sentinel_ladder_r55/",
+    "open": "quiver touches the shield rim at 4 phases (18-22 pairs)"
   }
 }

@@ -1,0 +1,69 @@
+{
+  "rows": {
+    "0": {
+      "Male_Peasant_Legs": {
+        "max_mm": 0.024858536971198435,
+        "mean_mm": 0.004861471620503656
+      },
+      "Male_Peasant_Arms": {
+        "count_mismatch": [
+          133,
+          108
+        ]
+      },
+      "Male_Peasant_Feet": {
+        "max_mm": 0.07201871836598162,
+        "mean_mm": 0.02013257705671352
+      }
+    },
+    "3": {
+      "Male_Peasant_Legs": {
+        "max_mm": 0.024124354097542804,
+        "mean_mm": 0.004814790755467493
+      },
+      "Male_Peasant_Arms": {
+        "count_mismatch": [
+          133,
+          108
+        ]
+      },
+      "Male_Peasant_Feet": {
+        "max_mm": 0.07066249733282828,
+        "mean_mm": 0.016744646949255437
+      }
+    },
+    "6": {
+      "Male_Peasant_Legs": {
+        "max_mm": 0.02388875626275844,
+        "mean_mm": 0.0047629091734161
+      },
+      "Male_Peasant_Arms": {
+        "count_mismatch": [
+          133,
+          108
+        ]
+      },
+      "Male_Peasant_Feet": {
+        "max_mm": 0.07069857498782443,
+        "mean_mm": 0.01689164805525286
+      }
+    },
+    "9": {
+      "Male_Peasant_Legs": {
+        "max_mm": 0.024782742271951763,
+        "mean_mm": 0.004918141877193994
+      },
+      "Male_Peasant_Arms": {
+        "count_mismatch": [
+          133,
+          108
+        ]
+      },
+      "Male_Peasant_Feet": {
+        "max_mm": 0.07180955077272068,
+        "mean_mm": 0.017384038451832003
+      }
+    }
+  },
+  "note": "Sentinel rig driven to R94 rig-space bone matrices; shared body meshes compared in rig space (every 25th vertex)."
+}

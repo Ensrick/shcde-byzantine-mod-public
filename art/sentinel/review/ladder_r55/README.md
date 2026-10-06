@@ -1,0 +1,51 @@
+# Sentinel R55 ladder climb: PROPOSED, author review pending
+
+Archer CLIMB block (888-983): 12 phases x 8 facings, 8 updates per phase (200 ms at 40 Hz),
+1-12 for each rung going up, 12-1 going down.
+
+## Source and transfer
+
+The Vanguard's approved climb `Vanguard_R94_Lower_Free_Left_Shoulder_Climb` ("Excellent!
+What else do we need?", commit 0c3627a3; scene SHA-256 45e29d18...). One rung = frames
+1-145 of its two-rung 60 fps loop, sampled every 12 frames (`extract_r94.py`).
+
+R94 runs on the 66-bone review rig: the same 65 bones, lengths and parents as the
+Sentinel's rig but a different rest pose. So the Sentinel's local channels are solved to
+give each bone R94's rig-space matrix. **Tested on geometry**: driving the Sentinel to R94's
+matrices reproduces R94's own deformed legs and feet within 0.07 mm at four phases
+(`transfer_test.json`; the arms mesh differs in vertex count, so it was not compared).
+Fingers come from R94 (its rung grips).
+
+## Sentinel fitting
+
+- **Kit stowed as in the look-2 climb:** the bow flat across the round shield on his back,
+  upper tip over his right shoulder, string above and to his left; quiver at the right hip.
+  The 75% belt axe is not shown (its position is still open).
+- **Right elbow swung out** about the shoulder-wrist line (hand fixed on its rung) to clear
+  the bulkier cuirass: 10-40 deg per phase, smoothed over the rung. Plain transfer kept
+  as `fitted_transfer.json`.
+
+## Checks (`contacts.json`, all 12 phases)
+
+| | Result |
+|---|---|
+| Bow, string | 0 at every phase |
+| Arm/body checker | 0-7 pairs (was 0-422 before the elbow swing) |
+| Quiver | its own strap (attachment, 116) at every phase; **touches the shield rim 18-22 pairs at phases 5, 9, 10, 11**. Not moved: the strap is a deforming mesh, so shifting the quiver would pull it off its strap |
+| Hands and feet on the ladder | grip and step contact, reported not judged |
+
+All 12 phases inspected in rear, side, left and rear-three-quarter views.
+Not done: native scene save, sprite export, install, game test. The rung height step
+between loops is the game's job (the unit moves up one rung per cycle).
+
+## Reproduce (headless)
+
+```
+blender -b -t 2 <R94 scene> --python-exit-code 1 --python extract_r94.py
+blender -b -t 2 --python-exit-code 1 --python r55.py -- test
+blender -b -t 2 --python-exit-code 1 --python r55.py -- fit
+blender -b -t 2 --python-exit-code 1 --python r55.py -- ease
+blender -b -t 2 --python-exit-code 1 --python r55.py -- check
+blender -b -t 2 --python-exit-code 1 --python r55.py -- clips
+py -3 compose.py
+```
