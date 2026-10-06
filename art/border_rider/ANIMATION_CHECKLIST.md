@@ -29,11 +29,11 @@ in-game test. One command builds each cape action:
 | Riding shot, left | [R100](review/cape_left_r100/README.md) | Approved: "Excellent! next?" (after left, front-left riding and front-right standing) |
 | Riding shot, front-left | [R101](review/cape_front_left_r101/README.md) | Approved: "Excellent! next?" (after left, front-left riding and front-right standing) |
 | Standing shot, front-right | [R102](review/stand_front_right_r102/README.md) | Approved: "Excellent! next?" (after left, front-left riding and front-right standing) |
-| Standing shot, right | [R103](review/stand_right_r103/README.md) | Sent for review |
-| Standing shot, rear-right | [R104](review/stand_rear_right_r104/README.md) | Sent for review |
-| Standing shot, rear | [R105](review/stand_rear_r105/README.md) | Sent for review |
-| Standing shot, rear-left | [R106](review/stand_rear_left_r106/README.md) | Sent for review |
-| Standing shot, left | [R107](review/stand_left_r107/README.md) | Sent for review |
+| Standing shot, right | [R103](review/stand_right_r103/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
+| Standing shot, rear-right | [R104](review/stand_rear_right_r104/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
+| Standing shot, rear | [R105](review/stand_rear_r105/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
+| Standing shot, rear-left | [R106](review/stand_rear_left_r106/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
+| Standing shot, left | [R107](review/stand_left_r107/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
 | Standing shot, other seven aims | R102-R108, in progress | |
 | Relaxed idle / fidget | to do | |
 | Attentive / selected stance | to do | |
