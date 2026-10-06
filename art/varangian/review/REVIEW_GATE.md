@@ -1,5 +1,7 @@
 # Varangian 3D review gate — 2026-09-29
 
+**Arrow death R2 approved, 2026-10-06:** author: "Excellent." for the displayed R2 (65680f6e), death B. Motion approval only; render, install and in-game verification remain.
+
 **Arrow death R2, 2026-10-06:** [R2](danish_arrow_death_r2/physics.py) 65680f6e: ragdoll from frame 2 with the melee R4 joint setup, no grip (the axe drops from his hands at once), a brief chest force field (2000, frames 2-6) instead of keyed velocities, chest arrow placed by the no-crossing search. Every frame 0-31 inspected; pop detector leaves only the axe and head landing. Earlier keyed kick used m/frame by mistake (27 cm one-frame jump) and was replaced before review. PROPOSED; GIFs sent; author pending.
 
 **Danish deaths, 2026-10-06 (Claude Code, Opus 5.5):** author: disease is the third death, "the exact same animation as melee death but without the blood splatter"; no unit needs a ladder fall (DESIGN.md). [Melee death with blood R1](danish_melee_blood_r1/blood.py) 96f7030a: approved R4 plus a blood pool under the head and neck (spreads from 1.5 s) and spatter drops; r1a was fully hidden under the corpse. Arrow death R1 rejected: "That arrow death is terrible ... When he gets the arrow, he should immediately ragdoll and the weapon should fall from his hands". R2 in progress: limp ragdoll from frame 2, no grip, a brief force field at the chest instead of keyed velocities (which read as one-frame jumps).

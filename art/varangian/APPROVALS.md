@@ -32,4 +32,4 @@ their session owes the rows here.
 
 In-game ACCEPTED verdicts: none recorded here yet.
 | Danish melee death with blood R1 (approved R4 + blood pool and drops) | PROPOSED 2026-10-06; author review pending | 96f7030a | review/danish_melee_blood_r1 | Disease death = R4 without the blood (author) |
-| Danish arrow death R2 (limp ragdoll on the hit, axe falls from his hands, chest arrow) | PROPOSED 2026-10-06; author review pending | 65680f6e | review/danish_arrow_death_r2 | Blood for the arrow death not added; contact review |
+| Danish arrow death R2 (limp ragdoll on the hit, axe falls from his hands, chest arrow) | 3D-APPROVED 2026-10-06: "Excellent." | 65680f6e | review/danish_arrow_death_r2 | Blood for the arrow death not added; contact review |
