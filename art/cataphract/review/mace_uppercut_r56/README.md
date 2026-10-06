@@ -1,6 +1,6 @@
 # R56 Cataphract melee: overhand blow, then an uppercut
 
-Status: **PROPOSED R56b** (Claude, 2026-10-05). Author review pending; not installed. R55b (the two overhand
+Status: **PROPOSED R56c** (Claude, 2026-10-05). Author review pending; not installed. R56b REVISE (author: "It might even be worse"). R55b (the two overhand
 blows) stays the approved melee; R56 is an alternative.
 
 Author (2026-10-05, approving R55b): "Excellent, how about an uppercut attack?"
@@ -58,3 +58,28 @@ elbow in a bit".
   the lamellar; plume seam 0.02 mm, trails back.
 - All 72 frames (full_b_checks.json): arm guard passes; 0 mace, hand or cape intersections; plume resting contact as
   in the approved idle (max 18).
+
+## Revision c (underhand uppercut, anatomical forearm and wrist)
+
+Author on R56b (19c3c88a): "Wait a sec? This is revised? It might even be worse. I guess like I did with the other
+models, we have to explain how wrist and forearm's move. There are two bones in the forearm that allow you turn the
+wrist up more, and you can tilt the wrist very far forward to allow a pointed weapon to almost be like an extension of
+your arm for thrusts, and with an underhand swing like this his weapon will come up from under nearly vertically."
+
+- **Cause:** the Cataphract's guarded arm (right_arm_guard_r1, a conservative rest profile) allowed forearm roll
+  +/-50 and wrist +/-25 flexion, +/-15 side tilt, so the mace was held 54-84 deg off the forearm and could not hang
+  from under. R56/R56b solved inside those bounds.
+- **Author-directed attack profile** (in memory, R43 scene unchanged), at the AAOS normal ranges the repo already
+  cites (`art/hoplite/actions/dig_r20/README.md`): forearm roll +/-80, wrist flexion/extension +/-70, side tilt
+  radial 20 / ulnar 30. The native constraints are reset to the same bounds, so the guard validates and enforces
+  them. Elbow and shoulder bounds unchanged.
+- **Motion:** forearm roll -80 (fully turned) and ulnar tilt 30 at the bottom: the mace hangs head-down at ~1.0 m,
+  out to the right of the horse (frames 44-52). Swinging forward and up, the forearm rolls back through -20 at
+  contact to +22 at the finish (about 100 deg), and the head rises nearly vertically in front-right of the horse:
+  1.08 m (56), 1.48 (60), 2.17 at contact (64), 2.88 (68).
+- Probe c1: at plane 70 the hanging shaft passed through the right shin/knee; the low position moved out
+  (plane 85, hand ~0.44 m right of centre).
+- Forearm/wrist close-ups at frames 10, 28, 48, 56, 64, 68 (probe_hands): bracer plates and glove follow the turned
+  forearm without collapse; not a substitute for the author's look.
+- Cloth (cape_r56c margin 50 mm, plume_r56c): seams 8.8 / 2.9 mm. All 72 frames (full_c_checks.json): arm guard at
+  the widened bounds passes; 0 mace, hand or cape intersections; plume resting contact as in the approved idle.

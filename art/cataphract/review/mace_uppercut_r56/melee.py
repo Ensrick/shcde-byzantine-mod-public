@@ -43,6 +43,20 @@ scene = bpy.context.scene
 rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']; horse = bpy.data.objects['AnimalArmature']
 idle = horse.animation_data.action; assert idle.name == 'Idle', idle.name
 setup = json.loads(rig['cataphract_arm_guard_setup']); ctl = setup['controls']
+# R56c, author 2026-10-05: "we have to explain how wrist and forearm's move. There are two bones in the forearm that
+# allow you turn the wrist up more, and you can tilt the wrist very far forward to allow a pointed weapon to almost
+# be like an extension of your arm ... with an underhand swing like this his weapon will come up from under nearly
+# vertically." Author-directed attack profile, widened to the AAOS normal ranges the repo already cites
+# (art/hoplite/actions/dig_r20/README.md, https://goniometer.io/range-of-motion): forearm roll +/-80 (was 50),
+# wrist flexion/extension +/-70 (AAOS 80/70; was 25), wrist side tilt radial 20 / ulnar 30 (was 15/15; +Z is the
+# ulnar side here: it brings the mace toward the forearm line, axes probe). The native constraints are reset to the
+# same bounds so the guard still validates and still enforces them. In memory only; the R43 scene is unchanged.
+ATTACK_LIMITS = {'Twist': ([0, -80, 0], [0, 80, 0]), 'End': ([-70, 0, -20], [70, 0, 30])}
+for key, (lo, hi) in ATTACK_LIMITS.items():
+    setup['limits_deg'][key] = [lo, hi]
+    lim_c = rig.pose.bones[ctl[key]].constraints['Cataphract anatomical bounds']
+    for axis, a, b in zip('xyz', lo, hi): setattr(lim_c, 'min_' + axis, math.radians(a)); setattr(lim_c, 'max_' + axis, math.radians(b))
+rig['cataphract_arm_guard_setup'] = json.dumps(setup)
 base = {b.name: b.matrix_basis.copy() for b in rig.pose.bones}
 orig = {o.name: o.matrix_world.copy() for o in scene.objects}
 meshes = {o.name: c.mesh_hash(o) for o in scene.objects if o.type == 'MESH'}
@@ -91,14 +105,16 @@ KEYS = [  # frame, name, plane, upper, fore, grip (deg off the forearm, in-plane
     # stays; the change is the upswing: the wrist turns the mace head up as the arm comes forward and in.
     # R55b's own curve at frame 34 (r55b_frame34.json), so the approved blow keeps its path through 28-31.
     (34, 'settle',   0, 0, 0,      0,                 (6.9120, 6.3520, 12.3440), (8.6720, -12.3360)),
-    (40, 'draw',     80, -60, -54, (.60, -.60, -.20),  (-4, 8, 8),    (10, -10)),
-    (52, 'low',     110, -60, -55, (.45, -.85, .15),   (-14, 10, 10), (8, -10)),
-    # Probe b3/b4: a mace pointing up while the forearm still points down is beyond the 54-84 deg grip, and
-    # intermediate scoop/rise keys were unreachable (8-21 cm off). The wrist turn happens as the forearm rises
-    # from the low key to contact (grip 80: the head sweeps up faster than the arm, leading an uppercut arc);
-    # the arm interpolates between them; elbow in front at contact.
-    (64, 'uppercut', 28, -25, -15, 80,                 (12, 2, 2),    (6, 0)),
-    (68, 'finish',   22, -5, 65,   75,                 (14, -2, -6),  (4, 6)),
+    # R56c: underhand uppercut with the wider forearm roll and wrist: the mace hangs pointing down from under at
+    # the bottom (elbow kept out from the hip), swings forward and rolls up steeply through contact in front of the
+    # horse, finishing nearly vertical.
+    # Probe c1: at plane 70 the hanging shaft ran through the right shin/knee (72-360 pairs, frames 38-49) and the
+    # forearm skimmed the side: the low position moves out from the leg and the hanging mace angles out.
+    (40, 'draw',     85, -68, -60, (.55, .25, -.80),   (-4, 8, 8),    (10, -10)),
+    (52, 'low',      85, -65, -58, (.45, .40, -.80),   (-6, 12, 10),  (8, -12)),
+    (58, 'scoop',    55, -62, -50, (.40, .78, -.48),   (4, 8, 8),     (8, -10)),
+    (64, 'uppercut', 25, -40, -25, (.20, .65, .73),    (12, 2, 2),    (6, -4)),
+    (68, 'finish',   20, 0, 60,    (.10, .10, .99),    (14, -2, -6),  (4, 6)),
 ]
 def stroke(plane, upper, fore, grip=GRIP):
     a = Vector((-math.sin(math.radians(plane)), -math.cos(math.radians(plane)), 0)); up = Vector((0, 0, 1))
@@ -350,7 +366,10 @@ for f in (range(FRAMES) if MODE == 'review' else frames):
     pose(f); checks.append(attack_checks(f))
     if f in frames:
         for v in views:
-            tgt, d, o = VIEWS[v]; gk.aim_camera(cam, Vector(tgt), d, o)
+            if v.startswith('hand_'):        # close-up on the right forearm and wrist (skin/sleeve deformation)
+                tgt = (rig.matrix_world @ rig.pose.bones['lowerarm_r'].tail); d = {'hand_out': (1, .25, -.2), 'hand_front': (.3, 1, -.25)}[v]; o = .55
+            else: tgt, d, o = VIEWS[v]
+            gk.aim_camera(cam, Vector(tgt), d, o)
             od = out_root / v; od.mkdir(parents=True, exist_ok=True); gk.render_png(cam, od / f'p{f:03d}.png', (640, 640))
         print('## R55 rendered frame', f, json.dumps(checks[-1]), flush=True)
 bad = [x for x in checks if x['arm_guard_failures'] or any(x['mace_triangle_pairs'].values())]
