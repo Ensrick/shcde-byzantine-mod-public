@@ -1,6 +1,7 @@
 # Sentinel R55 ladder climb: 3D-APPROVED 2026-10-05
 
 Author: "They only go up, and it looks good." Receipt: [approval.json](approval.json). No climb-down review is needed.
+Author, later the same day: "Oh crap, I just realized his bow is on his back, and we can just hide it." The bow is hidden in the climb; the slung bow in these previews is not used.
 
 Archer CLIMB block (888-983): 12 phases x 8 facings, 8 updates per phase (200 ms at 40 Hz),
 1-12 for each rung going up, 12-1 going down.

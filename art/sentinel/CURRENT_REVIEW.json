@@ -1096,11 +1096,12 @@
   },
   "next_review": {
     "actions": [
-      "dig_moat",
-      "fill_moat"
+      "death_melee",
+      "death_arrow"
     ],
     "status": "preparing",
-    "authority": "ANIMATION_CHECKLIST.json"
+    "authority": "ANIMATION_CHECKLIST.json",
+    "dig_note": "Dig/fill waits for the author verdict on the shared Hoplite dig (R19 pending); transfer once approved."
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
@@ -1941,6 +1942,16 @@
     "open": "quiver touches the shield rim at 4 phases (18-22 pairs)",
     "author_verdict": "They only go up, and it looks good. next?",
     "approval": "review/ladder_r55/approval.json",
-    "down": "not required (author: they only go up)"
+    "down": "not required (author: they only go up)",
+    "bow": "hidden (author: \"we can just hide it\"); the slung bow in the R55 previews is not used"
+  },
+  "stowed_kit": {
+    "date": "2026-10-05",
+    "bow": "hidden",
+    "author_words": "Oh crap, I just realized his bow is on his back, and we can just hide it",
+    "applies_to": [
+      "ladder climb",
+      "dig/fill"
+    ]
   }
 }
