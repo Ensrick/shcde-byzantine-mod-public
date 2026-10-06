@@ -26,10 +26,26 @@ His 65 standard bones were never changed: their rest matrices equal the shared b
 
 | Step | Script | Result |
 |---|---|---|
-| 1. Bake the approved look | `extract_assets.py` on the R20 review scene | 32 pieces in the base rest pose: rig at REST, every "stature" modifier off; the R43 cape un-stretched with the R5 inverse. Library on D: |
+| 1. Bake the approved look | `extract_assets.py` on the R20 review scene | 32 pieces in the base rest pose, rig at REST, every "stature" modifier off. The R43 cape and every piece fitted directly on the stretched body are un-stretched with the R5 inverse: the R14 torso armour, belt, buckle and waist cushion, and the R42 clasp parts. Library on D: |
 | 2. Build | `build_lord.py` on the shared base | Spearman gear removed. The pieces are skinned the standard way (`gear_kit.transfer_weights`, 4 influences) from the matching clean base body part. Torso armour, belt, clasp and cape are skinned from the body only, with arm influence removed. The helmet is rigid on Head, with its texture frame. The figure is uniformly scaled ×1.112 on `Shared_Humanoid_Height` to the R5 overall height. Rig: **65 bones, 0 constraints** |
 | 3. Motions from other units | `transfer_motion.py` (`bones`, `extract`, `apply`) | The source pose is read from evaluated standard-bone matrices relative to their standard parents, as in the Sentinel R53 transfer. The rest match is checked. The mace sits on the source weapon's haft line, butt to butt, at its approved absolute size |
 | Review | `render_review.py`, `package_review.py` | Eevee, four views, 15 fps GIFs, contact sheet |
+
+## Author correction 2026-10-05: armour fit
+
+The author on the first rebuild: "the torso and shoulder [pieces] are clipping with his head",
+then "Even the belt and mid section are off by quite a bit."
+
+- **Cause.** The R14 torso armour, belt, buckle and waist cushion, and the R42 clasp parts, were
+  fitted directly onto the stretched body, with no stretch modifier of their own. Turning the
+  stretch off did not move them, so they sat about 13% too high (cuirass top 1.57 m against the
+  jacket's 1.40 m).
+- **Fix.** They now get the same inverse mapping (cuirass top 1.39 m).
+- **Check.** `compare_look.py` renders the approved R20 Lord and the rebuilt Lord at REST with
+  the same lights and cameras (`D:/CodexArtBackups/lord-rebuild/look_compare/`). They match in
+  all four views.
+- **Remaining difference.** The uniform scale gives a slightly shorter torso relative to the
+  head than R5's stretch.
 
 ## First motion: the Varangian's overhead chop
 
@@ -63,5 +79,6 @@ His 65 standard bones were never changed: their rest matrices equal the shared b
   - `Lord_Assets_Rest.blend`
   - `Lord_Rebuild_Base.blend`
   - `Lord_Rebuild_Overhead_Chop.blend`
-  - `review_overhead_v2/`
+  - `review_overhead_v3/` (after the armour fix)
+  - `look_compare/`
 - Superseded builds keep `_v1` names.

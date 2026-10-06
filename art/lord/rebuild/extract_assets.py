@@ -61,6 +61,14 @@ for ob in keep + extra_hidden:
         me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
         me.transform(ev.matrix_world)
         how = 'evaluated at rig REST, stature modifiers off'
+        # Pieces with no stature modifier of their own (R14 torso armour, belt, buckle, waist
+        # cushion, R42 clasp parts) were fitted directly onto the stretched body, so their
+        # stored geometry is in the stretched space: undo the stretch for them too. Author
+        # 2026-10-05 on the first rebuild: "the torso and shoulder [pieces] are clipping with his head".
+        if ob.name != 'Lord_Drawn_Spathion' and not any('stature' in m.name.lower() for m in ob.modifiers):
+            for v in me.vertices:
+                v.co = bindings.inverse_height(v.co)
+            how = 'evaluated at rig REST; fitted in stretched space, inverse R5 height mapping'
     me.name = 'Rest_' + ob.name
     new = bpy.data.objects.new('Rest_' + ob.name, me)
     coll.objects.link(new)
