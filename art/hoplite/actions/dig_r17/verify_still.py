@@ -14,7 +14,7 @@ H = Path(__file__).resolve().parent
 sys.path[:0] = [str(H)]
 from contact_guard_r17 import ContactGuardR17
 
-PRINTS_SHA = '00e42c4dafd22b12c9e93b5b018017c486916d12e26aef6444a8a62c3ef9e0ca'
+PRINTS_SHA = '174aee5940450c83100ce51181bc4cdfee793fd496b640fe2023ce17c0621786'
 rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
 g = ContactGuardR17(rig, H.parent / 'dig_grip_r14' / 'surface_calibration.json', PRINTS_SHA)
 g.check()

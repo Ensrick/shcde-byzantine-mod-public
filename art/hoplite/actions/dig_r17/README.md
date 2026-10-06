@@ -1,5 +1,8 @@
 # R17 digging start pose - 2026-10-05
 
+> Superseded by [R18](../dig_r18/README.md) (stance, shove and lift). The saved R17 still used an earlier
+> version of the sleeve join; the repaired model and dig branch now use the final one (`sleeve_join_r1`).
+
 State: **PROPOSED**, one static starting pose. No author verdict, no motion, no sprites, nothing installed.
 
 Author, 2026-10-05, on R16: "The right arm's elbow needs to point up higher, the left arms elbow is

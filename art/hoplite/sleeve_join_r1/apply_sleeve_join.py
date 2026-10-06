@@ -99,12 +99,14 @@ def extend_side(rig, side, tunic_bvh, tunic_verts, tunic_obj, skin_bvh, report):
     top = min(loops, key=lambda c: sum(tr(M @ v.co)[0] for e in c for v in e.verts) / (2 * len(c)))
     # Order the top loop.
     vs = {v for e in top for v in e.verts}
-    start = next(iter(vs))
+    # Deterministic walk (lowest index first, toward its lower-index neighbour) so every scene with the
+    # same source sleeve gets the same vertex order and the same fingerprint.
+    start = min(vs, key=lambda v: v.index)
     order = [start]
     prev = None
     while True:
         cur = order[-1]
-        nxt = [x.other_vert(cur) for x in cur.link_edges if x in top and x.other_vert(cur) is not prev]
+        nxt = sorted((x.other_vert(cur) for x in cur.link_edges if x in top and x.other_vert(cur) is not prev), key=lambda v: v.index)
         nxt = [x for x in nxt if x is not order[0] or len(order) == len(vs)]
         if not nxt or nxt[0] is order[0]:
             break
@@ -171,7 +173,7 @@ def extend_side(rig, side, tunic_bvh, tunic_verts, tunic_obj, skin_bvh, report):
                     acc[nm] = acc.get(nm, 0) + a.weight * w
         acc = {k: v / tot for k, v in acc.items()}
         s_ = sum(acc.values())
-        return {k: v / s_ for k, v in acc.items() if v / s_ > .002}
+        return {k: acc[k] / s_ for k in sorted(acc) if acc[k] / s_ > .002}
 
     def group_index(name):
         g = o.vertex_groups.get(name) or o.vertex_groups.new(name=name)
@@ -209,10 +211,10 @@ def extend_side(rig, side, tunic_bvh, tunic_verts, tunic_obj, skin_bvh, report):
             w = tunic_weights(p)
             if k == 1:
                 old = {o.vertex_groups[gi].name: wt for gi, wt in v[deform].items()}
-                keys = set(w) | set(old)
+                keys = sorted(set(w) | set(old))   # sorted: set order of str varies per process
                 w = {kk: .5 * w.get(kk, 0) + .5 * old.get(kk, 0) for kk in keys}
-            for nm, wt in w.items():
-                nv[deform][group_index(nm)] = wt
+            for nm in sorted(w):
+                nv[deform][group_index(nm)] = w[nm]
             ring.append(nv)
             samples.append({'ring': k, 'col': j, 't': round(t, 4), 'skin_r': round(rs, 4), 'tunic_r': None if rt is None else round(rt, 4), 'r': round(r, 4), 'mode': mode})
         rings.append(ring)

@@ -16,7 +16,7 @@ R14 = A / 'dig_grip_r14'
 sys.path[:0] = [str(H)]
 from contact_guard_r17 import ContactGuardR17
 
-PRINTS_SHA = '00e42c4dafd22b12c9e93b5b018017c486916d12e26aef6444a8a62c3ef9e0ca'
+PRINTS_SHA = '174aee5940450c83100ce51181bc4cdfee793fd496b640fe2023ce17c0621786'
 R16_FOCUS = Vector((-0.149877667427063, -0.325516939163208, 0.9498326778411865))
 argv = sys.argv[sys.argv.index('--') + 1:]
 pose_path, fk_path, out, tag = Path(argv[0]), Path(argv[1]), Path(argv[2]), argv[3]
