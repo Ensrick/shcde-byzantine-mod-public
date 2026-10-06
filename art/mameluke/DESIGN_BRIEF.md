@@ -2,6 +2,11 @@
 
 ## Current author direction
 
+**2026-10-05, R48 tassel:** on R47, "Good, can you fan the tassel out a bit
+and make each strand a bit more it's own thing so it's less like a thick
+noodle or wind chime hanging." R48: 96 thinner strands, individual fan
+angle, length, drag and gusts, soft strand repulsion. See `design_r48/`.
+
 **2026-10-05, R47 ornaments:** on R46, "Excellent, I like both. Make them a
 bit bigger, especially the tassel one, and they must have cloth physics."
 R47 enlarges the swallow-tail (0.36 x 0.80 m) and streamer (0.30 x 1.30 m)

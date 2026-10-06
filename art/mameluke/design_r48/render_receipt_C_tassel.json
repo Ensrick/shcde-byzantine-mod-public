@@ -1,0 +1,186 @@
+{
+  "base": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+  "base_sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc",
+  "trim_rgb": [
+    0.41999998688697815,
+    0.23000000417232513,
+    0.04149999842047691
+  ],
+  "team_strength": 0.76,
+  "physics": {
+    "C_tassel_standing": {
+      "knop_tilt_from_vertical_deg": 10.611107781986302,
+      "tip_spread_radius_rms_mm": 50.141005166192215,
+      "min_strand_gap_mm": 4.7297451742170855
+    },
+    "C_tassel_riding": {
+      "knop_tilt_from_vertical_deg": 50.660824793429754,
+      "tip_spread_radius_rms_mm": 52.89473077748012,
+      "min_strand_gap_mm": 4.545121928236363
+    }
+  },
+  "renders": [
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 1,
+      "name": "Red",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p1_red.png",
+      "sha256": "d0521f4ac2569223bb991c798825495b1cadc1a92f6d930b68505015803855c5"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 1,
+      "name": "Red",
+      "view": "mounted",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_mounted_red.png",
+      "sha256": "35d9d34470c25b67322639fe8b4cefabd8e1281cec30f4585b705d72036c3f81"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 2,
+      "name": "Blue",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p2_blue.png",
+      "sha256": "5b70b5ebdcb090a72cf03e5888156517af72a8862c914042c0acc71d53d4e51e"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 3,
+      "name": "Orange",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p3_orange.png",
+      "sha256": "f34c7348e378d30e01c9442379a3eef26032c004e9570dc693d0a29908d4fccc"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 4,
+      "name": "Yellow",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p4_yellow.png",
+      "sha256": "128bb4472161fe55dde3152353974b0eca3e70ef2a16294af71aa6a130241bb1"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 5,
+      "name": "Purple",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p5_purple.png",
+      "sha256": "08dac0d29a09bb3e5b4d58c257c32f7894e54250c6c852336180f0e658f78fb3"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 6,
+      "name": "Grey",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p6_grey.png",
+      "sha256": "9dbde19031768ad43ed1810153a8c45794bbf57c35f9dfe32142cf5196086f7d"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 7,
+      "name": "Light blue",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p7_light_blue.png",
+      "sha256": "da0e73d4636774cf161af1fca630a7cd9ee68d74bf16573c8c52c793dde6e177"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "standing",
+      "palette": 8,
+      "name": "Green",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_standing_p8_green.png",
+      "sha256": "4cb963342588029e665702d0d6948a974aaf4a6e5bfa7b92eb9a05950b39092f"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 1,
+      "name": "Red",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p1_red.png",
+      "sha256": "aec4ca638db2c2aac5c6a162ae7e690451c4cb2720ab831f0bf72f3d3e809aea"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 1,
+      "name": "Red",
+      "view": "mounted",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_mounted_red.png",
+      "sha256": "a013e2081b2890597cd76725dfa3520978e50c86c063e8c73b6bcc138f92128a"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 2,
+      "name": "Blue",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p2_blue.png",
+      "sha256": "1717df171466452f361d0a5e49b6003a7f324d0c69f864bd2a555e9e3aae8773"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 3,
+      "name": "Orange",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p3_orange.png",
+      "sha256": "1b1861067b966542cb754cd19789bcd91cb9f79e67eba7419ccd2070511a22ce"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 4,
+      "name": "Yellow",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p4_yellow.png",
+      "sha256": "fc4f5142da83fa81db51171d4d5f36709cb5e3e7a52494cd7f096e96774201d6"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 5,
+      "name": "Purple",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p5_purple.png",
+      "sha256": "534774478d82ff5210e6157c8fe2e0dc16511984707fdb526536670d7bb20168"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 6,
+      "name": "Grey",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p6_grey.png",
+      "sha256": "18eb49b82c3339e2cd64fe32a83f4ee78c4d330fc9134aaa5b17b9a0d10061d0"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 7,
+      "name": "Light blue",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p7_light_blue.png",
+      "sha256": "ff1015ebb6b86cb3d9a5b0dad2b8b064d6f9abcc81c222b6ddfac66859c1fd3c"
+    },
+    {
+      "variant": "C_tassel",
+      "state": "riding",
+      "palette": 8,
+      "name": "Green",
+      "view": "closeup",
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r48\\review\\C_tassel_riding_p8_green.png",
+      "sha256": "04785dcbe62455d4fc105522a99cd4a7b31ceadb5fef5d3813884241b80afef1"
+    }
+  ]
+}
