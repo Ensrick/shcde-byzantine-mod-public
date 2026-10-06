@@ -111,5 +111,6 @@ with a round shield. This one clips too much." (R90 and the R91 larger sizes are
 history only.) The R89 cape was baked with the teardrop, so it is re-run on the
 round shield next.
 Done as **R92** ([README](review/mantle_round_r92/README.md)): clean capture path
-exercised, loop peak armour crossings 66 (R89: 148), shield/arms/horse/spear/quiver 0;
-author review pending.
+exercised, loop peak armour crossings 66 (R89: 148), shield/arms/horse/spear/quiver 0.
+**Author approved the look, 2026-10-05: "Great! I like it."** Next: collar/shoulder
+clearance and armour crossings on this shot, then the standing cape.

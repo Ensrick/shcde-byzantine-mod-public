@@ -937,7 +937,8 @@
   "mantle_round_r92": {
     "review": "art/border_rider/review/mantle_round_r92/README.md",
     "video": "art/border_rider/review/mantle_round_r92/riding_loop_cloth.mp4",
-    "status": "R89 cape re-run on the round shield (teardrop rejected 2026-10-05) via the refactored clean capture path; one forward riding shot; author review pending; not exported or installed",
+    "status": "3D-APPROVED look (forward riding shot only); not exported or installed",
+    "author_verdict": "Author 2026-10-05, on the R92 riding-loop video: \"Great! I like it.\" Approves the cape look on the round-shield forward riding shot; collar/shoulder clearance, armour crossings and all other actions remain open.",
     "clean_rebuild": "Capture -> loader -> loop exercised; garment input fit identical to R89",
     "raw_seam_mm": 127.376,
     "raw_max_armor_crossing_pairs": 131,
@@ -946,7 +947,6 @@
     "max_loop_armor_crossing_pairs": 66,
     "saved_audits": "riding_shot_saved_audit.json and riding_loop_saved_audit.json pass",
     "pending": [
-      "Author review of the cape look",
       "Collar/shoulder clearance and residual armour crossings",
       "Standing cape and all other action/facing/variant coverage"
     ],

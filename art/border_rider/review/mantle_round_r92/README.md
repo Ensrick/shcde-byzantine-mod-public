@@ -6,7 +6,8 @@ baked with the R90 teardrop, so this re-runs it with the original round Chi-Rho
 shield. It is also the first run of Sol's refactored clean path
 (capture -> loader -> loop), which R89 left unexercised.
 
-Review draft: author review pending, not exported or installed. R80-R87 riding
+**3D-APPROVED look, author 2026-10-05: "Great! I like it."** (forward riding
+shot only; clearance work below still open). Not exported or installed. R80-R87 riding
 and R88 stationary approvals are unchanged.
 
 ## Review
