@@ -1,0 +1,174 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\vanguard_melee_death_r98.blend",
+  "sha256": "e51ccd9288446fa0488fbd9aa02c8ccf336957a79518f7f0c4f0d57cf3237cb6",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
+  "kit": "sword_shield_default",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+  "source_sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+  "source_pose_frame": 1,
+  "physics_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r4\\death_forward.json",
+  "physics_source_sha256": "e5307d7519f03d148b3fa65ef4205d5c2394be96d18be06a74ceb5c6d9dd6612",
+  "physics_receipt_sha256": "726ad74749b47462022b7d41d3a2696da55b3bbce43d95da76ff88c0b662331b",
+  "physics_approval": "Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a",
+  "body_method": "Reuse R4 guided Bullet trajectory on exactly matching rest bones; R90 sword carry held through the kneel and blended into the source fall over frames 14-26. Not a new body simulation.",
+  "arm_blend_frames": [
+    14,
+    26
+  ],
+  "rest_max_difference": 0.0,
+  "body_floor_max_lift_m": 0.0077297545932233334,
+  "equipment_method": "Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.",
+  "prop_release_frames": {
+    "shield": 12,
+    "sword": 21
+  },
+  "prop_release_speed_mps": {
+    "shield": 1.4,
+    "sword": 1.2
+  },
+  "prop_release_roll_deg_per_frame": {
+    "shield": 4,
+    "sword": 4
+  },
+  "prop_angular_damping": {
+    "shield": 0.65,
+    "sword": 0.65
+  },
+  "prop_outward_guide": {
+    "shield": [
+      0.4,
+      12,
+      24
+    ]
+  },
+  "prop_floor_max_lift_m": {
+    "shield": 0.002309498652815819,
+    "sword": 0.03582219341397286
+  },
+  "equipment_settle": {
+    "shield": {
+      "window": [
+        24,
+        44
+      ],
+      "target_matrix": [
+        [
+          -0.33293989300727844,
+          -0.005296430550515652,
+          0.9429336190223694,
+          1.8213006258010864
+        ],
+        [
+          -0.9428789019584656,
+          0.013989491388201714,
+          -0.33284226059913635,
+          -1.0562880039215088
+        ],
+        [
+          -0.011428254656493664,
+          -0.9998888373374939,
+          -0.009651524014770985,
+          0.07063846290111542
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "sword": {
+      "window": [
+        33,
+        53
+      ],
+      "target_matrix": [
+        [
+          -0.9809131026268005,
+          -1.003597631665798e-07,
+          -0.1944451630115509,
+          -0.6306827068328857
+        ],
+        [
+          0.19444510340690613,
+          -1.5384649998395616e-07,
+          -0.9809134006500244,
+          -0.362496942281723
+        ],
+        [
+          6.742121883007712e-08,
+          -0.9999997615814209,
+          1.8171550664192182e-07,
+          0.0195000059902668
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "native_phase_source_frames": [
+    0.0,
+    2.3684210526315788,
+    4.7368421052631575,
+    7.105263157894737,
+    9.473684210526315,
+    11.842105263157896,
+    14.210526315789474,
+    16.57894736842105,
+    18.94736842105263,
+    21.31578947368421,
+    23.68421052631579,
+    26.05263157894737,
+    28.42105263157895,
+    30.789473684210527,
+    33.1578947368421,
+    35.526315789473685,
+    37.89473684210526,
+    40.26315789473684,
+    42.63157894736842,
+    45.0,
+    51,
+    60,
+    70,
+    82
+  ],
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98",
+  "blood": {
+    "object": "Vanguard_Death_Blood_R98",
+    "from_r96": true,
+    "lobes": [
+      {
+        "name": "main",
+        "rx": 0.56,
+        "ry": 0.36,
+        "offset": [
+          0,
+          0
+        ],
+        "z": 0.0015,
+        "n": 40,
+        "phase": 0.7
+      },
+      {
+        "name": "lobe",
+        "rx": 0.24,
+        "ry": 0.17,
+        "offset": [
+          0.42,
+          -0.16
+        ],
+        "z": 0.0018,
+        "n": 28,
+        "phase": 2.1
+      }
+    ]
+  },
+  "status": "PROPOSED; pending checks and complete review; not exported or installed",
+  "author_review": "pending"
+}
