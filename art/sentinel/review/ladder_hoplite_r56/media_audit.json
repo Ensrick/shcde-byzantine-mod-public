@@ -1,0 +1,25 @@
+{
+  "media": {
+    "up": {
+      "path": "sentinel_ladder_up_r56.gif",
+      "ms": 2400,
+      "sha256": "b547d9f09b4f0d4f3cee75cd85e5a8eef04bd2b89d10c72bcec074e6f390fd5b"
+    },
+    "up_rquarter": {
+      "path": "sentinel_ladder_up_rquarter_r56.gif",
+      "ms": 2400,
+      "sha256": "ec6374daa012089c4b38471f9ae7d8dc2a00acc62b497cae6ad2b8ffcfd77a78"
+    },
+    "up_game": {
+      "path": "sentinel_ladder_up_game_r56.gif",
+      "ms": 2400,
+      "sha256": "d652e715b9547c3909c2c2f532f302f17213bdc9ed46980dd767161fa2ab4997"
+    },
+    "sheet": {
+      "path": "sentinel_ladder_phases_r56.jpg",
+      "sha256": "c197afd05115f18f2639b780a31f2eac8659900f6c799fbf7ccd39ffb1b1e8f8"
+    }
+  },
+  "ms_per_phase": 200,
+  "coverage": "All 12 phases in five views; up 1-12 and down 12-1, one rung per loop (the loop restart drops one rung)."
+}
