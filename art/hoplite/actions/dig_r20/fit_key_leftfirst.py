@@ -80,12 +80,19 @@ def build(x):
     return {'values': v, 'tool': tool, 'arms': arms, 'm': m, 'head': head}, None
 
 
+SEEDS = [  # feasible tucked left arms from scan_left_tuck.py (normal-human limits)
+    ([20, 0, 0], [19, 0, 0], [-37.4, -46.0, 0.9, 43.3, 14.3, -41.7, 9.3]),
+    ([28, 0, 0], [12, 0, 0], [-32.3, -41.6, -5.4, 29.9, 11.2, -42.5, 8.1]),
+    ([10, 0, 0], [19, 0, 0], [-35.0, -22.1, -8.0, 39.2, -22.7, -42.1, 8.6]),
+    ([20, 0, 0], [12, 0, 0], [-35.0, -15.8, -16.6, 34.6, -28.8, -42.3, 8.4]),
+]
+
+
 def random_x(rng):
-    lo, hi = np.array(LIM['Proximal']), np.array(LIM['Proximal'])
-    return {'pelvis': rng.uniform([8, -12, -6], [29, 12, 6]).tolist(), 'spine': rng.uniform([6, -6, -4], [19, 6, 4]).tolist(),
-            'clav_l': rng.uniform(-12, 12, 3).tolist(), 'clav_r': rng.uniform(-12, 12, 3).tolist(),
-            'q_l': [float(rng.uniform(-80, 80)), float(rng.uniform(-60, 60)), float(rng.uniform(-80, 80)),
-                    float(rng.uniform(60, 120)), float(rng.uniform(-74, 74)), float(rng.uniform(-30, 30)), float(rng.uniform(-10, 10))],
+    pel, sp, q = SEEDS[rng.integers(len(SEEDS))]
+    return {'pelvis': (np.array(pel) + rng.normal(0, [3, 6, 3])).tolist(), 'spine': (np.array(sp) + rng.normal(0, [2, 3, 2])).tolist(),
+            'clav_l': rng.normal(0, 4, 3).tolist(), 'clav_r': rng.normal(0, 6, 3).tolist(),
+            'q_l': (np.array(q) + rng.normal(0, 1, 7) * np.array([6, 6, 6, 8, 10, 4, 3])).tolist(),
             'foot_l': [float(rng.uniform(.15, .30)), float(rng.uniform(-.05, .15))], 'foot_r': [float(rng.uniform(.10, .30)), float(rng.uniform(.30, .50))]}
 
 

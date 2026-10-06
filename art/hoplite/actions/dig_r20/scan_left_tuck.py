@@ -31,11 +31,11 @@ for pel_x in (10, 20, 28):
         lean = math.degrees(math.atan2(upd @ fwd, upd[2]))
         best = None
         n_ok = 0
-        for drop in (.35, .45, .55):                      # grip point below the shoulder along torso-down
-            for ahead in (.15, .25, .35):                 # in front of the torso
+        for drop in (.50, .60, .70, .80):                    # grip point below the shoulder along torso-down
+            for ahead in (.05, .15, .25):               # in front of the torso
                 for out in (-.05, .05):
                     grip = sh - upd * drop + fwd * ahead + side * out
-                    for pitch in (40, 50, 60, 70):
+                    for pitch in (25, 32, 40, 50):
                         for head in range(-90, 91, 15):   # shaft heading relative to the hips' forward
                             hd = math.radians(head)
                             hdir = fwd * math.cos(hd) + side * math.sin(hd)
