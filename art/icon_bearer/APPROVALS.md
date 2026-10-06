@@ -22,7 +22,7 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 | Attack 2: horizontal cut | 3D-APPROVED 2026-10-05 | body R82, banners R84D, cape R85W | R82: "That'll do"; R84D: "Excellent! Next"; R85W: "this actually looks good. Some clipping is unavoidable." | cape self-overlap in the cut folds and the loop join, waived by the author |
 | Attack 3 | NOT NEEDED (author 2026-10-05: "Two attacks will be enough") | | | |
 | Blessing | NOT NEEDED (author 2026-10-05: "He has an aura he's not healing like the healer") | | | |
-| Walk: raised standard one-handed, drawn sword, cape and banner cloth | PROPOSED 2026-10-05, author review pending | R86 `icon_bearer_walk_r86_LOCAL.blend` 9be13287 | review/walk_r86/README.md | cape loop seam 31 mm RMS at the hem (not periodic) |
+| Walk: raised standard one-handed, drawn sword, cape and banner cloth | 3D-APPROVED 2026-10-05 ("Excellent, next!") | R86 `icon_bearer_walk_r86_LOCAL.blend` 9be13287 | review/walk_r86/README.md | cape loop seam 31 mm RMS at the hem, shown before the verdict and not raised |
 | Run, relaxed idle, 3 deaths | REVIEW, old outfit | 2026-09-27 brass builds | installed art 0.1.18; never re-reviewed on the current outfit and cloth | |
 
 DESIGN.md still lists the Healer as the carrier, which has no melee states, so the attacks

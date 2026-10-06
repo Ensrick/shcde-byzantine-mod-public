@@ -1,7 +1,8 @@
 # Icon Bearer R86: raised-standard walk on the current outfit
 
 Author direction: "a one-handed raised-standard walk" (2026-10-01, DESIGN.md "Icon Bearer long
-mantle"); "Let's see walk" (2026-10-05). Status: **3D review candidate, author review pending.**
+mantle"); "Let's see walk" (2026-10-05). Status: **ACCEPTED by the author 2026-10-05: "Excellent, next!"**
+(3D motion and cloth; the cape loop seam below was shown before the verdict). Not a FINAL or sprite export.
 No sprites, atlas, runtime or game files.
 
 ## Sources
