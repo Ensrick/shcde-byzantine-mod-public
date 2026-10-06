@@ -24,10 +24,11 @@ their session owes the rows here.
 | Danish victory cheer R1 | 3D-APPROVED motion | 0f5d2d9f | review/danish_cheer_r1; "Ok, good! next!" | Garment fit and runtime transitions |
 | Deeper red cloak R1 | 3D-APPROVED color | f4a0a2b7 | review/danish_cloak_deep_red_r1; "Ok, good! next!" | Source fitting and runtime validation |
 | Danish ragdoll + cloth death R2 (Bullet fall, back-strapped shield, axe drop, native Cloth cloak) | Motion re-assigned by the author 2026-10-05 to the arrow death: "better for the arrow death, if we put an arrow in him" | 646afdc4 (blend SHA-256 prefix) | review/danish_death_physics_r2 (README, manifest, three GIFs); copies in the author's Downloads | Measured sleeve/hard-kit/garment contacts and the closed-finger release crossing; runtime timing; supersedes the keyed R1 death (8973c140, never approved) |
-| Danish arrow death R1 (R2 motion + chest arrow) | PROPOSED 2026-10-05; author review pending | fcda90c9 | review/danish_arrow_death_r1 | Clipping verdicts (R2 list) |
+| Danish arrow death R1 (R2 motion + chest arrow) | Rejected 2026-10-06: "That arrow death is terrible"; wanted: "When he gets the arrow, he should immediately ragdoll and the weapon should fall from his hands" | fcda90c9 | review/danish_arrow_death_r1 | Clipping verdicts (R2 list) |
 | Danish forward melee death R1 (ragdoll + cloth, forward) | Superseded 2026-10-05: "He's a bit too stiff" | 5df4e278 | review/danish_forward_death_r1 | Shield stands over the body in the game view; contact review |
 | Danish forward melee death R2 (looser joints, axe knocked loose) | Superseded 2026-10-05: "more like he had a heart attack" | 33fbe1aa | review/danish_forward_death_r2 | Shield lies over the body in the game view; contact review |
 | Danish forward melee death R3 (struck first: UAL1 Hit_Chest onset, then ragdoll) | Rejected 2026-10-05: "That hit is something terrible, It looks like a jumpcut" | fa102123 | review/danish_forward_death_r3 | Shield over the body in the game view; contact review |
 | Danish forward melee death R4 (eased strike, longer authored onset, ragdoll from frame 18) | 3D-APPROVED 2026-10-06: "Excellent!" | fd93c652 | review/danish_forward_death_r4 | Roll onto his side with a brief boot swing at 1.6-1.9 s; shield upright over the body; contact review |
 
 In-game ACCEPTED verdicts: none recorded here yet.
+| Danish melee death with blood R1 (approved R4 + blood pool and drops) | PROPOSED 2026-10-06; author review pending | 96f7030a | review/danish_melee_blood_r1 | Disease death = R4 without the blood (author) |
