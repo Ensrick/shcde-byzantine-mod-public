@@ -26,6 +26,7 @@ their session owes the rows here.
 | Danish ragdoll + cloth death R2 (Bullet fall, back-strapped shield, axe drop, native Cloth cloak) | Motion re-assigned by the author 2026-10-05 to the arrow death: "better for the arrow death, if we put an arrow in him" | 646afdc4 (blend SHA-256 prefix) | review/danish_death_physics_r2 (README, manifest, three GIFs); copies in the author's Downloads | Measured sleeve/hard-kit/garment contacts and the closed-finger release crossing; runtime timing; supersedes the keyed R1 death (8973c140, never approved) |
 | Danish arrow death R1 (R2 motion + chest arrow) | PROPOSED 2026-10-05; author review pending | fcda90c9 | review/danish_arrow_death_r1 | Clipping verdicts (R2 list) |
 | Danish forward melee death R1 (ragdoll + cloth, forward) | Superseded 2026-10-05: "He's a bit too stiff" | 5df4e278 | review/danish_forward_death_r1 | Shield stands over the body in the game view; contact review |
-| Danish forward melee death R2 (looser joints, axe knocked loose) | PROPOSED 2026-10-05; author review pending | 33fbe1aa | review/danish_forward_death_r2 | Shield lies over the body in the game view; contact review |
+| Danish forward melee death R2 (looser joints, axe knocked loose) | Superseded 2026-10-05: "more like he had a heart attack" | 33fbe1aa | review/danish_forward_death_r2 | Shield lies over the body in the game view; contact review |
+| Danish forward melee death R3 (struck first: UAL1 Hit_Chest onset, then ragdoll) | PROPOSED 2026-10-05; author review pending | fa102123 | review/danish_forward_death_r3 | Shield over the body in the game view; contact review |
 
 In-game ACCEPTED verdicts: none recorded here yet.

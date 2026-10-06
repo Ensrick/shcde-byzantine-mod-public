@@ -25,3 +25,15 @@ recheck it before relying on it.
 - A small forward tip (6 degrees, 0.36 m/s) let him settle kneeling for 2 s before toppling; the
   game shows only about 1.7 s of death motion. Compare a few push strengths by when the head
   reaches the floor before running cloth and renders.
+
+## 2026-10-05: a struck onset for a ragdoll death (Varangian forward melee death R3)
+
+- Quaternius UAL1 Hit_Chest starts at the impact pose and recovers to upright by its frame 10, so the
+  strike is each bone's offset from the clip's last frame, not from its first. Offsets measured on the
+  shared humanoid: pelvis 10, spine_02 and spine_03 10 each, neck 7, head 13 degrees.
+- Layered on the approved carry for the trunk and head only (arms keep the weapon grip), snapped in over
+  1.5 frames and partly recovered before the ragdoll handoff, the rebound carries him into a forward fall.
+  At 1.5x the head moves 307 mm back in 0.05 s, which reads at sprite scale; 1.0x gives 213 mm.
+- Retarget with anim_cookbook.retarget_action onto a disposable proxy of the same rig and read local pose
+  quaternions (danish_forward_death_r3/prepare_hit.py). Audition candidates first with
+  `tools/animation.ps1 render --source ual1 --actions Hit_Chest`.
