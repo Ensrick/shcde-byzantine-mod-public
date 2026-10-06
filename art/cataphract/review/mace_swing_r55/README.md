@@ -4,6 +4,14 @@ Status: **PROPOSED** (Claude, 2026-10-05). Motion preview and cape/plume version
 
 Author direction (2026-10-05, after approving the R54 canter): "Ok, let's see a mace swing".
 
+**Revision b (2026-10-05).** Author on the first proposal (2a47232d): "It may seem a bit unintuitive, but
+in-game he will strike things directly in front of the horse, what you have is good, but we need the strike and
+right arm swing to be closer in, instead of landing the hit out to his side." Impact planes went from 62-72 deg to
+21 deg (blow 1) and 20 deg (blow 2), the whole arm swing from 45-65 to 25-40 deg, with more forward lean.
+Impact: fist 0.26 m ahead of the shoulder line at 1.59 m; mace head 0.41-0.47 m right of the horse's head
+centre and 0.24 m ahead of it, at 1.56-1.58 m. A 12 deg plane put the forearm into the chest outline (guard),
+so 20-21 deg is as close in as the guarded arm goes with this grip. Cloth re-solved on the new motion.
+
 ## Game role
 
 Knight carrier melee (state 106, also used for attacking a building, 107; `art/hoplite/CARRIER_KNIGHT.md`):
@@ -81,3 +89,15 @@ Reproduce (repository root, `art/varangian/gear/run_blender.ps1 -Script art/cata
 `cape_pbd.py` with `tag=cape_r55_f6g3,iters=20,wind_speed=1.5,flutter_period=12,cycles=14,friction=0.6,goal=0.003`,
 combine both into `cloth_loop.npz` (cape, plume; endpoint = frame 0), then `melee.py review,cloth=cloth_loop.npz,views=front,out=full`
 (and `probe` runs for `right`, `rear_right`), `py -3 compose.py full cloth`.
+
+## Revision b results (cloth_loop_b.npz, full_b_*.json)
+
+- Plume (plume_r55b_d0.10): with the closer swing the chain locked into a two-loop pattern (seam 160 mm at
+  both 12 and 30 settling cycles); internal damping 0.10 (was 0.05) gives a one-loop orbit, seam 0.00 mm,
+  trailing back on every frame, sway -11 to +4 deg.
+- Cape (cape_r55b_f6g3, same settings): seam 0.12 mm, hem 35-58 deg, 95th-percentile edge 0.7 % over rest,
+  worst 10 %, at least 35 mm above the lamellar top.
+- All 72 frames (full_b_checks.json): arm guard passes; 0 mace, hand or cape intersections; plume resting on
+  the dome as in the approved idle (up to 18 pairs beyond the root; idle 11).
+- Run in the foreground in chunks: on 2026-10-05 Claude Code's background-shell memory reaper stopped the
+  first chained run while other sessions held five Blender jobs.

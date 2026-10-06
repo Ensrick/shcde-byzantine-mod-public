@@ -1,0 +1,252 @@
+{
+  "checks": [
+    {
+      "frame": 19,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0
+      },
+      "elbow_above_shoulder_m": 0.07770705223083496,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.18,
+          -0.259,
+          1.968
+        ],
+        "left_shoulder": [
+          0.193,
+          -0.316,
+          1.967
+        ],
+        "hand": [
+          -0.267,
+          -0.383,
+          2.274
+        ],
+        "mace_head": [
+          -0.325,
+          0.261,
+          2.556
+        ],
+        "horse_head": [
+          -0.037,
+          -1.071,
+          1.709
+        ]
+      }
+    },
+    {
+      "frame": 24,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0
+      },
+      "elbow_above_shoulder_m": -0.022365331649780273,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.194,
+          -0.317,
+          1.961
+        ],
+        "left_shoulder": [
+          0.183,
+          -0.308,
+          1.976
+        ],
+        "hand": [
+          -0.368,
+          -0.682,
+          2.092
+        ],
+        "mace_head": [
+          -0.273,
+          -0.541,
+          2.777
+        ],
+        "horse_head": [
+          -0.041,
+          -1.07,
+          1.709
+        ]
+      }
+    },
+    {
+      "frame": 26,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0
+      },
+      "elbow_above_shoulder_m": -0.12660515308380127,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.193,
+          -0.343,
+          1.959
+        ],
+        "left_shoulder": [
+          0.182,
+          -0.31,
+          1.976
+        ],
+        "hand": [
+          -0.325,
+          -0.742,
+          1.787
+        ],
+        "mace_head": [
+          -0.41,
+          -1.227,
+          2.294
+        ],
+        "horse_head": [
+          -0.039,
+          -1.071,
+          1.709
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "arm_guard_failures": [
+        "visible forearm enters chest envelope"
+      ],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0
+      },
+      "elbow_above_shoulder_m": -0.19399678707122803,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.191,
+          -0.363,
+          1.958
+        ],
+        "left_shoulder": [
+          0.182,
+          -0.313,
+          1.976
+        ],
+        "hand": [
+          -0.244,
+          -0.613,
+          1.571
+        ],
+        "mace_head": [
+          -0.334,
+          -1.31,
+          1.509
+        ],
+        "horse_head": [
+          -0.034,
+          -1.072,
+          1.708
+        ]
+      }
+    },
+    {
+      "frame": 31,
+      "arm_guard_failures": [],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0
+      },
+      "elbow_above_shoulder_m": -0.200597882270813,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.198,
+          -0.368,
+          1.951
+        ],
+        "left_shoulder": [
+          0.175,
+          -0.319,
+          1.982
+        ],
+        "hand": [
+          -0.369,
+          -0.541,
+          1.557
+        ],
+        "mace_head": [
+          -0.82,
+          -1.08,
+          1.497
+        ],
+        "horse_head": [
+          -0.026,
+          -1.073,
+          1.708
+        ]
+      }
+    },
+    {
+      "frame": 64,
+      "arm_guard_failures": [
+        "visible forearm enters chest envelope"
+      ],
+      "mace_triangle_pairs": {
+        "rider torso": 0,
+        "helmet": 0,
+        "shield": 0,
+        "horse": 0,
+        "barding": 0,
+        "hands vs helmet": 0
+      },
+      "elbow_above_shoulder_m": -0.1921098232269287,
+      "world_rest_frame": {
+        "right_shoulder": [
+          -0.192,
+          -0.373,
+          1.954
+        ],
+        "left_shoulder": [
+          0.179,
+          -0.311,
+          1.979
+        ],
+        "hand": [
+          -0.264,
+          -0.626,
+          1.572
+        ],
+        "mace_head": [
+          -0.396,
+          -1.318,
+          1.533
+        ],
+        "horse_head": [
+          -0.003,
+          -1.075,
+          1.707
+        ]
+      }
+    }
+  ],
+  "frames_with_problems": [
+    28,
+    64
+  ]
+}

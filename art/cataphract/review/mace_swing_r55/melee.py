@@ -70,21 +70,22 @@ def seat_vec(r, f, u): return Vector((-r, -f, u))
 # difference, 5-130 allowed), mace at forearm + 69 deg in the same plane.
 UPPER, FORE, GRIP = .227, .237, 69
 KEYS = [  # frame, name, plane, upper, fore, grip (deg off the forearm, in-plane) or mace direction (R,F,U), torso (yaw, side, pitch), head (yaw, pitch)
-    # Probe 3: in-plane cocking swung the mace behind the rider's back to the LEFT, and the hanging follow-through
-    # put the fist on the knee. Cocked keys now give the mace direction (straight back over the right shoulder),
-    # the forearm twist orients it; the follow-through keeps the upper arm out to the side (plane 85-90).
-    (0,  'recover',  60, -45, 15,  66,                 (0, 6, 6),     (10, -8)),
-    (10, 'chamber',  45, 18, 140,  (.15, -.85, -.50),  (-18, -4, -5), (-4, 0)),
-    (19, 'release',  50, 20, 105,  (.12, -.95, .28),   (-6, 2, 3),    (8, -4)),
-    (24, 'over',     55, -5, 35,   66,                 (6, 8, 7),     (14, -10)),
-    (28, 'impact',   62, -62, -56, 54,                 (16, 12, 10),  (20, -14)),
-    (31, 'follow',   85, -65, -58, 56,                 (18, 10, 12),  (18, -12)),
-    (36, 'recover2', 65, -45, 15,  66,                 (2, 8, 7),     (14, -8)),
-    (46, 'chamber2', 50, 18, 138,  (.20, -.84, -.50),  (-16, -2, -4), (0, 0)),
-    (55, 'release2', 58, 20, 102,  (.18, -.94, .28),   (-4, 4, 3),    (12, -4)),
-    (60, 'over2',    65, -5, 33,   66,                 (8, 10, 8),    (20, -10)),
-    (64, 'impact2',  72, -60, -54, 54,                 (20, 16, 11),  (26, -16)),
-    (67, 'follow2',  90, -65, -58, 56,                 (20, 13, 12),  (22, -12)),
+    # Author on the R55 proposal (2026-10-05): "in-game he will strike things directly in front of the horse ...
+    # we need the strike and right arm swing to be closer in, instead of landing the hit out to his side".
+    # Impact planes 10-16 deg (were 62-72): the mace lands level just in front of and right of the horse's
+    # muzzle; the torso leans forward to reach; the follow-through curls down-right, off the knee and neck.
+    (0,  'recover',  30, -45, 15,  66,                 (0, 4, 8),     (6, -8)),
+    (10, 'chamber',  35, 18, 140,  (.15, -.85, -.50),  (-16, -3, -4), (-2, 0)),
+    (19, 'release',  35, 20, 105,  (.10, -.95, .28),   (-4, 1, 4),    (4, -6)),
+    (24, 'over',     25, -5, 40,   66,                 (6, 4, 10),    (6, -12)),
+    (28, 'impact',   21, -56, -51, 54,                 (12, 5, 15),   (6, -18)),   # 12 deg: forearm entered the chest outline
+    (31, 'follow',   38, -60, -53, 56,                 (12, 7, 17),   (8, -18)),
+    (36, 'recover2', 32, -45, 15,  66,                 (2, 5, 8),     (8, -8)),
+    (46, 'chamber2', 38, 18, 138,  (.18, -.84, -.50),  (-14, -2, -4), (0, 0)),
+    (55, 'release2', 38, 20, 102,  (.14, -.94, .28),   (-2, 2, 4),    (6, -6)),
+    (60, 'over2',    28, -5, 38,   66,                 (8, 5, 11),    (8, -12)),
+    (64, 'impact2',  20, -55, -50, 54,                 (14, 6, 16),   (8, -18)),
+    (67, 'follow2',  40, -60, -53, 56,                 (14, 8, 17),   (10, -18)),
 ]
 def stroke(plane, upper, fore, grip=GRIP):
     a = Vector((-math.sin(math.radians(plane)), -math.cos(math.radians(plane)), 0)); up = Vector((0, 0, 1))
