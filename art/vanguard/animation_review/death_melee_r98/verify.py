@@ -75,7 +75,8 @@ for f in [i*.5 for i in range(165)]+[84,90,100,112]:
   if hold0 is None:hold0=state
   hold_error=max(hold_error,max(abs(x-y) for n in state for ra,rb in zip(state[n],hold0[n]) for x,y in zip(ra,rb)))
 BODY=('Vanguard_Fantasy_Scale_Torso_Skirt_R17','Vanguard_War_Helmet','Male_Peasant_Legs','Male_Peasant_Feet','Male_Peasant_Arms')
-REL={'Vanguard_R98_Death_'+k:v for k,v in m['prop_release_frames'].items()}
+# A strapped shield (impulse) never leaves the forearm: its strap/grip contact with the arm is always expected.
+REL={'Vanguard_R98_Death_'+k:(1e9 if v is None else v) for k,v in m['prop_release_frames'].items()}
 contacts=[];scabbard=[]
 for f in m['native_phase_source_frames']:
  scene.frame_set(int(f),subframe=f%1);bpy.context.view_layer.update()
@@ -94,7 +95,7 @@ report=dict(sha256=m['sha256'],kneel=kneel_check,head=head_check,source_fall_max
 (HERE/'saved_checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print('## R98 head',head_check,'kneel',kneel_check,'fidelity',fidelity,'arms after blend',arm_after,'floor',min(minima.values()),'fingers',max_finger_error,'hold',hold_error,'contact frames',len(contacts),flush=True)
 assert fidelity<.05 and arm_after<.05,(fidelity,arm_after)  # degrees
-assert hip_rise<.0025 and ball_drift<.005 and boot_lift<.04,kneel_check
+if m['ragdoll']['handoff_frame']>=KF:assert hip_rise<.0025 and ball_drift<.005 and boot_lift<.04,kneel_check   # scripted kneel only
 assert max_finger_error<1e-6 and hold_error<3e-5
 assert min(minima.values())>=-.001,sorted(minima.items(),key=lambda p:p[1])[:4]
 assert not contacts,contacts[:6]
