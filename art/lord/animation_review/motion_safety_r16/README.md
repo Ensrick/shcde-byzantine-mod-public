@@ -78,3 +78,16 @@ Run from the repository root:
 No scene, source action, geometry, material or game asset was saved or changed.
 The next coupled Lord solver must integrate this guard before authoring keys;
 independent reopened checks and full motion inspection remain required afterward.
+
+## Author decision 2026-10-05: wider wrists for the R22 strike
+
+The author asked for the arms and elbows to come in and for a fuller follow-through
+("Bring his arms and elbows in more for the strike, make him follow through more,
+make it smooth"). Measured on R21: the left wrist sits at its sealed limits
+(+-12 deg bend, +-10 deg tilt) through the whole downswing, so the mace could not
+pitch below about 23 deg up without the elbows flaring. Asked, the author chose
+"Widen wrists": only the two native wrist axes of each arm go to +-45 deg bend and
++-30 deg tilt. `approved_r22.py` applies exactly that after the unchanged R16
+initialisation, and verifies nothing else changed. `guard.py` and
+`native_profile.json` are untouched. The measured wrist-bend bound follows the
+approval (53 deg). Every other R16 rule still applies.

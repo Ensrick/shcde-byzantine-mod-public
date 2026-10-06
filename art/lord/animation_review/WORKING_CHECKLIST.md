@@ -1,8 +1,12 @@
 # Lord animation review checklist
 
-**Current (Claude, 2026-10-05):** cape cloth trial 19 PROPOSED, author review pending. The
-right-arm, jacket, belt and helmet crossings are gone at every review frame; the chest clasp
-crossing remains. See [R21 cloth trials 10-19](strike_r18/R21_CLOTH_TRIAL_19.md).
+**Current (Claude, 2026-10-05):** R22 strike PROPOSED, author review pending.
+- Direction answered: elbows in, follow-through, smooth.
+- The author approved wider wrists.
+- Cape cloth on R22 is trial 6.
+- See [R22 elbows in and follow-through](strike_r18/R22_ELBOWS_FOLLOW_THROUGH.md).
+
+Superseded: [R21 cloth trials 10-19](strike_r18/R21_CLOTH_TRIAL_19.md).
 
 **Hand-off:** [Claude continuation, 2026-10-05](CLAUDE_HANDOFF_2026-10-05.md).
 Codex work stopped at the author's request. Latest cloth candidate is trial 9;

@@ -15,7 +15,7 @@ import gear_kit as gk
 from mathutils.bvhtree import BVHTree
 BVH=lambda q,t:BVHTree.FromPolygons(q.tolist(),t.tolist(),all_triangles=True)
 OUT=Path(bpy.data.filepath).parent;scene=bpy.context.scene;mode=sys.argv[-1]
-cape=bpy.data.objects['Lord_R21_Simulated_Cape_Bake']
+cape=bpy.data.objects.get('Lord_R21_Simulated_Cape_Bake')  # absent in pre-cloth scenes (close-ups only)
 def manifold(ob):
  import bmesh
  bm=bmesh.new();bm.from_mesh(ob.data);n=sum(1 for e in bm.edges if not e.is_manifold);b=sum(1 for e in bm.edges if e.is_boundary);bm.free();return n,b
@@ -46,11 +46,12 @@ if mode.startswith('closeup'):
  # closeup[:frames[:region]]; region 'waist' frames the back hem and belt.
  parts=mode.split(':');frames=[int(x) for x in parts[1].split(',')] if len(parts)>1 else [180,190,200,205,210,215,220];region=parts[2] if len(parts)>2 else 'shoulder'
  folder=OUT/('claude_closeups' if region=='shoulder' else 'claude_closeups_'+region);folder.mkdir(exist_ok=True)
- cam=gk.ensure_camera('Claude close-up');target={'shoulder':Vector((-.17,-.08,1.50)),'waist':Vector((0,.05,1.05)),'collar':Vector((0,0,1.45)),'clasp':None}[region]
+ cam=gk.ensure_camera('Claude close-up');target={'shoulder':Vector((-.17,-.08,1.50)),'waist':Vector((0,.05,1.05)),'collar':Vector((0,0,1.45)),'clasp':None,'arms':Vector((0,-.2,1.35))}[region]
  views={'shoulder':{'front_right':(-1.6,-2.4,1.9),'right':(-2.8,0,1.6),'rear_right':(-1.6,2.4,1.9),'top_right':(-1.2,-1.0,3.2)},
   'waist':{'rear':(0,2.8,1.3),'rear_left':(1.8,2.2,1.2),'rear_right':(-1.8,2.2,1.2),'left':(2.8,0,1.1)},
   'collar':{'front_left':(1.6,-2.4,1.9),'left':(2.8,0,1.7),'rear_left':(1.6,2.4,2.0),'front_right':(-1.6,-2.4,1.9),'rear_right':(-1.6,2.4,2.0)},
-  'clasp':{'front':(0,-3,1.4),'front_left':(1.8,-2.4,1.4),'front_right':(-1.8,-2.4,1.4),'below':(0,-2.2,0.2)}}[region]
+  'clasp':{'front':(0,-3,1.4),'front_left':(1.8,-2.4,1.4),'front_right':(-1.8,-2.4,1.4),'below':(0,-2.2,0.2)},
+  'arms':{'front':(0,-3,1.5),'top':(0,-.6,3.4),'front_left':(1.9,-2.3,1.6),'front_right':(-1.9,-2.3,1.6)}}[region]
  if region=='collar':
   # Diagnostic only, in memory: paint the under-armour body flat green so any
   # body surface showing through the cape is unmistakable. Never saved.
@@ -59,7 +60,7 @@ if mode.startswith('closeup'):
   for slot in body.material_slots:slot.link='OBJECT';slot.material=g
  for n,loc in views.items():
   if target is not None:cam.location=loc;cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
-  cam.data.ortho_scale=.8 if region=='collar' else 1.1
+  cam.data.ortho_scale=.8 if region=='collar' else 1.4 if region=='arms' else 1.1
   for f in frames:
    scene.frame_set(f);bpy.context.view_layer.update()
    if region=='clasp':

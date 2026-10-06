@@ -9,7 +9,7 @@ import numpy as np
 from pathlib import Path
 ROOT=Path('D:/CodexArtBackups/lord-attack-r21')
 for t in sys.argv[1:]:
-    d=ROOT/f'cloth_trial_{t}'
+    d=Path(t) if ('/' in t or chr(92) in t) else ROOT/f'cloth_trial_{t}'  # number (R21) or a trial folder path
     if not (d/'cloth_report.json').exists():print(t,'no report');continue
     r=json.loads((d/'cloth_report.json').read_text());w=r['warmup_frames'];e=r['frame_end']
     raw=np.load(d/'cloth_raw.npz')['positions'];gap=np.linalg.norm(raw[e-1]-raw[w-1],axis=1)

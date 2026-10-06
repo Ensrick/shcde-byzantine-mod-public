@@ -36,7 +36,15 @@ TRIALS={'trial10':dict(folder='cloth_trial_10',friction=8),'trial11':dict(folder
  # Trials 18-19: the visible jacket (Male_Peasant_Body, outward normals verified by ray test)
  # becomes a collider, and the initial sheet and sewn collar goals are fitted outside it.
  'trial18':dict(folder='cloth_trial_18',friction=5,bending=4,waist_hull=True,quality=24,collision_quality=12,body=True),
- 'trial19':dict(folder='cloth_trial_19',friction=5,bending=4,waist_hull=True,body=True)}
+ 'trial19':dict(folder='cloth_trial_19',friction=5,bending=4,waist_hull=True,body=True),
+ # R22 strike (elbows in, follow-through) with the trial 19 cloth settings unchanged.
+ 'r22t1':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_1',friction=5,bending=4,waist_hull=True,body=True),
+ 'r22t2':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_2',friction=5,bending=4,waist_hull=True,body=True,quality=24,collision_quality=12),
+ 'r22t3':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_3',friction=4,bending=5,waist_hull=True,body=True),
+ # Variants of r22t2, which touched the jacket at review frames 184-188 only.
+ 'r22t4':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_4',friction=5,bending=5,waist_hull=True,body=True,quality=24,collision_quality=12),
+ 'r22t5':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_5',friction=6,bending=4,waist_hull=True,body=True,quality=24,collision_quality=12),
+ 'r22t6':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_6',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15)}
 def body_tree():
  q,t=gk.world_mesh(bpy.data.objects['Male_Peasant_Body']);return BVHTree.FromPolygons(q.tolist(),t.tolist(),all_triangles=True)
 def outside_body(p,tree):
