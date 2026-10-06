@@ -1,0 +1,5 @@
+- PROPOSED: new Crusader head/neck cloth, exposed ears/eyes/muzzle, smooth eye apertures; no Cataphract armor import.
+- Preserve Jerusalem R2 depth/style and add white/deep-red Templar reference variant on the same fitted geometry.
+- Reopened checks: 38 original meshes/UVs/weights exact, rest/pose/scale/world delta0, 12 clear eye rays/variant, cloth/horse/eyes contacts0.
+- Six reviewed Downloads sheets: close sides, head detail, saddle cutaway, full assembly, matched before/after and four native renders.
+- Joins and neck/rein contacts remain recorded fitting work; no cloth simulation, mounted motion certification, atlas or installation.

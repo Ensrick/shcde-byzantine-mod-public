@@ -1,0 +1,56 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "594cac539d0b728b3f6fc70c5773fcebcc082c36",
+  "inputs": [
+    {"logical_input": "Private Jerusalem R2 render-b/mounted_blue_r2.blend", "sha256": "9ddf0a21869498414168cce62557494e7ee3650d8b18eb1153e4593a10384474", "rights": "Existing private composite; R1 purchased rider and horse/tack licence limitations retained"},
+    {"logical_input": "Private Templar R1 ready/material-candidate.blend", "sha256": "2569075d08d69f3edacd1924148c6cf084e24b26b8273fba66e7de67b9b68aeb", "scope": "Original packed white materials and Templar stencil only"},
+    {"logical_input": "Author Downloads/s-l400.jpg, reference only, no pixels reused", "sha256": "5b4ee2715e6e1b52f35ac2eb8ae482eff78a637b7dcd7b9834dfe7277782ada6"},
+    {"path": "art/cataphract/review/head_coverage_r8/head_coverage_before_after_r8.jpg", "sha256": "d2200638565a85a18cdb62ce7b971acd22806120a305c1c260e2897f2d5f0b7d", "scope": "Coverage guide only; no Cataphract geometry/material import"}
+  ],
+  "tools": ["art/hospitaller/mounted_barding_r3/inspect.py", "art/hospitaller/mounted_barding_r3/build.py", "art/hospitaller/mounted_barding_r3/verify.py", "art/hospitaller/mounted_barding_r3/proof.py", "art/hospitaller/mounted_barding_r3/compose.py", "art/hospitaller/mounted_barding_r3/settings.json"],
+  "reused_helpers": ["art/hospitaller/mounted_lance_r1/looks.py", "art/hospitaller/mounted_lance_r1/compose.py::font"],
+  "blender_version": "5.2.0 LTS",
+  "coverage": "One unchanged static mounted pose in two appearances, 25 final stills, six assembled sheets visually inspected; full, close left/right, front head, garment cutaway, matched heads and four native renders",
+  "gates": [
+    {"name": "Source preservation", "status": "pass for both reopened candidates", "original_meshes": 38, "coordinates_indices_uvs_colours_weights_exact": true, "rest_pose_scale_matrix_max_delta": 0, "original_object_world_matrix_max_delta": 0},
+    {"name": "Horse/eye contacts", "status": "pass for new hood/neck versus actual horse skin and eyes at saved pose only", "triangle_pairs": 0},
+    {"name": "Eye sightlines", "status": "pass for twelve actual rays per variant", "rays_per_variant": 12, "blocked_rays": 0},
+    {"name": "Garment weights", "status": "pass for nonempty weight coverage, not motion quality", "hood_vertices": 5941, "neck_vertices": 4876, "unweighted_vertices": 0},
+    {"name": "Semantic regions", "status": "nonempty, visually inspected", "poll_vertices": 1428, "cheek_vertices": 1330, "eye_boundary_vertices": 128},
+    {"name": "New cloth joins", "status": "incomplete; overlapping static joins require sewing before dynamics", "hood_neck_triangle_pairs": 649, "neck_body_curtain_triangle_pairs": 1016},
+    {"name": "Derived head straps", "status": "partial improvement, not complete contact pass", "main_straps_hood_pairs": 0, "main_straps_neck_pairs": 252, "small_buckle_hood_neck_pairs": 0, "hidden_original_main_hood_pairs": 1658, "hidden_original_main_neck_pairs": 779, "main_copy_moved_vertices": 4640, "maximum_main_copy_shift_m": 0.07638598193123201},
+    {"name": "Ear/muzzle exposure", "status": "visual side/front review only; original anatomy unchanged"},
+    {"name": "Colour and scale", "status": "visual static proof only, not native atlas-mask or metal-clipping gate", "native_pixels_per_metre": 57.37, "native_renders": 4, "native_zoom": "4x nearest; 1x pixels untouched"},
+    {"name": "Rider anatomy, reins/hand, stirrup/boot, breast coverage, gaits and cloth dynamics", "status": "unqualified; no new pose or motion, original R1 limits retained"},
+    {"name": "In-game acceptance", "status": "pending; no runtime change, atlas, installation or game launch"}
+  ],
+  "candidates": [
+    {"private_name": "trial-d/jerusalem_head_neck_barding_r3.blend", "sha256": "3f0dcd6bd26b7344866e787c5fa5414208c0e44a840f6a47e913b0cf3e18fca4"},
+    {"private_name": "trial-d/templar_head_neck_barding_r3.blend", "sha256": "c47e1a00bff86b1419e2ca24ba6639b948f78618496855315f39f6973290c6fe"}
+  ],
+  "receipts": [
+    {"private_name": "trial-d/build_receipt.json", "sha256": "a11d994edb859d6926157978e437776531fae1cfb6f09c2191464435e9610a46"},
+    {"private_name": "trial-d/verify_receipt.json", "sha256": "94f82840fa10e91573e27037cf2132a33cdbb5cb1e78a0f6e687d4de97475c98"},
+    {"private_name": "proof-d/proof_receipt.json", "sha256": "82cb6ceeb1cb01d7bf91c7122e0aaebcf68ca4757277ad2a73f8cfc2ad63a226"},
+    {"private_name": "proof-d/sheet_receipt.json", "sha256": "e3fd03b020f3a4c8df6414aab95e65b4cf5d4cfe9bd4920bd417c2120029a00c"}
+  ],
+  "media": [
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_Sides.png", "sha256": "e8567c62f2367eb0ec21e28cbde8e90d56643208fd6481305c6b66b214d9dec2"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_Head.png", "sha256": "3a2002ac0306b267594b987fea3879ce7e9c5f21c2ed72e7dff4a2463dc86df5"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_Saddle_Cutaway.png", "sha256": "e224ad5008c40328659c53bd3673bf55f8a7c2a41459c5576508802244d44145"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_Overview.png", "sha256": "3c6ee0fd9edee8aa119c15353f5086fa352bc17074920907b92dbe147ee5445a"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_Before_After.png", "sha256": "549153861ec0f044a3a9ac21a4457bd915e01a346f7effac8b56a27538ab4544"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_Native.png", "sha256": "de92f9047e668d2451c09ca0312ab2d6562653da9a2adda2434b01ab9fb55278"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_templar_left.png", "sha256": "d3de5fb972ecff4fcd899f64726efd96f95a368159cf9eb4d6d6d460328b5dc0"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_templar_right.png", "sha256": "bd3e4a8f5620f05f275b7ce7740be21c69407100e677f40ccc2705dcbec36d62"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_jerusalem_left.png", "sha256": "6b357ccb48153f0d54264de2c7262b10009d9fa44ae02419c41f1dc40bb85602"},
+    {"private_location": "Downloads/Mounted_Crusader_Barding_R3_jerusalem_right.png", "sha256": "926b45bd49fc89fae855857e3581bf5631b5c42f2131b617c9de1894e5da17fe"}
+  ],
+  "rounds_on_same_defect": 1,
+  "local_iteration_notes": "Four internal fitted trials: grid apertures smoothed, hood/neck visual gap reduced, derived bridle fitted in two clearance passes. Original-source scenes and all earlier trials retained. Sheet helper's fixed 640-pixel crop rejected for larger frames; local compositor now uses actual source dimensions. No image generator used.",
+  "verdict": null,
+  "installed": false
+}
