@@ -12,7 +12,7 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Render and install | [ ] |
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
 | 6 | Death A (mace, siege) | B3 backward fall | none; reuse the forward or the arrow fall (without the arrow), your choice | not decided | Pick which fall to reuse | [ ] |
-| 7 | Death C (melee) | B3 forward fall | Forward melee death R1 (5df4e278), ragdoll + cloth, down by about 1.2 s | PROPOSED, author review pending | Verdict; shield stands over the body in the game view | [ ] |
+| 7 | Death C (melee) | B3 forward fall | Forward melee death R2 (33fbe1aa): looser ragdoll, axe knocked loose on striking the ground; down by about 1.5 s | PROPOSED, author review pending (R1 "too stiff") | Verdict; shield lies over the body in the game view | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R1 (fcda90c9): R2 backward fall + chest arrow | PROPOSED; the author chose R2's motion for this slot | Verdict; clipping verdicts below | [ ] |
 | 9 | Ladder climb | none | none; source: the Vanguard's approved R94 climb (shield on back, hands free) | not started | Transfer R94, decide where the greataxe goes while climbing; runtime ladder route | [ ] |
 | 10 | Fall from a ladder | none (death A plays) | none | not started | Author after the climb | [ ] |
@@ -23,7 +23,7 @@ approvals: 5 of 10 (walk, idle, both swings, celebrate).
 ## What is left (2026-10-05)
 
 1. Death B (arrow): verdict on arrow death R1 (R2 fall + arrow) and the clipping list below.
-2. Death C (melee): verdict on forward melee death R1.
+2. Death C (melee): verdict on forward melee death R2.
 3. Death A (mace, siege): choose which fall to reuse.
 4. Ladder climb: transfer the Vanguard's R94 climb; choose the greataxe's carry while climbing.
 5. Fall from a ladder: after the climb.
