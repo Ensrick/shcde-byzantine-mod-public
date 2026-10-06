@@ -11,14 +11,13 @@ and ISSUES.md R-03 to R-07. Updated 2026-10-05.
 | 3 | Melee 1, overhead chop | B3 sword cut | none | not started | Author on the current model | [ ] |
 | 4 | Melee 2 | B3 sword lunge | none | not started | Author on the current model | [ ] |
 | 5 | Celebrate | B3 cheer | none | not started | Author on the current model | [ ] |
-| 6 | Death A (mace, siege) | B3 backward fall | none | not started | Author on the current model | [ ] |
+| 6 | Death A (disease) | B3 backward fall | none | not started | The melee death without the blood splatter | [ ] |
 | 7 | Death C (melee) | B3 forward fall | none | not started | Author on the current model | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | none | not started | Author on the current model | [ ] |
 | 9 | Ladder climb | none | none | not started | Author the climb; runtime ladder route | [ ] |
-| 10 | Fall from a ladder | none (death A plays) | none | not started | Author after the climb | [ ] |
 
-Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 2 ladder blocks. Current-model
-approvals: 0 of 10 complete; the idle's pose is approved, its motion is not.
+Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
+approvals: 0 of 9 complete; the idle's pose is approved, its motion is not.
 
 Appearance items that affect every animation here (not animations themselves): the gold trim and
 brighter helmet are approved; the broad cape (R-05), helmet-mail shimmer (R-07) and shield fit

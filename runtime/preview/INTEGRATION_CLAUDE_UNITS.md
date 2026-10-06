@@ -1,5 +1,7 @@
 # Wiring the Varangian, Cataphract and Icon Bearer into the exact-identity route
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 Written 2026-09-26 by Claude (carrier-measure) for whoever wires these units: Sol, Claude once Sol's
 rework is committed, or the separate ByzantineUnits plugin (`runtime/units/`, Claude's units-runtime
 agent), which reads these atlases at install time. Nothing here is installed, enabled or tested in

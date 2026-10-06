@@ -787,3 +787,16 @@ Sentinel celebrate, 2026-10-05: the author rejected the first R54 cheer ("what t
 Sentinel stowed kit, 2026-10-05 (author, after approving the R55 climb): "Oh crap, I just realized his bow is on his back, and we can just hide it." In the ladder climb (and the stowed dig kit) the bow is hidden instead of slung across the back shield.
 
 Sentinel belt axe hiding, 2026-10-05 (author): "Same with the axe clipping into his body" (after "we can just hide it" for the bow). Where the belt-hung axe would clip into his body it is hidden: the ladder climb, the dig, and the sprint (unsolved in the R52 sweep).
+
+## Death and ladder requirements for every unit - 2026-10-06
+
+Author: "There's no fall from a ladder animation in this game." "The third death animation is for
+disease I believe. It's the exact same animation as melee death but without the blood splatter."
+"Correct the documentation on death from disease being the third death animation needed for every
+unit, and the required 'fall from ladder' we don't need that."
+
+- No unit needs a fall-from-ladder animation. A unit that climbs ladders needs only the climb.
+- Every unit needs three deaths: melee (with the blood splatter), arrow, and disease. The disease death
+  is the melee death without the blood splatter.
+- The carrier docs (art/hoplite/CARRIER_*.md) still list native slot blocks, including "fall from a
+  ladder" rows and inferred death causes; where they disagree with this section, this section wins.

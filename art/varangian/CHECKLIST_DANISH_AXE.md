@@ -11,22 +11,20 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 3 | Melee 1, overhead chop | B3 Danish chop | Overhead R9 (eb8ed8de) | 3D-APPROVED: "That should work"; author 2026-10-05: the two swings are enough | Render and install (R9's 4.21 mm recovery grip error and haft/armour contacts noted, not blocking) | [ ] |
 | 4 | Melee 2 | B3 Danish cut | Horizontal chop R21 (9186157b) | 3D-APPROVED: "Good! Next" | Render and install | [ ] |
 | 5 | Celebrate | B3 cheer | Victory cheer R1 (0f5d2d9f) | 3D-APPROVED: "Ok, good! next!" | Garment fit, then render | [ ] |
-| 6 | Death A (mace, siege) | B3 backward fall | none; reuse the forward or the arrow fall (without the arrow), your choice | not decided | Pick which fall to reuse | [ ] |
-| 7 | Death C (melee) | B3 forward fall | Forward melee death R4 (fd93c652): eased chest-blow recoil, hang, slump, ragdoll fall; axe knocked loose | 3D-APPROVED 2026-10-06: "Excellent!" | Phase mapping, render and install | [ ] |
+| 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
+| 7 | Death C (melee) | B3 forward fall | Forward melee death R4 (fd93c652): eased chest-blow recoil, hang, slump, ragdoll fall; axe knocked loose | 3D-APPROVED 2026-10-06: "Excellent!" | Add the blood splatter; phase mapping, render and install | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R1 (fcda90c9): R2 backward fall + chest arrow | PROPOSED; the author chose R2's motion for this slot | Verdict; clipping verdicts below | [ ] |
 | 9 | Ladder climb | none | none; source: the Vanguard's approved R94 climb (shield on back, hands free) | not started | Transfer R94, decide where the greataxe goes while climbing; runtime ladder route | [ ] |
-| 10 | Fall from a ladder | none (death A plays) | none | not started | Author after the climb | [ ] |
 
-Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 2 ladder blocks. Current-model
-approvals: 6 of 10 (walk, idle, both swings, celebrate, melee death).
+Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
+approvals: 7 of 9 (walk, idle, both swings, celebrate, melee death, disease death = melee without blood).
 
 ## What is left (2026-10-05)
 
 1. Death B (arrow): verdict on arrow death R1 (R2 fall + arrow) and the clipping list below.
-2. Death A (mace, siege): choose which fall to reuse.
+2. Melee death: add the blood splatter (the disease death is R4 without it).
 3. Ladder climb: transfer the Vanguard's R94 climb; choose the greataxe's carry while climbing.
-4. Fall from a ladder: after the climb.
-5. Production, after the animations: choose which approved idle fills the native idle block,
+4. Production, after the animations: choose which approved idle fills the native idle block,
    render the atlas from the approved scenes, install, then verify in game. Ladder climbing also
    needs its runtime route.
 

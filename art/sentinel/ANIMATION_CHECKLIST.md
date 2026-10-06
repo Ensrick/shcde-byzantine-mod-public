@@ -31,6 +31,8 @@ Seven approved groups remain intact. Nine entries remain for current Sentinel re
 climb/down and dig/fill share motions. Earlier versions exist, but are not current-look approvals.
 
 **Excluded by current author instruction:** axe stab, ladder fall, separate backward death.
+
+**Disease death (author, 2026-10-06):** every unit needs a disease death, the melee death without the blood splatter; no unit needs a ladder fall (DESIGN.md).
 R49 hit remains archived: the Archer has no hit/flinch state. R32 ready-to-shoot idle remains optional.
 Fire death is shared for everyone and is outside new Sentinel-specific motion work.
 

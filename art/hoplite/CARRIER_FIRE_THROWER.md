@@ -1,5 +1,7 @@
 # Fire Thrower carrier: animation slot table for the Fire Siphoner
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 The Fire Siphoner runs on the Fire Thrower's game logic (DESIGN.md, "Behaviour bases"). In the code
 the Fire Thrower is the Arabian grenadier: chimp type 76 (`CHIMP_TYPE_ARAB_GRENADIER`), sprite
 file `body_arab_grenadier`. This file measures its slots the same way as

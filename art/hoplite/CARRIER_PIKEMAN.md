@@ -1,5 +1,7 @@
 # Pikeman carrier: animation slot table for the Hoplite
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 The Hoplite runs on the Pikeman's game logic (DESIGN.md, "Behaviour bases"), so it must fill the
 Pikeman's sprite slots exactly. This file measures those slots: which state shows which slots, in
 what order, for how long, and where the hit lands. It closes the "Pikeman: not measured" row in

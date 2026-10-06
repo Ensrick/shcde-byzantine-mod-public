@@ -1,5 +1,7 @@
 # Horse Archer carrier: animation slot table for the Border Rider
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 The Border Rider runs on the Horse Archer's game logic (`CHIMP_TYPE_ARAB_HORSEMAN`, type 74).
 The Cataphract runs on the **Knight**, not on this carrier (DESIGN.md's behaviour-bases table;
 [ANIMATION_TRACKER.md](../ANIMATION_TRACKER.md) since commit 0432641). That choice matters: the

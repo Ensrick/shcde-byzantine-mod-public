@@ -20,9 +20,9 @@ The old R8 queue in README.md is historical, not the remaining-work authority.
 | Celebrate | Reuses idle loop A natively | Separate R33/R70/R71 cheer attempts not approved | Separate cheer is an author-requested feature, not an additional native sprite requirement; resolve source/routing before review |
 | Javelin throw | 1496–1751; release phase 20 | R84 throw and R85 shield wrist/spares approved | Native phase/release mapping and count-kit export checks |
 | Arrow death | 1752–1943 | R95 sword kit, R96 blood and R97 3-javelin kit approved 2026-10-05 | 2- and 1-javelin kits if wanted; native export and in-game QA. Existing game sounds retained |
-| Backward death without arrow | 1944–2135 | Legacy export exists; R98 PROPOSED (Hoplite R4 precedent: R4 fills both non-arrow blocks) | Review R98; reuse existing game sounds |
+| Backward death without arrow; the disease death is the melee death without the blood splatter (author 2026-10-06) | 1944–2135 | Legacy export exists; R98 PROPOSED (Hoplite R4 precedent: R4 fills both non-arrow blocks) | Review R98; reuse existing game sounds |
 | Forward death | 2172–2363 | Legacy export exists; R98 PROPOSED: knees-first melee death from the approved Hoplite R4 | Review R98; javelin kit after; reuse existing game sounds |
-| Ladder-loss death, state 112 | 2364–2427 | Legacy shared export exists | Not a newly requested action or the next authoring task. Preserve existing coverage; check current appearance at death/export review. Author disputes need for a separate review |
+| Ladder-loss death, state 112 | 2364–2427 | Not needed | Author 2026-10-06: the game has no fall-from-ladder animation; leave the legacy block as is, no review or new work (DESIGN.md) |
 | Corpse fade | Holds last death image | Engine behavior | No new animation |
 
 Custom features are separate: pitch scooping is implemented by `VanguardPitchScoop.cs`;

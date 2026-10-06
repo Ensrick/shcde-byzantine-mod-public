@@ -1,5 +1,7 @@
 # Lord carrier: animation slot table for the Byzantine Lord
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 The Byzantine Lord (DESIGN.md: "A custom Lord model", plus four AI lords) is drawn over the game's
 lord unit. This file records which unit type and sprite file the player's lord uses, what picks
 the file, and the lord's full animation table: slots, phases, facings, delays, play order and hit

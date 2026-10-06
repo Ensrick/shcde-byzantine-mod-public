@@ -1,5 +1,7 @@
 # Swordsman carrier: animation slot table for the Varangian
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 The Varangian runs on the Swordsman's game logic (DESIGN.md, "Behaviour bases"), so it must fill
 the Swordsman's sprite slots exactly. This file measures them the same way as
 [CARRIER_PIKEMAN.md](CARRIER_PIKEMAN.md), which defines the shared conventions (evidence keys,

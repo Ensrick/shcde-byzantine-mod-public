@@ -1,5 +1,7 @@
 # Bedouin healer carrier: animation slot table for the Icon Bearer
 
+> **Author correction, 2026-10-06** (DESIGN.md, "Death and ladder requirements for every unit"): no unit needs a fall-from-ladder animation; the game has none, whatever slots are listed below. Every unit needs three deaths: melee (with the blood splatter), arrow, and disease, which is the melee death without the blood splatter. Death-cause labels below are offline inferences where marked I.
+
 The Icon Bearer runs on the Bedouin healer's game logic (DESIGN.md, "Behaviour bases": "Healer"),
 so it must fill the Bedouin healer's sprite slots. This is the military Bedouin healer, chimp type
 79 (`CHIMP_TYPE_BEDOUIN_HEALER`), sprite file `body_bedouin_healer`; it is not the European town
