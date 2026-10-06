@@ -5,6 +5,8 @@ Author: "Excellent! Next?" (2026-10-05, after the R88 run). The approved alert i
 R89 keeps that motion exactly and re-simulates today's cloth on it. Status: **3D review candidate, author
 review pending.** No sprites or game files.
 
+**ACCEPTED by the author 2026-10-06: "Good, let's get the death's done".**
+
 - Carrier: the Bedouin healer's idle slots 640-895 (32 phases) serve both idle states: state 1 loops 1-32,
   state 2 (enemy near) ping-pongs phases 1-9 (`art/hoplite/CARRIER_BEDOUIN_HEALER.md`). One idle covers both.
 - Body: `IB_Alert_Vertical_R48` keys copied exactly (`tools/build_idle_r89.py`; replay error 6e-7), feet together,
