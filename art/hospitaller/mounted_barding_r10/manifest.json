@@ -1,6 +1,6 @@
 {
   "schema": "byzantine_review_manifest/1",
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "renderer": "cycles-atlas",
   "author_facing": true,
   "baseline_commit": "68f849826dac62a6f5fa09ef8f4ff10cc23b2f83",
@@ -563,9 +563,14 @@
       "measured": "Equal front/rear and cross-style widths; all sampled surface support/kit occlusion counts zero."
     }
   ],
-  "verdict": null,
+  "verdict": {
+    "words": "That seems very good. Where's the hospitaller colors?",
+    "date": "2026-10-06",
+    "state": "3D-APPROVED",
+    "scope": "Shown static Templar/Jerusalem barding and equal-print layout only; missing Hospitaller appearance requested separately. Riding anatomy, contacts, gait, cloth bake, sprites and installation remain pending."
+  },
   "limitations": [
-    "Author verdict pending.",
+    "Only the shown static barding and print layout is approved; complete rider/motion acceptance pending.",
     "No new gait/cloth bake or boot-fit correction.",
     "Inherited whole-garment and tack contacts remain unqualified.",
     "No sprite export, installation, game launch or desktop control.",

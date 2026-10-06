@@ -18,6 +18,16 @@ Files remain privately preserved in Downloads and the R4 scratch output.
 No full-action R4 atlas, new-menu acceptance, installation or live colour
 acceptance is implied. Installed 0.1.3 retains the original kit.
 
+## Mounted Barding R10, 2026-10-06
+
+State: 3D-APPROVED, shown static Templar/Jerusalem barding and equal larger
+print layout only. Author: "That seems very good. Where's the hospitaller colors?"
+Candidate: 95c360255ef63ed45c67cab1a71498634e5d2d82.
+See mounted_barding_r10/manifest.json for the exact saved scene/media hashes.
+Both sides, front/rear/quarter and full mounted stills were inspected and shared.
+The missing Hospitaller appearance is handled as a separate R11 proposal.
+Riding anatomy, boot/tack fit, cloth motion, sprites and installation remain pending.
+
 ## Templar Outfit R1, 2026-10-05
 
 State: 3D-APPROVED, shown starting-ready appearance only.

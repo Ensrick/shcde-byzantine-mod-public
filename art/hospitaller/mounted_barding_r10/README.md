@@ -1,6 +1,9 @@
 # R10: Equal Larger Barding Crosses
 
-**PROPOSED. Static author review pending.** Implements [DESIGN.md](DESIGN.md)
+**3D-APPROVED, shown static barding/print layout only.** The author, 2026-10-06:
+"That seems very good." This does not approve riding anatomy, contacts or motion;
+the missing Hospitaller palette is addressed separately in R11.
+The PROPOSED history below implements [DESIGN.md](DESIGN.md)
 from R9 commit `68f849826dac62a6f5fa09ef8f4ff10cc23b2f83`. No sprites or install.
 
 ## Source and Scope
