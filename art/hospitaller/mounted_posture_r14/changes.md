@@ -1,0 +1,5 @@
+- Four round bridle fittings enlarged from 14 to 40 mm, retaining horse skin weights and centers; gold/steel options unchanged.
+- Upright torso and lower lance carry; original fingers, rest bones, saddle seat and ankle targets preserved.
+- Heater enlarged 24%, with a coupled shield-side arm pose, a forearm enarme and palm grip attached to the real board back.
+- Seated tabard/mail refitted from bind-space panel order; mantle/cape fitted around the rider; inherited glove mask spill excluded in derived materials only.
+- Fresh-open contact/preservation checks and multi-angle, before/after, red/blue and native-density review; no animation export, installation or author approval.

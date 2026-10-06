@@ -1,0 +1,1172 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "341a85d21a59026bbbe9db3888b4c4daec1876fc",
+  "scope": "Mounted posture, larger round fittings and heater support, static arm/garment and leg/skirt fit; inherited glove-mask spill excluded. No runtime or animation install.",
+  "inputs": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cosmetics-r13/b/crusader_helm_junctions_r13.blend",
+      "sha256": "e1390a7c5b146c3efea04e566cd29f21e72379ea84b3d9ab7ad1971b3401e796",
+      "bytes": 256480102
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/crusader_mounted_fit_r14.blend",
+      "sha256": "56ef9481ecdd5f55b1413b47630d474d96647e8266c9e2e0c8de7283872ff9f6",
+      "bytes": 256965421
+    },
+    {
+      "path_base": "palette_repo",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "system_font",
+      "path": "segoeui.ttf",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+      "bytes": 960076
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/assemble_manifest.py",
+      "sha256": "5b71e1577aed6d57da0d363ae165f2466218b3dbf1500aa497c1b39135bdbe49",
+      "bytes": 9180
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/audit.py",
+      "sha256": "85367d528f3bcd367e5b3da6faa35e70040dc7bf9546cf1b1ccbac850f4e0896",
+      "bytes": 3012
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/build.py",
+      "sha256": "706c89a33349edc2150aeb8dd05e8e3487a84212326f0b2ff5555010ca326b63",
+      "bytes": 17133
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/changes.md",
+      "sha256": "e414f2b62bb81129de58c2697f6263c62d4e5744ae682d57b737490dca69b3ff",
+      "bytes": 683
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/compose.py",
+      "sha256": "f7c3763d5ba7c231b4524da6568c1632a5630352cdb49dfc7d35394a00507ef0",
+      "bytes": 4162
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/DESIGN.md",
+      "sha256": "b818bfa5b86141252ed3d8f2bc63e410b52be7f95eb5488c6c277474b4c7f3b7",
+      "bytes": 2038
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+      "bytes": 10258
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit_settings.json",
+      "sha256": "10fad1cda2fbbf6616e67e2aac5174d7a21aee2f717637ac7ae3f157a2fd4de5",
+      "bytes": 719
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/inspect_parts.py",
+      "sha256": "c5d4b9e7c597d0ad4c8e9211c0d0727f4843d3f8109c1363a44616d1473f40a4",
+      "bytes": 4068
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/inspect_scene.py",
+      "sha256": "52694f01bdf74a459cecbbb6d7b3107f740bfb64374a806279c7039157abaa97",
+      "bytes": 3090
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/README.md",
+      "sha256": "b70ca939f7c1fed68c517d17ae2699c530e09e5c2f1691a0d5b55a38d56d34d5",
+      "bytes": 7148
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/render.py",
+      "sha256": "8ae551a82608c907c26549476717f53c730327956424901d5fbef59a7bd243ac",
+      "bytes": 6133
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/selection.py",
+      "sha256": "d52cb56be4e6864e7a3e703ad81b5c06cd84ea24e7d2e89975c261c8ad7cb437",
+      "bytes": 373
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/skirt_probe.py",
+      "sha256": "537d791461580ce37a619305c5562cfa5f037968d3eccc138a41ac409773839c",
+      "bytes": 1138
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/test_fit.py",
+      "sha256": "1055cc6c4fc4fd0ffd255692d46d0776e5ea18d4b4a11b33688a7526a10a4bad",
+      "bytes": 973
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/uv_probe.py",
+      "sha256": "635851969bcf0919a28d8399bd0a18217932bedda55db333cc7d7e00a1772dc2",
+      "bytes": 1432
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/verify.py",
+      "sha256": "b01fc33364417b4d940629dd3966ebf497a4ffd31d7a1f80cec71af5b8ebb7f7",
+      "bytes": 7231
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/compose.py",
+      "sha256": "2ac9533f8452cdea96c5a6178ec5f03af6198248880ed6f972198783dda99271",
+      "bytes": 6228
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/manifest.json",
+      "sha256": "99eb65b3d30ea820a21ff909dfb9ef9d1717019d553166ee574952a30867c011",
+      "bytes": 24538
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r13/README.md",
+      "sha256": "4cf7b017de7637aae2158c58120262f12f699209e5ceadf378f0c4e1e7c9d9f9",
+      "bytes": 4410
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_back.png",
+      "sha256": "8207c88c34bd799a604afe0878a046554bc5b3911d0a35d7da976e566559acd2",
+      "bytes": 43096
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_front.png",
+      "sha256": "51eebdad345690232837dce92f268af336eaecf7a325749f71f64a3b70a96d35",
+      "bytes": 56157
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_head.png",
+      "sha256": "edc6432890cc1da398e74061d0ad12d5a5269f0540a16dac501b0bb0c3a02a76",
+      "bytes": 61534
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_left.png",
+      "sha256": "71aac026b637b862a3a3b8b69b5624963ebbd8be81192f345be22eaae5eb60b5",
+      "bytes": 61512
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_legs.png",
+      "sha256": "5282a6c3d9c1ef5f06b4684a45c0f9b1c210db243fba5a822c7c662eb720b0b2",
+      "bytes": 72332
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_legs_left.png",
+      "sha256": "a8719155debe67ae6db0eccf094f64a0dd0e87de59eed0329d7f838523348330",
+      "bytes": 80634
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_mounted.png",
+      "sha256": "8472a8199f3f1af8e6da1d910475128f0eb611d6ee4341dac74869e5482e601b",
+      "bytes": 65337
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_right.png",
+      "sha256": "175e0df8a8e0ac196714d0f45f7556eadcf231a2bde8fcf7e9743d781f01ab7b",
+      "bytes": 60605
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_right_arm.png",
+      "sha256": "b2fb9c37185ad054500de7e7d21ee7f29519043b40f0e966fee673ca529cf7ee",
+      "bytes": 72022
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_shield_attachment.png",
+      "sha256": "da99d5bbdc81b1f67b7c97e37a3a5ddc9cdf4b384fdb40d6e51e181000e56ff4",
+      "bytes": 26435
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_shield_back.png",
+      "sha256": "30f59e225597db42e232c5d0bebb8b9c759ebd2378bd6b772ce18bef96adc1e9",
+      "bytes": 47148
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/mask_unobstructed.png",
+      "sha256": "230bfc8c769ad409931314905f0eecd38fa1a3113b9d83cfb7c4777f7e54fdb8",
+      "bytes": 75701
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_back.png",
+      "sha256": "ff159d761ac802f6c66302df98748de433e7c9fa94f456bfb176590a73593eb3",
+      "bytes": 180995
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_front.png",
+      "sha256": "69e3a504c1306e9435092233d32980e9173546277556ee63dbdfc490c68bf7ef",
+      "bytes": 245568
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_head.png",
+      "sha256": "f15737e76b186fa0b4c2295b9c9092d0514335a4c61b0b48c5275a541f80b620",
+      "bytes": 429493
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_left.png",
+      "sha256": "f9a3e63f55f5f013ffa51c6a9d55c15aa128a1bb192684b8d4f53108aa9adbf4",
+      "bytes": 286865
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_legs.png",
+      "sha256": "28781113fe429036da33b7b682e1498a79b407dce59342edf3f4b1ebb665b27b",
+      "bytes": 799304
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_legs_left.png",
+      "sha256": "e1bf060f68fbbab4e1290ebce0ad4eda172cd8517eb54a0ba1908affe8c39cd9",
+      "bytes": 735841
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_mounted.png",
+      "sha256": "e8df6b8d059f6e03e3ef8b89ca581a5bd792275e763af22ea2a559c4523fa042",
+      "bytes": 292602
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_right.png",
+      "sha256": "4919e0595121663d896885429adeeed3225af205ecc0e745a774324f6217961f",
+      "bytes": 317887
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_right_arm.png",
+      "sha256": "e3efddc3ba4a9dcd6c62e4f2d6f404488bc68441b20519e1a08bead07903bf1d",
+      "bytes": 717033
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_shield_attachment.png",
+      "sha256": "49b5a96b9339570f4d73255b18c59147970f021fe606646afa4123ea1f9a1e11",
+      "bytes": 399022
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_shield_back.png",
+      "sha256": "9720b6ea86a62d670104c6a99846d991e61fe8245a1865f60ddd3c0d9bde5cd9",
+      "bytes": 529220
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/neutral_unobstructed.png",
+      "sha256": "d360dc37faeefc67c632eb596b8f8ca0a985cefac796e692d70a0b2202db0740",
+      "bytes": 497553
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/render_receipt.json",
+      "sha256": "75a92f1ff2ad2189642bb6d42fe8d06c080c73a83ccbf37161e75800a2ddfa69",
+      "bytes": 2822
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/review/tint_checks.json",
+      "sha256": "83f35df3919945cf265ae5aa445b0422848af942926a2cc334a4fff2afe3d27a",
+      "bytes": 13609
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/native/mask_native.png",
+      "sha256": "7e9bb6e28f9e47bb9b4a79abf2fa5fb170f5fe07fff83357be3f89b81a653e8c",
+      "bytes": 10241
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/native/mask_native_side.png",
+      "sha256": "708cdc52bc41ae2a527db2f3f8cc8d1abbe1c8d7e7e58bb6eb800eb86f2c6f24",
+      "bytes": 10027
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/native/neutral_native.png",
+      "sha256": "f23ebc6e39e6aceebfb3e14428ba55f66a4991c0dd81b04edf2f80fa8f250fc4",
+      "bytes": 23117
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/native/neutral_native_side.png",
+      "sha256": "6024dd5efdc77ed1b36e97f290bc6dee5a78338b7ebefaa575402801740610c2",
+      "bytes": 23681
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/native/render_receipt.json",
+      "sha256": "3e31a404e70c85d7b0e4748d03b4a6ce5f2ef8f76f44b19a4db1d8fccba61777",
+      "bytes": 2657
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/native/tint_checks.json",
+      "sha256": "24d3a929820ae1101a277b857209a09285c076159b32bb34b9837f0b627fcfbd",
+      "bytes": 2333
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/attachment_final/mask_shield_attachment.png",
+      "sha256": "73840d3e8aec21881dee3ea1ce94169071c3a2f473c910836f5dfb1eeb65b3b3",
+      "bytes": 26435
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/attachment_final/neutral_shield_attachment.png",
+      "sha256": "730bc91a0ae588c564dba5ebfdac587c7d2062ccc8c756c7211473ca59eb947f",
+      "bytes": 399022
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/attachment_final/render_receipt.json",
+      "sha256": "20f588834906617d9086b54db55aaf0222a993fed99816e07158598a45f88d53",
+      "bytes": 2648
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/attachment_final/tint_checks.json",
+      "sha256": "96c2eb12f6c10fc14870c38f0a3053a6680c86f29b96d82ffaed1b0add226e50",
+      "bytes": 1222
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/mask_legs.png",
+      "sha256": "255c43750537aef9a3a84d6c8b7fdcecf7ed44f0c026ff3428c1a291c0d56396",
+      "bytes": 77934
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/mask_mounted.png",
+      "sha256": "bafb2e2cbc67c682d2516d90f92ee5d2542c9505cc113fe5c5de0702fade3f85",
+      "bytes": 65035
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/mask_right.png",
+      "sha256": "f6aa41f348c06c3425f7f9656b7d127055edc7589bbdda836cfed6715f8b93f4",
+      "bytes": 59542
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/mask_shield_back.png",
+      "sha256": "d37eb6cb2bfc9b3acee90104c4d38165081b78f85235802f5927ad86b161c402",
+      "bytes": 51001
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/neutral_legs.png",
+      "sha256": "b431d87fe92d4cd917cce6cd9167b2ec16ce230b7ce546ef36314ed4d56be34a",
+      "bytes": 778533
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/neutral_mounted.png",
+      "sha256": "a27f46a60d0cd23c4eb912bb2fda1c3cf0e6986e5c6a72d1570c911f4acf155a",
+      "bytes": 272313
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/neutral_right.png",
+      "sha256": "8ba70e04061eec6ec1bb977e746bc408dc482a942e21c55c13850cd91cf9921c",
+      "bytes": 312907
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/neutral_shield_back.png",
+      "sha256": "1c89fe2c8757636c47de35c4cc5af6e71d41b61ae73ffcc238e232daa7dd17ff",
+      "bytes": 544442
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/render_receipt.json",
+      "sha256": "92396f60506e60fe8f4fc8b063a04c4f922fb6747029088e9bb04e663322c7c9",
+      "bytes": 2357
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/tint_checks.json",
+      "sha256": "eb0d26d11f56837367b3f6b5731928adec9e0aaa5fd852202c0434f536ad419c",
+      "bytes": 4587
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/build_receipt.json",
+      "sha256": "639d2fdb7c3d52ae60d6960e279e8b50838d63a568aa7ed364994b09a3f2628b",
+      "bytes": 42764
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/audit.json",
+      "sha256": "fafbc15d4a4114453782ca2a96aaa75fc2b637f50af8be7097c5dc5fafa0c7b7",
+      "bytes": 9628
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/verify_final.json",
+      "sha256": "7f9523c7fb12280ed0840e71ea30d0f1936c0ae732fbeb5ea8c2da11ef526ba5",
+      "bytes": 1577
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/p/compose_receipt.json",
+      "sha256": "21582e7239a460ad67f209435c789dd5580aa01e4ceef918790c7051213afff9",
+      "bytes": 904
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-posture-r14/baseline/audit.json",
+      "sha256": "1a1c88c750a9c3f1631430071a2221afc5fb9af350c0d8e27fb5146084026c15",
+      "bytes": 22200
+    }
+  ],
+  "tools": {
+    "scripts": [
+      "assemble_manifest.py",
+      "audit.py",
+      "build.py",
+      "compose.py",
+      "fit.py",
+      "inspect_parts.py",
+      "inspect_scene.py",
+      "render.py",
+      "selection.py",
+      "skirt_probe.py",
+      "test_fit.py",
+      "uv_probe.py",
+      "verify.py"
+    ],
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "python": "3.12.14",
+    "pillow": "12.3.0"
+  },
+  "preservation": {
+    "state": "PROPOSED",
+    "source_sha256": "e1390a7c5b146c3efea04e566cd29f21e72379ea84b3d9ab7ad1971b3401e796",
+    "candidate_sha256": "56ef9481ecdd5f55b1413b47630d474d96647e8266c9e2e0c8de7283872ff9f6",
+    "source_meshes_raw_exact": 92,
+    "rest_matrix_error": 0.0,
+    "scale_error": 3.5762786865234375e-07,
+    "changed_native_pose_bones": [
+      "mixamorig:Spine",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot"
+    ],
+    "original_finger_bases_exact": true,
+    "horse_matrix_error": 0.0,
+    "horse_rig_error": 0.0,
+    "round_fitting_center_errors_m": [
+      4.898154709903479e-07,
+      2.1606683731079102e-07,
+      2.1606683731079102e-07,
+      6.21666015535687e-07
+    ],
+    "round_fitting_weights_exact": true,
+    "glove_mask_guard_loops": 1076,
+    "glove_mask_guard_minimum": 0,
+    "guarded_body_materials": 9,
+    "option_combinations": 108,
+    "heater_attachments_selected_only_with_heater": true,
+    "strap_board_mount_errors_m": [
+      1.2013700256829907e-07,
+      1.2013700256829907e-07
+    ],
+    "right_palm_to_actual_lance_axis_m": 5.524022698769224e-07,
+    "saved_bone_local_attachment_frame_errors": [
+      0.0,
+      0.0
+    ],
+    "unpacked_images": 0,
+    "limits": "Static preservation and socket-axis checks only. No grip enclosure, cloth motion or riding gait certification."
+  },
+  "build_summary": {
+    "state": "PROPOSED",
+    "source_sha256": "e1390a7c5b146c3efea04e566cd29f21e72379ea84b3d9ab7ad1971b3401e796",
+    "scope": "Static mounted fit, not a gait or simulation",
+    "limbs": {
+      "Right arm": {
+        "target": [
+          -0.36,
+          -0.4,
+          1.68
+        ],
+        "elbow_or_knee": [
+          -0.3491435945034027,
+          -0.09498140960931778,
+          1.7159521579742432
+        ],
+        "endpoint_error_m": 1.519626234052415e-07,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.24647754211597475,
+          0.30732185777185467
+        ],
+        "distal_axis_angle_degrees": 0.0
+      },
+      "Left arm": {
+        "target": [
+          0.43,
+          -0.45,
+          1.73
+        ],
+        "elbow_or_knee": [
+          0.388168066740036,
+          -0.14945311844348907,
+          1.786338448524475
+        ],
+        "endpoint_error_m": 1.519626234052415e-07,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.2462691488442843,
+          0.30862976758852867
+        ],
+        "distal_axis_angle_degrees": 0.0
+      },
+      "Left leg": {
+        "target": [
+          0.34,
+          -0.05,
+          0.86
+        ],
+        "elbow_or_knee": [
+          0.32960665225982666,
+          -0.3261461853981018,
+          1.1734139919281006
+        ],
+        "endpoint_error_m": 1.9747306726440464e-06,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.4391154835929717,
+          0.4178425462218497
+        ],
+        "distal_axis_angle_degrees": 103.27259002418702
+      },
+      "Right leg": {
+        "target": [
+          -0.34,
+          -0.05,
+          0.86
+        ],
+        "elbow_or_knee": [
+          -0.3237793743610382,
+          -0.319845050573349,
+          1.1788846254348755
+        ],
+        "endpoint_error_m": 1.5106178479689543e-06,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.43911472430804,
+          0.4180508912686636
+        ],
+        "distal_axis_angle_degrees": 102.12302137554968
+      }
+    },
+    "changed_pose_bones": [
+      "mixamorig:Spine",
+      "mixamorig:LeftArm",
+      "mixamorig:LeftForeArm",
+      "mixamorig:LeftHand",
+      "mixamorig:RightArm",
+      "mixamorig:RightForeArm",
+      "mixamorig:RightHand",
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot"
+    ],
+    "round_fittings": {
+      "diameter_m": 0.04,
+      "source_diameter_m": 0.014,
+      "studs": 4,
+      "projected_diameter_native_pixels": 2.2948
+    },
+    "glove_mask_guard": {
+      "vertices": 268,
+      "materials": 9,
+      "attribute": "R14 gloves are not cloth",
+      "source_uvs_preserved": true,
+      "source_materials_unchanged": true
+    },
+    "shoulder mantle": {
+      "moved_vertices": 1956,
+      "evaluated_vertices": 2850,
+      "maximum_move_m": 0.17593961852602563,
+      "scope": "Local frozen arm-envelope drape; no new cloth simulation or motion claim",
+      "surface_corrections": [
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "back cape": {
+      "moved_vertices": 7589,
+      "evaluated_vertices": 10530,
+      "maximum_move_m": 0.5097090006397529,
+      "scope": "Local frozen arm-envelope drape; no new cloth simulation or motion claim",
+      "surface_corrections": [
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "iterations": 0,
+          "step_m": 0.004,
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "shield_clearance_fit": {
+      "additional_normal_offset_m": 0.022,
+      "triangle_pairs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "shield": {
+      "width_m": 0.6344831999999999,
+      "height_m": 0.9788063999999999,
+      "source_width_m": 0.51168,
+      "source_height_m": 0.78936,
+      "parent_bone": "mixamorig:LeftForeArm",
+      "board_vertices": 60,
+      "board_normal": [
+        0.9904521703720093,
+        0.1378568857908249,
+        -0.0
+      ],
+      "board_center": [
+        0.5031769275665283,
+        -0.28663015365600586,
+        1.6881691217422485
+      ],
+      "palm_grip_world": [
+        0.4476925730705261,
+        -0.5442604422569275,
+        1.718265414237976
+      ],
+      "straps": [
+        "R14 | heater forearm enarme 0.3",
+        "R14 | heater palm grip",
+        "R14 | heater grip return 0",
+        "R14 | heater grip return 1"
+      ]
+    },
+    "attachment_frames": {
+      "left_forearm_heater_board": {
+        "body_bone": "mixamorig:LeftForeArm",
+        "object": "R14 | enlarged forearm-supported heater",
+        "object_frame_in_bone": [
+          [
+            0.10781654715538025,
+            -0.5094652771949768,
+            -0.5807070136070251,
+            -0.08975258469581604
+          ],
+          [
+            -0.7668945789337158,
+            -6.495010893559083e-07,
+            -0.14238418638706207,
+            0.33942288160324097
+          ],
+          [
+            0.09299929440021515,
+            0.5906311869621277,
+            -0.5009050965309143,
+            -0.2782909870147705
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "left_palm_heater_grip": {
+        "body_bone": "mixamorig:LeftHand",
+        "object": "R14 | heater palm grip",
+        "object_frame_in_bone": [
+          [
+            0.18351668119430542,
+            0.48401787877082825,
+            -2.4458224773406982,
+            4.370168685913086
+          ],
+          [
+            0.3388523459434509,
+            -2.4345264434814453,
+            -0.4563572108745575,
+            -0.45174553990364075
+          ],
+          [
+            -2.4701216220855713,
+            -0.29800945520401,
+            -0.24431470036506653,
+            1.3507126569747925
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    "settings_sha256": "10fad1cda2fbbf6616e67e2aac5174d7a21aee2f717637ac7ae3f157a2fd4de5",
+    "candidate_sha256": "56ef9481ecdd5f55b1413b47630d474d96647e8266c9e2e0c8de7283872ff9f6"
+  },
+  "skirt_summary": {
+    "selected_vertices": 2681,
+    "moved_vertices": 2681,
+    "maximum_world_move_m": 0.5400790792309791,
+    "inverse_LBS_source_error_m": 4.818494157635639e-07,
+    "target_residual_m": 4.814712530792806e-07
+  },
+  "renderer_settings": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "inherited_lighting": true,
+    "team_shader": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)",
+    "native_pixels_per_metre": 57.37
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "PASS_LIMITED_STATIC",
+      "measurement": {
+        "max_selected_triangle_pairs": 0,
+        "contacts": {
+          "R14 | fitted shoulder mantle": {
+            "legs": 0,
+            "mail_skirt": 0,
+            "outer_skirt": 0,
+            "Right_arm": 0,
+            "Right_hand": 0,
+            "Left_arm": 0,
+            "Left_hand": 0
+          },
+          "R14 | fitted back cape": {
+            "legs": 0,
+            "mail_skirt": 0,
+            "outer_skirt": 0,
+            "Right_arm": 0,
+            "Right_hand": 0,
+            "Left_arm": 0,
+            "Left_hand": 0
+          },
+          "heater": {
+            "legs": 0,
+            "mail_skirt": 0,
+            "outer_skirt": 0,
+            "Right_arm": 0,
+            "Right_hand": 0,
+            "Left_arm": 0,
+            "Left_hand": 0,
+            "whole_rider_body": 0,
+            "R13 helmet | full stem and eye rims": 0,
+            "Mounted lance shaft": 0,
+            "shoulder mantle": 0,
+            "back cape": 0
+          },
+          "outer_skirt/legs": {
+            "triangle_pairs": 0,
+            "centers": []
+          },
+          "outer_skirt/mail_skirt": {
+            "triangle_pairs": 0,
+            "centers": []
+          },
+          "mail_skirt/legs": {
+            "triangle_pairs": 0,
+            "centers": []
+          }
+        },
+        "regions": {
+          "legs": {
+            "vertices": 320,
+            "triangles": 620
+          },
+          "mail_skirt": {
+            "vertices": 1421,
+            "triangles": 2784
+          },
+          "outer_skirt": {
+            "vertices": 1260,
+            "triangles": 2400
+          },
+          "Right_arm": {
+            "vertices": 154,
+            "triangles": 277
+          },
+          "Right_hand": {
+            "vertices": 134,
+            "triangles": 256
+          },
+          "Left_arm": {
+            "vertices": 143,
+            "triangles": 259
+          },
+          "Left_hand": {
+            "vertices": 134,
+            "triangles": 256
+          }
+        }
+      },
+      "scope": "One saved pose; nonempty evaluated surfaces and triangle crossings only. No coplanar/contained-volume, grip enclosure or moving cloth certification."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static review; this gate has not been implemented or measured for this riding candidate."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "PARTIAL_AXIS_ONLY",
+      "measurement": {
+        "hand_bone_axis_angle_degrees": [
+          0.0,
+          0.0
+        ]
+      },
+      "scope": "Hand/forearm bone axes aligned; not a clinical wrist-bend or palm-roll/enclosure certification."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "PASS_STATIC",
+      "measurement": {
+        "rest_matrix_error": 0.0,
+        "scale_error": 3.5762786865234375e-07,
+        "original_finger_bases_exact": true
+      },
+      "scope": "Native hierarchy, rest matrices and fingers exact; scale error under 1e-6. Not a joint-range or strain pass."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static review; this gate has not been implemented or measured for this riding candidate."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static review; this gate has not been implemented or measured for this riding candidate."
+    },
+    {
+      "name": "Joint limits",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static review; this gate has not been implemented or measured for this riding candidate."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "NOT_APPLICABLE_STATIC",
+      "measurement": null,
+      "scope": "No new animation, loop or carrier atlas in this round."
+    },
+    {
+      "name": "Loop seam",
+      "status": "NOT_APPLICABLE_STATIC",
+      "measurement": null,
+      "scope": "No new animation, loop or carrier atlas in this round."
+    },
+    {
+      "name": "Balance",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static review; this gate has not been implemented or measured for this riding candidate."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "PARTIAL_ATTACHMENT_ONLY",
+      "measurement": {
+        "lance_axis_error_m": 5.524022698769224e-07,
+        "band_mount_errors_m": [
+          1.2013700256829907e-07,
+          1.2013700256829907e-07
+        ]
+      },
+      "scope": "Attachment axis and board endpoints only; no per-finger penetration/enclosure gate."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "PASS_LIMITED_REVIEW",
+      "measurement": {
+        "tint_checks": 38,
+        "formula_error": 0,
+        "alpha_error": 0,
+        "zero_mask_error": 0,
+        "paired_alpha_error": 0
+      },
+      "scope": "Exact native red/blue formula and paired alpha; explicit glove exclusion, white cross/metal preservation and visual sheets. Not all team colors or every frame."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "Static review; this gate has not been implemented or measured for this riding candidate."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "PARTIAL_STATIC_DENSITY",
+      "measurement": {
+        "pixels_per_metre": 57.37,
+        "fitting_diameter_m": 0.04,
+        "diameter_pixels_before_foreshortening": 2.2948,
+        "facings": 2
+      },
+      "scope": "Untouched 300x300 1x views and nearest 4x enlargement; no attack-tip movement or six-of-eight-facing guarantee."
+    },
+    {
+      "name": "Frame budget",
+      "status": "NOT_APPLICABLE_STATIC",
+      "measurement": null,
+      "scope": "No new animation, loop or carrier atlas in this round."
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mounted_Before_After_R14.png",
+      "sha256": "c5628c3e6b94c735241ba34a427716601a307bfc47658320395d014f3e5e1bf6",
+      "bytes": 706115,
+      "visually_inspected": true,
+      "dimensions": [
+        1260,
+        1176
+      ]
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mounted_Details_R14.png",
+      "sha256": "3c8fb531b024b7a2ea5f16e44219722dc9ccfd72ed9649c593449d545fc88c53",
+      "bytes": 1112204,
+      "visually_inspected": true,
+      "dimensions": [
+        1300,
+        1703
+      ]
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mounted_Fit_R14.png",
+      "sha256": "fcefba5657c872d7527139c00f1e57c7a74e574895f09da82e969b1b3822c02d",
+      "bytes": 490842,
+      "visually_inspected": true,
+      "dimensions": [
+        1560,
+        1036
+      ]
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mounted_Native_R14.png",
+      "sha256": "c26b27ad91b2d919d5039fcfa69070d47e9041896ed91bc01fb41edea255a3ff",
+      "bytes": 104102,
+      "visually_inspected": true,
+      "dimensions": [
+        1700,
+        1210
+      ]
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "tests": {
+    "blender_fixtures_passed": 5,
+    "known_bad_crossing_fixture_detected": true,
+    "known_bad_cases_rejected": [
+      "empty surface selector",
+      "unreachable limb target"
+    ],
+    "known_bad_source": {
+      "right_arm_mantle": 277,
+      "right_arm_cape": 336,
+      "cloth_legs": 28,
+      "mail_legs": 68
+    }
+  },
+  "local_iteration_notes": "Private trials a through o preserved; p is the final static candidate. Pose-angle skirt mapping folded faces; bind-space panel order plus local topology changed the method. Triangulate garment quads before fitting to stop fresh-open crossings. Coupled shield-side arm plus minimal rigid board clearance replaced excessive stand-offs. Inherited glove UV mask spill found by colored close-up; original hand UVs checked exact before exclusion. Fresh-open selection caught unused appearance materials being discarded; fake users now retain all nine.",
+  "recipe_note": "All final views use the current recipe. The isolated rear attachment camera derives from the actual board normal. Final attachment is separately rendered from the same candidate and is the view used in the Details sheet.",
+  "rights": {
+    "source": "Existing private packed R13/R12 composites and their retained CREDITS provenance.",
+    "new_downloads_or_ai_images": 0,
+    "limitations": "Purchased rider private-use and Kenchoo horse noncommercial limits retained; no public licensed binary redistribution approval."
+  },
+  "deferred": [
+    "Author visual verdict",
+    "Mounted gait/cloth simulation and secure animated cape attachment",
+    "Saddle/stirrup/sole and balance review",
+    "Per-finger grip and whole-body strain/joint-limit checks",
+    "Other two shields in the changed arm pose",
+    "Metal highlight count at new orientations",
+    "All atlas export, installation and in-game acceptance"
+  ],
+  "verdict": null,
+  "installed": false
+}

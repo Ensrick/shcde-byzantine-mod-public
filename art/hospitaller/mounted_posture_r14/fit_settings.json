@@ -1,0 +1,13 @@
+{
+  "schema": "hospitaller_mounted_static_fit/1",
+  "spine_heading_world": [0, -0.04, 1],
+  "arms": {
+    "Right": {"wrist_world_m": [-0.36, -0.40, 1.68], "elbow_guide_world_m": [-0.38, -0.05, 1.68]},
+    "Left": {"wrist_world_m": [0.43, -0.45, 1.73], "elbow_guide_world_m": [0.46, -0.05, 1.76]}
+  },
+  "ankle_world_m": [0.34, -0.05, 0.86],
+  "knee_guide_world_m": [0.31, -0.28, 1.17],
+  "round_fitting_diameter_mm": 40,
+  "heater": {"scale_from_source": 1.24, "normal_distance_from_forearm_m": 0.095, "lower_from_forearm_m": 0.07},
+  "notes": "Measured targets for this source rig and static saddle pose, not universal joint limits. Forward is -Y; Left is +X. Foot orientations and original fingers stay protected."
+}
