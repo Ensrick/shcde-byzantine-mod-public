@@ -1,0 +1,38 @@
+{
+  "media": {
+    "idle_sheet": {
+      "path": "sentinel_belt_axe_angle_idle_r60.jpg",
+      "sha256": "5b5575f24a0232f6422aa522d5da60bc54b0d0d563344222ca7787c6331d397d"
+    },
+    "walk": {
+      "path": "sentinel_belt_axe_angle_walk_r60.gif",
+      "ms": 1200,
+      "sha256": "d1c393d8e102e827038d7258cfadece98a985489b904a80ea4ff7551685ebfa7"
+    },
+    "walk_game": {
+      "path": "sentinel_belt_axe_angle_walk_game_r60.gif",
+      "ms": 1200,
+      "sha256": "2a50faad06d4fd35b156ea1ffc87a397877d846d7b85c20798013d1dcbbe4581"
+    },
+    "shot": {
+      "path": "sentinel_belt_axe_angle_shot_r60.gif",
+      "ms": 3370,
+      "sha256": "ae3b26865cc08e1ed035b63bbc14c1c3a9589fd78582f576dfea9fb40d7f3c7b"
+    },
+    "shot_game": {
+      "path": "sentinel_belt_axe_angle_shot_game_r60.gif",
+      "ms": 3370,
+      "sha256": "821c8b7e965180db68e859d1434cbfe024e20e84d305a1ba20a9fbd23c83054c"
+    },
+    "celebrate": {
+      "path": "sentinel_belt_axe_angle_celebrate_r60.gif",
+      "ms": 1650,
+      "sha256": "aea3163d5c6a7b3a3dfe5f3f497bd4bf30329bcbe64c6c4492d85225fe3bef8a"
+    },
+    "before_after": {
+      "path": "sentinel_belt_axe_angle_before_after_r60.jpg",
+      "sha256": "a53fdb676ae693f46bb52c1a909d5271f9e12dc2d39d4eebb7131742fe7e4358"
+    }
+  },
+  "coverage": "All rendered samples per view; GIF frame counts and total durations asserted after encoding. Static sheets need inspection."
+}

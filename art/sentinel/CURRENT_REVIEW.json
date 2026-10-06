@@ -608,8 +608,8 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-06",
-    "action": "deaths R57 (melee with the earlier axe drop) and belt-axe position",
-    "words": "Good, C"
+    "action": "belt axe R59 (lowered) shown in the celebration",
+    "words": "That's a good victory animation. The axe sometimes clips into the skirt instead of resting on it. can you make the shaft at more of an angle"
   },
   "timing": "Both complete native60fps actions200frames3.3167s; height reached during raise/draw,0.6s adjustment removed; carrier/game timing unverified.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
@@ -1877,7 +1877,7 @@
   "belt_axe": {
     "date": "2026-10-05",
     "author_words": "That axe also needs to hang from his belt right side front when the bow is out",
-    "status": "position_C_chosen_2026-10-06; fit across bow mode and walk arm widening in progress",
+    "status": "R60 proposed: R59 hang (12 cm lower) leaning out where the skirt or a leg would pass into the haft",
     "review": "review/belt_axe_r52",
     "carry": "42 deg round the waist from front, head over the belt, bit forward, haft raked 15 deg back; belt-held via cuirass anchor",
     "previews": "D:/CodexArtReviews/sentinel_belt_axe_r52/ (idle stills, walk, R27 level shot)",
@@ -1885,13 +1885,19 @@
     "hidden_in": [
       "ladder climb",
       "dig/fill",
-      "sprint R45"
+      "sprint R45",
+      "deaths (melee: axe in hand; arrow: hidden)"
     ],
     "chosen_position": {
       "date": "2026-10-06",
       "author_words": "Good, C",
       "choice": "C: 66 deg round the waist, beside the quiver, haft raked 12 deg (sweep3_small.json 66_12)",
       "consequence": "the walk R48 right arm must swing wider to clear the axe head (5,907 sleeve/arm pairs over 16 samples at C)"
+    },
+    "rounds": {
+      "R58": "review/belt_axe_c_r58 (position C, walk arm 6-21 deg out)",
+      "R59": "review/belt_axe_low_r59 (12 cm lower on request: \"Can we make the axe hanging lower on his belt in all animations?\"; walk arm 2-11 deg)",
+      "R60": "review/belt_axe_angle_r60 (skirt lean 6-18 deg in the shots on request: \"can you make the shaft at more of an angle\")"
     }
   },
   "horizontal_swing": {
@@ -1942,7 +1948,13 @@
     "design": "both arms up together (bow in left fist, right fist punch), phase 1 = R39, 4 = fists by the head, 12 = V",
     "previews": "D:/CodexArtReviews/sentinel_celebrate_r54/ (native 155-entry table order)",
     "author_verdict": "Good! Next",
-    "approval": "review/celebrate_r54/approval.json"
+    "approval": "review/celebrate_r54/approval.json",
+    "belt_axe": {
+      "date": "2026-10-06",
+      "review": "review/belt_axe_low_r59",
+      "author_words": "That's a good victory animation.",
+      "note": "R54 celebration with the belt axe added (R59); 0 contacts at all 12 phases"
+    }
   },
   "ladder": {
     "date": "2026-10-05",

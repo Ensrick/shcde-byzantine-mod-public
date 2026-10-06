@@ -1,0 +1,36 @@
+{
+  "base_tilt_deg": 6.0,
+  "hard_pairs_by_shift_cm": {
+    "0": {
+      "walk": 6568,
+      "celebrate": 0,
+      "idle_gap_m": 0.0558171346783638
+    },
+    "1": {
+      "walk": 5669,
+      "celebrate": 0,
+      "idle_gap_m": 0.04764118418097496
+    },
+    "2": {
+      "walk": 4616,
+      "celebrate": 0,
+      "idle_gap_m": 0.03948872908949852
+    },
+    "3": {
+      "walk": 4084,
+      "celebrate": 0,
+      "idle_gap_m": 0.031336262822151184
+    },
+    "4": {
+      "walk": 3143,
+      "celebrate": 0,
+      "idle_gap_m": 0.023183763027191162
+    },
+    "5": {
+      "walk": 2528,
+      "celebrate": 42,
+      "idle_gap_m": 0.015031352639198303
+    }
+  },
+  "coverage": "walk 20 samples, celebration 12 phases; idle = nearest axe-to-skirt distance"
+}

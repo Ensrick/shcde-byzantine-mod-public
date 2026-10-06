@@ -1,0 +1,828 @@
+{
+  "r27_candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+  "frames_60fps": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    128,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172,
+    176,
+    180,
+    184,
+    188,
+    192,
+    196,
+    199
+  ],
+  "step": 4,
+  "anchor": "anchor_r60.json",
+  "lean": [
+    {
+      "frame_60fps": 0,
+      "lean_need_deg": 12,
+      "legs_hard_skirt_rigid": [
+        168,
+        0,
+        60
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 4,
+      "lean_need_deg": 13,
+      "legs_hard_skirt_rigid": [
+        292,
+        0,
+        62
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 8,
+      "lean_need_deg": 15,
+      "legs_hard_skirt_rigid": [
+        392,
+        0,
+        61
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 12,
+      "lean_need_deg": 17,
+      "legs_hard_skirt_rigid": [
+        314,
+        0,
+        61
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 16,
+      "lean_need_deg": 18,
+      "legs_hard_skirt_rigid": [
+        336,
+        0,
+        57
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 20,
+      "lean_need_deg": 18,
+      "legs_hard_skirt_rigid": [
+        403,
+        0,
+        57
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 24,
+      "lean_need_deg": 16,
+      "legs_hard_skirt_rigid": [
+        381,
+        0,
+        57
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 28,
+      "lean_need_deg": 13,
+      "legs_hard_skirt_rigid": [
+        73,
+        0,
+        57
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 32,
+      "lean_need_deg": 10,
+      "legs_hard_skirt_rigid": [
+        59,
+        0,
+        59
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 36,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        84,
+        0,
+        84
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 40,
+      "lean_need_deg": 6,
+      "legs_hard_skirt_rigid": [
+        184,
+        0,
+        184
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 44,
+      "lean_need_deg": 6,
+      "legs_hard_skirt_rigid": [
+        201,
+        0,
+        201
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 48,
+      "lean_need_deg": 6,
+      "legs_hard_skirt_rigid": [
+        191,
+        0,
+        191
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 52,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        150,
+        0,
+        150
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 56,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        138,
+        0,
+        138
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 60,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        117,
+        0,
+        117
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 64,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        96,
+        0,
+        96
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 68,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        92,
+        0,
+        92
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 72,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        88,
+        0,
+        88
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 76,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        85,
+        0,
+        85
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 80,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        81,
+        0,
+        81
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 84,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        63,
+        0,
+        63
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 88,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        54,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 92,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        54,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 96,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        54,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 100,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        59,
+        0,
+        59
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 104,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        77,
+        0,
+        56
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 108,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        77,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 112,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        75,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 116,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        114,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 120,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        164,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 124,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        169,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 128,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        169,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 132,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        168,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 136,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        168,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 140,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        161,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 144,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        95,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 148,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        82,
+        0,
+        61
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 152,
+      "lean_need_deg": 7,
+      "legs_hard_skirt_rigid": [
+        75,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 156,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        52,
+        0,
+        52
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 160,
+      "lean_need_deg": 8,
+      "legs_hard_skirt_rigid": [
+        54,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 164,
+      "lean_need_deg": 9,
+      "legs_hard_skirt_rigid": [
+        54,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 168,
+      "lean_need_deg": 10,
+      "legs_hard_skirt_rigid": [
+        54,
+        0,
+        54
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 172,
+      "lean_need_deg": 14,
+      "legs_hard_skirt_rigid": [
+        307,
+        0,
+        61
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 176,
+      "lean_need_deg": 17,
+      "legs_hard_skirt_rigid": [
+        326,
+        0,
+        58
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 180,
+      "lean_need_deg": 18,
+      "legs_hard_skirt_rigid": [
+        317,
+        0,
+        57
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 184,
+      "lean_need_deg": 17,
+      "legs_hard_skirt_rigid": [
+        302,
+        0,
+        59
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 188,
+      "lean_need_deg": 16,
+      "legs_hard_skirt_rigid": [
+        290,
+        0,
+        61
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 192,
+      "lean_need_deg": 15,
+      "legs_hard_skirt_rigid": [
+        379,
+        0,
+        61
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 196,
+      "lean_need_deg": 13,
+      "legs_hard_skirt_rigid": [
+        262,
+        0,
+        60
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame_60fps": 199,
+      "lean_need_deg": 12,
+      "legs_hard_skirt_rigid": [
+        168,
+        0,
+        60
+      ],
+      "legs_hard_skirt": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "outward_sign": -1,
+  "eased_deg": [
+    13.5,
+    15.0,
+    16.8,
+    17.8,
+    18,
+    18,
+    17.5,
+    15.8,
+    13.0,
+    10.2,
+    8.0,
+    6.8,
+    6.8,
+    7,
+    7,
+    7.2,
+    7.8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    7.8,
+    7.2,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7.2,
+    7.8,
+    8.2,
+    9.0,
+    10.8,
+    13.8,
+    16.5,
+    17.8,
+    18,
+    17.8,
+    17.0,
+    16.0,
+    14.8,
+    13.5
+  ]
+}
