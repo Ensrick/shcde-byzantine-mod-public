@@ -608,8 +608,8 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-06",
-    "action": "belt axe R59 (lowered) shown in the celebration",
-    "words": "That's a good victory animation. The axe sometimes clips into the skirt instead of resting on it. can you make the shaft at more of an angle"
+    "action": "belt axe R60",
+    "words": "There is now a large gap between the top of the axe and where it should be resting on the belt"
   },
   "timing": "Both complete native60fps actions200frames3.3167s; height reached during raise/draw,0.6s adjustment removed; carrier/game timing unverified.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
@@ -1877,7 +1877,7 @@
   "belt_axe": {
     "date": "2026-10-05",
     "author_words": "That axe also needs to hang from his belt right side front when the bow is out",
-    "status": "R60 proposed: R59 hang (12 cm lower) leaning out where the skirt or a leg would pass into the haft",
+    "status": "R61 proposed: head resting on the belt band, 4 cm below R58 and 2 cm in, with the R60 skirt lean",
     "review": "review/belt_axe_r52",
     "carry": "42 deg round the waist from front, head over the belt, bit forward, haft raked 15 deg back; belt-held via cuirass anchor",
     "previews": "D:/CodexArtReviews/sentinel_belt_axe_r52/ (idle stills, walk, R27 level shot)",
@@ -1897,7 +1897,8 @@
     "rounds": {
       "R58": "review/belt_axe_c_r58 (position C, walk arm 6-21 deg out)",
       "R59": "review/belt_axe_low_r59 (12 cm lower on request: \"Can we make the axe hanging lower on his belt in all animations?\"; walk arm 2-11 deg)",
-      "R60": "review/belt_axe_angle_r60 (skirt lean 6-18 deg in the shots on request: \"can you make the shaft at more of an angle\")"
+      "R60": "review/belt_axe_angle_r60 (skirt lean 6-18 deg in the shots on request: \"can you make the shaft at more of an angle\")",
+      "R61": "review/belt_axe_rest_r61 (head on the belt on request: \"There is now a large gap between the top of the axe and where it should be resting on the belt\"; walk arm 6-14 deg)"
     }
   },
   "horizontal_swing": {
