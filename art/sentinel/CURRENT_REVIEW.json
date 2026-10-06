@@ -2001,5 +2001,14 @@
     ],
     "approval": "review/deaths_r57/approval.json",
     "export_requirement": "keep the Ground plane as a holdout in the death renders (hides the strap and quiver pressed into the ground under the arrow corpse)"
+  },
+  "export_hold": {
+    "date": "2026-10-06",
+    "author_words": [
+      "Ok, get the game export completed",
+      "No wait for the dig actually"
+    ],
+    "rule": "No native saves or sprite export until the dig / fill is reviewed; then export everything together.",
+    "waits_on": "shared Hoplite dig (another chat, at R20 with no author verdict yet), then the Sentinel dig / fill"
   }
 }

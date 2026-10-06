@@ -2,11 +2,11 @@
 
 **R51 axe chop author-approved in 3D** (2026-10-05, "axe chop is good, what's next?"; [round](review/axe_chop_r51/README.md)).
 Rest block reuses the approved R39 relaxed idle (author: "We already have a rest idle. He just holds it down by his side").
-Deaths approved (R57). Next: belt axe at position C; dig / fill waits on the shared Hoplite dig. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
+Deaths (R57) and belt axe (R61) approved. Dig / fill waits on the shared Hoplite dig; export waits for the dig. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
 
 Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.json) and [approval receipts](CURRENT_REVIEW.json).
 
-**Next: belt axe at position C (beside the quiver); dig / fill waits on the shared Hoplite dig.**
+**Next: dig / fill, waiting on the shared Hoplite dig. Game export is on hold until the dig is done (author: "No wait for the dig actually"), then everything exports together.**
 
 | Animation | Status | Version / evidence |
 |---|---|---|
