@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=crlf
+fitted_melee.json filter=lfs diff=lfs merge=lfs -text
+fitted_melee_raw.json filter=lfs diff=lfs merge=lfs -text
+fitted_arrow.json filter=lfs diff=lfs merge=lfs -text
+fitted_arrow_raw.json filter=lfs diff=lfs merge=lfs -text

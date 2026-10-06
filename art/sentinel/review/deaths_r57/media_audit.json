@@ -1,0 +1,35 @@
+{
+  "media": {
+    "melee": {
+      "path": "sentinel_death_melee_r57.gif",
+      "ms": 3225,
+      "sha256": "c2c5a32029de21117c5ae99acfd7af97446569b235acb31c4cf56eb8b7b649ea"
+    },
+    "melee_game": {
+      "path": "sentinel_death_melee_game_r57.gif",
+      "ms": 3225,
+      "sha256": "af402cd04640a676e035388b7ac5fffa0418d983a3d78bacf68eedccb5686fb3"
+    },
+    "melee_sheet": {
+      "path": "sentinel_death_melee_phases_r57.jpg",
+      "sha256": "81e0b47ef49387666a8219e4f428b22cac5dc865ddf39283377a9b60b7095588"
+    },
+    "arrow": {
+      "path": "sentinel_death_arrow_r57.gif",
+      "ms": 3225,
+      "sha256": "fc0bb655f6e937a0ef881f33b428addd41f876960d76e9d0e984064321edbd01"
+    },
+    "arrow_game": {
+      "path": "sentinel_death_arrow_game_r57.gif",
+      "ms": 3225,
+      "sha256": "3c08befd8d75aa53944891ee61c3d530db0abb6d041dad873fe6adeb48c7b819"
+    },
+    "arrow_sheet": {
+      "path": "sentinel_death_arrow_phases_r57.jpg",
+      "sha256": "5b86ef91e78a19deda1bfaae2ccfe8c693fda025e919b92cf6c1eb6592b255c0"
+    }
+  },
+  "ms_per_phase": 75,
+  "corpse_hold_ms": 1500,
+  "coverage": "Both deaths, all 24 phases in front, right, quarter, left and game views."
+}
