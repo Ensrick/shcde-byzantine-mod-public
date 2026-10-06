@@ -1,0 +1,102 @@
+"""Dress the Varangian as the Lord (Claude, 2026-10-06).
+
+blender -b <Lord_<action>.blend from mace_on_varangian.py> --python dress_lord.py -- <out.blend>
+
+Author 2026-10-06 accepted the proposal: the Varangian, dressed with the Lord pieces that already
+behave (helmet, cuirass, belt, boots, mace), cloth built the way the other units' cloth is built.
+Pieces come from the Lord asset library (Lord_Assets_Rest.blend: the approved R20 look baked to the
+shared base's rest pose, the same skeleton and scale as the Varangian).
+- Helmet: the Lord's eight helmet parts and their texture frame, rigid on the Head bone, in place
+  of the Varangian's helmet, coif and mail.
+- Cuirass, belt, buckle and waist cushion: skinned from the Varangian's body with no arm
+  influence (as the Lord rebuild did), in place of the lamellar plates of the Varangian's armour;
+  the Varangian's padded red layer (sleeves and skirt) stays.
+- Trousers: the Lord's purple on the Varangian's legs (same base mesh and UVs).
+- The back shield and its paint are removed from view.
+"""
+import bpy, sys
+import numpy as np
+from pathlib import Path
+from mathutils import Matrix
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[1] / 'tools')]
+import gear_kit as gk
+
+OUT = Path(sys.argv[sys.argv.index('--') + 1])
+LIB = 'D:/CodexArtBackups/lord-rebuild/Lord_Assets_Rest.blend'
+R5_DELTA = 0.18362
+sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
+HELMET = ['Lord_Helmet_Circle', 'Lord_Helmet_Cylinder', 'Lord_Helmet_Cylinder.001', 'Lord_Helmet_Lips_Jan_27', 'Lord_Helmet_Plane',
+          'Lord_Helmet_Sphere', 'Lord_Helmet_Sphere.001', 'Lord_Helmet_Sphere.002']
+TORSO = ['Lord_R14_Lamellar_Torso', 'Lord_R14_Belt', 'Lord_R14_Buckle', 'Lord_R14_Waist_Cushion']
+with bpy.data.libraries.load(LIB) as (_s, _d): _d.objects = ['Rest_' + n for n in HELMET + TORSO + ['Male_Peasant_Legs']]
+lib = {ob.name[len('Rest_'):]: ob for ob in _d.objects}
+legs_src = lib.pop('Male_Peasant_Legs')
+for n, ob in lib.items():
+    clash = bpy.data.objects.get(n)
+    if clash is not None and clash is not ob: clash.name = n + '.varangian'
+    sc.collection.objects.link(ob); ob.name = n; ob.data.name = n
+
+# The pieces are posed in the rest pose; bind them there.
+pose_was = rig.data.pose_position; rig.data.pose_position = 'REST'; bpy.context.view_layer.update()
+for n in HELMET:
+    ob = lib[n]; world = ob.matrix_world.copy()
+    ob.parent, ob.parent_type, ob.parent_bone = rig, 'BONE', 'Head'; ob.matrix_world = world
+frame = bpy.data.objects.get('Lord_R34_Helmet_Texture_Frame')
+if frame is not None:
+    if frame.name not in sc.objects: sc.collection.objects.link(frame)
+    frame.parent = None
+    frame.matrix_world = Matrix(((0.227, 0, 0, -0.09844), (0, 0.24933, 0, -0.14012), (0, 0, 0.53887, 1.47694 - R5_DELTA), (0, 0, 0, 1)))
+    world = frame.matrix_world.copy(); frame.parent, frame.parent_type, frame.parent_bone = rig, 'BONE', 'Head'; frame.matrix_world = world
+body = bpy.data.objects['Male_Peasant_Body']
+ARM_BONES = ('upperarm_', 'lowerarm_', 'hand_', 'thumb_', 'index_', 'middle_', 'ring_', 'pinky_')
+for n in TORSO:
+    ob = lib[n]; gk.ensure_skinned(ob, rig)
+    gk.transfer_weights(ob, [body])
+    arm = {g.index for g in ob.vertex_groups if g.name.startswith(ARM_BONES)}
+    keep = {g.index: g for g in ob.vertex_groups if g.index not in arm}
+    chest = ob.vertex_groups.get('spine_03') or ob.vertex_groups.new(name='spine_03')
+    for v in ob.data.vertices:
+        ws = [(g.group, g.weight) for g in v.groups if g.group in keep and g.weight > 0]; tot = sum(w for _, w in ws)
+        if tot <= 1e-6: chest.add([v.index], 1.0, 'REPLACE')
+        else:
+            for gi, w in ws: keep[gi].add([v.index], w / tot, 'REPLACE')
+    for gi in sorted(arm, reverse=True): ob.vertex_groups.remove(next(g for g in ob.vertex_groups if g.index == gi))
+rig.data.pose_position = pose_was
+
+# Hide what the Lord pieces replace.
+for ob in bpy.data.objects:
+    if ob.name.startswith('Varangian_Helmet_') or ob.name in ('Varangian_Core_danish_axe_Shield', 'Composite_Only_Petal_Paint_danish_axe'):
+        ob.hide_render = True; ob.hide_set(True)
+# The Varangian armour's lamellar plates go; its padded layer stays (non-destructive face mask).
+armour = bpy.data.objects['Varangian_Armour_Torso']
+plates = [i for i, m in enumerate(armour.data.materials) if m and m.name.startswith('varangian_armour_torso')]
+ng = bpy.data.node_groups.new('Lord_Hide_Material_Faces', 'GeometryNodeTree')
+ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+gi, go = ng.nodes.new('NodeGroupInput'), ng.nodes.new('NodeGroupOutput')
+sel = None
+for idx in plates:
+    mi = ng.nodes.new('GeometryNodeMaterialSelection'); mi.inputs['Material'].default_value = armour.data.materials[idx]
+    if sel is None: sel = mi.outputs[0]
+    else:
+        orr = ng.nodes.new('FunctionNodeBooleanMath'); orr.operation = 'OR'; ng.links.new(sel, orr.inputs[0]); ng.links.new(mi.outputs[0], orr.inputs[1]); sel = orr.outputs[0]
+dl = ng.nodes.new('GeometryNodeDeleteGeometry'); dl.domain = 'FACE'
+ng.links.new(gi.outputs[0], dl.inputs['Geometry']); ng.links.new(sel, dl.inputs['Selection']); ng.links.new(dl.outputs['Geometry'], go.inputs[0])
+armour.modifiers.new('Lord: hide Varangian plates', 'NODES').node_group = ng
+# Purple trousers: the Varangian's trousers share the plates' material and went with them, so his
+# base legs (masked under those trousers) are shown whole, in the Lord's purple, as on the Lord.
+legs = bpy.data.objects['Male_Peasant_Legs']; purple = legs_src.data.materials[0]
+for m in legs.modifiers:
+    if m.type == 'MASK': m.show_viewport = m.show_render = False
+for sl in legs.material_slots: sl.link = 'OBJECT'; sl.material = purple
+bpy.data.objects.remove(legs_src)
+# Bracers and boot greaves: the Varangian's are the same donor meshes the Lord wore; give them the
+# Lord's gold.
+with bpy.data.libraries.load(LIB) as (_s, _d): _d.materials = ['Lord_R38_Gold_07']
+bg = bpy.data.objects['Varangian_Armour_BG']
+for sl in bg.material_slots: sl.link = 'OBJECT'; sl.material = _d.materials[0]
+bpy.context.preferences.filepaths.save_version = 0
+OUT.parent.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
+print('## dressed', OUT.name, 'plates hidden', [armour.data.materials[i].name for i in plates], flush=True)

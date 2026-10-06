@@ -44,7 +44,24 @@ and no dithering). Output: `lord_mace_reel_r1.gif` plus a grip close-up, also in
 Downloads (`lord_varangian`). The same palette fix went into `../rebuild/package_review.py`; per-frame GIF
 palettes had made the gold shimmer ("the model and armor are flickering again").
 
-## Next
+## Round 2: dressed as the Lord
 
-Dress him as the Lord: his helmet, cuirass, belt and boots. Remove the Varangian's back shield.
-Build his cloak the way the other units' cloaks are built.
+`dress_lord.py` runs on each round-1 scene and saves `dressed/<same name>.blend`:
+
+- **Helmet:** the Lord's eight helmet parts and their texture frame, rigid on Head, replace the
+  Varangian's helmet, coif and mail.
+- **Torso:** the Lord's cuirass, belt, buckle and waist cushion, skinned from the Varangian's body
+  with no arm influence. They replace the Varangian armour's lamellar plates, hidden by material
+  through a reversible modifier. His padded red layer (sleeves and skirt) stays.
+- **Trousers:** they shared the plates' material, so the base legs are shown whole in the Lord's
+  purple.
+- **Bracers and boot greaves:** the Varangian's are the same donor meshes the Lord wore; they get
+  the Lord's gold.
+- **Back shield:** hidden.
+- **Cloak:** the Varangian's approved cloak and clasp, unchanged.
+
+Review: `lord_dressed_reel_r1.gif` (all nine actions), `lord_dressed_look_r1.png`, and
+`lord_dressed_overhead_closeup_r1.png`, in the author's Downloads (`lord_varangian`).
+
+Known: in side views a dark patch shows through the cuirass arm hole on the overhead raise. The
+Varangian's body is masked away under his old plates.
