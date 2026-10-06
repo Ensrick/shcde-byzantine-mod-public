@@ -2,7 +2,8 @@
 
 The approved R92 cape on the accepted R85 rear-left riding aim, built with
 `run_cape_action.ps1 -Shot riding_shot -Folder cape_rear_left_r99 -Aim riding_rear_left_r85`
-(shield clearance 0.02 m). Author review pending; not exported or installed.
+(shield clearance 0.02 m). **3D-APPROVED, author 2026-10-06: "Excellent! Next?"** (given after the right,
+rear-right, rear and rear-left videos). Not exported or installed.
 
 Loop from cycle 3 (`loop_cycle_probe.json`): shield/arms/horse/quiver/spear 0,
 armour peak 171, deviation 148 mm. Fresh-file audits pass (raw and loop).

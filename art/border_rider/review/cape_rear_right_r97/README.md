@@ -2,7 +2,8 @@
 
 The approved R92 cape on the accepted R83 rear-right riding aim, built with
 `run_cape_action.ps1 -Shot riding_shot -Folder cape_rear_right_r97 -Aim riding_rear_right_r83`
-(shield clearance 0.02 m). Author review pending; not exported or installed.
+(shield clearance 0.02 m). **3D-APPROVED, author 2026-10-06: "Excellent! Next?"** (given after the right,
+rear-right, rear and rear-left videos). Not exported or installed.
 
 First attempt stopped at capture: an uncommitted Hoplite edit to the shared
 `art/hoplite/gear/sleeve_colour.py` failed the Border Rider frozen-source guard;

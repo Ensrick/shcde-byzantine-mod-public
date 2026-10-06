@@ -22,10 +22,10 @@ in-game test. One command builds each cape action:
 | Riding shot, forward | [R92](review/mantle_round_r92/README.md) | Approved: "Great! I like it." |
 | Standing shot, forward | [R94](review/standing_cape_r94/README.md) | Approved: "The video looks good." |
 | Riding shot, front-right | [R95](review/cape_front_right_r95/README.md) | Approved: "That's good" |
-| Riding shot, right | [R96](review/cape_right_r96/README.md) | Sent for review |
-| Riding shot, rear-right | [R97](review/cape_rear_right_r97/README.md) | Sent for review |
-| Riding shot, rear | [R98](review/cape_rear_r98/README.md) | Sent for review |
-| Riding shot, rear-left | [R99](review/cape_rear_left_r99/README.md) | Sent for review |
+| Riding shot, right | [R96](review/cape_right_r96/README.md) | Approved: "Excellent! Next?" (batch of four) |
+| Riding shot, rear-right | [R97](review/cape_rear_right_r97/README.md) | Approved: "Excellent! Next?" (batch of four) |
+| Riding shot, rear | [R98](review/cape_rear_r98/README.md) | Approved: "Excellent! Next?" (batch of four) |
+| Riding shot, rear-left | [R99](review/cape_rear_left_r99/README.md) | Approved: "Excellent! Next?" (batch of four) |
 | Riding shot, left | R100, in progress | |
 | Riding shot, front-left | to do | |
 | Standing shot, other seven aims | to do | |
