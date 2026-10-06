@@ -1,0 +1,184 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r97\\vanguard_arrow_death_r97.blend",
+  "sha256": "0f2efafe74001b6fe67390a3bf3a1b2b38163e678b9bc787b40d2b7b7bf14eab",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R97_Javelin3_Arrow_Death",
+  "kit": "javelin3",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r96\\vanguard_arrow_death_r96.blend",
+  "source_sha256": "80b34def922c54a195fa1343ac6da4ecf05891ad3ac4fae577f61a104e6608ed",
+  "approved_motion": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r95\\controlled_drop\\quaternion_bake\\shield_clearance\\settled\\vanguard_arrow_death_r95.blend",
+    "sha256": "ea1799dbfacd0f7396c207389652b8ac3c39f7694b07050e11e6c7405abab5e4",
+    "action": "Vanguard_R95_Guided_Bullet_Arrow_Death"
+  },
+  "hold_source": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+    "sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+    "frame": 1,
+    "action": "Vanguard_R85_Straight_Shield_Wrist_TRIAL"
+  },
+  "physics_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r2\\death_back_arrow.json",
+  "physics_source_sha256": "32816a874c6d6cd556cb5ddbcf0ab50881751cfb3b63d1dc858dcb0bc50349d0",
+  "native_phase_source_frames": [
+    0.0,
+    2.3684210526315788,
+    4.7368421052631575,
+    7.105263157894737,
+    9.473684210526315,
+    11.842105263157896,
+    14.210526315789474,
+    16.57894736842105,
+    18.94736842105263,
+    21.31578947368421,
+    23.68421052631579,
+    26.05263157894737,
+    28.42105263157895,
+    30.789473684210527,
+    33.1578947368421,
+    35.526315789473685,
+    37.89473684210526,
+    40.26315789473684,
+    42.63157894736842,
+    45.0,
+    51,
+    60,
+    70,
+    82
+  ],
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-arrow-death-r97",
+  "body_method": "R95 keys for every bone; right arm before frame 12 re-blended from the R85 javelin-ready hold into the same source fall with R95 smooth(0,12). Not a new body simulation.",
+  "right_arm_max_change_deg": {
+    "clavicle_r": 9.815040747689915,
+    "upperarm_r": 69.04219541369768,
+    "lowerarm_r": 58.419953518385555,
+    "hand_r": 45.00000808242825
+  },
+  "r95_key_reconstruction_max_quat_delta": {
+    "clavicle_r": 1.0078303603222594e-05,
+    "upperarm_r": 0.0005557723343372345,
+    "lowerarm_r": 8.059466199483722e-05,
+    "hand_r": 0.00211658445186913
+  },
+  "fit_check": {
+    "hand_r_world_vs_r85_m": 0.04693959217473574
+  },
+  "equipment_method": "R95 shield drop unchanged. New Blender 4.4 Bullet drops for javelin (right, like R95 sword) and spares B/C (left, like R95 shield): held to 4, controlled release 4-6, free from 7, 20 substeps/100 iterations, javelins collide with each other and the floor; R95 flat settle 24-44. Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; +0.3 m outward guide over frames 4-14 clears the feet. Sheathed sword follows R95 scabbard copy.",
+  "spare_tilt": {
+    "degrees": 25,
+    "frames": [
+      0,
+      3
+    ],
+    "pivot_hand_local": [
+      0.03331471607089043,
+      0.0950627475976944,
+      -0.004615367390215397
+    ],
+    "axis_hand_local": [
+      0.866098940372467,
+      0.47947269678115845,
+      0.14134567975997925
+    ]
+  },
+  "spare_guide_m": 0.3,
+  "prop_floor_max_lift_m": {
+    "javelin": 0.0023741118339821697,
+    "spare_b": 0.0043105545474682,
+    "spare_c": 0.0024764615073800088
+  },
+  "equipment_settle": {
+    "javelin": {
+      "start_physics_frame": 24,
+      "held_from_frame": 44,
+      "target_matrix": [
+        [
+          0.29821568727493286,
+          -0.00029902264941483736,
+          0.9544991254806519,
+          -0.8813390135765076
+        ],
+        [
+          0.954498291015625,
+          -0.0009252611198462546,
+          -0.2982160151004791,
+          -0.23944048583507538
+        ],
+        [
+          0.000972310546785593,
+          0.9999991655349731,
+          9.471822522755247e-06,
+          0.01950051635503769
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "spare_b": {
+      "start_physics_frame": 24,
+      "held_from_frame": 44,
+      "target_matrix": [
+        [
+          0.07250884920358658,
+          -7.98235705588013e-05,
+          0.9973670840263367,
+          1.428351879119873
+        ],
+        [
+          0.9973669052124023,
+          -0.0009691216400824487,
+          -0.07250890135765076,
+          -0.20107600092887878
+        ],
+        [
+          0.0009723256807774305,
+          0.9999995231628418,
+          9.313162991020363e-06,
+          0.019468428567051888
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "spare_c": {
+      "start_physics_frame": 24,
+      "held_from_frame": 44,
+      "target_matrix": [
+        [
+          0.4238582253456116,
+          -0.00042058996041305363,
+          0.905728280544281,
+          1.3867188692092896
+        ],
+        [
+          0.9057275652885437,
+          -0.0008768473053351045,
+          -0.4238587021827698,
+          -0.4530906081199646
+        ],
+        [
+          0.0009723645634949207,
+          0.9999994039535522,
+          9.222684639098588e-06,
+          0.019532594829797745
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "blood": "R96 Vanguard_Death_Blood_R96",
+  "status": "PROPOSED; pending checks and complete review; not exported or installed",
+  "author_review": "pending"
+}
