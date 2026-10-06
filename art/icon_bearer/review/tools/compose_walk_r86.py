@@ -27,7 +27,7 @@ with Image.open(gif) as im: decoded = [x.convert('RGB').copy() for x in ImageSeq
 assert len(decoded) == len(frames)
 files = [gif]
 for v_i, v in enumerate(views):
-    sheet = Image.new('RGB', (8 * 192, 3 * 268), (25, 27, 28)); d = ImageDraw.Draw(sheet)
+    sheet = Image.new('RGB', (8 * 192, -(-len(decoded) // 8) * 268), (25, 27, 28)); d = ImageDraw.Draw(sheet)
     for k, t in enumerate(decoded):
         x, y = v_i % 2 * 288, v_i // 2 * 400; crop = t.crop((x, y, x + 288, y + 384)).resize((192, 256))
         sheet.paste(crop, (k % 8 * 192, k // 8 * 268)); d.text((k % 8 * 192 + 3, k // 8 * 268 + 255), f'{v} f{frames[k]}', font=font, fill='white')

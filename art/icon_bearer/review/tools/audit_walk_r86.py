@@ -27,10 +27,10 @@ def pairs(a, b):
 def self_pairs(a):
     co, t = a; tree = BVHTree.FromPolygons(co.tolist(), t.tolist(), all_triangles=True)
     return sum(1 for i, j in tree.overlap(tree) if i < j and not (set(t[i]) & set(t[j])))
-cape = bpy.data.objects['IB_R86_Walk_Cape_Display']; thick = [m for m in cape.modifiers if m.type == 'SOLIDIFY']
+cape = bpy.data.objects[rep['native_cloths'][0]['object']]; thick = [m for m in cape.modifiers if m.type == 'SOLIDIFY']
 BODY = ['Male_Peasant_Body', 'IB_Varangian_Lamellar_Torso', 'Male_Peasant_Arms', 'Byzantine_Padded_Sleeve_L', 'Byzantine_Padded_Sleeve_R',
         'Male_Peasant_Legs', 'Male_Peasant_Feet', 'IB_Spathion', 'IB_Scabbard', 'IB_Scabbard_Belt_Hanger', 'IB_Icon_Standard', 'IB_Helmet10_shell']
-BANNERS = [o for o in names if o.startswith('IB_R86_Walk_IB_')]
+BANNERS = [r['object'] for r in rep['native_cloths'][1:]]
 a0, a1 = rep['frames']['review_cycle']; rows = []
 for f in range(a0, a1 + 1, 2):
     sc.frame_set(f); bpy.context.view_layer.update()

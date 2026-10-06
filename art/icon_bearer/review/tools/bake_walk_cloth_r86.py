@@ -21,14 +21,21 @@ sys.path.insert(0, str(ROOT / 'art/icon_bearer'))
 import ib_common as ib
 EXECUTED = Path(__file__).read_text(encoding='utf-8')
 OUT = Path(bpy.data.filepath).parent
-INPUT = OUT / 'icon_bearer_walk_r86_INPUT.blend'; FINAL = OUT / 'icon_bearer_walk_r86_LOCAL.blend'
+INPUT = OUT / (OUT.name + '_INPUT.blend'); FINAL = OUT / (OUT.name + '_LOCAL.blend')
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 # --reuse-cape-cache=DIR: the complete cape cache of an earlier identical run (same INPUT and solver setup)
 REUSE = next((Path(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--reuse-cape-cache=')), None)
+# --cape-headwind: the cape feels the banners' steady headwind (65 / Flow 1) instead of R85W's gentle 5 / Flow 0,
+# standing in for the air a runner meets (the treadmill body does not travel).
+CAPE_HEADWIND = '--cape-headwind' in sys.argv
+# --cape-air=X: native air drag on the cape (Cotton 1). Velocity damping only, no positional goals.
+CAPE_AIR = next((float(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--cape-air=')), 1.0)
+# --cape-scabbard-collider: the actual scabbard surface joins the cape's colliders (the run swings it into the cape)
+CAPE_SCABBARD = '--cape-scabbard-collider' in sys.argv
 body = json.loads((OUT / 'body_receipt.json').read_text())
 assert Path(bpy.data.filepath).resolve() == INPUT.resolve() and sha(INPUT) == body['body_sha256'] and not FINAL.exists()
 sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
-WALK0, END = body['frames']['walk']; CYC = body['frames']['cycle_frames']
+WALK0, END = body['frames']['walk']; CYC = body['frames']['cycle_frames']; PFX = body.get('prefix', 'IB_R86_Walk_')
 for o in bpy.data.objects:
     for m in o.modifiers:
         if m.type == 'CLOTH': m.show_viewport = False; m.show_render = False
@@ -54,7 +61,7 @@ def replace_targets(o, label, targets):
     for f in range(1, END + 1):
         k = o.shape_key_add(name=f'{label} {f}'); k.interpolation = 'KEY_LINEAR'
         k.data.foreach_set('co', targets[f].astype(np.float32).ravel()); keys[('eval_time', 0)].extend((f, k.frame))
-    ib.b1.ac.write_keys('IB_R86_' + label.replace(' ', '_'), o.data.shape_keys, keys).use_fake_user = True
+    ib.b1.ac.write_keys(PFX + label.replace(' ', '_'), o.data.shape_keys, keys).use_fake_user = True
 
 # Reference poses: R82 frame 1 (where every cloth Basis was captured), then the walk.
 std = bpy.data.objects['IB_Icon_Standard']
@@ -80,10 +87,22 @@ for f in range(1, END + 1):
 
 # ---- cape: exact R85W solver, new walking sewn targets
 W = bpy.data.objects['IB_R85_Cape_Solver']; Wm = next(m for m in W.modifiers if m.type == 'CLOTH')
-cape = fresh_copy(W, 'IB_R86_Walk_Cape')
+cape = fresh_copy(W, PFX + 'Cape')
 assert cape.matrix_world == Matrix.Identity(4) and cape.parent is None
 cm = next(m for m in cape.modifiers if m.type == 'CLOTH'); copy_settings(Wm.settings, cm.settings); copy_settings(Wm.collision_settings, cm.collision_settings)
-cm.settings.air_damping = 1.0                                # Cotton; R85W's recovery drag key not copied
+cm.settings.air_damping = CAPE_AIR                           # Cotton 1 unless --cape-air; R85W's recovery drag key not copied
+if CAPE_HEADWIND: cm.settings.effector_weights.collection = bpy.data.collections['IB_R84_Only_Steady_Headwind']
+if CAPE_SCABBARD:
+    body5 = cm.collision_settings.collection
+    coll = bpy.data.collections.new(PFX + 'Cape_Colliders'); sc.collection.children.link(coll)
+    for o in body5.objects: coll.objects.link(o)
+    srcs = bpy.data.objects['IB_Scabbard']; col = srcs.copy(); col.data = srcs.data.copy(); col.name = PFX + 'Collider_IB_Scabbard'
+    coll.objects.link(col); col.animation_data_clear(); col.hide_render = True; col['collision_source'] = 'IB_Scabbard'
+    col.matrix_world = srcs.matrix_world.copy()
+    cmod = col.modifiers.new('Actual scabbard collision', 'COLLISION')
+    col.collision.thickness_outer = .003; col.collision.thickness_inner = .001; col.collision.cloth_friction = .05
+    col.collision.use_culling = False; col.collision.use_normal = True
+    cm.collision_settings.collection = coll
 assert cm.settings.vertex_group_mass == 'R85 original sewn neckline only' and cm.settings.quality == 12 and abs(cm.settings.mass - .3) < 1e-6
 grp = cape.vertex_groups[cm.settings.vertex_group_mass]
 pins = [v.index for v in cape.data.vertices if any(g.group == grp.index and g.weight > .99999 for g in v.groups)]
@@ -105,7 +124,7 @@ for n in ('IB_R85_Cape', 'IB_R85_Cape_Solver'): bpy.data.objects[n].hide_render 
 cloths = [{'obj': cape, 'mod': cm, 'pins': pins, 'kind': 'cape', 'N': len(cape.data.vertices), 'desired': desired, 'followers': []}]
 for name, numbers in [('IB_Banner', [2, 3, 4]), ('IB_Standard_Side_Cloth_Left', [1]), ('IB_Standard_Side_Cloth_Right', [5])]:
     src = bpy.data.objects['IB_R84_Native_' + name]; sm = next(m for m in src.modifiers if m.type == 'CLOTH')
-    o = fresh_copy(src, 'IB_R86_Walk_' + name); m = next(a for a in o.modifiers if a.type == 'CLOTH')
+    o = fresh_copy(src, PFX + name); m = next(a for a in o.modifiers if a.type == 'CLOTH')
     copy_settings(sm.settings, m.settings); copy_settings(sm.collision_settings, m.collision_settings)
     assert o.parent is None and o.matrix_world == Matrix.Identity(4) and m.settings.vertex_group_mass == 'Only actual crossbar sewn edge'
     world = np.array([v.co[:] for v in o.data.shape_keys.key_blocks['Basis'].data])
@@ -120,7 +139,7 @@ for name, numbers in [('IB_Banner', [2, 3, 4]), ('IB_Standard_Side_Cloth_Left', 
     assert N == prec[name]['fabric_vertices'], (name, N)
     for j, n in enumerate(numbers):
         ids = list(range(N + 8 * j, N + 8 * j + 8)); orig = bpy.data.objects[f'IB_R84_Pendant_{n}']
-        clone = orig.copy(); clone.data = orig.data.copy(); clone.animation_data_clear(); clone.name = f'IB_R86_Walk_Pendant_{n}'
+        clone = orig.copy(); clone.data = orig.data.copy(); clone.animation_data_clear(); clone.name = f'{PFX}Pendant_{n}'
         sc.collection.objects.link(clone); clone.hide_render = False; clone.hide_viewport = False; orig.hide_render = True
         followers.append({'display': clone, 'ids': ids, 'source_world': world[ids].copy(), 'matrix': pend0[n], 'keys': {}, 'previous': None})
     c = m.point_cache; c.frame_start = 1; c.frame_end = END; c.use_disk_cache = True; c.name = o.name
@@ -128,7 +147,7 @@ for name, numbers in [('IB_Banner', [2, 3, 4]), ('IB_Standard_Side_Cloth_Left', 
     cloths.append({'obj': o, 'mod': m, 'pins': bpins, 'kind': name, 'N': N, 'targets_world': targets, 'followers': followers})
 oldprint = bpy.data.objects['IB_R84_Conforming_Eagle_Print']; oldprint.hide_render = True; oldprint.hide_viewport = True
 origprint = bpy.data.objects['IB_R45_Conforming_Eagle_Print']
-pr = origprint.copy(); pr.data = origprint.data.copy(); pr.name = 'IB_R86_Walk_Conforming_Eagle_Print'; sc.collection.objects.link(pr)
+pr = origprint.copy(); pr.data = origprint.data.copy(); pr.name = PFX + 'Conforming_Eagle_Print'; sc.collection.objects.link(pr)
 pr.animation_data_clear(); pr.data.shape_keys.animation_data_clear(); pr.data.shape_keys.use_relative = False
 for k in list(pr.data.shape_keys.key_blocks)[1:]: pr.shape_key_remove(k)
 pr.hide_viewport = False; pr.hide_render = False
@@ -199,7 +218,7 @@ for c in cloths:
             obj.rotation_quaternion = q; fo['previous'] = q.copy()
             for field in ('location', 'rotation_quaternion', 'scale'):
                 for j, v in enumerate(getattr(obj, field)): fo['keys'].setdefault((field, j), []).extend((f, float(v)))
-    for fo in c['followers']: ib.b1.ac.write_keys('IB_R86_Walk_' + fo['display'].name, fo['display'], fo['keys']).use_fake_user = True
+    for fo in c['followers']: ib.b1.ac.write_keys(fo['display'].name + '_Follow', fo['display'], fo['keys']).use_fake_user = True
     rms = lambda A, B: float(np.sqrt(np.mean(np.sum((A - B) ** 2, axis=1))))
     loop = {str(f): {'rms_mm': round(rms(local[f], local[f - CYC]) * 1000, 2), 'max_mm': round(float(np.linalg.norm(local[f] - local[f - CYC], axis=1).max()) * 1000, 2)}
             for f in range(END - CYC, END + 1, 4)}
@@ -207,10 +226,10 @@ for c in cloths:
     reports.append({'object': o.name, 'kind': c['kind'], 'vertices': len(o.data.vertices), 'pins': len(c['pins']), 'cache': m.point_cache.name,
                     'max_pin_error_mm_walk_frames': round(pinerr * 1000, 4), 'cycle_to_cycle_mean_rms_mm': cycles, 'last_cycle_vs_previous': loop})
     print('## R86 captured', o.name, 'pin', pinerr, 'cycles', cycles, flush=True)
-ib.b1.ac.write_keys('IB_R86_Walk_Conforming_Print', pr.data.shape_keys, printkeys).use_fake_user = True
+ib.b1.ac.write_keys(PFX + 'Conforming_Print', pr.data.shape_keys, printkeys).use_fake_user = True
 # Cape display: native cache positions frozen verbatim into absolute keys (as R85W); solver kept, cloth off.
 cs = cloths[0]; solver = cs['obj']
-disp = solver.copy(); disp.data = solver.data.copy(); disp.name = 'IB_R86_Walk_Cape_Display'; disp.data.name = disp.name
+disp = solver.copy(); disp.data = solver.data.copy(); disp.name = PFX + 'Cape_Display'; disp.data.name = disp.name
 sc.collection.objects.link(disp); disp.animation_data_clear(); disp.shape_key_clear()
 for a in list(disp.modifiers):
     if a.type == 'CLOTH': disp.modifiers.remove(a)
@@ -218,7 +237,7 @@ disp.shape_key_add(name='Basis'); disp.data.shape_keys.use_relative = False; dke
 for f in range(1, END + 1):
     k = disp.shape_key_add(name=f'R86 native walk cape {f}'); k.interpolation = 'KEY_LINEAR'
     k.data.foreach_set('co', cs['states'][f].astype(np.float32).ravel()); dkeys[('eval_time', 0)].extend((f, k.frame))
-ib.b1.ac.write_keys('IB_R86_Verbatim_Native_Walk_Cape', disp.data.shape_keys, dkeys).use_fake_user = True
+ib.b1.ac.write_keys(PFX + 'Verbatim_Native_Cape', disp.data.shape_keys, dkeys).use_fake_user = True
 disp.hide_render = False; disp.hide_viewport = False; disp['r86_walk_display'] = True
 solver.hide_render = True; solver.hide_viewport = True; solver['r86_walk_display'] = False
 cs['mod'].show_viewport = False; cs['mod'].show_render = False
@@ -237,7 +256,7 @@ seams = {c['obj'].name: {'rms_mm': round(rmsw(c['states'][T0][:c['N']], c['state
 print('## R86 loop window', T0, seams, flush=True)
 for o, a, v, r, h in flags: a.show_viewport = v; a.show_render = r; o.hide_viewport = h
 sc.frame_start, sc.frame_end = T0, T0 + CYC; sc.frame_set(T0); bpy.context.view_layer.update()
-sc['review_stage'] = 'R86 raised-standard walk with accepted R85W cape and R84D banner recipes, native cloth'
+sc['review_stage'] = OUT.name + ' with accepted R85W cape and R84D banner recipes, native cloth'
 bpy.ops.wm.save_as_mainfile(filepath=str(INPUT), compress=True)
 shutil.copytree(cache_dir, OUT / ('blendcache_' + FINAL.stem))
 bpy.ops.wm.save_as_mainfile(filepath=str(FINAL), compress=True)
@@ -246,6 +265,8 @@ rep = {'candidate_file': FINAL.name, 'candidate_sha256': sha(FINAL), 'body_recei
        'frames': {'simulated': [1, END], 'lead_in': [1, WALK0], 'review_cycle': [T0, T0 + CYC], 'cycle_frames': CYC, 'loop_window_score_mm': {str(t): round(v * 1000, 1) for t, v in score.items()}},
        'loop_seam_at_review_window': seams,
        'start_pose_error': start_err, 'native_cloths': reports,
+       'cape_air_damping': CAPE_AIR, 'cape_scabbard_collider': CAPE_SCABBARD,
+       'cape_field': 'banner headwind 65 / Flow 1 (IB_R84_Only_Steady_Headwind)' if CAPE_HEADWIND else 'R85W cape-only wind 5 / Flow 0',
        'cape_recipe': 'R85W solver settings copied verbatim (Cotton .3, 15/15/15, bend .5, damping 5/5/5 bend .5, quality 12, collision quality 8, distance 5 mm, self 1.5 mm, collider 3/1 mm, friction .05); air 1 constant (R85W recovery drag not used); sewn targets follow spine_03 with T_f=(q*desired_f+T_prev)/(q+1).',
        'banner_recipe': 'R84D proxies copied verbatim (sewn crossbar edge, soft .20 goals, Wind 65 / Flow 1, dense standard collider); targets follow the standard.',
        'limits': ['Loop join is measured cloth-to-cloth one cycle apart, not forced; no loop blending.', 'Contacts are audited separately (sampled).', 'Author review pending; no sprites or game files.']}

@@ -1,4 +1,6 @@
-"""Icon Bearer R86 walk, body stage: one-handed raised standard, drawn sword, current outfit.
+"""Icon Bearer locomotion, body stage (R86 walk, R87 run): raised standard, drawn sword, current outfit.
+
+The output folder name selects the spec (SPECS below); R86 is reproduced unchanged.
 
 Author direction (2026-10-01): "a one-handed raised-standard walk"; 2026-10-05: "Let's see walk".
 Donor: Quaternius UAL1 Walk_Formal_Loop (CC0), layered on the approved R48/R49 alert posture.
@@ -25,17 +27,25 @@ SOURCE = Path('D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LO
 SOURCE_SHA = '8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53'
 LIB = ROOT / 'art/shared_humanoid/assets/UAL1_Standard.glb'
 LIB_SHA = '69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997'
-CLIP = 'Walk_Formal_Loop'
 OUT = Path(bpy.data.filepath).parent
-assert OUT.name == 'icon_bearer_walk_r86'
-BODY = OUT / 'icon_bearer_walk_r86_BODY.blend'
+SPECS = {
+    # R86 walk (accepted 2026-10-05): healer walk, 32 samples a 0.8 s cycle.
+    'icon_bearer_walk_r86': dict(clip='Walk_Formal_Loop', cycle_frames=24, prefix='IB_R86_Walk_', action='IB_R86_Raised_Standard_Walk',
+                                 keep={'core': 1.0, 'legs': 1.0, 'spine': 0.7, 'neck': 0.5, 'arm_r': 0.6, 'arm_l': 0.0}, lean=None, arm_r_lift=None),
+    # R87 run: the author's approved Hoplite run donor and cadence (Sprint_Loop, 900 ms; B3 jog rejected for bounce).
+    'icon_bearer_run_r87': dict(clip='Sprint_Loop', cycle_frames=27, prefix='IB_R87_Run_', action='IB_R87_Raised_Standard_Run',
+                                keep={'core': 1.0, 'legs': 1.0, 'spine': 0.6, 'neck': 0.4, 'arm_r': 0.4, 'arm_l': 0.0}, lean=8.0,
+                                arm_r_lift=(5.0, 35.0)),   # shoulder, elbow flexion (deg): sword clear of the ground
+}
+SPEC = SPECS[OUT.name]; CLIP = SPEC['clip']; PFX = SPEC['prefix']
+BODY = OUT / (OUT.name + '_BODY.blend')
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert sha(bpy.data.filepath) == SOURCE_SHA and sha(LIB) == LIB_SHA and not BODY.exists()
 
-SAMPLES, CYCLE_FRAMES, CYCLES, LEAD = 32, 24, 6, 24     # 0.8 s cycle at 30 fps; LEAD = warm-up transition
+SAMPLES, CYCLE_FRAMES, CYCLES, LEAD = 32, SPEC['cycle_frames'], 6, 24     # frames a cycle at 30 fps; LEAD = warm-up transition
 WALK0 = 1 + LEAD                                          # first walk frame
 END = WALK0 + CYCLES * CYCLE_FRAMES
-KEEP = {'core': 1.0, 'legs': 1.0, 'spine': 0.7, 'neck': 0.5, 'arm_r': 0.6, 'arm_l': 0.0}
+KEEP = SPEC['keep']
 FIST = Vector((-0.25, -0.08, -0.04))   # fist from the alert grip: 25 cm in, 8 cm forward, 4 cm down (elbow by the ribs)
 SLIDE = 0.32                           # the fist holds the pole 32 cm nearer the butt than the alert grip
 SWING_L = 0.12                         # share of the donor's fore-aft hand swing kept on the standard
@@ -72,7 +82,7 @@ S_alert = std.matrix_world.copy(); hand_alert = mw @ rig.pose.bones['hand_l'].ma
 G = hand_alert.inverted() @ S_alert                    # measured R64 palm mount (hand -> standard)
 sword_mount = (mw @ rig.pose.bones['hand_r'].matrix).inverted() @ sword.matrix_world
 chest_alert = (mw @ rig.pose.bones['spine_03'].matrix).copy()
-alert_wrist_l = b2.wrist_bend(ctx, 'l')
+alert_wrist_l = b2.wrist_bend(ctx, 'l'); alert_gaze = b1.gaze_pitch_deg(rig)
 finger_delta = max(math.degrees(fingers82[n].rotation_difference(ctx.finger_pose[n]).angle) for n in b1.FINGERS)
 butt_local = min(v.co.z for v in std.data.vertices)    # standard object space, -Z down the pole
 def pole_radii(z0, half=0.08):
@@ -87,10 +97,10 @@ before_o, before_a = set(bpy.data.objects), set(bpy.data.actions)
 bpy.ops.import_scene.gltf(filepath=str(LIB))
 new = [o for o in bpy.data.objects if o not in before_o]
 for o in new: o.hide_render = True; o.hide_viewport = True
-src = next(o for o in new if o.type == 'ARMATURE'); src.name = 'IB_R86_UAL1_Walk_Donor'; src.hide_viewport = False
+src = next(o for o in new if o.type == 'ARMATURE'); src.name = PFX + 'UAL1_Donor'; src.hide_viewport = False
 clip = next(a for a in bpy.data.actions if a not in before_a and (a.name == CLIP or a.name.startswith(CLIP + '.')))
 ib.b1.ac.play(src, clip); first, last = (int(round(x)) for x in clip.frame_range)
-raw = ib.b1.ac.retarget_action(src, rig, range(first, last + 1), 'IB_R86_UAL1_Walk_Formal_Retarget')
+raw = ib.b1.ac.retarget_action(src, rig, range(first, last + 1), PFX + 'UAL1_' + CLIP + '_Retarget')
 src.hide_viewport = True
 times = [first + (last - first) * k / SAMPLES for k in range(SAMPLES)]
 donor = b1.sample(ctx, raw, times)
@@ -116,6 +126,15 @@ def ground_speed(poses, plant_height=0.02):            # as art/icon_bearer/ib_w
     return float(np.median(sp))
 speed = ground_speed(layered)
 locked, lock = b1.lock_feet(ctx, layered, step_world=(0.0, speed, 0.0), cyclic=True, ease=3, plant_height=0.02)
+if SPEC['lean'] is not None:            # forward lean of the torso (spine only), gaze kept at the alert's
+    locked = [b1.set_lean(ctx, p, SPEC['lean'], alert_gaze) for p in locked]
+if SPEC['arm_r_lift']:                 # right arm: forward shoulder lift and elbow flexion about the side axis
+    def lift(pose):
+        b1.apply_pose(ctx, pose)
+        b1.rotate_local(rig, 'upperarm_r', b1.LAT, -math.radians(SPEC['arm_r_lift'][0]))
+        b1.rotate_local(rig, 'lowerarm_r', b1.LAT, -math.radians(SPEC['arm_r_lift'][1]))
+        return b1.capture(rig)
+    locked = [lift(p) for p in locked]
 
 # Standard frames: world-vertical, facing forward, carried by the chest, with a little donor hand swing.
 def chest(pose):
@@ -206,9 +225,9 @@ for c in range(CYCLES):
         f = WALK0 + c * CYCLE_FRAMES + k * CYCLE_FRAMES / SAMPLES
         b1.apply_pose(ctx, poses[k]); place_socket(std_frames[k]); key_rig(f); key_followers(f)
 b1.apply_pose(ctx, poses[0]); place_socket(std_frames[0]); key_rig(END); key_followers(END)
-walk = ib.b1.ac.write_keys('IB_R86_Raised_Standard_Walk', rig, rkeys); walk.use_fake_user = True
-ib.b1.ac.write_keys('IB_R86_Walk_Standard_Socket', socket, skeys).use_fake_user = True
-for n in FAST: ib.b1.ac.write_keys('IB_R86_Walk_Fastener_' + n, bpy.data.objects[n], fkeys[n]).use_fake_user = True
+walk = ib.b1.ac.write_keys(SPEC['action'], rig, rkeys); walk.use_fake_user = True
+ib.b1.ac.write_keys(PFX + 'Standard_Socket', socket, skeys).use_fake_user = True
+for n in FAST: ib.b1.ac.write_keys(PFX + 'Fastener_' + n, bpy.data.objects[n], fkeys[n]).use_fake_user = True
 b2.palm_socket = _orig_socket
 
 # Saved-file verification: replay the keyed walk and compare with the solved samples.
@@ -222,12 +241,12 @@ for c in (0, CYCLES - 1):
         err['sword'] = max(err['sword'], float(np.abs(np.array(mw @ rig.pose.bones['hand_r'].matrix @ sword_mount) - np.array(sword.matrix_world)).max()))
         err['pose'] = max(err['pose'], max(math.degrees(rig.pose.bones[n].rotation_quaternion.rotation_difference(poses[k][n][0]).angle) for n in b1.BODY))
 sc.frame_start, sc.frame_end = 1, END; sc.render.fps = 30; sc.frame_set(WALK0)
-sc['review_stage'] = 'R86 raised-standard walk, body stage (no cloth yet)'
+sc['review_stage'] = OUT.name + ', body stage (no cloth yet)'
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(BODY), compress=True)
 elbow = b3.elbow_path(ctx, poses, side='l')
-rep = {'stage': 'body', 'source_scene': str(SOURCE), 'source_sha256': SOURCE_SHA, 'body_file': BODY.name, 'body_sha256': sha(BODY),
-       'action': walk.name, 'socket_action': 'IB_R86_Walk_Standard_Socket', 'fastener_actions': ['IB_R86_Walk_Fastener_' + n for n in FAST],
+rep = {'stage': 'body', 'stem': OUT.name, 'prefix': PFX, 'lean_deg': SPEC['lean'], 'arm_r_lift_deg': SPEC['arm_r_lift'], 'source_scene': str(SOURCE), 'source_sha256': SOURCE_SHA, 'body_file': BODY.name, 'body_sha256': sha(BODY),
+       'action': walk.name, 'socket_action': PFX + 'Standard_Socket', 'fastener_actions': [PFX + 'Fastener_' + n for n in FAST],
        'frames': {'lead_in': [1, WALK0], 'walk': [WALK0, END], 'cycle_frames': CYCLE_FRAMES, 'cycles': CYCLES, 'samples_per_cycle': SAMPLES, 'fps': 30},
        'donor': {'asset': str(LIB.relative_to(ROOT)), 'sha256': LIB_SHA, 'author': 'Quaternius', 'license': 'CC0 1.0', 'clip': clip.name,
                  'source_frames': [first, last], 'seam_deg': seam_deg, 'keep': KEEP},
