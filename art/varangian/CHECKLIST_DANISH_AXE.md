@@ -23,10 +23,10 @@ approvals: 6 of 10 (walk, idle, both swings, celebrate, melee death).
 ## What is left (2026-10-05)
 
 1. Death B (arrow): verdict on arrow death R1 (R2 fall + arrow) and the clipping list below.
-3. Death A (mace, siege): choose which fall to reuse.
-4. Ladder climb: transfer the Vanguard's R94 climb; choose the greataxe's carry while climbing.
-5. Fall from a ladder: after the climb.
-6. Production, after the animations: choose which approved idle fills the native idle block,
+2. Death A (mace, siege): choose which fall to reuse.
+3. Ladder climb: transfer the Vanguard's R94 climb; choose the greataxe's carry while climbing.
+4. Fall from a ladder: after the climb.
+5. Production, after the animations: choose which approved idle fills the native idle block,
    render the atlas from the approved scenes, install, then verify in game. Ladder climbing also
    needs its runtime route.
 
