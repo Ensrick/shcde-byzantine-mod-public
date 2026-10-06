@@ -1,5 +1,5 @@
 {
-  "sha256": "1d6c47f56af7dbfae9c1709decbd88b4986f6bcb3ed89f454738e00be95e2a60",
+  "sha256": "3ce363f96c0971b14df86548da7a36bc29bf0315aa2676aac9377e351316d3f9",
   "kneel": {
     "frames": [
       0,
@@ -13,24 +13,31 @@
     "max_toe_joint_height_while_untucking_m": 0.1961878389120102,
     "max_lowest_boot_height_while_untucking_m": 0.026027864310890436
   },
+  "head": {
+    "max_helmet_drop_speed_mps": 1.5175286206710092,
+    "helmet_lowest_m": 0.13200606452334607,
+    "helmet_lowest_frame": 42.25,
+    "helmet_rebound_after_lowest_m": 0.011458673800629704,
+    "helmet_rest_m": 0.13925930175772888
+  },
   "source_fall_max_deg_non_arm": 0.0,
   "arm_max_deg_after_blend": 0.0,
   "minimum_floor_m": {
-    "Byzantine_Padded_Sleeve_L": 0.07063580164685845,
-    "Byzantine_Padded_Sleeve_R": 0.11312815407291055,
-    "CC0_Eyebrows": 0.08211252698674798,
-    "CC0_Eyes": 0.09222362050786614,
-    "Male_Peasant_Arms": 0.003999984357506037,
-    "Male_Peasant_Feet": 0.003999611828476191,
-    "Male_Peasant_Legs": 0.003999954555183649,
-    "Vanguard_Closed_Brown_Torso_Lining_R60": 0.11233136663213372,
-    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0.0536124468781054,
-    "Vanguard_Leather_Scale_Arms_R24_L": 0.0945146348447723,
-    "Vanguard_Leather_Scale_Arms_R24_R": 0.17018776390140627,
-    "Vanguard_Neck_Collar_Fit_R29": 0.08348906645551324,
-    "Vanguard_r5_Scabbard_Suspension": 0.2563976689685588,
-    "Vanguard_War_Helmet": 0.05236107675215851,
-    "Vanguard_R98_Death_sword": 0.003999695537538983,
+    "Byzantine_Padded_Sleeve_L": 0.09608606854453683,
+    "Byzantine_Padded_Sleeve_R": 0.1274446160532534,
+    "CC0_Eyebrows": 0.15980992326512933,
+    "CC0_Eyes": 0.1721938611008227,
+    "Male_Peasant_Arms": 0.021903193090111017,
+    "Male_Peasant_Feet": 0.003999663982540369,
+    "Male_Peasant_Legs": 0.003999984357506037,
+    "Vanguard_Closed_Brown_Torso_Lining_R60": 0.15216467389836907,
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0.053615129087120295,
+    "Vanguard_Leather_Scale_Arms_R24_L": 0.1611159207614714,
+    "Vanguard_Leather_Scale_Arms_R24_R": 0.21200272055166058,
+    "Vanguard_Neck_Collar_Fit_R29": 0.1471645594574511,
+    "Vanguard_r5_Scabbard_Suspension": 0.25639930178486003,
+    "Vanguard_War_Helmet": 0.13204543720493037,
+    "Vanguard_R98_Death_sword": 0.003999638556791085,
     "Vanguard_R98_Death_shield": 0.003999899943198826,
     "Vanguard_R98_Death_Scabbard": 0.004342260488079619
   },
@@ -101,61 +108,62 @@
     {
       "frame": 21.31578947368421,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 93
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 84,
+        "Male_Peasant_Feet": 23
       }
     },
     {
       "frame": 23.68421052631579,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 86
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 93
       }
     },
     {
       "frame": 26.05263157894737,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 93
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 142
       }
     },
     {
       "frame": 28.42105263157895,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 126
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 136
       }
     },
     {
       "frame": 30.789473684210527,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 136
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 135
       }
     },
     {
       "frame": 33.1578947368421,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 137
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 136
       }
     },
     {
       "frame": 35.526315789473685,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 134
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 132
       }
     },
     {
       "frame": 37.89473684210526,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 135
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 134
       }
     },
     {
       "frame": 40.26315789473684,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 138
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 133
       }
     },
     {
       "frame": 42.63157894736842,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 83
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 129
       }
     },
     {

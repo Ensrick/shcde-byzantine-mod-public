@@ -34,11 +34,29 @@ The approved Hoplite R4 has the same onset. Rebuilt here:
 Rejected kneel passes: planting the toes at R4's instep-down kneel stood him on backward-pointing feet;
 R4's standing toe angle on the steeper standing foot put the toe tips 5 cm under the floor.
 
+## Softer topple (frames 20-46)
+
+Author, 2026-10-05: "can we have the head fall slower so it doesn't hit the ground so fast as he's
+falling. It makes for an awkward fall". R4's helmet dropped at up to 2.3 m/s, went 9 cm below its
+resting height (source frame 43) and rebounded within 1.5 frames. In game phases 1-20 play source
+frames 0-45 in real time and phases 21-24 compress 45-82 into 0.3 s, so the landing must finish near 45.
+
+- R4's kneeling pause (source 20-24) plays in one frame; the topple starts at frame 21.
+- The topple (source 24 to 38.5, when the helmet first reaches its resting height) is retimed so the
+  helmet's lowest point drops no faster than 1.4 m/s, easing to 0.3 m/s over source 35.5-38.5.
+- An eased 5-frame blend (output 41.0-46.0) then reaches the settled source pose (47): no dip, no rebound.
+- Measured (saved scene): peak helmet drop 1.52 m/s, lowest 13.2 cm at frame 42.25,
+  rebound 1.1 cm, rest 13.9 cm. Body fidelity is checked against this retimed R4.
+- The sword is thrown out at 1.8 m/s: at 1.2 the earlier topple swept the right arm through it (phase 12).
+
+Rejected retimes: a uniform Hermite slow-down (peak still 1.9 m/s, 5 cm rebound); a cap that ended the
+landing at frame 50 put the torso's last drop into one compressed 75 ms step (phases 20-21).
+
 ## Equipment
 
 - Shield: released as he sinks (frame 12), outward 1.4 m/s, guided +0.4 m outward over frames
   12-24 (as R95's shield), flat settle 24-44. It rocks once on its curved face (phases 14-16).
-- Sword: released at R4's own prop release (frame 21), outward 1.2 m/s, flat settle 33-53.
+- Sword: released at R4's own prop release (frame 21), outward 1.8 m/s, flat settle 33-53.
 - Bullet at 4x time resolution (every quarter-frame key simulated), sword and shield collide with
   each other and the floor. Scabbard: R95's belt-anchored floor fit. Blood: R96 pool and timing.
 

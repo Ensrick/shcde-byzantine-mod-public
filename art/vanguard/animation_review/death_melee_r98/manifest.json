@@ -1,6 +1,6 @@
 {
   "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\vanguard_melee_death_r98.blend",
-  "sha256": "1d6c47f56af7dbfae9c1709decbd88b4986f6bcb3ed89f454738e00be95e2a60",
+  "sha256": "3ce363f96c0971b14df86548da7a36bc29bf0315aa2676aac9377e351316d3f9",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
   "kit": "sword_shield_default",
@@ -39,20 +39,295 @@
     "max_floor_lift_during_kneel_m": 0.0019241429828107358,
     "dips": []
   },
+  "topple_retime": {
+    "head_speed_cap_mps": 1.4,
+    "decel_source_frames": [
+      35.5,
+      38.5,
+      0.3
+    ],
+    "kneel_pause": {
+      "source": [
+        20,
+        24
+      ],
+      "output": [
+        20,
+        21
+      ]
+    },
+    "source_span": [
+      24,
+      38.5
+    ],
+    "output_span": [
+      21,
+      40.9835538928255
+    ],
+    "blend_output": [
+      40.9835538928255,
+      45.9835538928255
+    ],
+    "blend_source": [
+      38.5,
+      47
+    ],
+    "source_peak_head_speed_mps": 2.312178611755371,
+    "table": [
+      [
+        21,
+        24
+      ],
+      [
+        21.25,
+        24.25
+      ],
+      [
+        21.5,
+        24.5
+      ],
+      [
+        21.75,
+        24.75
+      ],
+      [
+        22.0,
+        25.0
+      ],
+      [
+        22.25,
+        25.25
+      ],
+      [
+        22.5,
+        25.5
+      ],
+      [
+        22.75,
+        25.75
+      ],
+      [
+        23.0,
+        26.0
+      ],
+      [
+        23.25,
+        26.25
+      ],
+      [
+        23.5,
+        26.5
+      ],
+      [
+        23.75,
+        26.75
+      ],
+      [
+        24.0,
+        27.0
+      ],
+      [
+        24.25,
+        27.25
+      ],
+      [
+        24.5,
+        27.5
+      ],
+      [
+        24.75,
+        27.75
+      ],
+      [
+        25.0,
+        28.0
+      ],
+      [
+        25.25,
+        28.25
+      ],
+      [
+        25.5,
+        28.5
+      ],
+      [
+        25.75,
+        28.75
+      ],
+      [
+        26.0,
+        29.0
+      ],
+      [
+        26.409984588623047,
+        29.25
+      ],
+      [
+        26.821908031191146,
+        29.5
+      ],
+      [
+        27.234797069004607,
+        29.75
+      ],
+      [
+        27.64766311645508,
+        30.0
+      ],
+      [
+        28.052144067628046,
+        30.25
+      ],
+      [
+        28.4416378566197,
+        30.5
+      ],
+      [
+        28.81463861465454,
+        30.75
+      ],
+      [
+        29.169746484075272,
+        31.0
+      ],
+      [
+        29.439035160200934,
+        31.25
+      ],
+      [
+        29.689035160200934,
+        31.5
+      ],
+      [
+        29.939035160200934,
+        31.75
+      ],
+      [
+        30.189035160200934,
+        32.0
+      ],
+      [
+        30.471936047077175,
+        32.25
+      ],
+      [
+        30.725571479116162,
+        32.5
+      ],
+      [
+        30.975571479116162,
+        32.75
+      ],
+      [
+        31.269546057496747,
+        33.0
+      ],
+      [
+        31.565179773739402,
+        33.25
+      ],
+      [
+        31.899139702320095,
+        33.5
+      ],
+      [
+        32.22784952606473,
+        33.75
+      ],
+      [
+        32.54951088769095,
+        34.0
+      ],
+      [
+        32.816892640931265,
+        34.25
+      ],
+      [
+        33.08289880411965,
+        34.5
+      ],
+      [
+        33.347266903945375,
+        34.75
+      ],
+      [
+        33.60973957606724,
+        35.0
+      ],
+      [
+        33.89696967601776,
+        35.25
+      ],
+      [
+        34.18480199575424,
+        35.5
+      ],
+      [
+        34.492625286245044,
+        35.75
+      ],
+      [
+        34.823271846861736,
+        36.0
+      ],
+      [
+        35.21301390339046,
+        36.25
+      ],
+      [
+        35.63718881975015,
+        36.5
+      ],
+      [
+        36.10166671749547,
+        36.75
+      ],
+      [
+        36.61417690498111,
+        37.0
+      ],
+      [
+        37.23564473373172,
+        37.25
+      ],
+      [
+        37.94209701401469,
+        37.5
+      ],
+      [
+        38.75731362786715,
+        37.75
+      ],
+      [
+        39.72206628963794,
+        38.0
+      ],
+      [
+        40.27755177662219,
+        38.25
+      ],
+      [
+        40.9835538928255,
+        38.5
+      ]
+    ],
+    "settled_source": 47,
+    "blend_output_frames": 5
+  },
   "arm_blend_frames": [
     14,
     26
   ],
   "rest_max_difference": 0.0,
-  "body_floor_max_lift_m": 0.002520472552627325,
-  "equipment_method": "Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.",
+  "body_floor_max_lift_m": 0.0025197572968900205,
+  "equipment_method": "Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.8 m/s; retime run 3: at 1.2 the earlier topple swept the right arm through it); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.",
   "prop_release_frames": {
     "shield": 12,
     "sword": 21
   },
   "prop_release_speed_mps": {
     "shield": 1.4,
-    "sword": 1.2
+    "sword": 1.8
   },
   "prop_release_roll_deg_per_frame": {
     "shield": 4,
@@ -113,22 +388,22 @@
       ],
       "target_matrix": [
         [
-          -0.9810931086540222,
-          -1.0028580987864189e-07,
-          -0.1935357302427292,
-          -0.6001821756362915
+          -0.982448160648346,
+          -1.1009124278871241e-07,
+          0.1865358054637909,
+          -1.1408019065856934
         ],
         [
-          0.19353561103343964,
-          -3.3084020856222196e-07,
-          -0.9810935258865356,
-          -0.7956343293190002
+          -0.1865357756614685,
+          -1.9697819197972422e-07,
+          -0.9824482798576355,
+          -0.5178704857826233
         ],
         [
-          6.750278913614238e-08,
-          -0.9999998807907104,
-          4.737013892253117e-09,
-          0.019499998539686203
+          1.416777450913287e-07,
+          -0.9999998211860657,
+          1.3871381554508844e-07,
+          0.01950000412762165
         ],
         [
           0.0,

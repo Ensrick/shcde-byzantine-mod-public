@@ -59,8 +59,31 @@ assert skinned and any('Scale_Torso' in o.name for o in skinned)
 times=[i*.25 for i in range(449)];poses=[];lifts=[]
 PB=rig.pose.bones;W=rig.matrix_world.copy();Wi=W.inverted();ZUP=Vector((0,0,1))
 T=lambda v:Matrix.Translation(v)
+# ---- Softer topple (author 2026-10-05: "can we have the head fall slower so it doesn't hit the ground so fast as
+# he's falling. It makes for an awkward fall"). R4's helmet dropped at up to 2.3 m/s, went 9 cm below its resting
+# height (source 43) and rebounded. In game phases 1-20 play source 0-45 in real time and phases 21-24 compress
+# 45-82, so the landing must finish near 45. The topple (source 24 to the frame the helmet first reaches its resting
+# height) is retimed so the helmet's lowest point never drops faster than HEAD_VMAX, easing to 0.3 m/s just before
+# that height; then an eased blend reaches the settled source pose (no dip, no rebound). Kneel 0-20 is unchanged.
+T0=24;S_END=38.5;S_SETTLED=47;BLEND_OUT=5;HEAD_VMAX=1.4;DECEL=(35.5,38.5,.3)
+# Run 2 of the retime: the torso still finished its drop between phases 20 (45) and 21 (51), which the game shows in one
+# 75 ms step. R4's kneeling pause (source 20-24) now plays in one output frame (20-21) so the topple starts at 21.
+T_OUT0=21
+RETIME={'table':None}
+def sourcepose_w(t):
+    tb=RETIME['table']
+    if tb is None or t<=KF:return sourcepose(min(t,82))
+    if t<=T_OUT0:return sourcepose(KF+(T0-KF)*(t-KF)/(T_OUT0-KF))
+    te=tb[-1][0]
+    if t<=te:
+        for (ta,sa),(tb_,sb) in zip(tb,tb[1:]):
+            if ta<=t<=tb_:return sourcepose(sa+(sb-sa)*(t-ta)/(tb_-ta))
+    if t<te+BLEND_OUT:
+        A_=sourcepose(S_END);B_=sourcepose(S_SETTLED);w_=smooth(te,te+BLEND_OUT,t)
+        return {n:(A_[n][0].slerp(B_[n][0],w_),A_[n][1].lerp(B_[n][1],w_)) for n in A_}
+    return sourcepose(min(82,S_SETTLED+(82-S_SETTLED)*min(1,(t-te-BLEND_OUT)/(82-te-BLEND_OUT))))
 def apply_source(t):
-    pose=sourcepose(min(t,82));w=smooth(*ARM,t)
+    pose=sourcepose_w(t);w=smooth(*ARM,t)
     for n,p in PB.items():
         p.rotation_quaternion,p.location,p.scale=ready[n]
         if n in pose:
@@ -162,6 +185,22 @@ for hi in range(0,17):
 assert best is not None,best
 prepare(best[2]);kneel_record.update(delta_m=list(DELTA),stand_pitch_deg={s:math.degrees(a) for s,a in beta.items()},start_pelvis_z=s_loc.z,toe_joint_raise_m=best[2])
 TOE_PITCH=best[1];kneel_record['planted_toe_pitch_deg']=math.degrees(TOE_PITCH);kneel_record['standing_lowest_boot_z_m']=best[0]
+# Source helmet descent (kneel unchanged before T0) -> output time per source quarter frame under the speed cap.
+helm=bpy.data.objects['Vanguard_War_Helmet'];hsrc=[]
+srcs=[T0+i*.25 for i in range(int((S_END-T0)*4)+1)]
+for s_ in srcs:
+    apply_source(s_);shift_pelvis(DELTA);hsrc.append(min(v.z for v in worldverts(helm)))
+def vlim(s_):
+    a,b,v1=DECEL
+    return HEAD_VMAX if s_<=a else HEAD_VMAX+(v1-HEAD_VMAX)*min(1,(s_-a)/(b-a))
+table=[[T_OUT0,T0]];tcur=T_OUT0
+for i in range(len(srcs)-1):
+    v=(hsrc[i]-hsrc[i+1])/(.25/30);tcur+=.25*max(1.,v/vlim(srcs[i+1]));table.append([tcur,srcs[i+1]])
+RETIME['table']=table
+retime_record=dict(head_speed_cap_mps=HEAD_VMAX,decel_source_frames=list(DECEL),kneel_pause=dict(source=[KF,T0],output=[KF,T_OUT0]),source_span=[T0,S_END],output_span=[T_OUT0,tcur],
+    blend_output=[tcur,tcur+BLEND_OUT],blend_source=[S_END,S_SETTLED],source_peak_head_speed_mps=max((a-b)/(.25/30) for a,b in zip(hsrc,hsrc[1:])))
+print('## R98 retime',json.dumps(retime_record),flush=True)
+assert tcur+BLEND_OUT<=46.5,('landing would fall into the compressed phases',tcur)
 kneel_lift=0.;kneel_dips=[]
 for t in times:
     apply_source(t);shift_pelvis(DELTA)
@@ -197,7 +236,7 @@ for k,(n,bone) in names.items():
     mounts[k]=(rig.matrix_world@rig.pose.bones[bone].matrix).inverted()@o.matrix_world
 localcoords={k:[v.co.copy() for v in c.data.vertices] for k,c in copies.items()}
 held=lambda k,t:(setf(t),rig.matrix_world@rig.pose.bones[names[k][1]].matrix@mounts[k])[1]
-SUB=4;SIDE={'shield':1,'sword':-1};MASS={'shield':3,'sword':1.3};SPEED={'shield':1.4,'sword':1.2}
+SUB=4;SIDE={'shield':1,'sword':-1};MASS={'shield':3,'sword':1.3};SPEED={'shield':1.4,'sword':1.8}
 # Run 2: the shield landed on its point beside him and his hand swept through it at phase 10. Run 3: a 10 deg/frame
 # tip turned its top inward, through the arm and under the falling head. Keep R95's release (4 deg/frame, damping .65)
 # and, as R95 did for its shield, guide it outward (+0.4 m over frames 12-24), retaining its simulated spin and landing.
@@ -306,9 +345,9 @@ scene.frame_start=0;scene.frame_end=112;setf(0)
 dest=out/'vanguard_melee_death_r98.blend';bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
 manifest=dict(scene=str(dest),sha256=sha(dest),rig=rig.name,action=action.name,kit='sword_shield_default',source_scene=m['scene'],source_sha256=m['sha256'],source_pose_frame=1,
     physics_source=str(source),physics_source_sha256=sha(source),physics_receipt_sha256=sha(source.parent/'forward_build.json'),physics_approval='Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a',
-    body_method='Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). From frame 20: R4 guided Bullet trajectory on exactly matching rest bones, shifted horizontally so the start sits where R4 starts. R90 sword carry held through the kneel and blended into the fall over frames 14-26. Not a new body simulation.',kneel=kneel_record,
+    body_method='Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). From frame 20: R4 guided Bullet trajectory on exactly matching rest bones, shifted horizontally so the start sits where R4 starts. R90 sword carry held through the kneel and blended into the fall over frames 14-26. Not a new body simulation.',kneel=kneel_record,topple_retime=dict(retime_record,table=table,settled_source=S_SETTLED,blend_output_frames=BLEND_OUT),
     arm_blend_frames=list(ARM),rest_max_difference=max(rest.values()),body_floor_max_lift_m=max(lifts),
-    equipment_method='Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
+    equipment_method='Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.8 m/s; retime run 3: at 1.2 the earlier topple swept the right arm through it); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
     prop_release_frames=REL,prop_release_speed_mps=SPEED,prop_release_roll_deg_per_frame=ROLL,prop_angular_damping=ANGDAMP,prop_outward_guide=GUIDE,prop_floor_max_lift_m=floor_lift,equipment_settle=settle,native_phase_source_frames=phases,raw_render_root=str(out),blood=dict(object=pool.name,from_r96=True,lobes=LOBES),
     status='PROPOSED; pending checks and complete review; not exported or installed',author_review='pending')
 (HERE/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
