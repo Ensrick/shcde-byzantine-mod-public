@@ -1,0 +1,70 @@
+{
+  "state": "PROPOSED",
+  "author_review": "pending",
+  "installed": false,
+  "baseline_commit": "89f2ae083d5f694a5acf321122a04af9989039b2",
+  "sources": {
+    "r3_jerusalem": {"file": "hospitaller-mounted-barding-r3/trial-d/jerusalem_head_neck_barding_r3.blend", "sha256": "3f0dcd6bd26b7344866e787c5fa5414208c0e44a840f6a47e913b0cf3e18fca4"},
+    "r3_templar": {"file": "hospitaller-mounted-barding-r3/trial-d/templar_head_neck_barding_r3.blend", "sha256": "c47e1a00bff86b1419e2ca24ba6639b948f78618496855315f39f6973290c6fe"},
+    "registered_horse": {"file": "art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend", "sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51", "action": "Kenchoo_Proof_Gallop_Registered"}
+  },
+  "private_output_root": "hospitaller-mounted-barding-r4",
+  "static_candidates": {
+    "templar": {"file": "templar-d/templar_neckline_split_r4.blend", "sha256": "2ac168b00d4721db590f7bd7548db517816e2fddf8f65c912a210f12ed792eae", "build_receipt_sha256": "09cfe46b6326b429f20609c0c4f20a95d293db79a6646c695eaa30fd7833d7d0", "verification_sha256": "332988675833124420915f3fbd423ed9ce2ad74baa6eabddf63ed11242f861c5"},
+    "jerusalem": {"file": "jerusalem-d/jerusalem_neckline_split_r4.blend", "sha256": "5d1bf26bcbeac7419605c5112c79df480cdbb0beaa9228ce8683ef65c0445eea", "build_receipt_sha256": "4a58bae447ee75bd6fca427a10082796b1d54947acae761107bf018bbe2ced98", "verification_sha256": "2f1d0d4f453603078f7ef71a4e31755478e8029aa9ade37b2968cb5c13072714"}
+  },
+  "static_checks": {
+    "protected_original_meshes": 45,
+    "coordinates_indices_uvs_weights_exact": true,
+    "original_rest_pose_scale_max_delta": 0,
+    "hidden_checkpoint_world_max_delta_m": 1.1920928955078125e-7,
+    "derived_vertices": 6767,
+    "connected_components": 1,
+    "nonmanifold_edges": 0,
+    "shared_neck_body_edges": 96,
+    "shared_edge_face_incidence": 2,
+    "independent_front_boundary_pairs": 26,
+    "cross_split_edges": 0,
+    "rest_front_gap_m": 0.012,
+    "unweighted_vertices": 0,
+    "open_front_rays": 4,
+    "cloth_horse_pairs": 0,
+    "cloth_new_mail_pairs": 0,
+    "inherited_hood_join_pairs": 649,
+    "derived_strap_pairs_remaining": 707,
+    "scope": "Both saved static styles, not a full fitting certificate"
+  },
+  "motion": {
+    "state": "PROPOSED_PARTIAL_DIAGNOSTIC",
+    "scope": "Templar horse/front-cloth only; rider/front mail hidden, rear cloth rigid; no mounted or loop approval",
+    "last_trial": "gallop-f",
+    "file": "gallop-f/horse_front_cloth_gallop_DIAGNOSTIC.blend",
+    "sha256": "44b778979ff5454d5d7dd78e4d7fb501ce48bd7607d47cf190e99daea2951b01",
+    "native_receipt_sha256": "4a2cbcdfb0e87a16ba75def37e13a6e963402a27fbd0f19c25d0a83423a529be",
+    "saved_audit_sha256": "27cdfc7fd9b34c3ea8af707fd82c7e6de0e00b9ccdb03269c20c97eae4070a82",
+    "frames_simulated": 160,
+    "reopened_final_cycle_samples": 32,
+    "fully_pinned_contact_pairs_max": 0,
+    "free_contact_pairs_max": 88,
+    "collar_target_max_error_m": 1.1922384057794e-7,
+    "saved_vs_native_max_delta_m": 7.450580596923828e-9,
+    "qualification": "Attachment proof only; free foreleg contacts, shoulder bunching and inherited equipment contacts unresolved",
+    "surface_pins": true,
+    "live_physics_in_saved_display": false,
+    "earlier_e_max_pairs": 33,
+    "earlier_e_fully_pinned_pairs": 0,
+    "earlier_e_collar_target_max_error_m": 0.00364870176073281,
+    "earlier_e_saved_vs_native_max_delta_m": 3.725290298461914e-9
+  },
+  "review_media": {
+    "destination": "Downloads",
+    "Mounted_Crusader_Barding_R4_Neckline.png": "372e834c04d47825945d8002481787002398e66dd87754e30bd03ad14718cb34",
+    "Mounted_Crusader_Barding_R4_Sides.png": "543f912725d9f45db5b2ba520865ae1c65a35fa2a1b2ddb04d9f8629121d5967",
+    "Mounted_Crusader_Barding_R4_Mounted.png": "355909f404c9e9141e1c415e14cdbfa9e9d28ee58a1c76155411d0aca525dde7",
+    "Mounted_Crusader_Barding_R4_Collar.png": "1a76b280acb71d815f77291262b2ca72af91e0cc014eaa9caf9d03f87075fa0d",
+    "Mounted_Crusader_Barding_R4_Gallop_Phases.png": "9572854fc3beb16b9e7eb6851132d4bc878ecbd6ccb9fef25543577a1c83cb24",
+    "Mounted_Crusader_Barding_R4_Gallop.gif": "5cb1692bf06bd95a8f43ec7cf8bda45aa1f05ac54594d3e2700d8527bae8877c",
+    "inspection": "Four static sheets opened, final mounted title rechecked; final eight-phase complete-cycle sheet and GIF first frame opened; selected front/quarter native frames inspected. 32 full-cycle frames measured independently."
+  },
+  "deferred": ["Free-flap/foreleg crossing and shoulder bunching", "Full rider/horse synchronization and support", "Flexible front mail and rear cloth", "Inherited hood/tack intersections", "All gaits/combat/facings", "Exact loop closure and native-size sprite review", "Atlas export and installation"]
+}
