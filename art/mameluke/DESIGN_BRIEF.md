@@ -2,6 +2,11 @@
 
 ## Current author direction
 
+**2026-10-06, R51e:** "I see the rear of the horse still has the armor on it's
+butt flying upwards. It's not securely attached on the top surface where it
+ought to be rigged and taut." The rigid region covers the whole rump top and
+rear slope down to the widest line, on both units.
+
 **2026-10-06, R51c decisions:** hind loop seam (~67 mm) "I don't see a
 significant issue"; curtain into his boots with legs ignored: "Accept it".
 Tail-root dip: "that is a slight issue, this will need to be fixed on the
