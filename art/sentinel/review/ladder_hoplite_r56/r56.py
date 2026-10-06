@@ -98,7 +98,11 @@ def bow_in_right_hand(sen):
     dt = Vector((STRING_SIDE, 0, 0)) if STRING_AXIS == 'x' else Vector((0, STRING_SIDE, 0))
     Mt = Matrix((lt, dt, lt.cross(dt))).transposed()
     q = (Mt @ Mb.inverted()).to_4x4()
-    return sen.sock_r @ q @ Matrix.Translation(-Vector(c))
+    # The handle, not the mesh centroid (a recurve's centroid sits toward the string; author:
+    # "His hand is gripping the string not the bow"): the point of the bow that the approved
+    # left-hand carry puts at the left fist's grip socket.
+    grip = Matrix(a.MOUNT['bow_mount']).inverted() @ sen.sock_l.translation
+    return sen.sock_r @ q @ Matrix.Translation(-grip)
 
 
 def ladder_object(sen, d):
@@ -235,5 +239,18 @@ def clips():
         print('R56 CLIP', f['phase'], flush=True)
 
 
+def probe():
+    """Phases 1 and 7 in three views, labelled by bow orientation, for a close look at the hand."""
+    sen = belt.setup()
+    _, d = source_rows()
+    ladder_object(sen, d)
+    root.OUT = OUT
+    tag = f'{STRING_AXIS}{int(STRING_SIDE)}'
+    fs = frames(sen)
+    for f in (fs[0], fs[6]):
+        for view, angle in (('right', 90), ('rquarter', 135), ('rear', 180)):
+            root.render(sen, f, f'probe_{tag}_{view}', angle)
+
+
 if __name__ == '__main__':
-    {'fit': fit, 'check': check, 'clips': clips, 'ease': ease}[sys.argv[sys.argv.index('--') + 1]]()
+    {'fit': fit, 'check': check, 'clips': clips, 'ease': ease, 'probe': probe}[sys.argv[sys.argv.index('--') + 1]]()
