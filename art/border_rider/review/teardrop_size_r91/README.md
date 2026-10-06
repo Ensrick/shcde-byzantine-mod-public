@@ -1,5 +1,7 @@
 # R91 / R91b - larger teardrop shield sizes for the Border Rider
 
+> **Rejected by the author 2026-10-05: "I changed my mind on that shield, keep him with a round shield. This one clips too much." The Border Rider keeps the round Chi-Rho shield; R90/R91 stay as history only.**
+
 Author, 2026-10-05: "That teardrop shield is too small" (R90, 70 cm face height).
 R90's search only covered 67-70 cm, so 70 cm was the largest size tried, not a
 chosen look. Same donor (`almond_kite/chi_rho_gold`), forearm carrier and anchor

@@ -104,3 +104,9 @@ teardrop are unapproved drafts; no new sprite export, staging or installation.
 R90 passes 64 representative stationary-aim samples; it does not close the all-action
 shield gate. R89 loop has 148 peak armor crossing pairs; fresh-file material audit
 and clean refactored rebuild remain pending. Existing approved banks are preserved.
+
+**Update 2026-10-05 (Claude):** R89b fresh-file audits pass (raw and loop). The
+teardrop is **rejected** by the author: "I changed my mind on that shield, keep him
+with a round shield. This one clips too much." (R90 and the R91 larger sizes are
+history only.) The R89 cape was baked with the teardrop, so it is re-run on the
+round shield next.

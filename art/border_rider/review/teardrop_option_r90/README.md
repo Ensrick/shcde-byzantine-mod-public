@@ -1,5 +1,7 @@
 # R90 — Cataphract teardrop shield option for the Border Rider
 
+> **Rejected by the author 2026-10-05: "I changed my mind on that shield, keep him with a round shield. This one clips too much." The Border Rider keeps the round Chi-Rho shield; R90/R91 stay as history only.**
+
 This is an alternate shape, retaining the Border Rider's round shield option.
 The source is the Cataphract's accepted pointed teardrop and nine accepted
 designs in `art/cataphract/shields/teardrop_review_catalog.json`. No new artwork
