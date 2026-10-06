@@ -26,7 +26,9 @@ data=next(iter(json.loads(source.read_text())['actions'].values()))
 receipt=json.loads((source.parent/'forward_build.json').read_text())
 assert receipt['physics']['engine']=='Blender 4.4 Bullet' and receipt['physics']['head_fall_m']>.65
 phases=json.loads((source.parent/'death_forward_phases.json').read_text())['meta']['phase_source_frames']
-out=Path('D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98');out.mkdir(parents=True,exist_ok=True)
+VARIANT=(sys.argv[sys.argv.index('--')+1] if '--' in sys.argv and len(sys.argv)>sys.argv.index('--')+1 else 'ragdoll')
+assert VARIANT in ('ragdoll','r4soft'),VARIANT
+out=Path('D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98')/('variant_'+VARIANT);out.mkdir(parents=True,exist_ok=True)
 rig=bpy.data.objects[m['rig']];scene=bpy.context.scene
 ac.play(rig,bpy.data.actions[m['action']]);scene.frame_set(1);bpy.context.view_layer.update()
 for a in bpy.data.actions:a.use_fake_user=True
@@ -53,35 +55,18 @@ ARM=(14,26)
 # Per-prop release: the shield leaves the arm as he sinks (frame 12), before the arm blend can pull it into the
 # skirt (run 1: phases 10-11) and early enough to land clear of the forward topple (run 1: arm through shield,
 # phases 16-19). The sword leaves the hand at R4's own prop release (frame 21).
-REL={'shield':12,'sword':21};START=min(REL.values());RELEASE=START
+REL={'shield':12,'sword':17};  # ragdoll run 6 review: holding the sword while reaching read as a thrust; it drops as the reach begins
+START=min(REL.values());RELEASE=START
 skinned=[o for o in original_visible if any(x.type=='ARMATURE' and x.object==rig for x in o.modifiers) or o.parent==rig and o.parent_type=='BONE' and o.parent_bone=='Head']
 assert skinned and any('Scale_Torso' in o.name for o in skinned)
 times=[i*.25 for i in range(449)];poses=[];lifts=[]
 PB=rig.pose.bones;W=rig.matrix_world.copy();Wi=W.inverted();ZUP=Vector((0,0,1))
 T=lambda v:Matrix.Translation(v)
-# ---- Softer topple (author 2026-10-05: "can we have the head fall slower so it doesn't hit the ground so fast as
-# he's falling. It makes for an awkward fall"). R4's helmet dropped at up to 2.3 m/s, went 9 cm below its resting
-# height (source 43) and rebounded. In game phases 1-20 play source 0-45 in real time and phases 21-24 compress
-# 45-82, so the landing must finish near 45. The topple (source 24 to the frame the helmet first reaches its resting
-# height) is retimed so the helmet's lowest point never drops faster than HEAD_VMAX, easing to 0.3 m/s just before
-# that height; then an eased blend reaches the settled source pose (no dip, no rebound). Kneel 0-20 is unchanged.
-T0=24;S_END=38.5;S_SETTLED=47;BLEND_OUT=5;HEAD_VMAX=1.4;DECEL=(35.5,38.5,.3)
-# Run 2 of the retime: the torso still finished its drop between phases 20 (45) and 21 (51), which the game shows in one
-# 75 ms step. R4's kneeling pause (source 20-24) now plays in one output frame (20-21) so the topple starts at 21.
-T_OUT0=21
-RETIME={'table':None}
-def sourcepose_w(t):
-    tb=RETIME['table']
-    if tb is None or t<=KF:return sourcepose(min(t,82))
-    if t<=T_OUT0:return sourcepose(KF+(T0-KF)*(t-KF)/(T_OUT0-KF))
-    te=tb[-1][0]
-    if t<=te:
-        for (ta,sa),(tb_,sb) in zip(tb,tb[1:]):
-            if ta<=t<=tb_:return sourcepose(sa+(sb-sa)*(t-ta)/(tb_-ta))
-    if t<te+BLEND_OUT:
-        A_=sourcepose(S_END);B_=sourcepose(S_SETTLED);w_=smooth(te,te+BLEND_OUT,t)
-        return {n:(A_[n][0].slerp(B_[n][0],w_),A_[n][1].lerp(B_[n][1],w_)) for n in A_}
-    return sourcepose(min(82,S_SETTLED+(82-S_SETTLED)*min(1,(t-te-BLEND_OUT)/(82-te-BLEND_OUT))))
+# r4soft: R4 in real time. Its head lands first (source ~43, 12 cm below its resting height) and is pushed back up
+# 13 cm as the chest lands. In SOFT_WIN the neck extends just enough that the helmet never drops below its resting
+# height (solved per quarter frame on the helmet mesh, smoothed); every other bone keeps R4's real-time physics.
+SOFT_WIN=(34,48);SOFT_PHI_MAX=math.radians(70)
+def sourcepose_w(t):return sourcepose(min(t,82))
 def apply_source(t):
     pose=sourcepose_w(t);w=smooth(*ARM,t)
     for n,p in PB.items():
@@ -185,27 +170,225 @@ for hi in range(0,17):
 assert best is not None,best
 prepare(best[2]);kneel_record.update(delta_m=list(DELTA),stand_pitch_deg={s:math.degrees(a) for s,a in beta.items()},start_pelvis_z=s_loc.z,toe_joint_raise_m=best[2])
 TOE_PITCH=best[1];kneel_record['planted_toe_pitch_deg']=math.degrees(TOE_PITCH);kneel_record['standing_lowest_boot_z_m']=best[0]
-# Source helmet descent (kneel unchanged before T0) -> output time per source quarter frame under the speed cap.
-helm=bpy.data.objects['Vanguard_War_Helmet'];hsrc=[]
-srcs=[T0+i*.25 for i in range(int((S_END-T0)*4)+1)]
-for s_ in srcs:
-    apply_source(s_);shift_pelvis(DELTA);hsrc.append(min(v.z for v in worldverts(helm)))
-def vlim(s_):
-    a,b,v1=DECEL
-    return HEAD_VMAX if s_<=a else HEAD_VMAX+(v1-HEAD_VMAX)*min(1,(s_-a)/(b-a))
-table=[[T_OUT0,T0]];tcur=T_OUT0
-for i in range(len(srcs)-1):
-    v=(hsrc[i]-hsrc[i+1])/(.25/30);tcur+=.25*max(1.,v/vlim(srcs[i+1]));table.append([tcur,srcs[i+1]])
-RETIME['table']=table
-retime_record=dict(head_speed_cap_mps=HEAD_VMAX,decel_source_frames=list(DECEL),kneel_pause=dict(source=[KF,T0],output=[KF,T_OUT0]),source_span=[T0,S_END],output_span=[T_OUT0,tcur],
-    blend_output=[tcur,tcur+BLEND_OUT],blend_source=[S_END,S_SETTLED],source_peak_head_speed_mps=max((a-b)/(.25/30) for a,b in zip(hsrc,hsrc[1:])))
-print('## R98 retime',json.dumps(retime_record),flush=True)
-assert tcur+BLEND_OUT<=46.5,('landing would fall into the compressed phases',tcur)
-kneel_lift=0.;kneel_dips=[]
+# ---- Vanguard ragdoll topple (author 2026-10-05: the head "hit[s] the ground so fast ... It makes for an awkward
+# fall"; a retimed fall then "no longer looks like he's ragdolling at all, it looks robotic"; a neck-only guide could
+# not slow the head). R4's ragdoll had a near-rigid spine (flex 9/7/5 deg) and hips limited to 28 deg, so he toppled
+# off his knees as one plank and the head, at the end of that lever, struck at 2.3 m/s and rebounded 9 cm.
+# From frame RB a new Blender 4.4 Bullet ragdoll on this rig takes over from the kneel: R4's bodies and masses, a
+# looser spine and hips so he can fold at the waist, a damped neck and head, zero restitution. Real gravity and
+# timing; no retime, no guidance. Bodies do not collide with each other (as R95/R4 props), only with the floor.
+RB=24;RSIM_END=82;helm=bpy.data.objects['Vanguard_War_Helmet']
+RSPEC={'pelvis':(.14,12),'spine_01':(.12,8),'spine_02':(.135,8),'spine_03':(.15,12),'neck_01':(.052,1),'Head':(.13,5)}
+for side in 'lr':
+    for part,r,mass in [('clavicle',.045,.6),('upperarm',.06,2.5),('lowerarm',.047,1.5),('hand',.04,.5),('thigh',.079,7),('calf',.058,3.5),('foot',.041,1),('ball',.03,.25)]:RSPEC[f'{part}_{side}']=(r,mass)
+# Ragdoll run 4: unsimulated toes kept their angle as the simulated feet turned and dug 5.6 cm into the floor; the floor
+# correction then lifted the whole body 6 cm (frame 38). The toes are bodies now, jointed to the feet.
+assert len(RSPEC)==22
+# Ragdoll run 1: spine 24/20/14 and hips 60 with angular damping .4 fell faster than R4 (head 3.3 m/s) and capsules
+# thinner than the armour let the meshes sink 8 cm (floor lift pops). Now: moderate looseness, more drag, mesh hulls.
+SPINE_FLEX={'spine_01':(-16,16),'spine_02':(-14,14),'spine_03':(-10,10)};HIP=(-45,45);NECK=(-18,18);HEADL=(-22,22)
+DAMP_LIN=.3;DAMP_ANG={'neck_01':.9,'Head':.9};DAMP_ANG_DEFAULT=.5
+# Author choice 2026-10-06 ("Arms/shoulder land first"): loose shoulders and elbows with weak spring-damping (residual
+# tone) let the arms hang forward as he pitches, so hands and forearms reach the ground before the face and fold under
+# him; bodies collide with each other (pairs already overlapping at handoff excluded) so the arms carry weight; the
+# neck and head are sprung toward their handoff alignment so the head does not whip ahead of the chest.
+# Ragdoll run 6 review: the arms held him propped up through phase 20, so he settled flat in the compressed phases 21-24;
+# softer shoulders and elbows let them give way sooner.
+SPRING={'upperarm':(2.,.4),'lowerarm':(.8,.3),'neck_01':(8.,1.),'Head':(6.,.8)}
+REACH=(16,RB-1);REACH_FWD,REACH_DOWN,REACH_OUT=.36,.36,.06
+def reach(t):
+    w=smooth(*REACH,t)
+    if w<=0:return
+    for s_ in 'lr':
+        up,lo_,ha=PB['upperarm_'+s_],PB['lowerarm_'+s_],PB['hand_'+s_]
+        S_=W@up.head;side=(S_-(W@PB['spine_03'].head)).dot(lat);side=lat if side>=0 else -lat
+        tgt=S_+fwd*REACH_FWD+Vector((0,0,-REACH_DOWN))+side*REACH_OUT
+        cur={n:(W@PB[n].matrix).copy() for n in (up.name,lo_.name)}
+        H=S_;N0=W@lo_.head;A0=W@ha.head;a=(N0-H).length;b=(A0-N0).length;d=min((tgt-H).length,(a+b)*.98);u=(tgt-H).normalized()
+        x_=(a*a-b*b+d*d)/(2*d);h=math.sqrt(max(a*a-x_*x_,0));pole=(-fwd+side*.3).normalized();perp=(pole-u*pole.dot(u)).normalized();N=H+u*x_+perp*h
+        # full two-bone solve first (world rotations), then blend both bones from their current rotations by w
+        q1=(N0-H).rotation_difference(N-H).to_matrix().to_4x4();up.matrix=Wi@(T(H)@q1@T(-H)@cur[up.name]);keep_scale(up.name)
+        N1=W@lo_.head;A1=W@ha.head;goal=H+(tgt-H).normalized()*d
+        q2=(A1-N1).rotation_difference(goal-N1).to_matrix().to_4x4();ik_up=(W@up.matrix).to_quaternion();ik_lo=(T(N1)@q2@T(-N1)@(W@lo_.matrix)).to_quaternion()
+        up.matrix=Wi@Matrix.LocRotScale(H,cur[up.name].to_quaternion().slerp(ik_up,w),Vector((1,1,1)));keep_scale(up.name)
+        lo_.matrix=Wi@Matrix.LocRotScale(W@lo_.head,cur[lo_.name].to_quaternion().slerp(ik_lo,w),Vector((1,1,1)));keep_scale(lo_.name)
+def rag_pose(t):
+    apply_source(t);shift_pelvis(DELTA)
+    if t<KF:kneel(t)
+    if VARIANT=='ragdoll':reach(t)
+bw=lambda n:W@PB[n].matrix
+rag_col=bpy.data.collections.new('R98 ragdoll');scene.collection.children.link(rag_col)
+rag={};roff={};fixq=Quaternion(Vector((1,0,0)),-math.pi/2).to_matrix().to_4x4()
+rag_pose(RB)
+hullpts={n:[] for n in RSPEC};hull_skipped=[]
+dg=bpy.context.evaluated_depsgraph_get()
+for o in skinned:
+    if not any(x.type=='ARMATURE' and x.object==rig for x in o.modifiers):continue
+    names={g.index:g.name for g in o.vertex_groups};ev=o.evaluated_get(dg);me=ev.to_mesh()
+    if len(me.vertices)!=len(o.data.vertices):
+        # topology-changing modifiers: assign evaluated vertices to the nearest simulated bone segment instead
+        hull_skipped.append(o.name);segs={n:(bw(n).translation,(W@PB[n].tail)) for n in RSPEC if n!='Head'}
+        for v in me.vertices:
+            pw=ev.matrix_world@v.co;best=None
+            for n,(a_,b_) in segs.items():
+                ab=b_-a_;tt=max(0,min(1,(pw-a_).dot(ab)/max(ab.length_squared,1e-9)));d=(a_+ab*tt-pw).length
+                if best is None or d<best[0]:best=(d,n)
+            if best[0]<.16:hullpts[best[1]].append(pw)
+        ev.to_mesh_clear();continue
+    for v,v0 in zip(me.vertices,o.data.vertices):
+        for g in v0.groups:
+            if names.get(g.group) in RSPEC and g.weight>.3:hullpts[names[g.group]].append(ev.matrix_world@v.co)
+    ev.to_mesh_clear()
+lat_rb=bw('thigh_r').translation-bw('thigh_l').translation;lat_rb.z=0;lat_rb.normalize()
+for gi,(n,(radius,mass)) in enumerate(RSPEC.items()):
+    L=PB[n].bone.length
+    bpy.ops.mesh.primitive_cube_add(size=2);o=bpy.context.object;o.name='R98 rag '+n
+    for v in o.data.vertices:v.co=Vector((v.co.x*radius,v.co.y*radius,v.co.z*(L/2+radius)))
+    off=Matrix.Translation((0,L/2,0))@fixq;shape='CAPSULE'
+    if n!='Head' and len(hullpts[n])>=12:
+        inv=bw(n).inverted();coords=[inv@p for p in hullpts[n]];c=sum(coords,Vector())/len(coords)
+        mesh=bpy.data.meshes.new('R98 hull '+n);mesh.from_pydata([list(v-c) for v in coords],[],[]);o.data=mesh;off=Matrix.Translation(c);shape='CONVEX_HULL'
+    if n=='Head':
+        inv=bw(n).inverted();coords=[inv@p for p in worldverts(helm)];c=sum(coords,Vector())/len(coords)
+        mesh=bpy.data.meshes.new('R98 helmet hull');mesh.from_pydata([list(v-c) for v in coords],[],[]);o.data=mesh;off=Matrix.Translation(c);shape='CONVEX_HULL'
+    o.matrix_world=bw(n)@off
+    for col in list(o.users_collection):col.objects.unlink(o)
+    rag_col.objects.link(o);bpy.context.view_layer.objects.active=o;bpy.ops.rigidbody.object_add()
+    rb=o.rigid_body;rb.mass=mass;rb.collision_shape=shape;rb.use_margin=True;rb.collision_margin=.002;rb.friction=.8;rb.restitution=0.
+    rb.linear_damping=DAMP_LIN;rb.angular_damping=DAMP_ANG.get(n,DAMP_ANG_DEFAULT)
+    o.rotation_mode='QUATERNION';o.hide_render=True;rag[n]=o;roff[n]=off
+# kinematic handoff: proxies follow the kneeling pose over RB-3..RB, then fall freely
+hk={n:{} for n in RSPEC}
+for f in range(RB-3,RB+1):
+    rag_pose(f)
+    for n in RSPEC:
+        loc,q,sc=(bw(n)@roff[n]).decompose();put(hk[n],'location',loc,f);put(hk[n],'rotation_quaternion',q,f);put(hk[n],'scale',sc,f)
+for n,o in rag.items():
+    ac.write_keys('R98 rag handoff '+n,o,hk[n]);o.rigid_body.kinematic=True;o.keyframe_insert('rigid_body.kinematic',frame=RB-1);o.rigid_body.kinematic=False;o.keyframe_insert('rigid_body.kinematic',frame=RB)
+rag_pose(RB)
+def body_frame(parent):
+    y=(bw(parent).to_3x3()@Vector((0,1,0))).normalized();x=(lat_rb-y*lat_rb.dot(y)).normalized();z=x.cross(y)
+    return Matrix((x,y,z)).transposed().to_quaternion()
+rag_joints=[];rag_limits={}
+def joint(par,ch,anchor,q,lim,spring=None):
+    e=bpy.data.objects.new('R98 rag joint '+ch,None);rag_col.objects.link(e);e.location=anchor;e.rotation_mode='QUATERNION';e.rotation_quaternion=q;e.hide_render=True
+    bpy.context.view_layer.objects.active=e;bpy.ops.rigidbody.constraint_add();c=e.rigid_body_constraint
+    c.type='GENERIC';c.object1=rag[par];c.object2=rag[ch];c.disable_collisions=True;c.use_override_solver_iterations=True;c.solver_iterations=100
+    for i,ax in enumerate('xyz'):
+        setattr(c,'use_limit_lin_'+ax,True);setattr(c,'limit_lin_'+ax+'_lower',0);setattr(c,'limit_lin_'+ax+'_upper',0)
+        setattr(c,'use_limit_ang_'+ax,True);setattr(c,'limit_ang_'+ax+'_lower',math.radians(lim[i][0]));setattr(c,'limit_ang_'+ax+'_upper',math.radians(lim[i][1]))
+    if spring:
+        c.type='GENERIC_SPRING';c.spring_type='SPRING2'
+        for ax in 'xyz':setattr(c,'use_spring_ang_'+ax,True);setattr(c,'spring_stiffness_ang_'+ax,spring[0]);setattr(c,'spring_damping_ang_'+ax,spring[1])
+    rag_joints.append(e);rag_limits[ch]=lim;return e
+for n in RSPEC:
+    pb=PB[n]
+    if not pb.parent or pb.parent.name not in RSPEC:continue
+    par=pb.parent.name;q=bw(par).to_quaternion();lim=[(-7,7),(-6,6),(-6,6)];bend=None
+    if n.startswith(('calf_','lowerarm_')):
+        u=(W.to_3x3()@(pb.parent.tail-pb.parent.head)).normalized();v=(W.to_3x3()@(pb.tail-pb.head)).normalized();nm=u.cross(v)
+        if nm.length<.01:nm=Vector((1,0,0))
+        q=nm.normalized().to_track_quat('X','Y');bend=math.degrees(u.angle(v));mb=115 if n.startswith('calf') else 140
+        lim=[(bend-mb,bend-4) if n.startswith('calf') else (-bend+2,mb-bend),(-2,2),(-2,2)]   # R4's hinge
+    elif n.startswith('upperarm'):q=body_frame(par);lim=[(-80,80),(-50,50),(-60,60)]
+    elif n.startswith('thigh'):q=body_frame(par);lim=[HIP,(-12,12),(-10,10)]
+    elif n.startswith(('hand','foot')):lim=[(-15,15),(-10,10),(-12,12)]
+    elif n.startswith('ball_'):lim=[(-35,35),(-5,5),(-5,5)]
+    elif n=='Head':lim=[HEADL,(-18,18),(-25,25)]
+    elif n=='neck_01':lim=[NECK,(-8,8),(-12,12)]
+    elif n.startswith('spine_'):q=body_frame(par);lim=[SPINE_FLEX[n],(-4,4),(-4,4)]
+    elif n.startswith('clavicle_'):lim=[(-8,8),(-6,6),(-6,6)]
+    e=joint(par,n,W@pb.head,q,lim,SPRING.get(n.split('_')[0] if n.startswith(('upperarm','lowerarm')) else n))
+    if n.startswith('calf_'):
+        # R4: the knee's lower limit opens over the fall so the shins unfold from the kneel
+        c=e.rigid_body_constraint;c.keyframe_insert('limit_ang_x_lower',frame=RB-1);c.limit_ang_x_lower=math.radians(bend-55);c.keyframe_insert('limit_ang_x_lower',frame=RB+23)
+import bmesh
+from mathutils.bvhtree import BVHTree
+def hull_tree(o):
+    bm=bmesh.new()
+    for v in o.data.vertices:bm.verts.new(o.matrix_world@v.co)
+    bmesh.ops.convex_hull(bm,input=list(bm.verts));tr=BVHTree.FromBMesh(bm);bm.free();return tr
+jointed={frozenset((PB[n].parent.name,n)) for n in RSPEC if PB[n].parent and PB[n].parent.name in RSPEC}
+trees={n:hull_tree(o) for n,o in rag.items()};names_=list(RSPEC);excluded=[]
+for i,a_ in enumerate(names_):
+    for b_ in names_[i+1:]:
+        if frozenset((a_,b_)) in jointed:continue
+        if trees[a_].overlap(trees[b_]):
+            e=bpy.data.objects.new('R98 rag nocollide '+a_+' '+b_,None);rag_col.objects.link(e);e.hide_render=True
+            bpy.context.view_layer.objects.active=e;bpy.ops.rigidbody.constraint_add();c=e.rigid_body_constraint
+            c.type='GENERIC';c.object1=rag[a_];c.object2=rag[b_];c.disable_collisions=True;rag_joints.append(e);excluded.append([a_,b_])
+bpy.ops.mesh.primitive_cube_add(size=2,location=(0,0,-.25));rfloor=bpy.context.object;rfloor.scale=(6,6,.25);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+bpy.ops.rigidbody.object_add();rfloor.rigid_body.type='PASSIVE';rfloor.rigid_body.friction=.8;rfloor.rigid_body.restitution=0.;rfloor.rigid_body.collision_collections=[True]*20;rfloor.hide_render=True
+rworld=scene.rigidbody_world;rworld.substeps_per_frame=20;rworld.solver_iterations=100;rworld.time_scale=1.;rworld.point_cache.frame_start=RB-3;rworld.point_cache.frame_end=RSIM_END;scene.gravity=(0,0,-9.81)
+RAGT={}
+for f in range(RB-3,RSIM_END+1):
+    setf(f);dg=bpy.context.evaluated_depsgraph_get();RAGT[f]={n:o.evaluated_get(dg).matrix_world@roff[n].inverted() for n,o in rag.items()}
+head_drop=[(RAGT[f]['Head'].translation.z-RAGT[f+1]['Head'].translation.z)*30 for f in range(RB,RSIM_END)]
+dg=bpy.context.evaluated_depsgraph_get();first_touch={}
+for f in range(RB,RSIM_END+1):
+    setf(f);dg=bpy.context.evaluated_depsgraph_get()
+    for n in ('hand_l','hand_r','lowerarm_l','lowerarm_r','spine_03','Head'):
+        if n in first_touch:continue
+        o=rag[n].evaluated_get(dg);low=min((o.matrix_world@v.co).z for v in rag[n].data.vertices)
+        if low<.02:first_touch[n]=f
+rag_record=dict(handoff_frame=RB,reach=dict(frames=list(REACH),forward_m=REACH_FWD,down_m=REACH_DOWN,out_m=REACH_OUT),self_collision_excluded_at_handoff=excluded,springs=SPRING,hull_meshes_skipped=hull_skipped,collision_shapes={n:(len(hullpts[n]) if n!='Head' else 'helmet') for n in RSPEC},simulation_end=RSIM_END,engine='Blender 4.4 Bullet',substeps=20,iterations=100,bodies={n:dict(radius=r,mass=m_) for n,(r,m_) in RSPEC.items()},
+    limits_deg=rag_limits,linear_damping=DAMP_LIN,angular_damping=dict(DAMP_ANG,default=DAMP_ANG_DEFAULT),restitution=0.,self_collision=True,
+    first_floor_contact_frame=first_touch,head_fall_m=RAGT[RB]['Head'].translation.z-RAGT[RSIM_END]['Head'].translation.z,peak_head_bone_drop_mps=max(head_drop))
+print('## R98 ragdoll',json.dumps({k:v for k,v in rag_record.items() if k not in ('bodies','limits_deg')}),flush=True)
+assert rag_record['head_fall_m']>.4,('ragdoll did not collapse',rag_record['head_fall_m'])
+for o in list(rag.values())+rag_joints+[rfloor]:bpy.data.objects.remove(o,do_unlink=True)
+bpy.data.collections.remove(rag_col);bpy.ops.rigidbody.world_remove()
+ORDER=sorted(RSPEC,key=lambda n:len(PB[n].parent_recursive))
+def rag_apply(t):
+    f=min(t,RSIM_END);a=int(f);b=min(a+1,RSIM_END);w=f-a
+    for n in ORDER:
+        Ma=RAGT[a][n];Mb=RAGT[b][n];rot=Ma.to_quaternion().slerp(Mb.to_quaternion(),w)
+        head=Ma.translation.lerp(Mb.translation,w) if n=='pelvis' else W@PB[n].head
+        PB[n].matrix=Wi@Matrix.LocRotScale(head,rot,Vector((1,1,1)));keep_scale(n)
+SOFT_PHI={};soft_record=None
+if VARIANT=='r4soft':
+    helm_=bpy.data.objects['Vanguard_War_Helmet'];hlow=lambda:min(v.z for v in worldverts(helm_))
+    def neck_extend(phi):
+        if phi<1e-9:return
+        lat_=(W@PB['clavicle_r'].head)-(W@PB['clavicle_l'].head);lat_.normalize()
+        for n,f in (('neck_01',.4),('Head',.6)):
+            p_=W@PB[n].head;PB[n].matrix=Wi@(T(p_)@Matrix.Rotation(SGN*phi*f,4,lat_)@T(-p_)@(W@PB[n].matrix));keep_scale(n)
+    SGN=1.;apply_source(40);shift_pelvis(DELTA);z0=hlow();neck_extend(math.radians(10));SGN=1. if hlow()>z0 else -1.
+    apply_source(60);shift_pelvis(DELTA);rest_=hlow();ts_=[SOFT_WIN[0]+i*.25 for i in range(int((SOFT_WIN[1]-SOFT_WIN[0])*4)+1)];need_=[]
+    for t in ts_:
+        apply_source(t);shift_pelvis(DELTA)
+        if hlow()>=rest_-.002:need_.append(0.);continue
+        base_={n:PB[n].matrix.copy() for n in ('neck_01','Head')};lo,hi=0.,SOFT_PHI_MAX
+        for _ in range(12):
+            mid=(lo+hi)/2
+            for n in ('neck_01','Head'):PB[n].matrix=base_[n];keep_scale(n)
+            neck_extend(mid)
+            if hlow()>=rest_-.002:hi=mid
+            else:lo=mid
+        need_.append(hi)
+    dil_=[max(need_[max(0,i-2):i+3]) for i in range(len(need_))];ker_=[math.exp(-(k/2.5)**2) for k in range(-6,7)]
+    phis_=[min(SOFT_PHI_MAX,sum(dil_[min(len(dil_)-1,max(0,i+k-6))]*w_ for k,w_ in enumerate(ker_))/sum(ker_)) for i in range(len(dil_))]
+    phis_[0]=phis_[-1]=0.
+    SOFT_PHI=dict(zip([round(t*4) for t in ts_],phis_))
+    soft_record=dict(window=list(SOFT_WIN),rest_helmet_m=rest_,max_extension_deg=math.degrees(max(phis_)),unreachable=sum(1 for x in need_ if x>=SOFT_PHI_MAX-1e-6),sign=SGN)
+    print('## R98 soft head',json.dumps(soft_record),flush=True)
+# Every visible body mesh counts for floor contact (ragdoll run 5: the leather-scale arm overlay, not skinned to the rig,
+# went 6 mm under the floor). Equipment is excluded: it has its own drops.
+floor_meshes=[o for o in original_visible if o.name not in ('Vanguard_Sword','Vanguard_Kite_Shield','Vanguard_Belt_Scabbard','Vanguard_Sword_Sheathed','Cube') and not o.name.startswith('Vanguard_Javelin')]
+apply_source(0);shift_pelvis(DELTA);kneel(0)
+floor_meshes=[o for o in floor_meshes if min(v.z for v in worldverts(o))>-.01]   # body meshes stand on the floor; helpers sit below it
+kneel_lift=0.;kneel_dips=[];rag_lift=0.;rag_dips=[]
 for t in times:
     apply_source(t);shift_pelvis(DELTA)
     if t<KF:kneel(t)
-    low=min(v.z for o in skinned for v in worldverts(o));lift=max(0,.004-low)
+    if VARIANT=='ragdoll':
+        if t<=RB:reach(t)
+        else:rag_apply(t)
+    if SOFT_PHI:neck_extend(SOFT_PHI.get(round(t*4),0.))
+    low=min(v.z for o in floor_meshes for v in worldverts(o));lift=max(0,.004-low)
+    if t>RB:
+        rag_lift=max(rag_lift,lift)
+        if lift>.006:rag_dips.append((t,round(lift,4),min(((v.z,o.name) for o in floor_meshes for v in worldverts(o)))[1]))
     if t<KF:
         kneel_lift=max(kneel_lift,lift)
         if lift>.006:
@@ -236,7 +419,7 @@ for k,(n,bone) in names.items():
     mounts[k]=(rig.matrix_world@rig.pose.bones[bone].matrix).inverted()@o.matrix_world
 localcoords={k:[v.co.copy() for v in c.data.vertices] for k,c in copies.items()}
 held=lambda k,t:(setf(t),rig.matrix_world@rig.pose.bones[names[k][1]].matrix@mounts[k])[1]
-SUB=4;SIDE={'shield':1,'sword':-1};MASS={'shield':3,'sword':1.3};SPEED={'shield':1.4,'sword':1.8}
+SUB=4;SIDE={'shield':1,'sword':-1};MASS={'shield':3,'sword':1.3};SPEED={'shield':1.4,'sword':1.2}
 # Run 2: the shield landed on its point beside him and his hand swept through it at phase 10. Run 3: a 10 deg/frame
 # tip turned its top inward, through the arm and under the falling head. Keep R95's release (4 deg/frame, damping .65)
 # and, as R95 did for its shield, guide it outward (+0.4 m over frames 12-24), retaining its simulated spin and landing.
@@ -345,10 +528,11 @@ scene.frame_start=0;scene.frame_end=112;setf(0)
 dest=out/'vanguard_melee_death_r98.blend';bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
 manifest=dict(scene=str(dest),sha256=sha(dest),rig=rig.name,action=action.name,kit='sword_shield_default',source_scene=m['scene'],source_sha256=m['sha256'],source_pose_frame=1,
     physics_source=str(source),physics_source_sha256=sha(source),physics_receipt_sha256=sha(source.parent/'forward_build.json'),physics_approval='Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a',
-    body_method='Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). From frame 20: R4 guided Bullet trajectory on exactly matching rest bones, shifted horizontally so the start sits where R4 starts. R90 sword carry held through the kneel and blended into the fall over frames 14-26. Not a new body simulation.',kneel=kneel_record,topple_retime=dict(retime_record,table=table,settled_source=S_SETTLED,blend_output_frames=BLEND_OUT),
+    body_method='Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). Frames 20-24: R4 kneeling support beat on exactly matching rest bones, shifted so the start sits where R4 starts. From frame 24: new Blender 4.4 Bullet ragdoll of the Vanguard from that kneel (R4 bodies and masses; looser spine and hips, damped neck/head, no restitution). R90 sword carry blended into the source over frames 14-26 up to the handoff.',kneel=kneel_record,**({'ragdoll':dict(rag_record,max_floor_lift_after_handoff_m=rag_lift,floor_dips=rag_dips[:30])} if VARIANT=='ragdoll' else {'soft_head':dict(soft_record,phi_deg_by_quarter_frame={str(k):math.degrees(v) for k,v in SOFT_PHI.items()})}),
     arm_blend_frames=list(ARM),rest_max_difference=max(rest.values()),body_floor_max_lift_m=max(lifts),
-    equipment_method='Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.8 m/s; retime run 3: at 1.2 the earlier topple swept the right arm through it); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
+    equipment_method='Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
     prop_release_frames=REL,prop_release_speed_mps=SPEED,prop_release_roll_deg_per_frame=ROLL,prop_angular_damping=ANGDAMP,prop_outward_guide=GUIDE,prop_floor_max_lift_m=floor_lift,equipment_settle=settle,native_phase_source_frames=phases,raw_render_root=str(out),blood=dict(object=pool.name,from_r96=True,lobes=LOBES),
     status='PROPOSED; pending checks and complete review; not exported or installed',author_review='pending')
-(HERE/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+manifest['variant']=VARIANT
+(HERE/('manifest.json' if VARIANT=='ragdoll' else f'manifest_{VARIANT}.json')).write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 print('## R98 melee death saved',manifest['sha256'],'rest',max(rest.values()),'lift',max(lifts),flush=True)

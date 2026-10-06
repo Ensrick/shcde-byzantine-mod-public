@@ -34,23 +34,27 @@ The approved Hoplite R4 has the same onset. Rebuilt here:
 Rejected kneel passes: planting the toes at R4's instep-down kneel stood him on backward-pointing feet;
 R4's standing toe angle on the steeper standing foot put the toe tips 5 cm under the floor.
 
-## Softer topple (frames 20-46)
+## Ragdoll topple, arms first (from frame 24)
 
-Author, 2026-10-05: "can we have the head fall slower so it doesn't hit the ground so fast as he's
-falling. It makes for an awkward fall". R4's helmet dropped at up to 2.3 m/s, went 9 cm below its
-resting height (source frame 43) and rebounded within 1.5 frames. In game phases 1-20 play source
-frames 0-45 in real time and phases 21-24 compress 45-82 into 0.3 s, so the landing must finish near 45.
+Author, 2026-10-05/06: the head "hit[s] the ground so fast as he's falling. It makes for an awkward fall"; a
+retimed fall "no longer looks like he's ragdolling at all, it looks robotic"; choice: "Arms/shoulder land first".
+R4's ragdoll had a near-rigid spine (flex 9/7/5 deg) and hips limited to 28 deg, so he toppled off his knees as one
+plank, face first: helmet 2.3 m/s, 9 cm rebound.
 
-- R4's kneeling pause (source 20-24) plays in one frame; the topple starts at frame 21.
-- The topple (source 24 to 38.5, when the helmet first reaches its resting height) is retimed so the
-  helmet's lowest point drops no faster than 1.4 m/s, easing to 0.3 m/s over source 35.5-38.5.
-- An eased 5-frame blend (output 41.0-46.0) then reaches the settled source pose (47): no dip, no rebound.
-- Measured (saved scene): peak helmet drop 1.52 m/s, lowest 13.2 cm at frame 42.25,
-  rebound 1.1 cm, rest 13.9 cm. Body fidelity is checked against this retimed R4.
-- The sword is thrown out at 1.8 m/s: at 1.2 the earlier topple swept the right arm through it (phase 12).
+- Frames 16-23: as he sinks, both arms reach forward and down (two-bone solve, 0.36 m forward, 0.36 m down); the
+  sword drops at 17 as the reach begins (held while reaching, it read as a thrust).
+- From frame 24: a new Blender 4.4 Bullet ragdoll of the Vanguard (22 bodies: R4's set plus the toes; collision hulls
+  from the actual body meshes; R4 masses). Spine flex 16/14/10 deg, hips 45, wide shoulders and elbows with weak
+  spring-damping (residual tone), sprung neck and head, zero restitution, angular damping .5 (neck/head .9).
+  Bodies collide with each other (pairs overlapping at handoff excluded), so the arms carry his weight.
+- Result: hands reach the floor at frames 33/34, he folds onto his forearms, chest
+  settles around 49; the head comes to rest on the arms (lowest 8.9 cm, no rebound). Peak head-bone
+  drop 1.9 m/s. Real gravity and timing; no retime or guidance after the handoff. The arms hold him
+  up through phase 20, so the last few centimetres settle in the compressed phases 21-24.
 
-Rejected retimes: a uniform Hermite slow-down (peak still 1.9 m/s, 5 cm rebound); a cap that ended the
-landing at frame 50 put the torso's last drop into one compressed 75 ms step (phases 20-21).
+Rejected: a speed-capped retime (robotic); a neck-only guide (38-70 deg of neck extension could not hold the head);
+a looser ragdoll without arm support (head 2.8-3.3 m/s, faster than R4); capsule bodies thinner than the armour and
+unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the body).
 
 ## Equipment
 

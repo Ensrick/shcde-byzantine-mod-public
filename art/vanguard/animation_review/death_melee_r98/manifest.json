@@ -1,6 +1,6 @@
 {
-  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\vanguard_melee_death_r98.blend",
-  "sha256": "3ce363f96c0971b14df86548da7a36bc29bf0315aa2676aac9377e351316d3f9",
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_ragdoll\\vanguard_melee_death_r98.blend",
+  "sha256": "d588b152e0d42f0c213869e51feaf0f3976e89ddd8c90ad2494bd6c0b9c502df",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
   "kit": "sword_shield_default",
@@ -11,7 +11,7 @@
   "physics_source_sha256": "e5307d7519f03d148b3fa65ef4205d5c2394be96d18be06a74ceb5c6d9dd6612",
   "physics_receipt_sha256": "726ad74749b47462022b7d41d3a2696da55b3bbce43d95da76ff88c0b662331b",
   "physics_approval": "Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a",
-  "body_method": "Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). From frame 20: R4 guided Bullet trajectory on exactly matching rest bones, shifted horizontally so the start sits where R4 starts. R90 sword carry held through the kneel and blended into the fall over frames 14-26. Not a new body simulation.",
+  "body_method": "Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). Frames 20-24: R4 kneeling support beat on exactly matching rest bones, shifted so the start sits where R4 starts. From frame 24: new Blender 4.4 Bullet ragdoll of the Vanguard from that kneel (R4 bodies and masses; looser spine and hips, damped neck/head, no restitution). R90 sword carry blended into the source over frames 14-26 up to the handoff.",
   "kneel": {
     "knees_down_frame": 15,
     "KF": 20,
@@ -39,295 +39,664 @@
     "max_floor_lift_during_kneel_m": 0.0019241429828107358,
     "dips": []
   },
-  "topple_retime": {
-    "head_speed_cap_mps": 1.4,
-    "decel_source_frames": [
-      35.5,
-      38.5,
-      0.3
-    ],
-    "kneel_pause": {
-      "source": [
-        20,
-        24
+  "ragdoll": {
+    "handoff_frame": 24,
+    "reach": {
+      "frames": [
+        16,
+        23
       ],
-      "output": [
-        20,
-        21
+      "forward_m": 0.36,
+      "down_m": 0.36,
+      "out_m": 0.06
+    },
+    "self_collision_excluded_at_handoff": [
+      [
+        "spine_02",
+        "upperarm_l"
+      ],
+      [
+        "spine_02",
+        "upperarm_r"
+      ],
+      [
+        "spine_03",
+        "upperarm_l"
+      ],
+      [
+        "spine_03",
+        "upperarm_r"
+      ],
+      [
+        "neck_01",
+        "clavicle_l"
+      ],
+      [
+        "neck_01",
+        "clavicle_r"
+      ]
+    ],
+    "springs": {
+      "upperarm": [
+        2.0,
+        0.4
+      ],
+      "lowerarm": [
+        0.8,
+        0.3
+      ],
+      "neck_01": [
+        8.0,
+        1.0
+      ],
+      "Head": [
+        6.0,
+        0.8
       ]
     },
-    "source_span": [
-      24,
-      38.5
+    "hull_meshes_skipped": [
+      "Byzantine_Padded_Sleeve_L",
+      "Byzantine_Padded_Sleeve_R",
+      "Male_Peasant_Arms"
     ],
-    "output_span": [
-      21,
-      40.9835538928255
-    ],
-    "blend_output": [
-      40.9835538928255,
-      45.9835538928255
-    ],
-    "blend_source": [
-      38.5,
-      47
-    ],
-    "source_peak_head_speed_mps": 2.312178611755371,
-    "table": [
-      [
-        21,
-        24
+    "collision_shapes": {
+      "pelvis": 618,
+      "spine_01": 1235,
+      "spine_02": 484,
+      "spine_03": 1083,
+      "neck_01": 265,
+      "Head": "helmet",
+      "clavicle_l": 87,
+      "upperarm_l": 386,
+      "lowerarm_l": 868,
+      "hand_l": 1186,
+      "thigh_l": 415,
+      "calf_l": 825,
+      "foot_l": 298,
+      "ball_l": 64,
+      "clavicle_r": 91,
+      "upperarm_r": 376,
+      "lowerarm_r": 954,
+      "hand_r": 1098,
+      "thigh_r": 389,
+      "calf_r": 825,
+      "foot_r": 298,
+      "ball_r": 64
+    },
+    "simulation_end": 82,
+    "engine": "Blender 4.4 Bullet",
+    "substeps": 20,
+    "iterations": 100,
+    "bodies": {
+      "pelvis": {
+        "radius": 0.14,
+        "mass": 12
+      },
+      "spine_01": {
+        "radius": 0.12,
+        "mass": 8
+      },
+      "spine_02": {
+        "radius": 0.135,
+        "mass": 8
+      },
+      "spine_03": {
+        "radius": 0.15,
+        "mass": 12
+      },
+      "neck_01": {
+        "radius": 0.052,
+        "mass": 1
+      },
+      "Head": {
+        "radius": 0.13,
+        "mass": 5
+      },
+      "clavicle_l": {
+        "radius": 0.045,
+        "mass": 0.6
+      },
+      "upperarm_l": {
+        "radius": 0.06,
+        "mass": 2.5
+      },
+      "lowerarm_l": {
+        "radius": 0.047,
+        "mass": 1.5
+      },
+      "hand_l": {
+        "radius": 0.04,
+        "mass": 0.5
+      },
+      "thigh_l": {
+        "radius": 0.079,
+        "mass": 7
+      },
+      "calf_l": {
+        "radius": 0.058,
+        "mass": 3.5
+      },
+      "foot_l": {
+        "radius": 0.041,
+        "mass": 1
+      },
+      "ball_l": {
+        "radius": 0.03,
+        "mass": 0.25
+      },
+      "clavicle_r": {
+        "radius": 0.045,
+        "mass": 0.6
+      },
+      "upperarm_r": {
+        "radius": 0.06,
+        "mass": 2.5
+      },
+      "lowerarm_r": {
+        "radius": 0.047,
+        "mass": 1.5
+      },
+      "hand_r": {
+        "radius": 0.04,
+        "mass": 0.5
+      },
+      "thigh_r": {
+        "radius": 0.079,
+        "mass": 7
+      },
+      "calf_r": {
+        "radius": 0.058,
+        "mass": 3.5
+      },
+      "foot_r": {
+        "radius": 0.041,
+        "mass": 1
+      },
+      "ball_r": {
+        "radius": 0.03,
+        "mass": 0.25
+      }
+    },
+    "limits_deg": {
+      "spine_01": [
+        [
+          -16,
+          16
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
       ],
-      [
-        21.25,
-        24.25
+      "spine_02": [
+        [
+          -14,
+          14
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
       ],
-      [
-        21.5,
-        24.5
+      "spine_03": [
+        [
+          -10,
+          10
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
       ],
-      [
-        21.75,
-        24.75
+      "neck_01": [
+        [
+          -18,
+          18
+        ],
+        [
+          -8,
+          8
+        ],
+        [
+          -12,
+          12
+        ]
       ],
-      [
-        22.0,
-        25.0
+      "Head": [
+        [
+          -22,
+          22
+        ],
+        [
+          -18,
+          18
+        ],
+        [
+          -25,
+          25
+        ]
       ],
-      [
-        22.25,
-        25.25
+      "clavicle_l": [
+        [
+          -8,
+          8
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          -6,
+          6
+        ]
       ],
-      [
-        22.5,
-        25.5
+      "upperarm_l": [
+        [
+          -80,
+          80
+        ],
+        [
+          -50,
+          50
+        ],
+        [
+          -60,
+          60
+        ]
       ],
-      [
-        22.75,
-        25.75
+      "lowerarm_l": [
+        [
+          -20.956668781573885,
+          117.04333121842612
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
       ],
-      [
-        23.0,
-        26.0
+      "hand_l": [
+        [
+          -15,
+          15
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -12,
+          12
+        ]
       ],
-      [
-        23.25,
-        26.25
+      "thigh_l": [
+        [
+          -45,
+          45
+        ],
+        [
+          -12,
+          12
+        ],
+        [
+          -10,
+          10
+        ]
       ],
-      [
-        23.5,
-        26.5
+      "calf_l": [
+        [
+          -13.307123447810199,
+          97.6928765521898
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
       ],
-      [
-        23.75,
-        26.75
+      "foot_l": [
+        [
+          -15,
+          15
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -12,
+          12
+        ]
       ],
-      [
-        24.0,
-        27.0
+      "ball_l": [
+        [
+          -35,
+          35
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -5,
+          5
+        ]
       ],
-      [
-        24.25,
-        27.25
+      "clavicle_r": [
+        [
+          -8,
+          8
+        ],
+        [
+          -6,
+          6
+        ],
+        [
+          -6,
+          6
+        ]
       ],
-      [
-        24.5,
-        27.5
+      "upperarm_r": [
+        [
+          -80,
+          80
+        ],
+        [
+          -50,
+          50
+        ],
+        [
+          -60,
+          60
+        ]
       ],
-      [
-        24.75,
-        27.75
+      "lowerarm_r": [
+        [
+          -20.96220977253806,
+          117.03779022746194
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
       ],
-      [
-        25.0,
-        28.0
+      "hand_r": [
+        [
+          -15,
+          15
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -12,
+          12
+        ]
       ],
-      [
-        25.25,
-        28.25
+      "thigh_r": [
+        [
+          -45,
+          45
+        ],
+        [
+          -12,
+          12
+        ],
+        [
+          -10,
+          10
+        ]
       ],
-      [
-        25.5,
-        28.5
+      "calf_r": [
+        [
+          -13.284283295225677,
+          97.71571670477432
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          2
+        ]
       ],
-      [
-        25.75,
-        28.75
+      "foot_r": [
+        [
+          -15,
+          15
+        ],
+        [
+          -10,
+          10
+        ],
+        [
+          -12,
+          12
+        ]
       ],
-      [
-        26.0,
-        29.0
-      ],
-      [
-        26.409984588623047,
-        29.25
-      ],
-      [
-        26.821908031191146,
-        29.5
-      ],
-      [
-        27.234797069004607,
-        29.75
-      ],
-      [
-        27.64766311645508,
-        30.0
-      ],
-      [
-        28.052144067628046,
-        30.25
-      ],
-      [
-        28.4416378566197,
-        30.5
-      ],
-      [
-        28.81463861465454,
-        30.75
-      ],
-      [
-        29.169746484075272,
-        31.0
-      ],
-      [
-        29.439035160200934,
-        31.25
-      ],
-      [
-        29.689035160200934,
-        31.5
-      ],
-      [
-        29.939035160200934,
-        31.75
-      ],
-      [
-        30.189035160200934,
-        32.0
-      ],
-      [
-        30.471936047077175,
-        32.25
-      ],
-      [
-        30.725571479116162,
-        32.5
-      ],
-      [
-        30.975571479116162,
-        32.75
-      ],
-      [
-        31.269546057496747,
-        33.0
-      ],
-      [
-        31.565179773739402,
-        33.25
-      ],
-      [
-        31.899139702320095,
-        33.5
-      ],
-      [
-        32.22784952606473,
-        33.75
-      ],
-      [
-        32.54951088769095,
-        34.0
-      ],
-      [
-        32.816892640931265,
-        34.25
-      ],
-      [
-        33.08289880411965,
-        34.5
-      ],
-      [
-        33.347266903945375,
-        34.75
-      ],
-      [
-        33.60973957606724,
-        35.0
-      ],
-      [
-        33.89696967601776,
-        35.25
-      ],
-      [
-        34.18480199575424,
-        35.5
-      ],
-      [
-        34.492625286245044,
-        35.75
-      ],
-      [
-        34.823271846861736,
-        36.0
-      ],
-      [
-        35.21301390339046,
-        36.25
-      ],
-      [
-        35.63718881975015,
-        36.5
-      ],
-      [
-        36.10166671749547,
-        36.75
-      ],
-      [
-        36.61417690498111,
-        37.0
-      ],
-      [
-        37.23564473373172,
-        37.25
-      ],
-      [
-        37.94209701401469,
-        37.5
-      ],
-      [
-        38.75731362786715,
-        37.75
-      ],
-      [
-        39.72206628963794,
-        38.0
-      ],
-      [
-        40.27755177662219,
-        38.25
-      ],
-      [
-        40.9835538928255,
-        38.5
+      "ball_r": [
+        [
+          -35,
+          35
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -5,
+          5
+        ]
       ]
-    ],
-    "settled_source": 47,
-    "blend_output_frames": 5
+    },
+    "linear_damping": 0.3,
+    "angular_damping": {
+      "neck_01": 0.9,
+      "Head": 0.9,
+      "default": 0.5
+    },
+    "restitution": 0.0,
+    "self_collision": true,
+    "first_floor_contact_frame": {
+      "hand_l": 33,
+      "hand_r": 34,
+      "lowerarm_r": 40,
+      "spine_03": 49
+    },
+    "head_fall_m": 0.7127315402030945,
+    "peak_head_bone_drop_mps": 1.917681097984314,
+    "max_floor_lift_after_handoff_m": 0.033188701882958416,
+    "floor_dips": [
+      [
+        32.75,
+        0.006,
+        "Male_Peasant_Legs"
+      ],
+      [
+        33.0,
+        0.0061,
+        "Male_Peasant_Legs"
+      ],
+      [
+        33.25,
+        0.0067,
+        "Male_Peasant_Legs"
+      ],
+      [
+        33.5,
+        0.0071,
+        "Male_Peasant_Legs"
+      ],
+      [
+        33.75,
+        0.0074,
+        "Male_Peasant_Legs"
+      ],
+      [
+        34.0,
+        0.0074,
+        "Male_Peasant_Legs"
+      ],
+      [
+        34.25,
+        0.008,
+        "Male_Peasant_Legs"
+      ],
+      [
+        34.5,
+        0.0083,
+        "Male_Peasant_Legs"
+      ],
+      [
+        34.75,
+        0.0084,
+        "Male_Peasant_Legs"
+      ],
+      [
+        35.0,
+        0.0083,
+        "Male_Peasant_Legs"
+      ],
+      [
+        35.25,
+        0.0086,
+        "Male_Peasant_Legs"
+      ],
+      [
+        35.5,
+        0.0087,
+        "Male_Peasant_Legs"
+      ],
+      [
+        35.75,
+        0.0087,
+        "Male_Peasant_Legs"
+      ],
+      [
+        36.0,
+        0.0084,
+        "Male_Peasant_Legs"
+      ],
+      [
+        36.25,
+        0.0086,
+        "Male_Peasant_Legs"
+      ],
+      [
+        36.5,
+        0.0085,
+        "Male_Peasant_Legs"
+      ],
+      [
+        36.75,
+        0.0082,
+        "Male_Peasant_Legs"
+      ],
+      [
+        37.0,
+        0.0077,
+        "Male_Peasant_Legs"
+      ],
+      [
+        37.25,
+        0.0078,
+        "Male_Peasant_Legs"
+      ],
+      [
+        37.5,
+        0.0077,
+        "Male_Peasant_Legs"
+      ],
+      [
+        37.75,
+        0.0072,
+        "Male_Peasant_Legs"
+      ],
+      [
+        38.0,
+        0.0065,
+        "Male_Peasant_Legs"
+      ],
+      [
+        39.0,
+        0.0063,
+        "Male_Peasant_Arms"
+      ],
+      [
+        39.25,
+        0.007,
+        "Male_Peasant_Arms"
+      ],
+      [
+        39.5,
+        0.0078,
+        "Male_Peasant_Arms"
+      ],
+      [
+        39.75,
+        0.0089,
+        "Male_Peasant_Arms"
+      ],
+      [
+        40.0,
+        0.0102,
+        "Male_Peasant_Arms"
+      ],
+      [
+        40.25,
+        0.0105,
+        "Male_Peasant_Arms"
+      ],
+      [
+        40.5,
+        0.0114,
+        "Male_Peasant_Arms"
+      ],
+      [
+        40.75,
+        0.0128,
+        "Male_Peasant_Arms"
+      ]
+    ]
   },
   "arm_blend_frames": [
     14,
     26
   ],
   "rest_max_difference": 0.0,
-  "body_floor_max_lift_m": 0.0025197572968900205,
-  "equipment_method": "Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.8 m/s; retime run 3: at 1.2 the earlier topple swept the right arm through it); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.",
+  "body_floor_max_lift_m": 0.033188701882958416,
+  "equipment_method": "Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.",
   "prop_release_frames": {
     "shield": 12,
-    "sword": 21
+    "sword": 17
   },
   "prop_release_speed_mps": {
     "shield": 1.4,
-    "sword": 1.8
+    "sword": 1.2
   },
   "prop_release_roll_deg_per_frame": {
     "shield": 4,
@@ -383,27 +752,27 @@
     },
     "sword": {
       "window": [
-        33,
-        53
+        29,
+        49
       ],
       "target_matrix": [
         [
-          -0.982448160648346,
-          -1.1009124278871241e-07,
-          0.1865358054637909,
-          -1.1408019065856934
+          -0.9175060987472534,
+          5.8387978896234927e-08,
+          0.3977215886116028,
+          -0.7918416261672974
         ],
         [
-          -0.1865357756614685,
-          -1.9697819197972422e-07,
-          -0.9824482798576355,
-          -0.5178704857826233
+          -0.3977217674255371,
+          -3.2704306818232e-08,
+          -0.9175057411193848,
+          -0.6312456130981445
         ],
         [
-          1.416777450913287e-07,
-          -0.9999998211860657,
-          1.3871381554508844e-07,
-          0.01950000412762165
+          -2.4148985033889403e-08,
+          -0.9999999403953552,
+          1.323695641985978e-07,
+          0.0195000059902668
         ],
         [
           0.0,
@@ -440,7 +809,7 @@
     70,
     82
   ],
-  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98",
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_ragdoll",
   "blood": {
     "object": "Vanguard_Death_Blood_R98",
     "from_r96": true,
@@ -472,5 +841,6 @@
     ]
   },
   "status": "PROPOSED; pending checks and complete review; not exported or installed",
-  "author_review": "pending"
+  "author_review": "pending",
+  "variant": "ragdoll"
 }
