@@ -1,6 +1,6 @@
 {
   "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\vanguard_melee_death_r98.blend",
-  "sha256": "e51ccd9288446fa0488fbd9aa02c8ccf336957a79518f7f0c4f0d57cf3237cb6",
+  "sha256": "1d6c47f56af7dbfae9c1709decbd88b4986f6bcb3ed89f454738e00be95e2a60",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
   "kit": "sword_shield_default",
@@ -11,13 +11,40 @@
   "physics_source_sha256": "e5307d7519f03d148b3fa65ef4205d5c2394be96d18be06a74ceb5c6d9dd6612",
   "physics_receipt_sha256": "726ad74749b47462022b7d41d3a2696da55b3bbce43d95da76ff88c0b662331b",
   "physics_approval": "Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a",
-  "body_method": "Reuse R4 guided Bullet trajectory on exactly matching rest bones; R90 sword carry held through the kneel and blended into the source fall over frames 14-26. Not a new body simulation.",
+  "body_method": "Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). From frame 20: R4 guided Bullet trajectory on exactly matching rest bones, shifted horizontally so the start sits where R4 starts. R90 sword carry held through the kneel and blended into the fall over frames 14-26. Not a new body simulation.",
+  "kneel": {
+    "knees_down_frame": 15,
+    "KF": 20,
+    "delta_m": [
+      0.024440735578536987,
+      -0.4309237003326416,
+      0.0
+    ],
+    "tuck_deg": {
+      "l": 100.0,
+      "r": 100.0
+    },
+    "stand_pitch_deg": {
+      "l": 72.0,
+      "r": 72.0
+    },
+    "start_pelvis_z": 0.8433060050010681,
+    "source_start_pelvis_z": 0.8433060050010681,
+    "ankle_error_m": 3.86138514275847e-06,
+    "toe_joint_drift_while_planted_m": 6.645917558349293e-05,
+    "method": "0-KA: toes planted, heels rise onto tucked toes, knees forward and down, hips down; KA-KF: knees and hips still, feet roll from tucked toes onto their tops (R4 kneel); from KF: R4",
+    "toe_joint_raise_m": 0.04,
+    "planted_toe_pitch_deg": 21.0,
+    "standing_lowest_boot_z_m": 0.0030942680314183235,
+    "max_floor_lift_during_kneel_m": 0.0019241429828107358,
+    "dips": []
+  },
   "arm_blend_frames": [
     14,
     26
   ],
   "rest_max_difference": 0.0,
-  "body_floor_max_lift_m": 0.0077297545932233334,
+  "body_floor_max_lift_m": 0.002520472552627325,
   "equipment_method": "Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.",
   "prop_release_frames": {
     "shield": 12,
@@ -43,8 +70,8 @@
     ]
   },
   "prop_floor_max_lift_m": {
-    "shield": 0.002309498652815819,
-    "sword": 0.03582219341397286
+    "shield": 0.08269945466518402,
+    "sword": 0.2475740977525711
   },
   "equipment_settle": {
     "shield": {
@@ -54,22 +81,22 @@
       ],
       "target_matrix": [
         [
-          -0.33293989300727844,
-          -0.005296430550515652,
-          0.9429336190223694,
-          1.8213006258010864
+          -0.5029494166374207,
+          -0.0025944120716303587,
+          0.8643123507499695,
+          1.6451754570007324
         ],
         [
-          -0.9428789019584656,
-          0.013989491388201714,
-          -0.33284226059913635,
-          -1.0562880039215088
+          -0.8642405867576599,
+          0.01473171915858984,
+          -0.5028635263442993,
+          -1.6163967847824097
         ],
         [
-          -0.011428254656493664,
-          -0.9998888373374939,
-          -0.009651524014770985,
-          0.07063846290111542
+          -0.011428187601268291,
+          -0.9998887181282043,
+          -0.009651542641222477,
+          0.07063845545053482
         ],
         [
           0.0,
@@ -86,22 +113,22 @@
       ],
       "target_matrix": [
         [
-          -0.9809131026268005,
-          -1.003597631665798e-07,
-          -0.1944451630115509,
-          -0.6306827068328857
+          -0.9810931086540222,
+          -1.0028580987864189e-07,
+          -0.1935357302427292,
+          -0.6001821756362915
         ],
         [
-          0.19444510340690613,
-          -1.5384649998395616e-07,
-          -0.9809134006500244,
-          -0.362496942281723
+          0.19353561103343964,
+          -3.3084020856222196e-07,
+          -0.9810935258865356,
+          -0.7956343293190002
         ],
         [
-          6.742121883007712e-08,
-          -0.9999997615814209,
-          1.8171550664192182e-07,
-          0.0195000059902668
+          6.750278913614238e-08,
+          -0.9999998807907104,
+          4.737013892253117e-09,
+          0.019499998539686203
         ],
         [
           0.0,

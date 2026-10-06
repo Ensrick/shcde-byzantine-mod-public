@@ -57,20 +57,127 @@ REL={'shield':12,'sword':21};START=min(REL.values());RELEASE=START
 skinned=[o for o in original_visible if any(x.type=='ARMATURE' and x.object==rig for x in o.modifiers) or o.parent==rig and o.parent_type=='BONE' and o.parent_bone=='Head']
 assert skinned and any('Scale_Torso' in o.name for o in skinned)
 times=[i*.25 for i in range(449)];poses=[];lifts=[]
-for t in times:
+PB=rig.pose.bones;W=rig.matrix_world.copy();Wi=W.inverted();ZUP=Vector((0,0,1))
+T=lambda v:Matrix.Translation(v)
+def apply_source(t):
     pose=sourcepose(min(t,82));w=smooth(*ARM,t)
-    for n,p in rig.pose.bones.items():
+    for n,p in PB.items():
         p.rotation_quaternion,p.location,p.scale=ready[n]
         if n in pose:
             q,loc=pose[n]
             if n in armnames:q=ready[n][0].slerp(q,w)
             p.rotation_quaternion=q;p.location=loc
     bpy.context.view_layer.update()
+def shift_pelvis(delta):
+    p=PB['pelvis'];base=p.parent.matrix@p.parent.bone.matrix_local.inverted()@p.bone.matrix_local
+    p.location+=base.to_3x3().inverted()@W.to_3x3().inverted()@delta;bpy.context.view_layer.update()
+# ---- Planted-feet kneel (author 2026-10-05, on R98 run 5: "Why does he tuck his feet under and pop up at the
+# start?"). R4's onset adapted a one-knee clip: the feet lifted up to 24 cm and swung back, and its 11 cm floor
+# correction made the hips rise 4 cm (frames 9-12) before the knees landed. Frames 0-KF are rebuilt: the toe joints
+# stay planted where R4 kneels, the heels lift as the knees go forward and down, the hips ease straight down
+# (monotonic), and each leg is a two-bone solve between hip and ankle with R4's kneel twist. From KF on, R4's
+# kneel and forward fall are unchanged, shifted horizontally by DELTA so the standing start sits where R4's did.
+KA,KF=15,20
+apply_source(KF)
+K=dict(pelvis=W@PB['pelvis'].matrix)
+for s in 'lr':
+    K['ball_'+s]=W@PB['ball_'+s].head;K['ankle_'+s]=W@PB['foot_'+s].head;K['knee_'+s]=W@PB['calf_'+s].head
+    K['foot_'+s]=(W@PB['foot_'+s].matrix).copy();K['toe_'+s]=(W@PB['ball_'+s].matrix).copy()
+    K['hip_'+s]=K['pelvis'].inverted()@(W@PB['thigh_'+s].head)
+    for b in ('thigh','calf','ball'):K[b+'q_'+s]=PB[b+'_'+s].rotation_quaternion.copy()
+    K['reach_'+s]=PB['thigh_'+s].bone.length+PB['calf_'+s].bone.length
+apply_source(0)
+F0=dict(pelvis=W@PB['pelvis'].matrix)
+for s in 'lr':F0['ankle_'+s]=W@PB['foot_'+s].head;F0['foot_'+s]=(W@PB['foot_'+s].matrix).copy();F0['toe_'+s]=(W@PB['ball_'+s].matrix).copy()
+stance=(F0['ankle_l']+F0['ankle_r'])/2;offset=F0['pelvis'].translation-stance;offset.z=0
+# R4 kneels on the tops of the feet, toes pointing back (instep down). Facing = from the kneeling ankles to the knees.
+fwd=(K['knee_l']+K['knee_r'])/2-(K['ankle_l']+K['ankle_r'])/2;fwd.z=0;fwd.normalize();lat=fwd.cross(ZUP).normalized()
+def about(p,axis,ang):return T(p)@Matrix.Rotation(ang,4,axis)@T(-p)
+def scan(fn,lo,hi):
+    best=None
+    for i in range(int(lo*2),int(hi*2)+1):
+        a=math.radians(i*.5);e=fn(a)
+        if e is not None and (best is None or e<best[0]):best=(e,a)
+    assert best is not None;return best[1]
+gamma={};beta={};P={};V={};S={};STOE={};RAISE=[0.]
+def prepare(h):
+    """Planted toe joint height h above the R4-derived position (a tucked toe joint sits on the boot sole, not the floor)."""
+    global s_loc,s_rot,DELTA
+    RAISE[0]=h;up=Vector((0,0,h))
+    for s in 'lr':
+        A=K['ankle_'+s];d=K['ball_'+s]-A
+        gamma[s]=scan(lambda a:1-(Matrix.Rotation(a,3,lat)@d).normalized().dot(-ZUP),-180,180)
+        V[s]=T(up)@about(A,lat,gamma[s])@K['foot_'+s];P[s]=A+Matrix.Rotation(gamma[s],3,lat)@d+up
+        def err(a,A=A,s=s):
+            an=P[s]+Matrix.Rotation(a,3,lat)@(A+up-P[s])
+            return None if (an-P[s]).dot(fwd)>0 else abs(an.z-F0['ankle_'+s].z)
+        beta[s]=scan(err,-150,150);S[s]=about(P[s],lat,beta[s])@V[s]
+        STOE[s]=(S[s]@F0['foot_'+s].inverted()@F0['toe_'+s]).to_quaternion()
+    S_ank=(S['l'].translation+S['r'].translation)/2
+    s_loc=S_ank+offset;s_loc.z=F0['pelvis'].translation.z;s_rot=F0['pelvis'].to_quaternion()
+    for _ in range(200):
+        pel=Matrix.LocRotScale(s_loc,s_rot,Vector((1,1,1)))
+        if all((hip(pel,s)-S[s].translation).length<=.985*K['reach_'+s] for s in 'lr'):break
+        s_loc.z-=.002
+    DELTA=Vector((F0['pelvis'].translation.x-s_loc.x,F0['pelvis'].translation.y-s_loc.y,0))
+def hip(pel,s):return pel@K['hip_'+s]
+prepare(0.)
+kneel_record=dict(knees_down_frame=KA,KF=KF,delta_m=list(DELTA),tuck_deg={s:math.degrees(a) for s,a in gamma.items()},stand_pitch_deg={s:math.degrees(a) for s,a in beta.items()},
+    start_pelvis_z=s_loc.z,source_start_pelvis_z=F0['pelvis'].translation.z,ankle_error_m=0.,toe_joint_drift_while_planted_m=0.,
+    method='0-KA: toes planted, heels rise onto tucked toes, knees forward and down, hips down; KA-KF: knees and hips still, feet roll from tucked toes onto their tops (R4 kneel); from KF: R4')
+def keep_scale(n):
+    PB[n].scale=ready[n][2];bpy.context.view_layer.update()
+def kneel(t):
+    wA=smooth(0,KA,t);wB=smooth(KA,KF,t)
+    loc=(s_loc+DELTA).lerp(K['pelvis'].translation+DELTA,wA);rot=s_rot.slerp(K['pelvis'].to_quaternion(),wA)
+    PB['pelvis'].matrix=Wi@Matrix.LocRotScale(loc,rot,K['pelvis'].to_scale());keep_scale('pelvis')
+    for s in 'lr':
+        if t<KA:foot=T(DELTA)@about(P[s],lat,beta[s]*(1-wA))@V[s]
+        else:foot=T(DELTA)@T(Vector((0,0,RAISE[0]*(1-wB))))@about(K['ankle_'+s],lat,gamma[s]*(1-wB))@K['foot_'+s]
+        A=foot.translation
+        PB['thigh_'+s].rotation_quaternion=K['thighq_'+s];PB['calf_'+s].rotation_quaternion=K['calfq_'+s];bpy.context.view_layer.update()
+        H=W@PB['thigh_'+s].head;N0=W@PB['calf_'+s].head;A0=W@PB['foot_'+s].head
+        a=(N0-H).length;b=(A0-N0).length;d=min((A-H).length,(a+b)*.9999);u=(A-H).normalized()
+        x=(a*a-b*b+d*d)/(2*d);h=math.sqrt(max(a*a-x*x,0));n0=N0-H;perp=(n0-u*n0.dot(u)).normalized();N=H+u*x+perp*h
+        q1=(N0-H).rotation_difference(N-H).to_matrix().to_4x4();PB['thigh_'+s].matrix=Wi@(T(H)@q1@T(-H)@(W@PB['thigh_'+s].matrix));keep_scale('thigh_'+s)
+        N1=W@PB['calf_'+s].head;A1=W@PB['foot_'+s].head;q2=(A1-N1).rotation_difference(A-N1).to_matrix().to_4x4()
+        PB['calf_'+s].matrix=Wi@(T(N1)@q2@T(-N1)@(W@PB['calf_'+s].matrix));keep_scale('calf_'+s)
+        head=W@PB['foot_'+s].head;PB['foot_'+s].matrix=Wi@Matrix.LocRotScale(head,foot.to_quaternion(),Vector((1,1,1)));keep_scale('foot_'+s)
+        flat=(Matrix.Rotation(TOE_PITCH,3,lat)@STOE[s].to_matrix()).to_quaternion()
+        toe=flat if t<KA else flat.slerp(K['toe_'+s].to_quaternion(),wB)
+        th=W@PB['ball_'+s].head;PB['ball_'+s].matrix=Wi@Matrix.LocRotScale(th,toe,Vector((1,1,1)));keep_scale('ball_'+s)
+        kneel_record['ankle_error_m']=max(kneel_record['ankle_error_m'],((W@PB['foot_'+s].head)-A).length)
+        if t<KA:kneel_record['toe_joint_drift_while_planted_m']=max(kneel_record['toe_joint_drift_while_planted_m'],((W@PB['ball_'+s].head)-(P[s]+DELTA)).length)
+# Planted toes lie flat: R4's standing toe angle on this steeper standing foot put the toe tips 5 cm under the floor
+# (run 7). Pitch them about the toe joint until the lowest boot vertex rests on the floor, measured on the mesh.
+TOE_PITCH=0.;feet=bpy.data.objects['Male_Peasant_Feet'];best=None
+for hi in range(0,17):
+    prepare(hi*.005);cand=None
+    for i in range(-20,41):
+        TOE_PITCH=math.radians(i);apply_source(0);shift_pelvis(DELTA);kneel(0)
+        low=min(v.z for v in worldverts(feet))
+        if low>=.003 and (cand is None or low<cand[0]):cand=(low,TOE_PITCH)
+    print('## toe raise',hi*.005,cand,flush=True)
+    if cand and cand[0]<.02:best=(cand[0],cand[1],hi*.005);break
+assert best is not None,best
+prepare(best[2]);kneel_record.update(delta_m=list(DELTA),stand_pitch_deg={s:math.degrees(a) for s,a in beta.items()},start_pelvis_z=s_loc.z,toe_joint_raise_m=best[2])
+TOE_PITCH=best[1];kneel_record['planted_toe_pitch_deg']=math.degrees(TOE_PITCH);kneel_record['standing_lowest_boot_z_m']=best[0]
+kneel_lift=0.;kneel_dips=[]
+for t in times:
+    apply_source(t);shift_pelvis(DELTA)
+    if t<KF:kneel(t)
     low=min(v.z for o in skinned for v in worldverts(o));lift=max(0,.004-low)
+    if t<KF:
+        kneel_lift=max(kneel_lift,lift)
+        if lift>.006:
+            worst=min(((v.z,o.name,tuple(round(c,3) for c in v)) for o in skinned for v in worldverts(o)));kneel_dips.append((t,round(lift,4),worst[1],worst[2]))
     if lift:
-        p=rig.pose.bones['pelvis'];base=p.parent.matrix@p.parent.bone.matrix_local.inverted()@p.bone.matrix_local
-        p.location+=base.to_3x3().inverted()@rig.matrix_world.to_3x3().inverted()@Vector((0,0,lift));bpy.context.view_layer.update()
-    poses.append({p.name:(p.rotation_quaternion.copy(),p.location.copy(),p.scale.copy()) for p in rig.pose.bones});lifts.append(lift)
+        p=PB['pelvis'];base=p.parent.matrix@p.parent.bone.matrix_local.inverted()@p.bone.matrix_local
+        p.location+=base.to_3x3().inverted()@W.to_3x3().inverted()@Vector((0,0,lift));bpy.context.view_layer.update()
+    poses.append({p.name:(p.rotation_quaternion.copy(),p.location.copy(),p.scale.copy()) for p in PB});lifts.append(lift)
+kneel_record['max_floor_lift_during_kneel_m']=kneel_lift;kneel_record['dips']=kneel_dips[:40]
+print('## R98 kneel',json.dumps(kneel_record),flush=True)
+assert kneel_lift<.006 and kneel_record['toe_joint_drift_while_planted_m']<.005 and kneel_record['ankle_error_m']<.005,kneel_record
 keys={};prev={}
 for t,row in zip(times,poses):
     for n,(q,loc,scale) in row.items():
@@ -199,7 +306,7 @@ scene.frame_start=0;scene.frame_end=112;setf(0)
 dest=out/'vanguard_melee_death_r98.blend';bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(dest),compress=True)
 manifest=dict(scene=str(dest),sha256=sha(dest),rig=rig.name,action=action.name,kit='sword_shield_default',source_scene=m['scene'],source_sha256=m['sha256'],source_pose_frame=1,
     physics_source=str(source),physics_source_sha256=sha(source),physics_receipt_sha256=sha(source.parent/'forward_build.json'),physics_approval='Hoplite R4 knees-first melee death, approved 2026-10-02 at 271e450a',
-    body_method='Reuse R4 guided Bullet trajectory on exactly matching rest bones; R90 sword carry held through the kneel and blended into the source fall over frames 14-26. Not a new body simulation.',
+    body_method='Frames 0-20: rebuilt kneel (0-15 toe joints planted, heels rise onto tucked toes, knees forward and down, hips monotonic down, two-bone leg solve with R4 kneel twist; 15-20 feet roll onto their tops into R4 kneel; R4 upper-body rotations kept). From frame 20: R4 guided Bullet trajectory on exactly matching rest bones, shifted horizontally so the start sits where R4 starts. R90 sword carry held through the kneel and blended into the fall over frames 14-26. Not a new body simulation.',kneel=kneel_record,
     arm_blend_frames=list(ARM),rest_max_difference=max(rest.values()),body_floor_max_lift_m=max(lifts),
     equipment_method='Shield released as he sinks (frame 12, outward 1.4 m/s), sword at the R4 prop release (frame 21, outward 1.2 m/s); each kinematic in hand until its release, controlled 3-frame release, then free; Blender 4.4 Bullet at 4x time resolution, 20 substeps per quarter frame, 100 iterations, colliding with each other and the floor; shield guided +0.4 m outward over frames 12-24; R95 flat settle 12-32 frames after release. Scabbard: R95 belt-anchored floor fit.',
     prop_release_frames=REL,prop_release_speed_mps=SPEED,prop_release_roll_deg_per_frame=ROLL,prop_angular_damping=ANGDAMP,prop_outward_guide=GUIDE,prop_floor_max_lift_m=floor_lift,equipment_settle=settle,native_phase_source_frames=phases,raw_render_root=str(out),blood=dict(object=pool.name,from_r96=True,lobes=LOBES),

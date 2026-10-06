@@ -8,11 +8,31 @@ approved R90 walk scene. Source R4 `death_forward.json` is byte-identical to app
 
 ## Motion
 
-R4's guided Bullet trajectory on exactly matching rest bones (difference 0); not a new body
-simulation. The R90 sword carry is held through the kneel and blends into the source fall over
-frames 14-26. `verify.py`: every non-arm body bone, and the arms after the blend, equal the R4
+From frame 20, R4's guided Bullet trajectory on exactly matching rest bones (difference 0); not a new body
+simulation (frames 0-20: see Kneel rebuilt). The R90 sword carry is held through the kneel and blends into the source fall over
+frames 14-26. `verify.py`: every non-arm body bone (legs and pelvis from frame 20), and the arms after the blend, equal the R4
 source rotations at 329 quarter-frame samples (0.0 deg). Keyed quaternions on some toe bones are
 non-unit (also in R95); Blender normalizes them when posing, so the check compares rotation angles.
+
+## Kneel rebuilt (frames 0-20)
+
+Author, 2026-10-05: "Why does he tuck his feet under and pop up at the start?" R4's onset adapted a
+one-knee clip (UAL1 Fixing_Kneeling): the right foot lifted 24 cm and swung back, the left slid back and
+rose 15 cm, and R4's 11 cm floor correction lifted the hips 4 cm (frames 9-12) before the knees landed.
+The approved Hoplite R4 has the same onset. Rebuilt here:
+
+- 0-15: toe joints planted (drift 0.1 mm in build, 0.9 mm in the saved scene),
+  heels rise onto tucked toes, knees go forward and down, hips only go down (0.84 m to 0.45 m;
+  largest rise 0.5 mm per quarter frame, float noise), two-bone leg solve with R4's kneel twist.
+- 15-20: knees and hips still; feet roll from tucked toes onto their tops into R4's own kneel (boots
+  within 2.6 cm of the floor). From frame 20 (R4's support beat) R4 is unchanged.
+- The tucked toe joint sits 4 cm up and the planted toes pitch 21 deg, both solved on the boot mesh
+  (lowest boot vertex 3.1 mm); floor correction during the kneel 1.9 mm.
+- The whole fall is shifted 0.43 m forward so the standing start sits where R4 starts.
+- R4 upper-body rotations and the sword-carry arm blend are unchanged.
+
+Rejected kneel passes: planting the toes at R4's instep-down kneel stood him on backward-pointing feet;
+R4's standing toe angle on the steeper standing foot put the toe tips 5 cm under the floor.
 
 ## Equipment
 
