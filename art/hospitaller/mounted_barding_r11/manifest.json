@@ -1,0 +1,1157 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "95c360255ef63ed45c67cab1a71498634e5d2d82",
+  "baseline_verdict_commit": "170ca661210181f59aff056342e67838c1f1072d",
+  "scope": "Restore approved R4 Hospitaller appearance on current R10 mounted geometry; charcoal and native-red static palette review only.",
+  "inputs": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/templar-c/templar_equal_crosses_r10.blend",
+      "role": "protected_source",
+      "sha256": "b1d176b0a47432eca294e95146c75d634e2879f0a75800232d4098e9d29d25d6",
+      "bytes": 59338128
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-team-colour-r4/final-black/ready/material-candidate.blend",
+      "role": "approved_material_donor",
+      "sha256": "ef4a9d00d01698fdefde7fba09a6a40ed447afd4f3d8af102624af5756655b26",
+      "bytes": 54693332
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-team-colour-r4/final-colour/ready/material-candidate.blend",
+      "role": "approved_material_donor",
+      "sha256": "de2a505906e483a97c1bbf453c431f2656c4e022c7160f18bc974e4cd51fed3e",
+      "bytes": 55199005
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/hospitaller_black_current_barding_r11.blend",
+      "role": "candidate_render",
+      "sha256": "3d7d2e1fa54cd3354f732254514ee90e3f538d1ded62ed0a6edce24ae3fb2b19",
+      "bytes": 81157647
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/hospitaller_red_current_barding_r11.blend",
+      "role": "candidate_render",
+      "sha256": "081462058e34e60d6f1769e8af12fec7430b23873e91e83eaa1474a7a708b8fa",
+      "bytes": 81663383
+    },
+    {
+      "path_base": "repos_root",
+      "path": "ranger-sprite-prototype/output/team-color-audit/native-palette.json",
+      "role": "native_palette",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "windows_fonts",
+      "path": "segoeui.ttf",
+      "role": "composition_font",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+      "bytes": 960076
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/inspect.py",
+      "role": "recipe",
+      "sha256": "2b9018a9493aab2f860bcd4c107ff323fd043dcf7a286252f7303f00f4c1d9d6",
+      "bytes": 2385
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/build.py",
+      "role": "recipe",
+      "sha256": "edb219a7a6ad5caf89d9d61280fc370d89f907ded7616ca086e2107d9a67c82f",
+      "bytes": 6691
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/verify.py",
+      "role": "recipe",
+      "sha256": "026431767c67d424c84fa490732da3da2864d8edd84215377ae627a23714d083",
+      "bytes": 6843
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/render.py",
+      "role": "recipe",
+      "sha256": "a7538c299af624d225f6e88e879316a037193ba16a9c084f30d554653402fe4c",
+      "bytes": 3627
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/compose.py",
+      "role": "recipe",
+      "sha256": "d1040890f2a8ae7e45c12625f9b409d84f1022b35eb1e90a6906986f884f27f5",
+      "bytes": 5228
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/audit_pixels.py",
+      "role": "recipe",
+      "sha256": "55bf7c1544362e2ce81e4f79b13d061d9ef610014705952b8df5e825d4f7c74d",
+      "bytes": 2061
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r11/settings.json",
+      "role": "recipe",
+      "sha256": "e6e864b30a090ca4d7154e5e8af1a611c626c264f81f95db790912b100d648f8",
+      "bytes": 1417
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r9/verify.py",
+      "role": "probe_helper",
+      "sha256": "da5970bfef10293e6a1d19cad43b7905e5a91101ea6fbb7b986132772814a2ee",
+      "bytes": 11317
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r10/settings.json",
+      "role": "approved_print_parameters",
+      "sha256": "82bb3fa723d19031ff57dd0df7a6434cefc00c49798cfbadc7638228e786fcd3",
+      "bytes": 519
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/construction_left.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "4ef1933c6742c6d01c62d2598124305662ad7b5dc489b75286bb26bc6331799e",
+      "bytes": 690152
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/templar-c/render/mounted_quarter.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "87a7e58e82f905413a1e22c90000b71968c0cd9dddd73f905b34fdac73b281a8",
+      "bytes": 466516
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/construction_left.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "11ce3d21e87be35f46c3b7e5be80a6c7b2d5acae728b5cec03c0660151033382",
+      "bytes": 688200
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r10/jerusalem-c/render/mounted_quarter.png",
+      "role": "unchanged_comparison_input",
+      "sha256": "c189cf5cd881ab857dad53d9a62b513a14355ba2924e152599676cd9ab8acbdb",
+      "bytes": 470761
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/build_receipt.json",
+      "role": "candidate_metadata_input",
+      "sha256": "a79bd29ae9cd74ed52bb15aa8b9220f2fffc554441118439aef8c33e89bbc50a",
+      "bytes": 2079
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/build_receipt.json",
+      "role": "candidate_metadata_input",
+      "sha256": "a0d629fc4d0b582b3938ff1f867df46d530390a04d0cc0f09ea510ec75c6ced5",
+      "bytes": 2075
+    }
+  ],
+  "input_path_note": "Repo paths are checkout-relative. Private licensed scenes, receipts and media remain untracked; private_scratch/downloads/windows_fonts/repos_root are logical caller-supplied roots. Packed scene hashes include original textures, material flags and inherited sprite lighting. Intermediate Cycles beauty/mask/tint inputs to composition are hashed under rendered_views. Font is composition-only and is not distributed.",
+  "tools": {
+    "blender": "5.2.0 LTS",
+    "blender_build": "fbe6228777e7",
+    "composition": "Pillow 12.3.0",
+    "scripts": [
+      "art/hospitaller/mounted_barding_r11/inspect.py",
+      "art/hospitaller/mounted_barding_r11/build.py",
+      "art/hospitaller/mounted_barding_r11/verify.py",
+      "art/hospitaller/mounted_barding_r11/render.py",
+      "art/hospitaller/mounted_barding_r11/compose.py",
+      "art/hospitaller/mounted_barding_r11/audit_pixels.py",
+      "art/hospitaller/mounted_barding_r11/settings.json",
+      "art/hospitaller/mounted_barding_r9/verify.py",
+      "art/hospitaller/mounted_barding_r10/settings.json"
+    ],
+    "probe_reuse": "R9 definitions/imports selected through AST; no R9 entry point executed."
+  },
+  "appearance": {
+    "materials": "Actual approved R4 body/mantle/cape materials and original packed Hospitaller glyph; weave/wear/normal/roughness retained.",
+    "glyph": "Cross_of_the_Knights_Hospitaller.svg.webp",
+    "glyph_size_px": [
+      1280,
+      1280
+    ],
+    "glyph_foreground_span_uv": 0.9328125,
+    "equal_front_rear_painted_width_m": 0.36,
+    "equal_axis_map_size_m": 0.385929648241206,
+    "front_center_y_m": -0.615,
+    "rear_center_y_m": 0.3975,
+    "center_z_m": 0.865,
+    "preserved": "All source geometry, rig, saddle, blanket, tack, stirrups and plain horse hood shape; only derived-copy materials and necessary Emblem UV normalization changed.",
+    "colors": [
+      {
+        "team": "black",
+        "native_index": 6,
+        "native_rgb": [
+          0.435,
+          0.435,
+          0.435
+        ],
+        "neutral_base_srgb": 0.13,
+        "white_cross_excluded": true
+      },
+      {
+        "team": "red",
+        "native_index": 1,
+        "native_rgb": [
+          0.8,
+          0.109,
+          0.219
+        ],
+        "neutral_base_srgb": 0.26,
+        "white_cross_excluded": true
+      }
+    ],
+    "native_tint": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)",
+    "candidate_contract": "Scenes hold neutral material banks and explicit cloth-only mask nodes; color previews/export require paired render and native pixel tint, as in approved R4."
+  },
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "CUDA",
+    "samples": 64,
+    "lighting": "inherited sprite key/fill",
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "transparent": true,
+    "dither": 0,
+    "views_per_team": 9,
+    "paired": true,
+    "construction_views": "Hide rider-only accessories as in R10; keep original hidden checkpoints hidden.",
+    "mounted_close": "Outfit detail crops long lance intentionally; full mounted quarters show the complete weapon."
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Full layered-kit and boot contacts not requalified. R10 retained fit limitations still apply; sample ink clearance is not a whole-garment crossing test."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static appearance change; no new all-phase ground/prop clearance test."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Protected source pose retained, but no anatomical wrist gate measured."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Rig fingerprint delta 0 is preservation evidence, not the registry's bone-length/scale test against the undeformed rest pose."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No new anatomical direction test."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Evaluated geometry delta 0 proves no new deformation, not strain acceptance against approved actions."
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No joint-angle limits measured."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static palette review; no action phases."
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No loop authored or rendered."
+    },
+    {
+      "name": "Balance",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No support-polygon test performed."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Existing source grip retained; thumb/finger/wrist enclosure not requalified."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "partial_local_only",
+      "pass": null,
+      "measured": {
+        "static_tinted_views": 18,
+        "explicit_mask_materials_per_team": 6,
+        "native_formula_rgb_max_delta": 0,
+        "alpha_max_delta": 0,
+        "zero_mask_rgb_max_delta": 0
+      },
+      "reason": "Scoped native-tint checks measured on nine static views per team. Black/red sheets inspected; no full red/blue game-atlas gate or player-ID acceptance."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Metal retained; no game-scale metal-region glint counts."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "Static detail review, not a six-of-eight facings ready/hit test."
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_evaluated",
+      "pass": null,
+      "measured": null,
+      "reason": "No sprite atlas or carrier slots changed."
+    }
+  ],
+  "local_checks": {
+    "candidate_reopen": [
+      {
+        "team": "black",
+        "candidate_sha256": "3d7d2e1fa54cd3354f732254514ee90e3f538d1ded62ed0a6edce24ae3fb2b19",
+        "source_meshes_exact": 67,
+        "source_world_delta_m": 0,
+        "rig_fingerprint_delta": 0,
+        "unrelated_visible_objects": 18,
+        "unrelated_evaluated_drift_m": 0,
+        "derived_copies": 9,
+        "derived_evaluated_drift_m": 0,
+        "allowed_emblem_uv_max_error": 1.1920928955078125e-7,
+        "other_uvs_exact": true,
+        "coordinates_weights_topology_exact": true
+      },
+      {
+        "team": "red",
+        "candidate_sha256": "081462058e34e60d6f1769e8af12fec7430b23873e91e83eaa1474a7a708b8fa",
+        "source_meshes_exact": 67,
+        "source_world_delta_m": 0,
+        "rig_fingerprint_delta": 0,
+        "unrelated_visible_objects": 18,
+        "unrelated_evaluated_drift_m": 0,
+        "derived_copies": 9,
+        "derived_evaluated_drift_m": 0,
+        "allowed_emblem_uv_max_error": 1.1920928955078125e-7,
+        "other_uvs_exact": true,
+        "coordinates_weights_topology_exact": true
+      }
+    ],
+    "print_support": {
+      "sides_per_team": 4,
+      "glyph_foreground_samples_per_side": 29127,
+      "missing_samples": 0,
+      "kit_occluded_samples": 0,
+      "max_projection_error_m": 2.3693786316220944e-7,
+      "minimum_sampled_ink_to_kit_distance_m": 0.020072592422366142,
+      "scope": "Static sampled UV support and side-ray visibility only; not exhaustive edge, containment, contact, all-camera or motion proof."
+    },
+    "pixel_audit": {
+      "views": 18,
+      "native_formula_rgb_max_delta": 0,
+      "tint_alpha_max_delta": 0,
+      "zero_mask_rgb_max_delta": 0,
+      "matched_R10_camera_alpha_views": 16,
+      "matched_R10_alpha_max_delta": 0,
+      "new_unmatched_close_views": 2,
+      "per_team": [
+        {
+          "team": "black",
+          "views": [
+            {
+              "view": "construction_front",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "construction_left",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "construction_rear",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "construction_right",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "mounted_close",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": null
+            },
+            {
+              "view": "mounted_opposite",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "mounted_quarter",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "print_side",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "rear_quarter",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            }
+          ]
+        },
+        {
+          "team": "red",
+          "views": [
+            {
+              "view": "construction_front",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "construction_left",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "construction_rear",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "construction_right",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "mounted_close",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": null
+            },
+            {
+              "view": "mounted_opposite",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "mounted_quarter",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "print_side",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            },
+            {
+              "view": "rear_quarter",
+              "native_formula_rgb_delta": 0,
+              "tint_alpha_delta": 0,
+              "zero_mask_rgb_delta": 0,
+              "matched_R10_alpha_max_delta": 0
+            }
+          ]
+        }
+      ]
+    },
+    "tint_coverage": [
+      {
+        "team": "black",
+        "views": [
+          {
+            "view": "construction_front",
+            "team_pixels": 98378
+          },
+          {
+            "view": "construction_left",
+            "team_pixels": 187009
+          },
+          {
+            "view": "construction_rear",
+            "team_pixels": 93789
+          },
+          {
+            "view": "construction_right",
+            "team_pixels": 188070
+          },
+          {
+            "view": "mounted_close",
+            "team_pixels": 148087
+          },
+          {
+            "view": "mounted_opposite",
+            "team_pixels": 71574
+          },
+          {
+            "view": "mounted_quarter",
+            "team_pixels": 72614
+          },
+          {
+            "view": "print_side",
+            "team_pixels": 323958
+          },
+          {
+            "view": "rear_quarter",
+            "team_pixels": 282614
+          }
+        ]
+      },
+      {
+        "team": "red",
+        "views": [
+          {
+            "view": "construction_front",
+            "team_pixels": 98378
+          },
+          {
+            "view": "construction_left",
+            "team_pixels": 187009
+          },
+          {
+            "view": "construction_rear",
+            "team_pixels": 93789
+          },
+          {
+            "view": "construction_right",
+            "team_pixels": 188070
+          },
+          {
+            "view": "mounted_close",
+            "team_pixels": 148087
+          },
+          {
+            "view": "mounted_opposite",
+            "team_pixels": 71574
+          },
+          {
+            "view": "mounted_quarter",
+            "team_pixels": 72614
+          },
+          {
+            "view": "print_side",
+            "team_pixels": 323958
+          },
+          {
+            "view": "rear_quarter",
+            "team_pixels": 282614
+          }
+        ]
+      }
+    ],
+    "check_method_correction": "First hidden-original transform check used unevaluated local caches (up to 1.969 m apparent error) while rig delta was 0. Explicitly evaluating the same named originals in source and candidate yielded world, rig and evaluated-geometry deltas 0. No threshold weakening or candidate pose/geometry edit."
+  },
+  "private_proofs": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/inspection.json",
+      "role": "inspection",
+      "sha256": "84e5c0cd47d40438516b0a1e17005f0aaed72841dfb8943b640945ff6210e6d7",
+      "bytes": 32598
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/pixel_audit.json",
+      "role": "independent_pixel_audit",
+      "sha256": "62fdfc3d35213745c0329b3e833d0fafac3af448f7fdf21d216e7268296d5435",
+      "bytes": 4207
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/verify.json",
+      "role": "blender_verification",
+      "sha256": "b055a1ae1234f983b3bdb7843039136d70fdc2345f9ee9f2a207e700ab3a7c9f",
+      "bytes": 4317
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/black-a/tint_checks.json",
+      "role": "tint_verification",
+      "sha256": "0c98b634fc441b09d7eb21fb2110285cb0a4b6776475ed1bf76ff241b9b41fab",
+      "bytes": 3897
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/verify.json",
+      "role": "blender_verification",
+      "sha256": "f9a8c0bc9420888efdafddebf586aa11406459dd595c47c29dec03607ab5da47",
+      "bytes": 4315
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-barding-r11/red-a/tint_checks.json",
+      "role": "tint_verification",
+      "sha256": "0d8132e2ebf022a329dbbb9a1ee6408acf1b2f2a8253bd95fe4f0aea3dc986a4",
+      "bytes": 3895
+    }
+  ],
+  "rendered_views": [
+    {
+      "team": "black",
+      "view": "construction_front",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_construction_front.png",
+        "role": "neutral_beauty",
+        "sha256": "238238a97763113270bd948c56ca11a83782f5bd8ec2fdb9a68a933cc13b02af",
+        "bytes": 258624
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_construction_front.png",
+        "role": "cloth_mask",
+        "sha256": "0ef892b4525fa578a3ec75d75084f67a19ebc4a082a8dc4b2238029e0f80e48b",
+        "bytes": 67917
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/construction_front.png",
+        "role": "native_tinted",
+        "sha256": "877c151e0cb77464d99acfb5cba3d5be3ec4809fc5535b5778b7d53ff0d83ece",
+        "bytes": 194149
+      }
+    },
+    {
+      "team": "black",
+      "view": "construction_left",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_construction_left.png",
+        "role": "neutral_beauty",
+        "sha256": "b23a280daf61e6b833d93023d7cc5f3ed4ef0292c943fb0f367d075ab2cfe56a",
+        "bytes": 373375
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_construction_left.png",
+        "role": "cloth_mask",
+        "sha256": "6474dd7a620dec02edbcef251d97377aa6a17a85ab6ad1ee96439cf0dab0d35a",
+        "bytes": 78619
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/construction_left.png",
+        "role": "native_tinted",
+        "sha256": "c9168ba73e6b90776c69141dfcca2e0ed9ddbff95f4151ada781ba6ecf3f6f0e",
+        "bytes": 266353
+      }
+    },
+    {
+      "team": "black",
+      "view": "construction_rear",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_construction_rear.png",
+        "role": "neutral_beauty",
+        "sha256": "c5fcde7ea1c83f4eaa7b474043d704271a6baa0aa122a8cc254c263ffcbb6e78",
+        "bytes": 219516
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_construction_rear.png",
+        "role": "cloth_mask",
+        "sha256": "1008614f30aee9b501c8a168eebbb89091dbfaa6380a2fc7688a9913a7d0f134",
+        "bytes": 58331
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/construction_rear.png",
+        "role": "native_tinted",
+        "sha256": "3e75645242a145e5d776e0b45b01282c7748917387f9b8a1ce8a61ae699675b2",
+        "bytes": 158064
+      }
+    },
+    {
+      "team": "black",
+      "view": "construction_right",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_construction_right.png",
+        "role": "neutral_beauty",
+        "sha256": "69a646fb0144107d03e3371ce31209755f794cd493710521f86f4cd581deaac2",
+        "bytes": 407029
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_construction_right.png",
+        "role": "cloth_mask",
+        "sha256": "17b58e02b97d2881b52cad62b88454d7c1ede4152f838c58a7620d2f49f6c8f1",
+        "bytes": 74826
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/construction_right.png",
+        "role": "native_tinted",
+        "sha256": "36f274b56e9e5974a95d154b19e6e72f00e4bbaf700af269f07b0cfe46491387",
+        "bytes": 303586
+      }
+    },
+    {
+      "team": "black",
+      "view": "mounted_close",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_mounted_close.png",
+        "role": "neutral_beauty",
+        "sha256": "029e04566cd0864b5befec85caf7cf905a8707b3c70dd6dd4b7d65ecbbbe3dbf",
+        "bytes": 317421
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_mounted_close.png",
+        "role": "cloth_mask",
+        "sha256": "3abb4c204bb111464f0e3dcac9c44a8084fd8c888f681f398151524e6e976b9c",
+        "bytes": 83231
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/mounted_close.png",
+        "role": "native_tinted",
+        "sha256": "09e562a406d15309c83e6c143a36174afd2095163cce7a9647f9a9dac3ebde19",
+        "bytes": 231713
+      }
+    },
+    {
+      "team": "black",
+      "view": "mounted_opposite",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_mounted_opposite.png",
+        "role": "neutral_beauty",
+        "sha256": "71ea554a695d977a853cbe4c00265ec7f21e10d3020a2aee85ea1d4446961395",
+        "bytes": 193129
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_mounted_opposite.png",
+        "role": "cloth_mask",
+        "sha256": "580a6f0f40f5b9601672c34901448c74fc495794b0900d2b0d64337c8271e3dc",
+        "bytes": 61745
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/mounted_opposite.png",
+        "role": "native_tinted",
+        "sha256": "7b581ca90531e89518759c97c5671ae44a0cf61b4728b333b52907a82af0d610",
+        "bytes": 144383
+      }
+    },
+    {
+      "team": "black",
+      "view": "mounted_quarter",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_mounted_quarter.png",
+        "role": "neutral_beauty",
+        "sha256": "f6cd554c2c32b7a2d05aed3e6df33115c6d2e92a5cc50f3dd943ef55df8c6a3c",
+        "bytes": 179459
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_mounted_quarter.png",
+        "role": "cloth_mask",
+        "sha256": "a9c61ad3f1b3e5c2b4169564b9158bd2203bf3ac23ba1f8d7861e0f34bf3b73f",
+        "bytes": 59039
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/mounted_quarter.png",
+        "role": "native_tinted",
+        "sha256": "559f4bc141803ede8b4b82aa78a866c1e4c34c876f8c04e3ae15977efe948fba",
+        "bytes": 131236
+      }
+    },
+    {
+      "team": "black",
+      "view": "print_side",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_print_side.png",
+        "role": "neutral_beauty",
+        "sha256": "c98e10493d785aed16f3a3997b1b6e1030044d580533f3ab4eaa224e216b7553",
+        "bytes": 534910
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_print_side.png",
+        "role": "cloth_mask",
+        "sha256": "c3bba3e2853aaa4b13a96ece094594a7e0d1be51079c665bda10b65ba7fd6467",
+        "bytes": 83666
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/print_side.png",
+        "role": "native_tinted",
+        "sha256": "5f8f1c4da5e1f09b3b43a85bc3027db4bd9d78562b6f896b114d371243585f4d",
+        "bytes": 371108
+      }
+    },
+    {
+      "team": "black",
+      "view": "rear_quarter",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/neutral_rear_quarter.png",
+        "role": "neutral_beauty",
+        "sha256": "5f5bf68296fce344c9bd3457668460a9a804af25e89e5d9b9776416418dd3ac3",
+        "bytes": 535756
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/render/mask_rear_quarter.png",
+        "role": "cloth_mask",
+        "sha256": "90045cda84228466b7d5fa9fbc9328eec6bc9985fb17dbc11e717ba9bb9888a4",
+        "bytes": 84062
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/black-a/tinted/rear_quarter.png",
+        "role": "native_tinted",
+        "sha256": "ccfa8b120413b28c4c3d91cf1f30d70f086760a0dd6c7246ea8098ffaf29a6b3",
+        "bytes": 374001
+      }
+    },
+    {
+      "team": "red",
+      "view": "construction_front",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_construction_front.png",
+        "role": "neutral_beauty",
+        "sha256": "8b4bdd450290594ba1d357751989e6eb35a2002e341b6c386975fb6a2bd61e60",
+        "bytes": 266744
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_construction_front.png",
+        "role": "cloth_mask",
+        "sha256": "5c58db3f7216c9be42b00a0c04013aacc43826db2447a06a7b37b1e88b164cf6",
+        "bytes": 67913
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/construction_front.png",
+        "role": "native_tinted",
+        "sha256": "8a41bf4ab17ffcef4100ccf80b53083314b48c22757f76dd72b68103bb7241aa",
+        "bytes": 234761
+      }
+    },
+    {
+      "team": "red",
+      "view": "construction_left",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_construction_left.png",
+        "role": "neutral_beauty",
+        "sha256": "3161df6584238dfbd19af32e05c593ba50d6a73a671634b2543bb32104c196d3",
+        "bytes": 382791
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_construction_left.png",
+        "role": "cloth_mask",
+        "sha256": "5d3e37418424604f7d457c7e1f1570e73f63349ce0b89a246d5df5533c55b160",
+        "bytes": 78615
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/construction_left.png",
+        "role": "native_tinted",
+        "sha256": "ef0c5def7726e93d36a33626d1343f8402a82bdb9b95e95b63d5c4e21fe34e12",
+        "bytes": 322316
+      }
+    },
+    {
+      "team": "red",
+      "view": "construction_rear",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_construction_rear.png",
+        "role": "neutral_beauty",
+        "sha256": "53526449a223b2d6a9e178b2fd452b055885518af64f649910be051404b69036",
+        "bytes": 219236
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_construction_rear.png",
+        "role": "cloth_mask",
+        "sha256": "6513045653d25ebe5a936b966e8a19b2b47c6303404880cb94c46b61636cfa30",
+        "bytes": 58327
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/construction_rear.png",
+        "role": "native_tinted",
+        "sha256": "56a6f72358d949e22c482810ec0f8056c352330cee9fbf4e1f2ae47d8664183c",
+        "bytes": 187214
+      }
+    },
+    {
+      "team": "red",
+      "view": "construction_right",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_construction_right.png",
+        "role": "neutral_beauty",
+        "sha256": "569112cbe444eacef914c3f251ac31ac50d8e6d3b863c4626297a6fc3fbe09f4",
+        "bytes": 422675
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_construction_right.png",
+        "role": "cloth_mask",
+        "sha256": "2d144ffa9219bd2116ab846183dde0c30fd6624ce8bf53950ea4c75ec7042c1b",
+        "bytes": 74822
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/construction_right.png",
+        "role": "native_tinted",
+        "sha256": "7678f656490512f90903391b7bdbe0e77b9337f8cf9084c7e9ed227b026c9368",
+        "bytes": 371781
+      }
+    },
+    {
+      "team": "red",
+      "view": "mounted_close",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_mounted_close.png",
+        "role": "neutral_beauty",
+        "sha256": "5501100eaff5890a7ff8ee9dada81d2461849181ae8a7fcb2622d022271e8c90",
+        "bytes": 331056
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_mounted_close.png",
+        "role": "cloth_mask",
+        "sha256": "85c65daa80d5b6cc5fcdafdf9b10bf5b129c00e91b1770d4bcacd5f88f4d9c57",
+        "bytes": 83227
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/mounted_close.png",
+        "role": "native_tinted",
+        "sha256": "a50d73fcf0f3220932b375fe1bac845a0d19c2820a37d9bb1bbfa9d29cafb986",
+        "bytes": 290066
+      }
+    },
+    {
+      "team": "red",
+      "view": "mounted_opposite",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_mounted_opposite.png",
+        "role": "neutral_beauty",
+        "sha256": "2214296f8970e7fc3576451b3b63c4f6b7f0b19b0788746379104f65f425eacc",
+        "bytes": 201734
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_mounted_opposite.png",
+        "role": "cloth_mask",
+        "sha256": "46825414fd384426ca216381b4d548d681df4c1b59736525b00ca517b0cb038e",
+        "bytes": 61741
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/mounted_opposite.png",
+        "role": "native_tinted",
+        "sha256": "ef00febd16bdfea49f0bef5be984ac6f260f382f9a5ead4c3435b7ef6efeb8e8",
+        "bytes": 178588
+      }
+    },
+    {
+      "team": "red",
+      "view": "mounted_quarter",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_mounted_quarter.png",
+        "role": "neutral_beauty",
+        "sha256": "acbfc8c24385cb05244b455d45ee1f2666a728cde097ddca588aef5ce1ebbd93",
+        "bytes": 185875
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_mounted_quarter.png",
+        "role": "cloth_mask",
+        "sha256": "55bf7b7808de5fb6a97c87b25d655dab57d41d8585264a70c91e3929a21b0718",
+        "bytes": 59035
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/mounted_quarter.png",
+        "role": "native_tinted",
+        "sha256": "23a03b725599e6775da23b51a0f88ec605198250001f51ac132cf89c8288f06c",
+        "bytes": 160400
+      }
+    },
+    {
+      "team": "red",
+      "view": "print_side",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_print_side.png",
+        "role": "neutral_beauty",
+        "sha256": "231cb03d650aa9e38fd492f4dcd7d721e9a661588d052000b79a3e68c13ec040",
+        "bytes": 552045
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_print_side.png",
+        "role": "cloth_mask",
+        "sha256": "94eb73f47bd50f38a9c36dc5a4a136bd4c6ff48fa1b5dec4e4aa6429594e624d",
+        "bytes": 83662
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/print_side.png",
+        "role": "native_tinted",
+        "sha256": "a139ac6b95bc9960ef044f7ed67d45bd00941cddad7385ab72f70b47416df7b1",
+        "bytes": 459385
+      }
+    },
+    {
+      "team": "red",
+      "view": "rear_quarter",
+      "beauty": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/neutral_rear_quarter.png",
+        "role": "neutral_beauty",
+        "sha256": "3abd0da68e181cd9cfe835c975d9ea4ab7495880c5fad3ea06e72d3e7781ecd3",
+        "bytes": 534443
+      },
+      "mask": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/render/mask_rear_quarter.png",
+        "role": "cloth_mask",
+        "sha256": "68b1536b3a10930db4b0e3b6b692c77fa63caceeb980bc6406576cea65deca6f",
+        "bytes": 84058
+      },
+      "tint": {
+        "path_base": "private_scratch",
+        "path": "hospitaller-mounted-barding-r11/red-a/tinted/rear_quarter.png",
+        "role": "native_tinted",
+        "sha256": "f48f9b752009490abb96525070962e3478514c775c18dba691931c8f6a290c57",
+        "bytes": 447539
+      }
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Mounted_Hospitaller_R11_Palette.png",
+      "role": "inspected_author_sheet",
+      "sha256": "0cb9303ea853ded1a8ad285de9ab438d9078c6306cd49e71259b53d2e6eb7748",
+      "bytes": 597676,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Mounted_Hospitaller_R11_Turnaround.png",
+      "role": "inspected_author_sheet",
+      "sha256": "29f26d7d11f6f1d29be7aca62c052a26089b8e81fcdc75dfe9584bf4111aebad",
+      "bytes": 758100,
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Mounted_Orders_R11_Comparison.png",
+      "role": "inspected_author_sheet",
+      "sha256": "f5c5c013e814254ec3637d2e07873657717fdaa0400da907167e30297121cffd",
+      "bytes": 1100926,
+      "visually_inspected": true
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "verdict": null,
+  "deferred": [
+    "Author verdict on R11 palette",
+    "Complete riding anatomy, grips, boot and layered-kit contact gates",
+    "Gait, cloth simulation/bake and mounted actions",
+    "Game-scale sprites, mask acceptance, frame budgets and installation",
+    "Existing asset redistribution rights; not all-CC0 or release-cleared"
+  ],
+  "runtime_effect": "None; no atlas, install, game/Steam launch or desktop control."
+}
