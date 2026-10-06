@@ -20,6 +20,8 @@ acceptance is implied. Installed 0.1.3 retains the original kit.
 
 ## Templar Outfit R1, 2026-10-05
 
-State: PROPOSED. Author appearance verdict pending.
+State: 3D-APPROVED, shown starting-ready appearance only.
+Author: "Excellent". Candidate: 9e1e1f76cdcedc0614a78b1533be1154762ddfda.
 See templar_variant_r1/manifest.json and its matched Cycles/native-RGB previews.
 Complete animation-bank render, receipted deployment and live QA are pending.
+This verdict does not approve the new mounted/Jerusalem proposal or riding motion.

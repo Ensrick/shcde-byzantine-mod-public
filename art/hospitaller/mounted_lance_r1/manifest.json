@@ -1,0 +1,50 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "9e1e1f76cdcedc0614a78b1533be1154762ddfda",
+  "inputs": [
+    {"logical_input": "Templar R1 ready material-candidate.blend, private scratch, supplied by argument", "sha256": "2569075d08d69f3edacd1924148c6cf084e24b26b8273fba66e7de67b9b68aeb", "rights": "Existing purchased private donor; redistribution licence unresolved"},
+    {"path": "art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend", "sha256": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51", "rights": "Existing credited horse/tack; private local use; CC BY-NC-SA/CC BY conditions retained"},
+    {"path": "../shcde-military-orders/out/hospitaller-trial/hospitaller-cape-trial.blend", "sha256": "33a90ffdae59c865b3dfb8d6999162fa5a8af2b285bde30756c778b8def84b93", "scope": "Original posed fists and shield frame, read-only"},
+    {"path": "../ranger-sprite-prototype/output/team-color-audit/native-palette.json", "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"},
+    {"logical_input": "Author's latest Downloads/images.jpg, reference only, no pixels reused", "sha256": "53787c5f8e3da9c6840932fff0c21f8eaf6fb20b9b1a8f27d341277ed6f7d1f4"}
+  ],
+  "tools": ["art/hospitaller/mounted_lance_r1/settings.json", "art/hospitaller/mounted_lance_r1/build.py", "art/hospitaller/mounted_lance_r1/looks.py", "art/hospitaller/mounted_lance_r1/foot_jerusalem.py", "art/hospitaller/mounted_lance_r1/proof.py", "art/hospitaller/mounted_lance_r1/audit.py", "art/hospitaller/mounted_lance_r1/compose.py"],
+  "blender_version": "5.2.0 LTS",
+  "coverage": "One static mounted pose,21 beauty and4 unoccluded arm views; one unchanged foot pose,12 colour/view stills,2 comparisons and6 native renders",
+  "gates": [
+    {"name": "Bone integrity", "status": "pass for reopened static rider", "bones": 78, "rest_matrix_max_delta": 0, "posed_length_max_relative_delta": 0.000008261515701546429, "local_scale_max_delta": 0.00000035762786865234375},
+    {"name": "Prop intersections", "status": "pass for render-evaluated left-hand skin versus painted shield only", "hand_vertices": 134, "hand_triangles": 256, "board_triangles": 30, "crossing_pairs": 0, "projected_hand_coverage": 134, "front_intruding_vertices": 0, "known_bad": {"crossings": 61, "front_vertices": 14, "max_front_depth_m": 0.01428329525513302, "rejected": true}, "evaluation_note": "Unhide viewport-disabled render-visible objects; pre-fix identity-matrix zero counts were invalid"},
+    {"name": "Connected limbs", "status": "pass for static endpoints only", "connection_error_m": 0, "max_target_miss_m": 0.00000567759785060322},
+    {"name": "Foot pose/geometry preservation", "status": "pass for material-only foot candidate", "pose_matrix_max_delta": 0, "mesh_counts_unchanged": true, "before_after_alpha_max_delta": {"front": 0, "quarter": 0}},
+    {"name": "Input preservation", "status": "pass", "mounted_inputs": 4, "all_hashes_unchanged": true},
+    {"name": "Team-colour mask", "status": "visual proof only; not native atlas-mask gate", "palette_unchanged": true, "foot_colours": ["blue", "red", "black"], "native_size_foot_renders": 6},
+    {"name": "Wrist bend while gripping", "status": "not calibrated or passed for this rider", "forearm_hand_axis_degrees": [34.39154609376662, 39.56695459770912], "note": "Bone-axis angles are not clinical wrist angles; finger preservation is not anatomy certification"},
+    {"name": "Joint limits, knee/elbow direction, strain, grip enclosure, balance, ground/whole-kit/cloth contact", "status": "not certified; pending mounted pose/motion qualification"},
+    {"name": "Rotation spikes, loop seam, frame budget, game-scale strike readability", "status": "not applicable to static review; no animation or atlas"},
+    {"name": "Blown-out metal", "status": "visual only; metal-region pixel gate not run"},
+    {"name": "In-game acceptance", "status": "pending; no game launch, runtime change or installation"}
+  ],
+  "candidates": [
+    {"private_name": "trial-g/templar_red_mounted.blend", "sha256": "dc6c7b810455566b71e132add37663076d63aeb0f837b826a67548c1a1a44894"},
+    {"private_name": "trial-g/hospitaller_red_mounted.blend", "sha256": "e7495e4d05e9850bbee9ae18a5cab9eba5e5bb5f73b4a47a63ab227674f1cb5f"},
+    {"private_name": "trial-g/jerusalem_blue_mounted.blend", "sha256": "7162a971b4616724dd3068a56295a69e2d824c7c41e7ffcd841ac654a9863697"},
+    {"private_name": "jerusalem-foot-d/jerusalem_blue_foot.blend", "sha256": "353a71cb519f72d09415ef6e43b6050e19a2da2c0151baf1661f95e92122bba2"},
+    {"private_name": "jerusalem-foot-d/jerusalem_red_foot.blend", "sha256": "5c5bd28004c1f31985d52b5b23d6a36eec2a917f9d4bdcd4d93242697a7eb62f"},
+    {"private_name": "jerusalem-foot-d/jerusalem_black_foot.blend", "sha256": "40f51feb6763426420d2c9788463df9da907cd56d9b2aef6a4742dd050160b80"}
+  ],
+  "media": [
+    {"private_location": "Downloads/Jerusalem_Quartered_Team_Outfit_R1.png", "sha256": "66370e2a68ec22b2b2324d72ee454ac82f97aa4c21f5c1ca126ac56abb0069f1"},
+    {"private_location": "Downloads/Jerusalem_Quartered_Native_Size_R1.png", "sha256": "24c050c581e009527a99919b2411e70f1385f22b98bc65cef9fc87c99567f695"},
+    {"private_location": "Downloads/Jerusalem_Quartered_Before_After_R1.png", "sha256": "c28705b94ba45f479b04ffaaad4ba4902d6a66a83588f9b8cc7eb4b1d44a1cab"},
+    {"private_location": "Downloads/Mounted_Crusader_Lance_Shield_R1.png", "sha256": "e8c105ed32772acae7a9c40eaba4fa529b329e4849c0f25ed7448eabfa725571"},
+    {"private_location": "Downloads/Mounted_Crusader_Lance_Shield_R1_All_Angles.png", "sha256": "d4bc29462d9ef15f05cf19ffc66b54a38214e2de55e3d1847894177ff945be94"},
+    {"private_location": "Downloads/Mounted_Crusader_Arms_Diagnostic_R1.png", "sha256": "46dd80b8f3f7cbdab8220519c3ea9af653c55813523416c0eebd29e0f9b03d75"}
+  ],
+  "rounds_on_same_defect": 1,
+  "local_iteration_notes": "Seven internal mounted attempts: relative library path resolved before scene load; uniform shield depth replaced by palm-pivot width/height scaling; cape clamp replaced by continuous drape; original texture UVs and print masks isolated; final shield viewport visibility corrected. All21 alpha buffers match trial-f; at most5 RGB pixels/frame differ by one byte, cause unisolated; final sheets visually reinspected. One author-facing static proposal, not seven author animation revisions.",
+  "verdict": null,
+  "installed": false
+}

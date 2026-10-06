@@ -1,0 +1,5 @@
+- PROPOSED: separate lance/shield mounted fit on the shared horse; no on-foot or installed replacement.
+- Add split cloth-over-mail barding, two flank crosses per side and matching shield/pennon; retain source fists/palm binding.
+- Add cloth-bound quartered Jerusalem five-cross outfit, with native blue/red/black on-foot comparisons.
+- Checks: foot pose/alpha delta0;78 rest bones exact; max relative length error8.27e-6; hand/board crossings0; four inputs unchanged.
+- Deferred: author verdict, mounted anatomy/grip/cloth gates, riding actions/bakes, runtime choice, atlas and installation.
