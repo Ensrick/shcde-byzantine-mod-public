@@ -1,4 +1,8 @@
-# Sentinel R57 deaths, melee and arrow: PROPOSED 2026-10-05
+# Sentinel R57 deaths, melee and arrow: 3D-APPROVED 2026-10-06
+
+Author: "Both deaths look good, with the exception of the melee death having him appear to
+place the axe on the ground" (on e5095ba0); after the earlier axe drop (116184b7): "Good, C".
+Receipt: [approval.json](approval.json).
 
 Author, 2026-10-05: "Obviously he dies with the bow in hand when he dies from a bow and he
 dies with the axe and shield in hand in melee. That's how it works in the game." The unit

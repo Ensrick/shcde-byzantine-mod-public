@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-06",
+  "action": "Sentinel deaths R57: melee (axe and shield in hand) and arrow (bow in hand)",
+  "review": "review/deaths_r57",
+  "source_review_commits": {
+    "arrow": "e5095ba0",
+    "melee": "116184b7"
+  },
+  "author_words": [
+    "Both deaths look good, with the exception of the melee death having him appear to place the axe on the ground (on e5095ba0)",
+    "Good, C (on 116184b7, the axe falling from his hand at phase 7)"
+  ],
+  "status": "author_approved",
+  "scope": "Both unit-specific deaths from the Hoplite R4 forward and R2 arrow deaths: 24 phases at 75 ms, blood pool in phase 24, items dropped kinematically, hip quiver hung from its strap, Ground plane rendered as a holdout. Native save, sprites (which must keep the holdout floor), install and live acceptance separate."
+}

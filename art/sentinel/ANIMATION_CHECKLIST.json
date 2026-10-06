@@ -172,19 +172,25 @@
       "id": "death_arrow",
       "label": "Arrow death",
       "slots": "1176-1367",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "author_approved_3d",
       "historical_action": "Sentinel_Death_Arrow",
       "historical_evidence": "art/sentinel/deaths_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "R57 from the Hoplite deaths with the Sentinel kit; replaces the earlier draft.",
+      "review": "review/deaths_r57",
+      "approval": "review/deaths_r57/approval.json",
+      "author_words": "Both deaths look good, with the exception of the melee death having him appear to place the axe on the ground"
     },
     {
       "id": "death_melee",
       "label": "Melee death",
       "slots": "Melee-caused death blocks; mapping separate from number of authored motions",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "author_approved_3d",
       "historical_action": "Sentinel_Death_Forward",
       "historical_evidence": "art/sentinel/deaths_report.json",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "R57 from the Hoplite deaths with the Sentinel kit; replaces the earlier draft.",
+      "review": "review/deaths_r57",
+      "approval": "review/deaths_r57/approval.json",
+      "author_words": "Good, C"
     }
   ],
   "review_order": [
@@ -195,7 +201,7 @@
     "death_melee",
     "death_arrow"
   ],
-  "next_required_review": "death_melee",
+  "next_required_review": "dig_moat",
   "excluded": [
     {
       "date": "2026-10-05",
@@ -269,8 +275,8 @@
     "finding": "Pikeman clean backward collapse is bloodless and also selected by some melee/siege writers. Notes do not prove disease as its cause. Do not add a disease motion merely from this hypothesis."
   },
   "work_state": {
-    "status": "r51_approved_rest_mapped_to_r39_next_celebrate",
-    "review": "review/axe_chop_r51",
+    "status": "r57_deaths_approved_belt_axe_C_in_progress_dig_waits_on_hoplite_r19",
+    "review": "review/deaths_r57",
     "previous_handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md"
   }
 }
