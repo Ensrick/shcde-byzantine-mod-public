@@ -7,6 +7,11 @@ HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(HERE))
 import mantle_motion_r89 as recipe
 import teardrop_option_r90 as kite
 base=recipe.base;OUT=recipe.OUT;WORK=recipe.WORK
+# Optional R93 hooks: (selections,armor,armstates,rest_local,chest_transforms) ->
+# armour hull selections, and (enable,armor,armstates,clock) adding exact
+# colliders outside the input-fit hulls. None keeps the R89/R92 colliders.
+ARMOUR_SELECTIONS=None
+EXTRA_COLLIDERS=None
 
 def rigid(a,b):
     ac=a.mean(axis=0);bc=b.mean(axis=0);u,d,vt=np.linalg.svd((a-ac).T@(b-bc))
@@ -84,6 +89,7 @@ def main():
         'right_shoulder':np.flatnonzero((co[:,0]<-.145)&(co[:,2]>1.77)&(co[:,2]<2.075)),
         'hood_neck':np.flatnonzero((np.abs(co[:,0])<.18)&(co[:,2]>=2.025)&(co[:,2]<2.13)),
         'hood_head':np.flatnonzero((np.abs(co[:,0])<.18)&(co[:,2]>=2.13))}
+    if ARMOUR_SELECTIONS:selections=ARMOUR_SELECTIONS(selections,armor,armstates,co,transforms)
     for role,ids in selections.items():
         hull,rows=recipe.hull_copy(armor,armstates,list(ids),'BR_R89_Closed_'+role)
         recipe.keys(hull,rows,clock);enable(hull,role);closed.append(hull)
@@ -93,6 +99,7 @@ def main():
         ids=[v.index for v in original_arms.data.vertices if any(g.group==group.index and g.weight>.3 for g in v.groups)]
         hull,rows=recipe.hull_copy(arms,states(arms),ids,'BR_R89_Closed_UpperArm_'+side)
         recipe.keys(hull,rows,clock);enable(hull,'actual upper arm');closed.append(hull)
+    if EXTRA_COLLIDERS:EXTRA_COLLIDERS(enable,armor,armstates,clock)
     kite_fitting=None;kite_display=None
     if mode=='full':
         settings=json.loads((kite.OUT/'fitting_parameters.json').read_text())['chosen'];assert settings

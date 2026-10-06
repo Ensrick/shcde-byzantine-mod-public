@@ -1,0 +1,56 @@
+{
+  "variant": "add",
+  "moving_threshold_m": 0.03,
+  "arm_x_m": 0.12,
+  "moving_vertices": 2691,
+  "max_chest_relative_motion_m": 0.695545499635908,
+  "hulls": {
+    "torso": {
+      "vertices": 1867,
+      "max_rigid_residual_m": 0.2438214530360784
+    },
+    "left_shoulder": {
+      "vertices": 1137,
+      "max_rigid_residual_m": 0.17632514320810116
+    },
+    "right_shoulder": {
+      "vertices": 1226,
+      "max_rigid_residual_m": 0.29970634433564164
+    },
+    "hood_neck": {
+      "vertices": 976,
+      "max_rigid_residual_m": 0.09638910289620832
+    },
+    "hood_head": {
+      "vertices": 1934,
+      "max_rigid_residual_m": 0.04311126921604111
+    }
+  },
+  "r92_hulls": {
+    "torso": {
+      "vertices": 1867,
+      "max_rigid_residual_m": 0.2438214530360784
+    },
+    "left_shoulder": {
+      "vertices": 1137,
+      "max_rigid_residual_m": 0.17632514320810116
+    },
+    "right_shoulder": {
+      "vertices": 1226,
+      "max_rigid_residual_m": 0.29970634433564164
+    },
+    "hood_neck": {
+      "vertices": 976,
+      "max_rigid_residual_m": 0.09638910289620832
+    },
+    "hood_head": {
+      "vertices": 1934,
+      "max_rigid_residual_m": 0.04311126921604111
+    }
+  },
+  "arm_surface": {
+    "vertices": 2652,
+    "faces": 2180,
+    "max_rigid_residual_m": 0.5094231822422371
+  }
+}
