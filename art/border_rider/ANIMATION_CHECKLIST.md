@@ -37,7 +37,7 @@ in-game test. One command builds each cape action:
 | Standing shot, front-left | [R108](review/stand_front_left_r108/README.md) | Sent for review |
 | Relaxed idle / fidget | to do | |
 | Attentive / selected stance | to do | |
-| Riding / gallop movement | R109, in progress | |
+| Riding / gallop movement | [R109](review/cape_gallop_r109/README.md) | Sent for review |
 | Upper lance attack | to do | |
 | Low lance thrust | to do | |
 | Victory / cheer | to do | |
