@@ -1,6 +1,6 @@
 # R56 Cataphract melee: overhand blow, then an uppercut
 
-Status: **PROPOSED R56d** (Claude, 2026-10-06). Author review pending; not installed. R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
+Status: **PROPOSED R56e** (Claude, 2026-10-06). Author review pending; not installed. R56d REVISE (author: "You're not doing it correctly", revision e below); R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
 blows) stays the approved melee; R56 is an alternative.
 
 Author (2026-10-05, approving R55b): "Excellent, how about an uppercut attack?"
@@ -97,3 +97,40 @@ Author on R56c (174684b8), 2026-10-06: "Now his wrist isn't rotated correctly".
 - Mace head path unchanged in shape: ~1.0 m hanging (44-52), 1.46 (60), 2.17 at contact (64), 2.88 (68).
 - Hand close-ups (probe_d/sheet.jpg, frames 48-66, two angles + side). All 72 frames (full_d_checks.json): guard
   at the widened bounds passes; 0 mace, hand or cape intersections; plume resting contact as in the approved idle.
+
+## Revision e (forearm turn, lean out of the saddle)
+
+Author on R56d (65edcd2b), 2026-10-06: "The wrist has to be turned, in the forearm there are two bones that pass
+around eachouther and the wrist can tilt far forward thus allowing a swing from below to rise almost vertically while
+making the weapon come from the opposite direction. You're not doing it correctly. He can also lean to the right and
+lower his right shoulder to allow his swing to follow the necessary trajectory for an uppercut."
+
+- **What R56d did (renders):** forearm roll held at 0, so the mace head pointed forward like a lance through the low
+  part (frames 56-62) and then tipped up; nothing came from behind or below.
+- **Motion now:** the arm drops after hit 1 (frame 42), swings back, and the mace head trails down and back behind the
+  fist (50: head 0.56 m behind the fist; 57: lowest point, 0.83 m off the ground, beside the horse's belly, outside the
+  knee). Through the rise the forearm rolls from fully turned up (+80, supinated, with the upper arm turned out) back
+  to +25 at contact while the wrist stays tilted fully forward (30 ulnar). The head swings under and comes up from
+  below: 1.29 m (61), 1.71 (62), 2.18 (63), 2.43 m at contact (64). Over the last three frames it rises 1.14 m while
+  moving less than 0.1 m forward or back.
+- **Lean:** a pelvis roll in the saddle (new 5th torso value, up to 15 deg; the thighs are counter-rotated so the
+  legs stay put), spine lean up to 32 deg and a lowered right collarbone (4th value, up to 18 deg). At the bottom
+  the right shoulder is 12 cm further out and 20 cm lower than at contact. The low part of the swing runs in a plane
+  tilted out 20-22 deg (`stroke()` now takes a plane `(yaw, roll)`), so the fist passes outside the knee (the boot
+  and knee reach 0.47 m right of centre).
+- **Grip targets** are now `(g, tau)`: the mace g deg off the forearm, with the thumb side turned tau deg from forward
+  toward out (drop 45, backswing 160, under 165, rising 120). Solved: backswing and under at the forearm-roll and
+  upper-arm-rotation limits, 3.3 and 7.9 deg short of the trailing target; the other keys are within 3 deg and 4 mm.
+- **Probes:** e4 (pronated backswing from the reach map) passed the thumb inward at the bottom, putting the mace into
+  the horse and barding at frames 42-52 and the forearm in the chest outline. e5 (thumb out at the bottom) had no
+  contact, but the mace stuck out sideways instead of hanging under. e7 put the shaft on the right knee at frames
+  40-43; the drop key was moved out.
+- **Still visible:** while the forearm turns, the mace passes level out to the side for 2-3 frames (44-46 on the
+  draw-back, 60 on the rise).
+- **Cloth** (cape_r56e: margin 50 mm, friction 0.6, goal 0.003; plume_r56e: damping 0.10): cape seam 16.0 mm, hem
+  36-61 deg, 95th-percentile edge 1.3 % over rest, worst 25 %, at least 50 mm above the lamellar top; plume seam
+  under 0.01 mm, trailing back on every frame.
+- **Checks:** all 72 frames (full_e_checks.json), plus 36 each from the right and rear-right runs: arm guard at the
+  widened bounds passes; 0 mace, hand or cape intersections. The plume rests on the dome as in the approved idle
+  (7-18 pairs). Forearm close-ups: probe_e8_hands (frames 46-64, two angles). The agent inspected the timelines;
+  it did not watch animated playback.

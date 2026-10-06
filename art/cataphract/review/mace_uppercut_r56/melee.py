@@ -105,21 +105,40 @@ KEYS = [  # frame, name, plane, upper, fore, grip (deg off the forearm, in-plane
     # stays; the change is the upswing: the wrist turns the mace head up as the arm comes forward and in.
     # R55b's own curve at frame 34 (r55b_frame34.json), so the approved blow keeps its path through 28-31.
     (34, 'settle',   0, 0, 0,      0,                 (6.9120, 6.3520, 12.3440), (8.6720, -12.3360)),
-    # R56c: underhand uppercut with the wider forearm roll and wrist: the mace hangs pointing down from under at
-    # the bottom (elbow kept out from the hip), swings forward and rolls up steeply through contact in front of the
-    # horse, finishing nearly vertical.
-    # Probe c1: at plane 70 the hanging shaft ran through the right shin/knee (72-360 pairs, frames 38-49) and the
-    # forearm skimmed the side: the low position moves out from the leg and the hanging mace angles out.
-    (40, 'draw',     85, -68, -60, (.55, .25, -.80),   (-4, 8, 8),    (10, -10)),
-    (52, 'low',      85, -65, -58, (.45, .40, -.80),   (-6, 12, 10),  (8, -12)),
-    (58, 'scoop',    55, -62, -50, (.40, .78, -.48),   (4, 8, 8),     (8, -10)),
-    (64, 'uppercut', 25, -40, -25, (.20, .65, .73),    (12, 2, 2),    (6, -4)),
-    (68, 'finish',   20, 0, 60,    (.10, .10, .99),    (14, -2, -6),  (4, 6)),
+    # R56e: he leans out of the saddle (5th torso value: pelvis roll, legs held) and through the spine, right
+    # collarbone lowered (4th value); the low part of the swing runs in a plane tilted out 20 deg about the forward
+    # line, so the fist passes outside the right knee (leg out to x -0.47 m). Grip (g, tau): g deg off the forearm
+    # (wrist tilted toward the forearm line, ulnar), thumb side turned tau deg from forward/up toward out. The mace
+    # head trails down and back behind the fist (tau 160-165: supinated, upper arm turned out) through the backswing
+    # and the pass under, then the forearm rolls (pronates) through thumb-out (tau 100) to thumb-up at contact, so the
+    # head comes from behind and below and rises nearly vertically in front of the horse.
+    # Probe e4: the pronated route (reach map backswing) passed the thumb inward at the bottom: mace head into the
+    # horse and barding (frames 42-52), forearm in the chest outline. Probe e5 (tau 100 at the bottom): no contact,
+    # but the mace stuck out sideways (head 1.1 m right of the horse at shoulder height), not hanging under.
+    # Probe e6: from the rebound the mace swung out level to the side (head 1.25 m right at shoulder height, frames
+    # 38-46) while the forearm turned. 'drop': the arm falls first, the head lagging forward-down by the horse's
+    # shoulder, so the turn to trailing happens with the mace hanging low. Probe e7 (tau 20): shaft on the right
+    # knee, frames 40-43; tau 45 and the plane tilted out 22.
+    (42, 'drop',      (5, 22),  -80, -70,   (42, 45),      (-8, 18, 8, 8, 6), (8, -14)),
+    (50, 'backswing', (0, 22),  -120, -110, (42, 160),     (-12, 28, 6, 15, 12), (8, -15)),
+    (57, 'under',     (5, 20),  -95, -85,   (40, 165),     (-4, 30, 8, 18, 15), (8, -12)),
+    (61, 'rising',    (10, 15), -40, -25,   (42, 120),     (4, 18, 4, 10, 8), (6, -4)),
+    (64, 'uppercut',  15, -30, -8,   (.05, .30, .95),   (10, 8, -2, 0), (6, 5)),
+    (68, 'finish',    15, 0, 70,     (.05, -.40, .91),  (12, 0, -8, 0), (4, 8)),
 ]
 def stroke(plane, upper, fore, grip=GRIP):
-    a = Vector((-math.sin(math.radians(plane)), -math.cos(math.radians(plane)), 0)); up = Vector((0, 0, 1))
+    """plane = yaw (turned out to the right) or (yaw, roll): roll tilts the plane's bottom out to the right about
+    its forward line (R56e: the arm swings beside the horse, not straight down through the leg). grip = deg off the
+    forearm in the plane, an (R,F,U) mace direction, or (g, tau): g deg off the forearm toward a thumb side turned
+    tau deg from the plane's forward/up side toward its outer side (tau 90 = thumb out, 180 = thumb back/down)."""
+    yaw, roll = (math.radians(x) for x in (plane if isinstance(plane, (tuple, list)) else (plane, 0)))
+    a = seat_vec(math.sin(yaw), math.cos(yaw), 0); up = seat_vec(-math.sin(roll) * math.cos(yaw), math.sin(roll) * math.sin(yaw), math.cos(roll))
+    out = seat_vec(math.cos(yaw) * math.cos(roll), -math.sin(yaw) * math.cos(roll), math.sin(roll))
     d = lambda ang: a * math.cos(math.radians(ang)) + up * math.sin(math.radians(ang))
-    mace_dir = seat_vec(*grip).normalized() if isinstance(grip, (tuple, list)) else d(fore + grip)
+    if isinstance(grip, (tuple, list)) and len(grip) == 2:
+        g, tau = (math.radians(x) for x in grip)
+        side = d(fore + 90) * math.cos(tau) + out * math.sin(tau); mace_dir = (d(fore) * math.cos(g) + side * math.sin(g)).normalized()
+    else: mace_dir = seat_vec(*grip).normalized() if isinstance(grip, (tuple, list)) else d(fore + grip)
     return d(upper) * UPPER, d(upper) * UPPER + d(fore) * FORE, mace_dir
 
 def apply_body(f, torso, head):
@@ -132,12 +151,25 @@ def apply_body(f, torso, head):
         if n not in ctl.values(): rig.pose.bones[n].matrix_basis = m
     bpy.context.view_layer.update()
     steady = seat.to_quaternion().inverted(); counter = Quaternion().slerp(steady, br.STEADY)
-    yaw, side, pitch = (math.radians(a) for a in torso)
+    clav = math.radians(torso[3]) if len(torso) > 3 else 0.0
+    hip = math.radians(torso[4]) if len(torso) > 4 else 0.0
+    if hip:                                    # R56e: lean out of the saddle (pelvis rolls right), legs held where they were
+        hq = seat.to_quaternion() @ Quaternion(Vector((0, -1, 0)), hip) @ seat.to_quaternion().inverted()
+        for n, dq in [('pelvis', hq), ('thigh_r', hq.inverted()), ('thigh_l', hq.inverted())]:
+            b = rig.pose.bones[n]; rot = (rig.matrix_world @ b.matrix).to_quaternion()
+            loc, q, sc = base[n].decompose(); b.matrix_basis = Matrix.LocRotScale(loc, q @ (rot.inverted() @ dq @ rot), sc)
+            bpy.context.view_layer.update()
+    yaw, side, pitch = (math.radians(a) for a in torso[:3])
     turn = Quaternion(Vector((0, 0, 1)), yaw) @ Quaternion(Vector((0, -1, 0)), side) @ Quaternion(Vector((1, 0, 0)), pitch)
     delta = seat.to_quaternion() @ turn @ seat.to_quaternion().inverted() @ counter
     for n, w in [('spine_01', .30), ('spine_02', .35), ('spine_03', .35)]:
         b = rig.pose.bones[n]; rot = (rig.matrix_world @ b.matrix).to_quaternion()
         loc, q, sc = base[n].decompose(); b.matrix_basis = Matrix.LocRotScale(loc, q @ (rot.inverted() @ Quaternion().slerp(delta, w) @ rot), sc)
+        bpy.context.view_layer.update()
+    if clav:                                   # right collarbone drop: lateral end down about the seat's forward axis
+        b = rig.pose.bones['clavicle_r']; rot = (rig.matrix_world @ b.matrix).to_quaternion()
+        dq = seat.to_quaternion() @ Quaternion(Vector((0, -1, 0)), clav) @ seat.to_quaternion().inverted()
+        loc, q, sc = base['clavicle_r'].decompose(); b.matrix_basis = Matrix.LocRotScale(loc, q @ (rot.inverted() @ dq @ rot), sc)
         bpy.context.view_layer.update()
     hd_now = (rig.matrix_world @ rig.pose.bones['Head'].matrix).to_quaternion()
     keep = world0['Head'].to_quaternion() @ hd_now.inverted()            # back to the rest gaze
@@ -176,7 +208,14 @@ EXTRA_STARTS = []   # every solved/copied key so far + the rest pose: several ba
 # R56d, author 2026-10-06: "Now his wrist isn't rotated correctly". R56c's solve rolled the forearm to -80 (pronated,
 # palm back/down: negative Twist turns the thumb-side mace inward, axes probe). An underhand swing is supinated:
 # palm forward, turning up as it rises. The uppercut keys keep forearm roll on that side.
-TWIST_RANGE = {'draw': (0, 80), 'low': (0, 80), 'scoop': (0, 80), 'uppercut': (0, 80), 'finish': (0, 80)}
+# R56e, author 2026-10-06: "The wrist has to be turned, in the forearm there are two bones that pass around each
+# other and the wrist can tilt far forward thus allowing a swing from below to rise almost vertically while making
+# the weapon come from the opposite direction ... He can also lean to the right and lower his right shoulder to allow
+# his swing to follow the necessary trajectory for an uppercut." The pronated route (reach map: arm swung back behind
+# the hip, roll -20, wrist flexion 35, ulnar 30) passes the thumb inward at the bottom and puts the mace in the horse
+# (probe e4). So the turn stays on the supinated side: fully turned up (+80, upper arm turned out) while the head trails
+# down and back, rolling back toward +25 as the head comes up from under to the contact.
+TWIST_RANGE = {'drop': (-20, 80), 'backswing': (20, 80), 'under': (20, 80), 'rising': (0, 80), 'uppercut': (0, 80), 'finish': (0, 80)}
 KEY_NAME = [None]
 def solve_key(seat, plane, upper, fore, grip, start):
     S = rig.matrix_world @ rig.pose.bones['upperarm_r'].head      # current shoulder, after the torso pose
@@ -260,6 +299,26 @@ def palm_frame(seat):
     normal = fingers.cross(across).normalized()
     to_seat = lambda v: (lambda w: (round(-w.x, 2), round(-w.y, 2), round(w.z, 2)))(seat.inverted().to_3x3() @ v)
     return {'palm_normal_RFU': to_seat(normal), 'thumb_side_RFU': to_seat(across), 'fingers_RFU': to_seat(fingers)}
+if MODE == 'reach':
+    # Reachable mace directions at the bottom key's arm placement: sweep upper-arm rotation (Proximal Y), forearm roll
+    # and wrist (End X flexion, End Z side tilt) with the upper arm / elbow held at the key's solved values.
+    fast(True); keys_ = {k['name']: k for k in json.loads((H / 'keys.json').read_text(encoding='utf-8'))['keys']}
+    k = keys_[OPT.get('key', 'low')]; seat = apply_body(k['frame'], k['torso'], k['head']); base_v = np.array(k['controls'])
+    rows = []
+    for py_ in range(-75, 76, 25):
+        for tw in range(-80, 81, 20):
+            for ex in (-70, -35, 0, 35, 70):
+                for ez in (-20, 5, 30):
+                    v = base_v.copy(); v[1] = py_; v[4] = tw; v[5] = ex; v[6] = ez; set_arm(clamp(v))
+                    p_, d = hand_state(); dl = seat.inverted().to_3x3() @ d; pf = palm_frame(seat)
+                    rows.append({'prox_y': py_, 'twist': tw, 'flex': ex, 'tilt': ez, 'hand': [round(x, 3) for x in (seat.inverted() @ p_)],
+                                 'mace_RFU': [round(-dl.x, 2), round(-dl.y, 2), round(dl.z, 2)], **pf})
+    (H / f"reach_{OPT.get('key', 'low')}.json").write_text(json.dumps(rows), encoding='utf-8')
+    down_back = sorted(rows, key=lambda r: -(-r['mace_RFU'][1] * .45 - r['mace_RFU'][2] * .89))[:8]
+    for r in down_back: print('## reach down-back', r, flush=True)
+    down_fwd = sorted(rows, key=lambda r: -(r['mace_RFU'][1] * .4 - r['mace_RFU'][2] * .9))[:4]
+    for r in down_fwd: print('## reach down-forward', r, flush=True)
+    fast(False); sys.exit(0)
 if MODE == 'palm':
     fast(True); keys_ = json.loads((H / 'keys.json').read_text(encoding='utf-8'))['keys']
     seat = apply_body(0, (0, 0, 0), (0, 0, 0)); rc = rest_controls(); set_arm(rc)
@@ -275,6 +334,10 @@ if MODE == 'solve':
     KEEP = ('chamber', 'release', 'over', 'impact', 'follow')     # R55b's approved blow 1
     for frame, name, plane, upper, fore, grip, torso, head in KEYS:
         seat = apply_body(frame, torso, head)
+        if isinstance(grip, dict):            # explicit, previously verified control values (reach map)
+            v = np.array(grip['controls']); start = v; EXTRA_STARTS.append(v.copy())
+            solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, 'copied_from': 'reach_low.json'})
+            print('## key', name, 'explicit controls from the reach map', flush=True); continue
         if name == 'settle':
             v = np.array(json.loads((H / 'r55b_frame34.json').read_text(encoding='utf-8'))['controls'])
             start = np.array(approved['follow']['controls'])   # warm start for the uppercut keys (probe 2 converged from here)
@@ -286,8 +349,12 @@ if MODE == 'solve':
             solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, 'copied_from': 'mace_swing_r55/keys.json (R55b, approved)'}); EXTRA_STARTS.append(v.copy())
             print('## key', name, 'copied from approved R55b', flush=True); continue
         KEY_NAME[0] = name
-        if name in TWIST_RANGE:                # supinated starts for the underhand keys
-            for s in list(EXTRA_STARTS): q = s.copy(); q[4] = 40; EXTRA_STARTS.append(q)
+        if name in TWIST_RANGE:                # starts across upper-arm rotation, forearm roll and wrist (reach map)
+            base_s = list(EXTRA_STARTS)[-3:]
+            for s in base_s:
+                for py_ in (-50, -25, 25, 50):
+                    for tw in (-20, 20, 50, 80):
+                        q = s.copy(); q[1] = py_; q[4] = tw; q[5] = 35; q[6] = 30; EXTRA_STARTS.append(q)
         v, err = solve_key(seat, plane, upper, fore, grip, start); start = v; EXTRA_STARTS.append(v.copy())
         solved.append({'frame': frame, 'name': name, 'controls': [float(x) for x in v], 'torso': torso, 'head': head, **err})
         print('## key', name, json.dumps({k: round(float(x), 3) for k, x in err.items()}), [round(float(x), 1) for x in v], flush=True)
@@ -296,7 +363,7 @@ if MODE == 'solve':
     sys.exit(0)
 
 keys = json.loads((H / 'keys.json').read_text(encoding='utf-8'))['keys']
-CTRL = [(k['frame'], k['controls']) for k in keys]; TORSO = [(k['frame'], k['torso']) for k in keys]; HEAD = [(k['frame'], k['head']) for k in keys]
+CTRL = [(k['frame'], k['controls']) for k in keys]; TORSO = [(k['frame'], list(k['torso']) + [0] * (5 - len(k['torso']))) for k in keys]; HEAD = [(k['frame'], k['head']) for k in keys]
 
 CLOTH = None
 if 'cloth' in OPT:
