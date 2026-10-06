@@ -10,10 +10,12 @@ sc = bpy.context.scene
 out = Path(bpy.data.filepath).parent / 'body_preview'; out.mkdir(exist_ok=True)
 args = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 first = int(args[0]) if args else 145
+count = int(args[1]) if len(args) > 1 else 8          # frames rendered
+step = int(args[2]) if len(args) > 2 else 3
 for o in bpy.data.objects:
     for m in o.modifiers:
         if m.type == 'CLOTH': m.show_viewport = False; m.show_render = False
-cloth_like = ('IB_R85_Cape', 'IB_R84_Native_', 'IB_R84_Conforming', 'IB_R84_Pendant', 'IB_R45_Conforming')
+cloth_like = ('IB_R85_Cape', 'IB_R84_Native_', 'IB_R84_Conforming', 'IB_R84_Pendant', 'IB_R45_Conforming', 'IB_R90_Death_Arrow_RB', 'IB_R90_Death_Melee_RB')
 for o in bpy.data.objects:
     if o.name.startswith(cloth_like): o.hide_render = True
 sc.render.engine = 'BLENDER_WORKBENCH'
@@ -23,7 +25,7 @@ cam_data = bpy.data.cameras.new('R86_preview'); cam = bpy.data.objects.new('R86_
 cam_data.type = 'ORTHO'; cam_data.ortho_scale = 3.2; sc.camera = cam
 views = {'front': (0, -1, 0), 'left': (1, 0, 0), 'rear': (0, 1, 0), 'game': (0.0, -math.cos(math.radians(30)), math.sin(math.radians(30)))}
 target = Vector((0.15, 0.0, 1.25))
-for f in range(first, first + 24, 3):
+for f in range(first, first + count * step, step):
     sc.frame_set(f)
     for name, d in views.items():
         d = Vector(d).normalized(); cam.location = target + d * 8

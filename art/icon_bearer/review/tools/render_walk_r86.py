@@ -40,22 +40,36 @@ if not gpu: scene.cycles.device = 'CPU'
 print('## R86 Cycles', scene.cycles.device, [d.name for d in gpu], flush=True)
 scene.render.resolution_x = 384; scene.render.resolution_y = 512; scene.render.resolution_percentage = 100
 VIEWS = [('quarter', -35, 8), ('side', -90, 4), ('rear', 160, 8), ('game', -35, 30)]
+WIDE = '--wide' in sys.argv            # deaths: frame the corpse and the dropped standard where they come to rest
+TARGET, ORTHO = Vector((.12, -.02, 1.50)), 3.6
+if WIDE:
+    scene.frame_set(scene.frame_end); bpy.context.view_layer.update()
+    std = bpy.data.objects['IB_Icon_Standard']; zs = [v.co.z for v in std.data.vertices]
+    pts = [std.matrix_world @ Vector((0, 0, min(zs))), std.matrix_world @ Vector((0, 0, max(zs)))]
+    pts += [rig.matrix_world @ rig.pose.bones[b].head for b in ('Head', 'pelvis', 'foot_l', 'foot_r', 'hand_l', 'hand_r')] + [Vector((0, 0, 0))]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts))); hi = Vector((max(p.x for p in pts), max(p.y for p in pts)))
+    TARGET = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, 0.55)); ORTHO = max(hi.x - lo.x, hi.y - lo.y) + 1.4
+    VIEWS = [('quarter', -35, 28), ('side', -90, 18), ('rear', 160, 28), ('game', -35, 30)]
 def camera(az, elev):
-    target = Vector((.12, -.02, 1.50)); a, e = math.radians(az), math.radians(elev)
+    target = TARGET; a, e = math.radians(az), math.radians(elev)
     scene.camera.location = target + 12 * Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
     scene.camera.rotation_euler = (target - scene.camera.location).to_track_quat('-Z', 'Y').to_euler()
-    scene.camera.data.type = 'ORTHO'; scene.camera.data.ortho_scale = 3.6
+    scene.camera.data.type = 'ORTHO'; scene.camera.data.ortho_scale = ORTHO
 a0, a1 = rep['frames']['review_cycle']
 STEP = next((int(x.split('=', 1)[1]) for x in sys.argv if x.startswith('--step=')), 1)   # every Nth frame (long idles)
 frames = list(range(a0, a1, STEP))
 if '--probe' in sys.argv: frames = frames[::6]
-FR = OUT / ('probe' if '--probe' in sys.argv else 'frames'); FR.mkdir(exist_ok=True)
+PHASES = '--phases' in sys.argv        # one-shot: the 24 sprite phases at their exact (fractional) frames
+if PHASES:
+    frames = json.loads((OUT / 'body_receipt.json').read_text())['frames']['phase_frames']
+    VIEWS = [v for v in VIEWS if v[0] in ('game', 'quarter')]
+FR = OUT / ('probe' if '--probe' in sys.argv else ('phases' if PHASES else 'frames')); FR.mkdir(exist_ok=True)
 for view, az, elev in VIEWS:
     camera(az, elev)
     for i, f in enumerate(frames):
-        scene.frame_set(f); bpy.context.view_layer.update()
+        scene.frame_set(int(math.floor(f)), subframe=f % 1); bpy.context.view_layer.update()
         scene.render.filepath = str(FR / f'{view}_{i:03}.png'); bpy.ops.render.render(write_still=True)
     print('## R86 rendered', view, flush=True)
-(OUT / ('render_probe.json' if '--probe' in sys.argv else 'render_receipt.json')).write_text(json.dumps({
-    'candidate_sha256': rep['candidate_sha256'], 'frames': frames, 'fps': 30, 'step': STEP, 'views': {v: [az, el] for v, az, el in VIEWS},
+(OUT / ('render_probe.json' if '--probe' in sys.argv else ('render_phases.json' if PHASES else 'render_receipt.json'))).write_text(json.dumps({
+    'candidate_sha256': rep['candidate_sha256'], 'frames': frames, 'fps': 30, 'step': STEP, 'wide': WIDE, 'target': list(TARGET), 'ortho': ORTHO, 'phases': PHASES, 'views': {v: [az, el] for v, az, el in VIEWS},
     'method': 'Cycles 8 samples, denoised, fixed seed; source production lights/materials, red team tint. Native cloth caches; no painted or generated motion.'}, indent=1))

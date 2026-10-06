@@ -32,6 +32,12 @@ CAPE_HEADWIND = '--cape-headwind' in sys.argv
 CAPE_AIR = next((float(a.split('=', 1)[1]) for a in sys.argv if a.startswith('--cape-air=')), 1.0)
 # --cape-scabbard-collider: the actual scabbard surface joins the cape's colliders (the run swings it into the cape)
 CAPE_SCABBARD = '--cape-scabbard-collider' in sys.argv
+# --ground-collider: the ground joins the cape's and the banners' colliders (deaths lay them on the floor);
+# the banners also get the five body colliders, as a falling standard can land on him.
+GROUND = '--ground-collider' in sys.argv
+# --settle-drag: the accepted R85W recovery drag (air 1 -> 12, eased) for one-shot deaths, from phase 18 (he lands)
+# to phase 24, held after: velocity damping only, so the cape comes to rest on the corpse instead of rippling on.
+SETTLE = '--settle-drag' in sys.argv
 body = json.loads((OUT / 'body_receipt.json').read_text())
 assert Path(bpy.data.filepath).resolve() == INPUT.resolve() and sha(INPUT) == body['body_sha256'] and not FINAL.exists()
 sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
@@ -92,10 +98,30 @@ assert cape.matrix_world == Matrix.Identity(4) and cape.parent is None
 cm = next(m for m in cape.modifiers if m.type == 'CLOTH'); copy_settings(Wm.settings, cm.settings); copy_settings(Wm.collision_settings, cm.collision_settings)
 cm.settings.air_damping = CAPE_AIR                           # Cotton 1 unless --cape-air; R85W's recovery drag key not copied
 if CAPE_HEADWIND: cm.settings.effector_weights.collection = bpy.data.collections['IB_R84_Only_Steady_Headwind']
-if CAPE_SCABBARD:
-    body5 = cm.collision_settings.collection
+if SETTLE:
+    pf = body['frames']['phase_frames']; s0, s1 = pf[17], pf[23]; akeys = []
+    for f in range(1, END + 1):
+        u = min(1.0, max(0.0, (f - s0) / (s1 - s0))); u = u * u * (3 - 2 * u); akeys.extend((f, CAPE_AIR + (12.0 - CAPE_AIR) * u))
+    ib.b1.ac.write_keys(PFX + 'Cape_Settle_Drag', cape, {(cm.settings.path_from_id('air_damping'), 0): akeys}).use_fake_user = True
+def ground_collider():
+    g = bpy.data.objects.get(PFX + 'Collider_Ground')
+    if g: return g
+    # A closed 20 x 20 x 0.4 m box, top face at the floor (the render Ground plane is thin and too small: cloth went
+    # through it, .bak r90/r90b).
+    import bmesh
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0); me = bpy.data.meshes.new(PFX + 'Collider_Ground'); bm.to_mesh(me); bm.free()
+    g = bpy.data.objects.new(PFX + 'Collider_Ground', me); sc.collection.objects.link(g)
+    g.scale = (20.0, 20.0, 0.4); g.location = (0.0, 0.0, ib.b1.GROUND_Z - 0.2); g.hide_render = True; g['collision_source'] = 'floor box at GROUND_Z'
+    g.modifiers.new('Ground collision', 'COLLISION'); g.collision.thickness_outer = .004; g.collision.thickness_inner = .02
+    g.collision.cloth_friction = 2.0; g.collision.use_culling = False; g.collision.use_normal = False
+    return g
+body5 = cm.collision_settings.collection
+if CAPE_SCABBARD or GROUND:
     coll = bpy.data.collections.new(PFX + 'Cape_Colliders'); sc.collection.children.link(coll)
     for o in body5.objects: coll.objects.link(o)
+    if GROUND: coll.objects.link(ground_collider())
+    cm.collision_settings.collection = coll
+if CAPE_SCABBARD:
     srcs = bpy.data.objects['IB_Scabbard']; col = srcs.copy(); col.data = srcs.data.copy(); col.name = PFX + 'Collider_IB_Scabbard'
     coll.objects.link(col); col.animation_data_clear(); col.hide_render = True; col['collision_source'] = 'IB_Scabbard'
     col.matrix_world = srcs.matrix_world.copy()
@@ -126,6 +152,12 @@ for name, numbers in [('IB_Banner', [2, 3, 4]), ('IB_Standard_Side_Cloth_Left', 
     src = bpy.data.objects['IB_R84_Native_' + name]; sm = next(m for m in src.modifiers if m.type == 'CLOTH')
     o = fresh_copy(src, PFX + name); m = next(a for a in o.modifiers if a.type == 'CLOTH')
     copy_settings(sm.settings, m.settings); copy_settings(sm.collision_settings, m.collision_settings)
+    if GROUND:
+        bc = bpy.data.collections.get(PFX + 'Banner_Colliders')
+        if bc is None:
+            bc = bpy.data.collections.new(PFX + 'Banner_Colliders'); sc.collection.children.link(bc)
+            for o2 in list(m.collision_settings.collection.objects) + list(body5.objects) + [ground_collider()]: bc.objects.link(o2)
+        m.collision_settings.collection = bc
     assert o.parent is None and o.matrix_world == Matrix.Identity(4) and m.settings.vertex_group_mass == 'Only actual crossbar sewn edge'
     world = np.array([v.co[:] for v in o.data.shape_keys.key_blocks['Basis'].data])
     targets = {}
@@ -133,6 +165,12 @@ for name, numbers in [('IB_Banner', [2, 3, 4]), ('IB_Standard_Side_Cloth_Left', 
         D = np.array(stdD[f]); targets[f] = world @ D[:3, :3].T + D[:3, 3]
     replace_targets(o, f'Walk pole target {name}', targets)
     m.settings.rest_shape_key = o.data.shape_keys.key_blocks['Basis']
+    if SETTLE:   # a fallen banner: its headwind fades out and air drag rises over the landing (phases 18-24)
+        pf = body['frames']['phase_frames']; s0, s1 = pf[17], pf[23]; air0 = m.settings.air_damping; wk, ak = [], []
+        for f in range(1, END + 1):
+            u = min(1.0, max(0.0, (f - s0) / (s1 - s0))); u = u * u * (3 - 2 * u)
+            wk.extend((f, 1.0 - u)); ak.extend((f, air0 + (12.0 - air0) * u))
+        ib.b1.ac.write_keys(PFX + name + '_Settle', o, {(m.settings.effector_weights.path_from_id('wind'), 0): wk, (m.settings.path_from_id('air_damping'), 0): ak}).use_fake_user = True
     g = o.vertex_groups[m.settings.vertex_group_mass]
     bpins = [v.index for v in o.data.vertices if any(x.group == g.index and x.weight > .99999 for x in v.groups)]
     N = len(o.data.vertices) - 8 * len(numbers); followers = []
@@ -220,9 +258,12 @@ for c in cloths:
                 for j, v in enumerate(getattr(obj, field)): fo['keys'].setdefault((field, j), []).extend((f, float(v)))
     for fo in c['followers']: ib.b1.ac.write_keys(fo['display'].name + '_Follow', fo['display'], fo['keys']).use_fake_user = True
     rms = lambda A, B: float(np.sqrt(np.mean(np.sum((A - B) ** 2, axis=1))))
-    loop = {str(f): {'rms_mm': round(rms(local[f], local[f - CYC]) * 1000, 2), 'max_mm': round(float(np.linalg.norm(local[f] - local[f - CYC], axis=1).max()) * 1000, 2)}
-            for f in range(END - CYC, END + 1, 4)}
-    cycles = [round(float(np.mean([rms(local[f], local[f - CYC]) for f in range(s + 1, s + CYC + 1)])) * 1000, 2) for s in range(WALK0 + CYC, END, CYC)]
+    if CYC:
+        loop = {str(f): {'rms_mm': round(rms(local[f], local[f - CYC]) * 1000, 2), 'max_mm': round(float(np.linalg.norm(local[f] - local[f - CYC], axis=1).max()) * 1000, 2)}
+                for f in range(END - CYC, END + 1, 4)}
+        cycles = [round(float(np.mean([rms(local[f], local[f - CYC]) for f in range(s + 1, s + CYC + 1)])) * 1000, 2) for s in range(WALK0 + CYC, END, CYC)]
+    else:   # one-shot (death): settling speed over the last half second instead of a loop
+        loop = {}; cycles = [round(rms(local[f], local[f - 1]) * 30 * 1000, 1) for f in range(END - 14, END + 1)]
     reports.append({'object': o.name, 'kind': c['kind'], 'vertices': len(o.data.vertices), 'pins': len(c['pins']), 'cache': m.point_cache.name,
                     'max_pin_error_mm_walk_frames': round(pinerr * 1000, 4), 'cycle_to_cycle_mean_rms_mm': cycles, 'last_cycle_vs_previous': loop})
     print('## R86 captured', o.name, 'pin', pinerr, 'cycles', cycles, flush=True)
@@ -246,9 +287,12 @@ for r_, c_ in zip(reports, cloths): r_['cache_manifest_sha256'] = c_['manifest']
 # Review loop: the 24-frame window whose two ends match best (treadmill walk, body exactly periodic).
 # The cape's free hem is not periodic cycle to cycle (legs strike it), so no window is exact; nothing is blended.
 rmsw = lambda A, B: float(np.sqrt(np.mean(np.sum((A - B) ** 2, axis=1))))
-cands = range(WALK0 + CYC, END - CYC + 1)
-score = {t: sum(rmsw(c['states'][t][:c['N']], c['states'][t + CYC][:c['N']]) for c in cloths) for t in cands}
-T0 = min(score, key=score.get)
+if body.get('oneshot'):
+    T0, CYC = body['frames']['review'][0], body['frames']['review'][1] - body['frames']['review'][0]; score = {}
+else:
+  cands = range(WALK0 + CYC, END - CYC + 1)
+  score = {t: sum(rmsw(c['states'][t][:c['N']], c['states'][t + CYC][:c['N']]) for c in cloths) for t in cands}
+  T0 = min(score, key=score.get)
 seams = {c['obj'].name: {'rms_mm': round(rmsw(c['states'][T0][:c['N']], c['states'][T0 + CYC][:c['N']]) * 1000, 2),
                          'max_mm': round(float(np.linalg.norm(c['states'][T0][:c['N']] - c['states'][T0 + CYC][:c['N']], axis=1).max()) * 1000, 2),
                          'typical_frame_step_rms_mm': round(float(np.median([rmsw(c['states'][f][:c['N']], c['states'][f - 1][:c['N']]) for f in range(WALK0 + 1, END + 1)])) * 1000, 2)}
@@ -265,7 +309,7 @@ rep = {'candidate_file': FINAL.name, 'candidate_sha256': sha(FINAL), 'body_recei
        'frames': {'simulated': [1, END], 'lead_in': [1, WALK0], 'review_cycle': [T0, T0 + CYC], 'cycle_frames': CYC, 'loop_window_score_mm': {str(t): round(v * 1000, 1) for t, v in score.items()}},
        'loop_seam_at_review_window': seams,
        'start_pose_error': start_err, 'native_cloths': reports,
-       'cape_air_damping': CAPE_AIR, 'cape_scabbard_collider': CAPE_SCABBARD,
+       'cape_air_damping': CAPE_AIR, 'cape_scabbard_collider': CAPE_SCABBARD, 'ground_collider': GROUND, 'oneshot': bool(body.get('oneshot')), 'cape_settle_drag': [1.0, 12.0, 'phase 18 to 24'] if SETTLE else None,
        'cape_field': 'banner headwind 65 / Flow 1 (IB_R84_Only_Steady_Headwind)' if CAPE_HEADWIND else 'R85W cape-only wind 5 / Flow 0',
        'cape_recipe': 'R85W solver settings copied verbatim (Cotton .3, 15/15/15, bend .5, damping 5/5/5 bend .5, quality 12, collision quality 8, distance 5 mm, self 1.5 mm, collider 3/1 mm, friction .05); air 1 constant (R85W recovery drag not used); sewn targets follow spine_03 with T_f=(q*desired_f+T_prev)/(q+1).',
        'banner_recipe': 'R84D proxies copied verbatim (sewn crossbar edge, soft .20 goals, Wind 65 / Flow 1, dense standard collider); targets follow the standard.',
