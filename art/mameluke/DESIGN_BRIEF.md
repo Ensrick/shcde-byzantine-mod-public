@@ -2,6 +2,16 @@
 
 ## Current author direction
 
+**2026-10-05, R50/R51 shooting carry and gallop barding:** on R49, "Good, if
+he's a lance variant, I need to see the lance on his back when he's shooting.
+I also need to see his shield on his back while shooting, unlike the border
+rider who's small shield fits the arm fine while shooting." Rule: while
+shooting, the shield rides on his back (all variants) and the lance variant
+slings the lance across his back. Then: "The horse armor part in the front
+doesn't open when the horse gallops as well. We'll need the proper armor
+physics and form from the Cataphract." R50 previews the back carry; R51 ports
+the Cataphract's barding cloth physics and form to a gallop bake.
+
 **2026-10-05, R49 bow animations:** "The border rider bow animations are
 finished. Can we use those?" Same rig, horse and bow, so R49 plays the
 approved Border Rider forward shot (stationary and riding) on the Mameluke
