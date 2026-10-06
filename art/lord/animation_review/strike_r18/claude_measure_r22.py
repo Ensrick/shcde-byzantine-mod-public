@@ -28,6 +28,10 @@ for f in range(a,b+1,c):
  r['hands_up_from_pelvis']=round((hm-pel).dot(up)*100,1);r['hands_fwd']=round((hm-mid).dot(fwd)*100,1)
  M=mace.matrix_world;h=M@Vector((0,0,zhi));g=M@Vector((0,0,zlo));ax=(h-g).normalized()
  r['mace_pitch']=round(math.degrees(math.asin(max(-1,min(1,ax.z)))),1);r['head_z']=round(h.z*100,1)
+ # Sideways lean of the haft: its component along the body's left-right axis
+ # (positive = toward his left), and the hand midpoint's offset from the chest centre.
+ r['mace_side_deg']=round(math.degrees(math.asin(max(-1,min(1,ax.dot(out))))),1)
+ r['hands_centre_cm']=round((hm-W('spine_03')).dot(out)*100,1)
  r['spine_bend']=round(math.degrees(up.angle(Vector((0,0,1)))),1)
  rows.append(r)
 print('## rows '+json.dumps(rows),flush=True)

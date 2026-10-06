@@ -44,7 +44,17 @@ TRIALS={'trial10':dict(folder='cloth_trial_10',friction=8),'trial11':dict(folder
  # Variants of r22t2, which touched the jacket at review frames 184-188 only.
  'r22t4':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_4',friction=5,bending=5,waist_hull=True,body=True,quality=24,collision_quality=12),
  'r22t5':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_5',friction=6,bending=4,waist_hull=True,body=True,quality=24,collision_quality=12),
- 'r22t6':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_6',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15)}
+ 'r22t6':dict(folder='D:/CodexArtBackups/lord-attack-r22/cloth_trial_6',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15),
+ # R23 straight raise and hit, with the R22 trial 6 settings.
+ 'r23t1':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_1',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15),
+ 'r23t2':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_2',friction=6,bending=4,waist_hull=True,body=True,quality=24,collision_quality=12),
+ 'r23t3':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_3',friction=5,bending=4,waist_hull=True,body=True,quality=36,collision_quality=18),
+ # The straight raise sweeps the right sleeve through the cape's shoulder flap (review frame 100).
+ 'r23t4':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_4',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15,sleeve_thickness=.015),
+ 'r23t5':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_5',friction=3,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15),
+ 'r23t6':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_6',friction=5,bending=6,waist_hull=True,body=True,quality=30,collision_quality=15),
+ 'r23t7':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_7',friction=5,bending=4,waist_hull=True,body=True,quality=30,collision_quality=15,distance_min=.015),
+ 'r23t8':dict(folder='D:/CodexArtBackups/lord-attack-r23/cloth_trial_8',friction=4,bending=4,waist_hull=True,body=True,quality=40,collision_quality=20)}
 def body_tree():
  q,t=gk.world_mesh(bpy.data.objects['Male_Peasant_Body']);return BVHTree.FromPolygons(q.tolist(),t.tolist(),all_triangles=True)
 def outside_body(p,tree):
@@ -192,7 +202,7 @@ cloth=cape.modifiers.new('R21 actual animated gravity cloth','CLOTH');s=cloth.se
 s.tension_stiffness=s.compression_stiffness=40;s.shear_stiffness=25;s.bending_stiffness=CFG.get('bending',.4) if CFG else .4;s.tension_damping=s.compression_damping=10;s.shear_damping=10;s.bending_damping=4
 for p in s.effector_weights.bl_rna.properties:
  if p.type=='FLOAT' and not p.is_readonly:setattr(s.effector_weights,p.identifier,1 if p.identifier in ['all','gravity'] else 0)
-c=cloth.collision_settings;c.use_collision=True;c.collection=coll;c.collision_quality=CFG.get('collision_quality',8) if CFG else 8;c.distance_min=.008;c.use_self_collision=True;c.self_distance_min=.003;c.self_friction=5
+c=cloth.collision_settings;c.use_collision=True;c.collection=coll;c.collision_quality=CFG.get('collision_quality',8) if CFG else 8;c.distance_min=CFG.get('distance_min',.008) if CFG else .008;c.use_self_collision=True;c.self_distance_min=.003;c.self_friction=5
 cloth.point_cache.frame_start=1;cloth.point_cache.frame_end=END
 solid=cape.modifiers.new('R21 cloth thickness 2 mm','SOLIDIFY');solid.thickness=.002;solid.offset=0
 old.hide_render=True;old.hide_set(True)

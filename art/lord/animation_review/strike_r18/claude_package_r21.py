@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 # Argument: an R21 trial number, or a trial folder path (e.g. the R22 cloth trial).
 ARG=sys.argv[1];ROOT=Path(ARG) if ('/' in ARG or chr(92) in ARG) else Path('D:/CodexArtBackups/lord-attack-r21')/f'cloth_trial_{ARG}'
-R22='lord-attack-r22' in str(ROOT);T=('R22-'+ROOT.name.split('_')[-1]) if R22 else ARG
+R23='lord-attack-r23' in str(ROOT);R22=('lord-attack-r22' in str(ROOT)) or R23;T=(('R23-' if R23 else 'R22-')+ROOT.name.split('_')[-1]) if R22 else ARG
 SRC=ROOT/'fast_frames';OUT=ROOT/'review';OUT.mkdir(exist_ok=True)
 VIEWS=['front','quarter','side','rear'];FRAMES=list(range(0,161,2))
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -22,6 +22,8 @@ def phase(f):
     # From authoring_report.json source_time / bend_extra_deg: guard hold, strike
     # with the waist bend ramping in (frames 35-60), bent hold at the bottom of
     # the strike (source time ~55, bend 18 deg, frames 60-100), recovery, guard.
+    if R23:  # strike_r23.py timing knots: recovery re-timed, guard hold from 148
+        return 'guard' if f<6 else 'raise' if f<44 else 'strike' if f<60 else 'follow-through' if f<80 else 'recovery' if f<148 else 'guard'
     if R22:  # strike_r22.py timing knots: hold, wind-up, downswing, follow-through, recovery, hold
         return 'guard' if f<6 else 'wind-up' if f<44 else 'strike' if f<60 else 'follow-through' if f<80 else 'recovery' if f<152 else 'guard'
     return 'guard' if f<15 else 'strike' if f<60 else 'bent, end of strike' if f<100 else 'recovery' if f<140 else 'guard'

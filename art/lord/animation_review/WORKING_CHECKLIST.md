@@ -1,10 +1,13 @@
 # Lord animation review checklist
 
-**Current (Claude, 2026-10-05):** R22 strike PROPOSED, author review pending.
-- Direction answered: elbows in, follow-through, smooth.
-- The author approved wider wrists.
-- Cape cloth on R22 is trial 6.
-- See [R22 elbows in and follow-through](strike_r18/R22_ELBOWS_FOLLOW_THROUGH.md).
+**Current (Claude, 2026-10-05):** R23 strike PROPOSED, author review pending.
+- Straight, centred raise and a straight hit; the follow-through eases to his right hip. The
+  author chose "Straight hit, curve after".
+- Cape cloth on R23 is trial 2.
+- See [R23 straight strike](strike_r18/R23_STRAIGHT_STRIKE.md).
+
+Before that: [R22](strike_r18/R22_ELBOWS_FOLLOW_THROUGH.md) (elbows in, follow-through,
+wider wrists).
 
 Superseded: [R21 cloth trials 10-19](strike_r18/R21_CLOTH_TRIAL_19.md).
 

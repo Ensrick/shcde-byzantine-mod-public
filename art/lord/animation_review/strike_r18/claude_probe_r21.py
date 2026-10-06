@@ -6,7 +6,7 @@ Modes (last argv):
   closeup   Eevee close-ups of the right shoulder/arm region, late recovery.
 Writes into the scene's own folder; never saves the .blend.
 """
-import bpy,json,sys
+import bpy,json,sys,os
 import numpy as np
 from pathlib import Path
 from mathutils import Vector
@@ -70,9 +70,9 @@ if mode.startswith('closeup'):
   print('## closeup',n,flush=True)
 if mode=='locate':
  raw=np.load(OUT/'cloth_raw.npz');pins=set(raw['pins'].tolist());rows=[]
- for f in [60,80,100,120,140,160,180,200,210,220]:
+ for f in ([int(x) for x in os.environ['LORD_LOCATE_FRAMES'].split(',')] if os.environ.get('LORD_LOCATE_FRAMES') else [60,80,100,120,140,160,180,200,210,220]):
   scene.frame_set(f);bpy.context.view_layer.update();q,ct=gk.world_mesh(cape);cb=gk.world_bvh(cape)
-  for name in ['Male_Peasant_Body','Lord_Cloak_Gold_Clasp','CC0_Head_Only','Lord_R14_Belt','Lord_R14_Waist_Cushion','Lord_R14_Lamellar_Torso','Male_Peasant_Arms','Lord_Varangian_Bracer_R']:
+  for name in ['Male_Peasant_Body','Lord_Cloak_Gold_Clasp','CC0_Head_Only','Lord_R14_Belt','Lord_R14_Waist_Cushion','Lord_R14_Lamellar_Torso','Male_Peasant_Arms','Lord_Varangian_Bracer_R','Lord_Guard_R3_Bound_Sleeve_R']:
    ob=bpy.data.objects[name];oq,ot=gk.world_mesh(ob);pairs=cb.overlap(BVH(oq,ot))
    if not pairs:continue
    cids={int(v)%1225 for i,j in pairs for v in ct[i]};oids={int(v) for i,j in pairs for v in ot[j]}
