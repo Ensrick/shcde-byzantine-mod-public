@@ -14,7 +14,7 @@ Run headless on a COPY of the protected R85W scene in D:/CodexArtReviews/icon_be
 import bpy, sys, json, math, hashlib
 from pathlib import Path
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector, Quaternion
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'art/icon_bearer'))
@@ -32,7 +32,22 @@ SPECS = {   # approved actions re-simulated with the current cloth; R89 reproduc
     # R93: the same body; its cloth stage adds the padded sleeves and scabbard as cape colliders (R92's cape went
     # through the sword-arm sleeve for the whole thrust, which the walk and idle never touched).
     'icon_bearer_thrust_r93': dict(action='IB_Sword_Stab_R61', cycles=1, settle=60, hold=120, prefix='IB_R93_Thrust_', oneshot=True),
+    # R94 (author 2026-10-06 on R93: "I thought we had a straighter thrust? ... the wrist is not tilted forward far
+    # enough. The blade should be nearly parallel with the arm. The wrist can tilt pretty far forward for a stab."):
+    # (1) the R61 scene's own sword grip, canted 25 degrees toward the forearm inside the unchanged cupped fingers
+    # (R58); the R85W scene carries the older cut grip, which made R93's blade rise off the arm. (2) Through the
+    # drive and extension the wrist tilts further toward the little-finger side so the blade lies nearly in line
+    # with the forearm; it eases in over action frames 18-30, holds to 38 and eases out by 56. (3) With the same
+    # weight the whole sword arm lifts 6 degrees at the shoulder, so the aligned blade keeps R61's aim height
+    # instead of dropping toward the thigh.
+    'icon_bearer_thrust_r94': dict(action='IB_Sword_Stab_R61', cycles=1, settle=60, hold=120, prefix='IB_R94_Thrust_', oneshot=True,
+                                   sword_mount='R61', wrist=dict(on=(18, 30), off=(38, 56), target_deg=7.0, arm_raise_deg=6.0)),
 }
+# IB_Spathion's matrix_basis on hand_r (parent inverse identity) in review/stab_r61/icon_bearer_stab_r61_LOCAL.blend.
+SWORD_MOUNTS = {'R61': ((0.9913560748100281, -0.12651529908180237, -0.03474225848913193, -0.0316280722618103),
+                        (0.11569767445325851, 0.71815425157547, 0.6861985921859741, 0.05055171251296997),
+                        (-0.061864323914051056, -0.6842867732048035, 0.7265840768814087, 0.0019937455654144287),
+                        (0.0, 0.0, 0.0, 1.0))}
 SPEC = SPECS[OUT.name]
 BODY = OUT / (OUT.name + '_BODY.blend'); PFX = SPEC['prefix']
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -79,6 +94,65 @@ def key(f):
         o = bpy.data.objects[n]; o.matrix_world = D @ fast0[n]
         for field in ('location', 'rotation_quaternion', 'scale'):
             for i, v in enumerate(getattr(o, field)): fkeys[n].setdefault((field, i), []).extend((f, float(v)))
+sword = bpy.data.objects['IB_Spathion']; P = rig.pose.bones
+if SPEC.get('sword_mount'):
+    assert sword.parent_bone == 'hand_r' and not (sword.animation_data and sword.animation_data.action)
+    sword.matrix_basis = Matrix(SWORD_MOUNTS[SPEC['sword_mount']])
+WR = SPEC.get('wrist'); wrist_report = None
+if WR:
+    # The blade is the sword's local Z; its tip is the end farther from the grip at the mount origin.
+    SZ = [v.co.z for v in sword.data.vertices]; TIP_SIGN = 1.0 if max(SZ) > -min(SZ) else -1.0
+    sm = lambda t: (lambda u: u * u * (3 - 2 * u))(min(1.0, max(0.0, t)))
+    def weight(k):
+        (a, b), (c, d) = WR['on'], WR['off']
+        return sm((k - a) / (b - a)) if k < b else (1.0 if k <= c else 1.0 - sm((k - c) / (d - c)))
+    def arm_state():
+        Mw = rig.matrix_world
+        F = (Mw @ P['lowerarm_r'].matrix).col[1].xyz.normalized(); Mh = Mw @ P['hand_r'].matrix
+        B = (sword.matrix_world.to_3x3() @ Vector((0, 0, TIP_SIGN))).normalized()
+        return F, Mh, B
+    # Palm frame in hand-local space at the guard: distal Y, radial axis toward the thumb base, palm normal.
+    set_pose(poses[0])
+    hinv = P['hand_r'].matrix.inverted()
+    rad = (hinv @ P['thumb_01_r'].head) - (hinv @ P['hand_r'].head); rad.y = 0; rad.normalize()
+    nrm = Vector((0, 1, 0)).cross(rad).normalized()
+    rel0 = (P['lowerarm_r'].matrix.to_quaternion().inverted() @ P['hand_r'].matrix.to_quaternion())
+    def wrist_angles():
+        rel = P['lowerarm_r'].matrix.to_quaternion().inverted() @ P['hand_r'].matrix.to_quaternion()
+        q = rel0.inverted() @ rel; q.normalize()
+        tw = Quaternion((q.w, 0, q.y, 0)).normalized() if abs(q.w) + abs(q.y) > 1e-9 else Quaternion()
+        sw_q = q @ tw.inverted(); ax, an = sw_q.to_axis_angle(); v = ax * math.degrees(an)
+        return round(v.dot(nrm), 2), round(v.dot(rad), 2), round(math.degrees(2 * math.atan2(tw.y, tw.w)), 2)
+    rows = []
+    for k in range(CYC + 1):
+        set_pose(poses[k]); F, Mh, B = arm_state(); before = math.degrees(B.angle(F)); dev0, flex0, tw0 = wrist_angles()
+        w = weight(k)
+        if w > 0 and WR.get('arm_raise_deg'):
+            Mw = rig.matrix_world; Mu = Mw @ P['upperarm_r'].matrix; s0 = Mu.to_translation()
+            tipw = sword.matrix_world @ Vector((0, 0, TIP_SIGN * max(abs(z) for z in SZ)))
+            ax_r = (tipw - s0).cross(Vector((0, 0, 1))).normalized()
+            P['upperarm_r'].matrix = Mw.inverted() @ (Matrix.Translation(s0) @ Matrix.Rotation(math.radians(w * WR['arm_raise_deg']), 4, ax_r) @ Matrix.Translation(-s0) @ Mu)
+            bpy.context.view_layer.update()
+            poses[k] = dict(poses[k]); poses[k]['upperarm_r'] = P['upperarm_r'].matrix_basis.copy()
+            F, Mh, B = arm_state()
+        th = w * max(0.0, B.angle(F) - math.radians(WR['target_deg']))
+        poses[k] = dict(poses[k])
+        if th > 1e-7:
+            p = Mh.to_translation(); axis = B.cross(F).normalized()
+            P['hand_r'].matrix = rig.matrix_world.inverted() @ (Matrix.Translation(p) @ Matrix.Rotation(th, 4, axis) @ Matrix.Translation(-p) @ Mh)
+            bpy.context.view_layer.update()
+            poses[k]['hand_r'] = P['hand_r'].matrix_basis.copy()
+        F, Mh, B = arm_state(); dev, flex, tw = wrist_angles()
+        tip = sword.matrix_world @ Vector((0, 0, TIP_SIGN * max(abs(z) for z in SZ)))
+        rows.append({'k': k, 'w': round(w, 3), 'blade_forearm_before': round(before, 2), 'blade_forearm': round(math.degrees(B.angle(F)), 2),
+                     'tilt_added': round(math.degrees(th), 2), 'deviation': dev, 'deviation_r61': dev0, 'flexion': flex, 'flexion_r61': flex0,
+                     'twist': tw, 'blade_pitch': round(math.degrees(math.asin(max(-1, min(1, B.z)))), 2), 'tip': [round(x, 4) for x in tip]})
+    wrist_report = {'target_deg': WR['target_deg'], 'arm_raise_deg': WR.get('arm_raise_deg', 0.0), 'on': WR['on'], 'off': WR['off'], 'tip_sign': TIP_SIGN,
+                    'note': 'deviation = palm-normal component of the hand swing vs the forearm, relative to the action guard (frame 0); '
+                            'flexion = radial-axis component; signs as measured, the added tilt closes the blade toward the forearm',
+                    'rows': rows}
+    print('## R94 wrist', json.dumps({k2: [r[k2] for r in rows][::4] for k2 in ('blade_forearm', 'deviation', 'deviation_r61', 'flexion', 'blade_pitch')}), flush=True)
+
 for i in range(LEAD + 1):
     t = i / LEAD; t = t * t * (3 - 2 * t)
     set_pose({n: Matrix.LocRotScale(start[n].to_translation().lerp(poses[0][n].to_translation(), t),
@@ -110,7 +184,7 @@ bpy.ops.wm.save_as_mainfile(filepath=str(BODY), compress=True)
 rep = {'stage': 'body', 'stem': OUT.name, 'prefix': PFX, 'source_scene': str(SOURCE), 'source_sha256': SOURCE_SHA,
        'body_file': BODY.name, 'body_sha256': sha(BODY), 'action': idle.name, 'approved_motion': APPROVED,
        'approved_motion_seam_max': seam, 'replay_matrix_error_max': err,
-       'oneshot': SPEC['oneshot'],
+       'oneshot': SPEC['oneshot'], 'sword_mount': SPEC.get('sword_mount'), 'wrist': wrist_report,
        'frames': {'lead_in': [1, WALK0], 'walk': [WALK0, END], 'cycle_frames': 0 if SPEC['oneshot'] else CYC, 'cycles': CYCLES, 'fps': 30,
                   'review': [WALK0, END], 'action': [WALK0, WALK0 + CYC],
                   'phase_frames': [WALK0 + CYC * i / 23 for i in range(24)]},   # 24 even samples of the action (settle-drag ramp)

@@ -42,3 +42,33 @@ Media in the candidate folder: `thrust_review.gif` (real time, every second fram
 
 Visual review (agent): quarter, rear and game sheets opened. The cape swings out with the lunge and hangs
 straight again in the hold, no sleeve or scabbard showing through; banners steady. Author review pending.
+
+**R93 author verdict 2026-10-06:** "I thought we had a straighter thrust? The physics are good but the wrist
+is not tilted forward far enough. The blade should be nearly parallel with the arm. The wrist can tilt pretty
+far forward for a stab." Cause found: the R85W scene carries the older cut grip on `IB_Spathion`; R61 was
+approved with its own grip, canted about 25 degrees toward the forearm inside the same finger pose (R58).
+R93 copied R61's arm keys but not that grip, so its blade rose 25-27 degrees above level and stood 44 degrees
+off the forearm at full extension (R61's own scene: about 20).
+
+## R94 (wrist and grip correction)
+
+Body `tools/build_idle_r89.py` spec `icon_bearer_thrust_r94`, same R61 keys plus:
+
+1. R61's own sword grip (its `IB_Spathion` matrix on `hand_r`, copied into `SWORD_MOUNTS`); fingers unchanged.
+2. Through the drive the wrist tilts further toward the little-finger side so the blade lies 7 degrees from the
+   forearm; weight eases in over action frames 18-30, holds to 38, eases out by 56 (guard frames untouched).
+3. With the same weight the sword arm lifts 6 degrees at the shoulder so the aligned blade keeps R61's aim
+   height (tip about 1.0 m) instead of dropping toward the thigh.
+
+Measured on the saved body (every action frame, `body_receipt.json` `wrist.rows`): blade 7.0 degrees from the
+forearm at frames 30-38 (R93: 43-45), blade pitch -1 to -3 degrees there (level drive), wrist deviation toward
+the little finger peaks at 36 degrees at frame 39 (R61: 28), flexion peaks 31 (R61: 25), relative to the guard
+pose. The 36 degrees exceed the AAOS normal 30 for ulnar deviation and follow the author's direction that the
+wrist tilts far forward for a stab; the cuff covers the wrist crease (Workbench close-ups `closeup/`).
+Body SHA-256 `537de8c1f5581c2e19ffbd500c8bac4cb87b7c59c168ecd79c2d4c8605ac3a34`. Cloth: as R93.
+
+R94 candidate `D:/CodexArtReviews/icon_bearer_thrust_r94/icon_bearer_thrust_r94_LOCAL.blend`, SHA-256
+`8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560` (keep its `blendcache_` folder). Audit
+(every 2nd frame 85-277): cape vs every listed body/gear mesh 0, banner vs helmet 0, cape raw self-contact max 62.
+Media `thrust_review.gif`, `thrust_sheet_*.png`. Visual review (agent): side and quarter extension frames
+opened; blade level and in line with the arm through the drive, cape swing as R93. Author review pending.
