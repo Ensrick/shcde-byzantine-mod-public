@@ -24,11 +24,14 @@ is taken from the native climbers in [../hoplite/CARRIER_SKIRMISHER.md](../hopli
 | 3 | Melee 1, overhead chop (also used to attack buildings) | 224-319 | 12 phases, 8 facings, hit on phase 7 |
 | 4 | Melee 2, a second distinct attack (the Swordsman's is a lunge) | 320-415 | 12 phases, 8 facings, hit on phase 7; must differ from melee 1 |
 | 5 | Celebrate | 448-511 | 16 phases, 4 facing pairs |
-| 6 | Death A, backward (melee) | 512-703 | 24 phases, 8 facings; 1-23 play once, 24 held |
-| 7 | Death C, forward | 704-895 | 24 phases, 8 facings |
-| 8 | Death B, arrow | 896-1087 | 24 phases, 8 facings |
+| 6 | Death A: mace kills, heavy siege hits, some projectiles (states 112, 114-116) | 512-703 | 24 phases, 8 facings; 1-23 play once (about 1.7 s), 24 held |
+| 7 | Death C: melee kills by most unit types (state 113) | 704-895 | 24 phases, 8 facings |
+| 8 | Death B: arrows and other lethal projectiles (state 111) | 896-1087 | 24 phases, 8 facings; the native block shows an arrow in the body |
 | 9 | Ladder climb (Varangian addition) | new block | 12 phases, 8 facings; up plays 1-12, down 12-1; body rises each cycle |
 | 10 | Fall from a ladder (Varangian addition) | new block | 8 phases, 8 facings; 1-7 once, 8 held. On the Swordsman carrier this state (112) plays death A today |
+
+The native Swordsman shows the same face-down fall in all three death blocks (B adds an arrow, C
+swings the sword arm up), so the Varangian may reuse one fall across blocks where you choose.
 
 Not required: moat dig/fill. Corpse fade is the engine holding the last death frame.
 

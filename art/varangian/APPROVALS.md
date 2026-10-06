@@ -23,6 +23,8 @@ their session owes the rows here.
 
 | Danish victory cheer R1 | 3D-APPROVED motion | 0f5d2d9f | review/danish_cheer_r1; "Ok, good! next!" | Garment fit and runtime transitions |
 | Deeper red cloak R1 | 3D-APPROVED color | f4a0a2b7 | review/danish_cloak_deep_red_r1; "Ok, good! next!" | Source fitting and runtime validation |
-| Danish ragdoll + cloth death R2 (Bullet fall, back-strapped shield, axe drop, native Cloth cloak) | PROPOSED 2026-10-05; author review pending | 646afdc4 (blend SHA-256 prefix) | review/danish_death_physics_r2 (README, manifest, three GIFs); copies in the author's Downloads | Measured sleeve/hard-kit/garment contacts and the closed-finger release crossing; runtime timing; supersedes the keyed R1 death (8973c140, never approved) |
+| Danish ragdoll + cloth death R2 (Bullet fall, back-strapped shield, axe drop, native Cloth cloak) | Motion re-assigned by the author 2026-10-05 to the arrow death: "better for the arrow death, if we put an arrow in him" | 646afdc4 (blend SHA-256 prefix) | review/danish_death_physics_r2 (README, manifest, three GIFs); copies in the author's Downloads | Measured sleeve/hard-kit/garment contacts and the closed-finger release crossing; runtime timing; supersedes the keyed R1 death (8973c140, never approved) |
+| Danish arrow death R1 (R2 motion + chest arrow) | PROPOSED 2026-10-05; author review pending | fcda90c9 | review/danish_arrow_death_r1 | Clipping verdicts (R2 list) |
+| Danish forward melee death R1 (ragdoll + cloth, forward) | PROPOSED 2026-10-05; author review pending | 5df4e278 | review/danish_forward_death_r1 | Shield stands over the body in the game view; contact review |
 
 In-game ACCEPTED verdicts: none recorded here yet.

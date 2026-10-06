@@ -11,9 +11,9 @@ and ISSUES.md R-03 to R-07. Updated 2026-10-05.
 | 3 | Melee 1, overhead chop | B3 sword cut | none | not started | Author on the current model | [ ] |
 | 4 | Melee 2 | B3 sword lunge | none | not started | Author on the current model | [ ] |
 | 5 | Celebrate | B3 cheer | none | not started | Author on the current model | [ ] |
-| 6 | Death A, backward | B3 backward fall | none | not started | Author on the current model | [ ] |
-| 7 | Death C, forward | B3 forward fall | none | not started | Author on the current model | [ ] |
-| 8 | Death B, arrow | B3 arrow death | none | not started | Author on the current model | [ ] |
+| 6 | Death A (mace, siege) | B3 backward fall | none | not started | Author on the current model | [ ] |
+| 7 | Death C (melee) | B3 forward fall | none | not started | Author on the current model | [ ] |
+| 8 | Death B (arrow) | B3 arrow death | none | not started | Author on the current model | [ ] |
 | 9 | Ladder climb | none | none | not started | Author the climb; runtime ladder route | [ ] |
 | 10 | Fall from a ladder | none (death A plays) | none | not started | Author after the climb | [ ] |
 
