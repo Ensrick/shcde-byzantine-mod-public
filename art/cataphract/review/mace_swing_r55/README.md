@@ -1,6 +1,6 @@
 # R55 Cataphract melee: two mace blows from the saddle
 
-Status: **PROPOSED** (Claude, 2026-10-05). Motion preview and cape/plume version sent; author review pending; not installed.
+Status: **3D-APPROVED** R55b shown clip (author 2026-10-05: "Excellent, how about an uppercut attack?", [author_approval.json](author_approval.json)); not installed.
 
 Author direction (2026-10-05, after approving the R54 canter): "Ok, let's see a mace swing".
 
