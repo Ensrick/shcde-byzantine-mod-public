@@ -1,0 +1,29 @@
+{
+  "media": {
+    "idle_sheet": {
+      "path": "sentinel_belt_axe_c_idle_r58.jpg",
+      "sha256": "47c6820a7727ca62f5ba2e4f35fa34ba32da38a8a391818c54d42eccbe5d659d"
+    },
+    "walk": {
+      "path": "sentinel_belt_axe_c_walk_r58.gif",
+      "ms": 1200,
+      "sha256": "fbe3babec4d25a502e69c3f9efeb64138202239400536de301e338bd1bc66613"
+    },
+    "walk_game": {
+      "path": "sentinel_belt_axe_c_walk_game_r58.gif",
+      "ms": 1200,
+      "sha256": "71717d6764d64bf08b00af245d711cfc5b17a6a187a2f1039862bd67020cc860"
+    },
+    "shot": {
+      "path": "sentinel_belt_axe_c_shot_r58.gif",
+      "ms": 3370,
+      "sha256": "16c08be2b9691bdb13fce649ec8be60008555f4a062a6d6dbd026d88e9e083a6"
+    },
+    "shot_game": {
+      "path": "sentinel_belt_axe_c_shot_game_r58.gif",
+      "ms": 3370,
+      "sha256": "9fab041359645b02a970f3aed706fc95a0b01fad0adb08e861fa9bf31346a62f"
+    }
+  },
+  "coverage": "All rendered samples per view; GIF frame counts and total durations asserted after encoding. Static sheets need inspection."
+}
