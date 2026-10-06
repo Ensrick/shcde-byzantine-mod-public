@@ -2,11 +2,11 @@
 
 **R51 axe chop author-approved in 3D** (2026-10-05, "axe chop is good, what's next?"; [round](review/axe_chop_r51/README.md)).
 Rest block reuses the approved R39 relaxed idle (author: "We already have a rest idle. He just holds it down by his side").
-Next: ladder climb. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
+Next: dig / fill moat. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
 
 Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.json) and [approval receipts](CURRENT_REVIEW.json).
 
-**Next: ladder climb. Two unit-specific deaths: melee and arrow.**
+**Next: dig / fill moat. Two unit-specific deaths: melee and arrow.**
 
 | Animation | Status | Version / evidence |
 |---|---|---|
@@ -20,8 +20,8 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Hand-axe swing (primary / alternate carrier blocks) | Author-approved in 3D (both) | Sentinel_Axe_Chop_R51, Sentinel_Axe_Sweep_R53 |
 | Rest (sit/rest block 704-718) | Reuses approved R39 relaxed idle (author 2026-10-05) | Sentinel_Alert_Idle_R39 |
 | Celebration | Author-approved in 3D | celebrate R54 (fit2) |
-| Ladder climb up | Current Sentinel review pending | art/shared_motions/README.md |
-| Ladder climb down (reverse climb) | Current Sentinel review pending | art/shared_motions/README.md |
+| Ladder climb up | Author-approved in 3D | ladder R55 (30 deg lean) |
+| Ladder climb down | Not required (author: "They only go up") | - |
 | Dig moat | Current Sentinel review pending | art/shared_motions/HUMAN_MOTION_HANDOFF.md |
 | Fill moat (reverse dig) | Current Sentinel review pending | art/shared_motions/HUMAN_MOTION_HANDOFF.md |
 | Arrow death | Current Sentinel review pending | art/sentinel/deaths_report.json |

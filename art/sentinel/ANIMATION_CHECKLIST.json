@@ -132,19 +132,23 @@
       "id": "ladder_up",
       "label": "Ladder climb up",
       "slots": "888-983",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "author_approved_3d",
       "historical_action": null,
       "historical_evidence": "art/shared_motions/README.md",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit.",
+      "review": "review/ladder_r55",
+      "approval": "review/ladder_r55/approval.json",
+      "author_words": "They only go up, and it looks good. next?"
     },
     {
       "id": "ladder_down",
       "label": "Ladder climb down (reverse climb)",
       "slots": "888-983",
-      "status": "existing_draft_needs_current_sentinel_review",
+      "status": "not_required_author_scope",
       "historical_action": null,
       "historical_evidence": "art/shared_motions/README.md",
-      "note": "Existing draft / earlier installation is preserved; current Sentinel approval is not recorded. Shared Hoplite approvals do not approve Sentinel-specific equipment fit."
+      "note": "Author: units only climb up.",
+      "author_words": "They only go up, and it looks good. next?"
     },
     {
       "id": "dig_moat",
@@ -186,14 +190,12 @@
   "review_order": [
     "melee_swing",
     "celebrate",
-    "ladder_up",
-    "ladder_down",
     "dig_moat",
     "fill_moat",
     "death_melee",
     "death_arrow"
   ],
-  "next_required_review": "ladder_up",
+  "next_required_review": "dig_moat",
   "excluded": [
     {
       "date": "2026-10-05",

@@ -608,8 +608,8 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-05",
-    "action": "celebrate R54",
-    "words": "Good! Next"
+    "action": "ladder R55",
+    "words": "They only go up, and it looks good. next?"
   },
   "timing": "Both complete native60fps actions200frames3.3167s; height reached during raise/draw,0.6s adjustment removed; carrier/game timing unverified.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
@@ -1096,10 +1096,10 @@
   },
   "next_review": {
     "actions": [
-      "ladder_up",
-      "ladder_down"
+      "dig_moat",
+      "fill_moat"
     ],
-    "status": "proposed",
+    "status": "preparing",
     "authority": "ANIMATION_CHECKLIST.json"
   },
   "upward_shooting": {
@@ -1934,10 +1934,13 @@
   },
   "ladder": {
     "date": "2026-10-05",
-    "status": "proposed_pending_author_review",
+    "status": "author_approved_3d",
     "review": "review/ladder_r55",
     "source": "Vanguard_R94_Lower_Free_Left_Shoulder_Climb (approved)",
     "previews": "D:/CodexArtReviews/sentinel_ladder_r55/",
-    "open": "quiver touches the shield rim at 4 phases (18-22 pairs)"
+    "open": "quiver touches the shield rim at 4 phases (18-22 pairs)",
+    "author_verdict": "They only go up, and it looks good. next?",
+    "approval": "review/ladder_r55/approval.json",
+    "down": "not required (author: they only go up)"
   }
 }
