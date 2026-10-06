@@ -72,7 +72,7 @@ too); the carrier doc estimates ~1.2 s per healer run cycle, the art follows the
 Author on R87, 2026-10-05: "Body upright and banner upright while running isn't working. Have him carry the
 banner at an angle such that it wouldn't risk getting the butt of it stuck on the ground while he moves, and
 lean forward while running. Use the sprint animations so it doesn't look like he's frolicking. The jog is
-terrible." Status: **3D review candidate, author review pending.**
+terrible." Status: **R88 ACCEPTED by the author 2026-10-05: "Excellent! Next?"** (3D motion and cloth; not a FINAL or sprite export).
 
 Changes (spec `icon_bearer_run_r88` in `build_walk_r86.py`):
 1. Sprint_Loop at its own 0.667 s (20 frames at 30 fps), not slowed to 0.9 s.
