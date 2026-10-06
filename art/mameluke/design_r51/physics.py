@@ -35,9 +35,13 @@ COLLIDERS = ARGS.get('colliders', 'faithful')
 # surface as targets, all pinned, but given the R53 recipe's full pinned-region treatment (sewn-crown refinement on
 # the hind, triangulation, initial fit, 55 mm moving sewn-target fit with the hind topmost-surface rule, sewn-face
 # envelope fit). R51c skipped those fits and R50's own surface then entered the horse body at the cantle and tail root.
-PARTITION = ARGS.get('partition', 'r53'); assert PARTITION in ('r53', 'fitted', 'fitted53'), PARTITION
+# partition=geom (R51d, author 2026-10-06 "make the armor resting on the surfaces of the top of the horse rigid ...
+# then let the hanging parts hang naturally"): rigid set and per-phase rigid positions from rigid_partition.py
+# (geometric rule + rig fastened to the galloping body); everything else is cloth as in R51c.
+PARTITION = ARGS.get('partition', 'r53'); assert PARTITION in ('r53', 'fitted', 'fitted53', 'geom'), PARTITION
 SUFFIX = ARGS.get('suffix', ('' if COLLIDERS == 'faithful' else '_' + COLLIDERS) if PARTITION == 'r53' else '_r51c' if PARTITION == 'fitted' else '_r51d')
 FW = np.load(W / 'capture_fitted.npz') if PARTITION in ('fitted', 'fitted53') else None
+RP = np.load(W / 'rigid_partition_r51d.npz') if PARTITION == 'geom' else None
 # cycles=N: settle N cycles (R53: 10). keep_cycles=1 also stores every 33-sample window from cycle 10 on.
 CYCLES_RUN = int(ARGS.get('cycles', '10')); KEEP_CYCLES = ARGS.get('keep_cycles', '0') == '1'
 rider_filter = None
@@ -63,6 +67,8 @@ scene.render.threads = 2
 PERIOD = 32; SETTLE = 10; END = 1 + (SETTLE + 1) * PERIOD     # simulate_armor.py: SETTLE=10, END=353
 CYC = int(dict(a.split('=', 1) for a in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])).get('cycles', '10'))
 END = 1 + (max(CYC, SETTLE) + 1) * PERIOD
+TEST_FRAMES = int(dict(a.split('=', 1) for a in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])).get('test_frames', '0'))
+if TEST_FRAMES: END = TEST_FRAMES                                  # timing test only: nothing is saved after the bake
 scene.frame_start = 1; scene.frame_end = END
 
 
@@ -167,7 +173,7 @@ for source_name in meta['armor']:
     for x in list(ob.modifiers): ob.modifiers.remove(x)
     q = cache['cloth_' + source_name]
     pin_name = 'R50_Upper_Sewn_Attachment'
-    if PARTITION == 'fitted':
+    if PARTITION in ('fitted', 'geom'):
         # R51c (author 2026-10-06): parts fastened tightly to the horse get no physics. Every vertex of the
         # shrink-fitted upper barding (Full_upper_barding > .5) and every neck-weighted vertex is pinned (weight 1,
         # which Blender Cloth moves exactly with its target) to its own R50 stack surface per phase (original skin +
@@ -175,16 +181,21 @@ for source_name in meta['armor']:
         # R53 settings and trunk-carried goals. The R53 moving sewn-target fit, envelope fit and hind crown
         # refinement served pinned targets moved 55 mm off the horse; they are not applied to the fitted surface.
         a = source_name.split('_')[1]
-        neck = sum(FW[f'w_{a}_{b}'] for b in ('Neck1', 'Neck2', 'Neck3', 'Head') if f'w_{a}_{b}' in FW.files) > .5
-        fitted_mask = (FW[f'w_{a}_Full_upper_barding'] > .5) | neck
-        Fq = FW['fitted_' + source_name]; assert Fq.shape == q.shape, (Fq.shape, q.shape)
+        if PARTITION == 'geom':
+            fitted_mask = RP[f'rigid_{a}']; Fq = RP[f'positions_{a}']; neck = RP[f'rigid_{a}'] & ~RP[f'by_rule_{a}']
+            assert np.isfinite(Fq[:, fitted_mask]).all()
+        else:
+            neck = sum(FW[f'w_{a}_{b}'] for b in ('Neck1', 'Neck2', 'Neck3', 'Head') if f'w_{a}_{b}' in FW.files) > .5
+            fitted_mask = (FW[f'w_{a}_Full_upper_barding'] > .5) | neck
+            Fq = FW['fitted_' + source_name]
+        assert Fq.shape == q.shape, (Fq.shape, q.shape)
         q = q.copy(); q[:, fitted_mask] = Fq[:, fitted_mask]
         pinned = set(np.where(fitted_mask)[0].tolist())
         group = ob.vertex_groups[pin_name]; group.remove(list(range(len(q[0])))); group.add(sorted(pinned), 1., 'REPLACE')
         for v in ob.data.vertices:
             if v.index not in pinned: group.add([v.index], .35, 'REPLACE')
         eligible = sorted(pinned); cutoff = None
-        topology_note = {'partition': 'R51c fitted/free', 'fitted_vertices': int(fitted_mask.sum()), 'neck_vertices': int(neck.sum()),
+        topology_note = {'partition': 'R51d geometric rigid/hanging' if PARTITION == 'geom' else 'R51c fitted/free', 'fitted_vertices': int(fitted_mask.sum()), 'neck_vertices': int(neck.sum()),
                          'free_vertices': int((~fitted_mask).sum()), 'hind_crown_refinement': 'not applied'}
         bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table()
         fixed = [face for face in bm.faces if all(v.index in pinned for v in face.verts)]
@@ -308,6 +319,8 @@ np.savez_compressed(W / f'physics_input{SUFFIX}.npz', **native_inputs)
 if SETUP_ONLY:
     print('## setup only', flush=True); sys.exit(0)
 
+import time
+T0 = time.time()
 raw = {n: [] for n in garments}; every = {n: [] for n in garments}
 start = 1 + SETTLE * PERIOD
 for frame in range(1, END + 1):
@@ -318,7 +331,9 @@ for frame in range(1, END + 1):
         assert q.shape == native_inputs[n][0].shape and np.isfinite(q).all(), ('Invalid native cloth', n, frame, q.shape)
         if start <= frame <= start + PERIOD: raw[n].append(q)
         if KEEP_CYCLES and frame >= start: every[n].append(q)
-    if (frame - 1) % 32 == 0: print('## gallop armour', frame, 'of', END, flush=True)
+    if (frame - 1) % 32 == 0 or TEST_FRAMES: print('## gallop armour', frame, 'of', END, round(time.time() - T0, 1), 's', flush=True)
+if TEST_FRAMES:
+    print('## test timing', round((time.time() - T0) / END, 2), 's per frame', flush=True); sys.exit(0)
 data = {n: np.array(v) for n, v in raw.items()}
 if KEEP_CYCLES: np.savez_compressed(W / f'native_physics_cycles{SUFFIX}.npz', **{n: np.array(v) for n, v in every.items()})
 np.savez_compressed(W / f'native_physics_raw{SUFFIX}.npz', **data)

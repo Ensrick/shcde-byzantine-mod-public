@@ -41,7 +41,9 @@ CACHE = ARGS.get('cache', 'loop')
 # cache=r51c : R51c closed loop (fitted parts pinned to their skinned + shrinkwrapped surface, free curtain simulated,
 #             rider legs out of collision); outputs in review_r51c/, stirrups re-hung to his feet.
 # cache=<name>_raw (e.g. r51c_raw): that bake's last 33 native samples, unclosed, for measurement (review_<name>_raw/).
-SUFFIX = {'nolegs': '_nolegs', 'r51c': '_r51c', 'r51c_raw': '_r51c', 'r51c20': '_r51c20', 'r51c20_raw': '_r51c20'}.get(CACHE, '')
+SUFFIX = {'nolegs': '_nolegs', 'r51c': '_r51c', 'r51c_raw': '_r51c', 'r51c20': '_r51c20', 'r51c20_raw': '_r51c20',
+          'r51d': '_r51d', 'r51d_raw': '_r51d'}.get(CACHE, '')
+SKIP = ARGS.get('skip_checks', '0') == '1'                     # stills-only runs (e.g. the R51c 'before' close-ups)
 settings = json.loads((HERE / f'physics_settings{SUFFIX}.json').read_text())
 if CACHE.endswith('_raw'):
     loop = np.load(W / f'native_physics_raw{SUFFIX}.npz'); OUT = W / f'review{SUFFIX}_raw_unclosed'; RECEIPT = HERE / f'review_receipt{SUFFIX}_raw_unclosed.json'
@@ -55,9 +57,14 @@ else:
 if 'tag' in ARGS: RECEIPT = RECEIPT.with_name(RECEIPT.stem + '_' + ARGS['tag'] + '.json')
 # fix_bindings=1 re-points R50's hidden gear dependencies to the scene horse/rider (mameluke_scene.fix_bindings).
 # Default on for nolegs; off for the earlier modes, whose 'before' stills show R50 as rendered.
-FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw') else '0') == '1'
+FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw') else '0') == '1'
 # stirrups=rehang (default for r51c): the R6 irons and leathers follow the balls of his (Border Rider) feet.
-STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw') else 'r6')
+STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw') else 'r6')
+# R51d rigid (fastened) vertex ids per armour piece, from rigid_partition.py (physics vertex order, no refinement).
+RIG = {}
+if SUFFIX == '_r51d':
+    _rp = np.load(W / 'rigid_partition_r51d.npz')
+    RIG = {'Cataphract_R6_Front_Quarter_Armor': np.where(_rp['rigid_R6'])[0], 'Cataphract_R7_Hind_Quarter_Armor': np.where(_rp['rigid_R7'])[0]}
 capture = np.load(W / 'capture.npz')
 receipt = json.loads((HERE / 'capture_receipt.json').read_text())
 UPPER_T = float(receipt['upper'].split('(s, ')[1].split(')')[0])
@@ -322,7 +329,8 @@ def boot_hits(trees, q):
 # ---- checks over the 33 loop samples (R53 render.py --verify-only) -------------------------------------------------
 state(True)
 checks = []; boots = []; boot_mesh_info = None
-for phase in range(33):
+from mathutils.kdtree import KDTree
+for phase in ([] if SKIP else range(33)):
     m['pose'](phase * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(phase)
     legs = leg_tree()
     overlaps = {}; contact_pts = []
@@ -342,15 +350,31 @@ for phase in range(33):
         row['neck_rendered_min_clearance_mm'] = round(signed_clearance(btree, near) * 1000, 1)
         row['neck_centre'] = neck_now.mean(0).round(3).tolist()
     if STIRRUPS == 'rehang': row['stirrups'] = {s: dict(v) for s, v in stirrup_rows.items()}
+    if RIG:
+        # Rigid parts: simulated rigid vertices, and rendered (subdivided, thickened) surface points whose nearest
+        # simulated vertex is rigid, tested inside the WHOLE horse body (legs included).
+        rr = {}
+        for n, ids in RIG.items():
+            qs = loop[n][phase]; kd = KDTree(len(qs))
+            for i, x in enumerate(qs): kd.insert(Vector(x), i)
+            kd.balance(); isr = np.zeros(len(qs), bool); isr[ids] = True
+            qf = surfaces[n][0]; near = np.array([isr[kd.find(Vector(x))[1]] for x in qf])
+            v_hits, _ = body_hits(btree, legflag, qs[ids]); s_hits, _ = body_hits(btree, legflag, qf[near])
+            rr[n.split('_')[1]] = {'rigid_vertices_inside': v_hits['leg']['vertices'] + v_hits['body']['vertices'],
+                                   'rigid_vertices_max_depth_mm': max(v_hits['leg']['max_depth_mm'], v_hits['body']['max_depth_mm']),
+                                   'rigid_rendered_points_inside': s_hits['leg']['vertices'] + s_hits['body']['vertices'],
+                                   'rigid_rendered_max_depth_mm': max(s_hits['leg']['max_depth_mm'], s_hits['body']['max_depth_mm']),
+                                   'rigid_min_clearance_mm': round(signed_clearance(btree, qs[ids]) * 1000, 1)}
+        row['rigid'] = rr
     checks.append(row)
     if phase < 32:
         trees = boot_trees()
         if boot_mesh_info is None: boot_mesh_info = {s: {k: v[k] for k in ('triangles', 'open_edges')} for s, v in trees.items()}
         boots.append({'phase': phase, **{n.split('_')[1]: boot_hits(trees, loop[n][phase]) for n in ARMOR}})
 boot_total = {f'{a}_{s}': sum(b[a][s]['inside_vertices'] for b in boots) for a in ('R6', 'R7') for s in 'lr'}
-boot_depth = {f'{a}_{s}': max(b[a][s]['max_depth_mm'] for b in boots) for a in ('R6', 'R7') for s in 'lr'}
+boot_depth = {f'{a}_{s}': max([b[a][s]['max_depth_mm'] for b in boots], default=0.) for a in ('R6', 'R7') for s in 'lr'}
 boot_per_phase = [sum(b[a][s]['inside_vertices'] for a in ('R6', 'R7') for s in 'lr') for b in boots]
-worst_boot = int(np.argmax(boot_per_phase))
+worst_boot = int(np.argmax(boot_per_phase)) if boot_per_phase else 0
 print('## boot penetration totals', boot_total, 'max depth mm', {k: round(v, 1) for k, v in boot_depth.items()},
       'per phase', boot_per_phase, 'worst', worst_boot, 'boot mesh', boot_mesh_info, flush=True)
 
@@ -388,10 +412,18 @@ leg_gate = [{'phase': c['phase'], 'triangle_pairs': sum(c['armor_vs_leg_triangle
              'inside_leg_max_depth_mm': max(v['leg']['max_depth_mm'] for v in c['rendered_inside_horse'].values()),
              'inside_body_vertices': sum(v['body']['vertices'] for v in c['rendered_inside_horse'].values()),
              'inside_body_max_depth_mm': max(v['body']['max_depth_mm'] for v in c['rendered_inside_horse'].values())} for c in checks]
-worst_leg = max(leg_gate, key=lambda r: (r['triangle_pairs'] + r['inside_leg_vertices'], r['inside_leg_max_depth_mm']))
+worst_leg = max(leg_gate, key=lambda r: (r['triangle_pairs'] + r['inside_leg_vertices'], r['inside_leg_max_depth_mm'])) if leg_gate else {'phase': 0}
+rigid_gate = None
+if RIG and checks:
+    rigid_gate = {a: {'inside_vertex_phase_sum': sum(c['rigid'][a]['rigid_vertices_inside'] for c in checks),
+                      'inside_rendered_point_phase_sum': sum(c['rigid'][a]['rigid_rendered_points_inside'] for c in checks),
+                      'max_depth_mm': max(max(c['rigid'][a]['rigid_vertices_max_depth_mm'], c['rigid'][a]['rigid_rendered_max_depth_mm']) for c in checks),
+                      'min_clearance_mm': min(c['rigid'][a]['rigid_min_clearance_mm'] for c in checks)} for a in ('R6', 'R7')}
+    print('## rigid gate', 'PASS' if all(v['inside_vertex_phase_sum'] == 0 and v['inside_rendered_point_phase_sum'] == 0 for v in rigid_gate.values()) else 'FAIL',
+          json.dumps(rigid_gate), flush=True)
 leg_gate_pass = all(r['triangle_pairs'] == 0 and r['inside_leg_vertices'] == 0 for r in leg_gate)
 print('## leg gate', 'PASS' if leg_gate_pass else 'FAIL', json.dumps(leg_gate), flush=True)
-if len(NECK_IDS): print('## neck rendered min clearance mm per phase', [c['neck_rendered_min_clearance_mm'] for c in checks], flush=True)
+if len(NECK_IDS) and checks: print('## neck rendered min clearance mm per phase', [c['neck_rendered_min_clearance_mm'] for c in checks], flush=True)
 if STIRRUPS == 'rehang': print('## stirrups', json.dumps(stirrup_rows), flush=True)
 print('## leg contacts over 33 samples', total_contacts, 'widest phase', widest, 'hem opening mm', metrics['widest_hem_opening_mm'],
       'max any pair', metrics['widest_any_pair_mm'], flush=True)
@@ -400,7 +432,8 @@ report = {'variant': VARIANT, 'cache': CACHE, 'form': edge_info, 'old_trims_hidd
           'opening': metrics, 'upper_t_for_checks': UPPER_T, 'bindings_fixed': bindings, 'binding_check': binding_check,
           'boot_mesh': boot_mesh_info, 'boot_inside_vertex_phase_sum': boot_total, 'boot_max_depth_mm': boot_depth,
           'boot_inside_per_phase': boot_per_phase, 'worst_boot_phase': worst_boot, 'boots': boots,
-          'leg_gate': leg_gate, 'leg_gate_pass': leg_gate_pass, 'worst_leg_phase': worst_leg, 'stirrups': STIRRUPS, 'frames': {}}
+          'leg_gate': leg_gate, 'leg_gate_pass': leg_gate_pass, 'worst_leg_phase': worst_leg, 'stirrups': STIRRUPS,
+          'rigid_gate': rigid_gate, 'frames': {}}
 RECEIPT.write_text(json.dumps(report, indent=1))
 if VERIFY: sys.exit(0)
 
@@ -474,6 +507,36 @@ if 'closeups' in MODES:
     for s, d in (('l', (-1, .2, -.1)), ('r', (1, .2, -.1))):
         VIEWS['foot_' + s] = (rig.matrix_world @ rig.pose.bones['ball_' + s].head + Vector((0, 0, .12)), d, .8)
         shoot(OUT / 'stills' / f'foot_stirrup_{s}_p00.png', 'foot_' + s, 640)
+# ---- R51d: colour-coded partition still, and tail-root / cantle close-ups ----------------------------------------
+SHELL = {'tailroot': ((.035, .54, 1.14), 23), 'cantle': ((.045, .13, 1.31), 17)}     # R51c fitted-shell dips (phase)
+if 'shellstill' in MODES:
+    state(True)
+    for name, (tgt, ph) in SHELL.items():
+        VIEWS['shell_' + name] = (Vector(tgt), (-.8, .1, -.6), .7)
+        m['pose'](ph * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(ph)
+        shoot(OUT / 'stills' / f'shell_{name}_p{ph:02d}.png', 'shell_' + name, 640)
+if 'partition' in MODES and RIG:
+    state(True); m['pose'](0., 'riding', upper_t=UPPER_T); set_barding(0)
+    mats = {}
+    for key, rgb in (('rigid', (.95, .62, .05)), ('hanging', (.05, .35, .95))):
+        mt = bpy.data.materials.new('R51d_' + key); mt.use_nodes = True; bs = mt.node_tree.nodes['Principled BSDF']
+        bs.inputs['Base Color'].default_value = (*rgb, 1); bs.inputs['Roughness'].default_value = .5
+        bs.inputs['Emission Color'].default_value = (*rgb, 1); bs.inputs['Emission Strength'].default_value = .6; mats[key] = mt
+    saved = {}
+    for n, ob in garments.items():
+        saved[n] = ([s.material for s in ob.material_slots], [pl.material_index for pl in ob.data.polygons])
+        isr = np.zeros(len(ob.data.vertices), bool); isr[RIG[n]] = True
+        ob.data.materials.clear(); ob.data.materials.append(mats['rigid']); ob.data.materials.append(mats['hanging'])
+        for pl in ob.data.polygons: pl.material_index = 0 if all(isr[i] for i in pl.vertices) else 1
+    for trim, _ in edges.values(): trim.hide_render = True
+    VIEWS['quarter_high'] = (Vector((0, -.1, 1.1)), (-.6, .55, -.58), 3.0)
+    for v in ('side', 'quarter_high', 'game'): shoot(OUT / 'stills' / f'partition_{v}_p00.png', v, 640)
+    for n, ob in garments.items():
+        ob.data.materials.clear()
+        for mt in saved[n][0]: ob.data.materials.append(mt)
+        for pl, mi in zip(ob.data.polygons, saved[n][1]): pl.material_index = mi
+    for i, (src_name, ob) in enumerate(garments.items()):
+        for k, slot in enumerate(by[src_name].material_slots): ob.material_slots[k].link = 'DATA'; ob.material_slots[k].material = slot.material
 state(False)
 assert sha(ms.MAM) == ms.MAM_SHA
 RECEIPT.write_text(json.dumps(report, indent=1))

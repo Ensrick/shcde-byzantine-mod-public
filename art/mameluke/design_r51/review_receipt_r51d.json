@@ -1,0 +1,5833 @@
+{
+ "variant": "lance",
+ "cache": "r51d",
+ "form": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "boundary_edges": 140,
+   "leather_edges_below_z": 124,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "boundary_edges": 276,
+   "leather_edges_below_z": 170,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  }
+ },
+ "old_trims_hidden": [
+  "Cataphract_R10_Hind_Leather_Hem",
+  "Cataphract_R15_Open_Front_Seam_Leather",
+  "Cataphract_R15_Split_Front_Leather_Hem"
+ ],
+ "material_bindings": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  }
+ },
+ "leg_vertices": 4482,
+ "leg_triangles": 7838,
+ "checks": [
+  {
+   "phase": 0,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.4,
+   "neck_centre": [
+    0.003,
+    -1.086,
+    1.277
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64012118810022,
+     "ball_to_rehung_tread_mm": 16.031219541881452,
+     "iron_shift_mm": 99.63166310251265,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36640659341629,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.37016271468634,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.6
+    }
+   }
+  },
+  {
+   "phase": 1,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.4,
+   "neck_centre": [
+    0.003,
+    -1.085,
+    1.296
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64043852164178,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63202745160255,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36668720644751,
+     "ball_to_rehung_tread_mm": 16.03121954188134,
+     "iron_shift_mm": 100.37040318350988,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 27.7
+    }
+   }
+  },
+  {
+   "phase": 2,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.4,
+   "neck_centre": [
+    0.003,
+    -1.082,
+    1.313
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64036400744692,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 99.63201520465246,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36668907427182,
+     "ball_to_rehung_tread_mm": 16.03121954188134,
+     "iron_shift_mm": 100.37028145089914,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 25.7
+    }
+   }
+  },
+  {
+   "phase": 3,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.3,
+   "neck_centre": [
+    0.003,
+    -1.076,
+    1.326
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64011805074352,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 99.63191434396111,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36654369392248,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.3699274038138,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 21.2
+    }
+   }
+  },
+  {
+   "phase": 4,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.4,
+   "neck_centre": [
+    0.003,
+    -1.068,
+    1.336
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64013527791843,
+     "ball_to_rehung_tread_mm": 16.03121954188134,
+     "iron_shift_mm": 99.6321201365645,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36664919957617,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.36974912860735,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 22.6
+    }
+   }
+  },
+  {
+   "phase": 5,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.4,
+   "neck_centre": [
+    0.003,
+    -1.059,
+    1.347
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64032225808279,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63256551323488,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36659819653931,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.3693351431007,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0003
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.9
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 25.3
+    }
+   }
+  },
+  {
+   "phase": 6,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.5,
+   "neck_centre": [
+    0.003,
+    -1.048,
+    1.36
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64006513906827,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63258716839906,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.3665134384287,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.3688372115438,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0003
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.9
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 16.3
+    }
+   }
+  },
+  {
+   "phase": 7,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.5,
+   "neck_centre": [
+    0.003,
+    -1.037,
+    1.373
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.6403145200646,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 99.63313953041992,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36653966392845,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.36844182150782,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0002
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 10.9
+    }
+   }
+  },
+  {
+   "phase": 8,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 2,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": [
+    0.032,
+    0.369,
+    1.405
+   ],
+   "neck_rendered_min_clearance_mm": 29.6,
+   "neck_centre": [
+    0.003,
+    -1.027,
+    1.386
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64002036902443,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 99.63314782752488,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0002
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36663588201888,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.3681180774547,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0002
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 7.6
+    }
+   }
+  },
+  {
+   "phase": 9,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.7,
+   "neck_centre": [
+    0.003,
+    -1.019,
+    1.399
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64019850847673,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63361204590699,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0002
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36675382077766,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.36784224417892,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0002
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 7.3
+    }
+   }
+  },
+  {
+   "phase": 10,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.8,
+   "neck_centre": [
+    0.003,
+    -1.014,
+    1.411
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.6402900831364,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 99.63396579578048,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0002
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36644056382426,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.36718778925228,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 12.4
+    }
+   }
+  },
+  {
+   "phase": 11,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.9,
+   "neck_centre": [
+    0.003,
+    -1.012,
+    1.42
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64021183541712,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 99.63411215618646,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0002
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36657255583503,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.36700507150734,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 17.2
+    }
+   }
+  },
+  {
+   "phase": 12,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.0,
+   "neck_centre": [
+    0.001,
+    -1.012,
+    1.429
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64037148130788,
+     "ball_to_rehung_tread_mm": 16.031219541881374,
+     "iron_shift_mm": 99.6345244077881,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0003
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36668396680398,
+     "ball_to_rehung_tread_mm": 16.031219541881374,
+     "iron_shift_mm": 100.36676350741459,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.6
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 18.6
+    }
+   }
+  },
+  {
+   "phase": 13,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.1,
+   "neck_centre": [
+    -0.003,
+    -1.013,
+    1.44
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.6404409236624,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 99.63490705294484,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0003
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36670332730186,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 100.36637591440531,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.6
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 15.3
+    }
+   }
+  },
+  {
+   "phase": 14,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.2,
+   "neck_centre": [
+    -0.007,
+    -1.015,
+    1.452
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64045460684424,
+     "ball_to_rehung_tread_mm": 16.031219541881374,
+     "iron_shift_mm": 99.6352316855255,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0003
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.3665665799655,
+     "ball_to_rehung_tread_mm": 16.03121954188148,
+     "iron_shift_mm": 100.36583113365789,
+     "iron_shift_m": [
+      0.1003,
+      -0.0023,
+      0.0
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.5
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 12.7
+    }
+   }
+  },
+  {
+   "phase": 15,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.013,
+    -1.018,
+    1.463
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64028358956706,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 99.63534900435398,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0004
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36638745079134,
+     "ball_to_rehung_tread_mm": 16.031219541881452,
+     "iron_shift_mm": 100.36528801490034,
+     "iron_shift_m": [
+      0.1003,
+      -0.0023,
+      0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.5
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": -24.9
+    }
+   }
+  },
+  {
+   "phase": 16,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.017,
+    -1.024,
+    1.47
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.640331324912,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 99.63559024389924,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0004
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36651544796278,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 100.36514752425967,
+     "iron_shift_m": [
+      0.1003,
+      -0.0023,
+      0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.6
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": -19.5
+    }
+   }
+  },
+  {
+   "phase": 17,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.02,
+    -1.031,
+    1.473
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64015415432763,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 99.63555251420368,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0004
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36648115429114,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 100.36496226284103,
+     "iron_shift_m": [
+      0.1003,
+      -0.0023,
+      0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": -19.0
+    }
+   }
+  },
+  {
+   "phase": 18,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.2,
+   "neck_centre": [
+    -0.02,
+    -1.04,
+    1.47
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64035821966709,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 99.63578043302947,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0004
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36660444669248,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 100.36506347868566,
+     "iron_shift_m": [
+      0.1003,
+      -0.0023,
+      0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": -20.7
+    }
+   }
+  },
+  {
+   "phase": 19,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.2,
+   "neck_centre": [
+    -0.017,
+    -1.059,
+    1.463
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.6403246575975,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 99.63550220042005,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0004
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36636184984302,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.36512368416484,
+     "iron_shift_m": [
+      0.1003,
+      -0.0023,
+      0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 31.0
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 8.7
+    }
+   }
+  },
+  {
+   "phase": 20,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.3,
+   "neck_centre": [
+    -0.012,
+    -1.091,
+    1.448
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64039543100004,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 99.63502946089788,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0003
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36670141835924,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 100.36615866574238,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      0.0
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.9
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 10.5
+    }
+   }
+  },
+  {
+   "phase": 21,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.2,
+   "neck_centre": [
+    -0.005,
+    -1.13,
+    1.421
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64038628191696,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 99.63429704962309,
+     "iron_shift_m": [
+      -0.0996,
+      0.0018,
+      -0.0002
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36648434275924,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 100.36689664168891,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0001
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 13.5
+    }
+   }
+  },
+  {
+   "phase": 22,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 30.0,
+   "neck_centre": [
+    0.001,
+    -1.165,
+    1.387
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64038363035648,
+     "ball_to_rehung_tread_mm": 16.03121954188134,
+     "iron_shift_mm": 99.63363578495569,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0002
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36652812564374,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.36783938871544,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0002
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 17.5
+    }
+   }
+  },
+  {
+   "phase": 23,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.7,
+   "neck_centre": [
+    0.003,
+    -1.185,
+    1.352
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64004798214555,
+     "ball_to_rehung_tread_mm": 16.03121954188134,
+     "iron_shift_mm": 99.63284311720874,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.3664803665579,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 100.36843510373878,
+     "iron_shift_m": [
+      0.1003,
+      -0.0024,
+      -0.0002
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.3
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 22.5
+    }
+   }
+  },
+  {
+   "phase": 24,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.5,
+   "neck_centre": [
+    0.003,
+    -1.193,
+    1.318
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64024987891389,
+     "ball_to_rehung_tread_mm": 16.031219541881402,
+     "iron_shift_mm": 99.63274568108778,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.3664750286891,
+     "ball_to_rehung_tread_mm": 16.031219541881402,
+     "iron_shift_mm": 100.36885892167093,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0003
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.9
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.4
+    }
+   }
+  },
+  {
+   "phase": 25,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.3,
+   "neck_centre": [
+    0.003,
+    -1.192,
+    1.292
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64029757356155,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63252086108953,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36658819811623,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.36935005853333,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0003
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.5
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.7
+    }
+   }
+  },
+  {
+   "phase": 26,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.1,
+   "neck_centre": [
+    0.003,
+    -1.182,
+    1.256
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64045489091404,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63245828008364,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0001
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36670906327684,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.3698030932518,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.3
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.6
+    }
+   }
+  },
+  {
+   "phase": 27,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 28.9,
+   "neck_centre": [
+    0.003,
+    -1.166,
+    1.231
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64037251476631,
+     "ball_to_rehung_tread_mm": 16.03121954188148,
+     "iron_shift_mm": 99.63220399612742,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36643827939494,
+     "ball_to_rehung_tread_mm": 16.031219541881374,
+     "iron_shift_mm": 100.36978429592227,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.1
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.6
+    }
+   }
+  },
+  {
+   "phase": 28,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 28.9,
+   "neck_centre": [
+    0.003,
+    -1.147,
+    1.224
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64022716605845,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 99.63194013803054,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36630370556088,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.36984049473112,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.0
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.0
+    }
+   }
+  },
+  {
+   "phase": 29,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 28.9,
+   "neck_centre": [
+    0.003,
+    -1.127,
+    1.228
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64025950338554,
+     "ball_to_rehung_tread_mm": 16.03121954188146,
+     "iron_shift_mm": 99.63187945121162,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.3665817448213,
+     "ball_to_rehung_tread_mm": 16.03121954188134,
+     "iron_shift_mm": 100.37023005922248,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.1
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.6
+    }
+   }
+  },
+  {
+   "phase": 30,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.1,
+   "neck_centre": [
+    0.003,
+    -1.107,
+    1.241
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64017481527601,
+     "ball_to_rehung_tread_mm": 16.031219541881473,
+     "iron_shift_mm": 99.6317481505148,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36641054056024,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.37012631536122,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 29.9
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.7
+    }
+   }
+  },
+  {
+   "phase": 31,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.3,
+   "neck_centre": [
+    0.003,
+    -1.092,
+    1.257
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64029216516639,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 99.63185286500396,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36653626654662,
+     "ball_to_rehung_tread_mm": 16.031219541881367,
+     "iron_shift_mm": 100.37028233601025,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.7
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.6
+    }
+   }
+  },
+  {
+   "phase": 32,
+   "armor_vs_leg_triangle_pairs": {
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R7_Hind_Quarter_Armor": 0,
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": 0,
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": 0
+   },
+   "rendered_inside_horse": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R6_Front_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    },
+    "Cataphract_R7_Hind_Quarter_Armor_leather_edges": {
+     "leg": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     },
+     "body": {
+      "vertices": 0,
+      "max_depth_mm": 0.0
+     }
+    }
+   },
+   "leg_contact_centroid": null,
+   "neck_rendered_min_clearance_mm": 29.4,
+   "neck_centre": [
+    0.003,
+    -1.086,
+    1.277
+   ],
+   "stirrups": {
+    "l": {
+     "ball_to_r6_tread_mm": 83.64012118810022,
+     "ball_to_rehung_tread_mm": 16.031219541881452,
+     "iron_shift_mm": 99.63166310251265,
+     "iron_shift_m": [
+      -0.0996,
+      0.0017,
+      -0.0
+     ]
+    },
+    "r": {
+     "ball_to_r6_tread_mm": 116.36640659341629,
+     "ball_to_rehung_tread_mm": 16.03121954188135,
+     "iron_shift_mm": 100.37016271468634,
+     "iron_shift_m": [
+      0.1003,
+      -0.0025,
+      -0.0004
+     ]
+    }
+   },
+   "rigid": {
+    "R6": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 30.8
+    },
+    "R7": {
+     "rigid_vertices_inside": 0,
+     "rigid_vertices_max_depth_mm": 0.0,
+     "rigid_rendered_points_inside": 0,
+     "rigid_rendered_max_depth_mm": 0.0,
+     "rigid_min_clearance_mm": 28.6
+    }
+   }
+  }
+ ],
+ "total_leg_contacts": 2,
+ "opening": {
+  "slit_pairs": [
+   [
+    505,
+    534
+   ],
+   [
+    480,
+    533
+   ],
+   [
+    455,
+    532
+   ],
+   [
+    430,
+    531
+   ],
+   [
+    405,
+    530
+   ],
+   [
+    380,
+    529
+   ],
+   [
+    355,
+    528
+   ],
+   [
+    330,
+    527
+   ],
+   [
+    305,
+    526
+   ],
+   [
+    280,
+    525
+   ],
+   [
+    255,
+    524
+   ],
+   [
+    230,
+    523
+   ],
+   [
+    205,
+    522
+   ],
+   [
+    180,
+    521
+   ],
+   [
+    155,
+    520
+   ],
+   [
+    130,
+    519
+   ],
+   [
+    106,
+    518
+   ]
+  ],
+  "slit_pair_count": 17,
+  "rest_gap_mm": 4.999999152488361,
+  "after_hem_opening_mm_per_phase": [
+   21.5,
+   10.1,
+   11.4,
+   18.4,
+   22.1,
+   27.2,
+   30.7,
+   79.7,
+   109.1,
+   136.7,
+   140.8,
+   160.1,
+   182.7,
+   206.2,
+   234.8,
+   237.2,
+   239.4,
+   230.8,
+   227.7,
+   222.9,
+   202.0,
+   214.6,
+   227.9,
+   242.8,
+   198.5,
+   202.3,
+   200.7,
+   204.2,
+   193.9,
+   142.6,
+   41.7,
+   33.1
+  ],
+  "after_max_opening_any_pair_mm_per_phase": [
+   21.5,
+   21.3,
+   16.5,
+   18.9,
+   23.5,
+   27.2,
+   30.7,
+   79.7,
+   118.8,
+   167.1,
+   187.0,
+   198.5,
+   209.7,
+   227.1,
+   245.4,
+   253.3,
+   248.9,
+   234.9,
+   227.7,
+   222.9,
+   202.0,
+   214.6,
+   227.9,
+   242.8,
+   203.8,
+   202.3,
+   204.1,
+   207.1,
+   193.9,
+   142.6,
+   41.7,
+   33.1
+  ],
+  "before_r50_hem_opening_mm_per_phase": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "before_r50_max_opening_any_pair_mm": 4.999995524894991,
+  "widest_phase_by_hem": 23,
+  "widest_hem_opening_mm": 242.83198090231093,
+  "widest_any_pair_mm": 253.30907440446094,
+  "widest_any_pair_phase": 15
+ },
+ "upper_t_for_checks": 0.0,
+ "bindings_fixed": [
+  {
+   "object": "Kenchoo_Barding_Collider",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "Horse_Turntable.001",
+   "parent_after": "Horse_Turntable",
+   "parent_world_matrix_change": 0.0
+  },
+  {
+   "object": "Cataphract_R15_Unthickened_Front_Driver",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "AnimalArmature.001",
+   "parent_after": "AnimalArmature",
+   "parent_world_matrix_change": 0.0
+  },
+  {
+   "object": "Kenchoo_Body_CC0_Gaits_PROOF.001",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "Horse_Turntable.001",
+   "parent_after": "Horse_Turntable",
+   "parent_world_matrix_change": 0.0
+  }
+ ],
+ "binding_check": {
+  "phase": 8,
+  "barding_collider": "Kenchoo_Barding_Collider",
+  "collider_vs_horse_body_max_mm": 0.0,
+  "front_driver": "Cataphract_R15_Unthickened_Front_Driver",
+  "driver_vs_R6_without_solidify_max_mm": 0.0
+ },
+ "boot_mesh": {
+  "l": {
+   "triangles": 1916,
+   "open_edges": 876
+  },
+  "r": {
+   "triangles": 1916,
+   "open_edges": 876
+  }
+ },
+ "boot_inside_vertex_phase_sum": {
+  "R6_l": 298,
+  "R6_r": 315,
+  "R7_l": 0,
+  "R7_r": 4
+ },
+ "boot_max_depth_mm": {
+  "R6_l": 31.355232000350952,
+  "R6_r": 30.651291832327843,
+  "R7_l": 0.0,
+  "R7_r": 10.726496577262878
+ },
+ "boot_inside_per_phase": [
+  17,
+  16,
+  14,
+  18,
+  16,
+  18,
+  16,
+  20,
+  20,
+  19,
+  19,
+  23,
+  21,
+  23,
+  23,
+  23,
+  25,
+  27,
+  20,
+  21,
+  21,
+  21,
+  17,
+  20,
+  25,
+  20,
+  16,
+  17,
+  13,
+  13,
+  17,
+  18
+ ],
+ "worst_boot_phase": 17,
+ "boots": [
+  {
+   "phase": 0,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 22.56045676767826,
+     "vertex_ids": [
+      74,
+      95,
+      546,
+      548,
+      549,
+      580
+     ],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 3
+    },
+    "r": {
+     "inside_vertices": 9,
+     "max_depth_mm": 22.06798456609249,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 2,
+     "max_depth_mm": 4.144440405070782,
+     "vertex_ids": [
+      2108,
+      2152
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 1,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 23.19175750017166,
+     "vertex_ids": [
+      74,
+      95,
+      548,
+      549,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 24.856578558683395,
+     "vertex_ids": [
+      94,
+      116,
+      117,
+      142,
+      550,
+      553,
+      558,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 2,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 23.552745580673218,
+     "vertex_ids": [
+      74,
+      95,
+      548,
+      549,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 8,
+     "max_depth_mm": 20.580848678946495,
+     "vertex_ids": [
+      117,
+      142,
+      550,
+      553,
+      558,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 3,
+   "R6": {
+    "l": {
+     "inside_vertices": 8,
+     "max_depth_mm": 20.878585055470467,
+     "vertex_ids": [
+      95,
+      96,
+      243,
+      268,
+      548,
+      549,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 18.297472968697548,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      292,
+      553,
+      554,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 4,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 22.378941997885704,
+     "vertex_ids": [
+      243,
+      268,
+      548,
+      549,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 25.678688660264015,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      553,
+      554,
+      560,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 5,
+   "R6": {
+    "l": {
+     "inside_vertices": 7,
+     "max_depth_mm": 24.24776740372181,
+     "vertex_ids": [
+      95,
+      243,
+      268,
+      548,
+      549,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 11,
+     "max_depth_mm": 30.651291832327843,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      167,
+      292,
+      553,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 6,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 20.037470385432243,
+     "vertex_ids": [
+      95,
+      119,
+      268,
+      549,
+      551,
+      559
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 29.61665205657482,
+     "vertex_ids": [
+      116,
+      141,
+      142,
+      167,
+      292,
+      317,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 3
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 7,
+   "R6": {
+    "l": {
+     "inside_vertices": 9,
+     "max_depth_mm": 15.02935215830803,
+     "vertex_ids": [
+      95,
+      96,
+      119,
+      268,
+      549,
+      551,
+      552,
+      559,
+      576
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 11,
+     "max_depth_mm": 30.619226396083832,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      167,
+      292,
+      553,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 3
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 8,
+   "R6": {
+    "l": {
+     "inside_vertices": 9,
+     "max_depth_mm": 16.397755593061447,
+     "vertex_ids": [
+      96,
+      118,
+      119,
+      143,
+      549,
+      551,
+      552,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 11,
+     "max_depth_mm": 26.144154369831085,
+     "vertex_ids": [
+      116,
+      141,
+      142,
+      167,
+      292,
+      317,
+      553,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 9,
+   "R6": {
+    "l": {
+     "inside_vertices": 9,
+     "max_depth_mm": 24.86175298690796,
+     "vertex_ids": [
+      118,
+      119,
+      143,
+      549,
+      551,
+      552,
+      555,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 26.729518547654152,
+     "vertex_ids": [
+      116,
+      141,
+      142,
+      167,
+      292,
+      553,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 10,
+   "R6": {
+    "l": {
+     "inside_vertices": 9,
+     "max_depth_mm": 26.73429623246193,
+     "vertex_ids": [
+      118,
+      119,
+      143,
+      549,
+      551,
+      552,
+      555,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 25.506794452667236,
+     "vertex_ids": [
+      116,
+      141,
+      142,
+      167,
+      292,
+      553,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 11,
+   "R6": {
+    "l": {
+     "inside_vertices": 11,
+     "max_depth_mm": 31.353700906038284,
+     "vertex_ids": [
+      95,
+      118,
+      119,
+      143,
+      144,
+      293,
+      549,
+      552,
+      555,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 3,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 12,
+     "max_depth_mm": 29.05161678791046,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      167,
+      292,
+      317,
+      553,
+      554,
+      560,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 12,
+   "R6": {
+    "l": {
+     "inside_vertices": 10,
+     "max_depth_mm": 30.975045636296272,
+     "vertex_ids": [
+      95,
+      118,
+      120,
+      143,
+      144,
+      293,
+      549,
+      555,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 11,
+     "max_depth_mm": 29.819993302226067,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      167,
+      292,
+      317,
+      553,
+      554,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 13,
+   "R6": {
+    "l": {
+     "inside_vertices": 11,
+     "max_depth_mm": 31.044824048876762,
+     "vertex_ids": [
+      95,
+      118,
+      120,
+      143,
+      144,
+      168,
+      293,
+      549,
+      555,
+      561,
+      576
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 3
+    },
+    "r": {
+     "inside_vertices": 12,
+     "max_depth_mm": 30.4673220962286,
+     "vertex_ids": [
+      117,
+      141,
+      142,
+      167,
+      267,
+      292,
+      553,
+      554,
+      560,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 14,
+   "R6": {
+    "l": {
+     "inside_vertices": 11,
+     "max_depth_mm": 28.623534366488457,
+     "vertex_ids": [
+      95,
+      118,
+      120,
+      143,
+      144,
+      168,
+      549,
+      551,
+      555,
+      561,
+      576
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 12,
+     "max_depth_mm": 25.671759620308876,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      267,
+      292,
+      553,
+      554,
+      558,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 15,
+   "R6": {
+    "l": {
+     "inside_vertices": 11,
+     "max_depth_mm": 28.87914329767227,
+     "vertex_ids": [
+      95,
+      118,
+      120,
+      143,
+      144,
+      168,
+      293,
+      549,
+      551,
+      555,
+      576
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 12,
+     "max_depth_mm": 22.336680442094803,
+     "vertex_ids": [
+      116,
+      117,
+      141,
+      142,
+      267,
+      292,
+      553,
+      554,
+      558,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 16,
+   "R6": {
+    "l": {
+     "inside_vertices": 12,
+     "max_depth_mm": 31.355232000350952,
+     "vertex_ids": [
+      95,
+      120,
+      143,
+      144,
+      168,
+      293,
+      549,
+      552,
+      555,
+      561,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 3
+    },
+    "r": {
+     "inside_vertices": 13,
+     "max_depth_mm": 26.389889419078827,
+     "vertex_ids": [
+      94,
+      116,
+      117,
+      141,
+      142,
+      267,
+      550,
+      553,
+      554,
+      558,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 17,
+   "R6": {
+    "l": {
+     "inside_vertices": 14,
+     "max_depth_mm": 28.002813458442688,
+     "vertex_ids": [
+      95,
+      118,
+      119,
+      143,
+      144,
+      168,
+      293,
+      549,
+      551,
+      552,
+      555,
+      561,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 13,
+     "max_depth_mm": 27.39831805229187,
+     "vertex_ids": [
+      93,
+      94,
+      116,
+      117,
+      142,
+      267,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 18,
+   "R6": {
+    "l": {
+     "inside_vertices": 11,
+     "max_depth_mm": 28.478510677814484,
+     "vertex_ids": [
+      95,
+      118,
+      119,
+      143,
+      293,
+      549,
+      551,
+      552,
+      555,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 9,
+     "max_depth_mm": 28.37875671684742,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 19,
+   "R6": {
+    "l": {
+     "inside_vertices": 12,
+     "max_depth_mm": 22.05023542046547,
+     "vertex_ids": [
+      95,
+      118,
+      119,
+      143,
+      293,
+      549,
+      551,
+      552,
+      555,
+      559,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 9,
+     "max_depth_mm": 22.426599636673927,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 20,
+   "R6": {
+    "l": {
+     "inside_vertices": 12,
+     "max_depth_mm": 22.2957544028759,
+     "vertex_ids": [
+      95,
+      96,
+      118,
+      119,
+      120,
+      143,
+      268,
+      549,
+      551,
+      552,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 2,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 9,
+     "max_depth_mm": 23.601992055773735,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 21,
+   "R6": {
+    "l": {
+     "inside_vertices": 13,
+     "max_depth_mm": 21.397249773144722,
+     "vertex_ids": [
+      95,
+      96,
+      118,
+      119,
+      143,
+      268,
+      293,
+      549,
+      551,
+      552,
+      559,
+      576,
+      582
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 8,
+     "max_depth_mm": 25.0723659992218,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      573,
+      574,
+      575
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 22,
+   "R6": {
+    "l": {
+     "inside_vertices": 10,
+     "max_depth_mm": 20.776687189936638,
+     "vertex_ids": [
+      95,
+      96,
+      118,
+      119,
+      143,
+      549,
+      551,
+      552,
+      559,
+      576
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 7,
+     "max_depth_mm": 19.11403425037861,
+     "vertex_ids": [
+      94,
+      117,
+      550,
+      558,
+      573,
+      574,
+      579
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 23,
+   "R6": {
+    "l": {
+     "inside_vertices": 12,
+     "max_depth_mm": 22.469772025942802,
+     "vertex_ids": [
+      95,
+      96,
+      118,
+      119,
+      243,
+      268,
+      548,
+      549,
+      551,
+      552,
+      559,
+      576
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 3
+    },
+    "r": {
+     "inside_vertices": 8,
+     "max_depth_mm": 18.25481653213501,
+     "vertex_ids": [
+      94,
+      117,
+      550,
+      558,
+      573,
+      574,
+      575,
+      579
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 24,
+   "R6": {
+    "l": {
+     "inside_vertices": 15,
+     "max_depth_mm": 27.425438165664673,
+     "vertex_ids": [
+      75,
+      95,
+      96,
+      118,
+      119,
+      243,
+      268,
+      546,
+      548,
+      549,
+      551,
+      552,
+      559,
+      576,
+      580
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 18.655749037861824,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      267,
+      550,
+      558,
+      573,
+      574,
+      575,
+      579
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 25,
+   "R6": {
+    "l": {
+     "inside_vertices": 12,
+     "max_depth_mm": 24.487329646945,
+     "vertex_ids": [
+      95,
+      96,
+      118,
+      243,
+      546,
+      548,
+      549,
+      551,
+      552,
+      559,
+      576,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 8,
+     "max_depth_mm": 18.413133919239044,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      573,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 26,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 23.64025078713894,
+     "vertex_ids": [
+      74,
+      546,
+      548,
+      549,
+      551,
+      552
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 18.11242289841175,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 27,
+   "R6": {
+    "l": {
+     "inside_vertices": 9,
+     "max_depth_mm": 24.604501202702522,
+     "vertex_ids": [
+      74,
+      95,
+      96,
+      546,
+      548,
+      549,
+      551,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 3
+    },
+    "r": {
+     "inside_vertices": 8,
+     "max_depth_mm": 17.185678705573082,
+     "vertex_ids": [
+      94,
+      117,
+      267,
+      550,
+      558,
+      573,
+      574,
+      579
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 28,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 22.553512826561928,
+     "vertex_ids": [
+      74,
+      95,
+      546,
+      548,
+      549,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 1
+    },
+    "r": {
+     "inside_vertices": 7,
+     "max_depth_mm": 17.483025789260864,
+     "vertex_ids": [
+      94,
+      117,
+      550,
+      558,
+      573,
+      574,
+      575
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 29,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 21.867908537387848,
+     "vertex_ids": [
+      74,
+      95,
+      546,
+      548,
+      549,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 7,
+     "max_depth_mm": 17.350340262055397,
+     "vertex_ids": [
+      94,
+      117,
+      550,
+      558,
+      573,
+      574,
+      579
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 30,
+   "R6": {
+    "l": {
+     "inside_vertices": 7,
+     "max_depth_mm": 23.131323978304863,
+     "vertex_ids": [
+      74,
+      95,
+      546,
+      548,
+      549,
+      559,
+      580
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 3
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 21.074173972010612,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575,
+      579
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 1
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    }
+   }
+  },
+  {
+   "phase": 31,
+   "R6": {
+    "l": {
+     "inside_vertices": 6,
+     "max_depth_mm": 21.88786491751671,
+     "vertex_ids": [
+      74,
+      95,
+      546,
+      548,
+      549,
+      580
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    },
+    "r": {
+     "inside_vertices": 10,
+     "max_depth_mm": 19.18220892548561,
+     "vertex_ids": [
+      94,
+      117,
+      142,
+      550,
+      553,
+      558,
+      573,
+      574,
+      575,
+      581
+     ],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 2
+    }
+   },
+   "R7": {
+    "l": {
+     "inside_vertices": 0,
+     "max_depth_mm": 0.0,
+     "vertex_ids": [],
+     "disagreeing_normal_only": 0,
+     "disagreeing_parity_only": 0
+    },
+    "r": {
+     "inside_vertices": 2,
+     "max_depth_mm": 10.726496577262878,
+     "vertex_ids": [
+      2108,
+      2152
+     ],
+     "disagreeing_normal_only": 1,
+     "disagreeing_parity_only": 0
+    }
+   }
+  }
+ ],
+ "leg_gate": [
+  {
+   "phase": 0,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 1,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 2,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 3,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 4,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 5,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 6,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 7,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 8,
+   "triangle_pairs": 2,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 9,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 10,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 11,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 12,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 13,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 14,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 15,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 16,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 17,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 18,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 19,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 20,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 21,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 22,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 23,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 24,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 25,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 26,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 27,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 28,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 29,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 30,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 31,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  },
+  {
+   "phase": 32,
+   "triangle_pairs": 0,
+   "inside_leg_vertices": 0,
+   "inside_leg_max_depth_mm": 0.0,
+   "inside_body_vertices": 0,
+   "inside_body_max_depth_mm": 0.0
+  }
+ ],
+ "leg_gate_pass": false,
+ "worst_leg_phase": {
+  "phase": 8,
+  "triangle_pairs": 2,
+  "inside_leg_vertices": 0,
+  "inside_leg_max_depth_mm": 0.0,
+  "inside_body_vertices": 0,
+  "inside_body_max_depth_mm": 0.0
+ },
+ "stirrups": "rehang",
+ "rigid_gate": {
+  "R6": {
+   "inside_vertex_phase_sum": 0,
+   "inside_rendered_point_phase_sum": 0,
+   "max_depth_mm": 0.0,
+   "min_clearance_mm": 29.0
+  },
+  "R7": {
+   "inside_vertex_phase_sum": 0,
+   "inside_rendered_point_phase_sum": 0,
+   "max_depth_mm": 0.0,
+   "min_clearance_mm": -24.9
+  }
+ },
+ "frames": {
+  "frames\\shot\\game\\001.png": "3930ae2fffce9b18aafb5d97f847d1edcbb46efaf59140be32a3f01ae8937887",
+  "frames\\shot\\side\\001.png": "c5cd302d2fa1b7f8d384298ce783c5b8caf8b2a62922f45a4d94f622376e2ec3",
+  "frames\\shot\\game\\003.png": "381523f2dfe4992c8b3481aeb1b0127edc2003b16d37f415a2edcf6b47a2b0f8",
+  "frames\\shot\\side\\003.png": "d6ced73fe59b0d18458a6df4deeb31006551085e8354378c1ccf5dea47b13b66",
+  "frames\\shot\\game\\005.png": "b98f1d75c138f6bf63087d76a8389bb828348810998903931923d4e5a73c6c94",
+  "frames\\shot\\side\\005.png": "479a09e36d6bd4ce356e8119ea172c44ea13a1596d4119def280d74b3bcd85a1",
+  "frames\\shot\\game\\007.png": "7df5f84f42e917a3d4de84b3f2a0aa70fab5c2f07f41f43a2c5d5c5885599842",
+  "frames\\shot\\side\\007.png": "36ef8cf238c5b4540d4da86887288abe8e2dade160fadad0beff4c82f704ec25",
+  "frames\\shot\\game\\009.png": "eb4221382798aeab42bcbb497c0d1003a436f3c17764072e472247981fc37967",
+  "frames\\shot\\side\\009.png": "0861de41d6eb09caeacc16547533c6882af570f7d720c2a38e59ff861a3031c2",
+  "frames\\shot\\game\\011.png": "49ecd2385c93211684a02d6d91a4f63dfc2f564259375412dd56773b08b44d5d",
+  "frames\\shot\\side\\011.png": "d183fe34608cde399259bf527641acb34daa3a83ce7aee6d077867da11ba7c49",
+  "frames\\shot\\game\\013.png": "db3c7dde2047b6790fa6fde1e8a08b12384746d5319afa28e6eb7a06708c2551",
+  "frames\\shot\\side\\013.png": "46bcfad86021097ad6bc7bc307a1c4cdc5667df0b626223f0de082dfc195a370",
+  "frames\\shot\\game\\015.png": "7dca6841b07af5f57251b2ae14e7f8e3fddd1ee47f7c84bd7cdacdf35d542733",
+  "frames\\shot\\side\\015.png": "f278a1484b03f71d9919dfd3bcc65760a7d9f332c4150c614c8759cf42ef88eb",
+  "frames\\shot\\game\\017.png": "bcaffd6f7402c73368e13a5247aca41cd9c2d30b36d89c8b9bf02acb7292712e",
+  "frames\\shot\\side\\017.png": "da63766c9a62488bc6afb676ba50d9b27a0636e4b6095e7fbe25f423658a0270",
+  "frames\\shot\\game\\019.png": "1f4014cd26ef8117fb39fb7ea8f6858a253722224db7acc99d72697f4d420efe",
+  "frames\\shot\\side\\019.png": "5945e5353d92ce5a896cb766d5dffa458ca2a849aefc54fa6d8f1e8fa1552798",
+  "frames\\shot\\game\\021.png": "5b2b21fb8eeab60cfbfd4799bf835aba0d24f9e367ee3f045729e86fdd4f655c",
+  "frames\\shot\\side\\021.png": "f12e8063b20dad0b360845b057d1ea358e712edd11e8a6af416da0fd811aa7f4",
+  "frames\\shot\\game\\023.png": "0a923acf06cb5584207e973a30c187f6dac6d489797a7a75147350ef3ca53b42",
+  "frames\\shot\\side\\023.png": "9f7d0444a0895911ec5bdb4627c137c8b782ae37cd63d4b9a1f26fe842dd0270",
+  "frames\\shot\\game\\025.png": "6a475a48f6e77852e3d7a3f59ecae49086dd7bab1be75636f554efe381e54908",
+  "frames\\shot\\side\\025.png": "057c5a08b1e9cff8b0d40487390b60f17cad82537b2a2d80b82453667c18ad86",
+  "frames\\shot\\game\\027.png": "9b019659e7e934c59a33e3d47e3f278119097f6ac5363aa89912717d4145c989",
+  "frames\\shot\\side\\027.png": "78ea41694e98e467dff6a1aa14919a992f20c17e82abf140e5a7b985e2d4bd98",
+  "frames\\shot\\game\\029.png": "bff2f647eb40badfc3c1c3f37af9d7bfbc120ad749b8550be17a2c4e56a6aae7",
+  "frames\\shot\\side\\029.png": "a4698999ddabb0e774843baeb4b50b90d6e99f5071a27586d546e482b113fd0a",
+  "frames\\shot\\game\\031.png": "69cfdef274624ef1202868442028325ff39f9d56ef6d0c29151bc3485f1f77a6",
+  "frames\\shot\\side\\031.png": "6d36d94e39b2c1b07f97616c661705792c5683a26027d82bbf3f83938df5f899",
+  "frames\\shot\\game\\033.png": "40acbbced69696afb1bc4102844e98191d432fc3f8afb4aa82cda9dcc46db79b",
+  "frames\\shot\\side\\033.png": "2169c43298f252300e96d318fbe556eaa21787eaf954a2d6cbd7bbbbd85cbe55",
+  "frames\\shot\\game\\035.png": "fdb3a42acc127dd870facaa2bf641697250518043d1d1e92a435920196554c3f",
+  "frames\\shot\\side\\035.png": "73e3fd244eefd119f0658f0c61c1be0b01916a6d18b7baf4cf7df61b66762461",
+  "frames\\shot\\game\\037.png": "5b453dc2369006d35619b994d306e538afd02f3df6f5bdd260ac691e436cf6cf",
+  "frames\\shot\\side\\037.png": "004c0a8ef9bc130c2a1bafebdc3190f742886f28890cd1b753315f768af9f867",
+  "frames\\shot\\game\\039.png": "a71509034a3cf74be25bbc617f8e132f530bda74ef55d02ec69e41a73716b364",
+  "frames\\shot\\side\\039.png": "609d6d25d3767da2c8bb123df077bfa5a78dcb09bbae074692af647c3a1cfab6",
+  "frames\\shot\\game\\041.png": "409c01d9a7055c0393da83bbec09dc55a7a495f19c70d858b68d20c0a906a059",
+  "frames\\shot\\side\\041.png": "2c31bf979e3a7931ce80124a49fcf3d7bbe9b9cb48f74db2a88e3fb54a53525c",
+  "frames\\shot\\game\\043.png": "5f4a52c9c4f27ea52541a976f3569d6201b6dddc3139e3cf266f52da5786dcd5",
+  "frames\\shot\\side\\043.png": "47a86555d34c79d09dfb4fbc95925477b9c7659a6bb33c514320aa2425b05a48",
+  "frames\\shot\\game\\045.png": "1c16ca1510943916aeedbc0f32b74b3dae552df1c76cda6a15733dd9545b83d1",
+  "frames\\shot\\side\\045.png": "21214a79c3f0b39ee2112a6227a7768b2faa7515d971c3e9cb75d2245d063b60",
+  "frames\\shot\\game\\047.png": "5a7f2a857f7ceebd7ca352b596f072d02c604e47422282b061b28148fef17365",
+  "frames\\shot\\side\\047.png": "1c6ca6c4d659e35180e474abc09cc85994de6f647a1b2f549035cf7b58ee8ec1",
+  "frames\\shot\\game\\049.png": "1945c408cbb31a2030f982b33226628e636b100addc2c664aac57d0469971578",
+  "frames\\shot\\side\\049.png": "5e0d8385721a7a47c4a87c9dec96414ac227316994d2378e28059b2fdecb61a9",
+  "frames\\shot\\game\\051.png": "dd163ac2f37acb16468471098455364dc395a65e7c4f3edaa49dbbc5daa4b7c0",
+  "frames\\shot\\side\\051.png": "aaa1e6e28df2e2700ce6d9c7ed367cbd1a07f996614c1c5591b08850fa4583d8",
+  "frames\\shot\\game\\053.png": "79cfae7be9673f9b4c3018322e7f7043153b294fd9d4332aff6d66ed1728a26e",
+  "frames\\shot\\side\\053.png": "c9f54554f65ed4d094797ec1ac3a124c987e7d1bc28395b73b4536006b7291f2",
+  "frames\\shot\\game\\055.png": "3ce0c76c87586619459bdeab38558d702445d3ffa9489b37bd838937636a5fc2",
+  "frames\\shot\\side\\055.png": "999e2bffbbeff43854d1c5650ccea43b2942ab1dd578d37a352ffa6e21f04721",
+  "frames\\shot\\game\\057.png": "37575a4a2f450e04816da051c590ec6838c84f438547610d8f3e73b0fbc0d1ab",
+  "frames\\shot\\side\\057.png": "a8ece9623ec6fdce3a0ba3537483afa00f86e4007fb54ad8ed5f9382899a8251",
+  "frames\\shot\\game\\059.png": "664ad6195552e004f43c2ec0d5cbdee013a7a3b4c56210a573f5338649e2ce30",
+  "frames\\shot\\side\\059.png": "239b3fa51bd6aace044d5b2ee323dcaaa79028349025120e8d8f5f9ca5234672",
+  "frames\\shot\\game\\061.png": "865eeecdb39d1df965a079f7dd88c9ee481c7ef40daadbfbdd47ccc342c6709d",
+  "frames\\shot\\side\\061.png": "cfc78d866d9015558ea1d3535938b0042e3424d8ad372faa7e4bc31d0f01153e",
+  "frames\\shot\\game\\063.png": "5f0d9fea8b876c300cd3b96cde6ca97886aa31471c1fe95df21d33025159204a",
+  "frames\\shot\\side\\063.png": "d35271f74c27e3597ec90aaa017f52068b1418834e99103f300604be69538870",
+  "frames\\shot\\game\\065.png": "f96227171891dfd0a725f8b3e681b991976fac3c96222fca9adf6dc551fec7d2",
+  "frames\\shot\\side\\065.png": "0506bb228a8549f5cead0b8dc5bb1b65f212ab1675123e755118cee5b600fe7e",
+  "frames\\shot\\game\\067.png": "c8695244a42862c96a1e282d4cba98dc9687e6ccaba9c07aa762ea3050036855",
+  "frames\\shot\\side\\067.png": "dc88cd76ace673cad1c838d69d1aee0683896b5f4ee9d24bddb627ddc687ca2a",
+  "frames\\shot\\game\\069.png": "64996777baaa6ba732cd160421745ed929730b363a504723d2c826d1acf757e3",
+  "frames\\shot\\side\\069.png": "03c45509b80165ee7917a8c68d592910475e3dec34a72aac614a964ede99b71a",
+  "frames\\shot\\game\\071.png": "43e2bdadd0b564cf61ef95ec3ed1d4ea514218bdbabb23fb73e7e3e385574748",
+  "frames\\shot\\side\\071.png": "3c61253e1d0dfa6622b40711cb317fd04e2994ffdc6057380789dbf152c68f8b",
+  "frames\\shot\\game\\073.png": "3e13cfdb2133a2612047e9a42dc242a94ee95675555d46d04a2c00cfd992cf1e",
+  "frames\\shot\\side\\073.png": "8176cc8925842b799f62ff260e0984db4c4f209d983e9a9ca470c0ec5cf9d3a6",
+  "frames\\shot\\game\\075.png": "35a67860b49c18e92ebf3bc2b2f223b3bfd0728d57ccb6919c8859644bfad25a",
+  "frames\\shot\\side\\075.png": "3d5896acfc5c92cc7203b70aebdc2388d26e65f9dee030baf1a9706a6697d79b",
+  "frames\\shot\\game\\077.png": "a6cd3aa76c62050f0db36e3c42554678882a5b7ca768f1453f1644d5efbc6e8f",
+  "frames\\shot\\side\\077.png": "ee36b13de7d16a33941c3a950589ebb104e0641e90aba82912b0cb50fa3ad8da",
+  "frames\\shot\\game\\079.png": "abae26a18d874ab80db129dcd8979527c9abd6926753373f73f28210aa16302d",
+  "frames\\shot\\side\\079.png": "7f6b31f9b1433503b92ad758412294b1d201c57925e891a008881e3d6af89c8a",
+  "frames\\shot\\game\\081.png": "8b4aefafc0854c394edb3fd7cf96ee5d02be7122f5fc925747c5049af8b1e595",
+  "frames\\shot\\side\\081.png": "5c0ed0167fdc7e2bf360239774dc4efaca0debac5c1254da4e919018cbe1e2f4",
+  "frames\\shot\\game\\083.png": "170c45f1305c1d05a7a2d3dbacd5c589d53565d7205f82b9319ea88b5aa011f6",
+  "frames\\shot\\side\\083.png": "41df359cab2cfc028c7221541ea9de4c3dd05263dc628beea48e498c3f532649",
+  "frames\\shot\\game\\085.png": "79a0af63ce3cf3c469d1104f7da91359dd476c05ff7e43d86d185606cfa20130",
+  "frames\\shot\\side\\085.png": "b4b3239029e1cc6eb7ae0ae43e3b86135e7fb8ab852e2a3e65f62d877d37ab90",
+  "frames\\shot\\game\\087.png": "209557f886769fa2bff14792f10f625184e5befeb66962a073c04dd7e7e2ce0b",
+  "frames\\shot\\side\\087.png": "5f1890d551479cba1b8c3751c385b276a022b887ed64675291e14cc292e6de40",
+  "frames\\shot\\game\\089.png": "c9de706d968ff3465eb25af0036443493e4b0584882b0ae9e8bc78c98053021d",
+  "frames\\shot\\side\\089.png": "209b9ecaed1d868c2b1bf1fba0e9947ef24eaa8aa6d8f7497f1877c330e6613d",
+  "frames\\shot\\game\\091.png": "962ddf62ec26d2c05227e59fd9fde38521a722da5ffeaad0725da3ef0a5ef95b",
+  "frames\\shot\\side\\091.png": "d6142fbc4e28b7c8d5d5ec8e9b41349cc402c2ee1ce376e0d790401a162caf0f",
+  "frames\\shot\\game\\093.png": "7abc0bbcd657278e20ff3df39aaa611c2d1e87c14539b3a7c3d2ba692d386bfb",
+  "frames\\shot\\side\\093.png": "7149c0d05c4ff5b5d0d0f03c6fa0e43b15fa5e816a03ac63bdbfedf7c9247219",
+  "frames\\shot\\game\\095.png": "a9035a94c4d951b892628b72786683e2cda99079d68c892fd0ceece7c4736839",
+  "frames\\shot\\side\\095.png": "3f09bb0361b1ab26ea8c1fc9f902f510ed1903305b142d0e3ddd88b60851ac9a",
+  "frames\\shot\\game\\097.png": "59ca3580c80cc987a98de143d1bf60318d985860fc24511caf9e9419e72aa7da",
+  "frames\\shot\\side\\097.png": "17e49c9c19332d54e5fcc7b9da9ebbc0b498b59d223679113615388d9fc23670",
+  "frames\\shot\\game\\099.png": "5e00c7bab1817bbc0ee6d42e85c8fe33e7705c894363a75b430b9094dc83c04f",
+  "frames\\shot\\side\\099.png": "22254639999a48382c9c6c3bd4fe1d8258ce779850cae8fc8f02761ee31b6d70",
+  "frames\\shot\\game\\101.png": "46a00adac99717ee3266dd7a10008424af84285676c2d0d289b054e9ab9b540e",
+  "frames\\shot\\side\\101.png": "e97359d39b3ec900c655223e3ee8b8573b8d16d26f27a7aae0f2685918dae976",
+  "frames\\shot\\game\\103.png": "ae36ab7188c1b63ce3204f0c22aa002cc8881bd47cbe02dd19f33064aa949186",
+  "frames\\shot\\side\\103.png": "a0ed802e1c2fbc02079279b630dc1f8cef6ccda47ca0ad4c16fcca8fe097908b",
+  "frames\\shot\\game\\105.png": "847bc2b40d7da279d92d110a932d3f736cd97a1bda80cd13d0a865d2ea5f031f",
+  "frames\\shot\\side\\105.png": "716225225fd8230cf57c8135c4b618d01f4f987481b030c9526a5c9a008c2dc5",
+  "frames\\shot\\game\\107.png": "cb628b079bf1e8b272beffc37e49db7471f0377b7438c8afcd0d084079d35ad2",
+  "frames\\shot\\side\\107.png": "582a903f9d14bbbeb72feef69a6accf30087e9bdbc9704f1bccdd599ee702f5a",
+  "frames\\shot\\game\\109.png": "5baecb9010b53d691225ac5f9c6349016702bbd9c6fb0f2477fc79a874a3cae6",
+  "frames\\shot\\side\\109.png": "854a7270b234fdf4f19a3e0c8cc5e2a7bce3dec0a3df67a10eca518d863fce58",
+  "frames\\shot\\game\\111.png": "d8dd7a7584a2ed0b71c2439e2dd457cc58ee870dea79aa74263eab5a19fb8008",
+  "frames\\shot\\side\\111.png": "a6a99153705fb040f795cda7692ac1e6e12a45073c33a1741728f983c1ad3fdc",
+  "frames\\shot\\game\\113.png": "07d4b3bd1ec66910260ba8d01b78010da73d70eda06bbf821bdf781354d4e72b",
+  "frames\\shot\\side\\113.png": "5a53694ad5096b304830921df644cda5f3b82dd4e327cde1f2b4048f62b54cea",
+  "frames\\shot\\game\\115.png": "74616743caa26462e8be7604761f0db7c7d0a0108aedc0f6afb70a5e2f6489f0",
+  "frames\\shot\\side\\115.png": "7478ad47395d5ee48df75816926405991267b6e1aaf80dc92ae30c2d927c033b",
+  "frames\\shot\\game\\117.png": "206ad7e3e20cc1ff578337281c96b0d9ab532b82afadd352e3278840da220120",
+  "frames\\shot\\side\\117.png": "5624d4dcafa4a3e7da0c14c65c6f0f743743565ba900ad506e9c1ab30ff40161",
+  "frames\\shot\\game\\119.png": "2e0b5eb3f1347f7a3770e13bb01e5d21633e1b27e5ae063e4ba0e443677ba8b3",
+  "frames\\shot\\side\\119.png": "0310ea3cb194601fefdcc549c3b3c818b775c6a068afdae26b0cb48f4319605d",
+  "frames\\cycle\\game\\00.png": "5602f73be6a5fbcbfbb66366839b0a08df4276b12679f180b0e5eec80760a11c",
+  "frames\\cycle\\side\\00.png": "bcb22b1a0b9c9ee249916d330d70e425c70353a381a4484a989e9e9efbd08fcf",
+  "frames\\cycle\\front\\00.png": "20cadad91cb889f8265c11925497fc18e0611c022e526df9b85a7e574763473e",
+  "frames\\cycle\\game\\01.png": "85782313e6d57e25ebe47fb7006e02090161e139a78c45c9bd115ebf3d0b5335",
+  "frames\\cycle\\side\\01.png": "b3a84bd268ce186179f846297229e38c7d1fb76d66280b2bed27c185a40744f5",
+  "frames\\cycle\\front\\01.png": "32d4ba42b9155709cdce234f7775dd92ce1630b3a7c03699da6442c2eaf396f0",
+  "frames\\cycle\\game\\02.png": "dccc5f5bcc394c99761c74b630145cf089db2325c5a98e7a63ca8abf6c99323e",
+  "frames\\cycle\\side\\02.png": "48ac66435772f65853e5f59cc64d31bd8e46818e1b41981898afe67fdb6fe06b",
+  "frames\\cycle\\front\\02.png": "7c57904e4b0d6b795b0a9a87a44da12f84b2753f8389a1576d2080746ad25625",
+  "frames\\cycle\\game\\03.png": "01e4d429fe6a7de18ad9794e499e6b23d9a3200d0a009d06e7aebfe5e0c7bfb2",
+  "frames\\cycle\\side\\03.png": "efd1e2860b42e052b4fe333486c08647120893503dd590c41413c1f8cf5ca2e9",
+  "frames\\cycle\\front\\03.png": "167b964d564df5a6fb2bfde8fda0f5e6f49be7c861df1e79b3991cef0763318f",
+  "frames\\cycle\\game\\04.png": "6066f394a2fb22bc21f1c0246deaac51e89fb1e1106b8d239b1e8417cfe524ef",
+  "frames\\cycle\\side\\04.png": "cfd4e4002e925c222b65fdafd34f2e473885ce4d41c694627fc5f8fd3f48c1a6",
+  "frames\\cycle\\front\\04.png": "85f0d3ff6b3ddb740bff3a65b04aabd92c49455d2bc5c009d38e61465dfa897b",
+  "frames\\cycle\\game\\05.png": "5b7309ecc0b6b5661f43e74ed7631c8f1313a4f38588d488bbef3bf12c966297",
+  "frames\\cycle\\side\\05.png": "6234b89a661606f045ddf0776c1e935cc44fd98561d10eeb03a0ca0e81af77a3",
+  "frames\\cycle\\front\\05.png": "5ae10044a652cf24e2ddf7dfb1907fe115a11e1d563685103f62c1960471b6a9",
+  "frames\\cycle\\game\\06.png": "af15db4cce07347a182d0f7a1e3d2a8db7fd666315829d8b6c35278da109e931",
+  "frames\\cycle\\side\\06.png": "db659d9c3b9eb5e07586230f8440737b39e55aa10ab6fb2fe8a69c7819dae90c",
+  "frames\\cycle\\front\\06.png": "0a0cbaef95ba9688fa715f4e56395b1698669297b891e592f689f25339196da1",
+  "frames\\cycle\\game\\07.png": "16cf0ee9a76c6c601f8a2bc305607b97b80d104516e56e1fd61b35c1cc073347",
+  "frames\\cycle\\side\\07.png": "0bb56b753aac4a7c106d798993aa2268b6344131c1a10978f57c2bcf787c154d",
+  "frames\\cycle\\front\\07.png": "ef4c0e38c0b1be996be676d27545bcac930767b4cd57a74962c8a22ce5803a01",
+  "frames\\cycle\\game\\08.png": "44e6f674283bcd975a730198ecc31790bf2b8d5146451ec70f8a6961796b275b",
+  "frames\\cycle\\side\\08.png": "e7c4205581974106af76dbe93e9e03e996a162078e66ba9c7e68363aebd4447e",
+  "frames\\cycle\\front\\08.png": "ecc9b46dc2c0cd201e56e836ab8590fb9d742fb0f7b1086bbae5419c67309cab",
+  "frames\\cycle\\game\\09.png": "3954acec2994ace599d19e29ccc1b409a87bf3299740dee17f0b733b2b54f1a4",
+  "frames\\cycle\\side\\09.png": "fe11a73b3bfe3485a92289a7783d12b0c2156ef68c123637d5e82bc889ab266d",
+  "frames\\cycle\\front\\09.png": "ba4ee9045f25b4fa6f68c67858391856deae476d570fec8f7e27a1d43e254468",
+  "frames\\cycle\\game\\10.png": "1ac7ba2a654d687b8c19081cd4d9b25f65403aefa3a39cc6d4385d3c189bb5a0",
+  "frames\\cycle\\side\\10.png": "ad775f52283e93f67ed2bb3a22e0ac4e6eb629d75d84cd6d146a860139b78f71",
+  "frames\\cycle\\front\\10.png": "d0b683b2f0e4519cb9faeb8c87769b3152269758f7c8a358f106bd9d3c52471a",
+  "frames\\cycle\\game\\11.png": "6f0c4299e11f9547124dd52c8f1725ff3767ac84654f9d8c5dab7d82f6facf3f",
+  "frames\\cycle\\side\\11.png": "f5a07b373814fe6b63e1726e7820289ade760c862681edca942f718316ca604f",
+  "frames\\cycle\\front\\11.png": "fafd53a2dc0905b49a8286d2cd2601cf22611508d64200fa2973850dd8178c04",
+  "frames\\cycle\\game\\12.png": "1c866721cf933de0dea516cbf6d6de92f970a782a5f2e3d8a57d839491e7e266",
+  "frames\\cycle\\side\\12.png": "7876ba41826262da6642167cdd8c0f9206835e12039f0d8eede783cfce405cd0",
+  "frames\\cycle\\front\\12.png": "566d4a3c1455ba86aa4096cca81acab1928bd8f55c8702a01171fced045a9449",
+  "frames\\cycle\\game\\13.png": "063fa213287555f2c9db943291e6812470142ce2f293d52cc00d2e96dbe37f91",
+  "frames\\cycle\\side\\13.png": "ac432850cab36207f3fb25daa25c2d15c1d48fb31246fe2ebbd66e55785e87c8",
+  "frames\\cycle\\front\\13.png": "5c95113866995daca15903dbad57b5aa7a3d04607c9ed7ed83ec65dd679162e6",
+  "frames\\cycle\\game\\14.png": "ca02f901bcd2dc49b80b315207d0e7cc417757aa375eb7bb8f09f4a43857b493",
+  "frames\\cycle\\side\\14.png": "b61f6588a4d2fb90a4ca697bc7a601762ab9ea0e08951d423bbebc8984275794",
+  "frames\\cycle\\front\\14.png": "491111bd01d3ecd4474252027eba475707fa957ebc4990e5a09cb114ec13debd",
+  "frames\\cycle\\game\\15.png": "fbb130691f2b28a7c45956df905c436bbec3a26ae0e62c6895fd574d4db1dc75",
+  "frames\\cycle\\side\\15.png": "5731117c79fc6738489464e61691098a2b2edd36cae0b47c18fcadde3d145efb",
+  "frames\\cycle\\front\\15.png": "357bac8cab72b6fd3f75ecd167cdadac16e53e1c2f3ec88aacef0013c30aa3f8",
+  "frames\\cycle\\game\\16.png": "84f24969383b8ed2d371ea437b8b70e2984680e4b4c65604823f0a3ad4537478",
+  "frames\\cycle\\side\\16.png": "3931b1411402e96a9ec30207ffea70603379ea2b5967f8bc9779571055766226",
+  "frames\\cycle\\front\\16.png": "9d89eee5371b81017078b617f2a96bf1e79be0f024e57742cac541a7ade96df8",
+  "frames\\cycle\\game\\17.png": "c4f9a414e08b2b97819097a2a8d65e35bf4925d2b5d7acb77c790b57bc91ee45",
+  "frames\\cycle\\side\\17.png": "b3c28ec0d00110cd07d4250e6740b8d75d6f1c66c6f399a28eb8095b8b3a53b5",
+  "frames\\cycle\\front\\17.png": "ee69f5623574e9f8b36135fecc569b62b86afa7ab026599f35a87abb2c1c90be",
+  "frames\\cycle\\game\\18.png": "2e539cab87dcb854f54e138b355339db00c1f9d3b8d071160e74c0db665b5c00",
+  "frames\\cycle\\side\\18.png": "79a142bd5e587942abb066f78bc4d8b62d0152391af8bdf339ee56f308ab7998",
+  "frames\\cycle\\front\\18.png": "440fd787683be44cff0c5086158fe6e0e3d28d63bdb0273a7089b1ba52d52c57",
+  "frames\\cycle\\game\\19.png": "a98c4cff91df6441b10f045db9074a932f0789be8d2809a2120380026e0c6e29",
+  "frames\\cycle\\side\\19.png": "7cdb167ad42616a7a420ff803b45075b329be653f2034d8c45f6e458782c6bfe",
+  "frames\\cycle\\front\\19.png": "f385f3e284cdd7bc0c98b43744940a18c6a368e33547abd4e2eb63d294750f81",
+  "frames\\cycle\\game\\20.png": "b646b3c6fd075f20f30d585fdf13924d68b2074ff4b63ae84e02e375c4a49455",
+  "frames\\cycle\\side\\20.png": "9536ed069177b34043e3028d242d008292e9fd352abac79da992d42dcffe0fe1",
+  "frames\\cycle\\front\\20.png": "fbed19cf18e8cc12e0e3a91495d1320aeaf06226104a4709bcc357d42e715646",
+  "frames\\cycle\\game\\21.png": "c683d2768b2240285e464309ee902752d97b50e71272195e7ffe4b40b38d0acc",
+  "frames\\cycle\\side\\21.png": "754613d670aa2b81c73e064b83fc46bde3af360bcb019a1b2d8d2cdb5e7ea0a8",
+  "frames\\cycle\\front\\21.png": "8c17199e3c89627335136d3f3e8c8472173f1edd079d3f4ba332a4be0db550ca",
+  "frames\\cycle\\game\\22.png": "6734d17a141153cc7fbbea847fd26caa31219efa7c578f2341eaf39a311a73d7",
+  "frames\\cycle\\side\\22.png": "224cad5aa0552fd8f26c7abfb0972010f209c2d84908a213cf7aa90cb8fe65a7",
+  "frames\\cycle\\front\\22.png": "1fce48350426ccd88a9a03609fd6f6b6465fa0e11f91efd9bb0e4b6da7936fd2",
+  "frames\\cycle\\game\\23.png": "be70c614600c29a50c8259b6881277087e817aed8020c5500d74d0f5d7bcdfbb",
+  "frames\\cycle\\side\\23.png": "0c90b1808cc4136f1ed3e3c4ab9c2bdbdb0b2e43dc85f70230ecc310ace0aa3a",
+  "frames\\cycle\\front\\23.png": "156eb6cb40dc28b0825abca185c6fe37dbdb474fb1544a80e9c2243dcb690a03",
+  "frames\\cycle\\game\\24.png": "479798b7b7ba9fefad9d26fc78a6ba8082e66bac38d99e265c31649679f335e5",
+  "frames\\cycle\\side\\24.png": "11295ff69ae8b7ecc2d7bec5ac7ed0ab14e1030f79a012dfe0b15ca8b3949b02",
+  "frames\\cycle\\front\\24.png": "17754be8fc504ddc1a90ddbab4cb998e35364f6ece4e3bc7300e73cc67715ecf",
+  "frames\\cycle\\game\\25.png": "419e129c5d795e862d56c60797b455f06626c0898a29bfdd8d6df51b0dd28242",
+  "frames\\cycle\\side\\25.png": "8728652ece0661c91c6039c29cfe63880245762de8c37812ad3b5607f640431e",
+  "frames\\cycle\\front\\25.png": "2adc9bbeb496de292ff21806546ac96f6909183fe655413f7d63772d1f0872a2",
+  "frames\\cycle\\game\\26.png": "bb555baa86750780545a16844ca6f64a8311c020d6259378cd8a79a32b046d02",
+  "frames\\cycle\\side\\26.png": "6dff7bd543ebce1eee35f99bdbd5424809d22df9d663272776fcb3210d79afdc",
+  "frames\\cycle\\front\\26.png": "a446bd9bd89eb887cfd963e39a64096b32adf923fc91899fc2af20697f8d17b3",
+  "frames\\cycle\\game\\27.png": "d59896474843a25cd66bfca5f00e7c930bd4d2f212fbbf103b35485f432ca371",
+  "frames\\cycle\\side\\27.png": "760bb099c2bda9e24ce9c2a70771520b603fa1cfed483d22266646892fceeaae",
+  "frames\\cycle\\front\\27.png": "5fb90154aba4c7e963d64ffcf2a82cf335f210906ed1c1af8d1014566b733a1c",
+  "frames\\cycle\\game\\28.png": "14e2e72a146a2e1fbe51be8bc02a10567b49553be4097fbf51ac271f1ced8a6f",
+  "frames\\cycle\\side\\28.png": "483b09ab5804ed0df84297ffd46abb619eae9f12716cf0e37bb7b31fc54d0006",
+  "frames\\cycle\\front\\28.png": "5e1f479131d2d3db9a445e24b0b7396c611e5d2cc1ccc2dd7ed7a7ec27fbc2d4",
+  "frames\\cycle\\game\\29.png": "4b6c8cd88ae416b6d2a30c40c58e9a82e12ea9216a0b66e513c3a1ba247bd343",
+  "frames\\cycle\\side\\29.png": "026b77bfcd09e897e45d2d041bb0452eda5b1fa525a49dc4fd31c79c2e934cd2",
+  "frames\\cycle\\front\\29.png": "6206fc765a9b4747a5fb2fa360e171dbd117e4e930dc4d82aaa0370b2ceb8fd9",
+  "frames\\cycle\\game\\30.png": "d11da03f831e5282599424627bdbb8219323a5840079bb0cf5c80a2d6d097c49",
+  "frames\\cycle\\side\\30.png": "204c94787a8b643ee7e1a957b83c828137e007a4ecd8e25ff546ca6d089b12eb",
+  "frames\\cycle\\front\\30.png": "184f797722de1e6e4b0a0bd5bceba74e58be208142c65d20e593ac9704d79444",
+  "frames\\cycle\\game\\31.png": "bb404f6964566d0532f16a5c1dd6d4e4fc2b838ed2967e3e753ccbbd6118da8b",
+  "frames\\cycle\\side\\31.png": "92c7da9f83d764b48df84e49a6f37e5e6ad4cff2fb0d094b160adcb34f9e8a41",
+  "frames\\cycle\\front\\31.png": "90317057f5c6542bcd80c07634b4aeb12f9ea223bbc1116b563d8ba26012ef4a",
+  "stills\\neck_side_p27.png": "8dcf6db1e2d944c406f666e8a3e986a1ec0b7c1cea4879a66d4cc4d9754d7f40",
+  "stills\\neck_front_p27.png": "1430ae273c9696ee44da90cb581be757074bd03fe174af996a0fd5cb639f0b43",
+  "stills\\foot_stirrup_l_p00.png": "e3715f4feb02402c61459ea27178deacb675bd682852af1ac2a58eab65bbb356",
+  "stills\\foot_stirrup_r_p00.png": "15a0954f4772ee9789b77ad113789c88411b7e67ef72a8df4528fa4d0ffbbdb5",
+  "stills\\shell_tailroot_p23.png": "04b032debb6aba50b567db9fa523d85679c1a7be48117c3d44d43208516f133d",
+  "stills\\shell_cantle_p17.png": "d250b44a7ff149ae45159ac2c5e086401b20fd980d1267fc0b6185a5bff603db",
+  "stills\\partition_side_p00.png": "6514019b6a6a00824248732dc6bdd60a539886e629ed2861477c7ae8f8929eaf",
+  "stills\\partition_quarter_high_p00.png": "f2aa4b7e93d6849a8753327a000813e955cac91f2b26bcc747a81def96f63ae0",
+  "stills\\partition_game_p00.png": "d25b47069f6433feaad4f41655459b5f5770eeef94b4b560a0829b53ec4f570f"
+ },
+ "neck_closeup_phase": 27
+}

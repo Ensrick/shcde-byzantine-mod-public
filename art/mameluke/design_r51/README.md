@@ -223,3 +223,68 @@ Needs an author/lead decision:
 2. R50's fitted hind shell enters the body at the cantle (4.4 mm) and tail root (up to 21.7 mm) in the gallop.
    Options: a larger shrinkwrap offset on those edge groups, or including them in the simulated curtain.
 3. Ignoring his legs lets the front curtain pass through his boots by up to 34 mm.
+
+## 9. R51d, author 2026-10-06: resting parts rigid (rigged to the horse), hanging parts cloth
+
+Author decisions on R51c: hind seam 66.7 mm "I don't see a significant issue" (accepted); shell dipping into the body
+"make the armor resting on the surfaces of the top of the horse rigid (like they're securely fastened/rigged) and then
+let the hanging parts hang naturally"; front curtain inside his boots "Accept it".
+
+### The reusable rule: `rigid_partition.rigid_barding()` (pure numpy; the Cataphract port calls the same function)
+
+    rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices, ref_phase, offset, max_gap,
+                  min_normal_z, force, normal_radius=.06, clear_radius=0., clear_margin=.008)
+
+Inputs: barding vertices at one reference phase (n,3), horse body vertices at every phase (k,m,3) plus faces, body
+vertices the armour may not rest on, optional forced-rigid vertices. Output: `rigid` mask, `positions` (k,n,3) for the
+rigid vertices, and stats. A vertex is RIGID when, at the reference phase, its nearest point p on the non-excluded body
+surface satisfies:
+- |x - p| <= `max_gap`, and
+- the smooth surface normal at p has n_z >= `min_normal_z` (faces upward or outward), and
+- x lies above the trunk's widest line (per 20 mm slice along y: the z of the non-leg body vertex with the largest |x|).
+
+Each rigid vertex is fastened to its triangle: at every phase it sits at the same barycentric point plus `offset`
+along the trunk normal averaged within `normal_radius`. A single triangle normal flips where the skinned horse folds,
+e.g. the spine crease at gallop phase 8. Hanging vertices become cloth, pinned at the boundary by the caller. The
+optional envelope term (`clear_radius`) was tried and rejected (section 9 results); it is off.
+
+Mameluke values (`py -3 rigid_partition.py`; `rigid_partition_r51d.json`): reference = gallop phase 0 of the fitted
+surface; excluded body = legs (upper + lower leg weight > .5; shoulder and haunch tops are trunk-weighted and stay);
+**max_gap 50 mm, n_z >= 0.1, above the widest line, offset 32 mm** (R50's shrinkwrap offset), force = neck-weighted
+front vertices ("neck static").
+- Front R6: 84 rigid (62 by rule, plus 22 neck), 507 hanging.
+- Hind R7: 702 rigid, 1,460 hanging.
+- Versus the old `Full_upper_barding` group: front 82 shared, 33 old-only, 2 new-only; hind 675 / 85 / 27.
+- Rigging moves rigid vertices from their designed place by a mean of 3.4 mm (front, max 21) and 4.0 mm (hind, max 54).
+
+Threshold choices, all measured:
+- A 75 mm gap with n_z >= 0 put hind vertices on the thighs (down to 31.6 mm inside).
+- Adding the widest-line and leg rules fixed that but kept 4 near-vertical-surface vertices (n_z 0.02-0.07). n_z >= 0.1
+  removed them.
+- 75 mm still pulled some vertices up to 83 mm, and that bake slowed to about 32 s per frame. It timed out at frame
+  449/673. 50 mm runs at 0.7 s per frame.
+- The envelope (40 mm / 8 mm) raised 48 hind vertices by up to 140 mm and failed the self-check.
+
+### Bake and results (`physics.py colliders=nolegs,partition=geom,cycles=14,keep_cycles=1`; `render.py cache=r51d`)
+
+Kept from R51c: rider legs/feet out of collision, neck static, stirrups re-hung (ball-to-tread 16.0 mm both sides,
+every phase), R50 binding fix (collider vs galloping body 0.0 mm, driver vs R6 0.0 mm). Cloth settings are unchanged
+R53.
+- Seams: cycle 10 front 17.9 / hind 76.3 mm. The earliest later window of the same run that passes 60 mm is cycle
+  11: front 40.6 / hind 48.3 mm. It is used (deviation recorded in `window_selection_r51d.json`) and closed with the
+  standard 60 mm limit.
+- **Rigid parts vs horse body (whole body, legs included): 0 vertices and 0 rendered surface points inside at all 33
+  samples.** Front rigid clearance is at least 29.0 mm. The nearest-face-normal sign alone reads -24.9 mm for a hind
+  rigid point at phases 15-18, where the parity test says outside. The gate uses normal AND parity.
+- Was inside in R51c: tail-root edge up to 21.7 mm (phases 21-23) and cantle edge up to 4.4 mm (phases 14-20). Both
+  are 0 now (`mameluke_r51d_partition_and_shell.png`).
+- **Horse-leg gate: 0 at 32 of 33 samples. Phase 8: 2 rendered hind triangle pairs cross, with 0 vertices inside**,
+  at the croup top (0.03, 0.37, 1.40). That is the horse mesh's own hip fold at gallop phase 8 (hip-weighted triangles
+  rising about 50 mm above the croup), poking between shell vertices. Smallest fixes, not applied: a larger constant
+  offset only on the croup-top rigid vertices over that fold, or fixing the horse skin fold at phase 8.
+- Neck clearance 28.9-30.3 mm. Slit at hem 10-243 mm (widest phase 23). Boots: 13-27 barding vertices inside per
+  phase, max 31.4 mm (accepted by the author).
+
+Media (D:/CodexArt/shcde-mameluke-design/design_r51/review_r51d/): `mameluke_gallop_barding_shot.gif`,
+`mameluke_gallop_barding_cycle.gif`, `mameluke_r51d_partition_and_shell.png` (partition side / high quarter;
+tail-root and cantle before R51c / after R51d), `stills/` (partition game view, neck, feet in stirrups).

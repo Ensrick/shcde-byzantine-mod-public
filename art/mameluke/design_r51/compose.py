@@ -14,12 +14,13 @@ RAW = 'raw' in sys.argv[1:]                                  # py -3 compose.py 
 NOLEGS = 'nolegs' in sys.argv[1:]                            # py -3 compose.py nolegs -> review_nolegs/ (R51b)
 R51C = 'r51c' in sys.argv[1:]                                # py -3 compose.py r51c   -> review_r51c/ (R51c)
 C20 = 'r51c20' in sys.argv[1:]                               # py -3 compose.py r51c20 -> review_r51c20_raw_unclosed/
+R51D = 'r51d' in sys.argv[1:]                                # py -3 compose.py r51d   -> review_r51d/
 R51C = R51C or C20
-ROOT = Path('D:/CodexArt/shcde-mameluke-design/design_r51') / ('review_raw_unclosed' if RAW else 'review_nolegs' if NOLEGS else 'review_r51c20_raw_unclosed' if C20 else 'review_r51c' if R51C else ''); FR = ROOT / 'frames'
+ROOT = Path('D:/CodexArt/shcde-mameluke-design/design_r51') / ('review_raw_unclosed' if RAW else 'review_nolegs' if NOLEGS else 'review_r51c20_raw_unclosed' if C20 else 'review_r51c' if R51C else 'review_r51d' if R51D else ''); FR = ROOT / 'frames'
 font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 20); small = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 16)
 BG = (32, 33, 37)
-rec = json.loads((HERE / ('review_receipt_raw_unclosed.json' if RAW else 'review_receipt_nolegs.json' if NOLEGS else 'review_receipt_r51c20_raw_unclosed.json' if C20 else 'review_receipt_r51c.json' if R51C else 'review_receipt.json')).read_text()); op = rec['opening']
-TAG = '  UNCLOSED native bake: front seam fails the 60 mm gate' if RAW else '  (R51b: rider legs not colliding, closed loop)' if NOLEGS else '  R51c: fitted parts skinned, curtains simulated, stirrups re-hung; UNCLOSED (hind seam 67 mm > 60)' if C20 else '  (R51c: fitted parts skinned, curtain physics, stirrups re-hung)' if R51C else ''
+rec = json.loads((HERE / ('review_receipt_raw_unclosed.json' if RAW else 'review_receipt_nolegs.json' if NOLEGS else 'review_receipt_r51c20_raw_unclosed.json' if C20 else 'review_receipt_r51c.json' if R51C else 'review_receipt_r51d.json' if R51D else 'review_receipt.json')).read_text()); op = rec['opening']
+TAG = '  R51d: resting parts rigid (rigged to the horse), hanging parts cloth' if R51D else '  UNCLOSED native bake: front seam fails the 60 mm gate' if RAW else '  (R51b: rider legs not colliding, closed loop)' if NOLEGS else '  R51c: fitted parts skinned, curtains simulated, stirrups re-hung; UNCLOSED (hind seam 67 mm > 60)' if C20 else '  (R51c: fitted parts skinned, curtain physics, stirrups re-hung)' if R51C else ''
 
 
 def tile(path):
@@ -82,4 +83,15 @@ if R51C and (ROOT / 'stills').exists():
     for k, (lab, im) in enumerate(tiles):
         x, y = (k % 2) * 480, (k // 2) * 514; sheet.paste(im, (x, y + 34)); d.text((x + 8, y + 8), lab, font=small, fill='white')
     path = ROOT / 'mameluke_r51c_closeups.png'; sheet.save(path); out.append(path)
+if R51D and (ROOT / 'stills').exists():
+    st = ROOT / 'stills'; bst = ROOT.parent / 'review_r51c20_raw_unclosed' / 'stills'
+    rows = [('Partition: rigid (amber) / hanging cloth (blue), side', st / 'partition_side_p00.png'),
+            ('Partition, high quarter', st / 'partition_quarter_high_p00.png'),
+            ('Tail root, before (R51c, phase 23)', bst / 'shell_tailroot_p23.png'), ('Tail root, after (R51d, phase 23)', st / 'shell_tailroot_p23.png'),
+            ('Cantle edge, before (R51c, phase 17)', bst / 'shell_cantle_p17.png'), ('Cantle edge, after (R51d, phase 17)', st / 'shell_cantle_p17.png')]
+    tiles = [(lab, tile(pth).resize((480, 480))) for lab, pth in rows if Path(pth).exists()]
+    sheet = Image.new('RGB', (2 * 480, ((len(tiles) + 1) // 2) * 514), BG); d = ImageDraw.Draw(sheet)
+    for k, (lab, im) in enumerate(tiles):
+        x, y = (k % 2) * 480, (k // 2) * 514; sheet.paste(im, (x, y + 34)); d.text((x + 8, y + 8), lab, font=small, fill='white')
+    path = ROOT / 'mameluke_r51d_partition_and_shell.png'; sheet.save(path); out.append(path)
 for o in out: print(o)

@@ -1,0 +1,46 @@
+{
+ "windows": [
+  {
+   "cycle": 10,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 17.93114338572152,
+    "Cataphract_R7_Hind_Quarter_Armor": 76.28647799235675
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 11,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 40.633855785371985,
+    "Cataphract_R7_Hind_Quarter_Armor": 48.345773456634596
+   },
+   "passes_60mm": true
+  },
+  {
+   "cycle": 12,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 31.156633371854664,
+    "Cataphract_R7_Hind_Quarter_Armor": 75.3204702468215
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 13,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 33.753109903816686,
+    "Cataphract_R7_Hind_Quarter_Armor": 81.45227744181513
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 14,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 23.383388141403675,
+    "Cataphract_R7_Hind_Quarter_Armor": 73.59248648880859
+   },
+   "passes_60mm": false
+  }
+ ],
+ "chosen_cycle": 11,
+ "deviation": "R53 takes cycle 10; that window fails the 60 mm seam limit, so the earliest later window of the same native run that passes is used"
+}
