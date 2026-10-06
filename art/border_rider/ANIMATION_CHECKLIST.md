@@ -25,8 +25,9 @@ in-game test. One command builds each cape action:
 | Riding shot, right | [R96](review/cape_right_r96/README.md) | Sent for review |
 | Riding shot, rear-right | [R97](review/cape_rear_right_r97/README.md) | Sent for review |
 | Riding shot, rear | [R98](review/cape_rear_r98/README.md) | Sent for review |
-| Riding shot, rear-left | R99, in progress | |
-| Riding shot, left / front-left | to do | |
+| Riding shot, rear-left | [R99](review/cape_rear_left_r99/README.md) | Sent for review |
+| Riding shot, left | R100, in progress | |
+| Riding shot, front-left | to do | |
 | Standing shot, other seven aims | to do | |
 | Relaxed idle / fidget | to do | |
 | Attentive / selected stance | to do | |
