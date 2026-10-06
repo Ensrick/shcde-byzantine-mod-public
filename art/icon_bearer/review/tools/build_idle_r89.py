@@ -1,4 +1,4 @@
-"""Icon Bearer R89 idle, body stage: the approved R48 alert motion (R49 "Excellent!") unchanged, prepared for
+"""Icon Bearer R89 idle / R92 thrust, body stage (approved actions, spec by folder): the approved R48 alert motion (R49 "Excellent!") unchanged, prepared for
 the current cape and banner cloth (author 2026-10-05 after the R88 run: "Excellent! Next?").
 
 The healer carrier's idle slots 640-895 (32 phases) serve both idle states: state 1 loops 1-32, state 2 (enemy
@@ -23,11 +23,21 @@ from ib_common import b1
 
 SOURCE = Path('D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend')
 SOURCE_SHA = '8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53'
-OUT = Path(bpy.data.filepath).parent; assert OUT.name == 'icon_bearer_idle_r89'
-BODY = OUT / (OUT.name + '_BODY.blend'); PFX = 'IB_R89_Idle_'
+OUT = Path(bpy.data.filepath).parent
+SPECS = {   # approved actions re-simulated with the current cloth; R89 reproduces unchanged
+    'icon_bearer_idle_r89': dict(action='IB_Alert_Vertical_R48', cycles=3, settle=0, hold=0, prefix='IB_R89_Idle_', oneshot=False),
+    # R92: the approved R61 thrust ("That's good, now a horizontal swing."), one-shot like the accepted R85W cut:
+    # lead-in, 2 s settle at the start pose, the 72-frame action, a 4 s hold for the cloth.
+    'icon_bearer_thrust_r92': dict(action='IB_Sword_Stab_R61', cycles=1, settle=60, hold=120, prefix='IB_R92_Thrust_', oneshot=True),
+    # R93: the same body; its cloth stage adds the padded sleeves and scabbard as cape colliders (R92's cape went
+    # through the sword-arm sleeve for the whole thrust, which the walk and idle never touched).
+    'icon_bearer_thrust_r93': dict(action='IB_Sword_Stab_R61', cycles=1, settle=60, hold=120, prefix='IB_R93_Thrust_', oneshot=True),
+}
+SPEC = SPECS[OUT.name]
+BODY = OUT / (OUT.name + '_BODY.blend'); PFX = SPEC['prefix']
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert sha(bpy.data.filepath) == SOURCE_SHA and not BODY.exists()
-APPROVED = 'IB_Alert_Vertical_R48'; LEAD, CYCLES = 24, 3
+APPROVED = SPEC['action']; LEAD, CYCLES, SETTLE, HOLD = 24, SPEC['cycles'], SPEC['settle'], SPEC['hold']
 sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
 for o in bpy.data.objects:
     for m in o.modifiers:
@@ -41,7 +51,7 @@ chest0 = (rig.matrix_world @ rig.pose.bones['spine_03'].matrix).copy()
 fast0 = {n: bpy.data.objects[n].matrix_world.copy() for n in FAST}
 start = {n: pb.matrix_basis.copy() for n, pb in rig.pose.bones.items()}
 act = bpy.data.actions[APPROVED]; first, last = (int(round(x)) for x in act.frame_range)
-CYC = last - first; assert CYC == 120, (first, last)
+CYC = last - first; assert CYC > 0, (first, last)
 play(APPROVED); poses = []
 for f in range(first, last + 1):
     sc.frame_set(f); bpy.context.view_layer.update()
@@ -74,11 +84,15 @@ for i in range(LEAD + 1):
     set_pose({n: Matrix.LocRotScale(start[n].to_translation().lerp(poses[0][n].to_translation(), t),
                                     start[n].to_quaternion().slerp(poses[0][n].to_quaternion(), t), None) for n in start})
     key(1 + i)
-WALK0 = 1 + LEAD; END = WALK0 + CYCLES * CYC
+if SETTLE:                      # hold the start pose while the cloth settles, then the action
+    set_pose(poses[0]); key(1 + LEAD + SETTLE)
+WALK0 = 1 + LEAD + SETTLE; END = WALK0 + CYCLES * CYC
 for c in range(CYCLES):
     for k in range(1 if c == 0 else 0, CYC):
         set_pose(poses[k]); key(WALK0 + c * CYC + k)
 set_pose(poses[CYC]); key(END)
+if HOLD:
+    END += HOLD; key(END)
 idle = ib.b1.ac.write_keys(PFX + 'Approved_R48_Alert', rig, rkeys); idle.use_fake_user = True
 for n in FAST: ib.b1.ac.write_keys(PFX + 'Fastener_' + n, bpy.data.objects[n], fkeys[n]).use_fake_user = True
 assert socket.matrix_basis == socket_basis
@@ -96,7 +110,10 @@ bpy.ops.wm.save_as_mainfile(filepath=str(BODY), compress=True)
 rep = {'stage': 'body', 'stem': OUT.name, 'prefix': PFX, 'source_scene': str(SOURCE), 'source_sha256': SOURCE_SHA,
        'body_file': BODY.name, 'body_sha256': sha(BODY), 'action': idle.name, 'approved_motion': APPROVED,
        'approved_motion_seam_max': seam, 'replay_matrix_error_max': err,
-       'frames': {'lead_in': [1, WALK0], 'walk': [WALK0, END], 'cycle_frames': CYC, 'cycles': CYCLES, 'fps': 30},
+       'oneshot': SPEC['oneshot'],
+       'frames': {'lead_in': [1, WALK0], 'walk': [WALK0, END], 'cycle_frames': 0 if SPEC['oneshot'] else CYC, 'cycles': CYCLES, 'fps': 30,
+                  'review': [WALK0, END], 'action': [WALK0, WALK0 + CYC],
+                  'phase_frames': [WALK0 + CYC * i / 23 for i in range(24)]},   # 24 even samples of the action (settle-drag ramp)
        'carrier': 'Bedouin healer idle slots 640-895: state 1 loops phases 1-32, state 2 ping-pongs 1-9; one idle serves both',
        'limits': ['Motion is R48 unchanged (keys copied); only the lead-in is new and it is a cloth warm-up, not reviewed.', 'No cloth in this stage.']}
 (OUT / 'body_receipt.json').write_text(json.dumps(rep, indent=1))

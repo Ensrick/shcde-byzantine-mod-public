@@ -35,9 +35,13 @@ CAPE_SCABBARD = '--cape-scabbard-collider' in sys.argv
 # --ground-collider: the ground joins the cape's and the banners' colliders (deaths lay them on the floor);
 # the banners also get the five body colliders, as a falling standard can land on him.
 GROUND = '--ground-collider' in sys.argv
+# --cape-sleeve-colliders: the padded sleeves (over the arm collider, thicker) also hold the cape off (the thrust's
+# draw pushed the sword-arm sleeve through it). Copies keep the sleeves' armature/thickness modifiers.
+SLEEVES = '--cape-sleeve-colliders' in sys.argv
 # --settle-drag: the accepted R85W recovery drag (air 1 -> 12, eased) for one-shot deaths, from phase 18 (he lands)
 # to phase 24, held after: velocity damping only, so the cape comes to rest on the corpse instead of rippling on.
 SETTLE = '--settle-drag' in sys.argv
+SETTLE_BANNERS = SETTLE and '--settle-cape-only' not in sys.argv   # a standing action keeps the banners' wind
 body = json.loads((OUT / 'body_receipt.json').read_text())
 assert Path(bpy.data.filepath).resolve() == INPUT.resolve() and sha(INPUT) == body['body_sha256'] and not FINAL.exists()
 sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
@@ -116,10 +120,19 @@ def ground_collider():
     g.collision.cloth_friction = 2.0; g.collision.use_culling = False; g.collision.use_normal = False
     return g
 body5 = cm.collision_settings.collection
-if CAPE_SCABBARD or GROUND:
+if CAPE_SCABBARD or GROUND or SLEEVES:
     coll = bpy.data.collections.new(PFX + 'Cape_Colliders'); sc.collection.children.link(coll)
     for o in body5.objects: coll.objects.link(o)
     if GROUND: coll.objects.link(ground_collider())
+    if SLEEVES:
+        for sn in ('Byzantine_Padded_Sleeve_L', 'Byzantine_Padded_Sleeve_R'):
+            src_s = bpy.data.objects[sn]; cs = src_s.copy(); cs.data = src_s.data.copy(); cs.name = PFX + 'Collider_' + sn
+            coll.objects.link(cs); cs.animation_data_clear(); cs.hide_render = True; cs['collision_source'] = sn
+            for mod in list(cs.modifiers):
+                if mod.type == 'SUBSURF': cs.modifiers.remove(mod)
+            cs.modifiers.new('Actual sleeve collision', 'COLLISION')
+            cs.collision.thickness_outer = .003; cs.collision.thickness_inner = .001; cs.collision.cloth_friction = .05
+            cs.collision.use_culling = False; cs.collision.use_normal = False
     cm.collision_settings.collection = coll
 if CAPE_SCABBARD:
     srcs = bpy.data.objects['IB_Scabbard']; col = srcs.copy(); col.data = srcs.data.copy(); col.name = PFX + 'Collider_IB_Scabbard'
@@ -165,7 +178,7 @@ for name, numbers in [('IB_Banner', [2, 3, 4]), ('IB_Standard_Side_Cloth_Left', 
         D = np.array(stdD[f]); targets[f] = world @ D[:3, :3].T + D[:3, 3]
     replace_targets(o, f'Walk pole target {name}', targets)
     m.settings.rest_shape_key = o.data.shape_keys.key_blocks['Basis']
-    if SETTLE:   # a fallen banner: its headwind fades out and air drag rises over the landing (phases 18-24)
+    if SETTLE_BANNERS:   # a fallen banner: its headwind fades out and air drag rises over the landing (phases 18-24)
         pf = body['frames']['phase_frames']; s0, s1 = pf[17], pf[23]; air0 = m.settings.air_damping; wk, ak = [], []
         for f in range(1, END + 1):
             u = min(1.0, max(0.0, (f - s0) / (s1 - s0))); u = u * u * (3 - 2 * u)
@@ -309,7 +322,7 @@ rep = {'candidate_file': FINAL.name, 'candidate_sha256': sha(FINAL), 'body_recei
        'frames': {'simulated': [1, END], 'lead_in': [1, WALK0], 'review_cycle': [T0, T0 + CYC], 'cycle_frames': CYC, 'loop_window_score_mm': {str(t): round(v * 1000, 1) for t, v in score.items()}},
        'loop_seam_at_review_window': seams,
        'start_pose_error': start_err, 'native_cloths': reports,
-       'cape_air_damping': CAPE_AIR, 'cape_scabbard_collider': CAPE_SCABBARD, 'ground_collider': GROUND, 'oneshot': bool(body.get('oneshot')), 'cape_settle_drag': [1.0, 12.0, 'phase 18 to 24'] if SETTLE else None,
+       'cape_air_damping': CAPE_AIR, 'cape_scabbard_collider': CAPE_SCABBARD, 'ground_collider': GROUND, 'cape_sleeve_colliders': SLEEVES, 'oneshot': bool(body.get('oneshot')), 'cape_settle_drag': [1.0, 12.0, 'phase 18 to 24'] if SETTLE else None,
        'cape_field': 'banner headwind 65 / Flow 1 (IB_R84_Only_Steady_Headwind)' if CAPE_HEADWIND else 'R85W cape-only wind 5 / Flow 0',
        'cape_recipe': 'R85W solver settings copied verbatim (Cotton .3, 15/15/15, bend .5, damping 5/5/5 bend .5, quality 12, collision quality 8, distance 5 mm, self 1.5 mm, collider 3/1 mm, friction .05); air 1 constant (R85W recovery drag not used); sewn targets follow spine_03 with T_f=(q*desired_f+T_prev)/(q+1).',
        'banner_recipe': 'R84D proxies copied verbatim (sewn crossbar edge, soft .20 goals, Wind 65 / Flow 1, dense standard collider); targets follow the standard.',
