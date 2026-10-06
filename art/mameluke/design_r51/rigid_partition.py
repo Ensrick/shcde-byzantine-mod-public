@@ -85,7 +85,7 @@ def closest_on_triangles(X, P, tris, chunk=24):
 
 def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=None, ref_phase=0,
                   offset=.032, max_gap=.075, min_normal_z=0., force=None, normal_radius=.06, clear_radius=0.,
-                  clear_margin=.008):
+                  clear_margin=.008, extra_offset=None):
     """Partition barding vertices into rigid (resting on a top surface) and hanging, and rig the rigid ones.
 
     ref_barding   (n,3)    barding vertices at the reference phase (world)
@@ -130,8 +130,10 @@ def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=No
                 lat = np.linalg.norm(dv - h[..., None] * nk[s:s + 64, None, :], axis=-1)
                 hh = np.where((lat < clear_radius) & (h > 0) & (h < .2), h, -1.).max(1)
                 off[s:s + 64] = np.maximum(off[s:s + 64], hh + clear_margin)
+    if extra_offset is not None: off = off + extra_offset[rigid]          # per-vertex constant (see local_lift)
+    nrm = np.full_like(pos, np.nan)
     for k, (pt, nk) in enumerate(frames):
-        pos[k, rigid] = pt + off[:, None] * nk
+        pos[k, rigid] = pt + off[:, None] * nk; nrm[k, rigid] = nk
     move = np.linalg.norm(pos[ref_phase, rigid] - ref_barding[rigid], axis=1)
     stats = {'rule': {'max_gap_m': max_gap, 'min_normal_z': min_normal_z, 'offset_m': offset, 'ref_phase': ref_phase, 'normal_radius_m': normal_radius,
                       'clear_radius_m': clear_radius, 'clear_margin_m': clear_margin},
@@ -141,7 +143,14 @@ def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=No
              'rigid_ref_gap_mm': [float(d[rigid].min() * 1000), float(d[rigid].max() * 1000)],
              'rigid_ref_signed_side_min_mm': float(side[rigid].min() * 1000),
              'rigid_move_to_rig_at_ref_mm': {'max': float(move.max() * 1000), 'mean': float(move.mean() * 1000)}}
-    return {'rigid': rigid, 'by_rule': by_rule, 'positions': pos, 'gap': d, 'normal_z': n[:, 2], 'stats': stats}
+    return {'rigid': rigid, 'by_rule': by_rule, 'positions': pos, 'normals': nrm, 'gap': d, 'normal_z': n[:, 2], 'stats': stats}
+
+
+def local_lift(ref_barding, rigid, centre, radius, amount):
+    """Smooth local extra offset (R51e): amount * (1 - (r/radius)^2)^2 for rigid vertices within `radius` of `centre`
+    (distance measured at the reference phase), exactly 0 outside; pass the result as rigid_barding(extra_offset=...)."""
+    r = np.linalg.norm(ref_barding - np.asarray(centre)[None], axis=1) / radius
+    return np.where(rigid & (r < 1), amount * np.clip(1 - r * r, 0, 1) ** 2, 0.)
 
 
 def signed_depths(X, P, faces, exclude=None):

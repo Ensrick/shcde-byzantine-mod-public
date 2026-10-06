@@ -288,3 +288,27 @@ R53.
 Media (D:/CodexArt/shcde-mameluke-design/design_r51/review_r51d/): `mameluke_gallop_barding_shot.gif`,
 `mameluke_gallop_barding_cycle.gif`, `mameluke_r51d_partition_and_shell.png` (partition side / high quarter;
 tail-root and cantle before R51c / after R51d), `stills/` (partition game view, neck, feet in stirrups).
+
+## 10. R51e, lead decision 2026-10-06: local lift over the hip fold
+
+Decision: "fix it with a smooth, local extra offset only on the croup-top rigid vertices over the horse's hip fold
+(falloff to zero, nothing else moves, no global lift rule), as small as gives zero leg/fold crossings at all 33 phases."
+
+`fold_lift.py` (factory Blender, BVH only) reproduces the leg gate offline: the hind shell (inner surface plus 4 mm
+outward) overlapping the horse leg triangles gives 2 crossings at phase 8 and 0 elsewhere, the same as the render. The
+lift is `rigid_partition.local_lift()`: amount * (1 - (r/R)^2)^2, with r the reference-phase distance to the centre
+(the crossing shell vertices 143, 144, 188, 189; centre (0.066, 0.267, 1.452)), and exactly 0 beyond R. It is added to
+those rigid vertices' constant offset along their rig normal (`rigid_barding(extra_offset=...)`).
+- Smallest clearing value: **4 mm at R = 0.10 m**, so 45 croup-top rigid vertices lift by at most 3.6 mm.
+- None of them shares a face with a hanging vertex, so **no re-bake**. The R51d closed loop is kept, and only those
+  pinned rigid positions change (pinned vertices equal the rig). Files: `fold_lift_r51e.json`,
+  `loop_closure_r51e.json`, D:/.../`*_r51e.*`.
+
+All gates re-checked (`render.py cache=r51e`, `review_receipt_r51e.json`):
+- Horse-leg gate: **0 triangle pairs and 0 inside vertices at all 33 samples, front and hind.**
+- Rigid parts vs the whole horse body: 0 vertices and 0 rendered points inside, all samples.
+- Seams: R51d cycle-11 window, 40.6 / 48.3 mm raw, closed.
+- Neck 28.9-30.3 mm; feet 16.0 mm from the re-hung treads; bindings 0.0 mm; boots up to 31.4 mm (accepted).
+
+Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51e/`mameluke_gallop_barding_shot.gif` and
+`mameluke_gallop_barding_cycle.gif`.
