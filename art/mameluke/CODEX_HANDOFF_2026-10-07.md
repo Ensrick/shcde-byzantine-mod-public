@@ -100,7 +100,8 @@ time, and Claude Code can stop background jobs when memory runs low.
 ## R51j result (commit 0e03baa1, README section 15)
 
 - Rigid, smooth rump top with a hanging cloth curtain below; horse legs no
-  longer pass through the armour. Media: `D:\CodexArt\shcde-mameluke-design\design_r51eview_r51j\`.
+  longer pass through the armour. Media: `D:\CodexArt\shcde-mameluke-design\design_r51
+eview_r51j\`.
 - Still wrong: the gold tail edges (R12), which ride on the cloth, poke into
   the body and leave a stray gold fragment by the right hind leg; the hind loop
   seam is larger than before. Not yet shown to the author as approved.
