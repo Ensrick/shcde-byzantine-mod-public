@@ -34,15 +34,16 @@ def main():
     for key,name in (('horse','Kenchoo_Body_CC0_Gaits_PROOF'),('spear','BR_Spear'),('quiver','BR_Quiver')):
         targets[key]=next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and o.get('source_object')==name)
     targets['shield']=next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and 'VikingShieldWood' in o.name)
-    t=np.linspace(0,1,121);weight=(t*t*(3-2*t))[:,None,None]
+    N=recipe.COUNT=source.get('cycle_samples',120)
+    t=np.linspace(0,1,N+1);weight=(t*t*(3-2*t))[:,None,None]
     rows=[]
     for k in range(1,6):
-        start=91+120*k
-        current=raw[start-1:start+120];previous=raw[start-121:start]
-        assert current.shape==previous.shape==(121,735,3)
+        start=91+N*k
+        current=raw[start-1:start+N];previous=raw[start-N-1:start]
+        assert current.shape==previous.shape==(N+1,735,3)
         loop=(current*(1-weight)+previous*weight).astype(np.float32)
         maximum={key:0 for key in targets}
-        for i in range(121):
+        for i in range(N+1):
             bpy.context.scene.frame_set(start+i)
             probe.data.vertices.foreach_set('co',loop[i].ravel());probe.data.update()
             for key,obj in targets.items():

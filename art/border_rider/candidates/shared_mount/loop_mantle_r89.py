@@ -16,10 +16,11 @@ def main():
     assert recipe.sha(bpy.data.filepath)==source['candidate_sha256']
     raw_path=Path(source['native_samples']);assert recipe.sha(raw_path)==source['native_samples_sha256']
     raw=np.load(raw_path)['world'];start,end=source['start'],source['end']
-    if LOOP_CYCLE is not None:start=91+120*LOOP_CYCLE;end=start+120
-    current=raw[start-1:end];previous=raw[start-121:end-120]
-    assert current.shape==previous.shape==(121,735,3)
-    t=np.linspace(0,1,121);weight=(t*t*(3-2*t))[:,None,None]
+    N=recipe.COUNT
+    if LOOP_CYCLE is not None:start=91+N*LOOP_CYCLE;end=start+N
+    current=raw[start-1:end];previous=raw[start-N-1:end-N]
+    assert current.shape==previous.shape==(N+1,735,3)
+    t=np.linspace(0,1,N+1);weight=(t*t*(3-2*t))[:,None,None]
     loop=(current*(1-weight)+previous*weight).astype(np.float32)
     assert np.array_equal(loop[0],loop[-1])
     pin_error=float(np.abs(loop[:,:49]-current[:,:49]).max());assert pin_error<5e-6
@@ -45,7 +46,7 @@ def main():
     targets['shield']=next((o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_Cataphract_Variant_Board')),None) \
         or next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and 'VikingShieldWood' in o.name)
     contacts=[]
-    for i in range(121):
+    for i in range(N+1):
         bpy.context.scene.frame_set(start+i)
         contacts.append(dict(index=i,triangle_pairs={k:base.bm.crossings([obj],base.bm.tree_of([o])) for k,o in targets.items()}))
     maximum={k:max(r['triangle_pairs'][k] for r in contacts) for k in targets}
@@ -61,7 +62,7 @@ def main():
         'loop_fitted_in_3d':True,'loop_method':'smoothstep between adjacent same-phase simulated cycles; not sprite interpolation or collision inflation',
         'maximum_loop_fit_m':float(fit_error.max()),'pin_error_m':pin_error,'cloth_loop_seam_m':0,
         'contacts':contacts,'max_contacts':maximum,'frames':{},'loop_native_mesh':obj.name,
-        'loop_keys':121,'native_frame_count':121,'residual_armor_clearance_pending':maximum['armor']>0,
+        'loop_keys':N+1,'native_frame_count':N+1,'residual_armor_clearance_pending':maximum['armor']>0,
         'author_review':'pending','installed':False}
     (OUT/(pre+'_loop_receipt.json')).write_text(json.dumps(result,indent=2))
     print('## R89 3D cloth loop',result['maximum_loop_fit_m'],maximum,'pin',pin_error,flush=True)

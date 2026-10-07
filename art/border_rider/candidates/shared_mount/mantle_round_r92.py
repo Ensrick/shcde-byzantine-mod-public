@@ -42,7 +42,10 @@ def main():
     if len(args)>3 and args[3]!='-':loop.LOOP_CYCLE=int(args[3])
     # Optional relative aim module (R95+: riding_diagonal_r81 ...): its upper body,
     # everything else from the forward shot it was built on.
-    if len(args)>4:recipe.motion=Aim(importlib.import_module(args[4]),recipe.motion)
+    if len(args)>4:
+        aim=importlib.import_module(args[4]);recipe.motion=Aim(aim,recipe.motion)
+        # Longer cycles (R111 idle: 320 samples) set COUNT on the adapter.
+        recipe.COUNT=getattr(aim,'COUNT',recipe.COUNT)
     # run_cape_action.ps1 sets BR_SHIELD_CLEARANCE (R95+): extra room off the round shield.
     if os.environ.get('BR_SHIELD_CLEARANCE'):refit.COLLISION_THICKNESS={'VikingShiel':float(os.environ['BR_SHIELD_CLEARANCE'])}
     redirect()
