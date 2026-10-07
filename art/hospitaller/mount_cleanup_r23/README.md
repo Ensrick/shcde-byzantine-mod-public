@@ -5,6 +5,12 @@ clearance are separate: the crossing gate still fails. Dismount cloth, other
 mounted actions, sprite export and installation remain deferred. See DESIGN.md
 for the frozen R22 source and protected scope.
 
+Round author: Sol (ChatGPT Codex, Hospitaller chat). The shared index was consumed
+by another chat while this round was staged, so its initial files landed in
+`9249787e874d86cb339976e2e5b2cc6e8acb3719` under a terrain commit subject. Preserve
+that commit; this attribution record corrects ownership without amending other
+work. The terrain attribution is not authorship or approval of this R23 draft.
+
 This round preserves the complete source rider/horse/weapon action. New frozen
 garments retain the original topology, UVs, material slots and fabric-bound paint
 attribute. Source meshes and shape keys remain untouched hidden checkpoints.
