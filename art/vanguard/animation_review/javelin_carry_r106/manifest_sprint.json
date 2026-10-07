@@ -1,0 +1,215 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\vanguard_sprint_javelin3_r106.blend",
+  "sha256": "203a4b12a77af7530d85fb755c2d10695ffc48d2f72675fecf110c01327c2540",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R92_Upright_Guarded_Sprint",
+  "kind": "sprint",
+  "kit": "javelin3",
+  "frames": [
+    1,
+    41
+  ],
+  "source_fps": 60,
+  "preview_fps": 30,
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint",
+  "baseline_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-r102\\equipped\\vanguard_sprint_javelin3_r102.blend",
+  "baseline_sha256": "cb3b1cf7d6e2cfd0ec6460ff43fcea7769dc99b8afa2e77c2b9bfd4dcaca9f2b",
+  "approved_grip_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+  "approved_grip_sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+  "mounts": {
+    "Vanguard_Javelin_Throw": {
+      "bone": "hand_r",
+      "relative": [
+        [
+          0.9714235663414001,
+          0.2312791496515274,
+          0.0533498078584671,
+          -0.03355522081255913
+        ],
+        [
+          0.23616653680801392,
+          -0.9193951487541199,
+          -0.314544141292572,
+          0.09472175687551498
+        ],
+        [
+          -0.02369798719882965,
+          0.3181550204753876,
+          -0.9477425813674927,
+          -0.0028634697664529085
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Vanguard_Javelin_Left_B": {
+      "bone": "hand_l",
+      "relative": [
+        [
+          0.718303382396698,
+          0.6926099061965942,
+          -0.06580790132284164,
+          0.026253070682287216
+        ],
+        [
+          -0.6919706463813782,
+          0.7014008164405823,
+          -0.1709166169166565,
+          0.1519208699464798
+        ],
+        [
+          -0.07222087681293488,
+          0.16830730438232422,
+          0.9830844402313232,
+          -0.11371101438999176
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Vanguard_Javelin_Left_C": {
+      "bone": "hand_l",
+      "relative": [
+        [
+          0.726410984992981,
+          0.6722601056098938,
+          -0.14280155301094055,
+          0.06408783048391342
+        ],
+        [
+          -0.6869552135467529,
+          0.7164261937141418,
+          -0.12175797671079636,
+          0.07173475623130798
+        ],
+        [
+          0.020453743636608124,
+          0.18654471635818481,
+          0.9822331070899963,
+          -0.11551514267921448
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Vanguard_Kite_Shield": {
+      "bone": "lowerarm_l",
+      "relative": [
+        [
+          -0.02854311466217041,
+          -0.9993205070495605,
+          -0.02333519235253334,
+          -0.11578628420829773
+        ],
+        [
+          0.9975966811180115,
+          -0.027003852650523186,
+          -0.06381057947874069,
+          0.19629503786563873
+        ],
+        [
+          0.06313704699277878,
+          -0.025100473314523697,
+          0.9976893663406372,
+          -0.0007709451019763947
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "palm_fit": {
+    "diagnostic_palm_proxy": [
+      0.03331461921334267,
+      0.09506271779537201,
+      -0.004615388810634613
+    ],
+    "separation_direction_in_hand": [
+      0.5279753804206848,
+      0.830040454864502,
+      0.17965161800384521
+    ],
+    "minimum_axis_separation_m": 0.034,
+    "changes": {
+      "Vanguard_Javelin_Left_B": {
+        "mesh_axis_point": [
+          0.032999999821186066,
+          -3.7834981675421986e-11,
+          0.0
+        ],
+        "target_in_original_hand": [
+          0.042290203273296356,
+          0.10917340219020844,
+          -0.0015613110736012459
+        ],
+        "hand_local_translation": [
+          -0.013999611139297485,
+          0.04942906275391579,
+          0.007656547240912914
+        ],
+        "additional_axial_floor_raise_m": 0.0
+      },
+      "Vanguard_Javelin_Left_C": {
+        "mesh_axis_point": [
+          -0.03299999609589577,
+          -3.7834981675421986e-11,
+          0.0
+        ],
+        "target_in_original_hand": [
+          0.024339037016034126,
+          0.08095203340053558,
+          -0.00766946654766798
+        ],
+        "hand_local_translation": [
+          0.014307206496596336,
+          -0.04935261607170105,
+          -0.004037695936858654
+        ],
+        "additional_axial_floor_raise_m": 0.0
+      }
+    }
+  },
+  "changes": {
+    "Vanguard_Javelin_Left_B": {
+      "hand_local_translation": [
+        -0.013999611139297485,
+        0.04942906275391579,
+        0.007656547240912914
+      ],
+      "additional_axial_floor_raise_m": 0.0
+    },
+    "Vanguard_Javelin_Left_C": {
+      "hand_local_translation": [
+        0.014307206496596336,
+        -0.04935261607170105,
+        -0.004037695936858654
+      ],
+      "additional_axial_floor_raise_m": 0.0
+    }
+  },
+  "status": "RECHECKED follow-up from approved gait and R105 spare grip; author review of combined scene and native export/install pending.",
+  "checks": "saved_checks_sprint.json",
+  "media_review": "media_review_sprint.json",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\review\\vanguard_javelin3_sprint_front_quarter_r106.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\review\\vanguard_javelin3_sprint_side_r106.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\review\\vanguard_javelin3_sprint_sword_side_r106.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\review\\vanguard_javelin3_sprint_rear_quarter_r106.gif"
+  ]
+}

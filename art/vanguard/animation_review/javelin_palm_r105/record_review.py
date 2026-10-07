@@ -3,6 +3,7 @@ import json,hashlib,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;AR=HERE.parent
 assert not (HERE/'rejection.json').exists(), 'Do not regenerate review metadata over an author rejection.'
+assert not (HERE/'approval.json').exists(), 'Do not regenerate proposal metadata over an author approval.'
 assert sys.argv[1:]==['--all-phase-sheets-inspected'];m=json.loads((HERE/'manifest.json').read_text());c=json.loads((HERE/'saved_checks.json').read_text());assert m['sha256']==c['sha256'] and c['samples']==313 and not any(r['hits'] for r in c['rows']);sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();assert sha(m['scene'])==m['sha256']
 root=Path(m['raw_render_root'])/'review';views={};gifs=[]
 for view in ('front_quarter','side','sword_side','rear_quarter'):

@@ -1,5 +1,10 @@
 # R105 — spare javelin palm fit
 
+**Author approved 2026-10-07:** "Ok, good, fixed it then. Next?"
+`approval.json` records the exact scene and displayed corrected grip/relaxed
+idle scope. R106 carries the spare translations into the original walk/sprint
+and independently rechecks them. These are 3D reviews, not native installation.
+
 Author: "Still seems like the point at which he holds the javelns has changed,
 one isn't even in his hand. Was it always messed up?"
 
@@ -30,7 +35,7 @@ it does not establish how far the shaft is from the actual palm surface.
 The separation direction is perpendicular to both original shaft axes, keeping
 the pair separated below the fist without changing the retained splay. Shaft
 mounts translate about 51.9 mm each; arm, wrist, fingers and shield are unchanged.
-This original-hand fit still needs the author's visual verdict.
+The author accepted this original-hand fit in the verdict recorded above.
 
 Reproduce with `../victory_dig_r70/run.ps1` headlessly: run `audit.py`, then
 `inventory.py` on R104; run `build.py` on R104 to a fresh `BYZANTINE_ART_WORK`
@@ -52,6 +57,6 @@ object origin is centred. Keep source preservation, grip placement, equipment
 clearance and author review as separate checks. Zero collisions with grasping
 hands exempt cannot establish that anything is held.
 
-After R105 review, reapply the corrected spare mounts to the equipped walk and
-sprint as separate local corrections, then recheck their complete loops. Their
-approved motion is preserved; the source grip defect remains in those scenes.
+R106 reapplies the corrected spare mounts to equipped walk and sprint as
+separate local corrections and rechecks their complete loops. Approved motion
+is preserved; the original R101/R102 source scenes still contain the defect.

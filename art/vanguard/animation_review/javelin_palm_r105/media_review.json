@@ -1,7 +1,15 @@
 {
   "sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
-  "state": "PROPOSED",
-  "author_review": "pending",
+  "state": "3D-APPROVED",
+  "author_review": {
+    "state": "3D-APPROVED",
+    "date": "2026-10-07",
+    "author_quote": "Ok, good, fixed it then. Next?",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+    "sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+    "review_commit": "37885bc8",
+    "scope": "Corrected spare grip and displayed equipped relaxed idle. Original fingers, wrist and shield arm preserved. Reuse corrected grip on other approved actions with complete saved and visual rechecks; no export/install."
+  },
   "visual_inspection": "All 312 rendered phases across four complete current-material views inspected through 40 sheets and eight mosaics. Six same-camera baseline/candidate grip images inspected, including unobstructed palm and top views. Both spare shafts moved into the unchanged cupped hand. Original whole idle, arm, wrist, shield and spare orientations retained. Author verdict still required.",
   "gif_verification": "78 decoded phases per angle, 6500 ms duration and composed pixels checked; native game timing separate.",
   "renderer": "Cycles CPU, original sprite-config lighting, 512x512 six samples; grips 800x800 sixteen samples.",

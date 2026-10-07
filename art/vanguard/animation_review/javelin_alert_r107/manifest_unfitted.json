@@ -1,0 +1,361 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\vanguard_alert_javelin3_r107.blend",
+  "sha256": "74ac8ce9bc676650dcccf8d8b710d5e65ac8eb41f23e9b77a88f510df76c7421",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R107_Equipped_Alert_Idle",
+  "kit": "javelin3",
+  "frames": [
+    1,
+    157
+  ],
+  "source_fps": 24,
+  "preview_fps": 12,
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107",
+  "baseline_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+  "baseline_sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+  "baseline_action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+  "hold_source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+  "hold_source_sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+  "hold_source_action": "Vanguard_R85_Straight_Shield_Wrist_TRIAL",
+  "hold_source_frame": 1,
+  "allowed_local_pose_bones": [
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "VANGUARD_R55_ARM_R_Twist"
+  ],
+  "allowed_changed_paths": [
+    "pose.bones[\"VANGUARD_R55_ARM_R_Twist\"].location",
+    "pose.bones[\"VANGUARD_R55_ARM_R_Twist\"].rotation_quaternion",
+    "pose.bones[\"VANGUARD_R55_ARM_R_Twist\"].scale",
+    "pose.bones[\"clavicle_r\"].location",
+    "pose.bones[\"clavicle_r\"].rotation_quaternion",
+    "pose.bones[\"clavicle_r\"].scale",
+    "pose.bones[\"hand_r\"].location",
+    "pose.bones[\"hand_r\"].rotation_quaternion",
+    "pose.bones[\"hand_r\"].scale",
+    "pose.bones[\"lowerarm_r\"].location",
+    "pose.bones[\"lowerarm_r\"].rotation_quaternion",
+    "pose.bones[\"lowerarm_r\"].scale",
+    "pose.bones[\"upperarm_r\"].location",
+    "pose.bones[\"upperarm_r\"].rotation_quaternion",
+    "pose.bones[\"upperarm_r\"].scale"
+  ],
+  "source_chain_bases": {
+    "clavicle_r": [
+      [
+        1.0,
+        4.741128577734344e-05,
+        3.9386595744872466e-05,
+        0.0
+      ],
+      [
+        -4.7388883103849366e-05,
+        0.9999998211860657,
+        -0.0005686019430868328,
+        0.0
+      ],
+      [
+        -3.94135458918754e-05,
+        0.0005686000804416835,
+        0.9999998211860657,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "upperarm_r": [
+      [
+        0.7125543355941772,
+        0.09752893447875977,
+        0.6948052048683167,
+        4.470348358154297e-08
+      ],
+      [
+        0.28278785943984985,
+        0.8663702607154846,
+        -0.4116230905056,
+        -2.384185791015625e-07
+      ],
+      [
+        -0.6421037912368774,
+        0.48978638648986816,
+        0.5897557735443115,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lowerarm_r": [
+      [
+        0.712072491645813,
+        0.06204969808459282,
+        0.6993588209152222,
+        5.960464477539063e-08
+      ],
+      [
+        0.15661175549030304,
+        0.9569531679153442,
+        -0.24436332285404205,
+        -5.960464477539063e-08
+      ],
+      [
+        -0.6844162344932556,
+        0.28353217244148254,
+        0.6717023849487305,
+        -2.9802322387695312e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hand_r": [
+      [
+        0.995972752571106,
+        0.08944143354892731,
+        0.0062084076926112175,
+        -2.9802322387695312e-08
+      ],
+      [
+        -0.08817380666732788,
+        0.9646068811416626,
+        0.24851323664188385,
+        0.0
+      ],
+      [
+        0.016238708049058914,
+        -0.24805977940559387,
+        0.9686087369918823,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "VANGUARD_R55_ARM_R_Twist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "mounts": {
+    "Vanguard_Kite_Shield": {
+      "bone": "lowerarm_l",
+      "relative": [
+        [
+          -0.02854311466217041,
+          -0.9993203282356262,
+          -0.02333521470427513,
+          -0.11578626185655594
+        ],
+        [
+          0.9975966811180115,
+          -0.027003750205039978,
+          -0.06381042301654816,
+          0.19629508256912231
+        ],
+        [
+          0.06313689053058624,
+          -0.025100450962781906,
+          0.9976893663406372,
+          -0.0007708538323640823
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Vanguard_Javelin_Left_B": {
+      "bone": "hand_l",
+      "relative": [
+        [
+          0.718303382396698,
+          0.6926099061965942,
+          -0.06580790132284164,
+          0.03816746547818184
+        ],
+        [
+          -0.6919706463813782,
+          0.7014008164405823,
+          -0.1709166169166565,
+          0.1828649938106537
+        ],
+        [
+          -0.07222087681293488,
+          0.16830730438232422,
+          0.9830844402313232,
+          -0.29169657826423645
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "along_haft_floor_raise_m": 0.0,
+      "r105_hand_local_translation": [
+        -0.013999611139297485,
+        0.04942906275391579,
+        0.007656547240912914
+      ],
+      "r105_additional_axial_floor_raise_m": 0.0
+    },
+    "Vanguard_Javelin_Left_C": {
+      "bone": "hand_l",
+      "relative": [
+        [
+          0.726410984992981,
+          0.6722601056098938,
+          -0.14280155301094055,
+          0.08999329060316086
+        ],
+        [
+          -0.6869552135467529,
+          0.7164261937141418,
+          -0.12175797671079636,
+          0.09382273256778717
+        ],
+        [
+          0.020453743636608124,
+          0.18654471635818481,
+          0.9822331070899963,
+          -0.2937008738517761
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "along_haft_floor_raise_m": 0.07196283496893591,
+      "r105_hand_local_translation": [
+        0.014307206496596336,
+        -0.04935261607170105,
+        -0.004037695936858654
+      ],
+      "r105_additional_axial_floor_raise_m": 0.0
+    },
+    "Vanguard_Javelin_Throw": {
+      "bone": "hand_r",
+      "relative": [
+        [
+          0.9714235663414001,
+          0.2312791496515274,
+          0.0533498078584671,
+          -0.03355512022972107
+        ],
+        [
+          0.23616653680801392,
+          -0.9193951487541199,
+          -0.314544141292572,
+          0.09472191333770752
+        ],
+        [
+          -0.02369798719882965,
+          0.3181550204753876,
+          -0.9477425813674927,
+          -0.0028635170310735703
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "palm_fit": {
+    "diagnostic_palm_proxy": [
+      0.03331461921334267,
+      0.09506271779537201,
+      -0.004615388810634613
+    ],
+    "separation_direction_in_hand": [
+      0.5279753804206848,
+      0.830040454864502,
+      0.17965161800384521
+    ],
+    "minimum_axis_separation_m": 0.034,
+    "changes": {
+      "Vanguard_Javelin_Left_B": {
+        "mesh_axis_point": [
+          0.032999999821186066,
+          -3.7834981675421986e-11,
+          0.0
+        ],
+        "target_in_original_hand": [
+          0.042290203273296356,
+          0.10917340219020844,
+          -0.0015613110736012459
+        ],
+        "hand_local_translation": [
+          -0.013999611139297485,
+          0.04942906275391579,
+          0.007656547240912914
+        ],
+        "additional_axial_floor_raise_m": 0.0
+      },
+      "Vanguard_Javelin_Left_C": {
+        "mesh_axis_point": [
+          -0.03299999609589577,
+          -3.7834981675421986e-11,
+          0.0
+        ],
+        "target_in_original_hand": [
+          0.024339037016034126,
+          0.08095203340053558,
+          -0.00766946654766798
+        ],
+        "hand_local_translation": [
+          0.014307206496596336,
+          -0.04935261607170105,
+          -0.004037695936858654
+        ],
+        "additional_axial_floor_raise_m": 0.0
+      }
+    }
+  },
+  "status": "Alert idle candidate: approved body/left grasp plus existing right ready chain; saved checks and complete equipped material review pending, no export/install."
+}
