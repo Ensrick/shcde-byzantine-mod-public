@@ -14,6 +14,9 @@ mantle fastenings are world-space data that a turned turntable would leave behin
 for the sample (its evaluated mesh, materials and world matrix, parented to Shared_Humanoid_Height) and the originals
 are hidden; the eight facings then turn the frozen copies together, as the other units turn their turntable.
 
+The eagle print's frozen copies keep only the faces that show the eagle (see print_faces), so the mask pass's
+opaque materials leave the banner's team field red around it.
+
 Team colour: the materials the builders tagged team_colour (cape wool, skirt, banner field, sleeves, plume, padded
 team cloth) are set to their neutral state (albedo 0.42, sleeve tint 1, the plume's neutral map); the mask pass makes
 them red. Pack with team-mask strength 0.94 (team_cloth_r35 contract: 0.76 washes these colours out).
@@ -66,6 +69,7 @@ INPUTS = tuple(f"art/icon_bearer/final_scenes/{s}/{s}_LOCAL.blend" for s, _h, _b
     f"art/icon_bearer/final_scenes/{s}/{n}" for s, _h, _b in SCENES.values() for n in ("receipt.json", "body_receipt.json")) + (
     "runtime/preview/tools/unit_icon_bearer_final.py", "art/icon_bearer/ANIMATION_CHECKLIST.json")
 TEAM_NEUTRAL = 0.42
+PRINT_MATERIAL = "IB_R39_Eagle_Gold_Print"     # the eagle photograph on the banner (alpha by shader)
 
 
 def _prefix():
@@ -127,7 +131,7 @@ class Posing:
                 o.hide_viewport = True
         self.neutral_team()
         self.gpu()
-        self.snaps, self.hidden, self.muted, self.key = [], {}, [], None
+        self.snaps, self.hidden, self.muted, self.key, self.print_cache = [], {}, [], None, {}
 
     def neutral_team(self):
         mats = bpy.data.materials
@@ -215,6 +219,8 @@ class Posing:
             s.matrix_world = ev.matrix_world.copy()
             s.parent = self.tt
             s.matrix_parent_inverse = tt_inv
+            if o.active_material and o.active_material.name == PRINT_MATERIAL:
+                self.trim_print(o, me)
             self.snaps.append(s)
         # hide every original that rendered (or could, through keyed visibility) for this sample
         for o in bpy.data.objects:
@@ -230,6 +236,65 @@ class Posing:
                     o.hide_render = True
         bpy.context.view_layer.update()
         self.key = key
+
+    def print_faces(self, o):
+        """The eagle print's faces that show any eagle: its shader cuts the photograph's cream paper away
+        (luminance through a Map Range into a Transparent/Principled mix). Fully transparent faces show nothing in the
+        beauty, but the mask pass gives every face a flat opaque material, which would cover the banner's team field
+        with black; so the frozen copy keeps only these faces (about 1 cm each, under one game pixel)."""
+        if o.name in self.print_cache:
+            return self.print_cache[o.name]
+        import numpy as np
+        nt = o.active_material.node_tree
+        tex = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
+        mr = next(n for n in nt.nodes if n.type == "MAP_RANGE")
+        mix = next(n for n in nt.nodes if n.type == "MIX_SHADER")
+        assert mr.data_type == "FLOAT" and mr.interpolation_type == "LINEAR", (mr.data_type, mr.interpolation_type)
+        transparent_first = any(l.from_node.type == "BSDF_TRANSPARENT" for l in mix.inputs[1].links)
+        img = tex.image
+        w, h = img.size
+        px = np.array(img.pixels[:], dtype=np.float64).reshape(h, w, 4)[..., :3]
+        if img.colorspace_settings.name == "sRGB":
+            px = np.where(px > 0.04045, ((px + 0.055) / 1.055) ** 2.4, px / 12.92)
+        lum = px @ np.array([0.2126, 0.7152, 0.0722])
+        f0, f1, t0, t1 = (mr.inputs[k].default_value for k in ("From Min", "From Max", "To Min", "To Max"))
+        fac = t0 + (lum - f0) / (f1 - f0) * (t1 - t0)
+        if mr.clamp:
+            fac = np.clip(fac, min(t0, t1), max(t0, t1))
+        opacity = fac if transparent_first else 1.0 - fac
+        me = o.data
+        uv = next(l for l in me.uv_layers if l.active_render).data
+        co = np.empty(len(uv) * 2)
+        uv.foreach_get("uv", co)
+        co = co.reshape(-1, 2)
+        if tex.extension == "REPEAT":
+            co = co % 1.0
+        ix = np.clip((co[:, 0] * w).astype(int), 0, w - 1)
+        iy = np.clip((co[:, 1] * h).astype(int), 0, h - 1)
+        corner = opacity[iy, ix]
+        if tex.extension == "CLIP":
+            corner = np.where((co < 0).any(1) | (co > 1).any(1), 1.0 if not transparent_first else 0.0, corner)
+        keep = []
+        for poly in me.polygons:
+            idx = list(poly.loop_indices)
+            c = co[idx].mean(0)
+            cx, cy = min(int(c[0] * w), w - 1), min(int(c[1] * h), h - 1)
+            if max(corner[idx].max(), opacity[cy, cx]) > 1e-3:
+                keep.append(poly.index)
+        self.print_cache[o.name] = set(keep)
+        print(f"## print {o.name}: {len(keep)} of {len(me.polygons)} faces show the eagle", flush=True)
+        return self.print_cache[o.name]
+
+    def trim_print(self, o, me):
+        import bmesh
+        keep = self.print_faces(o)
+        assert len(me.polygons) == len(o.data.polygons), "the print's evaluated topology differs from its mesh"
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep], context="FACES")
+        bm.to_mesh(me)
+        bm.free()
 
     def face(self, block, facing):
         self.tt.rotation_euler.z = math.radians((3 - facing) * 45)
