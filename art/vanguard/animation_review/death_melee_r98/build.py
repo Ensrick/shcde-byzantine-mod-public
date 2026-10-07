@@ -108,6 +108,13 @@ stance=(F0['ankle_l']+F0['ankle_r'])/2;offset=F0['pelvis'].translation-stance;of
 # R4 kneels on the tops of the feet, toes pointing back (instep down). Facing = from the kneeling ankles to the knees.
 fwd=(K['knee_l']+K['knee_r'])/2-(K['ankle_l']+K['ankle_r'])/2;fwd.z=0;fwd.normalize();lat=fwd.cross(ZUP).normalized()
 def about(p,axis,ang):return T(p)@Matrix.Rotation(ang,4,axis)@T(-p)
+def toe_pitch(side,Mf=None,Mb=None):
+    """Boot toe bend in degrees: ball vs foot in the foot's sagittal plane, relative to rest; + = toward the top of the foot."""
+    fr=rig.data.bones['foot_'+side];br=rig.data.bones['ball_'+side]
+    Mf=(Mf if Mf is not None else PB['foot_'+side].matrix).to_3x3();Mb=(Mb if Mb is not None else PB['ball_'+side].matrix).to_3x3()
+    tp=Mf.inverted()@(Mb@Vector((0,1,0)));tr=fr.matrix_local.to_3x3().inverted()@(br.matrix_local.to_3x3()@Vector((0,1,0)))
+    up=fr.matrix_local.to_3x3().inverted()@Vector((0,0,1));lt=tr.cross(up).normalized();up=lt.cross(tr).normalized()
+    return math.degrees(math.atan2(tp.dot(up),tp.dot(tr)))
 def scan(fn,lo,hi):
     best=None
     for i in range(int(lo*2),int(hi*2)+1):
@@ -159,7 +166,15 @@ def kneel(t):
         PB['calf_'+s].matrix=Wi@(T(N1)@q2@T(-N1)@(W@PB['calf_'+s].matrix));keep_scale('calf_'+s)
         head=W@PB['foot_'+s].head;PB['foot_'+s].matrix=Wi@Matrix.LocRotScale(head,foot.to_quaternion(),Vector((1,1,1)));keep_scale('foot_'+s)
         flat=(Matrix.Rotation(TOE_PITCH,3,lat)@STOE[s].to_matrix()).to_quaternion()
-        toe=flat if t<KA else flat.slerp(K['toe_'+s].to_quaternion(),wB)
+        if t<KA:toe=flat
+        else:
+            # Author 2026-10-06: "the toes of his boots crumple like they are empty". Blended in world space, the planted
+            # toe (flat, pointing forward) and R4's kneel toe (instep down, pointing back) are ~180 deg apart, so the roll
+            # swung the toe joint the long way and folded the boot toes back 130-175 deg. Blend it relative to the foot:
+            # from the tucked bend at KA straight back to R4's own (6-9 deg) as the foot rolls onto its top.
+            r0=V[s].to_quaternion().inverted()@flat;r1=K['foot_'+s].to_quaternion().inverted()@K['toe_'+s].to_quaternion()
+            if r0.dot(r1)<0:r1=-r1
+            toe=foot.to_quaternion()@r0.slerp(r1,wB)
         th=W@PB['ball_'+s].head;PB['ball_'+s].matrix=Wi@Matrix.LocRotScale(th,toe,Vector((1,1,1)));keep_scale('ball_'+s)
         kneel_record['ankle_error_m']=max(kneel_record['ankle_error_m'],((W@PB['foot_'+s].head)-A).length)
         if t<KA:kneel_record['toe_joint_drift_while_planted_m']=max(kneel_record['toe_joint_drift_while_planted_m'],((W@PB['ball_'+s].head)-(P[s]+DELTA)).length)
@@ -355,7 +370,7 @@ bwS=lambda n:rag[n].matrix_world@roff[n].inverted()
 def body_frame(parent):
     y=(bwS(parent).to_3x3()@Vector((0,1,0))).normalized();x=(lat_rb-y*lat_rb.dot(y)).normalized();z=x.cross(y)
     return Matrix((x,y,z)).transposed().to_quaternion()
-rag_joints=[];rag_limits={}
+rag_joints=[];rag_limits={};toe_handoff={};TOE_MIN=-5.
 def joint(par,ch,anchor,q,lim,spring=None):
     e=bpy.data.objects.new('R98 rag joint '+ch,None);rag_col.objects.link(e);e.location=anchor;e.rotation_mode='QUATERNION';e.rotation_quaternion=q;e.hide_render=True
     bpy.context.view_layer.objects.active=e;bpy.ops.rigidbody.constraint_add();c=e.rigid_body_constraint
@@ -387,7 +402,16 @@ for n in RSPEC:
     elif n.startswith('thigh'):q=body_frame(par);lim=[(-90,90) if IMP else HIP,(-12,12),(-10,10)]
     elif n.startswith('foot') and IMP:lim=[(-50,50),(-15,15),(-15,15)]
     elif n.startswith(('hand','foot')):lim=[(-15,15),(-10,10),(-12,12)]
-    elif n.startswith('ball_'):lim=[(-35,35),(-5,5),(-5,5)]
+    elif n.startswith('ball_'):
+        # toe-crumple report: +-35 deg about the (already folded) handoff pose let the boots crumple. A boot toe may
+        # straighten from its handoff bend to TOE_MIN (slightly toward the sole) and not bend further toward the top.
+        q=body_frame(par);x_=q.to_matrix().col[0];y_=q.to_matrix().col[1]
+        Wr=rig.matrix_world.to_3x3();th0=toe_pitch(n[-1],Wr.inverted()@bwS(par).to_3x3(),Wr.inverted()@bwS(n).to_3x3())
+        fr_=rig.data.bones[par];br_=rig.data.bones[n];tr_=fr_.matrix_local.to_3x3().inverted()@(br_.matrix_local.to_3x3()@Vector((0,1,0)))
+        lt_=bwS(par).to_3x3()@tr_.cross(fr_.matrix_local.to_3x3().inverted()@Vector((0,0,1)))
+        # Sense measured, not assumed: with sg=+1 for x.lt>0 the toes bent on to 100/120 deg after the handoff (limits mirrored)
+        sg=-1 if x_.dot(lt_)>0 else 1
+        lo_,hi_=TOE_MIN-th0,2.;lim=[(lo_,hi_) if sg>0 else (-hi_,-lo_),(-3,3),(-3,3)];toe_handoff[n]=dict(pitch_deg=th0,sign=sg,limit=lim[0])
     elif n=='Head':lim=[HEADL,(-18,18),(-25,25)]
     elif n=='neck_01':lim=[NECK,(-8,8),(-12,12)]
     elif n.startswith('spine_'):q=body_frame(par);lim=[SPINE_FLEX[n],(-4,4),(-4,4)]
@@ -461,7 +485,7 @@ for f in range(RB,RSIM_END+1):
         if n in first_touch:continue
         o=rag[n].evaluated_get(dg);low=min((o.matrix_world@v.co).z for v in rag[n].data.vertices)
         if low<.02:first_touch[n]=f
-rag_record=dict(handoff_frame=RB,arm_clearance=arm_record,impulse=dict(push_mps_at_head=PUSH,method='rigid forward tip about the '+('ankles' if VARIANT=='impulse' else 'knees')+' over the handoff frame',strapped_shield=True,sword_dropped_at_frame=RB) if IMP else None,reach=dict(frames=list(REACH),forward_m=REACH_FWD,down_m=REACH_DOWN,out_m=REACH_OUT),self_collision_excluded_at_handoff=excluded,springs=SPRING,hull_meshes_skipped=hull_skipped,collision_shapes={n:(len(hullpts[n]) if n!='Head' else 'helmet') for n in RSPEC},simulation_end=RSIM_END,engine='Blender 4.4 Bullet',substeps=20,iterations=100,bodies={n:dict(radius=r,mass=m_) for n,(r,m_) in RSPEC.items()},
+rag_record=dict(handoff_frame=RB,toe_handoff=toe_handoff,arm_clearance=arm_record,impulse=dict(push_mps_at_head=PUSH,method='rigid forward tip about the '+('ankles' if VARIANT=='impulse' else 'knees')+' over the handoff frame',strapped_shield=True,sword_dropped_at_frame=RB) if IMP else None,reach=dict(frames=list(REACH),forward_m=REACH_FWD,down_m=REACH_DOWN,out_m=REACH_OUT),self_collision_excluded_at_handoff=excluded,springs=SPRING,hull_meshes_skipped=hull_skipped,collision_shapes={n:(len(hullpts[n]) if n!='Head' else 'helmet') for n in RSPEC},simulation_end=RSIM_END,engine='Blender 4.4 Bullet',substeps=20,iterations=100,bodies={n:dict(radius=r,mass=m_) for n,(r,m_) in RSPEC.items()},
     limits_deg=rag_limits,linear_damping=DAMP_LIN,angular_damping=dict(DAMP_ANG,default=DAMP_ANG_DEFAULT),restitution=0.,self_collision=True,
     first_floor_contact_frame=first_touch,head_fall_m=RAGT[RB]['Head'].translation.z-RAGT[RSIM_END]['Head'].translation.z,peak_head_bone_drop_mps=max(head_drop))
 print('## R98 ragdoll',json.dumps({k:v for k,v in rag_record.items() if k not in ('bodies','limits_deg')}),flush=True)

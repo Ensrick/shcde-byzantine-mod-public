@@ -65,6 +65,23 @@ Rejected straps passes:
    hilt levered up and it stood on its point (it is held nearly flat, 7 deg); dropped flat beside him, his arm and
    helmet fell through it; thrown forward, it hit the still-strapped shield and flew 3.8 m.
 
+## Boot toes (fix after approval)
+
+Author, 2026-10-06, after approving the straps version: "the toes of his boots crumple like they are empty". The approved
+R4 source keeps the toe joints nearly straight (6-9 deg). Measured on the approved scene (`toe_closeup.py`, close-up
+renders plus the toe bend against the foot), the boot toes folded back 130-175 deg from frame 17 to the end: the roll
+from tucked toes onto the tops of the feet (frames 15-20) blended the toe in world space between "flat, pointing forward"
+and R4's "instep down, pointing back", about 180 deg apart, so it swung the long way; the ragdoll's +-35 deg toe joints
+then held the fold.
+
+- The roll now blends the toe relative to the foot, from the tucked bend straight back to R4's own toe angle as the foot
+  rolls onto its top. Handoff bends 44 deg (left) and 65 deg (right), as in the tuck.
+- Ragdoll toe joints: from the handoff bend they may only straighten, to 5 deg toward the sole, and not bend further
+  toward the top (limit sense measured: the first sign bent them on to 100/120 deg). The floor straightens them as the
+  feet lie on their tops: final 14 and 5 deg.
+- `verify.py` gates the toe bend at every quarter frame: never past -10 deg toward the sole and never past 100 deg (the
+  tucked-toe kneel peaks at 98).
+
 ## Ragdoll topple, arms first (from frame 24; `ragdoll` build)
 
 Author, 2026-10-05/06: the head "hit[s] the ground so fast as he's falling. It makes for an awkward fall"; a
@@ -107,7 +124,8 @@ unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the bod
 
 Straps build: floor minimum 4.0 mm over half-frame samples; fingers 0; corpse hold 6.6e-7; R4 fidelity 0.0 deg; no
 surface intersections of sword or shield with torso, helmet, legs, feet, arms or each other at any native phase (grip
-inside the fist to 3 frames after release excepted); every dropped prop's centre never rises after release. Scabbard contacts reported, not gated. Original
+inside the fist to 3 frames after release excepted); every dropped prop's centre never rises after release; boot toe bend
+within -10..100 deg at every quarter frame (min 2.9, max 97.7). Scabbard contacts reported, not gated. Original
 meshes/materials/images/hierarchy and native rest rig equal R90. Not a continuous-collision certificate.
 
 ## Reproduce
@@ -116,4 +134,5 @@ From the repository root with `../victory_dig_r70/run.ps1`: `build.py` on the R9
 `-ScriptArgs straps` is the default), `verify.py` and `render.py` on the saved scene, then `py -3 compose.py`.
 Output: `D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98/variant_straps/`.
 
-State: PROPOSED, author review pending; javelin kit to follow after review; not exported or installed.
+State: straps version 3D-APPROVED 2026-10-06 ("Ok good!", scene 8d508c01); boot-toe fix rebuilt the scene, author check
+pending; javelin kit (R99) next; not exported or installed.

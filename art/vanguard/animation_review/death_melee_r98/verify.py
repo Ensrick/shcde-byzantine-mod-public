@@ -1,7 +1,7 @@
 """Reopen R98; source-fall fidelity, floor, fingers, corpse hold, equipped contacts, preservation."""
 import bpy,json,sys,gc,math
 from pathlib import Path
-from mathutils import Quaternion
+from mathutils import Quaternion,Vector
 from mathutils.bvhtree import BVHTree
 HERE=Path(__file__).resolve().parent;AR=HERE.parent;REPO=HERE.parents[3]
 sys.path[:0]=[str(REPO/'art/tools'),str(REPO/'art/reference_workflow/checks')]
@@ -76,6 +76,21 @@ for f in [i*.5 for i in range(165)]+[84,90,100,112]:
   state.update({n:[list(r) for r in bpy.data.objects[n].matrix_world] for n in PROPS+KEPT})
   if hold0 is None:hold0=state
   hold_error=max(hold_error,max(abs(x-y) for n in state for ra,rb in zip(state[n],hold0[n]) for x,y in zip(ra,rb)))
+# Boot toes (author 2026-10-06: "the toes of his boots crumple like they are empty"): toe bend against the foot in the
+# foot's sagittal plane, relative to rest, + toward the top of the foot. Never folded toward the sole past -10 deg, and
+# never past the tucked-toe kneel's bend (the R98 fold reached 130-175 deg).
+def toe_pitch(side):
+ fr=rig.data.bones['foot_'+side];br=rig.data.bones['ball_'+side];Mf=rig.pose.bones['foot_'+side].matrix.to_3x3();Mb=rig.pose.bones['ball_'+side].matrix.to_3x3()
+ tp=Mf.inverted()@(Mb@Vector((0,1,0)));tr=fr.matrix_local.to_3x3().inverted()@(br.matrix_local.to_3x3()@Vector((0,1,0)))
+ up=fr.matrix_local.to_3x3().inverted()@Vector((0,0,1));lt=tr.cross(up).normalized();up=lt.cross(tr).normalized()
+ return math.degrees(math.atan2(tp.dot(up),tp.dot(tr)))
+toes={s:{} for s in 'lr'}
+for t in [i*.25 for i in range(83*4)]:
+ scene.frame_set(int(t),subframe=t%1);bpy.context.view_layer.update()
+ for s in 'lr':toes[s][t]=toe_pitch(s)
+toe_check={s:dict(min_deg=min(v.values()),max_deg=max(v.values()),max_after_handoff_deg=max(x for t,x in v.items() if t>=RB),final_deg=v[82.]) for s,v in toes.items()}
+print('## R98 toes',json.dumps(toe_check),flush=True)
+assert all(c['min_deg']>=-10 and c['max_deg']<=100 for c in toe_check.values()),toe_check
 BODY=('Vanguard_Fantasy_Scale_Torso_Skirt_R17','Vanguard_War_Helmet','Male_Peasant_Legs','Male_Peasant_Feet','Male_Peasant_Arms')
 # A strapped shield (impulse) never leaves the forearm: its strap/grip contact with the arm is always expected.
 REL={'Vanguard_R98_Death_'+k:(1e9 if v is None else v) for k,v in m['prop_release_frames'].items()}
@@ -91,7 +106,7 @@ for f in m['native_phase_source_frames']:
    if c and not (b=='Male_Peasant_Arms' and f<REL[a]+3):hits[a+'/'+b]=c
  if hits:contacts.append(dict(frame=f,hits=hits))
  scabbard.append(dict(frame=f,hits={b:len(trees[KEPT[0]].overlap(trees[b])) for b in BODY if trees[KEPT[0]].overlap(trees[b])}))
-report=dict(sha256=m['sha256'],kneel=kneel_check,head=head_check,source_fall_max_deg_non_arm=fidelity,arm_max_deg_after_blend=arm_after,minimum_floor_m=minima,original_finger_max_error=max_finger_error,
+report=dict(sha256=m['sha256'],toes=toe_check,kneel=kneel_check,head=head_check,source_fall_max_deg_non_arm=fidelity,arm_max_deg_after_blend=arm_after,minimum_floor_m=minima,original_finger_max_error=max_finger_error,
  digit_bones_checked=len(digits),corpse_hold_max_matrix_error=hold_error,contact_hit_frames=contacts,scabbard_body_contacts=scabbard,
  scope='Ragdoll from frame 24 (head speed/rebound reported, not gated). Kneel 0-20: hips never rise (per quarter frame), toe joints planted to the knees-down frame, then stay low while the feet roll onto their tops. Non-arm body bones equal the approved Hoplite R4 source at 329 quarter-frame samples (legs/pelvis from frame 20; arms after the 14-26 blend); saved visible mesh floor at half frames; original fingers/scales; corpse hold; native-phase surface intersections of sword and shield with named body meshes and each other (grip/forearm contact while held excepted). Scabbard contacts reported, not gated. No continuous/self-collision/anatomical certificate.')
 (HERE/'saved_checks.json').write_text(json.dumps(report,indent=2)+'\n')
