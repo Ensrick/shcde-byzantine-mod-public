@@ -362,3 +362,21 @@ constant (mean 64 mm, max 237 mm in the test). Cloth settings are unchanged R53;
 
 Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51f/ (`mameluke_gallop_barding_shot.gif`,
 `mameluke_gallop_barding_cycle.gif`, `mameluke_r51f_rump_before_after.png` = R51e vs R51f, rear three-quarter, phase 25).
+
+## 12. R51g, author 2026-10-06: "The parts HANGING should have physics. The parts RESTING should REST."
+
+Time-boxed, no re-bake. R51f's hanging cloth is kept. `make_r51g.py` replaces the R51f resting hind vertices with ONE
+solid shell per phase: a Kabsch rigid transform of the 538 non-leg body vertices within 120 mm of the shell, applied to
+its phase-0 fitted pose, with a 60 mm smoothstep band back to the baked pin trajectory at the cloth boundary
+(`r51g_resting_shell.json`).
+- Result: **it does not fit the galloping hindquarters.** The rigid shell is up to 142 mm (mean 47 mm) from the baked
+  boundary pins and sinks up to 49.7 mm into the body (up to 55 vertices, phases 3-29), because the croup/hip skin
+  flexes.
+- Partition at the rump view (left panel of the sheet): the R7 resting part (amber) and hanging cloth (blue) cover only
+  part of the rump. The creased right-rear quarter is not R7 at all. In the R42 scene the other meshes covering that
+  area are `Cataphract_R13_Upper_Tail_Lamellar_Closure`, `Cataphract_R13_Arched_Tail_Opening_Leather` and
+  `Cataphract_R12_Leather_Tail_Parting_Edges`. All three are plain armature-skinned, with no physics and no rig, and
+  are unchanged in every R51 round. Not yet confirmed per object in the gallop scene.
+
+Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51g/`mameluke_r51g_rump_partition_r51f_r51g.png`
+(partition | R51f | R51g, rump rear three-quarter, phase 25).

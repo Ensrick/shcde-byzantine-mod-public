@@ -42,7 +42,7 @@ CACHE = ARGS.get('cache', 'loop')
 #             rider legs out of collision); outputs in review_r51c/, stirrups re-hung to his feet.
 # cache=<name>_raw (e.g. r51c_raw): that bake's last 33 native samples, unclosed, for measurement (review_<name>_raw/).
 SUFFIX = {'nolegs': '_nolegs', 'r51c': '_r51c', 'r51c_raw': '_r51c', 'r51c20': '_r51c20', 'r51c20_raw': '_r51c20',
-          'r51d': '_r51d', 'r51d_raw': '_r51d', 'r51e': '_r51e', 'r51f': '_r51f'}.get(CACHE, '')
+          'r51d': '_r51d', 'r51d_raw': '_r51d', 'r51e': '_r51e', 'r51f': '_r51f', 'r51g': '_r51g'}.get(CACHE, '')
 SKIP = ARGS.get('skip_checks', '0') == '1'                     # stills-only runs (e.g. the R51c 'before' close-ups)
 settings = json.loads((HERE / f'physics_settings{SUFFIX}.json').read_text())
 if CACHE.endswith('_raw'):
@@ -57,12 +57,12 @@ else:
 if 'tag' in ARGS: RECEIPT = RECEIPT.with_name(RECEIPT.stem + '_' + ARGS['tag'] + '.json')
 # fix_bindings=1 re-points R50's hidden gear dependencies to the scene horse/rider (mameluke_scene.fix_bindings).
 # Default on for nolegs; off for the earlier modes, whose 'before' stills show R50 as rendered.
-FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f') else '0') == '1'
+FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g') else '0') == '1'
 # stirrups=rehang (default for r51c): the R6 irons and leathers follow the balls of his (Border Rider) feet.
-STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f') else 'r6')
+STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g') else 'r6')
 # R51d rigid (fastened) vertex ids per armour piece, from rigid_partition.py (physics vertex order, no refinement).
 RIG = {}
-if SUFFIX in ('_r51d', '_r51e', '_r51f'):
+if SUFFIX in ('_r51d', '_r51e', '_r51f', '_r51g'):
     _rp = np.load(W / f'rigid_partition{SUFFIX}.npz')
     RIG = {'Cataphract_R6_Front_Quarter_Armor': np.where(_rp['rigid_R6'])[0], 'Cataphract_R7_Hind_Quarter_Armor': np.where(_rp['rigid_R7'])[0]}
 capture = np.load(W / 'capture.npz')
@@ -455,7 +455,7 @@ VIEWS = {'game': (Vector((0, 0, 1.55)), (0, .866, -.5), 4.25), 'side': (Vector((
 def shoot(path, view, res=512):
     target, d, ortho = VIEWS[view]
     base.hc.gk.aim_camera(cam, target, Vector(d), ortho); path.parent.mkdir(parents=True, exist_ok=True)
-    base.hc.gk.render_png(cam, path, (res, res)); report['frames'][str(path.relative_to(OUT))] = sha(path)
+    base.hc.gk.render_png(cam, path, (res, res)); report['frames'][str(path.relative_to(OUT)) if path.is_relative_to(OUT) else str(path)] = sha(path)
 
 
 if 'shot' in MODES:
@@ -525,8 +525,9 @@ if 'rumpstill' in MODES:
     VIEWS['rump'] = (Vector((0., .55, 1.15)), (-.55, -.7, -.45), 1.3)
     m['pose'](ph * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(ph)
     shoot(OUT / 'stills' / f'rump_rear_quarter_p{ph:02d}.png', 'rump', 640)
-if 'partition' in MODES and RIG:
-    state(True); m['pose'](0., 'riding', upper_t=UPPER_T); set_barding(0)
+if ('partition' in MODES or 'rumppartition' in MODES) and RIG:
+    PPH = int(ARGS.get('rump_phase', '25')) if 'rumppartition' in MODES else 0
+    state(True); m['pose'](PPH * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(PPH)
     mats = {}
     for key, rgb in (('rigid', (.95, .62, .05)), ('hanging', (.05, .35, .95))):
         mt = bpy.data.materials.new('R51d_' + key); mt.use_nodes = True; bs = mt.node_tree.nodes['Principled BSDF']
@@ -540,7 +541,11 @@ if 'partition' in MODES and RIG:
         for pl in ob.data.polygons: pl.material_index = 0 if all(isr[i] for i in pl.vertices) else 1
     for trim, _ in edges.values(): trim.hide_render = True
     VIEWS['quarter_high'] = (Vector((0, -.1, 1.1)), (-.6, .55, -.58), 3.0)
-    for v in ('side', 'quarter_high', 'game'): shoot(OUT / 'stills' / f'partition_{v}_p00.png', v, 640)
+    if 'rumppartition' in MODES:
+        VIEWS['rump'] = (Vector((0., .55, 1.15)), (-.55, -.7, -.45), 1.3)
+        shoot(W / 'review_r51g' / 'stills' / f'partition_rump_rear_quarter_{CACHE}_p{PPH:02d}.png', 'rump', 640)
+    else:
+        for v in ('side', 'quarter_high', 'game'): shoot(OUT / 'stills' / f'partition_{v}_p00.png', v, 640)
     for n, ob in garments.items():
         ob.data.materials.clear()
         for mt in saved[n][0]: ob.data.materials.append(mt)
