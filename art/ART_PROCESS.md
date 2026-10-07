@@ -255,3 +255,7 @@ actions. Eight intermediate guards now connect each pair, with equipped mount
 interpolation; source strike/recovery clips remain unchanged. Both transitions
 were measured and inspected. Current candidate playback and live-game acceptance
 remain pending; the installed R67 receipt is retained as historical evidence.
+
+## Imported action slot and exported pose verification (Sentinel R69, 2026-10-07)
+
+Blender 4.4 can leave an appended legacy action with no selected action slot. Assigning animation_data.action alone then silently retains the checkpoint pose. R69 pixel phase sheets caught this despite the separate saved-action audit passing. R69 now explicitly binds the imported action slot for every native evaluation, asserts a changing attack arm and compares every exported pose against separately evaluated saved-action controls. All complete equipped phases must still be inspected; a render-versus-cache equality check alone can consistently validate the wrong pose. Historical R68 helpers and frozen evidence were preserved.

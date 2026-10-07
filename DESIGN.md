@@ -1043,3 +1043,7 @@ Author says 'Ok, let''s see the animation' after the R125 proposed30cm rearward 
 
 
 R126 outcome: no usable complete animation. Fixed-length and native guard diagnosis found the R125 marker unsupported in the tested poses; closest full-chain endpoint misses by about12cm and leans backwards excessively. Visually rejected, no bake/export/install. Do not infer anatomical feasibility from a marker approval. Preserve current sources and test actual equipped reach before proposing future targets.
+
+## Sentinel vertical source selection (2026-10-07)
+
+Author: "The swing attack was updated on the Varangian for the vertical attack, use that animation instead." Select approved Varangian R4 one-handed overhead for Sentinel, retaining its kit/fingers, current 85% size/palette, R53 horizontal, Crossbowman walking/stats/axe kill cues. R69 transfer/native preview is pending author review; original R51 approval remains historical. Refresh dense playback source freeze and guard joins before release.

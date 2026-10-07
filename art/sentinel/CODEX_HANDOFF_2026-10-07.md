@@ -128,3 +128,7 @@ installed game dig / fill is still the older B4. When the author approves a Hopl
   the delays yourself.
 - The Sentinel and Hoplite base rigs share rest bones (local bases transfer 1:1); the Vanguard review rigs
   share bones but not the rest pose (solve to rig-space matrices).
+
+## Current vertical source replacement R69 (2026-10-07)
+
+The author requested the updated Varangian vertical attack. R69 uses approved Varangian_R4_Deep_Overhead_Backswing, active frames 25-73 (1.6 seconds), on the protected Sentinel/current kit. Original fists and all mesh vertices are preserved; axe bit roll and round shield seat are fitted. Four native facings, deep red Chi-Rho, 85% size, full 64-frame/40 Hz preview: D:/CodexArtReviews/sentinel_axe_varangian_r69/sentinel_varangian_overhead_40fps.gif. See review/axe_varangian_r69/README.md and receipts. Pending author review; no installation. R53 horizontal retained. The frozen R68 package is historical: regenerate guard joins and freeze the new source before full export/release. Explicit Blender action-slot binding and saved-action-versus-export comparison prevent the static imported-action failure caught during pixel review.

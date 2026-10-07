@@ -39,7 +39,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Downward draw / aim / release | Author-approved in 3D | Sentinel_Direct_Down_Bow_R31 |
 | Alert idle (bow up) | Author-approved in 3D | Sentinel_Alert_Idle_R38 |
 | Relaxed idle (bow down) | Author-approved in 3D | Sentinel_Alert_Idle_R39 |
-| Hand-axe swing (primary / alternate carrier blocks) | Author-approved in 3D (both) | Sentinel_Axe_Chop_R51, Sentinel_Axe_Sweep_R53 |
+| Hand-axe swing (primary / alternate carrier blocks) | R69 vertical replacement pending review; R53 horizontal approved in 3D | Sentinel_Varangian_R4_Overhead_R69, Sentinel_Axe_Sweep_R53 |
 | Rest (sit/rest block 704-718) | Reuses approved R39 relaxed idle (author 2026-10-05) | Sentinel_Alert_Idle_R39 |
 | Celebration | Author-approved in 3D | celebrate R54 (fit2) |
 | Ladder climb up | Author-approved in 3D | ladder R56 (Hoplite method, bow in hand, 30 deg lean) |
@@ -49,7 +49,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Arrow death | Author-approved in 3D | deaths R57 (bow in hand, Hoplite R2) |
 | Melee death | Author-approved in 3D | deaths R57 (axe and shield in hand, Hoplite R4) |
 
-All selected motions except the final dig/fill are author-approved in 3D.
+All selected motions except the R69 vertical replacement and final dig/fill are author-approved in 3D.
 R67 retains those approved sources; native playback review and live-game acceptance remain separate.
 
 **Excluded by current author instruction:** axe stab, ladder fall, separate backward death.
@@ -69,3 +69,5 @@ The carrier sit/rest block reuses the approved R39 relaxed idle; no separate res
 After 3D approvals: freeze inputs, map carrier timing/facings/shared slots, render and validate
 sprites, then deployment and author in-game acceptance. Carrier data may expose additional
 states; it does not override the author's selected animation scope.
+
+Current vertical replacement (2026-10-07): the author selected the updated Varangian R4 overhead. R69 transfers that complete 1.6-second action to Sentinel with 64 native frames at 40 Hz. Sentinel transfer/playback approval is pending. Original R51 approval remains historical; R53 horizontal is retained. R68 source freeze and both guard transitions must be refreshed before release. No new installation. See review/axe_varangian_r69/README.md.
