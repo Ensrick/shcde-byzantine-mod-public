@@ -12,7 +12,8 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Lance tassel, fanned strands | Awaiting review | R48 |
 | Bow: Border Rider forward shot on the Mameluke | Shown, good | R49 |
 | Shield and lance on the back while shooting | Shown | R50 |
-| Gallop barding: Cataphract cloth physics, rigid top, hanging curtains | Shown: tight top + hanging cloth; rump bulge and 89.9 mm hind seam open | R51j |
+| Gallop barding: Cataphract cloth physics, rigid top, hanging curtains | R51j/R52 rump ballooning rejected by author; source 89.9 mm seam remains open | R51j |
+| Rump crown: stable supported shape through the stride | R53 native candidate awaiting author review; all four rear assembly pieces clear at 64 samples; not deployed | R53 |
 | Tail-opening gold trim: detached fragment and horse contact | R52 native candidate ready for author review; 64 sampled checks clear, not deployed | R52 |
 | Cataphract barding: same rigid-top rule + poll armour clip | Paused until Mameluke barding approved | main repo |
 | Lance ornaments re-simulated with the lance on the back | Open | - |

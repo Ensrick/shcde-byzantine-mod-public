@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-07, after R52 review:** "It's still ballooning up when the horse
+moves in the back. Fix it!" "The armor resting on the rump should not be
+blasting up like a bubble when the horse moves. I'm not 100% but I don't
+think that is it resting and following the horses natural body underneath".
+R52's trim correction does not resolve this. R53 stabilizes the resting crown
+shape in a croup frame, blends into fitted sides, and preserves the existing
+hanging cloth/pin paths. Native complete-action author review is pending.
+
 **2026-10-07, R51i/R51j and hand-off:** on R51i (hind fastened, no cloth):
 "Ok, when done let me know. Then, prepare a hand-off to ChatGPT Codex ...
 Make note the rump is still popping up above the horses legs on those

@@ -1,0 +1,330 @@
+{
+  "source_loop_sha256": "27f05da77023a05fa746c8d0d6624b9019beef9616687c0671bfa1ef4cf8811c",
+  "spine_anchor_indices": [
+    62,
+    63,
+    64,
+    293,
+    294,
+    295,
+    2793,
+    2794,
+    2795,
+    2796,
+    2797,
+    2798,
+    2799,
+    2901,
+    2986,
+    2987,
+    2988,
+    2989,
+    2990,
+    3094,
+    3095,
+    3097,
+    3099,
+    3100,
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    3107,
+    3108,
+    3109,
+    3110,
+    3664,
+    3665,
+    3666,
+    3667,
+    3775,
+    3776,
+    4005,
+    4535,
+    4536,
+    4537,
+    6443,
+    6445,
+    6447,
+    6449,
+    6451,
+    6452,
+    6454,
+    6455,
+    6456,
+    6457,
+    6458,
+    6459,
+    6460,
+    6461,
+    6462,
+    6463,
+    6464,
+    6558,
+    6559,
+    6560,
+    6561,
+    6562,
+    6563,
+    6564,
+    6627,
+    6628,
+    6629,
+    6630,
+    6631,
+    6632,
+    6633,
+    6634,
+    6635,
+    6636,
+    6637,
+    6694,
+    6695,
+    6696,
+    6697,
+    6698,
+    6699,
+    6700,
+    6701,
+    6702,
+    6703,
+    6704,
+    6705,
+    6706,
+    6707,
+    6708,
+    6709,
+    6710,
+    6711,
+    6712,
+    6713,
+    7239,
+    7240,
+    7241,
+    7313,
+    7314,
+    7356,
+    7370,
+    7371,
+    7372,
+    7373,
+    7381,
+    7392,
+    7393,
+    7394,
+    7395,
+    7403,
+    7405,
+    7415,
+    7416
+  ],
+  "rigid_vertices": 836,
+  "spine_fit_rms_mm": [
+    7.246857764837734e-14,
+    6.292853765817549,
+    13.062989161741866,
+    18.487446258739507,
+    21.984661096274735,
+    23.87709535959496,
+    24.727266147905812,
+    24.925915238165878,
+    26.021119681387653,
+    28.03069755832379,
+    29.326165630653293,
+    31.197777128562194,
+    31.219118352816757,
+    28.910333336946334,
+    26.761288761630627,
+    24.576806082015402,
+    22.699796336880596,
+    20.2116767164803,
+    18.036117833334355,
+    16.927073045925756,
+    17.628457296061157,
+    19.668537489751483,
+    23.680553227778773,
+    27.04427711968724,
+    29.32772728821095,
+    30.106182428325475,
+    30.291201486136362,
+    30.767470717557266,
+    30.317983165314175,
+    27.951053403713313,
+    19.933266087025824,
+    8.567286891940697
+  ],
+  "passes": [
+    {
+      "iteration": 0,
+      "largest_effective_step_mm": 23.440788067877293,
+      "max_static_profile_change_mm": 92.20680944465482
+    },
+    {
+      "iteration": 1,
+      "largest_effective_step_mm": 11.713601260329597,
+      "max_static_profile_change_mm": 92.20680944465482
+    },
+    {
+      "iteration": 2,
+      "largest_effective_step_mm": 4.585616964381188,
+      "max_static_profile_change_mm": 92.20680944465482
+    },
+    {
+      "iteration": 3,
+      "largest_effective_step_mm": 4.531209157779813,
+      "max_static_profile_change_mm": 92.20680944465482
+    },
+    {
+      "iteration": 4,
+      "largest_effective_step_mm": 4.319980017375201,
+      "max_static_profile_change_mm": 92.20680944465482
+    },
+    {
+      "iteration": 5,
+      "largest_effective_step_mm": 2.2324016653001313,
+      "max_static_profile_change_mm": 92.20680944465482
+    },
+    {
+      "iteration": 6,
+      "largest_effective_step_mm": 0.002813267987221771,
+      "max_static_profile_change_mm": 92.20680944465482
+    }
+  ],
+  "checks": [
+    {
+      "phase": 0,
+      "signed_nearest_min_mm": 22.74654524808284
+    },
+    {
+      "phase": 1,
+      "signed_nearest_min_mm": 20.658068999182433
+    },
+    {
+      "phase": 2,
+      "signed_nearest_min_mm": 18.284642836079
+    },
+    {
+      "phase": 3,
+      "signed_nearest_min_mm": 14.000002760440111
+    },
+    {
+      "phase": 4,
+      "signed_nearest_min_mm": 14.915807827492245
+    },
+    {
+      "phase": 5,
+      "signed_nearest_min_mm": 14.2746899073245
+    },
+    {
+      "phase": 6,
+      "signed_nearest_min_mm": 16.46168268052861
+    },
+    {
+      "phase": 7,
+      "signed_nearest_min_mm": 14.806538471020758
+    },
+    {
+      "phase": 8,
+      "signed_nearest_min_mm": 14.892180159222335
+    },
+    {
+      "phase": 9,
+      "signed_nearest_min_mm": 15.201242524199188
+    },
+    {
+      "phase": 10,
+      "signed_nearest_min_mm": 15.94796119024977
+    },
+    {
+      "phase": 11,
+      "signed_nearest_min_mm": 15.411245287396014
+    },
+    {
+      "phase": 12,
+      "signed_nearest_min_mm": 14.768327869433051
+    },
+    {
+      "phase": 13,
+      "signed_nearest_min_mm": 14.038221212103963
+    },
+    {
+      "phase": 14,
+      "signed_nearest_min_mm": 14.469576301053166
+    },
+    {
+      "phase": 15,
+      "signed_nearest_min_mm": 16.56632890808396
+    },
+    {
+      "phase": 16,
+      "signed_nearest_min_mm": 15.483730472624302
+    },
+    {
+      "phase": 17,
+      "signed_nearest_min_mm": 13.999444083310664
+    },
+    {
+      "phase": 18,
+      "signed_nearest_min_mm": 14.35738243162632
+    },
+    {
+      "phase": 19,
+      "signed_nearest_min_mm": 14.024454401805997
+    },
+    {
+      "phase": 20,
+      "signed_nearest_min_mm": 14.474520226940513
+    },
+    {
+      "phase": 21,
+      "signed_nearest_min_mm": 15.237779938615859
+    },
+    {
+      "phase": 22,
+      "signed_nearest_min_mm": 17.377734533511102
+    },
+    {
+      "phase": 23,
+      "signed_nearest_min_mm": 15.023316344013438
+    },
+    {
+      "phase": 24,
+      "signed_nearest_min_mm": 14.172318711644039
+    },
+    {
+      "phase": 25,
+      "signed_nearest_min_mm": 14.000001479871571
+    },
+    {
+      "phase": 26,
+      "signed_nearest_min_mm": 14.000001753402103
+    },
+    {
+      "phase": 27,
+      "signed_nearest_min_mm": 13.999997070641257
+    },
+    {
+      "phase": 28,
+      "signed_nearest_min_mm": 13.999890477862209
+    },
+    {
+      "phase": 29,
+      "signed_nearest_min_mm": 15.112865599803627
+    },
+    {
+      "phase": 30,
+      "signed_nearest_min_mm": 17.14757696026936
+    },
+    {
+      "phase": 31,
+      "signed_nearest_min_mm": 21.24224870931357
+    }
+  ],
+  "max_static_profile_change_mm": 92.20680944465482,
+  "constant_crown_vertices": 284,
+  "unchanged_boundary_vertices": 91,
+  "per_phase_crown_shape_change_mm": 0.0,
+  "scope": "R7 crown stabilized with croup; blend to original fitted haunch; horse/gait, free curtain, cloth pins unchanged exactly"
+}

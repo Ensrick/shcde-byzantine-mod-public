@@ -1,0 +1,51 @@
+{
+  "user_request": "The armor resting on the rump should not be blasting up like a bubble when the horse moves. Fix it.",
+  "allowed_changes": [
+    "R7 resting crown shape and croup attachment",
+    "derive R12 continuous trim on corrected R7 boundary"
+  ],
+  "protected": [
+    "horse mesh/gait",
+    "rider/gear/materials",
+    "R6 front cached cloth",
+    "R7 free cached cloth and 91 boundary pins",
+    "source scenes",
+    "Original R13 attachment positions/materials/geometry"
+  ],
+  "source_reason": "R52 tail trim corrected but author rejects remaining dynamic rump ballooning; numerical surface-following measurements did not certify natural shape.",
+  "status": "complete native candidate awaiting author review; no deployment",
+  "sources": [
+    {
+      "path": "art\\mameluke\\design_r52\\render.py",
+      "sha256": "e998f88cc39271a0feab0c8f30a979df98f46ab63fd4f3d56165be61b40995ee"
+    },
+    {
+      "path": "art\\mameluke\\design_r51\\render.py",
+      "sha256": "aa9a2cf91c09cbac032e9094296d19cd1dd7d828801e7c25b8604c69ec5853ae"
+    },
+    {
+      "path": "art\\mameluke\\design_r51\\mameluke_scene.py",
+      "sha256": "fbcda4746b64669abc5a6fca5bb3cb38f7b226ea545d3ba4b775b1666e396cc7"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\native_physics_loop_r51j.npz",
+      "sha256": "27f05da77023a05fa746c8d0d6624b9019beef9616687c0671bfa1ef4cf8811c"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\capture.npz",
+      "sha256": "652487f33043532a7941cf7a9a60b2314a7ac8672144332b398360f664a58135"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\horse_weights.npz",
+      "sha256": "55ce8962af720f0dfa36bc819c572039a92f1fbea08d5c2d8523cb3a3d994095"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\Native_Physics_Baked_R51_r51j.blend",
+      "sha256": "4ffb558d46da3d7700bc7e9a061df2618bdb4a06ea78d317067e823c34f02be8"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+      "sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc"
+    }
+  ]
+}

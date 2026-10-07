@@ -1,0 +1,141 @@
+{
+  "status": "native gallop candidate awaiting author review; not deployed",
+  "visual_review": [
+    "complete 16-phase rump, side and game-camera sheets",
+    "matched before/after phases 8 and 25"
+  ],
+  "assessment": "supported rump crown maintains a steadier shape through the stride; hanging cloth retains its source motion",
+  "contact_check": {
+    "samples": 64,
+    "assembly_pieces": 4,
+    "containment": 0,
+    "surface_crossings": 0,
+    "leg_crossings": 0
+  },
+  "preservation": {
+    "constant_crown_vertices": 284,
+    "old_crown_max_local_vertex_travel_mm": 148.5064914302043,
+    "new_crown_max_local_vertex_travel_mm": 3.808081158439002e-12,
+    "old_crown_mean_height_range_mm": 7.280816344630736,
+    "new_crown_mean_height_range_mm": 3.774758283725532e-12,
+    "unchanged_free_curtain_exact": true,
+    "unchanged_front_exact": true,
+    "sample_coverage": "32 integer phases in fitted croup frame; independent contact checks sample 64"
+  },
+  "protected_sources": [
+    {
+      "path": "art\\mameluke\\design_r52\\render.py",
+      "sha256": "e998f88cc39271a0feab0c8f30a979df98f46ab63fd4f3d56165be61b40995ee",
+      "unchanged": true
+    },
+    {
+      "path": "art\\mameluke\\design_r51\\render.py",
+      "sha256": "aa9a2cf91c09cbac032e9094296d19cd1dd7d828801e7c25b8604c69ec5853ae",
+      "unchanged": true
+    },
+    {
+      "path": "art\\mameluke\\design_r51\\mameluke_scene.py",
+      "sha256": "fbcda4746b64669abc5a6fca5bb3cb38f7b226ea545d3ba4b775b1666e396cc7",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\native_physics_loop_r51j.npz",
+      "sha256": "27f05da77023a05fa746c8d0d6624b9019beef9616687c0671bfa1ef4cf8811c",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\capture.npz",
+      "sha256": "652487f33043532a7941cf7a9a60b2314a7ac8672144332b398360f664a58135",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\horse_weights.npz",
+      "sha256": "55ce8962af720f0dfa36bc819c572039a92f1fbea08d5c2d8523cb3a3d994095",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\Native_Physics_Baked_R51_r51j.blend",
+      "sha256": "4ffb558d46da3d7700bc7e9a061df2618bdb4a06ea78d317067e823c34f02be8",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+      "sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\render.py",
+      "sha256": "aa9a2cf91c09cbac032e9094296d19cd1dd7d828801e7c25b8604c69ec5853ae",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\mameluke_scene.py",
+      "sha256": "fbcda4746b64669abc5a6fca5bb3cb38f7b226ea545d3ba4b775b1666e396cc7",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\physics_settings_r51j.json",
+      "sha256": "4420724c547ac9bbd977877e7488e9b405f69fcc87adee014350ac70cc275c41",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\loop_closure_r51j.json",
+      "sha256": "07ccdf35834444ff6752f85384f37b41a5d8a74d0238b58facac14294cd46854",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\native_physics_loop_r51j.npz",
+      "sha256": "27f05da77023a05fa746c8d0d6624b9019beef9616687c0671bfa1ef4cf8811c",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+      "sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+      "sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+      "unchanged": true
+    }
+  ],
+  "remaining": [
+    "source rear cloth loop seam remains open",
+    "other gaits and gait transitions require matching crown treatment before whole-unit export",
+    "author approval pending"
+  ],
+  "review_media": [
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_before_after_p08.jpg",
+      "sha256": "9102a761114c020741aaec87813a2f8446e84d10c833898f7931f1f4e5d67000"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_before_after_p25.jpg",
+      "sha256": "003bdca2128ba61133f40c79bb34d557ef04585a117d43c5d0c6274909a77a8c"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_gallop_rump_comparison.gif",
+      "sha256": "0ea80898a960ae3700f480b31acd15a5f625207bfa29dcf99c062537aad7e949"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_complete_stride_rump.jpg",
+      "sha256": "96a989ddf52955716858995760214859f281caf5b7c74b1ce387fee70d6745ba"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_gallop_side_comparison.gif",
+      "sha256": "081d26421b79dea63e993c14e83e7ddbdeb40889be1d9dedb76d8d17ea159b25"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_complete_stride_side.jpg",
+      "sha256": "2704c99651b3d76696f9b3f8635bb0c7d56ee6e419651334ff71ad651c36e55f"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_gallop_game_comparison.gif",
+      "sha256": "1882b875374cd1b763b66d99ed6ad79ed57a0e50060b146d87b298dc5348cd2c"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\final_crown_complete_stride_game.jpg",
+      "sha256": "a27198c135c8fe0e2c295693137f36482b02982ae192d166e831de41e2a30f18"
+    }
+  ]
+}

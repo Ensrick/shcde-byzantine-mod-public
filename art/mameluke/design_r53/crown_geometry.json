@@ -1,0 +1,18 @@
+{
+  "region": "fully resting triangles, original topology fan; contact gate separately uses native baked faces",
+  "triangles": 1242,
+  "checks": [
+    {
+      "state": "before",
+      "nonfinite": 0,
+      "min_triangle_area_m2": 9.535516496393701e-09,
+      "triangles_below_1e_12_m2": 0
+    },
+    {
+      "state": "after",
+      "nonfinite": 0,
+      "min_triangle_area_m2": 9.535516496407735e-09,
+      "triangles_below_1e_12_m2": 0
+    }
+  ]
+}
