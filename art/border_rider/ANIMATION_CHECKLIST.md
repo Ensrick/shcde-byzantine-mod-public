@@ -38,10 +38,10 @@ in-game test. One command builds each cape action:
 | Relaxed idle / fidget | [R111](review/cape_idle_r111/README.md) | Sent for review |
 | Attentive / selected stance | [R110](review/cape_stance_r110/README.md) | Approved: "Excellent! What's next?" |
 | Riding / gallop movement | [R109](review/cape_gallop_r109/README.md) | Approved: "Excellent! What's next?" |
-| Upper lance attack | R113 (one melee loop with the low thrust), in progress | |
-| Low lance thrust | R113 (same melee loop), in progress | |
+| Upper lance attack | [R113](review/cape_melee_r113/README.md) (one melee loop with the low thrust) | Sent for review |
+| Low lance thrust | [R113](review/cape_melee_r113/README.md) (same melee loop) | Sent for review |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Sent for review |
-| Ordinary death + corpse | to do | |
+| Ordinary death + corpse | R114, in progress | |
 | Arrow death + corpse | to do | |
 | Eight-facing sprite export (layers, team colour, shadows) | not started | |
 | Install + in-game test | not started | |
