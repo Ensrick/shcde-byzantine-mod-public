@@ -1,0 +1,579 @@
+{
+ "round": "onehand_walk_r1",
+ "state": "PROPOSED",
+ "variants": {
+  "sword": {
+   "approved_source": {
+    "path": "art\\varangian\\composite_review\\gold_trim_candidate\\helmet_bright_r2\\varangian_gold_trim_helmet_r2_rest_still.blend",
+    "sha256": "f601c05eb9771b3084c712abb931a94a7984714fc44b391e792dc90e16944b8e"
+   },
+   "candidate": "Varangian_OneHand_Walk_R1_sword.blend",
+   "candidate_sha256": "e8fe893c572030c13d5f85782afe5bdd8335633d6bc3302c5929bef97a9bc010",
+   "body_candidate": "Varangian_OneHand_Walk_R1_sword_body.blend",
+   "body_candidate_sha256": "2e2977c3a42782775a3819c26971b29430f65f411d8905092be6ab981340fbe5",
+   "actions": {
+    "rig": "Varangian_OneHand_Walk_R1",
+    "props": {
+     "Varangian_Core_sword_shield_Weapon": "Varangian_OneHand_Walk_R1 | Varangian_Core_sword_shield_Weapon",
+     "Varangian_Core_sword_shield_Shield": "Varangian_OneHand_Walk_R1 | Varangian_Core_sword_shield_Shield",
+     "Chest clasp boss": "Varangian_OneHand_Walk_R1 | Chest clasp boss",
+     "Chest clasp disk": "Varangian_OneHand_Walk_R1 | Chest clasp disk",
+     "Chest clasp inset": "Varangian_OneHand_Walk_R1 | Chest clasp inset"
+    }
+   },
+   "cloth": {
+    "objects": [
+     "Walk R1 cloak | Shoulder wrap",
+     "Walk R1 cloak | Back mantle"
+    ],
+    "timeline": {
+     "hold": 10,
+     "blend": 20,
+     "cycles": 10,
+     "output_cycle": 9,
+     "cycle_choice_window_max_m": {
+      "3": 0.6075391846326265,
+      "4": 0.17622924711933513,
+      "5": 0.14829227486764102,
+      "6": 0.1758176934424657,
+      "7": 0.18982219759737015,
+      "8": 0.1275846066856007,
+      "9": 0.06377731196282045,
+      "10": 0.12505101768820612
+     },
+     "crossfade_frames": 15,
+     "air_damping": 3.0
+    },
+    "loop": {
+     "Walk R1 cloak | Shoulder wrap": {
+      "output_vs_previous_cycle_max_m": 0.06377731196282045,
+      "output_vs_previous_in_blend_window_max_m": 0.06377731196282045,
+      "closing_step_max_m": 0.016098648903657857,
+      "typical_step_max_m": 0.009910137772904993
+     },
+     "Walk R1 cloak | Back mantle": {
+      "output_vs_previous_cycle_max_m": 0.10113554756401087,
+      "output_vs_previous_in_blend_window_max_m": 0.05116967677239327,
+      "closing_step_max_m": 0.013394464531791382,
+      "typical_step_max_m": 0.008704316927927449
+     }
+    },
+    "garments": [
+     {
+      "name": "Walk R1 cloak | Shoulder wrap",
+      "vertices": 1491,
+      "pins": 357,
+      "mass": 0.2,
+      "quality": 12
+     },
+     {
+      "name": "Walk R1 cloak | Back mantle",
+      "vertices": 779,
+      "pins": 17,
+      "mass": 0.2,
+      "quality": 12
+     }
+    ]
+   },
+   "checks": {
+    "samples": 121,
+    "rest_bind_max_difference": 7.152557373046875e-07,
+    "native_leg_guards": [
+     "leg_r",
+     "leg_l"
+    ],
+    "sole_min_m": -0.004042148124426603,
+    "sole_max_of_min_m": 0.002194859553128481,
+    "grip_matrix_error_max": 7.450580596923828e-07,
+    "strap_matrix_error_max": 4.917383193969727e-07,
+    "loop_seam_matrix_difference": 9.5367431640625e-07,
+    "flat_stance_ground_speed": {
+     "l": {
+      "frames": [
+       1.0,
+       13.0
+      ],
+      "mean_mps": 0.6197277258505768,
+      "sd_mps": 0.004652574200945465,
+      "lateral_sd_mps": 0.004448071218124202
+     },
+     "r": {
+      "frames": [
+       31.0,
+       43.0
+      ],
+      "mean_mps": 0.6196664433538774,
+      "sd_mps": 0.00452472289351352,
+      "lateral_sd_mps": 0.004123095029783296
+     }
+    },
+    "max_crossing_pairs": {
+     "weapon|Varangian_Armour_BG": 0,
+     "shield|Varangian_Armour_BG": 104,
+     "weapon|Varangian_Armour_Torso": 0,
+     "shield|Varangian_Armour_Torso": 43,
+     "weapon|Male_Peasant_Arms": 41,
+     "shield|Male_Peasant_Arms": 0,
+     "weapon|Varangian_Armour_Throat": 0,
+     "shield|Varangian_Armour_Throat": 0,
+     "weapon|shield": 0,
+     "cloak Shoulder wrap|Varangian_Armour_BG": 0,
+     "cloak Shoulder wrap|Varangian_Armour_Torso": 4,
+     "cloak Shoulder wrap|Male_Peasant_Arms": 0,
+     "cloak Shoulder wrap|Varangian_Armour_Throat": 0,
+     "cloak Shoulder wrap|Varangian_Core_sword_shield_Weapon": 0,
+     "cloak Shoulder wrap|Varangian_Core_sword_shield_Shield": 0,
+     "cloak Back mantle|Varangian_Armour_BG": 0,
+     "cloak Back mantle|Varangian_Armour_Torso": 0,
+     "cloak Back mantle|Male_Peasant_Arms": 0,
+     "cloak Back mantle|Varangian_Armour_Throat": 0,
+     "cloak Back mantle|Varangian_Core_sword_shield_Weapon": 0,
+     "cloak Back mantle|Varangian_Core_sword_shield_Shield": 0
+    },
+    "weapon_lowest_m": 0.10670470783368013,
+    "weapon_to_leg_min_distance_m": 0.08942169696092606
+   },
+   "pop_detector": {
+    "top": [
+     {
+      "part": "foot_l",
+      "frame": 59,
+      "step_mm": 5.5,
+      "ratio": 0.24,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "foot_r",
+      "frame": 29,
+      "step_mm": 5.8,
+      "ratio": 0.25,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "ball_l",
+      "frame": 59,
+      "step_mm": 15.3,
+      "ratio": 0.64,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "ball_r",
+      "frame": 29,
+      "step_mm": 15.5,
+      "ratio": 0.65,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "foot_l",
+      "frame": 58,
+      "step_mm": 15.5,
+      "ratio": 0.65,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     },
+     {
+      "part": "foot_r",
+      "frame": 28,
+      "step_mm": 15.6,
+      "ratio": 0.65,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     },
+     {
+      "part": "ball_l",
+      "frame": 58,
+      "step_mm": 34.9,
+      "ratio": 1.46,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     },
+     {
+      "part": "ball_r",
+      "frame": 28,
+      "step_mm": 34.8,
+      "ratio": 1.45,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     }
+    ],
+    "seam_frame60_minus_frame0_max_m": 1.9371509552001953e-07
+   },
+   "media": [
+    {
+     "file": "onehand_walk_sword_game.gif",
+     "sha256": "66b71cdb2e1641a440ecbe7b28be4f01a9c3413b61e09184b30af8a364288db1"
+    },
+    {
+     "file": "onehand_walk_sword_close.gif",
+     "sha256": "c4f045160b7b405035e0f438384f1888e0a2d19ca69913009004c51227df8623"
+    },
+    {
+     "file": "onehand_walk_sword_side.gif",
+     "sha256": "9c795ad4fff6519a85a522c9a2eaa22da9d16b45ff22eddddbc3659188757794"
+    }
+   ]
+  },
+  "axe": {
+   "approved_source": {
+    "path": "art\\varangian\\composite_review\\axe_shared_rest\\outward_head_r2\\varangian_axe_shared_rest_still.blend",
+    "sha256": "ff9f862d6b4c0078d9c436324793f0d893a3093796f202d6f95765a7907540dd"
+   },
+   "candidate": "Varangian_OneHand_Walk_R1_axe.blend",
+   "candidate_sha256": "8c58c9ff1b0d279db914b859cad3eea57f6ddca02211af0ff234de6f239c0a38",
+   "body_candidate": "Varangian_OneHand_Walk_R1_axe_body.blend",
+   "body_candidate_sha256": "f1162934bb75f1768da89fd208abda1ac0f9498b0441f72b3af9cced5370959f",
+   "actions": {
+    "rig": "Varangian_OneHand_Walk_R1",
+    "props": {
+     "Varangian_SharedRest_OneHand_Axe": "Varangian_OneHand_Walk_R1 | Varangian_SharedRest_OneHand_Axe",
+     "Varangian_Core_sword_shield_Shield": "Varangian_OneHand_Walk_R1 | Varangian_Core_sword_shield_Shield",
+     "Chest clasp boss": "Varangian_OneHand_Walk_R1 | Chest clasp boss",
+     "Chest clasp disk": "Varangian_OneHand_Walk_R1 | Chest clasp disk",
+     "Chest clasp inset": "Varangian_OneHand_Walk_R1 | Chest clasp inset"
+    }
+   },
+   "cloth": {
+    "objects": [
+     "Walk R1 cloak | Shoulder wrap",
+     "Walk R1 cloak | Back mantle"
+    ],
+    "timeline": {
+     "hold": 10,
+     "blend": 20,
+     "cycles": 10,
+     "output_cycle": 6,
+     "cycle_choice_window_max_m": {
+      "3": 0.10634467513776165,
+      "4": 0.12513020666036298,
+      "5": 0.14259492380598016,
+      "6": 0.06186197131674444,
+      "7": 0.17431142897773924,
+      "8": 0.13073702688919053,
+      "9": 0.2621980911026273,
+      "10": 0.12235773850983
+     },
+     "crossfade_frames": 15,
+     "air_damping": 3.0
+    },
+    "loop": {
+     "Walk R1 cloak | Shoulder wrap": {
+      "output_vs_previous_cycle_max_m": 0.0340163094154279,
+      "output_vs_previous_in_blend_window_max_m": 0.0340163094154279,
+      "closing_step_max_m": 0.01335341725040878,
+      "typical_step_max_m": 0.008675890406172209
+     },
+     "Walk R1 cloak | Back mantle": {
+      "output_vs_previous_cycle_max_m": 0.20192671301995352,
+      "output_vs_previous_in_blend_window_max_m": 0.06186197131674444,
+      "closing_step_max_m": 0.01376736168947646,
+      "typical_step_max_m": 0.009635594585284353
+     }
+    },
+    "garments": [
+     {
+      "name": "Walk R1 cloak | Shoulder wrap",
+      "vertices": 1491,
+      "pins": 357,
+      "mass": 0.2,
+      "quality": 12
+     },
+     {
+      "name": "Walk R1 cloak | Back mantle",
+      "vertices": 779,
+      "pins": 17,
+      "mass": 0.2,
+      "quality": 12
+     }
+    ]
+   },
+   "checks": {
+    "samples": 121,
+    "rest_bind_max_difference": 7.152557373046875e-07,
+    "native_leg_guards": [
+     "leg_r",
+     "leg_l"
+    ],
+    "sole_min_m": -0.004042148124426603,
+    "sole_max_of_min_m": 0.002194859553128481,
+    "grip_matrix_error_max": 7.450580596923828e-07,
+    "strap_matrix_error_max": 4.917383193969727e-07,
+    "loop_seam_matrix_difference": 9.5367431640625e-07,
+    "flat_stance_ground_speed": {
+     "l": {
+      "frames": [
+       1.0,
+       13.0
+      ],
+      "mean_mps": 0.6197277258505768,
+      "sd_mps": 0.004652574200945465,
+      "lateral_sd_mps": 0.004448071218124202
+     },
+     "r": {
+      "frames": [
+       31.0,
+       43.0
+      ],
+      "mean_mps": 0.6196664433538774,
+      "sd_mps": 0.00452472289351352,
+      "lateral_sd_mps": 0.004123095029783296
+     }
+    },
+    "max_crossing_pairs": {
+     "weapon|Varangian_Armour_BG": 0,
+     "shield|Varangian_Armour_BG": 104,
+     "weapon|Varangian_Armour_Torso": 0,
+     "shield|Varangian_Armour_Torso": 43,
+     "weapon|Male_Peasant_Arms": 25,
+     "shield|Male_Peasant_Arms": 0,
+     "weapon|Varangian_Armour_Throat": 0,
+     "shield|Varangian_Armour_Throat": 0,
+     "weapon|shield": 0,
+     "cloak Shoulder wrap|Varangian_Armour_BG": 0,
+     "cloak Shoulder wrap|Varangian_Armour_Torso": 4,
+     "cloak Shoulder wrap|Male_Peasant_Arms": 0,
+     "cloak Shoulder wrap|Varangian_Armour_Throat": 0,
+     "cloak Shoulder wrap|Varangian_SharedRest_OneHand_Axe": 0,
+     "cloak Shoulder wrap|Varangian_Core_sword_shield_Shield": 0,
+     "cloak Back mantle|Varangian_Armour_BG": 0,
+     "cloak Back mantle|Varangian_Armour_Torso": 0,
+     "cloak Back mantle|Male_Peasant_Arms": 0,
+     "cloak Back mantle|Varangian_Armour_Throat": 0,
+     "cloak Back mantle|Varangian_SharedRest_OneHand_Axe": 0,
+     "cloak Back mantle|Varangian_Core_sword_shield_Shield": 0
+    },
+    "weapon_lowest_m": 0.2504319943826383,
+    "weapon_to_leg_min_distance_m": 0.0686734989285469
+   },
+   "pop_detector": {
+    "top": [
+     {
+      "part": "foot_l",
+      "frame": 59,
+      "step_mm": 5.5,
+      "ratio": 0.24,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "foot_r",
+      "frame": 29,
+      "step_mm": 5.8,
+      "ratio": 0.25,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "ball_l",
+      "frame": 59,
+      "step_mm": 15.3,
+      "ratio": 0.64,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "ball_r",
+      "frame": 29,
+      "step_mm": 15.5,
+      "ratio": 0.65,
+      "step_deg": 4.63,
+      "deg_ratio": 2.34
+     },
+     {
+      "part": "foot_l",
+      "frame": 58,
+      "step_mm": 15.5,
+      "ratio": 0.65,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     },
+     {
+      "part": "foot_r",
+      "frame": 28,
+      "step_mm": 15.6,
+      "ratio": 0.65,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     },
+     {
+      "part": "ball_l",
+      "frame": 58,
+      "step_mm": 34.9,
+      "ratio": 1.46,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     },
+     {
+      "part": "ball_r",
+      "frame": 28,
+      "step_mm": 34.8,
+      "ratio": 1.45,
+      "step_deg": 8.6,
+      "deg_ratio": 2.04
+     }
+    ],
+    "seam_frame60_minus_frame0_max_m": 1.9371509552001953e-07
+   },
+   "media": [
+    {
+     "file": "onehand_walk_axe_game.gif",
+     "sha256": "6eb2396e18030b7f7829f48ed82c2dc67e44f044221ce2e3bb826b749a3c0e47"
+    },
+    {
+     "file": "onehand_walk_axe_close.gif",
+     "sha256": "bac359735dda5a35a14609b86ba6d3ce4f63e62f9047baea560d078aef8baa7f"
+    },
+    {
+     "file": "onehand_walk_axe_side.gif",
+     "sha256": "6ec761ffdbe8e074f35e2212c666be080449014b41176406c0e612262166657f"
+    }
+   ]
+  }
+ },
+ "donor": {
+  "source": "art\\shared_humanoid\\assets\\UAL2_Standard.glb",
+  "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+  "licence": "CC0-1.0 (art/shared_humanoid/assets/LICENSE_AnimationLibrary2.txt)",
+  "creator": "Quaternius, Universal Animation Library 2",
+  "action": "Walk_Carry_Loop",
+  "proxy_source": "art\\varangian\\Varangian_Core.blend",
+  "proxy_sha256": "6c5860649a58e0ff1bddd796a8e47b1dc314a12ad53dcd14baec2da3dd02b170",
+  "frames": [
+   0,
+   60
+  ],
+  "fps": 30,
+  "note": "Quaternius Universal Animation Library 2, Walk_Carry_Loop; 2.0 s native cycle, the same donor as the approved Danish walk R3"
+ },
+ "fit": {
+  "parameters": {
+   "body_floor_shift_m": -0.044717150648676963,
+   "right_boot_offset_m": 0.005182999673538786,
+   "symmetric_gait": true,
+   "symmetry_position_change_m": {
+    "pelvis": 0.004519723152043298,
+    "foot_l": 0.009866446256637573,
+    "foot_r": 0.009866446256637573,
+    "calf_l": 0.01984105259180069,
+    "calf_r": 0.01984105259180069
+   },
+   "toe_out_deg": 6,
+   "pelvis_raise_cap_m": 0.045,
+   "reach_fraction": 0.65,
+   "chest_counter_yaw_deg": 2.5,
+   "chest_pelvis_tilt_fraction": 0.3,
+   "head_follow_fraction": 0.3,
+   "sword_arm_swing_deg": 9.0,
+   "carry_abduction_deg": 5.0,
+   "carry_external_rotation_deg": 12.0,
+   "shield_arm_swing_deg": 3.5,
+   "right_arm_peak_frame": 3.0,
+   "rest_pelvis_yaw_removed_deg": -13.324271235367103
+  },
+  "knee_flex_range_deg": {
+   "l": [
+    14.298418014143047,
+    77.8745932968609
+   ],
+   "r": [
+    16.28415794273335,
+    79.78558977112178
+   ]
+  },
+  "worst_foot_position_m": 5.3749315200895986e-05,
+  "worst_foot_orientation_deg": 6.327877600648823,
+  "seam_control_difference_deg": {
+   "l": 2.006809938064254e-09,
+   "r": 2.939365268581435e-10
+  },
+  "arm_report": {
+   "l": {
+    "rest_elbow_bend_deg": 38.14586766087764,
+    "elbow_bend_range_deg": [
+     36.74605853081802,
+     39.5456777001385
+    ],
+    "wrist_change_forearm_axes_deg": {
+     "x": [
+      -0.5122196469117261,
+      0.5045604202324304
+     ],
+     "y_axial": [
+      -0.3007297666220402,
+      0.2955324914849911
+     ],
+     "z": [
+      -0.38096440113065433,
+      0.3747702974831432
+     ]
+    }
+   },
+   "r": {
+    "rest_elbow_bend_deg": 42.97563427114141,
+    "elbow_bend_range_deg": [
+     39.82606404248099,
+     46.125205563576344
+    ],
+    "wrist_change_forearm_axes_deg": {
+     "x": [
+      -1.8103300041020047,
+      1.7650896831739729
+     ],
+     "y_axial": [
+      -1.7770540485191901,
+      1.8080298779772075
+     ],
+     "z": [
+      -0.9605281446935157,
+      0.9339583775913598
+     ]
+    }
+   }
+  },
+  "rest_control_fit": {
+   "l": {
+    "position_m": 3.3464206522646167e-12,
+    "orientation_deg": 2.6928646475711235e-08
+   },
+   "r": {
+    "position_m": 8.775642964254621e-08,
+    "orientation_deg": 0.002087599253109002
+   }
+  },
+  "method": "Bounded FK fitting using NumPy; no unbounded bone-matrix writes."
+ },
+ "approved_rest_baseline_crossing_pairs": {
+  "sword": {
+   "weapon|Varangian_Armour_BG": 0,
+   "shield|Varangian_Armour_BG": 104,
+   "weapon|Varangian_Armour_Torso": 0,
+   "shield|Varangian_Armour_Torso": 39,
+   "weapon|Male_Peasant_Arms": 41,
+   "shield|Male_Peasant_Arms": 0,
+   "weapon|Varangian_Armour_Throat": 0,
+   "shield|Varangian_Armour_Throat": 0,
+   "weapon|shield": 0
+  },
+  "axe": {
+   "weapon|Varangian_Armour_BG": 0,
+   "shield|Varangian_Armour_BG": 104,
+   "weapon|Varangian_Armour_Torso": 0,
+   "shield|Varangian_Armour_Torso": 39,
+   "weapon|Male_Peasant_Arms": 25,
+   "shield|Male_Peasant_Arms": 0,
+   "weapon|Varangian_Armour_Throat": 0,
+   "shield|Varangian_Armour_Throat": 0,
+   "weapon|shield": 0
+  }
+ },
+ "limitations": [
+  "Triangle-overlap checks at integer frames (every other half-frame sample); not continuous collision certification.",
+  "Hand-grip zone (12 cm) and forearm-strap zone (17 cm) are excluded from arm crossings; the remaining grip pairs equal the approved rest baseline.",
+  "Shield back/edge against the left upper-arm torso armour: up to 43 pairs vs 39 in the approved rest; shield/forearm bracer 104 pairs in both (strap contact).",
+  "Cloak: native Cloth, not an exact period; the last 15 loop frames are a linear cross-fade between two solved cycles.",
+  "In-place loop; runtime travel speed and cadence untested in game; no sprites, atlas or install."
+ ]
+}

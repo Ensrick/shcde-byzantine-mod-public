@@ -4,6 +4,29 @@ Repeatable lessons from individual rounds, one dated section each (TRACKING.md: 
 to art/LESSONS.md"). A lesson is a local measurement with its round named, not a universal rule;
 recheck it before relying on it.
 
+## 2026-10-06: walking with a one-handed weapon and a Cloth cloak (Varangian one-handed walk R1)
+
+- The approved one-handed rest carry (sword or axe hanging at the right side) crosses the right shin
+  once the legs walk: up to 297 blade/leg triangle pairs at frames 16-44 with the rest arm unchanged.
+  Holding the arm 5 degrees wider and turning it 12 degrees outward about the upper-arm axis cleared
+  both weapons (nearest point 89 mm sword, 69 mm axe) without touching the wrist. Tipping the weapon
+  at the wrist instead pushed the sword pommel into the bracer (12 pairs).
+- The approved one-handed rest scenes keep the shoulder wrap, back mantle and chest clasp unparented
+  at the world origin. Turning `Shared_Humanoid_Height` for other facings leaves the cloak behind (it
+  vanishes behind the body in a rear view). Parent baked cloak/clasp copies to the turntable, or turn
+  the camera, before comparing those scenes from other angles.
+- A native Cloth cloak driven by a looping walk did not settle into an exact period: over ten cycles a
+  few hem vertices still differed 3-40 cm from cycle to cycle (multithreaded solve with collisions;
+  two identical runs gave different histories). Choosing the cycle closest to its predecessor (at most
+  6 cm in the last 15 frames) and cross-fading into the predecessor closed the loop with a 13-16 mm
+  closing step against 9-10 mm per frame elsewhere.
+- UAL2 Walk_Carry_Loop is asymmetric: the left heel stays down to frame 13, the right heel rises
+  through mid-stance. Averaging each side with the mirrored other side half a cycle later moves the
+  ankles at most 10 mm and gives a symmetric gait.
+- A per-frame floor shift taken from the lower of the two boots jumps when the lowest boot changes
+  (8 mm at frame 30 here). Seat each boot with one constant offset during its flat stance and let a
+  smoothed per-boot lift only stop the sole sinking.
+
 ## 2026-10-05: ragdoll deaths look stiff when Bullet limits are tighter than the rig's guards (Varangian forward death R2)
 
 - The Varangian R2 ragdoll (art/varangian/review/danish_death_physics_r2/physics.py) limited the
