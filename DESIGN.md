@@ -965,3 +965,12 @@ all 193 native frames receive scoped mesh contact checks. Coverage and retained
 contact limitations are pinned in art/hoplite/review/dig_lever_r24/manifest.json.
 The four-view GIF and unobstructed arm diagnostics are for author review; no new
 approved shared dig bank, sprite export or installation. B4 remains installed.
+
+### Sentinel in-game correction R67 — author, 2026-10-07
+
+Reduce the Sentinel's apparent size by 15% across every action and shield variant.
+It must WALK at Crossbowman speed. Restore the second melee attack and use axe
+kill cues. Review both axe attacks and verify the approved stats; downloaded axe
+strike recordings may be considered separately. The approved R51/R53 source
+motions and existing balance values remain the authority. R67 native playback
+and live movement acceptance await the author's game review.

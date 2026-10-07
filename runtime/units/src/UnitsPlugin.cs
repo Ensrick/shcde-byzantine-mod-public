@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.47";
+        public const string Version = "0.1.48";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -38,6 +38,7 @@ namespace ByzantineUnits
         private static readonly HashSet<string> enabledUnits = new HashSet<string>(StringComparer.Ordinal);
         private static UnitPlacement placement;
         private static ArmorOrderAudioRuntime armorOrders;
+        private static SentinelGameplay sentinelGameplay;
         private static IconBearerAura aura;
         private static FireDamageHook fireHook;
         private static AuraRing auraRing;
@@ -204,6 +205,14 @@ namespace ByzantineUnits
                     return;
                 }
                 UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats);
+                bool sentinelLoaded = false;
+                foreach (VariantArt art in loaded) if (art.Variant.Key == "byzantine:sentinel") sentinelLoaded = true;
+                if (sentinelLoaded)
+                {
+                    bool ready = File.Exists(Path.Combine(unitsDirectory, "Sentinel", "body_archer", "sentinel_r67.json"));
+                    try { sentinelGameplay = new SentinelGameplay(logSource, placement, libraryHandle, originalImage, ready); }
+                    catch (Exception ex) { logSource.LogError("Sentinel gameplay route unavailable: " + ex); }
+                }
                 if (FireSiphonerMelee.HasArt(loaded))
                 {
                     try { siphonMelee = new FireSiphonerMelee(logSource, placement, libraryHandle, originalImage); }
@@ -271,6 +280,8 @@ namespace ByzantineUnits
                 siphonCombat = null;
                 siphonMelee?.Dispose();
                 siphonMelee = null;
+                sentinelGameplay?.Dispose();
+                sentinelGameplay = null;
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
                 armorOrders?.Dispose();

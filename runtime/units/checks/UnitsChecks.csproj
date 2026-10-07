@@ -45,6 +45,8 @@
     <Compile Include="..\src\SlotRemap.cs" Link="SlotRemap.cs" />
     <Compile Include="..\src\SentinelSlots.cs" Link="SentinelSlots.cs" />
     <Compile Include="SentinelSlotChecks.cs" />
+    <Compile Include="..\src\SentinelGameplayRule.cs" Link="SentinelGameplayRule.cs" />
+    <Compile Include="SentinelGameplayChecks.cs" />
     <Compile Include="..\src\FireSiphonerAnimation.cs" Link="FireSiphonerAnimation.cs" />
     <Compile Include="FireSiphonerAnimationChecks.cs" />
     <Compile Include="FireStreamChecks.cs" />

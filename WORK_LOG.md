@@ -223,3 +223,14 @@ Format: `| date | session | subject | paths | state |`
 | 2026-10-07 | Sol (Codex, Vanguard chat) | ~~Correct rejected R103 shield arm and restore approved javelin grip R104~~ | art/vanguard/animation_review/javelin_grip_r104/, javelin_idle_r103/, APPROVALS.md, CURRENT_REVIEW.json, GAME_STATE_CHECKLIST.md | R103 REJECTED by author; R104 PROPOSED restores approved R85 arm/forearm shield/spare angles on R37 idle with R102 appearance; original hands preserved; second spare slides 0.07196 m along shaft for floor clearance; 313 saved samples and 312 rendered phases / four full views checked; author review pending, no export/install |
 
 | 2026-10-07 | Codex (Hoplite chat) | ~~Hoplite R24 arm-driven shove, lever and side toss~~ | art/hoplite/actions/dig_lever_r24/, review/dig_lever_r24/, own DIG_CURRENT/AGENTS/DESIGN/WORK_LOG rows | PROPOSED complete 3.2s fixed-grip shove/lever/load/side release/recovery; 385 reopened samples pass, 193 native mesh sweep and four-view review; author pending, B4 unchanged |
+
+### Sol — Sentinel R67 in-game correction, 2026-10-07
+
+Scope: Sentinel-only size, exact walking at live Crossbowman base, second axe
+attack playback and fatal axe sound routing. Preserve all approved source
+motions, existing roster stats and every unrelated installed troop/plugin asset.
+Prepared 85% PPU sizing, six forward alternate entries and queued native axe
+kill substitution; four downloaded strike masters identified for review.
+794 actual-runtime fixture and 3,154 roster checks pass; 336 rendered sweep
+frames pass source/pose/mask checks; 15,064 PPU ratios checked. Deployment is
+recorded separately after production checks. No game launch or desktop control.

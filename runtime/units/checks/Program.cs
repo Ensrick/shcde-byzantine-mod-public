@@ -60,6 +60,7 @@ internal static class Program
         CheckIdentities();
         CheckSlotRemap();
         SentinelSlotChecks.Check(Report);
+        SentinelGameplayChecks.Check(Report);
         FireSiphonerAnimationChecks.Check(Report);
         FireStreamChecks.Check(game, units, Report);
         CheckRelaxedIdle();
