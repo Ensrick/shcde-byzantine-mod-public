@@ -1,0 +1,201 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-r103\\equipped\\carry_arm_fit\\vanguard_relaxed_javelin1_r103.blend",
+  "sha256": "6be77b44f3ac34a19591295c675dd2b31f841c9028f868febf4db61bb34e2baf",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R103_Equipped_R37_Relaxed_Idle",
+  "kit": "javelin1",
+  "body_source_scene": "art\\vanguard\\animation_review\\rest_idle_r37\\vanguard_rest_idle_r37.blend",
+  "body_source_sha256": "4567c8fc6f7d83e122175f2709e630082dc10f52b0fe7cf942fc65653f5d659f",
+  "body_source_action": "Vanguard_Relaxed_Look_Around_Idle_R37",
+  "body_source_rig": "Shared_Humanoid_CC0_Rig",
+  "appearance_source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-r102\\equipped\\vanguard_sprint_javelin3_r102.blend",
+  "appearance_source_sha256": "cb3b1cf7d6e2cfd0ec6460ff43fcea7769dc99b8afa2e77c2b9bfd4dcaca9f2b",
+  "appearance_source_manifest": "../javelin_sprint_r102/manifest.json",
+  "geometry_source_manifest": "../sprint_guard_r92/manifest.json",
+  "approved_mount_source": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+    "sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+    "frame": 1
+  },
+  "mounts": {
+    "javelin": {
+      "object": "Vanguard_Javelin_Throw",
+      "bone": "hand_r",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.0,
+      "hand_relative": [
+        [
+          0.9714235663414001,
+          0.2312791496515274,
+          0.0533498078584671,
+          -0.03355512022972107
+        ],
+        [
+          0.23616653680801392,
+          -0.9193951487541199,
+          -0.314544141292572,
+          0.09472191333770752
+        ],
+        [
+          -0.02369798719882965,
+          0.3181550204753876,
+          -0.9477425813674927,
+          -0.0028635170310735703
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "spare_b": {
+      "object": "Vanguard_Javelin_Left_B",
+      "bone": "hand_l",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.0726587722201411,
+      "hand_relative": [
+        [
+          -0.5539643168449402,
+          0.7675752639770508,
+          -0.32241374254226685,
+          0.03128945827484131
+        ],
+        [
+          -0.4271107614040375,
+          -0.594438374042511,
+          -0.6813355088233948,
+          0.1182897537946701
+        ],
+        [
+          -0.7146320343017578,
+          -0.23972934484481812,
+          0.657137393951416,
+          -0.028506606817245483
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "upright_carry_fit": {
+        "shoulder_forward_swing_degrees": 4,
+        "upright_lean_xy_degrees": [
+          0,
+          0
+        ],
+        "pair_roll_degrees": -90,
+        "pivot": "Observed unchanged original left fist centre",
+        "along_haft_raises_m": {
+          "spare_b": 0.19402051960496378,
+          "spare_c": 0.17003311200560176
+        }
+      },
+      "additional_along_haft_raise_m": 0.19402051960496378
+    },
+    "spare_c": {
+      "object": "Vanguard_Javelin_Left_C",
+      "bone": "hand_l",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.16246645627532505,
+      "hand_relative": [
+        [
+          -0.5615030527114868,
+          0.7764045000076294,
+          -0.28619807958602905,
+          0.054431088268756866
+        ],
+        [
+          -0.5010851621627808,
+          -0.5942811965942383,
+          -0.6290807127952576,
+          0.11303605139255524
+        ],
+        [
+          -0.6585034132003784,
+          -0.2098212093114853,
+          0.7227360010147095,
+          -0.023993633687496185
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "upright_carry_fit": {
+        "shoulder_forward_swing_degrees": 4,
+        "upright_lean_xy_degrees": [
+          0,
+          0
+        ],
+        "pair_roll_degrees": -90,
+        "pivot": "Observed unchanged original left fist centre",
+        "along_haft_raises_m": {
+          "spare_b": 0.19402051960496378,
+          "spare_c": 0.17003311200560176
+        }
+      },
+      "additional_along_haft_raise_m": 0.17003311200560176
+    },
+    "shield": {
+      "object": "Vanguard_Kite_Shield",
+      "bone": "hand_l",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.0,
+      "hand_relative": [
+        [
+          0.02360086888074875,
+          -0.9715060591697693,
+          -0.23583751916885376,
+          -0.11565794795751572
+        ],
+        [
+          0.9934385418891907,
+          0.04919722303748131,
+          -0.10324648022651672,
+          -0.03506157547235489
+        ],
+        [
+          0.11190707981586456,
+          -0.23185333609580994,
+          0.9662924408912659,
+          -0.027071449905633926
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "frames": [
+    1,
+    157
+  ],
+  "source_fps": 24,
+  "preview_fps": 12,
+  "extra_bridge_bone": "VANGUARD_R55_ARM_R_Twist",
+  "body_source_author_quote": "Ok, good good. Let's see the attack animations",
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-r103\\equipped\\carry_arm_fit\\javelin1",
+  "status": "Prepared reduced-count copy; complete separate material review pending; no export/install.",
+  "carry_arm_adjustment": {
+    "bone": "upperarm_l",
+    "forward_swing_degrees": 4,
+    "local_delta_quaternion": [
+      0.9993908405303955,
+      0.031739067286252975,
+      -0.0024101256858557463,
+      0.014310856349766254
+    ],
+    "method": "Constant quaternion premultiplication of upperarm_l source quaternion points AND handles. Only those four curves change. Wrist, elbow, fingers and all other local channels are untouched."
+  },
+  "spare_carry_fit": "carry_arm_trials.json",
+  "source_unfitted_sha256": "523102a1fa5612de5137f1d896b456553621ae51ee77ba596f8d7569e12a055c"
+}

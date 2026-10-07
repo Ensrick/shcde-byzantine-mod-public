@@ -1,0 +1,102 @@
+{
+  "input_sha256": "523102a1fa5612de5137f1d896b456553621ae51ee77ba596f8d7569e12a055c",
+  "samples_per_trial": 11,
+  "trials": [
+    {
+      "shoulder_forward_swing_degrees": 4,
+      "upright_lean_xy_degrees": [
+        0,
+        0
+      ],
+      "pair_roll_degrees": 90,
+      "pivot": "Observed unchanged original left fist centre",
+      "along_haft_raises_m": {
+        "spare_b": 0.1935089891134932,
+        "spare_c": 0.1705112958164721
+      },
+      "contact_frames": [
+        {
+          "frame": 1,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 13,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 29,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 45,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 61,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 77,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 93,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 109,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 125,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 141,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        },
+        {
+          "frame": 157,
+          "hits": {
+            "spare_c/Byzantine_Padded_Sleeve_L": 10
+          }
+        }
+      ]
+    },
+    {
+      "shoulder_forward_swing_degrees": 4,
+      "upright_lean_xy_degrees": [
+        0,
+        0
+      ],
+      "pair_roll_degrees": -90,
+      "pivot": "Observed unchanged original left fist centre",
+      "along_haft_raises_m": {
+        "spare_b": 0.19402051960496378,
+        "spare_c": 0.17003311200560176
+      },
+      "contact_frames": []
+    }
+  ],
+  "scope": "Whole left arm forward swing at original shoulder only, 4/8/12-degree action-specific trials, not universal ROM. Original elbow/wrist/finger local pose and other body channels retained. Rigid common spare fit about unchanged palm. Eleven sampled surface poses; dense independent saved checks required."
+}

@@ -1,0 +1,1335 @@
+{
+  "sha256": "0a1ee9c78dca40b1f5be08bf005f308d8ee3e3721da67ae057e3e7b846175860",
+  "source_mesh_hashes_matched": 79,
+  "samples": 313,
+  "source_body_bone_count": 65,
+  "maximum_source_body_matrix_error": 0.0,
+  "helper_local_basis_error": 0.0,
+  "minimum_haft_floor_m": 0.06498069472052215,
+  "minimum_shield_floor_m": 0.31096360050820415,
+  "max_bone_mount_matrix_error": 2.384185791015625e-07,
+  "original_finger_component_error": 1.1920930376163597e-07,
+  "palm_to_shaft_max_distance_m": {
+    "javelin": 1.2569190262298281e-05,
+    "spare_b": 0.04237964171020987,
+    "spare_c": 0.04225461084287648
+  },
+  "checked_triangle_counts": {
+    "Male_Peasant_Feet": 2588,
+    "Male_Peasant_Legs": 1112,
+    "Male_Peasant_Arms": 699,
+    "Vanguard_War_Helmet": 60408,
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 3543,
+    "Byzantine_Padded_Sleeve_L": 2304,
+    "Byzantine_Padded_Sleeve_R": 2304,
+    "Vanguard_Leather_Scale_Arms_R24_L": 729,
+    "Vanguard_Leather_Scale_Arms_R24_R": 731,
+    "Vanguard_Belt_Scabbard": 656,
+    "Vanguard_Sword_Sheathed": 3416,
+    "Vanguard_Javelin_Throw": 534,
+    "Vanguard_Javelin_Left_B": 534,
+    "Vanguard_Javelin_Left_C": 534,
+    "Vanguard_Kite_Shield": 11352
+  },
+  "hidden_targets_excluded": [],
+  "shield_forearm_attachment_contact_exceptions": [
+    "Byzantine_Padded_Sleeve_L",
+    "Male_Peasant_Arms",
+    "Vanguard_Leather_Scale_Arms_R24_L"
+  ],
+  "contact_hit_frames": [],
+  "rows": [
+    {
+      "frame": 1.0,
+      "hits": {}
+    },
+    {
+      "frame": 1.5,
+      "hits": {}
+    },
+    {
+      "frame": 2.0,
+      "hits": {}
+    },
+    {
+      "frame": 2.5,
+      "hits": {}
+    },
+    {
+      "frame": 3.0,
+      "hits": {}
+    },
+    {
+      "frame": 3.5,
+      "hits": {}
+    },
+    {
+      "frame": 4.0,
+      "hits": {}
+    },
+    {
+      "frame": 4.5,
+      "hits": {}
+    },
+    {
+      "frame": 5.0,
+      "hits": {}
+    },
+    {
+      "frame": 5.5,
+      "hits": {}
+    },
+    {
+      "frame": 6.0,
+      "hits": {}
+    },
+    {
+      "frame": 6.5,
+      "hits": {}
+    },
+    {
+      "frame": 7.0,
+      "hits": {}
+    },
+    {
+      "frame": 7.5,
+      "hits": {}
+    },
+    {
+      "frame": 8.0,
+      "hits": {}
+    },
+    {
+      "frame": 8.5,
+      "hits": {}
+    },
+    {
+      "frame": 9.0,
+      "hits": {}
+    },
+    {
+      "frame": 9.5,
+      "hits": {}
+    },
+    {
+      "frame": 10.0,
+      "hits": {}
+    },
+    {
+      "frame": 10.5,
+      "hits": {}
+    },
+    {
+      "frame": 11.0,
+      "hits": {}
+    },
+    {
+      "frame": 11.5,
+      "hits": {}
+    },
+    {
+      "frame": 12.0,
+      "hits": {}
+    },
+    {
+      "frame": 12.5,
+      "hits": {}
+    },
+    {
+      "frame": 13.0,
+      "hits": {}
+    },
+    {
+      "frame": 13.5,
+      "hits": {}
+    },
+    {
+      "frame": 14.0,
+      "hits": {}
+    },
+    {
+      "frame": 14.5,
+      "hits": {}
+    },
+    {
+      "frame": 15.0,
+      "hits": {}
+    },
+    {
+      "frame": 15.5,
+      "hits": {}
+    },
+    {
+      "frame": 16.0,
+      "hits": {}
+    },
+    {
+      "frame": 16.5,
+      "hits": {}
+    },
+    {
+      "frame": 17.0,
+      "hits": {}
+    },
+    {
+      "frame": 17.5,
+      "hits": {}
+    },
+    {
+      "frame": 18.0,
+      "hits": {}
+    },
+    {
+      "frame": 18.5,
+      "hits": {}
+    },
+    {
+      "frame": 19.0,
+      "hits": {}
+    },
+    {
+      "frame": 19.5,
+      "hits": {}
+    },
+    {
+      "frame": 20.0,
+      "hits": {}
+    },
+    {
+      "frame": 20.5,
+      "hits": {}
+    },
+    {
+      "frame": 21.0,
+      "hits": {}
+    },
+    {
+      "frame": 21.5,
+      "hits": {}
+    },
+    {
+      "frame": 22.0,
+      "hits": {}
+    },
+    {
+      "frame": 22.5,
+      "hits": {}
+    },
+    {
+      "frame": 23.0,
+      "hits": {}
+    },
+    {
+      "frame": 23.5,
+      "hits": {}
+    },
+    {
+      "frame": 24.0,
+      "hits": {}
+    },
+    {
+      "frame": 24.5,
+      "hits": {}
+    },
+    {
+      "frame": 25.0,
+      "hits": {}
+    },
+    {
+      "frame": 25.5,
+      "hits": {}
+    },
+    {
+      "frame": 26.0,
+      "hits": {}
+    },
+    {
+      "frame": 26.5,
+      "hits": {}
+    },
+    {
+      "frame": 27.0,
+      "hits": {}
+    },
+    {
+      "frame": 27.5,
+      "hits": {}
+    },
+    {
+      "frame": 28.0,
+      "hits": {}
+    },
+    {
+      "frame": 28.5,
+      "hits": {}
+    },
+    {
+      "frame": 29.0,
+      "hits": {}
+    },
+    {
+      "frame": 29.5,
+      "hits": {}
+    },
+    {
+      "frame": 30.0,
+      "hits": {}
+    },
+    {
+      "frame": 30.5,
+      "hits": {}
+    },
+    {
+      "frame": 31.0,
+      "hits": {}
+    },
+    {
+      "frame": 31.5,
+      "hits": {}
+    },
+    {
+      "frame": 32.0,
+      "hits": {}
+    },
+    {
+      "frame": 32.5,
+      "hits": {}
+    },
+    {
+      "frame": 33.0,
+      "hits": {}
+    },
+    {
+      "frame": 33.5,
+      "hits": {}
+    },
+    {
+      "frame": 34.0,
+      "hits": {}
+    },
+    {
+      "frame": 34.5,
+      "hits": {}
+    },
+    {
+      "frame": 35.0,
+      "hits": {}
+    },
+    {
+      "frame": 35.5,
+      "hits": {}
+    },
+    {
+      "frame": 36.0,
+      "hits": {}
+    },
+    {
+      "frame": 36.5,
+      "hits": {}
+    },
+    {
+      "frame": 37.0,
+      "hits": {}
+    },
+    {
+      "frame": 37.5,
+      "hits": {}
+    },
+    {
+      "frame": 38.0,
+      "hits": {}
+    },
+    {
+      "frame": 38.5,
+      "hits": {}
+    },
+    {
+      "frame": 39.0,
+      "hits": {}
+    },
+    {
+      "frame": 39.5,
+      "hits": {}
+    },
+    {
+      "frame": 40.0,
+      "hits": {}
+    },
+    {
+      "frame": 40.5,
+      "hits": {}
+    },
+    {
+      "frame": 41.0,
+      "hits": {}
+    },
+    {
+      "frame": 41.5,
+      "hits": {}
+    },
+    {
+      "frame": 42.0,
+      "hits": {}
+    },
+    {
+      "frame": 42.5,
+      "hits": {}
+    },
+    {
+      "frame": 43.0,
+      "hits": {}
+    },
+    {
+      "frame": 43.5,
+      "hits": {}
+    },
+    {
+      "frame": 44.0,
+      "hits": {}
+    },
+    {
+      "frame": 44.5,
+      "hits": {}
+    },
+    {
+      "frame": 45.0,
+      "hits": {}
+    },
+    {
+      "frame": 45.5,
+      "hits": {}
+    },
+    {
+      "frame": 46.0,
+      "hits": {}
+    },
+    {
+      "frame": 46.5,
+      "hits": {}
+    },
+    {
+      "frame": 47.0,
+      "hits": {}
+    },
+    {
+      "frame": 47.5,
+      "hits": {}
+    },
+    {
+      "frame": 48.0,
+      "hits": {}
+    },
+    {
+      "frame": 48.5,
+      "hits": {}
+    },
+    {
+      "frame": 49.0,
+      "hits": {}
+    },
+    {
+      "frame": 49.5,
+      "hits": {}
+    },
+    {
+      "frame": 50.0,
+      "hits": {}
+    },
+    {
+      "frame": 50.5,
+      "hits": {}
+    },
+    {
+      "frame": 51.0,
+      "hits": {}
+    },
+    {
+      "frame": 51.5,
+      "hits": {}
+    },
+    {
+      "frame": 52.0,
+      "hits": {}
+    },
+    {
+      "frame": 52.5,
+      "hits": {}
+    },
+    {
+      "frame": 53.0,
+      "hits": {}
+    },
+    {
+      "frame": 53.5,
+      "hits": {}
+    },
+    {
+      "frame": 54.0,
+      "hits": {}
+    },
+    {
+      "frame": 54.5,
+      "hits": {}
+    },
+    {
+      "frame": 55.0,
+      "hits": {}
+    },
+    {
+      "frame": 55.5,
+      "hits": {}
+    },
+    {
+      "frame": 56.0,
+      "hits": {}
+    },
+    {
+      "frame": 56.5,
+      "hits": {}
+    },
+    {
+      "frame": 57.0,
+      "hits": {}
+    },
+    {
+      "frame": 57.5,
+      "hits": {}
+    },
+    {
+      "frame": 58.0,
+      "hits": {}
+    },
+    {
+      "frame": 58.5,
+      "hits": {}
+    },
+    {
+      "frame": 59.0,
+      "hits": {}
+    },
+    {
+      "frame": 59.5,
+      "hits": {}
+    },
+    {
+      "frame": 60.0,
+      "hits": {}
+    },
+    {
+      "frame": 60.5,
+      "hits": {}
+    },
+    {
+      "frame": 61.0,
+      "hits": {}
+    },
+    {
+      "frame": 61.5,
+      "hits": {}
+    },
+    {
+      "frame": 62.0,
+      "hits": {}
+    },
+    {
+      "frame": 62.5,
+      "hits": {}
+    },
+    {
+      "frame": 63.0,
+      "hits": {}
+    },
+    {
+      "frame": 63.5,
+      "hits": {}
+    },
+    {
+      "frame": 64.0,
+      "hits": {}
+    },
+    {
+      "frame": 64.5,
+      "hits": {}
+    },
+    {
+      "frame": 65.0,
+      "hits": {}
+    },
+    {
+      "frame": 65.5,
+      "hits": {}
+    },
+    {
+      "frame": 66.0,
+      "hits": {}
+    },
+    {
+      "frame": 66.5,
+      "hits": {}
+    },
+    {
+      "frame": 67.0,
+      "hits": {}
+    },
+    {
+      "frame": 67.5,
+      "hits": {}
+    },
+    {
+      "frame": 68.0,
+      "hits": {}
+    },
+    {
+      "frame": 68.5,
+      "hits": {}
+    },
+    {
+      "frame": 69.0,
+      "hits": {}
+    },
+    {
+      "frame": 69.5,
+      "hits": {}
+    },
+    {
+      "frame": 70.0,
+      "hits": {}
+    },
+    {
+      "frame": 70.5,
+      "hits": {}
+    },
+    {
+      "frame": 71.0,
+      "hits": {}
+    },
+    {
+      "frame": 71.5,
+      "hits": {}
+    },
+    {
+      "frame": 72.0,
+      "hits": {}
+    },
+    {
+      "frame": 72.5,
+      "hits": {}
+    },
+    {
+      "frame": 73.0,
+      "hits": {}
+    },
+    {
+      "frame": 73.5,
+      "hits": {}
+    },
+    {
+      "frame": 74.0,
+      "hits": {}
+    },
+    {
+      "frame": 74.5,
+      "hits": {}
+    },
+    {
+      "frame": 75.0,
+      "hits": {}
+    },
+    {
+      "frame": 75.5,
+      "hits": {}
+    },
+    {
+      "frame": 76.0,
+      "hits": {}
+    },
+    {
+      "frame": 76.5,
+      "hits": {}
+    },
+    {
+      "frame": 77.0,
+      "hits": {}
+    },
+    {
+      "frame": 77.5,
+      "hits": {}
+    },
+    {
+      "frame": 78.0,
+      "hits": {}
+    },
+    {
+      "frame": 78.5,
+      "hits": {}
+    },
+    {
+      "frame": 79.0,
+      "hits": {}
+    },
+    {
+      "frame": 79.5,
+      "hits": {}
+    },
+    {
+      "frame": 80.0,
+      "hits": {}
+    },
+    {
+      "frame": 80.5,
+      "hits": {}
+    },
+    {
+      "frame": 81.0,
+      "hits": {}
+    },
+    {
+      "frame": 81.5,
+      "hits": {}
+    },
+    {
+      "frame": 82.0,
+      "hits": {}
+    },
+    {
+      "frame": 82.5,
+      "hits": {}
+    },
+    {
+      "frame": 83.0,
+      "hits": {}
+    },
+    {
+      "frame": 83.5,
+      "hits": {}
+    },
+    {
+      "frame": 84.0,
+      "hits": {}
+    },
+    {
+      "frame": 84.5,
+      "hits": {}
+    },
+    {
+      "frame": 85.0,
+      "hits": {}
+    },
+    {
+      "frame": 85.5,
+      "hits": {}
+    },
+    {
+      "frame": 86.0,
+      "hits": {}
+    },
+    {
+      "frame": 86.5,
+      "hits": {}
+    },
+    {
+      "frame": 87.0,
+      "hits": {}
+    },
+    {
+      "frame": 87.5,
+      "hits": {}
+    },
+    {
+      "frame": 88.0,
+      "hits": {}
+    },
+    {
+      "frame": 88.5,
+      "hits": {}
+    },
+    {
+      "frame": 89.0,
+      "hits": {}
+    },
+    {
+      "frame": 89.5,
+      "hits": {}
+    },
+    {
+      "frame": 90.0,
+      "hits": {}
+    },
+    {
+      "frame": 90.5,
+      "hits": {}
+    },
+    {
+      "frame": 91.0,
+      "hits": {}
+    },
+    {
+      "frame": 91.5,
+      "hits": {}
+    },
+    {
+      "frame": 92.0,
+      "hits": {}
+    },
+    {
+      "frame": 92.5,
+      "hits": {}
+    },
+    {
+      "frame": 93.0,
+      "hits": {}
+    },
+    {
+      "frame": 93.5,
+      "hits": {}
+    },
+    {
+      "frame": 94.0,
+      "hits": {}
+    },
+    {
+      "frame": 94.5,
+      "hits": {}
+    },
+    {
+      "frame": 95.0,
+      "hits": {}
+    },
+    {
+      "frame": 95.5,
+      "hits": {}
+    },
+    {
+      "frame": 96.0,
+      "hits": {}
+    },
+    {
+      "frame": 96.5,
+      "hits": {}
+    },
+    {
+      "frame": 97.0,
+      "hits": {}
+    },
+    {
+      "frame": 97.5,
+      "hits": {}
+    },
+    {
+      "frame": 98.0,
+      "hits": {}
+    },
+    {
+      "frame": 98.5,
+      "hits": {}
+    },
+    {
+      "frame": 99.0,
+      "hits": {}
+    },
+    {
+      "frame": 99.5,
+      "hits": {}
+    },
+    {
+      "frame": 100.0,
+      "hits": {}
+    },
+    {
+      "frame": 100.5,
+      "hits": {}
+    },
+    {
+      "frame": 101.0,
+      "hits": {}
+    },
+    {
+      "frame": 101.5,
+      "hits": {}
+    },
+    {
+      "frame": 102.0,
+      "hits": {}
+    },
+    {
+      "frame": 102.5,
+      "hits": {}
+    },
+    {
+      "frame": 103.0,
+      "hits": {}
+    },
+    {
+      "frame": 103.5,
+      "hits": {}
+    },
+    {
+      "frame": 104.0,
+      "hits": {}
+    },
+    {
+      "frame": 104.5,
+      "hits": {}
+    },
+    {
+      "frame": 105.0,
+      "hits": {}
+    },
+    {
+      "frame": 105.5,
+      "hits": {}
+    },
+    {
+      "frame": 106.0,
+      "hits": {}
+    },
+    {
+      "frame": 106.5,
+      "hits": {}
+    },
+    {
+      "frame": 107.0,
+      "hits": {}
+    },
+    {
+      "frame": 107.5,
+      "hits": {}
+    },
+    {
+      "frame": 108.0,
+      "hits": {}
+    },
+    {
+      "frame": 108.5,
+      "hits": {}
+    },
+    {
+      "frame": 109.0,
+      "hits": {}
+    },
+    {
+      "frame": 109.5,
+      "hits": {}
+    },
+    {
+      "frame": 110.0,
+      "hits": {}
+    },
+    {
+      "frame": 110.5,
+      "hits": {}
+    },
+    {
+      "frame": 111.0,
+      "hits": {}
+    },
+    {
+      "frame": 111.5,
+      "hits": {}
+    },
+    {
+      "frame": 112.0,
+      "hits": {}
+    },
+    {
+      "frame": 112.5,
+      "hits": {}
+    },
+    {
+      "frame": 113.0,
+      "hits": {}
+    },
+    {
+      "frame": 113.5,
+      "hits": {}
+    },
+    {
+      "frame": 114.0,
+      "hits": {}
+    },
+    {
+      "frame": 114.5,
+      "hits": {}
+    },
+    {
+      "frame": 115.0,
+      "hits": {}
+    },
+    {
+      "frame": 115.5,
+      "hits": {}
+    },
+    {
+      "frame": 116.0,
+      "hits": {}
+    },
+    {
+      "frame": 116.5,
+      "hits": {}
+    },
+    {
+      "frame": 117.0,
+      "hits": {}
+    },
+    {
+      "frame": 117.5,
+      "hits": {}
+    },
+    {
+      "frame": 118.0,
+      "hits": {}
+    },
+    {
+      "frame": 118.5,
+      "hits": {}
+    },
+    {
+      "frame": 119.0,
+      "hits": {}
+    },
+    {
+      "frame": 119.5,
+      "hits": {}
+    },
+    {
+      "frame": 120.0,
+      "hits": {}
+    },
+    {
+      "frame": 120.5,
+      "hits": {}
+    },
+    {
+      "frame": 121.0,
+      "hits": {}
+    },
+    {
+      "frame": 121.5,
+      "hits": {}
+    },
+    {
+      "frame": 122.0,
+      "hits": {}
+    },
+    {
+      "frame": 122.5,
+      "hits": {}
+    },
+    {
+      "frame": 123.0,
+      "hits": {}
+    },
+    {
+      "frame": 123.5,
+      "hits": {}
+    },
+    {
+      "frame": 124.0,
+      "hits": {}
+    },
+    {
+      "frame": 124.5,
+      "hits": {}
+    },
+    {
+      "frame": 125.0,
+      "hits": {}
+    },
+    {
+      "frame": 125.5,
+      "hits": {}
+    },
+    {
+      "frame": 126.0,
+      "hits": {}
+    },
+    {
+      "frame": 126.5,
+      "hits": {}
+    },
+    {
+      "frame": 127.0,
+      "hits": {}
+    },
+    {
+      "frame": 127.5,
+      "hits": {}
+    },
+    {
+      "frame": 128.0,
+      "hits": {}
+    },
+    {
+      "frame": 128.5,
+      "hits": {}
+    },
+    {
+      "frame": 129.0,
+      "hits": {}
+    },
+    {
+      "frame": 129.5,
+      "hits": {}
+    },
+    {
+      "frame": 130.0,
+      "hits": {}
+    },
+    {
+      "frame": 130.5,
+      "hits": {}
+    },
+    {
+      "frame": 131.0,
+      "hits": {}
+    },
+    {
+      "frame": 131.5,
+      "hits": {}
+    },
+    {
+      "frame": 132.0,
+      "hits": {}
+    },
+    {
+      "frame": 132.5,
+      "hits": {}
+    },
+    {
+      "frame": 133.0,
+      "hits": {}
+    },
+    {
+      "frame": 133.5,
+      "hits": {}
+    },
+    {
+      "frame": 134.0,
+      "hits": {}
+    },
+    {
+      "frame": 134.5,
+      "hits": {}
+    },
+    {
+      "frame": 135.0,
+      "hits": {}
+    },
+    {
+      "frame": 135.5,
+      "hits": {}
+    },
+    {
+      "frame": 136.0,
+      "hits": {}
+    },
+    {
+      "frame": 136.5,
+      "hits": {}
+    },
+    {
+      "frame": 137.0,
+      "hits": {}
+    },
+    {
+      "frame": 137.5,
+      "hits": {}
+    },
+    {
+      "frame": 138.0,
+      "hits": {}
+    },
+    {
+      "frame": 138.5,
+      "hits": {}
+    },
+    {
+      "frame": 139.0,
+      "hits": {}
+    },
+    {
+      "frame": 139.5,
+      "hits": {}
+    },
+    {
+      "frame": 140.0,
+      "hits": {}
+    },
+    {
+      "frame": 140.5,
+      "hits": {}
+    },
+    {
+      "frame": 141.0,
+      "hits": {}
+    },
+    {
+      "frame": 141.5,
+      "hits": {}
+    },
+    {
+      "frame": 142.0,
+      "hits": {}
+    },
+    {
+      "frame": 142.5,
+      "hits": {}
+    },
+    {
+      "frame": 143.0,
+      "hits": {}
+    },
+    {
+      "frame": 143.5,
+      "hits": {}
+    },
+    {
+      "frame": 144.0,
+      "hits": {}
+    },
+    {
+      "frame": 144.5,
+      "hits": {}
+    },
+    {
+      "frame": 145.0,
+      "hits": {}
+    },
+    {
+      "frame": 145.5,
+      "hits": {}
+    },
+    {
+      "frame": 146.0,
+      "hits": {}
+    },
+    {
+      "frame": 146.5,
+      "hits": {}
+    },
+    {
+      "frame": 147.0,
+      "hits": {}
+    },
+    {
+      "frame": 147.5,
+      "hits": {}
+    },
+    {
+      "frame": 148.0,
+      "hits": {}
+    },
+    {
+      "frame": 148.5,
+      "hits": {}
+    },
+    {
+      "frame": 149.0,
+      "hits": {}
+    },
+    {
+      "frame": 149.5,
+      "hits": {}
+    },
+    {
+      "frame": 150.0,
+      "hits": {}
+    },
+    {
+      "frame": 150.5,
+      "hits": {}
+    },
+    {
+      "frame": 151.0,
+      "hits": {}
+    },
+    {
+      "frame": 151.5,
+      "hits": {}
+    },
+    {
+      "frame": 152.0,
+      "hits": {}
+    },
+    {
+      "frame": 152.5,
+      "hits": {}
+    },
+    {
+      "frame": 153.0,
+      "hits": {}
+    },
+    {
+      "frame": 153.5,
+      "hits": {}
+    },
+    {
+      "frame": 154.0,
+      "hits": {}
+    },
+    {
+      "frame": 154.5,
+      "hits": {}
+    },
+    {
+      "frame": 155.0,
+      "hits": {}
+    },
+    {
+      "frame": 155.5,
+      "hits": {}
+    },
+    {
+      "frame": 156.0,
+      "hits": {}
+    },
+    {
+      "frame": 156.5,
+      "hits": {}
+    },
+    {
+      "frame": 157.0,
+      "hits": {}
+    }
+  ],
+  "scope": "Exact R37 channels including handles/interpolation except four upperarm_l quaternion channels, independently checked constant 4-degree shoulder forward swing. All other source bone-local bases compared at 313 half frames; non-left-chain world matrices unchanged. Current 79 mesh/UV/weight/material-slot hashes preserved. Original fists unchanged within normalization. Actual equipped surfaces checked at half frames, with grasping hand triangles and designated shield attachment surfaces exempted. No continuous/containment or universal anatomical certification.",
+  "source_idle_channels_exact_except_four_left_shoulder_quaternion_channels": true,
+  "maximum_protected_local_basis_error": 0.0,
+  "maximum_shoulder_delta_basis_error": 1.7881393432617188e-07,
+  "carry_arm_adjustment": {
+    "bone": "upperarm_l",
+    "forward_swing_degrees": 4,
+    "local_delta_quaternion": [
+      0.9993908405303955,
+      0.031739067286252975,
+      -0.0024101256858557463,
+      0.014310856349766254
+    ],
+    "method": "Constant quaternion premultiplication of upperarm_l source quaternion points AND handles. Only those four curves change. Wrist, elbow, fingers and all other local channels are untouched."
+  },
+  "allowed_source_world_matrix_changes": [
+    "hand_l",
+    "index_01_l",
+    "index_02_l",
+    "index_03_l",
+    "index_04_leaf_l",
+    "lowerarm_l",
+    "middle_01_l",
+    "middle_02_l",
+    "middle_03_l",
+    "middle_04_leaf_l",
+    "pinky_01_l",
+    "pinky_02_l",
+    "pinky_03_l",
+    "pinky_04_leaf_l",
+    "ring_01_l",
+    "ring_02_l",
+    "ring_03_l",
+    "ring_04_leaf_l",
+    "thumb_01_l",
+    "thumb_02_l",
+    "thumb_03_l",
+    "thumb_04_leaf_l",
+    "upperarm_l"
+  ]
+}

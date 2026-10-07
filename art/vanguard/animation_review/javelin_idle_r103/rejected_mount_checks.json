@@ -1,0 +1,5270 @@
+{
+  "sha256": "523102a1fa5612de5137f1d896b456553621ae51ee77ba596f8d7569e12a055c",
+  "source_idle_channels_exact": true,
+  "source_mesh_hashes_matched": 79,
+  "samples": 313,
+  "source_body_bone_count": 65,
+  "maximum_source_body_matrix_error": 0.0,
+  "helper_local_basis_error": 0.0,
+  "minimum_haft_floor_m": 0.0649999706148705,
+  "minimum_shield_floor_m": 0.30974233741709023,
+  "max_bone_mount_matrix_error": 1.7881393432617188e-07,
+  "original_finger_component_error": 1.1920930376163597e-07,
+  "palm_to_shaft_max_distance_m": {
+    "javelin": 1.2569190262298281e-05,
+    "spare_b": 0.04237974131433944,
+    "spare_c": 0.042254689987112334
+  },
+  "checked_triangle_counts": {
+    "Male_Peasant_Feet": 2588,
+    "Male_Peasant_Legs": 1112,
+    "Male_Peasant_Arms": 699,
+    "Vanguard_War_Helmet": 60408,
+    "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 3543,
+    "Byzantine_Padded_Sleeve_L": 2304,
+    "Byzantine_Padded_Sleeve_R": 2304,
+    "Vanguard_Leather_Scale_Arms_R24_L": 729,
+    "Vanguard_Leather_Scale_Arms_R24_R": 731,
+    "Vanguard_Belt_Scabbard": 656,
+    "Vanguard_Sword_Sheathed": 3416,
+    "Vanguard_Javelin_Throw": 534,
+    "Vanguard_Javelin_Left_B": 534,
+    "Vanguard_Javelin_Left_C": 534,
+    "Vanguard_Kite_Shield": 11352
+  },
+  "hidden_targets_excluded": [],
+  "shield_forearm_attachment_contact_exceptions": [
+    "Byzantine_Padded_Sleeve_L",
+    "Male_Peasant_Arms",
+    "Vanguard_Leather_Scale_Arms_R24_L"
+  ],
+  "contact_hit_frames": [
+    {
+      "frame": 1.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 1.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 2.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 2.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 108,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 3.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 108,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 3.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 4.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 4.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 5.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 5.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 6.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 6.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 7.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 7.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 8.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 8.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 9.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 9.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 10.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 10.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 11.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 11.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 12.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 12.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 13.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 13.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 14.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 14.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 15.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 15.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 16.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 16.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 126
+      }
+    },
+    {
+      "frame": 17.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 17.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 18.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 18.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 19.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 19.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 20.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 20.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 21.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 21.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 22.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 22.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 23.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 23.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 24.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 24.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 25.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 25.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 26.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 26.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 115,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 27.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 115,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 27.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 28.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 28.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 29.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 29.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 30.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 30.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 116,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 31.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 31.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 32.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 32.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 33.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 33.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 34.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 34.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 35.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 35.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 36.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 36.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 37.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 37.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 38.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 38.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 39.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 126,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 39.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 40.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 40.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 41.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 41.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 42.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 42.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 43.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 43.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 44.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 44.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 45.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 45.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 46.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 46.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 47.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 47.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 48.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 48.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 49.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 49.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 50.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 50.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 51.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 51.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 52.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 52.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 53.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 53.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 54.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 54.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 55.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 55.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 56.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 56.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 57.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 57.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 58.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 58.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 59.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 59.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 60.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 60.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 61.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 61.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 62.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 62.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 63.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 63.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 64.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 64.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 65.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 65.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 66.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 66.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 67.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 67.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 68.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 68.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 69.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 69.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 70.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 70.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 71.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 71.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 72.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 72.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 73.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 73.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 74.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 74.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 75.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 75.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 76.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 76.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 77.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 77.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 78.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 78.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 79.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 79.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 80.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 80.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 81.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 81.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 82.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 82.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 83.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 83.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 84.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 84.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 85.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 85.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 86.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 86.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 87.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 87.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 88.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 88.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 89.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 89.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 90.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 90.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 91.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 91.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 92.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 92.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 93.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 93.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 94.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 116,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 94.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 126
+      }
+    },
+    {
+      "frame": 95.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 95.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 96.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 96.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 97.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 97.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 98.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 98.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 99.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 99.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 100.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 100.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 101.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 101.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 102.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 102.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 103.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 103.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 104.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 104.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 115,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 105.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 105.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 106.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 106.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 107.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 107.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 108.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 108.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 109.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 109.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 110.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 110.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 111.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 111.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 112.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 112.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 113.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 113.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 114.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 114.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 115.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 115.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 116.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 126,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 116.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 117.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 117.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 118.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 118.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 119.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 119.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 120.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 120.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 121.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 121.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 122.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 122.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 123.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 123.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 124.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 124.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 125.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 125.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 126.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 126.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 127.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 127.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 128.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 128.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 129.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 129.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 130.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 130.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 131.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 131.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 132.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 132.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 133.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 133.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 134.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 134.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 135.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 135.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 136.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 136.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 118,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 137.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 137.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 138.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 138.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 139.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 139.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 140.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 140.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 141.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 141.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 142.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 142.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 143.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 143.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 144.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 144.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 145.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 145.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 146.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 146.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 147.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 147.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 148.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 148.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 149.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 149.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 150.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 150.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 151.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 151.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 152.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 152.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 153.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 153.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 154.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 154.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 155.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 155.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 156.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 156.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 157.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    }
+  ],
+  "rows": [
+    {
+      "frame": 1.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 1.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 2.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 2.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 108,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 3.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 108,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 3.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 4.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 4.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 5.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 5.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 6.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 6.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 7.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 7.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 8.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 8.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 9.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 9.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 10.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 10.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 11.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 11.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 12.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 12.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 13.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 13.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 14.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 14.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 15.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 15.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 16.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 16.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 126
+      }
+    },
+    {
+      "frame": 17.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 17.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 18.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 18.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 19.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 19.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 20.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 20.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 21.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 21.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 22.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 22.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 23.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 23.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 24.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 24.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 25.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 25.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 26.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 26.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 115,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 27.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 115,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 27.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 28.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 28.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 29.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 29.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 30.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 30.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 116,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 31.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 31.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 32.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 32.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 33.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 33.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 34.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 34.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 35.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 35.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 36.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 36.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 37.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 37.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 38.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 38.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 39.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 126,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 39.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 40.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 40.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 41.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 41.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 42.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 42.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 43.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 43.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 44.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 44.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 45.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 45.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 46.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 46.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 47.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 47.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 48.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 134,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 48.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 49.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 49.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 50.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 50.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 51.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 51.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 52.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 52.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 53.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 53.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 54.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 54.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 55.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 55.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 56.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 56.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 57.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 57.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 58.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 58.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 59.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 59.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 60.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 60.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 61.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 61.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 62.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 62.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 63.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 63.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 64.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 64.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 65.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 65.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 66.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 66.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 67.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 67.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 68.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 68.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 69.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 69.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 70.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 70.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 71.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 71.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 72.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 72.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 73.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 73.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 74.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 74.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 75.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 75.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 76.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 76.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 77.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 77.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 78.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 78.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 79.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 79.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 80.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 80.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 81.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 81.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 82.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 82.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 83.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 83.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 84.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 84.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 85.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 85.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 86.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 86.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 87.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 114,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 87.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 88.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 88.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 89.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 89.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 132
+      }
+    },
+    {
+      "frame": 90.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 90.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 91.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 91.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 92.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 130
+      }
+    },
+    {
+      "frame": 92.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 93.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 93.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 94.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 116,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 128
+      }
+    },
+    {
+      "frame": 94.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 126
+      }
+    },
+    {
+      "frame": 95.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 95.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 96.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 96.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 97.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 97.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 98.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 98.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 99.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 99.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 100.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 100.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 101.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 101.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 118
+      }
+    },
+    {
+      "frame": 102.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 102.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 103.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 103.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 104.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 113,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 104.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 115,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 105.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 105.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 106.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 106.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 117,
+        "spare_c/Male_Peasant_Legs": 120
+      }
+    },
+    {
+      "frame": 107.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 118,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 107.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 117,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 108.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 122
+      }
+    },
+    {
+      "frame": 108.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124
+      }
+    },
+    {
+      "frame": 109.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 109.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 115,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 110.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 113,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 124,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 110.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 111.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 112,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 111.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 112.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 112.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 126,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 113.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 113.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 114.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 122,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 114.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 115.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 115.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 116.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 126,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 116.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 128,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 117.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 117.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 118.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 118.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 119.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 130,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 119.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 120.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 120.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 121.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 121.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 122.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 122.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 110,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 123.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 123.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 124.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 124.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 132,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 125.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 125.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 136,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 126.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 126.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 127.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 125,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 127.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 128.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 128.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 138,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 16
+      }
+    },
+    {
+      "frame": 129.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 14
+      }
+    },
+    {
+      "frame": 129.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 130.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 130.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 12
+      }
+    },
+    {
+      "frame": 131.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 10
+      }
+    },
+    {
+      "frame": 131.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 123,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 132.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 132.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 133.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 133.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 134.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 8
+      }
+    },
+    {
+      "frame": 134.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 140,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 135.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 6
+      }
+    },
+    {
+      "frame": 135.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 121,
+        "spare_c/Male_Peasant_Legs": 142,
+        "spare_c/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 4
+      }
+    },
+    {
+      "frame": 136.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 120,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 136.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 118,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 137.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 137.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 138.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 138.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 116,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 139.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 139.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 140.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 114,
+        "spare_c/Male_Peasant_Legs": 144
+      }
+    },
+    {
+      "frame": 140.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 141.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 141.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 112,
+        "spare_c/Male_Peasant_Legs": 142
+      }
+    },
+    {
+      "frame": 142.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 142.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 143.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 143.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 144.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 144.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 145.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 145.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 146.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 146.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 147.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 147.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 148.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 110,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 148.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 140
+      }
+    },
+    {
+      "frame": 149.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 111,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 149.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 150.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 150.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 151.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 151.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 109,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 152.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 111,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 136
+      }
+    },
+    {
+      "frame": 152.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 153.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 107,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 107,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 153.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 105,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 154.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 154.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 155.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 105,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 155.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 156.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 138
+      }
+    },
+    {
+      "frame": 156.5,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    },
+    {
+      "frame": 157.0,
+      "hits": {
+        "spare_b/Male_Peasant_Legs": 106,
+        "spare_b/Vanguard_Fantasy_Scale_Torso_Skirt_R17": 103,
+        "spare_c/Male_Peasant_Legs": 134
+      }
+    }
+  ],
+  "scope": "Exact original R37 body channels including handles and interpolation; all 65 actual body matrices compared at 313 half frames. Current 79 mesh/UV/weight/material-slot hashes preserved. Original fists within floating-point normalization; helper basis identity. Actual visible equipment/body surface tests at half frames, with hand/finger triangles excluded from bare-arm target and designated shield attachment arm surfaces exempted. No continuous/containment or universal anatomical certification."
+}
