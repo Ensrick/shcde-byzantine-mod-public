@@ -97,6 +97,17 @@ time, and Claude Code can stop background jobs when memory runs low.
   off a part) and show it quickly.
 - Previews of anything team-coloured show all eight game palettes.
 
-## R51j result
+## R51j result (commit 0e03baa1, README section 15)
 
-(Filled in when the R51j bake finishes.)
+- Rigid, smooth rump top with a hanging cloth curtain below; horse legs no
+  longer pass through the armour. Media: `D:\CodexArt\shcde-mameluke-design\design_r51eview_r51j\`.
+- Still wrong: the gold tail edges (R12), which ride on the cloth, poke into
+  the body and leave a stray gold fragment by the right hind leg; the hind loop
+  seam is larger than before. Not yet shown to the author as approved.
+- The author's lift note, measured: the armour is not lifting off the horse.
+  The horse's own thigh bulges up over the croup line during the stride and the
+  fastened armour rides on it at a constant gap. Making the rump stay flat is a
+  design choice: bridge the armour over the bulge instead of following the skin.
+- Suggested next steps for the author to choose from: fix the tail-edge
+  fragment (fasten R12 to the rigid top rather than the cloth), then decide
+  whether the rump should bridge over the thigh bulge.
