@@ -1,0 +1,71 @@
+{
+  "candidate": "R26 C",
+  "status": "PROPOSED_ENTRY_AND_EMPTY_RETURN_SAMPLED_PIXEL_REVIEW",
+  "author_approved": false,
+  "review_method": "Independently inspect all four C inspection pages, covering every rendered selection in both views, plus C hand strips, phase sheet and selected native PNG rechecks. Hashes below were recomputed from the actual local files. No continuous playback was performed.",
+  "hashes": {
+    "out/hoplite_arm_push_r26_c.blend": "e78567b545092f81ddd6a30ced3dc8f73743f98218b0eea5bd625a5266da1b74",
+    "out/review_final/render_manifest.json": "869edc693661692f0b50d8582d7036df7b6cbe7c9f14ce451552aa9d47242afa",
+    "out/inspection_final/inspection_manifest.json": "fd29fdd04f3f01c9133b348385283a3a3b0a29534ee3e778e80efae8f3f53fd9",
+    "out/media_final/media_manifest.json": "9e4d18aaf0a850c6ca3cdc473e264d1d7abb9bc79eda336b0acc3305aae11fd8",
+    "out/media_final/dig_arm_push_r26_multiview.gif": "a9b02482d34374f69191461df5c54512666a8d1716740b954ee5381f25b2d51e",
+    "out/media_final/dig_arm_push_r26_phases.png": "02fe219300881b4cded9e8238547170d90d6b8a715eca7063e376ae54cac2d9d",
+    "out/media_final/dig_arm_push_r26_hand_strips.png": "29b3816dec76d854d185f480d67667780bedf5725c059367f73a41d7b17d1952",
+    "out/inspection_final/front34_page01.png": "f05903321905e58fc91134f0a2ccebfa1fd4b3745c2e1466005fc00eec35086e",
+    "out/inspection_final/front34_page02.png": "01d7cf2a77e30f1df942fb3ba9cea2f3d57b4609f43799fa2030c54d07e5dad9",
+    "out/inspection_final/right_page01.png": "55fec7d8bd647a96ab281cb61719240c2fae17832c70159d2d55dc65a0c164d1",
+    "out/inspection_final/right_page02.png": "a6af4b5db5c04a0a6c46f7ab7c37821c22aa479162cd585c1e3bcc3c49fb3056"
+  },
+  "coverage": {
+    "root": "art/hoplite/actions/dig_arm_push_r26",
+    "views": {
+      "right": "Arm view; back shield hidden",
+      "front34": "Equipped three-quarter view"
+    },
+    "frames_reviewed_in_each_view": [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 53, 57, 61, 65, 69, 73, 77, 81, 85, 89, 93, 97, 101, 105],
+    "rendered_images_reviewed": 54,
+    "inspection_pages_reviewed": ["right_page01.png", "right_page02.png", "front34_page01.png", "front34_page02.png"],
+    "hand_strip_contact_frames": [1, 13, 25, 41, 61, 81, 105],
+    "native_png_rechecks": ["out/review_final/right/f00041.png", "out/review_final/front34/f00081.png"],
+    "all_native_animation_frames_reviewed": false,
+    "continuous_gif_playback_reviewed": false
+  },
+  "observations": [
+    {
+      "subject": "Arm-driven entry",
+      "finding": "C visibly moves the right elbow from the rear, head-high sleeve lobe down/front into the chest workspace. In side view the upper arm points forward/down and the fist clears the visor. Equipped front34 keeps the descending forearm readable across the cuirass. Helmet, waist, pelvis and boots retain their placement while the arms and tool descend.",
+      "evidence": "Both page01 sheets, especially frames 17 through 41"
+    },
+    {
+      "subject": "Lower support-hand slide",
+      "finding": "The shaft moves through the lower support hand while the visible distance between hands closes progressively. During return, the distance opens progressively. The hand strips retain the same visible finger wrap and palm side throughout their selection, without a visible inversion or detached hand.",
+      "evidence": "Both inspection pages and all seven rows of C hand strips"
+    },
+    {
+      "subject": "Arm and wrist continuity",
+      "finding": "Sleeve contours change progressively through the sampled entry and return. No visible elbow branch jump, cuff separation, wrist flip or grasp teleport appears in the reviewed selection.",
+      "evidence": "All four inspection pages; native right 41 and front34 81 rechecks"
+    },
+    {
+      "subject": "Blade trajectory",
+      "finding": "The blade descends into the review patch, holds at its low contact and withdraws along the approach. The tool does not visibly swing outward off the contact during the low hold. The sequence is an empty insertion and withdrawal.",
+      "evidence": "Page01 frames 25 through 57 and page02 frames 61 through 105"
+    },
+    {
+      "subject": "Actual visible change from B",
+      "finding": "No material change in arm trajectory, grip slide or body placement is distinguishable between B and C at the reviewed timestamps. C independently retains the same visible mechanism. The phase-sheet titles now use separate lines and no longer overlap adjacent view titles.",
+      "evidence": "Independent C pages and phase sheet compared with the previously reviewed B selection"
+    }
+  ],
+  "actionable_visible_defects_in_reviewed_selection": [],
+  "limitations": [
+    "Coverage is 27 selected timestamps per view, not every native animation frame. The interval between rendered samples remains unviewed.",
+    "The GIF was hashed but was not played continuously. This review does not certify continuous timing or exclude a one-frame twist or flicker.",
+    "Visible pixels do not prove exact hand-contact matrices, collision-free interior meshes or buried shoulder joins. Cuirass, coif and sleeves still occlude those interiors.",
+    "The right camera hides the shield; only front34 demonstrates an equipped silhouette. No full game-camera coverage is claimed.",
+    "No loaded blade, soil carriage, lever, release or toss is present in this reviewed chunk.",
+    "The direction of the arm stroke is clear in these images. Forcefulness, timing preference and artistic acceptance remain the author's decision; numerical checks and hashes are not visual approval."
+  ],
+  "scene_or_core_edits": false,
+  "new_renders_started": false
+}

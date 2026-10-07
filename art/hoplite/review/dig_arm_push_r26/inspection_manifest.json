@@ -1,0 +1,171 @@
+{
+  "candidate_scene_sha256": "cf96ebe7535d0b36eae0f035366579ce01f29df54f8fd1bc663c6b6b1457c555",
+  "render_manifest": "art/hoplite/actions/dig_arm_push_r26/out/review_d/render_manifest.json",
+  "render_manifest_sha256": "d956232555d475b512cdc6014ecd6a7e6a25076b0e593fcb785d644de1721bbd",
+  "inspection_script_sha256": "28aae9edc966c85e1c2b7f423339c9888d97b1bd9e08cc63ebbc8b400eec9592",
+  "requested_rendered_frames": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97,
+    101,
+    105
+  ],
+  "coverage": {
+    "nonempty": true,
+    "complete_for_rendered_selection": true,
+    "each_frame_once_per_view": true,
+    "source_png_hashes_verified": true,
+    "source_pngs_unchanged_after_assembly": true,
+    "frame_count_per_view": {
+      "right": 27,
+      "front34": 27
+    },
+    "image_count_total": 54
+  },
+  "layout": {
+    "columns": 3,
+    "rows": 5,
+    "images_per_page": 15,
+    "image_width_px": 240
+  },
+  "pages": [
+    {
+      "view": "right",
+      "page": 1,
+      "path": "art/hoplite/actions/dig_arm_push_r26/out/inspection_d/right_page01.png",
+      "frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57
+      ],
+      "sha256": "b868846a4eccff3f4489090615ec325ba8942a1cd5954992f42e01180a5190ed",
+      "bytes": 390108,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "right",
+      "page": 2,
+      "path": "art/hoplite/actions/dig_arm_push_r26/out/inspection_d/right_page02.png",
+      "frames": [
+        61,
+        65,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        97,
+        101,
+        105
+      ],
+      "sha256": "7dc8579c74641321733d848a92980fa7735b8ebda6b5deeea6926ae7f5600a34",
+      "bytes": 317196,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front34",
+      "page": 1,
+      "path": "art/hoplite/actions/dig_arm_push_r26/out/inspection_d/front34_page01.png",
+      "frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57
+      ],
+      "sha256": "5c9587834a8f4c8283af857168d4ef2bd5b3b067e34c998807cb817174b0b829",
+      "bytes": 484149,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front34",
+      "page": 2,
+      "path": "art/hoplite/actions/dig_arm_push_r26/out/inspection_d/front34_page02.png",
+      "frames": [
+        61,
+        65,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        97,
+        101,
+        105
+      ],
+      "sha256": "f00c08caa7227d2fec8aba282c822dfbb1de80ddd4d58fd02012c6d52fda29ba",
+      "bytes": 397958,
+      "size_px": [
+        720,
+        1340
+      ]
+    }
+  ],
+  "author_approved": false,
+  "limitations": [
+    "Coverage is every image in this render receipt; frames skipped by the 3D renderer remain unviewed.",
+    "PNG decoding, hashes and page coverage do not establish visual quality or anatomical correctness.",
+    "Inspect every page and the complete playback before claiming motion review complete."
+  ],
+  "path_normalization": {
+    "captured_receipt_sha256": "0966919c1cee75cbf81fb657d5a3c53ad979cbd2e436ca38dc48a4e02874b52c",
+    "scope": "Only local path strings are made repository-relative; captured native receipt remains in out/ with the recorded hash."
+  }
+}

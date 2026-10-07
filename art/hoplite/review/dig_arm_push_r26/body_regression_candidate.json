@@ -1,0 +1,29 @@
+{
+  "schema": "hoplite_held_body_regression/1",
+  "candidate": "art/hoplite/actions/dig_arm_push_r26/out/hoplite_arm_push_r26_d.blend",
+  "candidate_sha256": "cf96ebe7535d0b36eae0f035366579ce01f29df54f8fd1bc663c6b6b1457c555",
+  "source_key": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+  "source_key_sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+  "samples": 217,
+  "bones": [
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "root"
+  ],
+  "maximum_basis_error": {
+    "value": 1.1920928955078125e-07,
+    "frame": 1.5,
+    "bone": "spine_03"
+  },
+  "tolerance": 2e-05,
+  "body_held_passed": true,
+  "expected": "pass",
+  "expected_outcome_observed": true,
+  "scope": "Actual saved native full/half frames, compared with exact source local matrices. This tests body carriage only; other contact/anatomy/mesh and author review remain separate.",
+  "path_normalization": {
+    "captured_receipt_sha256": "f4b78eaa7230ded4d046fb025c8d5ef215582b21a6cfb892a1575ddfe15570d0",
+    "scope": "Only local path strings are made repository-relative; captured native receipt remains in out/ with the recorded hash."
+  }
+}

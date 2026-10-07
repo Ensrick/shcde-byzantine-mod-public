@@ -1,0 +1,126 @@
+{
+  "candidate": "R26 D",
+  "status": "PROPOSED_ENTRY_AND_EMPTY_RETURN_SAMPLED_PIXEL_REVIEW",
+  "author_approved": false,
+  "review_method": "Independently inspect all four D inspection pages, covering every rendered selection in both views, all seven paired hand-strip rows, D phase sheet and three native PNG rechecks. Recompute hashes from the actual local files. No new renders or continuous playback.",
+  "hashes": {
+    "out/hoplite_arm_push_r26_d.blend": "cf96ebe7535d0b36eae0f035366579ce01f29df54f8fd1bc663c6b6b1457c555",
+    "out/review_d/render_manifest.json": "d956232555d475b512cdc6014ecd6a7e6a25076b0e593fcb785d644de1721bbd",
+    "out/inspection_d/inspection_manifest.json": "0966919c1cee75cbf81fb657d5a3c53ad979cbd2e436ca38dc48a4e02874b52c",
+    "out/media_d/media_manifest.json": "9c5a36827bcd6bad866a7cf66cb02a77986aa9ad88bf4d42aeea0e70d470d7e7",
+    "out/media_d/dig_arm_push_r26_multiview.gif": "fec1b1d5cb4fa6a18697aa4cadfb552018ee3e48b2c99104eba65a3f98a24fca",
+    "out/media_d/dig_arm_push_r26_phases.png": "1f8f2514ae9a74ffbd94170e59675d5eaa53ab1991f33844af84b11568630040",
+    "out/media_d/dig_arm_push_r26_hand_strips.png": "cec0ce9b2ce89c38f15a30e6a73b6ed3bf7d9c584f72ad702f2367e18a2bd5d1",
+    "out/inspection_d/front34_page01.png": "5c9587834a8f4c8283af857168d4ef2bd5b3b067e34c998807cb817174b0b829",
+    "out/inspection_d/front34_page02.png": "f00c08caa7227d2fec8aba282c822dfbb1de80ddd4d58fd02012c6d52fda29ba",
+    "out/inspection_d/right_page01.png": "b868846a4eccff3f4489090615ec325ba8942a1cd5954992f42e01180a5190ed",
+    "out/inspection_d/right_page02.png": "7dc8579c74641321733d848a92980fa7735b8ebda6b5deeea6926ae7f5600a34"
+  },
+  "coverage": {
+    "root": "art/hoplite/actions/dig_arm_push_r26",
+    "views": {
+      "right": "Arm view; back shield hidden",
+      "front34": "Equipped three-quarter view"
+    },
+    "frames_reviewed_in_each_view": [
+      1,
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      29,
+      33,
+      37,
+      41,
+      45,
+      49,
+      53,
+      57,
+      61,
+      65,
+      69,
+      73,
+      77,
+      81,
+      85,
+      89,
+      93,
+      97,
+      101,
+      105
+    ],
+    "rendered_images_reviewed": 54,
+    "inspection_pages_reviewed": [
+      "right_page01.png",
+      "right_page02.png",
+      "front34_page01.png",
+      "front34_page02.png"
+    ],
+    "hand_strip_contact_frames": [
+      1,
+      13,
+      25,
+      41,
+      61,
+      81,
+      105
+    ],
+    "native_png_rechecks": [
+      "out/review_d/front34/f00013.png",
+      "out/review_d/right/f00041.png",
+      "out/review_d/front34/f00105.png"
+    ],
+    "all_native_animation_frames_reviewed": false,
+    "continuous_gif_playback_reviewed": false,
+    "buried_shoulder_join_certified": false
+  },
+  "observations": [
+    {
+      "subject": "Arm dominance and body placement",
+      "finding": "The right elbow moves out of its rear, head-high lobe down/front into the chest workspace. The side view exposes the humerus pointing forward/down, with the top hand below the visor; equipped front34 shows the descending forearm across the cuirass. Helmet, waist, pelvis and boots hold their visible placement throughout the rendered selection.",
+      "evidence": "All four inspection pages; entry frames 17 through 41 are especially clear"
+    },
+    {
+      "subject": "Support-hand slide and grips",
+      "finding": "The shaft travels through the support hand while spacing closes progressively, then increases progressively in return. Finger wraps and visible palm sides remain consistent across the seven hand-strip selections. No visible grip inversion, detached contact or abrupt grasp relocation appeared.",
+      "evidence": "All paired samples and all seven paired hand-strip rows"
+    },
+    {
+      "subject": "Cuffs and elbows",
+      "finding": "The visible sleeve chains remain joined. No cuff gap, wrist flip or abrupt elbow branch switch appeared during the sampled descent, low hold or return.",
+      "evidence": "All four inspection pages and native right frame 41"
+    },
+    {
+      "subject": "Recovery",
+      "finding": "The return progressively raises the tool and right elbow while widening the hand spacing. By the late rendered sample, the right arm and grasps are near the primed configuration without a visible body rise or foot shift.",
+      "evidence": "Both page02 sheets and native front34 frame 105"
+    },
+    {
+      "subject": "Blade path",
+      "finding": "The blade descends into the review patch, remains at the same visible low contact, and withdraws along the approach. No visible outward swing off the contact appears during the low hold.",
+      "evidence": "Page01 frames 25 through 57 and page02 frames 61 through 105"
+    },
+    {
+      "subject": "D change from C and shoulder limitation",
+      "finding": "D retains C's visible arm-driven mechanism and grip-slide sequence. The small left shoulder timing correction does not create an obvious exterior defect in the reviewed equipped view, including the native early frame 13. The coif, cuirass and sleeves still conceal the buried join, so these images do not confirm that the interior skin-join problem is resolved.",
+      "evidence": "All D pages and native front34 frame 13; independently compared against previously reviewed C"
+    }
+  ],
+  "actionable_visible_defects_in_reviewed_selection": [],
+  "limitations": [
+    "This is 27 selected timestamps per view, not full native-frame coverage. Intervening native frames and the exact terminal animation frame remain unviewed.",
+    "The GIF was hashed but not played continuously; continuous timing and subsample flicker are not certified.",
+    "Visible pixels do not prove exact hand matrices or collision-free interior meshes. The buried left shoulder issue requires the independent native mesh audit.",
+    "The right view hides the shield. Only front34 demonstrates an equipped silhouette; no full game-camera review is claimed.",
+    "This chunk contains an insertion and empty return. No loaded lever, soil carriage, release or toss was reviewed.",
+    "No numerical pass, hash or sampled pixel finding grants author approval. Forcefulness and timing preference remain for the author."
+  ],
+  "scene_or_core_edits": false,
+  "new_renders_started": false,
+  "path_normalization": {
+    "captured_receipt_sha256": "bc2e231b565e8433fbc382f69a01737ff196f9913ab2b068e4d28a9c190a962d",
+    "scope": "Only local path strings are made repository-relative; captured native receipt remains in out/ with the recorded hash."
+  }
+}

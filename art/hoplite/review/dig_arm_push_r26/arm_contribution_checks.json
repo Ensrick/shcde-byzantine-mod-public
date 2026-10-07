@@ -1,0 +1,2752 @@
+{
+  "scope": "Read-only reopened native+half-frame R26 contribution audit. Root/pelvis/spines and fingers are compared with p14; complete right contact stays fixed and complete left contact differs only by authored axial translation. Geometric torso/shoulder/arm contribution decomposition, not an independent mesh/pixel quality certification.",
+  "scene": "art/hoplite/actions/dig_arm_push_r26/out/hoplite_arm_push_r26_d.blend",
+  "sha256": "cf96ebe7535d0b36eae0f035366579ce01f29df54f8fd1bc663c6b6b1457c555",
+  "recipe": "art/hoplite/actions/dig_arm_push_r26/out/cycle_d.json",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "native_frames": 109,
+  "native_plus_half_samples": 217,
+  "fps": 60.0,
+  "maxima": {
+    "body_basis_matrix_element": 1.1920928955078125e-07,
+    "body_world_matrix_element": 1.4901161193847656e-07,
+    "body_world_position_m": 1.320246245463889e-07,
+    "body_world_rotation_deg": 1.3687032762131825e-05,
+    "finger_basis_matrix_element": 8.940696716308594e-08,
+    "segment_length_error_m": 5.150840775569598e-07,
+    "hand_scale_error": 7.748603820800781e-07,
+    "torso_carried_right_wrist_m": 1.4370159448672764e-07
+  },
+  "complete_dynamic_contact_max_errors": {
+    "l": {
+      "position_m": 0.00016750606532330657,
+      "rotation_deg": 0.004066706976406423,
+      "matrix_element": 0.0001372694969177246
+    },
+    "r": {
+      "position_m": 0.0001308093671893374,
+      "rotation_deg": 0.016372789143635973,
+      "matrix_element": 0.0002371370792388916
+    }
+  },
+  "native_complete_dynamic_contact_max_errors": {
+    "l": {
+      "position_m": 7.579804375518886e-07,
+      "rotation_deg": 3.569549914808446e-05,
+      "matrix_element": 8.344650268554688e-07
+    },
+    "r": {
+      "position_m": 5.63098300328588e-07,
+      "rotation_deg": 4.614328652596529e-05,
+      "matrix_element": 8.046627044677734e-07
+    }
+  },
+  "original_bounds": {
+    "l": {
+      "supination": [
+        30,
+        95
+      ],
+      "extension": [
+        0,
+        55
+      ],
+      "deviation_radial": [
+        -35,
+        20
+      ],
+      "elbow_flexion": [
+        3,
+        150
+      ]
+    },
+    "r": {
+      "supination": [
+        -80,
+        95
+      ],
+      "extension": [
+        -55,
+        65
+      ],
+      "deviation_radial": [
+        -35,
+        20
+      ],
+      "elbow_flexion": [
+        3,
+        150
+      ]
+    }
+  },
+  "anatomy_ranges": {
+    "l": {
+      "supination": [
+        73.96639157015268,
+        89.19184438804719
+      ],
+      "extension": [
+        9.845468212449129,
+        20.964633030693022
+      ],
+      "deviation_radial": [
+        -20.034014486677723,
+        4.489030678132415
+      ],
+      "elbow_flexion": [
+        8.839776079035914,
+        26.32246488238394
+      ]
+    },
+    "r": {
+      "supination": [
+        -76.5404221837711,
+        -20.23594269636273
+      ],
+      "extension": [
+        -20.237828482952917,
+        4.183271911168408
+      ],
+      "deviation_radial": [
+        -34.95375726995268,
+        -33.52656418477554
+      ],
+      "elbow_flexion": [
+        43.23681364489522,
+        137.91423556093025
+      ]
+    }
+  },
+  "anatomy_overrun_deg": {
+    "l": {
+      "supination": 0,
+      "extension": 0,
+      "deviation_radial": 0,
+      "elbow_flexion": 0
+    },
+    "r": {
+      "supination": 0,
+      "extension": 0,
+      "deviation_radial": 0,
+      "elbow_flexion": 0
+    }
+  },
+  "native_local_rotation_steps": {
+    "clavicle_l": {
+      "maximum_native_basis_rotation_step_deg": 1.525840912958988,
+      "frame": 24.0,
+      "minimum_half_raw_quaternion_length": 0.9999775121905992
+    },
+    "upperarm_l": {
+      "maximum_native_basis_rotation_step_deg": 1.4694408051763883,
+      "frame": 33.0,
+      "minimum_half_raw_quaternion_length": 0.9999791936896907
+    },
+    "lowerarm_l": {
+      "maximum_native_basis_rotation_step_deg": 1.5239407230192095,
+      "frame": 10.0,
+      "minimum_half_raw_quaternion_length": 0.9999774848448302
+    },
+    "hand_l": {
+      "maximum_native_basis_rotation_step_deg": 1.4066170037247636,
+      "frame": 16.0,
+      "minimum_half_raw_quaternion_length": 0.999981433673608
+    },
+    "clavicle_r": {
+      "maximum_native_basis_rotation_step_deg": 0.5353094205310158,
+      "frame": 22.0,
+      "minimum_half_raw_quaternion_length": 0.9999961211277566
+    },
+    "upperarm_r": {
+      "maximum_native_basis_rotation_step_deg": 3.3163440912488733,
+      "frame": 11.0,
+      "minimum_half_raw_quaternion_length": 0.9998953126165367
+    },
+    "lowerarm_r": {
+      "maximum_native_basis_rotation_step_deg": 3.9861582875417216,
+      "frame": 32.0,
+      "minimum_half_raw_quaternion_length": 0.9998503461522974
+    },
+    "hand_r": {
+      "maximum_native_basis_rotation_step_deg": 2.4213425715418295,
+      "frame": 26.0,
+      "minimum_half_raw_quaternion_length": 0.9999432628313196
+    }
+  },
+  "first_entry_crossings": {
+    "elbow_below_own_shoulder": {
+      "t": 0.18333333333333332,
+      "frame": 12.0,
+      "front_m": -0.011655740439891815,
+      "down_m": 0.0011066198348999023,
+      "side_m": -0.2266139630228281
+    },
+    "elbow_front_of_own_shoulder": {
+      "t": 0.21666666666666667,
+      "frame": 14.0,
+      "front_m": 0.0033931583166122437,
+      "down_m": 0.018904447555541992,
+      "side_m": -0.22610205598175526
+    },
+    "elbow_front14cm_down10cm_side12cm": {
+      "t": 0.6166666666666667,
+      "frame": 38.0,
+      "front_m": 0.14146295934915543,
+      "down_m": 0.1469336748123169,
+      "side_m": -0.09944703802466393
+    }
+  },
+  "events": [
+    {
+      "t": 0,
+      "tip": [
+        0.19550547003746033,
+        -0.8253186345100403,
+        0.37460577487945557
+      ],
+      "slide_l_m": 0.0,
+      "arms": {
+        "l": {
+          "S": [
+            0.1269623339176178,
+            -0.22722481191158295,
+            1.1726710796356201
+          ],
+          "E": [
+            0.05917269363999367,
+            -0.3325192630290985,
+            0.9661048054695129
+          ],
+          "W": [
+            0.009597470052540302,
+            -0.5074992775917053,
+            0.809123158454895
+          ],
+          "flex_deg": 20.910946984117857,
+          "elbow_relative_S": [
+            -0.06778964400291443,
+            -0.10529445111751556,
+            -0.20656627416610718
+          ],
+          "body_side_m": -0.027688603848218918,
+          "body_front_m": 0.12212984263896942,
+          "below_own_shoulder_m": 0.20656627416610718,
+          "world_elbow_delta": [
+            6.705522537231445e-08,
+            1.1920928955078125e-07,
+            -4.172325134277344e-07
+          ],
+          "world_wrist_delta": [
+            -8.568167686462402e-08,
+            2.384185791015625e-07,
+            -4.172325134277344e-07
+          ],
+          "source_elbow_drop_m": 4.172325134277344e-07,
+          "source_wrist_drop_m": 4.172325134277344e-07,
+          "torso_carried_elbow_delta": [
+            -3.725290298461914e-09,
+            -2.9802322387695312e-08,
+            -1.1920928955078125e-07
+          ],
+          "torso_carried_wrist_delta": [
+            -7.450580596923828e-09,
+            -5.960464477539063e-08,
+            -1.1920928955078125e-07
+          ],
+          "shoulder_delta_after_torso_carry": [
+            4.470348358154297e-08,
+            1.341104507446289e-07,
+            -3.5762786865234375e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            2.60770320892334e-08,
+            1.4901161193847656e-08,
+            5.960464477539063e-08
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -1.2293457984924316e-07,
+            1.6391277313232422e-07,
+            5.960464477539063e-08
+          ],
+          "torso_carried_wrist_displacement_m": 1.3348812510944096e-07,
+          "wrist_arm_residual_m": 4.2866745661791405e-07,
+          "shoulder_displacement_m": 3.845539063383323e-07,
+          "humerus_relative_elbow_displacement_m": 6.674406255472048e-08,
+          "humerus_direction_change_source_deg": 0.0,
+          "upperarm_full_world_rotation_source_deg": 5.915117333884387e-06,
+          "clavicle_world_rotation_source_deg": 7.272753427683751e-06,
+          "anatomy": {
+            "supination": 82.29460589180894,
+            "extension": 20.474579533104546,
+            "deviation_radial": -20.02780548300461,
+            "palm_up": 0.42732080817222595,
+            "thumb_to_blade": 0.8640864491462708,
+            "elbow_flexion": 20.910946984117857
+          }
+        },
+        "r": {
+          "S": [
+            -0.18372459709644318,
+            -0.02820802479982376,
+            1.244199275970459
+          ],
+          "E": [
+            -0.3512312173843384,
+            0.10625690221786499,
+            1.3173551559448242
+          ],
+          "W": [
+            -0.31070247292518616,
+            -0.12576785683631897,
+            1.2910540103912354
+          ],
+          "flex_deg": 137.9142287307411,
+          "elbow_relative_S": [
+            -0.1675066202878952,
+            0.13446491956710815,
+            0.07315587997436523
+          ],
+          "body_side_m": -0.20339444652199745,
+          "body_front_m": -0.06906505301594734,
+          "below_own_shoulder_m": -0.07315587997436523,
+          "world_elbow_delta": [
+            1.1920928955078125e-07,
+            -9.685754776000977e-08,
+            -2.384185791015625e-07
+          ],
+          "world_wrist_delta": [
+            8.940696716308594e-08,
+            -4.470348358154297e-08,
+            -2.384185791015625e-07
+          ],
+          "source_elbow_drop_m": 2.384185791015625e-07,
+          "source_wrist_drop_m": 2.384185791015625e-07,
+          "torso_carried_elbow_delta": [
+            -2.9802322387695312e-08,
+            -1.4901161193847656e-08,
+            -1.1920928955078125e-07
+          ],
+          "torso_carried_wrist_delta": [
+            -2.9802322387695312e-08,
+            -1.4901161193847656e-08,
+            -1.1920928955078125e-07
+          ],
+          "shoulder_delta_after_torso_carry": [
+            4.470348358154297e-08,
+            3.5390257835388184e-08,
+            -1.1920928955078125e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            1.043081283569336e-07,
+            -1.1734664440155029e-07,
+            0.0
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            7.450580596923828e-08,
+            -6.51925802230835e-08,
+            0.0
+          ],
+          "torso_carried_wrist_displacement_m": 1.2377834115800373e-07,
+          "wrist_arm_residual_m": 1.7120130796843852e-07,
+          "shoulder_displacement_m": 1.3214282617373726e-07,
+          "humerus_relative_elbow_displacement_m": 1.570045241183528e-07,
+          "humerus_direction_change_source_deg": 0.0,
+          "upperarm_full_world_rotation_source_deg": 3.4784236977955154e-05,
+          "clavicle_world_rotation_source_deg": 5.510687480196976e-06,
+          "anatomy": {
+            "supination": -20.23595012661772,
+            "extension": -11.282057395003502,
+            "deviation_radial": -33.740022194341705,
+            "palm_up": -0.6989140510559082,
+            "thumb_to_blade": 0.9786866903305054,
+            "elbow_flexion": 137.9142287307411
+          }
+        }
+      },
+      "event": "source"
+    },
+    {
+      "t": 0.175,
+      "tip": [
+        0.19621187448501587,
+        -0.8260538578033447,
+        0.30660194158554077
+      ],
+      "slide_l_m": 0.06290702739794367,
+      "arms": {
+        "l": {
+          "S": [
+            0.12536226212978363,
+            -0.24251990020275116,
+            1.1666611433029175
+          ],
+          "E": [
+            0.040960073471069336,
+            -0.3280636966228485,
+            0.957112729549408
+          ],
+          "W": [
+            -0.024907661601901054,
+            -0.4948846101760864,
+            0.7972654700279236
+          ],
+          "flex_deg": 23.240164434497274,
+          "elbow_relative_S": [
+            -0.0844021886587143,
+            -0.08554379642009735,
+            -0.20954841375350952
+          ],
+          "body_side_m": -0.050054414197802544,
+          "body_front_m": 0.10925212316215038,
+          "below_own_shoulder_m": 0.20954841375350952,
+          "world_elbow_delta": [
+            -0.01821255311369896,
+            0.004455685615539551,
+            -0.008992493152618408
+          ],
+          "world_wrist_delta": [
+            -0.034505218267440796,
+            0.012614905834197998,
+            -0.011858105659484863
+          ],
+          "source_elbow_drop_m": 0.008992493152618408,
+          "source_wrist_drop_m": 0.011858105659484863,
+          "torso_carried_elbow_delta": [
+            -6.705522537231445e-08,
+            -8.940696716308594e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -8.847564458847046e-08,
+            -5.960464477539063e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.0015999674797058105,
+            -0.015294894576072693,
+            -0.00601041316986084
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.016612518578767776,
+            0.019750669598579407,
+            -0.0029820799827575684
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.03290516138076782,
+            0.027909860014915466,
+            -0.0058476924896240234
+          ],
+          "torso_carried_wrist_displacement_m": 1.0668014512619414e-07,
+          "wrist_arm_residual_m": 0.038605128915773286,
+          "shoulder_displacement_m": 0.0165111707277098,
+          "humerus_relative_elbow_displacement_m": 0.02597994430147059,
+          "humerus_direction_change_source_deg": 6.165133223641786,
+          "upperarm_full_world_rotation_source_deg": 6.191119714859072,
+          "clavicle_world_rotation_source_deg": 5.067984478466524,
+          "anatomy": {
+            "supination": 84.60853886009302,
+            "extension": 19.985850810780516,
+            "deviation_radial": -14.988627293692671,
+            "palm_up": 0.40139883756637573,
+            "thumb_to_blade": 0.8641094714403152,
+            "elbow_flexion": 23.240164434497274
+          }
+        },
+        "r": {
+          "S": [
+            -0.19078081846237183,
+            -0.03085293620824814,
+            1.2441990375518799
+          ],
+          "E": [
+            -0.3982299268245697,
+            0.06103348359465599,
+            1.247771143913269
+          ],
+          "W": [
+            -0.3226640224456787,
+            -0.16355524957180023,
+            1.2433584928512573
+          ],
+          "flex_deg": 132.4935959450276,
+          "elbow_relative_S": [
+            -0.20744910836219788,
+            0.09188641607761383,
+            0.00357210636138916
+          ],
+          "body_side_m": -0.22636539861559868,
+          "body_front_m": -0.0153932124376297,
+          "below_own_shoulder_m": -0.00357210636138916,
+          "world_elbow_delta": [
+            -0.04699859023094177,
+            -0.04522351548075676,
+            -0.06958425045013428
+          ],
+          "world_wrist_delta": [
+            -0.01196146011352539,
+            -0.037787437438964844,
+            -0.04769575595855713
+          ],
+          "source_elbow_drop_m": 0.06958425045013428,
+          "source_wrist_drop_m": 0.04769575595855713,
+          "torso_carried_elbow_delta": [
+            0.0,
+            -7.450580596923828e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -2.9802322387695312e-08,
+            -7.450580596923828e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.007056176662445068,
+            -0.0026448164135217667,
+            -4.76837158203125e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.039942413568496704,
+            -0.042578622698783875,
+            -0.06958377361297607
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.004905253648757935,
+            -0.03514254838228226,
+            -0.047695279121398926
+          ],
+          "torso_carried_wrist_displacement_m": 8.024520884654677e-08,
+          "wrist_arm_residual_m": 0.06201488276072982,
+          "shoulder_displacement_m": 0.007535561227330483,
+          "humerus_relative_elbow_displacement_m": 0.09083081448757593,
+          "humerus_direction_change_source_deg": 23.090465357225266,
+          "upperarm_full_world_rotation_source_deg": 25.016938040541707,
+          "clavicle_world_rotation_source_deg": 2.346938823760813,
+          "anatomy": {
+            "supination": -39.92594253272846,
+            "extension": -19.24084640849324,
+            "deviation_radial": -34.95274476632791,
+            "palm_up": -0.692023515701294,
+            "thumb_to_blade": 0.9786937087774277,
+            "elbow_flexion": 132.4935959450276
+          }
+        }
+      },
+      "event": "entry_quarter"
+    },
+    {
+      "t": 0.35,
+      "tip": [
+        0.19775283336639404,
+        -0.8276593685150146,
+        0.15730297565460205
+      ],
+      "slide_l_m": 0.20130248767341974,
+      "arms": {
+        "l": {
+          "S": [
+            0.11409366875886917,
+            -0.2726919651031494,
+            1.1392762660980225
+          ],
+          "E": [
+            -0.0022973816376179457,
+            -0.32888782024383545,
+            0.9351999163627625
+          ],
+          "W": [
+            -0.09920657426118851,
+            -0.4809440076351166,
+            0.776434600353241
+          ],
+          "flex_deg": 25.856864547042505,
+          "elbow_relative_S": [
+            -0.11639104783535004,
+            -0.056195855140686035,
+            -0.20407634973526
+          ],
+          "body_side_m": -0.0901516955345869,
+          "body_front_m": 0.09261491522192955,
+          "below_own_shoulder_m": 0.20407634973526,
+          "world_elbow_delta": [
+            -0.06147000938653946,
+            0.0036315619945526123,
+            -0.030905306339263916
+          ],
+          "world_wrist_delta": [
+            -0.1088041290640831,
+            0.026555508375167847,
+            -0.03268897533416748
+          ],
+          "source_elbow_drop_m": 0.030905306339263916,
+          "source_wrist_drop_m": 0.03268897533416748,
+          "torso_carried_elbow_delta": [
+            -3.3527612686157227e-08,
+            -2.9802322387695312e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -3.5390257835388184e-08,
+            -5.960464477539063e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.012868590652942657,
+            -0.045467033982276917,
+            -0.03339529037475586
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.048601385205984116,
+            0.049098625779151917,
+            0.0024899840354919434
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.09593550115823746,
+            0.07202260196208954,
+            0.0007063150405883789
+          ],
+          "torso_carried_wrist_displacement_m": 6.931943470958023e-08,
+          "wrist_arm_residual_m": 0.11667089313041498,
+          "shoulder_displacement_m": 0.05786274403235978,
+          "humerus_relative_elbow_displacement_m": 0.06913009310907686,
+          "humerus_direction_change_source_deg": 16.45337588033253,
+          "upperarm_full_world_rotation_source_deg": 16.456978171563303,
+          "clavicle_world_rotation_source_deg": 18.443934489885557,
+          "anatomy": {
+            "supination": 87.86096163467325,
+            "extension": 18.88806765517902,
+            "deviation_radial": -5.261528795165208,
+            "palm_up": 0.34427347779273987,
+            "thumb_to_blade": 0.8640861585736275,
+            "elbow_flexion": 25.856864547042505
+          }
+        },
+        "r": {
+          "S": [
+            -0.205856591463089,
+            -0.037659015506505966,
+            1.2441989183425903
+          ],
+          "E": [
+            -0.4178176522254944,
+            -0.024840736761689186,
+            1.1642042398452759
+          ],
+          "W": [
+            -0.340078741312027,
+            -0.2470264732837677,
+            1.136637568473816
+          ],
+          "flex_deg": 108.56291486705324,
+          "elbow_relative_S": [
+            -0.2119610607624054,
+            0.01281827874481678,
+            -0.07999467849731445
+          ],
+          "body_side_m": -0.20356235839426517,
+          "body_front_m": 0.060449711978435516,
+          "below_own_shoulder_m": 0.07999467849731445,
+          "world_elbow_delta": [
+            -0.06658631563186646,
+            -0.1310977339744568,
+            -0.15315115451812744
+          ],
+          "world_wrist_delta": [
+            -0.029376178979873657,
+            -0.12125866115093231,
+            -0.15441668033599854
+          ],
+          "source_elbow_drop_m": 0.15315115451812744,
+          "source_wrist_drop_m": 0.15441668033599854,
+          "torso_carried_elbow_delta": [
+            -2.9802322387695312e-08,
+            5.21540641784668e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -2.9802322387695312e-08,
+            1.4901161193847656e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.02213194966316223,
+            -0.009450996294617653,
+            -5.960464477539062e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.044454336166381836,
+            -0.12164679914712906,
+            -0.1531505584716797
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.007244199514389038,
+            -0.111807681620121,
+            -0.15441608428955078
+          ],
+          "torso_carried_wrist_displacement_m": 3.332000937312528e-08,
+          "wrist_arm_residual_m": 0.19852237972254538,
+          "shoulder_displacement_m": 0.024065421260282067,
+          "humerus_relative_elbow_displacement_m": 0.20057224226464443,
+          "humerus_direction_change_source_deg": 52.456966146532636,
+          "upperarm_full_world_rotation_source_deg": 58.6491065553571,
+          "clavicle_world_rotation_source_deg": 7.499996354579415,
+          "anatomy": {
+            "supination": -64.11337521324094,
+            "extension": -16.98613047013654,
+            "deviation_radial": -34.869601442394114,
+            "palm_up": -0.6729548573493958,
+            "thumb_to_blade": 0.9786862954497337,
+            "elbow_flexion": 108.56291486705324
+          }
+        }
+      },
+      "event": "entry_half"
+    },
+    {
+      "t": 0.5249999999999999,
+      "tip": [
+        0.19929993152618408,
+        -0.8292690515518188,
+        0.007995843887329102
+      ],
+      "slide_l_m": 0.3396979479488957,
+      "arms": {
+        "l": {
+          "S": [
+            0.09393113851547241,
+            -0.29516100883483887,
+            1.1089231967926025
+          ],
+          "E": [
+            -0.04607274755835533,
+            -0.35229337215423584,
+            0.9205437898635864
+          ],
+          "W": [
+            -0.1684461534023285,
+            -0.4851018190383911,
+            0.7620963454246521
+          ],
+          "flex_deg": 19.901731892735114,
+          "elbow_relative_S": [
+            -0.14000388979911804,
+            -0.05713236331939697,
+            -0.1883794069290161
+          ],
+          "body_side_m": -0.1120202038437128,
+          "body_front_m": 0.10157101228833199,
+          "below_own_shoulder_m": 0.1883794069290161,
+          "world_elbow_delta": [
+            -0.10524537414312363,
+            -0.01977398991584778,
+            -0.04556143283843994
+          ],
+          "world_wrist_delta": [
+            -0.17804370820522308,
+            0.02239769697189331,
+            -0.04702723026275635
+          ],
+          "source_elbow_drop_m": 0.04556143283843994,
+          "source_wrist_drop_m": 0.04702723026275635,
+          "torso_carried_elbow_delta": [
+            -4.0978193283081055e-08,
+            -1.1920928955078125e-07,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -5.122274160385132e-08,
+            -1.1920928955078125e-07,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.03303110599517822,
+            -0.06793597340583801,
+            -0.06374835968017578
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.07221423089504242,
+            0.048162102699279785,
+            0.01818692684173584
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.14501255750656128,
+            0.09033378958702087,
+            0.016721129417419434
+          ],
+          "torso_carried_wrist_displacement_m": 1.2974831009541868e-07,
+          "wrist_arm_residual_m": 0.18550678780082544,
+          "shoulder_displacement_m": 0.09884434268216234,
+          "humerus_relative_elbow_displacement_m": 0.08868623072600001,
+          "humerus_direction_change_source_deg": 21.155378850259567,
+          "upperarm_full_world_rotation_source_deg": 21.30003343442333,
+          "clavicle_world_rotation_source_deg": 32.8300600572007,
+          "anatomy": {
+            "supination": 89.18245526702064,
+            "extension": 15.207069126960306,
+            "deviation_radial": 2.049220296083686,
+            "palm_up": 0.28765684366226196,
+            "thumb_to_blade": 0.8640842186287045,
+            "elbow_flexion": 19.901731892735114
+          }
+        },
+        "r": {
+          "S": [
+            -0.2202603667974472,
+            -0.045791517943143845,
+            1.2441991567611694
+          ],
+          "E": [
+            -0.3901277482509613,
+            -0.11187087744474411,
+            1.1090341806411743
+          ],
+          "W": [
+            -0.3458680212497711,
+            -0.3298785984516144,
+            1.027281403541565
+          ],
+          "flex_deg": 70.51620669933263,
+          "elbow_relative_S": [
+            -0.1698673814535141,
+            -0.06607936322689056,
+            -0.13516497611999512
+          ],
+          "body_side_m": -0.13702265731990337,
+          "body_front_m": 0.12019235640764236,
+          "below_own_shoulder_m": 0.13516497611999512,
+          "world_elbow_delta": [
+            -0.038896411657333374,
+            -0.21812787652015686,
+            -0.208321213722229
+          ],
+          "world_wrist_delta": [
+            -0.0351654589176178,
+            -0.204110786318779,
+            -0.2637728452682495
+          ],
+          "source_elbow_drop_m": 0.208321213722229,
+          "source_wrist_drop_m": 0.2637728452682495,
+          "torso_carried_elbow_delta": [
+            -2.9802322387695312e-08,
+            -4.470348358154297e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -2.9802322387695312e-08,
+            -7.450580596923828e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.03653572499752045,
+            -0.01758340373635292,
+            -3.5762786865234375e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.0023606568574905396,
+            -0.20054443180561066,
+            -0.20832085609436035
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            0.0013702958822250366,
+            -0.1865273118019104,
+            -0.26377248764038086
+          ],
+          "torso_carried_wrist_displacement_m": 8.024520884654677e-08,
+          "wrist_arm_residual_m": 0.33537129593072695,
+          "shoulder_displacement_m": 0.040546704532508984,
+          "humerus_relative_elbow_displacement_m": 0.2891733428110296,
+          "humerus_direction_change_source_deg": 79.1637571220912,
+          "upperarm_full_world_rotation_source_deg": 85.14277594043737,
+          "clavicle_world_rotation_source_deg": 12.653053734861434,
+          "anatomy": {
+            "supination": -75.1765874181747,
+            "extension": -5.610705653885754,
+            "deviation_radial": -33.88614194643143,
+            "palm_up": -0.6490054726600647,
+            "thumb_to_blade": 0.9787050113081932,
+            "elbow_flexion": 70.51620669933263
+          }
+        }
+      },
+      "event": "entry_three_quarters"
+    },
+    {
+      "t": 0.7,
+      "tip": [
+        0.19999998807907104,
+        -0.8299999833106995,
+        -0.060000061988830566
+      ],
+      "slide_l_m": 0.4026049753468395,
+      "arms": {
+        "l": {
+          "S": [
+            0.08369157463312149,
+            -0.3032624125480652,
+            1.0980600118637085
+          ],
+          "E": [
+            -0.06167248636484146,
+            -0.38107171654701233,
+            0.9215183258056641
+          ],
+          "W": [
+            -0.19733977317810059,
+            -0.4924872815608978,
+            0.7575064897537231
+          ],
+          "flex_deg": 8.839776079035914,
+          "elbow_relative_S": [
+            -0.14536406099796295,
+            -0.07780930399894714,
+            -0.17654168605804443
+          ],
+          "body_side_m": -0.10998517833650112,
+          "body_front_m": 0.12283426895737648,
+          "below_own_shoulder_m": 0.17654168605804443,
+          "world_elbow_delta": [
+            -0.12084510922431946,
+            -0.04855233430862427,
+            -0.044586896896362305
+          ],
+          "world_wrist_delta": [
+            -0.20693732798099518,
+            0.015012234449386597,
+            -0.0516170859336853
+          ],
+          "source_elbow_drop_m": 0.044586896896362305,
+          "source_wrist_drop_m": 0.0516170859336853,
+          "torso_carried_elbow_delta": [
+            -3.3527612686157227e-08,
+            -2.9802322387695312e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -3.5390257835388184e-08,
+            -5.960464477539063e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.04327068477869034,
+            -0.07603748142719269,
+            -0.07461154460906982
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.07757439464330673,
+            0.027485176920890808,
+            0.03002464771270752
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.16366660594940186,
+            0.09104977548122406,
+            0.02299445867538452
+          ],
+          "torso_carried_wrist_displacement_m": 6.931943470958023e-08,
+          "wrist_arm_residual_m": 0.21380537664821042,
+          "shoulder_displacement_m": 0.11498231668203913,
+          "humerus_relative_elbow_displacement_m": 0.08760537276467073,
+          "humerus_direction_change_source_deg": 20.894631256052453,
+          "upperarm_full_world_rotation_source_deg": 21.78748652422192,
+          "clavicle_world_rotation_source_deg": 38.86658796038935,
+          "anatomy": {
+            "supination": 88.27984047972058,
+            "extension": 9.845468212449129,
+            "deviation_radial": 4.489030678132415,
+            "palm_up": 0.262165367603302,
+            "thumb_to_blade": 0.864086055662483,
+            "elbow_flexion": 8.839776079035914
+          }
+        },
+        "r": {
+          "S": [
+            -0.22656592726707458,
+            -0.04991760104894638,
+            1.2441990375518799
+          ],
+          "E": [
+            -0.355800598859787,
+            -0.16189813613891602,
+            1.0950355529785156
+          ],
+          "W": [
+            -0.3446045219898224,
+            -0.36683428287506104,
+            0.9765214323997498
+          ],
+          "flex_deg": 43.23681364489522,
+          "elbow_relative_S": [
+            -0.1292346715927124,
+            -0.11198053508996964,
+            -0.14916348457336426
+          ],
+          "body_side_m": -0.0831412635743618,
+          "body_front_m": 0.14942814782261848,
+          "below_own_shoulder_m": 0.14916348457336426,
+          "world_elbow_delta": [
+            -0.004569262266159058,
+            -0.26815512776374817,
+            -0.2223198413848877
+          ],
+          "world_wrist_delta": [
+            -0.03390195965766907,
+            -0.24106647074222565,
+            -0.3145328164100647
+          ],
+          "source_elbow_drop_m": 0.2223198413848877,
+          "source_wrist_drop_m": 0.3145328164100647,
+          "torso_carried_elbow_delta": [
+            -2.9802322387695312e-08,
+            5.21540641784668e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -2.9802322387695312e-08,
+            1.4901161193847656e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.04284128546714783,
+            -0.021709581837058067,
+            -4.76837158203125e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            0.03827205300331116,
+            -0.24644561111927032,
+            -0.2223193645477295
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            0.008939355611801147,
+            -0.21935690939426422,
+            -0.3145323395729065
+          ],
+          "torso_carried_wrist_displacement_m": 3.332000937312528e-08,
+          "wrist_arm_residual_m": 0.39773519573485716,
+          "shoulder_displacement_m": 0.04802792664444238,
+          "humerus_relative_elbow_displacement_m": 0.33410490573644014,
+          "humerus_direction_change_source_deg": 94.81486922779779,
+          "upperarm_full_world_rotation_source_deg": 99.62614352172034,
+          "clavicle_world_rotation_source_deg": 14.999997477296274,
+          "anatomy": {
+            "supination": -76.2157131915216,
+            "extension": 4.183271911168408,
+            "deviation_radial": -33.689826681528494,
+            "palm_up": -0.6364266276359558,
+            "thumb_to_blade": 0.9786861836910248,
+            "elbow_flexion": 43.23681364489522
+          }
+        }
+      },
+      "event": "shove",
+      "blade_evaluated_bounds": {
+        "vertex_count": 28,
+        "minimum_xyz": [
+          -0.00918491743505001,
+          -0.8996348977088928,
+          -0.07317128777503967
+        ],
+        "maximum_xyz": [
+          0.24980105459690094,
+          -0.6582680940628052,
+          0.21509218215942383
+        ],
+        "vertices_below_ground": 8
+      }
+    },
+    {
+      "t": 1.25,
+      "tip": [
+        0.19775283336639404,
+        -0.8276593685150146,
+        0.15730273723602295
+      ],
+      "slide_l_m": 0.20130248767341974,
+      "arms": {
+        "l": {
+          "S": [
+            0.11562583595514297,
+            -0.26708200573921204,
+            1.1395052671432495
+          ],
+          "E": [
+            -0.007916992530226707,
+            -0.3337458372116089,
+            0.94292151927948
+          ],
+          "W": [
+            -0.09920653700828552,
+            -0.4809439182281494,
+            0.7764344811439514
+          ],
+          "flex_deg": 21.971525098059118,
+          "elbow_relative_S": [
+            -0.12354283034801483,
+            -0.06666383147239685,
+            -0.19658374786376953
+          ],
+          "body_side_m": -0.09329191222786903,
+          "body_front_m": 0.1048976518213749,
+          "below_own_shoulder_m": 0.19658374786376953,
+          "world_elbow_delta": [
+            -0.06708961725234985,
+            -0.0012264549732208252,
+            -0.023183703422546387
+          ],
+          "world_wrist_delta": [
+            -0.10880409181118011,
+            0.02655559778213501,
+            -0.03268909454345703
+          ],
+          "source_elbow_drop_m": 0.023183703422546387,
+          "source_wrist_drop_m": 0.03268909454345703,
+          "torso_carried_elbow_delta": [
+            -3.3527612686157227e-08,
+            -2.9802322387695312e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -3.5390257835388184e-08,
+            -5.960464477539063e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.011336423456668854,
+            -0.03985707461833954,
+            -0.03316628932952881
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.05575316399335861,
+            0.0386306494474411,
+            0.009982585906982422
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.09746763110160828,
+            0.06641273200511932,
+            0.00047719478607177734
+          ],
+          "torso_carried_wrist_displacement_m": 6.931943470958023e-08,
+          "wrist_arm_residual_m": 0.1166709148327689,
+          "shoulder_displacement_m": 0.053076394506380596,
+          "humerus_relative_elbow_displacement_m": 0.06855942233541508,
+          "humerus_direction_change_source_deg": 16.316621832770537,
+          "upperarm_full_world_rotation_source_deg": 19.66798441778765,
+          "clavicle_world_rotation_source_deg": 16.959846119255268,
+          "anatomy": {
+            "supination": 76.29854435030882,
+            "extension": 17.15547430983793,
+            "deviation_radial": -7.296111759089744,
+            "palm_up": 0.3442732095718384,
+            "thumb_to_blade": 0.8640863709151745,
+            "elbow_flexion": 21.971525098059118
+          }
+        },
+        "r": {
+          "S": [
+            -0.20585662126541138,
+            -0.03765897825360298,
+            1.2441989183425903
+          ],
+          "E": [
+            -0.417489618062973,
+            -0.024624820798635483,
+            1.163374423980713
+          ],
+          "W": [
+            -0.34007880091667175,
+            -0.2470264583826065,
+            1.1366376876831055
+          ],
+          "flex_deg": 108.56294901799909,
+          "elbow_relative_S": [
+            -0.21163299679756165,
+            0.013034157454967499,
+            -0.08082449436187744
+          ],
+          "body_side_m": -0.2033279030583799,
+          "body_front_m": 0.060134646482765675,
+          "below_own_shoulder_m": 0.08082449436187744,
+          "world_elbow_delta": [
+            -0.06625828146934509,
+            -0.13088181614875793,
+            -0.15398097038269043
+          ],
+          "world_wrist_delta": [
+            -0.029376238584518433,
+            -0.12125864624977112,
+            -0.15441656112670898
+          ],
+          "source_elbow_drop_m": 0.15398097038269043,
+          "source_wrist_drop_m": 0.15441656112670898,
+          "torso_carried_elbow_delta": [
+            -2.9802322387695312e-08,
+            5.21540641784668e-08,
+            0.0
+          ],
+          "torso_carried_wrist_delta": [
+            -2.9802322387695312e-08,
+            1.4901161193847656e-08,
+            0.0
+          ],
+          "shoulder_delta_after_torso_carry": [
+            -0.02213197946548462,
+            -0.009450959041714668,
+            -5.960464477539062e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            -0.044126272201538086,
+            -0.12143091857433319,
+            -0.15398037433624268
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -0.007244229316711426,
+            -0.11180770397186279,
+            -0.15441596508026123
+          ],
+          "torso_carried_wrist_displacement_m": 3.332000937312528e-08,
+          "wrist_arm_residual_m": 0.19852229000193913,
+          "shoulder_displacement_m": 0.02406543441210128,
+          "humerus_relative_elbow_displacement_m": 0.20100386238829737,
+          "humerus_direction_change_source_deg": 52.57847179677258,
+          "upperarm_full_world_rotation_source_deg": 58.730407827164505,
+          "clavicle_world_rotation_source_deg": 7.49999729293994,
+          "anatomy": {
+            "supination": -64.35970020777916,
+            "extension": -17.109136109700245,
+            "deviation_radial": -34.65561969084312,
+            "palm_up": -0.6729552149772644,
+            "thumb_to_blade": 0.9786864072084427,
+            "elbow_flexion": 108.56294901799909
+          }
+        }
+      },
+      "event": "recovery_half"
+    },
+    {
+      "t": 1.8,
+      "tip": [
+        0.1955055296421051,
+        -0.8253186345100403,
+        0.37460601329803467
+      ],
+      "slide_l_m": 0.0,
+      "arms": {
+        "l": {
+          "S": [
+            0.126962348818779,
+            -0.22722476720809937,
+            1.1726710796356201
+          ],
+          "E": [
+            0.05917271599173546,
+            -0.3325192630290985,
+            0.9661048054695129
+          ],
+          "W": [
+            0.009597514756023884,
+            -0.5074993371963501,
+            0.8091232180595398
+          ],
+          "flex_deg": 20.910960644496214,
+          "elbow_relative_S": [
+            -0.06778962910175323,
+            -0.10529449582099915,
+            -0.20656627416610718
+          ],
+          "body_side_m": -0.02768857404589653,
+          "body_front_m": 0.12212988175451756,
+          "below_own_shoulder_m": 0.20656627416610718,
+          "world_elbow_delta": [
+            8.940696716308594e-08,
+            1.1920928955078125e-07,
+            -4.172325134277344e-07
+          ],
+          "world_wrist_delta": [
+            -4.0978193283081055e-08,
+            1.7881393432617188e-07,
+            -3.5762786865234375e-07
+          ],
+          "source_elbow_drop_m": 4.172325134277344e-07,
+          "source_wrist_drop_m": 3.5762786865234375e-07,
+          "torso_carried_elbow_delta": [
+            1.1175870895385742e-08,
+            2.9802322387695312e-08,
+            -5.960464477539063e-08
+          ],
+          "torso_carried_wrist_delta": [
+            1.862645149230957e-08,
+            0.0,
+            -5.960464477539063e-08
+          ],
+          "shoulder_delta_after_torso_carry": [
+            5.960464477539063e-08,
+            1.043081283569336e-07,
+            -3.5762786865234375e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            1.862645149230957e-08,
+            -1.4901161193847656e-08,
+            0.0
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            -1.1920928955078125e-07,
+            7.450580596923828e-08,
+            5.960464477539063e-08
+          ],
+          "torso_carried_wrist_displacement_m": 6.244724472701628e-08,
+          "wrist_arm_residual_m": 3.5262583393452264e-07,
+          "shoulder_displacement_m": 3.7726726833498965e-07,
+          "humerus_relative_elbow_displacement_m": 2.3853496601554932e-08,
+          "humerus_direction_change_source_deg": 0.0,
+          "upperarm_full_world_rotation_source_deg": 7.636382731337756e-06,
+          "clavicle_world_rotation_source_deg": 3.5459882717420317e-06,
+          "anatomy": {
+            "supination": 82.29462178369427,
+            "extension": 20.474574520703534,
+            "deviation_radial": -20.027804233504224,
+            "palm_up": 0.42732080817222595,
+            "thumb_to_blade": 0.8640864714980125,
+            "elbow_flexion": 20.910960644496214
+          }
+        },
+        "r": {
+          "S": [
+            -0.18372458219528198,
+            -0.02820798009634018,
+            1.244199275970459
+          ],
+          "E": [
+            -0.3512312173843384,
+            0.10625694692134857,
+            1.3173551559448242
+          ],
+          "W": [
+            -0.31070244312286377,
+            -0.12576782703399658,
+            1.2910540103912354
+          ],
+          "flex_deg": 137.91423556093025,
+          "elbow_relative_S": [
+            -0.1675066351890564,
+            0.13446491956710815,
+            0.07315587997436523
+          ],
+          "body_side_m": -0.20339446142315865,
+          "body_front_m": -0.06906504929065704,
+          "below_own_shoulder_m": -0.07315587997436523,
+          "world_elbow_delta": [
+            1.1920928955078125e-07,
+            -5.21540641784668e-08,
+            -2.384185791015625e-07
+          ],
+          "world_wrist_delta": [
+            1.1920928955078125e-07,
+            -1.4901161193847656e-08,
+            -2.384185791015625e-07
+          ],
+          "source_elbow_drop_m": 2.384185791015625e-07,
+          "source_wrist_drop_m": 2.384185791015625e-07,
+          "torso_carried_elbow_delta": [
+            0.0,
+            3.725290298461914e-08,
+            -1.1920928955078125e-07
+          ],
+          "torso_carried_wrist_delta": [
+            0.0,
+            4.470348358154297e-08,
+            -1.1920928955078125e-07
+          ],
+          "shoulder_delta_after_torso_carry": [
+            2.9802322387695312e-08,
+            1.862645149230957e-08,
+            -1.1920928955078125e-07
+          ],
+          "humerus_relative_elbow_delta": [
+            8.940696716308594e-08,
+            -1.0803341865539551e-07,
+            0.0
+          ],
+          "wrist_delta_after_torso_and_shoulder_carry": [
+            8.940696716308594e-08,
+            -7.82310962677002e-08,
+            0.0
+          ],
+          "torso_carried_wrist_displacement_m": 1.2731557704981462e-07,
+          "wrist_arm_residual_m": 1.7881393432617188e-07,
+          "shoulder_displacement_m": 1.2428184835323898e-07,
+          "humerus_relative_elbow_displacement_m": 1.402313278967046e-07,
+          "humerus_direction_change_source_deg": 0.0,
+          "upperarm_full_world_rotation_source_deg": 1.9311616303293493e-05,
+          "clavicle_world_rotation_source_deg": 6.939068904846092e-06,
+          "anatomy": {
+            "supination": -20.23594269636273,
+            "extension": -11.282057939126682,
+            "deviation_radial": -33.74001500740433,
+            "palm_up": -0.698914110660553,
+            "thumb_to_blade": 0.978686660528183,
+            "elbow_flexion": 137.91423556093025
+          }
+        }
+      },
+      "event": "end"
+    }
+  ],
+  "native_compact_progression": [
+    {
+      "t": 0.0,
+      "frame": 1.0,
+      "Rfront": -0.06906505301594734,
+      "Rdown": -0.07315587997436523,
+      "Rside": -0.20339444652199745,
+      "Rflex": 137.9142287307411,
+      "Rupper_swing": 0.0,
+      "Rarm_residual": 1.7120130796843852e-07,
+      "Lslide": 0.0,
+      "tip_z": 0.37460577487945557
+    },
+    {
+      "t": 0.016666666666666666,
+      "frame": 2.0,
+      "Rfront": -0.06811399385333061,
+      "Rdown": -0.06955373287200928,
+      "Rside": -0.2049725204706192,
+      "Rflex": 137.8807437283351,
+      "Rupper_swing": 1.0216331223457678,
+      "Rarm_residual": 0.0006650349663956539,
+      "Lslide": 0.0006738340479295987,
+      "tip_z": 0.37387871742248535
+    },
+    {
+      "t": 0.03333333333333333,
+      "frame": 3.0,
+      "Rfront": -0.06604023650288582,
+      "Rdown": -0.06614327430725098,
+      "Rside": -0.206772331148386,
+      "Rflex": 137.77850945683835,
+      "Rupper_swing": 2.1086789663727474,
+      "Rarm_residual": 0.0026114137707960185,
+      "Lslide": 0.0026518630273358397,
+      "tip_z": 0.37174326181411743
+    },
+    {
+      "t": 0.05,
+      "frame": 4.0,
+      "Rfront": -0.06289181485772133,
+      "Rdown": -0.06239604949951172,
+      "Rside": -0.20890744403004646,
+      "Rflex": 137.60209933095527,
+      "Rupper_swing": 3.428112285234185,
+      "Rarm_residual": 0.005776759625346159,
+      "Lslide": 0.005868877191644892,
+      "tip_z": 0.3682704567909241
+    },
+    {
+      "t": 0.06666666666666667,
+      "frame": 5.0,
+      "Rfront": -0.05870998650789261,
+      "Rdown": -0.05775868892669678,
+      "Rside": -0.211442731320858,
+      "Rflex": 137.34096753860734,
+      "Rupper_swing": 5.108601996783779,
+      "Rarm_residual": 0.010098114416734328,
+      "Lslide": 0.010259666794282921,
+      "tip_z": 0.3635305166244507
+    },
+    {
+      "t": 0.08333333333333333,
+      "frame": 6.0,
+      "Rfront": -0.053574077785015106,
+      "Rdown": -0.0518345832824707,
+      "Rside": -0.21432215720415115,
+      "Rflex": 136.98128636181988,
+      "Rupper_swing": 7.208595310409797,
+      "Rarm_residual": 0.015510481856736032,
+      "Lslide": 0.015759022088676095,
+      "tip_z": 0.35759437084198
+    },
+    {
+      "t": 0.1,
+      "frame": 7.0,
+      "Rfront": -0.04762137681245804,
+      "Rdown": -0.04457271099090576,
+      "Rside": -0.21733977645635605,
+      "Rflex": 136.50711755416467,
+      "Rupper_swing": 9.696736748623415,
+      "Rarm_residual": 0.021950456709893634,
+      "Lslide": 0.022301733328250587,
+      "tip_z": 0.3505316972732544
+    },
+    {
+      "t": 0.11666666666666667,
+      "frame": 8.0,
+      "Rfront": -0.04103139042854309,
+      "Rdown": -0.03621816635131836,
+      "Rside": -0.22021734341979027,
+      "Rflex": 135.90143345404087,
+      "Rupper_swing": 12.479944920302524,
+      "Rarm_residual": 0.02935559031625679,
+      "Lslide": 0.02982259076643256,
+      "tip_z": 0.3424127697944641
+    },
+    {
+      "t": 0.13333333333333333,
+      "frame": 9.0,
+      "Rfront": -0.033995121717453,
+      "Rdown": -0.027231335639953613,
+      "Rside": -0.2226966992020607,
+      "Rflex": 135.14753424892777,
+      "Rupper_swing": 15.429317080336057,
+      "Rarm_residual": 0.03766054292057909,
+      "Lslide": 0.038256384656648185,
+      "tip_z": 0.33330851793289185
+    },
+    {
+      "t": 0.15,
+      "frame": 10.0,
+      "Rfront": -0.02666858583688736,
+      "Rdown": -0.017758965492248535,
+      "Rside": -0.22464297339320183,
+      "Rflex": 134.2298027112882,
+      "Rupper_swing": 18.493044536322174,
+      "Rarm_residual": 0.04680258278077375,
+      "Lslide": 0.04753790525232362,
+      "tip_z": 0.32328927516937256
+    },
+    {
+      "t": 0.16666666666666666,
+      "frame": 11.0,
+      "Rfront": -0.019191578030586243,
+      "Rdown": -0.008202433586120605,
+      "Rside": -0.22595449909567833,
+      "Rflex": 133.1348687458218,
+      "Rupper_swing": 21.575049578527246,
+      "Rarm_residual": 0.05671717198787274,
+      "Lslide": 0.05760194280688504,
+      "tip_z": 0.31242549419403076
+    },
+    {
+      "t": 0.18333333333333332,
+      "frame": 12.0,
+      "Rfront": -0.011655740439891815,
+      "Rdown": 0.0011066198348999023,
+      "Rside": -0.2266139630228281,
+      "Rflex": 131.85231972913888,
+      "Rupper_swing": 24.60379451313185,
+      "Rarm_residual": 0.06734146053492207,
+      "Lslide": 0.06838328757375862,
+      "tip_z": 0.3007870316505432
+    },
+    {
+      "t": 0.2,
+      "frame": 13.0,
+      "Rfront": -0.00411563366651535,
+      "Rdown": 0.010145425796508789,
+      "Rside": -0.22665190510451794,
+      "Rflex": 130.37480979278715,
+      "Rupper_swing": 27.57531783041738,
+      "Rarm_residual": 0.07861116988444716,
+      "Lslide": 0.07981672980637051,
+      "tip_z": 0.2884449362754822
+    },
+    {
+      "t": 0.21666666666666667,
+      "frame": 14.0,
+      "Rfront": 0.0033931583166122437,
+      "Rdown": 0.018904447555541992,
+      "Rside": -0.22610205598175526,
+      "Rflex": 128.69835010629126,
+      "Rupper_swing": 30.49036060590878,
+      "Rarm_residual": 0.09046263130089337,
+      "Lslide": 0.0918370597581469,
+      "tip_z": 0.2754693031311035
+    },
+    {
+      "t": 0.23333333333333334,
+      "frame": 15.0,
+      "Rfront": 0.010845571756362915,
+      "Rdown": 0.02739715576171875,
+      "Rside": -0.22499508410692215,
+      "Rflex": 126.82234985828805,
+      "Rupper_swing": 33.354989755136316,
+      "Rarm_residual": 0.10283154344171312,
+      "Lslide": 0.10437906768251395,
+      "tip_z": 0.2619299292564392
+    },
+    {
+      "t": 0.25,
+      "frame": 16.0,
+      "Rfront": 0.018225494772195816,
+      "Rdown": 0.03563225269317627,
+      "Rside": -0.22335896641016006,
+      "Rflex": 124.7491108225278,
+      "Rupper_swing": 36.17496995775949,
+      "Rarm_residual": 0.11565420912090484,
+      "Lslide": 0.1173775438328978,
+      "tip_z": 0.24789845943450928
+    },
+    {
+      "t": 0.26666666666666666,
+      "frame": 17.0,
+      "Rfront": 0.025523900985717773,
+      "Rdown": 0.043607473373413086,
+      "Rside": -0.22121930122375488,
+      "Rflex": 122.48356439559124,
+      "Rupper_swing": 38.95443689332072,
+      "Rarm_residual": 0.12886627843688808,
+      "Lslide": 0.1307672784627247,
+      "tip_z": 0.2334444522857666
+    },
+    {
+      "t": 0.2833333333333333,
+      "frame": 18.0,
+      "Rfront": 0.03273405507206917,
+      "Rdown": 0.05132579803466797,
+      "Rside": -0.21859815809875727,
+      "Rflex": 120.03273542703977,
+      "Rupper_swing": 41.69846539237334,
+      "Rarm_residual": 0.14240351854738875,
+      "Lslide": 0.14448306182542073,
+      "tip_z": 0.21863877773284912
+    },
+    {
+      "t": 0.3,
+      "frame": 19.0,
+      "Rfront": 0.03984890878200531,
+      "Rdown": 0.05879700183868408,
+      "Rside": -0.21551324240863323,
+      "Rflex": 117.40482014387734,
+      "Rupper_swing": 44.41310700252198,
+      "Rarm_residual": 0.15620266357519283,
+      "Lslide": 0.15845968417441206,
+      "tip_z": 0.20355099439620972
+    },
+    {
+      "t": 0.31666666666666665,
+      "frame": 20.0,
+      "Rfront": 0.046862272545695305,
+      "Rdown": 0.06602001190185547,
+      "Rside": -0.2119818078354001,
+      "Rflex": 114.61020043364245,
+      "Rupper_swing": 47.10211832781015,
+      "Rarm_residual": 0.17019789248712522,
+      "Lslide": 0.1726319357631249,
+      "tip_z": 0.18825244903564453
+    },
+    {
+      "t": 0.3333333333333333,
+      "frame": 21.0,
+      "Rfront": 0.05376250296831131,
+      "Rdown": 0.07300817966461182,
+      "Rside": -0.20801535388454795,
+      "Rflex": 111.65910108952255,
+      "Rupper_swing": 49.77114110449228,
+      "Rarm_residual": 0.18432603561320543,
+      "Lslide": 0.18693460684498542,
+      "tip_z": 0.17281293869018555
+    },
+    {
+      "t": 0.35,
+      "frame": 22.0,
+      "Rfront": 0.060449711978435516,
+      "Rdown": 0.07999467849731445,
+      "Rside": -0.20356235839426517,
+      "Rflex": 108.56291486705324,
+      "Rupper_swing": 52.456966146532636,
+      "Rarm_residual": 0.19852237972254538,
+      "Lslide": 0.20130248767341974,
+      "tip_z": 0.15730297565460205
+    },
+    {
+      "t": 0.36666666666666664,
+      "frame": 23.0,
+      "Rfront": 0.06693830573931336,
+      "Rdown": 0.08685493469238281,
+      "Rside": -0.19866171316243708,
+      "Rflex": 105.33343067274195,
+      "Rupper_swing": 55.14168811302204,
+      "Rarm_residual": 0.21272177969967204,
+      "Lslide": 0.21567036850185414,
+      "tip_z": 0.14179301261901855
+    },
+    {
+      "t": 0.38333333333333336,
+      "frame": 24.0,
+      "Rfront": 0.07325818366371095,
+      "Rdown": 0.09346282482147217,
+      "Rside": -0.19336202088743448,
+      "Rflex": 101.98247839423118,
+      "Rupper_swing": 57.80854913483186,
+      "Rarm_residual": 0.22686013426521617,
+      "Lslide": 0.22997303958371465,
+      "tip_z": 0.12635374069213867
+    },
+    {
+      "t": 0.4,
+      "frame": 25.0,
+      "Rfront": 0.07942701410502195,
+      "Rdown": 0.09974825382232666,
+      "Rside": -0.18770339083857834,
+      "Rflex": 98.52231822108105,
+      "Rupper_swing": 60.44929834344472,
+      "Rarm_residual": 0.24087285299550928,
+      "Lslide": 0.24414529117242745,
+      "tip_z": 0.11105453968048096
+    },
+    {
+      "t": 0.4166666666666667,
+      "frame": 26.0,
+      "Rfront": 0.08544465713202953,
+      "Rdown": 0.10568857192993164,
+      "Rside": -0.18171479599550366,
+      "Rflex": 94.96566796552617,
+      "Rupper_swing": 63.062009625514676,
+      "Rarm_residual": 0.25469528553660586,
+      "Lslide": 0.25812191352141883,
+      "tip_z": 0.09596705436706543
+    },
+    {
+      "t": 0.43333333333333335,
+      "frame": 27.0,
+      "Rfront": 0.09129425510764122,
+      "Rdown": 0.11128842830657959,
+      "Rside": -0.17541729658842087,
+      "Rflex": 91.32572355304296,
+      "Rupper_swing": 65.64752992449881,
+      "Rarm_residual": 0.26826226960310673,
+      "Lslide": 0.27183769688411485,
+      "tip_z": 0.08116090297698975
+    },
+    {
+      "t": 0.45,
+      "frame": 28.0,
+      "Rfront": 0.09697495773434639,
+      "Rdown": 0.11652243137359619,
+      "Rside": -0.16884703654795885,
+      "Rflex": 87.61622049405236,
+      "Rupper_swing": 68.20171331557093,
+      "Rarm_residual": 0.2815096113530958,
+      "Lslide": 0.28522743151394175,
+      "tip_z": 0.06670701503753662
+    },
+    {
+      "t": 0.4666666666666667,
+      "frame": 29.0,
+      "Rfront": 0.10248569026589394,
+      "Rdown": 0.12136387825012207,
+      "Rside": -0.16204472351819277,
+      "Rflex": 83.85243792172767,
+      "Rupper_swing": 70.71908198701668,
+      "Rarm_residual": 0.2943720405284571,
+      "Lslide": 0.2982259076643255,
+      "tip_z": 0.052675604820251465
+    },
+    {
+      "t": 0.48333333333333334,
+      "frame": 30.0,
+      "Rfront": 0.10779676213860512,
+      "Rdown": 0.12583351135253906,
+      "Rside": -0.15503817796707153,
+      "Rflex": 80.05082293159028,
+      "Rupper_swing": 73.19894608972989,
+      "Rarm_residual": 0.3067849455148004,
+      "Lslide": 0.3107679155886926,
+      "tip_z": 0.039136528968811035
+    },
+    {
+      "t": 0.5,
+      "frame": 31.0,
+      "Rfront": 0.11291814967989922,
+      "Rdown": 0.1298842430114746,
+      "Rside": -0.1478869989514351,
+      "Rflex": 76.2299809589393,
+      "Rupper_swing": 75.63032267952518,
+      "Rarm_residual": 0.31868341967634045,
+      "Lslide": 0.3227882455404689,
+      "tip_z": 0.02616095542907715
+    },
+    {
+      "t": 0.5166666666666667,
+      "frame": 32.0,
+      "Rfront": 0.1178210899233818,
+      "Rdown": 0.13353180885314941,
+      "Rside": -0.14063574187457561,
+      "Rflex": 72.41158419401117,
+      "Rupper_swing": 78.00797300130915,
+      "Rarm_residual": 0.33000247380418113,
+      "Lslide": 0.334221687773081,
+      "tip_z": 0.013818621635437012
+    },
+    {
+      "t": 0.5333333333333333,
+      "frame": 33.0,
+      "Rfront": 0.12249471992254257,
+      "Rdown": 0.13676142692565918,
+      "Rside": -0.13335056230425835,
+      "Rflex": 68.62082237446492,
+      "Rupper_swing": 80.32024475235775,
+      "Rarm_residual": 0.3406776895614513,
+      "Lslide": 0.3450030325399545,
+      "tip_z": 0.002180337905883789
+    },
+    {
+      "t": 0.55,
+      "frame": 34.0,
+      "Rfront": 0.1269134245812893,
+      "Rdown": 0.13958072662353516,
+      "Rside": -0.1260995790362358,
+      "Rflex": 64.88789859681034,
+      "Rupper_swing": 82.55543781862276,
+      "Rarm_residual": 0.35064402679454243,
+      "Lslide": 0.35506707009451594,
+      "tip_z": -0.00868380069732666
+    },
+    {
+      "t": 0.5666666666666667,
+      "frame": 35.0,
+      "Rfront": 0.13104869797825813,
+      "Rdown": 0.14199864864349365,
+      "Rside": -0.11896901950240135,
+      "Rflex": 61.24988029767309,
+      "Rupper_swing": 84.69724853855537,
+      "Rarm_residual": 0.35983656637857825,
+      "Lslide": 0.3643485906901914,
+      "tip_z": -0.018703103065490723
+    },
+    {
+      "t": 0.5833333333333334,
+      "frame": 36.0,
+      "Rfront": 0.13488036021590233,
+      "Rdown": 0.14401185512542725,
+      "Rside": -0.11206631548702717,
+      "Rflex": 57.75168963122434,
+      "Rupper_swing": 86.72362223132558,
+      "Rarm_residual": 0.36818997269177156,
+      "Lslide": 0.37278238458040686,
+      "tip_z": -0.02780747413635254
+    },
+    {
+      "t": 0.6,
+      "frame": 37.0,
+      "Rfront": 0.13836566731333733,
+      "Rdown": 0.14564859867095947,
+      "Rside": -0.10550998151302338,
+      "Rflex": 54.44836426179606,
+      "Rupper_swing": 88.6102092725423,
+      "Rarm_residual": 0.3756398944685586,
+      "Lslide": 0.38030324201858884,
+      "tip_z": -0.03592550754547119
+    },
+    {
+      "t": 0.6166666666666667,
+      "frame": 38.0,
+      "Rfront": 0.14146295934915543,
+      "Rdown": 0.1469336748123169,
+      "Rside": -0.09944703802466393,
+      "Rflex": 51.4072635149829,
+      "Rupper_swing": 90.32517415048413,
+      "Rarm_residual": 0.38212157670027164,
+      "Lslide": 0.3868459532581634,
+      "tip_z": -0.04298830032348633
+    },
+    {
+      "t": 0.6333333333333333,
+      "frame": 39.0,
+      "Rfront": 0.14412688463926315,
+      "Rdown": 0.1478952169418335,
+      "Rside": -0.09405002370476723,
+      "Rflex": 48.70850550974913,
+      "Rupper_swing": 91.82996044728633,
+      "Rarm_residual": 0.3875697765045206,
+      "Lslide": 0.3923453085525566,
+      "tip_z": -0.048925161361694336
+    },
+    {
+      "t": 0.65,
+      "frame": 40.0,
+      "Rfront": 0.14630862697958946,
+      "Rdown": 0.148565411567688,
+      "Rside": -0.08951577171683311,
+      "Rflex": 46.44399727156642,
+      "Rupper_swing": 93.07956404650767,
+      "Rarm_residual": 0.3919202304389618,
+      "Lslide": 0.39673609815519456,
+      "tip_z": -0.05366480350494385
+    },
+    {
+      "t": 0.6666666666666666,
+      "frame": 41.0,
+      "Rfront": 0.14795589074492455,
+      "Rdown": 0.14897823333740234,
+      "Rside": -0.08605487644672394,
+      "Rflex": 44.71382839253215,
+      "Rupper_swing": 94.02487588801577,
+      "Rarm_residual": 0.3951074884825183,
+      "Lslide": 0.39995311231950365,
+      "tip_z": -0.05713772773742676
+    },
+    {
+      "t": 0.6833333333333333,
+      "frame": 42.0,
+      "Rfront": 0.1490143947303295,
+      "Rdown": 0.14916777610778809,
+      "Rside": -0.08387302234768867,
+      "Rflex": 43.616613143882944,
+      "Rupper_swing": 94.61713525132592,
+      "Rarm_residual": 0.39706756980903846,
+      "Lslide": 0.40193114129890994,
+      "tip_z": -0.0592728853225708
+    },
+    {
+      "t": 0.7,
+      "frame": 43.0,
+      "Rfront": 0.14942814782261848,
+      "Rdown": 0.14916348457336426,
+      "Rside": -0.0831412635743618,
+      "Rflex": 43.23681364489522,
+      "Rupper_swing": 94.81486922779779,
+      "Rarm_residual": 0.39773519573485716,
+      "Lslide": 0.4026049753468395,
+      "tip_z": -0.060000061988830566
+    },
+    {
+      "t": 0.7166666666666667,
+      "frame": 44.0,
+      "Rfront": 0.14935320988297462,
+      "Rdown": 0.1490464210510254,
+      "Rside": -0.08348507434129715,
+      "Rflex": 43.39198188245956,
+      "Rupper_swing": 94.72144590033035,
+      "Rarm_residual": 0.39746323293121494,
+      "Lslide": 0.40233049996224984,
+      "tip_z": -0.059703826904296875
+    },
+    {
+      "t": 0.7333333333333333,
+      "frame": 45.0,
+      "Rfront": 0.1489774025976658,
+      "Rdown": 0.1488947868347168,
+      "Rside": -0.08442196249961853,
+      "Rflex": 43.84792433031461,
+      "Rupper_swing": 94.46736286320588,
+      "Rarm_residual": 0.3966585690386157,
+      "Lslide": 0.401518276885403,
+      "tip_z": -0.05882680416107178
+    },
+    {
+      "t": 0.75,
+      "frame": 46.0,
+      "Rfront": 0.1483176350593567,
+      "Rdown": 0.148698091506958,
+      "Rside": -0.08591702952980995,
+      "Rflex": 44.586527326781436,
+      "Rupper_swing": 94.06115785288688,
+      "Rarm_residual": 0.39533758679897335,
+      "Lslide": 0.4001851107316819,
+      "tip_z": -0.0573878288269043
+    },
+    {
+      "t": 0.7666666666666667,
+      "frame": 47.0,
+      "Rfront": 0.14739810675382614,
+      "Rdown": 0.1484358310699463,
+      "Rside": -0.08792929723858833,
+      "Rflex": 45.58522392684236,
+      "Rupper_swing": 93.51251607761644,
+      "Rarm_residual": 0.39351709292180426,
+      "Lslide": 0.3983478061164697,
+      "tip_z": -0.0554041862487793
+    },
+    {
+      "t": 0.7833333333333333,
+      "frame": 48.0,
+      "Rfront": 0.14623913913965225,
+      "Rdown": 0.14809191226959229,
+      "Rside": -0.09040961042046547,
+      "Rflex": 46.818988317378455,
+      "Rupper_swing": 92.83304885898356,
+      "Rarm_residual": 0.39121372219647715,
+      "Lslide": 0.39602316765514933,
+      "tip_z": -0.05289506912231445
+    },
+    {
+      "t": 0.8,
+      "frame": 49.0,
+      "Rfront": 0.14485039189457893,
+      "Rdown": 0.14766299724578857,
+      "Rside": -0.09330035001039505,
+      "Rflex": 48.26155159084183,
+      "Rupper_swing": 92.03644389608498,
+      "Rarm_residual": 0.3884443512400684,
+      "Lslide": 0.3932279999631039,
+      "tip_z": -0.04987788200378418
+    },
+    {
+      "t": 0.8166666666666667,
+      "frame": 50.0,
+      "Rfront": 0.14325524121522903,
+      "Rdown": 0.14712762832641602,
+      "Rside": -0.09655215963721275,
+      "Rflex": 49.88713661330485,
+      "Rupper_swing": 91.13395734067285,
+      "Rarm_residual": 0.38522540813219824,
+      "Lslide": 0.3899791076557165,
+      "tip_z": -0.04637038707733154
+    },
+    {
+      "t": 0.8333333333333334,
+      "frame": 51.0,
+      "Rfront": 0.14145874604582787,
+      "Rdown": 0.14648854732513428,
+      "Rside": -0.10010776668787003,
+      "Rflex": 51.670949798080414,
+      "Rupper_swing": 90.13907881635797,
+      "Rarm_residual": 0.38157406547313644,
+      "Lslide": 0.38629329534837,
+      "tip_z": -0.04239213466644287
+    },
+    {
+      "t": 0.85,
+      "frame": 52.0,
+      "Rfront": 0.139490008354187,
+      "Rdown": 0.14571523666381836,
+      "Rside": -0.10392608866095543,
+      "Rflex": 53.58990510577384,
+      "Rupper_swing": 89.06061243698046,
+      "Rarm_residual": 0.3775067189621098,
+      "Lslide": 0.38218736765644756,
+      "tip_z": -0.03795969486236572
+    },
+    {
+      "t": 0.8666666666666667,
+      "frame": 53.0,
+      "Rfront": 0.13735578581690788,
+      "Rdown": 0.1448071002960205,
+      "Rside": -0.10795975849032402,
+      "Rflex": 55.62312947828157,
+      "Rupper_swing": 87.90932941086146,
+      "Rarm_residual": 0.37303949300092876,
+      "Lslide": 0.37767812919533217,
+      "tip_z": -0.03309190273284912
+    },
+    {
+      "t": 0.8833333333333333,
+      "frame": 54.0,
+      "Rfront": 0.13506701588630676,
+      "Rdown": 0.14375829696655273,
+      "Rside": -0.11216714978218079,
+      "Rflex": 57.75173061235937,
+      "Rupper_swing": 86.69445732356962,
+      "Rarm_residual": 0.3681900677046787,
+      "Lslide": 0.3727823845804069,
+      "tip_z": -0.02780735492706299
+    },
+    {
+      "t": 0.9,
+      "frame": 55.0,
+      "Rfront": 0.13262904807925224,
+      "Rdown": 0.142569899559021,
+      "Rside": -0.11650889553129673,
+      "Rflex": 59.958933563405665,
+      "Rupper_swing": 85.4246910059184,
+      "Rarm_residual": 0.3629744181539892,
+      "Lslide": 0.3675169384270548,
+      "tip_z": -0.022123098373413086
+    },
+    {
+      "t": 0.9166666666666666,
+      "frame": 56.0,
+      "Rfront": 0.1300651840865612,
+      "Rdown": 0.14121830463409424,
+      "Rside": -0.1209604237228632,
+      "Rflex": 62.230299311515054,
+      "Rupper_swing": 84.1046066846517,
+      "Rarm_residual": 0.3574098029013118,
+      "Lslide": 0.3618985953506589,
+      "tip_z": -0.01605808734893799
+    },
+    {
+      "t": 0.9333333333333333,
+      "frame": 57.0,
+      "Rfront": 0.1273764632642269,
+      "Rdown": 0.1397104263305664,
+      "Rside": -0.12548773735761642,
+      "Rflex": 64.5527685349945,
+      "Rupper_swing": 82.7415877942623,
+      "Rarm_residual": 0.3515124629758047,
+      "Lslide": 0.35594415996660217,
+      "tip_z": -0.009630441665649414
+    },
+    {
+      "t": 0.95,
+      "frame": 58.0,
+      "Rfront": 0.1245868019759655,
+      "Rdown": 0.13802075386047363,
+      "Rside": -0.1300747413188219,
+      "Rflex": 66.9149211575517,
+      "Rupper_swing": 81.337956599068,
+      "Rarm_residual": 0.34529966043534444,
+      "Lslide": 0.34967043689026783,
+      "tip_z": -0.0028585195541381836
+    },
+    {
+      "t": 0.9666666666666667,
+      "frame": 59.0,
+      "Rfront": 0.12168913334608078,
+      "Rdown": 0.13616693019866943,
+      "Rside": -0.1346895955502987,
+      "Rflex": 69.30673046148512,
+      "Rupper_swing": 79.90064574107636,
+      "Rarm_residual": 0.3387875130044071,
+      "Lslide": 0.3430942307370387,
+      "tip_z": 0.00424039363861084
+    },
+    {
+      "t": 0.9833333333333333,
+      "frame": 60.0,
+      "Rfront": 0.11867791786789894,
+      "Rdown": 0.13416588306427002,
+      "Rside": -0.13930554874241352,
+      "Rflex": 71.71944697446793,
+      "Rupper_swing": 78.43549503202776,
+      "Rarm_residual": 0.3319934662189358,
+      "Lslide": 0.3362323461222979,
+      "tip_z": 0.011647939682006836
+    },
+    {
+      "t": 1.0,
+      "frame": 61.0,
+      "Rfront": 0.11558127030730247,
+      "Rdown": 0.13198423385620117,
+      "Rside": -0.14391689002513885,
+      "Rflex": 74.14544137519725,
+      "Rupper_swing": 76.94186926432937,
+      "Rarm_residual": 0.3249332932140229,
+      "Lslide": 0.3291015876614285,
+      "tip_z": 0.019345402717590332
+    },
+    {
+      "t": 1.0166666666666666,
+      "frame": 62.0,
+      "Rfront": 0.11238621547818184,
+      "Rdown": 0.12965059280395508,
+      "Rside": -0.14849625900387764,
+      "Rflex": 76.57752147447705,
+      "Rupper_swing": 75.42606587239595,
+      "Rarm_residual": 0.31762495963887993,
+      "Lslide": 0.3217187599698136,
+      "tip_z": 0.027315258979797363
+    },
+    {
+      "t": 1.0333333333333334,
+      "frame": 63.0,
+      "Rfront": 0.10911334306001663,
+      "Rdown": 0.12713968753814697,
+      "Rside": -0.15303842723369598,
+      "Rflex": 79.00977915867527,
+      "Rupper_swing": 73.88723791277042,
+      "Rarm_residual": 0.31008367399470466,
+      "Lslide": 0.314100667662836,
+      "tip_z": 0.035538554191589355
+    },
+    {
+      "t": 1.05,
+      "frame": 64.0,
+      "Rfront": 0.10576746612787247,
+      "Rdown": 0.12445199489593506,
+      "Rside": -0.157530652359128,
+      "Rflex": 81.43651805002412,
+      "Rupper_swing": 72.32725685728535,
+      "Rarm_residual": 0.3023270676089432,
+      "Lslide": 0.30626411535587894,
+      "tip_z": 0.043998122215270996
+    },
+    {
+      "t": 1.0666666666666667,
+      "frame": 65.0,
+      "Rfront": 0.10233330726623535,
+      "Rdown": 0.12162089347839355,
+      "Rside": -0.16194829251617193,
+      "Rflex": 83.85247890286269,
+      "Rupper_swing": 70.75196251768112,
+      "Rarm_residual": 0.29437183923413934,
+      "Lslide": 0.2982259076643255,
+      "tip_z": 0.052675604820251465
+    },
+    {
+      "t": 1.0833333333333333,
+      "frame": 66.0,
+      "Rfront": 0.09882739931344986,
+      "Rdown": 0.11862730979919434,
+      "Rside": -0.16628792695701122,
+      "Rflex": 86.25306499987956,
+      "Rupper_swing": 69.16021425236633,
+      "Rarm_residual": 0.2862347164655559,
+      "Lslide": 0.2900028492035586,
+      "tip_z": 0.06155216693878174
+    },
+    {
+      "t": 1.1,
+      "frame": 67.0,
+      "Rfront": 0.09525206126272678,
+      "Rdown": 0.11547422409057617,
+      "Rside": -0.17053963523358107,
+      "Rflex": 88.63391868038427,
+      "Rupper_swing": 67.55317319349989,
+      "Rarm_residual": 0.2779321571821421,
+      "Lslide": 0.2816117445889613,
+      "tip_z": 0.0706104040145874
+    },
+    {
+      "t": 1.1166666666666667,
+      "frame": 68.0,
+      "Rfront": 0.09161005169153214,
+      "Rdown": 0.11216437816619873,
+      "Rside": -0.17469321098178625,
+      "Rflex": 90.99104428371234,
+      "Rupper_swing": 65.93200047324068,
+      "Rarm_residual": 0.269480798584752,
+      "Lslide": 0.2730693984359167,
+      "tip_z": 0.07983148097991943
+    },
+    {
+      "t": 1.1333333333333333,
+      "frame": 69.0,
+      "Rfront": 0.08790312334895134,
+      "Rdown": 0.10870134830474854,
+      "Rside": -0.1787399696186185,
+      "Rflex": 93.3206373944961,
+      "Rupper_swing": 64.29752254447828,
+      "Rarm_residual": 0.26089732416174993,
+      "Lslide": 0.26439261535980774,
+      "tip_z": 0.08919763565063477
+    },
+    {
+      "t": 1.15,
+      "frame": 70.0,
+      "Rfront": 0.08412976283580065,
+      "Rdown": 0.10509622097015381,
+      "Rside": -0.18266882235184312,
+      "Rflex": 95.61890725774619,
+      "Rupper_swing": 62.6515630677211,
+      "Rarm_residual": 0.25219920181646416,
+      "Lslide": 0.25559819997601757,
+      "tip_z": 0.09869170188903809
+    },
+    {
+      "t": 1.1666666666666667,
+      "frame": 71.0,
+      "Rfront": 0.08029420301318169,
+      "Rdown": 0.10134732723236084,
+      "Rside": -0.18647386552765965,
+      "Rflex": 97.88242511849924,
+      "Rupper_swing": 60.99396494861821,
+      "Rarm_residual": 0.2434021682144176,
+      "Lslide": 0.24670295689992908,
+      "tip_z": 0.10829389095306396
+    },
+    {
+      "t": 1.1833333333333333,
+      "frame": 72.0,
+      "Rfront": 0.07638488244265318,
+      "Rdown": 0.09748685359954834,
+      "Rside": -0.1901385602541268,
+      "Rflex": 100.10784418406196,
+      "Rupper_swing": 59.329133659184286,
+      "Rarm_residual": 0.23452325145556863,
+      "Lslide": 0.23772369074692548,
+      "tip_z": 0.11798703670501709
+    },
+    {
+      "t": 1.2,
+      "frame": 73.0,
+      "Rfront": 0.07241863675881177,
+      "Rdown": 0.09348773956298828,
+      "Rside": -0.19366639474174008,
+      "Rflex": 102.29169471833599,
+      "Rupper_swing": 57.65323063310577,
+      "Rarm_residual": 0.2255793104498802,
+      "Lslide": 0.2286772061323897,
+      "tip_z": 0.12775230407714844
+    },
+    {
+      "t": 1.2166666666666666,
+      "frame": 74.0,
+      "Rfront": 0.06837333482690156,
+      "Rdown": 0.08940577507019043,
+      "Rside": -0.1970347558381036,
+      "Rflex": 104.43110121168074,
+      "Rupper_swing": 55.97369736148339,
+      "Rarm_residual": 0.21658619600111587,
+      "Lslide": 0.21958030767170486,
+      "tip_z": 0.13757216930389404
+    },
+    {
+      "t": 1.2333333333333334,
+      "frame": 75.0,
+      "Rfront": 0.06428383570164442,
+      "Rdown": 0.08517110347747803,
+      "Rside": -0.20026096981018782,
+      "Rflex": 106.52250513553865,
+      "Rupper_swing": 54.28039442849426,
+      "Rarm_residual": 0.20756207983604194,
+      "Lslide": 0.2104497999802537,
+      "tip_z": 0.14742839336395264
+    },
+    {
+      "t": 1.25,
+      "frame": 76.0,
+      "Rfront": 0.060134646482765675,
+      "Rdown": 0.08082449436187744,
+      "Rside": -0.2033279030583799,
+      "Rflex": 108.56294901799909,
+      "Rupper_swing": 52.57847179677258,
+      "Rarm_residual": 0.19852229000193913,
+      "Lslide": 0.20130248767341974,
+      "tip_z": 0.15730273723602295
+    },
+    {
+      "t": 1.2666666666666666,
+      "frame": 77.0,
+      "Rfront": 0.05592294782400131,
+      "Rdown": 0.07638180255889893,
+      "Rside": -0.20622677961364388,
+      "Rflex": 110.54942074563809,
+      "Rupper_swing": 50.86970531550254,
+      "Rarm_residual": 0.18948384701359455,
+      "Lslide": 0.19215517536658575,
+      "tip_z": 0.16717731952667236
+    },
+    {
+      "t": 1.2833333333333334,
+      "frame": 78.0,
+      "Rfront": 0.05163898505270481,
+      "Rdown": 0.07188212871551514,
+      "Rside": -0.20894339960068464,
+      "Rflex": 112.47868963897822,
+      "Rupper_swing": 49.15943277752052,
+      "Rarm_residual": 0.18046382991139415,
+      "Lslide": 0.18302466767513467,
+      "tip_z": 0.17703378200531006
+    },
+    {
+      "t": 1.3,
+      "frame": 79.0,
+      "Rfront": 0.04731197655200958,
+      "Rdown": 0.06724965572357178,
+      "Rside": -0.2114948695525527,
+      "Rflex": 114.34818071670242,
+      "Rupper_swing": 47.435479370630965,
+      "Rarm_residual": 0.17147808292186423,
+      "Lslide": 0.17392776921444977,
+      "tip_z": 0.18685364723205566
+    },
+    {
+      "t": 1.3166666666666667,
+      "frame": 80.0,
+      "Rfront": 0.042928850278258324,
+      "Rdown": 0.06252944469451904,
+      "Rside": -0.2138649197295308,
+      "Rflex": 116.15460865781988,
+      "Rupper_swing": 45.70384200092514,
+      "Rarm_residual": 0.16254384314506823,
+      "Lslide": 0.16488128459991402,
+      "tip_z": 0.1966189742088318
+    },
+    {
+      "t": 1.3333333333333333,
+      "frame": 81.0,
+      "Rfront": 0.03847908228635788,
+      "Rdown": 0.05777132511138916,
+      "Rside": -0.216038903221488,
+      "Rflex": 117.89535066968932,
+      "Rupper_swing": 43.971630895329035,
+      "Rarm_residual": 0.15367733770375067,
+      "Lslide": 0.15590201844691043,
+      "tip_z": 0.20631176233291626
+    },
+    {
+      "t": 1.35,
+      "frame": 82.0,
+      "Rfront": 0.03398258611559868,
+      "Rdown": 0.05291938781738281,
+      "Rside": -0.21802678611129522,
+      "Rflex": 119.56767467664275,
+      "Rupper_swing": 42.22933160032883,
+      "Rarm_residual": 0.14489530229928954,
+      "Lslide": 0.14700677537082193,
+      "tip_z": 0.2159143090248108
+    },
+    {
+      "t": 1.3666666666666667,
+      "frame": 83.0,
+      "Rfront": 0.029437534511089325,
+      "Rdown": 0.0479886531829834,
+      "Rside": -0.21982161700725555,
+      "Rflex": 121.16914913133564,
+      "Rupper_swing": 40.478330644326014,
+      "Rarm_residual": 0.13621406110277146,
+      "Lslide": 0.1382123599870317,
+      "tip_z": 0.22540783882141113
+    },
+    {
+      "t": 1.3833333333333333,
+      "frame": 84.0,
+      "Rfront": 0.024838682264089584,
+      "Rdown": 0.04302191734313965,
+      "Rside": -0.22141162678599358,
+      "Rflex": 122.69736980718015,
+      "Rupper_swing": 38.72498351834331,
+      "Rarm_residual": 0.12765087517169768,
+      "Lslide": 0.1295355769109227,
+      "tip_z": 0.23477381467819214
+    },
+    {
+      "t": 1.4,
+      "frame": 85.0,
+      "Rfront": 0.020189467817544937,
+      "Rdown": 0.03803575038909912,
+      "Rside": -0.22279274463653564,
+      "Rflex": 124.15012713797978,
+      "Rupper_swing": 36.97162614707685,
+      "Rarm_residual": 0.11922174947090626,
+      "Lslide": 0.12099323075787821,
+      "tip_z": 0.24399518966674805
+    },
+    {
+      "t": 1.4166666666666667,
+      "frame": 86.0,
+      "Rfront": 0.015499789267778397,
+      "Rdown": 0.0330122709274292,
+      "Rside": -0.22396655939519405,
+      "Rflex": 125.5255974632261,
+      "Rupper_swing": 35.214751228387826,
+      "Rarm_residual": 0.1109428012919841,
+      "Lslide": 0.11260212614328079,
+      "tip_z": 0.25305354595184326
+    },
+    {
+      "t": 1.4333333333333333,
+      "frame": 87.0,
+      "Rfront": 0.010777167975902557,
+      "Rdown": 0.02794170379638672,
+      "Rside": -0.22493131645023823,
+      "Rflex": 126.82239766961224,
+      "Rupper_swing": 33.45214236589058,
+      "Rarm_residual": 0.1028314187694126,
+      "Lslide": 0.10437906768251391,
+      "tip_z": 0.2619302272796631
+    },
+    {
+      "t": 1.45,
+      "frame": 88.0,
+      "Rfront": 0.006110049784183502,
+      "Rdown": 0.022028446197509766,
+      "Rside": -0.22576184943318367,
+      "Rflex": 128.03920270043918,
+      "Rupper_swing": 31.538555586884787,
+      "Rarm_residual": 0.0949040273235205,
+      "Lslide": 0.09634085999096047,
+      "tip_z": 0.2706072926521301
+    },
+    {
+      "t": 1.4666666666666666,
+      "frame": 89.0,
+      "Rfront": 0.0013500005006790161,
+      "Rdown": 0.016542673110961914,
+      "Rside": -0.226308548822999,
+      "Rflex": 129.17539100849245,
+      "Rupper_swing": 29.700623398220642,
+      "Rarm_residual": 0.08717633323941879,
+      "Lslide": 0.08850430768400348,
+      "tip_z": 0.2790667414665222
+    },
+    {
+      "t": 1.4833333333333334,
+      "frame": 90.0,
+      "Rfront": -0.0034311488270759583,
+      "Rdown": 0.01095426082611084,
+      "Rside": -0.2266258280724287,
+      "Rflex": 130.23060400884066,
+      "Rupper_swing": 27.842820481713638,
+      "Rarm_residual": 0.07966535708869342,
+      "Lslide": 0.0808862153770259,
+      "tip_z": 0.28729045391082764
+    },
+    {
+      "t": 1.5,
+      "frame": 91.0,
+      "Rfront": -0.008225932717323303,
+      "Rdown": 0.005247592926025391,
+      "Rside": -0.22670665569603443,
+      "Rflex": 131.20515930528018,
+      "Rupper_swing": 25.961323638975855,
+      "Rarm_residual": 0.07238771038955866,
+      "Lslide": 0.07350338768541105,
+      "tip_z": 0.29525983333587646
+    },
+    {
+      "t": 1.5166666666666666,
+      "frame": 92.0,
+      "Rfront": -0.013027578592300415,
+      "Rdown": -0.0005667209625244141,
+      "Rside": -0.22654125653207302,
+      "Rflex": 132.09983895447098,
+      "Rupper_swing": 24.057235945558258,
+      "Rarm_residual": 0.06535978617766519,
+      "Lslide": 0.06637262922454162,
+      "tip_z": 0.3029577136039734
+    },
+    {
+      "t": 1.5333333333333334,
+      "frame": 93.0,
+      "Rfront": -0.017823874950408936,
+      "Rdown": -0.006488680839538574,
+      "Rside": -0.22612203285098076,
+      "Rflex": 132.91587580555824,
+      "Rupper_swing": 22.130270533515706,
+      "Rarm_residual": 0.05859786207949231,
+      "Lslide": 0.0595107446098008,
+      "tip_z": 0.3103650212287903
+    },
+    {
+      "t": 1.55,
+      "frame": 94.0,
+      "Rfront": -0.02260132133960724,
+      "Rdown": -0.01250922679901123,
+      "Rside": -0.22544094547629356,
+      "Rflex": 133.65525744359047,
+      "Rupper_swing": 20.181993223715416,
+      "Rarm_residual": 0.052119106659946055,
+      "Lslide": 0.05293453845657162,
+      "tip_z": 0.3174636960029602
+    },
+    {
+      "t": 1.5666666666666667,
+      "frame": 95.0,
+      "Rfront": -0.02734273672103882,
+      "Rdown": -0.01864016056060791,
+      "Rside": -0.22449059784412384,
+      "Rflex": 134.32032662345296,
+      "Rupper_swing": 18.21027811977823,
+      "Rarm_residual": 0.04593838685166061,
+      "Lslide": 0.046660815380237336,
+      "tip_z": 0.32423585653305054
+    },
+    {
+      "t": 1.5833333333333333,
+      "frame": 96.0,
+      "Rfront": -0.03202611207962036,
+      "Rdown": -0.024846196174621582,
+      "Rside": -0.22326654940843582,
+      "Rflex": 134.9140647227184,
+      "Rupper_swing": 16.22305336378324,
+      "Rarm_residual": 0.04007374201846115,
+      "Lslide": 0.04070637999618048,
+      "tip_z": 0.33066368103027344
+    },
+    {
+      "t": 1.6,
+      "frame": 97.0,
+      "Rfront": -0.036625221371650696,
+      "Rdown": -0.03112316131591797,
+      "Rside": -0.22176771983504295,
+      "Rflex": 135.439893666161,
+      "Rupper_swing": 14.222855517233453,
+      "Rarm_residual": 0.034540498477024534,
+      "Lslide": 0.03508803691978466,
+      "tip_z": 0.336728572845459
+    },
+    {
+      "t": 1.6166666666666667,
+      "frame": 98.0,
+      "Rfront": -0.04110827296972275,
+      "Rdown": -0.03744029998779297,
+      "Rside": -0.21999846026301384,
+      "Rflex": 135.9014471144192,
+      "Rupper_swing": 12.218725189269033,
+      "Rarm_residual": 0.029355478656940666,
+      "Lslide": 0.029822590766432597,
+      "tip_z": 0.342412531375885
+    },
+    {
+      "t": 1.6333333333333333,
+      "frame": 99.0,
+      "Rfront": -0.04543837159872055,
+      "Rdown": -0.043758511543273926,
+      "Rside": -0.2179712951183319,
+      "Rflex": 136.3030758979943,
+      "Rupper_swing": 10.223044659081564,
+      "Rarm_residual": 0.024535305858253233,
+      "Lslide": 0.02492684615150749,
+      "tip_z": 0.34769773483276367
+    },
+    {
+      "t": 1.65,
+      "frame": 100.0,
+      "Rfront": -0.04957296699285507,
+      "Rdown": -0.05002474784851074,
+      "Rside": -0.21571043878793716,
+      "Rflex": 136.64886447000993,
+      "Rupper_swing": 8.253690239276265,
+      "Rarm_residual": 0.020096178475318156,
+      "Lslide": 0.020417607690391918,
+      "tip_z": 0.3525652289390564
+    },
+    {
+      "t": 1.6666666666666667,
+      "frame": 101.0,
+      "Rfront": -0.05346579849720001,
+      "Rdown": -0.056178927421569824,
+      "Rside": -0.21325190737843513,
+      "Rflex": 136.94320122700788,
+      "Rupper_swing": 6.334439952788062,
+      "Rarm_residual": 0.016054344017490264,
+      "Lslide": 0.01631167999846963,
+      "tip_z": 0.35699743032455444
+    },
+    {
+      "t": 1.6833333333333333,
+      "frame": 102.0,
+      "Rfront": -0.057066451758146286,
+      "Rdown": -0.06212747097015381,
+      "Rside": -0.2106526456773281,
+      "Rflex": 137.19067605611036,
+      "Rupper_swing": 4.505760962901991,
+      "Rarm_residual": 0.012426931316867375,
+      "Lslide": 0.012625867691123022,
+      "tip_z": 0.360975980758667
+    },
+    {
+      "t": 1.7,
+      "frame": 103.0,
+      "Rfront": -0.06032150983810425,
+      "Rdown": -0.06773900985717773,
+      "Rside": -0.20799944922327995,
+      "Rflex": 137.39532901421146,
+      "Rupper_swing": 2.845788072402058,
+      "Rarm_residual": 0.00922920769787007,
+      "Lslide": 0.009376975383735572,
+      "tip_z": 0.36448371410369873
+    },
+    {
+      "t": 1.7166666666666666,
+      "frame": 104.0,
+      "Rfront": -0.06297630816698074,
+      "Rdown": -0.07015180587768555,
+      "Rside": -0.20640673115849495,
+      "Rflex": 137.56130261104278,
+      "Rupper_swing": 1.8755498824048145,
+      "Rarm_residual": 0.006478598329703221,
+      "Lslide": 0.006581807691690037,
+      "tip_z": 0.3675004243850708
+    },
+    {
+      "t": 1.7333333333333334,
+      "frame": 105.0,
+      "Rfront": -0.0651111900806427,
+      "Rdown": -0.07107460498809814,
+      "Rside": -0.20542631298303604,
+      "Rflex": 137.69209048836476,
+      "Rupper_swing": 1.2393842488408287,
+      "Rarm_residual": 0.004191070260063096,
+      "Lslide": 0.004257169230369714,
+      "tip_z": 0.3700098991394043
+    },
+    {
+      "t": 1.75,
+      "frame": 106.0,
+      "Rfront": -0.06678736209869385,
+      "Rdown": -0.07165050506591797,
+      "Rside": -0.20468667894601822,
+      "Rflex": 137.79071500488516,
+      "Rupper_swing": 0.7625885931195138,
+      "Rarm_residual": 0.0023832338518878257,
+      "Lslide": 0.0024198646151575385,
+      "tip_z": 0.3719938397407532
+    },
+    {
+      "t": 1.7666666666666666,
+      "frame": 107.0,
+      "Rfront": -0.0680094063282013,
+      "Rdown": -0.07212543487548828,
+      "Rside": -0.2041167989373207,
+      "Rflex": 137.85971699097522,
+      "Rupper_swing": 0.4149587781944424,
+      "Rarm_residual": 0.0010712821054324067,
+      "Lslide": 0.0010866984614366286,
+      "tip_z": 0.37343287467956543
+    },
+    {
+      "t": 1.7833333333333334,
+      "frame": 108.0,
+      "Rfront": -0.06875964626669884,
+      "Rdown": -0.07246994972229004,
+      "Rside": -0.20374296978116035,
+      "Rflex": 137.90078350335992,
+      "Rupper_swing": 0.20935673062362264,
+      "Rarm_residual": 0.0002724677597299624,
+      "Lslide": 0.0002744753845896543,
+      "tip_z": 0.3743094801902771
+    },
+    {
+      "t": 1.8,
+      "frame": 109.0,
+      "Rfront": -0.06906504929065704,
+      "Rdown": -0.07315587997436523,
+      "Rside": -0.20339446142315865,
+      "Rflex": 137.91423556093025,
+      "Rupper_swing": 0.0,
+      "Rarm_residual": 1.7881393432617188e-07,
+      "Lslide": 0.0,
+      "tip_z": 0.37460601329803467
+    }
+  ],
+  "failures": [],
+  "soil_enabled": false,
+  "status": "MEASURED_NO_LISTED_FAILURE",
+  "pinned_inputs": {
+    "source_scene": {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    "source_key": {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_arm_push_r26/out/cycle_d.json",
+      "sha256": "d59bb8d8cbf87eccae612cad5e2b5631f9d02d55b4338c1419fc79e834472def"
+    },
+    "builder": {
+      "path": "art/hoplite/actions/dig_arm_push_r26/build_cycle.py",
+      "sha256": "b4a51c0291f0ef15f4a6e655c4ced177f6143c6e3fb0f1476d4361613502408f"
+    },
+    "arm_solver": {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    "contact_path": {
+      "path": "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+      "sha256": "c097c0c11ec054e72058fbb0aabf235061f1b08bb044bd6f481ef77b04634c02"
+    },
+    "validator": {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+    },
+    "audit_script": {
+      "path": "art/hoplite/actions/dig_arm_push_r26/reference/audit_saved_arm_contribution.py",
+      "sha256": "1ccc37c8e8574f746519a3744c4c76909fbac49f97211ac5095401b28fb2750f"
+    }
+  },
+  "pinned_reopened_checks": {
+    "path": "art/hoplite/actions/dig_arm_push_r26/out/reopened_checks_d.json",
+    "sha256": "4809957db7ed70c670e58dbb3923093a8e05c87e7d8c399af562095b43ef29b3",
+    "candidate_sha256": "cf96ebe7535d0b36eae0f035366579ce01f29df54f8fd1bc663c6b6b1457c555",
+    "mechanical_checks_passed": true,
+    "sample_count": 217,
+    "native_count": 109,
+    "failure_count": 0,
+    "mesh_review_status": "needs_review"
+  },
+  "path_normalization": {
+    "captured_receipt_sha256": "3a741d78d26b182b3fefcd5f09642123892c0b8f19986aaf4da58c80cf49b5da",
+    "scope": "Only local path strings are made repository-relative; captured native receipt remains in out/ with the recorded hash."
+  }
+}

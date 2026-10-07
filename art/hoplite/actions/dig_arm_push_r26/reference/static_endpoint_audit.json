@@ -1,0 +1,74 @@
+{
+  "scene": "art/hoplite/actions/dig_arm_push_r26/out/stationary_arm_push_endpoint.blend",
+  "left_slide_up_shaft_m": 0.32832813936551386,
+  "complete_contact_position_m_rotation_deg_max_element": {
+    "l": [
+      1.4057727354849284e-07,
+      8.537736462515923e-06,
+      2.980232238769531e-07
+    ],
+    "r": [
+      1.1920928955078125e-07,
+      1.548605131859307e-05,
+      4.172325134277344e-07
+    ]
+  },
+  "source_core_basis_errors": {
+    "pelvis": [
+      1.0658141036401503e-14,
+      3.7398311590402347e-06,
+      2.9802322387695312e-08
+    ],
+    "spine_01": [
+      3.725290298461914e-09,
+      1.7148585658093057e-06,
+      2.9802322387695312e-08
+    ],
+    "spine_02": [
+      1.2290988320938242e-07,
+      1.1550375118213219e-06,
+      1.1920928955078125e-07
+    ],
+    "spine_03": [
+      1.501712528671799e-08,
+      3.674826233584225e-07,
+      1.1920928955078125e-07
+    ]
+  },
+  "max_finger_basis_element_error": 8.940696716308594e-08,
+  "distal_mesh_pairs": {
+    "l": {
+      "cuirass": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      }
+    },
+    "r": {
+      "cuirass": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      }
+    }
+  },
+  "scope": "Isolated saved pose only. Native distal skin and sleeves against cuirass/back shield; proximal intentional joins excluded. No pixel or connected-motion approval."
+}

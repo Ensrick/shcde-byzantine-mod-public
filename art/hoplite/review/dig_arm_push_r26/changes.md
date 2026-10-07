@@ -1,0 +1,5 @@
+- PROPOSED R26 D entry/recovery keeps root, pelvis and spine at p14; the right elbow drops 22.23 cm through about 95 degrees, the blade reaches 7.3 cm depth at 0.70 seconds, and empty recovery finishes at 1.8 seconds.
+- The right complete grip stays fixed; the authorized left hand slides 0.402605 m up the shaft to about 29 cm hand spacing, preserving its orientation and every finger.
+- Original assets, lengths, scales and hard bounds remain; a 0.05-degree interior margin fixes B's half-frame failures, and left clavicle timing corrections of at most 2 degrees remove C's added skin contacts.
+- D passes 217 reopened checks and all 109 native mesh samples with no skin identities beyond p14; push frames 25–71 are clear for audited pairs, inherited endpoint sleeve/skin contacts remain, and root and independent pixel review cover all 54 sampled images and hand strips.
+- The full dig remains IN_DEVELOPMENT and R25 is rejected history; author approval, bank/export/install remain absent, installed B4 is unchanged, and protected p14 is not overwritten.

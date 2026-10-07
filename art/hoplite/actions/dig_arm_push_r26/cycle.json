@@ -1,0 +1,162 @@
+{
+  "status": "IN_DEVELOPMENT",
+  "baseline": "../dig_r20/out/key/p14.blend",
+  "baseline_dump": "../../review/dig_motion_r21/protected_baseline_key.json",
+  "duration": 1.8,
+  "fps": 60,
+  "output_scene": "hoplite_arm_push_r26_d.blend",
+  "notes": "R26 arm-only shove and recovery. Every root/pelvis/spine channel remains exactly p14. Left hand slides along the shaft while its contact orientation and all fingers remain p14; right complete contact is fixed. Original wrist/elbow bounds, source lengths and scales remain unchanged. Delay left girdle by up to2degrees around entry/recovery source joins, within original shoulder envelope; unchanged right shove/tool/axial contacts and held torso.",
+  "tool_control": "tip",
+  "drive_time": 0.7,
+  "lift_time": 4.0,
+  "soil_load_start": 0.81,
+  "soil_load_full": 1.25,
+  "soil_release_time": 1.57,
+  "knots": [
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 0,
+      "phase": "primed",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "arm_thrust": 0,
+      "elbow_guide_r": [
+        -0.1675066351890564,
+        0.13446489721536636,
+        0.07315587997436523
+      ],
+      "slide_l": 0
+    },
+    {
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 30,
+      "shoulder_r": 15,
+      "shoulder_drop_l": 25,
+      "shoulder_drop_r": 0,
+      "pitch": 55,
+      "yaw": 15,
+      "roll": 10,
+      "tip": [
+        0.20000000298023224,
+        -0.8299999833106995,
+        -0.05999999865889549
+      ],
+      "slide_l": 0.4026049753468395,
+      "t": 0.7,
+      "phase": "shove",
+      "arm_thrust": 1,
+      "elbow_guide_r": [
+        -0.12975309789180756,
+        -0.11249956116080284,
+        -0.14832055568695068
+      ]
+    },
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 1.8,
+      "phase": "primed",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "arm_thrust": 0,
+      "elbow_guide_r": [
+        -0.1675066351890564,
+        0.13446489721536636,
+        0.07315587997436523
+      ],
+      "slide_l": 0
+    }
+  ],
+  "soil_enabled": false,
+  "scope": "Connected arm-only shovel insertion to 6cm below the ground plane, plus complete recovery. Entry chunk for author review; loaded lever and toss follow after its review.",
+  "right_elbow_relative_shoulder": [
+    -0.12975309789180756,
+    -0.11249956116080284,
+    -0.14832055568695068
+  ],
+  "phase_labels": {
+    "primed": "arms push down",
+    "shove": "arms draw back"
+  },
+  "body_locked_entry": true,
+  "body_locked_cycle": true,
+  "solver_interior_margin_deg": 0.05,
+  "left_timing_corrections": [
+    {
+      "t": 0,
+      "depression": 0,
+      "protraction": 0
+    },
+    {
+      "t": 0.08,
+      "depression": 2,
+      "protraction": 0
+    },
+    {
+      "t": 0.3,
+      "depression": 2,
+      "protraction": 0
+    },
+    {
+      "t": 0.52,
+      "depression": 0,
+      "protraction": 0
+    },
+    {
+      "t": 0.95,
+      "depression": 0,
+      "protraction": 0
+    },
+    {
+      "t": 1.32,
+      "depression": 2,
+      "protraction": 2
+    },
+    {
+      "t": 1.52,
+      "depression": 2,
+      "protraction": 2
+    },
+    {
+      "t": 1.72,
+      "depression": 0,
+      "protraction": 0
+    },
+    {
+      "t": 1.8,
+      "depression": 0,
+      "protraction": 0
+    }
+  ]
+}

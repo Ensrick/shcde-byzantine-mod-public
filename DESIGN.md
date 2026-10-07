@@ -1063,3 +1063,16 @@ Preserve its original full-body motion, fingers, shield wrist, right throwing
 assembly and source release timing. The combined corrected throw receives its
 own complete review; independent source approvals do not approve new native
 timing, sprite export or installation.
+
+### Hoplite dig R26 arm push (2026-10-07, Codex)
+
+R25 was rejected for bending the body rather than using the arms. R26 D holds
+root/pelvis/spine at the approved p14 source while the right elbow drops22.23cm
+and the humerus swings94.81degrees; the blade enters7.32cm below the ground.
+Right complete contact is fixed. The previously allowed natural LH axial slide
+preserves its original palm orientation/fingers and restores source endpoints.
+A small left clavicle timing delay removes C added skin contacts within original
+bounds and source assets. The complete1.8s entry/empty-return chunk is PROPOSED;
+217 saved full/half and109 native mesh samples pass their scope, with54 actual
+images reviewed. Inherited source joins remain. U-HOP-02/full dig/fill stay open;
+no approved bank/export/install and B4 unchanged. See art/hoplite/review/dig_arm_push_r26/.

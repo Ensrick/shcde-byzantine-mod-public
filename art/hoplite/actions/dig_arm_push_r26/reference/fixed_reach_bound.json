@@ -1,0 +1,452 @@
+{
+  "scope": "Exact native FK at p14 checkpoint. Arbitrary rigid tool orientation is allowed for a conservative vertical necessary bound; wrists, horizontal position, collisions and right arm can only restrict further. No scene saved. Stationary torso means zero additional torso channels from p14.",
+  "ground_tip_max_z_m": 0,
+  "local_blade_tip": [
+    0.0,
+    0.0,
+    1.2999999523162842
+  ],
+  "fixed_left_socket_translation": [
+    -0.07675420492887497,
+    -0.03287186473608017,
+    0.7366138100624084
+  ],
+  "arbitrary_orientation_max_wrist_z_m": 0.5695399106893531,
+  "native_left_arm_length_sum_m": 0.481809220765909,
+  "stationary": {
+    "bounds": {
+      "lean": [
+        0,
+        0
+      ],
+      "drop": [
+        0,
+        0
+      ],
+      "Lpro": [
+        0,
+        35
+      ],
+      "Ldep": [
+        0,
+        25
+      ]
+    },
+    "minimum": {
+      "lean_deg": 0,
+      "drop_m": 0,
+      "forward_m": 0,
+      "L_pro_deg": 0,
+      "L_dep_deg": 25.0,
+      "shoulder_world": [
+        0.10397100448608398,
+        -0.2188567966222763,
+        1.098059892654419
+      ],
+      "vertical_reach_deficit_m": 0.0467107611991569
+    },
+    "protraction_check_shoulders": [
+      [
+        0.10397100448608398,
+        -0.2188567966222763,
+        1.098059892654419
+      ],
+      [
+        0.09752330183982849,
+        -0.26946985721588135,
+        1.098059892654419
+      ],
+      [
+        0.07615438103675842,
+        -0.3158014714717865,
+        1.098059892654419
+      ]
+    ],
+    "continuous_dep_minimum": "Analytic trigonometric extrema on 0..25; world-Z protraction cannot change shoulder Z.",
+    "conclusion": "Stationary torso impossible by vertical reach alone."
+  },
+  "fallback": {
+    "bounds": {
+      "lean": [
+        0,
+        6
+      ],
+      "drop": [
+        0,
+        0.025
+      ],
+      "forward": [
+        -0.025,
+        0.025
+      ],
+      "Lpro": [
+        0,
+        35
+      ],
+      "Ldep": [
+        0,
+        25
+      ]
+    },
+    "lean_grid_step_deg": 0.25,
+    "rows": [
+      {
+        "lean_deg": 0.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10397101938724518,
+          -0.21885663270950317,
+          1.0730597972869873
+        ],
+        "vertical_reach_deficit_m": 0.021710665831725262
+      },
+      {
+        "lean_deg": 0.25,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10356216877698898,
+          -0.22031144797801971,
+          1.0722482204437256
+        ],
+        "vertical_reach_deficit_m": 0.020899088988463543
+      },
+      {
+        "lean_deg": 0.5,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10315446555614471,
+          -0.22176338732242584,
+          1.0714306831359863
+        ],
+        "vertical_reach_deficit_m": 0.020081551680724286
+      },
+      {
+        "lean_deg": 0.75,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10274793952703476,
+          -0.22321268916130066,
+          1.0706076622009277
+        ],
+        "vertical_reach_deficit_m": 0.019258530745665692
+      },
+      {
+        "lean_deg": 1.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10234257578849792,
+          -0.22465911507606506,
+          1.0697786808013916
+        ],
+        "vertical_reach_deficit_m": 0.01842954934612956
+      },
+      {
+        "lean_deg": 1.25,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10193833708763123,
+          -0.22610248625278473,
+          1.0689436197280884
+        ],
+        "vertical_reach_deficit_m": 0.017594488272826336
+      },
+      {
+        "lean_deg": 1.5,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10153528302907944,
+          -0.2275434136390686,
+          1.0681030750274658
+        ],
+        "vertical_reach_deficit_m": 0.016753943572203778
+      },
+      {
+        "lean_deg": 1.75,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10113359987735748,
+          -0.22898103296756744,
+          1.0672564506530762
+        ],
+        "vertical_reach_deficit_m": 0.01590731919781413
+      },
+      {
+        "lean_deg": 2.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10073293745517731,
+          -0.23041605949401855,
+          1.0664045810699463
+        ],
+        "vertical_reach_deficit_m": 0.015055449614684246
+      },
+      {
+        "lean_deg": 2.25,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.10033351927995682,
+          -0.23184815049171448,
+          1.0655465126037598
+        ],
+        "vertical_reach_deficit_m": 0.014197381148497723
+      },
+      {
+        "lean_deg": 2.5,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09993527084589005,
+          -0.23327726125717163,
+          1.064683198928833
+        ],
+        "vertical_reach_deficit_m": 0.013334067473570965
+      },
+      {
+        "lean_deg": 2.75,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09953820705413818,
+          -0.23470328748226166,
+          1.0638138055801392
+        ],
+        "vertical_reach_deficit_m": 0.012464674124877118
+      },
+      {
+        "lean_deg": 3.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09914234280586243,
+          -0.23612642288208008,
+          1.062938928604126
+        ],
+        "vertical_reach_deficit_m": 0.011589797148863934
+      },
+      {
+        "lean_deg": 3.25,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09874782711267471,
+          -0.2375464290380478,
+          1.0620583295822144
+        ],
+        "vertical_reach_deficit_m": 0.010709198126952313
+      },
+      {
+        "lean_deg": 3.5,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09835439175367355,
+          -0.238963782787323,
+          1.0611717700958252
+        ],
+        "vertical_reach_deficit_m": 0.009822638640563153
+      },
+      {
+        "lean_deg": 3.75,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09796229004859924,
+          -0.24037781357765198,
+          1.0602796077728271
+        ],
+        "vertical_reach_deficit_m": 0.008930476317565106
+      },
+      {
+        "lean_deg": 4.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09757138043642044,
+          -0.24178867042064667,
+          1.0593822002410889
+        ],
+        "vertical_reach_deficit_m": 0.008033068785826825
+      },
+      {
+        "lean_deg": 4.25,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09718167036771774,
+          -0.24319657683372498,
+          1.0584790706634521
+        ],
+        "vertical_reach_deficit_m": 0.007129939208190106
+      },
+      {
+        "lean_deg": 4.5,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09679333865642548,
+          -0.24460150301456451,
+          1.0575698614120483
+        ],
+        "vertical_reach_deficit_m": 0.006220729956786297
+      },
+      {
+        "lean_deg": 4.75,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09640607982873917,
+          -0.24600327014923096,
+          1.0566558837890625
+        ],
+        "vertical_reach_deficit_m": 0.005306752333800457
+      },
+      {
+        "lean_deg": 5.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09602026641368866,
+          -0.24740150570869446,
+          1.0557355880737305
+        ],
+        "vertical_reach_deficit_m": 0.004386456618468426
+      },
+      {
+        "lean_deg": 5.25,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.0956355631351471,
+          -0.24879693984985352,
+          1.054809808731079
+        ],
+        "vertical_reach_deficit_m": 0.003460677275817059
+      },
+      {
+        "lean_deg": 5.5,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.0952521413564682,
+          -0.2501893937587738,
+          1.0538787841796875
+        ],
+        "vertical_reach_deficit_m": 0.0025296527244254574
+      },
+      {
+        "lean_deg": 5.75,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09487009793519974,
+          -0.25157806277275085,
+          1.0529420375823975
+        ],
+        "vertical_reach_deficit_m": 0.0015929061271354183
+      },
+      {
+        "lean_deg": 6.0,
+        "drop_m": 0.025,
+        "forward_m": 0,
+        "L_pro_deg": 0,
+        "L_dep_deg": 25.0,
+        "shoulder_world": [
+          0.09448923170566559,
+          -0.2529638707637787,
+          1.051999807357788
+        ],
+        "vertical_reach_deficit_m": 0.0006506759025260433
+      }
+    ],
+    "minimum_on_grid": {
+      "lean_deg": 6.0,
+      "drop_m": 0.025,
+      "forward_m": 0,
+      "L_pro_deg": 0,
+      "L_dep_deg": 25.0,
+      "shoulder_world": [
+        0.09448923170566559,
+        -0.2529638707637787,
+        1.051999807357788
+      ],
+      "vertical_reach_deficit_m": 0.0006506759025260433
+    },
+    "forward_check_shoulders": [
+      [
+        0.0663948655128479,
+        -0.376784086227417,
+        1.0519999265670776
+      ],
+      [
+        0.0663948506116867,
+        -0.3517840504646301,
+        1.0519999265670776
+      ],
+      [
+        0.0663948804140091,
+        -0.3267839550971985,
+        1.0519996881484985
+      ]
+    ],
+    "conclusion": "Discrete exact FK minima only; lean continuum not certified. Positive small margin is not a global infeasibility proof."
+  },
+  "seconds": 1.4680000000007567
+}

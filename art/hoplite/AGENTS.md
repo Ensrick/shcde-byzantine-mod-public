@@ -110,3 +110,13 @@ and original wrists, limbs and source assets. 217 full/half checks and 109 nativ
 mesh samples pass their scope; inherited source contacts and visor overlap remain
 recorded. Review packet: review/dig_thrust_r25/. No full digging approval, new shared
 bank, export or installation. Loaded lever/lift/toss follows entry review.
+
+2026-10-07, R26 arm push: R25 was author-rejected for body-led bending. Read
+actions/dig_arm_push_r26/README.md and DIG_CURRENT.json. R26 D is a PROPOSED
+1.8s arm-driven insertion/empty recovery with root/pelvis/spine held p14. Right
+entire grasp is fixed; the prior conditionally authorized LH axial shaft slide
+keeps source palm orientation and every finger, with exact source endpoints.
+Original bounds/lengths/rests/scales remain; left clavicle timing clears added
+upperarm contacts. 217 full/half checks and all109 native mesh poses pass scope;
+only inherited p14 join contacts remain. Actual54 sampled images reviewed. Full
+dig/fill and U-HOP-02 remain open; no approved bank/export/install, B4 unchanged.

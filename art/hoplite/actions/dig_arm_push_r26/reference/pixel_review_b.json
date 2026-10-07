@@ -1,0 +1,63 @@
+{
+  "candidate": "R26 B",
+  "status": "PROPOSED_ENTRY_AND_EMPTY_RETURN_PIXEL_REVIEW",
+  "source_scene": "art/hoplite/actions/dig_arm_push_r26/out/hoplite_arm_push_r26_b.blend",
+  "source_sha256_from_render_manifest": "902d41b3d9dc8dbd15e09c194ca1c33f9bd1aa7cb071467d3a48818d2ab37b6d",
+  "review_method": "Read every native rendered timestamp in in-memory contact sheets, then reopen selected native PNGs. No scene edits, render jobs, or continuous GIF playback.",
+  "coverage": {
+    "render_manifest": "art/hoplite/actions/dig_arm_push_r26/out/review_b/render_manifest.json",
+    "views": {
+      "right": "Arm view; back shield hidden by the renderer",
+      "front34": "Equipped three-quarter view"
+    },
+    "frames_in_each_view": [1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41, 45, 49, 53, 57, 61, 65, 69, 73, 77, 81, 85, 89, 93, 97, 101, 105],
+    "native_images_reviewed": 54,
+    "native_rechecks": ["right/f00021.png", "right/f00041.png", "front34/f00041.png"],
+    "phase_sheet": "art/hoplite/actions/dig_arm_push_r26/out/media_b/dig_arm_push_r26_phases.png",
+    "comparison": "Previously reviewed actual p14 renders under dig_thrust_r25/out/baseline_review, and all R25 A/B paired timestamps"
+  },
+  "observations": [
+    {
+      "subject": "Right upper-arm mechanism",
+      "finding": "The elbow visibly leaves the rear, head-high sleeve lobe and descends forward into the chest workspace. The side view shows the humerus pointing down/front and the top fist below the visor; equipped front34 shows the forearm moving across the cuirass instead of staying as a raised lateral wing. This differs visibly from R25's torso-carried descent.",
+      "evidence": "Entry frames 9 through 41 in both views"
+    },
+    {
+      "subject": "Body contribution",
+      "finding": "Helmet, waist, pelvis and boots hold their visible placement while the arms and shovel move. The large forward bow from R25 is absent in the sampled sequence.",
+      "evidence": "All paired timestamps"
+    },
+    {
+      "subject": "Lower-hand slide and contacts",
+      "finding": "The support hand remains near its body workspace while the shaft travels through it and hand spacing closes progressively. The return increases spacing progressively again. No visible palm or finger inversion, detached grasp, or abrupt contact relocation appeared in these samples.",
+      "evidence": "Entry frames 13 through 41; return frames 57 through 105; native right 21/41 and front34 41"
+    },
+    {
+      "subject": "Sleeves and elbow continuity",
+      "finding": "Visible sleeve chains remain joined and change contour progressively. No exposed cuff gap or sudden elbow branch switch appeared in the sampled entry, low hold, or return.",
+      "evidence": "All paired timestamps"
+    },
+    {
+      "subject": "Blade entry and return",
+      "finding": "The blade descends into the review ground patch, remains at the same visible contact during the low hold, then withdraws along the approach. No outward swing away from the contact appeared during the hold.",
+      "evidence": "Frames 25 through 69, especially native right 41"
+    }
+  ],
+  "actionable_issues": [
+    {
+      "severity": "minor_review_media",
+      "finding": "Several phase-sheet rows have the long right-arm-view title overlapping the adjacent front34 title.",
+      "suggestion": "Shorten the right-view label or use a separate title line when packaging the final review."
+    }
+  ],
+  "limitations": [
+    "This is a sampled static sequence at four-frame intervals, not continuous animation playback. Subsample flicker or a one-frame twist is not excluded.",
+    "Visible pixels do not prove exact contact matrices, interior mesh clearance, or collision-free buried shoulder joins.",
+    "Right-view shield removal improves arm visibility but does not demonstrate the equipped right-view silhouette.",
+    "This candidate covers a direct insertion and empty return. No loaded lever, soil carriage, or toss was reviewed.",
+    "Arm direction is materially clearer; shove force, timing preference, and artistic acceptance remain for the author. No full approval is granted.",
+    "C is a separate saved candidate and requires its own pixel review; B findings are not automatically transferred."
+  ],
+  "scene_or_core_edits": false,
+  "new_renders_started": false
+}

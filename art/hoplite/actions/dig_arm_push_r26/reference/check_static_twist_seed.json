@@ -1,0 +1,284 @@
+{
+  "scope": "Exact actual C hand matrix and elbow re-applied without solving. Native scene stays unsaved. Testing wrapped total half-twist seed and plus/minus one full turn, original solver unchanged.",
+  "scene": "art/hoplite/actions/dig_arm_push_r26/out/hoplite_arm_push_r26_c.blend",
+  "frames": [
+    {
+      "frame": 12,
+      "actual_left_hand_matrix": [
+        [
+          0.055000290274620056,
+          -0.5974825620651245,
+          0.7999931573867798,
+          -0.02784089744091034
+        ],
+        [
+          -0.9439239501953125,
+          -0.2923417091369629,
+          -0.15344248712062836,
+          -0.4939628541469574
+        ],
+        [
+          0.32555046677589417,
+          -0.7466932535171509,
+          -0.5800570249557495,
+          0.7963223457336426
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actual_left_elbow": [
+        0.03661276027560234,
+        -0.3183719515800476,
+        0.9470952749252319
+      ],
+      "native_lowerarm_world_matrix": [
+        [
+          -0.003237396478652954,
+          -0.26827991008758545,
+          0.963335394859314,
+          0.03661276027560234
+        ],
+        [
+          -0.650768518447876,
+          -0.730873703956604,
+          -0.20572838187217712,
+          -0.3183719515800476
+        ],
+        [
+          0.759269118309021,
+          -0.6275744438171387,
+          -0.17222225666046143,
+          0.9470952749252319
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "native_clavicle_world_matrix": [
+        [
+          -0.22749826312065125,
+          0.9686247110366821,
+          -0.10005073249340057,
+          -0.06367173790931702
+        ],
+        [
+          -0.832953929901123,
+          -0.24678972363471985,
+          -0.4952600598335266,
+          -0.22321751713752747
+        ],
+        [
+          -0.5044125914573669,
+          -0.029333284124732018,
+          0.8629642724990845,
+          1.190546989440918
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "tests": [
+        {
+          "seed_total_twist_rad": null,
+          "applied_total_twist_rad": -0.655514960390319,
+          "world_rotation_difference_deg": {
+            "upperarm_l": 0.00019249142690289545,
+            "lowerarm_l": 8.48463737580729e-05,
+            "hand_l": 2.166634622491108e-05,
+            "clavicle_l": 0.0
+          },
+          "head_position_difference_m": {
+            "upperarm_l": 1.666000468656264e-07,
+            "lowerarm_l": 6.674406255472048e-08,
+            "hand_l": 8.578284784905206e-08,
+            "clavicle_l": 0.0
+          }
+        },
+        {
+          "seed_total_twist_rad": 5.627670346789268,
+          "applied_total_twist_rad": 5.627670346789268,
+          "world_rotation_difference_deg": {
+            "upperarm_l": 0.00019249142690289545,
+            "lowerarm_l": 179.99988730187744,
+            "hand_l": 9.195423586105954e-06,
+            "clavicle_l": 0.0
+          },
+          "head_position_difference_m": {
+            "upperarm_l": 1.666000468656264e-07,
+            "lowerarm_l": 6.006850114687196e-08,
+            "hand_l": 1.9105510038076445e-07,
+            "clavicle_l": 0.0
+          }
+        },
+        {
+          "seed_total_twist_rad": -6.938700267569905,
+          "applied_total_twist_rad": -6.938700267569905,
+          "world_rotation_difference_deg": {
+            "upperarm_l": 0.00019249142690289545,
+            "lowerarm_l": 179.99988730187744,
+            "hand_l": 9.195423586105954e-06,
+            "clavicle_l": 0.0
+          },
+          "head_position_difference_m": {
+            "upperarm_l": 1.666000468656264e-07,
+            "lowerarm_l": 6.006850114687196e-08,
+            "hand_l": 1.9105510038076445e-07,
+            "clavicle_l": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "frame": 88,
+      "actual_left_hand_matrix": [
+        [
+          0.06399743258953094,
+          -0.5958012342453003,
+          0.8005779385566711,
+          -0.0430745892226696
+        ],
+        [
+          -0.947378933429718,
+          -0.28840792179107666,
+          -0.13890470564365387,
+          -0.4897826015949249
+        ],
+        [
+          0.3136526644229889,
+          -0.7495604753494263,
+          -0.58290696144104,
+          0.791605532169342
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "actual_left_elbow": [
+        0.01603967510163784,
+        -0.3170924484729767,
+        0.9478188157081604
+      ],
+      "native_lowerarm_world_matrix": [
+        [
+          0.06248094141483307,
+          -0.2460552155971527,
+          0.9672398567199707,
+          0.01603967510163784
+        ],
+        [
+          -0.6812109351158142,
+          -0.7187997698783875,
+          -0.1388506144285202,
+          -0.3170924484729767
+        ],
+        [
+          0.7294164299964905,
+          -0.6502183675765991,
+          -0.21252700686454773,
+          0.9478188157081604
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "native_clavicle_world_matrix": [
+        [
+          -0.27128100395202637,
+          0.9578220248222351,
+          -0.0947798490524292,
+          -0.06367170065641403
+        ],
+        [
+          -0.8171226382255554,
+          -0.2812258303165436,
+          -0.5032120943069458,
+          -0.22321748733520508
+        ],
+        [
+          -0.5086422562599182,
+          -0.05906529724597931,
+          0.8589494824409485,
+          1.190546989440918
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "tests": [
+        {
+          "seed_total_twist_rad": null,
+          "applied_total_twist_rad": -0.3828702413432725,
+          "world_rotation_difference_deg": {
+            "upperarm_l": 7.34046756912388e-05,
+            "lowerarm_l": 2.2909148740209775e-05,
+            "hand_l": 3.153189322124764e-05,
+            "clavicle_l": 3.9124823603063775e-06
+          },
+          "head_position_difference_m": {
+            "upperarm_l": 1.2489448945403256e-07,
+            "lowerarm_l": 1.8402519310686575e-07,
+            "hand_l": 6.757064591056501e-08,
+            "clavicle_l": 0.0
+          }
+        },
+        {
+          "seed_total_twist_rad": 5.900315065836313,
+          "applied_total_twist_rad": 5.900315065836313,
+          "world_rotation_difference_deg": {
+            "upperarm_l": 7.34046756912388e-05,
+            "lowerarm_l": 179.99998633962193,
+            "hand_l": 3.7136707533636244e-05,
+            "clavicle_l": 3.9124823603063775e-06
+          },
+          "head_position_difference_m": {
+            "upperarm_l": 1.2489448945403256e-07,
+            "lowerarm_l": 2.187795469168726e-07,
+            "hand_l": 1.301187962038292e-07,
+            "clavicle_l": 0.0
+          }
+        },
+        {
+          "seed_total_twist_rad": -6.666055548522859,
+          "applied_total_twist_rad": -6.666055548522859,
+          "world_rotation_difference_deg": {
+            "upperarm_l": 7.34046756912388e-05,
+            "lowerarm_l": 179.99998633962193,
+            "hand_l": 3.7136707533636244e-05,
+            "clavicle_l": 3.9124823603063775e-06
+          },
+          "head_position_difference_m": {
+            "upperarm_l": 1.2489448945403256e-07,
+            "lowerarm_l": 2.187795469168726e-07,
+            "hand_l": 1.301187962038292e-07,
+            "clavicle_l": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "seconds": 0.2970000000059372,
+  "path_normalization": {
+    "captured_original": "art/hoplite/actions/dig_arm_push_r26/out/captured_reference_receipts/check_static_twist_seed.json",
+    "captured_sha256": "ef8f777c55c2dbd36ca87f3577d34c6f3d8a908cc2cf6f7bde461197cc8ff45b",
+    "scope": "Repository-relative path spelling only; native measurements and captured verdict unchanged."
+  }
+}
