@@ -1,0 +1,5 @@
+- Preserve the shown complete R22 mount, sheathed sword, stowed equipment and pickup.
+- Re-bake guided cloth against actual moving surfaces; retain all source checkpoints.
+- Transport detail in the simulated triangle frame with thinner uniform display shells.
+- Keep UVs, fabric-bound paint, source actions, original fingers and sewn collars.
+- Record failed contact clearance and complete four-angle review; no dismount or install.

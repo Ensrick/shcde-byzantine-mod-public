@@ -1,0 +1,451 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "baseline_commit": "4e3436b40c61196081d853e5041fd988311391a4",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/audit.py",
+      "sha256": "ad4263142930b0fba93d48a1e179b195d70f6bbb8a3ed91c7d68788eb53fbae4"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/build.py",
+      "sha256": "8a9bef44b91963055c0e3975b11e5c63e4d156973f188cdc06b47305fb1f7735"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/build_field.py",
+      "sha256": "1095a6fa2007cbaf0e017401de94b162c1a2f83e489bfc01054db6496c483bda"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/changes.md",
+      "sha256": "ea7bc98382e4ea938e932ba4600f4b0f24df84935630f17c5601c2f197806d5d"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/compose.py",
+      "sha256": "7d63fe4c87ac21c39672ce568acf835b2c5722ebbddd800ea4a5dae0af464fc6"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/DESIGN.md",
+      "sha256": "ef3cf90df620db94a8ed961ce56476dbcf88af0cd62c497f263673c527a7596e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/inspect.py",
+      "sha256": "82308116a00d751315ab97202d9ba3f3271fe66f7280ba52b49487b3b5b2edad"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/inspect_media.py",
+      "sha256": "76453edbfaa6516600460754d707cb4fd5027dbc8870bc829dea406c758e8744"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/local_search.py",
+      "sha256": "0030aca99f391430ea931843e18f0082a4e6867cba39b744de8be8091918cc4c"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/native.py",
+      "sha256": "1041b4149bd09f5d963545b42766b4ae6bd4a39a9ee4be2026a84aad13bc23a5"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/README.md",
+      "sha256": "ad98bd8c7a232d1db5e8df67215b81c0e55ac6fac6a58b9dc418f7b67a4e335e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/record.py",
+      "sha256": "14a74d77d7112ac51d9a7692e083cdc4d5c27a956149e82e8f91a73948d7390f"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/transport.py",
+      "sha256": "f4714fa402591bfd8c4527eaeba76a0805e99b4a3892610fae460b86e8c5a527"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/render.py",
+      "sha256": "8077d81f6499b1093ec060384b6004133c591986303db668d16229380e93a4d6"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/manifest.json",
+      "sha256": "c1cdd07835e5a4f8f0137ab1824ee609ca58e5a0950dcfb9bf21a648586b2108"
+    },
+    {
+      "path_base": "source_r22",
+      "path": "crusader_mount_cloth_r22.blend",
+      "sha256": "58f2db1c8520e47d74249030c5005c0e56732ab742f6cfc118eec3a72f1016a5"
+    },
+    {
+      "path_base": "candidate",
+      "path": "crusader_mount_cleanup_r23.blend",
+      "sha256": "2509924359e6cc8c6092b0541e691e341a6723619e334d10839f1c0fc82d4148"
+    },
+    {
+      "path_base": "native_i",
+      "path": "crusader_mount_cloth_r23.blend",
+      "sha256": "5146ea0ebea197245ae01f4dc1034817ca3aed5d02d37777a2a76e4acef15662"
+    },
+    {
+      "path_base": "native_i",
+      "path": "native_samples.npz",
+      "sha256": "1649fbce9e7fbfc5f0ee557127efe16ac81d746feee2d865874e43b51ede630c"
+    },
+    {
+      "path_base": "native_i",
+      "path": "build.json",
+      "sha256": "208c58547132a8518928e907945dd5ef317e716bd9c136a9a8e0207d80794ae2"
+    },
+    {
+      "path_base": "palette",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "build": "transport.py on frozen native-I samples",
+    "native_builder": "native.py --guided --quality 32",
+    "native_i_builder_sha256": "eeb16dca6457fc200841edfa0fa067b287ba4baf46eafbfb03810b1210b09c70",
+    "native_builder_note": "Current native.py also has the later J/reuse branch and corrected receipt metadata; original I scene/samples are the replay authority",
+    "render": "art/hospitaller/mount_dismount_r21/render.py",
+    "audit": "audit.py"
+  },
+  "method": "Guided native cages against isolated actual moving collision copies, followed by triangle-frame detail transport and uniform display shell",
+  "native_parameters": {
+    "garments": {
+      "shoulder mantle": {
+        "control_vertices": 377,
+        "display_vertices": 2850,
+        "full_pins": 29,
+        "embedding_distance_max_m": 0.02083447016775608,
+        "native_baked": true,
+        "displacement_max_m": 0.2573757490431894,
+        "collar_target_error_max_m": 0.0,
+        "final_velocity_rms_m_s": 0.3870697383292236,
+        "native_quality": 32,
+        "collision_quality": 24,
+        "guided_support": true,
+        "minimum_support_weight": 0.39999999999999997,
+        "goal_friction": 40.0,
+        "pin_stiffness": 3.0
+      },
+      "back cape": {
+        "control_vertices": 1353,
+        "display_vertices": 10530,
+        "full_pins": 41,
+        "embedding_distance_max_m": 0.008542186580598354,
+        "native_baked": true,
+        "displacement_max_m": 0.3088653894676097,
+        "collar_target_error_max_m": 0.0,
+        "final_velocity_rms_m_s": 0.28146841615561796,
+        "native_quality": 32,
+        "collision_quality": 24,
+        "guided_support": true,
+        "minimum_support_weight": 0.3,
+        "goal_friction": 40.0,
+        "pin_stiffness": 3.0
+      }
+    },
+    "collider_count": 31,
+    "headwind": [
+      0,
+      1,
+      0
+    ],
+    "strength": 8,
+    "response": 0.06,
+    "noise": 0,
+    "preroll_frames": 48,
+    "collision_quality": 24,
+    "original_receipt_metadata_error": "Top-level I receipt says 12; per-garment values and actual settings are 24; original receipt preserved"
+  },
+  "display_correction": {
+    "shoulder mantle": {
+      "maximum_source_normal_offset_m": 0.02176419017776203,
+      "normal_limit_m": 0.004,
+      "display_shell_thickness_m": 0.004,
+      "maximum_display_correction_m": 0.026361655815931598,
+      "fixed_vertices": 62,
+      "fixed_maximum_change_m": 0.0
+    },
+    "back cape": {
+      "maximum_source_normal_offset_m": 0.00848877913778135,
+      "normal_limit_m": 0.004,
+      "display_shell_thickness_m": 0.003,
+      "maximum_display_correction_m": 0.023982977154095676,
+      "fixed_vertices": 77,
+      "fixed_maximum_change_m": 0.0
+    }
+  },
+  "gates": [
+    {
+      "name": "Source preservation",
+      "status": "pass",
+      "measured": {
+        "meshes": 157,
+        "actions": 28,
+        "packed_images": 47,
+        "rest_bones": 78,
+        "changed_source_meshes": [],
+        "changed_source_actions": [],
+        "display_topology_uv_material_slots_coordinate_attribute_exact": true
+      }
+    },
+    {
+      "name": "Frozen replay",
+      "status": "pass",
+      "measured": {
+        "live_simulation_modifiers": [],
+        "reopened_first_frame_maximum_error_m": 2e-06
+      }
+    },
+    {
+      "name": "Prop and garment intersections",
+      "status": "fail",
+      "measured": {
+        "shoulder mantle / R13 helmet | full stem and eye rims": {
+          "frame": 128.5,
+          "all": 90,
+          "outside_fixed_collar": 90,
+          "crossed_triangle_area_m2": 0.012280658435791124
+        },
+        "shoulder mantle / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": {
+          "frame": 6.0,
+          "all": 46,
+          "outside_fixed_collar": 46,
+          "crossed_triangle_area_m2": 0.004512481761906502
+        },
+        "shoulder mantle / R21 | transfer body and dependent drape": {
+          "frame": 2.0,
+          "all": 86,
+          "outside_fixed_collar": 86,
+          "crossed_triangle_area_m2": 0.024187627628010366
+        },
+        "shoulder mantle / other garment": {
+          "frame": 4.0,
+          "all": 2914,
+          "outside_fixed_collar": 2914,
+          "crossed_triangle_area_m2": 0.1017001984219176
+        },
+        "back cape / R21 | transfer body and dependent drape": {
+          "frame": 62.5,
+          "all": 639,
+          "outside_fixed_collar": 639,
+          "crossed_triangle_area_m2": 0.062389017452586966
+        },
+        "back cape / other garment": {
+          "frame": 4.0,
+          "all": 2914,
+          "outside_fixed_collar": 2913,
+          "crossed_triangle_area_m2": 0.10439288229763936
+        },
+        "shoulder mantle / R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme": {
+          "frame": 96.0,
+          "all": 31,
+          "outside_fixed_collar": 31,
+          "crossed_triangle_area_m2": 0.0037177855938677227
+        }
+      },
+      "coverage_frames": 287,
+      "limitations": "Actual sampled triangle crossings, not continuous containment or self-contact"
+    },
+    {
+      "name": "Review encoding/framing/palette",
+      "status": "pass",
+      "measured": {
+        "decoded": [
+          {
+            "name": "Crusader_Mount_Cloth_R23.gif",
+            "sha256": "79526faddd747611ab2205823263eeeb8034dfadece3c157f3f3a478aee2861e",
+            "frames": 73,
+            "duration_ms": 6960,
+            "max_mean_rgb_step": 2.953247599451303,
+            "decoded_sheet": "Crusader_Mount_Cloth_R23_decoded.png",
+            "visual_review_pending": true
+          },
+          {
+            "name": "Crusader_Mount_Cloth_Rear_Right_R23.gif",
+            "sha256": "bb30acabf35809b3152b5ba83a02d15a80863bd5526b35207df45c9c8fdf9462",
+            "frames": 73,
+            "duration_ms": 6960,
+            "max_mean_rgb_step": 3.6240303497942388,
+            "decoded_sheet": "Crusader_Mount_Cloth_Rear_Right_R23_decoded.png",
+            "visual_review_pending": true
+          }
+        ],
+        "views": [
+          "front_left",
+          "left",
+          "back_left",
+          "right"
+        ],
+        "frames": 73,
+        "native_tint_formula": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)"
+      }
+    },
+    {
+      "name": "Ground clearance",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Balance",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_checked",
+      "reason": "Cloth-only review; original motion/materials retained, not newly certified; no atlas/game tests"
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "internal_trials": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F2",
+    "G",
+    "H2",
+    "H3",
+    "I",
+    "transport-I",
+    "J",
+    "K"
+  ],
+  "changed_method": "Normal/ray/radial display edits failed; actual moving colliders improved several native contacts. Unguided J bunched excessively and was rejected. K retains I with triangle-frame detail transport and paired physical shell; crossing gate still fails",
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_R23.gif",
+      "sha256": "79526faddd747611ab2205823263eeeb8034dfadece3c157f3f3a478aee2861e",
+      "bytes": 3979720
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_Rear_Right_R23.gif",
+      "sha256": "bb30acabf35809b3152b5ba83a02d15a80863bd5526b35207df45c9c8fdf9462",
+      "bytes": 4031965
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_Phases_R23.png",
+      "sha256": "ea4f3e554bc8e3d29857fc3ce314814790a7b3458cb868346fc42e21de5b439d",
+      "bytes": 1443644
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Before_After_R23.png",
+      "sha256": "7071d115c59a687717081817016559058623723b67a5cbc2e2a961a6395b7f7b",
+      "bytes": 1866929
+    }
+  ],
+  "evidence": [
+    {
+      "path_base": "candidate",
+      "path": "build.json",
+      "sha256": "aeb2fbba0daf2ef9a00c90e7806ef01fe9aed9a5adef0443378a4fa7c34965cb"
+    },
+    {
+      "path_base": "candidate",
+      "path": "audit.json",
+      "sha256": "dbd09ff31bd5999e694941776a1819889d9a26d5f7efc57c5e07497a69ecba27"
+    },
+    {
+      "path_base": "candidate",
+      "path": "review_raw/render.json",
+      "sha256": "dc75b3f1c43a560fab32d2ee4d3f7cd1f5e72fc62273d618bb62ed3f57e50a52"
+    },
+    {
+      "path_base": "candidate",
+      "path": "review/media.json",
+      "sha256": "54d722e0dbb52858f1a379ce1f0f63b679866f1771f9e7c1090e7b3c91cf61ca"
+    },
+    {
+      "path_base": "candidate",
+      "path": "inspection/media_checks.json",
+      "sha256": "b7bd99673a6cd5e2fcd79cc2fe5a09cd17be90086b464873d5f62ea5c8a3de46"
+    }
+  ],
+  "visual_review": "Complete encoded front/left/rear/right sequences decoded and inspected; draft has unresolved cloth/body and cloth-layer overlap; not clearance-approved",
+  "verdict": null,
+  "deferred": [
+    "Dismount cloth",
+    "Further mounted actions",
+    "All shield/cosmetic motion variants",
+    "Native-size sprites and runtime testing",
+    "Installation"
+  ]
+}
