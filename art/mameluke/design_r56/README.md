@@ -10,7 +10,7 @@ Bounded operation: identify the visible rear leading edge and add matching armor
 
 Outputs: `D:/CodexArt/shcde-mameluke-design/design_r56/`.
 
-Status: native 3D coverage candidate ready for author review. Not approved or deployed.
+Status: approved in native 3D review, 2026-10-07 (author: "Good, what's next?"). Live pose/render integration is next. Not deployed.
 
 ## What changed
 

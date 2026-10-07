@@ -1,8 +1,8 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Latest: R56 saddle coverage candidate
+## Latest: R56 saddle coverage approved
 
-The author next requested coverage of the exposed wedge between rear armor and saddle. `design_r56/README.md` is the current correction. A separate matching underlap is ready for native 3D review, with before/after and full-stride GIF. All 11 protected baseline hashes are unchanged. No deployment. Keep original R51j/R52 motion; do not resume R53–R55 flattening. The R56 `.blend` assembly is a frozen preview; integrate its documented fitting recipe into the live pose/export callback only after review, then check other actions.
+The author approved the exposed-wedge correction after the R56 before/after and full-stride GIF ("Good, what's next?"). `design_r56/README.md` is the current correction. All 11 protected baseline hashes are unchanged. No deployment. Keep original R51j/R52 motion; do not resume R53–R55 flattening. The R56 `.blend` assembly is a frozen preview; next integrate its documented fitting recipe into the live pose/render callback. Then adapt and review the remaining seven bow aims, stationary and riding, checking shield/lance carry and draw clearance. This approval covers the saddle-gap correction only.
 
 ## Current status: original horse-following barding restored
 

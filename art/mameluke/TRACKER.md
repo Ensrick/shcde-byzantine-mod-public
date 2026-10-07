@@ -16,7 +16,7 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Rump crown: flatten or suppress natural haunch rise | Closed: author accepts the horse's natural movement and restores the original. R53-R55 alterations shelved | R55 review |
 | Fresh hanging rear panels after rigid-top reset | Cancelled by restoration request. Keep the existing R51j cloth bake; do not continue R55 rebuild trials | R51j |
 | Tail-opening gold trim: detached fragment and horse contact | R52 native candidate ready for author review; 64 sampled checks clear, not deployed | R52 |
-| Rear armor coverage between rump and saddle | Native 3D candidate ready for author review: matching underlap, original motion/cloth retained; 64 sampled contact checks clear. No deployment | R56 |
+| Rear armor coverage between rump and saddle | Approved in native 3D review. Integrate underlap into live pose/render recipe next; original motion/cloth retained. No deployment | R56 |
 | Cataphract barding: poll armour clip / other fitting | Deferred; natural horse motion must remain. Do not port R53-R55 flattening or horse-weight experiments | main repo |
 | Lance ornaments re-simulated with the lance on the back | Open | - |
 | Other seven bow aims, melee (sabre, lance), idle, deaths, walk | Open | - |
