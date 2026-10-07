@@ -1,0 +1,102 @@
+# Hand-off to Codex: Mameluke, 2026-10-07
+
+Claude hands the Mameluke back to Codex. The author directs by looking at
+previews: show a visible change quickly, one step at a time, and let him steer.
+
+## Start here
+
+| File | What it holds |
+|---|---|
+| `TRACKER.md` | Every Mameluke item and its status (status column is truth) |
+| `DESIGN_BRIEF.md` | Author direction, newest first, quoted |
+| `design_rNN/README.md` | Each round's recipe, results and reproduction |
+| `CODEX_HANDOFF_2026-10-07.md` | This file |
+
+Worktree `C:\Users\danjo\source\repos\shcde-mameluke-design`, branch
+`art/mameluke-design`. Local git only, never push. Commit by explicit pathspec.
+Large outputs live in `D:\CodexArt\shcde-mameluke-design\design_rNN\`.
+
+## Where things stand
+
+- **Approved:** armour finishes with gold/silver trim (team colour on cloth only,
+  armour keeps its finishes, trim varies at recruitment); rare fire-gilded
+  armour (R45); lance pennons, swallow-tail and streamer, with cloth physics
+  (R46-R47); sabre in its trim-matched scabbard (R42).
+- **Shown, not yet judged:** fanned lance tassel (R48); the Border Rider's
+  approved forward bow shot on the Mameluke, stationary and riding (R49); shield
+  and lance on his back while shooting (R50); shield finishes (Codex's own
+  `shield_review_2026_10_05`).
+- **In progress: gallop horse barding (R51).** See below.
+
+## Gallop barding (R51): the open problem
+
+The author asked for the Cataphract's barding physics and form on the
+Mameluke's gallop, because the front armour did not open. The front now opens
+with cloth physics and is fine. The rear has taken many rounds:
+
+- R51c-f: cloth on the hind with growing "rigid" regions. The rump still
+  looked creased and lifted. R51g (rigid shell moved with the croup) and R51h
+  (tail pieces rigged) did not fix it and were not adopted.
+- R51i: the whole hind fastened, no cloth. The rump top sits tight and smooth,
+  but the lower edge clips the swinging hind legs.
+- R51j (running at hand-off): R51i's tight top plus cloth only on the lower
+  hanging part. Result: see the end of this file.
+
+**Author's open note, verbatim (2026-10-07):** "the rump is still popping up
+above the horses legs on those animations. I can't tell if it's just the horse,
+but I can see it seems to be lifting up too much on top of the rump where the
+horses calf/shoulder meet it." Leading hypothesis [unverified]: the Kenchoo
+horse mesh's own hip/thigh skin bulges up during the gallop and the fitted
+armour follows it (an earlier round found the horse's hip fold rising above the
+croup at one phase). R51j measures whether the lift comes from the horse
+surface or from the armour gap; see its README section.
+
+Rules the author set for barding (apply to the Mameluke and the Cataphract):
+- "The parts HANGING should have physics. The parts RESTING should REST."
+  Armour resting on the top of the horse is fastened (rigged and taut), never
+  inside the body; only the hanging parts are cloth.
+- The neck part has no physics. Horse legs never pass through the armour.
+- His feet sit in the stirrups (the R6 stirrups were re-hung to his feet).
+- The barding ignores his legs ("Accept it" for the curtain passing his boots).
+- A small loop seam on the hind is acceptable.
+
+Pipeline, deviations, measurements and every round: `design_r51/README.md`
+(section 2 is the run order; sections 7-14 are the rounds).
+
+## Cataphract (another unit, main repo)
+
+The author wants the same barding rule on the Cataphract ("this will need to
+be fixed on the Cataphract too. If you can."). A read-only audit
+(`D:\CodexArt\shcde-mameluke-design\cataphract_audit\`) found its approved
+canter and walk simulate part of the tightly fitted band, and its canter poll
+and face armour sits inside the top of the neck behind the ears. Legs,
+stirrups and boot clearance are fine there.
+
+Claude's Cataphract port was stopped unfinished and unreviewed. It left an
+uncommitted folder `shcde-byzantine-mod/art/cataphract/review/rigid_barding_r57/`.
+Treat it as scratch: reuse with care or ignore. Do the Cataphract only after the
+author approves the Mameluke barding.
+
+## How to run the shooting scenes
+
+R49-R51 run the Border Rider's own pipeline with the Mameluke's R42 gear
+appended. Run from the `shcde-byzantine-mod` root with the reference scene
+open:
+
+    pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script <worktree script> -Tag <tag>
+
+`-ScriptArgs` is split on commas. Other sessions run Blender jobs at the same
+time, and Claude Code can stop background jobs when memory runs low.
+
+## Lessons from this stretch
+
+- The author lost confidence when hours of re-bakes went by without a visible
+  improvement, and when a preview declared "pass" still showed his complaint.
+  Judge each preview against what he said before sending it.
+- Prefer the simplest change that answers his words (for example, take physics
+  off a part) and show it quickly.
+- Previews of anything team-coloured show all eight game palettes.
+
+## R51j result
+
+(Filled in when the R51j bake finishes.)

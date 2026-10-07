@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-07, R51i/R51j and hand-off:** on R51i (hind fastened, no cloth):
+"Ok, when done let me know. Then, prepare a hand-off to ChatGPT Codex ...
+Make note the rump is still popping up above the horses legs on those
+animations. I can't tell if it's just the horse, but I can see it seems to be
+lifting up too much on top of the rump where the horses calf/shoulder meet it".
+R51j: tight top plus cloth on the lower hanging part. Hand-off:
+`CODEX_HANDOFF_2026-10-07.md`.
+
 **2026-10-06, R51e:** "I see the rear of the horse still has the armor on it's
 butt flying upwards. It's not securely attached on the top surface where it
 ought to be rigged and taut." The rigid region covers the whole rump top and
