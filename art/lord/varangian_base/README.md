@@ -102,3 +102,12 @@ his arms or hands, just the mace's position in them."
   swing). The mace therefore does not jump between actions. Arms and hands are unchanged.
 - Review: `lord_rest_grip_centred_r4.png` and `lord_reel_r4.gif` (rest stance, armed walk, both
   attacks, death) in the author's Downloads (`lord_varangian`).
+
+## Round 5: toes turned out (author 2026-10-06)
+
+The author: "the toes of the boots are pointed oddly", "inward too much". The Varangian's foot
+bones point straight ahead (measured 0.4 degrees out), but the boots' long toes curve inward, so
+he read as pigeon-toed. `dress_lord.py` now turns each foot out by 12 degrees about its own shin
+at the ankle, on every frame. The guard-driven foot pose is baked with the turn added, so steps
+and contacts keep their timing and the soles stay on their plane. Measured in the rest stance:
+left 12.7, right 13.4 degrees out. Review: `lord_feet_toes_out_r5.png`.

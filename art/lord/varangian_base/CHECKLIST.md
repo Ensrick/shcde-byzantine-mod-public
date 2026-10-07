@@ -32,3 +32,4 @@ to make him bigger in game (author 2026-10-06); no 3D scale-up.
 | Lord outfit: helmet, cuirass, belt, purple trousers, gold bracers and greaves | 3D review |
 | Armoured skirt from the previous Lord (author 2026-10-06: "We'll also need the armored skirt") | Added in place of the Varangian's padded skirt; 3D review |
 | Cloak: the Varangian's, unchanged | 3D review |
+| Feet turned out 12 degrees in every action (author: toes "inward too much") | 3D review |

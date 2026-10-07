@@ -118,6 +118,35 @@ bpy.data.objects.remove(legs_src)
 with bpy.data.libraries.load(LIB) as (_s, _d): _d.materials = ['Lord_R38_Gold_07']
 bg = bpy.data.objects['Varangian_Armour_BG']
 for sl in bg.material_slots: sl.link = 'OBJECT'; sl.material = _d.materials[0]
+# Toes turned out. The Varangian's foot bones point straight ahead, but the boots' long toes curve
+# inward, so he read as pigeon-toed (author 2026-10-06: "the toes of the boots are pointed oddly",
+# "inward too much"). Each foot turns out by TOE_OUT about its own shin at the ankle, on every
+# frame: the guard-driven foot pose is baked with the turn added, so steps and contacts keep their
+# timing and the sole stays on its plane.
+TOE_OUT = 12.0                                   # degrees
+import math
+pbs = rig.pose.bones; baked = {}
+for f in range(sc.frame_start, sc.frame_end + 1):
+    sc.frame_set(f); bpy.context.view_layer.update()
+    for s, sign in (('l', 1), ('r', -1)):
+        foot, calf = pbs['foot_' + s], pbs['calf_' + s]
+        up = (calf.head - calf.tail).normalized(); p = foot.head.copy()
+        turn = Matrix.Translation(p) @ Matrix.Rotation(math.radians(sign * TOE_OUT), 4, up) @ Matrix.Translation(-p)
+        baked[(s, f)] = turn @ foot.matrix
+act = rig.animation_data.action; cb = __import__('anim_cookbook').channelbag(act)
+for s in 'lr':
+    foot = pbs['foot_' + s]
+    for c in foot.constraints:
+        if c.name.startswith('VG '): c.mute = True
+    for fc in list(cb.fcurves):
+        if fc.data_path.startswith(f'pose.bones["foot_{s}"]'): cb.fcurves.remove(fc)
+    foot.rotation_mode = 'QUATERNION'
+for f in range(sc.frame_start, sc.frame_end + 1):
+    sc.frame_set(f); bpy.context.view_layer.update()
+    for s in 'lr':
+        foot = pbs['foot_' + s]; foot.matrix = baked[(s, f)]
+        for prop in ('location', 'rotation_quaternion', 'scale'): foot.keyframe_insert(prop, frame=f)
+sc.frame_set(sc.frame_start)
 bpy.context.preferences.filepaths.save_version = 0
 OUT.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
