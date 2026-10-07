@@ -1,4 +1,9 @@
-# R113 - cape + round shield, melee loop (upper lance attack + low thrust)
+# R113 - cape + round shield, low lance thrust (R47)
+
+> **Correction 2026-10-06:** the R51 scene holds only the R47 second (low) jab,
+> 2.0 s; the first (upper) attack is the separate R40 action, which has no cape
+> yet. Earlier records calling this "both attacks" were wrong. Superseded for
+> the low thrust by R117 (author asked for more recoil and a shoulder turn).
 
 The approved cape on the melee loop from the R51 Sentinel-shield scene (the
 R47 straight-low-second-jab review action, which keeps the first attack:

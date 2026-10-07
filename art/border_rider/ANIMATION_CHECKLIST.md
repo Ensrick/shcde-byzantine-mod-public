@@ -38,8 +38,9 @@ eight-facing sprite export, then install for the author's in-game test. One comm
 | Relaxed idle / fidget | [R111](review/cape_idle_r111/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Attentive / selected stance | [R110](review/cape_stance_r110/README.md) | Approved: "Excellent! What's next?" |
 | Riding / gallop movement | [R109](review/cape_gallop_r109/README.md) | Approved: "Excellent! What's next?" |
-| Upper lance attack | [R113](review/cape_melee_r113/README.md) (one melee loop with the low thrust) | Six-angle view sent for review |
-| Low lance thrust | [R113](review/cape_melee_r113/README.md) (same melee loop) | Six-angle view sent for review |
+| Upper lance attack | R40 (separate two-thrust action; no cape yet, old shield) | Not yet shown with the cape |
+| Low lance thrust | [R117](review/jab_shoulders_r117/README.md) (deeper recoil, shoulder turn; cape in cape_jab_r117) | Sent for review (R113 had: "recoil the weapon back more and turn his shoulders out and in") |
+| Underhand downward stab (new) | R118, in progress | Requested: "holds the spear underhand and stabs down" |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
