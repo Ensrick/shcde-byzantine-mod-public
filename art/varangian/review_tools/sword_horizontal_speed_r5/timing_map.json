@@ -1,0 +1,26 @@
+{
+  "source_sha256": "45c827bc91dd61b00553b247e15c4a3873856c35380cfd2783822c2f08c2551a",
+  "factor": 1.5,
+  "key_values_changed": false,
+  "phase_frames": {
+    "preparation": [
+      25,
+      57.94848531958527
+    ],
+    "delivery": [
+      57.94848531958527,
+      66.49417785900502
+    ],
+    "followthrough": [
+      66.49417785900502,
+      69.22560774236055
+    ],
+    "recovery": [
+      69.22560774236055,
+      98.33333333333333
+    ]
+  },
+  "source_body_duration_seconds": 3.6666666666666665,
+  "target_body_duration_seconds": 2.444444444444444,
+  "method": "Scale all rig and rigid-prop FCurve key and handle times after guard25; preserve values/interpolation. Fresh cloth is a separate solve."
+}
