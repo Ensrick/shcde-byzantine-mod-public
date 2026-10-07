@@ -1,0 +1,119 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-r102\\equipped\\vanguard_sprint_javelin1_r102.blend",
+  "sha256": "f3267086fa8f5adfe2c27965ecfb87ad05a8591d21eb59c68b2cf1ef3e2a6960",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R92_Upright_Guarded_Sprint",
+  "kit": "javelin1",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sprint-guard-r92\\vanguard_sprint_guard_r92.blend",
+  "source_sha256": "83eed1e2e9a8df758afa9ddfd294ced5f55f33ff1c06c76c58e53947a2b69e17",
+  "source_manifest": "../sprint_guard_r92/manifest.json",
+  "approved_mount_source": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+    "sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+    "frame": 1
+  },
+  "mounts": {
+    "javelin": {
+      "object": "Vanguard_Javelin_Throw",
+      "bone": "hand_r",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.0,
+      "hand_relative": [
+        [
+          0.9714235663414001,
+          0.2312791496515274,
+          0.0533498078584671,
+          -0.03355522081255913
+        ],
+        [
+          0.23616653680801392,
+          -0.9193951487541199,
+          -0.314544141292572,
+          0.09472175687551498
+        ],
+        [
+          -0.02369798719882965,
+          0.3181550204753876,
+          -0.9477425813674927,
+          -0.0028634697664529085
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "spare_b": {
+      "object": "Vanguard_Javelin_Left_B",
+      "bone": "hand_l",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.18104791805227552,
+      "hand_relative": [
+        [
+          0.718303382396698,
+          0.6926099061965942,
+          -0.06580790132284164,
+          0.0402526818215847
+        ],
+        [
+          -0.6919706463813782,
+          0.7014008164405823,
+          -0.1709166169166565,
+          0.10249181091785431
+        ],
+        [
+          -0.07222087681293488,
+          0.16830730438232422,
+          0.9830844402313232,
+          -0.12136755883693695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "spare_c": {
+      "object": "Vanguard_Javelin_Left_C",
+      "bone": "hand_l",
+      "tip_reversed_about_grip": false,
+      "along_haft_raise_m": 0.25337153742337226,
+      "hand_relative": [
+        [
+          0.726410984992981,
+          0.6722601056098938,
+          -0.14280155301094055,
+          0.049780622124671936
+        ],
+        [
+          -0.6869552135467529,
+          0.7164261937141418,
+          -0.12175797671079636,
+          0.12108737230300903
+        ],
+        [
+          0.020453743636608124,
+          0.18654471635818481,
+          0.9822331070899963,
+          -0.11147744953632355
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "source_body_action_unchanged": true,
+  "original_fingers_unchanged": true,
+  "mount_checkpoint_max_error": 1.1920928955078125e-07,
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-r102\\equipped\\javelin1",
+  "status": "PROPOSED; equipped sprinting candidate pending saved contact checks and complete visual review; no export or install.",
+  "scope": "Preserve complete approved R92 body motion and appearance. Equip rigid javelins on original fists using approved R85 channel orientations; reverse tips and slide only along shafts for floor clearance. Hide drawn sword and unused spares; show original sheathed sword."
+}
