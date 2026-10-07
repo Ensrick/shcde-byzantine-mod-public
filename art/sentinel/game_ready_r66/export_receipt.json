@@ -1,0 +1,138 @@
+{
+  "state": "RENDERED_AND_INSTALLED",
+  "date": "2026-10-07",
+  "unit": "Sentinel",
+  "author_words": "Excellent, wire up what animations you can now",
+  "appearance": "Approved current body and kit, R63/R11/R12 designs, R65 deeper team fields",
+  "source_commit": "b69042fe710253fa25fdfa62e1ca0529ee234072",
+  "frozen_inputs_sha256": "0a22e4b10508c360df90aad04bf19d315cdd2170c886392b80665b250072efe5",
+  "frozen_inputs": 91,
+  "rendered_groups": 154,
+  "rendered_frames": 12705,
+  "coverage": {
+    "banks": [
+      {
+        "bank": 0,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      },
+      {
+        "bank": 1,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      },
+      {
+        "bank": 2,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      },
+      {
+        "bank": 3,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      },
+      {
+        "bank": 4,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      },
+      {
+        "bank": 5,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      },
+      {
+        "bank": 6,
+        "normal": 1896,
+        "alternate": 256,
+        "status": "complete"
+      }
+    ],
+    "max_slot": 14183,
+    "normal": 13272,
+    "alternate": 1792,
+    "native_carrier_slots": 1752,
+    "status": "complete_except_authored_dig_fill_motion"
+  },
+  "atlas": {
+    "manifest_sha256": "74e7d55b39fd38c25924b147543fd3a28199e29f2a77bdf268b941d7f170999b",
+    "frames_tsv_sha256": "82BE54E1670CE5E33058E60408D9A0D22F08E1281033430CC8156318184992AA",
+    "frames": 15064,
+    "pages": [
+      {
+        "name": "page0.png",
+        "mask": "page0_m.png",
+        "width": 4096,
+        "height": 4088,
+        "sha256": "2128C4752B42CDF96B90C1E64B56A85CE72A912D73930E5F7E1E665BBB9F4576",
+        "maskSha256": "6E7FA977BCD135168D9409B3A2DE7158C3506C04FE15CB0E26B3CBB169489BC1"
+      },
+      {
+        "name": "page1.png",
+        "mask": "page1_m.png",
+        "width": 4096,
+        "height": 4060,
+        "sha256": "6C70AC9D7B02D9F4F92FA92D79F2AA2EE3E31B78619886A6C760C48E2A79B99A",
+        "maskSha256": "F614A0F50ACAAD299C8DF09C84B438B7581CA320E068066E45D7DD16047FD79B"
+      },
+      {
+        "name": "page2.png",
+        "mask": "page2_m.png",
+        "width": 4096,
+        "height": 4076,
+        "sha256": "3E4A2655634D387ECA6CBE883C4D5203E1072954C98B2776C0BE21E1E45D9D89",
+        "maskSha256": "BF3475BE75E777A8DC86A5EF570046479997B310615DE4F80D65C420CF58E2A7"
+      },
+      {
+        "name": "page3.png",
+        "mask": "page3_m.png",
+        "width": 4096,
+        "height": 4064,
+        "sha256": "6D06DA12AE24C08402198D54C9CCA2A187A8F8ECD23BA26A0327D212F952C3FD",
+        "maskSha256": "BF2B7ABF305807773040BA035CB1CF40BA7B2AAF8D0D96B2191DCEE52810490D"
+      },
+      {
+        "name": "page4.png",
+        "mask": "page4_m.png",
+        "width": 4096,
+        "height": 1384,
+        "sha256": "34E66A7CBF6B36650148E88ACEFE68DF0385BF860E33C52AE29D4391880886CC",
+        "maskSha256": "61AE3D396516207BD866E34C42F0FCF9F744FDDA74241F8FD6C3C606EBD5DEDF"
+      }
+    ],
+    "team_colour": "source mask red preserved",
+    "physical_team_pixels": 6593687,
+    "per_slot_team_pixels": 10383716,
+    "round_trip": "every crop read back identical",
+    "texture_sharing": {
+      "frames": 15064,
+      "unique_rectangles": 9467,
+      "shared_rectangles": 5597
+    }
+  },
+  "checks": {
+    "raw_beauty_mask_alpha_max_error": 0,
+    "finished_mask_alpha_exact": true,
+    "cross_bank_cached_basis_max_error": 5.047768354415894e-07,
+    "variant_render_evaluated_pose_max_error": 1.1920928955078125e-06,
+    "variant_render_evaluated_pose_frames": 10890,
+    "base_bank_note": "Base Chi-Rho source/render audit and complete source shooting phase sheet; evaluated-pose guard was added for the regenerated six cached variant banks.",
+    "bloodless_copy": "bloodless_check.json",
+    "review": "Seven complete action proof sheets plus native front/rear eight-team sheets and full draw/release phase sheet inspected."
+  },
+  "outputs": "D:/CodexArtReviews/sentinel_game_ready_r66",
+  "dig_fill": "Visible stationary dressed R39 pose with belt axe hidden; all 128 native slots in every bank. Final shared motion deferred.",
+  "game_acceptance": "pending author test; carrier timing, shot joins and in-game ladder fit remain unverified",
+  "game_started": false,
+  "recipe_notes": [
+    "Cached variants detach the active checkpoint action; all affected banks regenerated.",
+    "Atlas sharing retains every pixel/mask/pivot/PPU; physical page red count differs from per-slot red count.",
+    "The original 22-group base renders preceded cached-bank fixes; explicit combine mapping canonicalizes their alternate-slot suffixes."
+  ]
+}

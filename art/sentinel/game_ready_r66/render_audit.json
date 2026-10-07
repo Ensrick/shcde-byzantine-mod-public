@@ -1,0 +1,1436 @@
+{
+  "groups": [
+    {
+      "bank": 1,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 1,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 0,
+      "render_evaluated_pose_max_error": null
+    },
+    {
+      "bank": 2,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.58034560829401e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 2,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.525055944919586e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 2,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.5797635316848755e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 2,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.4028122425079346e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 2,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.1851232051849365e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 2,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9569491744041443e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 2,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.635642886161804e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 2,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6868656277656555e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 2,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.3469328880310059e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 2,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.9371509552001953e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 2,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.086170181632042e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 2,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6100315153598785e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 2,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.6183337215334177e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 2,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7381770451029297e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 2,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9336661100387573e-07,
+      "render_evaluated_pose_max_error": 6.631016731262207e-07
+    },
+    {
+      "bank": 2,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.789311110973358e-07,
+      "render_evaluated_pose_max_error": 7.748603820800781e-07
+    },
+    {
+      "bank": 2,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.203749656677246e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 2,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 5.047768354415894e-07,
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06
+    },
+    {
+      "bank": 2,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.7881393432617188e-07,
+      "render_evaluated_pose_max_error": 5.364418029785156e-07
+    },
+    {
+      "bank": 2,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7101486921310425e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 2,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 2,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.58034560829401e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 3,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.525055944919586e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 3,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.5797635316848755e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.4028122425079346e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 3,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.1851232051849365e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9569491744041443e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 3,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.635642886161804e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 3,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6868656277656555e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 3,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.3469328880310059e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 3,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.9371509552001953e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 3,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.086170181632042e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 3,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6100315153598785e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.6183337215334177e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 3,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7381770451029297e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 3,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9336661100387573e-07,
+      "render_evaluated_pose_max_error": 6.631016731262207e-07
+    },
+    {
+      "bank": 3,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.789311110973358e-07,
+      "render_evaluated_pose_max_error": 7.748603820800781e-07
+    },
+    {
+      "bank": 3,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.203749656677246e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 5.047768354415894e-07,
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06
+    },
+    {
+      "bank": 3,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.7881393432617188e-07,
+      "render_evaluated_pose_max_error": 5.364418029785156e-07
+    },
+    {
+      "bank": 3,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7101486921310425e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 3,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.58034560829401e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 4,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.525055944919586e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 4,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.5797635316848755e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.4028122425079346e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 4,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.1851232051849365e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9569491744041443e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 4,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.635642886161804e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 4,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6868656277656555e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 4,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.3469328880310059e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 4,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.9371509552001953e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 4,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.086170181632042e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 4,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6100315153598785e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.6183337215334177e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 4,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7381770451029297e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 4,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9336661100387573e-07,
+      "render_evaluated_pose_max_error": 6.631016731262207e-07
+    },
+    {
+      "bank": 4,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.789311110973358e-07,
+      "render_evaluated_pose_max_error": 7.748603820800781e-07
+    },
+    {
+      "bank": 4,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.203749656677246e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 5.047768354415894e-07,
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06
+    },
+    {
+      "bank": 4,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.7881393432617188e-07,
+      "render_evaluated_pose_max_error": 5.364418029785156e-07
+    },
+    {
+      "bank": 4,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7101486921310425e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 4,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.58034560829401e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 5,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.525055944919586e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 5,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.5797635316848755e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.4028122425079346e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 5,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.1851232051849365e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9569491744041443e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 5,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.635642886161804e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 5,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6868656277656555e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 5,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.3469328880310059e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 5,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.9371509552001953e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 5,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.086170181632042e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 5,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6100315153598785e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.6183337215334177e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 5,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7381770451029297e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 5,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9336661100387573e-07,
+      "render_evaluated_pose_max_error": 6.631016731262207e-07
+    },
+    {
+      "bank": 5,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.789311110973358e-07,
+      "render_evaluated_pose_max_error": 7.748603820800781e-07
+    },
+    {
+      "bank": 5,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.203749656677246e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 5.047768354415894e-07,
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06
+    },
+    {
+      "bank": 5,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.7881393432617188e-07,
+      "render_evaluated_pose_max_error": 5.364418029785156e-07
+    },
+    {
+      "bank": 5,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7101486921310425e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 5,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.58034560829401e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 6,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.525055944919586e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 6,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.5797635316848755e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.4028122425079346e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 6,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.1851232051849365e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9569491744041443e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 6,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.635642886161804e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 6,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6868656277656555e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 6,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.3469328880310059e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 6,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.9371509552001953e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 6,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.086170181632042e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 6,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6100315153598785e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.6183337215334177e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 6,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7381770451029297e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 6,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9336661100387573e-07,
+      "render_evaluated_pose_max_error": 6.631016731262207e-07
+    },
+    {
+      "bank": 6,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.789311110973358e-07,
+      "render_evaluated_pose_max_error": 7.748603820800781e-07
+    },
+    {
+      "bank": 6,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.203749656677246e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 5.047768354415894e-07,
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06
+    },
+    {
+      "bank": 6,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.7881393432617188e-07,
+      "render_evaluated_pose_max_error": 5.364418029785156e-07
+    },
+    {
+      "bank": 6,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7101486921310425e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 6,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "walk",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.58034560829401e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 7,
+      "block": "sprint",
+      "frames": 256,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.525055944919586e-07,
+      "render_evaluated_pose_max_error": 1.0132789611816406e-06
+    },
+    {
+      "bank": 7,
+      "block": "draw_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.5797635316848755e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "aim_level",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.4028122425079346e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 7,
+      "block": "release_level",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.1851232051849365e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "draw_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9569491744041443e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 7,
+      "block": "aim_up",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.635642886161804e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 7,
+      "block": "release_up",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6868656277656555e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 7,
+      "block": "draw_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.3469328880310059e-07,
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "bank": 7,
+      "block": "aim_down",
+      "frames": 32,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.9371509552001953e-07,
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    },
+    {
+      "bank": 7,
+      "block": "release_down",
+      "frames": 64,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.086170181632042e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 7,
+      "block": "alert",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.6100315153598785e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "relaxed",
+      "frames": 16,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.6183337215334177e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 7,
+      "block": "rest",
+      "frames": 15,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7381770451029297e-07,
+      "render_evaluated_pose_max_error": 1.0728836059570312e-06
+    },
+    {
+      "bank": 7,
+      "block": "chop",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.9336661100387573e-07,
+      "render_evaluated_pose_max_error": 6.631016731262207e-07
+    },
+    {
+      "bank": 7,
+      "block": "sweep",
+      "frames": 24,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.789311110973358e-07,
+      "render_evaluated_pose_max_error": 7.748603820800781e-07
+    },
+    {
+      "bank": 7,
+      "block": "celebrate",
+      "frames": 48,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 3.203749656677246e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "climb",
+      "frames": 96,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 5.047768354415894e-07,
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06
+    },
+    {
+      "bank": 7,
+      "block": "dig_placeholder",
+      "frames": 8,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 1.7881393432617188e-07,
+      "render_evaluated_pose_max_error": 5.364418029785156e-07
+    },
+    {
+      "bank": 7,
+      "block": "death_arrow",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.7101486921310425e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "death_melee",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    },
+    {
+      "bank": 7,
+      "block": "death_disease",
+      "frames": 192,
+      "maximum_raw_mask_alpha_error": 0,
+      "finished_mask_alpha_exact": true,
+      "same_approved_basis_max_error": 2.570336619100999e-07,
+      "render_evaluated_pose_max_error": 9.5367431640625e-07
+    }
+  ],
+  "frames": 12705,
+  "all_groups_present": true,
+  "source_files": [
+    {
+      "path": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
+      "sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429"
+    },
+    {
+      "path": "art/sentinel/review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+      "sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd"
+    },
+    {
+      "path": "art/sentinel/review/direct_up_r31/Sentinel_Direct_Up_Bow_R31.blend",
+      "sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb"
+    },
+    {
+      "path": "art/sentinel/review/direct_down_r31/Sentinel_Direct_Down_Bow_R31.blend",
+      "sha256": "357fddab2c5cf0f98d299e08531268f61a39f838a8ce9614f255dd78a6a183e0"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_axe_chop_r51/Sentinel_Axe_Chop_R51.blend",
+      "sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01"
+    },
+    {
+      "path": "D:/CodexArtReviews/sentinel_axe_sweep_r53/Sentinel_Axe_Sweep_R53.blend",
+      "sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421"
+    },
+    {
+      "path": "art/sentinel/review/celebrate_r54/fitted.json",
+      "sha256": "4d90934ed63db1148d6a9e4d480e61c5aadf0f91c278a96e9a04c5643ff1c70a"
+    },
+    {
+      "path": "art/sentinel/review/ladder_hoplite_r56/fitted.json",
+      "sha256": "88304ee616c4918c82d4e5b6e450f290e379b686849c3c6d493eae4833815017"
+    },
+    {
+      "path": "art/sentinel/review/deaths_r57/fitted_arrow.json",
+      "sha256": "5d1637e8b6c535d2c78fb068373f1440cc5d8fa5407a6786a1fa3adb6495ffcf"
+    },
+    {
+      "path": "art/sentinel/review/deaths_r57/fitted_melee.json",
+      "sha256": "3dc31f202220fa37fa82219c0d00500e91f7a6d660d1dcab652283e819d36b2b"
+    }
+  ],
+  "game_acceptance": "pending author test",
+  "dig_fill": "visible stationary placeholder"
+}

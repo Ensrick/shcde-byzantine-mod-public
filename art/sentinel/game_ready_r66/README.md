@@ -34,14 +34,27 @@ sources stay unchanged. `batch.ps1` finishes the independent actions using the
 shared read-only shadow/mask finisher, without sharpening, saturation or grading.
 
 `combine.py` prepares explicit banked finished manifests and aliases. The shared
-atlas packer checks every saved crop, mask and pivot by round trip. Build outputs
+atlas packer checks every saved crop, mask and pivot by round trip. Identical
+color/mask rectangles share texture space while retaining every slot and pivot. Build outputs
 and logs live under `D:/CodexArtReviews/sentinel_game_ready_r66`. The scoped
 runtime installer builds from a commit, preserves the pinned installed
 Medium/Garrison source snapshot, verifies all unrelated compiled methods, and
 backs up only the replaced runtime/atlas. Other troops, voices, icons and config
 must remain byte-identical. It never launches or controls the game.
 
-Status: full export in progress; runtime routing offline checks passed. All 22
-action smoke groups were rendered, finished and visually reviewed. Game
-acceptance remains pending. Final export/install receipts will record exact
-coverage and checks separately.
+Status: INSTALLED 0.1.47 from b69042fe. All 154 action groups / 12,705 rendered
+frames audited; 15,064 native/private slots on five atlas pages passed saved-pixel
+round trip. All 401 production offline checks passed before and after installation;
+780 unrelated compiled methods / 164 types preserved. See export_receipt.json
+and install_receipt.json. Author in-game acceptance remains pending; final
+Hoplite dig/fill replaces only the stationary placeholder later.
+
+Cross-bank cached poses detach the checkpoint action before application. Each
+variant render asserts the actual evaluated rig against the approved cached pose;
+the full audit requires this evidence. Comparing cached matrices alone did not
+catch the standing-action override; affected banks were regenerated before install.
+
+The production mask-pixel contract counts saved page pixels, not repeated slots.
+Both counts are recorded after texture sharing. The isolated verifier includes
+the three committed Cataphract gold recipes so unrelated atlas provenance checks
+run in the build snapshot too. No checks are skipped.

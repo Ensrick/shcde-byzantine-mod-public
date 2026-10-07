@@ -1,0 +1,40 @@
+{
+  "state": "INSTALLED",
+  "unit": "Sentinel",
+  "version": "0.1.47",
+  "source_commit": "b69042fe710253fa25fdfa62e1ca0529ee234072",
+  "installed_at": "2026-10-07T15:36:12.6590799-05:00",
+  "baseline_version": "0.1.46",
+  "baseline_assembly_sha256": "5E104D771F6162287865F944A2CF83ADE1A63331B985EBDD6DA033773FFB11E6",
+  "assembly_sha256": "BFC571D4AA66C82A1D7F071637ED5FC5358A08639ACF5AA58911893754929C65",
+  "atlas_manifest_sha256": "74E7D55B39FD38C25924B147543FD3A28199E29F2A77BDF268B941D7F170999B",
+  "offline_preflight_checks": 401,
+  "offline_installed_checks": 401,
+  "compiled_preservation": {
+    "baselineSha256": "5E104D771F6162287865F944A2CF83ADE1A63331B985EBDD6DA033773FFB11E6",
+    "candidateSha256": "BFC571D4AA66C82A1D7F071637ED5FC5358A08639ACF5AA58911893754929C65",
+    "version": "0.1.47",
+    "preservedMethods": 780,
+    "preservedTypes": 164,
+    "scope": "Sentinel art routing and exact-identity aim read; all unrelated compiled methods, layouts and references preserved"
+  },
+  "backup": "runtime/units/backups/20261007-153608-sentinel-r66",
+  "build_snapshot": "_TEMP_/shcde-sentinel-b69042fe71-20261007-153557/src",
+  "installed_target": "_GAME_/BepInEx/plugins/ByzantineUnits",
+  "scope": [
+    "ByzantineUnits.dll",
+    "info.json",
+    "units/Sentinel/body_archer only"
+  ],
+  "unrelated_assets_plugins_config": "Installer fingerprints verified unchanged before and after; pinned installed Medium/Garrison source snapshot retained.",
+  "pinned_sources": {
+    "GarrisonReceiptBridge.cs": "B8A62372AA671B74499D601B3CE2B149767CB94E80285A1D054E962A71036049",
+    "GarrisonEquipmentContract.cs": "C8DD3B45C287E227ED8B62D638ED3B3DCD58353622360762CAFBFACD72637784"
+  },
+  "patterns": 7,
+  "dig_fill": "stationary visible placeholder",
+  "live_acceptance": "pending author test",
+  "game_started": false,
+  "export_receipt": "export_receipt.json",
+  "local_installed_receipt": "runtime/units/installed.json"
+}

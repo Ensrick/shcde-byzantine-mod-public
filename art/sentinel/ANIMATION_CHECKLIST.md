@@ -1,5 +1,10 @@
 # Sentinel animation checklist
 
+**Current installation:** R66 / 0.1.47 is installed with seven shield banks and
+R65 deeper colors. All selected approved motions are present; dig/fill uses the
+visible standing placeholder. All 401 offline checks passed; author game
+acceptance remains pending. [Receipt](game_ready_r66/install_receipt.json).
+
 **Latest sequence (author, 2026-10-07):** preview the seven approved shield variants
 and team colors first ([R62](review/shields_team_r62/README.md)), then prepare the
 approved animations for game review with a stationary dig/fill placeholder.
@@ -8,11 +13,11 @@ October 6 export hold below; existing approvals remain intact.
 
 **R51 axe chop author-approved in 3D** (2026-10-05, "axe chop is good, what's next?"; [round](review/axe_chop_r51/README.md)).
 Rest block reuses the approved R39 relaxed idle (author: "We already have a rest idle. He just holds it down by his side").
-Deaths (R57) and belt axe (R61) approved. Dig / fill waits on the shared Hoplite dig; export waits for the dig. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
+Deaths (R57) and belt axe (R61) approved. Final dig / fill waits on the shared Hoplite dig; the current staged export uses the authorized stationary placeholder. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
 
 Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.json) and [approval receipts](CURRENT_REVIEW.json).
 
-**Next: dig / fill, waiting on the shared Hoplite dig. Game export is on hold until the dig is done (author: "No wait for the dig actually"), then everything exports together.**
+**Historical October 6 hold:** "No wait for the dig actually" deferred export. The author superseded it on October 7 with staged installation using a stationary dig/fill placeholder.
 
 | Animation | Status | Version / evidence |
 |---|---|---|
@@ -33,8 +38,8 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Arrow death | Author-approved in 3D | deaths R57 (bow in hand, Hoplite R2) |
 | Melee death | Author-approved in 3D | deaths R57 (axe and shield in hand, Hoplite R4) |
 
-Seven approved groups remain intact. Nine entries remain for current Sentinel review;
-climb/down and dig/fill share motions. Earlier versions exist, but are not current-look approvals.
+All selected motions except the final dig/fill are author-approved in 3D.
+R66 exports those approved versions; live-game acceptance remains separate.
 
 **Excluded by current author instruction:** axe stab, ladder fall, separate backward death.
 

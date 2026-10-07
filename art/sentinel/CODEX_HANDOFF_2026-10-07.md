@@ -1,6 +1,17 @@
 # Sentinel: hand-off to Codex, 2026-10-07
 
-## Start here
+## Latest staged integration update
+
+The author superseded the all-at-once hold: preview shields and team colors, then
+install the approved actions with a stationary dig/fill placeholder. R63 finishes
+and R65 deeper colors are approved; "Excellent, wire up what animations you can
+now" authorizes R66. Follow [game_ready_r66](game_ready_r66/README.md) and its
+receipts for current export/install status. R66 / 0.1.47 is now INSTALLED from
+b69042fe, with all 401 offline checks passing. Author in-game acceptance is pending.
+The final shared Hoplite dig remains
+the only deferred motion. The original handoff below is historical.
+
+## Historical handoff
 
 The author is handing the Sentinel from Claude to Codex: "prepare a hand-off to ChatGPT Codex. It's usage
 reset. Make sure it knows we're basically done and just need to wait for the Hoplite dig animation fix which
@@ -38,7 +49,7 @@ and numbers out of chat.
 Not required (author): axe stab, ladder fall, climb down, a separate backward death; fire death is shared.
 
 Kit rules the author set: the axe is 75% size (`review/belt_axe_r52/axe_scale.py`); melee holds axe and
-shield; bow mode hangs the axe on the belt; the bow is hidden in the stowed kit (climb, dig); the belt axe is
+shield; bow mode hangs the axe on the belt; R56 climbing carries the bow in the right hand; final dig kit is deferred. The belt axe is
 hidden where it would clip (sprint, climb, dig) and in the deaths (melee: in hand; arrow: hidden).
 
 ## Blocked: dig / fill

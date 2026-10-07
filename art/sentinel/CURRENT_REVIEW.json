@@ -2064,7 +2064,7 @@
   },
   "team_depth_r65": {
     "date": "2026-10-07",
-    "state": "PROPOSED",
+    "state": "3D-APPROVED",
     "review": "review/team_depth_r65",
     "author_request": "As I suspected it's too bright. Deepen the colors till the match the vanilla units a bit better. Black should be more charcoal than grey",
     "scope": "Deeper selected cloth and shield source albedo; native eight-color palette, masks and approved white/gold artwork retained.",
@@ -2078,16 +2078,21 @@
       "review/team_depth_r65/comparison_checks.json",
       "review/team_depth_r65/verification.json"
     ],
-    "deferred": "Author color verdict, sprites, spawn-bank integration, staged export/install and live-game acceptance.",
+    "deferred": "Author in-game appearance acceptance only; R66 sprites installed.",
     "status": "author_approved_3d"
   },
   "staged_export_r66": {
-    "status": "export_in_progress",
+    "status": "installed_pending_author_game_test",
     "author_words": "Excellent, wire up what animations you can now",
     "recipe": "game_ready_r66",
     "dig_fill": "visible stationary R39 placeholder authorized; final shared motion deferred",
     "patterns": 7,
     "runtime": "SentinelSlots, exact tagged identity only",
-    "game_acceptance": "pending"
+    "game_acceptance": "pending",
+    "version": "0.1.47",
+    "source_commit": "b69042fe710253fa25fdfa62e1ca0529ee234072",
+    "normal_slots": 13272,
+    "alternate_slots": 1792,
+    "receipt": "game_ready_r66/install_receipt.json"
   }
 }
