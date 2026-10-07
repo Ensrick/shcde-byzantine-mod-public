@@ -71,7 +71,8 @@ namespace ByzantineUnits
                         string[] f = line.Split('\t');
                         if (f.Length != 7) throw new InvalidDataException("Malformed nozzle socket.");
                         int slot = int.Parse(f[0], CultureInfo.InvariantCulture), alt = int.Parse(f[1], CultureInfo.InvariantCulture);
-                        var socket = new Socket(float.Parse(f[2], CultureInfo.InvariantCulture), float.Parse(f[3], CultureInfo.InvariantCulture),
+                        var socket = new Socket(float.Parse(f[2], CultureInfo.InvariantCulture) * FireStreamRule.SpriteScale,
+                            float.Parse(f[3], CultureInfo.InvariantCulture) * FireStreamRule.SpriteScale,
                             float.Parse(f[4], CultureInfo.InvariantCulture), float.Parse(f[5], CultureInfo.InvariantCulture), f[6] == "1");
                         if (slot < 0 || slot > FireSiphonerAnimation.MaxSlot || alt < 0 || alt > 1 ||
                             !Finite(socket.Offset.x) || !Finite(socket.Offset.y) || !Finite(socket.Axis.x) || !Finite(socket.Axis.y))
@@ -112,7 +113,7 @@ namespace ByzantineUnits
 
         private static FlameProfile CreateProfile() => new FlameProfile
         {
-            BurstTicks = FireStreamRule.EmitTicks, Speed = 9.65,
+            BurstTicks = FireStreamRule.EmitTicks, Speed = 9.65 * 0.75,
             WidthStartPixels = 12, WidthEndPixels = 48, LengthStartPixels = 28, LengthEndPixels = 64,
         };
 

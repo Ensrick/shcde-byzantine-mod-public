@@ -5,7 +5,9 @@ namespace ByzantineUnits
     // Native fine-world coordinates (8 per map tile), not Unity coordinates.
     public static class FireStreamRule
     {
-        public const int RangeTiles = 14, RangeFine = RangeTiles * 8;
+        // Native search accepts whole tiles; exact distance/contact remains 10.5 tiles.
+        public const int RangeTiles = 11, RangeFine = 84;
+        public const float SpriteScale = 0.9f;
         public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 6;
         // The old three-contact burst was about 1,800 damage per 143-tick action.
         // Continuous contact is 500 raw HP/s, independently of visual emission.
@@ -13,6 +15,8 @@ namespace ByzantineUnits
         public const int IgnitionPercent = 20, MaxIgnitions = 2;
         public const int IgnitionWindowTicks = 143, IgnitionTimePercent = 50;
         public const int HoldCounter = 2, RecoveryCounter = 6;
+        public static int ContactDamage(int nativeAmount, bool exactContact, int contactAmount) =>
+            exactContact && contactAmount > 0 ? contactAmount : nativeAmount;
         public static double Front(int age) => Math.Min(RangeFine, Math.Max(0, age) * (double)RangeFine / TravelTicks);
         public static double Tail(int age, int emittedTicks = EmitTicks) => Math.Max(0L, (long)age - emittedTicks) * (double)RangeFine / TravelTicks;
         public static bool Finished(long age, int emittedTicks) => age < 0 || age >= (long)emittedTicks + TravelTicks;

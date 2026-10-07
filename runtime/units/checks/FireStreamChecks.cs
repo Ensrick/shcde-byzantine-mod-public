@@ -10,10 +10,10 @@ internal static class FireStreamChecks
 {
     internal static void Check(string game, string units, Action<bool, string> report)
     {
-        bool Hit(double x, double y, int age = 24, double stop = 112, double bottom = 0) =>
+        bool Hit(double x, double y, int age = 30, double stop = 84, double bottom = 0) =>
             FireStreamRule.Hits(x, y, bottom, 100, 100, 30, 1, 0, 0, stop, age);
-        report(FireStreamRule.RangeFine == 112 && FireStreamRule.RangeTiles == 14,
-            "Fire stream: 14 tiles / 112 native fine units, separate from the carrier range table");
+        report(FireStreamRule.RangeFine == 84 && FireStreamRule.RangeTiles == 11,
+            "Fire stream: 10.5 tiles / 84 native fine units, separate from the carrier range table");
         report(!Hit(180, 100, 0) && Hit(180, 100) && !Hit(180, 100, 46),
             "Fire stream: flame front travels; its tail clears a victim after emission ends");
         report(Hit(180, 103) && !Hit(180, 116) && !Hit(99, 100),
@@ -22,7 +22,7 @@ internal static class FireStreamChecks
             "Fire stream: obstruction stops contacts behind it, keeps contacts before it");
         report(!Hit(180, 100, bottom: 80) && !Hit(180, 100, bottom: -80),
             "Fire stream: a level shot cannot damage a wall-top unit or one far below it");
-        report(FireStreamRule.Hits(180, 100, 80, 100, 100, 30, 1, 0, 1, 112, 24),
+        report(FireStreamRule.Hits(180, 100, 80, 100, 100, 30, 1, 0, 1, 84, 30),
             "Fire stream: elevated aim reaches a victim's body at the matching height");
         int ignition = Enumerable.Range(1, 10000).Count(i => FireStreamRule.Ignites(17, 1234, i));
         report(ignition >= 1700 && ignition <= 2300 && Enumerable.Range(1, 1000).All(i =>
@@ -32,10 +32,10 @@ internal static class FireStreamChecks
             AuraRule.Scale(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent), 70) == 42,
             "Fire stream: Siphoner takes 10% fire damage, composing with Icon Bearer resistance");
         report(Enumerable.Range(30, 10000).All(age => FireStreamRule.Hits(180, 100, 0,
-            100, 100, 30, 1, 0, 0, 112, age, int.MaxValue)) && !FireStreamRule.Finished(10000, int.MaxValue),
+            100, 100, 30, 1, 0, 0, 84, age, int.MaxValue)) && !FireStreamRule.Finished(10000, int.MaxValue),
             "Fire stream: sustained contact has no burst gaps and continuous lifetime does not overflow");
-        report(FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 112, 1010, 1000) &&
-            !FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 112, 1030, 1000) &&
+        report(FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 84, 1010, 1000) &&
+            !FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 84, 1030, 1000) &&
             FireStreamRule.Finished(1030, 1000), "Fire stream: stop advances the tail and ends it after 30 ticks");
         report(FireStreamRule.DamagePerPulse * 40.0 / FireStreamRule.PulseTicks == 500 &&
             Math.Abs(1800 * 40.0 / FireStreamRule.IgnitionWindowTicks - 500) < 5,
@@ -55,6 +55,28 @@ internal static class FireStreamChecks
         FlamePlan.Sample(profile, 1030, 1, 0, samples);
         report(samples.Count == 0, "Fire stream: visual particles all expire after continuous emission stops");
 
+        report(FireStreamRule.ContactDamage(0, true, 75) == 75 &&
+            FireStreamRule.ContactDamage(100, true, 75) == 75 &&
+            FireStreamRule.ContactDamage(0, false, 75) == 0 &&
+            FireStreamRule.ContactDamage(100, false, 75) == 100 &&
+            FireStreamRule.ContactDamage(100, true, 0) == 100,
+            "Fire stream: exact contact overrides a zero native table value; unscoped burns remain native");
+        report(Math.Abs(FireStreamRule.SpriteScale - .9) < .000001 && 112 * .75 == FireStreamRule.RangeFine,
+            "Fire stream: 10% smaller sprite bounds and exactly 25% shorter contact range");
+        string melee = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerMelee.cs"));
+        string art = File.ReadAllText(Path.Combine(units, "src", "UnitArt.cs"));
+        string flames = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerFlames.cs"));
+        report(art.Contains("variant.Key == FireSiphonerFlames.Key ? FireStreamRule.SpriteScale : 1f") &&
+            flames.Contains("Speed = 9.65 * 0.75") &&
+            flames.Split(new[] {"* FireStreamRule.SpriteScale"}, StringSplitOptions.None).Length == 3,
+            "Fire stream: exact identity scale adjusts every sprite and both nozzle coordinates; flame travel also shorter");
+        report(melee.Contains("unit.N0000005B = 1;") && melee.Contains("unit.r_AIState == 106 || unit.r_AIState == 107") &&
+            melee.Contains("placement.IsLiveFireSiphoner(i + 1") &&
+            melee.Contains("target->r_CurrentHealth >= observed.Health") &&
+            melee.Contains("target->r_GlobalId != observed.VictimGlobal") &&
+            melee.Contains("target->r_CurrentTilePositionY, 185)") &&
+            melee.Contains("EventHookPhase.Pre") && melee.Contains("EventHookPhase.Post"),
+            "Fire Siphoner: faster complete native melee phases; mace accents only after verified exact-unit HP loss");
         string combat = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerCombat.cs"));
         string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
         string range = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerRange.cs"));

@@ -38,7 +38,7 @@ namespace ByzantineUnits
         private UnitTakeDamageByProjectileEventArgs hitFrame;
         private bool disposed, warned;
         private volatile bool clearRequested;
-        private long releases, hits, fires;
+        private long releases, hits, fires, damageApplied, noDamage;
         private volatile RenderStop[] renderStops = Array.Empty<RenderStop>();
 
         internal FireSiphonerCombat(ManualLogSource log, UnitPlacement placement, FireDamageHook burns,
@@ -65,7 +65,7 @@ namespace ByzantineUnits
                 GameTimeManagerAPI.Instance.OnTick += tickHandler;
             }
             catch { Dispose(); throw; }
-            log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 14-tile flame strip, native burning deaths, " +
+            log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 10.5-tile flame strip, native burning deaths, " +
                 "continuous held firing, 75 damage per 6-tick contact pulse (500/s), half the original ground-fire windows, 90% fire resistance. Singleplayer.");
         }
 
@@ -175,7 +175,13 @@ namespace ByzantineUnits
                         // ray, so the edge cannot burn through a wall beside the centreline.
                         if (distance < 1 || TraceRay(b.X, b.Y, b.Height, vx / distance, vy / distance,
                             b.Slope * along / distance, distance) < distance) continue;
-                        burns.ApplyStreamBurn(id, (int)unit.r_GlobalId, b.Player, FireStreamRule.DamagePerPulse); hits++;
+                        int applied = burns.ApplyStreamBurn(id, (int)unit.r_GlobalId, b.Player, FireStreamRule.DamagePerPulse);
+                        if (applied > 0) { hits++; damageApplied += applied; }
+                        else noDamage++;
+                        if (hits + noDamage <= 4)
+                            log.LogInfo("Fire Siphoner direct contact: victim=" + id + ", requested=" +
+                                FireStreamRule.DamagePerPulse + ", verified HP loss=" + applied +
+                                ", native flags=" + ((ushort)unit.N0000019A) + ".");
                     }
                     IgniteReachedGround(b, age);
                 }
@@ -184,7 +190,9 @@ namespace ByzantineUnits
                 foreach (var pair in bursts) stops[at++] = new RenderStop(pair.Key, pair.Value);
                 renderStops = stops;
                 if (tick % 1200 == 0 && releases > 0)
-                    log.LogInfo("Fire Siphoner totals: streams=" + releases + ", burn contacts=" + hits + ", successful ground-fire calls=" + fires + ".");
+                    log.LogInfo("Fire Siphoner totals: streams=" + releases + ", verified damaging contacts=" + hits +
+                        ", HP removed=" + damageApplied + ", contacts without HP loss=" + noDamage +
+                        ", successful ground-fire calls=" + fires + ".");
             }
             catch (Exception ex) { Clear(); Warn("Stream tick failed; active bursts cleared.", ex); }
         }

@@ -118,7 +118,7 @@ namespace ByzantineUnits
                 X64SmartCPUContext* registers = context.Pointer;
                 if (registers == null) return;
                 int amount = (int)(uint)registers->RCX;
-                if (amount <= 0) return;
+                if (amount <= 0 && streamAmount <= 0) return;
                 aura?.CountBurnChecked();
                 ulong record = registers->RBX;
                 if (record < manager || (record - manager) % UnitRecordSize != 0) { aura?.CountBurnRejected(); return; }
@@ -126,9 +126,9 @@ namespace ByzantineUnits
                 if (id < GameUnitManager.FirstLiveUnitId || id > GameUnitManager.LastLiveUnitId ||
                     !GameUnitManagerAPI.Instance.TryGetUnitById((int)id, out GameUnit* unit) ||
                     (ulong)unit != record + UnitArrayOffset) { aura?.CountBurnRejected(); return; }
-                int scaled = amount;
-                if ((int)id == streamVictim && unit->r_GlobalId == (uint)streamGlobal && streamAmount > 0)
-                    scaled = streamAmount;
+                int scaled = FireStreamRule.ContactDamage(amount,
+                    (int)id == streamVictim && unit->r_GlobalId == (uint)streamGlobal, streamAmount);
+                if (scaled <= 0) return;
                 if (!GameNetworkAPI.IsMultiplayerGame() && placement.IsLiveFireSiphoner((int)id, (int)unit->r_GlobalId, out _))
                     scaled = AuraRule.Scale(scaled, FireStreamRule.DamageTakenPercent);
                 aura?.TryScaleBurn((int)id, ref scaled);
@@ -149,15 +149,18 @@ namespace ByzantineUnits
 
         // Engine thread only. Calling the game's routine preserves fire deaths, attribution,
         // health bars and cleanup. A scoped override affects only this exact victim's subtraction.
-        internal void ApplyStreamBurn(int victim, int global, int player, int amount)
+        internal int ApplyStreamBurn(int victim, int global, int player, int amount)
         {
             if (disposed || amount <= 0 || !GameUnitManagerAPI.Instance.TryGetUnitById(victim, out GameUnit* unit) ||
-                unit == null || unit->r_GlobalId != (uint)global || unit->r_AliveState != SHCDESE.Interop.Enums.AliveState.IsAlive) return;
+                unit == null || unit->r_GlobalId != (uint)global || unit->r_AliveState != SHCDESE.Interop.Enums.AliveState.IsAlive) return 0;
+            uint healthBefore = unit->r_CurrentHealth;
             int oldVictim = streamVictim, oldGlobal = streamGlobal, oldAmount = streamAmount;
             try
             {
                 streamVictim = victim; streamGlobal = global; streamAmount = amount;
                 burn(new IntPtr(unchecked((long)manager)), victim, player, 0);
+                return unit->r_GlobalId == (uint)global && unit->r_CurrentHealth < healthBefore
+                    ? checked((int)(healthBefore - unit->r_CurrentHealth)) : 0;
             }
             finally { streamVictim = oldVictim; streamGlobal = oldGlobal; streamAmount = oldAmount; }
         }

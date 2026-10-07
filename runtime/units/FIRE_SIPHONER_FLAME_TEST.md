@@ -1,4 +1,29 @@
-# Fire Siphoner: continuous stream test (0.1.45)
+# Fire Siphoner: size, direct damage and melee test (0.1.46)
+
+2026-10-07 correction: the author reports that only ground fires hurt enemies.
+The scoped contact override now runs even when the native type table gives zero
+damage. Logs count measured HP loss rather than attempted calls. This corrects
+an identified code path; the author's next game test must establish whether it
+resolves the reported behavior completely.
+
+Exact Fire Siphoner sprites draw at **90% of their previous world size**, using
+pixels-per-unit rather than resampling the atlas. This covers every pose, shadow
+and editor placement ghost. Both nozzle offsets use the same scale. Menu button
+art is unchanged. Flame range is **10.5 tiles**, exactly 75% of the previous 14;
+whole-tile target search uses 11 and the exact contact check stops at 84 fine units.
+Visual particle travel also drops 25%.
+
+Melee states 106/107 use two updates per native phase rather than three (four
+for the former building attack). All native phases/contact beats and both bash
+animations remain. Enemy melee is approximately **1.5 times faster and more
+frequent**. Confirmed exact-unit melee HP loss queues native **macebasic_01..03
+(sound group 185)** at the victim's tile, for both hits and kills. Ordinary Fire
+Throwers and native victim death voices remain unchanged.
+
+**Team trousers are prepared, not installed:** see
+[the 3D review](../../art/fire_siphoner/trousers_scale_r1/README.md).
+The author must review the red/blue material previews before sprite export.
+Version 0.1.46 deliberately retains the currently installed atlas.
 
 Author direction: a steady stream while attacking, with half the previous ground
 ignition opportunities per unit of game time, regardless of emission rate.
@@ -7,7 +32,7 @@ Ground fires retain their native lifetime and spread. The approved character art
 
 ## Current behavior
 
-- Exact-tagged Siphoners acquire targets within 14 tiles. Distance checks use
+- Exact-tagged Siphoners acquire targets within 10.5 tiles. Distance checks use
   native fine coordinates, avoiding a rounding mismatch at the range boundary.
   Ordinary Arabian Fire Throwers retain their native range and grenades.
 - The existing attack entry leads into a held hip-fire pose. The stream continues
@@ -54,13 +79,19 @@ continuous pose behavior still require the author's in-game review.
    Firing must stop or reacquire normally, without a frozen stance or floating fire.
 3. Put multiple enemies along the strip and others beside it. Only units reached
    by unobstructed flame should take damage. Check all facings, targets between
-   11 and 14 tiles, wall targets and downward shots.
+   10 and 11 tiles, wall targets and downward shots. On ground that does not
+   ignite, verify that enemies still lose health under the stream.
 4. Inspect burning deaths. Repeated exposure to flammable ground should provide
    less frequent ignition opportunities; the stream must remain continuous even
    during windows in which it cannot create ground fire.
 5. Compare the Siphoner's fire resistance with an ordinary Fire Thrower and with
    the Icon Bearer aura. Pause/unpause, save/load and leave the map: no stale fire
    damage or old visual emitter should remain.
+6. Force melee: compare both complete bashes with the prior build. They should
+   cycle faster and play a mace impact on damage, including a kill. Compare an
+   ordinary Fire Thrower to confirm its timing and sounds remain unchanged.
+7. Compare character height and shadows with other troops: 10% smaller in every
+   action. Trousers retain the old color until the separate art review/export.
 
 ## Reproduce, preserve other updates and diagnose
 
@@ -70,12 +101,14 @@ hash-pinned Garrison source inputs from the preserved installed Medium release:
 An archived copy can be supplied with `-BaselineSource`. It does not read the
 current dirty Garrison sources. Keep those inputs with the release package.
 
-The installed prerequisite is **0.1.44**, SHA256
-`67525D73378F2DE8FB8C4C1196CE3230BCF3B841F9621B00768CA588B60CB435`.
+The installed prerequisite is **0.1.45**, SHA256
+`06F6AACC58FA2D0E8C01C0CE27446AB5011F86E3D9D02B5CC874133607EA976B`.
 The compiled preservation check compares all unrelated methods and type layouts
 against that actual DLL, including its Medium/Garrison work and armor-group audio
-repair. Only four flame classes, release metadata and the startup version text
-may differ. Another installed runtime must be audited before installation.
+repair. Five Siphoner classes, two fire-hook methods, the exact sprite load scale,
+startup wiring and release metadata may differ. Another installed runtime must
+be audited before installation. The isolated audit preserved 702 unrelated
+compiled methods and 148 type layouts, excluding only the added melee field.
 
 Omit `-DryRun` after SHCDE closes to install DLL/info only. The installer never
 launches, closes or controls the game. It checks that the baseline has not changed,
@@ -89,7 +122,21 @@ installed asset compatibility. A contact sheet of level aim frames 19/20 and
 first recovery frame 24 was inspected in all eight facings. These checks do not
 prove live hook behavior, gameplay balance or visual acceptance.
 
+`checks/fire_siphoner_native_harness.py <CrusaderDE.dll> --output <report.json>`
+executes the pinned native burn routine in isolated Unicorn memory. It covers
+zero/nonzero table results with exact contact, unscoped/mismatched identities,
+native protected records, fire resistance/aura composition, health bars,
+attacker ownership and lethal native fire-death routing. Managed context hooks
+are simulated; their implementation is separately checked by UnitsChecks.
+Two scalar cadence cases retain all 32 phases at 96 versus 64 ticks. These are
+offline checks, not a live engine timing or sound acceptance test. Requires
+Python and `unicorn`; never opens a game process.
+
 Logs: `Fire Siphoner combat ready`, `grenade replaced by stream`,
 `first native 2D stream drawn`, and `Fire Siphoner totals`. Totals distinguish
-stream starts, burn contacts and successful native fire-creation calls.
+stream starts, **verified damaging contacts / HP removed**, contacts without
+HP loss, and successful native fire-creation calls. The old 0.1.45 "burn contacts"
+counter counted attempts and is not evidence of damage. New first-contact logs
+include actual HP loss and victim flags; `Fire Siphoner mace accents` counts
+confirmed hit/kill sound requests, not proof that the author heard them.
 Live acceptance is pending the author; packaging is not in-game acceptance.

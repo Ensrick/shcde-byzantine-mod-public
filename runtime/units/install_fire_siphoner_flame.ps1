@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds the committed 0.1.45 runtime and installs only DLL/info for the Fire Siphoner stream combat test.
+Builds the committed 0.1.46 runtime and installs only DLL/info for the Fire Siphoner stream combat test.
 Never launches, closes or controls the game. Refuses an active game; backups and rollback
 cover only the two replaced files and the local receipt. Other art/audio/config stays intact.
 #>
@@ -19,11 +19,11 @@ if ((Get-Sha $atlas) -cne 'A33678A6903D0365542024B742CA048A933A5D1D30F05A20C55CC
     throw 'Installed Fire Siphoner atlas differs from the reviewed nozzle source.'
 }
 $oldInfo = Get-Content -LiteralPath (Join-Path $paths.Target 'info.json') -Raw | ConvertFrom-Json
-if ($oldInfo.Version -cne '0.1.44') { throw 'Expected installed audio/Medium baseline 0.1.44; re-audit before overwriting another update.' }
+if ($oldInfo.Version -cne '0.1.45') { throw 'Expected installed audio/Medium baseline 0.1.45; re-audit before overwriting another update.' }
 $installedDll = Join-Path $paths.Target 'ByzantineUnits.dll'
 $installedHash = Get-Sha $installedDll
-if ($installedHash -cne '67525D73378F2DE8FB8C4C1196CE3230BCF3B841F9621B00768CA588B60CB435') {
-    throw 'Installed runtime differs from the reviewed 0.1.44 baseline.'
+if ($installedHash -cne '06F6AACC58FA2D0E8C01C0CE27446AB5011F86E3D9D02B5CC874133607EA976B') {
+    throw 'Installed runtime differs from the reviewed 0.1.45 baseline.'
 }
 if (-not $DryRun) { Assert-GameClosed }
 $sourcePaths = @('runtime/units','runtime/shared','runtime/preview/src','runtime/fire-siphoner-flame/FlamePlan.cs',
@@ -59,8 +59,8 @@ foreach ($project in @('ByzantineUnits.csproj','checks\UnitsChecks.csproj')) {
 }
 $dll = Join-Path $units 'bin\Release\net481\ByzantineUnits.dll'
 $info = Join-Path $units 'info.json'
-if ([Reflection.AssemblyName]::GetAssemblyName($dll).Version -ne [version]'0.1.45.0' -or
-    (Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version -cne '0.1.45') { throw 'Expected committed 0.1.45.' }
+if ([Reflection.AssemblyName]::GetAssemblyName($dll).Version -ne [version]'0.1.46.0' -or
+    (Get-Content -LiteralPath $info -Raw | ConvertFrom-Json).Version -cne '0.1.46') { throw 'Expected committed 0.1.46.' }
 $scope = Invoke-Native 'dotnet' @('run','--project',(Join-Path $units 'flame-release-check\FlameReleaseCheck.csproj'),
     '-c','Release',"-p:GameDir=$($paths.Game)",'--',$installedDll,$dll,$paths.Game,(Join-Path $run 'compiled-scope.json'))
 [IO.File]::WriteAllText((Join-Path $run 'compiled-scope.log'),$scope.Output,$Utf8NoBom)
@@ -110,18 +110,18 @@ try {
         [pscustomobject]@{path=$_;sha256=Get-Sha $file.FullName;bytes=$file.Length}
     })
     $before.files = @($before.files | Where-Object { $_.path -notin $changedPaths }) + $entries
-    $before.version = '0.1.45'; $before.sourceCommit = $commit
+    $before.version = '0.1.46'; $before.sourceCommit = $commit
     $before.installedAt = (Get-Date).ToString('o'); $before.buildFolder = $source
-    $before.builtFrom = 'Committed flame export plus hash-pinned installed Medium/Garrison source snapshot; all unrelated compiled methods verified against installed 0.1.44'
+    $before.builtFrom = 'Committed flame export plus hash-pinned installed Medium/Garrison source snapshot; all unrelated compiled methods verified against installed 0.1.45'
     $before.gameStarted = $false
-    $event = [pscustomobject]@{at=(Get-Date).ToString('o');sourceCommit=$commit;version='0.1.45';
+    $event = [pscustomobject]@{at=(Get-Date).ToString('o');sourceCommit=$commit;version='0.1.46';
         assemblySha256=Get-Sha $dll;backup=$backup;offlineChecks=$passed;gameStarted=$false;compiledScopeReport=(Join-Path $run 'compiled-scope.json');
-        continuousStreamDamage=$true;nativeFirepotCombat=$false;rangeTiles=14;fireDamageTakenPercent=10;ignitionPercentPerCell=20;ignitionTimePercent=50;ignitionWindowTicks=143;maxIgnitionsPerWindow=2;continuousEmission=$true;damagePerSecond=500;liveAcceptance='pending author test'}
+        continuousStreamDamage=$true;nativeFirepotCombat=$false;rangeTiles=10.5;spriteScale=0.9;meleeUpdatesPerPhase=2;maceHitKillAccents=$true;teamTrousersDeployed=$false;fireDamageTakenPercent=10;ignitionPercentPerCell=20;ignitionTimePercent=50;ignitionWindowTicks=143;maxIgnitionsPerWindow=2;continuousEmission=$true;damagePerSecond=500;liveAcceptance='pending author test'}
     $history = @(if ($before.PSObject.Properties['fireSiphonerFlameUpdates']) { $before.fireSiphonerFlameUpdates })
     $before | Add-Member -NotePropertyName fireSiphonerFlameUpdates -NotePropertyValue @($history+$event) -Force
     Write-Json $RecordPath $before
     [IO.File]::WriteAllText((Join-Path $backup 'preflight.log'),$check.Output,$Utf8NoBom)
-    Write-Host "INSTALLED 0.1.45: stream combat test. Backup: $backup"
+    Write-Host "INSTALLED 0.1.46: stream combat test. Backup: $backup"
     Write-Host 'Every other installed troop asset, audio pack, icon and config verified unchanged. Game not launched.'
 }
 catch {

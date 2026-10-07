@@ -80,7 +80,9 @@ namespace ByzantineUnits
                 {
                     (Texture2D colour, Texture2D _, Material[] chop) = pages[entry.Page];
                     Sprite sprite = Sprite.Create(colour, new Rect(entry.X, entry.Y, entry.Width, entry.Height),
-                        new Vector2(entry.PivotX, entry.PivotY), entry.PixelsPerUnit, 0, SpriteMeshType.FullRect);
+                        new Vector2(entry.PivotX, entry.PivotY),
+                        entry.PixelsPerUnit / (variant.Key == FireSiphonerFlames.Key ? FireStreamRule.SpriteScale : 1f),
+                        0, SpriteMeshType.FullRect);
                     sprite.name = $"ByzantineUnits_{variant.File.Name}-{entry.Slot}{(entry.Alternate ? "x" : "")}";
                     Keep(sprite);
                     (entry.Alternate ? alternate : normal)[entry.Slot] = new FrameArt(sprite, chop);

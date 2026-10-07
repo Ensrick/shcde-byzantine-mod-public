@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.45";
+        public const string Version = "0.1.46";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -204,6 +204,11 @@ namespace ByzantineUnits
                     return;
                 }
                 UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats);
+                if (FireSiphonerMelee.HasArt(loaded))
+                {
+                    try { siphonMelee = new FireSiphonerMelee(logSource, placement, libraryHandle, originalImage); }
+                    catch (Exception ex) { logSource.LogError("Fire Siphoner melee adjustment unavailable: " + ex); }
+                }
                 if (flamePreview && loaded.Exists(a => a.Variant.Key == "byzantine:fire_siphoner"))
                 {
                     try { siphonFlames = new FireSiphonerFlames(logSource, placement, unitsDirectory); }
@@ -264,6 +269,8 @@ namespace ByzantineUnits
                 siphonFlames = null;
                 siphonCombat?.Dispose();
                 siphonCombat = null;
+                siphonMelee?.Dispose();
+                siphonMelee = null;
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
                 armorOrders?.Dispose();
@@ -435,5 +442,6 @@ namespace ByzantineUnits
                 return false;
             }
         }
+        private static FireSiphonerMelee siphonMelee;
     }
 }
