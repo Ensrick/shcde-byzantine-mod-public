@@ -12,9 +12,9 @@ an older installed atlas does not mean this newer assembly is game-ready.
 
 ## Road to in-game (live tracker)
 
-**Not ready for in-game yet.** Remaining, in order: cape + round shield on every
-action below, then the eight-facing sprite export, then install for the author's
-in-game test. One command builds each cape action:
+**Not ready for in-game yet.** Every action below now has the cape + round shield
+(2026-10-06). Remaining, in order: author verdicts on the last ones sent, then the
+eight-facing sprite export, then install for the author's in-game test. One command builds each cape action:
 `candidates/shared_mount/run_cape_action.ps1` (details in each review README).
 
 | Action | Cape + round shield | Author |
@@ -42,7 +42,7 @@ in-game test. One command builds each cape action:
 | Low lance thrust | [R113](review/cape_melee_r113/README.md) (same melee loop) | Sent for review |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Sent for review |
 | Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Sent for review |
-| Arrow death + corpse | R115, in progress | |
+| Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Sent for review |
 | Eight-facing sprite export (layers, team colour, shadows) | not started | |
 | Install + in-game test | not started | |
 
