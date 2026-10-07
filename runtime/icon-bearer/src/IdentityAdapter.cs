@@ -1,0 +1,103 @@
+using BepInEx.Bootstrap;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using UnityEngine;
+
+namespace ByzantineIconBearer
+{
+    // Read-only bridge to the installed owner's exact IDs and existing loaded sprites.
+    // Do not enumerate untagged carriers, change the owner's save payload, or patch its DLL.
+    internal sealed class IdentityAdapter
+    {
+        private const BindingFlags Hidden = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+        private FieldInfo placementField, bindingsField, artField;
+        private object placement;
+        private MethodInfo read;
+        private PropertyInfo ready, key;
+        private PropertyInfo normal, alternate, sprite, materials;
+        private FieldInfo unitId, file, image, chop, alt, cheer;
+        internal bool Initialize()
+        {
+            if (!Chainloader.PluginInfos.TryGetValue("ByzantineUnits", out var plugin) || plugin.Instance == null) return false;
+            Type type = plugin.Instance.GetType();
+            placementField = type.GetField("placement", Hidden);
+            placement = placementField?.GetValue(null);
+            if (placement == null) return false;
+            Type pt = placement.GetType();
+            read = pt.GetMethod("TryReadTag", Hidden);
+            ready = pt.GetProperty("IsReady", Hidden);
+            if (read == null || read.GetParameters().Length != 5 || ready == null)
+                throw new MissingMemberException("ByzantineUnits exact identity ABI changed.");
+            key = read.GetParameters()[2].ParameterType.GetElementType().GetProperty("Key", Hidden);
+            Type sprites = type.Assembly.GetType("ByzantineUnits.UnitSprites", true);
+            bindingsField = sprites.GetField("bindings", Hidden);
+            artField = sprites.GetField("artByVariant", Hidden);
+            Type art = type.Assembly.GetType("ByzantineUnits.VariantArt", true);
+            normal = art.GetProperty("Normal", Hidden); alternate = art.GetProperty("Alternate", Hidden);
+            Type frame = type.Assembly.GetType("ByzantineUnits.FrameArt", true);
+            sprite = frame.GetProperty("Sprite", Hidden); materials = frame.GetProperty("ChopMaterials", Hidden);
+            Type binding = sprites.GetNestedType("Binding", BindingFlags.NonPublic);
+            unitId = binding.GetField("UnitId", Hidden); file = binding.GetField("File", Hidden);
+            image = binding.GetField("Image", Hidden); chop = binding.GetField("ChopFeet", Hidden);
+            alt = binding.GetField("Alternate", Hidden); cheer = binding.GetField("CheerDrawn", Hidden);
+            if (key == null || bindingsField == null || artField == null || sprite == null || materials == null || unitId == null)
+                throw new MissingMemberException("ByzantineUnits sprite ABI changed.");
+            // Identity can become ready before its render owner has populated the atlas.
+            // Never change behavior while idle/walk/sprint art is unavailable.
+            return Ready && ExistingFrame(640, false, out _, out _) &&
+                ExistingFrame(0, false, out _, out _) && ExistingFrame(1472, false, out _, out _);
+        }
+        internal bool Ready => placement != null && ReferenceEquals(placementField.GetValue(null), placement) && (bool)ready.GetValue(placement);
+        internal bool Exact(int id, out int global)
+        {
+            global = 0;
+            if (!Ready || id <= 0) return false;
+            object[] args = { id, 0, null, 0, 0 };
+            if (!(bool)read.Invoke(placement, args) || args[2] == null || (string)key.GetValue(args[2]) != "byzantine:icon_bearer") return false;
+            global = (int)args[1]; return global > 0;
+        }
+        internal IEnumerable<Paint> Paints()
+        {
+            var bindings = (IDictionary)bindingsField.GetValue(null);
+            // Unity thread: the dictionary's owning hook is not called while this iterator runs.
+            foreach (DictionaryEntry e in bindings)
+            {
+                var renderer = e.Key as SpriteRenderer; object b = e.Value;
+                if (renderer == null || (int)file.GetValue(b) != IconBearerRule.Gm || (bool)cheer.GetValue(b)) continue;
+                int id = (int)unitId.GetValue(b);
+                if (!Exact(id, out int global)) continue;
+                yield return new Paint(renderer, id, global, (int)image.GetValue(b) - 1, (int)chop.GetValue(b), (bool)alt.GetValue(b));
+            }
+        }
+        internal bool ExistingFrame(int slot, bool isAlternate, out Sprite s, out Material[] m)
+        {
+            s = null; m = null;
+            Array arts = (Array)artField.GetValue(null);
+            if (arts == null) return false;
+            object art = null;
+            foreach (object candidate in arts)
+            {
+                if (candidate == null) continue;
+                object v = candidate.GetType().GetProperty("Variant", Hidden).GetValue(candidate);
+                if (v != null && (string)key.GetValue(v) == "byzantine:icon_bearer") { art = candidate; break; }
+            }
+            if (art == null) return false;
+            Array frames = (Array)normal.GetValue(art);
+            if (slot < 0 || slot >= frames.Length) return false;
+            object f = isAlternate ? ((Array)alternate.GetValue(art)).GetValue(slot) : null;
+            f = f ?? frames.GetValue(slot);
+            if (f == null) return false;
+            s = (Sprite)sprite.GetValue(f); m = (Material[])materials.GetValue(f); return s != null;
+        }
+        internal readonly struct Paint
+        {
+            internal readonly SpriteRenderer Renderer;
+            internal readonly int Unit, Global, Slot, Chop;
+            internal readonly bool Alternate;
+            internal Paint(SpriteRenderer r, int u, int g, int s, int c, bool a)
+            { Renderer = r; Unit = u; Global = g; Slot = s; Chop = c; Alternate = a; }
+        }
+    }
+}

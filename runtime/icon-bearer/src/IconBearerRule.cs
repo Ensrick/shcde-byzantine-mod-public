@@ -1,0 +1,29 @@
+using System;
+
+namespace ByzantineIconBearer
+{
+    // Game speed tiers run from fast (0) to slow (6). Shared type tables are never written.
+    internal static class IconBearerRule
+    {
+        internal const int Carrier = 79, Gm = 209, NativeCarrierSpeed = 1;
+        internal const int CutFrames = 64, ThrustFrames = 64;
+        internal const int CutUpdates = 195, ThrustUpdates = 98;
+        internal static int DefaultSpeed(int liveCarrier, int liveCrossbow) =>
+            Math.Max(0, Math.Min(6, liveCarrier + liveCrossbow - NativeCarrierSpeed));
+        internal static bool Runs(int speed, int liveCrossbow) => speed < liveCrossbow;
+        internal static bool Moves(int state) => state == 101 || state == 105 || state == 122 || state == 124 || state == 125;
+        internal static bool Fighting(int state) => state == 106 || state == 107;
+        internal static int Delay(int state, int variant) => state == 107 || variant == 0 ? 12 : 6;
+        internal static int CombatPhase(long elapsed, int state, int variant) =>
+            (int)Math.Min(63, Math.Max(0, elapsed) * 64 / (state == 107 || variant == 0 ? CutUpdates : ThrustUpdates));
+        internal static int TravelSlot(int nativeSlot, int speed, int crossbow, int facing)
+        {
+            int phase = nativeSlot >= 1472 && nativeSlot <= 1599 ? (nativeSlot - 1472) / 8 :
+                nativeSlot >= 0 && nativeSlot < 128 ? nativeSlot / 8 : -1;
+            return phase < 0 ? -1 : (Runs(speed, crossbow) ? 1472 : 0) + phase * 8 + (facing & 7);
+        }
+        internal static bool Routes(bool ready, bool multiplayer, bool tagged, int liveGlobal,
+            int taggedGlobal, int carrier, bool alive) => ready && !multiplayer && tagged && alive &&
+            liveGlobal > 0 && liveGlobal == taggedGlobal && carrier == Carrier;
+    }
+}
