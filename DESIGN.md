@@ -1013,3 +1013,13 @@ and live movement acceptance await the author's game review.
 ## Border Rider hand target first R125 (2026-10-07)
 
 Author wants to establish how far rearward the hand will go before animation changes, keeping the spear "PERFECTLY ALIGNED", then clarifies "It needs to be way more". First show a static proposed hand location on the existing spear axis. R125's proposed30cm additional rearward target is an agent suggestion for review, not an author-approved amount, a fitted arm pose or verified anatomical reach. Preserve the current animation and original hand while this distance is reviewed.
+
+## Sentinel playback rejection and process correction (2026-10-07)
+
+The author rejected both installed melee previews as choppy/low-framerate,
+questioned repeated vertical chops and missing horizontal readability, and
+requested: "Make sure we harden our process against this failure". Preserve the
+approved R51/R53 source actions; correct their complete exported playback and
+review both before replacement installation. Source approval, release checks
+and author approval of native playback are separate. R68's dense 40 fps timing
+and short guard transitions are candidates pending the author's verdict.

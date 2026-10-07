@@ -6,6 +6,9 @@ Never starts or closes the game. -DryRun prepares and verifies a concrete build.
 [CmdletBinding()]
 param([string]$AtlasPath,[string]$GamePath,[switch]$DryRun,[switch]$BuildOnly,[string]$SourceCommit='HEAD')
 $ErrorActionPreference='Stop'
+if(-not $DryRun -and -not $BuildOnly){
+ throw 'R67 melee playback was rejected on 2026-10-07 (sparse poses and reversed primary attack). Deployment is disabled. Review the dense R68 candidate and pass its release preflight before a replacement installation.'
+}
 . (Join-Path $PSScriptRoot 'common.ps1')
 if(-not $GamePath){$GamePath=$DefaultGamePath}
 $paths=Get-UnitsPaths $GamePath

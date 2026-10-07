@@ -245,6 +245,7 @@ namespace ByzantineUnits
             if (ghostRenderer != null && route.ArmedVariant == null) ReleaseGhost();
             RefreshCheer(force: false);
             RefreshFireAnimations();
+            RefreshSentinelMeleeAnimations();
             int revision = route.Revision;
             if (revision == lastRefreshRevision) return;
             staleBindings.Clear();
@@ -319,6 +320,31 @@ namespace ByzantineUnits
             }
             pendingRefresh.Clear();
             staleBindings.Clear();
+        }
+
+        private static void RefreshSentinelMeleeAnimations()
+        {
+            // Native Archer images can hold or reverse. Dense melee follows
+            // completed simulation ticks, including when the native image holds.
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (pair.Key == null || !binding.Drawn || binding.CheerDrawn ||
+                    binding.DrawnVariant?.Key != "byzantine:sentinel") continue;
+                try
+                {
+                    if (RemapChanged(binding)) pendingRefresh.Add(new RefreshRequest(pair.Key, binding));
+                }
+                catch (Exception ex) { LogFailure("Sentinel melee refresh", ex); }
+            }
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("Sentinel melee paint", ex); }
+            }
+            pendingRefresh.Clear();
         }
 
         private static void RefreshFireAnimations()
@@ -416,8 +442,13 @@ namespace ByzantineUnits
             if (aiState > 0) binding.LastState = aiState;
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
             if (live.Key == "byzantine:sentinel")
+            {
                 artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
                     route.SentinelAimBand(binding.UnitId, global), global, false, art.HasFrameAt);
+                artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
+                    Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
+                    facing, artSlot, art.HasFrameAt);
+            }
             if (live.Key == "byzantine:fire_siphoner")
             {
                 route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
@@ -514,9 +545,15 @@ namespace ByzantineUnits
                 int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant, art.HasFrameAt) : cheer ? cheerSlot :
                     SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
                 if (variant.Key == "byzantine:sentinel")
+                {
                     artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
                         ghost || binding == null ? 0 : route.SentinelAimBand(binding.UnitId, global),
                         global, ghost, art.HasFrameAt);
+                    if (!ghost && binding != null)
+                        artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
+                            Interlocked.Read(ref simulationTick), global, aiState, slot,
+                            facing, artSlot, art.HasFrameAt);
+                }
                 if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
                 {
                     route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
@@ -631,6 +668,7 @@ namespace ByzantineUnits
             // The unit's relaxed-idle clip clock (RelaxedIdle); stepped only by new native images.
             internal RelaxedIdle.State Idle;
             internal FireSiphonerAnimation.State FireAnimation;
+            internal SentinelMeleeAnimation.State SentinelMelee;
         }
 
         private readonly struct RefreshRequest

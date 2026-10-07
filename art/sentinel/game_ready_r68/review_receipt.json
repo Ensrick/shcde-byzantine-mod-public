@@ -1,0 +1,145 @@
+{
+  "status": "candidate_pending_author_review",
+  "native_pixels": true,
+  "fps": 40,
+  "world_size": 0.85,
+  "shared_crop": [
+    122,
+    125,
+    290,
+    296
+  ],
+  "trace_sha256": "101117d7d1332c2dc3dca80cd2ab8476601d8b60c8cf404b8fb898a2a298daef",
+  "outputs": [
+    {
+      "file": "melee_chop_40fps.gif",
+      "sha256": "130d75c6c1a03268f31d1cf846265125d87861036e5cd75e08adc02e5b4ae66e",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_sweep_40fps.gif",
+      "sha256": "dbbf1b5ad7689eebf22600890ab92b3bdf30590b0e6c0661182285a01561a485",
+      "frames": 88,
+      "duration_ms": 2200
+    },
+    {
+      "file": "melee_pair_40fps.gif",
+      "sha256": "e24604ac98887634dc009d41769ba4142ed03721b42b76c11a1c0bdc63f19262",
+      "frames": 168,
+      "duration_ms": 4200
+    }
+  ],
+  "pixel_checks": [
+    {
+      "action": "chop",
+      "frames": 256,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06,
+      "largest_rotation_steps": [
+        {
+          "phase": 28,
+          "degrees": 9.230636380377916,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 27,
+          "degrees": 9.043004374608332,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 12,
+          "degrees": 8.69555012569537,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 13,
+          "degrees": 8.664371759941318,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 29,
+          "degrees": 8.596742201777476,
+          "bone": "upperarm_r"
+        }
+      ]
+    },
+    {
+      "action": "chop_to_sweep",
+      "frames": 32,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "action": "sweep",
+      "frames": 352,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421",
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06,
+      "largest_rotation_steps": [
+        {
+          "phase": 8,
+          "degrees": 12.909984014768312,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 9,
+          "degrees": 12.656564944875482,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 7,
+          "degrees": 12.26584973138185,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 40,
+          "degrees": 11.72513874640619,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 6,
+          "degrees": 11.08660388694604,
+          "bone": "upperarm_r"
+        }
+      ]
+    },
+    {
+      "action": "sweep_to_chop",
+      "frames": 32,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01",
+      "render_evaluated_pose_max_error": 7.152557373046875e-07
+    }
+  ],
+  "guard_join_checks": [
+    {
+      "join": "chop_to_sweep",
+      "max_bone_step_degrees": 1.666668255234934,
+      "max_local_translation_m": 0.0001234516698467275,
+      "passed": true
+    },
+    {
+      "join": "sweep_to_chop",
+      "max_bone_step_degrees": 1.666664618291575,
+      "max_local_translation_m": 0.0001234516698467275,
+      "passed": true
+    }
+  ],
+  "installed": false,
+  "live_game_test": "pending",
+  "agent_pixel_review": "complete_decoded_motion_and_multiview_inspected",
+  "agent_pixel_review_coverage": {
+    "side_view": "Every overhead/horizontal phase in ten decoded strips",
+    "front_side_quarter_rear": "Entry, largest movement neighborhoods, cut, follow-through and recovery in six multiview sheets",
+    "guard_joins": "Both paired transitions at outgoing endpoint, first/last interpolated guard and incoming endpoint",
+    "finding": "One overhead action and one horizontal cut with continuous recovery. Guard transitions remove the measured 15-degree forearm jump. Existing kit, team red and 85-percent appearance preserved.",
+    "limitations": "Four facings and one shield pattern rendered for this review; complete seven-pattern/eight-facing release export and author live-game test are pending."
+  }
+}

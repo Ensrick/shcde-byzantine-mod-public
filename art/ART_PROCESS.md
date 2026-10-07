@@ -221,3 +221,37 @@ Send only what changed in this round, in files small enough to open on a phone.
 - [ ] The author has approved it in 3D before any FINAL.
 - [ ] The FINAL message is complete and its inputs are frozen until the unit is INSTALLED.
 - [ ] Follow-up work happens in a worktree, and stale review files are re-rendered or noted.
+
+## Sentinel sparse playback failure and release gate (2026-10-07)
+
+The author rejected R67's choppy melee sprites despite passing atlas coverage,
+mask, native-hook and stats checks. Six complete-action samples were played
+through a forward/backward carrier table; a 2.2-second sweep was compressed into
+0.6 seconds with a jump from 43% source time to recovery. Static sheet inspection
+failed to reject this obvious temporal loss. Source approval and populated slots
+do not establish correct exported playback.
+
+For animation export, record the actual simulated tick/slot/source-time sequence,
+including holds, reverse tables, variants and action joins. Render the review
+from that sequence, with the installed camera, materials, scale and ground pivot.
+Inspect the entire decoded action and its fastest neighborhoods from multiple
+views. Record duration and sampling density against the approved source,
+separately from atlas coverage and source-motion approval. A new native playback
+sequence needs its own author verdict before installation.
+
+Implemented Sentinel safeguard: [R68](sentinel/game_ready_r68/README.md),
+`tools/check_animation_playback.py`, its regression suite, and the compiled
+`sentinel-melee-checks` harness. They reject sparse/reversed/accelerated playback,
+missing recovery, wrong selected slots and stale frozen inputs. The R68 release
+preflight also requires all eight facings/seven patterns and explicit playback
+approval bound to the compiled trace and both attack/paired review-media hashes.
+The rejected R67 installer blocks deployment. Replacement Sentinel installers
+must call `art/sentinel/game_ready_r68/release_preflight.ps1` before game mutation.
+A passing numeric report never substitutes for pixel inspection or author review.
+These are exercised Sentinel checks, not automatic certification of every unit.
+
+The dense review also exposed a 15-degree resting forearm jump between approved
+actions. Eight intermediate guards now connect each pair, with equipped mount
+interpolation; source strike/recovery clips remain unchanged. Both transitions
+were measured and inspected. Current candidate playback and live-game acceptance
+remain pending; the installed R67 receipt is retained as historical evidence.

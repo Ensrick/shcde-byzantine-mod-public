@@ -1,5 +1,14 @@
 # Sentinel animation checklist
 
+**2026-10-07 playback correction:** the author rejected R67 melee as choppy,
+sparse and apparently repeating vertical chops. R67 / 0.1.48 remains installed;
+its earlier source-motion approvals do not approve that native playback.
+[R68](game_ready_r68/README.md) is a dense 64-frame overhead / 88-frame horizontal
+candidate at 40 fps, with complete recovery and a compiled-selector review trace.
+Playback review is pending; no replacement installation has occurred. New
+release checks reject reversed/sparse/accelerated actions and require explicit
+playback approval plus full eight-facing/seven-pattern coverage.
+
 **Current installation:** R67 / 0.1.48 is installed: 15% smaller across all
 seven shield banks, WALK at live Crossbowman pace, six forward entries for the
 second axe attack, and axe kill cues. The approved R51/R53 source motions and

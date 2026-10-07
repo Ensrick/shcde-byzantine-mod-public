@@ -1,5 +1,14 @@
 # Sentinel: hand-off to Codex, 2026-10-07
 
+**2026-10-07 playback correction:** the author rejected R67 melee as choppy,
+sparse and apparently repeating vertical chops. R67 / 0.1.48 remains installed;
+its earlier source-motion approvals do not approve that native playback.
+[R68](game_ready_r68/README.md) is a dense 64-frame overhead / 88-frame horizontal
+candidate at 40 fps, with complete recovery and a compiled-selector review trace.
+Playback review is pending; no replacement installation has occurred. New
+release checks reject reversed/sparse/accelerated actions and require explicit
+playback approval plus full eight-facing/seven-pattern coverage.
+
 ## Current installed correction: R67 / 0.1.48
 
 The author's in-game findings requested 15% smaller sprites, WALK at Crossbowman
