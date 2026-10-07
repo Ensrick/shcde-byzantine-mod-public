@@ -1,0 +1,60 @@
+# Hoplite action authority
+
+Follow the root and art instructions. For digging/shovel work, read
+`actions/DIG_CURRENT.json`, `actions/dig_complete_r13/README.md` and
+`actions/dig_safety_r10/FORMAL_REVIEW.md` first. R13 now contains a complete
+equipped review candidate and a tested shared body bank; author approval and
+game installation remain pending. Use the final scene named in DIG_CURRENT,
+not the R13 preliminary grip/shield studies or R11/R12 experiments.
+The author rejected R9. R8 is also an invalid new-authoring baseline under the
+formal total-forearm-roll audit. Historical numeric passes are not approval.
+
+Start new digging work from the protected R13 scene in DIG_CURRENT, not
+the old R5-R9 animation/profile. Load `actions/dig_complete_r13/session_r13.py`
+against its frozen profile and contact calibration before fitting. Use
+the transactional complete-pose gate before keying; do not apply old FK fits,
+call `b1.Ctx()`, rotate the deform wrists directly, add a grip-neutral offset,
+widen limits, regenerate the profile from a trial, or disable protection to
+reach the shovel. Infeasible targets require a different coupled body/tool pose.
+
+R10 is a historical protected reference pose and verified refusal mechanism, not a corrected
+digging animation. Its dig key/save gate deliberately refuses uncalibrated tool
+contacts. Complete actual palm/shaft-surface calibration and equipped multi-angle
+review in a separately documented revision before replacing that gate. Preserve
+the sealed anatomical bounds; do not replace rejection with success labels.
+Any new contact calibration must have actual opened evidence, not a guessed
+knuckle-normal sign or a matching body-bank transfer.
+
+R11 wrist-only source calibration supersedes the R10 near-straight 8-degree
+task cap for this repair; read dig_rebuild_r11/WRIST_CALIBRATION_CORRECTION.md.
+R10 files remain immutable. Use the separately frozen R11 source profile, its
+30/12 elliptical native wrist guard, unchanged forearm/elbow/knee/body protection
+and original fists. This is not permission to expand a fitted trial's bounds.
+
+R12 supersedes the experimental R11 authoring reference: read
+actions/dig_human_r12/CALIBRATION.md. Its shoulder neutral is independently set
+to torso-down/elbow-forward before fitting, rather than the unequal carrying
+pose. Use its sealed complete anatomical guard, wrist ellipse and original
+fists; preserve the R10/R11 history and never widen a fitted R12 trial.
+
+R13 is the current functional source calibration; read
+actions/dig_complete_r13/CALIBRATION.md before fitting. It additionally corrects
+the hip-flexion placeholder that prevented a planted crouch, while retaining
+the signed knee hinges, ankle bounds, no calf twist/stretch and actual thigh
+cone. Use its frozen profile and guard. Earlier revisions are history, not
+accepted motions; no fitted R13 trial may change its source limits.
+
+Keep approved appearance, movement, combat and installed gameplay separate.
+R5-R9 native banks are quarantined for new transfers. Their historical files and
+receipts remain evidence; they cannot be handed to other units as accepted dig.
+
+
+Latest author correction, 2026-10-05: R15 is rejected for changing the correct left underside grasp while adjusting the elbow. R16 is a static study preserving the entire R14 hand/tool transforms and right arm/body. Read actions/DIG_CURRENT.json and actions/dig_elbow_r16/README.md before continuing. Keep the exact accepted grasp locked; palm-facing/contact scalar passes are not permission to change its wrist orientation or shovel angle. No full-loop or costume acceptance is recorded.
+
+Latest author correction, 2026-10-05 (on R16): repair the sleeve/arm gap in the model; right elbow higher; left elbow less toward the chest; "The hand's grip is correctly oriented on the shovel for both hands, but the body, arms, and stance will need tweaking." R17 (actions/dig_r17/README.md) locks BOTH hand matrices relative to the shovel and refits body, clavicles, neck/head, legs and shovel placement; the padded sleeves carry sleeve_join_r1 (../sleeve_join_r1/README.md), enforced by contact_guard_r17.py. Continue from DIG_CURRENT.json current_grip_study. Do not edit the grasp relative to the shovel; move the body or the shovel instead.
+
+Latest author direction, 2026-10-05 (on R17): the sleeve fix is a MODEL repair ("I don't want a gap"): sleeve_join_r1 is applied to the master model (sleeve_join_r1/model/hoplite_sleeve_join.blend), the six installed pattern scenes (build_all.ps1) and the dig branch; apply it to any new Hoplite scene before export. Dig: right foot back, knees and torso bent, "shove the shovel in and lift up the mud": R18 (actions/dig_r18/README.md) covers game phases 2-13 with the shovel riding the chest (the accepted left grasp has no arm slack) and all torso pitch about the shovel's horizontal axis (a shovel roll fails the left palm support check). Next: throw (14-15) and recover (1).
+
+2026-10-05 (on R18): the blade enters beside the INSIDE of the left foot. R19 (actions/dig_r19/README.md) does this with a near-vertical shaft and a blade-vs-leg clearance check (clearance.py). Its lift is capped at ~6 cm by the guard's 120 deg/s joint speed (legs only; the left forearm has no twist room for the arms to lift). Do not widen the speed limit or change the grasp without the author's choice.
+
+2026-10-07, hand-off to Codex: read CODEX_HANDOFF_2026-10-07.md first. The R20 primed key pose v14 (tag hoplite-dig-primed-v14, actions/dig_r20/key_primed_v14.json) is the author-approved dig starting position; the R20 stroke v1 animation is REJECTED ("We're not going to use this animation, it's not good."). No R13-R20 dig motion is accepted; the installed game dig/fill stays B4.

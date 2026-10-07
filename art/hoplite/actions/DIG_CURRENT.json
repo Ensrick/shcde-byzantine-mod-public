@@ -1,0 +1,283 @@
+{
+  "schema": "hoplite_dig_authority/1",
+  "latest_request": "2026-10-07: hand the Hoplite to Codex; the dig stroke v1 is rejected ('We're not going to use this animation, it's not good.')",
+  "dig_motion_status": "No accepted dig motion from R13-R20. Approved: the R20 primed key pose v14 only (author 2026-10-07: 'We've got a great starting position'). Stroke v1 (shove/pry/lift) REJECTED. Installed game dig/fill stays B4.",
+  "protected_authoring_reference": {
+    "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
+    "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
+  },
+  "profile": {
+    "path": "art/hoplite/actions/dig_complete_r13/profile.json",
+    "sha256": "80a986a40a30b271aab900c42c15be6a6b6274dd56da30301dfc12bad45f1362"
+  },
+  "guard": {
+    "path": "art/hoplite/actions/dig_complete_r13/guard_r13.py",
+    "sha256": "36f50d7fdad3287568a98063e15be2be2a8e5cc97fd4fcca4da1e01286b3440a"
+  },
+  "contact_guard": {
+    "path": "art/hoplite/actions/dig_complete_r13/contact_guard.py",
+    "sha256": "04be3e9c7a1458fb55f1ad516cc11a3383bffefa9f2889fe99a4defd61969070"
+  },
+  "session": {
+    "path": "art/hoplite/actions/dig_complete_r13/session_r13.py",
+    "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
+  },
+  "verification": {
+    "path": "art/hoplite/actions/dig_complete_r13/out/reopened_checks.json",
+    "sha256": "93edd573b29ae67bd2279aa54c965cbb4189a35ff4d07d09b986082541e2de8b"
+  },
+  "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
+  "current_review_notes": "art/hoplite/actions/dig_complete_r13/README.md",
+  "manifest": {
+    "path": "art/hoplite/actions/dig_complete_r13/manifest.json",
+    "sha256": "3c120d040347757e3ab7045daed43997bf0fcd731563ebdeb1a201f7915c9212"
+  },
+  "current_dig_candidate": {
+    "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_dig_complete_r13_final.blend",
+    "sha256": "85c8e02c48919ce39587ac67f4c9b189e9d711d9687ce3e635b08b61c2883138"
+  },
+  "current_shared_dig_candidate": null,
+  "preview": {
+    "path": "art/hoplite/actions/dig_complete_r13/out/dig_complete_review.gif",
+    "sha256": "9da729d00d6d32eaa57a9918b89191de7fc9b8660513d7eb8cd880eecb92fc3b"
+  },
+  "author_approved": false,
+  "installed": false,
+  "next_work": "Dig motion from the approved primed pose needs a new approach (see the hand-off); keep v14 as the start.",
+  "limitations": [
+    "R20 works outside the frozen R13 profile/guard on the plain master rig (author direction); the R13 guard admits no pose with the tucked left elbow.",
+    "R13 full loop right grip was rejected. R14 passes static anatomy/contact checks only; complete motion is not corrected or accepted.",
+    "Native constraints persist; complete live anatomy/contact refusal requires session_r13.py.",
+    "65-bone transfer proves sampled skeleton equivalence; receiver equipment and native forearm skin deformation need their own fit review.",
+    "No sprite export, game installation or deployment.",
+    "R18 covers game phases 2-13 only; arms fixed relative to the chest during the stroke."
+  ],
+  "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
+  "historical_rejected_revisions": [
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "quarantine_retained": true,
+  "author_feedback": {
+    "date": "2026-10-05",
+    "on": "R18",
+    "quote": "The spot where he's digging is a bit odd, have him shoving the shovel into the ground next to his left foot on the inside of his stance. / You'll have to adjust the animation to fit",
+    "active_chunk": "R19 phases 2-13",
+    "scope": "No sprite export or installation"
+  },
+  "current_grip_study": {
+    "superseded_by": "current_motion (R18 ready pose = phase 2)",
+    "r17_notes": "art/hoplite/actions/dig_r17/README.md"
+  },
+  "previous_grip_study": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r17/out/hoplite_dig_start_r17.blend",
+      "sha256": "8f027ad3ea29b0fbdd1f36f96e2fbe98ebd20e1b20a161e9609ef3e2248d4e19"
+    },
+    "pose": {
+      "path": "art/hoplite/actions/dig_r17/pose.json",
+      "sha256": "184b9e88292ab598966d85cab5731dbfbe62a61945e921aa69f706ff8428101c"
+    },
+    "verification": {
+      "path": "art/hoplite/actions/dig_r17/out/reopened_checks.json",
+      "sha256": "174b31adb78b774fdba1c1692d2510d6d20d3a29ebd5a5f6ab92db481fb5c2fb"
+    },
+    "still_checks": {
+      "path": "art/hoplite/actions/dig_r17/out/r17_checks.json",
+      "sha256": "dfd1d0c913c987857b923fc8210c59582a43b77b802896a417c66295a96cff6d"
+    },
+    "coverage": {
+      "path": "art/hoplite/actions/dig_r17/out/coverage_r17.json",
+      "sha256": "4bd9be57ca378b308a18441c58d12b90875f77c27f780f287654bdb7e0967145"
+    },
+    "previews": [
+      {
+        "path": "art/hoplite/actions/dig_r17/out/r17_front.png",
+        "sha256": "39e30a4f96653f7a1ddc345f0124b2422fb07efe987371a2f6a1bb8bdb20e6c7"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r17/out/r17_right.png",
+        "sha256": "6b2e325bdc526f53950d806beebe7f1ef509f30b2b32efcaf862aa6621f1c887"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r17/out/r17_oblique.png",
+        "sha256": "ea4ec438fde8c1933e4d3548ea74848c24c2ea28945c13e30332b919ac950d21"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r17/out/r17_left.png",
+        "sha256": "1f7db6e6b67e026165b740d4470582d0fedca67f8a6941cbf1037d195be8f6c5"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r17/out/r17_full.png",
+        "sha256": "e9cf7e959afb80d3b2206aac11eaf6b56d565dc2ceba0aa797850669ca5d13a9"
+      }
+    ],
+    "notes": "art/hoplite/actions/dig_r17/README.md",
+    "author_approved": false,
+    "installed": false,
+    "scope": "Both R14/R16 grasps locked relative to the shovel; body, clavicles, neck/head, legs and shovel placement refit; sleeve_join_r1 included"
+  },
+  "rejected_static_studies": [
+    {
+      "revision": "R15",
+      "reason": "Author rejected left grip regression: shovel/whole hold changed beyond slight elbow request",
+      "date": "2026-10-05"
+    }
+  ],
+  "accepted_detail_to_preserve": {
+    "source_scene": {
+      "path": "art/hoplite/actions/dig_grip_r14/out/hoplite_right_grip_r14.blend",
+      "sha256": "d4a349738d537a5890e20773fceb63399c51b57efbd9e7713421af24d6d8d79a"
+    },
+    "source_pose": {
+      "path": "art/hoplite/actions/dig_grip_r14/right_grip_pose.json",
+      "sha256": "652f6708bcb6692e4f57b998302c940ec70369704ba1e038c1a5381fcc9e54a0"
+    },
+    "detail": "Correct left underside grip acknowledged by author; preserve exact full hand matrix and shovel hold",
+    "scope": "Grasp detail only, not full motion/costume/game approval",
+    "both_hands_2026_10_05": "Author: grip correctly oriented on the shovel for both hands (R16). R17 locks each hand matrix relative to the shovel (hand_rel_tool in pose.json)."
+  },
+  "sleeve_join": {
+    "notes": "art/hoplite/sleeve_join_r1/README.md",
+    "script": {
+      "path": "art/hoplite/sleeve_join_r1/apply_sleeve_join.py",
+      "sha256": "e4f5116823a158aeec947c37c30f40f923c1abf99629acc8959734b6f181bcb8"
+    },
+    "build": {
+      "path": "art/hoplite/sleeve_join_r1/build_all.ps1",
+      "sha256": "49da954b6de8cc31f3e8beb48aae3a94b4871007b210f1aec75212af09a6c5e9"
+    },
+    "repaired_master_model": {
+      "path": "art/hoplite/sleeve_join_r1/model/hoplite_sleeve_join.blend",
+      "sha256": "9e711895fa6b36ef92ebe4ec672f7b6d1623de31c13ac27604e402624357384c"
+    },
+    "master_source": "art/hoplite/buckle_metal_candidate/hoplite_buckle_metal.blend",
+    "pattern_scenes": "six installed pattern scenes rebuilt by build_all.ps1 into sleeve_join_r1/out/patterns (identical sleeve prints)",
+    "dig_branch_scene": {
+      "path": "art/hoplite/sleeve_join_r1/out/r16_sleeve_join.blend",
+      "sha256": "3c2f13010985d8f93dc2da20d15f6827a162ed3a755c6ccdca63bc7b950f01c3"
+    },
+    "frozen_fingerprints": {
+      "path": "art/hoplite/sleeve_join_r1/dig_branch_fingerprints.json",
+      "sha256": "174aee5940450c83100ce51181bc4cdfee793fd496b640fe2023ce17c0621786"
+    },
+    "model_sweep": {
+      "path": "art/hoplite/sleeve_join_r1/out/sweep_after_final.json",
+      "sha256": "6348b31f7945cc1fc87c7da76f1f48ae0d09c4e363aab9fc8d7a46f73d93aa34"
+    },
+    "author_approved": false,
+    "scope": "Model repair (master + installed patterns + dig branch); installed sprites unchanged until an approved export"
+  },
+  "current_motion": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r19/out/hoplite_dig_r19.blend",
+      "sha256": "9e55451a8f62cbeecadd3cddffdf3756910bcede268dadedb25be562ec73d8dd"
+    },
+    "action": "Hoplite_Dig_R19_Shove_Lift_Phases_2_13",
+    "ready_pose": {
+      "path": "art/hoplite/actions/dig_r19/ready.json",
+      "sha256": "f9b29bdfd317f91aeedd7c746f2b17ca3aaf096fae55287f4076fe99aeaccc20"
+    },
+    "samples": {
+      "path": "art/hoplite/actions/dig_r19/motion.json",
+      "sha256": "ed3ac93e8f65e23d2aba90580148addee8b38155949392ebb7eb38614a4cb419"
+    },
+    "checks": {
+      "path": "art/hoplite/actions/dig_r19/out/motion_checks.json",
+      "sha256": "a442720452039348e5b85aec19263d495678bc94920221f5e9ae854a28e6f042"
+    },
+    "previews": [
+      {
+        "path": "art/hoplite/actions/dig_r19/out/dig_side.gif",
+        "sha256": "c70378530e71263945a671ec49b56790bbd48f31ae0b3f00265fb0849e54bbe7"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r19/out/dig_front34.gif",
+        "sha256": "ba4ea0e86edcc4571222aa4d5815c27ed8bb87e74df37ecba7a9ce2492392a16"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r19/out/dig_game.gif",
+        "sha256": "73dc7a99ab8749300e895a42c3269744ab5bc5200cfd8d3bbe1be52ca5247ac8"
+      }
+    ],
+    "notes": "art/hoplite/actions/dig_r19/README.md",
+    "game_phases": "2-13 of 15 at 10 fps (40 fps samples)",
+    "author_approved": false,
+    "installed": false
+  },
+  "previous_motion": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r18/out/hoplite_dig_r18.blend",
+      "sha256": "ff27d0dfad90d255b82909b7b798918027cc1e371f46367d94f5ab74fe7a7106"
+    },
+    "action": "Hoplite_Dig_R18_Shove_Lift_Phases_2_13",
+    "ready_pose": {
+      "path": "art/hoplite/actions/dig_r18/ready.json",
+      "sha256": "e56df10470e8d5690f95dd8bb230b8ad90edbc05fbac5d14771de27d51b1390f"
+    },
+    "samples": {
+      "path": "art/hoplite/actions/dig_r18/motion.json",
+      "sha256": "d6bd20be52b0535c5625eaa4e03018a1d29b96c6350e3353a885dfaa5af0c41b"
+    },
+    "checks": {
+      "path": "art/hoplite/actions/dig_r18/out/motion_checks.json",
+      "sha256": "fe59e360799168435f4be6cb7a2756ee2616b0bf718b1ac6eda90693fc4c8f32"
+    },
+    "coverage": {
+      "path": "art/hoplite/actions/dig_r18/out/coverage_r18.json",
+      "sha256": "1e6d69a1663d81145e12a6b9e0571fc28fe2e93bf5179ee14763242be9b3d009"
+    },
+    "previews": [
+      {
+        "path": "art/hoplite/actions/dig_r18/out/dig_side.gif",
+        "sha256": "7e3ebd100fbbb3febbeb223bdd715f432640142ae3ee6294fe02424096225d66"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r18/out/dig_front34.gif",
+        "sha256": "6c0b2cbc51765f5cf0aacbdc20728fc67faad6d39a03101ae8a40705118fa8a6"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r18/out/dig_game.gif",
+        "sha256": "f776e19d18db0326fb911f6863056a778910780046004e9591d9fd45b8651cc7"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r18/out/sheet_side.png",
+        "sha256": "613b7298d66eac62e94c6fa9a8beb3b42fa1379899301071efa7069a3e63d240"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r18/out/sheet_front34.png",
+        "sha256": "a513af36b1a557077b16b1853bd8dbe99557438a74640a5ee1385122838e8627"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r18/out/sheet_game.png",
+        "sha256": "aa76576a6a7ea45cd5dfea9f014355826a08cbdf785c662e4b550ffbe3ae5345"
+      }
+    ],
+    "notes": "art/hoplite/actions/dig_r18/README.md",
+    "game_phases": "2-13 of 15 at 10 fps (40 fps samples)",
+    "author_approved": false,
+    "installed": false
+  },
+  "handoff": "art/hoplite/CODEX_HANDOFF_2026-10-07.md",
+  "approved_primed_pose": {
+    "params": "art/hoplite/actions/dig_r20/key_primed_v14.json",
+    "builder": "art/hoplite/actions/dig_r20/ik_key.py",
+    "model": "art/hoplite/sleeve_join_r1/model/hoplite_sleeve_join.blend",
+    "git_tag": "hoplite-dig-primed-v14",
+    "commit": "6e98a28b",
+    "evidence": "art/hoplite/review/dig_primed_r20_v14_2026-10-07/",
+    "author_approved": true
+  },
+  "rejected_motion": {
+    "stroke": "art/hoplite/actions/dig_r20/stroke_v1.json",
+    "keys": [
+      "key_contact_v1.json",
+      "key_lift_v1.json"
+    ],
+    "author": "We're not going to use this animation, it's not good.",
+    "date": "2026-10-07"
+  }
+}

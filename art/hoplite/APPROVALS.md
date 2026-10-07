@@ -760,3 +760,7 @@ Author on R17: "The sleeve repair should be a model repair. I don't want a gap. 
 ### 2026-10-05 Hoplite dig R19: blade beside the inside of the left foot
 
 Author on R18: "The spot where he's digging is a bit odd, have him shoving the shovel into the ground next to his left foot on the inside of his stance", "You'll have to adjust the animation to fit". R19 (actions/dig_r19): blade enters 18 cm ahead of and 19.5 cm inside the left ankle, >= 2 cm clear of both boots every sample, 10 cm deep; lift only 6 cm by phase 13 (legs-only, guard joint-speed limit; left forearm has no twist room for an arm lift). 45 samples pass all guards. PROPOSED; lift options raised with the author.
+
+### 2026-10-07 Hoplite dig R20: primed pose approved, stroke v1 rejected; hand-off to Codex
+
+Primed key pose v14 (actions/dig_r20/key_primed_v14.json, tag hoplite-dig-primed-v14, evidence review/dig_primed_r20_v14_2026-10-07/): author, 2026-10-07: "We've got a great starting position". **APPROVED as the dig starting position** (3D key pose only; no motion, sprites or installation). Stroke v1 (actions/dig_r20/stroke_v1.json: shove in, pry, lift soil, back): author, 2026-10-07: "We're not going to use this animation, it's not good." **REJECTED.** Installed game dig/fill remains B4. Hand-off: CODEX_HANDOFF_2026-10-07.md.

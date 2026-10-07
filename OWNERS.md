@@ -10,7 +10,7 @@ usually the lead plus a named helper agent; `author` is the user.
 
 | Subject | Owner | Authority file | Since | Status | Evidence for the row |
 |---|---|---|---|---|---|
-| Hoplite (art, actions) | Sol | art/hoplite/APPROVALS.md | 2026-09-26 | DRAFT | HANDOFF.md and ACTIVE_SCOPE.md split; Claude's "hoplite" agent built the relaxed idle D3 on the author's 2026-09-29 instruction and recorded it in APPROVALS.md |
+| Hoplite (art, actions) | Sol (Codex) | art/hoplite/CODEX_HANDOFF_2026-10-07.md | 2026-10-07 | DRAFT | Handed back by Claude 2026-10-07 (author: Codex usage reset). Claude worked the dig and sleeve repair 2026-10-05 to 10-07 (R17-R20): primed pose v14 approved (tag hoplite-dig-primed-v14), stroke v1 rejected. Earlier: HANDOFF.md and ACTIVE_SCOPE.md split; Claude's "hoplite" agent built the relaxed idle D3 (2026-09-29) |
 | Border Rider (art, Warrior outfit, horse) | Sol (Codex) | art/border_rider/CODEX_HANDOFF_2026-10-07.md | 2026-10-07 | DRAFT | Handed back by Claude 2026-10-07 (author: Codex usage reset). Claude owned it 2026-10-05 to 10-07 (cape on every action, R92-R118); Sol 2026-09-26 to 10-05 |
 | Lord (art) | Claude (Opus 5.5) | art/lord/animation_review/CLAUDE_HANDOFF_2026-10-05.md | 2026-10-05 | DRAFT | Codex hand-off recorded in d8cf35ff; the author directed Claude to resume 2026-10-05. Sol (Codex) owned it 2026-09-26 to 10-05 |
 | Hospitaller, Mameluke (new units) | Codex (Sol or Astra; unknown which) | art/hospitaller/, art/mameluke/, worktree shcde-mameluke-design | 2026-10-01 | DRAFT | commits of 2026-10-01 to 10-03 carry no agent trailer |

@@ -1,0 +1,273 @@
+{
+ "tag": "p14",
+ "params": {
+  "note": "From v13. Author 2026-10-06: the top of the shovel and his right hand and arm are tucked too close to his head and body, so the elbow stretches back through his shield. Right hand moved 9 cm further forward and 6 cm further out at about the same height (lower placements left no valid right wrist); right arm kept 6 cm clear of the back shield (new shield test in both arm searches) and the hand 5 cm off the body; elbow up, out and only 9 cm back. Left grip 0.78 m down the shaft, underhand.",
+  "pelvis_offset": [
+   0.0,
+   0.0,
+   -0.08
+  ],
+  "pelvis_bend_deg": 15,
+  "spine_bend_deg": [
+   4,
+   4,
+   3
+  ],
+  "turn_deg": -20,
+  "neck_deg": 0,
+  "head_deg": 0,
+  "station_r": 0.06,
+  "ankle_l": [
+   0.3,
+   -0.26,
+   0.078
+  ],
+  "ankle_r": [
+   -0.31,
+   0.16,
+   0.078
+  ],
+  "knee_pole_l": [
+   0.45,
+   -0.8,
+   0.5
+  ],
+  "knee_pole_r": [
+   -0.45,
+   -0.5,
+   0.5
+  ],
+  "foot_yaw_l": 8,
+  "foot_yaw_r": -28,
+  "twist_share": 0.5,
+  "shaft_radius": 0.017,
+  "finger_open": 0.35,
+  "palm_offset_m": 0.0085,
+  "focus": [
+   0.0,
+   -0.35,
+   0.8
+  ],
+  "soil": false,
+  "wrist_solver": true,
+  "wrist_l": {
+   "sup_min": 30,
+   "ext_min": 0,
+   "ext_max": 55,
+   "palm_up_min": 0.3,
+   "sup": 75,
+   "ext": 35,
+   "dev": -10,
+   "tuck_w": 0.05,
+   "elbow_above_wrist_max": 0.3
+  },
+  "wrist_r": {
+   "sup": -10,
+   "ext": 15,
+   "dev": -5,
+   "palm_up_max": -0.05,
+   "elbow_rise": 0.12,
+   "elbow_out": 0.14,
+   "elbow_w": 4.0,
+   "dev_min": -35,
+   "clearance_m": 0.01,
+   "elbow_min_rise": 0.03,
+   "elbow_min_out": 0.08,
+   "shield_clearance_m": 0.06
+  },
+  "clavicle_protract": {
+   "clavicle_l": 12,
+   "clavicle_r": -8
+  },
+  "left_fk": {
+   "right_target": [
+    0.2,
+    0.03,
+    0.0
+   ],
+   "az": 10,
+   "pitch": 40,
+   "tip_x": 0.14,
+   "tip_z": 0.35,
+   "sup_t": 80,
+   "ext_t": 35,
+   "dev_t": -12,
+   "palm_up_min": 0.4,
+   "right_tol": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "upper_flex": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "fore_yaw": [
+    -20,
+    -10,
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "dev": [
+    -35,
+    -25,
+    -15,
+    -5,
+    5
+   ],
+   "sup": [
+    55,
+    70,
+    82,
+    95
+   ],
+   "pool": 20000,
+   "pool_right": 800,
+   "pitch_tol": 3,
+   "right_w": 1.0
+  },
+  "arm_clearance_m": 0.02,
+  "look_at_blade": {
+   "neck_share": 0.5,
+   "amount": 0.55,
+   "max_deg": 32
+  },
+  "clavicles": {
+   "clavicle_r": 20
+  },
+  "joint_shaft": {
+   "fwd": [
+    0.19
+   ],
+   "up": [
+    0.13
+   ],
+   "out": [
+    0.12
+   ],
+   "az_body": [
+    60
+   ],
+   "pitch": [
+    40
+   ],
+   "gap": [
+    0.72
+   ],
+   "tip_z": [
+    0.05,
+    0.6
+   ],
+   "tip_x": 0.14,
+   "pitch_t": 40,
+   "pitch_tol": 5,
+   "hand_min_dist": 0.15,
+   "hand_body_clear": 0.05
+  },
+  "right_grip": [
+   -0.3741653859615326,
+   -0.2005186229944229,
+   1.2821648120880127
+  ],
+  "station_l": 0.78,
+  "blade_tip": [
+   0.195505291223526,
+   -0.825318455696106,
+   0.37513649463653564
+  ]
+ },
+ "wrist": {
+  "l": {
+   "left_fk": true,
+   "rig": {
+    "supination": 82.29460807094297,
+    "extension": 20.474572698012295,
+    "deviation_radial": -20.027810481006245,
+    "palm_up": 0.42732077836990356,
+    "thumb_to_blade": 0.8640860393643379
+   },
+   "elbow_minus_shoulder": [
+    -0.06778952479362488,
+    -0.10529440641403198,
+    -0.2065662145614624
+   ]
+  },
+  "r": {
+   "grip_roll": 150,
+   "swivel_deg": 255,
+   "valid_poses": 11,
+   "cost": 15.306527745479283,
+   "search": {
+    "supination": -20.235856960293816,
+    "extension": -11.28218286983627,
+    "deviation_radial": -33.7399143903444,
+    "palm_up": -0.6989144682884216,
+    "thumb_to_blade": 0.9786860346794128
+   },
+   "rig": {
+    "supination": -20.235891806719735,
+    "extension": -11.282076004016869,
+    "deviation_radial": -33.74000422699941,
+    "palm_up": -0.6989144086837769,
+    "thumb_to_blade": 0.9786860793828964
+   },
+   "elbow_minus_shoulder": [
+    -0.16750669479370117,
+    0.13446475565433502,
+    0.07315564155578613
+   ]
+  }
+ },
+ "l": {
+  "elbow_inner_angle_deg": 159.08905301588214,
+  "wrist_bend_vs_rest_deg": 128.6416816206094,
+  "hand_twist_vs_forearm_deg": 93.82749708138074,
+  "hand_reach_error_m": 1.4157328505560654e-07,
+  "elbow_above_shoulder_m": -0.20656627416610718,
+  "elbow": [
+   0.05917269363999367,
+   -0.3325192630290985,
+   0.9661048054695129
+  ],
+  "shoulder": [
+   0.1269623339176178,
+   -0.22722482681274414,
+   1.1726710796356201
+  ],
+  "arm_vs_cuirass_crossings": 176
+ },
+ "r": {
+  "elbow_inner_angle_deg": 42.08578151454267,
+  "wrist_bend_vs_rest_deg": 47.87049070377449,
+  "hand_twist_vs_forearm_deg": 6.088408001147741,
+  "hand_reach_error_m": 2.602375924076584e-07,
+  "elbow_above_shoulder_m": 0.07315587997436523,
+  "elbow": [
+   -0.3512312173843384,
+   0.1062568724155426,
+   1.3173551559448242
+  ],
+  "shoulder": [
+   -0.18372458219528198,
+   -0.02820802479982376,
+   1.244199275970459
+  ],
+  "arm_vs_cuirass_crossings": 19
+ },
+ "lean_forward_deg": 23.5284951114782,
+ "side_bend_deg": -9.039652599223455,
+ "knee_bend_l": 17.47340828381328,
+ "knee_bend_r": 39.38619705641932
+}

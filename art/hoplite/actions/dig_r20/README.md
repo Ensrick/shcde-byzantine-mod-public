@@ -136,3 +136,5 @@ back to primed 11 (loop). Per frame: bone poses blended (smoothstep), blade tip 
 re-solved to the planted ankles, both hands re-pinned to the shaft (0.0 mm error every frame, no overreach).
 Soil appears at the pry and vanishes on the way back (the throw is not authored).
 State: PROPOSED first stroke; no sprites or install.
+
+Author verdict on stroke v1, 2026-10-07: "We're not going to use this animation, it's not good." REJECTED. The primed pose v14 stays approved. Hand-off: ../../CODEX_HANDOFF_2026-10-07.md.
