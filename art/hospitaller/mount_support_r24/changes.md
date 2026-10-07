@@ -1,0 +1,5 @@
+- Rotate the sheathed sword 90 degrees around its length, preserving its hip mount and axis.
+- Place open palms on measured saddle patches, sliding inward during ascent and rejecting over-bent support wrists.
+- Add an ascent-only forward lean; recover the original seated action before equipment pickups.
+- Carry the existing baked folds with the chest, retaining all source meshes/actions and fingers.
+- Review full four-angle motion and palm/sword close-ups; no dismount, sprites or installation.

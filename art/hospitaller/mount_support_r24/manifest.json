@@ -1,0 +1,493 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "baseline_commit": "19575aab00cb09c54496ffb3b8e775fdf5193e75",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/audit.py",
+      "sha256": "06ac8e48dc7c532bf0e7cfcddbdaacb2a409bcce266c88cb12bcd3d797987600"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/build.py",
+      "sha256": "c0650f51e8b320280ea9824e651716cdb096078d15190a801ea23b3591d344b8"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/changes.md",
+      "sha256": "7881cba2427592baed91c32ea437ade6f4a3124e505ef513bcacc7d36dea0eb0"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/compose.py",
+      "sha256": "33ac5a2fd7c9be349ccc895219c34d47f2bc76436674ac202c9323b4f4023604"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/compose_detail.py",
+      "sha256": "4f77cd3a2a34027bde0d45d13aef5654f9b6558f1ece7b5b7ef3a0ff3211e7a1"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/DESIGN.md",
+      "sha256": "576aa441ac0216caecff23258d6c0cc73feb05a898290c7053863d0b7cb87844"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/inspect.py",
+      "sha256": "bc96d0ebb8add8bf4f14ec061073fac969974de6588279bc5304bde158dcad0d"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/inspect_media.py",
+      "sha256": "7be92b0e845111cf726777cd626fc878bfafe3f20c544cb3f77807652a499785"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/README.md",
+      "sha256": "5792ade3dc3f03c54b4dcb7800574d17cdc07d2c343d812a6d7280051d6d792c"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/record.py",
+      "sha256": "c96a624675e7611d07cb5e3cd4c61169e84a0d62c9fa296d727ae9d8523e5605"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/render_detail.py",
+      "sha256": "14e3b6cb251ea0b41cb9eb03ad8b771a7c9fd90143067cdb03fa4a53c98626cb"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/render.py",
+      "sha256": "8077d81f6499b1093ec060384b6004133c591986303db668d16229380e93a4d6"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/common.py",
+      "sha256": "9c7b554514a5de45b1d2d7a00de26cb31192cf08a8a75ed7fc91a9dd297d0050"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cleanup_r23/manifest.json",
+      "sha256": "8f67b265fcd62cadf6b8f2c78b153f7823af29de66ab72c39ff513b90b7ee1de"
+    },
+    {
+      "path_base": "source_r23",
+      "path": "crusader_mount_cleanup_r23.blend",
+      "sha256": "2509924359e6cc8c6092b0541e691e341a6723619e334d10839f1c0fc82d4148"
+    },
+    {
+      "path_base": "candidate",
+      "path": "crusader_mount_support_r24.blend",
+      "sha256": "7e42ff70cf592640a825cbbe2222517f2a139585bf466fc8f14bf5e95965d635"
+    },
+    {
+      "path_base": "palette",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "build": "build.py",
+    "audit": "audit.py",
+    "render": "art/hospitaller/mount_dismount_r21/render.py",
+    "compose": "compose.py",
+    "inspection": "inspect_media.py"
+  },
+  "appearance": {
+    "cross": "templar",
+    "pattern": "team_on_white",
+    "shield": "cataphract_kite_no_boss",
+    "coat": "Bay",
+    "finish": "gold",
+    "ornaments": true
+  },
+  "frames": [
+    1,
+    144
+  ],
+  "fps": 24,
+  "method": "Actual palm/saddle calibration, measured palm rotation and elbow-guide search, fixed native limbs, bounded clavicles and ascent-only torso lean; frozen folds carried by chest delta",
+  "parameters": {
+    "support_wrist_alignment": true,
+    "torso_extra_lean_max_degrees": 22.0,
+    "clavicle_turn_max_degrees": 0.07654804313429767,
+    "clavicle_limit_degrees": 30,
+    "pose_recovery_frame": 91,
+    "left_support_path": {
+      "start": [
+        0.18000000715255737,
+        -0.30000001192092896,
+        1.5997648239135742
+      ],
+      "end": [
+        0.07999999821186066,
+        -0.30000001192092896,
+        1.6565983295440674
+      ],
+      "shift_frames": [
+        24,
+        42
+      ]
+    }
+  },
+  "sheath": {
+    "parent": "Templar",
+    "bone": "mixamorig:Hips",
+    "roll_degrees": 90,
+    "blade_axis_and_belt_anchor_preserved": true
+  },
+  "palms": {
+    "Left": {
+      "support_phase_samples": 119,
+      "socket_error_max_m": 0.0010067244547207958,
+      "pad_normal_angle_max_degrees": 0.16902046151073055,
+      "forearm_to_hand_long_axis_max_degrees": 67.06846198886076,
+      "actual_surface_phase_samples": 7,
+      "actual_pad_center_error_max_m": 0.0005115923293157033,
+      "actual_pad_normal_angle_max_degrees": 0.24228337840517486
+    },
+    "Right": {
+      "support_phase_samples": 70,
+      "socket_error_max_m": 0.000998866673242349,
+      "pad_normal_angle_max_degrees": 0.338619621471061,
+      "forearm_to_hand_long_axis_max_degrees": 33.9064011721152,
+      "actual_surface_phase_samples": 4,
+      "actual_pad_center_error_max_m": 0.00040213506406120667,
+      "actual_pad_normal_angle_max_degrees": 0.10835236008493689
+    }
+  },
+  "gates": [
+    {
+      "name": "Source preservation",
+      "status": "pass",
+      "measured": {
+        "meshes": 194,
+        "actions": 45,
+        "packed_images": 47,
+        "rest_bones": 78
+      }
+    },
+    {
+      "name": "Saved pose and belt attachment",
+      "status": "pass",
+      "measured": {
+        "state": "PROPOSED",
+        "source_sha256": "2509924359e6cc8c6092b0541e691e341a6723619e334d10839f1c0fc82d4148",
+        "candidate_sha256": "7e42ff70cf592640a825cbbe2222517f2a139585bf466fc8f14bf5e95965d635",
+        "preserved": {
+          "meshes": 194,
+          "actions": 45,
+          "packed_images": 47,
+          "rest_bones": 78
+        },
+        "frames": 287,
+        "joint_connection_max_m": 0.0,
+        "bone_scale_max_error": 3.5762786865234375e-07,
+        "protected_pose_max_matrix_error": 0.0,
+        "finger_basis_max_matrix_error": 0.0,
+        "recovery_all_bones_max_matrix_error": 4.76837158203125e-07,
+        "hip_relative_mount_max_matrix_error": 9.238719940185547e-07,
+        "blade_axis_max_change_degrees": 0.0,
+        "live_simulation_modifiers": []
+      },
+      "coverage": "287 half-frame phases, carrier kept visible for real bone-parent evaluation"
+    },
+    {
+      "name": "Saddle palm support",
+      "status": "measured",
+      "measured": {
+        "Left": {
+          "support_phase_samples": 119,
+          "socket_error_max_m": 0.0010067244547207958,
+          "pad_normal_angle_max_degrees": 0.16902046151073055,
+          "forearm_to_hand_long_axis_max_degrees": 67.06846198886076,
+          "actual_surface_phase_samples": 7,
+          "actual_pad_center_error_max_m": 0.0005115923293157033,
+          "actual_pad_normal_angle_max_degrees": 0.24228337840517486
+        },
+        "Right": {
+          "support_phase_samples": 70,
+          "socket_error_max_m": 0.000998866673242349,
+          "pad_normal_angle_max_degrees": 0.338619621471061,
+          "forearm_to_hand_long_axis_max_degrees": 33.9064011721152,
+          "actual_surface_phase_samples": 4,
+          "actual_pad_center_error_max_m": 0.00040213506406120667,
+          "actual_pad_normal_angle_max_degrees": 0.10835236008493689
+        }
+      },
+      "limitations": "Actual pad centroid/plane, not all fingers, contact forces or balance"
+    },
+    {
+      "name": "Support wrist long-axis diagnostic",
+      "status": "pass",
+      "limit_degrees": 70,
+      "measured": {
+        "Left": 67.06846198886076,
+        "Right": 33.9064011721152
+      },
+      "limitations": "Limited geometric diagnostic; not a clinical wrist/deviation or full joint-limit certificate"
+    },
+    {
+      "name": "Prop and garment intersections",
+      "status": "fail_inherited_not_rechecked",
+      "source_case": "art/hospitaller/mount_cleanup_r23/manifest.json",
+      "source_measurements": {
+        "shoulder mantle / R13 helmet | full stem and eye rims": {
+          "frame": 128.5,
+          "all": 90,
+          "outside_fixed_collar": 90,
+          "crossed_triangle_area_m2": 0.012280658435791124
+        },
+        "shoulder mantle / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": {
+          "frame": 6.0,
+          "all": 46,
+          "outside_fixed_collar": 46,
+          "crossed_triangle_area_m2": 0.004512481761906502
+        },
+        "shoulder mantle / R21 | transfer body and dependent drape": {
+          "frame": 2.0,
+          "all": 86,
+          "outside_fixed_collar": 86,
+          "crossed_triangle_area_m2": 0.024187627628010366
+        },
+        "shoulder mantle / other garment": {
+          "frame": 4.0,
+          "all": 2914,
+          "outside_fixed_collar": 2914,
+          "crossed_triangle_area_m2": 0.1017001984219176
+        },
+        "back cape / R21 | transfer body and dependent drape": {
+          "frame": 62.5,
+          "all": 639,
+          "outside_fixed_collar": 639,
+          "crossed_triangle_area_m2": 0.062389017452586966
+        },
+        "back cape / other garment": {
+          "frame": 4.0,
+          "all": 2914,
+          "outside_fixed_collar": 2913,
+          "crossed_triangle_area_m2": 0.10439288229763936
+        },
+        "shoulder mantle / R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme": {
+          "frame": 96.0,
+          "all": 31,
+          "outside_fixed_collar": 31,
+          "crossed_triangle_area_m2": 0.0037177855938677227
+        }
+      },
+      "limitations": "Source defects remain; revised arms and rigid chest carry are not clearance-certified"
+    },
+    {
+      "name": "Review encoding/framing/palette",
+      "status": "pass",
+      "measured": {
+        "decoded": [
+          {
+            "name": "Crusader_Mount_Saddle_Palms_R24.gif",
+            "sha256": "50509236550514208e9a3ecb914370983ac57ce1d037ec3edd37006924cd5b21",
+            "frames": 73,
+            "duration_ms": 6960,
+            "decoded_sheet": "Crusader_Mount_Saddle_Palms_R24_decoded.png"
+          },
+          {
+            "name": "Crusader_Mount_Saddle_Palms_Rear_Right_R24.gif",
+            "sha256": "a4620df8379f1ff4e53dd92fb9e1fb0146351302ae073b69da648869b454993f",
+            "frames": 73,
+            "duration_ms": 6960,
+            "decoded_sheet": "Crusader_Mount_Saddle_Palms_Rear_Right_R24_decoded.png"
+          }
+        ],
+        "views": [
+          "front_left",
+          "left",
+          "back_left",
+          "right"
+        ],
+        "frames": 73,
+        "native_tint_formula": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)"
+      }
+    },
+    {
+      "name": "Ground clearance",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Balance",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_checked",
+      "reason": "Limited local correction; chain/scale checks are recorded separately, not a full registry certificate; no atlas or game tests"
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "internal_trials": [
+    "A lower contact unreachable",
+    "B revised lower contact unreachable",
+    "C bounded clavicle reach failed",
+    "D insufficient torso lean reach failed",
+    "E inactive source action dropped on save",
+    "F source retained but support wrist over-bent",
+    "G fixed-point palm refit oscillated; 110.2-degree diagnostic rejected and full render stopped",
+    "H palm rotation search rejected a 76.2-degree support bend",
+    "I added bounded elbow-guide alternatives but rejected the same bend",
+    "J inboard contact failed initial reach before orientation search",
+    "K all initial inboard options failed native reach",
+    "L starts on the reachable outer patch and slides inward as the body rises"
+  ],
+  "verification_lesson": "Hiding a bone-parented mesh leaves stale world matrices; keep the sheath carrier evaluated during attachment checks",
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R24_Updated/Crusader_Mount_Saddle_Palms_R24.gif",
+      "sha256": "50509236550514208e9a3ecb914370983ac57ce1d037ec3edd37006924cd5b21",
+      "bytes": 4016248
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R24_Updated/Crusader_Mount_Saddle_Palms_Rear_Right_R24.gif",
+      "sha256": "a4620df8379f1ff4e53dd92fb9e1fb0146351302ae073b69da648869b454993f",
+      "bytes": 4078960
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R24_Updated/Crusader_Mount_Support_Before_After_R24.png",
+      "sha256": "48bd60269db62e826e6f00fc606a986f80f5b0c3411e8e34cbb1edd1701b7f6a",
+      "bytes": 1300919
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R24_Updated/Crusader_Saddle_Palms_Close_R24.png",
+      "sha256": "567e3d1a56fa09bba70a423a1e20a376b27d34d172f27b667f27940be8b06e4c",
+      "bytes": 2676274
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R24_Updated/Crusader_Belt_Sword_Close_R24.png",
+      "sha256": "be22b3bb597ab27dcfeab012a707b3a6b714a7db4eb74ebc7ff6c06c039bca6c",
+      "bytes": 809857
+    }
+  ],
+  "evidence": [
+    {
+      "path_base": "candidate",
+      "path": "build.json",
+      "sha256": "28080df705d15e789c7b717ba8b3561f14307abaa73f2095b35516f9102ce6d1"
+    },
+    {
+      "path_base": "candidate",
+      "path": "audit.json",
+      "sha256": "a7b4c296a27ea843cee8bb542ff9900294d816613c4514bfbb9bfc0cd330d772"
+    },
+    {
+      "path_base": "candidate",
+      "path": "saddle_contacts.json",
+      "sha256": "d7c7c386dae271be444a6f669c36c4a8e00ef222fa1201f775f96d0fe5b0c8ee"
+    },
+    {
+      "path_base": "candidate",
+      "path": "review_raw/render.json",
+      "sha256": "78e1a123cc68d560330a50f390866c77c8fc8daf1fcab82ccfe8b5476646c373"
+    },
+    {
+      "path_base": "candidate",
+      "path": "review/media.json",
+      "sha256": "4e9623bf9beaaff4d81c291e06d19150d58144ef9ac1541ad615c9ff70e29c83"
+    },
+    {
+      "path_base": "candidate",
+      "path": "inspection/media_checks.json",
+      "sha256": "089ea1d9a054fa83b732b0378c47f8bd06edd5e8711ed85059600a2bf8da4980"
+    },
+    {
+      "path_base": "candidate",
+      "path": "detail_raw/render.json",
+      "sha256": "67ddf09fbad9fc1ade19d3319c98b135e710505db76c22d7f7a6a78116f9148f"
+    },
+    {
+      "path_base": "candidate",
+      "path": "detail_review/media.json",
+      "sha256": "437db92f04adfed8aa3b5938dabac5264029f01a489c01dee0d8feb39d32738b"
+    }
+  ],
+  "visual_review": "Both complete GIFs decoded (73 frames each); twelve phases per pair, full before/after and three-angle close-ups inspected. Close proof hides cloth/shield only; palm orientation and sword roll improved, inherited cloth folds/overlap remain",
+  "verdict": null,
+  "deferred": [
+    "Author review of L",
+    "Dismount",
+    "Further mounted actions",
+    "All cosmetic motion variants",
+    "Full cloth/contact and joint-limit checks",
+    "Native-size sprites and runtime testing",
+    "Installation"
+  ]
+}
