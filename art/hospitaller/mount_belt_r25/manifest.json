@@ -1,0 +1,863 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "baseline_commit": "3a2e16b01add7940b908a181d0efc0845f1c4ca0",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/audit.py",
+      "sha256": "4a6e4ed009576b0aab7e2810f2bb7ea6236214e193dddbf873ef486178ebacf5"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/build.py",
+      "sha256": "14eb1fe35f65571b46b97dcc305efa579d28456d813d79eff87d03bff2bac2bb"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/changes.md",
+      "sha256": "e44ae915ebdb77dc46839a32bcb11bdb0ef4f891fe26f0b41d8323b6f4e4380c"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/compose.py",
+      "sha256": "97849beb0fbacad5fc38be52d1875283af2d37d56cd9662e0b4fcbaab52c5936"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/DESIGN.md",
+      "sha256": "e44a69cc7ec92bd0bd7487227d5e0c65140969ef2341f0e1c7e687d246c83eea"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/inspect.py",
+      "sha256": "b614f46c26b0d28c1e87b15b9fe8888a0cd0e1a74f14f436895e8075c385054c"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/probe.py",
+      "sha256": "48db60b148f9a019246e2f5019a06014dfc843915e92bf6ca0c419db7ea3b7f8"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/README.md",
+      "sha256": "162df8accf1db127d00b55571a540c8d00e4dbd0219b63ed7967d8bd7ca66dfc"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/record.py",
+      "sha256": "2af5b65d6b9f9e7354db9f67e71098749f90d42096986dd57e67e6ded15492a2"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r25/search.py",
+      "sha256": "03b87419ad4db20f374d941c7861142bd39f03986f77729971a40c5a85ad442a"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/audit.py",
+      "sha256": "06ac8e48dc7c532bf0e7cfcddbdaacb2a409bcce266c88cb12bcd3d797987600"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/manifest.json",
+      "sha256": "8348773c68d39925d93a3fa6ec53dd36a827dfecda0c4608b4f0521fa2482faf"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/render_detail.py",
+      "sha256": "14e3b6cb251ea0b41cb9eb03ad8b771a7c9fd90143067cdb03fa4a53c98626cb"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_support_r24/inspect_media.py",
+      "sha256": "7be92b0e845111cf726777cd626fc878bfafe3f20c544cb3f77807652a499785"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/render.py",
+      "sha256": "8077d81f6499b1093ec060384b6004133c591986303db668d16229380e93a4d6"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/common.py",
+      "sha256": "9c7b554514a5de45b1d2d7a00de26cb31192cf08a8a75ed7fc91a9dd297d0050"
+    },
+    {
+      "path_base": "source_r24",
+      "path": "crusader_mount_support_r24.blend",
+      "sha256": "7e42ff70cf592640a825cbbe2222517f2a139585bf466fc8f14bf5e95965d635"
+    },
+    {
+      "path_base": "standing_r10",
+      "path": "standing-readable-breeze-r10.blend",
+      "sha256": "0225670a38d15b4764506618b2eeccde210908f0ec43acee6f32ca2d5e6ec0c0"
+    },
+    {
+      "path_base": "candidate",
+      "path": "crusader_mount_belt_r25.blend",
+      "sha256": "f1422e01c72f221742f341e6a471a81d44034781e76be8b01d23f0ce5005c0be"
+    },
+    {
+      "path_base": "palette",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    },
+    {
+      "path_base": "font",
+      "path": "arial.ttf",
+      "sha256": "b3658eadae55e682b5f69eb64c439c1ecc8f196c0bb8d4756d145d13bc86476a"
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "build": "build.py",
+    "audit": "audit.py",
+    "render": "art/hospitaller/mount_dismount_r21/render.py",
+    "compose": "compose.py",
+    "inspection": "art/hospitaller/mount_support_r24/inspect_media.py"
+  },
+  "appearance": {
+    "cross": "templar",
+    "pattern": "team_on_white",
+    "shield": "cataphract_kite_no_boss",
+    "coat": "Bay",
+    "finish": "gold",
+    "ornaments": true
+  },
+  "frames": [
+    1,
+    144
+  ],
+  "fps": 24,
+  "method": "Measured standing hip-to-scabbard orientation with explicit constant seated clearance translation; no motion edits",
+  "belt": {
+    "carrier": "R21 | sheathed longsword carrier",
+    "bone": "mixamorig:Hips",
+    "before_hip_relative": [
+      [
+        -0.09315834939479828,
+        -0.9956030249595642,
+        0.00979149155318737,
+        0.9215355515480042
+      ],
+      [
+        0.10452835261821747,
+        1.6416042569744604e-07,
+        0.9945219159126282,
+        0.16128097474575043
+      ],
+      [
+        -0.9901490211486816,
+        0.093671515583992,
+        0.10406874865293503,
+        -0.6140214204788208
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "target_hip_relative": [
+      [
+        -0.10558828711509705,
+        -0.9647766947746277,
+        -0.24095074832439423,
+        1.0486860275268555
+      ],
+      [
+        0.18103645741939545,
+        -0.2569059431552887,
+        0.9493287801742554,
+        -0.12169646471738815
+      ],
+      [
+        -0.977791965007782,
+        0.0566171258687973,
+        0.20178596675395966,
+        0.45298001170158386
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "standing_hip_relative": [
+      [
+        -0.10558828711509705,
+        -0.9647766947746277,
+        -0.24095074832439423,
+        0.4986859858036041
+      ],
+      [
+        0.18103645741939545,
+        -0.2569059431552887,
+        0.9493287801742554,
+        -0.12169646471738815
+      ],
+      [
+        -0.977791965007782,
+        0.0566171258687973,
+        0.20178596675395966,
+        0.09297999739646912
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "seated_clearance_hip_offset": [
+      0.55,
+      0.0,
+      0.36
+    ],
+    "seated_mouth_before": [
+      0.38999998569488525,
+      0.16348186135292053,
+      1.862016201019287
+    ],
+    "seated_mouth_after": [
+      0.38451990485191345,
+      -0.2708081901073456,
+      1.7460070848464966
+    ]
+  },
+  "gates": [
+    {
+      "name": "Source preservation",
+      "status": "pass",
+      "measured": {
+        "meshes": 196,
+        "actions": 48,
+        "packed_images": 47,
+        "rest_bones": 78,
+        "other_object_basis_and_parent_records": 218
+      }
+    },
+    {
+      "name": "Pose and belt attachment",
+      "status": "pass",
+      "measured": {
+        "half_frame_samples": 287,
+        "all_pose_max_matrix_error": 0.0,
+        "target_relative_carrier_max_matrix_error": 1.0952353477478027e-06,
+        "standing_angle_max_matrix_error": 0.0,
+        "live_simulation_modifiers": []
+      },
+      "coverage": "287 half-frame phases; fixed visible bone-parent carrier, all rig bones"
+    },
+    {
+      "name": "Prop and garment intersections",
+      "status": "fail",
+      "measured": {
+        "sampled_frames": [
+          1,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72,
+          83,
+          96,
+          108,
+          120,
+          132,
+          144
+        ],
+        "maxima": {
+          "R21 | sheathed longsword carrier / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": {
+            "pairs": 80,
+            "frame": 60
+          },
+          "R21 | sheathed SwordBlade_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": {
+            "pairs": 87,
+            "frame": 60
+          },
+          "R21 | sheathed SwordGrip_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": {
+            "pairs": 182,
+            "frame": 1
+          },
+          "R21 | sheathed SwordGuard_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": {
+            "pairs": 77,
+            "frame": 1
+          },
+          "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle": {
+            "pairs": 260,
+            "frame": 36
+          },
+          "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape": {
+            "pairs": 102,
+            "frame": 108
+          },
+          "R21 | sheathed SwordPommel_low / R21 | transfer body and dependent drape": {
+            "pairs": 70,
+            "frame": 24
+          },
+          "R21 | sheathed SwordGrip_low / R24 chest-carried shoulder mantle": {
+            "pairs": 310,
+            "frame": 60
+          },
+          "R21 | sheathed longsword carrier / R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme": {
+            "pairs": 11,
+            "frame": 96
+          },
+          "R21 | sheathed longsword carrier / R21 | transfer body and dependent drape": {
+            "pairs": 244,
+            "frame": 132
+          },
+          "R21 | sheathed SwordBlade_low / R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme": {
+            "pairs": 8,
+            "frame": 96
+          },
+          "R21 | sheathed SwordBlade_low / R21 | transfer body and dependent drape": {
+            "pairs": 289,
+            "frame": 132
+          },
+          "R21 | sheathed SwordGuard_low / R21 | transfer body and dependent drape": {
+            "pairs": 18,
+            "frame": 96
+          },
+          "R21 | sheathed longsword carrier / Kenchoo_Body_CC0_Gaits_PROOF": {
+            "pairs": 34,
+            "frame": 120
+          },
+          "R21 | sheathed longsword carrier / Naminoff_Gear_01": {
+            "pairs": 97,
+            "frame": 120
+          },
+          "R21 | sheathed longsword carrier / Crusader R6 | layered saddle underside": {
+            "pairs": 73,
+            "frame": 120
+          },
+          "R21 | sheathed longsword carrier / Crusader R9 | quarter-turned stirrup irons": {
+            "pairs": 31,
+            "frame": 132
+          },
+          "R21 | sheathed longsword carrier / R12 | front dark cloth equal print": {
+            "pairs": 139,
+            "frame": 120
+          },
+          "R21 | sheathed SwordBlade_low / Kenchoo_Body_CC0_Gaits_PROOF": {
+            "pairs": 59,
+            "frame": 120
+          },
+          "R21 | sheathed SwordBlade_low / Naminoff_Gear_01": {
+            "pairs": 61,
+            "frame": 120
+          },
+          "R21 | sheathed SwordBlade_low / Crusader R6 | layered saddle underside": {
+            "pairs": 72,
+            "frame": 120
+          },
+          "R21 | sheathed SwordBlade_low / Crusader R9 | quarter-turned stirrup irons": {
+            "pairs": 44,
+            "frame": 132
+          },
+          "R21 | sheathed SwordBlade_low / R12 | front dark cloth equal print": {
+            "pairs": 138,
+            "frame": 120
+          },
+          "R21 | sheathed SwordGuard_low / Crusader R6 | layered saddle underside": {
+            "pairs": 57,
+            "frame": 120
+          }
+        },
+        "increased_vs_source": [
+          {
+            "frame": 1,
+            "pair": "R21 | sheathed longsword carrier / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 30
+          },
+          {
+            "frame": 1,
+            "pair": "R21 | sheathed SwordBlade_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 17
+          },
+          {
+            "frame": 1,
+            "pair": "R21 | sheathed SwordGrip_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 182
+          },
+          {
+            "frame": 1,
+            "pair": "R21 | sheathed SwordGuard_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 77
+          },
+          {
+            "frame": 1,
+            "pair": "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 210
+          },
+          {
+            "frame": 12,
+            "pair": "R21 | sheathed longsword carrier / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 12
+          },
+          {
+            "frame": 12,
+            "pair": "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 54
+          },
+          {
+            "frame": 12,
+            "pair": "R21 | sheathed SwordPommel_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 51
+          },
+          {
+            "frame": 24,
+            "pair": "R21 | sheathed SwordPommel_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 70
+          },
+          {
+            "frame": 36,
+            "pair": "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 41
+          },
+          {
+            "frame": 36,
+            "pair": "R21 | sheathed SwordGrip_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 105
+          },
+          {
+            "frame": 36,
+            "pair": "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 260
+          },
+          {
+            "frame": 48,
+            "pair": "R21 | sheathed SwordGrip_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 83
+          },
+          {
+            "frame": 48,
+            "pair": "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 153
+          },
+          {
+            "frame": 60,
+            "pair": "R21 | sheathed longsword carrier / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 80
+          },
+          {
+            "frame": 60,
+            "pair": "R21 | sheathed SwordBlade_low / R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+            "before": 0,
+            "after": 87
+          },
+          {
+            "frame": 60,
+            "pair": "R21 | sheathed SwordGrip_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 310
+          },
+          {
+            "frame": 60,
+            "pair": "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 142
+          },
+          {
+            "frame": 72,
+            "pair": "R21 | sheathed SwordGrip_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 106
+          },
+          {
+            "frame": 83,
+            "pair": "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 115
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed longsword carrier / R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+            "before": 0,
+            "after": 11
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed longsword carrier / R21 | transfer body and dependent drape",
+            "before": 63,
+            "after": 88
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed SwordBlade_low / R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+            "before": 0,
+            "after": 8
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 40
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed SwordGrip_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 90
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed SwordGuard_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 18
+          },
+          {
+            "frame": 96,
+            "pair": "R21 | sheathed SwordPommel_low / R24 chest-carried shoulder mantle",
+            "before": 0,
+            "after": 87
+          },
+          {
+            "frame": 108,
+            "pair": "R21 | sheathed longsword carrier / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 20
+          },
+          {
+            "frame": 108,
+            "pair": "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 102
+          },
+          {
+            "frame": 108,
+            "pair": "R21 | sheathed SwordPommel_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 21
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed longsword carrier / Naminoff_Gear_01",
+            "before": 52,
+            "after": 97
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed longsword carrier / Crusader R6 | layered saddle underside",
+            "before": 36,
+            "after": 73
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed longsword carrier / Crusader R9 | quarter-turned stirrup irons",
+            "before": 0,
+            "after": 29
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed longsword carrier / R12 | front dark cloth equal print",
+            "before": 0,
+            "after": 139
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed longsword carrier / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 225
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordBlade_low / Kenchoo_Body_CC0_Gaits_PROOF",
+            "before": 58,
+            "after": 59
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordBlade_low / Naminoff_Gear_01",
+            "before": 44,
+            "after": 61
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordBlade_low / Crusader R6 | layered saddle underside",
+            "before": 4,
+            "after": 72
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordBlade_low / Crusader R9 | quarter-turned stirrup irons",
+            "before": 0,
+            "after": 32
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordBlade_low / R12 | front dark cloth equal print",
+            "before": 0,
+            "after": 138
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordBlade_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 204
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 36
+          },
+          {
+            "frame": 120,
+            "pair": "R21 | sheathed SwordGuard_low / Crusader R6 | layered saddle underside",
+            "before": 0,
+            "after": 57
+          },
+          {
+            "frame": 132,
+            "pair": "R21 | sheathed longsword carrier / Crusader R9 | quarter-turned stirrup irons",
+            "before": 0,
+            "after": 31
+          },
+          {
+            "frame": 132,
+            "pair": "R21 | sheathed longsword carrier / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 244
+          },
+          {
+            "frame": 132,
+            "pair": "R21 | sheathed SwordBlade_low / Crusader R9 | quarter-turned stirrup irons",
+            "before": 0,
+            "after": 44
+          },
+          {
+            "frame": 132,
+            "pair": "R21 | sheathed SwordBlade_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 289
+          },
+          {
+            "frame": 132,
+            "pair": "R21 | sheathed SwordGrip_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 44
+          },
+          {
+            "frame": 132,
+            "pair": "R21 | sheathed SwordPommel_low / R21 | transfer body and dependent drape",
+            "before": 0,
+            "after": 69
+          }
+        ]
+      },
+      "coverage": "Changed sheath and all four child sword meshes versus every visible mesh at thirteen phases",
+      "limitations": "No continuous or containment/thickness clearance; inherited non-sword cloth defects unchanged"
+    },
+    {
+      "name": "Ground clearance",
+      "status": "pass_local_sheath",
+      "measured": {
+        "sheath_min_z_m": 0.03045714646577835,
+        "samples": 287,
+        "threshold_m": 0.005
+      },
+      "coverage": "Only changed sheath geometry; other props and feet not newly certified"
+    },
+    {
+      "name": "Review encoding/framing/palette",
+      "status": "pass",
+      "measured": {
+        "decoded": [
+          {
+            "name": "Crusader_Mount_Belt_R25.gif",
+            "sha256": "e3a2b883c70b86448e4d93630884a60f9a4717b4c8dc3db803059be125536442",
+            "frames": 73,
+            "duration_ms": 6960,
+            "decoded_sheet": "Crusader_Mount_Belt_R25_decoded.png"
+          },
+          {
+            "name": "Crusader_Mount_Belt_Rear_Right_R25.gif",
+            "sha256": "ccbc1b22b38afd59bfd3f4e59b8325def9751e9047c7c9d373496dced4951006",
+            "frames": 73,
+            "duration_ms": 6960,
+            "decoded_sheet": "Crusader_Mount_Belt_Rear_Right_R25_decoded.png"
+          }
+        ],
+        "views": [
+          "front_left",
+          "left",
+          "back_left",
+          "right"
+        ],
+        "native_tint_formula": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)"
+      }
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Bone integrity",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Balance",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_checked",
+      "reason": "Equipment transform only; protected poses/geometry/materials, no sprite or runtime changes"
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "internal_trials": [
+    "A exact standing position rejected: body and saddle crossings",
+    "B intermediate seated clearance rejected: grip/body and shield crossings; incomplete full render stopped",
+    "C outward fit rejected: hilt/left forearm; complete draft render retained",
+    "D/E backward and lower belt fits rejected: left upper arm or pommel; lowering limited by standing ground clearance",
+    "Method changed to actual body-region diagnosis and bounded surface searches, not blind offsets",
+    "F standing orientation with constant translation [.55,0,.36]; exact seated search has zero crossings"
+  ],
+  "provenance": {
+    "reference": "Inherited WSU Beginning Horsemanship pp37-38 figures43-46 (R21)",
+    "reference_url": "https://s3.wp.wsu.edu/uploads/sites/2050/2023/01/em4842e-Beginning-Horsemanship.pdf",
+    "standing": "R10 long-scabbard fitting retained from Standing Sheath R4; local geometry checkpoint, not motion-quality proof",
+    "licensing": "Inherited paid rider/private review and horse CC BY-NC-SA; no new assets; old CC0 object name is not licensing evidence"
+  },
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R25_Updated/Crusader_Mount_Belt_R25.gif",
+      "sha256": "e3a2b883c70b86448e4d93630884a60f9a4717b4c8dc3db803059be125536442",
+      "bytes": 3984272
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R25_Updated/Crusader_Mount_Belt_Rear_Right_R25.gif",
+      "sha256": "ccbc1b22b38afd59bfd3f4e59b8325def9751e9047c7c9d373496dced4951006",
+      "bytes": 4039860
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R25_Updated/Crusader_Belt_Before_After_R25.png",
+      "sha256": "ee9e9328a21a47c500c4625ab80a795b30afa0c25d44d22c5716dec76193bc1f",
+      "bytes": 2091727
+    }
+  ],
+  "evidence": [
+    {
+      "path_base": "candidate",
+      "path": "build.json",
+      "sha256": "1056ec394b32e6390272f039a4903eddbc00ba561225def81d50b0ff876b62e2"
+    },
+    {
+      "path_base": "candidate",
+      "path": "audit.json",
+      "sha256": "8dbbda35632b03cd029848b231066022b67c22aeba96e2fbee51de0bc3cc5cd1"
+    },
+    {
+      "path_base": "candidate",
+      "path": "review_raw/render.json",
+      "sha256": "752d0b5b605f501363a7b405eede51399fc0bcdda329c66a100c2b576ac3df23"
+    },
+    {
+      "path_base": "candidate",
+      "path": "detail_raw/render.json",
+      "sha256": "d7503a9b623d9dacbf8361fa862f855d7afe42c46678dd16ec3a95b67b916372"
+    },
+    {
+      "path_base": "candidate",
+      "path": "review/media.json",
+      "sha256": "d5016cb7d23582995103bbfd22f41e76e5a0429c4f2823c67745ddee15a452ca"
+    },
+    {
+      "path_base": "candidate",
+      "path": "inspection/media_checks.json",
+      "sha256": "f642c4dcc9f7e9f5827c761f04c3457a5b467934786191b0bca59e73a6e468c9"
+    }
+  ],
+  "visual_review": "Complete encoded four-angle motion and matched seated belt before/after inspected; author review pending",
+  "verdict": null,
+  "deferred": [
+    "Author review",
+    "Climb/pickup sword intersections introduced by the new fitting",
+    "Dismount",
+    "All cosmetic motion variants",
+    "Comprehensive cloth clearance",
+    "Physical belt suspension straps",
+    "Native sprites and game testing",
+    "Installation"
+  ]
+}

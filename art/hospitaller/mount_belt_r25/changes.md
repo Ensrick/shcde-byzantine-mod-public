@@ -1,0 +1,5 @@
+- PROPOSED: standing-relative sheath/sword rotation on the rider's hip; hilt now forward in the saddle.
+- One carrier transform only; body, hands, fingers, equipment pickups, horse, materials and frozen cloth preserved.
+- Seated exact surface search: zero assembly crossings; full mounting transition still has sword/body, shield and cloth contacts, not clearance-approved.
+- Saved-scene preservation and 287 half-frame attachment/pose checks; exact figures in manifest.json.
+- Complete four-angle production GIFs and matched belt proof; author review pending, no sprites or install.
