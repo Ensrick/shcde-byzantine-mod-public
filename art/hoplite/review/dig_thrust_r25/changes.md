@@ -1,0 +1,5 @@
+- PROPOSED R25 B reviews direct downward arm thrust and complete empty recovery; the loaded lever/toss waits for entry review, with author_approved=false and installed=false.
+- The right elbow moves down/front by 0.25 seconds before the full body hinge; the 0.32-second early key uses 12 degrees additional lean and 4 cm hip drop.
+- Exact p14 grasps, fingers, limb lengths/rests and original wrist/elbow bounds are protected; additional left clavicle depression stays at or below 30 degrees, and installed B4 is unchanged.
+- B passes 217 reopened checks and 109 native mesh samples with no new skin identities versus p14/R24 G; endpoint source contacts remain, with no universal clearance claim.
+- All 54 sampled review images show earlier arm drive without an obvious grasp inversion, sleeve gap or branch snap; the deep hunch and visor overlap still need author review, with no bank/export/install approval.

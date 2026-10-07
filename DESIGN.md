@@ -1023,3 +1023,15 @@ approved R51/R53 source actions; correct their complete exported playback and
 review both before replacement installation. Source approval, release checks
 and author approval of native playback are separate. R68's dense 40 fps timing
 and short guard transitions are candidates pending the author's verdict.
+
+### Hoplite dig R25 direct arm thrust (2026-10-07, Codex)
+
+R24 was rejected for insufficient direct downward arm thrust. R25 B adds an
+earlier right-elbow-down/front and lowered-top-hand key before the deep torso
+hinge, then a complete empty recovery. Both entire p14 grasps and all fingers
+remain fixed. The 1.8s native entry study is PROPOSED for author review, with
+217 reopened full/half checks and 109 native mesh samples; no new skin contact
+identities beyond the p14 source. Source endpoint sleeve/skin contacts and the
+deep-hunch/visor silhouette remain recorded. See art/hoplite/review/dig_thrust_r25/.
+Loaded lever, lift and side toss await entry review. B4 stays installed; no new
+shared bank, sprites, full-motion approval or install.

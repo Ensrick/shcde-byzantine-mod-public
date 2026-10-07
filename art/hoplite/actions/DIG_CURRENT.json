@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-07: Right arm drives the shovel into the dirt, then pulls the handle down as a lever to lift dirt and toss it to the side; reduce squatting and preserve exact p14 grasps.",
-  "dig_motion_status": "R23 rejected for squatting. R24 complete fixed-grip shove/lever/load/side release/recovery is PROPOSED for author review. Approved p14 starting pose remains the source; installed B4 unchanged.",
+  "latest_request": "2026-10-07: R24 entry rejected. Develop a small R25 direct downward arm-thrust entry: right elbow moves from back/above the shoulder to down in front of the chest, with large arm movement and exact approved p14 grasps.",
+  "dig_motion_status": "R24 rejected. R25 B direct arm-thrust entry and complete empty recovery is PROPOSED for author review. Exact approved p14 grasps preserved; installed B4 unchanged.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,43 +23,38 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/review/dig_lever_r24/reopened_checks.json",
-    "sha256": "7516773f375b522f1b330d7f0ec51cc817e7821aaae0495c1568048a20f0a044",
-    "bytes": 519814
+    "path": "art/hoplite/review/dig_thrust_r25/reopened_checks.json",
+    "sha256": "c47fb69b820e11c8979641e9170bd6cb297caec4d92a31a1ca0ddcfcfe9b5875",
+    "bytes": 305878
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_lever_r24/README.md",
+  "current_review_notes": "art/hoplite/actions/dig_thrust_r25/README.md",
   "manifest": {
-    "path": "art/hoplite/review/dig_lever_r24/manifest.json",
-    "sha256": "f9174569eee6b8af62bbda6ff7a2afdbc0917ceb0e86040189947a229858261d",
-    "bytes": 17251
+    "path": "art/hoplite/review/dig_thrust_r25/manifest.json",
+    "sha256": "5b63066b9efe9c075187c376b2634b50717e73c9507e7fb8ec2d68d6a6316920",
+    "bytes": 8943
   },
   "current_dig_candidate": {
-    "path": "art/hoplite/actions/dig_lever_r24/out/hoplite_lever_r24.blend",
-    "sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
-    "bytes": 19095117
+    "path": "art/hoplite/actions/dig_thrust_r25/out/hoplite_thrust_r25_b.blend",
+    "sha256": "77aca94b2b11170b0ffa4f9916c27ee24904353b82596c23bb6a2e93e646e704",
+    "bytes": 18848320
   },
   "current_shared_dig_candidate": null,
   "preview": {
-    "path": "art/hoplite/review/dig_lever_r24/dig_lever_r24_multiview.gif",
-    "sha256": "4615797aaa3176d4b21398ee4225f14bc62351220ef69a387e05401405943493",
-    "bytes": 6528013
+    "path": "art/hoplite/review/dig_thrust_r25/dig_thrust_r25_multiview.gif",
+    "sha256": "c6959d6e9005eb2468c4eb577d87ab462ef36474298998dea2861b5ff83b69d7",
+    "bytes": 2646096
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author review of R24 full equipped digging loop, then approved shared human bank and game phase adaptation/export. No approved new bank or install yet.",
+  "next_work": "Author review of the small R25 B direct arm-thrust entry and recovery before rebuilding the loaded lever/lift/side toss. No approved shared bank, sprites or new game install.",
   "limitations": [
-    "The right elbow extends 63.43 degrees and advances 42.20 cm during insertion; arm displacement is greater than the torso-carried component. Additional hip drop reaches 8 cm and stays constant through the shove, lever and toss.",
-    "The lower hand is the lever fulcrum from 0.88 to 1.36 seconds: upper handle drops 22.04 cm while blade tip rises 15.32 cm; pelvis height stays constant during this lever.",
-    "Dirt releases at 1.57 seconds with actual tool velocity, speed 0.944 m/s, and lands stationary near 1.867 seconds. It is hidden before the exact source reset; the toss remains short and low, for author assessment.",
-    "Recovery torso accommodation adds 6 cm back at the 2.57 second knot compared with E. Both complete hand-to-tool matrices and all fingers remain fixed; wrists and elbows stay within original limits at 385 reopened full/half samples.",
-    "The distal mesh sweep across all 193 native frames removes all 13 added C/E skin identities, including all 4 retained in F. Only source skin 8/202/203 and known R23 neighbors 24/25 remain. No new skin identity beyond R23 or nonadjacent/mixed forearm-weighted skin contact remains.",
-    "Right arm/cuirass and both arm/shield pairings have zero crossings in the native sweep. Left sleeve/source contacts remain during preparation and recovery; this is not universal collision freedom or half-frame mesh certification.",
-    "Continuous projected total-twist unwrapping removes the compensated approximately 170 degree forearm/hand branch jumps without changing hard bounds or grasp matrices. Remaining native left forearm step peaks near 14.38 degrees and final upperarm source-closure step near 9.50 degrees; these are recorded diagnostics, not a human-motion certification.",
-    "All 192 production images at 48 timestamps across four views and 33 shield-hidden diagnostics were reviewed as sampled sequences. Skipped native instants and buried garment interiors are outside pixel coverage. Author approval remains pending.",
-    "Mechanical checks and inspected pixels do not grant author approval or certify universal collision freedom.",
-    "R21 full bank remains quarantined; installed B4 and historical sources/limits are unchanged.",
-    "The ground patch is render-only context and is not saved in the candidate."
+    "Original left sleeve/source skin contacts near the exact source endpoints remain; no universal collision freedom claim.",
+    "Mesh checks cover integer frames only, using the existing distal selector.",
+    "Numerical bounds and sampling do not certify human motion or grant author approval.",
+    "The render-only soil context and right-view shield visibility change are not saved in the candidate.",
+    "Deep endpoint hunch and forearm/visor overlap remain visible for author assessment.",
+    "R24 is rejected and preserved as history; R21 full bank remains quarantined."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -69,19 +64,19 @@
     "R8",
     "R9",
     "R21",
-    "R23"
+    "R23",
+    "R24"
   ],
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-07",
-    "on": "R23 deep-drive study",
-    "quote": "He's squating, not using his arms enough He's got an enormous amount of room to move his right arm because his elbow and arm is primed all the way back to shove the shovel into the dirt, and then like a lever you pull down to get dirt up and toss it to the side",
-    "grip_spacing_quote": "His grip on the shovel is very very wide, but I'd rather not risk breaking the pose by having you move his left hand up the shaft a bit closer to the right hand yet.",
-    "active_chunk": "R24 complete arm-driven shove/lever/side toss",
-    "scope": "Arm mechanism requested; preserve approved grasps and source pose. No new full-motion approval."
+    "on": "R24 entry in complete digging loop",
+    "quote": "More armthrust into the ground. You REALLY REALLY REALLY need to listen:\n\nDIRECT THRUST INTO THE GROUND WITH ARMS. THE RIGHT ELBOW SHOULD FROM FULLY EXTENDED OUT BACK OVER THE SHOULDER TO DOWN  IN FRONT OF THE CHEST BIG ARM MOVEMENT",
+    "active_chunk": "R25 B direct arm-thrust entry and complete recovery for review",
+    "scope": "Small entry study from the approved p14 pose; preserve exact grasps, fingers and original bounds. Full-action approval, sprite export and installation remain absent."
   },
   "current_grip_study": {
-    "superseded_by": "approved_primed_pose (R20 primed v14); R24 preserves both complete matrices and original wide stations",
+    "superseded_by": "approved_primed_pose (R20 primed v14); R25 entry preserves both complete matrices and original wide stations",
     "r17_notes": "art/hoplite/actions/dig_r17/README.md"
   },
   "previous_grip_study": {
@@ -186,28 +181,33 @@
   "current_motion": {
     "state": "PROPOSED",
     "candidate": {
-      "path": "art/hoplite/actions/dig_lever_r24/out/hoplite_lever_r24.blend",
-      "sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
-      "bytes": 19095117
+      "path": "art/hoplite/actions/dig_thrust_r25/out/hoplite_thrust_r25_b.blend",
+      "sha256": "77aca94b2b11170b0ffa4f9916c27ee24904353b82596c23bb6a2e93e646e704",
+      "bytes": 18848320
     },
-    "action": "Hoplite_R24_Dig",
-    "scope": "Complete equipped shove, lower-hand-supported lever, loaded side release and empty recovery; author review pending.",
+    "action": "Hoplite_R25_Dig",
+    "scope": "Direct arm-thrust entry and complete recovery only. Loaded lever, soil lift and side toss await this entry review.",
     "fps": 60,
-    "duration_s": 3.2,
+    "duration_s": 1.8,
     "recipe": {
-      "path": "art/hoplite/actions/dig_lever_r24/cycle.json",
-      "sha256": "e302cb13b9c88202f7a0d672ce232e34e5dbba765f7e6d69ccc5ba4655a4ea64",
-      "bytes": 3491
+      "path": "art/hoplite/actions/dig_thrust_r25/cycle.json",
+      "sha256": "490dfd54d9263757b005d6adfcfd7589ed6ebde4740ca3c2f4fed97f417b02e0",
+      "bytes": 3949
     },
     "verification": {
-      "path": "art/hoplite/review/dig_lever_r24/reopened_checks.json",
-      "sha256": "7516773f375b522f1b330d7f0ec51cc817e7821aaae0495c1568048a20f0a044",
-      "bytes": 519814
+      "path": "art/hoplite/review/dig_thrust_r25/reopened_checks.json",
+      "sha256": "c47fb69b820e11c8979641e9170bd6cb297caec4d92a31a1ca0ddcfcfe9b5875",
+      "bytes": 305878
+    },
+    "native_mesh_verification": {
+      "path": "art/hoplite/review/dig_thrust_r25/native_mesh_checks.json",
+      "sha256": "e8b20656d9979181c5ae5e0e79ae28c720fb64d9959e5b6d53ea942ae8eed939",
+      "bytes": 234479
     },
     "manifest": {
-      "path": "art/hoplite/review/dig_lever_r24/manifest.json",
-      "sha256": "f9174569eee6b8af62bbda6ff7a2afdbc0917ceb0e86040189947a229858261d",
-      "bytes": 17251
+      "path": "art/hoplite/review/dig_thrust_r25/manifest.json",
+      "sha256": "5b63066b9efe9c075187c376b2634b50717e73c9507e7fb8ec2d68d6a6316920",
+      "bytes": 8943
     },
     "author_approved": false,
     "installed": false
@@ -447,9 +447,10 @@
     }
   },
   "current_arm_drive_study": {
-    "state": "SUPERSEDED by R24 complete proposed motion",
+    "state": "PROPOSED",
     "current_motion": "current_motion",
-    "historical_study": "historical_motion_r23"
+    "historical_study": "historical_motion_r24",
+    "scope": "Direct arm-thrust entry and complete recovery only. Loaded lever, soil lift and side toss await this entry review."
   },
   "historical_motion_r22": {
     "state": "SUPERSEDED; general direction acknowledged, stronger amplitude requested",
@@ -522,5 +523,107 @@
     "grip_spacing_quote": "His grip on the shovel is very very wide, but I'd rather not risk breaking the pose by having you move his left hand up the shaft a bit closer to the right hand yet.",
     "active_chunk": "R23 deep-drive study",
     "scope": "Stronger ordinary shoulder/elbow movement requested; no grip change or full digging approval."
+  },
+  "historical_motion_r24": {
+    "state": "REJECTED; direct downward arm thrust requested",
+    "candidate": {
+      "path": "art/hoplite/actions/dig_lever_r24/out/hoplite_lever_r24.blend",
+      "sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
+      "bytes": 19095117
+    },
+    "action": "Hoplite_R24_Dig",
+    "scope": "Complete equipped shove, lower-hand-supported lever, loaded side release and empty recovery; author review pending.",
+    "fps": 60,
+    "duration_s": 3.2,
+    "recipe": {
+      "path": "art/hoplite/actions/dig_lever_r24/cycle.json",
+      "sha256": "e302cb13b9c88202f7a0d672ce232e34e5dbba765f7e6d69ccc5ba4655a4ea64",
+      "bytes": 3491
+    },
+    "verification": {
+      "path": "art/hoplite/review/dig_lever_r24/reopened_checks.json",
+      "sha256": "7516773f375b522f1b330d7f0ec51cc817e7821aaae0495c1568048a20f0a044",
+      "bytes": 519814
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_lever_r24/manifest.json",
+      "sha256": "f9174569eee6b8af62bbda6ff7a2afdbc0917ceb0e86040189947a229858261d",
+      "bytes": 17251
+    },
+    "author_approved": false,
+    "installed": false,
+    "date": "2026-10-07",
+    "reason": "Author rejects the R24 entry and requires a direct downward thrust with the right elbow moving from rear/above the shoulder to down in front of the chest.",
+    "author_feedback": {
+      "date": "2026-10-07",
+      "on": "R24 entry in complete digging loop",
+      "quote": "More armthrust into the ground. You REALLY REALLY REALLY need to listen:\n\nDIRECT THRUST INTO THE GROUND WITH ARMS. THE RIGHT ELBOW SHOULD FROM FULLY EXTENDED OUT BACK OVER THE SHOULDER TO DOWN  IN FRONT OF THE CHEST BIG ARM MOVEMENT",
+      "active_chunk": "R25 direct downward arm-thrust entry",
+      "scope": "Small entry study from the approved p14 pose; preserve exact grasps, fingers and original bounds. Full-action approval, sprite export and installation remain absent."
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_lever_r24/dig_lever_r24_multiview.gif",
+      "sha256": "4615797aaa3176d4b21398ee4225f14bc62351220ef69a387e05401405943493",
+      "bytes": 6528013
+    },
+    "notes": "art/hoplite/actions/dig_lever_r24/README.md",
+    "limitations": [
+      "The right elbow extends 63.43 degrees and advances 42.20 cm during insertion; arm displacement is greater than the torso-carried component. Additional hip drop reaches 8 cm and stays constant through the shove, lever and toss.",
+      "The lower hand is the lever fulcrum from 0.88 to 1.36 seconds: upper handle drops 22.04 cm while blade tip rises 15.32 cm; pelvis height stays constant during this lever.",
+      "Dirt releases at 1.57 seconds with actual tool velocity, speed 0.944 m/s, and lands stationary near 1.867 seconds. It is hidden before the exact source reset; the toss remains short and low, for author assessment.",
+      "Recovery torso accommodation adds 6 cm back at the 2.57 second knot compared with E. Both complete hand-to-tool matrices and all fingers remain fixed; wrists and elbows stay within original limits at 385 reopened full/half samples.",
+      "The distal mesh sweep across all 193 native frames removes all 13 added C/E skin identities, including all 4 retained in F. Only source skin 8/202/203 and known R23 neighbors 24/25 remain. No new skin identity beyond R23 or nonadjacent/mixed forearm-weighted skin contact remains.",
+      "Right arm/cuirass and both arm/shield pairings have zero crossings in the native sweep. Left sleeve/source contacts remain during preparation and recovery; this is not universal collision freedom or half-frame mesh certification.",
+      "Continuous projected total-twist unwrapping removes the compensated approximately 170 degree forearm/hand branch jumps without changing hard bounds or grasp matrices. Remaining native left forearm step peaks near 14.38 degrees and final upperarm source-closure step near 9.50 degrees; these are recorded diagnostics, not a human-motion certification.",
+      "All 192 production images at 48 timestamps across four views and 33 shield-hidden diagnostics were reviewed as sampled sequences. Skipped native instants and buried garment interiors are outside pixel coverage. Author approval remains pending.",
+      "Mechanical checks and inspected pixels do not grant author approval or certify universal collision freedom.",
+      "R21 full bank remains quarantined; installed B4 and historical sources/limits are unchanged.",
+      "The ground patch is render-only context and is not saved in the candidate."
+    ],
+    "shared_body_bank": null,
+    "latest_request_before_rejection": "2026-10-07: Right arm drives the shovel into the dirt, then pulls the handle down as a lever to lift dirt and toss it to the side; reduce squatting and preserve exact p14 grasps.",
+    "status_before_rejection": "R23 rejected for squatting. R24 complete fixed-grip shove/lever/load/side release/recovery is PROPOSED for author review. Approved p14 starting pose remains the source; installed B4 unchanged.",
+    "full_motion_record": {
+      "state": "PROPOSED",
+      "candidate": {
+        "path": "art/hoplite/actions/dig_lever_r24/out/hoplite_lever_r24.blend",
+        "sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
+        "bytes": 19095117
+      },
+      "action": "Hoplite_R24_Dig",
+      "scope": "Complete equipped shove, lower-hand-supported lever, loaded side release and empty recovery; author review pending.",
+      "fps": 60,
+      "duration_s": 3.2,
+      "recipe": {
+        "path": "art/hoplite/actions/dig_lever_r24/cycle.json",
+        "sha256": "e302cb13b9c88202f7a0d672ce232e34e5dbba765f7e6d69ccc5ba4655a4ea64",
+        "bytes": 3491
+      },
+      "verification": {
+        "path": "art/hoplite/review/dig_lever_r24/reopened_checks.json",
+        "sha256": "7516773f375b522f1b330d7f0ec51cc817e7821aaae0495c1568048a20f0a044",
+        "bytes": 519814
+      },
+      "manifest": {
+        "path": "art/hoplite/review/dig_lever_r24/manifest.json",
+        "sha256": "f9174569eee6b8af62bbda6ff7a2afdbc0917ceb0e86040189947a229858261d",
+        "bytes": 17251
+      },
+      "author_approved": false,
+      "installed": false
+    },
+    "previous_arm_drive_study": {
+      "state": "SUPERSEDED by R24 complete proposed motion",
+      "current_motion": "current_motion",
+      "historical_study": "historical_motion_r23"
+    }
+  },
+  "historical_author_feedback_r23": {
+    "date": "2026-10-07",
+    "on": "R23 deep-drive study",
+    "quote": "He's squating, not using his arms enough He's got an enormous amount of room to move his right arm because his elbow and arm is primed all the way back to shove the shovel into the dirt, and then like a lever you pull down to get dirt up and toss it to the side",
+    "grip_spacing_quote": "His grip on the shovel is very very wide, but I'd rather not risk breaking the pose by having you move his left hand up the shaft a bit closer to the right hand yet.",
+    "active_chunk": "R24 complete arm-driven shove/lever/side toss",
+    "scope": "Arm mechanism requested; preserve approved grasps and source pose. No new full-motion approval."
   }
 }

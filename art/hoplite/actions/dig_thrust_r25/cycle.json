@@ -1,0 +1,165 @@
+{
+  "status": "PROPOSED",
+  "baseline": "../dig_r20/out/key/p14.blend",
+  "baseline_dump": "../../review/dig_motion_r21/protected_baseline_key.json",
+  "duration": 1.8,
+  "fps": 60,
+  "output_scene": "hoplite_thrust_r25_b.blend",
+  "notes": "R24 rejected: elbow stays high at shovel entry. R25 direct arm thrust must carry right elbow from rear/above shoulder down in front of chest during entry, with lowered top grip and fixed entire p14 grasps.",
+  "tool_control": "tip",
+  "drive_time": 0.7,
+  "lift_time": 4.0,
+  "soil_load_start": 0.81,
+  "soil_load_full": 1.25,
+  "soil_release_time": 1.57,
+  "knots": [
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 0,
+      "phase": "primed",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "arm_thrust": 0,
+      "elbow_guide_r": [
+        -0.1675066351890564,
+        0.13446489721536636,
+        0.07315587997436523
+      ]
+    },
+    {
+      "lean": 12,
+      "drop": 0.04,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 30,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 30,
+      "shoulder_drop_r": -35,
+      "pitch": 55,
+      "yaw": 30,
+      "roll": 0,
+      "tip": [
+        0.25,
+        -0.75,
+        0.11999999731779099
+      ],
+      "t": 0.32,
+      "phase": "arm drive",
+      "arm_thrust": 0.8,
+      "elbow_guide_r": [
+        -0.21651700139045715,
+        -0.05842934548854828,
+        -0.03460383415222168
+      ]
+    },
+    {
+      "drop": 0.08,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_r": 0,
+      "lean": 30,
+      "shoulder_l": 30,
+      "shoulder_drop_l": 30,
+      "shoulder_drop_r": -35,
+      "pitch": 60,
+      "yaw": 45,
+      "roll": 0,
+      "tip": [
+        0.25,
+        -0.699999988079071,
+        -0.03999999910593033
+      ],
+      "t": 0.7,
+      "phase": "shove",
+      "arm_thrust": 1,
+      "elbow_guide_r": [
+        -0.20162935554981232,
+        -0.0706510841846466,
+        -0.07645285129547119
+      ]
+    },
+    {
+      "roll": 0,
+      "lean": 7,
+      "drop": 0.025,
+      "forward": 0.06,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 10,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 12,
+      "shoulder_drop_r": 0,
+      "t": 1.36,
+      "phase": "empty return",
+      "tip": [
+        0.23,
+        -0.8,
+        0.34
+      ],
+      "pitch": 49,
+      "yaw": 7,
+      "arm_thrust": 0.12,
+      "elbow_guide_r": [
+        -0.17338787913322448,
+        0.1113175880908966,
+        0.06022471427917481
+      ]
+    },
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 1.8,
+      "phase": "primed",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "arm_thrust": 0,
+      "elbow_guide_r": [
+        -0.1675066351890564,
+        0.13446489721536636,
+        0.07315587997436523
+      ]
+    }
+  ],
+  "soil_enabled": false,
+  "scope": "Small direct arm-thrust entry and complete recovery for author review; loaded lever and toss will follow after entry review.",
+  "right_elbow_relative_shoulder": [
+    -0.20162935554981232,
+    -0.0706510841846466,
+    -0.07645285129547119
+  ],
+  "phase_labels": {
+    "primed": "direct arm thrust",
+    "arm drive": "drive into ground",
+    "shove": "draw shovel back",
+    "empty return": "recover ready"
+  }
+}

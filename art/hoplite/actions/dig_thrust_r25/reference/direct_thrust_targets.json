@@ -1,0 +1,712 @@
+{
+  "scope": "Isolated static endpoint feasibility only. Exact complete approved p14 grasps, fingers, old arm bounds and lengths fixed. Body hipdrop8cm; right elbow position explicitly gated. No connected-branch or evaluated-mesh/appearance approval. No historical sources saved.",
+  "source_right_S": [
+    -0.18372458219528198,
+    -0.02820802479982376,
+    1.244199275970459
+  ],
+  "source_right_E": [
+    -0.3512312173843384,
+    0.1062568724155426,
+    1.3173551559448242
+  ],
+  "source_right_W": [
+    -0.31070244312286377,
+    -0.12576785683631897,
+    1.291054129600525
+  ],
+  "tested": 2592,
+  "reachable": 464,
+  "wrist_and_elbow_position_passes": 103,
+  "seconds": 17.922000000005937,
+  "targets": [
+    {
+      "params": {
+        "lean": 22,
+        "drop": 0.08,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 50,
+        "shoulder_r": 20,
+        "shoulder_drop_l": 70,
+        "shoulder_drop_r": -35,
+        "pitch": 55,
+        "yaw": 45,
+        "roll": -10,
+        "tip": [
+          0.25,
+          -0.6499999761581421,
+          -0.07999999821186066
+        ]
+      },
+      "flex": {
+        "l": 30.797229503168964,
+        "r": 15.70900380691053
+      },
+      "right_elbow_drop_from_source_m": 0.28349149227142334,
+      "right_elbow_relative_shoulder_m": [
+        -0.1544950306415558,
+        -0.1211460679769516,
+        -0.11378026008605957
+      ],
+      "right_wrist_relative_shoulder_m": [
+        -0.2803599238395691,
+        -0.2971397638320923,
+        -0.21049648523330688
+      ],
+      "right_elbow_relative_chest_m": [
+        -0.3026832938194275,
+        -0.22400271892547607,
+        0.19356811046600342
+      ],
+      "right_forearm_wrist_minus_elbow_z_m": -0.09671622514724731,
+      "humerus_direction_change_source_deg": 88.59185655424248,
+      "arm_residual_m": {
+        "l": 0.1898105748108068,
+        "r": 0.30454724702855906
+      },
+      "arms": {
+        "l": {
+          "supination": 89.50648826511728,
+          "extension": 0.8566926026300454,
+          "deviation_radial": -25.760782216047755,
+          "palm_up": 0.3787566125392914,
+          "thumb_to_blade": 0.8640860477462411,
+          "side": "l",
+          "elbow": [
+            -0.08948878943920135,
+            -0.440434992313385,
+            0.6007139086723328
+          ],
+          "shoulder": [
+            -0.02205468714237213,
+            -0.398855984210968,
+            0.8289150595664978
+          ],
+          "wrist": [
+            -0.053469713777303696,
+            -0.5546109080314636,
+            0.39242225885391235
+          ],
+          "elbow_flexion": 30.79722950316898,
+          "swivel_delta_deg": -2.052500000000009,
+          "cost": 0.5887576691825497,
+          "upperarm_quaternion": [
+            0.5101929306983948,
+            -0.7143564224243164,
+            0.3919692933559418,
+            -0.2752421796321869
+          ],
+          "upperarm_rotation_delta_quaternion": null,
+          "upperarm_rotation_step_deg": null,
+          "upperarm_rotation_prediction_error_deg": null,
+          "cost_components": {
+            "guide": 0.0005250353410701789,
+            "continuity": 0.3431416704263184,
+            "clearance": 0.0,
+            "upper_rotation": 0.0,
+            "wrist_boundary_margin": 0.24509096341516112
+          },
+          "candidate_count": 62,
+          "full_circle_fallback": false,
+          "rejections": {
+            "extension": 8,
+            "supination": 13
+          },
+          "clearance_m": {
+            "torso": 0.16750341653823853,
+            "shield": 0.5018327236175537
+          },
+          "clearance_status": "checked",
+          "reach_error_m": 0.0,
+          "elbow_step_m": 0.0022913649667178275
+        },
+        "r": {
+          "supination": -78.40179549183662,
+          "extension": 64.56026319245505,
+          "deviation_radial": 18.049754160322426,
+          "palm_up": -0.5621143579483032,
+          "thumb_to_blade": 0.9786862093023956,
+          "side": "r",
+          "elbow": [
+            -0.355042427778244,
+            -0.3448583483695984,
+            1.0338636636734009
+          ],
+          "shoulder": [
+            -0.20054739713668823,
+            -0.2237122803926468,
+            1.1476439237594604
+          ],
+          "wrist": [
+            -0.4809073209762573,
+            -0.5208520293235779,
+            0.9371474385261536
+          ],
+          "elbow_flexion": 15.709003806910545,
+          "swivel_delta_deg": -1.5900031578055405,
+          "cost": 10.601134580312085,
+          "upperarm_quaternion": [
+            0.40232640504837036,
+            -0.04305896908044815,
+            -0.2668207585811615,
+            0.8746919631958008
+          ],
+          "upperarm_rotation_delta_quaternion": null,
+          "upperarm_rotation_step_deg": null,
+          "upperarm_rotation_prediction_error_deg": null,
+          "cost_components": {
+            "guide": 7.729840172387979e-05,
+            "continuity": 10.113869221261675,
+            "clearance": 0.0,
+            "upper_rotation": 0.0,
+            "wrist_boundary_margin": 0.4871880606486861
+          },
+          "candidate_count": 64,
+          "full_circle_fallback": false,
+          "rejections": {
+            "extension": 14,
+            "supination": 16
+          },
+          "clearance_m": {
+            "torso": 0.11350323259830475,
+            "shield": 0.27495327591896057
+          },
+          "clearance_status": "checked",
+          "reach_error_m": 0.0,
+          "elbow_step_m": 0.0008791950962322288
+        }
+      },
+      "diagnostic_scene": "art/hoplite/actions/dig_thrust_r25/out/endpoint_1.blend"
+    }
+  ],
+  "failures": [
+    {
+      "body": [
+        16,
+        50,
+        70,
+        20
+      ],
+      "tool": [
+        70,
+        40,
+        0.25,
+        -0.7,
+        -0.08,
+        -10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 1,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        16,
+        50,
+        70,
+        20
+      ],
+      "tool": [
+        70,
+        40,
+        0.25,
+        -0.7,
+        -0.08,
+        -20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 4,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        16,
+        50,
+        70,
+        20
+      ],
+      "tool": [
+        70,
+        40,
+        0.25,
+        -0.7,
+        -0.08,
+        -30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 5,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        40,
+        0.25,
+        -0.7,
+        -0.12,
+        10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 3
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        40,
+        0.25,
+        -0.7,
+        -0.12,
+        20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 5
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        40,
+        0.25,
+        -0.7,
+        -0.12,
+        30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 6
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        40,
+        0.25,
+        -0.7,
+        -0.12,
+        -10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        40,
+        0.25,
+        -0.7,
+        -0.12,
+        -20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        70,
+        40,
+        0.2,
+        -0.7,
+        -0.12,
+        10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 1
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        70,
+        40,
+        0.2,
+        -0.7,
+        -0.12,
+        20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 2
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        70,
+        40,
+        0.2,
+        -0.7,
+        -0.12,
+        30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 3
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        70,
+        40,
+        0.2,
+        -0.7,
+        -0.12,
+        -10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        70,
+        40,
+        0.2,
+        -0.7,
+        -0.12,
+        -20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        70,
+        40,
+        0.2,
+        -0.7,
+        -0.12,
+        -30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        45,
+        0.25,
+        -0.75,
+        -0.08,
+        10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 11,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        45,
+        0.25,
+        -0.75,
+        -0.08,
+        20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 8,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        45,
+        0.25,
+        -0.75,
+        -0.08,
+        30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 2,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        45,
+        0.25,
+        -0.75,
+        -0.08,
+        -10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 16,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        45,
+        0.25,
+        -0.75,
+        -0.08,
+        -20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 17,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        65,
+        45,
+        0.25,
+        -0.75,
+        -0.08,
+        -30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 16,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        60,
+        45,
+        0.25,
+        -0.7,
+        -0.08,
+        -20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 10,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        60,
+        45,
+        0.25,
+        -0.7,
+        -0.08,
+        -30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 0,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        55,
+        45,
+        0.25,
+        -0.65,
+        -0.08,
+        10
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 16,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        55,
+        45,
+        0.25,
+        -0.65,
+        -0.08,
+        20
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 15,
+        "r": 0
+      }
+    },
+    {
+      "body": [
+        22,
+        50,
+        65,
+        25
+      ],
+      "tool": [
+        55,
+        45,
+        0.25,
+        -0.65,
+        -0.08,
+        30
+      ],
+      "reason": "no wrist/elbow-position circle point",
+      "circle_pass_counts": {
+        "l": 14,
+        "r": 0
+      }
+    }
+  ],
+  "clearance_failures": []
+}

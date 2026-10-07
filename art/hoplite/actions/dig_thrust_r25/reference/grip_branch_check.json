@@ -1,0 +1,1245 @@
+{
+  "schema": "hoplite_r25_grip_branch_check/1",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "recipes_and_helpers": {
+    "frozen_r24_recipe": {
+      "path": "art/hoplite/actions/dig_lever_r24/cycle.json",
+      "sha256": "e302cb13b9c88202f7a0d672ce232e34e5dbba765f7e6d69ccc5ba4655a4ea64"
+    },
+    "builder": {
+      "path": "art/hoplite/actions/dig_thrust_r25/build_cycle.py",
+      "sha256": "55b3c3362d5e969cb40cfb1c65ef7cadaefdee08826b1e7f1351db56415de142"
+    },
+    "arm_solver": {
+      "path": "art/hoplite/actions/dig_thrust_r25/arm_solver.py",
+      "sha256": "4679b659348fc3e86f5973e97e6fa73754d819f0084d65be33e4c268aa9c0661"
+    },
+    "mesh_helper": {
+      "path": "art/hoplite/actions/dig_thrust_r25/validate_cycle.py",
+      "sha256": "cab4dd1efa3de80c9d1e6721f98a1469dba49382db1a2f301ab07c6b14cf25e8"
+    },
+    "diagnostic": {
+      "path": "art/hoplite/actions/dig_thrust_r25/reference/grip_branch_check.py",
+      "sha256": "083e800c1775d4ec4481f6866076bea4620296a24259fce2ede947821029ec37"
+    }
+  },
+  "scope": "Explicit static tool targets; coupled near-feasible roll probe.",
+  "circle_step_deg": 0.25,
+  "requested_elbow": {
+    "below_own_shoulder_m": 0.1,
+    "forward_of_own_shoulder_m": 0
+  },
+  "records": [
+    {
+      "label": "front80body0",
+      "changes": {
+        "pitch": 55,
+        "yaw": 30,
+        "tip_z": -0.04,
+        "tip_y": -0.8,
+        "lean": 30,
+        "shoulder_l": 35,
+        "shoulder_drop_l": 30,
+        "shoulder_r": 0,
+        "shoulder_drop_r": -35,
+        "forward": 0
+      },
+      "tip": [
+        0.20000000298023224,
+        -0.800000011920929,
+        -0.03999999910593033
+      ],
+      "pitch": 55,
+      "yaw": 30,
+      "knees": {
+        "l": 53.889994475914676,
+        "r": 65.49855666851167
+      },
+      "forward_axis_world": [
+        -0.3420201539993286,
+        -0.9396926164627075,
+        0.0
+      ],
+      "right": {
+        "side": "r",
+        "shoulder": [
+          -0.1689341962337494,
+          -0.24656203389167786,
+          1.108903408050537
+        ],
+        "wrist": [
+          -0.4588342010974884,
+          -0.4884069561958313,
+          0.9868110418319702
+        ],
+        "wrist_z_minus_shoulder_m": -0.1220923662185669,
+        "wrist_forward_of_shoulder_m": 0.32641153037548065,
+        "frozen_bounds": {
+          "supination": [
+            -80.0,
+            95.0
+          ],
+          "extension": [
+            -55.0,
+            65.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "reachable": true,
+        "geometric_min_elbow_z_minus_shoulder_m": -0.17355350222850463,
+        "counts": {
+          "samples": 1440,
+          "wrist_allowed": 403,
+          "point_clearance_allowed": 403,
+          "geometric_below_10cm": 553,
+          "geometric_down10cm_front_positive": 553,
+          "safe_down10cm_front_positive": 22,
+          "safe_requested": 22
+        },
+        "rejection_counts": {
+          "deviation_radial": 981,
+          "supination": 785,
+          "extension": 18
+        },
+        "requested_pose_rejection_counts": {
+          "supination": 531,
+          "deviation_radial": 491
+        },
+        "nearest_wrist_to_bounds": {
+          "squared_bound_error_deg": 0,
+          "elbow": [
+            -0.3603607714176178,
+            -0.35790473222732544,
+            1.1583976745605469
+          ],
+          "anatomy": {
+            "supination": -25.704537076770546,
+            "extension": 43.74058216700277,
+            "deviation_radial": -34.908458663011544,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 62.43303298645938
+          },
+          "elbow_z_minus_shoulder_m": 0.049494266510009766,
+          "forward_of_shoulder_m": 0.1700996607542038
+        },
+        "minimum_wrist_allowed_elbow": {
+          "elbow": [
+            -0.366050660610199,
+            -0.27066904306411743,
+            0.9991083145141602
+          ],
+          "elbow_z_minus_shoulder_m": -0.10979509353637695,
+          "forward_of_shoulder_m": 0.09007097966969013,
+          "anatomy": {
+            "supination": -79.92704794755076,
+            "extension": 27.027496681092806,
+            "deviation_radial": 14.210087125356356,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 62.43303298645938
+          }
+        },
+        "minimum_safe_elbow": {
+          "elbow": [
+            -0.366050660610199,
+            -0.27066904306411743,
+            0.9991083145141602
+          ],
+          "elbow_z_minus_shoulder_m": -0.10979509353637695,
+          "forward_of_shoulder_m": 0.09007097966969013,
+          "phi_deg": 116.25,
+          "anatomy": {
+            "supination": -79.92704794755076,
+            "extension": 27.027496681092806,
+            "deviation_radial": 14.210087125356356,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 62.43303298645938
+          },
+          "clearance_m": {
+            "torso": 0.06569460779428482,
+            "shield": 0.24148207902908325
+          }
+        },
+        "selected_requested_elbow": {
+          "elbow": [
+            -0.3712584376335144,
+            -0.2692698836326599,
+            1.008702278137207
+          ],
+          "elbow_z_minus_shoulder_m": -0.10020112991333008,
+          "forward_of_shoulder_m": 0.09053736552596092,
+          "phi_deg": 111.0,
+          "anatomy": {
+            "supination": -76.79990765743474,
+            "extension": 27.894661890528702,
+            "deviation_radial": 11.252224233829596,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 62.43303298645938
+          },
+          "clearance_m": {
+            "torso": 0.06897084414958954,
+            "shield": 0.2368050217628479
+          }
+        }
+      },
+      "both_arms_feasible": true,
+      "left_circle": {
+        "side": "l",
+        "shoulder": [
+          0.02850893698632717,
+          -0.46681714057922363,
+          0.8686180710792542
+        ],
+        "wrist": [
+          -0.05902315676212311,
+          -0.6370789408683777,
+          0.44035348296165466
+        ],
+        "wrist_z_minus_shoulder_m": -0.4282645881175995,
+        "wrist_forward_of_shoulder_m": 0.1899314932525158,
+        "frozen_bounds": {
+          "supination": [
+            30.0,
+            95.0
+          ],
+          "extension": [
+            0.0,
+            55.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "reachable": true,
+        "geometric_min_elbow_z_minus_shoulder_m": -0.23717391524035514,
+        "counts": {
+          "samples": 1440,
+          "geometric_below_10cm": 1440,
+          "geometric_down10cm_front_positive": 1440,
+          "wrist_allowed": 263,
+          "point_clearance_allowed": 263,
+          "safe_down10cm_front_positive": 263,
+          "safe_requested": 263
+        },
+        "rejection_counts": {
+          "supination": 1177,
+          "extension": 954
+        },
+        "requested_pose_rejection_counts": {
+          "supination": 1177,
+          "extension": 954
+        },
+        "nearest_wrist_to_bounds": {
+          "squared_bound_error_deg": 0,
+          "elbow": [
+            -0.06933591514825821,
+            -0.5501893162727356,
+            0.6641005873680115
+          ],
+          "anatomy": {
+            "supination": 30.036022544301193,
+            "extension": 0.04241633239381079,
+            "deviation_radial": -30.335633277527737,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 26.37094556511269
+          },
+          "elbow_z_minus_shoulder_m": -0.20451748371124268,
+          "forward_of_shoulder_m": 0.1118091307580471
+        },
+        "minimum_wrist_allowed_elbow": {
+          "elbow": [
+            -0.039471350610256195,
+            -0.5048043131828308,
+            0.6399532556533813
+          ],
+          "elbow_z_minus_shoulder_m": -0.2286648154258728,
+          "forward_of_shoulder_m": 0.058946892619132996,
+          "anatomy": {
+            "supination": 94.88455005496687,
+            "extension": 6.33195264979324,
+            "deviation_radial": -17.716270916397537,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 26.37094556511269
+          }
+        },
+        "minimum_safe_elbow": {
+          "elbow": [
+            -0.039471350610256195,
+            -0.5048043131828308,
+            0.6399532556533813
+          ],
+          "elbow_z_minus_shoulder_m": -0.2286648154258728,
+          "forward_of_shoulder_m": 0.058946892619132996,
+          "phi_deg": 243.5,
+          "anatomy": {
+            "supination": 94.88455005496687,
+            "extension": 6.33195264979324,
+            "deviation_radial": -17.716270916397537,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 26.37094556511269
+          },
+          "clearance_m": {
+            "torso": 0.15676766633987427,
+            "shield": 0.4598407447338104
+          }
+        },
+        "selected_requested_elbow": {
+          "elbow": [
+            -0.04517976567149162,
+            -0.5075210928916931,
+            0.6422001123428345
+          ],
+          "elbow_z_minus_shoulder_m": -0.22641795873641968,
+          "forward_of_shoulder_m": 0.063452223315835,
+          "phi_deg": 236.5,
+          "anatomy": {
+            "supination": 87.88265340965553,
+            "extension": 6.308785562086178,
+            "deviation_radial": -19.32683712681793,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 26.37094556511269
+          },
+          "clearance_m": {
+            "torso": 0.15725457668304443,
+            "shield": 0.4608841836452484
+          }
+        }
+      },
+      "requested_right_elbow_met": true,
+      "actual_right_elbow": [
+        -0.3712584376335144,
+        -0.2692698836326599,
+        1.008702278137207
+      ],
+      "left": {
+        "supination": 94.99797382194654,
+        "extension": 6.330719966215728,
+        "deviation_radial": -17.690252013002468,
+        "palm_up": 0.3273923099040985,
+        "thumb_to_blade": 0.8640861213207245,
+        "side": "l",
+        "elbow": [
+          -0.0393756628036499,
+          -0.504766047000885,
+          0.6399184465408325
+        ],
+        "shoulder": [
+          0.02850893698632717,
+          -0.46681714057922363,
+          0.8686180710792542
+        ],
+        "wrist": [
+          -0.05902315676212311,
+          -0.6370789408683777,
+          0.44035348296165466
+        ],
+        "elbow_flexion": 26.370947562572525,
+        "swivel_delta_deg": -8.657499999999999,
+        "cost": 25.5330229379423,
+        "upperarm_quaternion": [
+          0.40044105052948,
+          -0.6201396584510803,
+          0.5109767317771912,
+          -0.44042736291885376
+        ],
+        "upperarm_rotation_delta_quaternion": [
+          0.9754612445831299,
+          0.185855433344841,
+          0.03709084168076515,
+          0.11205936968326569
+        ],
+        "upperarm_rotation_step_deg": 25.43815683846294,
+        "upperarm_rotation_prediction_error_deg": null,
+        "cost_components": {
+          "guide": 2.534000095329247,
+          "continuity": 0.24914771289098897,
+          "clearance": 0.0,
+          "upper_rotation": 22.001393993500123,
+          "wrist_boundary_margin": 0.7484811362219405
+        },
+        "candidate_count": 62,
+        "full_circle_fallback": false,
+        "rejections": {
+          "supination": 26
+        },
+        "clearance_m": {
+          "torso": 0.15676242113113403,
+          "shield": 0.4598248302936554
+        },
+        "clearance_status": "checked",
+        "reach_error_m": 0.0,
+        "elbow_step_m": null
+      },
+      "hand_errors": {
+        "l": {
+          "position_m": 6.064333243705223e-08,
+          "rotation_deg": 1.564992944122542e-05
+        },
+        "r": {
+          "position_m": 2.5288109106536417e-07,
+          "rotation_deg": 2.3981770731069996e-05
+        }
+      },
+      "finger_basis_error": 8.940696716308594e-08,
+      "actual_distal_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      }
+    },
+    {
+      "label": "front80body02",
+      "changes": {
+        "pitch": 55,
+        "yaw": 30,
+        "tip_z": -0.04,
+        "tip_y": -0.8,
+        "lean": 30,
+        "shoulder_l": 35,
+        "shoulder_drop_l": 30,
+        "shoulder_r": 0,
+        "shoulder_drop_r": -35,
+        "forward": 0.02
+      },
+      "tip": [
+        0.20000000298023224,
+        -0.800000011920929,
+        -0.03999999910593033
+      ],
+      "pitch": 55,
+      "yaw": 30,
+      "knees": {
+        "l": 51.49122179412244,
+        "r": 66.2249541169317
+      },
+      "forward_axis_world": [
+        -0.3420201539993286,
+        -0.9396926164627075,
+        0.0
+      ],
+      "right": {
+        "side": "r",
+        "shoulder": [
+          -0.16893422603607178,
+          -0.22656190395355225,
+          1.1089035272598267
+        ],
+        "wrist": [
+          -0.4588342010974884,
+          -0.4884069561958313,
+          0.9868110418319702
+        ],
+        "wrist_z_minus_shoulder_m": -0.12209248542785645,
+        "wrist_forward_of_shoulder_m": 0.34520549327135086,
+        "frozen_bounds": {
+          "supination": [
+            -80.0,
+            95.0
+          ],
+          "extension": [
+            -55.0,
+            65.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "reachable": true,
+        "geometric_min_elbow_z_minus_shoulder_m": -0.1635484599842365,
+        "counts": {
+          "samples": 1440,
+          "wrist_allowed": 590,
+          "point_clearance_allowed": 590,
+          "geometric_below_10cm": 537,
+          "geometric_down10cm_front_positive": 537,
+          "safe_down10cm_front_positive": 14,
+          "safe_requested": 14
+        },
+        "rejection_counts": {
+          "supination": 779,
+          "deviation_radial": 736,
+          "extension": 69
+        },
+        "requested_pose_rejection_counts": {
+          "supination": 523,
+          "deviation_radial": 474
+        },
+        "nearest_wrist_to_bounds": {
+          "squared_bound_error_deg": 0,
+          "elbow": [
+            -0.33400505781173706,
+            -0.3756580948829651,
+            1.153769612312317
+          ],
+          "anatomy": {
+            "supination": -6.148495267198408,
+            "extension": 49.92597380847725,
+            "deviation_radial": -32.5130406695765,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18977563220416
+          },
+          "elbow_z_minus_shoulder_m": 0.044866085052490234,
+          "forward_of_shoulder_m": 0.19656214490532875
+        },
+        "minimum_wrist_allowed_elbow": {
+          "elbow": [
+            -0.3647794723510742,
+            -0.27150630950927734,
+            1.0034726858139038
+          ],
+          "elbow_z_minus_shoulder_m": -0.10543084144592285,
+          "forward_of_shoulder_m": 0.10921694710850716,
+          "anatomy": {
+            "supination": -79.8455416279084,
+            "extension": 28.04186050552545,
+            "deviation_radial": 13.577071413873778,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18977563220416
+          }
+        },
+        "minimum_safe_elbow": {
+          "elbow": [
+            -0.3647794723510742,
+            -0.27150630950927734,
+            1.0034726858139038
+          ],
+          "elbow_z_minus_shoulder_m": -0.10543084144592285,
+          "forward_of_shoulder_m": 0.10921694710850716,
+          "phi_deg": 116.25,
+          "anatomy": {
+            "supination": -79.8455416279084,
+            "extension": 28.04186050552545,
+            "deviation_radial": 13.577071413873778,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18977563220416
+          },
+          "clearance_m": {
+            "torso": 0.07796047627925873,
+            "shield": 0.24047614634037018
+          }
+        },
+        "selected_requested_elbow": {
+          "elbow": [
+            -0.3677549958229065,
+            -0.27071714401245117,
+            1.008845329284668
+          ],
+          "elbow_z_minus_shoulder_m": -0.10005819797515869,
+          "forward_of_shoulder_m": 0.10949306562542915,
+          "phi_deg": 113.0,
+          "anatomy": {
+            "supination": -77.7771339594968,
+            "extension": 28.527443824868364,
+            "deviation_radial": 11.896890221410512,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18977563220416
+          },
+          "clearance_m": {
+            "torso": 0.0798037201166153,
+            "shield": 0.2380959689617157
+          }
+        }
+      },
+      "both_arms_feasible": true,
+      "left_circle": {
+        "side": "l",
+        "shoulder": [
+          0.02850893698632717,
+          -0.4468170404434204,
+          0.8686179518699646
+        ],
+        "wrist": [
+          -0.05902315676212311,
+          -0.6370789408683777,
+          0.44035348296165466
+        ],
+        "wrist_z_minus_shoulder_m": -0.42826446890830994,
+        "wrist_forward_of_shoulder_m": 0.2087254486978054,
+        "frozen_bounds": {
+          "supination": [
+            30.0,
+            95.0
+          ],
+          "extension": [
+            0.0,
+            55.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "reachable": true,
+        "geometric_min_elbow_z_minus_shoulder_m": -0.23005420270044163,
+        "counts": {
+          "samples": 1440,
+          "geometric_below_10cm": 1440,
+          "geometric_down10cm_front_positive": 1440,
+          "wrist_allowed": 250,
+          "point_clearance_allowed": 250,
+          "safe_down10cm_front_positive": 250,
+          "safe_requested": 250
+        },
+        "rejection_counts": {
+          "supination": 1178,
+          "extension": 981
+        },
+        "requested_pose_rejection_counts": {
+          "supination": 1178,
+          "extension": 981
+        },
+        "nearest_wrist_to_bounds": {
+          "squared_bound_error_deg": 0,
+          "elbow": [
+            -0.049666404724121094,
+            -0.5390564203262329,
+            0.6594948768615723
+          ],
+          "anatomy": {
+            "supination": 32.98315073594702,
+            "extension": 0.0024076416831380586,
+            "deviation_radial": -24.832772865898008,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652829470613483
+          },
+          "elbow_z_minus_shoulder_m": -0.20912307500839233,
+          "forward_of_shoulder_m": 0.11341420747339725
+        },
+        "minimum_wrist_allowed_elbow": {
+          "elbow": [
+            -0.030814068391919136,
+            -0.5125733017921448,
+            0.6438762545585632
+          ],
+          "elbow_z_minus_shoulder_m": -0.22474169731140137,
+          "forward_of_shoulder_m": 0.08208033815026283,
+          "anatomy": {
+            "supination": 94.9506305788871,
+            "extension": 3.619405127796124,
+            "deviation_radial": -17.094233907038877,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652829470613483
+          }
+        },
+        "minimum_safe_elbow": {
+          "elbow": [
+            -0.030814068391919136,
+            -0.5125733017921448,
+            0.6438762545585632
+          ],
+          "elbow_z_minus_shoulder_m": -0.22474169731140137,
+          "forward_of_shoulder_m": 0.08208033815026283,
+          "phi_deg": 243.25,
+          "anatomy": {
+            "supination": 94.9506305788871,
+            "extension": 3.619405127796124,
+            "deviation_radial": -17.094233907038877,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652829470613483
+          },
+          "clearance_m": {
+            "torso": 0.16959676146507263,
+            "shield": 0.4676242172718048
+          }
+        },
+        "selected_requested_elbow": {
+          "elbow": [
+            -0.03504845127463341,
+            -0.5146058797836304,
+            0.6456446647644043
+          ],
+          "elbow_z_minus_shoulder_m": -0.2229732871055603,
+          "forward_of_shoulder_m": 0.0854385755956173,
+          "phi_deg": 235.0,
+          "anatomy": {
+            "supination": 86.70839433975203,
+            "extension": 3.6117041297091426,
+            "deviation_radial": -18.293684639669795,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652829470613483
+          },
+          "clearance_m": {
+            "torso": 0.16982623934745789,
+            "shield": 0.4683453142642975
+          }
+        }
+      },
+      "requested_right_elbow_met": true,
+      "actual_right_elbow": [
+        -0.3677549958229065,
+        -0.27071714401245117,
+        1.008845329284668
+      ],
+      "left": {
+        "supination": 94.9980444841903,
+        "extension": 3.618964555712393,
+        "deviation_radial": -17.087358808548085,
+        "palm_up": 0.3273923099040985,
+        "thumb_to_blade": 0.8640861213207245,
+        "side": "l",
+        "elbow": [
+          -0.030788691714406013,
+          -0.5125633478164673,
+          0.6438666582107544
+        ],
+        "shoulder": [
+          0.02850893698632717,
+          -0.4468170404434204,
+          0.8686179518699646
+        ],
+        "wrist": [
+          -0.05902315676212311,
+          -0.6370789408683777,
+          0.44035348296165466
+        ],
+        "elbow_flexion": 16.652826543469843,
+        "swivel_delta_deg": -8.947499999999991,
+        "cost": 19.925230919954966,
+        "upperarm_quaternion": [
+          0.37980151176452637,
+          -0.6435896158218384,
+          0.46868354082107544,
+          -0.47104039788246155
+        ],
+        "upperarm_rotation_delta_quaternion": [
+          0.9828177094459534,
+          0.1281260848045349,
+          0.031805962324142456,
+          0.12900161743164062
+        ],
+        "upperarm_rotation_step_deg": 21.27315255321676,
+        "upperarm_rotation_prediction_error_deg": null,
+        "cost_components": {
+          "guide": 3.4801341302227233,
+          "continuity": 0.30996404479891165,
+          "clearance": 0.0,
+          "upper_rotation": 15.386598664782714,
+          "wrist_boundary_margin": 0.7485340801506171
+        },
+        "candidate_count": 62,
+        "full_circle_fallback": false,
+        "rejections": {
+          "supination": 27
+        },
+        "clearance_m": {
+          "torso": 0.16959638893604279,
+          "shield": 0.4676203429698944
+        },
+        "clearance_status": "checked",
+        "reach_error_m": 0.0,
+        "elbow_step_m": null
+      },
+      "hand_errors": {
+        "l": {
+          "position_m": 1.9314112360500873e-07,
+          "rotation_deg": 1.0697753125226661e-05
+        },
+        "r": {
+          "position_m": 3.7342202920143806e-07,
+          "rotation_deg": 2.597001790517249e-05
+        }
+      },
+      "finger_basis_error": 8.940696716308594e-08,
+      "actual_distal_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      }
+    },
+    {
+      "label": "front82body0",
+      "changes": {
+        "pitch": 55,
+        "yaw": 30,
+        "tip_z": -0.04,
+        "tip_y": -0.82,
+        "lean": 30,
+        "shoulder_l": 35,
+        "shoulder_drop_l": 30,
+        "shoulder_r": 0,
+        "shoulder_drop_r": -35,
+        "forward": 0
+      },
+      "tip": [
+        0.20000000298023224,
+        -0.8199999928474426,
+        -0.03999999910593033
+      ],
+      "pitch": 55,
+      "yaw": 30,
+      "knees": {
+        "l": 53.889994475914676,
+        "r": 65.49855666851167
+      },
+      "forward_axis_world": [
+        -0.3420201539993286,
+        -0.9396926164627075,
+        0.0
+      ],
+      "right": {
+        "side": "r",
+        "shoulder": [
+          -0.1689341962337494,
+          -0.24656203389167786,
+          1.108903408050537
+        ],
+        "wrist": [
+          -0.4588342010974884,
+          -0.508406937122345,
+          0.9868110418319702
+        ],
+        "wrist_z_minus_shoulder_m": -0.1220923662185669,
+        "wrist_forward_of_shoulder_m": 0.3452053666114807,
+        "frozen_bounds": {
+          "supination": [
+            -80.0,
+            95.0
+          ],
+          "extension": [
+            -55.0,
+            65.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "reachable": true,
+        "geometric_min_elbow_z_minus_shoulder_m": -0.16354844450310502,
+        "counts": {
+          "samples": 1440,
+          "wrist_allowed": 590,
+          "point_clearance_allowed": 590,
+          "geometric_below_10cm": 537,
+          "geometric_down10cm_front_positive": 537,
+          "safe_down10cm_front_positive": 14,
+          "safe_requested": 14
+        },
+        "rejection_counts": {
+          "supination": 779,
+          "deviation_radial": 736,
+          "extension": 69
+        },
+        "requested_pose_rejection_counts": {
+          "supination": 523,
+          "deviation_radial": 474
+        },
+        "nearest_wrist_to_bounds": {
+          "squared_bound_error_deg": 0,
+          "elbow": [
+            -0.33400505781173706,
+            -0.3956581652164459,
+            1.1537697315216064
+          ],
+          "anatomy": {
+            "supination": -6.1485732397765,
+            "extension": 49.92593103870402,
+            "deviation_radial": -32.513116097646645,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18987125485255
+          },
+          "elbow_z_minus_shoulder_m": 0.044866323471069336,
+          "forward_of_shoulder_m": 0.19656209275126457
+        },
+        "minimum_wrist_allowed_elbow": {
+          "elbow": [
+            -0.3647794723510742,
+            -0.291506290435791,
+            1.0034725666046143
+          ],
+          "elbow_z_minus_shoulder_m": -0.10543084144592285,
+          "forward_of_shoulder_m": 0.10921681672334671,
+          "anatomy": {
+            "supination": -79.84553481010377,
+            "extension": 28.041843577173044,
+            "deviation_radial": 13.577098202581308,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18987125485255
+          }
+        },
+        "minimum_safe_elbow": {
+          "elbow": [
+            -0.3647794723510742,
+            -0.291506290435791,
+            1.0034725666046143
+          ],
+          "elbow_z_minus_shoulder_m": -0.10543084144592285,
+          "forward_of_shoulder_m": 0.10921681672334671,
+          "phi_deg": 116.25,
+          "anatomy": {
+            "supination": -79.84553481010377,
+            "extension": 28.041843577173044,
+            "deviation_radial": 13.577098202581308,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18987125485255
+          },
+          "clearance_m": {
+            "torso": 0.07796039432287216,
+            "shield": 0.24047616124153137
+          }
+        },
+        "selected_requested_elbow": {
+          "elbow": [
+            -0.3677550256252289,
+            -0.29071709513664246,
+            1.008845329284668
+          ],
+          "elbow_z_minus_shoulder_m": -0.10005807876586914,
+          "forward_of_shoulder_m": 0.10949292033910751,
+          "phi_deg": 113.0,
+          "anatomy": {
+            "supination": -77.77708913866057,
+            "extension": 28.527436536698286,
+            "deviation_radial": 11.896886076963733,
+            "palm_up": -0.6073124408721924,
+            "thumb_to_blade": 0.9786861122120172,
+            "elbow_flexion": 56.18987125485255
+          },
+          "clearance_m": {
+            "torso": 0.07980364561080933,
+            "shield": 0.2380959689617157
+          }
+        }
+      },
+      "both_arms_feasible": true,
+      "left_circle": {
+        "side": "l",
+        "shoulder": [
+          0.02850893698632717,
+          -0.46681714057922363,
+          0.8686180710792542
+        ],
+        "wrist": [
+          -0.05902315676212311,
+          -0.6570789217948914,
+          0.44035348296165466
+        ],
+        "wrist_z_minus_shoulder_m": -0.4282645881175995,
+        "wrist_forward_of_shoulder_m": 0.20872532948851585,
+        "frozen_bounds": {
+          "supination": [
+            30.0,
+            95.0
+          ],
+          "extension": [
+            0.0,
+            55.0
+          ],
+          "deviation_radial": [
+            -35.0,
+            20.0
+          ],
+          "elbow_flexion": [
+            3.0,
+            150.0
+          ]
+        },
+        "reachable": true,
+        "geometric_min_elbow_z_minus_shoulder_m": -0.23005416158994596,
+        "counts": {
+          "samples": 1440,
+          "geometric_below_10cm": 1440,
+          "geometric_down10cm_front_positive": 1440,
+          "wrist_allowed": 250,
+          "point_clearance_allowed": 250,
+          "safe_down10cm_front_positive": 250,
+          "safe_requested": 250
+        },
+        "rejection_counts": {
+          "supination": 1178,
+          "extension": 981
+        },
+        "requested_pose_rejection_counts": {
+          "supination": 1178,
+          "extension": 981
+        },
+        "nearest_wrist_to_bounds": {
+          "squared_bound_error_deg": 0,
+          "elbow": [
+            -0.04966620355844498,
+            -0.5590564608573914,
+            0.659494936466217
+          ],
+          "anatomy": {
+            "supination": 32.98315903589535,
+            "extension": 0.002382028473728137,
+            "deviation_radial": -24.83273899859197,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652733847965123
+          },
+          "elbow_z_minus_shoulder_m": -0.2091231346130371,
+          "forward_of_shoulder_m": 0.11341407895088196
+        },
+        "minimum_wrist_allowed_elbow": {
+          "elbow": [
+            -0.030813975259661674,
+            -0.5325735211372375,
+            0.6438763737678528
+          ],
+          "elbow_z_minus_shoulder_m": -0.22474169731140137,
+          "forward_of_shoulder_m": 0.08208041824400425,
+          "anatomy": {
+            "supination": 94.95063043120788,
+            "extension": 3.619321290761741,
+            "deviation_radial": -17.094249985259115,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652733847965123
+          }
+        },
+        "minimum_safe_elbow": {
+          "elbow": [
+            -0.030813975259661674,
+            -0.5325735211372375,
+            0.6438763737678528
+          ],
+          "elbow_z_minus_shoulder_m": -0.22474169731140137,
+          "forward_of_shoulder_m": 0.08208041824400425,
+          "phi_deg": 243.25,
+          "anatomy": {
+            "supination": 94.95063043120788,
+            "extension": 3.619321290761741,
+            "deviation_radial": -17.094249985259115,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652733847965123
+          },
+          "clearance_m": {
+            "torso": 0.16959692537784576,
+            "shield": 0.467624306678772
+          }
+        },
+        "selected_requested_elbow": {
+          "elbow": [
+            -0.035048335790634155,
+            -0.5346060991287231,
+            0.6456447839736938
+          ],
+          "elbow_z_minus_shoulder_m": -0.2229732871055603,
+          "forward_of_shoulder_m": 0.08543864823877811,
+          "phi_deg": 235.0,
+          "anatomy": {
+            "supination": 86.70836885971977,
+            "extension": 3.6116553677655925,
+            "deviation_radial": -18.293695430312056,
+            "palm_up": 0.3273923099040985,
+            "thumb_to_blade": 0.8640861213207245,
+            "elbow_flexion": 16.652733847965123
+          },
+          "clearance_m": {
+            "torso": 0.16982632875442505,
+            "shield": 0.46834537386894226
+          }
+        }
+      },
+      "requested_right_elbow_met": true,
+      "actual_right_elbow": [
+        -0.3677550256252289,
+        -0.29071709513664246,
+        1.008845329284668
+      ],
+      "left": {
+        "supination": 94.9980436318025,
+        "extension": 3.618898683788191,
+        "deviation_radial": -17.08737131336902,
+        "palm_up": 0.3273923099040985,
+        "thumb_to_blade": 0.8640861213207245,
+        "side": "l",
+        "elbow": [
+          -0.0307886004447937,
+          -0.5325635671615601,
+          0.643866777420044
+        ],
+        "shoulder": [
+          0.02850893698632717,
+          -0.46681714057922363,
+          0.8686180710792542
+        ],
+        "wrist": [
+          -0.05902315676212311,
+          -0.6570789217948914,
+          0.44035348296165466
+        ],
+        "elbow_flexion": 16.652730288089884,
+        "swivel_delta_deg": -8.947499999999991,
+        "cost": 19.925228031571248,
+        "upperarm_quaternion": [
+          0.37980151176452637,
+          -0.6435896754264832,
+          0.4686831831932068,
+          -0.4710405170917511
+        ],
+        "upperarm_rotation_delta_quaternion": [
+          0.9828177094459534,
+          0.12812581658363342,
+          0.031805846840143204,
+          0.12900184094905853
+        ],
+        "upperarm_rotation_step_deg": 21.27314690617317,
+        "upperarm_rotation_prediction_error_deg": null,
+        "cost_components": {
+          "guide": 3.4801386937033376,
+          "continuity": 0.3099654004676752,
+          "clearance": 0.0,
+          "upper_rotation": 15.386590495915259,
+          "wrist_boundary_margin": 0.7485334414849754
+        },
+        "candidate_count": 62,
+        "full_circle_fallback": false,
+        "rejections": {
+          "supination": 27
+        },
+        "clearance_m": {
+          "torso": 0.16959646344184875,
+          "shield": 0.4676204025745392
+        },
+        "clearance_status": "checked",
+        "reach_error_m": 0.0,
+        "elbow_step_m": null
+      },
+      "hand_errors": {
+        "l": {
+          "position_m": 1.0771179418862582e-07,
+          "rotation_deg": 1.4183951396108986e-05
+        },
+        "r": {
+          "position_m": 1.3657139822709083e-07,
+          "rotation_deg": 2.9787402700869742e-05
+        }
+      },
+      "finger_basis_error": 8.940696716308594e-08,
+      "actual_distal_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Circle sampling is not a mathematical continuous feasibility certificate.",
+    "Point-envelope clearance and sampled distal mesh checks are separate; source sleeve joins can cross.",
+    "No native/half-frame motion, velocity, recovery, skinning visibility or author acceptance is certified."
+  ]
+}

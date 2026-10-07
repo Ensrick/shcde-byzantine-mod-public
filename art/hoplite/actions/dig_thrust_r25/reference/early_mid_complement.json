@@ -1,0 +1,101 @@
+{
+  "scope": "Static endpoint only. Exact full p14 sockets/fingers/caps/native lengths/old wrist bounds; planted legs and centreline torso/shield clearance. No continuity or evaluated mesh approval.",
+  "seconds": 0.4530000000013388,
+  "tested": 1,
+  "geometric": 1,
+  "anatomy": 1,
+  "clearance": 1,
+  "pass": {
+    "params": {
+      "drop": 0.03,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_r": 0,
+      "lean": 10,
+      "shoulder_l": 30,
+      "shoulder_drop_l": 20,
+      "shoulder_drop_r": -20,
+      "pitch": 60,
+      "yaw": 35,
+      "roll": 0,
+      "tip": [
+        0.25,
+        -0.7200000286102295,
+        0.15000000596046448
+      ]
+    },
+    "arms": {
+      "l": {
+        "supination": 81.0084394328193,
+        "extension": 22.43360656999998,
+        "deviation_radial": -24.03754248763646,
+        "palm_up": 0.26149559020996094,
+        "thumb_to_blade": 0.8640860468149185,
+        "elbow": [
+          -0.022530637681484222,
+          -0.42820289731025696,
+          0.8271378874778748
+        ],
+        "shoulder": [
+          0.07207508385181427,
+          -0.386732816696167,
+          1.0454998016357422
+        ],
+        "wrist": [
+          0.01971336081624031,
+          -0.5896839499473572,
+          0.654342532157898
+        ],
+        "margin_deg": 10.962457512363539,
+        "clearance": {
+          "torso": 0.09695225954055786,
+          "shield": 0.4049905240535736
+        }
+      },
+      "r": {
+        "supination": -72.64222670641894,
+        "extension": 1.8673389703798355,
+        "deviation_radial": 12.210462759826411,
+        "palm_up": -0.5438677668571472,
+        "thumb_to_blade": 0.9786862302571535,
+        "elbow": [
+          -0.36003637313842773,
+          -0.25524580478668213,
+          1.1901181936264038
+        ],
+        "shoulder": [
+          -0.17657895386219025,
+          -0.12675741314888,
+          1.226520299911499
+        ],
+        "wrist": [
+          -0.3434797525405884,
+          -0.48720237612724304,
+          1.2358546257019043
+        ],
+        "margin_deg": 7.357773293581062,
+        "clearance": {
+          "torso": 0.11447609215974808,
+          "shield": 0.264660507440567
+        }
+      }
+    },
+    "position_errors": {
+      "l": 4.2306244144024775e-07,
+      "r": 8.940696716308594e-08
+    },
+    "orientation_errors": {
+      "l": 0.0,
+      "r": 0.0
+    },
+    "right_elbow_source_drop_m": 0.12723684310913086,
+    "right_elbow_below_shoulder_m": 0.03640162944793701,
+    "diagnostic_scene": "art/hoplite/actions/dig_thrust_r25/out/early_mid_complement.blend"
+  },
+  "last_failure": null,
+  "path_normalization": {
+    "captured_receipt_sha256": "e7d85edd3aa0e68cc76cce12f0fe6d1f926bd266bc382ca06b9cb157fa262517",
+    "scope": "Repository-relative local paths only; numerical diagnostic content unchanged."
+  }
+}

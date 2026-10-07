@@ -101,3 +101,12 @@ avoid compensated 180-degree forearm/hand flips; this changes no hard wrist boun
 Native mesh and sampled pixel reviews have separate coverage and limitations in
 the pinned manifest. Author review remains pending; do not promote a shared bank
 or export/install from this preview. Installed dig/fill remains B4.
+
+2026-10-07, R25 direct arm thrust: the author rejected R24 because its right elbow
+stayed high at insertion. Read actions/dig_thrust_r25/README.md and DIG_CURRENT.json.
+R25 B is a PROPOSED 1.8s direct entry and complete empty recovery, with an earlier
+arm-down/front key before the deep body hinge. Preserve exact p14 grasps/fingers
+and original wrists, limbs and source assets. 217 full/half checks and 109 native
+mesh samples pass their scope; inherited source contacts and visor overlap remain
+recorded. Review packet: review/dig_thrust_r25/. No full digging approval, new shared
+bank, export or installation. Loaded lever/lift/toss follows entry review.

@@ -1,0 +1,109 @@
+{
+  "candidate_scene_sha256": "77aca94b2b11170b0ffa4f9916c27ee24904353b82596c23bb6a2e93e646e704",
+  "render_manifest": "art/hoplite/actions/dig_thrust_r25/out/review_final/render_manifest.json",
+  "render_manifest_sha256": "51464c70ae1827f0359c8083bbd010392b7023975537e20adf12bf32d77ade30",
+  "assembly_script_sha256": "4b02c783aba2062d5a28951e266d08245da81d5b2a70b8abf742f0d52c786b97",
+  "frames": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97,
+    101,
+    105
+  ],
+  "contact_frames": [
+    1,
+    9,
+    17,
+    21,
+    33,
+    41,
+    53,
+    65,
+    81,
+    97,
+    105
+  ],
+  "gif_duration_ms": 1800,
+  "gif_frame_durations_ms": [
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70,
+    70,
+    60,
+    70
+  ],
+  "views": [
+    "right",
+    "front34"
+  ],
+  "media": {
+    "multiview_gif": {
+      "path": "art/hoplite/actions/dig_thrust_r25/out/media_final/dig_thrust_r25_multiview.gif",
+      "sha256": "c6959d6e9005eb2468c4eb577d87ab462ef36474298998dea2861b5ff83b69d7",
+      "bytes": 2646096
+    },
+    "phase_sheet": {
+      "path": "art/hoplite/actions/dig_thrust_r25/out/media_final/dig_thrust_r25_phases.png",
+      "sha256": "9569963e38c159b454a68309df79e1b074dc1e36b50e595080e31f90f5a89a5f",
+      "bytes": 1108914
+    },
+    "hand_strips": {
+      "path": "art/hoplite/actions/dig_thrust_r25/out/media_final/dig_thrust_r25_hand_strips.png",
+      "sha256": "0039267c65a8e7376c0ef5d9c1bed9d93689464226a49a536dbf6715c65b8ce5",
+      "bytes": 1016099
+    }
+  },
+  "author_approved": false,
+  "scope": "Rendered review media only; no gameplay or animation quality verdict.",
+  "limitations": [
+    "Hand strips are crops of the production view, so occluded fingers remain occluded.",
+    "Selected-frame previews do not cover skipped timeline frames."
+  ],
+  "path_normalization": {
+    "captured_receipt_sha256": "357aa37d263f91c39374a445743081985dd72d896c6a7a5a160ce7eae6dee1d5",
+    "scope": "Only local path strings are made repository-relative; captured native receipt remains in out/ with the recorded hash."
+  }
+}
