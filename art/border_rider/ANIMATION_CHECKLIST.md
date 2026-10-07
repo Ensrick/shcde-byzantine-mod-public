@@ -40,7 +40,7 @@ eight-facing sprite export, then install for the author's in-game test. One comm
 | Riding / gallop movement | [R109](review/cape_gallop_r109/README.md) | Approved: "Excellent! What's next?" |
 | Upper lance attack | R40 (separate two-thrust action; no cape yet, old shield) | Not yet shown with the cape |
 | Low lance thrust | [R117](review/jab_shoulders_r117/README.md) (deeper recoil, shoulder turn; cape in cape_jab_r117) | Sent for review (R113 had: "recoil the weapon back more and turn his shoulders out and in") |
-| Underhand downward stab (new) | R118, in progress | Requested: "holds the spear underhand and stabs down" |
+| Underhand downward stab (new) | [R118](review/underhand_stab_r118/README.md) (cape in cape_stab_r118) | Sent for review (requested: "holds the spear underhand and stabs down") |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |

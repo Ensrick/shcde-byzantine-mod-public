@@ -6,7 +6,7 @@ spear underhand and stabs down." The author's earlier underhand ruling (R41,
 on top of the haft. Built like R47 on the R46 source scene: the same native
 right-arm solver (palm down, elbow outward, bounded native limits), a straight
 stroke along the shaft, and a body overlay over the three spine joints. The
-spear points about 31 deg down. Wind-up: hand drawn up and back with the
+spear points about 22 deg down. Wind-up: hand drawn up and back with the
 shoulders turned out and a slight back lean; stab: forward and down with the
 shoulders turning in and the torso leaning into it; then recovery.
 
@@ -24,11 +24,14 @@ previous=r47.previous;controls_vector=r47.controls_vector;receipt=r47.receipt;Ar
 OUT=base.ART/'border_rider/review/underhand_stab_r118'
 ACTION='Border_Rider_Underhand_Down_Stab_R118_REVIEW'
 FRAMES=r47.FRAMES;FPS=r47.FPS
-DIRECTION=Vector((0,-1,-.6)).normalized()
+# First bake at 31 deg down: the palm-down arm bottoms out about 1.53 m in
+# front of him (fit_diagnostic.json), so the stab ended 16 cm short with only
+# 12 cm of drop. Now 22 deg down from a raised wind-up, which the arm can follow.
+DIRECTION=Vector((0,-1,-.4)).normalized()
 READY=Vector((-.42,-.30,1.58))
 # Probe (key_probe.json): wind-up 12 cm and stab 20 cm out of reach at
 # BACK (-.42,-.04,1.74) + 0.80 m; pulled in so the arm can follow the line.
-BACK=Vector((-.42,-.10,1.70))
+BACK=Vector((-.42,-.10,1.76))
 REACH=BACK+DIRECTION*.62
 TURN_OUT_DEG=-18.;TURN_IN_DEG=12.
 LEAN_BACK_DEG=-6.;LEAN_IN_DEG=14.
