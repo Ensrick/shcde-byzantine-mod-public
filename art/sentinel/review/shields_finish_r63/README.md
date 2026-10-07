@@ -1,5 +1,8 @@
 # Sentinel shield paint finishes R63
 
+Approved in 3D by the author's "Excellent." on 2026-10-07; see `approval.json`
+and the complete selected registry in `../team_palette_r64/APPROVED_PATTERNS.json`.
+
 Author, 2026-10-07: "make the flower and diamonds white like the moon one."
 Follow-up: "make the gold crosses paler like the Chi Rho, less yellow, more gold".
 
@@ -29,5 +32,5 @@ Reproduce: Python `prepare.py`; Blender 4.4 headless `-b -t 2
 Native candidates and images: `D:/CodexArtReviews/sentinel_shields_finish_r63/`.
 `candidate_inventory.json` overlays four proposed color variants on three
 unchanged approved patterns; it does not overwrite historical approval hashes.
-The author preview verdict is pending. No motion, sprite, spawn-selector or
+The inventory preserves its original pre-verdict state. No motion, sprite, spawn-selector or
 installation changes; the staged dig/fill-placeholder export plan remains.

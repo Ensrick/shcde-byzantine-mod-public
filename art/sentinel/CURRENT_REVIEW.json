@@ -581,7 +581,7 @@
       7
     ],
     "pending_current_numbers": [],
-    "registry": "shield_patterns_r15/APPROVED_PATTERNS.json"
+    "registry": "review/team_palette_r64/APPROVED_PATTERNS.json"
   },
   "shield_options": [
     "round_shield_r7/Sentinel_Curved_Back_Shield_R7.blend",
@@ -2029,9 +2029,21 @@
     ],
     "review": "review/shields_finish_r63",
     "candidate_inventory": "review/shields_finish_r63/candidate_inventory.json",
-    "status": "requested_color_revisions_preview_pending",
+    "status": "author_approved_3d",
+    "author_verdict": "Excellent.",
+    "approval": "review/shields_finish_r63/approval.json",
     "changed": ["flower_border", "diamond_ring", "tetragrammatic_cross", "four_discs_cross"],
     "preserved": "Seven approved pattern layouts, shield geometry/UV/weights/team eligibility, current appearance and all animation approvals. Historical approved color hashes remain in shield_patterns_r15/APPROVED_PATTERNS.json.",
-    "export_note": "Use the latest approved finish overlay when preparing the staged export; final color verdict remains pending. Dig/fill placeholder plan is unchanged."
+    "export_note": "Use the approved R63 finish overlay and current approved pattern registry when preparing the staged export. Dig/fill placeholder plan is unchanged."
+  },
+  "team_palette_r64": {
+    "date": "2026-10-07",
+    "request": "Excellent. I don't recall seeing all 8 of the game's team colors on him",
+    "review": "review/team_palette_r64",
+    "status": "offline_native_palette_preview",
+    "teams": ["red", "blue", "orange", "yellow", "purple", "black", "cyan", "green"],
+    "method": "Neutral current-model Cycles renders plus exact garment/shield masks; inspected native Gamma-space TeamColour RGB operation and installed default palette.",
+    "coverage": "Current R39 idle + R61 belt axe, all seven approved shields; front, rear and close proofs. No motion, geometry or installed game changes.",
+    "verification": "review/team_palette_r64/verification.json"
   }
 }

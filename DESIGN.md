@@ -842,3 +842,7 @@ Preview all seven approved Sentinel patterns on the current look with team color
 ### Sentinel shield paint finishes - 2026-10-07 (Sol)
 
 Author: "make the flower and diamonds white like the moon one." Then: "make the gold crosses paler like the Chi Rho, less yellow, more gold". R63 changes flower/border and diamond paint to the crescent white, and both cross designs to pale gold sampled from the original Chi-Rho motif. Approved layout, shield geometry, current appearance and animations remain protected. New paint previews precede the staged export; dig/fill placeholder sequence remains unchanged.
+
+### Sentinel approved shield finishes and eight-team proof - 2026-10-07 (Sol)
+
+Author: "Excellent. I don't recall seeing all 8 of the game's team colors on him". The R63 white flower/border and diamonds plus pale gold crosses are approved in 3D. Show the current Sentinel in all eight native player-team colors (red, blue, orange, yellow, purple, black, cyan, green), using the inspected game palette and shader operation; fixed white/gold paint and non-team equipment remain untinted. The staged dig/fill-placeholder export plan remains unchanged. R64 is an offline static palette proof, not game acceptance.
