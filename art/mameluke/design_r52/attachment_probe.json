@@ -1,0 +1,62 @@
+{
+  "native_trim_material": [
+    "Mameluke_Horse_Armor_Gold_Edging_R15"
+  ],
+  "arrays": {
+    "trim_ref": [
+      532,
+      3
+    ],
+    "trim_tris": [
+      888,
+      3
+    ],
+    "r7_tris": [
+      3820,
+      3
+    ],
+    "loop_R7": [
+      33,
+      2162,
+      3
+    ],
+    "r7_original": [
+      32,
+      2162,
+      3
+    ],
+    "body": [
+      32,
+      7422,
+      3
+    ]
+  },
+  "nearest_reference": {
+    "original": {
+      "distance_mm_quantiles": [
+        0.053736055822601096,
+        27.307734363950072,
+        50.218982547054985,
+        76.40171726445755
+      ],
+      "normal_offset_mm_range": [
+        -48.669873337658224,
+        72.30200987882573
+      ],
+      "negative_offsets": 188
+    },
+    "r51j": {
+      "distance_mm_quantiles": [
+        0.3574541630866713,
+        33.228214097173066,
+        91.6028261858875,
+        145.18019269265446
+      ],
+      "normal_offset_mm_range": [
+        -120.60155898737581,
+        72.49735849103912
+      ],
+      "negative_offsets": 159
+    }
+  }
+}

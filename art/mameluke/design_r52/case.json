@@ -1,0 +1,47 @@
+{
+  "user_request": "Resume Claude hand-off, finish gallop barding one correction at a time",
+  "first_correction": "Remove detached/inside R12 gold tail-opening trim using the actual R7 boundary",
+  "source_evidence": "R51j hand-off, README section 15 and actual phase25 review",
+  "allowed_changes": [
+    "R12 visible trim attachment",
+    "remove duplicated tail-edge portion of generated R7 hem"
+  ],
+  "protected": [
+    "native R42 appearance/maps/rigs",
+    "R51j cloth vertex cache",
+    "horse/rider motion",
+    "original R12 mesh retained",
+    "existing R13 treatment"
+  ],
+  "approval": "pending native 3D review",
+  "sources": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\render.py",
+      "sha256": "aa9a2cf91c09cbac032e9094296d19cd1dd7d828801e7c25b8604c69ec5853ae"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\mameluke_scene.py",
+      "sha256": "fbcda4746b64669abc5a6fca5bb3cb38f7b226ea545d3ba4b775b1666e396cc7"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\physics_settings_r51j.json",
+      "sha256": "4420724c547ac9bbd977877e7488e9b405f69fcc87adee014350ac70cc275c41"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r51\\loop_closure_r51j.json",
+      "sha256": "07ccdf35834444ff6752f85384f37b41a5d8a74d0238b58facac14294cd46854"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\native_physics_loop_r51j.npz",
+      "sha256": "27f05da77023a05fa746c8d0d6624b9019beef9616687c0671bfa1ef4cf8811c"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+      "sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+      "sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54"
+    }
+  ]
+}
