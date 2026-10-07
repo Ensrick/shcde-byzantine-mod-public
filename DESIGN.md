@@ -1076,3 +1076,11 @@ bounds and source assets. The complete1.8s entry/empty-return chunk is PROPOSED;
 217 saved full/half and109 native mesh samples pass their scope, with54 actual
 images reviewed. Inherited source joins remain. U-HOP-02/full dig/fill stay open;
 no approved bank/export/install and B4 unchanged. See art/hoplite/review/dig_arm_push_r26/.
+
+
+## Border Rider shoulder draw R127 (2026-10-07)
+
+Author says the previous attempt was better and wants continued work. Resume from R124, reject R126 falling-back pose. Separate chest-frame shoulder retraction and axial rotation from arm motion; preserve original fist and native guards. Complete the pull-back, straight stab and recovery, measure actual travel and show multi-angle 3D before any sprites. The R12530cm marker remains a requested spatial goal, not proven reachable anatomy.
+
+
+R127 complete medium candidate:61 frames at24fps,9.55cm additional rear draw over R124,79.59cm stroke; original30cm extra draw remains unmet. Fresh121-sample verification preserves original fists/guards, mesh/material data and connected seated hip/leg sockets. Earlier full-world thigh cancellation was rejected and corrected with original local translations/scales. Complete equipped review keeps round shield, horse-mounted cased bow and fresh native cape. Author review, other heights, transitions, export/install remain pending. See art/border_rider/review/shoulder_draw_r127/README.md and incident record.

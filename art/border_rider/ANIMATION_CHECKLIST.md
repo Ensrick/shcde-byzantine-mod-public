@@ -189,3 +189,17 @@ Author verdict: That is wrong, undo that change. Go back and reread the instruct
 ## R124 straight rearward preparation (2026-10-07)
 
 PROPOSED: complete medium loop, deeper hand draw and modest shoulder turn; shaft remains forward throughout. Original fist/native guards, horse and R122 cased bow retained. Review `review/rear_draw_r124/README.md` and the before/after and three-angle videos. Fresh 97 native poses, model/material and 61 cased-bow checks; cape/armor residuals disclosed. Author approval pending; low/downward/high windups queued. Original four R122 SHA-256 inputs verified unchanged and retained as baseline. R123 remains rejected. No export/install.
+
+
+## R127 complete deeper draw candidate (2026-10-07)
+
+PROPOSED: author preferred R124 to the failed R126 reach trial and requested
+continued work. R127 is a complete 2.5-second medium loop, with 9.55 cm additional
+rear draw over R124 and 79.59 cm forward stroke. The proposed additional 30 cm
+marker remains unmet; do not close the deeper-draw item. Fresh 121 native samples
+preserve fists, original guards, 50 meshes/65 shaders and connected hip/leg
+sockets. Seated origin fixed; attached legs shift at most 2.21 mm. Shield and
+R122 horse-mounted case retained; fresh cape and final equipped checks accompany
+the complete three-angle video and labelled R124 comparison. Review
+`review/shoulder_draw_r127/README.md` and `review_manifest.json`. Author approval,
+other attack heights, transitions, export and installation remain pending.

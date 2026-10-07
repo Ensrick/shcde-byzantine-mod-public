@@ -1,0 +1,113 @@
+{
+  "state": "PROPOSED complete medium review; original depth goal remains open",
+  "author_review": "pending",
+  "installed": false,
+  "sprite_exported": false,
+  "receipts": {
+    "art/border_rider/review/shoulder_draw_r127/build_receipt.json": "3da425ce2cc9576e469e0a21c04d9f1ab4ec00deb6b7a524dc3d767017ced92d",
+    "art/border_rider/review/shoulder_draw_r127/inputs.json": "986d7f13a9fecc16eb3e3808dc3d38444768d6a03a2efd5a2f3bc74a676f3eb3",
+    "art/border_rider/review/shoulder_draw_r127/media_receipt.json": "cbfd4ec71f2cffdebca15fb55814b93ffd084b8642335d76749ccaeb8f2dbc05",
+    "art/border_rider/review/shoulder_draw_r127/native_frames.json": "f95ad22e1412b451748f0b7289c939187b2065748ec4baa5155b95b90efe5825",
+    "art/border_rider/review/shoulder_draw_r127/saved_motion_audit.json": "8ec4ba6afb3f52e31412d861e893b6acdd40bebb32fe3cac1dfe3e72af8d8057",
+    "art/border_rider/review/shoulder_draw_r127/selected_fit.json": "a13f45c6e8b4ba01ed3da7a422855567886ababbabd62c5a8e38fbd0e6bf1555",
+    "art/border_rider/review/shoulder_draw_r127/shoulder_draw_r127_contacts.json": "fe0a107f1f701cda2c1d2ffaa03b7dc05f91b00f7fbca9d3c465e3e2fdd9f7e1",
+    "art/border_rider/review/shoulder_draw_r127/shoulder_draw_r127_receipt.json": "4fd577428b04e484d087197965fc57792cabf72bf85390662f59b61b3fc1eb3a",
+    "art/border_rider/review/shoulder_draw_r127/visual_review.json": "5578a22fb763e2ba591014a45ef2789dd90f4417f16a44daa762db39812d8e1e",
+    "art/border_rider/review/cape_shoulder_draw_r127/loop_cycle_probe.json": "8419550e5e3491fb80369d97351beb64199fd002dfda9263c2d2f02e153c6bc4",
+    "art/border_rider/review/cape_shoulder_draw_r127/rear_loop_media_receipt.json": "9e1ae4234dfe2bb7da12de8c945fa7a83366e568307473fae7672c757877f8ae",
+    "art/border_rider/review/cape_shoulder_draw_r127/rear_loop_receipt.json": "692f46e2c57226943717ef459503b3688e20e2d0b8382e1e5a3ef052acd55b9e",
+    "art/border_rider/review/cape_shoulder_draw_r127/rear_loop_saved_audit.json": "98bd8235086c3f70188cc57f5c6a6eca0742c32d926edf6ad6215d2ab18e66f1",
+    "art/border_rider/review/cape_shoulder_draw_r127/rear_shot_capture_receipt.json": "2350dcc7757c5795556751895b9857e0ee8b0f8579d7ca1a767a80d78058b499",
+    "art/border_rider/review/cape_shoulder_draw_r127/rear_shot_receipt.json": "dc13e80d2118921355d718a64edf7f19a3801ba427fb6322d71aa373af158b07",
+    "art/border_rider/review/cape_shoulder_draw_r127/rear_shot_saved_audit.json": "3051c67e74202ab1227fdf98935b5c969cf5da0619b43b81334d82f077578dd2",
+    "art/border_rider/review/cape_shoulder_draw_r127/saved_segmented_input_fit.json": "0df77f1709c62aa1800cfb05b05df9d2a649c87d99836a9c82755f033edf81a8"
+  },
+  "recipes": {
+    "art/border_rider/candidates/shared_mount/audit_review_shoulder_draw_r127.py": "654fa99063ed7612f618418c821a4b8d403b105a9370763b1984c27058135177",
+    "art/border_rider/candidates/shared_mount/build_shoulder_draw_r127.py": "13195ee0694a8b5c2f98d9274f485731b7ee962aa1e4628ed896f0a3cb096d57",
+    "art/border_rider/candidates/shared_mount/case_shoulder_draw_r127.py": "eb6a3927f0e0c22c776b12bd7a36ff82f7937aaf06f40546d5d2ceaec2918d0b",
+    "art/border_rider/candidates/shared_mount/check_case_shoulder_draw_r127.py": "24fdbbd39e93895954f69c1ab5ce5c4c7a5e573295057d2ee204dd84c863bc59",
+    "art/border_rider/candidates/shared_mount/compact_shoulder_draw_r127.py": "170ed70fa364aa749a56dec871adb8dd8efa1627c9597f9ed6b53a9b93ce8fba",
+    "art/border_rider/candidates/shared_mount/compose_shoulder_draw_r127.py": "1c80db28e2b3721d0252eb22239b0612665d56da7c3826e349353ad2b289e5a6",
+    "art/border_rider/candidates/shared_mount/render_shoulder_draw_r127.py": "66888d6ba3bab31fcebd3dac54e84e2ea7cc0b62273e8680fc3c69e084d885e2",
+    "art/border_rider/candidates/shared_mount/run_shoulder_review_r127.ps1": "a98099e7fd1bf2df4d28affa0df63925b1984ece0a14cdeda6088dc77d566bc9",
+    "art/border_rider/candidates/shared_mount/shoulder_draw_r127.py": "f4e1951dc0104d43797a3952980bb42481d6bd05c49203b6024b8df50f123ed9",
+    "art/border_rider/candidates/shared_mount/verify_shoulder_draw_r127.py": "27e7fb6d8966fca360b6ac60d7395757ebb80b45f6f71a4e272839e1ddd69d4a"
+  },
+  "native_scene": "art/border_rider/review/shoulder_draw_r127/_work/Border_Rider_Shoulder_Draw_R127.blend",
+  "native_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "equipped_scene": "art/border_rider/review/shoulder_draw_r127/_work/shoulder_draw_r127_horse_cased_r122.blend",
+  "equipped_sha256": "2d1629ff22904bc1f7d432b5b2f166a863d487b1eb8aba35dd681da92ea51535",
+  "unchanged_r122_baselines": [
+    {
+      "action": "jab_r117",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/jab_r117_horse_cased_r122.blend",
+      "candidate_sha256": "5af0f2240714ad3eb1ac8a2dfdd14dd7fc03e1a8340dde103d44800c609a4b49",
+      "receipt": "art/border_rider/review/bow_case_r122/jab_r117_receipt.json"
+    },
+    {
+      "action": "stab_r118",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/stab_r118_horse_cased_r122.blend",
+      "candidate_sha256": "dd241d32e0197a6307968c91d0268f3a96a41b59a8cb8c2898ed7c4b5c2cb762",
+      "receipt": "art/border_rider/review/bow_case_r122/stab_r118_receipt.json"
+    },
+    {
+      "action": "medium_r120",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/medium_r120_horse_cased_r122.blend",
+      "candidate_sha256": "55662aff2ae1554a6b51e4105773ae910de794e26465aced33296fd46a40eaa0",
+      "receipt": "art/border_rider/review/bow_case_r122/medium_r120_receipt.json"
+    },
+    {
+      "action": "high_r121",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/high_r121_horse_cased_r122.blend",
+      "candidate_sha256": "091d561132b2dccb0bed2d2683138affbd0d88d27b8c584b2f448ec4fd405788",
+      "receipt": "art/border_rider/review/bow_case_r122/high_r121_receipt.json"
+    }
+  ],
+  "actual_motion": {
+    "added_rear_draw_m": 0.09551147231832147,
+    "stroke_m": 0.7958734766580164,
+    "seconds": 2.5,
+    "original30cm_marker_reached": false
+  },
+  "cape": {
+    "raw_native_frames": 541,
+    "display_keys": 76,
+    "loop_cycle": 5,
+    "maximum_display_fit_m": 0.21271070837974548,
+    "contacts": {
+      "armor": 58,
+      "arms": 0,
+      "horse": 0,
+      "spear": 0,
+      "quiver": 0,
+      "shield": 0
+    },
+    "method": "smoothstep between adjacent same-phase simulated cycles; not sprite interpolation or collision inflation",
+    "armor_clearance_open": true
+  },
+  "visual_review": {
+    "reviewer": "Sol (self-review)",
+    "date": "2026-10-07",
+    "method": "Opened native wind-up/delivery close frames and whole-cycle side/quarter/game sheets, plus matched R124 phases. Full videos encoded and decoded, not watched in realtime via desktop.",
+    "inspected": [
+      "_work/frames/side/016.png",
+      "_work/frames/quarter/016.png",
+      "_work/frames/side/032.png",
+      "side_whole_cycle.jpg",
+      "quarter_whole_cycle.jpg",
+      "game_whole_cycle.jpg",
+      "matched_phases.jpg"
+    ],
+    "observations": [
+      "Actual hand is visibly farther behind waist than earlier R124; forward shaft kept aligned through delivery and return.",
+      "Seated connection and unchanged fist preserved in opened frames; larger shoulder/torso turn contributes to draw.",
+      "Horse-mounted case remains independent of rider; cape follows changed motion; residual armor crossings remain.",
+      "Wind-up still has some rearward lean; naturalness and sufficient depth require author verdict. Additional30cm marker is not achieved.",
+      "Spear tip crops during delivery in close side view; game camera includes full weapon/horse."
+    ],
+    "author_review": "pending",
+    "installed": false
+  },
+  "coverage": "121 native half-frame arm/grip/shaft samples, saved original meshes/shaders and connected seat/legs;76 equipped case surface poses; fresh raw/fitted cloth with13 colliders;225 complete native render frames,225 video frames per output fully decoded. Not continuous collision, clinical anatomy, all attack heights/variants/transitions, sprite routing or live game QA."
+}

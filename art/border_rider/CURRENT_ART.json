@@ -60,11 +60,24 @@
     "angle_above_horizontal_deg": 35,
     "rearward_clearance_adaptation_m": 0.125,
     "attachment": "Actual native horse Torso2 frame, saddle suspension; never rider pelvis, spine or hand",
-    "actions": ["jab_r117", "stab_r118", "medium_r120", "high_r121", "cheer_r112", "death_r114", "arrow_death_r115"],
+    "actions": [
+      "jab_r117",
+      "stab_r118",
+      "medium_r120",
+      "high_r121",
+      "cheer_r112",
+      "death_r114",
+      "arrow_death_r115"
+    ],
     "protected": "657 fresh-saved complete-action samples; original visible body, horse, shield, arrows/blood and cape world geometry exact",
     "shooting": "Existing drawn-bow banks and bow-in-hand idle/movement remain unchanged",
     "death": "Cased bow releases during collapse and settles through native Bullet; transient contacts disclosed, final clear",
-    "remaining": ["Author equipment review", "High R121 motion verdict", "Old R40 retention/routing decision", "Final sprite export and game QA"],
+    "remaining": [
+      "Author equipment review",
+      "High R121 motion verdict",
+      "Old R40 retention/routing decision",
+      "Final sprite export and game QA"
+    ],
     "installed": false
   },
   "high_stab_r121": {
@@ -87,7 +100,10 @@
     "cape_review": "art/border_rider/review/cape_medium_r120/README.md",
     "state": "3D-APPROVED: Perfect! Next? on e100407f; not exported or installed",
     "forward_stroke_m": 0.6536348462104797,
-    "shaft_pitch_range_deg": [-0.67612032291509, 0.1705303585126422],
+    "shaft_pitch_range_deg": [
+      -0.67612032291509,
+      0.1705303585126422
+    ],
     "saved_motion_audit": "art/border_rider/review/medium_stab_r120/saved_motion_audit.json",
     "authority": "Author correction 2026-10-07: That is too low for a medium attack",
     "protected": "Approved R117/R118, original fists, joint bounds, seated lower body, round shield and materials",
@@ -101,9 +117,17 @@
     "protected": "R117/R118, original fists, joint bounds, seated lower body, round shield and existing materials",
     "forward_stroke_m": 0.6128446012735367,
     "downward_stroke_m": 0.09189987182617188,
-    "shaft_pitch_range_deg": [-13.082599711881475, -12.723043777616065],
+    "shaft_pitch_range_deg": [
+      -13.082599711881475,
+      -12.723043777616065
+    ],
     "saved_motion_audit": "art/border_rider/review/middle_low_stab_r119/saved_motion_audit.json",
-    "remaining": ["Author multi-angle review", "Separate high and middle variants", "Native attack-pair and target-height routing decision", "Sprite export, staging and in-game QA"],
+    "remaining": [
+      "Author multi-angle review",
+      "Separate high and middle variants",
+      "Native attack-pair and target-height routing decision",
+      "Sprite export, staging and in-game QA"
+    ],
     "installed": false
   },
   "scope": "Current shared-mount art review; separate from installed production sprites",
@@ -1084,6 +1108,18 @@
       "horse": 0
     },
     "scope": "Representative equipped sample checks and protected geometry/material signatures pass; exhaustive action/gait/cloth clearance pending",
+    "installed": false
+  },
+  "shoulder_draw_r127": {
+    "review": "art/border_rider/review/shoulder_draw_r127/README.md",
+    "state": "PROPOSED complete medium thrust; author review pending; 30cm extra draw goal remains unmet",
+    "active": false,
+    "native_receipt": "art/border_rider/review/shoulder_draw_r127/build_receipt.json",
+    "review_video": "art/border_rider/review/shoulder_draw_r127/complete_thrust_r127.mp4",
+    "added_rear_draw_m": 0.09551147231832147,
+    "stroke_m": 0.7958734766580164,
+    "loop_seconds": 2.5,
+    "scope": "One complete medium action; source fists/guards/model retained. Connected seated hip and original leg sockets; shield/cased bow/fresh cape retained. No approval inferred from checks.",
     "installed": false
   }
 }

@@ -1,0 +1,73 @@
+{
+  "candidate_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "original_meshes_preserved": 50,
+  "original_shader_networks_preserved": 65,
+  "sampled_native_contact_poses": 121,
+  "sampled_shaft_poses": 121,
+  "protected_bone_comparisons": 3538,
+  "max_protected_bone_error": 5.364418029785156e-07,
+  "hip_rock_max_deg": 6.0000535278181015,
+  "seat_origin_error_m": 1.2287812309317814e-07,
+  "attached_leg_max_shift_m": 0.00220720454715772,
+  "leg_max_orientation_change_deg": 0.0,
+  "max_fist_error_m": 6.891787052154541e-07,
+  "max_shaft_angle_deg": 0.29936148171039956,
+  "max_joint_rotation_speed_deg_s": 444.33680898339895,
+  "loop_closure_deg": 0.0,
+  "actual_windup": [
+    -0.36903002858161926,
+    -0.003956006374210119,
+    1.6363285779953003
+  ],
+  "actual_delivery": [
+    -0.43108347058296204,
+    -0.7998294830322266,
+    1.6287603378295898
+  ],
+  "actual_entry": [
+    -0.41514864563941956,
+    -0.35694482922554016,
+    1.6221978664398193
+  ],
+  "added_rear_draw_m": 0.09551147231832147,
+  "stroke_m": 0.7958734766580164,
+  "previous_stroke_m": 0.7003617659211159,
+  "prepare_travel_m": 0.35298882285133004,
+  "previous_prepare_travel_m": 0.2574769929051399,
+  "original_spatial_goal_error_m": 0.19878586776523205,
+  "requested30cm_goal_reached": false,
+  "deeper_draw_regression": {
+    "baseline": "RED below0.78m stroke",
+    "candidate": "GREEN above0.78m stroke and0.075m added draw"
+  },
+  "native_summary": {
+    "selected_horse_meshes": [
+      "BR_R30_Fitted_Harness",
+      "BR_R30_Reins",
+      "BR_R31_Rear_Saddle_Connections",
+      "BR_Tack",
+      "Kenchoo_Body_CC0_Gaits_PROOF",
+      "Kenchoo_Sphere",
+      "Kenchoo_Sphere.001"
+    ],
+    "selected_live_outfit_meshes": [
+      "Warrior_Part_Upper_R44_Live",
+      "Warrior_Part_Skirt_L_R44_Live",
+      "Warrior_Part_Skirt_R_R44_Live",
+      "Warrior_Part_Leg_L_R44_Live",
+      "Warrior_Part_Leg_R_R44_Live"
+    ],
+    "selected_forearm_vertices": 254,
+    "max_joint_rotation_speed_deg_s": 444.33680898339895,
+    "fixture_speed_limit_deg_s": 700,
+    "loop_closure_deg": 0.0,
+    "upper_arm_excursion_deg": 63.37791953500611,
+    "jab_travel_m": 0.7958734766580164,
+    "scope": "Sampled native right-arm anatomy, unchanged cupped fist, fixed seat/horse, rigid grip and shaft/visible horse/outfit/wrist clearance. Not a universal whole-body anatomical certification."
+  },
+  "checks_adapter": "Existing R45 native arm/contact checks,61 frames; pelvis/legs separately audited:6deg fixed-origin hip rock, no socket translation/stretch, original leg orientations and bounded25mm shift; horse unchanged",
+  "coverage_limit": "Sampled native right-arm/fist/shaft and contact checks, source model preservation; not clinical whole-body certification, continuous collision proof or author approval",
+  "verifier_sha256": "27e7fb6d8966fca360b6ac60d7395757ebb80b45f6f71a4e272839e1ddd69d4a",
+  "author_review": "pending",
+  "installed": false
+}

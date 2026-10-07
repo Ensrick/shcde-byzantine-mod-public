@@ -1,0 +1,203 @@
+{
+  "source_scene": "art/border_rider/review/body_jab_r46/_work/Border_Rider_Body_Second_Jab_R46.blend",
+  "source_sha256": "b400632c681fb8fe29114dd4a3f24d5f7ab72d75f505a635f146847b29ede9e6",
+  "candidate": "art/border_rider/review/shoulder_draw_r127/_work/Border_Rider_Shoulder_Draw_R127.blend",
+  "candidate_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "action": "Border_Rider_Shoulder_Draw_R127_REVIEW",
+  "frames": 61,
+  "fps": 24,
+  "reference": {
+    "author": "Quaternius",
+    "license": "CC0",
+    "clip": "UAL1 Punch_Cross",
+    "frames": [
+      0,
+      10
+    ],
+    "file": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "url": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "adaptation": "Whole-body punch source supplies coordinated upper-body reach, elbow extension and recovery; mounted seat/legs stay anchored. Low spear targets and bounded native arm replace the high unarmed guard. Not cavalry mocap."
+  },
+  "native_setup": {
+    "side": "r",
+    "controls": {
+      "Shoulder": "ANAT_R44_R_Shoulder",
+      "Elbow_Hinge": "ANAT_R44_R_Elbow_Hinge",
+      "Forearm_Twist": "ANAT_R44_R_Forearm_Twist",
+      "Wrist": "ANAT_R44_R_Wrist"
+    },
+    "limits_deg": {
+      "Shoulder": [
+        [
+          -60,
+          -60,
+          -45
+        ],
+        [
+          80,
+          60,
+          45
+        ]
+      ],
+      "Elbow_Hinge": [
+        [
+          -53.127532629449796,
+          0,
+          0
+        ],
+        [
+          71.8724673705502,
+          0,
+          0
+        ]
+      ],
+      "Forearm_Twist": [
+        [
+          0,
+          -70,
+          0
+        ],
+        [
+          0,
+          70,
+          0
+        ]
+      ],
+      "Wrist": [
+        [
+          -35,
+          0,
+          -15
+        ],
+        [
+          35,
+          0,
+          15
+        ]
+      ]
+    },
+    "source_flex_deg": 58.127532629449796,
+    "hinge_world_rest": [
+      -0.9544973373413086,
+      0.2904369831085205,
+      0.0676836147904396
+    ],
+    "skin_regions": [
+      {
+        "mesh": "Byzantine_Padded_Sleeve_R",
+        "selected_vertices": 128
+      },
+      {
+        "mesh": "Male_Peasant_Arms",
+        "selected_vertices": 474
+      },
+      {
+        "mesh": "Male_Peasant_Body",
+        "selected_vertices": 105
+      },
+      {
+        "mesh": "Warrior_Outfit",
+        "selected_vertices": 252
+      }
+    ]
+  },
+  "socket_hand_local": [
+    [
+      -0.9714235067367554,
+      0.2312791347503662,
+      -0.053349871188402176,
+      -0.03145443648099899
+    ],
+    [
+      -0.17986378073692322,
+      -0.5706380605697632,
+      0.8012622594833374,
+      0.09138881415128708
+    ],
+    [
+      0.15487179160118103,
+      0.7879607081413269,
+      0.5959300398826599,
+      -0.0016392050310969353
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "spear_hand_local": [
+    [
+      -0.9714235067367554,
+      0.2312791347503662,
+      -0.053349871188402176,
+      0.021895434707403183
+    ],
+    [
+      -0.17986378073692322,
+      -0.5706380605697632,
+      0.8012622594833374,
+      -0.7098734378814697
+    ],
+    [
+      0.15487179160118103,
+      0.7879607081413269,
+      0.5959300398826599,
+      -0.5975692272186279
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "shield_forearm_local": [
+    [
+      -3.2782554626464844e-07,
+      0.6500695943832397,
+      -0.7598742842674255,
+      -0.060789793729782104
+    ],
+    [
+      -0.999999463558197,
+      -2.0995850036342745e-07,
+      2.3096799850463867e-07,
+      0.14414843916893005
+    ],
+    [
+      -1.1175870895385742e-08,
+      0.7598742842674255,
+      0.6500696539878845,
+      0.052005693316459656
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "original_spatial_goal": [
+    -0.3738522529602051,
+    0.19426026940345764,
+    1.6505720615386963
+  ],
+  "selected_windup_target": [
+    -0.3688490688800812,
+    -0.003484634682536125,
+    1.6371080875396729
+  ],
+  "posture_scope": "R124 reference with max6deg hip rock, max18deg rearward three-spine overlay; attached legs counterrotate without translation/stretch; foot displacement checked separately; original native arm guards retained",
+  "complete_bake": true,
+  "saved_motion_checks_pending": true,
+  "author_review": "pending",
+  "installed": false,
+  "recipe_sha256": {
+    "art/border_rider/candidates/shared_mount/build_shoulder_draw_r127.py": "13195ee0694a8b5c2f98d9274f485731b7ee962aa1e4628ed896f0a3cb096d57",
+    "art/border_rider/candidates/shared_mount/shoulder_draw_r127.py": "f4e1951dc0104d43797a3952980bb42481d6bd05c49203b6024b8df50f123ed9",
+    "art/border_rider/candidates/shared_mount/deeper_draw_r126.py": "d6912990d325222b8f5fedcddbc9221b5032b58b578299bc9ae97c151f73d7dd"
+  }
+}
