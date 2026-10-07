@@ -1,0 +1,52 @@
+{
+  "donor_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
+  "donor_action": "IB_R82_Restrained_Forearm_Roll",
+  "fps": 30,
+  "frames": [
+    61,
+    325
+  ],
+  "rest_matrix_max_error": 0.0,
+  "parent_errors": [],
+  "target_bones": 65,
+  "donor_bones": 65,
+  "constraints": {},
+  "rig_world": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.0005300282500684261
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source_meshes_hidden_for_pose_only_inspection": true,
+  "sampled_source_frames": [
+    61,
+    90,
+    103,
+    117,
+    126,
+    136,
+    161,
+    205,
+    325
+  ]
+}
