@@ -1,14 +1,14 @@
 {
   "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r99\\vanguard_melee_death_r99.blend",
-  "sha256": "d9901d30bf1e67ce0d077c01a527d8881ce3ad430e42b529cebfaf4db4ae4f26",
+  "sha256": "41a3d6045f0de19b620f11e1c5bed3f1ee16c8d32815293a6444288bba26e603",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R99_Javelin3_Melee_Death",
   "kit": "javelin3",
   "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
-  "source_sha256": "e90ca71562c97394cb75d5d98a052205171f828a27d99f126585e54886154cc4",
+  "source_sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
   "approved_motion": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
-    "sha256": "e90ca71562c97394cb75d5d98a052205171f828a27d99f126585e54886154cc4",
+    "sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
     "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
     "note": "R98 straps approved 2026-10-06 at 8d508c01; this is its boot-toe fix scene"
   },
@@ -56,7 +56,7 @@
     "hand_r": 44.99999100695533
   },
   "fit_check": {
-    "hand_r_world_vs_r85_m": 0.046642822604910573,
+    "hand_r_world_vs_r85_m": 0.04673802808710107,
     "hand_l_local_rotation_vs_r85_deg": 0.08846931922527276
   },
   "equipment_method": "R98 shield (strapped, then dropped) unchanged. New Blender 4.4 Bullet drops for the javelin (to his right) and spares B/C (to his left): following the hand over frames 2-4 with the throw (4 deg outward tip, outward speed) added over the last frame, free from 4 (R98 release), at 4x time resolution (20 substeps per quarter frame, 100 iterations), against the floor, R98's shield path as an animated mesh collider and his body as one kinematic convex hull per bone (fist and forearm excepted for the shafts they hold); spares collide with each other. Throws chosen in two passes: each candidate alone (own collision group), then the best javelin and spare throws paired in one world (each pairing its own group), keeping the first pairing with no surface intersection with the baked body, the shield or each other. No post-impact settle (a round javelin has no flat side). Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; low spin damping; no settle. Sheathed sword follows R98 scabbard copy.",
@@ -76,217 +76,217 @@
     "javelin2": {
       "angle_back_deg": -75,
       "speed_mps": 2.2,
-      "hits": 0,
+      "hits": 693,
       "rise_m": 0.0
     },
     "spares0": {
       "angle_back_deg": 60,
       "speed_mps": 1.1,
-      "hits": 0,
-      "rise_m": 0.005
+      "hits": 30,
+      "rise_m": 0.004
     },
     "spares1": {
       "angle_back_deg": 90,
       "speed_mps": 1.1,
-      "hits": 968,
-      "rise_m": 0.002
+      "hits": 0,
+      "rise_m": 0.0
     },
     "spares2": {
       "angle_back_deg": 120,
       "speed_mps": 0.8,
-      "hits": 770,
-      "rise_m": 0.0
+      "hits": 1087,
+      "rise_m": 0.025
     },
     "spares3": {
       "angle_back_deg": 60,
       "speed_mps": 0.6,
-      "hits": 671,
+      "hits": 502,
       "rise_m": 0.0
     },
     "spares4": {
       "angle_back_deg": 90,
       "speed_mps": 0.6,
-      "hits": 586,
+      "hits": 118,
       "rise_m": 0.0
     },
     "spares5": {
       "angle_back_deg": 30,
       "speed_mps": 0.8,
-      "hits": 502,
+      "hits": 3643,
       "rise_m": 0.002
     },
     "spares6": {
       "angle_back_deg": 45,
       "speed_mps": 1.5,
-      "hits": 868,
+      "hits": 43,
       "rise_m": 0.005
     },
     "spares7": {
       "angle_back_deg": 90,
       "speed_mps": 0.3,
-      "hits": 303,
+      "hits": 938,
       "rise_m": 0.0
     },
     "spares8": {
       "angle_back_deg": 75,
       "speed_mps": 1.1,
-      "hits": 988,
+      "hits": 500,
       "rise_m": 0.0
     },
     "spares9": {
       "angle_back_deg": 105,
       "speed_mps": 1.1,
-      "hits": 0,
+      "hits": 192,
       "rise_m": 0.0
     },
     "spares10": {
       "angle_back_deg": 90,
       "speed_mps": 1.5,
-      "hits": 1038,
+      "hits": 0,
       "rise_m": 0.0
     },
     "spares11": {
       "angle_back_deg": 60,
       "speed_mps": 1.5,
-      "hits": 70,
-      "rise_m": 1.218
+      "hits": 563,
+      "rise_m": 0.009
     },
     "spares12": {
       "angle_back_deg": 120,
       "speed_mps": 1.2,
-      "hits": 439,
+      "hits": 200,
       "rise_m": 0.0
     },
     "spares13": {
       "angle_back_deg": 135,
       "speed_mps": 1.0,
-      "hits": 24,
+      "hits": 284,
       "rise_m": 0.0
     },
     "spares14": {
       "angle_back_deg": 75,
       "speed_mps": 0.8,
-      "hits": 673,
+      "hits": 773,
       "rise_m": 0.0
     },
     "spares15": {
       "angle_back_deg": 150,
       "speed_mps": 0.8,
-      "hits": 167,
+      "hits": 0,
       "rise_m": 0.0
     }
   },
   "pair_scan": {
     "pair0_0": {
       "javelin": "javelin0",
-      "spares": "spares0",
-      "hits": 99,
-      "rise_m": 0.011
+      "spares": "spares1",
+      "hits": 1801,
+      "rise_m": 0.0
     },
     "pair0_1": {
       "javelin": "javelin0",
-      "spares": "spares9",
-      "hits": 13,
+      "spares": "spares10",
+      "hits": 170,
       "rise_m": 0.0
     },
     "pair0_2": {
       "javelin": "javelin0",
-      "spares": "spares13",
-      "hits": 8,
+      "spares": "spares15",
+      "hits": 28,
       "rise_m": 0.0
     },
     "pair0_3": {
       "javelin": "javelin0",
-      "spares": "spares15",
-      "hits": 0,
-      "rise_m": 0.0
+      "spares": "spares0",
+      "hits": 995,
+      "rise_m": 17.037
     },
     "pair0_4": {
       "javelin": "javelin0",
-      "spares": "spares7",
-      "hits": 837,
-      "rise_m": 0.0
+      "spares": "spares6",
+      "hits": 1874,
+      "rise_m": 0.004
     },
     "pair0_5": {
       "javelin": "javelin0",
-      "spares": "spares12",
-      "hits": 387,
-      "rise_m": 0.0
+      "spares": "spares4",
+      "hits": 1291,
+      "rise_m": 0.732
     },
     "pair1_0": {
       "javelin": "javelin1",
-      "spares": "spares0",
-      "hits": 438,
-      "rise_m": 0.008
+      "spares": "spares1",
+      "hits": 72,
+      "rise_m": 0.0
     },
     "pair1_1": {
       "javelin": "javelin1",
-      "spares": "spares9",
-      "hits": 670,
+      "spares": "spares10",
+      "hits": 144,
       "rise_m": 0.0
     },
     "pair1_2": {
       "javelin": "javelin1",
-      "spares": "spares13",
-      "hits": 112,
+      "spares": "spares15",
+      "hits": 2349,
       "rise_m": 0.0
     },
     "pair1_3": {
       "javelin": "javelin1",
-      "spares": "spares15",
-      "hits": 865,
-      "rise_m": 0.0
+      "spares": "spares0",
+      "hits": 512,
+      "rise_m": 0.021
     },
     "pair1_4": {
       "javelin": "javelin1",
-      "spares": "spares7",
-      "hits": 81,
-      "rise_m": 0.0
+      "spares": "spares6",
+      "hits": 39,
+      "rise_m": 0.012
     },
     "pair1_5": {
       "javelin": "javelin1",
-      "spares": "spares12",
-      "hits": 3456,
+      "spares": "spares4",
+      "hits": 80,
       "rise_m": 0.0
     },
     "pair2_0": {
       "javelin": "javelin2",
-      "spares": "spares0",
-      "hits": 309,
-      "rise_m": 5.494
+      "spares": "spares1",
+      "hits": 241,
+      "rise_m": 0.0
     },
     "pair2_1": {
       "javelin": "javelin2",
-      "spares": "spares9",
-      "hits": 134,
-      "rise_m": 0.102
+      "spares": "spares10",
+      "hits": 0,
+      "rise_m": 0.0
     },
     "pair2_2": {
       "javelin": "javelin2",
-      "spares": "spares13",
-      "hits": 2116,
-      "rise_m": 0.0
+      "spares": "spares15",
+      "hits": 756,
+      "rise_m": 0.298
     },
     "pair2_3": {
       "javelin": "javelin2",
-      "spares": "spares15",
-      "hits": 0,
-      "rise_m": 0.0
+      "spares": "spares0",
+      "hits": 664,
+      "rise_m": 0.009
     },
     "pair2_4": {
       "javelin": "javelin2",
-      "spares": "spares7",
-      "hits": 1440,
-      "rise_m": 0.0
+      "spares": "spares6",
+      "hits": 409,
+      "rise_m": 0.005
     },
     "pair2_5": {
       "javelin": "javelin2",
-      "spares": "spares12",
-      "hits": 0,
+      "spares": "spares4",
+      "hits": 12,
       "rise_m": 0.0
     }
   },
-  "pair": "pair0_3",
+  "pair": "pair2_1",
   "scan_record": "this build",
   "body_hull_vertices": {
     "pelvis": 138,
@@ -304,32 +304,32 @@
     "lowerarm_r": 1096,
     "hand_r": 1086,
     "thigh_l": 621,
-    "calf_l": 780,
-    "foot_l": 231,
-    "ball_l": 67,
-    "thigh_r": 537,
-    "calf_r": 788,
-    "foot_r": 221,
-    "ball_r": 67
+    "calf_l": 778,
+    "foot_l": 234,
+    "ball_l": 66,
+    "thigh_r": 536,
+    "calf_r": 782,
+    "foot_r": 230,
+    "ball_r": 65
   },
   "throws": {
     "javelin": {
-      "name": "javelin0",
-      "angle_back_from_right_deg": -90,
+      "name": "javelin2",
+      "angle_back_from_right_deg": -75,
       "speed_mps": 2.2,
       "direction": [
-        -0.0022156178019940853,
-        -0.9999975562095642,
+        -0.2359328269958496,
+        -0.9717694520950317,
         0.0
       ]
     },
     "spares": {
-      "name": "spares15",
-      "angle_back_from_left_deg": 150,
-      "speed_mps": 0.8,
+      "name": "spares10",
+      "angle_back_from_left_deg": 90,
+      "speed_mps": 1.5,
       "direction": [
-        -0.8649155497550964,
-        0.5019176006317139,
+        -0.02361886017024517,
+        0.999721109867096,
         0.0
       ]
     }
@@ -346,9 +346,9 @@
       -0.004615367390215397
     ],
     "axis_hand_local": [
-      0.8660989999771118,
-      0.4794726073741913,
-      0.14134566485881805
+      0.8660991191864014,
+      0.4794723391532898,
+      0.14134562015533447
     ]
   },
   "spare_topple": {
@@ -364,9 +364,9 @@
   },
   "prop_release_frame": 4,
   "prop_floor_max_lift_m": {
-    "javelin": 0.002503276612609625,
-    "spare_b": 0.002137091286480427,
-    "spare_c": 0.002086420586332679
+    "javelin": 2.4402514100074768e-05,
+    "spare_b": 0.0017753317952156067,
+    "spare_c": 0.0
   },
   "equipment_settle": {},
   "blood": "R96 Vanguard_Death_Blood_R96 (via R98)",

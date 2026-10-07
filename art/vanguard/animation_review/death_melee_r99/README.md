@@ -3,7 +3,7 @@
 Author, 2026-10-05 (for the deaths): "We'll need a javelin in hand version with the same motion for when he dies while
 having 3 javelins because the third is always in hand. He also holds them with the shield hand." Kit javelin3
 (art/vanguard/gear/kits.py): javelin in the right hand, spares B and C in the shield hand, sword sheathed. Built on the
-R98 straps scene (approved 2026-10-06, then the boot-toe fix), as R97 was built on R95/R96.
+R98 straps scene (approved 2026-10-06, then its two boot-toe fixes, so the boots match R98), as R97 was built on R95/R96.
 
 ## Motion
 
@@ -24,8 +24,11 @@ blood and scabbard are unchanged. Spare and javelin meshes are checked against R
   simulated quarter frame. The fist and forearm holding a shaft collide with it only from frames 6-9 (grown in from 5%).
 - Throws chosen in two passes: 19 candidates alone (each in its own collision group), then the best 3 javelin and 6 spare
   throws paired in one world (18 pairings) so javelin and spares also collide; the first pairing with no surface
-  intersection with the body, the shield or each other is used (`manifest.json` `throw_scan`, `pair_scan`). Result:
-  the javelin thrown forward at 2.2 m/s, the spares dropped back toward his feet at 0.8 m/s (150 deg back from his left).
+  intersection with the body, the shield or each other, at every whole frame and every native sprite frame, is used
+  (`manifest.json` `throw_scan`, `pair_scan`). Result: the javelin thrown forward and a little to his right at 2.2 m/s
+  (75 deg forward of his right), the spares dropped straight back past his legs at 1.5 m/s. The chosen trajectories are
+  saved with the scene (`equipment_trajectory.json` in the output folder).
+- One floor clamp (props at least 1 mm above the floor) for the scan and the baked keys.
 - Sheathed sword follows R98's floor-fitted scabbard copy (R97 method).
 
 ## Rejected passes (kept as lessons)
@@ -41,10 +44,13 @@ blood and scabbard are unchanged. Spare and javelin meshes are checked against R
 5. Javelin and spares from separate groups passed through each other at frame 26; R97's flat settle (thinnest axis to
    vertical) swung the round javelin into the shield and a spare. Re-simulating only the chosen pairing gave a different
    result (Bullet depends on the world's contents), so the shipped trajectories are the two-pass build's own.
+6. Scanned at whole frames only, a pairing clean there touched at native sprite frame 26.05; the scan now includes the
+   native frames. A 4 mm floor clamp applied only after the scan lifted a spare lying under his hip into the armour
+   skirt (frames 60-82); scan and bake now share one 1 mm clamp.
 
 ## Checks (saved_checks.json, preservation.json)
 
-Same motion as R98 (above); floor minimum 1.5 mm over 169 half-frame samples; finger error 0; corpse hold 6.6e-7. No
+Same motion as R98 (above); floor minimum 1.0 mm over 169 half-frame samples; finger error 0; corpse hold 4.8e-7. No
 surface intersections of javelin, spares or shield with torso, helmet, legs, feet, arms or each other at native phases
 from frame 7; before that only the shafts inside the gripping fists. Sheathed-sword contacts reported, not gated.
 Original meshes/materials/images/hierarchy and native rest rig equal R90. Not a continuous-collision certificate.

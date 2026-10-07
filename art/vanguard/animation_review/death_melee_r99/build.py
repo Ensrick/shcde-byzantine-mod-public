@@ -244,12 +244,22 @@ BT={}
 def body_trees(f):
     if f not in BT:setf(f);dg=bpy.context.evaluated_depsgraph_get();BT[f]=[wtree(bpy.data.objects[n_],dg) for n_ in BODYM+('Vanguard_R98_Death_shield',)]
     return BT[f]
+# run 11: clean at whole frames, the javelin touched a spare at native phase frame 26.05; scan the native phases too
+SCANF=sorted(set(range(REL,83))|{f for f in r98['native_phase_source_frames'] if f>=REL})
+# run 12: the baked rows lifted any prop vertex under 4 mm to 4 mm, pushing a spare lying under his hip into the skirt
+# (frames 60-82) after a scan that never saw the lift. One clamp (1 mm) for scan and bake.
+FLOORCLAMP=.001
+def clampf(k,M_):
+    M_=M_.copy();M_.translation.z+=max(0,FLOORCLAMP-min((M_@v).z for v in localcoords[k]));return M_
+def trm(tr,t,k=None):
+    ft=min(t,82)*SUB;a=int(ft);b=min(a+1,SUB*82);la,qa,sa=tr[a].decompose();lb,qb,sb=tr[b].decompose()
+    M_=Matrix.LocRotScale(la.lerp(lb,ft-a),qa.slerp(qb,ft-a),sa.lerp(sb,ft-a));return clampf(k,M_) if k else M_
 def scan_groups(groups,traj,rise):
     hits={g['name']:0 for g in groups};detail={g['name']:{} for g in groups}
-    for f in range(REL,83):
+    for f in SCANF:
         bt=body_trees(f)
         for g in groups:
-            tr_={k:ptree(k,traj[(g['name'],k)][SUB*f]) for k in g['members']}
+            tr_={k:ptree(k,trm(traj[(g['name'],k)],f,k)) for k in g['members']}
             for k,t_ in tr_.items():
                 for i_,b_ in enumerate(bt):
                     if i_==4 and f<REL+3:continue   # as verify.py: shafts in the gripping fists until 3 frames after release
@@ -286,6 +296,7 @@ okp=[g for g in PAIRS if scan2[g['name']]['hits']==0 and scan2[g['name']]['rise_
 PAIR=okp[0] if okp else min(PAIRS,key=lambda g:(scan2[g['name']]['rise_m']>=.05,scan2[g['name']]['hits']))
 print('## R99 pick',PAIR['name'],PAIR['jav']['name'],PAIR['spr']['name'],json.dumps(scan2[PAIR['name']]['detail']),flush=True)
 PJ,PS=PAIR['jav'],PAIR['spr'];traj={(PAIR['name'],k):traj2[(PAIR['name'],k)] for k in mount}
+(out/'equipment_trajectory.json').write_text(json.dumps({k:{str(P):[list(r) for r in M_] for P,M_ in traj[(PAIR['name'],k)].items()} for k in mount})+'\n')
 choice={k:PAIR for k in mount}
 samples={};floor_lift={}
 for k in mount:
@@ -296,7 +307,7 @@ for k in mount:
         else:
             ft=min(t,82)*SUB;a=int(ft);b=min(a+1,SUB*82);la,qa,sa=tr[a].decompose();lb,qb,sb=tr[b].decompose()
             matrix=Matrix.LocRotScale(la.lerp(lb,ft-a),qa.slerp(qb,ft-a),sa.lerp(sb,ft-a))
-        lift=max(0,.004-min((matrix@v).z for v in localcoords[k]));matrix.translation.z+=lift;lifts.append(lift);rows.append(matrix)
+        m2=clampf(k,matrix);lifts.append(m2.translation.z-matrix.translation.z);rows.append(m2)
     samples[k]=rows;floor_lift[k]=max(lifts)
 
 # ---- spares: Bullet only (R97, no settle); javelin: R97's post-impact flat settle 24-44
