@@ -7,6 +7,8 @@ the only place a session can see another session's uncommitted claims. Rules in
 
 Format: `| date | session | subject | paths | state |`
 
+| 2026-10-07 | Codex (Icon Bearer chat) | ~~Icon Bearer Crossbowman walk and sword controller~~ | runtime/icon-bearer/, own Icon Bearer decision/issue entries | CLOSED; INSTALLED0.1.0 from c7baa4980d, exact-ID melee targeting and fighter route, R94/R85W private1024-frame atlas, Crossbowman walk/default and faster edited sprint; native/atlas checks passed, 4159 other installed files unchanged; author live QA pending |
+
 | Date | Session | Subject | Paths | State |
 |---|---|---|---|---|
 | 2026-10-06 | Codex (Hospitaller chat) | ~~Enlarge both mounted kite shields R20~~ | art/hospitaller/kite_scale_r20/, shield_pennant_r18/index.html round label, WORK_LOG.md own row | CLOSED; PROPOSED: both kites +15% about fixed grip, dependent board ends reseated, heater/arms/materials unchanged; 119 meshes/140 bases/3 rigs/191 networks/47 packed images preserved, 134 hand rays each and equipped board crossings 0; 3 cached looks x8 views x9 colours, 24 paired checks and 72 heater comparisons (alpha exact, RGB <=1), six inspected Downloads PNGs and isolated UI QA; mounted motion/install/author size review pending |

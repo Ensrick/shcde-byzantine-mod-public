@@ -2,7 +2,8 @@
 
 ## 0.1.0 (2026-10-07)
 
-- PROPOSED: replace the Healer controller only for alive, exact-tagged Icon Bearers
+- INSTALLED from c7baa4980d at 2026-10-07 14:04; live acceptance pending.
+  Replace the Healer controller only for alive, exact-tagged Icon Bearers
   with the native Swordsman controller; enable their per-unit melee targeting
   flag. Leave stock Healers and the shared unit tables unchanged.
 - Walk at Crossbowman speed by default. Select the existing approved sprint

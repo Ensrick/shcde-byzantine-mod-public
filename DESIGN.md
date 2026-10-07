@@ -901,3 +901,16 @@ See `art/hoplite/actions/dig_deep_drive_r23/README.md` and the portable manifest
 under `art/hoplite/review/dig_deep_drive_r23/`. The soil marker is render-only;
 actual pry/load/deposit, the approved shared full dig bank and game export remain
 pending. R21 remains quarantined; installed B4 is unchanged.
+
+
+## Icon Bearer movement and combat (author, 2026-10-07)
+
+Walk at Crossbowman speed by default. The approved R88 sprint is reserved for
+a faster edited speed. Remove direct Healer behavior; retain the separate
+support aura. Use the approved R94 thrust and R85W cut for sword combat.
+Keep carrier79, exact saved identity and every stock Healer unchanged.
+
+Implementation: separate ByzantineIconBearerController0.1.0, INSTALLED from
+c7baa4980d221a8ce0e3e7545c49a5073374f157. Private1024-frame attack banks,
+native targeting flag and fighter dispatch affect only tagged Icon Bearers.
+Receipt: runtime/icon-bearer/installed.json; author live acceptance pending.

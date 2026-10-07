@@ -1,0 +1,52 @@
+{
+  "schema": "byzantine-icon-bearer-controller/1",
+  "version": "0.1.0",
+  "state": "INSTALLED",
+  "sourceCommit": "c7baa4980d221a8ce0e3e7545c49a5073374f157",
+  "installed": "2026-10-07T14:04:02.1947438-05:00",
+  "target": "BepInEx/plugins/ByzantineIconBearerController",
+  "backup": "runtime/icon-bearer/backups/20261007-140401-controller",
+  "hadPrevious": false,
+  "ownerDllSha256": "5E104D771F6162287865F944A2CF83ADE1A63331B985EBDD6DA033773FFB11E6",
+  "approvedSceneSha256": {
+    "thrust": "8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560",
+    "cut": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53"
+  },
+  "files": [
+    {
+      "name": "ByzantineIconBearerController.dll",
+      "sha256": "DC020C1B1ADEE37F6F53E3E447A4E7E735E240A0C38848D4C1E865B2B5DC7FE5"
+    },
+    {
+      "name": "info.json",
+      "sha256": "FA6CDFFED32CABA18AEF07523B3895D4C30CCD46FD34FD48223E159D7FE39F2F"
+    },
+    {
+      "name": "attacks/sources.json",
+      "sha256": "D5C5ADD4C2D3289E25BC1BA04822587949F95FA5C3A659B9C61DDEC8EC1D151C"
+    },
+    {
+      "name": "attacks/manifest.json",
+      "sha256": "ECF5C5067068459A1F6A808FFB2B022AE6C1DF757B179D84EFBEC4012FB83447"
+    },
+    {
+      "name": "attacks/frames.tsv",
+      "sha256": "2E9CDC05058CA704829E745E2ECF8111AA1A117DEDA79F296BFDD0671BC01827"
+    },
+    {
+      "name": "attacks/page0.png",
+      "sha256": "0A0F43128691BEB1910CF849BF024EDCD077E83AFC168858FED3E5C9674FD65E"
+    },
+    {
+      "name": "attacks/page0_m.png",
+      "sha256": "58F9080C052B17CFD7E79558F16F022C43BE2D70D9690E24C22601A84F4C57EB"
+    }
+  ],
+  "nativeChecks": "passed; actual native acquisition, FSM, ordinary-Healer passthrough and detach",
+  "atlasChecks": "1024 frames; all facings, hashes, page bounds, pivots and mask strength verified",
+  "others": {
+    "count": 4159,
+    "unchanged": true
+  },
+  "liveAcceptance": "pending"
+}

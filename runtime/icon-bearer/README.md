@@ -2,8 +2,8 @@
 
 The author's 2026-10-07 correction is the contract: Crossbowman speed and walking
 by default; reserve the sprint for an editor setting a faster speed; remove
-inherited Healer behavior so he can attack. State: PROPOSED until the install
-receipt exists; in-game acceptance remains the author's check.
+inherited Healer behavior so he can attack. State: INSTALLED0.1.0 from
+`c7baa4980d` at 2026-10-07 14:04; in-game acceptance remains the author's check.
 
 This separate add-on preserves the installed `ByzantineUnits` DLL, saves, voices,
 armor/support aura and existing art. It reads exact identities from that owner's
