@@ -43,5 +43,5 @@ try:
   raw=git('show',':'+p);blob=git('hash-object','-w','--stdin',input=project(p,raw)).decode().strip();git('update-index','--cacheinfo',f'100644,{blob},{p}')
  for root in own:
   for line in git('ls-tree','-r','HEAD','--',root).decode().splitlines():
-   meta,p=line.split('\t');mode,kind,blob=meta.split();git('update-index','--cacheinfo',f'{mode},{blob},{p}')
+   meta,p=line.split('\t');mode,kind,blob=meta.split();git('update-index','--add','--cacheinfo',f'{mode},{blob},{p}')
 finally:Path(index).unlink(missing_ok=True)
