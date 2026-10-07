@@ -31,5 +31,6 @@ to make him bigger in game (author 2026-10-06); no 3D scale-up.
 | Mace in the right hand, both hands on the shaft | Hands centred on the handle at rest, same placement at the start of every action (author: "his hands should be positioned closer to the center of the shaft at rest, but not by moving his arms or hands, just the mace's position in them"); 3D review |
 | Lord outfit: helmet, cuirass, belt, purple trousers, gold bracers and greaves | 3D review |
 | Armoured skirt from the previous Lord (author 2026-10-06: "We'll also need the armored skirt") | Added in place of the Varangian's padded skirt; 3D review |
-| Cloak: the Varangian's, unchanged | 3D review |
+| Cloak: full length (author 2026-10-06: "make the cloak on the lord longer? A full cloak") | in progress |
+| Posture: straighter legs, head up; darker purple trousers (author 2026-10-06) | 3D review |
 | Feet turned out 12 degrees in every action (author: toes "inward too much") | 3D review |

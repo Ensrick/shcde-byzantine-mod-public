@@ -111,6 +111,17 @@ for m in body.modifiers:
 legs = bpy.data.objects['Male_Peasant_Legs']; purple = legs_src.data.materials[0]
 for m in legs.modifiers:
     if m.type == 'MASK': m.show_viewport = m.show_render = False
+# Darker than the library purple (author 2026-10-06: "Darken the purple pants"): a copy with its
+# base colour value scaled by PURPLE_VALUE.
+PURPLE_VALUE = .55
+purple = purple.copy(); purple.name = 'Lord_Deep_Purple_Darker'
+bsdf = next(n for n in purple.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); base = bsdf.inputs['Base Color']
+if base.is_linked:
+    src_sock = base.links[0].from_socket; hsv = purple.node_tree.nodes.new('ShaderNodeHueSaturation')
+    hsv.inputs['Value'].default_value = PURPLE_VALUE
+    purple.node_tree.links.new(src_sock, hsv.inputs['Color']); purple.node_tree.links.new(hsv.outputs['Color'], base)
+else:
+    c = base.default_value; base.default_value = (c[0] * PURPLE_VALUE, c[1] * PURPLE_VALUE, c[2] * PURPLE_VALUE, c[3])
 for sl in legs.material_slots: sl.link = 'OBJECT'; sl.material = purple
 bpy.data.objects.remove(legs_src)
 # Bracers and boot greaves: the Varangian's are the same donor meshes the Lord wore; give them the
@@ -146,8 +157,78 @@ for f in range(sc.frame_start, sc.frame_end + 1):
     for s in 'lr':
         foot = pbs['foot_' + s]; foot.matrix = baked[(s, f)]
         for prop in ('location', 'rotation_quaternion', 'scale'): foot.keyframe_insert(prop, frame=f)
+# Posture (author 2026-10-06: "Straighten his posture", "His knees are bent too much"). The
+# Varangian stands in a ready crouch. Except in the deaths: the hips rise by one amount for the
+# whole action, chosen so the first frame's knees bend KNEE_REST (capped per frame so no leg
+# straightens past MIN_BEND); each leg is re-solved to the same ankle, knee in the same plane; the
+# feet keep their baked pose; the neck lifts the head NECK_UP. Basis values are computed directly
+# from the bone rest matrices, so nothing depends on re-evaluating the rig mid-bake.
+KNEE_REST, MIN_BEND, NECK_UP = 5.0, 2.0, 8.0     # degrees
+posture = None
+if 'Death' not in OUT.stem:
+    from mathutils import Vector
+    B = rig.data.bones; ez = Vector((0, 0, 1))
+    L1 = {s: (B['calf_' + s].head_local - B['thigh_' + s].head_local).length for s in 'lr'}
+    L2 = {s: (B['foot_' + s].head_local - B['calf_' + s].head_local).length for s in 'lr'}
+    frames = list(range(sc.frame_start, sc.frame_end + 1)); orig = {}
+    for f in frames:
+        sc.frame_set(f); bpy.context.view_layer.update()
+        orig[f] = {pb.name: pb.matrix.copy() for pb in pbs}
+    def leg_len(s, bend): return math.sqrt(L1[s] ** 2 + L2[s] ** 2 + 2 * L1[s] * L2[s] * math.cos(math.radians(bend)))
+    def raise_for(f, bend):                       # hip raise that makes both legs reach `bend`, smallest of the two
+        out = []
+        for s in 'lr':
+            v = orig[f]['foot_' + s].translation - orig[f]['thigh_' + s].translation; D = leg_len(s, bend)
+            disc = v.z ** 2 - v.length_squared + D ** 2
+            out.append(v.z + math.sqrt(disc) if disc >= 0 else 0.0)
+        return max(0.0, min(out))
+    want = raise_for(frames[0], KNEE_REST)
+    dz = np.minimum(want, [raise_for(f, MIN_BEND) for f in frames])
+    for _ in range(3): dz = np.minimum(np.convolve(np.pad(dz, 2, mode='edge'), np.ones(5) / 5, mode='valid'), [raise_for(f, MIN_BEND) for f in frames])
+    def basis(name, M, Mparent):
+        b = B[name]; return (Mparent @ (b.parent.matrix_local.inverted() @ b.matrix_local)).inverted() @ M
+    def aim(M, old_dir, new_dir, at):            # same bone twist, axis re-aimed, placed at `at`
+        R = old_dir.rotation_difference(new_dir).to_matrix() @ M.to_3x3(); out = R.to_4x4(); out.translation = at; return out
+    keyed = ('pelvis', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r', 'neck_01')
+    for n in keyed:
+        for c in pbs[n].constraints:
+            if c.name.startswith('VG '): c.mute = True
+        for fc in list(cb.fcurves):
+            if fc.data_path.startswith(f'pose.bones["{n}"]'): cb.fcurves.remove(fc)
+        pbs[n].rotation_mode = 'QUATERNION'
+    for f, h in zip(frames, dz):
+        o = orig[f]; new = {}
+        new['pelvis'] = Matrix.Translation(ez * float(h)) @ o['pelvis']
+        for s in 'lr':
+            hip0, knee0, ank = o['thigh_' + s].translation, o['calf_' + s].translation, o['foot_' + s].translation
+            hip = hip0 + ez * float(h); d = min((ank - hip).length, L1[s] + L2[s] - 1e-5); u = (ank - hip).normalized()
+            pole = (knee0 - hip0) - u * (knee0 - hip0).dot(u); pole.normalize()
+            a = (L1[s] ** 2 - L2[s] ** 2 + d ** 2) / (2 * d); knee = hip + u * a + pole * math.sqrt(max(L1[s] ** 2 - a * a, 0))
+            new['thigh_' + s] = aim(o['thigh_' + s], (knee0 - hip0).normalized(), (knee - hip).normalized(), hip)
+            new['calf_' + s] = aim(o['calf_' + s], (ank - knee0).normalized(), (ank - knee).normalized(), knee)
+            new['foot_' + s] = o['foot_' + s]
+        # Head up: the neck turns back about the chest's side-to-side axis (the sign that brings the head nearer upright).
+        p = o['neck_01'].translation; side = o['spine_03'].to_3x3().col[0].normalized()
+        best = None
+        for sgn in (1, -1):
+            R = Matrix.Translation(p) @ Matrix.Rotation(math.radians(sgn * NECK_UP), 4, side) @ Matrix.Translation(-p)
+            hd = (R @ o['Head']).to_3x3().col[1]; tilt = hd.angle(ez)
+            if best is None or tilt < best[0]: best = (tilt, R)
+        new['neck_01'] = best[1] @ o['neck_01']
+        # This rig routes each limb through helper bones (pelvis > LEG_Proximal > thigh > LEG_Hinge >
+        # calf > foot); a helper keeps its pose relative to its own parent.
+        def posed(name):
+            if name in new: return new[name]
+            if B[name].parent is None: return o[name]
+            par = B[name].parent.name; return posed(par) @ o[par].inverted() @ o[name]
+        for n in keyed:
+            pbs[n].matrix_basis = basis(n, new[n], posed(B[n].parent.name))
+            for prop in ('location', 'rotation_quaternion', 'scale'): pbs[n].keyframe_insert(prop, frame=f)
+    sc.frame_set(frames[0]); bpy.context.view_layer.update()
+    def bend(s): return round(math.degrees((pbs['thigh_' + s].tail - pbs['thigh_' + s].head).angle(pbs['calf_' + s].tail - pbs['calf_' + s].head)), 1)
+    posture = dict(hips_raised_m=round(float(dz[0]), 4), max_raise_m=round(float(dz.max()), 4), first_frame_knee_bend=(bend('l'), bend('r')), neck_up_deg=NECK_UP)
 sc.frame_set(sc.frame_start)
 bpy.context.preferences.filepaths.save_version = 0
 OUT.parent.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
-print('## dressed', OUT.name, 'plates hidden', [armour.data.materials[i].name for i in plates], flush=True)
+print('## dressed', OUT.name, 'posture', posture, flush=True)

@@ -111,3 +111,23 @@ he read as pigeon-toed. `dress_lord.py` now turns each foot out by 12 degrees ab
 at the ankle, on every frame. The guard-driven foot pose is baked with the turn added, so steps
 and contacts keep their timing and the soles stay on their plane. Measured in the rest stance:
 left 12.7, right 13.4 degrees out. Review: `lord_feet_toes_out_r5.png`.
+
+## Round 6: posture and darker trousers (author 2026-10-06)
+
+The author: "Straighten his posture. Darken the purple pants.", then "His knees are bent too much".
+
+- **Posture** (`dress_lord.py`, every action except the deaths): the Varangian stands in a ready
+  crouch (rest-stance knees 17 and 19 degrees, head 16 degrees forward of the neck).
+  - The hips rise by one amount per action, chosen so the first frame's knees bend 5 degrees,
+    and capped per frame so no leg straightens past 2 degrees.
+  - Each leg is re-solved to the same ankle, knee in the same plane; the feet keep their baked
+    pose, so there is no sliding.
+  - The neck lifts the head 8 degrees.
+  - This rig routes each limb through helper bones (pelvis > LEG_Proximal > thigh > LEG_Hinge >
+    calf); the solve accounts for them.
+  - Rest stance after: knees 5 and 9 degrees, head 8 degrees forward of the neck, hips up 8 mm.
+    Walk: hips up 18 mm.
+- **Trousers:** the Lord's purple at 55% value, as a copy (`Lord_Deep_Purple_Darker`).
+- Review: `lord_posture_trousers_r6.png`.
+
+Next: a full-length cloak (author: "make the cloak on the lord longer? A full cloak").
