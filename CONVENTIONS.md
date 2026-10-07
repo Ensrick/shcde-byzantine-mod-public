@@ -103,3 +103,13 @@ compile, a loaded plugin or a rendered picture is never acceptance.
 
 See [TRACKING.md](TRACKING.md): one hierarchy of records, one backlog, and the rule for mirroring
 tester issues from the public builds repo.
+
+## 8. Mandatory review after failure (author, 2026-10-07)
+
+Whenever a change fails or misses the author's specification, follow
+[FAILED_CHANGE_REVIEW.md](FAILED_CHANGE_REVIEW.md): reopen the issue, preserve the
+failed installation and logs, audit the production path, reproduce the failure,
+add diagnostics and regression tests, and review the candidate before deployment.
+Never close an issue unless the fix is verified against all in-scope requirements.
+For visible/gameplay changes, the corrected installed version needs the author's
+in-game confirmation. Compilation and offline tests alone cannot establish that.
