@@ -1,0 +1,5 @@
+- PROPOSED R120: correct R119 medium aim rejected as too low.
+- Near-level shaft raises the forward endpoint, retaining recoil and recovery.
+- Original fists, limb lengths, native joint bounds, mounted seat and materials preserved.
+- Current round shield and cape retained; residual cape/armor intersections disclosed.
+- Complete native multi-angle review only; no sprites or installation.

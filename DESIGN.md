@@ -846,3 +846,12 @@ Author: "make the flower and diamonds white like the moon one." Then: "make the 
 ### Sentinel approved shield finishes and eight-team proof - 2026-10-07 (Sol)
 
 Author: "Excellent. I don't recall seeing all 8 of the game's team colors on him". The R63 white flower/border and diamonds plus pale gold crosses are approved in 3D. Show the current Sentinel in all eight native player-team colors (red, blue, orange, yellow, purple, black, cyan, green), using the inspected game palette and shader operation; fixed white/gold paint and non-team equipment remain untinted. The staged dig/fill-placeholder export plan remains unchanged. R64 is an offline static palette proof, not game acceptance.
+
+
+## Border Rider medium attack height R120 (2026-10-07)
+
+The author rejected R119: "That's too low for a medium attack". Keep R119
+as an unapproved low-target candidate. R120 raises the attack to a near-level
+shaft with full recoil and recovery, using the protected R46 complete donor.
+Original fists, native joint guards, seat/legs, horse and approved equipment
+remain protected. 3D review comes first; no export or installation in this round.

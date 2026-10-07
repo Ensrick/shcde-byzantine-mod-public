@@ -1,0 +1,144 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "author_facing": true,
+  "renderer": "cycles-atlas",
+  "date": "2026-10-07",
+  "baseline_commit": "47cbde05",
+  "inputs": {
+    "art/border_rider/review/body_jab_r46/_work/Border_Rider_Body_Second_Jab_R46.blend": "b400632c681fb8fe29114dd4a3f24d5f7ab72d75f505a635f146847b29ede9e6",
+    "art/border_rider/review/medium_stab_r120/_work/Border_Rider_Medium_Stab_R120.blend": "1097d2bc635d4a09588117a66ead1c6833920f4bde5ff32d9878908dd4c3bbdc",
+    "art/border_rider/review/medium_stab_r120/_work/Border_Rider_Medium_Stab_R120_Round_Shield.blend": "0da56e24ddf3c357e33e36b2f27f200da201012a09b587f89b42187c529621ae",
+    "art/border_rider/review/cape_medium_r120/_work/segmented/medium_loop_fit.blend": "d7a590eef2c423abc68d4c5795d073501cbb4b30ef6b36c3b492fffee5709e2d"
+  },
+  "tools": {
+    "art/border_rider/candidates/shared_mount/build_medium_stab_r120.py": "64c05fee2da90112afd772dce0c8cee0e81a366d1618f16fb9c5510cc17d7f35",
+    "art/border_rider/candidates/shared_mount/compact_receipt_r120.py": "ac521ffdf0b134b729bf01dbd9faf41ce21562c8884c9a0eb50a4d74c5a9de79",
+    "art/border_rider/candidates/shared_mount/compose_medium_views_r120.py": "31ec3a694e2b0fa65d2d8a15fa2d2a62ecc67bf5e285c175e43137f14f06cb2e",
+    "art/border_rider/candidates/shared_mount/compose_proof_r120.py": "5fb412fed953310e34ebaf065c63d69d1d193bf5d32d2b497280f046876b9ac2",
+    "art/border_rider/candidates/shared_mount/medium_stab_r120.py": "78150314fcbe80460fd41ee69d5ce202847df4aa4a8f0de4d5df89fda78df466",
+    "art/border_rider/candidates/shared_mount/render_arm_proof_r120.py": "c2771d530c77332d345cd2a8c07f972cc9cd395e3c7418f9b20ecbeeca5a9636",
+    "art/border_rider/candidates/shared_mount/render_medium_views_r120.py": "8a95fa058b0d28ead95b8487a7fbfffcbdd275543f7d3d64bdab8e359455604a",
+    "art/border_rider/candidates/shared_mount/verify_medium_stab_r120.py": "1d1bad464fc62b838b13ee113983b1ce2e9f7ef496dde5ab668db591327a10d4"
+  },
+  "blender_version": "4.4.0",
+  "gates": [
+    {
+      "gate": "Prop and garment intersections",
+      "state": "fail",
+      "measured": {
+        "cape_armor_peak_triangle_pairs": 52,
+        "cape_arms_horse_spear_quiver_shield": 0
+      },
+      "scope": "Residual cape armor crossings disclosed; other cape collider pairs sampled clear. Original native arm weapon wrist and horse checks also pass; not continuous proof."
+    },
+    {
+      "gate": "Ground clearance",
+      "state": "not_measured",
+      "scope": "No geometry or grounded props changed; mounted attack."
+    },
+    {
+      "gate": "Wrist bend while gripping",
+      "state": "partial",
+      "measured": {
+        "original_fist_max_error_m": 6.966292858123779e-07
+      },
+      "scope": "Original palm socket and bounded native wrist controls pass. No new clinical wrist measurement."
+    },
+    {
+      "gate": "Bone integrity",
+      "state": "pass",
+      "measured": {
+        "protected_bone_frame_comparisons": 3038,
+        "maximum_matrix_error": 0,
+        "spine_translation_scale_drift": 0
+      },
+      "scope": "Native arm rotation only, connected spine overlay; untouched fingers seat legs."
+    },
+    {
+      "gate": "Knee and elbow direction",
+      "state": "partial",
+      "scope": "Native elbow hinge within 30 degrees outward, outward distance at least 4 cm checked at 97 samples; original lower-body matrices unchanged."
+    },
+    {
+      "gate": "Mesh strain",
+      "state": "partial",
+      "scope": "50 original meshes/UVs/weights unchanged, fist maximum error recorded; no new quantitative strain baseline for moving arm."
+    },
+    {
+      "gate": "Joint limits",
+      "state": "partial",
+      "scope": "Original source native shoulder/elbow/wrist bounds retained and evaluated; not a new universal clinical ROM audit."
+    },
+    {
+      "gate": "Rotation spikes",
+      "state": "partial",
+      "measured": {
+        "maximum_joint_rotation_speed_deg_s": 537.8923962339215,
+        "inherited_fixture_limit_deg_s": 700
+      },
+      "scope": "All 97 half-frame samples; clinical smoothness and playback judgment remain pending."
+    },
+    {
+      "gate": "Loop seam",
+      "state": "pass",
+      "measured": {
+        "motion_degrees": 0,
+        "cloth_metres": 0,
+        "cape_pin_error_m": 0
+      }
+    },
+    {
+      "gate": "Balance",
+      "state": "not_measured",
+      "scope": "Original mounted seat and lower-body pose invariant; no full mass/support audit."
+    },
+    {
+      "gate": "Grip enclosure",
+      "state": "partial",
+      "measured": {
+        "source_fist_preserved": true
+      },
+      "scope": "Rigid original palm channel, wrist/shaft sample checks and three diagnostic angles; no new separate enclosure solver."
+    },
+    {
+      "gate": "Team-colour mask",
+      "state": "not_measured",
+      "scope": "Materials unchanged and native red preview; atlas generation deferred."
+    },
+    {
+      "gate": "Blown-out metal",
+      "state": "not_measured",
+      "scope": "Original materials/lighting preserved, no new sprite-scale count."
+    },
+    {
+      "gate": "Readable at sprite size",
+      "state": "not_measured",
+      "scope": "Native camera and seven view review; sprites deferred."
+    },
+    {
+      "gate": "Frame budget",
+      "state": "not_measured",
+      "scope": "49 source frames at 24 fps resampled to 60 review samples at 30 fps; native attack-slot routing deferred."
+    }
+  ],
+  "media": {
+    "medium_seven_views.mp4": "e03d0a0188fcb59bf85930991d1e3f4291039116ac72b0894e264fb3143e2110",
+    "medium_ready.jpg": "2b380229b0ade7fbff5cc894b45ffad14b074c8e18f4c776ee379f31a5ce49cf",
+    "medium_windup.jpg": "a02459be9e0590ae21900a8b190384e0beac93d7f42f8706778e2b6f51fbc035",
+    "medium_thrust.jpg": "1f5ecec393ba1d5602c35c417d7d7c51095b2474644013df77ba7c7bae786cba",
+    "medium_recovery.jpg": "64b04ed4da41157bc145a2dcbfd087315903d1dc56551957a7ec536743bcf04a",
+    "medium_cycle_right_weapon_side.jpg": "e07e0ead8d7f3728962e72b50db3c0a16f672beb0f6f23455cd79b893cb4d2b2",
+    "medium_cycle_front.jpg": "881545b2a7af86ec0a12bc88367fabb254b67f27481bef3bd031c0ccad1e8c8f",
+    "medium_cycle_game.jpg": "eb6e664c4d7844dcb7d85f4e851fce05e5d0479be884df12af441342d15119b5",
+    "art\\border_rider\\review\\medium_stab_r120\\arm_proof_side.jpg": "e6c16dad12f01e56bff9c05a35ff09d723157dfedd0f1e9d1233d6e1106da08a",
+    "art\\border_rider\\review\\medium_stab_r120\\arm_proof_front.jpg": "b9e75f15b7fbe5bf209a851025ff1030f65f5fa99ede055fda37e43f945f9edc",
+    "art\\border_rider\\review\\medium_stab_r120\\arm_proof_quarter.jpg": "aac4f2d9489f9077c2ec4b33aea34603dd506cf60d2c79990e224346d242864b",
+    "art\\border_rider\\review\\cape_medium_r120\\medium_vs_r119.jpg": "0a2f5c82fcacc802f8f8926c6f5d74aad13fd24b13a20e29bfdc73c93e1e0ee1"
+  },
+  "rounds_on_same_defect": 2,
+  "verdict": "",
+  "author_direction": "That's too low for a medium attack",
+  "installed": false,
+  "evidence": "Sampled native checks and rendered phase inspection; full timing judgment pending author playback review. Armor intersection gate remains failed and disclosed."
+}

@@ -1,0 +1,1315 @@
+{
+  "round": "R89b",
+  "mode": "medium_shot",
+  "candidate": "art/border_rider/review/cape_medium_r120/_work/segmented/medium_full_cycles6.blend",
+  "candidate_sha256": "dc83bd2339172a385a026f28287192b27c7e0b2ab62532a6275fef766d798a19",
+  "source_receipt_sha256": "570b8d71a6abaa0d1e4d033a5db16c1826b6e2217b96ce5658f146b026a9013b",
+  "native_samples_sha256": "3e807bce9b50b32f0a4a60d85f44381362f13284080e7d41e7d2e23fefd5f4d2",
+  "audit_script_sha256": "aa57274b02a7134324e09f3a05fce454fb017be2e2ac71b004c8037eb1ba6e05",
+  "cloth_display": "BR_R89_Native_Cloth_Display",
+  "exact_saved_native_vertices": true,
+  "max_saved_vertex_error_m": 0.0,
+  "native_cloth_samples": 451,
+  "raw_physics_source": null,
+  "material_inventory": [
+    {
+      "name": "BR R58 subdued team-colour woven mantle",
+      "team_colour": true,
+      "node_names": [
+        "Principled BSDF",
+        "Material Output",
+        "BR_R58_Team_Tint",
+        "Noise Texture",
+        "Color Ramp",
+        "Mix (Legacy)",
+        "Bump"
+      ]
+    }
+  ],
+  "enabled_collision_objects": 13,
+  "protected_display_meshes": [
+    {
+      "name": "BR_R89_Display_Male_Peasant_Arms",
+      "source": "Male_Peasant_Arms",
+      "materials": [
+        "MI_Peasant",
+        "MI_Regular_Male"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+      "source": "Shared_Humanoid_Rectangular_Buckle",
+      "materials": [
+        "Plain pewter buckle"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+      "source": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "materials": [
+        "defaultMat"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Kenchoo_Sphere",
+      "source": "Kenchoo_Sphere",
+      "materials": [
+        "Material"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Kenchoo_Sphere.001",
+      "source": "Kenchoo_Sphere.001",
+      "materials": [
+        "Material.001"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_Bow",
+      "source": "BR_Bow",
+      "materials": [
+        "recurve_bow_bow_wood",
+        "recurve_bow_grip_leather",
+        "recurve_bow_cord"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_Quiver",
+      "source": "BR_Quiver",
+      "materials": [
+        "BR_R12_QuiverLeather",
+        "br_feather",
+        "br_wood",
+        "BR_R12_QuiverLining"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_Tack",
+      "source": "BR_Tack",
+      "materials": [
+        "br_leather",
+        "br_felt",
+        "br_iron",
+        "BR_R29_Pattern_Blanket_Team",
+        "BR_R11_Saddle_Leather"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_Spear",
+      "source": "BR_Spear",
+      "materials": [
+        "br_wood",
+        "br_iron"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Warrior_Bow_String",
+      "source": "Warrior_Bow_String",
+      "materials": [
+        "br_string"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_R30_Fitted_Harness",
+      "source": "BR_R30_Fitted_Harness",
+      "materials": [
+        "BR_R30_Team_Leather",
+        "BR_R30_Buckle_Brass"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_R30_Reins",
+      "source": "BR_R30_Reins",
+      "materials": [
+        "BR_R30_Rein_Leather"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+      "source": "BR_R31_Rear_Saddle_Connections",
+      "materials": [
+        "BR_R30_Team_Leather"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Warrior_Part_Upper",
+      "source": "Warrior_Part_Upper_R44_Live",
+      "materials": [
+        "Warrior_Tunic",
+        "Warrior_Head",
+        "Warrior_Mail",
+        "Warrior_Eye",
+        "Warrior_Helmet",
+        "Warrior_Trousers",
+        "Warrior_Belt",
+        "Warrior_Harness",
+        "Warrior_Boot",
+        "Warrior_Wraps",
+        "Warrior_Hood",
+        "Warrior_Shoulder",
+        "Warrior_Buckle",
+        "Warrior_Bracer",
+        "Warrior_Beard",
+        "Warrior_Strips",
+        "BR_R29_Padded_Torso_Team"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+      "source": "Warrior_Part_Skirt_L_R44_Live",
+      "materials": [
+        "Warrior_Tunic",
+        "Warrior_Head",
+        "Warrior_Mail",
+        "Warrior_Eye",
+        "Warrior_Helmet",
+        "Warrior_Trousers",
+        "Warrior_Belt",
+        "Warrior_Harness",
+        "Warrior_Boot",
+        "Warrior_Wraps",
+        "Warrior_Hood",
+        "Warrior_Shoulder",
+        "Warrior_Buckle",
+        "Warrior_Bracer",
+        "Warrior_Beard",
+        "Warrior_Strips",
+        "BR_R29_Padded_Torso_Team"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+      "source": "Warrior_Part_Skirt_R_R44_Live",
+      "materials": [
+        "Warrior_Tunic",
+        "Warrior_Head",
+        "Warrior_Mail",
+        "Warrior_Eye",
+        "Warrior_Helmet",
+        "Warrior_Trousers",
+        "Warrior_Belt",
+        "Warrior_Harness",
+        "Warrior_Boot",
+        "Warrior_Wraps",
+        "Warrior_Hood",
+        "Warrior_Shoulder",
+        "Warrior_Buckle",
+        "Warrior_Bracer",
+        "Warrior_Beard",
+        "Warrior_Strips",
+        "BR_R29_Padded_Torso_Team"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+      "source": "Warrior_Part_Leg_L_R44_Live",
+      "materials": [
+        "Warrior_Tunic",
+        "Warrior_Head",
+        "Warrior_Mail",
+        "Warrior_Eye",
+        "Warrior_Helmet",
+        "Warrior_Trousers",
+        "Warrior_Belt",
+        "Warrior_Harness",
+        "Warrior_Boot",
+        "Warrior_Wraps",
+        "Warrior_Hood",
+        "Warrior_Shoulder",
+        "Warrior_Buckle",
+        "Warrior_Bracer",
+        "Warrior_Beard",
+        "Warrior_Strips",
+        "BR_R29_Padded_Torso_Team"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+      "source": "Warrior_Part_Leg_R_R44_Live",
+      "materials": [
+        "Warrior_Tunic",
+        "Warrior_Head",
+        "Warrior_Mail",
+        "Warrior_Eye",
+        "Warrior_Helmet",
+        "Warrior_Trousers",
+        "Warrior_Belt",
+        "Warrior_Harness",
+        "Warrior_Boot",
+        "Warrior_Wraps",
+        "Warrior_Hood",
+        "Warrior_Shoulder",
+        "Warrior_Buckle",
+        "Warrior_Bracer",
+        "Warrior_Beard",
+        "Warrior_Strips",
+        "BR_R29_Padded_Torso_Team"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+      "source": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+      "materials": [
+        "Sentinel_Alt_Round_R8_Source_Material"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+      "source": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+      "materials": [
+        "Sentinel_Alt_Round_R8_Source_Material",
+        "Sentinel_Shield_Team_Paint_R9.001",
+        "Sentinel_Shield_Pattern_R11.001"
+      ]
+    },
+    {
+      "name": "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+      "source": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+      "materials": [
+        "Sentinel_Alt_Round_R8_Source_Material"
+      ]
+    }
+  ],
+  "protected_material_signatures": {
+    "MI_Peasant": {
+      "signature": "9cb12930ec492653981c368becedb2f6d3fd09a43bf94943be1d21f28b45c1de",
+      "images": [
+        {
+          "node": "Image Texture",
+          "image": "T_Peasant_BaseColor",
+          "filepath": "//..\\..\\..\\..\\..\\shared_humanoid\\assets\\T_Peasant_BaseColor.png",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "404460677f67b0d1056f02f0d5e30111f54d431825f7ea007c9c61aa8782ea7b"
+        },
+        {
+          "node": "Image Texture.001",
+          "image": "T_Peasant_ORM",
+          "filepath": "//..\\..\\..\\..\\..\\shared_humanoid\\assets\\T_Peasant_ORM.png",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "97e11d88919a5fc4258b2809ec2ee2364f469687e6010bf14f14c55233ed972e"
+        },
+        {
+          "node": "Image Texture.002",
+          "image": "T_Peasant_Normal",
+          "filepath": "//..\\..\\..\\..\\..\\shared_humanoid\\assets\\T_Peasant_Normal.png",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "e821600a279520cb6c6f68ed66011608038ddd94d101dbeb92fe94ecc99f9339"
+        }
+      ]
+    },
+    "MI_Regular_Male": {
+      "signature": "5e0f086bc70badfa63fa3ba0ee6c6bacef0142d98f6cbbe911f7f7ebf5a3b4b7",
+      "images": [
+        {
+          "node": "Image Texture",
+          "image": "T_Regular_Male_Dark_BaseColor",
+          "filepath": "//..\\..\\..\\..\\..\\shared_humanoid\\assets\\T_Regular_Male_Dark_BaseColor.png",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "5fa68220cb2bb859eb8603c305d4d839d00fc40ca464d1f4969d380fa363e555"
+        },
+        {
+          "node": "Image Texture.001",
+          "image": "T_Regular_Male_Roughness",
+          "filepath": "//..\\..\\..\\..\\..\\shared_humanoid\\assets\\T_Regular_Male_Roughness.png",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "eb84ebfc35a66a7851b41e174006dcfa771ab8b57596a0f7fc52d23c0fe91474"
+        },
+        {
+          "node": "Image Texture.002",
+          "image": "T_Regular_Male_Normal",
+          "filepath": "//..\\..\\..\\..\\..\\shared_humanoid\\assets\\T_Regular_Male_Normal.png",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "48944a7dde890137c352fc3515fb164ea2a22f2a6af8bebcf816f82c4d1ebabf"
+        }
+      ]
+    },
+    "Plain pewter buckle": {
+      "signature": "59fe6e0e01c2ea17aeb4b72afd8bfaa5dfde635f6c1f5295882b0d030e7020cd",
+      "images": []
+    },
+    "defaultMat": {
+      "signature": "712a24107a2b10c2189c63a407968bb52db386742294b5b92b66907d137fad20",
+      "images": [
+        {
+          "node": "Image Texture",
+          "image": "horse",
+          "filepath": "",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1"
+        },
+        {
+          "node": "Image Texture.001",
+          "image": "Image_1",
+          "filepath": "",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "c1378623ede57b84b8cefcf2b512da6009172a64394a3f6bd7a5624e259920c1"
+        },
+        {
+          "node": "Image Texture.002",
+          "image": "Image",
+          "filepath": "",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "37c700fbc7633d0b4e2c55f5a34188c965d00dec8cf321459b7569ab06942718"
+        }
+      ]
+    },
+    "Material": {
+      "signature": "0b194b5d2c06fc6395f072d1aefba626035cc969f087f3257dc596ea2e1c8a39",
+      "images": [
+        {
+          "node": "Image Texture",
+          "image": "horse",
+          "filepath": "",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1"
+        }
+      ]
+    },
+    "Material.001": {
+      "signature": "0b194b5d2c06fc6395f072d1aefba626035cc969f087f3257dc596ea2e1c8a39",
+      "images": [
+        {
+          "node": "Image Texture",
+          "image": "horse",
+          "filepath": "",
+          "source": "FILE",
+          "size": [
+            1024,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "a7c9bb1420bd0d9cbf917a8d2b11095d183da2c628d44eb09d8d6bbd1912aab1"
+        }
+      ]
+    },
+    "recurve_bow_bow_wood": {
+      "signature": "0d12beac6ce1bfadbbe2f21282ec0a233aa9a65ce7091829bc1ba060051388ab",
+      "images": []
+    },
+    "recurve_bow_grip_leather": {
+      "signature": "d70ab4331b4a32c233e882926c77b1276421708a7aff5b6cef484e4f8e64a19f",
+      "images": []
+    },
+    "recurve_bow_cord": {
+      "signature": "ce97f0cd82d8e03b47df240e9573d2f7cb56a9262783497e96382174b7c3310b",
+      "images": []
+    },
+    "BR_R12_QuiverLeather": {
+      "signature": "048f27ceb8ffe3cf2dfa1ecab3f8e8e9f61f299bc4273f0dc60873f35984a53d",
+      "images": []
+    },
+    "br_feather": {
+      "signature": null,
+      "images": []
+    },
+    "br_wood": {
+      "signature": null,
+      "images": []
+    },
+    "BR_R12_QuiverLining": {
+      "signature": "08e07ae7d6c9c369bacd1b94b8b821d7650a7a18747bd92546dcd060c006d883",
+      "images": []
+    },
+    "br_leather": {
+      "signature": null,
+      "images": []
+    },
+    "br_felt": {
+      "signature": null,
+      "images": []
+    },
+    "br_iron": {
+      "signature": null,
+      "images": []
+    },
+    "BR_R29_Pattern_Blanket_Team": {
+      "signature": "6cc1aa083381f82721b41307d18ea3073262c8a79f71b7a7a373cee1bcfa119a",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "BR_R11_Saddle_Leather": {
+      "signature": "cbec321235867bcbabfa68c76e5287ac88f74f105a63ed3cc7411b29c97863b7",
+      "images": []
+    },
+    "br_string": {
+      "signature": null,
+      "images": []
+    },
+    "BR_R30_Team_Leather": {
+      "signature": "a45176f13e0de488d3e956384d38d8ac8dd843a94d9d1d38c3e352b78c98158e",
+      "images": []
+    },
+    "BR_R30_Buckle_Brass": {
+      "signature": "9d6f947cf883022a9f72435631329758b49198582f599d314c9626160cf5d70d",
+      "images": []
+    },
+    "BR_R30_Rein_Leather": {
+      "signature": "a45176f13e0de488d3e956384d38d8ac8dd843a94d9d1d38c3e352b78c98158e",
+      "images": []
+    },
+    "Warrior_Tunic": {
+      "signature": "7bc3e0735b4c911ec8ab6738b09bfc4cc58466127b4aff9ae14ae587dc7e596b",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Head": {
+      "signature": "861b30d68a2d9200f824116ab43290c5311e6d4f00818a0cd54abb975dea1372",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Mail": {
+      "signature": "a3e6dd9f0bbffcb22ba32a331d44718b63f4d286c282857a2839acfde01ec524",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Eye": {
+      "signature": "5f905d9d62bac28ac2c6d2fe2c55be49bfce09aac2dbd4549b33f9f5dc79304e",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Helmet": {
+      "signature": "8036175745f5266ec9bc4744b87608acf4ba5ab3158702633f852f0dd0b2003c",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Trousers": {
+      "signature": "2ce8ed3fdc2f96b5372d921840623b7e5112f78bbd9074ad3bb3b767ddc4dd7e",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Belt": {
+      "signature": "cc357b9bb62c8d5f4e54d7d735482437f4ea1f1ba1086971bb7135a97d941732",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Harness": {
+      "signature": "544aed3b9d03c1c6a6914ff2ca858e34f2e1d12ed75a13e313deb7fd416495dc",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Boot": {
+      "signature": "57c84c2ff135fb33b5bb1c1df0d607d61a3a6e039a0ca62ef8660343d6c281c7",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Wraps": {
+      "signature": "07312aa0b7ef163483b60fd125d7b9b1eaf9674f15bf404abc251feaf5784f0e",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Hood": {
+      "signature": "1a5ca70b5ea83f30955882b0e931572e032749e2b34f6e432f3dd9902ca968ea",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Shoulder": {
+      "signature": "9e1f74088deca5e2a17bacb314fcfae175850e327a36045eba6a3d63933b8bd0",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Buckle": {
+      "signature": "c0826f0e89f12676107acc56fe063f3af31924c0dbece98eac41d1ab0693ffb4",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Bracer": {
+      "signature": "57b26cc9a033465887dcecdd83301b93ab5ad035e6108857eb161a7796414c38",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Beard": {
+      "signature": "d9607856c27d8512f6fcc20bff0f9b296e4b94139e6a58c9f704c3dfaf93e097",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Warrior_Strips": {
+      "signature": "9e1f74088deca5e2a17bacb314fcfae175850e327a36045eba6a3d63933b8bd0",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "BR_R29_Padded_Torso_Team": {
+      "signature": "b30e77ff4410d27d7876332ae0e24aae4a234c1d114b172ff8098180deb89a83",
+      "images": [
+        {
+          "node": "Warrior_Original_base",
+          "image": "WarriorbaseColor.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseColor.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_normal",
+          "image": "WarriorNORMAL.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorNORMAL.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        },
+        {
+          "node": "Warrior_Original_rmao",
+          "image": "WarriorbaseRMAO.png",
+          "filepath": "art/border_rider_warrior/_source/textures/Textures/Warrior/4K/WarriorbaseRMAO.png",
+          "source": "FILE",
+          "size": [
+            4096,
+            4096
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": null
+        }
+      ]
+    },
+    "Sentinel_Alt_Round_R8_Source_Material": {
+      "signature": "db1196fdc3107828c1fa7f89f6a64d103395c618aeaf3e2ff6d96378c5d0176d",
+      "images": [
+        {
+          "node": "Image Texture",
+          "image": "Viking_Shield_1_BaseColor.png",
+          "filepath": "//..\\..\\..\\..\\..\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_BaseColor.png",
+          "source": "FILE",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "346db2fd306dcf830c1a0412873f4b215559998deb094433c8fe366a92024d1d"
+        },
+        {
+          "node": "Image Texture.001",
+          "image": "Viking_Shield_1_Metallic.png",
+          "filepath": "//..\\..\\..\\..\\..\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Metallic.png",
+          "source": "FILE",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "f5a95f77ab2c7a06bfe697e5760ad76a2e3885bf64e6c39fa701cc1d6de83d01"
+        },
+        {
+          "node": "Image Texture.002",
+          "image": "Viking_Shield_1_Roughness.png",
+          "filepath": "//..\\..\\..\\..\\..\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_Roughness.png",
+          "source": "FILE",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "a4d2eaf87d828e8b20d95df28bbad054dd3c47107139d2ef60d9841f490a3195"
+        },
+        {
+          "node": "Image Texture.003",
+          "image": "Viking_Shield_1_NormalOpenGL.png",
+          "filepath": "//..\\..\\..\\..\\..\\sentinel\\round_shield_r8\\_source\\2k\\Viking_Shield_1_NormalOpenGL.png",
+          "source": "FILE",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed_sha256": "9701b3902895e269373e17477042d48ee54c001a92cb323f3e15957944201078"
+        }
+      ]
+    },
+    "Sentinel_Shield_Team_Paint_R9.001": {
+      "signature": "194df0911d631b01b447a51906c2bc52c209713a3cb4d00bcd60060418dfe0a0",
+      "images": []
+    },
+    "Sentinel_Shield_Pattern_R11.001": {
+      "signature": "09ce3912326a6269e1616a628d26a1f14be1bdf01a751f88555bf78c57e8d6cc",
+      "images": [
+        {
+          "node": "Original_Hoplite_Chi_Rho",
+          "image": "Original_Hoplite_Chi_Rho",
+          "filepath": "art/sentinel/shield_patterns_r11/_source/Red_Chi_Rho_sign.png",
+          "source": "FILE",
+          "size": [
+            2000,
+            2000
+          ],
+          "colorspace": "sRGB",
+          "packed_sha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1"
+        }
+      ]
+    }
+  },
+  "material_check": "display slot is the identical bpy.data datablock as the source object effective slot (evaluated .original and original slots); polygon material indices equal",
+  "source_uvs_and_material_datablocks_preserved": true,
+  "wind": 0,
+  "turbulence": 0,
+  "visual_acceptance": false,
+  "author_review": "pending",
+  "installed": false
+}

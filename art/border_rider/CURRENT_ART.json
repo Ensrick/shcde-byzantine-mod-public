@@ -1,9 +1,20 @@
 {
   "date": "2026-10-07",
+  "medium_stab_r120": {
+    "review": "art/border_rider/review/medium_stab_r120/README.md",
+    "cape_review": "art/border_rider/review/cape_medium_r120/README.md",
+    "state": "PROPOSED; raised near-level medium thrust; author review pending, not exported or installed",
+    "forward_stroke_m": 0.6536348462104797,
+    "shaft_pitch_range_deg": [-0.67612032291509, 0.1705303585126422],
+    "saved_motion_audit": "art/border_rider/review/medium_stab_r120/saved_motion_audit.json",
+    "authority": "Author correction 2026-10-07: That is too low for a medium attack",
+    "protected": "Approved R117/R118, original fists, joint bounds, seated lower body, round shield and materials",
+    "installed": false
+  },
   "middle_low_stab_r119": {
     "review": "art/border_rider/review/middle_low_stab_r119/README.md",
     "cape_review": "art/border_rider/review/cape_middle_r119/README.md",
-    "state": "PROPOSED; new author review pending; not exported or installed",
+    "state": "REJECTED for medium: author says too low; retained as an unapproved low-target candidate, not exported or installed",
     "authority": "Author authorized target-height melee continuation on 2026-10-07",
     "protected": "R117/R118, original fists, joint bounds, seated lower body, round shield and existing materials",
     "forward_stroke_m": 0.6128446012735367,
