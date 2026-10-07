@@ -1,7 +1,14 @@
 {
   "sha256": "1fa08cc886aaac6be6c96f7f87b0d767b364479846c768991510945ae45a40d0",
-  "state": "PROPOSED",
-  "author_review": "pending",
+  "state": "REJECTED",
+  "author_review": {
+    "state": "REJECTED",
+    "date": "2026-10-07",
+    "author_quote": "Still seems like the point at which he holds the javelns has changed, one isn't even in his hand. Was it always messed up?",
+    "sha256": "1fa08cc886aaac6be6c96f7f87b0d767b364479846c768991510945ae45a40d0",
+    "review_commit": "22270387",
+    "reason": "Original source assembly also misplaces actual shaft geometry. Object-origin preservation did not establish grasp. R105 measures actual wood axes and corrects rigid mounts only."
+  },
   "visual_inspection": "All 312 phases / four complete material views inspected through 40 sheets and eight mosaics. Compare original R85, rejected R103 and restored R104 grip close-ups; R104 restores original left-arm carry, shield on forearm and original spare axes. Final shaft-floor adjustment is axial only; inspected final close-up. Head/body slow look-around retained. Author review remains required.",
   "gif_verification": "78 decoded phases per angle and 6500 ms loop timing verified against composited pixels. Native game timing separate.",
   "renderer": "Cycles CPU, original sprite-config lighting, 512x512 six samples; close-up 640x640 twelve samples.",

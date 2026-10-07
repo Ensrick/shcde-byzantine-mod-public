@@ -246,3 +246,4 @@ compiled methods / 165 types and other installed troop/plugin assets preserved.
 R51/R53 source approvals retained; current native melee/live movement review
 pending. Four supplied strike recordings are copied for listening, not deployed.
 Receipt: art/sentinel/game_ready_r67/install_receipt.json. No game launched.
+| 2026-10-07 | Sol (Codex, Vanguard chat) | ~~Correct spare shaft placement in original palm R105~~ | art/vanguard/animation_review/javelin_palm_r105/, javelin_grip_r104/, APPROVALS.md, CURRENT_REVIEW.json, GAME_STATE_CHECKLIST.md | R104 REJECTED; R85/R101/R102/R104 share actual shaft offset defect. R105 PROPOSED: only two spare translations, original body/arm/wrist/fingers/shield/angles unchanged; 313 saved poses and 312 rendered phases / four views plus six same-camera grip images checked; author review pending, no export/install. Walk/sprint grip correction queued after verdict |

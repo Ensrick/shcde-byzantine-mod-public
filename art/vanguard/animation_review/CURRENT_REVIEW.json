@@ -3404,7 +3404,7 @@
     "body_source": "relaxed_idle_review",
     "appearance_source": "javelin_sprint_r102",
     "grip_source": "shield_wrist_r85/manifest.json, frame 1",
-    "status": "PROPOSED corrected javelin relaxed idle; original approved left-arm assembly and shaft axes preserved, shield forearm-mounted; complete saved checks and material review ready; author review pending; no export/install.",
+    "status": "REJECTED",
     "author_review": "pending",
     "checks": "javelin_grip_r104/saved_checks.json",
     "media_review": "javelin_grip_r104/media_review.json",
@@ -3416,6 +3416,30 @@
     ],
     "grip_proof": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\grip_proof\\restored_r104.png",
     "installed_in_game": false,
-    "native_export_migration_done": false
+    "native_export_migration_done": false,
+    "author_quote": "Still seems like the point at which he holds the javelns has changed, one isn't even in his hand. Was it always messed up?",
+    "rejection": "javelin_grip_r104/rejection.json"
+  },
+  "javelin_relaxed_idle_r105": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+    "sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "kit": "javelin3",
+    "manifest": "javelin_palm_r105/manifest.json",
+    "baseline": "javelin_relaxed_idle_r104 (REJECTED)",
+    "status": "PROPOSED corrected spare palm placement; saved checks and four-view complete material review ready; author review pending; no export/install.",
+    "author_review": "pending",
+    "checks": "javelin_palm_r105/saved_checks.json",
+    "media_review": "javelin_palm_r105/media_review.json",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\review\\vanguard_javelin3_relaxed_idle_front_quarter_r105.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\review\\vanguard_javelin3_relaxed_idle_side_r105.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\review\\vanguard_javelin3_relaxed_idle_sword_side_r105.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\review\\vanguard_javelin3_relaxed_idle_rear_quarter_r105.gif"
+    ],
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "follow_up": "After author review, apply spare translations to R101/R102 and reduced-count kits, recheck complete actions."
   }
 }

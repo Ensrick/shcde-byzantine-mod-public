@@ -1,5 +1,9 @@
 # Vanguard R104 — corrected javelin-equipped relaxed idle
 
+**REJECTED by the author:** one spare remains outside the curled hand. See
+`rejection.json` and `../javelin_palm_r105/README.md`. Original source preservation
+did not certify grip geometry; the original R85 fitting shares this defect.
+
 The author rejected R103's shield arm/javelin grip. See `changes.md` and
 `../javelin_idle_r103/rejection.json`. Never treat its previous zero intersection
 report as approval of the carry position.
@@ -73,4 +77,5 @@ before clearance search; do not rotate gear into a different grasp merely to
 obtain a zero-intersection report. Numerical checks and visual inspection still
 require the author's verdict.
 
-State: **PROPOSED** correction; author review pending. No export/install.
+State: **REJECTED**. Saved scenes and previous checks retained as diagnostic
+history. No export/install.
