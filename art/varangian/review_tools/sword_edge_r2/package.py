@@ -1,0 +1,23 @@
+import json, sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+ROOT=Path(__file__).absolute().parents[4];OUT=ROOT/'art/varangian/review/sword_edge_r2'
+records={}
+for folder in (OUT/'frames').iterdir():
+    files=sorted(folder.glob('*.png'))
+    if not files:continue
+    if folder.name in ('quarter','side','game') and len(files)!=25:continue
+    frames=[]
+    for f in files:
+        im=Image.open(f).convert('RGBA');bg=Image.new('RGBA',im.size,(42,45,48,255));bg.alpha_composite(im)
+        im=bg.convert('RGB');ImageDraw.Draw(im).text((8,8),f'{folder.name}  {int(f.stem)-24}',fill='white');frames.append(im)
+    w,h=frames[0].size;sheet=Image.new('RGB',(w*5,h*((len(frames)+4)//5)),(42,45,48))
+    for i,im in enumerate(frames):sheet.paste(im,(i%5*w,i//5*h))
+    sheet.save(OUT/f'{folder.name}_phases.jpg',quality=90)
+    if len(frames)>3:
+        durations=[60 if i%3==1 else 70 for i in range(len(frames)-1)]+[100]
+        frames[0].save(OUT/f'varangian_sword_edge_{folder.name}_r2.gif',save_all=True,append_images=frames[1:],duration=durations,loop=0,optimize=True)
+        decoded=Image.open(OUT/f'varangian_sword_edge_{folder.name}_r2.gif')
+        records[folder.name]={'frames':decoded.n_frames,'duration_ms':sum((decoded.seek(i) or decoded.info['duration']) for i in range(decoded.n_frames))}
+(OUT/'media_receipt.json').write_text(json.dumps(records,indent=2))
+print(records)
