@@ -78,3 +78,13 @@ The right elbow extension now occurs during descent. Fist-to-helmet proximity
 and steeper shaft remain author review points; soil/pry/load/deposit follows.
 R21's full body bank is quarantined for new transfers; no approved shared dig
 exists yet. Installed B4 and all historical R10-R21 files remain unchanged.
+
+2026-10-07, R23 stronger drive: the author acknowledged R22's general motion but
+requested more shoulder/elbow movement and deeper insertion. Read
+actions/dig_deep_drive_r23/README.md and actions/DIG_CURRENT.json. R23 is a
+PROPOSED stronger fixed-grip contact/deep-drive/empty-lift study; both complete
+approved p14 contacts, fingers and wide stations stay unchanged. Ordinary
+clavicle/shoulder/elbow accommodation uses original limbs and bounds. Soil marker
+is render-only context; actual load/pry/deposit and the approved shared full dig
+remain pending. R22 acknowledgment is limited to general motion, not full action
+approval. Preserve R10-R22 history and installed B4.

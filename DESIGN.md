@@ -880,3 +880,24 @@ the arm motion right". A natural left-hand slide toward the upper hand may be
 considered later if necessary. R22 is a proposed empty-shovel study; it is not
 approval of the arm motion, shaft angle, soil cycle or shared bank. Game B4 stays
 installed until a completed digging motion is reviewed and exported.
+
+### Hoplite dig R23 deeper drive (2026-10-07, Codex)
+
+State: **PROPOSED**. Author on R22: "You got the general motion right, but that's
+too gentle and not enough movement. You can move the shoulder joints and elbow
+joints to allow him to really stick that shovel in deep". This acknowledges the
+general direction only; a stronger amplitude was requested, not full digging
+approval. The new R23 study extends the right elbow from137.91 to95.95 degrees,
+including14.17 degrees through the final14.5cm blade descent. The blade tip
+reaches12cm below ground; the shoulders and supporting body accommodate the
+unchanged full p14 hand contacts, fingers, original limbs and wide stations.
+
+All325 reopened full/half samples pass the original joint/grip/asset/feet gates.
+All163 native frames have zero right-arm/armor or shield and left-arm/shield
+crossings; inherited source/adjacent seam contacts remain in preparation and
+recovery. All164 main render images plus30 shield-hidden diagnostic images were
+visually reviewed; this does not prove buried clearance or author acceptance.
+See `art/hoplite/actions/dig_deep_drive_r23/README.md` and the portable manifest
+under `art/hoplite/review/dig_deep_drive_r23/`. The soil marker is render-only;
+actual pry/load/deposit, the approved shared full dig bank and game export remain
+pending. R21 remains quarantined; installed B4 is unchanged.
