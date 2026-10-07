@@ -1,0 +1,171 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "scope": "Standing angle diagnosis; no completed mounting correction",
+  "selected_action": null,
+  "source_sha256": "7e42ff70cf592640a825cbbe2222517f2a139585bf466fc8f14bf5e95965d635",
+  "standing_sha256": "0225670a38d15b4764506618b2eeccde210908f0ec43acee6f32ca2d5e6ec0c0",
+  "source_checkpoint_commit": "3a2e16b01add7940b908a181d0efc0845f1c4ca0",
+  "prior_case_verdict": "R25 F rejected by author",
+  "candidate_sha256": {
+    "trial-a": "173ec8c00309fc928b9ccf2a28d336b61296a49eace1d151d5803850d1863ee6",
+    "trial-b": "27e3c264a3c861c3b068d99850d7d5292ea7b09d538c47ffe5b5942edd072392",
+    "trial-c2": "7676decbb87753626e6ee28d389a36abb52a4a3fda472c91e4e7412c163ed205"
+  },
+  "direct_angle_trial": {
+    "preserved": {
+      "meshes": 196,
+      "actions": 48,
+      "packed_images": 47,
+      "rest_bones": 78,
+      "other_object_basis_and_parent_records": 218
+    },
+    "half_frame_samples": 287,
+    "all_pose_max_matrix_error": 0.0,
+    "standing_angle_max_matrix_error": 0.0,
+    "carrier_frame_max_matrix_error": 1.0058283805847168e-06,
+    "minimum_sheath_z_m": 0.030457086861133575,
+    "contact_gate": "FAIL",
+    "increased_contact_records": 32
+  },
+  "trial_b": {
+    "contact_gate": "FAIL",
+    "samples": 36,
+    "contact_transform_max_error": 1.1682510375976562e-05,
+    "finger_basis_max_error": 1.7881393432617188e-07
+  },
+  "trial_c": "Native-length fitting rejected without torso compensation; no saved candidate",
+  "trial_c2": {
+    "contact_gate": "FAIL",
+    "phase_samples": 26,
+    "phases_with_contacts": [
+      42,
+      48,
+      54,
+      60,
+      89
+    ],
+    "full_motion_rendered": false
+  },
+  "renderer": "Cycles CPU endpoint diagnostic",
+  "samples": 16,
+  "palette_sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Standing_Angle_Transfer_R26.png",
+      "sha256": "0c94ce0f8a181f04fc0920658c8db481beb074d56b9b70d074730dd9b5a7e19e",
+      "bytes": 505387
+    }
+  ],
+  "receipts": [
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-belt-r26/trial-a/build.json",
+      "sha256": "85a7fe58393501817fd8dd75f69d37672cf1698886504261433c2ea0f53b2232"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-belt-r26/trial-a/audit.json",
+      "sha256": "28d940a81b2a2ad3a8cdce2a3324eb5078b26eea57e5f3734debd0ab6a33f7f5"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-belt-r26/trial-b/check.json",
+      "sha256": "e268de81860f33a454de475154fe25feb21c9ee25ac3d10138218462f2439217"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-belt-r26/trial-c2/motion.json",
+      "sha256": "b0a1afa3bbce54ca66b9bc439ebc289ec79d2712265ce395d237e1f27e934d6c"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-belt-r26/suspension-screen-c2.json",
+      "sha256": "f40f750f0d0cc125cf7d66372d8dabfb28f6d3d502efd15f1f10453849783d4f"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-belt-r26/angle-proof3/proof.json",
+      "sha256": "22c2e71bde1bfc390c88f6ec3a1a98af867795c568534abe403a90bf74d48539"
+    }
+  ],
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/arm_screen.py",
+      "sha256": "fd2cf324a7d086561e81a2077916f4d0c0ace8d6abee33f57b22b058d767c2ed"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/build.py",
+      "sha256": "b415a025fd7053e6bffef3d1d95a20ea689eb7afd789706aa4459f76202c5590"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/changes.md",
+      "sha256": "9f259929ac6b3435aba1afe6c69c9ef56f497a3ae03225ff399e26d0b9cd0946"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/check.py",
+      "sha256": "2931925275cc65b6bf7ca29be5177413e934819a0e6b09e5e4fd8918a7b82e5b"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/compose_proof.py",
+      "sha256": "c89b988140788bec6566e8210fcf8f5b0359391988496e8c8ec3b53f1cc49ef3"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/controls_b.json",
+      "sha256": "fc898d86a4ddd9beacdb70ee7ea555a1d9b444fea0cb978baae705c72ceae65a"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/controls_c.json",
+      "sha256": "8fe70ecad4695761b28f93972ead3d5dfb28f8f81dca717ca0f525f4a96c17f8"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/DESIGN.md",
+      "sha256": "dc891f2debdf9e6d9a87a7450e3f7e8046a3eccb4ba5121e9031bffd2c71cea3"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/diagnose.py",
+      "sha256": "10b64fd351cdd2b53a9f8c12d44b66c3f3b27f2bca863a85af5f79ff4a11b92e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/motion_fit.py",
+      "sha256": "e8a53c70694250688b77b41ca54d44951435ee4dd4877fae6f04846ed72f3595"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/proof.py",
+      "sha256": "34ca8b0be75b88eaa91ab6db416f65c42b754df6c993fd90f93f657ca93cdf7c"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/README.md",
+      "sha256": "591685e6c961ffd68bea697b8d5f088ead47b19fe3445bb618c108b6b0c183c7"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/record.py",
+      "sha256": "66eb904618460e03017aa2537052216377bdf3eec174e64f6d4165d76837dd60"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/suspension_screen.py",
+      "sha256": "771510c9b2ad0ba1a4c725289361ba5ac6d9b21452229eaf718c738fda9a4d19"
+    }
+  ],
+  "verdict": null,
+  "limitations": [
+    "No action authority selected; endpoint comparison does not certify mounting",
+    "Surface crossings do not establish continuous or volumetric clearance",
+    "No new modeled suspension straps, full cloth certification, dismount, export or installation"
+  ]
+}

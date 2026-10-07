@@ -1,6 +1,11 @@
 # Standing-Relative Belt Sword R25
 
-State: PROPOSED. This is one mounted equipment correction, not an approval of the
+State: PROPOSED, author verdict REJECTED (2026-10-07). The author rejected the
+forward displacement and requires correct fitting during mounting, not just at
+the seated endpoint. F is not an authority for the next action. R26 records the
+standing-angle diagnosis and failed clearance trials separately.
+
+This is one mounted equipment correction, not an approval of the
 complete mounting action, cloth, dismount or game sprites. R24 L remains the
 motion/appearance authority; standing R10 supplies only the requested hip-relative
 long-scabbard orientation. DESIGN.md records the author's words and exact sources.

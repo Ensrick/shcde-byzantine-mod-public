@@ -192,7 +192,7 @@ Format: `| date | session | subject | paths | state |`
 
 | 2026-10-07 | Sol (Border Rider chat) | ~~Raise medium thrust R120~~ | art/border_rider/candidates/shared_mount/*r120.py, review/medium_stab_r120/, review/cape_medium_r120/, own tracking entries | CLOSED; R119 rejected for medium; R120 near-level shaft, 65 cm reach, original fists/native guards preserved; fresh motion/cloth audits and complete seven-view video; pending author review, no export/install |
 
-| 2026-10-07 | Sol (Codex, Hospitaller chat) | ~~Mounted Crusader R25 standing-relative belt sword angle~~ | art/hospitaller/mount_belt_r25/, WORK_LOG.md own row | PROPOSED F; standing angle exact, rigid hip fitting max1.10e-6 at287 phases, all pose differences0;196 meshes/48 actions/47 images/78 bones preserved, seated assembly crossings0; climb/pickup sword contacts unresolved, no dismount/sprites/install |
+| 2026-10-07 | Sol (Codex, Hospitaller chat) | ~~Mounted Crusader R25 standing-relative belt sword angle~~ | art/hospitaller/mount_belt_r25/, WORK_LOG.md own row | Author REJECTED F: forward displacement and unresolved mounting fit; historic287-phase pose preservation and seated crossings0 did not establish a correct action; see R26 diagnostic, no dismount/sprites/install |
 
 | 2026-10-07 | Sol (Codex, Vanguard chat) | ~~Complete javelin disease copy and equipped walk review~~ | art/vanguard/animation_review/death_disease_r100/, javelin_walk_r101/, APPROVALS.md, CURRENT_REVIEW.json | Sword disease 3D-APPROVED a8cedde6; equipped walk PROPOSED 42c0d1be, all four views and 161 samples checked; javelin disease PROPOSED, preservation audit and three full views checked; author review pending, no export/install |
 
@@ -209,3 +209,5 @@ Format: `| date | session | subject | paths | state |`
 2026-10-07 CLAIM: Codex Sentinel R66 staged animation export/wiring - art/sentinel/game_ready_r66, R65 approval, own Sentinel ledgers, narrow Sentinel carrier runtime/tests and additive DESIGN/WORK_LOG sections. Approved sources only; visible stationary dig/fill placeholder; preserve all other chats and never launch game.
 
 | Sol 2026-10-07 | ~~Border Rider bow case R122~~ | art/border_rider/candidates/shared_mount/*r122*, review/bow_case_r122 | PROPOSED: seven scenes;657 preserved poses, five live actions clear, grounded final deaths; transient collapse contacts disclosed. Native review complete; no export/install. |
+
+| 2026-10-07 | Sol (Codex, Hospitaller chat) | ~~Standing-relative mounting belt R26 diagnosis~~ | art/hospitaller/mount_belt_r26/, WORK_LOG.md own rows, R25 verdict | PROPOSED diagnostic only; standing rotation transferred exactly, A preserves196 meshes/48 actions/47 images/78 bones and all287 sampled poses, attachment drift1.01e-6; mounting contacts still FAIL, no action selected; CPU Cycles endpoint comparison in Downloads, no game/export/install |

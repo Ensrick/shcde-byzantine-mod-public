@@ -43,7 +43,7 @@
     {
       "path_base": "repo",
       "path": "art/hospitaller/mount_belt_r25/README.md",
-      "sha256": "162df8accf1db127d00b55571a540c8d00e4dbd0219b63ed7967d8bd7ca66dfc"
+      "sha256": "3513e792175a2ed8ef56e6d30480f19fbee0295327755f10c9070b977f13cbea"
     },
     {
       "path_base": "repo",
@@ -849,7 +849,14 @@
     }
   ],
   "visual_review": "Complete encoded four-angle motion and matched seated belt before/after inspected; author review pending",
-  "verdict": null,
+  "verdict": {
+    "state": "REJECTED",
+    "date": "2026-10-07",
+    "author_words": "That's not quite right, and it has to be correct while mounting too",
+    "followup": "You have the original angle, from when he's standing why can't you translate that to riding?",
+    "next_case": "art/hospitaller/mount_belt_r26/",
+    "authority": "No promotion of R25 F"
+  },
   "deferred": [
     "Author review",
     "Climb/pickup sword intersections introduced by the new fitting",
