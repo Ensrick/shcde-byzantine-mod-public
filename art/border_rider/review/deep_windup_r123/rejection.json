@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-07",
+  "state": "REJECTED",
+  "active": false,
+  "author_words": "That's wrong, undo that change. Go back and reread the instructions.",
+  "rejected_commit": "149e9642",
+  "candidate_sha256": "ea021dff1d1e5171d1e59693708949da5d23232242478c044ff4e3add313c91e",
+  "restore_to_commit": "6398ec63",
+  "restored_review_inputs": [
+    {
+      "action": "jab_r117",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/jab_r117_horse_cased_r122.blend",
+      "candidate_sha256": "5af0f2240714ad3eb1ac8a2dfdd14dd7fc03e1a8340dde103d44800c609a4b49",
+      "receipt": "art/border_rider/review/bow_case_r122/jab_r117_receipt.json"
+    },
+    {
+      "action": "stab_r118",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/stab_r118_horse_cased_r122.blend",
+      "candidate_sha256": "dd241d32e0197a6307968c91d0268f3a96a41b59a8cb8c2898ed7c4b5c2cb762",
+      "receipt": "art/border_rider/review/bow_case_r122/stab_r118_receipt.json"
+    },
+    {
+      "action": "medium_r120",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/medium_r120_horse_cased_r122.blend",
+      "candidate_sha256": "55662aff2ae1554a6b51e4105773ae910de794e26465aced33296fd46a40eaa0",
+      "receipt": "art/border_rider/review/bow_case_r122/medium_r120_receipt.json"
+    },
+    {
+      "action": "high_r121",
+      "candidate": "art/border_rider/review/bow_case_r122/_work/high_r121_horse_cased_r122.blend",
+      "candidate_sha256": "091d561132b2dccb0bed2d2683138affbd0d88d27b8c584b2f448ec4fd405788",
+      "receipt": "art/border_rider/review/bow_case_r122/high_r121_receipt.json"
+    }
+  ],
+  "interpretation_error": "Added a 45-degree outward spear sweep, separate alignment phase and longer cycle instead of limiting correction to deeper rearward hand draw with small shoulder rotation in the existing thrust. This is the agents diagnosis, not additional wording from the author.",
+  "original_request": "All spear attacks need more pullback before the stab; rotate shoulders a bit, pull right hand all the way behind waist, then really thrust.",
+  "future_scope": "Original fist/grasp and human elbow/shoulder mechanics must stay intact. Return to the pre-R123 action; do not reuse the rejected sideways sweep or staged aiming as the accepted procedure. Original pullback correction remains open; no replacement attempted in this withdrawal.",
+  "sprite_exported": false,
+  "installed": false
+}

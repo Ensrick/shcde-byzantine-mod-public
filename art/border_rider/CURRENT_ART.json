@@ -1,15 +1,50 @@
 {
   "date": "2026-10-07",
+  "current_melee_review_baseline": {
+    "baseline_commit": "6398ec63",
+    "state": "Restored pre-R123 review inputs; original thrust motion and R122 horse-mounted bow case retained",
+    "actions": [
+      {
+        "action": "jab_r117",
+        "candidate": "art/border_rider/review/bow_case_r122/_work/jab_r117_horse_cased_r122.blend",
+        "candidate_sha256": "5af0f2240714ad3eb1ac8a2dfdd14dd7fc03e1a8340dde103d44800c609a4b49",
+        "receipt": "art/border_rider/review/bow_case_r122/jab_r117_receipt.json"
+      },
+      {
+        "action": "stab_r118",
+        "candidate": "art/border_rider/review/bow_case_r122/_work/stab_r118_horse_cased_r122.blend",
+        "candidate_sha256": "dd241d32e0197a6307968c91d0268f3a96a41b59a8cb8c2898ed7c4b5c2cb762",
+        "receipt": "art/border_rider/review/bow_case_r122/stab_r118_receipt.json"
+      },
+      {
+        "action": "medium_r120",
+        "candidate": "art/border_rider/review/bow_case_r122/_work/medium_r120_horse_cased_r122.blend",
+        "candidate_sha256": "55662aff2ae1554a6b51e4105773ae910de794e26465aced33296fd46a40eaa0",
+        "receipt": "art/border_rider/review/bow_case_r122/medium_r120_receipt.json"
+      },
+      {
+        "action": "high_r121",
+        "candidate": "art/border_rider/review/bow_case_r122/_work/high_r121_horse_cased_r122.blend",
+        "candidate_sha256": "091d561132b2dccb0bed2d2683138affbd0d88d27b8c584b2f448ec4fd405788",
+        "receipt": "art/border_rider/review/bow_case_r122/high_r121_receipt.json"
+      }
+    ],
+    "rejected_candidate": "art/border_rider/review/deep_windup_r123/rejection.json",
+    "windup_request": "Still unresolved; deeper rearward draw with modest shoulder rotation, no adoption of rejected R123 sweep/alignment",
+    "installed": false
+  },
   "deep_windup_r123": {
+    "active": false,
+    "verdict": "art/border_rider/review/deep_windup_r123/rejection.json",
     "review": "art/border_rider/review/deep_windup_r123/README.md",
-    "state": "PROPOSED: complete deeper medium thrust; 14.7cm extra pullback, 80.1cm stroke, original fist/native guards preserved; three-angle review ready",
-    "scope": "One complete medium action first; low, downward and high updates await review",
+    "state": "REJECTED and withdrawn: author says wrong, undo and reread; pre-R123 thrusts restored as current review baseline",
+    "scope": "Rejected experiment only; not an export input, not the basis for other attacks",
     "protected": "Original fist, existing native joint bounds, seat/horse, current round shield and horse-mounted Mameluke bow case",
     "installed": false
   },
   "bow_case_r122": {
     "review": "art/border_rider/review/bow_case_r122/README.md",
-    "state": "Shown R122 bow-case fit 3D-APPROVED: Excellent! Next?; unseen actions/death drop remain pending; all attack windups now requested for R123 revision",
+    "state": "Shown R122 bow-case fit 3D-APPROVED: Excellent! Next?; unseen actions/death drop remain pending; deeper windup request remains unresolved after rejected R123; previous attacks retained",
     "angle_above_horizontal_deg": 35,
     "rearward_clearance_adaptation_m": 0.125,
     "attachment": "Actual native horse Torso2 frame, saddle suspension; never rider pelvis, spine or hand",

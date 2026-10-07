@@ -1,7 +1,7 @@
 {
   "schema": "byzantine_review_manifest/1",
   "date": "2026-10-07",
-  "state": "PROPOSED",
+  "state": "REJECTED",
   "baseline_commit": "6398ec63",
   "candidate": "art/border_rider/review/deep_windup_r123/_work/windup_r123_horse_cased_r122.blend",
   "candidate_sha256": "ea021dff1d1e5171d1e59693708949da5d23232242478c044ff4e3add313c91e",
@@ -34,7 +34,7 @@
     "art/border_rider/candidates/shared_mount/render_windup_r123.py": "05c76fb819f85c79224da37e46758d843aaa25790572c162068195bfe2abff99",
     "art/border_rider/candidates/shared_mount/verify_deep_windup_r123.py": "9aee5a12282b8641f32ab66f637db4a8044b38bd437ad278673417aee02a7c0b"
   },
-  "author_review": "pending",
+  "author_review": "rejected",
   "installed": false,
   "gates": [
     {
@@ -76,5 +76,8 @@
       "state": "deferred",
       "scope": "Medium prototype only; other three heights, native events/cadence, final export and user game QA remain"
     }
-  ]
+  ],
+  "active": false,
+  "verdict": "art/border_rider/review/deep_windup_r123/rejection.json",
+  "restored_baseline_commit": "6398ec63"
 }

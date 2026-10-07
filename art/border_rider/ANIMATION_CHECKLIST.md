@@ -181,4 +181,6 @@ shot, loop armour peak 75, other contacts 0; author review pending.
 
 ## R123 deeper windup correction (2026-10-07)
 
-The author accepted the shown R122 bow-case fit with Excellent! Next?, then requested a deeper draw behind the waist with shoulder rotation on ALL spear attacks. Existing attack approvals remain historical; no frozen export yet. First revise one complete medium thrust and review it before carrying the approach across low, downward and high targets. Preserve the original fists and current native guards; do not keep the shaft world-forward during the entire preparation. Re-align before straight delivery. Empty-case bow-action assembly and new death-case review remain separate.
+The author accepted the shown R122 bow-case fit with Excellent! Next?, then requested a deeper draw behind the waist with shoulder rotation on ALL spear attacks. Existing attack approvals remain historical; no frozen export yet. R123 was REJECTED and withdrawn by the author. Pre-R123 thrusts with the R122 cased bow are current again; deeper pullback remains unresolved. The outward sweep and separate alignment phase introduced by R123 must not become the accepted procedure. Preserve original fists and realistic full-arm/shoulder motion. Empty-case bow-action assembly and new death-case review remain separate.
+
+Author verdict: That is wrong, undo that change. Go back and reread the instructions. See review/deep_windup_r123/rejection.json for exact words and restored input hashes.

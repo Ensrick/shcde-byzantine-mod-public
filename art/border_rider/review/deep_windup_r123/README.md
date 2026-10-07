@@ -1,5 +1,7 @@
 # Border Rider R123: deeper medium thrust
 
+> REJECTED AND WITHDRAWN (2026-10-07): the author instructed undo and reread. Pre-R123 attacks are the current baseline; this folder is history only, excluded from export. See rejection.json. Generation-time notes below do not represent current approval.
+
 **PROPOSED; complete action ready for author review. No sprites or installation.**
 
 [Three-angle complete playback](windup_r123_bow_cased.mp4), 75 native frames at 30 fps, repeated three times. Weapon-side and rear-right cameras include the whole spear; the third view uses the sprite camera. [Weapon-side phases](windup_r123_right_weapon_side_cycle.jpg), [rear-right phases](windup_r123_rear_right_cycle.jpg) and [sprite-camera phases](windup_r123_game_cycle.jpg) span preparation, aiming, thrust, hold and complete recovery. Native scene geometry, no AI repainting or pose interpolation.
