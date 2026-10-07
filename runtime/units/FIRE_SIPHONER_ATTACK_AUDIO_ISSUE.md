@@ -51,6 +51,14 @@ has no damage-event subscription, playback API or native sound binding, and that
 every unrelated compiled method/type and installed asset remains unchanged.
 No game launch is part of this work; next-session listening remains author QA.
 
+**Installed 2026-10-07 at 17:18 America/Chicago**, source `496e1e5e`, with 404
+offline checks and zero warnings. Compiled inspection confirms the sound producer
+is absent and preserves 801 unrelated compiled methods / 167 type layouts.
+All unrelated installed assets and other plugins/configs were verified unchanged.
+See [removal receipt](release-receipts/fire-siphoner-0.1.49/install.json) and
+[compiled audit](release-receipts/fire-siphoner-0.1.49/compiled-scope.json).
+No new sound implementation or live game test occurred; the issue stays deferred.
+
 ## Process correction and future reopening
 
 The repository entry-point `AGENTS.md` now makes both this issue and the existing

@@ -2,7 +2,7 @@
 
 ## Fire Siphoner attack audio removal — 2026-10-07
 
-**Prepared: ByzantineUnits 0.1.49; installation receipt controls deployment.**
+**Installed: ByzantineUnits 0.1.49, 2026-10-07 at 17:18 America/Chicago.**
 The author rejects the per-damage-interval cacophony. The custom attack-sound
 producer, damage-event subscription, native sound binding and hit/kill playback
 are removed completely. Only the previously requested visual bash cadence remains;
@@ -11,6 +11,12 @@ Issue [F-03](runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md) records the repe
 failure, existing swap-only policy, mistaken hurt-sound/damage interpretation,
 and entry-point process correction. Sentinel 0.1.48 work and all other installed
 art, audio, voices, configs, flame mechanics and unit sizing are preserved.
+404 offline checks and zero-warning builds passed. The compiled removal audit
+preserved 801 unrelated methods and 167 type layouts and rejects the withdrawn
+Siphoner sound bindings/subscriptions. [Scoped receipt](runtime/units/release-receipts/fire-siphoner-0.1.49/install.json)
+and its compiled report record deployment. The game was not launched; listening
+acceptance awaits the author's next session. Backup:
+`runtime/units/backups/20261007-171840-fire-siphoner-attack-audio-removal`.
 
 ## Previous scoped update — Fire Siphoner, 2026-10-07
 

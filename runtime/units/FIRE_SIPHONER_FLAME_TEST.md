@@ -143,8 +143,9 @@ Logs: `Fire Siphoner combat ready`, `grenade replaced by stream`,
 stream starts, **verified damaging contacts / HP removed**, contacts without
 HP loss, and successful native fire-creation calls. The old 0.1.45 "burn contacts"
 counter counted attempts and is not evidence of damage. New first-contact logs
-include actual HP loss and victim flags; `Fire Siphoner mace accents` counts
-confirmed hit/kill sound requests, not proof that the author heard them.
+include actual HP loss and victim flags. Historical 0.1.46–0.1.48
+`Fire Siphoner mace accents` counts are per-damage sound requests, not audible
+strikes; that producer and log are removed in 0.1.49.
 Live acceptance is pending the author; packaging is not in-game acceptance.
 
 ## Sound-removal release
