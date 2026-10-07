@@ -1,0 +1,124 @@
+"""A full-length cloak for the Lord, simulated as cloth (Claude, 2026-10-06).
+
+Author 2026-10-06: "make the cloak on the lord longer? A full cloak".
+
+blender -b <dressed/Lord_<action>.blend> --python cloak_lord.py -- <out.blend>
+
+- The Varangian's short back mantle is hidden; his approved shoulder drape and clasp stay on top.
+- A new cloak hangs from under the drape across the upper back to mid-calf (HEM_Z). It is built in
+  the action's first pose as a section of a cylinder behind him that clears his body by MARGIN at
+  every height and hangs straight down from the widest point above (so the cloth starts outside
+  every collider), widening round his sides toward the hem.
+- Cloth: Blender's native solver with the Icon Bearer's author-accepted R85W settings (cotton-like
+  mass .3, tension/compression/shear 15, bend .5, damping 5/5/5, bend damping .5, quality 12,
+  collision quality 8, 5 mm object distance, self collision 1.5 mm, body colliders 3 mm outer /
+  1 mm inner, friction .05). Sewn along the neckline only (the top two rows, riding the chest bone
+  spine_03); no shape goals on the hanging cloth.
+- Colliders: the actual animated body pieces (cuirass, belt, cushion, skirt, padded sleeves, body,
+  arms, legs, greaves, shoulder drape).
+- Pre-roll: the simulation starts PREROLL frames before the action; the rig holds the first pose
+  there, so the cloak settles before the action begins.
+- The cache is baked to disk next to the saved scene (blendcache_<name>).
+"""
+import bpy, json, math, sys
+import numpy as np
+from pathlib import Path
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[1] / 'tools')]
+import gear_kit as gk
+
+OUT = Path(sys.argv[sys.argv.index('--') + 1])
+TOP_Z, HEM_Z, MARGIN = 1.36, .30, .04            # metres
+PHI_TOP, PHI_HEM = 62.0, 100.0                    # half-angle round the back, degrees
+ROWS, COLS, PREROLL = 44, 33, 40
+sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
+# The shoulder piece that is on show: the approved drape, or in the deaths the Varangian's own
+# physics shoulder wrap (there the drape is hidden and parked; as a collider it held the cloak up).
+SHOULDER = next(n for n in ('Broad shoulder drape and clasp fronts', 'R2 physical cloak | Shoulder wrap')
+                if n in bpy.data.objects and not bpy.data.objects[n].hide_render)
+COLLIDERS = ['Lord_R14_Lamellar_Torso', 'Lord_R14_Belt', 'Lord_R14_Waist_Cushion', 'Lord_R12_Articulated_Lamellar_Skirt',
+             'Varangian_Armour_Torso', 'Male_Peasant_Body', 'Male_Peasant_Arms', 'Male_Peasant_Legs', 'Varangian_Armour_BG', SHOULDER]
+for ob in bpy.data.objects:                       # hidden things never touch the cloak
+    for m in ob.modifiers:
+        if m.type == 'COLLISION' and ob.hide_render: m.show_viewport = m.show_render = False
+start = sc.frame_start
+sc.frame_set(start); bpy.context.view_layer.update()
+
+# 1. Body shape in the first pose: radius from a vertical axis through the spine, by height and angle.
+trees = []
+for n in COLLIDERS:
+    q, t = gk.world_mesh(bpy.data.objects[n]); trees.append(BVHTree.FromPolygons(q.tolist(), t.tolist(), all_triangles=True))
+pb = rig.pose.bones; axis = (rig.matrix_world @ ((pb['spine_01'].head + pb['spine_03'].head) / 2))
+cx, cy = axis.x, axis.y
+def radius(z, phi):                               # outermost body surface at this height and angle (phi 0 = straight back, +y)
+    d = Vector((math.sin(phi), math.cos(phi), 0)); o = Vector((cx, cy, z)) + d * 1.2; best = 0.0
+    for tr in trees:
+        hit = tr.ray_cast(o, -d, 1.2)
+        if hit[0] is not None: best = max(best, 1.2 - hit[3])
+    return best
+zs = np.linspace(TOP_Z, HEM_Z, ROWS)
+co = np.zeros((ROWS, COLS, 3)); uv = np.zeros((ROWS, COLS, 2))
+hang = np.zeros(COLS)                              # widest radius met so far, per column: the cloth hangs straight down from it
+for i, z in enumerate(zs):
+    t = i / (ROWS - 1); half = math.radians(PHI_TOP + (PHI_HEM - PHI_TOP) * t)
+    for j in range(COLS):
+        phi = -half + 2 * half * j / (COLS - 1)
+        r = radius(z, phi)
+        hang[j] = max(hang[j], r + MARGIN) if i else r + MARGIN * .5
+        co[i, j] = (cx + hang[j] * math.sin(phi), cy + hang[j] * math.cos(phi), z)
+        uv[i, j] = (j / (COLS - 1), 1 - t)
+
+# 2. The mesh.
+me = bpy.data.meshes.new('Lord_Full_Cloak')
+verts = co.reshape(-1, 3).tolist()
+faces = [(i * COLS + j, i * COLS + j + 1, (i + 1) * COLS + j + 1, (i + 1) * COLS + j) for i in range(ROWS - 1) for j in range(COLS - 1)]
+me.from_pydata(verts, [], faces); me.update()
+uvl = me.uv_layers.new(name='UVMap')
+for poly in me.polygons:
+    for li, vi in zip(poly.loop_indices, poly.vertices): uvl.data[li].uv = uv.reshape(-1, 2)[vi]
+for p in me.polygons: p.use_smooth = True
+cloak = bpy.data.objects.new('Lord_Full_Cloak', me); sc.collection.objects.link(cloak)
+old = bpy.data.objects['Varangian back mantle | Corrective bake']
+me.materials.append(old.data.materials[0])
+for n in ('Varangian back mantle | Corrective bake', 'R2 physical cloak | Back mantle'):   # the short back panels
+    if n in bpy.data.objects: bpy.data.objects[n].hide_render = True; bpy.data.objects[n].hide_set(True)
+# Rides the chest: bind in the current pose (Armature in the rest pose would misplace it).
+cloak.parent = rig; cloak.matrix_parent_inverse = rig.matrix_world.inverted()
+chest = cloak.vertex_groups.new(name='spine_03'); chest.add(list(range(len(verts))), 1.0, 'REPLACE')
+sewn = cloak.vertex_groups.new(name='Lord_Cloak_Sewn')
+sewn.add(list(range(COLS)), 1.0, 'REPLACE'); sewn.add(list(range(COLS, 2 * COLS)), .6, 'REPLACE')
+# Bind: express the posed shape in the rest pose of spine_03, so the Armature modifier puts it back here.
+spine = pb['spine_03']; D = rig.matrix_world @ spine.matrix @ spine.bone.matrix_local.inverted() @ rig.matrix_world.inverted()
+Dinv = D.inverted(); local = cloak.matrix_world.inverted()
+for v, c in zip(me.vertices, verts): v.co = local @ (Dinv @ Vector(c))
+arm = cloak.modifiers.new('Armature', 'ARMATURE'); arm.object = rig
+
+# 3. Cloth (Icon Bearer R85W settings).
+cl = cloak.modifiers.new('Cloth', 'CLOTH'); s = cl.settings; c = cl.collision_settings
+s.quality = 12; s.mass = .3; s.air_damping = 1
+s.tension_stiffness = s.compression_stiffness = s.shear_stiffness = 15; s.bending_stiffness = .5
+s.tension_damping = s.compression_damping = s.shear_damping = 5; s.bending_damping = .5
+s.vertex_group_mass = 'Lord_Cloak_Sewn'; s.pin_stiffness = 1
+c.collision_quality = 8; c.distance_min = .005; c.use_self_collision = True; c.self_distance_min = .0015; c.friction = 5
+pc = cl.point_cache; pc.frame_start = start - PREROLL; pc.frame_end = sc.frame_end
+sol = cloak.modifiers.new('Thickness', 'SOLIDIFY'); sol.thickness = .002; sol.offset = 0
+for n in COLLIDERS:
+    ob = bpy.data.objects[n]
+    if not any(m.type == 'COLLISION' for m in ob.modifiers): ob.modifiers.new('Cloak contact', 'COLLISION')
+    cs = ob.collision; cs.thickness_outer = .003; cs.thickness_inner = .001; cs.cloth_friction = .05
+
+# 4. Save, bake to disk beside the scene, save again.
+bpy.context.preferences.filepaths.save_version = 0
+OUT.parent.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
+pc = cloak.modifiers['Cloth'].point_cache; pc.use_disk_cache = True
+sc.frame_start = start - PREROLL
+with bpy.context.temp_override(scene=sc, active_object=cloak, object=cloak, point_cache=pc):
+    bpy.ops.ptcache.bake(bake=True)
+sc.frame_start = start
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
+report = dict(cloak_vertices=len(verts), rows=ROWS, columns=COLS, top_z=TOP_Z, hem_z=HEM_Z, margin_m=MARGIN, preroll=PREROLL,
+              baked=pc.is_baked, colliders=COLLIDERS)
+OUT.with_suffix('.json').write_text(json.dumps(report, indent=1)); print('## cloak', report, flush=True)

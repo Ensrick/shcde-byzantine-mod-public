@@ -130,4 +130,25 @@ The author: "Straighten his posture. Darken the purple pants.", then "His knees 
 - **Trousers:** the Lord's purple at 55% value, as a copy (`Lord_Deep_Purple_Darker`).
 - Review: `lord_posture_trousers_r6.png`.
 
-Next: a full-length cloak (author: "make the cloak on the lord longer? A full cloak").
+
+## Round 7: full-length cloak (author 2026-10-06)
+
+The author: "make the cloak on the lord longer? A full cloak".
+
+`cloak_lord.py` runs on each dressed scene and saves `cloaked/<same name>.blend`, with its cloth
+cache baked beside it (`blendcache_<name>`).
+
+- **Shape:** a new cloak (33 x 44 grid) hangs from under the approved shoulder drape across the
+  upper back to mid-calf (hem 0.30 m). It is built in the action's first pose as a section of a
+  cylinder behind him, 4 cm clear of his body at every height, hanging straight down from the
+  widest point above. It widens round his sides toward the hem (62 to 100 degrees either side
+  of his back).
+- **Removed:** the Varangian's short back panels (the corrective-bake mantle, and in the deaths
+  the R2 physics back mantle).
+- **Cloth:** native cloth with the Icon Bearer's author-accepted R85W settings. Sewn along the
+  neckline only (top two rows on the chest bone); no shape goals on the hanging cloth. Colliders
+  are the actual animated body pieces and the visible shoulder piece.
+  - Hidden objects never collide. In the death a parked, hidden copy of the shoulder drape had
+    held the cloak up off his body.
+- **Pre-roll:** the cloak settles over 40 frames before each action.
+- Review: `lord_reel_r7_cloak.gif` (front and back: rest stance, armed walk, both attacks, death).
