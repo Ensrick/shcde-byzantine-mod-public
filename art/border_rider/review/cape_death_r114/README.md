@@ -5,7 +5,7 @@ fall, settled spear): 113 frames at 40 fps = 2.8 s, sampled at 30 fps every
 frame once (85 samples) by `capture_baked_r112.py`. Built with
 `run_cape_action.ps1 -Shot death_shot -Folder cape_death_r114 -Baked <R56
 ordinary scene> -SpearInHand -FitLimit 0.13 -OneShotHold 60` (shield
-clearance 0.02 m). Author review pending; not exported or installed.
+clearance 0.02 m). **3D-APPROVED, author 2026-10-06: "Excellent!"** Not exported or installed.
 
 One-shot mode (`refit_saved_mantle_r89.ONE_SHOT_HOLD`): 90 settling frames on
 the first pose, the death once, then the last pose held 60 frames so the cape

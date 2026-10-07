@@ -35,14 +35,14 @@ eight-facing sprite export, then install for the author's in-game test. One comm
 | Standing shot, rear-left | [R106](review/stand_rear_left_r106/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
 | Standing shot, left | [R107](review/stand_left_r107/README.md) | Approved: "Excellent. Next?" (after right to left standing) |
 | Standing shot, front-left | [R108](review/stand_front_left_r108/README.md) | Sent for review |
-| Relaxed idle / fidget | [R111](review/cape_idle_r111/README.md) | Sent for review |
+| Relaxed idle / fidget | [R111](review/cape_idle_r111/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Attentive / selected stance | [R110](review/cape_stance_r110/README.md) | Approved: "Excellent! What's next?" |
 | Riding / gallop movement | [R109](review/cape_gallop_r109/README.md) | Approved: "Excellent! What's next?" |
-| Upper lance attack | [R113](review/cape_melee_r113/README.md) (one melee loop with the low thrust) | Sent for review |
-| Low lance thrust | [R113](review/cape_melee_r113/README.md) (same melee loop) | Sent for review |
-| Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Sent for review |
-| Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Sent for review |
-| Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Sent for review |
+| Upper lance attack | [R113](review/cape_melee_r113/README.md) (one melee loop with the low thrust) | Six-angle view sent for review |
+| Low lance thrust | [R113](review/cape_melee_r113/README.md) (same melee loop) | Six-angle view sent for review |
+| Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
+| Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
+| Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Eight-facing sprite export (layers, team colour, shadows) | not started | |
 | Install + in-game test | not started | |
 

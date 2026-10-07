@@ -11,3 +11,11 @@ the cheer. Author review pending; not exported or installed.
 Loop from cycle 3 (`loop_cycle_probe.json`): shield/arms/horse/quiver/spear 0,
 armour peak 320, deviation 83 mm. Fresh-file audits pass (21 protected
 displays). No GIF (cycle not 120 samples); the MP4 plays the loop three times.
+
+## Six-angle review (R116, 2026-10-06)
+
+Author asked to see the melee attack from several angles.
+`render_views_r116.py` renders the R113 loop from front, front-right, right
+(lance side), back, left (shield side) and front-left; `compose_views_r116.py`
+makes [melee_loop_six_views.mp4](melee_loop_six_views.mp4) (loop x3) and a
+still. Review only; the loop itself is unchanged.
