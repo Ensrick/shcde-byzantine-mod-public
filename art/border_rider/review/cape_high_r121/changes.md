@@ -1,0 +1,5 @@
+- PROPOSED high-target lance thrust after R120 medium approval.
+- Reach rises with coordinated shoulder turn, recoil and complete recovery.
+- Original fist, native arm limits, mounted seat/legs, horse and materials preserved.
+- Scoped cape input fit avoids distant-hull radial expansion; native cloth/colliders and fitting limit retained.
+- Native multi-angle review only; no sprites or installation.

@@ -859,3 +859,13 @@ remain protected. 3D review comes first; no export or installation in this round
 ### Sentinel deeper team materials - 2026-10-07 (Sol)
 
 Author: "As I suspected it's too bright. Deepen the colors till the match the vanilla units a bit better. Black should be more charcoal than grey". R64 brightness is rejected. Retain the approved white/gold designs and native game palette; deepen only the team-eligible source cloth and shield fields, with the extracted vanilla Archer as a brightness reference. Review all eight colors before staged sprite export. Geometry and motions remain protected.
+
+
+## Border Rider high-target attack R121 (2026-10-07)
+
+The author approved medium R120 on e100407f: "Perfect! Next?"; recorded
+in 643b6f56 as 3D-APPROVED, not installed. Next is a high-target lance
+thrust with recoil and complete recovery using the protected complete R46
+source. R121 uses a reachable upward aim; original fist, native joint bounds,
+seat/legs, horse, current round shield and cape remain protected. Full
+native multi-angle review precedes export and installation.

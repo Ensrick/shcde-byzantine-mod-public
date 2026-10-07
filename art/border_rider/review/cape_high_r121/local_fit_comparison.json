@@ -1,0 +1,28 @@
+{
+  "rejected_radial_union": {
+    "maximum_pattern_fit_m": 0.2266811579465866,
+    "maximum_neckline_fit_m": 0.044198792427778244,
+    "penetrating_vertices": 167,
+    "allowed_limit_m": 0.13,
+    "source_log": "art/varangian/_scratch/logs/br_cape_high_r121_refit.log (initial rejected run; overwritten by local run)"
+  },
+  "local_projection": {
+    "penetrating_vertices": 167,
+    "maximum_pattern_fit_m": 0.09862173348665237,
+    "maximum_neckline_fit_m": 0.03433237597346306,
+    "inside_test": "R121 local nearest-surface projection only for containing or within-12mm hulls; all enabled colliders preserved",
+    "projection_counts": {
+      "BR_R89_Closed_torso": 54,
+      "BR_R89_Closed_left_shoulder": 81,
+      "BR_R89_Closed_right_shoulder": 82,
+      "BR_R89_Closed_hood_neck": 95,
+      "BR_R89_Closed_hood_head": 0,
+      "BR_R89_Closed_UpperArm_l": 0,
+      "BR_R89_Closed_UpperArm_r": 0
+    },
+    "input": "R60 native cut with widened front opening below the sewn neckline; unfurled back hem"
+  },
+  "scope": "Same frozen high-rider capture and original cloak pattern; no native motion, anatomical bound, enabled collider or fitting limit changes",
+  "claim": "Local method only considers containing or near-surface hulls; the original radial method also expanded points that were not inside a projected collider",
+  "physics_validation": "Full native bake, sampled contacts and fresh-file audits follow; this input pass alone is not appearance approval"
+}
