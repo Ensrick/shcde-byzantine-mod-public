@@ -5,6 +5,8 @@ approved before the current cape (R85W) and banner physics (R84D) existed; its o
 R92 and R93 keep the R61 motion exactly and re-simulate today's cloth on it. Status: **3D review candidate,
 author review pending.** No sprites or game files.
 
+**R94 ACCEPTED by the author 2026-10-06: "Excellent! Much better."**
+
 - Body: `tools/build_idle_r89.py` (spec by folder): lead-in 1-25 from the R82 frame-1 pose, a 2 s settle at the
   thrust's start pose, the 72-frame `IB_Sword_Stab_R61` keys copied exactly (frames 85-157), then a 4 s hold
   for the cloth (to 277). Review window 85-277. The builder names the copied action `..._Approved_R48_Alert`

@@ -1,38 +1,129 @@
 {
-  "date": "2026-10-06",
-  "unit": "icon_bearer",
-  "carrier": "Bedouin healer (chimp type 79, body_bedouin_healer)",
-  "authority": ["art/hoplite/CARRIER_BEDOUIN_HEALER.md", "art/icon_bearer/APPROVALS.md", "DESIGN.md"],
-  "carrier_sha256": "36f9ee0df3f5a24297a4a040e7f97b403f752bd5de6b4a5d10d91886c861cad4",
-  "scope": "Current Icon Bearer 3D animation approvals on the current outfit (helmet 10, gold lamellar, team sleeves, R85W cape, R84D banners). Historical 2026-09-27 brass builds and live-game acceptance are separate.",
-  "rows": [
-    {"id": "idle", "label": "Idle: relaxed loop (state 1) and alert ping-pong (state 2, phases 1-9)", "slots": "640-895", "status": "author_approved_3d",
-     "action": "IB_R89_Idle_Approved_R48_Alert", "candidate_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
-     "scene": "D:/CodexArtReviews/icon_bearer_idle_r89/icon_bearer_idle_r89_LOCAL.blend", "review": "review/idle_r89", "author_words": "Good, let's get the death's done"},
-    {"id": "walk", "label": "Walk: raised standard one-handed, drawn sword", "slots": "0-127 and x frames", "status": "author_approved_3d",
-     "action": "IB_R86_Raised_Standard_Walk", "candidate_sha256": "9be13287cedecd66a321ec58494c06c9789e926b1049cdbd15c3e5d135154401",
-     "scene": "D:/CodexArtReviews/icon_bearer_walk_r86/icon_bearer_walk_r86_LOCAL.blend", "review": "review/walk_r86", "author_words": "Excellent, next!"},
-    {"id": "run", "label": "Run: native-speed sprint, forward lean, standard tipped 30 deg forward", "slots": "1472-1599 and x frames", "status": "author_approved_3d",
-     "action": "IB_R88_Leaning_Sprint", "candidate_sha256": "fc83c15a1ceffdceb11d55a7408f71b8e5fe8262b6e80851c33241868ef0a1ab",
-     "scene": "D:/CodexArtReviews/icon_bearer_run_r88/icon_bearer_run_r88_LOCAL.blend", "review": "review/run_r87", "author_words": "Excellent! Next?"},
-    {"id": "attack_thrust", "label": "Attack 1: stepping thrust", "slots": "none on the healer carrier (runtime route needed)", "status": "author_approved_3d_motion_cloth_open",
-     "action": "IB_Sword_Stab_R61", "candidate_sha256": "88577aac1de956828bfefce612bb6baf1b36a10af1637d3f52fae8a45b8d7557",
-     "scene": "art/icon_bearer/review/stab_r61/icon_bearer_stab_r61_LOCAL.blend", "review": "review/stab_r61", "author_words": "That's good, now a horizontal swing.",
-     "open": "its cape was never fitted; re-simulate the current cape and banner recipes on the approved motion (the cut has them)"},
-    {"id": "attack_cut", "label": "Attack 2: horizontal cut", "slots": "none on the healer carrier (runtime route needed)", "status": "author_approved_3d",
-     "action": "IB_R82_Restrained_Forearm_Roll", "candidate_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
-     "scene": "D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend", "review": "review/free_cape_r85", "author_words": "That'll do (R82); Excellent! Next (R84D); this actually looks good. Some clipping is unavoidable. (R85W)"},
-    {"id": "death_arrow", "label": "Arrow death", "slots": "896-1087 (state 111)", "status": "author_approved_3d",
-     "action": "IB_R90_Death_Arrow_Body", "candidate_sha256": "b8074156bf1543d4a0c20e8b70cc2b49e257cdb5a49dc079e00fde9e016a1570",
-     "scene": "D:/CodexArtReviews/icon_bearer_death_arrow_r90d/icon_bearer_death_arrow_r90d_LOCAL.blend", "review": "review/deaths_r90", "author_words": "The ranged death is fine"},
-    {"id": "death_melee", "label": "Melee death (also fills doubled-over 113)", "slots": "1088-1279 (states 114-116) and 1280-1471 (state 113)", "status": "author_approved_3d",
-     "action": "IB_R90_Death_Melee_Body", "candidate_sha256": "fdb638530a45993d3bc121a112456798d503139ff66f4a7c7f5832235e68df30",
-     "scene": "D:/CodexArtReviews/icon_bearer_death_melee_r91/icon_bearer_death_melee_r91_LOCAL.blend", "review": "review/deaths_r90", "author_words": "Excellent! (R91 head fix)"},
-    {"id": "heal", "label": "Heal / blessing (state 7)", "slots": "384-639", "status": "not_needed",
-     "author_words": "We don't need blessing, it's not necessary. He has an aura he's not healing like the healer.", "open": "runtime must keep him out of state 7 or map the slots to the idle"},
-    {"id": "attack_3", "label": "Third attack", "status": "not_needed", "author_words": "Two attacks will be enough. 3 is not usual in this game."},
-    {"id": "death_fire", "label": "Fire death", "status": "shared", "author_words": "fire is shared (Sentinel scope, applied to the Icon Bearer 2026-10-06)"}
-  ],
-  "not_on_carrier": ["celebrate", "sit/rest", "dig/fill moat", "ladder climb", "fall from height"],
-  "next": ["attack_thrust cloth refresh", "one frozen sprite export (FINAL) of every approved row", "runtime: attack route and run travel matching (implementation owner)"]
+ "date": "2026-10-06",
+ "unit": "icon_bearer",
+ "carrier": "Bedouin healer (chimp type 79, body_bedouin_healer)",
+ "authority": [
+  "art/hoplite/CARRIER_BEDOUIN_HEALER.md",
+  "art/icon_bearer/APPROVALS.md",
+  "DESIGN.md"
+ ],
+ "carrier_sha256": "36f9ee0df3f5a24297a4a040e7f97b403f752bd5de6b4a5d10d91886c861cad4",
+ "scope": "Current Icon Bearer 3D animation approvals on the current outfit (helmet 10, gold lamellar, team sleeves, R85W cape, R84D banners). Historical 2026-09-27 brass builds and live-game acceptance are separate.",
+ "rows": [
+  {
+   "id": "idle",
+   "label": "Idle: relaxed loop (state 1) and alert ping-pong (state 2, phases 1-9)",
+   "slots": "640-895",
+   "status": "author_approved_3d",
+   "action": "IB_R89_Idle_Approved_R48_Alert",
+   "candidate_sha256": "c4e97791e17ac8c180884ab502967636128a77d6d4204d802ab6d459f943c218",
+   "scene": "D:/CodexArtReviews/icon_bearer_idle_r89/icon_bearer_idle_r89_LOCAL.blend",
+   "review": "review/idle_r89",
+   "author_words": "Good, let's get the death's done"
+  },
+  {
+   "id": "walk",
+   "label": "Walk: raised standard one-handed, drawn sword",
+   "slots": "0-127 and x frames",
+   "status": "author_approved_3d",
+   "action": "IB_R86_Raised_Standard_Walk",
+   "candidate_sha256": "9be13287cedecd66a321ec58494c06c9789e926b1049cdbd15c3e5d135154401",
+   "scene": "D:/CodexArtReviews/icon_bearer_walk_r86/icon_bearer_walk_r86_LOCAL.blend",
+   "review": "review/walk_r86",
+   "author_words": "Excellent, next!"
+  },
+  {
+   "id": "run",
+   "label": "Run: native-speed sprint, forward lean, standard tipped 30 deg forward",
+   "slots": "1472-1599 and x frames",
+   "status": "author_approved_3d",
+   "action": "IB_R88_Leaning_Sprint",
+   "candidate_sha256": "fc83c15a1ceffdceb11d55a7408f71b8e5fe8262b6e80851c33241868ef0a1ab",
+   "scene": "D:/CodexArtReviews/icon_bearer_run_r88/icon_bearer_run_r88_LOCAL.blend",
+   "review": "review/run_r87",
+   "author_words": "Excellent! Next?"
+  },
+  {
+   "id": "attack_thrust",
+   "label": "Attack 1: stepping thrust",
+   "slots": "none on the healer carrier (runtime route needed)",
+   "status": "author_approved_3d",
+   "action": "IB_R94_Thrust_Approved_R48_Alert (holds the R61 thrust keys, R61 grip, wrist tilt)",
+   "candidate_sha256": "8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560",
+   "scene": "D:/CodexArtReviews/icon_bearer_thrust_r94/icon_bearer_thrust_r94_LOCAL.blend",
+   "review": "review/thrust_r92",
+   "author_words": "R61: That's good, now a horizontal swing.; R94: Excellent! Much better."
+  },
+  {
+   "id": "attack_cut",
+   "label": "Attack 2: horizontal cut",
+   "slots": "none on the healer carrier (runtime route needed)",
+   "status": "author_approved_3d",
+   "action": "IB_R82_Restrained_Forearm_Roll",
+   "candidate_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
+   "scene": "D:/CodexArtReviews/icon_bearer_cape_r85w/icon_bearer_cape_r85w_LOCAL.blend",
+   "review": "review/free_cape_r85",
+   "author_words": "That'll do (R82); Excellent! Next (R84D); this actually looks good. Some clipping is unavoidable. (R85W)"
+  },
+  {
+   "id": "death_arrow",
+   "label": "Arrow death",
+   "slots": "896-1087 (state 111)",
+   "status": "author_approved_3d",
+   "action": "IB_R90_Death_Arrow_Body",
+   "candidate_sha256": "b8074156bf1543d4a0c20e8b70cc2b49e257cdb5a49dc079e00fde9e016a1570",
+   "scene": "D:/CodexArtReviews/icon_bearer_death_arrow_r90d/icon_bearer_death_arrow_r90d_LOCAL.blend",
+   "review": "review/deaths_r90",
+   "author_words": "The ranged death is fine"
+  },
+  {
+   "id": "death_melee",
+   "label": "Melee death",
+   "slots": "1088-1279 (114-116)",
+   "status": "author_approved_3d",
+   "action": "IB_R90_Death_Melee_Body",
+   "candidate_sha256": "fdb638530a45993d3bc121a112456798d503139ff66f4a7c7f5832235e68df30",
+   "scene": "D:/CodexArtReviews/icon_bearer_death_melee_r91/icon_bearer_death_melee_r91_LOCAL.blend",
+   "review": "review/deaths_r90",
+   "author_words": "Excellent! (R91 head fix)"
+  },
+  {
+   "id": "death_disease",
+   "label": "Disease death (doubled-over slot 113): the approved melee death without the blood",
+   "slots": "1280-1471 (113)",
+   "status": "author_approved_3d_motion_render_variant",
+   "action": "R91 melee death, blood hidden",
+   "scene": "D:/CodexArtReviews/icon_bearer_death_melee_r91/icon_bearer_death_melee_r91_LOCAL.blend",
+   "review": "review/deaths_r90",
+   "author_words": "DESIGN.md 2026-10-06: the disease death is the exact same animation as melee death but without the blood splatter"
+  },
+  {
+   "id": "heal",
+   "label": "Heal / blessing (state 7)",
+   "slots": "384-639",
+   "status": "not_needed",
+   "author_words": "We don't need blessing, it's not necessary. He has an aura he's not healing like the healer.",
+   "open": "runtime must keep him out of state 7 or map the slots to the idle"
+  },
+  {
+   "id": "attack_3",
+   "label": "Third attack",
+   "status": "not_needed",
+   "author_words": "Two attacks will be enough. 3 is not usual in this game."
+  },
+  {
+   "id": "death_fire",
+   "label": "Fire death",
+   "status": "shared",
+   "author_words": "fire is shared (Sentinel scope, applied to the Icon Bearer 2026-10-06)"
+  }
+ ],
+ "not_on_carrier": [
+  "celebrate",
+  "sit/rest",
+  "dig/fill moat",
+  "ladder climb",
+  "fall from height"
+ ],
+ "next": "One frozen sprite export of every approved action (ISSUES.md I-04)."
 }

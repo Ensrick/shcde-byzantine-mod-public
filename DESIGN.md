@@ -819,3 +819,12 @@ unit, and the required 'fall from ladder' we don't need that."
   is the melee death without the blood splatter.
 - The carrier docs (art/hoplite/CARRIER_*.md) still list native slot blocks, including "fall from a
   ladder" rows and inferred death causes; where they disagree with this section, this section wins.
+
+### Icon Bearer thrust R94 - 2026-10-06
+
+Author on R93 (the approved R61 thrust with the current cape and banners): "I thought we had a straighter thrust?
+The physics are good but the wrist is not tilted forward far enough. The blade should be nearly parallel with the
+arm. The wrist can tilt pretty far forward for a stab." R94 restores R61's own sword grip and tilts the wrist so
+the blade lies nearly in line with the forearm at full extension. Author: "Excellent! Much better." Every Icon
+Bearer animation is now approved in 3D; his disease death (doubled-over slot 113) is the approved melee death
+without the blood, per "Death and ladder requirements for every unit" above.

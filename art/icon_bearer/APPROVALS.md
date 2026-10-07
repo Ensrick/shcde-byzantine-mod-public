@@ -21,6 +21,7 @@ One row per action or look. States: PROPOSED, 3D-APPROVED, FINAL, RENDERED, INST
 | Alert idle: feet together, standard planted upright, stable cloak | 3D-APPROVED 2026-10-01 | R49 (on R47/R48) | review/cloak_stability_r49/; author: "Excellent!" | |
 | Attack-ready stance (start pose for the attacks) | 3D-APPROVED 2026-10-02 | R55 | review/attack_ready_r55/; accepted as the stab's start | a pose, not a loop |
 | Attack 1: stepping thrust (stab) | 3D-APPROVED 2026-10-02 | R61 | review/stab_r61/; author: "That's good, now a horizontal swing." | its own cloak fit was never fixed |
+| Attack 1 on the current outfit: R61 motion with R61's grip, wrist tilted so the blade lines up with the arm, current cape and banners | 3D-APPROVED 2026-10-06 ("Excellent! Much better.") | R94 `icon_bearer_thrust_r94_LOCAL.blend` 8cfbf0e3 | review/thrust_r92/README.md (R93 rejected: blade off the arm) | wrist tilt beyond the AAOS 30 degree norm by author direction |
 | Attack 2: horizontal cut | 3D-APPROVED 2026-10-05 | body R82, banners R84D, cape R85W | R82: "That'll do"; R84D: "Excellent! Next"; R85W: "this actually looks good. Some clipping is unavoidable." | cape self-overlap in the cut folds and the loop join, waived by the author |
 | Attack 3 | NOT NEEDED (author 2026-10-05: "Two attacks will be enough") | | | |
 | Blessing | NOT NEEDED (author 2026-10-05: "He has an aura he's not healing like the healer") | | | |
