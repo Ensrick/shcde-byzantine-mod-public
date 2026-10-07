@@ -185,3 +185,22 @@ it moved like a stiff tube. It now has:
 
 It swings with the steps, flares in the attacks and sways from behind. Review:
 `lord_reel_r8_cloth.gif` (front-quarter and back).
+
+## Round 9: a fuller, lighter cloak with wind (author 2026-10-06)
+
+The author: "The cloak is still stiff", "blender cloth physics". Still Blender's native cloth,
+with three changes in `cloak_lord.py`:
+
+- **Cut fuller.** 49 columns. Folds deepen from nothing at the neckline to 8 cm at the hem, seven
+  across, outward only. The flat rest shape takes their length, so the spare cloth folds and
+  swings.
+- **Lighter.** Blender's cloth mass is per vertex. R85W's .3 on this grid made a cloak of several
+  hundred kilograms, too heavy to carry motion or take wind. Now .004 per vertex, 8.6 kg in all.
+- **Wind** (Blender wind pushes along face normals, so from the front it meets the back panel
+  square on):
+  - walk: a headwind of strength 14, noise .6 (the walk cycles in place);
+  - rest stance: a breeze of 3;
+  - attacks: 5;
+  - death: none.
+
+Review: `lord_reel_r9_cloth.gif`. In the death the folds stand up in ridges over the body.

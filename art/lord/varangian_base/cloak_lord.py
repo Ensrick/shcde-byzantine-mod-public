@@ -32,7 +32,18 @@ import gear_kit as gk
 OUT = Path(sys.argv[sys.argv.index('--') + 1])
 TOP_Z, HEM_Z, MARGIN = 1.36, .30, .04            # metres
 PHI_TOP, PHI_HEM = 62.0, 100.0                    # half-angle round the back, degrees
-ROWS, COLS, PREROLL = 44, 33, 40
+ROWS, COLS, PREROLL = 44, 49, 40
+# Round 9 (author 2026-10-06: "The cloak is still stiff", "blender cloth physics"): a cloak is cut
+# fuller than the body it covers; that spare cloth is what folds and swings. Folds deepen from the
+# neckline to the hem (FOLD_DEPTH, N_FOLDS across), outward only, so the cloth still starts clear.
+FOLD_DEPTH, N_FOLDS = .08, 7
+# Vertex mass: Blender's cloth mass is per vertex. R85W's .3 on this grid made a cloak of several
+# hundred kilograms, too heavy for its springs to carry motion or for wind to move it.
+VERTEX_MASS = .004
+# Wind, per action (strength, noise): a headwind for walking (the walk cycles in place), a light
+# breeze elsewhere, none in the death. Blender wind pushes along face normals: from the front it
+# meets the back panel square on.
+WIND = {'Walk': (14.0, .6), 'Alert_Idle': (3.0, .8), 'Overhead': (5.0, .5), 'Horizontal': (5.0, .5), 'Death': (0.0, 0.0)}
 sc = bpy.context.scene; rig = bpy.data.objects['Shared_Humanoid_CC0_Rig']
 # The shoulder piece that is on show: the approved drape, or in the deaths the Varangian's own
 # physics shoulder wrap (there the drape is hidden and parked; as a collider it held the cloak up).
@@ -67,7 +78,8 @@ for i, z in enumerate(zs):
         phi = -half + 2 * half * j / (COLS - 1)
         r = radius(z, phi)
         hang[j] = max(hang[j], r + MARGIN) if i else r + MARGIN * .5
-        co[i, j] = (cx + hang[j] * math.sin(phi), cy + hang[j] * math.cos(phi), z)
+        rr = hang[j] + FOLD_DEPTH * t * .5 * (1 - math.cos(2 * math.pi * N_FOLDS * j / (COLS - 1)))
+        co[i, j] = (cx + rr * math.sin(phi), cy + rr * math.cos(phi), z)
         uv[i, j] = (j / (COLS - 1), 1 - t)
 
 # 2. The mesh.
@@ -108,13 +120,19 @@ for i in range(ROWS):
 # 3. Cloth: the Icon Bearer's author-accepted R85W settings, softened for a free cloak (bend .05,
 # lighter damping, less air drag) so it swings with his steps and blows.
 cl = cloak.modifiers.new('Cloth', 'CLOTH'); s = cl.settings; c = cl.collision_settings
-s.quality = 12; s.mass = .3; s.air_damping = .4
+s.quality = 12; s.mass = VERTEX_MASS; s.air_damping = .4
 s.tension_stiffness = s.compression_stiffness = s.shear_stiffness = 15; s.bending_stiffness = .05
 s.tension_damping = s.compression_damping = s.shear_damping = 2; s.bending_damping = .2
 s.vertex_group_mass = 'Lord_Cloak_Sewn'; s.pin_stiffness = 1
 s.rest_shape_key = flat
 c.collision_quality = 8; c.distance_min = .005; c.use_self_collision = True; c.self_distance_min = .0015; c.friction = 5
 pc = cl.point_cache; pc.frame_start = start - PREROLL; pc.frame_end = sc.frame_end
+key = next((k for k in WIND if k in OUT.stem), None); strength, noise = WIND.get(key, (3.0, .8))
+if strength > 0:
+    bpy.ops.object.effector_add(type='WIND', location=(0, -2, 1.0), rotation=(math.radians(-90), 0, 0))   # blows toward +Y: from his front to his back
+    wind = bpy.context.object; wind.name = 'Lord cloak wind'
+    wind.field.shape = 'PLANE'; wind.field.strength = strength; wind.field.noise = noise; wind.field.flow = 0
+s.effector_weights.wind = 1.0
 sol = cloak.modifiers.new('Thickness', 'SOLIDIFY'); sol.thickness = .002; sol.offset = 0
 for n in COLLIDERS:
     ob = bpy.data.objects[n]
@@ -132,5 +150,7 @@ with bpy.context.temp_override(scene=sc, active_object=cloak, object=cloak, poin
 sc.frame_start = start
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT), compress=True)
 report = dict(cloak_vertices=len(verts), rows=ROWS, columns=COLS, top_z=TOP_Z, hem_z=HEM_Z, margin_m=MARGIN, preroll=PREROLL,
+              folds=dict(depth_m=FOLD_DEPTH, count=N_FOLDS), vertex_mass=VERTEX_MASS, total_mass_kg=round(VERTEX_MASS * len(verts), 2),
+              wind=dict(strength=strength, noise=noise),
               baked=pc.is_baked, colliders=COLLIDERS)
 OUT.with_suffix('.json').write_text(json.dumps(report, indent=1)); print('## cloak', report, flush=True)
