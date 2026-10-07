@@ -90,3 +90,13 @@ down toward the blade (55 percent, max 32 deg; eyes do the rest). Hands touch on
 left hand pressing into its own sleeve cuff (411 overlapping face pairs); the shaft passes closer to his
 chest than v11.
 State: PROPOSED primed key pose; no motion, sprites or install.
+
+## Primed key v13 (2026-10-06)
+
+Author on v12: "The left arm looks funky. The position of the left hand should support the mid to lower
+section of the shovel from an underhand position." v13 (`key_primed_v13.json`): same right arm and head as
+v12; left grip moved from 0.42 to 0.78 m down the 1.3 m shovel (wood ends at 0.98), elbow hanging by his
+side, forearm reaching forward and down under the shaft, palm up (rotation 93, wrist bent back 26, ulnar 26).
+The left hand no longer presses into its sleeve (hand overlaps: shaft only). Left grips between 0.64 and
+0.72 m found no valid arm pair in the searched lines.
+State: PROPOSED primed key pose; no motion, sprites or install.
