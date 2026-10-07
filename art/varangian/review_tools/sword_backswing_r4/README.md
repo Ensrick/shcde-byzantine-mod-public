@@ -1,6 +1,6 @@
 # Varangian deeper overhead sword backswing R4
 
-PROPOSED; author verdict pending. Latest request: "Have him ready the strike backswing even further overhead so the tip practically points back behind him at the peak of his backswin."
+3D-APPROVED 2026-10-07: "Great! Next?"; candidate f4a9da28. Latest request: "Have him ready the strike backswing even further overhead so the tip practically points back behind him at the peak of his backswin."
 
 Baseline is the R3 extended/accelerating overhead, commit 82958eac, whose saved scene SHA-256 is `291eeb1adc69328444c7eb1ab4604f10862d24db98f39b5ce6571b5b6d05bf1e`. This round reproduces that recipe from the same protected R2 source and original Vanguard R53 body donor, changing the upper-arm preparation curve. At source phases 41/45 it carries 60 degrees instead of 15. The entire arm rotates about the shoulder in the cutting plane; the blade stays rigid in the original grasp. The 35-degree windup elbow and 4-degree delivered elbow are preserved. Original fingers, wrist-local basis, bone lengths, geometry and materials remain protected.
 
@@ -16,7 +16,7 @@ Final candidate SHA-256: `707b84f5308e1f185429ed7f2dfbbb414fd630c16aba7a010019fb
 
 97 half-frame poses: original mesh position hashes unchanged, finger matrix error 1.04e-06, rigid mount error 4.01e-06, largest shortest-arc half-frame bone rotation 14.55 degrees. 49 integer-frame equipped surface checks show no sword/shield or sword/head/helmet crossings. Contact locations and full-action visual coverage are recorded separately; these are sampled triangle surfaces, not continuous collision, containment or anatomical certification. Cloak contacts receive visual review rather than a separate triangle report.
 
-No sprite export, runtime change, installation or game launch. Author acceptance remains pending.
+No sprite export, runtime change, installation or game launch. Runtime acceptance remains pending.
 
 ## Visual review and media
 
@@ -36,3 +36,8 @@ contact diagnostic used the wrong `head` bone name and failed before observation
 the repaired run used the actual `neck_01` and completed. The saved equipped audit
 covers head/helmet meshes separately. The location script now reuses per-frame
 body surfaces for efficiency, without weakening that saved head/helmet coverage.
+
+## Author verdict
+
+2026-10-07: "Great! Next?" approves the shown complete R4 overhead strike.
+No sprite export, installation or in-game acceptance is implied.
