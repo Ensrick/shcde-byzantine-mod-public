@@ -1,6 +1,6 @@
 # R56 Cataphract melee: overhand blow, then an uppercut
 
-Status: **3D-APPROVED R56e** shown clip (author 2026-10-06: "Excellent! That should cover all melee attacks with the mace and should transpose nicely to the mameluk.", [author_approval.json](author_approval.json)); not installed. R56d REVISE (author: "You're not doing it correctly", revision e below); R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
+Status: **PROPOSED R56f** cape re-solve (Claude, 2026-10-06) on the **3D-APPROVED R56e** motion (author 2026-10-06: "Excellent! That should cover all melee attacks with the mace and should transpose nicely to the mameluk.", [author_approval.json](author_approval.json)); not installed. R56d REVISE (author: "You're not doing it correctly", revision e below); R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
 blows) stays the approved melee; R56 is an alternative.
 
 Author (2026-10-05, approving R55b): "Excellent, how about an uppercut attack?"
@@ -134,3 +134,29 @@ lower his right shoulder to allow his swing to follow the necessary trajectory f
   widened bounds passes; 0 mace, hand or cape intersections. The plume rests on the dome as in the approved idle
   (7-18 pairs). Forearm close-ups: probe_e8_hands (frames 46-64, two angles). The agent inspected the timelines;
   it did not watch animated playback.
+
+## Revision f (cape stiff through the lean)
+
+Author after approving R56e, 2026-10-06: "during the uppercut the capes motion is like it's rubbery or starched so
+it's stuck in the shape it was resting on the back of the horse during the uppercut".
+
+- **Cause (measured, cape_r56e):** the R55 recipe's weak goal (0.003 per substep, about 3 % per frame) pulled the cape
+  toward the captured drape, which is the cape carried rigidly by the chest. With the 45 deg lean that copy tilts
+  like a board, so the lower half of the cape rose 24 cm off the rump (1.38 to 1.62 m) and moved 0.39 m between frames
+  34 and 52. Bending pairs (two vertices apart) at 20 iterations also held within 9-22 % of their rest length, so
+  the cape could not fold. Rendered: the cape stood out from his back like a lifted sheet (cape_look_rear_right.png,
+  top row, in the work folder).
+- **Fix (cape_pbd.py options, defaults unchanged):** `goal_frame=0` pulls toward one fixed captured drape (the horse
+  stands, so the cape's rest on the rump stays put) and `goal_rows=1` weights that pull from 0 at the neckline to
+  full at the hem. `bend_compress=0.1` lets the bending pairs fold at a tenth of their stretch stiffness, and `bend=0.05`.
+- **Result (cape_r56f3):** the lower half stays on the rump (5 cm height range over the loop, was 25), the top
+  follows his shoulders and the cape folds across his back as he leans. Seam 0.7 mm, 95th-percentile edge 2.1 % over
+  rest, worst 14 % (was 25 %), at least 50 mm above the lamellar top. The goal-only variant (f1) also stopped the lift
+  but kept the stiff bending (worst edge 34 %).
+- **Checks:** all 72 frames (full_f_checks.json) plus the right and rear-right runs: arm guard passes; 0 mace, hand
+  or cape intersections; plume resting contact 7-18 pairs as before. Arm motion unchanged from R56e.
+- **Same recipe in R55b:** its cape (cape_r55b_f6g3) lifts the same way (lower half 22 cm height range); not
+  re-solved here.
+
+Reproduce: `cape_pbd.py` with `tag=cape_r56f3,iters=20,wind_speed=1.5,flutter_period=12,cycles=14,friction=0.6,goal=0.003,margin=0.05,goal_frame=0,goal_rows=1,bend_compress=0.1,bend=0.05`,
+combine with plume_r56e into `cloth_loop_f3.npz`, then `melee.py review,cloth=cloth_loop_f3.npz,views=front,out=full_f`.
