@@ -1,0 +1,21 @@
+{
+  "version": "0.1.51",
+  "sourceCommit": "ddbdddcce919eafd18ae5d5842c5d94d248f12b9",
+  "candidateSha256": "B4EC3005B130954A7B1ABEA69D2D95992A6227680EA6D68FE012F572875068A5",
+  "candidateInfoSha256": "4ED9CBCA9FE4F523E9DC4E1EE6F08E6695ABD170AB60AE7E6C627FE37E58074F",
+  "baselineVersion": "0.1.49",
+  "baselineSha256": "A4289025483D1566E725F9FB2E9A06058FC707AC172A5E4558EF78F8D55B140D",
+  "productionChecks": 404,
+  "incidentRegressionAssertions": 10463,
+  "nativeBurnHarnessCases": 11,
+  "preservedMethods": 737,
+  "preservedTypes": 156,
+  "status": "PROPOSED / NOT INSTALLED",
+  "installAttempt": "Refused at game-running preflight before any file mutation",
+  "concurrentRelease": "Sentinel 0.1.50 already preparing from baseline; rebase descriptor after its installation",
+  "deployedDllStillMatchesFailedBaseline": true,
+  "attackAudio": "withdrawn; unchanged",
+  "gameStarted": false,
+  "desktopInput": false,
+  "liveAcceptance": "pending corrected installation and author verdict"
+}
