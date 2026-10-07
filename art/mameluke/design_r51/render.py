@@ -42,7 +42,7 @@ CACHE = ARGS.get('cache', 'loop')
 #             rider legs out of collision); outputs in review_r51c/, stirrups re-hung to his feet.
 # cache=<name>_raw (e.g. r51c_raw): that bake's last 33 native samples, unclosed, for measurement (review_<name>_raw/).
 SUFFIX = {'nolegs': '_nolegs', 'r51c': '_r51c', 'r51c_raw': '_r51c', 'r51c20': '_r51c20', 'r51c20_raw': '_r51c20',
-          'r51d': '_r51d', 'r51d_raw': '_r51d', 'r51e': '_r51e', 'r51f': '_r51f', 'r51g': '_r51g'}.get(CACHE, '')
+          'r51d': '_r51d', 'r51d_raw': '_r51d', 'r51e': '_r51e', 'r51f': '_r51f', 'r51g': '_r51g', 'r51i': '_r51i'}.get(CACHE, '')
 SKIP = ARGS.get('skip_checks', '0') == '1'                     # stills-only runs (e.g. the R51c 'before' close-ups)
 settings = json.loads((HERE / f'physics_settings{SUFFIX}.json').read_text())
 if CACHE.endswith('_raw'):
@@ -58,12 +58,12 @@ if 'tag' in ARGS: RECEIPT = RECEIPT.with_name(RECEIPT.stem + '_' + ARGS['tag'] +
 if 'outdir' in ARGS: OUT = W / ARGS['outdir']                  # e.g. review_r51h
 # fix_bindings=1 re-points R50's hidden gear dependencies to the scene horse/rider (mameluke_scene.fix_bindings).
 # Default on for nolegs; off for the earlier modes, whose 'before' stills show R50 as rendered.
-FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g') else '0') == '1'
+FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g', 'r51i') else '0') == '1'
 # stirrups=rehang (default for r51c): the R6 irons and leathers follow the balls of his (Border Rider) feet.
-STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g') else 'r6')
+STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g', 'r51i') else 'r6')
 # R51d rigid (fastened) vertex ids per armour piece, from rigid_partition.py (physics vertex order, no refinement).
 RIG = {}
-if SUFFIX in ('_r51d', '_r51e', '_r51f', '_r51g'):
+if SUFFIX in ('_r51d', '_r51e', '_r51f', '_r51g', '_r51i'):
     _rp = np.load(W / f'rigid_partition{SUFFIX}.npz')
     RIG = {'Cataphract_R6_Front_Quarter_Armor': np.where(_rp['rigid_R6'])[0], 'Cataphract_R7_Hind_Quarter_Armor': np.where(_rp['rigid_R7'])[0]}
 capture = np.load(W / 'capture.npz')
@@ -544,7 +544,9 @@ if 'tailrig' in MODES:
     # (2) the R51f resting treatment for exactly these pieces: rigid_barding rig to the galloping body (legs excluded),
     # rest tangent capped 15 mm; each vertex keeps its own rest offset as a constant (>= 32 mm) so the pieces stay on R7.
     import rigid_partition as rp
-    hw = np.load(W / 'horse_weights.npz'); legs = (hw['lower_leg'] + hw['upper_leg']) > .5
+    hw = np.load(W / 'horse_weights.npz')
+    # tail_exclude=lower (R51i): bind to the body minus the lower legs only (as the R51i hind), else legs (R51h)
+    legs = (hw['lower_leg'] > .5) if ARGS.get('tail_exclude') == 'lower' else (hw['lower_leg'] + hw['upper_leg']) > .5
     bfaces = json.loads((W / 'capture_topology.json').read_text())['collider_faces']['Horse']; bph = capture['collider_Horse']
     m['pose'](0., 'riding', upper_t=UPPER_T); bpy.context.view_layer.update(); tail_report = {}
     for nm in TAIL_NAMES:
@@ -578,7 +580,12 @@ if 'tailrig' in MODES:
     state(True)
     for v, d in (('rump', (Vector((0., .55, 1.15)), (-.55, -.7, -.45), 1.3)), ('side', VIEWS['side'])):
         VIEWS[v] = d; m['pose'](RPH * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(RPH)
-        shoot(OUT / 'stills' / f'{v}_r51h_p{RPH:02d}.png', v, 640)
+        shoot(OUT / 'stills' / f'{v}_{ARGS.get("tag", "r51h")}_p{RPH:02d}.png', v, 640)
+    if 'shotrig' in MODES:                                       # riding shot with the rigged tail pieces (R51i)
+        for i in range(0, forward.COUNT, STEP):
+            tt = i / forward.FPS; m['pose'](tt, 'riding'); set_barding((tt % .8) * 40)
+            for view in ('game', 'side'): shoot(OUT / 'frames' / 'shot' / view / f'{i + 1:03d}.png', view)
+            if i % 12 == 0: print('## shot', i + 1, flush=True)
 
 # ---- R51d: colour-coded partition still, and tail-root / cantle close-ups ----------------------------------------
 SHELL = {'tailroot': ((.035, .54, 1.14), 23), 'cantle': ((.045, .13, 1.31), 17)}     # R51c fitted-shell dips (phase)

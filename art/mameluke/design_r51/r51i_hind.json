@@ -1,0 +1,75 @@
+{
+ "rule": "all R7 vertices forced rigid; bound to body minus lower legs; offset 32 mm; tangent cap 15 mm",
+ "rig_stats": {
+  "rule": {
+   "max_gap_m": 10.0,
+   "min_normal_z": null,
+   "offset_m": 0.032,
+   "ref_phase": 0,
+   "normal_radius_m": 0.06,
+   "clear_radius_m": 0.0,
+   "clear_margin_m": 0.008
+  },
+  "envelope_offset_mm": {
+   "raised_vertices": 0,
+   "max": 32.0,
+   "mean": 32.0
+  },
+  "vertices": 2162,
+  "rigid_by_rule": 1046,
+  "forced_extra": 1116,
+  "rigid": 2162,
+  "hanging": 0,
+  "rigid_ref_gap_mm": [
+   2.5996693669132642,
+   347.97640516398445
+  ],
+  "rigid_ref_signed_side_min_mm": -44.7196889396468,
+  "rigid_move_to_rig_at_ref_mm": {
+   "max": 315.07888331209324,
+   "mean": 57.85506304867348
+  }
+ },
+ "inside_every_4th_phase": [
+  {
+   "phase": 0,
+   "inside_vertices": 2,
+   "max_depth_mm": 0.7
+  },
+  {
+   "phase": 4,
+   "inside_vertices": 8,
+   "max_depth_mm": 32.2
+  },
+  {
+   "phase": 8,
+   "inside_vertices": 38,
+   "max_depth_mm": 31.9
+  },
+  {
+   "phase": 12,
+   "inside_vertices": 91,
+   "max_depth_mm": 32.4
+  },
+  {
+   "phase": 16,
+   "inside_vertices": 88,
+   "max_depth_mm": 33.1
+  },
+  {
+   "phase": 20,
+   "inside_vertices": 6,
+   "max_depth_mm": 12.8
+  },
+  {
+   "phase": 24,
+   "inside_vertices": 0,
+   "max_depth_mm": 0.0
+  },
+  {
+   "phase": 28,
+   "inside_vertices": 0,
+   "max_depth_mm": 0.0
+  }
+ ]
+}

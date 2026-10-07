@@ -397,3 +397,15 @@ legs excluded, capped tangent, each vertex's own rest offset kept constant, at l
 
 Not adopted; R51f stays the base. Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51h/
 `mameluke_r51h_rump_objects_r51f_r51h.png` (colour-coded | R51f | R51h) and `stills/side_r51h_p25.png`.
+
+## 14. R51i stable fallback (lead decision 2026-10-07): whole hind rigged, no cloth
+
+`make_r51i.py`: every R7 vertex uses `rigid_barding`, bound to the body minus the lower legs, constant 32 mm
+offset, 15 mm tangent cap. R12/R13 are rigged at render time (`render.py modes=tailrig+shotrig,tail_exclude=lower`). The
+front is the unchanged R51f cloth. No bake.
+- Rump at phase 25: smooth and tight to the haunches, no lift. The hem bottom renders jagged.
+- Not 'never inside': R7 has 2-91 vertices inside the body (sampled every 4th phase, max 33.1 mm, worst phases 12-16).
+  These are curtain vertices bound to the thighs, swept by the moving legs. R12 parting edges: up to 58 inside.
+  R13 closure: 5 (as raw). R13 arch: 0.
+- Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51i/ (`mameluke_r51i_shot.gif`,
+  `mameluke_r51i_rump_r51f_vs_r51i.png`, `stills/side_r51i_p25.png`).

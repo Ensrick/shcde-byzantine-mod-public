@@ -1,0 +1,555 @@
+{
+ "variant": "lance",
+ "cache": "r51i",
+ "form": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "boundary_edges": 140,
+   "leather_edges_below_z": 124,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "boundary_edges": 276,
+   "leather_edges_below_z": 170,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  }
+ },
+ "old_trims_hidden": [
+  "Cataphract_R10_Hind_Leather_Hem",
+  "Cataphract_R15_Open_Front_Seam_Leather",
+  "Cataphract_R15_Split_Front_Leather_Hem"
+ ],
+ "material_bindings": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  }
+ },
+ "leg_vertices": 4482,
+ "leg_triangles": 7838,
+ "checks": [],
+ "total_leg_contacts": 0,
+ "opening": {
+  "slit_pairs": [
+   [
+    505,
+    534
+   ],
+   [
+    480,
+    533
+   ],
+   [
+    455,
+    532
+   ],
+   [
+    430,
+    531
+   ],
+   [
+    405,
+    530
+   ],
+   [
+    380,
+    529
+   ],
+   [
+    355,
+    528
+   ],
+   [
+    330,
+    527
+   ],
+   [
+    305,
+    526
+   ],
+   [
+    280,
+    525
+   ],
+   [
+    255,
+    524
+   ],
+   [
+    230,
+    523
+   ],
+   [
+    205,
+    522
+   ],
+   [
+    180,
+    521
+   ],
+   [
+    155,
+    520
+   ],
+   [
+    130,
+    519
+   ],
+   [
+    106,
+    518
+   ]
+  ],
+  "slit_pair_count": 17,
+  "rest_gap_mm": 4.999999152488361,
+  "after_hem_opening_mm_per_phase": [
+   19.2,
+   11.3,
+   16.6,
+   17.9,
+   22.8,
+   26.3,
+   31.6,
+   78.3,
+   113.6,
+   131.9,
+   146.4,
+   154.4,
+   187.6,
+   215.2,
+   221.7,
+   241.2,
+   242.0,
+   253.2,
+   225.5,
+   222.3,
+   217.0,
+   217.7,
+   236.0,
+   251.2,
+   213.5,
+   215.0,
+   218.0,
+   215.6,
+   213.1,
+   162.7,
+   61.2,
+   38.8
+  ],
+  "after_max_opening_any_pair_mm_per_phase": [
+   19.3,
+   18.7,
+   16.7,
+   22.4,
+   24.2,
+   26.5,
+   31.6,
+   78.3,
+   125.0,
+   170.1,
+   196.4,
+   198.0,
+   211.3,
+   228.5,
+   240.7,
+   255.8,
+   252.1,
+   253.2,
+   225.5,
+   222.3,
+   217.0,
+   217.7,
+   236.0,
+   251.2,
+   213.5,
+   215.0,
+   218.0,
+   215.6,
+   213.1,
+   162.7,
+   61.2,
+   38.8
+  ],
+  "before_r50_hem_opening_mm_per_phase": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "before_r50_max_opening_any_pair_mm": 4.999995524894991,
+  "widest_phase_by_hem": 17,
+  "widest_hem_opening_mm": 253.23062237077144,
+  "widest_any_pair_mm": 255.8248507922823,
+  "widest_any_pair_phase": 15
+ },
+ "upper_t_for_checks": 0.0,
+ "bindings_fixed": [
+  {
+   "object": "Kenchoo_Barding_Collider",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "Horse_Turntable.001",
+   "parent_after": "Horse_Turntable",
+   "parent_world_matrix_change": 0.0
+  },
+  {
+   "object": "Cataphract_R15_Unthickened_Front_Driver",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "AnimalArmature.001",
+   "parent_after": "AnimalArmature",
+   "parent_world_matrix_change": 0.0
+  },
+  {
+   "object": "Kenchoo_Body_CC0_Gaits_PROOF.001",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "Horse_Turntable.001",
+   "parent_after": "Horse_Turntable",
+   "parent_world_matrix_change": 0.0
+  }
+ ],
+ "binding_check": {
+  "phase": 8,
+  "barding_collider": "Kenchoo_Barding_Collider",
+  "collider_vs_horse_body_max_mm": 0.0,
+  "front_driver": "Cataphract_R15_Unthickened_Front_Driver",
+  "driver_vs_R6_without_solidify_max_mm": 0.0
+ },
+ "boot_mesh": null,
+ "boot_inside_vertex_phase_sum": {
+  "R6_l": 0,
+  "R6_r": 0,
+  "R7_l": 0,
+  "R7_r": 0
+ },
+ "boot_max_depth_mm": {
+  "R6_l": 0.0,
+  "R6_r": 0.0,
+  "R7_l": 0.0,
+  "R7_r": 0.0
+ },
+ "boot_inside_per_phase": [],
+ "worst_boot_phase": 0,
+ "boots": [],
+ "leg_gate": [],
+ "leg_gate_pass": true,
+ "worst_leg_phase": {
+  "phase": 0
+ },
+ "stirrups": "rehang",
+ "rigid_gate": null,
+ "frames": {
+  "stills\\rump_r51i_p25.png": "426d4ae43936b9332f66123cad4cace84c9b1e4604369422645744dcf593ab54",
+  "stills\\side_r51i_p25.png": "f3d3946a285dc18c1a93013d92cfc330849e5e701e72867fdca9cf1d46a6372c",
+  "frames\\shot\\game\\001.png": "5b063635c945ec2008d2fae9bfacb3e3d91022222391ff4eef94d9bcdd20d4da",
+  "frames\\shot\\side\\001.png": "2118dc546d7940452c228d7d334bb2a82a4fde6b883f2c676df5b59d684e0860",
+  "frames\\shot\\game\\003.png": "a35eed0cdd384a3433b584b8906def2a6695976f592d8402717b704b13d5baa3",
+  "frames\\shot\\side\\003.png": "68981c0532fdee4e89701cd7dad70f6a512de87d714b94cb4221aa65a9317e5f",
+  "frames\\shot\\game\\005.png": "41075d3f15a223c56f2d084d61e5406885c0e5e893b9de7a7c16d315d0c8a0b7",
+  "frames\\shot\\side\\005.png": "7237cddda49fb712a4722e2035c1e6fa8c1a562308696aefcd3fb974d2e0dc63",
+  "frames\\shot\\game\\007.png": "98dc04d502a306e049f86c1a93378da5b5bb37a3540f657d6c62961dafe83784",
+  "frames\\shot\\side\\007.png": "13afb715c1cf9947685582e51b91ff64a9ab5488a2041b16f23ce3e3f741606c",
+  "frames\\shot\\game\\009.png": "263f5dd801eb7a6cb38d731cbe4e0f9db8faabad7ac550d97be370db0b4bb7a3",
+  "frames\\shot\\side\\009.png": "781674cf3ee7cec539192cef30039b1de6b36d8c56c1ae9ffd36ac1db2fe5e8b",
+  "frames\\shot\\game\\011.png": "120f644a6872b7708d4bfb3d18e7fa292fb13fcada79ad1cf5478b3b853b6cd2",
+  "frames\\shot\\side\\011.png": "a51bb0a227ef4f149ba8b9ee4ae80af443095243607344bab9f4f6c7338d2c1f",
+  "frames\\shot\\game\\013.png": "bf598f81c289c7ef0dced1a78f0203c79b4259d2d0444030255533c752357fda",
+  "frames\\shot\\side\\013.png": "e777f5dc2cab64fa9e3f9743d707c0cd87e4bd7e401ee9b0d7dc2840ac2a37e9",
+  "frames\\shot\\game\\015.png": "c736b25995507dff002c8cc7ba52e36974cddb11918026b357008ea2b5137748",
+  "frames\\shot\\side\\015.png": "3ba4644e651727bad79da899604e9551612f5f7b225d8b488713c2d1c4996d64",
+  "frames\\shot\\game\\017.png": "98d35df8b939bb44d6a68895dd5cfd313e4f811bb82bb4657173ce42dd4bb942",
+  "frames\\shot\\side\\017.png": "199982d146be0afe79421d2b1cf52c7236a80f829edeee92563d281c41ed7d98",
+  "frames\\shot\\game\\019.png": "8dd0356ef4d85a102b9c282db3c311244c2da9a1d31466cd655d201b156cf02b",
+  "frames\\shot\\side\\019.png": "3321a4124ff4ccf884a370f2da0b004c3c51a750c3123fdb99d1d23a0d083083",
+  "frames\\shot\\game\\021.png": "22e1cf81210e44d8c50dcb79a0bbf27659ba3582099de0e4e25b2eca2f16451e",
+  "frames\\shot\\side\\021.png": "06d2af9d3f49839a2e479ffc7d28fe79b3009634459b10684b6acaa4fed417d5",
+  "frames\\shot\\game\\023.png": "a2f92edd7b5b6ffc909a35f5149b179b999d509a3ebf7f1bc26b80dab83d5504",
+  "frames\\shot\\side\\023.png": "d1258228e259190afc38a009b2cbad54c8840d1eba407f231ee447ed8d548f9c",
+  "frames\\shot\\game\\025.png": "31341142783f762e65b4b1960420811472eabd8d7102eb6495f0ddd06940e5c3",
+  "frames\\shot\\side\\025.png": "522b722ab0e7508f9f332040b3545e7b65f70dbc55768e4e13b9245014a1df34",
+  "frames\\shot\\game\\027.png": "25aee749dc70efd9d86b402cdd0d308361f1372d3d51a4ac58132fc3358ef89f",
+  "frames\\shot\\side\\027.png": "08be063c9a5ef0b6303321810d627bf7b068e47595920596f320b86382337711",
+  "frames\\shot\\game\\029.png": "aa6870748dd15e62b73c53dc4f1ae90a30ce24fbad3a27fbc8b380c2f72fee25",
+  "frames\\shot\\side\\029.png": "6722132f766c24294ce9eecfee19be5639b038fa41aaf79716fe5accbc7efdc1",
+  "frames\\shot\\game\\031.png": "334f179928c4af3e39c84f4ec26fc898be2a7e815d153776e5615f804e615e3e",
+  "frames\\shot\\side\\031.png": "191aabe13c2b85d41e13954616f026625b48bb603578cc3c92aa90610dc27bcd",
+  "frames\\shot\\game\\033.png": "c3b294aaeab7ad5a02fde44b00202798eb41d8ce574773832635f9e056d3c282",
+  "frames\\shot\\side\\033.png": "641248c09675f31340d3378c15eaa0e9cfa7a57de1644933587fa5240a4591b8",
+  "frames\\shot\\game\\035.png": "7ff233220f32484cc7dd72c057f671f0aad7244c224ae5ba2d2d0ec26d4e406d",
+  "frames\\shot\\side\\035.png": "a742b8ded92d2ac01e746134038dbbe066a57f277d3a22be90426b801a51d346",
+  "frames\\shot\\game\\037.png": "72c6c5633f4141d9edc36b748065234297dcd654f59ebf8fb0b39a15eea0c8a8",
+  "frames\\shot\\side\\037.png": "03f0c0677f7664a5f51fd7b477b5e90007c9136177bcbebe5d0ba102735a6c61",
+  "frames\\shot\\game\\039.png": "77012023f09e1868079ef7b0b876a50709f2bbf1329eb9d695f2031c5a4ef1d3",
+  "frames\\shot\\side\\039.png": "49f4102b8305adc2264b7b7edb341e6eca0436d1cb18acf23c13711da5ccac54",
+  "frames\\shot\\game\\041.png": "dcfd930f542076b5af736cdbe5ca3f6f29e533673700495c03a0d26b06353cc6",
+  "frames\\shot\\side\\041.png": "f03401e6cc3d2c94266b8975a679675727bb03a3fe0e2f0e18dd25c18d8a008d",
+  "frames\\shot\\game\\043.png": "265c28990da5a95b184281865ddc3906ecdd0eab06eadeaa8d0150632cc8b9f3",
+  "frames\\shot\\side\\043.png": "4172996a191a18175c834e68822ca4e9774bb956c0fc6439a436e6cc24bb3af6",
+  "frames\\shot\\game\\045.png": "8252641f72de73a18bd9c5f27ab05cb085ff14470737c53ed0afe03135f586bc",
+  "frames\\shot\\side\\045.png": "44d6a63feba46d56c912efc7d23d82e77f80e6898ed1ee7973ac8bff6fc9b3ab",
+  "frames\\shot\\game\\047.png": "3756b0b92cab0c9d0970b5cc6ce1b396803d6c0a3d6995fac2242b5414846f73",
+  "frames\\shot\\side\\047.png": "48c57f756948da9ec8bafffc433925691f500881c4176c48d0768109ca87fffb",
+  "frames\\shot\\game\\049.png": "c1d4f6e1d0edf19ee7d900501bb3e5786aed9e02cdf46f28d8bb1f2b3c2c831e",
+  "frames\\shot\\side\\049.png": "133ce56f83588b2378710e4119261e30f96b8af39c2eb4ce85e0f0702491c2e1",
+  "frames\\shot\\game\\051.png": "49f198bcb4ae16bd284a6858e507fc7be8ad0dbbc2b97f8e54120558d433fe0b",
+  "frames\\shot\\side\\051.png": "6b4274eae2456cad471ea6340822e06a3437e07af90806054d4986cd4b2ecd71",
+  "frames\\shot\\game\\053.png": "37d6982905feaca48ff923fa7c5e8244fcf3bdcdf874de4b3ddc6280220dedae",
+  "frames\\shot\\side\\053.png": "020fb13b88af548ee70d26632987a6502c5ee15b9162b6940d4c5c19328794f1",
+  "frames\\shot\\game\\055.png": "6cafc22e2a4dc8219b102c272946605e9946431af724a880a7cb6b8caa09cddd",
+  "frames\\shot\\side\\055.png": "b9e9e50b3b6b9fb133a03372fe64869231b063621e578393abeb650bff2047c2",
+  "frames\\shot\\game\\057.png": "b8d93959fcb210208eb255e115300443a9368c76e75b313c51b4ffe534ed9de3",
+  "frames\\shot\\side\\057.png": "5e2097aa7136a13e76eb4fece642eaecd5ec384926e690dd32c120f4048d9a7e",
+  "frames\\shot\\game\\059.png": "d24391e31518dc701f885bf3b82a34ee40f39e1a5cc0d015357f62db70b015a5",
+  "frames\\shot\\side\\059.png": "99ed2c6b5118b8c7dd7801b812e52b095246c38d9808ccab5612ba519dadc126",
+  "frames\\shot\\game\\061.png": "4adad2053e13403da5629bb657bc5ccdc3ce26dd98c4acfa8cee3875df3fe56a",
+  "frames\\shot\\side\\061.png": "595afca05c0d0602da465e8e6278a83da0b75d24bbe15e6a91f3b25a0ce8394e",
+  "frames\\shot\\game\\063.png": "828168057ab73c2373f20899524f9a9871d1983e9588d093b975fed8d12efff7",
+  "frames\\shot\\side\\063.png": "0a4b2983c1f7f4b4002456bb285bc4929609d02ec21ebec83288aeba443d11de",
+  "frames\\shot\\game\\065.png": "e68b81fa2cf6fff994e418d5ab355eec581675712a6db338254fa19fd04b65a5",
+  "frames\\shot\\side\\065.png": "08cf7fa67deebb502d301d51e3a6c731e21ed29372e1abc07a7086961e8853ab",
+  "frames\\shot\\game\\067.png": "8882088232e9db0b46862710de31f2c56f49de15e50622a07b76aa5b9832b5cf",
+  "frames\\shot\\side\\067.png": "f887bf43186c43797aba36bcf5d5980d8514e4552c518a60440273dfe1b31ade",
+  "frames\\shot\\game\\069.png": "4debb0100e66e537c467d38293acc2fec40f5e5a6392abe9e6ebee33d927f873",
+  "frames\\shot\\side\\069.png": "a000e233ad19650cfc140617c5bb460a0a56a0a3df4ce28ed445dbbc29662018",
+  "frames\\shot\\game\\071.png": "ec8cc1614169e10dc62597e133ce683a8bda818295b8e1174e260d9b6a077bc8",
+  "frames\\shot\\side\\071.png": "27ceee6571708feaef5bc5b99dc30b471f01b5ab1933248d631a5c3503e732c9",
+  "frames\\shot\\game\\073.png": "a85b2d7d6ac93cb4b311adcc95fc85a777e0804a6549a376df00b4f35084ecb5",
+  "frames\\shot\\side\\073.png": "7f75f8a3b96c0824785dc8fe2d1abaa8fe3f6be5b19f2e926de0223a388a2690",
+  "frames\\shot\\game\\075.png": "cb3715b3051194e7155f40f1f1636b9fdbf0528c89d05633f4992de281bd8352",
+  "frames\\shot\\side\\075.png": "37997322d094d655f6c16fd16434f059b839206b681c1c10d06e42438b6e93c2",
+  "frames\\shot\\game\\077.png": "62608dfc76c915ce3c5e80a80740450d696f0819a2ba94d113474c36137c2c8c",
+  "frames\\shot\\side\\077.png": "57257c7d39951b174fa44d3d1332ac2067b9e7e09bdfd187d63868bcd39b6c5c",
+  "frames\\shot\\game\\079.png": "88d772cdbc0031a94bf8a366d6a056ef9ef72afe519fd75c936fea259e1da0b6",
+  "frames\\shot\\side\\079.png": "911672654d78326c3a4286c1af90af77facf2ff641421475bc74976e98ed6ca3",
+  "frames\\shot\\game\\081.png": "3f5644b41334ed48ebca93995bff2afcb353d8d61b2c195b193caa85f56d722d",
+  "frames\\shot\\side\\081.png": "6dee6e31a9bc9fec4334762560dec41d07dba826a90d0889c7190e70b5ad976b",
+  "frames\\shot\\game\\083.png": "2033998fa0845fb37115b264b0ab143d57c4c5af82e8e6f7aed2e05028da876c",
+  "frames\\shot\\side\\083.png": "6ed4bdc5809580340b009f0da87db5662813859b0af04b1a46a24a61ad2ea9e5",
+  "frames\\shot\\game\\085.png": "3afa51684de80aaea58d1771f7ca85b9e08f72af147f02e4520a2d62cf9abb0a",
+  "frames\\shot\\side\\085.png": "a479590a69cdec939174c6a66fe0488d47f5c1b676fa794e8ea43f9f70a87836",
+  "frames\\shot\\game\\087.png": "d2714ba06a08e7695dabd0701548d068802ff32677427eeb9942ef53ba5d3a0d",
+  "frames\\shot\\side\\087.png": "20c3e06d810c2a92e375174c4c82c716d71d4d049aec723d970632724cb8a6cb",
+  "frames\\shot\\game\\089.png": "7ab209a02f8f0f530b5fa8389369652939d4dd7a631b8ceca34dd6f52d3b1ea0",
+  "frames\\shot\\side\\089.png": "6b7926373bd48b898ae780700061a646f6e291414361db150c86e487de0b94e7",
+  "frames\\shot\\game\\091.png": "6e2a753c82101cf6b20b113f846fc9961d79adf4b0dd300595796a7c48f14766",
+  "frames\\shot\\side\\091.png": "23a0f6c4755180339134219755a422921dcbddd542a963d94b92f3ca9a2524fa",
+  "frames\\shot\\game\\093.png": "b01eb151f7a6047602c0d7fe5dca089ebdd1bed9d81302db2cdcf910166cab90",
+  "frames\\shot\\side\\093.png": "17b43243cbed32257290e13b8cff994550d7a14ff8e021f91f4eb68e777d1e3f",
+  "frames\\shot\\game\\095.png": "5896d6a6e4de370f1c5f03c4c6efdc957998b9a42c4f461a6b91cc21573a6ff1",
+  "frames\\shot\\side\\095.png": "8694f40ab5680e03bfd9196a0bdbf0dd5ed49a24b1fc14a2c70bc8c8f9c41471",
+  "frames\\shot\\game\\097.png": "a1ece6170410b1e8e48e90973afb4257e22c2d7059e991aaa6a7abd21b1ef90a",
+  "frames\\shot\\side\\097.png": "356cdfa2199c4ba7c0c63b3278c1a3e847db02c39301af8db8f28773c9a54362",
+  "frames\\shot\\game\\099.png": "28c293a28f7c8e684e43e4cf465856eb688a8ca399088a7fa70e8ca44820e4e9",
+  "frames\\shot\\side\\099.png": "cf9fa4a9b57ba46415685dc37d8b37735c00ceef99968b4bd3d19b833c572251",
+  "frames\\shot\\game\\101.png": "abc550433f942ae19ec25406b6785765deb9fac70d9f232dbb1a95be4361d9c3",
+  "frames\\shot\\side\\101.png": "adfc3218988591f544755f223f6ea96e91baa514ca2fee703afb3f8d3ef8a3e7",
+  "frames\\shot\\game\\103.png": "eb4bd02e11ec77419779441884e834d094b8399599f7e31ac69df023191a60b8",
+  "frames\\shot\\side\\103.png": "79513d9943f90ef61add6dfa2c6e421b2108ecc60aa9cb51d7e49ad05fc091d0",
+  "frames\\shot\\game\\105.png": "e71dc26c4220a9f0ed0ee5c9b3b63741128b881c6acc8c5aff5ffba514259fa8",
+  "frames\\shot\\side\\105.png": "8b6c7ce2992000fbb4d46438da909e394bd5cf2f5285f3075a504a55f8c3fad4",
+  "frames\\shot\\game\\107.png": "67a879d5d5379734f5cfaa35e5e8320d700cc5ffd0f20501087ed8a244a1a07c",
+  "frames\\shot\\side\\107.png": "9997101f52681ea9796d8dd4eb98f855b99c328e8d772d5e61037995ebf33e7b",
+  "frames\\shot\\game\\109.png": "6fd95824d0485a10b9181dbcbd769db6682d743dce6ae6294ae48fe9ea78c2eb",
+  "frames\\shot\\side\\109.png": "c784f491404be7d3506dc9606ed77bb789d03fe9c27132efd8f2aa6e3d8af3b9",
+  "frames\\shot\\game\\111.png": "67637469a96838c34250d8df35fefd67664097673d87e042d9bed3e8e7e58a27",
+  "frames\\shot\\side\\111.png": "9b015704024fe49f4f37637c10b6343d25de86c24b45504a69b0c6d15fec6f36",
+  "frames\\shot\\game\\113.png": "b3c75a2bf989a7c6eebefe76b14d3cafdc8d32995db1f5863cb23f65bf7f680a",
+  "frames\\shot\\side\\113.png": "8ceafaf46775468f45e7c7192c8e0de724923c658cf7dee03c50efdc38743c2a",
+  "frames\\shot\\game\\115.png": "06eef1b41af89aed27a82c973ffb75dba8a91d0d6ba8432a1909e68fd2d56fe0",
+  "frames\\shot\\side\\115.png": "0f43bde9d5b1986d6878d1227f12fd60dbc00829121576bb28aabefc8518d0d5",
+  "frames\\shot\\game\\117.png": "069b7b9e1c97c8daaf2ea63f510b73f7120c656998ed081d64df5d0068d420e3",
+  "frames\\shot\\side\\117.png": "d9e58dbe93e88d37720698e341ff70f1c2d26d72f6b3b22cec2fa8a7dec8a390",
+  "frames\\shot\\game\\119.png": "42816fcce309e82a1a89ae129e8620d348ae3423d2286af10fabf96210278005",
+  "frames\\shot\\side\\119.png": "6842bd1e21eacea882d330136db2b529c6c28e75cfcf05811e5f412dfac6bd35"
+ },
+ "tail_rig": {
+  "Cataphract_R13_Upper_Tail_Lamellar_Closure": {
+   "vertices": 1330,
+   "rest_inside_vertices": 5,
+   "rest_offset_mm": [
+    -26.223418634132052,
+    52.586386508117656
+   ],
+   "inside_per_phase_after": [
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "Cataphract_R13_Arched_Tail_Opening_Leather": {
+   "vertices": 295,
+   "rest_inside_vertices": 0,
+   "rest_offset_mm": [
+    19.386939795922103,
+    58.053476764985575
+   ],
+   "inside_per_phase_after": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Cataphract_R12_Leather_Tail_Parting_Edges": {
+   "vertices": 532,
+   "rest_inside_vertices": 111,
+   "rest_offset_mm": [
+    -69.69164747007687,
+    172.38317842801482
+   ],
+   "inside_per_phase_after": [
+    4,
+    4,
+    4,
+    7,
+    39,
+    50,
+    58,
+    40,
+    34,
+    49,
+    53,
+    51,
+    53,
+    53,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ]
+  }
+ }
+}
