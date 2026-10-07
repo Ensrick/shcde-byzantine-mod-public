@@ -1,5 +1,371 @@
 # Byzantine mod issue ledger
 
+<!-- project-delivery:start -->
+## Project delivery work items
+
+Reviewed 2026-10-07. Confirmed unit, system and companion scope organized as parent deliverables and reviewable child work items. This reconciliation credits existing approvals without pretending all older status prose is current.
+
+**Completion:** A unit is complete only when every required child is accepted or explicitly moot and the author accepts the current in-game version. Source approval, export, installation and failed live review remain separate. Later/separate scope remains visible without becoming part of the current eight-unit roster.
+
+The table below separates a whole deliverable from the completed parts inside it. Existing approvals remain valid; review changed parts only. `open` on a parent does not erase its accepted children. The evidence column records what is known; acceptance describes what still closes that work item.
+
+| ID | Deliverable | Scope | Whole deliverable | Completed/current parts | Remaining work |
+|---|---|---|---|---|---|
+| U-HOP | Hoplite | core | open | Installed melee accepted; prior look/rest/run approvals retained; new dig primed pose approved. | New dig/fill motion, sleeve export, current shield selection, ladder-state QA, speed/size/balance and complete delivery. |
+| U-SEN | Sentinel | core | open | Current gait, aim heights, idles, axe sources, cheer, climb and deaths approved in 3D; shield paints approved. | Native melee playback after R67 rejection, dig/fill transfer, full export and live pace/role acceptance. |
+| U-VAN | Vanguard | core | open | Sword gait/climb, several melee/death sources and R105 spare grip approved. | Equipped action/grip/count coverage, dig/cheer, ammo/Depot/hold fire and native export. |
+| U-BOR | Border Rider | core | open | Most mounted/standing bow aims, cape locomotion/idles/cheer/deaths and several lance sources approved. | Current draw/lance corrections, unresolved branches/fits, full export, variants and gameplay. |
+| U-CAT | Cataphract | core | open | Shown rest/walk/canter and mace sources approved; softer cape R58/fitted walk barding R59 retained. | Lance/current deaths/cheer, other loadouts, cloth transfers, native export and combat QA. |
+| U-VAR | Varangian - three loadouts | core | open | Danish motion/death parts and static feet approved; sword overhead approved; voice/install baselines retained. | Finish each loadout, shield spacing/horizontal cut, axe climb/stance transfers, variants and full export. |
+| U-ICO | Icon Bearer | core | open | Current two attacks/gait/idle/deaths approved in 3D; art/aura have installation evidence. | Failed controller activation, native playback, aura/pace/role acceptance. |
+| U-FIR | Fire Siphoner | core | open | Approved assembly installed; flame/size/combat has offline evidence; extra attack-sound producer withdrawn after spam rejection. | Live flame/aim/damage/cadence/size, beard/trouser changes; retain custom attack-SFX removal. |
+| U-LORD | Custom Byzantine Lord | core | open | Current model/armed walk/rest/overhead/sweep/death approved in 3D. | Cloak physics, calm walk/greeting/inspection/diagonal attack, export and Lord-choice/save QA. |
+| S-GARRISON | Imperial Garrison and eight-slot recruitment | core | open | Native recruitment/building integration exists; 0.5.4 receipted, 0.5.5 UI candidate prepared. | Six UI defects, candidate installation, placement/resources/elevation/flatten/crash/save regression acceptance. |
+| S-ARMOR | Medium armor goods/production/recruitment | core | open | Scoped economy/worker/UI/reservation implementations exist; current receipt needs reconciliation. | Production/storage/trade/native UI, recruitment bills, carry art/AI and live acceptance. |
+| S-DEPOT | Munitions Depot and Vanguard supply | core | open | Ammo ledger/probes exist; full building/supply behavior remains open. | Castle-area building, refill/post roundtrip, hold fire and AI arming. |
+| S-AI | Four Byzantine AI lords and castles | core | open | Four draft profiles/castle briefs and pure planner offline-checked. | Actual native packages/AIVs, portraits/voices/custom Lord, economy/army/difficulty acceptance. |
+| S-EDITOR | Native editor and troop GUI | core | open | Troop catalog exists; three open GitHub reports plus E-03 remain. | Icon states, real-unit ghosts, no editor recruit speech and catalog/HUD coexistence. |
+| S-BALANCE | Roster balance/equipment economy acceptance | core | open | Roster 0.1.3 installed; reviewed low HP/target matrices implemented. | Matchup/cost/profile/compatibility/wound tests and author acceptance. |
+| S-AUDIO | Complete voices and controlled combat audio | core | open | Recordings deployed in parts; semantic slot audit and swap-only combat implementation exist. | Actual slot gaps/replacements, current inventory and pain/material listening acceptance. |
+| S-RELEASE | Compatibility and reproducible tester release | core | open | Identity/package gates exist; older installed/source summaries remain inconsistent. | Reproducible pinned package, complete current suite acceptance, credits and install/rollback documentation. |
+| C-LAND | Landscape companion | companion | open | Approved art exists; unified 0.4.0 installed then failed live review; incident owned by its chat. | Production art-load/placement incident; mixed styles/rotation/save/Skirmish acceptance. |
+| C-NAVAL | Naval companion and coastal economy | companion | open | Sea sailing author-accepted; Wharf 0.2.1 installed with native delivery/save evidence. | Wharf/Fish presentation/food, docks/boarding, fighting/AI and final art. |
+| C-MOATS | Moats companion | companion | later | Separate paused companion per OWNERS. | Maintain own remaining scope; no resume implied. |
+| C-FOG | Fog-of-war companion | companion | later | Separate paused companion per OWNERS. | Maintain own remaining scope; no resume implied. |
+| X-CALTROPS | Caltrops defensive building | later | later | Confirmed scope intentionally later, X-01. | Building/art/cost/placement/damage/slow/save acceptance. |
+| X-COAST | Seaside scenery and coastal Greek fire | later | later | Seaside objects confirmed; harbor/dromon/emplacement ideas explicitly later. | Separate scenery from functional buildings; deliver scheduled objects. |
+| X-MULTIPLAYER | Multiplayer compatibility gate | later | later | Current runtime singleplayer scope; no multiplayer acceptance claimed. | Separate determinism/replication gate before enabling multiplayer. |
+| X-ORDERS | Hospitaller/military-orders workstream | separate | open | Active separate art/action work; not one of eight Garrison recruits. | Own cloth/actions/mount/dismount/export/runtime scope. |
+| X-MAMELUKE | Mameluke mounted archer | separate | open | Active separate art worktree; Arabian addition outside Byzantine eight. | Own barding/weapons/archery/actions and later costs/native delivery. |
+| X-EXPANSION | Earlier Crusader Expansion/Knight voices | separate | open | Separate Expansion backlog; 25 interpreted Knight takes, provisional mapping. | Keep separate units/buildings/AI/siege scope; settle Knight actual slots/routing. |
+
+### U-HOP - Hoplite
+
+Authority: [APPROVALS.md](art/hoplite/APPROVALS.md), [CODEX_HANDOFF_2026-10-07.md](art/hoplite/CODEX_HANDOFF_2026-10-07.md), [DIG_CURRENT.json](art/hoplite/actions/DIG_CURRENT.json). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-HOP-01 - Preserve accepted installed melee | accepted | October 3 live verdict approves R3 double pokes/R6 overhead. | Keep accepted melee unchanged while completing other parts. |
+| U-HOP-02 - Dig/fill complete motion | open | B4 remains installed/previously accepted; v14 primed pose approved, replacement stroke v1 rejected; R25 is a candidate. | Approve complete shove/pry/lift/recovery and reverse fill with original grasps/back shield; a starting pose is not complete motion. |
+| U-HOP-03 - Sleeve/body repair | staged | Handoff records repaired scenes, not a new export/install or separate verdict. | Review changed sleeve/body parts across affected actions and export the accepted repair. |
+| U-HOP-04 - Shield paints and beard selection | staged | Pattern/beard approvals exist; later R4-R6 paint/smooth-face edits require reconciliation. | Ship only intended approved patterns with team color and saved optional beard; reconcile changed paint and excluded plain spawns. |
+| U-HOP-05 - Ladder permission/ascent and current mode | QA | Private source/routes/diagnostics exist; older disabled notes and later installs disagree. | Reconcile current mode/receipt and accept actual climbing, three-limb motion and ladder-sized art; preserve stock Pikemen. |
+| U-HOP-06 - Walk/run/rest speed and size | QA | Source motions approved; October 3 live-Spearman/99% non-ladder sizing update awaits its own verdict. | Accept cadence, formations, current scaling and preserved ladder scale without reworking accepted source motions. |
+| U-HOP-07 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-HOP-08 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-HOP-09 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-HOP-10 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-HOP-11 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-HOP-01, U-HOP-02, U-HOP-03, U-HOP-04, U-HOP-05, U-HOP-06, U-HOP-07, U-HOP-08, U-HOP-09, U-HOP-10. |
+
+### U-SEN - Sentinel
+
+Authority: [ANIMATION_CHECKLIST.json](art/sentinel/ANIMATION_CHECKLIST.json), [APPROVALS.md](art/sentinel/APPROVALS.md), [README.md](art/sentinel/game_ready_r68/README.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-SEN-01 - Approved current-look source set | staged | Checklist records current source approvals, including both deaths and climb up. | Freeze approved source hashes/current outfit; retain approvals and omit ladder down, which the author did not require. |
+| U-SEN-02 - Native axe playback | open | R67 choppy/repeated game playback rejected; complete dense R68 candidate prepared. | Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions. |
+| U-SEN-03 - Current-look dig/fill | open | Checklist records drafts/stationary placeholder; corrected Hoplite source is a dependency. | Transfer an approved corrected Hoplite dig, review equipped Sentinel dig/reverse fill and export required banks. Depends on: U-HOP-02. |
+| U-SEN-04 - Current equipment/seven shields | staged | Belt axe position C and current paint/team fields approved. | Carry current axe/quiver/bow/shield fittings and selected appearances through every applicable action. |
+| U-SEN-05 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-SEN-06 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-SEN-07 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-SEN-08 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-SEN-09 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-SEN-01, U-SEN-02, U-SEN-03, U-SEN-04, U-SEN-05, U-SEN-06, U-SEN-07, U-SEN-08. |
+
+### U-VAN - Vanguard
+
+Authority: [APPROVALS.md](art/vanguard/APPROVALS.md), [GAME_STATE_CHECKLIST.md](art/vanguard/animation_review/GAME_STATE_CHECKLIST.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-VAN-01 - Sword/shield action set | staged | R90 walk/R92 sprint/R94 climb and corrected deaths approved; melee choices remain. | Map selected approved attacks and complete current sword kit; no new ladder-loss animation required by author. |
+| U-VAN-02 - Equipped javelin states and throw | open | R105 approved; R106 carry rechecked, R107 alert proposed; prior throw predates spare-grip correction. | Review current alert/rest/throw/carry with accepted grasps and corrected spare translations. |
+| U-VAN-03 - Dig/fill and requested cheer | open | Prior dig transfers rejected; separate cheer attempts not approved. | Use corrected approved dig source; separately complete requested cheer/source routing. Depends on: U-HOP-02. |
+| U-VAN-04 - Limited ammo and visible kits | open | Count ledger exists; complete native guard/reduced-count art not delivered. | Start empty, cap at three, charge confirmed throws only, show correct remaining kit and sword in melee. |
+| U-VAN-05 - Depot/refill/post return/hold fire | open | V-02/V-05/P-10 track unfinished supply/command system. | Refill three at Depot, return stationed troops to saved post, honor hold fire and support AI arming. Depends on: S-DEPOT. |
+| U-VAN-06 - Pitch and moat commands | QA | Pitch scoop installed; old no-moat rule superseded by author direction to dig. | Verify current scoop/dig behavior and speech; preserve stock Skirmisher/Demolisher behavior. |
+| U-VAN-07 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-VAN-08 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-VAN-09 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-VAN-10 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-VAN-11 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-VAN-01, U-VAN-02, U-VAN-03, U-VAN-04, U-VAN-05, U-VAN-06, U-VAN-07, U-VAN-08, U-VAN-09, U-VAN-10. |
+
+### U-BOR - Border Rider
+
+Authority: [ANIMATION_CHECKLIST.md](art/border_rider/ANIMATION_CHECKLIST.md), [CURRENT_ART.json](art/border_rider/CURRENT_ART.json). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-BOR-01 - All mounted/standing bow aims | open | Eight relative-aim families and cape-equipped reviews exist; later bow-case/rear-draw corrections remain. | Resolve every required current aim and seamless shot transition; preserve unaffected approvals. |
+| U-BOR-02 - Lance target heights and recovery | open | Low/underhand/medium sources approved; high/rear-draw follow-ups remain candidates. | Complete current low/level/high melee with correct hand/shaft alignment, cloth/shield fit and recovery. |
+| U-BOR-03 - Approved locomotion/idles/deaths | staged | Cape gallop/stance/idle/cheer and two deaths have source approvals. | Freeze approved current assembly and export complete cadence/transitions; review only changed fittings. |
+| U-BOR-04 - Horse/gear selection and persistence | open | Shared coats/shield sources approved; current checklist says export/install not started. | Export and persist the required coat/gear pools on every required action. |
+| U-BOR-05 - Bow/lance/stealth and horse supplies | open | Mixed combat role retained; Rouncey/cheaper horse rule unsettled. | Accept bow cadence, durable melee/speed/stealth; record chosen supplies without implementing an undecided Stable. |
+| U-BOR-06 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-BOR-07 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-BOR-08 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-BOR-09 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-BOR-10 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-BOR-01, U-BOR-02, U-BOR-03, U-BOR-04, U-BOR-05, U-BOR-06, U-BOR-07, U-BOR-08, U-BOR-09. |
+
+### U-CAT - Cataphract
+
+Authority: [APPROVALS.md](art/cataphract/APPROVALS.md), [CODEX_HANDOFF_2026-10-07.md](art/cataphract/CODEX_HANDOFF_2026-10-07.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-CAT-01 - Approved mace sources and current cloth | staged | R48/R52/R54/R55b/R56f approved; R58/R59 refinements recorded. | Select intended approved attacks, preserve full motion and validate changed cloth/barding per affected action. |
+| U-CAT-02 - Lance and current-kit deaths/cheer | open | Handoff leaves lance/deaths/celebrate open; older B3 does not certify current outfit. | Approve correct lance motions, deaths/drops and cheer with current equipment/native timing. |
+| U-CAT-03 - Shield/coat/gold/weapon combinations | open | Selected patterns/coats/fittings approved in shown assemblies only. | Export required combinations through all actions and preserve selection; one assembly cannot certify other loadouts. |
+| U-CAT-04 - Armored counters and horse cost | QA | Reviewed roster direction: Knight pace, armor bonuses, mace/medium/native horse. | Accept agreed target-specific durability/damage and exact horse/equipment payments. |
+| U-CAT-05 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-CAT-06 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-CAT-07 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-CAT-08 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-CAT-09 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-CAT-01, U-CAT-02, U-CAT-03, U-CAT-04, U-CAT-05, U-CAT-06, U-CAT-07, U-CAT-08. |
+
+### U-VAR - Varangian - three loadouts
+
+Authority: [APPROVALS.md](art/varangian/APPROVALS.md), [CHECKLIST_SWORD_SHIELD.md](art/varangian/CHECKLIST_SWORD_SHIELD.md), [CHECKLIST_ONE_HAND_AXE.md](art/varangian/CHECKLIST_ONE_HAND_AXE.md), [CHECKLIST_DANISH_AXE.md](art/varangian/CHECKLIST_DANISH_AXE.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-VAR-01 - Sword/shield complete action set | open | Overhead R4 approved; horizontal cut and shield/rest/walk corrections pending. | Close every current sword checklist row while preserving approved overhead motion. |
+| U-VAR-02 - One-handed axe/shield action set | open | Shared one-handed gait has shield corrections; distinct axe checklist incomplete. | Close its grip/attacks/idle/cheer/deaths/climb and shared gait fit; sword approval does not approve axe equipment. |
+| U-VAR-03 - Danish axe complete action set | open | Motion/deaths approved in parts; feet static correction approved; held-axe climb needs changes. | Apply accepted stance to required movements, finish current held-axe climb and remaining garment/death/blood reviews. |
+| U-VAR-04 - Gear provenance and face/beard variants | open | Sword release gate R-03 and GitHub bare-face/blonde issue #1 remain. | Resolve distributable sword source and selected appearance share; export/persist actual required variants. |
+| U-VAR-05 - Recruit voice and loadout cues | open | APPROVALS explicitly leaves Recruit1 missing despite deployed voices. | Complete actual recruit/invalid-move gaps and correct loadout order/SFX routing without per-damage impacts. |
+| U-VAR-06 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-VAR-07 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-VAR-08 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-VAR-09 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-VAR-10 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-VAR-01, U-VAR-02, U-VAR-03, U-VAR-04, U-VAR-05, U-VAR-06, U-VAR-07, U-VAR-08, U-VAR-09. |
+
+### U-ICO - Icon Bearer
+
+Authority: [ANIMATION_CHECKLIST.json](art/icon_bearer/ANIMATION_CHECKLIST.json), [APPROVALS.md](art/icon_bearer/APPROVALS.md), [README.md](runtime/icon-bearer/README.md), [INCIDENT_2026-10-07.md](runtime/icon-bearer/INCIDENT_2026-10-07.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-ICO-01 - Current art/banner/cape assembly | QA | Current source checklist approved; I-04 art installed; no third attack or direct healing required. | Accept current required native actions/team colors/deaths; retain approved sources and omit unwanted healing. |
+| U-ICO-02 - Activate melee and default walking | open | 0.1.0 loaded but controller never activated; actual live review FAILED; incident/candidate documented. | Resolve earliest activation failure; demonstrate attacking without healing and Crossbowman-speed default walk, then live acceptance. |
+| U-ICO-03 - Aura and selection radius | QA | 30% arrow/fire reduction within 11 tiles/ring installed historically; live verdict pending. | Accept actual scoped damage reduction, membership/radius display and no stock-Healer changes/double buffs. |
+| U-ICO-04 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-ICO-05 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-ICO-06 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-ICO-07 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-ICO-08 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-ICO-01, U-ICO-02, U-ICO-03, U-ICO-04, U-ICO-05, U-ICO-06, U-ICO-07. |
+
+### U-FIR - Fire Siphoner
+
+Authority: [APPROVALS.md](art/fire_siphoner/APPROVALS.md), [IN_GAME_QA.md](art/fire_siphoner/game_r1/IN_GAME_QA.md), [FIRE_SIPHONER_FLAME_TEST.md](runtime/units/FIRE_SIPHONER_FLAME_TEST.md), [FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md](runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-FIR-01 - Current action assembly/aim joins | QA | Approved walks/idles/aims/bashes/cheer/deaths installed; some source joins remain outside first routing. | Accept complete native transitions/current fit; extend only author-required unfulfilled joins. |
+| U-FIR-02 - Flame/range/pitch/resistance | QA | Exact-unit flame implementation and actual HP diagnostics exist. | Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons. |
+| U-FIR-03 - Beard shuffle and trousers | open | Clean/bearded shuffle unwired follow-up; newer team-trouser candidate awaiting review. | Approve/export changed trousers and persist required appearance policy. |
+| U-FIR-04 - Retain withdrawn attack-SFX removal | QA | F-03 records spam failure/removal; no replacement authorized. | Confirm extra attack producer absent and native cues/Greek speech preserved; no substitute cooldown/random gate. |
+| U-FIR-05 - Optional new attack sound design | later | Author withdrew feature; explicit reopening required. | No implementation until author reopens this issue. |
+| U-FIR-06 - Complete current sprites and native routing | open | Older installations do not certify every current source action. | Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing. |
+| U-FIR-07 - Correct complete voice bank | QA | Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements. | Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings. |
+| U-FIR-08 - Combat, speed and equipment cost | QA | Exact-ID roster/movement implementations exist; live acceptance is component-specific. | Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native. |
+| U-FIR-09 - Recruit/editor/save and stock isolation | QA | Exact identity systems exist; shared Garrison/editor defects remain. | Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged. |
+| U-FIR-10 - Whole-unit acceptance | open | No complete current-unit acceptance covering every required part was established in this reconciliation. | Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts. Depends on: U-FIR-01, U-FIR-02, U-FIR-03, U-FIR-04, U-FIR-06, U-FIR-07, U-FIR-08, U-FIR-09. |
+
+### U-LORD - Custom Byzantine Lord
+
+Authority: [CHECKLIST.md](art/lord/varangian_base/CHECKLIST.md), [CODEX_HANDOFF_2026-10-07.md](art/lord/CODEX_HANDOFF_2026-10-07.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| U-LORD-01 - Current model and approved sources | staged | Current gear, mace grip, posture, colors and five motions approved October 7. | Freeze current model/accepted motions; do not revive older superseded Lord rebuilds. |
+| U-LORD-02 - Missing Lord actions | open | Calm walk/greeting/inspection not started; diagonal attack rejected/withdrawn. | Complete missing current checklist families and retain accepted actions. |
+| U-LORD-03 - Working cloak on all required actions | open | Author: cloak physics not working; failed handoff preserved. | Demonstrate full current cloak motion/fit per action before rendering, with failure evidence/rollback preserved. |
+| U-LORD-04 - Final sprites/native Lord routing | open | Earlier installed Lord art does not certify new approved Varangian-based Lord. | Export and route complete current Lord actions, scale/team colors and portrait at native timings. |
+| U-LORD-05 - Ninth Lord choice and save/AI identity | QA | Earlier choice/identity implementation exists; current complete model pending. | Accept current player/AI Lord choices, portrait and save/load; stock Lord choices unchanged. No troop recruitment or troop voice bank is required. |
+| U-LORD-06 - Whole-Lord acceptance | open | No final current-model live verdict covering missing motion/cloth found. | Author accepts current Lord after all required parts are accepted. Depends on: U-LORD-01, U-LORD-02, U-LORD-03, U-LORD-04, U-LORD-05. |
+
+### S-GARRISON - Imperial Garrison and eight-slot recruitment
+
+Authority: [GARRISON_NATIVE_UI_2026-10-04.md](../stronghold-static-preview/review/GARRISON_NATIVE_UI_2026-10-04.md), [native-integration-installed.json](../stronghold-static-preview/native-integration-installed.json). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-GARRISON-01 - Placement/resources/elevation/flatten | QA | Author reported stone bypass, terrain sinking and flatten disagreement; older fixes exist. | Accept actual cost rejection/payment, high-ground position, previews and synchronized flatten states in editor/Skirmish. |
+| S-GARRISON-02 - Eight recruit slots and exact purchase | QA | Native purchase integration exists; empty Skirmish panel/crashes reported historically. | All eight supported-map choices recruit/pay once, reject missing goods and coexist with native Barracks/Bedouin controls. |
+| S-GARRISON-03 - Menu fade and placement artwork | staged | 0.5.5 handles independent fade, Barracks cursor and first-frame flash. | Accept native shared fade and Garrison art from cursor through first placed frame. |
+| S-GARRISON-04 - Recruit tick and rally controls | staged | 0.5.5 adds success tick and eight saved flags. | Successful purchase ticks once; rejection does not; destinations work and persist. |
+| S-GARRISON-05 - Equipment row/native hover text | staged | 0.5.5 adds stock/equipment icons and removes persistent names/prices. | Match native hover positions, actual stock/required goods and unavailable states. |
+| S-GARRISON-06 - Lifecycle/crash/save acceptance | open | SDK/native pair checks do not establish complete live lifecycle. | Accept startup/menu/place/select/recruit/destroy/save/load with stock systems unchanged; author owns disruptive live tests. |
+
+### S-ARMOR - Medium armor goods/production/recruitment
+
+Authority: [MEDIUM_ARMOR_SCOPE.md](runtime/economy/MEDIUM_ARMOR_SCOPE.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-ARMOR-01 - Native worker production/conversion | QA | Dedicated goods and worker/deposit route documented. | Accept agreed iron/output/cycle through actual workers with no duplicated heavy armor/resources. |
+| S-ARMOR-02 - Storage/trade/economy UI/save | QA | Stock/trade/UI implementations or candidates exist. | Correct native stock/icon/hover, buy/sell and saved stock behavior. |
+| S-ARMOR-03 - Recruitment bills/reservations | QA | Applicable roster/Garrison requirements and reservation ledger exist. | Consume selected medium armor/gold/weapons/horse once, reject shortages and avoid cancellation duplication. |
+| S-ARMOR-04 - Worker carrying and AI supply | open | Historical scope separately requires carry art/AI. | Correct current carried-good visuals; intended AI can produce/purchase/recruit with medium armor. |
+
+### S-DEPOT - Munitions Depot and Vanguard supply
+
+Authority: [DESIGN.md](DESIGN.md), [ISSUES.md](ISSUES.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-DEPOT-01 - Depot building/placement | open | DESIGN: castle-area only, unlimited javelin refill supply. | Accepted art/cost/placement/selection/editor/save inside castle building area. |
+| S-DEPOT-02 - Refill and return to wall/tower post | open | V-02/P-10 specify refill three and return to saved post. | Empty troops acquire all three only at Depot, return to station and handle blocked/deleted depots safely. |
+| S-DEPOT-03 - Hold fire and AI arming | open | Command/UI and AI supply unfinished. | Working hold fire; AI builds/uses Depot and arms troops before attacks. |
+
+### S-AI - Four Byzantine AI lords and castles
+
+Authority: [AI_LORDS_CASTLES_RESEARCH.md](runtime/AI_LORDS_CASTLES_RESEARCH.md), [README.md](runtime/ai/README.md), [DESIGN.md](DESIGN.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-AI-01 - Isaac II Angelos - easy | open | Confirmed personality is a draft, not an installed native package. | Deliver distinct castle/AIV/presentation and easy native economy/army using at least four Byzantine troop types and custom Lord. Depends on: U-LORD, S-GARRISON, S-ARMOR, S-DEPOT. |
+| S-AI-02 - The Logothete - medium | open | Economy-first defensive draft exists. | Distinct castle/AIV/portrait/voices, sustained supplies/recruitment and accepted medium behavior using the required Byzantine roster. Depends on: U-LORD, S-GARRISON, S-ARMOR, S-DEPOT. |
+| S-AI-03 - The Strategos - hard | open | Early-raiding cavalry draft exists. | Distinct castle/AIV/presentation, cavalry supplies/recruitment and hard behavior using required Byzantine roster. Depends on: U-LORD, S-GARRISON, S-ARMOR, S-DEPOT. |
+| S-AI-04 - Alexios I Komnenos - very hard | open | Confirmed fourth Lord; Basil II superseded. | Distinct native package/castle/presentation and accepted very-hard behavior; do not treat a reused Lord as final delivery. Depends on: U-LORD, S-GARRISON, S-ARMOR, S-DEPOT. |
+
+### S-EDITOR - Native editor and troop GUI
+
+Authority: [ISSUES.md](ISSUES.md), [TRACKING.md](TRACKING.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-EDITOR-01 - Spear outline and selected red dot | open | E-03, author October 7; GitHub writing denied. | Native matching outline/color/thickness and selected appearance without stray red dot. |
+| S-EDITOR-02 - Actual troop placement ghosts | open | GitHub issue #2: donor walk image. | Correct current idle/facing for every exact Byzantine placement preview. |
+| S-EDITOR-03 - Editor placement speech | open | GitHub issue #3: recruitment voice on editor placement. | No recruitment bark from editor placement; keep actual paid recruitment voices. |
+| S-EDITOR-04 - Catalog/portraits/hover/stock tabs | QA | E-01/custom HUD route exists; whole live acceptance pending. | Agreed order/three Varangian choices, current selected/recruit images and native states; preserve stock controls. |
+
+### S-BALANCE - Roster balance/equipment economy acceptance
+
+Authority: [README.md](runtime/roster-balance/README.md), [installed.json](runtime/roster-balance/installed.json), [DESIGN.md](DESIGN.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-BALANCE-01 - Roles and complete target matrices | QA | Reviewed exact-ID incoming/outgoing profiles exist. | Accept each agreed unit role vs native comparisons; HP alone or one duel cannot certify entire matrix. |
+| S-BALANCE-02 - Gold/equipment/horse equivalence | QA | Native weapon buy values/horse comparison discussed; current bills with recruitment owner. | Align selected supplies, medium armor, actual horse entitlements and gold with agreed cost comparisons. |
+| S-BALANCE-03 - Active profiles/settings/wounded saves | QA | Multiple movement/roster/economy owners have isolation evidence. | Exactly intended profile active, compatible settings compose once and wounds retain fraction without stock changes. |
+
+### S-AUDIO - Complete voices and controlled combat audio
+
+Authority: [VOICE_SLOT_AUDIT_2026-10-07.md](art/voices/VOICE_SLOT_AUDIT_2026-10-07.md), [CONTACT_SOUND_ISSUE.md](runtime/combat-audio/CONTACT_SOUND_ISSUE.md), [README.md](runtime/combat-audio/README.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-AUDIO-01 - Invalid-move/target recordings | open | October 7 audit flags eight M4s and Sentinel ATKNT; text alone replaces no WAV. | Record/map confirmed required replacements and verify actual failed-order branch; retain accepted unaffected takes. |
+| S-AUDIO-02 - Per-unit complete native inventory | open | Old script-only rows disagree with deployments; missing Varangian recruit explicit. | Reconcile actual required recorded/mastered files, semantics and exact-unit routing. |
+| S-AUDIO-03 - Pain frequency and material feedback | QA | 0.2.0 swap-only; inspected config has pain playback at 100% after reset. | Author accepts chosen nonfatal vocal rate/material mix in duels/crowds; preserve deaths and avoid doubled/per-damage audio. |
+| S-AUDIO-04 - Variant cues and sound ownership | QA | Spear/bow/sword/shield/equipment cues have separate producers. | One appropriate native-request cue, correct weapon/loadout routing and stock behavior; withdrawn Fire Siphoner attack SFX stay absent. |
+
+### S-RELEASE - Compatibility and reproducible tester release
+
+Authority: [README.md](tools/release/README.md), [TRACKING.md](TRACKING.md), [ENGINEERING_REVIEW.md](ENGINEERING_REVIEW.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| S-RELEASE-01 - Reproducible inputs/versions/rollback | open | D-01/D-03 retain uncommitted-input/reused-version defects. | Pin actual shipped inputs to sources/hashes, unique versions and tested reproducible rollback. |
+| S-RELEASE-02 - Whole roster coexistence/save/load | QA | D-02 isolated exact-ID evidence exists. | Accept assembled eight-unit/building/variant suite across mixed groups/saves/native counterparts with intended dependencies/settings. |
+| S-RELEASE-03 - Credits and redistributable inputs | open | Existing CREDITS/TRACKING contain unresolved source/license decisions. | Record allowed shipped inputs/author decisions and pass existing provenance/credit gates. |
+| S-RELEASE-04 - Accepted tester package/documentation | open | Earlier dev releases do not certify complete current scope. | Package only accepted required scope with current installation/rollback/limits/issue links; actual publication follows author go. |
+
+### C-LAND - Landscape companion
+
+Authority: [ISSUES.md](../shcde-landscape-themes/ISSUES.md), [README.md](../shcde-landscape-themes/README.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| C-LAND-01 - Unified placement/art-load incident | open | Owner work log preserves failed review/diagnostic candidate. | Resolve actual production path and obtain live acceptance; installation cannot close failure. |
+| C-LAND-02 - Mixed palettes and persistence | QA | L-00/L-18/L-19 offline mapping/preservation evidence exists. | Accept independent future terrain/object/building placements, rotations, existing-map preservation and saved mixed styles. |
+
+### C-NAVAL - Naval companion and coastal economy
+
+Authority: [BRIEF.md](../shcde-naval-mod/BRIEF.md), [ISSUES.md](../shcde-naval-mod/ISSUES.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| C-NAVAL-01 - Accepted sea sailing baseline | accepted | BRIEF records 0.1.6 movement acceptance. | Preserve accepted sailing; it does not certify transport/combat/traffic. |
+| C-NAVAL-02 - Fishing Wharf and Fish economy | QA | Wharf installed; Hunter Hut art/nonconsumable Fish remain provisional. | Accept shoreline workers/boats/nets and distinct Fish food/granary/rations/UI/trade/save behavior. |
+| C-NAVAL-03 - Docks and boarding/transport | open | Coast docks/boarding any ship requested; transport unverified/disabled. | Valid sea berths/reachable entrances, boarding capacity, saved dock-to-dock embark/disembark. |
+| C-NAVAL-04 - Naval fighting/AI/final art | open | Future milestones; sailing acceptance does not implement them. | Deliver each requested fighting/AI/presentation milestone with separate acceptance. |
+
+### C-MOATS - Moats companion
+
+Authority: [README.md](../crusader-de-moats/README.md), [STATUS.md](../crusader-de-moats/docs/STATUS.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| C-MOATS-01 - Paused companion delivery | later | Owner records paused work. | Existing companion authority remains; resume only on author direction. |
+
+### C-FOG - Fog-of-war companion
+
+Authority: [README.md](../crusader-de-fog-of-war/README.md), [STATUS.md](../crusader-de-fog-of-war/docs/STATUS.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| C-FOG-01 - Paused companion delivery | later | Owner records paused work. | Existing companion authority remains; resume only on author direction. |
+
+### X-CALTROPS - Caltrops defensive building
+
+Authority: [DESIGN.md](DESIGN.md), [ISSUES.md](ISSUES.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| X-CALTROPS-01 - Caltrops delivery | later | DESIGN: roughly one-tile defensive building, light damage/slow. | When scheduled, implement/accept actual native placement/cost/damage/slow/save/art/GUI. |
+
+### X-COAST - Seaside scenery and coastal Greek fire
+
+Authority: [DESIGN.md](DESIGN.md), [ISSUES.md](ISSUES.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| X-COAST-01 - Seaside scenery/moored dromons | later | X-02/DESIGN preserve confirmed scenic scope. | When scheduled, accept placement/palettes/facing/scale and saved scenery. |
+| X-COAST-02 - Coastal Greek-fire emplacement | later | Design idea retained without claiming functional mechanic. | Record selected cost/range/ammunition/art/placement contract before functional delivery. |
+
+### X-MULTIPLAYER - Multiplayer compatibility gate
+
+Authority: [AGENTS.md](AGENTS.md), [README.md](runtime/README.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| X-MULTIPLAYER-01 - Future multiplayer acceptance | later | Current prototypes guard multiplayer or leave it unsupported. | When authorized, prove deterministic stats/variants/economy/save/network behavior before enabling support. |
+
+### X-ORDERS - Hospitaller/military-orders workstream
+
+Authority: [APPROVALS.md](art/hospitaller/APPROVALS.md), [README.md](../shcde-military-orders/README.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| X-ORDERS-01 - Hospitaller art/actions/mounting | open | Current per-action authority/work log show mounting/cloth clearance review. | Close current mounted/dismounted actions/transitions/deaths before export/runtime claims. |
+| X-ORDERS-02 - Military-order presentation/runtime | open | Separate companion study/directions exist. | Deliver selected owner/map/art/UI/recruit/save/mounted-state rules in owning workstream; do not expand Byzantine roster silently. |
+
+### X-MAMELUKE - Mameluke mounted archer
+
+Authority: [mameluke](../shcde-mameluke-design/art/mameluke), [OWNERS.md](OWNERS.md), [DESIGN.md](DESIGN.md). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| X-MAMELUKE-01 - Current Mameluke art/actions | open | Owner/handoff identify barding/sabre/lance/shared-horse dependencies. | Approve current outfit/riding/bow/melee/cloth/actions/variants in its owning worktree. |
+| X-MAMELUKE-02 - Runtime/economy delivery | open | DESIGN leaves its costs/stats outside current Byzantine roster. | Record selected role/cost/horse rules and deliver native recruit/attack/save/live acceptance when scheduled. |
+
+### X-EXPANSION - Earlier Crusader Expansion/Knight voices
+
+Authority: [EXPANSION_ROADMAP.md](../ranger-sprite-prototype/EXPANSION_ROADMAP.md), [ISSUES.md](../ranger-sprite-prototype/ISSUES.md), [InterpretedClipIndex.csv](../ranger-sprite-prototype/output/knight-voice-review-20261005/InterpretedClipIndex.csv). Owner: See OWNERS.md; draft assignments remain provisional.
+
+| Work item | State | Evidence/current result | Acceptance / remaining deliverable |
+|---|---|---|---|
+| X-EXPANSION-01 - Separate Expansion delivery scope | open | Its own roadmap owns Ranger/Hobilar/Men-at-Arms/Champion/Mameluk and buildings. | Use its own remaining-work/acceptance records, not Byzantine roster/cost assumptions. |
+| X-EXPANSION-02 - Knight mounted/foot voice coverage | open | 25 takes indexed; likely mounted-move/foot-attack gaps provisional after rewrites. | Confirm actual semantic coverage/repetition and route required mounted/dismounted alternatives; preserve source recordings. |
+
+Maintain these work-item states when the owning session records a changed source approval, installation, rejection or live verdict. Rejected deployment reopens its delivery item while retaining unchanged source approvals. Parent completion is calculated from the children, never assigned from a version number. Detailed animation rows remain in the linked unit checklists. The existing lettered rows below retain the defect history.
+
+<!-- project-delivery:end -->
+
 Last reconciled 2026-09-27 after the 18:57 ByzantinePreview art install. This is the full Byzantine backlog; [CURRENT_STATUS.md](CURRENT_STATUS.md) records exact installed versions, receipts, and the immediate live-QA queue. An issue is not complete until the author accepts it in game. `QA` means installed but not accepted; `staged` means built outside the game; `open` means implementation remains; `later` means intentionally deferred. The earlier Crusader Expansion mod is a separate project.
 
 The 18:34 Preview reinstall installed a provisional new Border Rider horse but restored earlier, brighter Hoplite pages. A selective 18:51 install restored the author's approved darker color and added rest/dig; the 18:57 update added longer spear reach. The full installer now refuses accidental Hoplite art replacement. Some installed Lord and Border Rider pixels are from uncommitted outputs, so the receipt's `sourceCommit` alone cannot reproduce the package.

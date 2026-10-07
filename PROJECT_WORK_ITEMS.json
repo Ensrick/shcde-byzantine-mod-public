@@ -1,0 +1,1598 @@
+{
+  "schema": "byzantine_project_work_items/1",
+  "reviewed": "2026-10-07",
+  "description": "Confirmed unit, system and companion scope organized as parent deliverables and reviewable child work items. This reconciliation credits existing approvals without pretending all older status prose is current.",
+  "completion_rule": "A unit is complete only when every required child is accepted or explicitly moot and the author accepts the current in-game version. Source approval, export, installation and failed live review remain separate. Later/separate scope remains visible without becoming part of the current eight-unit roster.",
+  "deliverables": [
+    {
+      "id": "U-HOP",
+      "title": "Hoplite",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/hoplite/APPROVALS.md",
+        "art/hoplite/CODEX_HANDOFF_2026-10-07.md",
+        "art/hoplite/actions/DIG_CURRENT.json"
+      ],
+      "current_parts": "Installed melee accepted; prior look/rest/run approvals retained; new dig primed pose approved.",
+      "remaining": "New dig/fill motion, sleeve export, current shield selection, ladder-state QA, speed/size/balance and complete delivery.",
+      "items": [
+        {
+          "id": "U-HOP-01",
+          "title": "Preserve accepted installed melee",
+          "status": "accepted",
+          "required": true,
+          "evidence": "October 3 live verdict approves R3 double pokes/R6 overhead.",
+          "acceptance": "Keep accepted melee unchanged while completing other parts.",
+          "author_acceptance": "Everything looks good"
+        },
+        {
+          "id": "U-HOP-02",
+          "title": "Dig/fill complete motion",
+          "status": "open",
+          "required": true,
+          "evidence": "B4 remains installed/previously accepted; v14 primed pose approved, replacement stroke v1 rejected; R25 is a candidate.",
+          "acceptance": "Approve complete shove/pry/lift/recovery and reverse fill with original grasps/back shield; a starting pose is not complete motion."
+        },
+        {
+          "id": "U-HOP-03",
+          "title": "Sleeve/body repair",
+          "status": "staged",
+          "required": true,
+          "evidence": "Handoff records repaired scenes, not a new export/install or separate verdict.",
+          "acceptance": "Review changed sleeve/body parts across affected actions and export the accepted repair."
+        },
+        {
+          "id": "U-HOP-04",
+          "title": "Shield paints and beard selection",
+          "status": "staged",
+          "required": true,
+          "evidence": "Pattern/beard approvals exist; later R4-R6 paint/smooth-face edits require reconciliation.",
+          "acceptance": "Ship only intended approved patterns with team color and saved optional beard; reconcile changed paint and excluded plain spawns."
+        },
+        {
+          "id": "U-HOP-05",
+          "title": "Ladder permission/ascent and current mode",
+          "status": "QA",
+          "required": true,
+          "evidence": "Private source/routes/diagnostics exist; older disabled notes and later installs disagree.",
+          "acceptance": "Reconcile current mode/receipt and accept actual climbing, three-limb motion and ladder-sized art; preserve stock Pikemen."
+        },
+        {
+          "id": "U-HOP-06",
+          "title": "Walk/run/rest speed and size",
+          "status": "QA",
+          "required": true,
+          "evidence": "Source motions approved; October 3 live-Spearman/99% non-ladder sizing update awaits its own verdict.",
+          "acceptance": "Accept cadence, formations, current scaling and preserved ladder scale without reworking accepted source motions."
+        },
+        {
+          "id": "U-HOP-07",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-HOP-08",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-HOP-09",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-HOP-10",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-HOP-11",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-HOP-01",
+            "U-HOP-02",
+            "U-HOP-03",
+            "U-HOP-04",
+            "U-HOP-05",
+            "U-HOP-06",
+            "U-HOP-07",
+            "U-HOP-08",
+            "U-HOP-09",
+            "U-HOP-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-SEN",
+      "title": "Sentinel",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/sentinel/ANIMATION_CHECKLIST.json",
+        "art/sentinel/APPROVALS.md",
+        "art/sentinel/game_ready_r68/README.md"
+      ],
+      "current_parts": "Current gait, aim heights, idles, axe sources, cheer, climb and deaths approved in 3D; shield paints approved.",
+      "remaining": "Native melee playback after R67 rejection, dig/fill transfer, full export and live pace/role acceptance.",
+      "items": [
+        {
+          "id": "U-SEN-01",
+          "title": "Approved current-look source set",
+          "status": "staged",
+          "required": true,
+          "evidence": "Checklist records current source approvals, including both deaths and climb up.",
+          "acceptance": "Freeze approved source hashes/current outfit; retain approvals and omit ladder down, which the author did not require."
+        },
+        {
+          "id": "U-SEN-02",
+          "title": "Native axe playback",
+          "status": "open",
+          "required": true,
+          "evidence": "R67 choppy/repeated game playback rejected; complete dense R68 candidate prepared.",
+          "acceptance": "Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions."
+        },
+        {
+          "id": "U-SEN-03",
+          "title": "Current-look dig/fill",
+          "status": "open",
+          "required": true,
+          "evidence": "Checklist records drafts/stationary placeholder; corrected Hoplite source is a dependency.",
+          "acceptance": "Transfer an approved corrected Hoplite dig, review equipped Sentinel dig/reverse fill and export required banks.",
+          "depends_on": [
+            "U-HOP-02"
+          ]
+        },
+        {
+          "id": "U-SEN-04",
+          "title": "Current equipment/seven shields",
+          "status": "staged",
+          "required": true,
+          "evidence": "Belt axe position C and current paint/team fields approved.",
+          "acceptance": "Carry current axe/quiver/bow/shield fittings and selected appearances through every applicable action."
+        },
+        {
+          "id": "U-SEN-05",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-SEN-06",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-SEN-07",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-SEN-08",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-SEN-09",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-SEN-01",
+            "U-SEN-02",
+            "U-SEN-03",
+            "U-SEN-04",
+            "U-SEN-05",
+            "U-SEN-06",
+            "U-SEN-07",
+            "U-SEN-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-VAN",
+      "title": "Vanguard",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/vanguard/APPROVALS.md",
+        "art/vanguard/animation_review/GAME_STATE_CHECKLIST.md"
+      ],
+      "current_parts": "Sword gait/climb, several melee/death sources and R105 spare grip approved.",
+      "remaining": "Equipped action/grip/count coverage, dig/cheer, ammo/Depot/hold fire and native export.",
+      "items": [
+        {
+          "id": "U-VAN-01",
+          "title": "Sword/shield action set",
+          "status": "staged",
+          "required": true,
+          "evidence": "R90 walk/R92 sprint/R94 climb and corrected deaths approved; melee choices remain.",
+          "acceptance": "Map selected approved attacks and complete current sword kit; no new ladder-loss animation required by author."
+        },
+        {
+          "id": "U-VAN-02",
+          "title": "Equipped javelin states and throw",
+          "status": "open",
+          "required": true,
+          "evidence": "R105 approved; R106 carry rechecked, R107 alert proposed; prior throw predates spare-grip correction.",
+          "acceptance": "Review current alert/rest/throw/carry with accepted grasps and corrected spare translations."
+        },
+        {
+          "id": "U-VAN-03",
+          "title": "Dig/fill and requested cheer",
+          "status": "open",
+          "required": true,
+          "evidence": "Prior dig transfers rejected; separate cheer attempts not approved.",
+          "acceptance": "Use corrected approved dig source; separately complete requested cheer/source routing.",
+          "depends_on": [
+            "U-HOP-02"
+          ]
+        },
+        {
+          "id": "U-VAN-04",
+          "title": "Limited ammo and visible kits",
+          "status": "open",
+          "required": true,
+          "evidence": "Count ledger exists; complete native guard/reduced-count art not delivered.",
+          "acceptance": "Start empty, cap at three, charge confirmed throws only, show correct remaining kit and sword in melee."
+        },
+        {
+          "id": "U-VAN-05",
+          "title": "Depot/refill/post return/hold fire",
+          "status": "open",
+          "required": true,
+          "evidence": "V-02/V-05/P-10 track unfinished supply/command system.",
+          "acceptance": "Refill three at Depot, return stationed troops to saved post, honor hold fire and support AI arming.",
+          "depends_on": [
+            "S-DEPOT"
+          ]
+        },
+        {
+          "id": "U-VAN-06",
+          "title": "Pitch and moat commands",
+          "status": "QA",
+          "required": true,
+          "evidence": "Pitch scoop installed; old no-moat rule superseded by author direction to dig.",
+          "acceptance": "Verify current scoop/dig behavior and speech; preserve stock Skirmisher/Demolisher behavior."
+        },
+        {
+          "id": "U-VAN-07",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-VAN-08",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-VAN-09",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-VAN-10",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-VAN-11",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-VAN-01",
+            "U-VAN-02",
+            "U-VAN-03",
+            "U-VAN-04",
+            "U-VAN-05",
+            "U-VAN-06",
+            "U-VAN-07",
+            "U-VAN-08",
+            "U-VAN-09",
+            "U-VAN-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-BOR",
+      "title": "Border Rider",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/border_rider/ANIMATION_CHECKLIST.md",
+        "art/border_rider/CURRENT_ART.json"
+      ],
+      "current_parts": "Most mounted/standing bow aims, cape locomotion/idles/cheer/deaths and several lance sources approved.",
+      "remaining": "Current draw/lance corrections, unresolved branches/fits, full export, variants and gameplay.",
+      "items": [
+        {
+          "id": "U-BOR-01",
+          "title": "All mounted/standing bow aims",
+          "status": "open",
+          "required": true,
+          "evidence": "Eight relative-aim families and cape-equipped reviews exist; later bow-case/rear-draw corrections remain.",
+          "acceptance": "Resolve every required current aim and seamless shot transition; preserve unaffected approvals."
+        },
+        {
+          "id": "U-BOR-02",
+          "title": "Lance target heights and recovery",
+          "status": "open",
+          "required": true,
+          "evidence": "Low/underhand/medium sources approved; high/rear-draw follow-ups remain candidates.",
+          "acceptance": "Complete current low/level/high melee with correct hand/shaft alignment, cloth/shield fit and recovery."
+        },
+        {
+          "id": "U-BOR-03",
+          "title": "Approved locomotion/idles/deaths",
+          "status": "staged",
+          "required": true,
+          "evidence": "Cape gallop/stance/idle/cheer and two deaths have source approvals.",
+          "acceptance": "Freeze approved current assembly and export complete cadence/transitions; review only changed fittings."
+        },
+        {
+          "id": "U-BOR-04",
+          "title": "Horse/gear selection and persistence",
+          "status": "open",
+          "required": true,
+          "evidence": "Shared coats/shield sources approved; current checklist says export/install not started.",
+          "acceptance": "Export and persist the required coat/gear pools on every required action."
+        },
+        {
+          "id": "U-BOR-05",
+          "title": "Bow/lance/stealth and horse supplies",
+          "status": "open",
+          "required": true,
+          "evidence": "Mixed combat role retained; Rouncey/cheaper horse rule unsettled.",
+          "acceptance": "Accept bow cadence, durable melee/speed/stealth; record chosen supplies without implementing an undecided Stable."
+        },
+        {
+          "id": "U-BOR-06",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-BOR-07",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-BOR-08",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-BOR-09",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-BOR-10",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-BOR-01",
+            "U-BOR-02",
+            "U-BOR-03",
+            "U-BOR-04",
+            "U-BOR-05",
+            "U-BOR-06",
+            "U-BOR-07",
+            "U-BOR-08",
+            "U-BOR-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-CAT",
+      "title": "Cataphract",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/cataphract/APPROVALS.md",
+        "art/cataphract/CODEX_HANDOFF_2026-10-07.md"
+      ],
+      "current_parts": "Shown rest/walk/canter and mace sources approved; softer cape R58/fitted walk barding R59 retained.",
+      "remaining": "Lance/current deaths/cheer, other loadouts, cloth transfers, native export and combat QA.",
+      "items": [
+        {
+          "id": "U-CAT-01",
+          "title": "Approved mace sources and current cloth",
+          "status": "staged",
+          "required": true,
+          "evidence": "R48/R52/R54/R55b/R56f approved; R58/R59 refinements recorded.",
+          "acceptance": "Select intended approved attacks, preserve full motion and validate changed cloth/barding per affected action."
+        },
+        {
+          "id": "U-CAT-02",
+          "title": "Lance and current-kit deaths/cheer",
+          "status": "open",
+          "required": true,
+          "evidence": "Handoff leaves lance/deaths/celebrate open; older B3 does not certify current outfit.",
+          "acceptance": "Approve correct lance motions, deaths/drops and cheer with current equipment/native timing."
+        },
+        {
+          "id": "U-CAT-03",
+          "title": "Shield/coat/gold/weapon combinations",
+          "status": "open",
+          "required": true,
+          "evidence": "Selected patterns/coats/fittings approved in shown assemblies only.",
+          "acceptance": "Export required combinations through all actions and preserve selection; one assembly cannot certify other loadouts."
+        },
+        {
+          "id": "U-CAT-04",
+          "title": "Armored counters and horse cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Reviewed roster direction: Knight pace, armor bonuses, mace/medium/native horse.",
+          "acceptance": "Accept agreed target-specific durability/damage and exact horse/equipment payments."
+        },
+        {
+          "id": "U-CAT-05",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-CAT-06",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-CAT-07",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-CAT-08",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-CAT-09",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-CAT-01",
+            "U-CAT-02",
+            "U-CAT-03",
+            "U-CAT-04",
+            "U-CAT-05",
+            "U-CAT-06",
+            "U-CAT-07",
+            "U-CAT-08"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-VAR",
+      "title": "Varangian - three loadouts",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/varangian/APPROVALS.md",
+        "art/varangian/CHECKLIST_SWORD_SHIELD.md",
+        "art/varangian/CHECKLIST_ONE_HAND_AXE.md",
+        "art/varangian/CHECKLIST_DANISH_AXE.md"
+      ],
+      "current_parts": "Danish motion/death parts and static feet approved; sword overhead approved; voice/install baselines retained.",
+      "remaining": "Finish each loadout, shield spacing/horizontal cut, axe climb/stance transfers, variants and full export.",
+      "items": [
+        {
+          "id": "U-VAR-01",
+          "title": "Sword/shield complete action set",
+          "status": "open",
+          "required": true,
+          "evidence": "Overhead R4 approved; horizontal cut and shield/rest/walk corrections pending.",
+          "acceptance": "Close every current sword checklist row while preserving approved overhead motion."
+        },
+        {
+          "id": "U-VAR-02",
+          "title": "One-handed axe/shield action set",
+          "status": "open",
+          "required": true,
+          "evidence": "Shared one-handed gait has shield corrections; distinct axe checklist incomplete.",
+          "acceptance": "Close its grip/attacks/idle/cheer/deaths/climb and shared gait fit; sword approval does not approve axe equipment."
+        },
+        {
+          "id": "U-VAR-03",
+          "title": "Danish axe complete action set",
+          "status": "open",
+          "required": true,
+          "evidence": "Motion/deaths approved in parts; feet static correction approved; held-axe climb needs changes.",
+          "acceptance": "Apply accepted stance to required movements, finish current held-axe climb and remaining garment/death/blood reviews."
+        },
+        {
+          "id": "U-VAR-04",
+          "title": "Gear provenance and face/beard variants",
+          "status": "open",
+          "required": true,
+          "evidence": "Sword release gate R-03 and GitHub bare-face/blonde issue #1 remain.",
+          "acceptance": "Resolve distributable sword source and selected appearance share; export/persist actual required variants."
+        },
+        {
+          "id": "U-VAR-05",
+          "title": "Recruit voice and loadout cues",
+          "status": "open",
+          "required": true,
+          "evidence": "APPROVALS explicitly leaves Recruit1 missing despite deployed voices.",
+          "acceptance": "Complete actual recruit/invalid-move gaps and correct loadout order/SFX routing without per-damage impacts."
+        },
+        {
+          "id": "U-VAR-06",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-VAR-07",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-VAR-08",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-VAR-09",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-VAR-10",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-VAR-01",
+            "U-VAR-02",
+            "U-VAR-03",
+            "U-VAR-04",
+            "U-VAR-05",
+            "U-VAR-06",
+            "U-VAR-07",
+            "U-VAR-08",
+            "U-VAR-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-ICO",
+      "title": "Icon Bearer",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/icon_bearer/ANIMATION_CHECKLIST.json",
+        "art/icon_bearer/APPROVALS.md",
+        "runtime/icon-bearer/README.md",
+        "runtime/icon-bearer/INCIDENT_2026-10-07.md"
+      ],
+      "current_parts": "Current two attacks/gait/idle/deaths approved in 3D; art/aura have installation evidence.",
+      "remaining": "Failed controller activation, native playback, aura/pace/role acceptance.",
+      "items": [
+        {
+          "id": "U-ICO-01",
+          "title": "Current art/banner/cape assembly",
+          "status": "QA",
+          "required": true,
+          "evidence": "Current source checklist approved; I-04 art installed; no third attack or direct healing required.",
+          "acceptance": "Accept current required native actions/team colors/deaths; retain approved sources and omit unwanted healing."
+        },
+        {
+          "id": "U-ICO-02",
+          "title": "Activate melee and default walking",
+          "status": "open",
+          "required": true,
+          "evidence": "0.1.0 loaded but controller never activated; actual live review FAILED; incident/candidate documented.",
+          "acceptance": "Resolve earliest activation failure; demonstrate attacking without healing and Crossbowman-speed default walk, then live acceptance."
+        },
+        {
+          "id": "U-ICO-03",
+          "title": "Aura and selection radius",
+          "status": "QA",
+          "required": true,
+          "evidence": "30% arrow/fire reduction within 11 tiles/ring installed historically; live verdict pending.",
+          "acceptance": "Accept actual scoped damage reduction, membership/radius display and no stock-Healer changes/double buffs."
+        },
+        {
+          "id": "U-ICO-04",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-ICO-05",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-ICO-06",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-ICO-07",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-ICO-08",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-ICO-01",
+            "U-ICO-02",
+            "U-ICO-03",
+            "U-ICO-04",
+            "U-ICO-05",
+            "U-ICO-06",
+            "U-ICO-07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-FIR",
+      "title": "Fire Siphoner",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/fire_siphoner/APPROVALS.md",
+        "art/fire_siphoner/game_r1/IN_GAME_QA.md",
+        "runtime/units/FIRE_SIPHONER_FLAME_TEST.md",
+        "runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md"
+      ],
+      "current_parts": "Approved assembly installed; flame/size/combat has offline evidence; extra attack-sound producer withdrawn after spam rejection.",
+      "remaining": "Live flame/aim/damage/cadence/size, beard/trouser changes; retain custom attack-SFX removal.",
+      "items": [
+        {
+          "id": "U-FIR-01",
+          "title": "Current action assembly/aim joins",
+          "status": "QA",
+          "required": true,
+          "evidence": "Approved walks/idles/aims/bashes/cheer/deaths installed; some source joins remain outside first routing.",
+          "acceptance": "Accept complete native transitions/current fit; extend only author-required unfulfilled joins."
+        },
+        {
+          "id": "U-FIR-02",
+          "title": "Flame/range/pitch/resistance",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-unit flame implementation and actual HP diagnostics exist.",
+          "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
+        },
+        {
+          "id": "U-FIR-03",
+          "title": "Beard shuffle and trousers",
+          "status": "open",
+          "required": true,
+          "evidence": "Clean/bearded shuffle unwired follow-up; newer team-trouser candidate awaiting review.",
+          "acceptance": "Approve/export changed trousers and persist required appearance policy."
+        },
+        {
+          "id": "U-FIR-04",
+          "title": "Retain withdrawn attack-SFX removal",
+          "status": "QA",
+          "required": true,
+          "evidence": "F-03 records spam failure/removal; no replacement authorized.",
+          "acceptance": "Confirm extra attack producer absent and native cues/Greek speech preserved; no substitute cooldown/random gate."
+        },
+        {
+          "id": "U-FIR-05",
+          "title": "Optional new attack sound design",
+          "status": "later",
+          "required": false,
+          "evidence": "Author withdrew feature; explicit reopening required.",
+          "acceptance": "No implementation until author reopens this issue."
+        },
+        {
+          "id": "U-FIR-06",
+          "title": "Complete current sprites and native routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Older installations do not certify every current source action.",
+          "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
+        },
+        {
+          "id": "U-FIR-07",
+          "title": "Correct complete voice bank",
+          "status": "QA",
+          "required": true,
+          "evidence": "Recordings/drafts exist; the October 7 slot audit identifies invalid-order replacements.",
+          "acceptance": "Verify actual required selection/move/failed-move/attack/recruit/refusal/disband slots for this unit; preserve accepted unaffected recordings."
+        },
+        {
+          "id": "U-FIR-08",
+          "title": "Combat, speed and equipment cost",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact-ID roster/movement implementations exist; live acceptance is component-specific.",
+          "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
+        },
+        {
+          "id": "U-FIR-09",
+          "title": "Recruit/editor/save and stock isolation",
+          "status": "QA",
+          "required": true,
+          "evidence": "Exact identity systems exist; shared Garrison/editor defects remain.",
+          "acceptance": "Recruit/editor-place the unit and preserve variant, wounds and commands across save/load while stock units stay unchanged."
+        },
+        {
+          "id": "U-FIR-10",
+          "title": "Whole-unit acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No complete current-unit acceptance covering every required part was established in this reconciliation.",
+          "acceptance": "Author accepts the current in-game unit after required child work is accepted. Source approval, export and install are separate facts.",
+          "depends_on": [
+            "U-FIR-01",
+            "U-FIR-02",
+            "U-FIR-03",
+            "U-FIR-04",
+            "U-FIR-06",
+            "U-FIR-07",
+            "U-FIR-08",
+            "U-FIR-09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-LORD",
+      "title": "Custom Byzantine Lord",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/lord/varangian_base/CHECKLIST.md",
+        "art/lord/CODEX_HANDOFF_2026-10-07.md"
+      ],
+      "current_parts": "Current model/armed walk/rest/overhead/sweep/death approved in 3D.",
+      "remaining": "Cloak physics, calm walk/greeting/inspection/diagonal attack, export and Lord-choice/save QA.",
+      "items": [
+        {
+          "id": "U-LORD-01",
+          "title": "Current model and approved sources",
+          "status": "staged",
+          "required": true,
+          "evidence": "Current gear, mace grip, posture, colors and five motions approved October 7.",
+          "acceptance": "Freeze current model/accepted motions; do not revive older superseded Lord rebuilds."
+        },
+        {
+          "id": "U-LORD-02",
+          "title": "Missing Lord actions",
+          "status": "open",
+          "required": true,
+          "evidence": "Calm walk/greeting/inspection not started; diagonal attack rejected/withdrawn.",
+          "acceptance": "Complete missing current checklist families and retain accepted actions."
+        },
+        {
+          "id": "U-LORD-03",
+          "title": "Working cloak on all required actions",
+          "status": "open",
+          "required": true,
+          "evidence": "Author: cloak physics not working; failed handoff preserved.",
+          "acceptance": "Demonstrate full current cloak motion/fit per action before rendering, with failure evidence/rollback preserved."
+        },
+        {
+          "id": "U-LORD-04",
+          "title": "Final sprites/native Lord routing",
+          "status": "open",
+          "required": true,
+          "evidence": "Earlier installed Lord art does not certify new approved Varangian-based Lord.",
+          "acceptance": "Export and route complete current Lord actions, scale/team colors and portrait at native timings."
+        },
+        {
+          "id": "U-LORD-05",
+          "title": "Ninth Lord choice and save/AI identity",
+          "status": "QA",
+          "required": true,
+          "evidence": "Earlier choice/identity implementation exists; current complete model pending.",
+          "acceptance": "Accept current player/AI Lord choices, portrait and save/load; stock Lord choices unchanged. No troop recruitment or troop voice bank is required."
+        },
+        {
+          "id": "U-LORD-06",
+          "title": "Whole-Lord acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "No final current-model live verdict covering missing motion/cloth found.",
+          "acceptance": "Author accepts current Lord after all required parts are accepted.",
+          "depends_on": [
+            "U-LORD-01",
+            "U-LORD-02",
+            "U-LORD-03",
+            "U-LORD-04",
+            "U-LORD-05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S-GARRISON",
+      "title": "Imperial Garrison and eight-slot recruitment",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../stronghold-static-preview/review/GARRISON_NATIVE_UI_2026-10-04.md",
+        "../stronghold-static-preview/native-integration-installed.json"
+      ],
+      "current_parts": "Native recruitment/building integration exists; 0.5.4 receipted, 0.5.5 UI candidate prepared.",
+      "remaining": "Six UI defects, candidate installation, placement/resources/elevation/flatten/crash/save regression acceptance.",
+      "items": [
+        {
+          "id": "S-GARRISON-01",
+          "title": "Placement/resources/elevation/flatten",
+          "status": "QA",
+          "required": true,
+          "evidence": "Author reported stone bypass, terrain sinking and flatten disagreement; older fixes exist.",
+          "acceptance": "Accept actual cost rejection/payment, high-ground position, previews and synchronized flatten states in editor/Skirmish."
+        },
+        {
+          "id": "S-GARRISON-02",
+          "title": "Eight recruit slots and exact purchase",
+          "status": "QA",
+          "required": true,
+          "evidence": "Native purchase integration exists; empty Skirmish panel/crashes reported historically.",
+          "acceptance": "All eight supported-map choices recruit/pay once, reject missing goods and coexist with native Barracks/Bedouin controls."
+        },
+        {
+          "id": "S-GARRISON-03",
+          "title": "Menu fade and placement artwork",
+          "status": "staged",
+          "required": true,
+          "evidence": "0.5.5 handles independent fade, Barracks cursor and first-frame flash.",
+          "acceptance": "Accept native shared fade and Garrison art from cursor through first placed frame."
+        },
+        {
+          "id": "S-GARRISON-04",
+          "title": "Recruit tick and rally controls",
+          "status": "staged",
+          "required": true,
+          "evidence": "0.5.5 adds success tick and eight saved flags.",
+          "acceptance": "Successful purchase ticks once; rejection does not; destinations work and persist."
+        },
+        {
+          "id": "S-GARRISON-05",
+          "title": "Equipment row/native hover text",
+          "status": "staged",
+          "required": true,
+          "evidence": "0.5.5 adds stock/equipment icons and removes persistent names/prices.",
+          "acceptance": "Match native hover positions, actual stock/required goods and unavailable states."
+        },
+        {
+          "id": "S-GARRISON-06",
+          "title": "Lifecycle/crash/save acceptance",
+          "status": "open",
+          "required": true,
+          "evidence": "SDK/native pair checks do not establish complete live lifecycle.",
+          "acceptance": "Accept startup/menu/place/select/recruit/destroy/save/load with stock systems unchanged; author owns disruptive live tests."
+        }
+      ]
+    },
+    {
+      "id": "S-ARMOR",
+      "title": "Medium armor goods/production/recruitment",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "runtime/economy/MEDIUM_ARMOR_SCOPE.md"
+      ],
+      "current_parts": "Scoped economy/worker/UI/reservation implementations exist; current receipt needs reconciliation.",
+      "remaining": "Production/storage/trade/native UI, recruitment bills, carry art/AI and live acceptance.",
+      "items": [
+        {
+          "id": "S-ARMOR-01",
+          "title": "Native worker production/conversion",
+          "status": "QA",
+          "required": true,
+          "evidence": "Dedicated goods and worker/deposit route documented.",
+          "acceptance": "Accept agreed iron/output/cycle through actual workers with no duplicated heavy armor/resources."
+        },
+        {
+          "id": "S-ARMOR-02",
+          "title": "Storage/trade/economy UI/save",
+          "status": "QA",
+          "required": true,
+          "evidence": "Stock/trade/UI implementations or candidates exist.",
+          "acceptance": "Correct native stock/icon/hover, buy/sell and saved stock behavior."
+        },
+        {
+          "id": "S-ARMOR-03",
+          "title": "Recruitment bills/reservations",
+          "status": "QA",
+          "required": true,
+          "evidence": "Applicable roster/Garrison requirements and reservation ledger exist.",
+          "acceptance": "Consume selected medium armor/gold/weapons/horse once, reject shortages and avoid cancellation duplication."
+        },
+        {
+          "id": "S-ARMOR-04",
+          "title": "Worker carrying and AI supply",
+          "status": "open",
+          "required": true,
+          "evidence": "Historical scope separately requires carry art/AI.",
+          "acceptance": "Correct current carried-good visuals; intended AI can produce/purchase/recruit with medium armor."
+        }
+      ]
+    },
+    {
+      "id": "S-DEPOT",
+      "title": "Munitions Depot and Vanguard supply",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "DESIGN.md",
+        "ISSUES.md"
+      ],
+      "current_parts": "Ammo ledger/probes exist; full building/supply behavior remains open.",
+      "remaining": "Castle-area building, refill/post roundtrip, hold fire and AI arming.",
+      "items": [
+        {
+          "id": "S-DEPOT-01",
+          "title": "Depot building/placement",
+          "status": "open",
+          "required": true,
+          "evidence": "DESIGN: castle-area only, unlimited javelin refill supply.",
+          "acceptance": "Accepted art/cost/placement/selection/editor/save inside castle building area."
+        },
+        {
+          "id": "S-DEPOT-02",
+          "title": "Refill and return to wall/tower post",
+          "status": "open",
+          "required": true,
+          "evidence": "V-02/P-10 specify refill three and return to saved post.",
+          "acceptance": "Empty troops acquire all three only at Depot, return to station and handle blocked/deleted depots safely."
+        },
+        {
+          "id": "S-DEPOT-03",
+          "title": "Hold fire and AI arming",
+          "status": "open",
+          "required": true,
+          "evidence": "Command/UI and AI supply unfinished.",
+          "acceptance": "Working hold fire; AI builds/uses Depot and arms troops before attacks."
+        }
+      ]
+    },
+    {
+      "id": "S-AI",
+      "title": "Four Byzantine AI lords and castles",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "runtime/AI_LORDS_CASTLES_RESEARCH.md",
+        "runtime/ai/README.md",
+        "DESIGN.md"
+      ],
+      "current_parts": "Four draft profiles/castle briefs and pure planner offline-checked.",
+      "remaining": "Actual native packages/AIVs, portraits/voices/custom Lord, economy/army/difficulty acceptance.",
+      "items": [
+        {
+          "id": "S-AI-01",
+          "title": "Isaac II Angelos - easy",
+          "status": "open",
+          "required": true,
+          "evidence": "Confirmed personality is a draft, not an installed native package.",
+          "acceptance": "Deliver distinct castle/AIV/presentation and easy native economy/army using at least four Byzantine troop types and custom Lord.",
+          "depends_on": [
+            "U-LORD",
+            "S-GARRISON",
+            "S-ARMOR",
+            "S-DEPOT"
+          ]
+        },
+        {
+          "id": "S-AI-02",
+          "title": "The Logothete - medium",
+          "status": "open",
+          "required": true,
+          "evidence": "Economy-first defensive draft exists.",
+          "acceptance": "Distinct castle/AIV/portrait/voices, sustained supplies/recruitment and accepted medium behavior using the required Byzantine roster.",
+          "depends_on": [
+            "U-LORD",
+            "S-GARRISON",
+            "S-ARMOR",
+            "S-DEPOT"
+          ]
+        },
+        {
+          "id": "S-AI-03",
+          "title": "The Strategos - hard",
+          "status": "open",
+          "required": true,
+          "evidence": "Early-raiding cavalry draft exists.",
+          "acceptance": "Distinct castle/AIV/presentation, cavalry supplies/recruitment and hard behavior using required Byzantine roster.",
+          "depends_on": [
+            "U-LORD",
+            "S-GARRISON",
+            "S-ARMOR",
+            "S-DEPOT"
+          ]
+        },
+        {
+          "id": "S-AI-04",
+          "title": "Alexios I Komnenos - very hard",
+          "status": "open",
+          "required": true,
+          "evidence": "Confirmed fourth Lord; Basil II superseded.",
+          "acceptance": "Distinct native package/castle/presentation and accepted very-hard behavior; do not treat a reused Lord as final delivery.",
+          "depends_on": [
+            "U-LORD",
+            "S-GARRISON",
+            "S-ARMOR",
+            "S-DEPOT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S-EDITOR",
+      "title": "Native editor and troop GUI",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "ISSUES.md",
+        "TRACKING.md"
+      ],
+      "current_parts": "Troop catalog exists; three open GitHub reports plus E-03 remain.",
+      "remaining": "Icon states, real-unit ghosts, no editor recruit speech and catalog/HUD coexistence.",
+      "items": [
+        {
+          "id": "S-EDITOR-01",
+          "title": "Spear outline and selected red dot",
+          "status": "open",
+          "required": true,
+          "evidence": "E-03, author October 7; GitHub writing denied.",
+          "acceptance": "Native matching outline/color/thickness and selected appearance without stray red dot."
+        },
+        {
+          "id": "S-EDITOR-02",
+          "title": "Actual troop placement ghosts",
+          "status": "open",
+          "required": true,
+          "evidence": "GitHub issue #2: donor walk image.",
+          "acceptance": "Correct current idle/facing for every exact Byzantine placement preview."
+        },
+        {
+          "id": "S-EDITOR-03",
+          "title": "Editor placement speech",
+          "status": "open",
+          "required": true,
+          "evidence": "GitHub issue #3: recruitment voice on editor placement.",
+          "acceptance": "No recruitment bark from editor placement; keep actual paid recruitment voices."
+        },
+        {
+          "id": "S-EDITOR-04",
+          "title": "Catalog/portraits/hover/stock tabs",
+          "status": "QA",
+          "required": true,
+          "evidence": "E-01/custom HUD route exists; whole live acceptance pending.",
+          "acceptance": "Agreed order/three Varangian choices, current selected/recruit images and native states; preserve stock controls."
+        }
+      ]
+    },
+    {
+      "id": "S-BALANCE",
+      "title": "Roster balance/equipment economy acceptance",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "runtime/roster-balance/README.md",
+        "runtime/roster-balance/installed.json",
+        "DESIGN.md"
+      ],
+      "current_parts": "Roster 0.1.3 installed; reviewed low HP/target matrices implemented.",
+      "remaining": "Matchup/cost/profile/compatibility/wound tests and author acceptance.",
+      "items": [
+        {
+          "id": "S-BALANCE-01",
+          "title": "Roles and complete target matrices",
+          "status": "QA",
+          "required": true,
+          "evidence": "Reviewed exact-ID incoming/outgoing profiles exist.",
+          "acceptance": "Accept each agreed unit role vs native comparisons; HP alone or one duel cannot certify entire matrix."
+        },
+        {
+          "id": "S-BALANCE-02",
+          "title": "Gold/equipment/horse equivalence",
+          "status": "QA",
+          "required": true,
+          "evidence": "Native weapon buy values/horse comparison discussed; current bills with recruitment owner.",
+          "acceptance": "Align selected supplies, medium armor, actual horse entitlements and gold with agreed cost comparisons."
+        },
+        {
+          "id": "S-BALANCE-03",
+          "title": "Active profiles/settings/wounded saves",
+          "status": "QA",
+          "required": true,
+          "evidence": "Multiple movement/roster/economy owners have isolation evidence.",
+          "acceptance": "Exactly intended profile active, compatible settings compose once and wounds retain fraction without stock changes."
+        }
+      ]
+    },
+    {
+      "id": "S-AUDIO",
+      "title": "Complete voices and controlled combat audio",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/voices/VOICE_SLOT_AUDIT_2026-10-07.md",
+        "runtime/combat-audio/CONTACT_SOUND_ISSUE.md",
+        "runtime/combat-audio/README.md"
+      ],
+      "current_parts": "Recordings deployed in parts; semantic slot audit and swap-only combat implementation exist.",
+      "remaining": "Actual slot gaps/replacements, current inventory and pain/material listening acceptance.",
+      "items": [
+        {
+          "id": "S-AUDIO-01",
+          "title": "Invalid-move/target recordings",
+          "status": "open",
+          "required": true,
+          "evidence": "October 7 audit flags eight M4s and Sentinel ATKNT; text alone replaces no WAV.",
+          "acceptance": "Record/map confirmed required replacements and verify actual failed-order branch; retain accepted unaffected takes."
+        },
+        {
+          "id": "S-AUDIO-02",
+          "title": "Per-unit complete native inventory",
+          "status": "open",
+          "required": true,
+          "evidence": "Old script-only rows disagree with deployments; missing Varangian recruit explicit.",
+          "acceptance": "Reconcile actual required recorded/mastered files, semantics and exact-unit routing."
+        },
+        {
+          "id": "S-AUDIO-03",
+          "title": "Pain frequency and material feedback",
+          "status": "QA",
+          "required": true,
+          "evidence": "0.2.0 swap-only; inspected config has pain playback at 100% after reset.",
+          "acceptance": "Author accepts chosen nonfatal vocal rate/material mix in duels/crowds; preserve deaths and avoid doubled/per-damage audio."
+        },
+        {
+          "id": "S-AUDIO-04",
+          "title": "Variant cues and sound ownership",
+          "status": "QA",
+          "required": true,
+          "evidence": "Spear/bow/sword/shield/equipment cues have separate producers.",
+          "acceptance": "One appropriate native-request cue, correct weapon/loadout routing and stock behavior; withdrawn Fire Siphoner attack SFX stay absent."
+        }
+      ]
+    },
+    {
+      "id": "S-RELEASE",
+      "title": "Compatibility and reproducible tester release",
+      "scope": "core",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "tools/release/README.md",
+        "TRACKING.md",
+        "ENGINEERING_REVIEW.md"
+      ],
+      "current_parts": "Identity/package gates exist; older installed/source summaries remain inconsistent.",
+      "remaining": "Reproducible pinned package, complete current suite acceptance, credits and install/rollback documentation.",
+      "items": [
+        {
+          "id": "S-RELEASE-01",
+          "title": "Reproducible inputs/versions/rollback",
+          "status": "open",
+          "required": true,
+          "evidence": "D-01/D-03 retain uncommitted-input/reused-version defects.",
+          "acceptance": "Pin actual shipped inputs to sources/hashes, unique versions and tested reproducible rollback."
+        },
+        {
+          "id": "S-RELEASE-02",
+          "title": "Whole roster coexistence/save/load",
+          "status": "QA",
+          "required": true,
+          "evidence": "D-02 isolated exact-ID evidence exists.",
+          "acceptance": "Accept assembled eight-unit/building/variant suite across mixed groups/saves/native counterparts with intended dependencies/settings."
+        },
+        {
+          "id": "S-RELEASE-03",
+          "title": "Credits and redistributable inputs",
+          "status": "open",
+          "required": true,
+          "evidence": "Existing CREDITS/TRACKING contain unresolved source/license decisions.",
+          "acceptance": "Record allowed shipped inputs/author decisions and pass existing provenance/credit gates."
+        },
+        {
+          "id": "S-RELEASE-04",
+          "title": "Accepted tester package/documentation",
+          "status": "open",
+          "required": true,
+          "evidence": "Earlier dev releases do not certify complete current scope.",
+          "acceptance": "Package only accepted required scope with current installation/rollback/limits/issue links; actual publication follows author go."
+        }
+      ]
+    },
+    {
+      "id": "C-LAND",
+      "title": "Landscape companion",
+      "scope": "companion",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../shcde-landscape-themes/ISSUES.md",
+        "../shcde-landscape-themes/README.md"
+      ],
+      "current_parts": "Approved art exists; unified 0.4.0 installed then failed live review; incident owned by its chat.",
+      "remaining": "Production art-load/placement incident; mixed styles/rotation/save/Skirmish acceptance.",
+      "items": [
+        {
+          "id": "C-LAND-01",
+          "title": "Unified placement/art-load incident",
+          "status": "open",
+          "required": true,
+          "evidence": "Owner work log preserves failed review/diagnostic candidate.",
+          "acceptance": "Resolve actual production path and obtain live acceptance; installation cannot close failure."
+        },
+        {
+          "id": "C-LAND-02",
+          "title": "Mixed palettes and persistence",
+          "status": "QA",
+          "required": true,
+          "evidence": "L-00/L-18/L-19 offline mapping/preservation evidence exists.",
+          "acceptance": "Accept independent future terrain/object/building placements, rotations, existing-map preservation and saved mixed styles."
+        }
+      ]
+    },
+    {
+      "id": "C-NAVAL",
+      "title": "Naval companion and coastal economy",
+      "scope": "companion",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../shcde-naval-mod/BRIEF.md",
+        "../shcde-naval-mod/ISSUES.md"
+      ],
+      "current_parts": "Sea sailing author-accepted; Wharf 0.2.1 installed with native delivery/save evidence.",
+      "remaining": "Wharf/Fish presentation/food, docks/boarding, fighting/AI and final art.",
+      "items": [
+        {
+          "id": "C-NAVAL-01",
+          "title": "Accepted sea sailing baseline",
+          "status": "accepted",
+          "required": true,
+          "evidence": "BRIEF records 0.1.6 movement acceptance.",
+          "acceptance": "Preserve accepted sailing; it does not certify transport/combat/traffic.",
+          "author_acceptance": "All seems to work!"
+        },
+        {
+          "id": "C-NAVAL-02",
+          "title": "Fishing Wharf and Fish economy",
+          "status": "QA",
+          "required": true,
+          "evidence": "Wharf installed; Hunter Hut art/nonconsumable Fish remain provisional.",
+          "acceptance": "Accept shoreline workers/boats/nets and distinct Fish food/granary/rations/UI/trade/save behavior."
+        },
+        {
+          "id": "C-NAVAL-03",
+          "title": "Docks and boarding/transport",
+          "status": "open",
+          "required": true,
+          "evidence": "Coast docks/boarding any ship requested; transport unverified/disabled.",
+          "acceptance": "Valid sea berths/reachable entrances, boarding capacity, saved dock-to-dock embark/disembark."
+        },
+        {
+          "id": "C-NAVAL-04",
+          "title": "Naval fighting/AI/final art",
+          "status": "open",
+          "required": true,
+          "evidence": "Future milestones; sailing acceptance does not implement them.",
+          "acceptance": "Deliver each requested fighting/AI/presentation milestone with separate acceptance."
+        }
+      ]
+    },
+    {
+      "id": "C-MOATS",
+      "title": "Moats companion",
+      "scope": "companion",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../crusader-de-moats/README.md",
+        "../crusader-de-moats/docs/STATUS.md"
+      ],
+      "current_parts": "Separate paused companion per OWNERS.",
+      "remaining": "Maintain own remaining scope; no resume implied.",
+      "items": [
+        {
+          "id": "C-MOATS-01",
+          "title": "Paused companion delivery",
+          "status": "later",
+          "required": false,
+          "evidence": "Owner records paused work.",
+          "acceptance": "Existing companion authority remains; resume only on author direction."
+        }
+      ]
+    },
+    {
+      "id": "C-FOG",
+      "title": "Fog-of-war companion",
+      "scope": "companion",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../crusader-de-fog-of-war/README.md",
+        "../crusader-de-fog-of-war/docs/STATUS.md"
+      ],
+      "current_parts": "Separate paused companion per OWNERS.",
+      "remaining": "Maintain own remaining scope; no resume implied.",
+      "items": [
+        {
+          "id": "C-FOG-01",
+          "title": "Paused companion delivery",
+          "status": "later",
+          "required": false,
+          "evidence": "Owner records paused work.",
+          "acceptance": "Existing companion authority remains; resume only on author direction."
+        }
+      ]
+    },
+    {
+      "id": "X-CALTROPS",
+      "title": "Caltrops defensive building",
+      "scope": "later",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "DESIGN.md",
+        "ISSUES.md"
+      ],
+      "current_parts": "Confirmed scope intentionally later, X-01.",
+      "remaining": "Building/art/cost/placement/damage/slow/save acceptance.",
+      "items": [
+        {
+          "id": "X-CALTROPS-01",
+          "title": "Caltrops delivery",
+          "status": "later",
+          "required": false,
+          "evidence": "DESIGN: roughly one-tile defensive building, light damage/slow.",
+          "acceptance": "When scheduled, implement/accept actual native placement/cost/damage/slow/save/art/GUI."
+        }
+      ]
+    },
+    {
+      "id": "X-COAST",
+      "title": "Seaside scenery and coastal Greek fire",
+      "scope": "later",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "DESIGN.md",
+        "ISSUES.md"
+      ],
+      "current_parts": "Seaside objects confirmed; harbor/dromon/emplacement ideas explicitly later.",
+      "remaining": "Separate scenery from functional buildings; deliver scheduled objects.",
+      "items": [
+        {
+          "id": "X-COAST-01",
+          "title": "Seaside scenery/moored dromons",
+          "status": "later",
+          "required": false,
+          "evidence": "X-02/DESIGN preserve confirmed scenic scope.",
+          "acceptance": "When scheduled, accept placement/palettes/facing/scale and saved scenery."
+        },
+        {
+          "id": "X-COAST-02",
+          "title": "Coastal Greek-fire emplacement",
+          "status": "later",
+          "required": false,
+          "evidence": "Design idea retained without claiming functional mechanic.",
+          "acceptance": "Record selected cost/range/ammunition/art/placement contract before functional delivery."
+        }
+      ]
+    },
+    {
+      "id": "X-MULTIPLAYER",
+      "title": "Multiplayer compatibility gate",
+      "scope": "later",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "AGENTS.md",
+        "runtime/README.md"
+      ],
+      "current_parts": "Current runtime singleplayer scope; no multiplayer acceptance claimed.",
+      "remaining": "Separate determinism/replication gate before enabling multiplayer.",
+      "items": [
+        {
+          "id": "X-MULTIPLAYER-01",
+          "title": "Future multiplayer acceptance",
+          "status": "later",
+          "required": false,
+          "evidence": "Current prototypes guard multiplayer or leave it unsupported.",
+          "acceptance": "When authorized, prove deterministic stats/variants/economy/save/network behavior before enabling support."
+        }
+      ]
+    },
+    {
+      "id": "X-ORDERS",
+      "title": "Hospitaller/military-orders workstream",
+      "scope": "separate",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "art/hospitaller/APPROVALS.md",
+        "../shcde-military-orders/README.md"
+      ],
+      "current_parts": "Active separate art/action work; not one of eight Garrison recruits.",
+      "remaining": "Own cloth/actions/mount/dismount/export/runtime scope.",
+      "items": [
+        {
+          "id": "X-ORDERS-01",
+          "title": "Hospitaller art/actions/mounting",
+          "status": "open",
+          "required": true,
+          "evidence": "Current per-action authority/work log show mounting/cloth clearance review.",
+          "acceptance": "Close current mounted/dismounted actions/transitions/deaths before export/runtime claims."
+        },
+        {
+          "id": "X-ORDERS-02",
+          "title": "Military-order presentation/runtime",
+          "status": "open",
+          "required": true,
+          "evidence": "Separate companion study/directions exist.",
+          "acceptance": "Deliver selected owner/map/art/UI/recruit/save/mounted-state rules in owning workstream; do not expand Byzantine roster silently."
+        }
+      ]
+    },
+    {
+      "id": "X-MAMELUKE",
+      "title": "Mameluke mounted archer",
+      "scope": "separate",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../shcde-mameluke-design/art/mameluke",
+        "OWNERS.md",
+        "DESIGN.md"
+      ],
+      "current_parts": "Active separate art worktree; Arabian addition outside Byzantine eight.",
+      "remaining": "Own barding/weapons/archery/actions and later costs/native delivery.",
+      "items": [
+        {
+          "id": "X-MAMELUKE-01",
+          "title": "Current Mameluke art/actions",
+          "status": "open",
+          "required": true,
+          "evidence": "Owner/handoff identify barding/sabre/lance/shared-horse dependencies.",
+          "acceptance": "Approve current outfit/riding/bow/melee/cloth/actions/variants in its owning worktree."
+        },
+        {
+          "id": "X-MAMELUKE-02",
+          "title": "Runtime/economy delivery",
+          "status": "open",
+          "required": true,
+          "evidence": "DESIGN leaves its costs/stats outside current Byzantine roster.",
+          "acceptance": "Record selected role/cost/horse rules and deliver native recruit/attack/save/live acceptance when scheduled."
+        }
+      ]
+    },
+    {
+      "id": "X-EXPANSION",
+      "title": "Earlier Crusader Expansion/Knight voices",
+      "scope": "separate",
+      "owner": "See OWNERS.md; draft assignments remain provisional",
+      "sources": [
+        "../ranger-sprite-prototype/EXPANSION_ROADMAP.md",
+        "../ranger-sprite-prototype/ISSUES.md",
+        "../ranger-sprite-prototype/output/knight-voice-review-20261005/InterpretedClipIndex.csv"
+      ],
+      "current_parts": "Separate Expansion backlog; 25 interpreted Knight takes, provisional mapping.",
+      "remaining": "Keep separate units/buildings/AI/siege scope; settle Knight actual slots/routing.",
+      "items": [
+        {
+          "id": "X-EXPANSION-01",
+          "title": "Separate Expansion delivery scope",
+          "status": "open",
+          "required": true,
+          "evidence": "Its own roadmap owns Ranger/Hobilar/Men-at-Arms/Champion/Mameluk and buildings.",
+          "acceptance": "Use its own remaining-work/acceptance records, not Byzantine roster/cost assumptions."
+        },
+        {
+          "id": "X-EXPANSION-02",
+          "title": "Knight mounted/foot voice coverage",
+          "status": "open",
+          "required": true,
+          "evidence": "25 takes indexed; likely mounted-move/foot-attack gaps provisional after rewrites.",
+          "acceptance": "Confirm actual semantic coverage/repetition and route required mounted/dismounted alternatives; preserve source recordings."
+        }
+      ]
+    }
+  ]
+}
