@@ -1,0 +1,1578 @@
+{
+  "candidate_sha256": "291eeb1adc69328444c7eb1ab4604f10862d24db98f39b5ce6571b5b6d05bf1e",
+  "sample_count": 193,
+  "rows": [
+    {
+      "frame": 25.0,
+      "elbow_flex_deg": 91.25170980196387,
+      "shoulder_wrist_fraction_of_arm_length": 0.6995134477279121,
+      "tip_speed_m_s": 0.5603095136286357,
+      "tip_vertical_velocity_m_s": 0.5550383925437927,
+      "blade_plane_error_deg": 21.031866501458165
+    },
+    {
+      "frame": 25.25,
+      "elbow_flex_deg": 91.21545515784945,
+      "shoulder_wrist_fraction_of_arm_length": 0.6997394243121545,
+      "tip_speed_m_s": 0.5127083041043707,
+      "tip_vertical_velocity_m_s": 0.5068873763084412,
+      "blade_plane_error_deg": 24.24832982771632
+    },
+    {
+      "frame": 25.5,
+      "elbow_flex_deg": 91.11712092436878,
+      "shoulder_wrist_fraction_of_arm_length": 0.7003519016264631,
+      "tip_speed_m_s": 0.42553224792674543,
+      "tip_vertical_velocity_m_s": 0.4133319556713104,
+      "blade_plane_error_deg": 32.85427224387512
+    },
+    {
+      "frame": 25.75,
+      "elbow_flex_deg": 90.95839415824685,
+      "shoulder_wrist_fraction_of_arm_length": 0.7013394827172323,
+      "tip_speed_m_s": 0.35261177409227284,
+      "tip_vertical_velocity_m_s": 0.3227519690990448,
+      "blade_plane_error_deg": 45.60071155335364
+    },
+    {
+      "frame": 26.0,
+      "elbow_flex_deg": 90.74105070866787,
+      "shoulder_wrist_fraction_of_arm_length": 0.7026895563489083,
+      "tip_speed_m_s": 0.5467632243097229,
+      "tip_vertical_velocity_m_s": 0.5142974257469177,
+      "blade_plane_error_deg": 40.694166402815846
+    },
+    {
+      "frame": 26.25,
+      "elbow_flex_deg": 90.46675714178933,
+      "shoulder_wrist_fraction_of_arm_length": 0.7043898212185852,
+      "tip_speed_m_s": 1.0153334898469015,
+      "tip_vertical_velocity_m_s": 0.9866809248924255,
+      "blade_plane_error_deg": 32.34924001018596
+    },
+    {
+      "frame": 26.5,
+      "elbow_flex_deg": 90.13723466528207,
+      "shoulder_wrist_fraction_of_arm_length": 0.7064270819678994,
+      "tip_speed_m_s": 1.216343266648736,
+      "tip_vertical_velocity_m_s": 1.1822317838668823,
+      "blade_plane_error_deg": 31.99932916932759
+    },
+    {
+      "frame": 26.75,
+      "elbow_flex_deg": 89.75422497738442,
+      "shoulder_wrist_fraction_of_arm_length": 0.7087877444726446,
+      "tip_speed_m_s": 1.1485427511003183,
+      "tip_vertical_velocity_m_s": 1.1042975187301636,
+      "blade_plane_error_deg": 35.183974054001574
+    },
+    {
+      "frame": 27.0,
+      "elbow_flex_deg": 89.31945611595644,
+      "shoulder_wrist_fraction_of_arm_length": 0.7114578059649995,
+      "tip_speed_m_s": 1.0864615926305254,
+      "tip_vertical_velocity_m_s": 1.0298250913619995,
+      "blade_plane_error_deg": 38.66049927664627
+    },
+    {
+      "frame": 27.25,
+      "elbow_flex_deg": 88.8346561188581,
+      "shoulder_wrist_fraction_of_arm_length": 0.7144231010836277,
+      "tip_speed_m_s": 1.4866326282717552,
+      "tip_vertical_velocity_m_s": 1.4314841032028198,
+      "blade_plane_error_deg": 34.16818774766646
+    },
+    {
+      "frame": 27.5,
+      "elbow_flex_deg": 88.29473649515776,
+      "shoulder_wrist_fraction_of_arm_length": 0.7177104365280421,
+      "tip_speed_m_s": 1.890844092009232,
+      "tip_vertical_velocity_m_s": 1.8309401273727417,
+      "blade_plane_error_deg": 31.51695592689613
+    },
+    {
+      "frame": 27.75,
+      "elbow_flex_deg": 87.70881554739739,
+      "shoulder_wrist_fraction_of_arm_length": 0.721259944569729,
+      "tip_speed_m_s": 1.8350163766587533,
+      "tip_vertical_velocity_m_s": 1.7662523984909058,
+      "blade_plane_error_deg": 33.040052524568864
+    },
+    {
+      "frame": 28.0,
+      "elbow_flex_deg": 87.07852569078861,
+      "shoulder_wrist_fraction_of_arm_length": 0.7250571501540228,
+      "tip_speed_m_s": 1.7830210809029046,
+      "tip_vertical_velocity_m_s": 1.7051409482955933,
+      "blade_plane_error_deg": 34.57684660169073
+    },
+    {
+      "frame": 28.25,
+      "elbow_flex_deg": 86.4056291141373,
+      "shoulder_wrist_fraction_of_arm_length": 0.7290868897492748,
+      "tip_speed_m_s": 1.9301778116367507,
+      "tip_vertical_velocity_m_s": 1.8451021909713745,
+      "blade_plane_error_deg": 33.92122254732275
+    },
+    {
+      "frame": 28.5,
+      "elbow_flex_deg": 85.69183336473594,
+      "shoulder_wrist_fraction_of_arm_length": 0.7333341677334182,
+      "tip_speed_m_s": 2.276475639492762,
+      "tip_vertical_velocity_m_s": 2.18155837059021,
+      "blade_plane_error_deg": 31.641576028119488
+    },
+    {
+      "frame": 28.75,
+      "elbow_flex_deg": 84.93891429176875,
+      "shoulder_wrist_fraction_of_arm_length": 0.7377834068992699,
+      "tip_speed_m_s": 2.4291448753834297,
+      "tip_vertical_velocity_m_s": 2.321519613265991,
+      "blade_plane_error_deg": 31.071044072591746
+    },
+    {
+      "frame": 29.0,
+      "elbow_flex_deg": 84.14852480101489,
+      "shoulder_wrist_fraction_of_arm_length": 0.7424198540056786,
+      "tip_speed_m_s": 2.3885100489998528,
+      "tip_vertical_velocity_m_s": 2.2703359127044678,
+      "blade_plane_error_deg": 31.76427165075428
+    },
+    {
+      "frame": 29.25,
+      "elbow_flex_deg": 83.32245440203685,
+      "shoulder_wrist_fraction_of_arm_length": 0.7472279370539792,
+      "tip_speed_m_s": 2.3510273771284154,
+      "tip_vertical_velocity_m_s": 2.2225568294525146,
+      "blade_plane_error_deg": 32.405911582370585
+    },
+    {
+      "frame": 29.5,
+      "elbow_flex_deg": 82.462362830803,
+      "shoulder_wrist_fraction_of_arm_length": 0.7521927908771417,
+      "tip_speed_m_s": 2.6324089148468865,
+      "tip_vertical_velocity_m_s": 2.4831674098968506,
+      "blade_plane_error_deg": 30.655976301245154
+    },
+    {
+      "frame": 29.75,
+      "elbow_flex_deg": 81.56529944559188,
+      "shoulder_wrist_fraction_of_arm_length": 0.7573260393266891,
+      "tip_speed_m_s": 2.9146797559374957,
+      "tip_vertical_velocity_m_s": 2.73636794090271,
+      "blade_plane_error_deg": 29.1306757353271
+    },
+    {
+      "frame": 30.0,
+      "elbow_flex_deg": 80.63826519030272,
+      "shoulder_wrist_fraction_of_arm_length": 0.762582024132718,
+      "tip_speed_m_s": 2.8869287933207084,
+      "tip_vertical_velocity_m_s": 2.6920793056488037,
+      "blade_plane_error_deg": 29.266683593530807
+    },
+    {
+      "frame": 30.25,
+      "elbow_flex_deg": 79.68294712166055,
+      "shoulder_wrist_fraction_of_arm_length": 0.7679462859609192,
+      "tip_speed_m_s": 2.8619883742226286,
+      "tip_vertical_velocity_m_s": 2.650451421737671,
+      "blade_plane_error_deg": 29.336989789338105
+    },
+    {
+      "frame": 30.5,
+      "elbow_flex_deg": 78.70104595676868,
+      "shoulder_wrist_fraction_of_arm_length": 0.7734042708649799,
+      "tip_speed_m_s": 2.961725125196514,
+      "tip_vertical_velocity_m_s": 2.7223775386810303,
+      "blade_plane_error_deg": 28.657565619327766
+    },
+    {
+      "frame": 30.75,
+      "elbow_flex_deg": 77.69433754481133,
+      "shoulder_wrist_fraction_of_arm_length": 0.7789412035710512,
+      "tip_speed_m_s": 3.1857918622310093,
+      "tip_vertical_velocity_m_s": 2.901191473007202,
+      "blade_plane_error_deg": 27.32381419621193
+    },
+    {
+      "frame": 31.0,
+      "elbow_flex_deg": 76.6644816217568,
+      "shoulder_wrist_fraction_of_arm_length": 0.7845433852455926,
+      "tip_speed_m_s": 3.2911990332505603,
+      "tip_vertical_velocity_m_s": 2.966794729232788,
+      "blade_plane_error_deg": 26.51890152383135
+    },
+    {
+      "frame": 31.25,
+      "elbow_flex_deg": 75.61320622546513,
+      "shoulder_wrist_fraction_of_arm_length": 0.7901967215683037,
+      "tip_speed_m_s": 3.2783870423189927,
+      "tip_vertical_velocity_m_s": 2.92588210105896,
+      "blade_plane_error_deg": 26.157300766939393
+    },
+    {
+      "frame": 31.5,
+      "elbow_flex_deg": 74.5422393937963,
+      "shoulder_wrist_fraction_of_arm_length": 0.795887717911463,
+      "tip_speed_m_s": 3.2682004565108898,
+      "tip_vertical_velocity_m_s": 2.88651442527771,
+      "blade_plane_error_deg": 25.730459001247933
+    },
+    {
+      "frame": 31.75,
+      "elbow_flex_deg": 73.45328867404282,
+      "shoulder_wrist_fraction_of_arm_length": 0.801603014317287,
+      "tip_speed_m_s": 3.4261678392732056,
+      "tip_vertical_velocity_m_s": 2.9821298122406006,
+      "blade_plane_error_deg": 24.73329251230408
+    },
+    {
+      "frame": 32.0,
+      "elbow_flex_deg": 72.34567104728771,
+      "shoulder_wrist_fraction_of_arm_length": 0.8073422034418533,
+      "tip_speed_m_s": 3.5855392118514016,
+      "tip_vertical_velocity_m_s": 3.069448232650757,
+      "blade_plane_error_deg": 23.676081026488475
+    },
+    {
+      "frame": 32.25,
+      "elbow_flex_deg": 71.22408568367992,
+      "shoulder_wrist_fraction_of_arm_length": 0.8130769565154532,
+      "tip_speed_m_s": 3.5857451684439567,
+      "tip_vertical_velocity_m_s": 3.026418447494507,
+      "blade_plane_error_deg": 22.93656650039831
+    },
+    {
+      "frame": 32.5,
+      "elbow_flex_deg": 70.09028111164697,
+      "shoulder_wrist_fraction_of_arm_length": 0.8187950846684284,
+      "tip_speed_m_s": 3.5886730779976124,
+      "tip_vertical_velocity_m_s": 2.9837892055511475,
+      "blade_plane_error_deg": 22.14065287188601
+    },
+    {
+      "frame": 32.75,
+      "elbow_flex_deg": 68.9458897464005,
+      "shoulder_wrist_fraction_of_arm_length": 0.8244853902548518,
+      "tip_speed_m_s": 3.6371961704337297,
+      "tip_vertical_velocity_m_s": 2.9689977169036865,
+      "blade_plane_error_deg": 21.35500959724252
+    },
+    {
+      "frame": 33.0,
+      "elbow_flex_deg": 67.79274890882725,
+      "shoulder_wrist_fraction_of_arm_length": 0.8301360866167948,
+      "tip_speed_m_s": 3.730933482996047,
+      "tip_vertical_velocity_m_s": 2.9781243801116943,
+      "blade_plane_error_deg": 20.543651101523462
+    },
+    {
+      "frame": 33.25,
+      "elbow_flex_deg": 66.63243637262548,
+      "shoulder_wrist_fraction_of_arm_length": 0.835737175022502,
+      "tip_speed_m_s": 3.7848081910968867,
+      "tip_vertical_velocity_m_s": 2.9566094875335693,
+      "blade_plane_error_deg": 19.564079793466647
+    },
+    {
+      "frame": 33.5,
+      "elbow_flex_deg": 65.46671432660106,
+      "shoulder_wrist_fraction_of_arm_length": 0.8412782305923642,
+      "tip_speed_m_s": 3.7994098914116714,
+      "tip_vertical_velocity_m_s": 2.9078004360198975,
+      "blade_plane_error_deg": 18.458700468005794
+    },
+    {
+      "frame": 33.75,
+      "elbow_flex_deg": 64.29729714823567,
+      "shoulder_wrist_fraction_of_arm_length": 0.846749437816628,
+      "tip_speed_m_s": 3.8168767309145877,
+      "tip_vertical_velocity_m_s": 2.857846975326538,
+      "blade_plane_error_deg": 17.317797352255393
+    },
+    {
+      "frame": 34.0,
+      "elbow_flex_deg": 63.125844573497616,
+      "shoulder_wrist_fraction_of_arm_length": 0.8521417795261552,
+      "tip_speed_m_s": 3.835413597907946,
+      "tip_vertical_velocity_m_s": 2.7921864986419678,
+      "blade_plane_error_deg": 16.840023945598535
+    },
+    {
+      "frame": 34.25,
+      "elbow_flex_deg": 61.95426222516533,
+      "shoulder_wrist_fraction_of_arm_length": 0.8574458179329845,
+      "tip_speed_m_s": 3.856796126977102,
+      "tip_vertical_velocity_m_s": 2.724780797958374,
+      "blade_plane_error_deg": 16.251426003593497
+    },
+    {
+      "frame": 34.5,
+      "elbow_flex_deg": 60.78466746188152,
+      "shoulder_wrist_fraction_of_arm_length": 0.8626514396960824,
+      "tip_speed_m_s": 3.8830086353432183,
+      "tip_vertical_velocity_m_s": 2.670478582382202,
+      "blade_plane_error_deg": 14.912056835416415
+    },
+    {
+      "frame": 34.75,
+      "elbow_flex_deg": 59.61892492528959,
+      "shoulder_wrist_fraction_of_arm_length": 0.867750675500978,
+      "tip_speed_m_s": 3.912348409997522,
+      "tip_vertical_velocity_m_s": 2.613830327987671,
+      "blade_plane_error_deg": 13.55800334206729
+    },
+    {
+      "frame": 35.0,
+      "elbow_flex_deg": 58.4585714079528,
+      "shoulder_wrist_fraction_of_arm_length": 0.8727371882084004,
+      "tip_speed_m_s": 3.898962822572755,
+      "tip_vertical_velocity_m_s": 2.5210187435150146,
+      "blade_plane_error_deg": 12.7399308246883
+    },
+    {
+      "frame": 35.25,
+      "elbow_flex_deg": 57.3053964194337,
+      "shoulder_wrist_fraction_of_arm_length": 0.8776042508662574,
+      "tip_speed_m_s": 3.842744631822899,
+      "tip_vertical_velocity_m_s": 2.3963353633880615,
+      "blade_plane_error_deg": 12.42887935277534
+    },
+    {
+      "frame": 35.5,
+      "elbow_flex_deg": 56.16108360136269,
+      "shoulder_wrist_fraction_of_arm_length": 0.8823461134205252,
+      "tip_speed_m_s": 3.8338882795700067,
+      "tip_vertical_velocity_m_s": 2.3055837154388428,
+      "blade_plane_error_deg": 11.514720641705436
+    },
+    {
+      "frame": 35.75,
+      "elbow_flex_deg": 55.02733025574852,
+      "shoulder_wrist_fraction_of_arm_length": 0.8869575643257294,
+      "tip_speed_m_s": 3.87272464086936,
+      "tip_vertical_velocity_m_s": 2.2442433834075928,
+      "blade_plane_error_deg": 10.040492273064622
+    },
+    {
+      "frame": 36.0,
+      "elbow_flex_deg": 53.90585417516744,
+      "shoulder_wrist_fraction_of_arm_length": 0.8914336630729205,
+      "tip_speed_m_s": 3.9148465440116293,
+      "tip_vertical_velocity_m_s": 2.1793553829193115,
+      "blade_plane_error_deg": 8.579949867949308
+    },
+    {
+      "frame": 36.25,
+      "elbow_flex_deg": 52.798352661628215,
+      "shoulder_wrist_fraction_of_arm_length": 0.8957703008932609,
+      "tip_speed_m_s": 3.767953466384013,
+      "tip_vertical_velocity_m_s": 2.0122716426849365,
+      "blade_plane_error_deg": 8.45593478686835
+    },
+    {
+      "frame": 36.5,
+      "elbow_flex_deg": 51.70928582865886,
+      "shoulder_wrist_fraction_of_arm_length": 0.8999532328954685,
+      "tip_speed_m_s": 3.6256664049979888,
+      "tip_vertical_velocity_m_s": 1.8548582792282104,
+      "blade_plane_error_deg": 8.365903694094063
+    },
+    {
+      "frame": 36.75,
+      "elbow_flex_deg": 50.63825752528749,
+      "shoulder_wrist_fraction_of_arm_length": 0.9039876610333716,
+      "tip_speed_m_s": 3.6737678975142756,
+      "tip_vertical_velocity_m_s": 1.7935179471969604,
+      "blade_plane_error_deg": 6.8907683700212825
+    },
+    {
+      "frame": 37.0,
+      "elbow_flex_deg": 49.586951393144545,
+      "shoulder_wrist_fraction_of_arm_length": 0.9078709992689479,
+      "tip_speed_m_s": 3.7248570705401107,
+      "tip_vertical_velocity_m_s": 1.7277144193649292,
+      "blade_plane_error_deg": 5.455051080137562
+    },
+    {
+      "frame": 37.25,
+      "elbow_flex_deg": 48.55706814933335,
+      "shoulder_wrist_fraction_of_arm_length": 0.9116011956965909,
+      "tip_speed_m_s": 3.634362475130897,
+      "tip_vertical_velocity_m_s": 1.6027449369430542,
+      "blade_plane_error_deg": 4.704420044076193
+    },
+    {
+      "frame": 37.5,
+      "elbow_flex_deg": 47.550380227943506,
+      "shoulder_wrist_fraction_of_arm_length": 0.9151763419459479,
+      "tip_speed_m_s": 3.402799509007724,
+      "tip_vertical_velocity_m_s": 1.4320563077926636,
+      "blade_plane_error_deg": 4.695368529625397
+    },
+    {
+      "frame": 37.75,
+      "elbow_flex_deg": 46.568499553619155,
+      "shoulder_wrist_fraction_of_arm_length": 0.9185952775849279,
+      "tip_speed_m_s": 3.3163524461567158,
+      "tip_vertical_velocity_m_s": 1.3230513334274292,
+      "blade_plane_error_deg": 4.042976601219495
+    },
+    {
+      "frame": 38.0,
+      "elbow_flex_deg": 45.61320197554449,
+      "shoulder_wrist_fraction_of_arm_length": 0.9218570331350824,
+      "tip_speed_m_s": 3.3744744234062294,
+      "tip_vertical_velocity_m_s": 1.2625120878219604,
+      "blade_plane_error_deg": 2.696078843630626
+    },
+    {
+      "frame": 38.25,
+      "elbow_flex_deg": 44.68619504101202,
+      "shoulder_wrist_fraction_of_arm_length": 0.9249609397112853,
+      "tip_speed_m_s": 3.435406848704802,
+      "tip_vertical_velocity_m_s": 1.1969374418258667,
+      "blade_plane_error_deg": 1.411401974777692
+    },
+    {
+      "frame": 38.5,
+      "elbow_flex_deg": 43.78920337278717,
+      "shoulder_wrist_fraction_of_arm_length": 0.9279067724248033,
+      "tip_speed_m_s": 3.0961890466157986,
+      "tip_vertical_velocity_m_s": 1.0266493558883667,
+      "blade_plane_error_deg": 1.3865008608277096
+    },
+    {
+      "frame": 38.75,
+      "elbow_flex_deg": 42.92914595249916,
+      "shoulder_wrist_fraction_of_arm_length": 0.930678024237574,
+      "tip_speed_m_s": 2.7629500387463763,
+      "tip_vertical_velocity_m_s": 0.8756446242332458,
+      "blade_plane_error_deg": 1.6193281356436586
+    },
+    {
+      "frame": 39.0,
+      "elbow_flex_deg": 42.103010666724025,
+      "shoulder_wrist_fraction_of_arm_length": 0.9332906125525161,
+      "tip_speed_m_s": 2.828220375784962,
+      "tip_vertical_velocity_m_s": 0.8248900771141052,
+      "blade_plane_error_deg": 0.4696804437988066
+    },
+    {
+      "frame": 39.25,
+      "elbow_flex_deg": 41.31265191182141,
+      "shoulder_wrist_fraction_of_arm_length": 0.9357445851626041,
+      "tip_speed_m_s": 2.896222356623104,
+      "tip_vertical_velocity_m_s": 0.7693862318992615,
+      "blade_plane_error_deg": 0.5984771805999615
+    },
+    {
+      "frame": 39.5,
+      "elbow_flex_deg": 40.55966795205711,
+      "shoulder_wrist_fraction_of_arm_length": 0.9380412570432107,
+      "tip_speed_m_s": 2.721110203343657,
+      "tip_vertical_velocity_m_s": 0.6710242629051208,
+      "blade_plane_error_deg": 1.2175386995193613
+    },
+    {
+      "frame": 39.75,
+      "elbow_flex_deg": 39.8458858630341,
+      "shoulder_wrist_fraction_of_arm_length": 0.9401809647828173,
+      "tip_speed_m_s": 2.304426874123044,
+      "tip_vertical_velocity_m_s": 0.5477141737937927,
+      "blade_plane_error_deg": 1.295231789031144
+    },
+    {
+      "frame": 40.0,
+      "elbow_flex_deg": 39.17302343732864,
+      "shoulder_wrist_fraction_of_arm_length": 0.9421645792168897,
+      "tip_speed_m_s": 2.1334693676094356,
+      "tip_vertical_velocity_m_s": 0.4731559455394745,
+      "blade_plane_error_deg": 1.6985856870695213
+    },
+    {
+      "frame": 40.25,
+      "elbow_flex_deg": 38.54273358071986,
+      "shoulder_wrist_fraction_of_arm_length": 0.9439932736550171,
+      "tip_speed_m_s": 2.2077471024993427,
+      "tip_vertical_velocity_m_s": 0.431728333234787,
+      "blade_plane_error_deg": 2.5528719921993774
+    },
+    {
+      "frame": 40.5,
+      "elbow_flex_deg": 37.956853614094506,
+      "shoulder_wrist_fraction_of_arm_length": 0.9456675393724362,
+      "tip_speed_m_s": 2.284714979732461,
+      "tip_vertical_velocity_m_s": 0.38560864329338074,
+      "blade_plane_error_deg": 3.3105248839166346
+    },
+    {
+      "frame": 40.75,
+      "elbow_flex_deg": 37.41705351870464,
+      "shoulder_wrist_fraction_of_arm_length": 0.9471881984946797,
+      "tip_speed_m_s": 1.7745943254430019,
+      "tip_vertical_velocity_m_s": 0.29268261790275574,
+      "blade_plane_error_deg": 3.5997375620675203
+    },
+    {
+      "frame": 41.0,
+      "elbow_flex_deg": 36.932250106511724,
+      "shoulder_wrist_fraction_of_arm_length": 0.9485360495655788,
+      "tip_speed_m_s": 1.2706063220444208,
+      "tip_vertical_velocity_m_s": 0.21806715428829193,
+      "blade_plane_error_deg": 3.6115752875070735
+    },
+    {
+      "frame": 41.25,
+      "elbow_flex_deg": 36.49754271678626,
+      "shoulder_wrist_fraction_of_arm_length": 0.9497302361773119,
+      "tip_speed_m_s": 1.3526328276416515,
+      "tip_vertical_velocity_m_s": 0.1890563815832138,
+      "blade_plane_error_deg": 4.125327057913715
+    },
+    {
+      "frame": 41.5,
+      "elbow_flex_deg": 36.11456376473989,
+      "shoulder_wrist_fraction_of_arm_length": 0.9507709884481876,
+      "tip_speed_m_s": 1.4377552130180982,
+      "tip_vertical_velocity_m_s": 0.15672682225704193,
+      "blade_plane_error_deg": 4.528354828393822
+    },
+    {
+      "frame": 41.75,
+      "elbow_flex_deg": 35.785068608989306,
+      "shoulder_wrist_fraction_of_arm_length": 0.951657923201528,
+      "tip_speed_m_s": 1.1771527193585591,
+      "tip_vertical_velocity_m_s": 0.11404036730527878,
+      "blade_plane_error_deg": 4.961861543647401
+    },
+    {
+      "frame": 42.0,
+      "elbow_flex_deg": 35.510624777949026,
+      "shoulder_wrist_fraction_of_arm_length": 0.9523905983402656,
+      "tip_speed_m_s": 0.5700796387085475,
+      "tip_vertical_velocity_m_s": 0.06872176378965378,
+      "blade_plane_error_deg": 5.748176451053301
+    },
+    {
+      "frame": 42.25,
+      "elbow_flex_deg": 35.293236932140445,
+      "shoulder_wrist_fraction_of_arm_length": 0.9529671354175999,
+      "tip_speed_m_s": 0.3120702595707128,
+      "tip_vertical_velocity_m_s": 0.03541946038603783,
+      "blade_plane_error_deg": 6.417057806479756
+    },
+    {
+      "frame": 42.5,
+      "elbow_flex_deg": 35.13452382639686,
+      "shoulder_wrist_fraction_of_arm_length": 0.9533858712869069,
+      "tip_speed_m_s": 0.4061776923160249,
+      "tip_vertical_velocity_m_s": 0.010185240767896175,
+      "blade_plane_error_deg": 5.617959699165917
+    },
+    {
+      "frame": 42.75,
+      "elbow_flex_deg": 35.03615202687575,
+      "shoulder_wrist_fraction_of_arm_length": 0.9536444948988817,
+      "tip_speed_m_s": 0.504825506760385,
+      "tip_vertical_velocity_m_s": -0.016880033537745476,
+      "blade_plane_error_deg": 5.105546513402438
+    },
+    {
+      "frame": 43.0,
+      "elbow_flex_deg": 34.999955439369266,
+      "shoulder_wrist_fraction_of_arm_length": 0.9537394510862343,
+      "tip_speed_m_s": 0.4678478227242179,
+      "tip_vertical_velocity_m_s": -0.016880033537745476,
+      "blade_plane_error_deg": 1.973557501957248
+    },
+    {
+      "frame": 43.25,
+      "elbow_flex_deg": 34.92114871672566,
+      "shoulder_wrist_fraction_of_arm_length": 0.953945948578281,
+      "tip_speed_m_s": 1.6013214835296659,
+      "tip_vertical_velocity_m_s": 0.004920959006994963,
+      "blade_plane_error_deg": 0.7568102754058628
+    },
+    {
+      "frame": 43.5,
+      "elbow_flex_deg": 34.75413351604592,
+      "shoulder_wrist_fraction_of_arm_length": 0.9543820547596139,
+      "tip_speed_m_s": 1.829620405148022,
+      "tip_vertical_velocity_m_s": 0.021114347502589226,
+      "blade_plane_error_deg": 0.9221112884662037
+    },
+    {
+      "frame": 43.75,
+      "elbow_flex_deg": 34.495320572921216,
+      "shoulder_wrist_fraction_of_arm_length": 0.9550537913979515,
+      "tip_speed_m_s": 2.058538774131669,
+      "tip_vertical_velocity_m_s": 0.03112792782485485,
+      "blade_plane_error_deg": 1.080646632923382
+    },
+    {
+      "frame": 44.0,
+      "elbow_flex_deg": 34.13479245267668,
+      "shoulder_wrist_fraction_of_arm_length": 0.9559814703080536,
+      "tip_speed_m_s": 2.2873960213673215,
+      "tip_vertical_velocity_m_s": 0.030956266447901726,
+      "blade_plane_error_deg": 1.2253870896241128
+    },
+    {
+      "frame": 44.25,
+      "elbow_flex_deg": 33.679881363386315,
+      "shoulder_wrist_fraction_of_arm_length": 0.9571384730283546,
+      "tip_speed_m_s": 2.5151764174921456,
+      "tip_vertical_velocity_m_s": -0.006523131858557463,
+      "blade_plane_error_deg": 1.3547027817476742
+    },
+    {
+      "frame": 44.5,
+      "elbow_flex_deg": 33.27383344741823,
+      "shoulder_wrist_fraction_of_arm_length": 0.958158522516836,
+      "tip_speed_m_s": 2.7437944872831874,
+      "tip_vertical_velocity_m_s": -0.08623122423887253,
+      "blade_plane_error_deg": 1.4497628832140865
+    },
+    {
+      "frame": 44.75,
+      "elbow_flex_deg": 32.93414764942598,
+      "shoulder_wrist_fraction_of_arm_length": 0.9590026158038133,
+      "tip_speed_m_s": 2.9739740206577934,
+      "tip_vertical_velocity_m_s": -0.16656874120235443,
+      "blade_plane_error_deg": 1.476949713162865
+    },
+    {
+      "frame": 45.0,
+      "elbow_flex_deg": 32.557998886549626,
+      "shoulder_wrist_fraction_of_arm_length": 0.9599274810939943,
+      "tip_speed_m_s": 3.2025029137317165,
+      "tip_vertical_velocity_m_s": -0.2394103854894638,
+      "blade_plane_error_deg": 1.4770875900562876
+    },
+    {
+      "frame": 45.25,
+      "elbow_flex_deg": 32.13221855406937,
+      "shoulder_wrist_fraction_of_arm_length": 0.9609618429671204,
+      "tip_speed_m_s": 3.4311951498562494,
+      "tip_vertical_velocity_m_s": -0.3268432319164276,
+      "blade_plane_error_deg": 1.4813418143688393
+    },
+    {
+      "frame": 45.5,
+      "elbow_flex_deg": 31.669425426476817,
+      "shoulder_wrist_fraction_of_arm_length": 0.962071120359188,
+      "tip_speed_m_s": 3.660234694040415,
+      "tip_vertical_velocity_m_s": -0.4310416877269745,
+      "blade_plane_error_deg": 1.485391239095885
+    },
+    {
+      "frame": 45.75,
+      "elbow_flex_deg": 31.16222923909001,
+      "shoulder_wrist_fraction_of_arm_length": 0.9632688405702228,
+      "tip_speed_m_s": 3.888507140577008,
+      "tip_vertical_velocity_m_s": -0.5518912672996521,
+      "blade_plane_error_deg": 1.4931572194848064
+    },
+    {
+      "frame": 46.0,
+      "elbow_flex_deg": 30.61790072828043,
+      "shoulder_wrist_fraction_of_arm_length": 0.9645332571213697,
+      "tip_speed_m_s": 4.118304649344135,
+      "tip_vertical_velocity_m_s": -0.6919097304344177,
+      "blade_plane_error_deg": 1.5015286605814446
+    },
+    {
+      "frame": 46.25,
+      "elbow_flex_deg": 30.037061441262544,
+      "shoulder_wrist_fraction_of_arm_length": 0.9658584534875264,
+      "tip_speed_m_s": 4.345725822952015,
+      "tip_vertical_velocity_m_s": -0.8706092238426208,
+      "blade_plane_error_deg": 2.488635988494476
+    },
+    {
+      "frame": 46.5,
+      "elbow_flex_deg": 29.561751992015942,
+      "shoulder_wrist_fraction_of_arm_length": 0.9669245141635087,
+      "tip_speed_m_s": 4.575394118639963,
+      "tip_vertical_velocity_m_s": -1.0647581815719604,
+      "blade_plane_error_deg": 3.358682042200172
+    },
+    {
+      "frame": 46.75,
+      "elbow_flex_deg": 29.07039159821981,
+      "shoulder_wrist_fraction_of_arm_length": 0.9680090278172503,
+      "tip_speed_m_s": 4.804269651526118,
+      "tip_vertical_velocity_m_s": -1.2584494352340698,
+      "blade_plane_error_deg": 3.186827023424735
+    },
+    {
+      "frame": 47.0,
+      "elbow_flex_deg": 28.56890886407372,
+      "shoulder_wrist_fraction_of_arm_length": 0.9690975263371314,
+      "tip_speed_m_s": 5.032383068908424,
+      "tip_vertical_velocity_m_s": -1.4703940153121948,
+      "blade_plane_error_deg": 2.9403253062001564
+    },
+    {
+      "frame": 47.25,
+      "elbow_flex_deg": 28.04968300601123,
+      "shoulder_wrist_fraction_of_arm_length": 0.9702050358189757,
+      "tip_speed_m_s": 5.262053731464986,
+      "tip_vertical_velocity_m_s": -1.7031668424606323,
+      "blade_plane_error_deg": 2.6803229349466133
+    },
+    {
+      "frame": 47.5,
+      "elbow_flex_deg": 27.52940871391114,
+      "shoulder_wrist_fraction_of_arm_length": 0.9712948148837702,
+      "tip_speed_m_s": 5.490105461297374,
+      "tip_vertical_velocity_m_s": -1.9583700895309448,
+      "blade_plane_error_deg": 2.4101602618039486
+    },
+    {
+      "frame": 47.75,
+      "elbow_flex_deg": 27.01460369578894,
+      "shoulder_wrist_fraction_of_arm_length": 0.9723534262309547,
+      "tip_speed_m_s": 5.719156968059326,
+      "tip_vertical_velocity_m_s": -2.2379491329193115,
+      "blade_plane_error_deg": 2.2370333955310726
+    },
+    {
+      "frame": 48.0,
+      "elbow_flex_deg": 26.51072868788605,
+      "shoulder_wrist_fraction_of_arm_length": 0.9733705244608248,
+      "tip_speed_m_s": 5.946858229365238,
+      "tip_vertical_velocity_m_s": -2.5736043453216553,
+      "blade_plane_error_deg": 2.9079981901623553
+    },
+    {
+      "frame": 48.25,
+      "elbow_flex_deg": 26.087574563141665,
+      "shoulder_wrist_fraction_of_arm_length": 0.9742102164900716,
+      "tip_speed_m_s": 6.176579641036007,
+      "tip_vertical_velocity_m_s": -2.930316686630249,
+      "blade_plane_error_deg": 3.4386927636395876
+    },
+    {
+      "frame": 48.5,
+      "elbow_flex_deg": 25.703116875139987,
+      "shoulder_wrist_fraction_of_arm_length": 0.9749615823187506,
+      "tip_speed_m_s": 6.405346920984903,
+      "tip_vertical_velocity_m_s": -3.275470495223999,
+      "blade_plane_error_deg": 3.101086561086578
+    },
+    {
+      "frame": 48.75,
+      "elbow_flex_deg": 25.368193426546533,
+      "shoulder_wrist_fraction_of_arm_length": 0.9756071868840939,
+      "tip_speed_m_s": 6.63309805793346,
+      "tip_vertical_velocity_m_s": -3.642139196395874,
+      "blade_plane_error_deg": 2.72280195068772
+    },
+    {
+      "frame": 49.0,
+      "elbow_flex_deg": 25.113613493159942,
+      "shoulder_wrist_fraction_of_arm_length": 0.9760923815680934,
+      "tip_speed_m_s": 6.861915176827346,
+      "tip_vertical_velocity_m_s": -4.037932872772217,
+      "blade_plane_error_deg": 2.2988114377420006
+    },
+    {
+      "frame": 49.25,
+      "elbow_flex_deg": 25.014029335061156,
+      "shoulder_wrist_fraction_of_arm_length": 0.9762808853434495,
+      "tip_speed_m_s": 7.091027654236148,
+      "tip_vertical_velocity_m_s": -4.460963726043701,
+      "blade_plane_error_deg": 2.6190940849510755
+    },
+    {
+      "frame": 49.5,
+      "elbow_flex_deg": 24.973510945357347,
+      "shoulder_wrist_fraction_of_arm_length": 0.9763573213558863,
+      "tip_speed_m_s": 7.319750234769809,
+      "tip_vertical_velocity_m_s": -4.869632244110107,
+      "blade_plane_error_deg": 2.985923356112761
+    },
+    {
+      "frame": 49.75,
+      "elbow_flex_deg": 24.88900101475678,
+      "shoulder_wrist_fraction_of_arm_length": 0.976516457687254,
+      "tip_speed_m_s": 7.548203195246433,
+      "tip_vertical_velocity_m_s": -5.25549840927124,
+      "blade_plane_error_deg": 2.46867887376012
+    },
+    {
+      "frame": 50.0,
+      "elbow_flex_deg": 24.734179409292807,
+      "shoulder_wrist_fraction_of_arm_length": 0.9768065812667267,
+      "tip_speed_m_s": 7.7767857290793385,
+      "tip_vertical_velocity_m_s": -5.646199703216553,
+      "blade_plane_error_deg": 1.8474478664255938
+    },
+    {
+      "frame": 50.25,
+      "elbow_flex_deg": 24.496441014852174,
+      "shoulder_wrist_fraction_of_arm_length": 0.9772485457472656,
+      "tip_speed_m_s": 8.007890393413287,
+      "tip_vertical_velocity_m_s": -6.031980037689209,
+      "blade_plane_error_deg": 1.8981451335188628
+    },
+    {
+      "frame": 50.5,
+      "elbow_flex_deg": 24.098763495711935,
+      "shoulder_wrist_fraction_of_arm_length": 0.9779785547965708,
+      "tip_speed_m_s": 8.234778363338236,
+      "tip_vertical_velocity_m_s": -6.41455602645874,
+      "blade_plane_error_deg": 1.9272169558278944
+    },
+    {
+      "frame": 50.75,
+      "elbow_flex_deg": 23.578070854525183,
+      "shoulder_wrist_fraction_of_arm_length": 0.9789165829022173,
+      "tip_speed_m_s": 8.466070886855853,
+      "tip_vertical_velocity_m_s": -6.797875881195068,
+      "blade_plane_error_deg": 1.297902009444537
+    },
+    {
+      "frame": 51.0,
+      "elbow_flex_deg": 22.8746006436016,
+      "shoulder_wrist_fraction_of_arm_length": 0.9801517483327623,
+      "tip_speed_m_s": 8.6962015255737,
+      "tip_vertical_velocity_m_s": -7.153214931488037,
+      "blade_plane_error_deg": 0.7289325425780756
+    },
+    {
+      "frame": 51.25,
+      "elbow_flex_deg": 21.961933691231568,
+      "shoulder_wrist_fraction_of_arm_length": 0.9816992274862826,
+      "tip_speed_m_s": 8.920735936180309,
+      "tip_vertical_velocity_m_s": -7.524461269378662,
+      "blade_plane_error_deg": 0.16420554967294373
+    },
+    {
+      "frame": 51.5,
+      "elbow_flex_deg": 20.898469822366,
+      "shoulder_wrist_fraction_of_arm_length": 0.9834238703813887,
+      "tip_speed_m_s": 9.148503771573647,
+      "tip_vertical_velocity_m_s": -7.936477184295654,
+      "blade_plane_error_deg": 0.5142775680310218
+    },
+    {
+      "frame": 51.75,
+      "elbow_flex_deg": 19.780712779787997,
+      "shoulder_wrist_fraction_of_arm_length": 0.9851453232628408,
+      "tip_speed_m_s": 9.377377432734324,
+      "tip_vertical_velocity_m_s": -8.364314079284668,
+      "blade_plane_error_deg": 0.916462608619633
+    },
+    {
+      "frame": 52.0,
+      "elbow_flex_deg": 18.542754653101525,
+      "shoulder_wrist_fraction_of_arm_length": 0.9869425507514429,
+      "tip_speed_m_s": 9.605939787631694,
+      "tip_vertical_velocity_m_s": -8.783797264099121,
+      "blade_plane_error_deg": 1.4236654371474124
+    },
+    {
+      "frame": 52.25,
+      "elbow_flex_deg": 17.24502212589369,
+      "shoulder_wrist_fraction_of_arm_length": 0.9887029100756393,
+      "tip_speed_m_s": 9.834293521995718,
+      "tip_vertical_velocity_m_s": -9.206456184387207,
+      "blade_plane_error_deg": 1.6178389871304069
+    },
+    {
+      "frame": 52.5,
+      "elbow_flex_deg": 15.877778763502631,
+      "shoulder_wrist_fraction_of_arm_length": 0.9904204961624328,
+      "tip_speed_m_s": 10.064830279191364,
+      "tip_vertical_velocity_m_s": -9.604767799377441,
+      "blade_plane_error_deg": 1.8650623493723104
+    },
+    {
+      "frame": 52.75,
+      "elbow_flex_deg": 14.414108497956626,
+      "shoulder_wrist_fraction_of_arm_length": 0.9921030264717626,
+      "tip_speed_m_s": 10.291307973338157,
+      "tip_vertical_velocity_m_s": -9.984511375427246,
+      "blade_plane_error_deg": 1.8854680094345861
+    },
+    {
+      "frame": 53.0,
+      "elbow_flex_deg": 12.941925255383847,
+      "shoulder_wrist_fraction_of_arm_length": 0.993632113706708,
+      "tip_speed_m_s": 10.522752166045805,
+      "tip_vertical_velocity_m_s": -10.336045265197754,
+      "blade_plane_error_deg": 1.8761372130945726
+    },
+    {
+      "frame": 53.25,
+      "elbow_flex_deg": 11.344373890595483,
+      "shoulder_wrist_fraction_of_arm_length": 0.9951059519242987,
+      "tip_speed_m_s": 10.749241419574957,
+      "tip_vertical_velocity_m_s": -10.643204689025879,
+      "blade_plane_error_deg": 1.839798150141648
+    },
+    {
+      "frame": 53.5,
+      "elbow_flex_deg": 9.746145483305643,
+      "shoulder_wrist_fraction_of_arm_length": 0.9963870367831336,
+      "tip_speed_m_s": 10.97839928833272,
+      "tip_vertical_velocity_m_s": -10.921968460083008,
+      "blade_plane_error_deg": 1.3293261503800158
+    },
+    {
+      "frame": 53.75,
+      "elbow_flex_deg": 8.140394476418678,
+      "shoulder_wrist_fraction_of_arm_length": 0.9974790410211989,
+      "tip_speed_m_s": 11.205623993087112,
+      "tip_vertical_velocity_m_s": -11.145242691040039,
+      "blade_plane_error_deg": 0.6554086170754463
+    },
+    {
+      "frame": 54.0,
+      "elbow_flex_deg": 6.7359807976775885,
+      "shoulder_wrist_fraction_of_arm_length": 0.9982736552758876,
+      "tip_speed_m_s": 11.432604609777659,
+      "tip_vertical_velocity_m_s": -11.296934127807617,
+      "blade_plane_error_deg": 0.40680278803799935
+    },
+    {
+      "frame": 54.25,
+      "elbow_flex_deg": 5.657799578697933,
+      "shoulder_wrist_fraction_of_arm_length": 0.9987819542174589,
+      "tip_speed_m_s": 11.672608614212182,
+      "tip_vertical_velocity_m_s": -11.4238920211792,
+      "blade_plane_error_deg": 0.3931303104645624
+    },
+    {
+      "frame": 54.5,
+      "elbow_flex_deg": 4.7363169865435335,
+      "shoulder_wrist_fraction_of_arm_length": 0.9991463427307454,
+      "tip_speed_m_s": 11.901367643247855,
+      "tip_vertical_velocity_m_s": -11.612018585205078,
+      "blade_plane_error_deg": 1.177891567297448
+    },
+    {
+      "frame": 54.75,
+      "elbow_flex_deg": 4.032063438299511,
+      "shoulder_wrist_fraction_of_arm_length": 0.9993813154370376,
+      "tip_speed_m_s": 11.68186232307509,
+      "tip_vertical_velocity_m_s": -11.271099090576172,
+      "blade_plane_error_deg": 6.520929952673746
+    },
+    {
+      "frame": 55.0,
+      "elbow_flex_deg": 3.9999777708997306,
+      "shoulder_wrist_fraction_of_arm_length": 0.9993911290716911,
+      "tip_speed_m_s": 5.76381998314581,
+      "tip_vertical_velocity_m_s": -5.409757614135742,
+      "blade_plane_error_deg": 10.15682044844305
+    },
+    {
+      "frame": 55.25,
+      "elbow_flex_deg": 4.071887710028917,
+      "shoulder_wrist_fraction_of_arm_length": 0.9993690150266639,
+      "tip_speed_m_s": 0.5197356635769453,
+      "tip_vertical_velocity_m_s": -0.3168940246105194,
+      "blade_plane_error_deg": 25.71237335250809
+    },
+    {
+      "frame": 55.5,
+      "elbow_flex_deg": 4.242240311891852,
+      "shoulder_wrist_fraction_of_arm_length": 0.9993151560652243,
+      "tip_speed_m_s": 0.9456530156700306,
+      "tip_vertical_velocity_m_s": -0.6555961966514587,
+      "blade_plane_error_deg": 19.260707302802757
+    },
+    {
+      "frame": 55.75,
+      "elbow_flex_deg": 4.5017166371396975,
+      "shoulder_wrist_fraction_of_arm_length": 0.9992288289232406,
+      "tip_speed_m_s": 1.3327021028182608,
+      "tip_vertical_velocity_m_s": -0.9546017050743103,
+      "blade_plane_error_deg": 17.059044461858708
+    },
+    {
+      "frame": 56.0,
+      "elbow_flex_deg": 4.840759970463137,
+      "shoulder_wrist_fraction_of_arm_length": 0.9991082831967109,
+      "tip_speed_m_s": 1.675919175863162,
+      "tip_vertical_velocity_m_s": -1.2126659154891968,
+      "blade_plane_error_deg": 15.902740287292461
+    },
+    {
+      "frame": 56.25,
+      "elbow_flex_deg": 5.250013379586076,
+      "shoulder_wrist_fraction_of_arm_length": 0.9989511859871485,
+      "tip_speed_m_s": 1.9638278716337918,
+      "tip_vertical_velocity_m_s": -1.3467334508895874,
+      "blade_plane_error_deg": 18.138838449339662
+    },
+    {
+      "frame": 56.5,
+      "elbow_flex_deg": 5.73459737195191,
+      "shoulder_wrist_fraction_of_arm_length": 0.9987486721632136,
+      "tip_speed_m_s": 2.192455611687613,
+      "tip_vertical_velocity_m_s": -1.424353003501892,
+      "blade_plane_error_deg": 20.052400529051145
+    },
+    {
+      "frame": 56.75,
+      "elbow_flex_deg": 6.26134241451694,
+      "shoulder_wrist_fraction_of_arm_length": 0.9985082626623317,
+      "tip_speed_m_s": 2.3611115387062234,
+      "tip_vertical_velocity_m_s": -1.5292881727218628,
+      "blade_plane_error_deg": 19.24134467056884
+    },
+    {
+      "frame": 57.0,
+      "elbow_flex_deg": 6.820758386316256,
+      "shoulder_wrist_fraction_of_arm_length": 0.9982298735261241,
+      "tip_speed_m_s": 2.486818626308443,
+      "tip_vertical_velocity_m_s": -1.5967868566513062,
+      "blade_plane_error_deg": 18.631057512844787
+    },
+    {
+      "frame": 57.25,
+      "elbow_flex_deg": 7.403453777241091,
+      "shoulder_wrist_fraction_of_arm_length": 0.9979146705782708,
+      "tip_speed_m_s": 2.5694429468817828,
+      "tip_vertical_velocity_m_s": -1.6283010244369507,
+      "blade_plane_error_deg": 18.169787066822355
+    },
+    {
+      "frame": 57.5,
+      "elbow_flex_deg": 8.000031527653977,
+      "shoulder_wrist_fraction_of_arm_length": 0.9975651825021178,
+      "tip_speed_m_s": 2.572036648974005,
+      "tip_vertical_velocity_m_s": -1.5275644063949585,
+      "blade_plane_error_deg": 19.978377901415996
+    },
+    {
+      "frame": 57.75,
+      "elbow_flex_deg": 8.597199235656424,
+      "shoulder_wrist_fraction_of_arm_length": 0.9971882993904362,
+      "tip_speed_m_s": 2.5169609443819447,
+      "tip_vertical_velocity_m_s": -1.3818882703781128,
+      "blade_plane_error_deg": 22.136096604415386
+    },
+    {
+      "frame": 58.0,
+      "elbow_flex_deg": 9.180120876597515,
+      "shoulder_wrist_fraction_of_arm_length": 0.9967942906357679,
+      "tip_speed_m_s": 2.431702063829911,
+      "tip_vertical_velocity_m_s": -1.291580080986023,
+      "blade_plane_error_deg": 22.321416764225837
+    },
+    {
+      "frame": 58.25,
+      "elbow_flex_deg": 9.73942457716235,
+      "shoulder_wrist_fraction_of_arm_length": 0.9963920007761412,
+      "tip_speed_m_s": 2.305719548631807,
+      "tip_vertical_velocity_m_s": -1.1755226850509644,
+      "blade_plane_error_deg": 22.778133080674003
+    },
+    {
+      "frame": 58.5,
+      "elbow_flex_deg": 10.26582811026888,
+      "shoulder_wrist_fraction_of_arm_length": 0.9959917433081835,
+      "tip_speed_m_s": 2.1395003712834986,
+      "tip_vertical_velocity_m_s": -1.0354112386703491,
+      "blade_plane_error_deg": 23.60912656767868
+    },
+    {
+      "frame": 58.75,
+      "elbow_flex_deg": 10.750046687514116,
+      "shoulder_wrist_fraction_of_arm_length": 0.9956049700236075,
+      "tip_speed_m_s": 1.8798546568508399,
+      "tip_vertical_velocity_m_s": -0.7661961913108826,
+      "blade_plane_error_deg": 28.19643006707352
+    },
+    {
+      "frame": 59.0,
+      "elbow_flex_deg": 11.159532749955659,
+      "shoulder_wrist_fraction_of_arm_length": 0.9952640378079142,
+      "tip_speed_m_s": 1.5820034401415544,
+      "tip_vertical_velocity_m_s": -0.46350714564323425,
+      "blade_plane_error_deg": 35.909378606474306
+    },
+    {
+      "frame": 59.25,
+      "elbow_flex_deg": 11.498568826203106,
+      "shoulder_wrist_fraction_of_arm_length": 0.9949721659440693,
+      "tip_speed_m_s": 1.2911554483017476,
+      "tip_vertical_velocity_m_s": -0.23401020467281342,
+      "blade_plane_error_deg": 43.89595455472809
+    },
+    {
+      "frame": 59.5,
+      "elbow_flex_deg": 11.757868420306178,
+      "shoulder_wrist_fraction_of_arm_length": 0.9947430623601583,
+      "tip_speed_m_s": 1.0026354500312131,
+      "tip_vertical_velocity_m_s": 0.016200540587306023,
+      "blade_plane_error_deg": 60.15875737821265
+    },
+    {
+      "frame": 59.75,
+      "elbow_flex_deg": 11.928132229709902,
+      "shoulder_wrist_fraction_of_arm_length": 0.9945898112169727,
+      "tip_speed_m_s": 0.7794359699681149,
+      "tip_vertical_velocity_m_s": 0.28885599970817566,
+      "blade_plane_error_deg": 85.9961094361807
+    },
+    {
+      "frame": 60.0,
+      "elbow_flex_deg": 12.000009725440531,
+      "shoulder_wrist_fraction_of_arm_length": 0.9945244885234441,
+      "tip_speed_m_s": 0.8438181010773042,
+      "tip_vertical_velocity_m_s": 0.6115793585777283,
+      "blade_plane_error_deg": 50.65034760449122
+    },
+    {
+      "frame": 60.25,
+      "elbow_flex_deg": 12.241939294710614,
+      "shoulder_wrist_fraction_of_arm_length": 0.9943016955151835,
+      "tip_speed_m_s": 1.0448075561735068,
+      "tip_vertical_velocity_m_s": 0.8359836935997009,
+      "blade_plane_error_deg": 42.35097278384886
+    },
+    {
+      "frame": 60.5,
+      "elbow_flex_deg": 12.793591475857742,
+      "shoulder_wrist_fraction_of_arm_length": 0.9937771094649093,
+      "tip_speed_m_s": 1.1574536257716914,
+      "tip_vertical_velocity_m_s": 0.9215568900108337,
+      "blade_plane_error_deg": 42.9550153207302
+    },
+    {
+      "frame": 60.75,
+      "elbow_flex_deg": 13.629243776467645,
+      "shoulder_wrist_fraction_of_arm_length": 0.9929386045580132,
+      "tip_speed_m_s": 1.2574754761016587,
+      "tip_vertical_velocity_m_s": 1.003818392753601,
+      "blade_plane_error_deg": 42.90184795544752
+    },
+    {
+      "frame": 61.0,
+      "elbow_flex_deg": 14.72174704836317,
+      "shoulder_wrist_fraction_of_arm_length": 0.9917627814849695,
+      "tip_speed_m_s": 1.3586107769557783,
+      "tip_vertical_velocity_m_s": 1.09414803981781,
+      "blade_plane_error_deg": 42.27523035679774
+    },
+    {
+      "frame": 61.25,
+      "elbow_flex_deg": 16.09948841150854,
+      "shoulder_wrist_fraction_of_arm_length": 0.9901515461589402,
+      "tip_speed_m_s": 1.5060101642639259,
+      "tip_vertical_velocity_m_s": 1.247484564781189,
+      "blade_plane_error_deg": 39.55874282998018
+    },
+    {
+      "frame": 61.5,
+      "elbow_flex_deg": 17.679101138215508,
+      "shoulder_wrist_fraction_of_arm_length": 0.9881281739979605,
+      "tip_speed_m_s": 1.644070186905183,
+      "tip_vertical_velocity_m_s": 1.399612307548523,
+      "blade_plane_error_deg": 36.260774461297466
+    },
+    {
+      "frame": 61.75,
+      "elbow_flex_deg": 19.403857092332544,
+      "shoulder_wrist_fraction_of_arm_length": 0.9857046347443487,
+      "tip_speed_m_s": 1.710822454268657,
+      "tip_vertical_velocity_m_s": 1.4799069166183472,
+      "blade_plane_error_deg": 34.05032193024505
+    },
+    {
+      "frame": 62.0,
+      "elbow_flex_deg": 21.248523847518324,
+      "shoulder_wrist_fraction_of_arm_length": 0.9828655480355037,
+      "tip_speed_m_s": 1.7560975079836068,
+      "tip_vertical_velocity_m_s": 1.5410112142562866,
+      "blade_plane_error_deg": 31.827232219406227
+    },
+    {
+      "frame": 62.25,
+      "elbow_flex_deg": 23.194122015616674,
+      "shoulder_wrist_fraction_of_arm_length": 0.9795953210077717,
+      "tip_speed_m_s": 1.792592364429437,
+      "tip_vertical_velocity_m_s": 1.5949844121932983,
+      "blade_plane_error_deg": 29.36847471844261
+    },
+    {
+      "frame": 62.5,
+      "elbow_flex_deg": 25.19653369723119,
+      "shoulder_wrist_fraction_of_arm_length": 0.9759348788833933,
+      "tip_speed_m_s": 1.8320881116945154,
+      "tip_vertical_velocity_m_s": 1.6435860395431519,
+      "blade_plane_error_deg": 27.546085061628112
+    },
+    {
+      "frame": 62.75,
+      "elbow_flex_deg": 27.205241105713164,
+      "shoulder_wrist_fraction_of_arm_length": 0.9719636687768365,
+      "tip_speed_m_s": 1.8702376722761458,
+      "tip_vertical_velocity_m_s": 1.6851710081100464,
+      "blade_plane_error_deg": 26.222682803130546
+    },
+    {
+      "frame": 63.0,
+      "elbow_flex_deg": 29.195011814721276,
+      "shoulder_wrist_fraction_of_arm_length": 0.9677356457048313,
+      "tip_speed_m_s": 1.8799059205059307,
+      "tip_vertical_velocity_m_s": 1.705112338066101,
+      "blade_plane_error_deg": 24.306607314912117
+    },
+    {
+      "frame": 63.25,
+      "elbow_flex_deg": 31.140635596029014,
+      "shoulder_wrist_fraction_of_arm_length": 0.963319429940675,
+      "tip_speed_m_s": 1.85672059042439,
+      "tip_vertical_velocity_m_s": 1.694726824760437,
+      "blade_plane_error_deg": 22.315924741395502
+    },
+    {
+      "frame": 63.5,
+      "elbow_flex_deg": 32.96006138713701,
+      "shoulder_wrist_fraction_of_arm_length": 0.9589385039531921,
+      "tip_speed_m_s": 1.814186428701417,
+      "tip_vertical_velocity_m_s": 1.6621540784835815,
+      "blade_plane_error_deg": 20.772379082616187
+    },
+    {
+      "frame": 63.75,
+      "elbow_flex_deg": 34.64693369702257,
+      "shoulder_wrist_fraction_of_arm_length": 0.95466087073341,
+      "tip_speed_m_s": 1.748649402754026,
+      "tip_vertical_velocity_m_s": 1.6101692914962769,
+      "blade_plane_error_deg": 20.016291872117023
+    },
+    {
+      "frame": 64.0,
+      "elbow_flex_deg": 36.17607303331044,
+      "shoulder_wrist_fraction_of_arm_length": 0.9506045558709005,
+      "tip_speed_m_s": 1.651127295324333,
+      "tip_vertical_velocity_m_s": 1.5340803861618042,
+      "blade_plane_error_deg": 20.406454236066125
+    },
+    {
+      "frame": 64.25,
+      "elbow_flex_deg": 37.52245699797628,
+      "shoulder_wrist_fraction_of_arm_length": 0.9468929524920204,
+      "tip_speed_m_s": 1.5381473989165575,
+      "tip_vertical_velocity_m_s": 1.433937430381775,
+      "blade_plane_error_deg": 21.52789319223172
+    },
+    {
+      "frame": 64.5,
+      "elbow_flex_deg": 38.5847938856288,
+      "shoulder_wrist_fraction_of_arm_length": 0.9438721291179936,
+      "tip_speed_m_s": 1.415687859846944,
+      "tip_vertical_velocity_m_s": 1.3122295141220093,
+      "blade_plane_error_deg": 23.486730653297155
+    },
+    {
+      "frame": 64.75,
+      "elbow_flex_deg": 39.34398990244323,
+      "shoulder_wrist_fraction_of_arm_length": 0.9416636336119032,
+      "tip_speed_m_s": 1.2896508290350839,
+      "tip_vertical_velocity_m_s": 1.1823605298995972,
+      "blade_plane_error_deg": 26.529520190344588
+    },
+    {
+      "frame": 65.0,
+      "elbow_flex_deg": 39.80650640737439,
+      "shoulder_wrist_fraction_of_arm_length": 0.9402979062175137,
+      "tip_speed_m_s": 1.182373094135341,
+      "tip_vertical_velocity_m_s": 1.0785554647445679,
+      "blade_plane_error_deg": 29.369754431105594
+    },
+    {
+      "frame": 65.25,
+      "elbow_flex_deg": 40.036482291823305,
+      "shoulder_wrist_fraction_of_arm_length": 0.9396131609817282,
+      "tip_speed_m_s": 1.147521755148891,
+      "tip_vertical_velocity_m_s": 1.0833691358566284,
+      "blade_plane_error_deg": 27.76372918677368
+    },
+    {
+      "frame": 65.5,
+      "elbow_flex_deg": 40.21889956908142,
+      "shoulder_wrist_fraction_of_arm_length": 0.9390673115127056,
+      "tip_speed_m_s": 1.3954828473102316,
+      "tip_vertical_velocity_m_s": 1.3695000410079956,
+      "blade_plane_error_deg": 20.230564298165675
+    },
+    {
+      "frame": 65.75,
+      "elbow_flex_deg": 40.71522551040415,
+      "shoulder_wrist_fraction_of_arm_length": 0.9375701022752576,
+      "tip_speed_m_s": 1.8137657538885934,
+      "tip_vertical_velocity_m_s": 1.7941044569015503,
+      "blade_plane_error_deg": 14.520325988958499
+    },
+    {
+      "frame": 66.0,
+      "elbow_flex_deg": 41.440762354988756,
+      "shoulder_wrist_fraction_of_arm_length": 0.9353498606624202,
+      "tip_speed_m_s": 2.177226626430416,
+      "tip_vertical_velocity_m_s": 2.152132749557495,
+      "blade_plane_error_deg": 11.399456567930976
+    },
+    {
+      "frame": 66.25,
+      "elbow_flex_deg": 42.384995026608,
+      "shoulder_wrist_fraction_of_arm_length": 0.9324042558488504,
+      "tip_speed_m_s": 2.5337794234480544,
+      "tip_vertical_velocity_m_s": 2.500347852706909,
+      "blade_plane_error_deg": 9.176113357973083
+    },
+    {
+      "frame": 66.5,
+      "elbow_flex_deg": 43.537268430156665,
+      "shoulder_wrist_fraction_of_arm_length": 0.9287239903320968,
+      "tip_speed_m_s": 2.9055680523081358,
+      "tip_vertical_velocity_m_s": 2.846975088119507,
+      "blade_plane_error_deg": 6.601595198709088
+    },
+    {
+      "frame": 66.75,
+      "elbow_flex_deg": 44.959119154961975,
+      "shoulder_wrist_fraction_of_arm_length": 0.9240533825827795,
+      "tip_speed_m_s": 3.2564369489147937,
+      "tip_vertical_velocity_m_s": 3.1715009212493896,
+      "blade_plane_error_deg": 4.620472533442105
+    },
+    {
+      "frame": 67.0,
+      "elbow_flex_deg": 46.550454193831975,
+      "shoulder_wrist_fraction_of_arm_length": 0.9186574629942421,
+      "tip_speed_m_s": 3.55147258189069,
+      "tip_vertical_velocity_m_s": 3.463639974594116,
+      "blade_plane_error_deg": 3.70858414555521
+    },
+    {
+      "frame": 67.25,
+      "elbow_flex_deg": 48.299938847839044,
+      "shoulder_wrist_fraction_of_arm_length": 0.9125210542127022,
+      "tip_speed_m_s": 3.830614913137322,
+      "tip_vertical_velocity_m_s": 3.7417314052581787,
+      "blade_plane_error_deg": 2.915779818851934
+    },
+    {
+      "frame": 67.5,
+      "elbow_flex_deg": 50.196139380312566,
+      "shoulder_wrist_fraction_of_arm_length": 0.9056300532935823,
+      "tip_speed_m_s": 4.12152880501067,
+      "tip_vertical_velocity_m_s": 4.031066417694092,
+      "blade_plane_error_deg": 2.1773885634351764
+    },
+    {
+      "frame": 67.75,
+      "elbow_flex_deg": 52.25825203791487,
+      "shoulder_wrist_fraction_of_arm_length": 0.897854852217396,
+      "tip_speed_m_s": 4.345714121601036,
+      "tip_vertical_velocity_m_s": 4.245843410491943,
+      "blade_plane_error_deg": 1.2284159323760393
+    },
+    {
+      "frame": 68.0,
+      "elbow_flex_deg": 54.43622177931352,
+      "shoulder_wrist_fraction_of_arm_length": 0.8893274101019588,
+      "tip_speed_m_s": 4.492337896068517,
+      "tip_vertical_velocity_m_s": 4.382500171661377,
+      "blade_plane_error_deg": 0.339103779848563
+    },
+    {
+      "frame": 68.25,
+      "elbow_flex_deg": 56.70320254597577,
+      "shoulder_wrist_fraction_of_arm_length": 0.8801105567777694,
+      "tip_speed_m_s": 4.649572663385395,
+      "tip_vertical_velocity_m_s": 4.53648042678833,
+      "blade_plane_error_deg": 0.17061915136534078
+    },
+    {
+      "frame": 68.5,
+      "elbow_flex_deg": 59.047852808784825,
+      "shoulder_wrist_fraction_of_arm_length": 0.8702159453138454,
+      "tip_speed_m_s": 4.803755786156724,
+      "tip_vertical_velocity_m_s": 4.6853108406066895,
+      "blade_plane_error_deg": 0.5716927444893098
+    },
+    {
+      "frame": 68.75,
+      "elbow_flex_deg": 61.46314430308473,
+      "shoulder_wrist_fraction_of_arm_length": 0.8596426195855252,
+      "tip_speed_m_s": 4.936598696262354,
+      "tip_vertical_velocity_m_s": 4.808191776275635,
+      "blade_plane_error_deg": 0.9305579746630168
+    },
+    {
+      "frame": 69.0,
+      "elbow_flex_deg": 63.92885625383767,
+      "shoulder_wrist_fraction_of_arm_length": 0.8484549895603822,
+      "tip_speed_m_s": 4.967601318566577,
+      "tip_vertical_velocity_m_s": 4.822268009185791,
+      "blade_plane_error_deg": 1.460902779921818
+    },
+    {
+      "frame": 69.25,
+      "elbow_flex_deg": 66.40041484652015,
+      "shoulder_wrist_fraction_of_arm_length": 0.8368469930038338,
+      "tip_speed_m_s": 4.91797714257774,
+      "tip_vertical_velocity_m_s": 4.750985622406006,
+      "blade_plane_error_deg": 2.102050828998074
+    },
+    {
+      "frame": 69.5,
+      "elbow_flex_deg": 68.86745185397207,
+      "shoulder_wrist_fraction_of_arm_length": 0.8248724021257463,
+      "tip_speed_m_s": 4.895976209119814,
+      "tip_vertical_velocity_m_s": 4.7066826820373535,
+      "blade_plane_error_deg": 2.472436622738962
+    },
+    {
+      "frame": 69.75,
+      "elbow_flex_deg": 71.32367667196787,
+      "shoulder_wrist_fraction_of_arm_length": 0.8125708816341466,
+      "tip_speed_m_s": 4.863336890641544,
+      "tip_vertical_velocity_m_s": 4.650706768035889,
+      "blade_plane_error_deg": 2.629156861178768
+    },
+    {
+      "frame": 70.0,
+      "elbow_flex_deg": 73.73040310904858,
+      "shoulder_wrist_fraction_of_arm_length": 0.8001554919906891,
+      "tip_speed_m_s": 4.7864975804853085,
+      "tip_vertical_velocity_m_s": 4.54871129989624,
+      "blade_plane_error_deg": 2.742396992926251
+    },
+    {
+      "frame": 70.25,
+      "elbow_flex_deg": 76.07825331548379,
+      "shoulder_wrist_fraction_of_arm_length": 0.7877040657344881,
+      "tip_speed_m_s": 4.634016337313025,
+      "tip_vertical_velocity_m_s": 4.369325160980225,
+      "blade_plane_error_deg": 3.027670596808941
+    },
+    {
+      "frame": 70.5,
+      "elbow_flex_deg": 78.3372495910063,
+      "shoulder_wrist_fraction_of_arm_length": 0.7754120740468936,
+      "tip_speed_m_s": 4.37678088998726,
+      "tip_vertical_velocity_m_s": 4.087886333465576,
+      "blade_plane_error_deg": 3.6019417413813497
+    },
+    {
+      "frame": 70.75,
+      "elbow_flex_deg": 80.48476351889585,
+      "shoulder_wrist_fraction_of_arm_length": 0.7634475753553964,
+      "tip_speed_m_s": 4.10423434471188,
+      "tip_vertical_velocity_m_s": 3.7990663051605225,
+      "blade_plane_error_deg": 3.930048340933311
+    },
+    {
+      "frame": 71.0,
+      "elbow_flex_deg": 82.48865905910755,
+      "shoulder_wrist_fraction_of_arm_length": 0.7520416343455152,
+      "tip_speed_m_s": 3.8434847996102115,
+      "tip_vertical_velocity_m_s": 3.529500722885132,
+      "blade_plane_error_deg": 3.854298219525135
+    },
+    {
+      "frame": 71.25,
+      "elbow_flex_deg": 84.33666236170288,
+      "shoulder_wrist_fraction_of_arm_length": 0.7413194324887556,
+      "tip_speed_m_s": 3.570519981782966,
+      "tip_vertical_velocity_m_s": 3.252553701400757,
+      "blade_plane_error_deg": 3.7379767241916455
+    },
+    {
+      "frame": 71.5,
+      "elbow_flex_deg": 86.03045365321766,
+      "shoulder_wrist_fraction_of_arm_length": 0.7313228090634302,
+      "tip_speed_m_s": 3.2507830373424045,
+      "tip_vertical_velocity_m_s": 2.936439275741577,
+      "blade_plane_error_deg": 3.73541315497118
+    },
+    {
+      "frame": 71.75,
+      "elbow_flex_deg": 87.54419432802175,
+      "shoulder_wrist_fraction_of_arm_length": 0.7222537938995998,
+      "tip_speed_m_s": 2.7437970363782234,
+      "tip_vertical_velocity_m_s": 2.4533841609954834,
+      "blade_plane_error_deg": 4.4354598424350575
+    },
+    {
+      "frame": 72.0,
+      "elbow_flex_deg": 88.79851758795957,
+      "shoulder_wrist_fraction_of_arm_length": 0.7146436089185882,
+      "tip_speed_m_s": 2.169377345339673,
+      "tip_vertical_velocity_m_s": 1.9226073026657104,
+      "blade_plane_error_deg": 5.08214628945969
+    },
+    {
+      "frame": 72.25,
+      "elbow_flex_deg": 89.77726320545489,
+      "shoulder_wrist_fraction_of_arm_length": 0.7086459441674406,
+      "tip_speed_m_s": 1.7047226438037841,
+      "tip_vertical_velocity_m_s": 1.5047835111618042,
+      "blade_plane_error_deg": 4.654473537099389
+    },
+    {
+      "frame": 72.5,
+      "elbow_flex_deg": 90.52232073068738,
+      "shoulder_wrist_fraction_of_arm_length": 0.7040457580951917,
+      "tip_speed_m_s": 1.2634476192955097,
+      "tip_vertical_velocity_m_s": 1.1131666898727417,
+      "blade_plane_error_deg": 3.919017545556413
+    },
+    {
+      "frame": 72.75,
+      "elbow_flex_deg": 91.01856812483466,
+      "shoulder_wrist_fraction_of_arm_length": 0.7009652474167013,
+      "tip_speed_m_s": 0.7946554435732789,
+      "tip_vertical_velocity_m_s": 0.7010077834129333,
+      "blade_plane_error_deg": 2.2684561672137287
+    },
+    {
+      "frame": 73.0,
+      "elbow_flex_deg": 91.2517029717747,
+      "shoulder_wrist_fraction_of_arm_length": 0.6995135010583794,
+      "tip_speed_m_s": 0.5541592167605112,
+      "tip_vertical_velocity_m_s": 0.489864319562912,
+      "blade_plane_error_deg": 0.34161457567486353
+    }
+  ],
+  "delivery_third_mean_tip_speed_m_s": [
+    3.431134489043745,
+    6.862641376260516,
+    10.293452530833148
+  ],
+  "strike_end": {
+    "frame": 55.0,
+    "elbow_flex_deg": 3.9999777708997306,
+    "shoulder_wrist_fraction_of_arm_length": 0.9993911290716911,
+    "tip_speed_m_s": 5.76381998314581,
+    "tip_vertical_velocity_m_s": -5.409757614135742,
+    "blade_plane_error_deg": 10.15682044844305
+  },
+  "windup_end": {
+    "frame": 43.0,
+    "elbow_flex_deg": 34.999955439369266,
+    "shoulder_wrist_fraction_of_arm_length": 0.9537394510862343,
+    "tip_speed_m_s": 0.4678478227242179,
+    "tip_vertical_velocity_m_s": -0.016880033537745476,
+    "blade_plane_error_deg": 1.973557501957248
+  },
+  "descending_delivery_mean_plane_error_deg": 1.8631412555297113,
+  "descending_delivery_max_plane_error_deg": 3.4386927636395876,
+  "limits": [
+    "Tip speed observations are kinematic; no impact force or sword inertia simulation.",
+    "A near-straight elbow is kept slightly bent, with original bone lengths and no hyperextension.",
+    "Constant blade mount; full mesh/contact and visual checks are separate."
+  ]
+}

@@ -1,0 +1,31 @@
+import json, sys
+from pathlib import Path
+from PIL import Image, ImageDraw
+ROOT=Path(__file__).absolute().parents[4];OUT=ROOT/'art/varangian/review/sword_power_r3'
+manifest=json.loads((OUT/'manifest.json').read_text())
+records={}
+for folder in (OUT/'frames').iterdir():
+    files=sorted(folder.glob('*.png'))
+    if not files:continue
+    if folder.name in ('quarter','side','game') and len(files)!=25:continue
+    frames=[]
+    for f in files:
+        im=Image.open(f).convert('RGBA');bg=Image.new('RGBA',im.size,(42,45,48,255));bg.alpha_composite(im)
+        im=bg.convert('RGB');ImageDraw.Draw(im).text((8,8),f'{folder.name}  {int(f.stem)-24}',fill='white');frames.append(im)
+    w,h=frames[0].size;sheet=Image.new('RGB',(w*5,h*((len(frames)+4)//5)),(42,45,48))
+    for i,im in enumerate(frames):sheet.paste(im,(i%5*w,i//5*h))
+    sheet.save(OUT/f'{folder.name}_phases.jpg',quality=90)
+    if len(frames)>3:
+        durations=[60 if i%3==1 else 70 for i in range(len(frames)-1)]+[100]
+        frames[0].save(OUT/f'varangian_sword_power_{folder.name}_r3.gif',save_all=True,append_images=frames[1:],duration=durations,loop=0,optimize=True)
+        decoded=Image.open(OUT/f'varangian_sword_power_{folder.name}_r3.gif')
+        records[folder.name]={'candidate_sha256':manifest['candidate_sha256'],'frames':decoded.n_frames,'duration_ms':sum((decoded.seek(i) or decoded.info['duration']) for i in range(decoded.n_frames))}
+if all((OUT/f'{tag}_{phase}.png').exists() for tag in ('before','after') for phase in ('windup','delivery')):
+    sheet=Image.new('RGB',(800,800),(42,45,48))
+    for row,phase in enumerate(('windup','delivery')):
+        for col,tag in enumerate(('before','after')):
+            im=Image.open(OUT/f'{tag}_{phase}.png').convert('RGBA');bg=Image.new('RGBA',im.size,(42,45,48,255));bg.alpha_composite(im);im=bg.convert('RGB')
+            ImageDraw.Draw(im).text((12,12),f'{phase}: {"R2" if tag=="before" else "R3"}',fill='white');sheet.paste(im,(col*400,row*400))
+    sheet.save(OUT/'reach_before_after.jpg',quality=92)
+(OUT/'media_receipt.json').write_text(json.dumps(records,indent=2))
+print(records)
