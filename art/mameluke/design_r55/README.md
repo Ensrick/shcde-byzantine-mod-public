@@ -1,5 +1,10 @@
 # R55: isolate the rump failure; original shape, fixed attachment
 
+**Superseded by the author's latest review:** the apparent rise is natural horse
+motion; restore R51j with R52 trim. All R55 body-binding, rigid-rear and lower-cloth
+experiments are shelved. The rebuild steps below are historical, cancelled plans.
+Use `../CURRENT_BARDING.json` for the selected working baseline.
+
 R54 is rejected. This round is **diagnostic progress, not a finished garment**.
 Nothing was exported, deployed, or pushed. Original R42, source horse and gait
 files remain untouched. No full-scene assembly/import chain is needed for these

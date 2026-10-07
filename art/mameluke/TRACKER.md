@@ -12,11 +12,11 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Lance tassel, fanned strands | Awaiting review | R48 |
 | Bow: Border Rider forward shot on the Mameluke | Shown, good | R49 |
 | Shield and lance on the back while shooting | Shown | R50 |
-| Gallop barding: Cataphract cloth physics, rigid top, hanging curtains | R51j/R52 rump ballooning rejected by author; source 89.9 mm seam remains open | R51j |
-| Rump crown: close fit to the natural moving rump | R53/R54 rejected. R55 identifies moving upper-haunch skin as a contributor; original-shape rigid rear verified across 32 phases. Separate body-binding probe; lower skirt still clips. Not finished or deployed | R55 |
-| Fresh hanging rear panels after rigid-top reset | R55 lower-only cloth trials rejected: upward folding and large unclosed seams. Rebuild explicit panels/sewn edges; keep resting shapes fixed | R55 |
+| Gallop barding: Cataphract cloth physics, horse-following top, hanging curtains | Restored working baseline by author direction after R55 review; natural haunch movement accepted. Source 89.9 mm seam still open; no deployment | R51j + R52 trim |
+| Rump crown: flatten or suppress natural haunch rise | Closed: author accepts the horse's natural movement and restores the original. R53-R55 alterations shelved | R55 review |
+| Fresh hanging rear panels after rigid-top reset | Cancelled by restoration request. Keep the existing R51j cloth bake; do not continue R55 rebuild trials | R51j |
 | Tail-opening gold trim: detached fragment and horse contact | R52 native candidate ready for author review; 64 sampled checks clear, not deployed | R52 |
-| Cataphract barding: same rigid-top rule + poll armour clip | Paused until Mameluke barding approved | main repo |
+| Cataphract barding: poll armour clip / other fitting | Deferred; natural horse motion must remain. Do not port R53-R55 flattening or horse-weight experiments | main repo |
 | Lance ornaments re-simulated with the lance on the back | Open | - |
 | Other seven bow aims, melee (sabre, lance), idle, deaths, walk | Open | - |
 | Sprites, runtime, recruitment, in-game test | Not started | - |

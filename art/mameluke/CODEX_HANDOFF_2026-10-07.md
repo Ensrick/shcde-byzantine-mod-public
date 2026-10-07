@@ -1,16 +1,16 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Current status: R55
+## Current status: original horse-following barding restored
 
-R53 and R54 are rejected by the author. Read `design_r55/README.md` before further
-barding work. The original horse's upper-haunch skin protrudes through the original
-rear when its shape is held rigid; prior fitted armor followed that bulge. R55
-separates an upper-haunch binding probe from strictly rigid original rear geometry
-(32 native phases, verified edge-length invariance). Its lower skirt is deliberately
-locked in the isolation proof and still clips legs. Two fast lower-only cloth trials
-were rejected for upward folding/large seams. No finished garment, export, deployment
-or author approval. Rebuild hanging panels and sewn edges; do not restore the rejected
-inflated envelope or R54 surface-fitting/fairing operation. All original inputs preserved.
+After seeing R55, the author accepts the natural horse movement and asks to return
+to the original "bubbling up" version. The selected working baseline is R51j with
+the R52 tail-trim fix, the original horse weights and the original native gait.
+`CURRENT_BARDING.json` freezes those inputs. All remain intact and hash-verified.
+The flattening request and R55 hanging-panel rebuild are closed/cancelled.
+Do not use R53/R54 fitted crowns, R54/R55 horse reweighting, or R55 rigid/lower-cloth
+experiments. Preserve those as history only. No new bake or render is needed to
+restore the existing caches. No export or deployment occurred during these trials.
+Other action work and the existing 89.9 mm raw rear seam remain separate open items.
 
 Claude hands the Mameluke back to Codex. The author directs by looking at
 previews: show a visible change quickly, one step at a time, and let him steer.

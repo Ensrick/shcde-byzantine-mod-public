@@ -2,6 +2,17 @@
 
 ## Current author direction
 
+**2026-10-07, after R55 isolation review — restore original motion:** "I see the
+problem now, It was never hoe horse armor to begin with. That's just how the
+horse moves. Nevermind, then back to how it was originally bubbling up".
+Restore the R51j horse-following barding with the R52 tail-trim correction.
+The natural haunch rise is accepted; close the request to flatten or suppress it.
+Do not use R53/R54 fitted crowns, R54/R55 horse-weight changes, R55 rigid rear,
+or its replacement hanging-cloth trials. Those experiments remain archived only.
+The original horse, original gait and existing hanging-skirt bake are the working
+baseline again. `CURRENT_BARDING.json` records the selected inputs and hashes.
+This accepts the natural movement, not every unrelated animation or open seam.
+
 **2026-10-07, after R54 review:** "the armor around the rear has been deformed,
 receeded and is still popping up. in a smaller spot." "We may have to scrap the
 physics and go back and redo it correctly if we can't fix this. We're burning

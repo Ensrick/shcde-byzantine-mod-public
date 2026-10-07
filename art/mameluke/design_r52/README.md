@@ -1,5 +1,10 @@
 # R52 tail-opening trim correction - 2026-10-07
 
+**Current selection after R55 review:** the author accepts the horse's natural
+haunch rise and restores this R51j + R52 trim version as the working baseline.
+Keep the original horse and gait. See `../CURRENT_BARDING.json`; the historical
+request below to suppress rump lift is closed. The raw rear seam remains open.
+
 First correction after Claude's hand-off: remove R51j's loose gold fragment and
 R12 trim inside the horse. The approved Mameluke appearance, rider/horse action,
 R51j cloth bake and original hidden R12 source are preserved. Rump lift and
