@@ -1,0 +1,5 @@
+- PROPOSED: remove inherited donor paint and stitched normal-map silhouette, preserving the configurable crosses.
+- Derive reversible cloth-only layers for all nine choices / 27 materials; retain originals, glove exclusions and team masks.
+- Fresh-open preservation: 102 meshes, all pose/rest/transforms, 27 tint/roughness/metallic networks, 108 choices.
+- Review: fixed-light white-cloth before/after, bare-cloth diagnostics, red/blue choices, four angles and native-size proof.
+- Deferred: author verdict, motion/contact qualification, historical foot-atlas rebuild and all installation; R15's 45 upper mail contacts remain.

@@ -1,0 +1,1012 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "68d8bd804e745ce11b8d97a5ec115912c9c8f7bd",
+  "inputs": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-mounted-skirt-r15/c/crusader_seated_skirt_r15.blend",
+      "sha256": "51906e32868e06c847045e05319c804ad5c790efc860743a3caeaaba5f6c0261",
+      "bytes": 257416637
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/crusader_clean_cloth_r16.blend",
+      "sha256": "53631b12ea8d1108057f1a9f2fbe2e7b3c76d7a892651c23db53beed191d1992",
+      "bytes": 337431068
+    },
+    {
+      "path_base": "palette_repo",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "system_font",
+      "path": "segoeui.ttf",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+      "bytes": 960076
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/build.py",
+      "sha256": "d07430a0260e02426bae93bae99ad04400122c0da1b0c7ac8cd1928ac34509eb",
+      "bytes": 4736
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/changes.md",
+      "sha256": "c7fc44957a787d23fcfd4a3912b24572eb0e6db0d8cab73919387cc4b2ad8532",
+      "bytes": 627
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/compose.py",
+      "sha256": "813acf0f7c777b956bbf22d460bd1aa2db6a93583caa1710922708bb48767f59",
+      "bytes": 5060
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/DESIGN.md",
+      "sha256": "97e22077585ed280ed772dd704ebb26723b42a37996356d57b0f89c9c3c0bbd2",
+      "bytes": 1246
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/export_arrays.py",
+      "sha256": "ef0315023352153608bcb79d97b324151dedd8520ad78cb69e0d9602d39153dd",
+      "bytes": 2025
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/inspect.py",
+      "sha256": "145913e284e13fb491b7637d12807ab1c0b05afc56bbe2f08eac3c645d560b36",
+      "bytes": 2172
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/manifest.py",
+      "sha256": "3a90f4a2e30710d3c5a35ec1c0b0af0b91b98f47aa9689555931448e5de7397c",
+      "bytes": 7507
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/map_crops.py",
+      "sha256": "5ea4d07a3ec1472fb31da529c036337175e2286bd3b1272cbbbd0e466726c434",
+      "bytes": 425
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/README.md",
+      "sha256": "f501f25ce33a8f31b2137106c146b1064f82dde420f2bf53fb715c739f71ae68",
+      "bytes": 5352
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/render.py",
+      "sha256": "cf73ab1b88dee6b05d2ec36daf6ac73932b07ba45c1b1b64a442b1c3a16d9f0c",
+      "bytes": 6051
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/repair_maps.py",
+      "sha256": "a4df3155439b74502aa45032b34c7fbf13dd13c6addc2189ddd4afbe8f0a77e2",
+      "bytes": 3962
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cross_cleanup_r16/verify.py",
+      "sha256": "d148951f4c05218f6fbccfbfc734720370fe3dd5eada31e288d0d5bdacf77152",
+      "bytes": 5427
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_skirt_r15/manifest.json",
+      "sha256": "9fa4eb3f7e79826706dce6cf53d29b6ba7d1bbb6389c5d4709837683d042d736",
+      "bytes": 25031
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/selection.py",
+      "sha256": "d52cb56be4e6864e7a3e703ad81b5c06cd84ea24e7d2e89975c261c8ad7cb437",
+      "bytes": 373
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/compose.py",
+      "sha256": "2ac9533f8452cdea96c5a6178ec5f03af6198248880ed6f972198783dda99271",
+      "bytes": 6228
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/README.md",
+      "sha256": "ddcfd570a51a8dbf237830df6149ab222af6393e331e69cd1af3cef72c433306",
+      "bytes": 6431
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/arrays/image_00.npy",
+      "sha256": "6ca4f85a5f60b1e7417038f2ef2548515ffe4f1fc0d3fcbde0bf76f524036bf4",
+      "bytes": 268435584
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/arrays/image_01.npy",
+      "sha256": "a5db5a453f3a3d4d7f09f0cd4af486e63063cb0e8c2420cd678ac2a782cfca6e",
+      "bytes": 268435584
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/arrays/image_02.npy",
+      "sha256": "1da8e785acc078fec003c303825e75b6600c632830205541984dc21de02639b0",
+      "bytes": 268435584
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/arrays/image_03.npy",
+      "sha256": "9c1f325b7df21675a4ac8de1050b460729f94be2839402fed4168c0011290514",
+      "bytes": 268435584
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/arrays/images.json",
+      "sha256": "247df455e38f0d14ae899044d4f0eeff9985d4eaddd3777b75596a2d02d31c4e",
+      "bytes": 1535
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/clean_image_00.npy",
+      "sha256": "078802d362457fa8da9333c9ffab9bc1f59b0afa7e168b0daf5d2d1e6e40c26d",
+      "bytes": 268435584
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/clean_image_01.npy",
+      "sha256": "bef071903987e4532cb0f3ab787c2daff883101668b85653ce2695b0656a8f9d",
+      "bytes": 268435584
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/diffuse_after_crop.png",
+      "sha256": "5aad9a3f733ec7d67045e4938a47e3d153a808c10a28f4c165705070050d3786",
+      "bytes": 229698
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/diffuse_before_crop.png",
+      "sha256": "232a19e3b62e23ec2c9ab92bfd97328693aeb951805ca4b26bfb4f6f462bd27d",
+      "bytes": 233036
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/diffuse_mask_crop.png",
+      "sha256": "82c9763b32a01886fea1244c800b52da2975d638bd171c8a2a8c9371bd54eaef",
+      "bytes": 2625
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/diffuse_repair_mask.npy",
+      "sha256": "8063b4b7fc86e6f2bc07a8b7a43408be8108ff76d2fdd5d5ad8c839e3005d0a6",
+      "bytes": 67108992
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/normal_after_crop.png",
+      "sha256": "f1a9c7107aece8d2aff0814a6ff627dbe63997e9c9fb98ca5ad1a9e21ac7a882",
+      "bytes": 891044
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/normal_before_crop.png",
+      "sha256": "7e0451137a98170ee9aedfe0dec458e03133b9b06d500f73827f0457b2f822f4",
+      "bytes": 888199
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/normal_mask_crop.png",
+      "sha256": "465d3adb53fd7228fa75b4fd8977022d04ee9897b90b4049cb0bfc08f53623bc",
+      "bytes": 3540
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/normal_repair_mask.npy",
+      "sha256": "a6caff82cbb582f211252068dbb0e88e37f1405ddebbe48aab6768bffafe257c",
+      "bytes": 67108992
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/maps_c/repair_receipt.json",
+      "sha256": "821cafb7faf6033fe20fb4eb52b25bf9f3519ee97fb12223008de90e19718fb7",
+      "bytes": 1211
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/build_receipt.json",
+      "sha256": "a0b8631c38de2faac8a6a3d97f49d7861e7c41e3c5dd673132a2cbaf067eeb5b",
+      "bytes": 6989
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/verify.json",
+      "sha256": "19cef2d346b0e6652807a7fa58d517c0716cf80babbd424778d4524b01559c3a",
+      "bytes": 1302
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/compose_receipt.json",
+      "sha256": "99630d626a1087fccf2fc5a073515d31b5d421e3d5562f07bd67638085d32d7b",
+      "bytes": 4214
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_bare_body.png",
+      "sha256": "99fade663d359686b92bce801ceb76c9a6bfbb2e8e66e4b32cfb5a2cc19ae355",
+      "bytes": 31061
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_bare_shoulder.png",
+      "sha256": "7144836876b0728bcdafcb510eb9c9f3dc0bcd7a29400c8b6482c471ded2ca7a",
+      "bytes": 30496
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_back.png",
+      "sha256": "25d5cafca8823281c685dfe685a6e185da79e2eddb52531e0945943f7d12b2b7",
+      "bytes": 27681
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_body.png",
+      "sha256": "00c181d0c155ea572a3ee7089862f4df67826a05d13fc8f700411408275d900a",
+      "bytes": 52725
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_front.png",
+      "sha256": "56eb9e29043afdedc010a10ac76032e1dd3547f5a4fca6ea59f0af27f1c902a9",
+      "bytes": 29956
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_mounted.png",
+      "sha256": "75387e03714be35fdec82c672bdd79ea7181bfa63125d5ddea678f848ab73412",
+      "bytes": 39911
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_native.png",
+      "sha256": "5506338d6c8e89169d4ede3e7e916f620b7625cd6e3355c5bc7d145eb38f1f1c",
+      "bytes": 9142
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_shoulder.png",
+      "sha256": "56958241aee50bf466fef76cf119cf8ec1d3e7c1bd7af2c84e37ceb77b61deda",
+      "bytes": 62666
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/mask_white_side.png",
+      "sha256": "61d3a6b1d9b8cbe97dd937d9c8d505ecadd2bb734529d1b62126c1292e8f9736",
+      "bytes": 38712
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_bare_body.png",
+      "sha256": "ac8e8aaf7ee8806cfc781c72a0fa1113924749b92a827594ef52b8f679446390",
+      "bytes": 494339
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_bare_shoulder.png",
+      "sha256": "8b00c92713a4f8ccb845e35ed00edd802fe659018e9d4d8d650dd812deff880b",
+      "bytes": 492370
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_back.png",
+      "sha256": "3c27ee2343c28c511b7c3b641a1430a94b885ff6fabd6c62efb337df151306ec",
+      "bytes": 76607
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_body.png",
+      "sha256": "18f012e957e3e90325d1563adceec02d4be0f72b23b85eabd5a75437a228ed3e",
+      "bytes": 494870
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_front.png",
+      "sha256": "d8e1d76589e73e152297237ef1c81392446b8c6cf846df4984bc9eb2fec4a358",
+      "bytes": 101530
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_mounted.png",
+      "sha256": "64eb53a13272caf59fe9516d34a88331244809dd447377fc79498429a779e435",
+      "bytes": 130827
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_native.png",
+      "sha256": "6b9002f0b3cf11cfe858ed57198663f7e7f3955b20e6531bccdf064dd91f031b",
+      "bytes": 24125
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_shoulder.png",
+      "sha256": "2d5d00d57a4195d94b2248be2453e855b45a056403cb82f31ad8fc842c0f5131",
+      "bytes": 492379
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/neutral_white_side.png",
+      "sha256": "67eb1ad14a9d7305df20b908e7b0dd7cf8a05442ec244f3f17575ac216771709",
+      "bytes": 121604
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/render_receipt.json",
+      "sha256": "67de4bdaab443b23673f291a2ff37d4945c560129f7a0859c658b3e31257f373",
+      "bytes": 4736
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/proof/tint_checks.json",
+      "sha256": "f42f4ed438d16df2e36c33daa1b44929d3fdb211502f04a0abe735980ee64390",
+      "bytes": 10258
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_hospitaller_quartered.png",
+      "sha256": "ec68f7c07ec63c420dcfa27be5546c46ed7449957135d982336c6015de1dc360",
+      "bytes": 40070
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_hospitaller_team_on_white.png",
+      "sha256": "4fd8de53e02ea84010fd380db4e86313053754b222ec271472869c8aecfdaa40",
+      "bytes": 32719
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_hospitaller_white_on_team.png",
+      "sha256": "a8a3fc700ea01594ffadaf057d3297ef316503e7a0ad5031e3f83e938d7f9009",
+      "bytes": 41918
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_jerusalem_quartered.png",
+      "sha256": "b3ca36c659d75338efd9344d481557cd69266d5d201907f9464fff39e9ee8c0c",
+      "bytes": 42854
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_jerusalem_team_on_white.png",
+      "sha256": "b334dc9a25db205758a182ee9e77fdcd352125732f6f2960b239ad8983c79d93",
+      "bytes": 35319
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_jerusalem_white_on_team.png",
+      "sha256": "f91528eb6346226d0ec35b721cd0be315a9900fdc1fa7aed2700a19851c8d3e6",
+      "bytes": 44761
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_templar_quartered.png",
+      "sha256": "5c7f453c40af546d845639fe549f64c68b6fd3161944eca3d5d9eca15fcbcfd8",
+      "bytes": 43951
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_templar_team_on_white.png",
+      "sha256": "e630a14e77f6681e97f6ab09f779ab785b47ab5ae646bf1ad842e40aad53db84",
+      "bytes": 39911
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/mask_templar_white_on_team.png",
+      "sha256": "b5cc272bc92f004a1a7d77cb64b1e4522b7b3781faa1e57c4c3f2d84662be358",
+      "bytes": 42184
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_hospitaller_quartered.png",
+      "sha256": "d02238cd9099d297cd877b6738158322317628fb715f9dc7dc9e81d77e575913",
+      "bytes": 128006
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_hospitaller_team_on_white.png",
+      "sha256": "9c37dea267e19a2734afd66ef7b94aa185ee66cc6c3a7d83ac328a029ed25eac",
+      "bytes": 131731
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_hospitaller_white_on_team.png",
+      "sha256": "9a217e846ad4489dc134df5946bc648d46ffbed04e6efe8a772f782a640470a6",
+      "bytes": 120615
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_jerusalem_quartered.png",
+      "sha256": "9091994358f2ce61790a727d84cedfdb309f8515d9c9e475d080be3bdf02bc86",
+      "bytes": 128299
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_jerusalem_team_on_white.png",
+      "sha256": "1ec73e8ab88cc171c038c4273005c09bf226779d762c855f176f02aa49ad5943",
+      "bytes": 131710
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_jerusalem_white_on_team.png",
+      "sha256": "9c078616e1b23cd3de6a72498e4469f14cfc3b3eba3486bbe0186850b808451f",
+      "bytes": 120902
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_templar_quartered.png",
+      "sha256": "cffe20438e35891709e854869835988fbea13c33cdb92ab3c5d10158b0fc7285",
+      "bytes": 127155
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_templar_team_on_white.png",
+      "sha256": "84718f9f10967206267b49c4d6940046ecbf322a48837611815e95836f56f8b9",
+      "bytes": 130828
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/neutral_templar_white_on_team.png",
+      "sha256": "b29e0081f37d1976981aee38940b22cf154385920538834217463d4cccfe8291",
+      "bytes": 119690
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/render_receipt.json",
+      "sha256": "3f2b24c6ef0738b39c0f564ab9277a17662ca78ecad1259e7735ea9c09f3037a",
+      "bytes": 5028
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/before/framed/styles/tint_checks.json",
+      "sha256": "7637218c454df94d78624ce919830cfc8783ab00a7dc2ec0efae698cbcc44b9a",
+      "bytes": 10464
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_bare_body.png",
+      "sha256": "89de5a10a5b2d805c6645204a3b2bed0207d83ead71391f33dd0d53912414fe5",
+      "bytes": 31068
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_bare_shoulder.png",
+      "sha256": "cb377be463bc5622a812c4b329b17133896c6cb9daf8fddb4575ebd444df2b1e",
+      "bytes": 30503
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_back.png",
+      "sha256": "d1858756f34d31a9dab9eeb357203c647214de29ab6decb1c108e56761337c68",
+      "bytes": 27688
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_body.png",
+      "sha256": "79851837a04a693d1ae1cb18fe53b26a2e0c5612ff53528faa1ca8527fb277c4",
+      "bytes": 52732
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_front.png",
+      "sha256": "da1acf933da0b3324316821c30a3a420261a3c403bf97076175c2a5f7964faa9",
+      "bytes": 29963
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_mounted.png",
+      "sha256": "c167397f8abe90b8a234fa977039007a53ec25d5ce425cc5332c6b6288539f02",
+      "bytes": 39918
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_native.png",
+      "sha256": "420f5bef04d0ee5d4b77ed11d1e7dc31736ada5fe61726a8387e71342371752f",
+      "bytes": 9149
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_shoulder.png",
+      "sha256": "c631ac2e5b3ec3ca59a245f8b5b02b0ff630fef8253d6d93a15e956d800148d0",
+      "bytes": 62673
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/mask_white_side.png",
+      "sha256": "833b8ede9f31c9a0340a313461eb40971546185489be155364d5259bad892b24",
+      "bytes": 38719
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_bare_body.png",
+      "sha256": "b54a0a7e02775a6bf72edcad0c0fe14a0b23282da2c38058600ad752013f7e12",
+      "bytes": 493893
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_bare_shoulder.png",
+      "sha256": "e6f578bd2af53ffc23b931a3d8d3f3d11e2b9bac3279fe6c00f8251425793b4a",
+      "bytes": 492560
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_back.png",
+      "sha256": "8aff7c8c3aa3edf2aa4eae60d335e2b5d4be23424d05c51196f4bfd740c23cb3",
+      "bytes": 76618
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_body.png",
+      "sha256": "d9161fe9cd0f5f2795c440682338717ea86363cf29d3ba6b1d0d8fc57d35325f",
+      "bytes": 494640
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_front.png",
+      "sha256": "4027de471c078cb7ed19a0a0e0c267a22dff5b7269dcd18737d1d8f311fba0e7",
+      "bytes": 101474
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_mounted.png",
+      "sha256": "4993dbbc0c2014d7119df66a7b293fa1e00c5861889aa16d1cb10889f1b379f9",
+      "bytes": 130793
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_native.png",
+      "sha256": "60b3987759bcaadae2daf902d1740e290f0f47b950ce8c59510d589306f4e9a0",
+      "bytes": 24137
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_shoulder.png",
+      "sha256": "c2ffcdc91b7ffd8e38af1d7c43bd920372a1dbe56256f4b679b0c6b0a8e29bfd",
+      "bytes": 492904
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/neutral_white_side.png",
+      "sha256": "3c404ad1f95417975b5154943c1381630d2e42b2e609dc1445a69754f5f669b9",
+      "bytes": 121717
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/render_receipt.json",
+      "sha256": "20c70ac11e18e0aa162189414b819ef7eacf36984445b250e47fcfbfa76f92fe",
+      "bytes": 4736
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/proof/tint_checks.json",
+      "sha256": "611b148ecae00df80b9e0f6999a089e252ce7e48505c7653f4d572d3d99e048b",
+      "bytes": 10258
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_hospitaller_quartered.png",
+      "sha256": "244fe50c12affa8627f86248fbeba6c98508cf149216fe4642119b30710c9cb7",
+      "bytes": 40077
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_hospitaller_team_on_white.png",
+      "sha256": "9494f3abbe33d70df7f7ded843a8d6ddac7f2ac0284cb1278ea1647699292acc",
+      "bytes": 32726
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_hospitaller_white_on_team.png",
+      "sha256": "b0b0a8bb24b4972a29d6d14d7653bb7d20eaa7e75976237a50e752a18ba0caf3",
+      "bytes": 41925
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_jerusalem_quartered.png",
+      "sha256": "a66c86fba9a4a91be32d6a929b200816e254f23bcdb35df441323b528fccccc4",
+      "bytes": 42861
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_jerusalem_team_on_white.png",
+      "sha256": "73f26e77f267d120b0f3568e76b7cc60c843ec789a0c765ceea36b5d2dd34050",
+      "bytes": 35326
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_jerusalem_white_on_team.png",
+      "sha256": "e22deb8156c6e9f9fa5b6e0cd813bb525dc197de8b82e56784f77a04087a4dc4",
+      "bytes": 44768
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_templar_quartered.png",
+      "sha256": "5e01f3ad9134615fd98409430387f6681462668fc9e114b8f74a4869930b8c69",
+      "bytes": 43958
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_templar_team_on_white.png",
+      "sha256": "e1107f8560876089972d2f16323a73f3bd26e0f70e9dd26e1401c77d1fb7ff40",
+      "bytes": 39918
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/mask_templar_white_on_team.png",
+      "sha256": "fc9a370fb8306e006933b31e78ab6064b2d76f1ceed68925b4e11bf413f9b2a4",
+      "bytes": 42191
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_hospitaller_quartered.png",
+      "sha256": "209cfa5300dfd629a7ba8c50d82bc909a861f7058e46bc7a860b08f61fae69db",
+      "bytes": 128080
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_hospitaller_team_on_white.png",
+      "sha256": "97fe4f731d2204d50843740e07f34e37c987c0128cd9a2a012c376798933e735",
+      "bytes": 131843
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_hospitaller_white_on_team.png",
+      "sha256": "f32f22a07f8649e94af2d5a880215046a86fedd91bb2dadd5785d778bd62b830",
+      "bytes": 120598
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_jerusalem_quartered.png",
+      "sha256": "812ef8eb93288f210fe095ec29f858eaad6b82827b7405a25421437d07b57c84",
+      "bytes": 128259
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_jerusalem_team_on_white.png",
+      "sha256": "05ea492a46f81ace9cc82c5808d0c221b0d87bcaa866297ad71c729c1af6283d",
+      "bytes": 131804
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_jerusalem_white_on_team.png",
+      "sha256": "5a350b3eba74dc0cb27febac0bb59f1d22b3da02b5cd0c4688fa1149a3f1ed18",
+      "bytes": 120987
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_templar_quartered.png",
+      "sha256": "5702cdd403f35675baf62a943a6deae259ca983152f608864fbc3cbd25075ddc",
+      "bytes": 127208
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_templar_team_on_white.png",
+      "sha256": "344e57ec08dbf2890ca431265185c51f9f00176cfd1ce42386cbf908a35de38f",
+      "bytes": 130788
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/neutral_templar_white_on_team.png",
+      "sha256": "17651da045fa37b3cab87e32068446bb99d3d279200ecdabad3fe4785f35f49b",
+      "bytes": 119627
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/render_receipt.json",
+      "sha256": "5576b4f45a81482e02514c1bb84967c26ecc4cd48944ebf8eb16c9cdc2926e3b",
+      "bytes": 5028
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/framed/styles/tint_checks.json",
+      "sha256": "2903e609dcf2ee84b3ee757c34ad8dc4d1643b6419d06b0d9356189920a89675",
+      "bytes": 10464
+    }
+  ],
+  "tools": {
+    "scripts": [
+      "build.py",
+      "compose.py",
+      "export_arrays.py",
+      "inspect.py",
+      "manifest.py",
+      "map_crops.py",
+      "render.py",
+      "repair_maps.py",
+      "verify.py"
+    ],
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "python": "3.12.14",
+    "pillow": "12.3.0",
+    "opencv": "5.0.0 private scratch install only"
+  },
+  "scope": "Derived donor pigment/stitched-outline cleanup across nine current mounted rider appearance choices; all geometry and pose protected.",
+  "repair": {
+    "opencv": "5.0.0",
+    "method": "NS radius 3 diffuse; normal low-frequency repair plus nearby unprinted weave residual; no AI generator",
+    "donor_component_pixels": 67040,
+    "images": [
+      {
+        "source_name": "Hospitaller neutral team cloth candidate (memory only).001",
+        "file": "clean_image_00.npy",
+        "role": "diffuse",
+        "changed_texels": 134421,
+        "original_pixel_sha256": "5c7b59b77f44607fb32c9e4a7707e369d6441033a22c916831f62ba33d5cca56",
+        "pixel_sha256": "be9615fccb2bb7b383a1b00bd5297b5e51e61ec9e04eb6f68b9ea411b714da24",
+        "outside_mask_exact": true,
+        "alpha_exact": true,
+        "mask": "diffuse_repair_mask.npy",
+        "colorspace": "sRGB"
+      },
+      {
+        "source_name": "Templar_Normal_OpenGL.png.002",
+        "file": "clean_image_01.npy",
+        "role": "normal",
+        "changed_texels": 43283,
+        "original_pixel_sha256": "418eaaf36abb0a803683bc6360f1d2681a6eae24be6c4b3a6c31781e760abb06",
+        "pixel_sha256": "d02742049ee909cc9bffb7cc258d12e5faabc49a5bc28bec790065deed736c77",
+        "outside_mask_exact": true,
+        "alpha_exact": true,
+        "mask": "normal_repair_mask.npy",
+        "colorspace": "Non-Color"
+      }
+    ]
+  },
+  "preservation": {
+    "state": "PROPOSED",
+    "source_sha256": "51906e32868e06c847045e05319c804ad5c790efc860743a3caeaaba5f6c0261",
+    "candidate_sha256": "53631b12ea8d1108057f1a9f2fbe2e7b3c76d7a892651c23db53beed191d1992",
+    "raw_meshes_exact": 102,
+    "all_object_local_matrices_pose_bases_rest_matrices_exact": true,
+    "uv_weights_colors_faces_exact": true,
+    "team_roughness_metallic_networks_exact": 27,
+    "original_packed_images_exact": [
+      {
+        "name": "Hospitaller neutral team cloth candidate (memory only).001",
+        "pixel_sha256": "5c7b59b77f44607fb32c9e4a7707e369d6441033a22c916831f62ba33d5cca56"
+      },
+      {
+        "name": "Templar_Normal_OpenGL.png.002",
+        "pixel_sha256": "418eaaf36abb0a803683bc6360f1d2681a6eae24be6c4b3a6c31781e760abb06"
+      },
+      {
+        "name": "Hospitaller cloth UV mask candidate.001",
+        "pixel_sha256": "b186e2e33fcc42984ec4142029dc060f4152542430a9e121fb9563d8dc5087e7"
+      },
+      {
+        "name": "Templar_Base_color.png",
+        "pixel_sha256": "d45a17c3ef52467364d4cd2c504ef1990d9a327235d7decc5bcb73e05b34ef6a"
+      }
+    ],
+    "derived_cloth_materials": 27,
+    "appearance_combinations": 108,
+    "original_material_rollback_available": true,
+    "scope": "Material-only static preservation, not new motion, joint, contact or in-game acceptance."
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "INHERITED_PARTIAL_STATIC",
+      "measurement": {
+        "new_contacts_measured": false,
+        "inherited_upper_mail_tunic_pairs": 45
+      },
+      "scope": "No geometry or pose change. R15 target checks are inherited, including its protected upper junction limitation; no motion, containment or self-contact pass."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "PASS_STATIC_PRESERVATION",
+      "measurement": {
+        "meshes_exact": 102,
+        "pose_rest_object_matrices_exact": true
+      },
+      "scope": "Source preservation only, not clinical joint limits or a new anatomy qualification."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Joint limits",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "NOT_APPLICABLE_STATIC",
+      "measurement": null,
+      "scope": "No new action or carrier atlas."
+    },
+    {
+      "name": "Loop seam",
+      "status": "NOT_APPLICABLE_STATIC",
+      "measurement": null,
+      "scope": "No new action or carrier atlas."
+    },
+    {
+      "name": "Balance",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "PASS_LIMITED_STATIC_REVIEW",
+      "measurement": {
+        "paired_before_after_masks_exact": 18,
+        "tint_formula_checks": 72,
+        "network_choices_exact": 27
+      },
+      "scope": "Native red/blue render formula, same mask and alpha pixels, actual glove guard. Not every team or action."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "NOT_REQUALIFIED",
+      "measurement": null,
+      "scope": "No new measurement for this material-only correction."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "PARTIAL_STATIC_DENSITY",
+      "measurement": {
+        "pixels_per_metre": 57.37,
+        "facings": 1,
+        "untouched_1x": true,
+        "nearest_4x": true
+      },
+      "scope": "Material proof at native density; not six-of-eight combat facing or weapon-tip motion coverage."
+    },
+    {
+      "name": "Frame budget",
+      "status": "NOT_APPLICABLE_STATIC",
+      "measurement": null,
+      "scope": "No new action or carrier atlas."
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Cleanup_Before_After_R16.png",
+      "sha256": "3f8d7de07c5d2c1a81de10a6402bd8238b6184e06bba665f4c21fedc8db76eb8",
+      "bytes": 614120,
+      "dimensions": [
+        1260,
+        1256
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Cleanup_Bare_Cloth_R16.png",
+      "sha256": "8af6d20092564e30a742fe00c5823c8aa343b3f554537a6ccd280930527502a6",
+      "bytes": 602647,
+      "dimensions": [
+        1260,
+        1256
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Cleanup_Red_Styles_R16.png",
+      "sha256": "0a11eccd7adfbb98cc3b15a2eaddc568c1353d6b4be848c959646b809351b277",
+      "bytes": 616330,
+      "dimensions": [
+        1440,
+        1553
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Cleanup_Blue_Styles_R16.png",
+      "sha256": "2858d8918b0c12b232ba63ce00c7d40c4fce910ad0fbbb2f6ec2a89d5ce4e28b",
+      "bytes": 621151,
+      "dimensions": [
+        1440,
+        1553
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Cleanup_Angles_R16.png",
+      "sha256": "88cda0fdfe282041adf78961bb7f738b93da23b140fb668b7c42d88b3a422153",
+      "bytes": 326866,
+      "dimensions": [
+        1260,
+        1176
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Cross_Cleanup_Native_R16.png",
+      "sha256": "346844a88c367626370d963018598d7524a8313a0dc34adceb2101f52a728dfa",
+      "bytes": 75530,
+      "dimensions": [
+        2100,
+        1210
+      ],
+      "visually_inspected": true
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "private_trials": "maps and maps_b retained. Broad and narrow smooth normal fills left visible bands; maps_c adds nearby unprinted weave residual.",
+  "method_change": "Normal edge removal separates low-frequency field repair from cloth-weave restoration; original unselected array pixels remain exact.",
+  "rollback": "Original packed maps and all 27 original material choices remain in the saved scene; r16_rollback_bank restores prior selection.",
+  "renderer_settings": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "seed": 0,
+    "adaptive_sampling": false,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "inherited_lighting": true,
+    "team_shader": "sourceRGB*(1-maskR+maskR*rendererTeamRGB)"
+  },
+  "reference": "Private purchased donor albedo/normal and retained cloth weave; earlier AI previews are diagnostic history, not appearance-quality references.",
+  "rights": "Purchased rider redistribution rights unresolved; Kenchoo horse CC BY-NC-SA and Naminoff tack CC BY retained. No new asset or release clearance; no binaries redistributed in Git.",
+  "deferred": [
+    "Author visual verdict",
+    "Dynamic cloth/mounted actions",
+    "R15 inherited 45 upper mail/tunic contacts",
+    "All other anatomy/contact/strain qualifications",
+    "Historical foot-atlas rebuild",
+    "All exports and installation"
+  ],
+  "verdict": null,
+  "installed": false
+}
