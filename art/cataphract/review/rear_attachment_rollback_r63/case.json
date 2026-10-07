@@ -1,0 +1,33 @@
+{
+  "status": "3D-APPROVED shown walking restoration, 2026-10-07",
+  "request": "Undo earlier overly broad rear armor attachment; restore prior hanging rear panel motion. Upper attachment remains from the earlier source.",
+  "source_scene": "D:/CodexScratch/shcde-byzantine-mod/cataphract/fitted_walk_barding_r59/Cataphract_Walk_R59_Preview.blend",
+  "source_sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74",
+  "restoration_source": "heavy_walk_r50/native_physics_loop.npz as used by approved R52 walk",
+  "allowed": [
+    "R7 rear armor cached motion and its matching leather trim",
+    "Cape only if contact re-solve required"
+  ],
+  "protected": [
+    "R59 front armor",
+    "Horse and rider motion, hands, equipment, head armor, plume, materials"
+  ],
+  "build_header_note": "Only build.py explanatory docstring updated after execution; implementation unchanged.",
+  "candidate_scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rear_attachment_rollback_r63\\Cataphract_Walk_R63_Preview.blend",
+  "candidate_sha256": "3b6fc55db8a498fcd0744fab39b66537d8b68722fcf63a1fbed7152c2bc640c3",
+  "restored_rear_source_sha256": "f23275a0e726f29e86ac4f777da1e67b1507102b58a2acbf8d674721121d012c",
+  "fit_heuristic_note": "Restored upper rear surface max49.396mm versus fitted-shell heuristic46mm. Historical R50/R52 spacing restored exactly; threshold not changed. Actual checked body containment, limb/cape intersections zero. Report this separately, not a universal fit pass.",
+  "recipe_sha256": {
+    "analyze.py": "0698e87c676d0e8c4668265c1a6e47a4e728dcf0bf81855543ef730a4bc3881c",
+    "build.py": "4e73bd40c2d2dd089d3db351e5e9b3ff54066d68ab32f1d54b003df0fd364d1c",
+    "common_r57.py": "0447e704626a829e3c755464c8cc5c1de78d82380633a7775faa7a5f90eb64ae",
+    "compose.py": "004f129b215672c0b19d2676a513130bd87cea609afc3902046085229ab26798",
+    "gate.py": "c544943504ae73b9b3c67ab64f9cd954e006481af78911e4407dd728d547aee4",
+    "prepare.py": "9e4891f83527d7994ef650cec81d72584c0323f4412da6b172a2cb266bdf07d1",
+    "render.py": "4fb97cfbc7148d33159a2762dcc4a7fcd962148ad8c8ffb6444cf131739fb2b3",
+    "verify.py": "1cd19b9421f275daf0f67ab5eeb2d3a98dc5089e5f1ad98bf89a6ed91694585c",
+    "verify_half.py": "89b6ce8daf947cd145a495e95f7c64cd85eda0c3b4f765f511d2bd6f574cdd5b"
+  },
+  "review_receipt": "review_receipt.json",
+  "author_approval": "author_approval.json"
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-07",
+  "state": "3D-APPROVED shown walking restoration, 2026-10-07",
+  "source": {
+    "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\fitted_walk_barding_r59\\Cataphract_Walk_R59_Preview.blend",
+    "sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74"
+  },
+  "candidate_scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rear_attachment_rollback_r63\\Cataphract_Walk_R63_Preview.blend",
+  "candidate_sha256": "3b6fc55db8a498fcd0744fab39b66537d8b68722fcf63a1fbed7152c2bc640c3",
+  "restoration": {
+    "original_r59_pins": 2292,
+    "restored_r50_pins": 2072,
+    "released_vertices": 220,
+    "restored_extra_pins": 0,
+    "rear_loop_restored_exact": true,
+    "earlier_loop_sha256": "f23275a0e726f29e86ac4f777da1e67b1507102b58a2acbf8d674721121d012c",
+    "cape_retained": true
+  },
+  "protected_objects": 36,
+  "protected_frames": 129,
+  "protected_changed": [],
+  "cape_updated": false,
+  "gate": {
+    "status": "PASS for stated coverage",
+    "errors": [],
+    "leg_samples": 33,
+    "cape_samples": 128,
+    "native_guard_samples": 129,
+    "protected_geometry_samples": 129,
+    "original_plume_exact": true,
+    "fit_heuristics": {
+      "R6": {
+        "max_mm": 34.35323844235166,
+        "limit_mm": 46,
+        "pass": true
+      },
+      "R7": {
+        "max_mm": 49.39573710258425,
+        "limit_mm": 46,
+        "pass": false
+      }
+    },
+    "limits": "Integer source samples and listed surfaces only. Fitting distance is an independent heuristic retained without threshold relaxation; author inspection required. Not all-body/subframe proof, all variants or runtime."
+  },
+  "half_sample_contacts": {
+    "scene_sha256": "3b6fc55db8a498fcd0744fab39b66537d8b68722fcf63a1fbed7152c2bc640c3",
+    "cape_half_samples": 128,
+    "leg_half_samples": 32,
+    "cape_pairs": 0,
+    "leg_pairs": 0,
+    "limits": "Actual completed armor/trim and cape against limb triangles at these samples. Not whole-body continuous collision certification."
+  },
+  "media": {
+    "quarter": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/rear_attachment_rollback_r63/review/walk_quarter_r63.gif",
+      "sha256": "7e73c8e7107314a047aa5d3bcd6da369782ce73e744b0297bc64bd9649f7e370",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        540,
+        540
+      ]
+    },
+    "flank": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/rear_attachment_rollback_r63/review/walk_flank_r63.gif",
+      "sha256": "39fb19a3bcce4c051e2cc7588a2ae37c498fc582569cf5642965edee9384c0bc",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        540,
+        540
+      ]
+    }
+  },
+  "production_render_count": 128,
+  "visual_review": {
+    "inspected": "Both complete 64-frame production timeline sheets; full-size flank0 and64 and quarter64. Prior R59 flank timeline inspected for comparison.",
+    "observation": "Earlier rear-panel drape restored; upper rear contour stays seated while lower skirt retains the earlier curtain shape. No obvious leg breakthrough or lost equipment in these sampled images. Cape continues moving.",
+    "limits": "Static timeline inspection, not interactive animated playback. Author motion/appearance verdict pending; fit heuristic flag preserved."
+  },
+  "deployed": false,
+  "author_approval": "author_approval.json"
+}

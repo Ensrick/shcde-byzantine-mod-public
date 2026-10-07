@@ -1,0 +1,30 @@
+{
+ "gait": "walk",
+ "source": {
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\fitted_walk_barding_r59\\Cataphract_Walk_R59_Preview.blend",
+  "sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74"
+ },
+ "barding_source": "R7 exact earlier R50 native loop; R6 exact R59 retained",
+ "loop_sha256": "798c387b396c64a22425b7fb82707da53168c83a9bbc112cfe5690fa86de35fa",
+ "poll_fix_sha256": "e2c114551840282a78c7d2dd2f1036a923bd7a0f924d101abeb8d75b57eff59f",
+ "dependents_of_changed_objects": {},
+ "protected_objects": 36,
+ "barding": {
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "approved_keys_vs_approved_loop_m": 5.960464477539063e-08,
+   "approved_strip_rebuild_error_m": 5.958688875651319e-08,
+   "boundary_edges": 206,
+   "rigid": 2072,
+   "hanging": 1782,
+   "max_change_vs_approved_mm": 169.0842735166072
+  }
+ },
+ "r9": "Protected original; no displacement added",
+ "cape_cache_sha256": "d92233ece1cb79a35586fe5a9790910b89052ee5de77bd717362dbbe9bb2717c",
+ "cape_scope": "R59 cape exact unchanged; collisions must be rechecked",
+ "cape_updated": false,
+ "protected_changed": [],
+ "protected_frames_checked": 129,
+ "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rear_attachment_rollback_r63\\Cataphract_Walk_R63_Preview.blend",
+ "sha256": "3b6fc55db8a498fcd0744fab39b66537d8b68722fcf63a1fbed7152c2bc640c3"
+}
