@@ -19,8 +19,9 @@ Use the hidden headless Blender 4.4 runner in `../victory_dig_r70/run.ps1`.
 Scripts save heavy scenes/frames under `BYZANTINE_ART_WORK` or the existing art-work drive.
 No sprite export, installation, game launch or desktop interaction.
 
-State: **PROPOSED**, saved three-javelin checks passed and complete four-angle
-previews are ready for author review. No installation. See `saved_checks.json`,
+State: **3D-APPROVED** for the displayed three-javelin complete walk, author
+2026-10-07: "Good, next?". Reduced-count copies were not separately shown or approved.
+No installation. See `approval.json`, `saved_checks.json`,
 `media_review.json` and `changes.md`.
 
 The independently reopened three-javelin scene preserves all R90 walking curves

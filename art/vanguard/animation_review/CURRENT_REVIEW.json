@@ -3315,8 +3315,8 @@
     "action": "Vanguard_R90_Approved_Elbow_Down_Walk",
     "kit": "javelin3",
     "manifest": "javelin_walk_r101/manifest.json",
-    "status": "PROPOSED; complete four-angle equipped walk ready for author review. R90 body motion unchanged; checked at 161 half frames. One- and two-javelin copies prepared, not separately reviewed.",
-    "author_review": "pending",
+    "status": "3D-APPROVED shown three-javelin walk 2026-10-07: author Good, next?; reduced-count copies prepared, separate visual review pending; no export/install.",
+    "author_review": "accepted_equipped_walk_javelin3",
     "checks": "javelin_walk_r101/saved_checks.json",
     "media_review": "javelin_walk_r101/media_review.json",
     "preview_gifs": [
@@ -3326,7 +3326,8 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-r101\\equipped\\javelin3\\review\\vanguard_javelin3_walk_sword_side_r101.gif"
     ],
     "installed_in_game": false,
-    "native_export_migration_done": false
+    "native_export_migration_done": false,
+    "approval": "javelin_walk_r101/approval.json"
   },
   "disease_death_javelin3_r100": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-disease-death-r100\\javelin3\\vanguard_disease_death_r100.blend",
