@@ -79,9 +79,14 @@ that stage; failed game integration remains open. Later/separate scope does not
 become part of the current eight-unit roster without the author's direction.
 
 GitHub work-item publication: see `tools/GITHUB_WORK_ITEMS.md`. The connected
-integration's 403 does not establish that the account cannot publish. For
-authorized issue work, use the authenticated `gh` route through
+integration's 403 does not establish that the account cannot publish. In this
+local workspace, start authorized GitHub work with the installed, authenticated
+`gh` CLI. Account/repository admin permission and an integration token's API
+permissions are different facts; one connector denial must not be reported as
+all GitHub access being blocked. For delivery-board publication, use
 `tools/github_work_items.py`: read-only plan, explicit publish, final readback
-and receipt. Preserve remote manual notes and owned local statuses; reconcile
-remote edits instead of forcing an overwrite. This route does not authorize a
+and receipt. See `tools/GITHUB_ACCESS_AUDIT_2026-10-07.json` for the identical-body
+connector403/CLI-success comparison. Preserve remote manual notes and owned
+local statuses; reconcile remote edits instead of forcing an overwrite. This
+route does not authorize a
 tester release or uploading source/assets to the public builds repository.

@@ -1,0 +1,44 @@
+{
+  "schema": "byzantine_github_access_audit/1",
+  "collected_at_utc": "2026-10-07T23:38:08+00:00",
+  "repository": "Ensrick/shcde-byzantine-mod-builds",
+  "observations": {
+    "connector_login": "Ensrick",
+    "cli_login": "Ensrick",
+    "connector_and_cli_repository_permissions": {
+      "admin": true,
+      "maintain": true,
+      "pull": true,
+      "push": true,
+      "triage": true
+    },
+    "connector_reported_installations": [],
+    "connector_reported_installed_accounts": [],
+    "connector_update": {
+      "endpoint": "/repos/Ensrick/shcde-byzantine-mod-builds/issues/4",
+      "method": "PATCH",
+      "requested_fields": [
+        "body"
+      ],
+      "normalized_body_sha256": "8a7cbcadc73c92b7d379cd0a3666f956480e23f76eeed7ec1990136415ae3710",
+      "http_status": 403,
+      "error_code": "FORBIDDEN",
+      "message": "Resource not accessible by integration"
+    },
+    "cli_update": {
+      "same_repository_issue_and_body": true,
+      "normalized_body_sha256": "8a7cbcadc73c92b7d379cd0a3666f956480e23f76eeed7ec1990136415ae3710",
+      "exit_code": 0,
+      "actual_body_readback": "PASS",
+      "issue_state": "CLOSED",
+      "issue_url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/4"
+    }
+  },
+  "verified_conclusion": "The connector authorization cannot perform this issue write. The repository, identity and body are valid: the identical update succeeds through gh and reads back exactly. Reporting all GitHub publication as blocked was an agent routing/reporting error.",
+  "documentation": [
+    "https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api",
+    "https://docs.github.com/en/rest/issues/issues#update-an-issue"
+  ],
+  "unresolved_connector_details": "The tools do not expose the credential scope or accepted-permission response headers. Empty installation/account lists describe what this connection reports; they do not establish which grant is missing or why it is missing.",
+  "workspace_correction": "Use the existing authenticated gh route first for authorized local-workspace GitHub work. Keep cloud-connector denial separate from account/repository capability. No credential, GitHub App installation or account-wide permission was changed."
+}

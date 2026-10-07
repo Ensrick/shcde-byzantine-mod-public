@@ -14,6 +14,30 @@ issue publication instead of treating this connector denial as a repository or
 account-wide inability to write. No credential or account-permission changes
 were necessary.
 
+### Access-path audit, October 7
+
+The author challenged the original blocked-publication report. A new comparison
+confirmed both access paths identify Ensrick and report admin/push access to the
+same repository. The connector again rejected a body update to existing issue
+#4 with 403. Sending the identical body through `gh issue edit` succeeded; the
+actual body read back exactly. Repository identity, issue number and payload were
+valid. The connector also reported empty installation and installed-account
+lists; those responses alone cannot establish the precise missing grant.
+
+[GitHub's REST troubleshooting](https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api)
+identifies this error as insufficient integration-token permissions. Account
+admin permission does not establish token permission for an issue mutation.
+The connector does not expose its credential scope or the accepted-permission
+response header. The sanitized observations and request hash are in
+`GITHUB_ACCESS_AUDIT_2026-10-07.json`.
+
+The agent's mistake was reporting one connector denial as an overall GitHub
+publication blocker before establishing the available local route. For authorized
+GitHub work in this workspace, start with the installed authenticated `gh` CLI.
+Use the board publisher below for delivery tracking, and ordinary `gh` commands
+for other owned issues. No connector repair or new authorization is needed to
+use that existing route; a connector denial remains a separate capability fact.
+
 Initial publication verified all 29 issue titles and generated bodies (27
 parents, 134 child items, one index and E-03); the receipt-based second readback
 also passed. Issue #4 was closed after its four resolution checks were complete.
