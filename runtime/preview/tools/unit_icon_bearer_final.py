@@ -69,6 +69,10 @@ INPUTS = tuple(f"art/icon_bearer/final_scenes/{s}/{s}_LOCAL.blend" for s, _h, _b
     f"art/icon_bearer/final_scenes/{s}/{n}" for s, _h, _b in SCENES.values() for n in ("receipt.json", "body_receipt.json")) + (
     "runtime/preview/tools/unit_icon_bearer_final.py", "art/icon_bearer/ANIMATION_CHECKLIST.json")
 TEAM_NEUTRAL = 0.42
+# Darkening of every team material (linear albedo factor), so the team cloth sits in the stock troops' range
+# (author 2026-10-06: "The Black has to be BLACK. The blue looks like Sky Blue"); packed at mask strength 1.0 like
+# the native sprites and the Hoplite. Calibrated against the vanilla Archer (review/sprites_r95/README.md).
+TEAM_SCALE = float(os.environ.get("ICON_BEARER_TEAM_SCALE", "0.374"))
 PRINT_MATERIAL = "IB_R39_Eagle_Gold_Print"     # the eagle photograph on the banner (alpha by shader)
 
 
@@ -136,12 +140,23 @@ class Posing:
     def neutral_team(self):
         mats = bpy.data.materials
         for name in ("IB_Skirt_Solid_Team", "IB_Banner_Team", "IB_R41_Team_Wool"):
-            mats[name].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (TEAM_NEUTRAL,) * 3 + (1,)
+            mats[name].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (TEAM_NEUTRAL * TEAM_SCALE,) * 3 + (1,)
         for name in ("IB_R35_Team_Lower_Sleeves", "IB_R35_Team_Upper_Sleeves"):
-            mats[name].node_tree.nodes[mats[name]["team_tint_node"]].inputs[1].default_value = (1.0, 1.0, 1.0)
+            mats[name].node_tree.nodes[mats[name]["team_tint_node"]].inputs[1].default_value = (TEAM_SCALE,) * 3
         plume = mats["IB_Plume_Team_Horsehair"]
         tex = plume.node_tree.nodes["Principled BSDF"].inputs["Base Color"].links[0].from_node
         tex.image = bpy.data.images[dict(plume["team_images"])["neutral"]]
+        nt = plume.node_tree
+        dark = nt.nodes.new("ShaderNodeMix")
+        dark.data_type, dark.blend_type = "RGBA", "MULTIPLY"
+        dark.inputs["Factor"].default_value = 1.0
+        dark.inputs[7].default_value = (TEAM_SCALE,) * 3 + (1,)
+        bsdf = nt.nodes["Principled BSDF"]
+        nt.links.new(tex.outputs["Color"], dark.inputs[6])
+        nt.links.new(dark.outputs[2], bsdf.inputs["Base Color"])
+        pad = bpy.data.materials.get("Varangian_Padded_Team")
+        if pad is not None and pad.get("team_colour"):
+            print("## padded team cloth left as authored (hidden under the lamellar)", flush=True)
 
     def gpu(self):
         """Cycles on the OptiX GPU at the shared config's samples (setup_render sets CPU; the image settings stay)."""
