@@ -12,6 +12,19 @@ status and can still say pending after later feedback. `CURRENT_ART.json` and
 the scoped approval entries identify accepted checkpoints. A numerical pass or
 an older installed atlas does not mean this newer assembly is game-ready.
 
+## Bow equipment correction R122 (2026-10-07)
+
+**PROPOSED:** [Mameluke-style cased bow review](review/bow_case_r122/README.md).
+All seven current spear-out scenes now have a horse/saddle mount; the bow no
+longer follows the moving rider's left hand. Four thrusts and the lance salute
+have zero new bow/case surface crossings over their complete integer-frame
+cycles. Both death endings are grounded and clear; transient collapse contacts
+remain disclosed. Original body/horse/shield/cape motion is exact through 657
+saved samples. This equipment review supersedes only the bow carriage in the
+action rows below; their recorded motion approvals remain unchanged. No export
+or install. If the older code-built R40 is retained, apply this same cased-bow
+rule before treating it as a final render input.
+
 ## Road to in-game (live tracker)
 
 **Handed to Sol/Codex 2026-10-07:** [CODEX_HANDOFF_2026-10-07.md](CODEX_HANDOFF_2026-10-07.md).

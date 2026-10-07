@@ -914,3 +914,22 @@ Implementation: separate ByzantineIconBearerController0.1.0, INSTALLED from
 c7baa4980d221a8ce0e3e7545c49a5073374f157. Private1024-frame attack banks,
 native targeting flag and fighter dispatch affect only tagged Icon Bearers.
 Receipt: runtime/icon-bearer/installed.json; author live acceptance pending.
+
+
+## Border Rider horse-mounted bow case R122 (2026-10-07)
+
+PROPOSED equipment review, baseline aa8790ed. Author: case the bow like the
+Mameluk on every spear-out action; do not attach it to the moving rider.
+Frozen Mameluke R40 native case/lip/string; current real cavalry bow.
+35-degree aft angle, original height/flank plane;125-mm rearward adaptation
+is nearest sampled shield-clear fit. Actual horse Torso2 transport with full
+source/capture horse-phase verification; saddle suspension, no rider anchor.
+Seven current actions corrected: R117/R118/R120/R121, salute, both deaths.
+657 fresh-saved comparisons preserve original body/horse/shield/cape geometry.
+Four thrusts and salute clear; both final death endings clear and grounded.
+Native Bullet settles the cased bow during collapse; transient contacts remain
+recorded. R120 approval stands; R121/R122 author review pending. No export,
+installation, game launch, or changes to shooting/idle/gallop motion.
+Review: art/border_rider/review/bow_case_r122/README.md.
+Old code-built R40 retention and empty-case consistency in drawn-bow banks
+remain in the final assembly/export decision; apply the same equipment rule.

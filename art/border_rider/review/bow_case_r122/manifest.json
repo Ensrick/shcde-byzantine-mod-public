@@ -1,0 +1,158 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "author_facing": true,
+  "renderer": "cycles-atlas",
+  "date": "2026-10-07",
+  "baseline_commit": "aa8790ed",
+  "inputs": {
+    "art/border_rider/review/cape_arrow_death_r115/_work/segmented/arrowdeath_full_cycles6.blend": "82266c3c48d32fa25da85c3b3286f837885625faebd42f6c7530e69550fd26cf",
+    "art/border_rider/review/bow_case_r122/_work/arrow_death_r115_horse_cased_grounded_r122.blend": "cfbc3cd13f9a925f28178c0e445f61c3bdf5f8a2f47222d6c9406f3ee1731301",
+    "art/border_rider/review/cape_cheer_r112/_work/segmented/cheer_loop_fit.blend": "a05d41c752510f6452e0875cc2f4cd9e0cbdcae2cd0f1293eb4c53381ebbc897",
+    "art/border_rider/review/bow_case_r122/_work/cheer_r112_horse_cased_r122.blend": "d8a652d43a7ceb53ef0c24e6492798bfb1632658ea2130e79edc4f19c49b900b",
+    "art/border_rider/review/cape_death_r114/_work/segmented/death_full_cycles6.blend": "f2e4191a90262af076990c34c4b44b3173cfc4b0c4a689aa0cbd90a5874cb842",
+    "art/border_rider/review/bow_case_r122/_work/death_r114_horse_cased_grounded_r122.blend": "d8d28bdada2f31893ef11901161f0c83d72330acd93d5b506c4c479d283e82b6",
+    "art/border_rider/review/cape_high_r121/_work/segmented/high_loop_fit.blend": "c5d2db575a0c3e69f97bbab6b4b7938b3efb0f3b2f31629e0bebc107f4cd3de3",
+    "art/border_rider/review/bow_case_r122/_work/high_r121_horse_cased_r122.blend": "091d561132b2dccb0bed2d2683138affbd0d88d27b8c584b2f448ec4fd405788",
+    "art/border_rider/review/cape_jab_r117/_work/segmented/jab_loop_fit.blend": "9caac219bafdad4a35cc67fbb33fa5acbff13691c7f0627676c903ffa3701a65",
+    "art/border_rider/review/bow_case_r122/_work/jab_r117_horse_cased_r122.blend": "5af0f2240714ad3eb1ac8a2dfdd14dd7fc03e1a8340dde103d44800c609a4b49",
+    "art/border_rider/review/cape_medium_r120/_work/segmented/medium_loop_fit.blend": "d7a590eef2c423abc68d4c5795d073501cbb4b30ef6b36c3b492fffee5709e2d",
+    "art/border_rider/review/bow_case_r122/_work/medium_r120_horse_cased_r122.blend": "55662aff2ae1554a6b51e4105773ae910de794e26465aced33296fd46a40eaa0",
+    "art/border_rider/review/cape_stab_r118/_work/segmented/stab_loop_fit.blend": "5cb645c7c57e97b53ddcbed9f34352970a97b1b6852e846684b5a7569607e26f",
+    "art/border_rider/review/bow_case_r122/_work/stab_r118_horse_cased_r122.blend": "dd241d32e0197a6307968c91d0268f3a96a41b59a8cb8c2898ed7c4b5c2cb762"
+  },
+  "donor": {
+    "unit": "Mameluke",
+    "private_checkout": "shcde-mameluke-design",
+    "recipe": "art/mameluke/design_r40/",
+    "scene_sha256": "0ac7e271d7114a93c65e4ef30d19688fd9120fa9308798212bb73300a1ebb4d5",
+    "case_geometry": "Exact R38 curved leather case/rolled lip; R40 flat aft35-degree mount with measured125-mm rearward adaptation"
+  },
+  "tools": {
+    "art/border_rider/candidates/shared_mount/bow_case_r122.py": "1935af26441127f10cecd6561ae01856b1e25d90b6ca5c7d30ab8190c50332ff",
+    "art/border_rider/candidates/shared_mount/check_bow_case_r122.py": "c38ce78587167765840fe4f4d65ab6701b05fc37bbf962e6cbc0fe5af0b41842",
+    "art/border_rider/candidates/shared_mount/compact_reports_r122.py": "e3dc5570b114a37e0723f942df065f969b58e37a20d09662e09fb0564c55faa4",
+    "art/border_rider/candidates/shared_mount/compose_bow_case_r122.py": "49a66000c1643ec6ecaeaa0df86696e1cee87550acd5663d95c684768712f33e",
+    "art/border_rider/candidates/shared_mount/drop_bow_case_r122.py": "7608b4ea5e51876cc608508dc3b94c552db422f588892066ba3efc5d7599cd48",
+    "art/border_rider/candidates/shared_mount/probe_bow_case_r122.py": "9643e93e24461bc9eb9199cee1b957944e448db66fc64a0695f21c977336558a",
+    "art/border_rider/candidates/shared_mount/render_bow_case_r122.py": "3770868fbe31a1b33a559917152facfd1d01570bca29d0ee6cee15f0a13cdad9"
+  },
+  "blender_version": "4.4.0",
+  "renderer_dependencies": {
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e"
+  },
+  "gates": [
+    {
+      "gate": "Prop and garment intersections",
+      "state": "partial",
+      "scope": "Zero new bow/case crossings on all four thrusts and salute; brief death-collapse contacts remain. Both final corpses/grounded case clear. Original cape/armor residuals remain unchanged.",
+      "measured": {
+        "clear_live_actions": 5,
+        "tested_complete_frames": 657,
+        "final_clear_death_actions": 2
+      }
+    },
+    {
+      "gate": "Ground clearance",
+      "state": "pass",
+      "scope": "All integer review frames; actual evaluated new case/bow/string above floor. Native Bullet includes lip and whole closed assembly.",
+      "measured": {
+        "new_case_bow_string_minimum_z_m": 0.0009326930157840252,
+        "death_bullet_complete_assembly_minimum_z_m": 0.0004837081939000898
+      }
+    },
+    {
+      "gate": "Wrist bend while gripping",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Bone integrity",
+      "state": "partial",
+      "scope": "No rider/horse bone or original model channels edited. Every original visible mesh evaluated exactly through all seven saved actions. No new strain/clinical-limit measurement.",
+      "measured": {
+        "original_world_geometry_exact_samples": 657
+      }
+    },
+    {
+      "gate": "Knee and elbow direction",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Mesh strain",
+      "state": "partial",
+      "scope": "No rider/horse bone or original model channels edited. Every original visible mesh evaluated exactly through all seven saved actions. No new strain/clinical-limit measurement.",
+      "measured": {
+        "original_world_geometry_exact_samples": 657
+      }
+    },
+    {
+      "gate": "Joint limits",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Rotation spikes",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Loop seam",
+      "state": "partial",
+      "scope": "Original action/cloth loops unchanged. New alive mount follows original horse bone with fixed equipment local transform. Deaths are one-shot; settled endpoints clear. No new continuous seam audit."
+    },
+    {
+      "gate": "Balance",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Grip enclosure",
+      "state": "partial",
+      "scope": "Existing spear sockets/hand geometry unchanged. Cased bow uses horse saddle anchor rather than hand grip; no new finger deformation."
+    },
+    {
+      "gate": "Team-colour mask",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Blown-out metal",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Readable at sprite size",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    },
+    {
+      "gate": "Frame budget",
+      "state": "not_measured",
+      "scope": "Equipment-only round. Original body/horse/shield/cape world geometry exact over 657 saved poses; no new clinical or motion-quality claim."
+    }
+  ],
+  "media": {
+    "arrow_death_r115_angles.jpg": "dcd6d71a1dfef7072440b0c42d0c25860048bb407cd71a1b1fbd40c5b1dc12e6",
+    "cheer_r112_angles.jpg": "7c8a05d1daa4d5d54c78fe19eede3d8908eb8fa82d781fae753f9f378e2de930",
+    "death_r114_angles.jpg": "ff0c2c4fb70f284e2e537ce75f7cb165792f7ef0003f531ce78e59e7ddb83420",
+    "death_r114_bow_cased.mp4": "1463c744695724a9fff12496d449e917788667c1d970d775d71becc247396cf1",
+    "death_r114_left_flank_cycle.jpg": "17ada658d4c774ee505221fa478c12abdff2bdbae563de6b2cb9022e800decaa",
+    "high_r121_angles.jpg": "eb6c45649d1e81d3ea91cd6701b33ade2aaa6650f7fbb80531c5a4fb56e915b4",
+    "high_r121_bow_cased.mp4": "9b0f9c41e43556eb66ac5eedbaafd62de38cf06c1f34190947e29b021fbba84e",
+    "high_r121_left_flank_cycle.jpg": "e05ffe01e45717688cc9a00bbba81998a0e80437a4b9210dab9974e1321145e5",
+    "high_r121_rear_left_cycle.jpg": "8e948d61ebdba06341ab1b12961438993ee248e98f8361037becd000c89adbf5",
+    "jab_r117_angles.jpg": "cbaab687ff2e2e088952be3c741e6b53cc4783306a5339f8e1685ae3853a0588",
+    "medium_r120_angles.jpg": "7ffe91344bd32ee1984ace26f0a25e54e096350bd12cfa585acacb1ee7f9e159",
+    "stab_r118_angles.jpg": "201f933e9f019f094b560b995c1e7a493393e4f95e05731968430f31157396fc"
+  },
+  "rounds_on_same_defect": 1,
+  "verdict": {},
+  "installed": false,
+  "sprite_exported": false,
+  "review_coverage": "Complete three-angle high cycle, complete one-angle ordinary fall; start/mid/end boards for all remaining actions. Actual native pixels inspected across cycle sheets, no claim of tool video playback.",
+  "render_settings": "Cycles12 OPTIX640px high/other living actions; death GPU render stalled and was stopped only for owned job. CPU4 samples384px complete fall and640px arrow ending boards, same production lights/materials."
+}

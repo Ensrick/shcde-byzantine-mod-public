@@ -1,0 +1,84 @@
+{
+  "id": "arrow_death_r115",
+  "source": "art/border_rider/review/cape_arrow_death_r115/_work/segmented/arrowdeath_full_cycles6.blend",
+  "sha256": "82266c3c48d32fa25da85c3b3286f837885625faebd42f6c7530e69550fd26cf",
+  "receipt": "art/border_rider/review/cape_arrow_death_r115/arrowdeath_shot_receipt.json",
+  "start": 91,
+  "end": 236,
+  "samples": 145,
+  "one_shot": true,
+  "candidate": "art/border_rider/review/bow_case_r122/_work/arrow_death_r115_horse_cased_grounded_r122.blend",
+  "candidate_sha256": "cfbc3cd13f9a925f28178c0e445f61c3bdf5f8a2f47222d6c9406f3ee1731301",
+  "donor_sha256": "0ac7e271d7114a93c65e4ef30d19688fd9120fa9308798212bb73300a1ebb4d5",
+  "donor_case_objects": [
+    "Mameluke_R38_Curved_Leather_Bow_Case",
+    "Mameluke_R38_Bow_Case_Rolled_Lip",
+    "Mameluke_R38_BR_Braced_Bowstring"
+  ],
+  "donor_mount_world": [
+    [
+      1.0,
+      -3.552713678800501e-15,
+      -2.842170943040401e-14,
+      0.4750000238418579
+    ],
+    [
+      -1.4210854715202004e-14,
+      0.5735763907432556,
+      0.8191520571708679,
+      0.14500004053115845
+    ],
+    [
+      -3.552713678800501e-15,
+      -0.8191520571708679,
+      0.5735763907432556,
+      1.3799998760223389
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "clearance_adaptation_rearward_m": 0.125,
+  "mount": "Horse Torso2 until fall release; passive cased bow falls/settles as one rigid assembly, never rider-bone mounted",
+  "horse_anchor_bone": "AnimalArmature/Torso2",
+  "captured_horse_source_phase_max_error_m": 1.3673388656323506e-06,
+  "fresh_saved_mount_max_abs": 2.384185791015625e-07,
+  "fresh_saved_equipment_local_error": 2.384185791015625e-07,
+  "protected_visible_meshes": 25,
+  "protected_frames": 146,
+  "protected_world_geometry_exact": true,
+  "hidden_rider_bows": [
+    "BR_Bow",
+    "BR_R89_Display_BR_Bow",
+    "BR_R89_Display_Warrior_Bow_String",
+    "Warrior_Bow_String"
+  ],
+  "added_objects": [
+    "BR_R122_Curved_Leather_Bow_Case",
+    "BR_R122_Bow_Case_Rolled_Lip",
+    "BR_R122_BR_Braced_Bowstring",
+    "BR_R122_Cased_Cavalry_Bow",
+    "BR_R122_Saddle_Suspension_1",
+    "BR_R122_Saddle_Suspension_2"
+  ],
+  "cloth": "Original complete cached cape exactly preserved; new case collision separately reviewed, not resimulated",
+  "pose_motion_changed": false,
+  "sprite_exported": false,
+  "installed": false,
+  "state": "PROPOSED",
+  "horse_mounted_candidate": "art/border_rider/review/bow_case_r122/_work/arrow_death_r115_horse_cased_r122.blend",
+  "horse_mounted_candidate_sha256": "509bc5162b64cf44907fd4929df6b6e5c6c08b452e86202e19524fb4ee55c042",
+  "death_drop": {
+    "method": "Native Bullet rigid case proxy; copied animated horse/body colliders, passive floor; transforms baked, original body/horse/cape exact",
+    "release_frame": 101,
+    "horse_mounted_until_frame": 100,
+    "collision_proxies": 8,
+    "minimum_equipment_z_m": 0.0004837081939000898,
+    "last_equipment_z_m": 0.00199021533642163,
+    "protected_visible_meshes": 25,
+    "protected_frames": 146
+  }
+}

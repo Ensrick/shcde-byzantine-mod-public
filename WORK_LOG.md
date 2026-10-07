@@ -207,3 +207,5 @@ Format: `| date | session | subject | paths | state |`
 | 2026-10-07 | Codex (Hoplite chat) | ~~Hoplite dig R23 deeper shoulder/elbow drive~~ | art/hoplite/actions/dig_deep_drive_r23/, review/dig_deep_drive_r23/, own DIG_CURRENT/AGENTS/DESIGN rows | PROPOSED committed; deeper fixed-grip shoulder/elbow stroke,325 reopened samples pass, four-view preview; author review pending, installed B4 unchanged |
 
 2026-10-07 CLAIM: Codex Sentinel R66 staged animation export/wiring - art/sentinel/game_ready_r66, R65 approval, own Sentinel ledgers, narrow Sentinel carrier runtime/tests and additive DESIGN/WORK_LOG sections. Approved sources only; visible stationary dig/fill placeholder; preserve all other chats and never launch game.
+
+| Sol 2026-10-07 | ~~Border Rider bow case R122~~ | art/border_rider/candidates/shared_mount/*r122*, review/bow_case_r122 | PROPOSED: seven scenes;657 preserved poses, five live actions clear, grounded final deaths; transient collapse contacts disclosed. Native review complete; no export/install. |

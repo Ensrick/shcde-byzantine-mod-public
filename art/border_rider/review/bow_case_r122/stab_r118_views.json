@@ -1,0 +1,34 @@
+{
+  "candidate_sha256": "dd241d32e0197a6307968c91d0268f3a96a41b59a8cb8c2898ed7c4b5c2cb762",
+  "samples": 60,
+  "frames": {
+    "_work/views/stab_r118/left_flank/001.png": "0bce0f92b1a916a34e68a5b1fa2452b448e6df77ced0f4bf960547923722fc42",
+    "_work/views/stab_r118/rear_left/001.png": "b6cede291de94188010a268f2397068712251fa2b13a9e27ab3c66aa779894ed",
+    "_work/views/stab_r118/game/001.png": "e93e35bc1961ec210d4a0bf7a68b4aa5d7401e5563328c0d355bdc4bda855a13",
+    "_work/views/stab_r118/left_flank/021.png": "0fa839f245fe9207cf7b9c0bff9b0a03c3187d75b6b0226558630d19418a22b7",
+    "_work/views/stab_r118/rear_left/021.png": "358f36e727c7e6403de7d1def4a237a7e06e9e3d0a00087a8c73ff8d31298c22",
+    "_work/views/stab_r118/game/021.png": "5304c385268c7302ebdb7f7190bcb89cb7e2bfc4bb7e8b1ac766c1fddcb1a036",
+    "_work/views/stab_r118/left_flank/060.png": "07cae7ab8d5470bb56a1c4560185758d2630df77ecc79a5e1d53c2790cb28c0c",
+    "_work/views/stab_r118/rear_left/060.png": "8729fc93dbc12c0fd15e32477e472f3eb4a82576d6f35635d246246f514ff53e",
+    "_work/views/stab_r118/game/060.png": "88f7c5215a4004c5658ba613b4e46504a9184cb17e859bee0f4a5a9820ec3af3"
+  },
+  "views": {
+    "left_flank": [
+      -1,
+      0,
+      -0.12
+    ],
+    "rear_left": [
+      -0.65,
+      -1,
+      -0.18
+    ],
+    "game": [
+      0,
+      0.866025403784,
+      -0.5
+    ]
+  },
+  "source_unchanged": true,
+  "renderer": "Cycles12 atlas config lights, OPTIX; native images, no repaint"
+}

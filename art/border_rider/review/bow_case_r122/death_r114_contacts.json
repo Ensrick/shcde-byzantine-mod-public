@@ -1,0 +1,65 @@
+{
+  "id": "death_r114",
+  "candidate_sha256": "d8d28bdada2f31893ef11901161f0c83d72330acd93d5b506c4c479d283e82b6",
+  "tested_frames": 146,
+  "tested_new_parts": [
+    "BR_R122_Curved_Leather_Bow_Case",
+    "BR_R122_BR_Braced_Bowstring",
+    "BR_R122_Cased_Cavalry_Bow"
+  ],
+  "tested_visible_targets": [
+    "BR_R89_Chest_Clasp",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_BR_Quiver",
+    "BR_R89_Display_BR_Tack",
+    "BR_R89_Display_BR_Spear",
+    "BR_R89_Display_BR_R30_Fitted_Harness",
+    "BR_R89_Display_BR_R30_Reins",
+    "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+    "BR_R89_Display_Warrior_Part_Upper",
+    "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+    "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+    "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+    "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+    "BR_R89_Display_BR_R54_Ground_Blood",
+    "BR_R89_Native_Cloth_Display"
+  ],
+  "maximum_crossing_triangle_pairs": {
+    "BR_R122_Curved_Leather_Bow_Case / BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 299,
+    "BR_R122_Cased_Cavalry_Bow / BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 22,
+    "BR_R122_BR_Braced_Bowstring / BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 22,
+    "BR_R122_Curved_Leather_Bow_Case / BR_R89_Display_BR_Quiver": 322,
+    "BR_R122_Curved_Leather_Bow_Case / BR_R89_Display_Warrior_Part_Leg_R_R44_Live": 52,
+    "BR_R122_Curved_Leather_Bow_Case / BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 315,
+    "BR_R122_Curved_Leather_Bow_Case / BR_R89_Display_BR_R30_Fitted_Harness": 236,
+    "BR_R122_BR_Braced_Bowstring / BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 28,
+    "BR_R122_BR_Braced_Bowstring / BR_R89_Display_BR_R30_Fitted_Harness": 52,
+    "BR_R122_Curved_Leather_Bow_Case / BR_R89_Display_BR_R31_Rear_Saddle_Connections": 17,
+    "BR_R122_Cased_Cavalry_Bow / BR_R89_Display_BR_R30_Fitted_Harness": 52,
+    "BR_R122_Cased_Cavalry_Bow / BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 296
+  },
+  "minimum_equipment_world_z_m": {
+    "BR_R122_Curved_Leather_Bow_Case": 0.0016734488308429718,
+    "BR_R122_BR_Braced_Bowstring": 0.004216636065393686,
+    "BR_R122_Cased_Cavalry_Bow": 0.0009326930157840252
+  },
+  "method": "Evaluated native mesh BVH triangle overlap, all integer native review frames. Intentional bow/case enclosure and saddle suspension excluded. Surface tests cannot certify visual quality or all containment.",
+  "state": "PROPOSED",
+  "installed": false,
+  "raw_samples": {
+    "path": "art/border_rider/review/bow_case_r122/_work/death_r114_contact_samples.json",
+    "sha256": "ff017c84591ea8087e1a14542c030f5361829e42cfba5140727c53e020489d17"
+  },
+  "frames_with_crossings": 30,
+  "final_frame": {
+    "frame": 236,
+    "crossing_triangle_pairs": {}
+  }
+}

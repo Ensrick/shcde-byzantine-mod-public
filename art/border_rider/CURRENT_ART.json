@@ -1,5 +1,18 @@
 {
   "date": "2026-10-07",
+  "bow_case_r122": {
+    "review": "art/border_rider/review/bow_case_r122/README.md",
+    "state": "PROPOSED: horse-mounted Mameluke case in seven current spear-out actions; author equipment review pending",
+    "angle_above_horizontal_deg": 35,
+    "rearward_clearance_adaptation_m": 0.125,
+    "attachment": "Actual native horse Torso2 frame, saddle suspension; never rider pelvis, spine or hand",
+    "actions": ["jab_r117", "stab_r118", "medium_r120", "high_r121", "cheer_r112", "death_r114", "arrow_death_r115"],
+    "protected": "657 fresh-saved complete-action samples; original visible body, horse, shield, arrows/blood and cape world geometry exact",
+    "shooting": "Existing drawn-bow banks and bow-in-hand idle/movement remain unchanged",
+    "death": "Cased bow releases during collapse and settles through native Bullet; transient contacts disclosed, final clear",
+    "remaining": ["Author equipment review", "High R121 motion verdict", "Old R40 retention/routing decision", "Final sprite export and game QA"],
+    "installed": false
+  },
   "high_stab_r121": {
     "review": "art/border_rider/review/high_stab_r121/README.md",
     "cape_review": "art/border_rider/review/cape_high_r121/README.md",

@@ -1,0 +1,5 @@
+- Reuse the frozen Mameluke grain-leather bow case, lip and braced string with the current cavalry bow.
+- Fit to the left saddle flank at the donor angle/height, 125 mm aft for moving shield clearance.
+- Apply horse-only rigid transport to all seven current spear-out actions; hide rider-carried bow copies.
+- Settle the cased bow on the ground during both death actions using native Bullet, preserving original motion.
+- Add full-cycle preservation/contact evidence and native Cycles review; PROPOSED, no export/install.

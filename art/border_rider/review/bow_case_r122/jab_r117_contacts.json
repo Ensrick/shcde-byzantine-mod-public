@@ -1,0 +1,51 @@
+{
+  "id": "jab_r117",
+  "candidate_sha256": "5af0f2240714ad3eb1ac8a2dfdd14dd7fc03e1a8340dde103d44800c609a4b49",
+  "tested_frames": 61,
+  "tested_new_parts": [
+    "BR_R122_Curved_Leather_Bow_Case",
+    "BR_R122_BR_Braced_Bowstring",
+    "BR_R122_Cased_Cavalry_Bow"
+  ],
+  "tested_visible_targets": [
+    "BR_R89_Chest_Clasp",
+    "BR_R89_Display_Male_Peasant_Arms",
+    "BR_R89_Display_Shared_Humanoid_Rectangular_Buckle",
+    "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF",
+    "BR_R89_Display_Kenchoo_Sphere",
+    "BR_R89_Display_Kenchoo_Sphere.001",
+    "BR_R89_Display_BR_Quiver",
+    "BR_R89_Display_BR_Tack",
+    "BR_R89_Display_BR_Spear",
+    "BR_R89_Display_BR_R30_Fitted_Harness",
+    "BR_R89_Display_BR_R30_Reins",
+    "BR_R89_Display_BR_R31_Rear_Saddle_Connections",
+    "BR_R89_Display_Warrior_Part_Upper",
+    "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live",
+    "BR_R89_Display_Warrior_Part_Skirt_R_R44_Live",
+    "BR_R89_Display_Warrior_Part_Leg_L_R44_Live",
+    "BR_R89_Display_Warrior_Part_Leg_R_R44_Live",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShieldWood_Circle.00",
+    "BR_R89_Display_Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+    "BR_R89_Loop_Fitted_Cloth"
+  ],
+  "maximum_crossing_triangle_pairs": {},
+  "minimum_equipment_world_z_m": {
+    "BR_R122_Curved_Leather_Bow_Case": 1.129656434059143,
+    "BR_R122_BR_Braced_Bowstring": 1.1711064577102661,
+    "BR_R122_Cased_Cavalry_Bow": 1.1657257080078125
+  },
+  "method": "Evaluated native mesh BVH triangle overlap, all integer native review frames. Intentional bow/case enclosure and saddle suspension excluded. Surface tests cannot certify visual quality or all containment.",
+  "state": "PROPOSED",
+  "installed": false,
+  "raw_samples": {
+    "path": "art/border_rider/review/bow_case_r122/_work/jab_r117_contact_samples.json",
+    "sha256": "61cb9c68d4b10ddf3a51da71b0b177d2df33e61813ced4733692f69958d78299"
+  },
+  "frames_with_crossings": 0,
+  "final_frame": {
+    "frame": 451,
+    "crossing_triangle_pairs": {}
+  }
+}
