@@ -7,7 +7,7 @@ the only place a session can see another session's uncommitted claims. Rules in
 
 Format: `| date | session | subject | paths | state |`
 
-| 2026-10-07 | Codex (Icon Bearer chat) | ~~Icon Bearer Crossbowman walk and sword controller~~ | runtime/icon-bearer/, own Icon Bearer decision/issue entries | CLOSED; INSTALLED0.1.0 from c7baa4980d, exact-ID melee targeting and fighter route, R94/R85W private1024-frame atlas, Crossbowman walk/default and faster edited sprint; native/atlas checks passed, 4159 other installed files unchanged; author live QA pending |
+| 2026-10-07 | Codex (Icon Bearer chat) | ~~Icon Bearer Crossbowman walk and sword controller~~ | runtime/icon-bearer/, own Icon Bearer decision/issue entries | Historical INSTALLED 0.1.0 from c7baa4980d; later LIVE REVIEW FAILED, changes had no effect. I-05/I-06 reopened; see incident and diagnostic 0.1.1 install, acceptance remains pending. |
 
 | Date | Session | Subject | Paths | State |
 |---|---|---|---|---|
@@ -265,3 +265,5 @@ Receipt: art/sentinel/game_ready_r67/install_receipt.json. No game launched.
 | 2026-10-07 | Astra (Landscape incident) | ~~Audit failed landscape0.4.0 and establish failure gates~~ | companion docs/engineering, diagnostics, production-source tests and separate candidate; own L-00/L-18 and process additions | Audit/tools committed c3dec14e; failed baseline preserved, 2814 files match, R3 RED3/7 and R4 GREEN10/0, bounded counters and acceptance gate tested. Candidate0.4.1 PROPOSED/uninstalled; L-18 and all verification blockers remain open. No game launch or issue closure. |
 
 | 2026-10-07 | Sol (ChatGPT Codex, Sentinel chat) | Varangian R4 vertical transfer R69 | art/sentinel/review/axe_varangian_r69/, own CURRENT_REVIEW/checklist/handoff rows and own DESIGN/ART_PROCESS/WORK_LOG addenda | REVIEW READY; full approved Varangian R4 active overhead/recovery transferred to protected Sentinel with original fingers/current gear. 64 native phases at 40 Hz, four facings/Chi-Rho/deep red/85% size. Explicit action-slot binding and saved-action/export comparison fix static imported-action failure caught in pixel inspection. Sampled intersections recorded with limitations; no claim of clean anatomy. R53 horizontal retained. New transfer approval, guard regeneration/source freeze and full release remain pending. No installation, runtime/stats/audio edits or game launch. |
+
+| 2026-10-07 | Codex (Icon Bearer incident) | ~~Audit failed 0.1.0 activation; formal failure-review policy and diagnostic startup tests~~ | ENGINEERING_REVIEW.md, CONVENTIONS.md own addition, runtime/icon-bearer/, own issue/worklog rows | COMMITTED / INSTALLED 0.1.1 at 17:36 from d414e3b9; formal self-audit, failed-commit RED/candidate GREEN, 50 startup assertions, 10 audit tests, native/atlas gates pass. Seven owned hashes match; 4184 other files unchanged; rollback preserves 0.1.0. I-05/I-06 stay OPEN; no post-install live session, no game launch. |
