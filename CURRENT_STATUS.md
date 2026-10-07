@@ -1,5 +1,27 @@
 # Byzantine mod: current in-game status
 
+## Latest scoped update — Fire Siphoner, 2026-10-07
+
+**Installed: ByzantineUnits 0.1.46**, source `51fa88ee`, at 13:33 America/Chicago.
+Exact Siphoners draw 10% smaller in every pose/shadow, with matching nozzle offsets;
+flame range is 10.5 tiles instead of 14. A zero native fire-table result no longer
+prevents the scoped direct-contact override. Logs now measure actual HP removed.
+Both complete native melee bashes advance in two updates per phase, approximately
+1.5 times faster against units, with native macebasic accents on confirmed hits
+and kills. 90% fire resistance and half-frequency ground ignition are retained.
+
+398 offline checks, zero-warning builds, 11 isolated native burn/cadence cases,
+and preservation of 702 unrelated compiled methods/148 type layouts passed.
+All unrelated installed art/audio/config stayed byte-identical; the game was not
+launched. **Live damage, timing, sound and size acceptance remain pending.**
+Backup: `runtime/units/backups/20261007-133320-fire-siphoner-stream`.
+See [the current QA guide](runtime/units/FIRE_SIPHONER_FLAME_TEST.md).
+
+**Prepared, not installed:** [team-colored trousers](art/fire_siphoner/trousers_scale_r1/README.md).
+The 3D red/blue previews await author review before full sprite export. Original
+boots/gloves, geometry, grips and actions remain untouched. This section supersedes
+older Fire Siphoner deployment notes only; other units retain their own receipts.
+
 ## Latest scoped update — Fire Siphoner, 2026-10-03
 
 **Installed: ByzantineUnits 0.1.38 and the accepted Fire Siphoner's first animation
