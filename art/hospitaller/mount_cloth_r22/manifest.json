@@ -1,0 +1,442 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "baseline_commit": "92fd72a1",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/audit.py",
+      "sha256": "c32de12d743200d97bf327b1d89fbbaa515134fe0b1a6ab84a88834b1640fe92"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/build.py",
+      "sha256": "01a76bcdb02b4b483db262c94810f2e7c5e9d0efe04825293acd2d0c5261ab3e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/changes.md",
+      "sha256": "3137bd22abc8bb7ece7f98bc17f64fae05dde8a36d6e83bac9d966f70a082fd2"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/compose.py",
+      "sha256": "75acedd224c242448d8e7acdede777c2b4f16f6c8665685a814ce8df610617da"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/DESIGN.md",
+      "sha256": "2bf0c5480744c2134f3e9a0ce86ba32654ffe8ee0008c08687ba2f9dcefa2304"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/diagnose.py",
+      "sha256": "c993f6d54b825fc45f62c88a9c56a9e3ea156ce21b0c690ed7eb6347af7b99c4"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/early_view.py",
+      "sha256": "fd3fb02f540719beaa6fee9f2e4c10a982f6b414df8f7e540c4f0889b3b0f738"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/inspect.py",
+      "sha256": "aac7e35f7b1a90c4badb02c2b53f14cf545180bbd8d8d2545af41c89bb8b0eec"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/inspect_media.py",
+      "sha256": "bdd1986f87dcc7ea713a2752cb564219430fbea1b80b1bb06ebaa15d9317bd90"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/README.md",
+      "sha256": "d0416d0b78111dc8f4899b5933364e117bf6201828b40c8603b277bf63ba9ac0"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_cloth_r22/record.py",
+      "sha256": "eee136b224e62929bd153b59e512870383b37c5d0811c914ada7294860132e0d"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/render.py",
+      "sha256": "8077d81f6499b1093ec060384b6004133c591986303db668d16229380e93a4d6"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e"
+    },
+    {
+      "path_base": "private_r21",
+      "path": "crusader_mount_r21.blend",
+      "sha256": "21cfd4c334234fe9a8dedd61cfafb9a98e64eded0a614f29966447b4a791cdc3"
+    },
+    {
+      "path_base": "private_candidate",
+      "path": "crusader_mount_cloth_r22.blend",
+      "sha256": "58f2db1c8520e47d74249030c5005c0e56732ab742f6cfc118eec3a72f1016a5"
+    },
+    {
+      "path_base": "private_candidate",
+      "path": "native_samples.npz",
+      "sha256": "5aefb902c6b5c818249089e4aeac4a470d43cbf3a7962b43b2a66311efd6db55"
+    },
+    {
+      "path_base": "private_palette",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_R22.gif",
+      "sha256": "756298a92e9167bd870ffb78953c4367b74c4720fc4c9a14f8857eb317d7195b",
+      "bytes": 4034435
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_Rear_Right_R22.gif",
+      "sha256": "c536d1aa3a0cb6d0cafb856dcb2691d99a96b57f96db69d5d190e01f4808221e",
+      "bytes": 4073668
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_Phases_R22.png",
+      "sha256": "c3d955a50b4c315e5f2047c4c3aadf2eab955f1b40c8a05c7a7c19e25eee3060",
+      "bytes": 1463366
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_Front_R22.gif",
+      "sha256": "0d59be1452e536d584e412bd0138b92b014d9e8c8dbd9b86aed25bfd3c85e530",
+      "bytes": 2119378,
+      "scope": "Early complete front-left motion view"
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Cloth_Checkpoints_R22.png",
+      "sha256": "9a8e85a5c2a27e91fbe5f896ac960cafcaeebc5890045c56bce03e5f68b0391d",
+      "bytes": 1141235,
+      "scope": "Early six-checkpoint, four-angle proof"
+    }
+  ],
+  "gates": [
+    {
+      "name": "Ground clearance",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Bone integrity",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Mesh strain",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Joint limits",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Loop seam",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Balance",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Frame budget",
+      "status": "pending",
+      "reason": "No new dedicated gate; retained R21 body/prop actions are not universal certification"
+    },
+    {
+      "name": "Source Preservation",
+      "status": "pass",
+      "measured": {
+        "meshes": 153,
+        "actions": 26,
+        "packed_images": 47,
+        "rest_bones": 78,
+        "changed_source_meshes": [],
+        "changed_source_actions": [],
+        "display_topology_uv_material_slots_coordinate_attribute_exact": true
+      }
+    },
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "fail",
+      "maximum_pairs_outside_fixed_collar": 955,
+      "maximum_garment_pairs": 236,
+      "sampled_frames": 25,
+      "scope": "Reopened visible surface triangles; not continuous containment or signed shell thickness"
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "partial",
+      "palette_index": 1,
+      "paired_alpha_and_unmasked_pixels_exact": true,
+      "reason": "Native palette applied; unchanged source material slots/coordinate attributes; no all-team motion review"
+    },
+    {
+      "name": "Frozen Physics",
+      "status": "pass",
+      "measured": {
+        "live_simulation_modifiers": [],
+        "reopened_first_frame_maximum_error_m": 2e-06
+      }
+    },
+    {
+      "name": "Author acceptance",
+      "status": "pending"
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "cycles_samples": 16,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0
+  },
+  "cloth_recipe": {
+    "headwind": [
+      0,
+      1,
+      0
+    ],
+    "strength": 8,
+    "response": 0.06,
+    "noise": 0,
+    "cache": [
+      -47,
+      144
+    ],
+    "quality": 18,
+    "collision_quality": 12,
+    "goal_friction": 40,
+    "guided_support": true
+  },
+  "garment_metrics": {
+    "shoulder mantle": {
+      "control_vertices": 377,
+      "display_vertices": 2850,
+      "full_pins": 29,
+      "embedding_distance_max_m": 0.02083447016775608,
+      "native_baked": true,
+      "displacement_max_m": 0.2178570753075644,
+      "collar_target_error_max_m": 1.3328003749250113e-07,
+      "final_velocity_rms_m_s": 0.3629000017820234,
+      "native_quality": 18,
+      "collision_quality": 12,
+      "guided_support": true,
+      "minimum_support_weight": 0.39999999999999997,
+      "goal_friction": 40.0,
+      "pin_stiffness": 3.0
+    },
+    "back cape": {
+      "control_vertices": 1353,
+      "display_vertices": 10530,
+      "full_pins": 41,
+      "embedding_distance_max_m": 0.008542186580598354,
+      "native_baked": true,
+      "displacement_max_m": 0.12883136325740815,
+      "collar_target_error_max_m": 1.1926748300777466e-07,
+      "final_velocity_rms_m_s": 0.25018288628132257,
+      "native_quality": 18,
+      "collision_quality": 12,
+      "guided_support": true,
+      "minimum_support_weight": 0.3,
+      "goal_friction": 40.0,
+      "pin_stiffness": 3.0
+    }
+  },
+  "collider_inventory": [
+    {
+      "name": "Belt_Buckle",
+      "vertices": 26
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "vertices": 7422
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "vertices": 553
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "vertices": 553
+    },
+    {
+      "name": "Naminoff_Gear_01",
+      "vertices": 4290
+    },
+    {
+      "name": "Crusader R3 | cloth-cleared bridle 03",
+      "vertices": 24
+    },
+    {
+      "name": "Crusader R3 | cloth-cleared bridle 04",
+      "vertices": 24
+    },
+    {
+      "name": "Crusader R3 | cloth-cleared bridle 05",
+      "vertices": 24
+    },
+    {
+      "name": "Crusader R3 | cloth-cleared bridle 06",
+      "vertices": 24
+    },
+    {
+      "name": "Crusader R6 | saddle-tucked front split mail hem",
+      "vertices": 322
+    },
+    {
+      "name": "Crusader R6 | layered saddle underside",
+      "vertices": 1839
+    },
+    {
+      "name": "Crusader R7 | wrapped rear mail hem",
+      "vertices": 966
+    },
+    {
+      "name": "Crusader R9 | quarter-turned stirrup irons",
+      "vertices": 7488
+    },
+    {
+      "name": "R12 | plain head cloth",
+      "vertices": 5941
+    },
+    {
+      "name": "R12 | turned neck seam",
+      "vertices": 124
+    },
+    {
+      "name": "R12 | front dark cloth equal print",
+      "vertices": 6798
+    },
+    {
+      "name": "R12 | rear dark cloth equal print",
+      "vertices": 4806
+    },
+    {
+      "name": "R12 | neck clasps",
+      "vertices": 40
+    },
+    {
+      "name": "R13 helmet | full stem and eye rims",
+      "vertices": 216
+    },
+    {
+      "name": "R14 | 40 mm round bridle junction fittings",
+      "vertices": 192
+    },
+    {
+      "name": "R21 | sheathed longsword carrier",
+      "vertices": 29
+    },
+    {
+      "name": "R21 | sheathed SwordBlade_low",
+      "vertices": 291
+    },
+    {
+      "name": "R21 | sheathed SwordGrip_low",
+      "vertices": 544
+    },
+    {
+      "name": "R21 | sheathed SwordGuard_low",
+      "vertices": 327
+    },
+    {
+      "name": "R21 | sheathed SwordPommel_low",
+      "vertices": 270
+    },
+    {
+      "name": "R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+      "vertices": 360
+    },
+    {
+      "name": "R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+      "vertices": 54
+    },
+    {
+      "name": "R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+      "vertices": 48
+    },
+    {
+      "name": "R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0",
+      "vertices": 32
+    },
+    {
+      "name": "R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1",
+      "vertices": 32
+    },
+    {
+      "name": "R21 | transfer body and dependent drape",
+      "vertices": 3864
+    }
+  ],
+  "private_reports": {
+    "build.json": "bd3ffef612b204ea3ef6fa000e776b53d0b5b7e0d60fa0523145aa5218af66f4",
+    "audit.json": "d180ae4430cc3bfdf33afafa8b782efdbe2f5d8551345ac7a594a728490b7249"
+  },
+  "decoded_media_checks_sha256": "6874e8ff0b3a9d5ca38eb208ebaf2ddbde13abbb60ffafe67fbd240053a039cb",
+  "visual_review": "Inspected six production-lit checkpoints in four views, an early complete front-left GIF through twelve decoded phases, and twelve decoded phases from each final paired-view GIF. B is less crumpled than A and preserves the supported transfer. Body, sheath and layered garment contacts remain; not frame-by-frame visual approval or collision-free certification.",
+  "rounds_on_same_defect": 1,
+  "internal_trials": 2,
+  "verdict": null,
+  "rejected_trial": "A: too crumpled in four-angle proof; native/body intersections. UV cage mapping verified, not an index mismatch.",
+  "method_change": "B: graded soft support, goal damping40, increased bending/quality; rider and equipment unchanged.",
+  "review_scope": "Mount only, one Templar/team-on-white/Bay/gold/triangular-kite appearance; dismount cloth pass and unobstructed proof pending",
+  "limitations": [
+    "Coarse native cage with displacement embedding, not full-resolution native simulation",
+    "No fitted contact correction or enforced mounted-end drape match",
+    "Complete frozen-scene contacts and visual review pending; no installation",
+    "Sampled triangle crossings only, not continuous containment or signed thickness clearance",
+    "Collar crossings classified separately, not certified physically correct sewing",
+    "Body motion retained from reviewed draft; clinical joint bounds/dynamic balance not newly certified",
+    "No native-size palette/metal/gamestate tests or installation"
+  ],
+  "deployment": "No sprites, runtime changes, game launch or installation; not a FINAL input"
+}

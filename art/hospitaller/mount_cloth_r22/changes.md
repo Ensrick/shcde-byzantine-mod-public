@@ -1,0 +1,5 @@
+- PROPOSED mount-only cloth pass; R21 rider, horse, sword, shield/lance timing and body skirt unchanged; dismount cloth deferred until review.
+- Guided native cages 377/1353, detailed frozen surfaces 2850/10530, 144 saved states at 24 fps; isolated gentle headwind, no noise or live physics in the final scene.
+- Reopened checks: 153 original meshes, 26 actions, 47 packed images and 78 rest bones preserved; detailed topology/UV/material/paint coordinates exact.
+- B cape departure 129 mm versus A 829 mm; sewn collar error below 0.2 micrometres. A rejected for excessive crumpling; B still has sampled body/equipment and garment contacts, not a collision-free result.
+- Production Cycles/native-palette multi-angle review only; full-resolution physics, transition joins, all cosmetics, game frame mapping and installation remain pending.
