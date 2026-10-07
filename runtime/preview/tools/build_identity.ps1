@@ -24,6 +24,9 @@
     The finished frames' folder under out/<Unit>/ (default frames; the Varangian's loadouts: frames_<loadout>).
 .PARAMETER TeamColour
     Keep the rendered team mask (every team-colour block must have one).
+.PARAMETER TeamMaskStrength
+    The kept mask's strength (default 0.76). The Icon Bearer's team cloth was tuned for 0.94
+    (art/icon_bearer/review/team_cloth_r35 contract: 0.76 washes its colours out).
 .PARAMETER MaxSlot
     The atlas's highest slot, where it holds slots above the carrier file's (the Vanguard's relaxed-idle clips,
     2428-3195: runtime/units/IDLE_CLIPS.md); otherwise the module's MAX_SLOT.
@@ -38,7 +41,7 @@
         -Blocks walk_A,walk_B,gallop_A,gallop_B,idle_A,idle_B,celebrate_A,celebrate_B,melee_A,melee_B,deathA,deathB
 #>
 param([Parameter(Mandatory)] [string]$Unit, [Parameter(Mandatory)] [string[]]$Blocks, [string[]]$AlsoUnits = @(),
-      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour, [int]$MaxSlot = 0,
+      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour, [double]$TeamMaskStrength = 0.76, [int]$MaxSlot = 0,
       [switch]$SourcesOnly, [string]$Note)
 $ErrorActionPreference = 'Stop'
 $tools = $PSScriptRoot
@@ -118,7 +121,7 @@ if ($SourcesOnly) {
     }
     $top = if ($MaxSlot -gt 0) { $MaxSlot } else { $spec.maxSlot }
     $pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$top", '--out', $identity)
-    if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', '0.76') }
+    if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', "$TeamMaskStrength") }
     & py -3.13 -B (Join-Path $tools 'build_preview_assets.py') @pack
     if ($LASTEXITCODE -ne 0) { throw "build_preview_assets.py failed ($LASTEXITCODE)" }
     & py -3.13 -B (Join-Path $tools 'identity_coverage.py') $atlas
@@ -153,7 +156,7 @@ $record = [ordered]@{
     builtAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); unit = $atlasUnit; file = $spec.file; blocks = $Blocks
     modules = $modules; inputs = $inputs; gear = $gear; samples = 'config (64)'
     head = (& git -C $repo rev-parse --short HEAD)
-    teamColour = $(if ($TeamColour) { 'mask red from the rendered team mask pass, packed at strength 0.76' } else { 'none (mask red zeroed)' })
+    teamColour = $(if ($TeamColour) { "mask red from the rendered team mask pass, packed at strength $TeamMaskStrength" } else { 'none (mask red zeroed)' })
     note = ('localChanges: the working copy differed from its commit when the atlas was built; a unit module that ' +
         'reads committed data (git HEAD) is unaffected. gear: every prepared third-party gear file the frames show ' +
         '(path, sha256, key, registry: the key in tools/release/third_party_models.json); [] when none')
