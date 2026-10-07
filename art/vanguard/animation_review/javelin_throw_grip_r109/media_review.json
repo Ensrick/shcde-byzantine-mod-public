@@ -1,0 +1,151 @@
+{
+  "sha256": "e95efa41f2b37d5902f603f4ba4f1163dcef0c01a977aa1cdf6138839e7d3aba",
+  "state": "PROPOSED",
+  "author_review": "pending",
+  "visual_inspection": "Complete 300 material phases across five views, all 16 matched grip views and entry/recovery inspected. Original whole-body throw/shield retained; no new visible spare contact found. Source-approved motion, not new anatomical certification.",
+  "gif_verification": "60 independently decoded images per view, exact quantized pixels and 3000ms timing; native timing separate.",
+  "renderer": "Cycles CPU, sprite-config lighting, 512x512 six samples; grip comparisons 640x640 twelve samples.",
+  "views": {
+    "front_quarter": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_front_quarter_r109.gif",
+        "sha256": "66da09455c95f211eb1b7a8f99dd8b0d64616e7f8c4cb55de51004771dd31ed5"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_front_quarter_1.jpg",
+        "sha256": "6998254b2898f34165e86c0cdd4dcc884b5185aa1bf3d8f3ad4d025dd32a188c"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_front_quarter_2.jpg",
+        "sha256": "aa127279ce5ea5af8b0eaf9e29202f0f59b0e269a6fac8c41f7d072b52ed25e8"
+      }
+    ],
+    "side": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_side_r109.gif",
+        "sha256": "b7fa882a57b60381a18b3a03c4b232cd7506abe5ac3fec707be3eb60e6e119f5"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_side_1.jpg",
+        "sha256": "913e768d523be70bba76872ce3495138b3d3638619b7355148a5c1042a9c6d6b"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_side_2.jpg",
+        "sha256": "48b5078429f4375dd2e63033d24a5c7230fd2a43248ef04f82506c74c26376bd"
+      }
+    ],
+    "sword_side": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_sword_side_r109.gif",
+        "sha256": "4ad9887dc6af891008f5fb2cd9bb642d5ba94f36a1ff3743f411fba032dd4a38"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_sword_side_1.jpg",
+        "sha256": "4090253544935733c7b33cc04b3f4aa0b0c688ef46b48c4688857e3e5a3581c4"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_sword_side_2.jpg",
+        "sha256": "8e269dd4b77da1e2f962e20d78463e8100602c58087bc22e9b448429f9eb339a"
+      }
+    ],
+    "rear_quarter": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_rear_quarter_r109.gif",
+        "sha256": "5caa4d954d4fb71f4f0336b353d3b4e1ed69bc2bb9e2587a698ab78326258812"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_rear_quarter_1.jpg",
+        "sha256": "c67f39056007d07ea27fd52069167ae134b4e9e14f0bd026435216e7a8a6e59f"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_rear_quarter_2.jpg",
+        "sha256": "e514f3d001d341c407a3b71f49dc00a2c87159e29121dbbffd5f6b006659bb87"
+      }
+    ],
+    "game": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_game_r109.gif",
+        "sha256": "e953a70ef768ca3c3cd5ca6f69c5872307d83c86e716fb28fe2c135ad6b37ca2"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_game_1.jpg",
+        "sha256": "6cb52b88fa5e70c32583822bda06c8bc7955f0fe774663c981508c4d34e6e76f"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\all_phases_game_2.jpg",
+        "sha256": "016180e0bc1722090e02310a11556dfee242da9dbc0476ffdda715cd38e7cbb0"
+      }
+    ]
+  },
+  "grip_comparison": {
+    "baseline": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\shield_back_001.png",
+        "sha256": "6248fe44b97e54504ee37a8c8c2f14b17c805f58f67cf4a426276e190f2f5b47"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\unoccluded_001.png",
+        "sha256": "2c12c4993ceedb65c9bbda7303519640808fbf81209d58b0ca5c6eb6cb7157c6"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\shield_back_049.png",
+        "sha256": "418474c0507a1ba4d1b3fff083a43b0a96eac4f99c5dd3cc87389e89ed2ecff6"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\unoccluded_049.png",
+        "sha256": "08a82f0c40ecf88bf26d953a04e9b4db0d0e2957c5cbbe23029cefcb81c14f14"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\shield_back_058.png",
+        "sha256": "037dad204a2500b56736c99c4158098e87d287d7b9e3b797f73fb283017998af"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\unoccluded_058.png",
+        "sha256": "23cf55e0c22ff5a7366d15abafd8ff59961a90fdac05ab064faca8064893f10f"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\shield_back_121.png",
+        "sha256": "d1c01b0a86bce798c8b70c33a39f652b3f3e5d5524bebf0a34f5895abc235b91"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\baseline\\unoccluded_121.png",
+        "sha256": "7dffdd5c601bfef1218cb96c818ed238696eba13b465b8a748b81c0fcf25f51c"
+      }
+    ],
+    "corrected": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\shield_back_001.png",
+        "sha256": "a1c49a5c993f42c48035ece490b396ac2bd52ab2fb17ea304fbf24273f927b15"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\unoccluded_001.png",
+        "sha256": "dbccba3d0776924428fcdd15e78a0d76ca3796e0cb2264e5f41f2ad86d3737da"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\shield_back_049.png",
+        "sha256": "6307d1e7e6d630c1780d12cf0025b1e228967fbc702e02994f4f1e4e59bdaa8e"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\unoccluded_049.png",
+        "sha256": "dbc0044bbe7adeec274a264c09bc7d502c7c1611ecfc3651a3e869d9b9d84296"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\shield_back_058.png",
+        "sha256": "0e33061e972ce48f3781742f123f71e740695e7ff2a6244b6b1bfc36c0c53e71"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\unoccluded_058.png",
+        "sha256": "0830b98d64aec31f326ec447369a1a6e1881647f61bd5238d7ef1421ac9c429b"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\shield_back_121.png",
+        "sha256": "eabf78c6e06fa5d622303b8384faa700d453b213f237194b46b3f3e601cd5055"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\grip_review\\corrected\\unoccluded_121.png",
+        "sha256": "c3ea8db3b87a552ad16cbd84afbab1cc44402e2c14ec8f6d62092bec3973544a"
+      }
+    ]
+  },
+  "coverage_limit": "All original body/finger curves and bone bases; all mesh/UV/weight/material-slot signatures; protected shield, animated right throw/socket, constraints and visibility. Actual shaft fitting and wooden-haft axial span sampled every sixteenth frame; spare-only surface pairs checked each quarter frame. Grasping hand/finger surfaces excluded; not continuous collision, closed-volume containment, anatomy certification or native/game timing."
+}

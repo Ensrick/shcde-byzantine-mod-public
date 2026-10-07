@@ -35,4 +35,4 @@ and body channels exact outside the five declared right-chain changes; 79
 original mesh/UV/weight/material-slot signatures retained. No intersections in
 the tested equipped surface pairs. All 312 material frames across four views
 inspected, including entry/end join. GIF decode/pixel/timing checks: 78 phases
-and 6500ms per view. PROPOSED for author review, not installed.
+and 6500ms per view. 3D-APPROVED: author 2026-10-07, "Good! What's next". Exact approval/hash in approval.json; not installed.

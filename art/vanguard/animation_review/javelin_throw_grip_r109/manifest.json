@@ -1,0 +1,119 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\vanguard_javelin_throw_r109.blend",
+  "sha256": "e95efa41f2b37d5902f603f4ba4f1163dcef0c01a977aa1cdf6138839e7d3aba",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R85_Straight_Shield_Wrist_TRIAL",
+  "kit": "javelin3",
+  "frames": [
+    1,
+    121
+  ],
+  "source_fps": 40,
+  "preview_fps": 20,
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109",
+  "baseline_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+  "baseline_sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+  "approved_grip_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+  "approved_grip_sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+  "palm_fit": {
+    "diagnostic_palm_proxy": [
+      0.03331461921334267,
+      0.09506271779537201,
+      -0.004615388810634613
+    ],
+    "separation_direction_in_hand": [
+      0.5279753804206848,
+      0.830040454864502,
+      0.17965161800384521
+    ],
+    "minimum_axis_separation_m": 0.034,
+    "changes": {
+      "Vanguard_Javelin_Left_B": {
+        "mesh_axis_point": [
+          0.032999999821186066,
+          -3.7834981675421986e-11,
+          0.0
+        ],
+        "target_in_original_hand": [
+          0.042290203273296356,
+          0.10917340219020844,
+          -0.0015613110736012459
+        ],
+        "hand_local_translation": [
+          -0.013999611139297485,
+          0.04942906275391579,
+          0.007656547240912914
+        ],
+        "additional_axial_floor_raise_m": 0.0
+      },
+      "Vanguard_Javelin_Left_C": {
+        "mesh_axis_point": [
+          -0.03299999609589577,
+          -3.7834981675421986e-11,
+          0.0
+        ],
+        "target_in_original_hand": [
+          0.024339037016034126,
+          0.08095203340053558,
+          -0.00766946654766798
+        ],
+        "hand_local_translation": [
+          0.014307206496596336,
+          -0.04935261607170105,
+          -0.004037695936858654
+        ],
+        "additional_axial_floor_raise_m": 0.0
+      }
+    }
+  },
+  "changes": {
+    "Vanguard_Javelin_Left_B": {
+      "target_in_original_hand": [
+        0.042290203273296356,
+        0.10917340219020844,
+        -0.0015613110736012459
+      ],
+      "mesh_axis_point": [
+        0.032999999821186066,
+        -3.7834981675421986e-11,
+        0.0
+      ],
+      "constant_axial_floor_raise_m": 0.023256819639365905,
+      "sample_step": 0.125,
+      "action": "R109_Vanguard_Javelin_Left_B_Actual_Shaft_Grip",
+      "changed_channels": [
+        "location"
+      ]
+    },
+    "Vanguard_Javelin_Left_C": {
+      "target_in_original_hand": [
+        0.024339037016034126,
+        0.08095203340053558,
+        -0.00766946654766798
+      ],
+      "mesh_axis_point": [
+        -0.03299999609589577,
+        -3.7834981675421986e-11,
+        0.0
+      ],
+      "constant_axial_floor_raise_m": 0.10621879013782894,
+      "sample_step": 0.125,
+      "action": "R109_Vanguard_Javelin_Left_C_Actual_Shaft_Grip",
+      "changed_channels": [
+        "location"
+      ]
+    }
+  },
+  "status": "PROPOSED corrected spare grip through original approved R85 throw; complete saved/material review ready, author verdict pending; no export/install.",
+  "checks": "saved_checks.json",
+  "media_review": "media_review.json",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_front_quarter_r109.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_side_r109.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_sword_side_r109.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_rear_quarter_r109.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_game_r109.gif"
+  ],
+  "release_frame": 58,
+  "source_projectile_hide_frame": 62
+}

@@ -1051,3 +1051,15 @@ Author: "The swing attack was updated on the Varangian for the vertical attack, 
 ### Vanguard attentive idle and ranged combat stance - 2026-10-07 (Sol)
 
 Author: "He doesn't need to have his javelin raised that much, but that's a good combat stance for ranged attacks. The alert stance is idle, but paying attention". Retain the raised R107 pose as a ranged-combat stance reference, not the alert idle. Lower the right-hand javelin/arm for an attentive idle; preserve the corrected spare grip, shield assembly, original hands and appearance. Review the complete corrected 3D loop before any native export/install.
+
+## Vanguard attentive idle approval and throw-grip follow-up, 2026-10-07 (Sol)
+
+The author accepted R108 with "Good! What's next" after the quieter attentive
+idle clips. Record the exact saved scene/hash in its approval.json. R107 remains
+the raised ranged-combat stance reference and does not become alert idle.
+
+Continue through the approved throw with the corrected actual spare grip.
+Preserve its original full-body motion, fingers, shield wrist, right throwing
+assembly and source release timing. The combined corrected throw receives its
+own complete review; independent source approvals do not approve new native
+timing, sprite export or installation.

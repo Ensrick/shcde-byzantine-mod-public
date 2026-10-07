@@ -1,0 +1,12 @@
+"""Record the exact author verdict without changing approved Blender bytes."""
+import json,hashlib
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;AR=HERE.parent;unit=AR.parent;folder=AR/'javelin_attentive_r108';m=json.loads((folder/'manifest.json').read_text());quote="Good! What's next"
+assert not (folder/'approval.json').exists();assert hashlib.sha256(Path(m['scene']).read_bytes()).hexdigest()==m['sha256']
+a={'state':'3D-APPROVED','date':'2026-10-07','author_quote':quote,'scene':m['scene'],'sha256':m['sha256'],'review_commit':'57c268cb','scope':'Displayed lower attentive 3-javelin idle. Preserved slow watchful full-body idle, corrected spare grip, shield, original fists and appearance. R107 remains ranged combat stance only. No native export/install.'};(folder/'approval.json').write_text(json.dumps(a,indent=2)+'\n');m['status']='3D-APPROVED lower attentive javelin idle; author 2026-10-07: '+quote+'; no native export/install.';m['author_review']=quote;(folder/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+p=folder/'media_review.json';media=json.loads(p.read_text());media.update(state='3D-APPROVED',author_review=quote);p.write_text(json.dumps(media,indent=2)+'\n')
+p=AR/'CURRENT_REVIEW.json';c=json.loads(p.read_text());c['javelin_attentive_idle_r108'].update(status=m['status'],author_review=quote,approval='javelin_attentive_r108/approval.json');p.write_text(json.dumps(c,indent=2)+'\n')
+p=unit/'APPROVALS.md';s=p.read_text();old=next(r for r in s.splitlines() if r.startswith('| Lower attentive javelin idle (R108) |'));new=f'| Lower attentive javelin idle (R108) | 3D-APPROVED | animation_review/javelin_attentive_r108/approval.json, scene SHA256 {m["sha256"]}; review commit 57c268cb | Author: "{quote}" (2026-10-07) | Original slow idle/current appearance and corrected left grip retained; R107 remains ranged combat stance only. Native migration/export and game QA remain |';p.write_text(s.replace(old,new,1),newline='\n')
+p=AR/'GAME_STATE_CHECKLIST.md';s=p.read_text().replace('lowered attentive R108 PROPOSED with full four-view review | Author verdict on R108;','lowered attentive R108 3D-approved after full four-view review |');p.write_text(s,newline='\n')
+p=folder/'README.md';s=p.read_text();s=s.replace('PROPOSED for author review, not installed.',f'3D-APPROVED: author 2026-10-07, "{quote}". Exact approval/hash in approval.json; not installed.');p.write_text(s,newline='\n')
+print('R108 source approval recorded; no installation or whole-unit acceptance inferred.')
