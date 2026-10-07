@@ -95,6 +95,10 @@ class Approved:
         # contact fitting and no native action evaluation after manual R61 edit.
         key=(p,alt)
         s=self.sen;b=self.block
+        # Cached cross-bank poses must also detach the checkpoint action.
+        # Otherwise render evaluation restores its standing frame over the
+        # manually applied approved pose.
+        s.rig.animation_data.action=None
         if self.shown_key==key:return self.cache[key][0]
         if key not in self.cache:
             s.tt.rotation_euler.z=0
@@ -160,6 +164,10 @@ class Approved:
         if self.axe:
             self.axe.matrix_basis=axe_matrix;self.axe.hide_render=False
         self.shown_key=key
+        bpy.context.view_layer.update()
+        error=max(abs(s.rig.pose.bones[n].matrix[i][j]-m[i][j])
+                  for n,m in f['pose'].m.items() for i in range(4) for j in range(4))
+        assert error<2e-5, ('applied pose differs',b,p,alt,error)
         return f
 
 def paint(sen,number):
@@ -295,6 +303,11 @@ def main():
                 approved.pose(p,alt);s.tt.rotation_euler.z=math.radians((3-facing)*45)
                 bpy.context.view_layer.update();scene.render.filepath=str(out/rec[field])
                 bpy.ops.render.render(write_still=True)
+                expected=approved.cache[(p,alt)][0]['pose']
+                error=max(abs(s.rig.pose.bones[n].matrix[i][j]-m[i][j])
+                          for n,m in expected.m.items() for i in range(4) for j in range(4))
+                assert error<2e-5, ('render evaluation changed pose',args.block,p,facing,error)
+                rec['render_evaluated_pose_error']=max(rec.get('render_evaluated_pose_error',0),error)
                 print('R66 FRAME',item['key'],rec['key'],field,index+1,len(planned),flush=True)
         mask.set(False)
     assert sha(approved.source)==approved.source_sha

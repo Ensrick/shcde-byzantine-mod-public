@@ -19,7 +19,7 @@ def main():
                 raise AssertionError(('missing',bank,block))
             man=json.loads((finished/'frames.json').read_text())
             assert len(man['frames'])==len(list(slots.frames(block)))
-            maximum=0;final_exact=True;blank_team=False
+            maximum=0;final_exact=True;evaluated_error=0
             for rec in man['frames']:
                 beauty=np.array(Image.open(raw/rec['image']).convert('RGBA'))
                 mask=np.array(Image.open(raw/rec['raw_mask']).convert('RGBA'))
@@ -32,6 +32,10 @@ def main():
                 assert final_exact
                 assert c[:,:,3].any() and not any((c[0,:,3].any(),c[-1,:,3].any(),c[:,0,3].any(),c[:,-1,3].any()))
                 assert m[:,:,0].any(),(bank,block,rec['key'],'no team mask')
+                if bank>1:
+                    assert 'render_evaluated_pose_error' in rec,('missing actual render pose check',bank,block)
+                    evaluated_error=max(evaluated_error,rec['render_evaluated_pose_error'])
+                    assert evaluated_error<2e-5,('render changed approved pose',bank,block)
                 source=rec['source'];path=Path(source['source'])
                 if path not in source_files:
                     assert sha(path)==source['sha256'],('changed source',path)
@@ -49,7 +53,8 @@ def main():
                 assert pose_error<2e-5,(bank,block,pose_error)
             result.append({'bank':bank,'block':block,'frames':len(man['frames']),
                 'maximum_raw_mask_alpha_error':maximum,'finished_mask_alpha_exact':final_exact,
-                'same_approved_basis_max_error':pose_error})
+                'same_approved_basis_max_error':pose_error,
+                'render_evaluated_pose_max_error':evaluated_error if bank>1 else None})
     report={'groups':result,'frames':sum(r['frames'] for r in result),
         'all_groups_present':len(result)==slots.PATTERNS*len(slots.BLOCKS),
         'source_files':[{'path':str(p),'sha256':h} for p,h in source_files.items()],
