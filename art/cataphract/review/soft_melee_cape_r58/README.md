@@ -16,7 +16,8 @@ solver with isolated output and lossless collider-field caching bound to its
 source/capture hashes. Scratch output: the D: Cataphract root's
 `soft_melee_cape_r58/`. Run headless Blender through the shared wrapper.
 
-Status: **PROPOSED R58**, complete separate 3D preview, author review pending.
+Status: **3D-APPROVED R58**, 2026-10-07: author “It's good, next?”
+Shown cape on the protected two-blow attack only; see `author_approval.json`.
 No sprite export or game installation. R55b's approved attack and all other
 approved actions remain protected; R58 has not replaced their production inputs.
 
