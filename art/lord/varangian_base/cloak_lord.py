@@ -9,10 +9,10 @@ blender -b <dressed/Lord_<action>.blend> --python cloak_lord.py -- <out.blend>
   the action's first pose as a section of a cylinder behind him that clears his body by MARGIN at
   every height and hangs straight down from the widest point above (so the cloth starts outside
   every collider), widening round his sides toward the hem.
-- Cloth: Blender's native solver with the Icon Bearer's author-accepted R85W settings (cotton-like
-  mass .3, tension/compression/shear 15, bend .5, damping 5/5/5, bend damping .5, quality 12,
-  collision quality 8, 5 mm object distance, self collision 1.5 mm, body colliders 3 mm outer /
-  1 mm inner, friction .05). Sewn along the neckline only (the top two rows, riding the chest bone
+- Cloth: Blender's native solver from the Icon Bearer's author-accepted R85W settings (mass .3,
+  tension/compression/shear 15, quality 12, collision quality 8, 5 mm object distance, self
+  collision 1.5 mm, body colliders 3 mm outer / 1 mm inner, friction .05), softened for a free
+  cloak in round 8 (bend .05, damping 2, bend damping .2, air .4) with a flat-fabric rest shape. Sewn along the neckline only (the top two rows, riding the chest bone
   spine_03); no shape goals on the hanging cloth.
 - Colliders: the actual animated body pieces (cuirass, belt, cushion, skirt, padded sleeves, body,
   arms, legs, greaves, shoulder drape).
@@ -94,13 +94,25 @@ spine = pb['spine_03']; D = rig.matrix_world @ spine.matrix @ spine.bone.matrix_
 Dinv = D.inverted(); local = cloak.matrix_world.inverted()
 for v, c in zip(me.vertices, verts): v.co = local @ (Dinv @ Vector(c))
 arm = cloak.modifiers.new('Armature', 'ARMATURE'); arm.object = rig
+# Rest shape: flat fabric. Round 7 used the built (curved) shape as the cloth's rest, so it kept a
+# stiff tube (author 2026-10-06: "The cloak does need cloth physics though"). The flat sheet keeps
+# each row's length along the cloth and the row spacing, so the cloak drapes and swings as fabric.
+cloak.shape_key_add(name='Basis')
+flat = cloak.shape_key_add(name='Lord_Cloak_Flat_Rest', from_mix=False)
+for i in range(ROWS):
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(co[i], axis=0), axis=1))]; seg -= seg[-1] / 2
+    drop = 0.0 if i == 0 else float(np.linalg.norm(co[i] - co[i - 1], axis=1).mean())
+    flat_z = (flat_z if i else 0.0) - drop
+    for j in range(COLS): flat.data[i * COLS + j].co = Vector((seg[j], 0, flat_z))
 
-# 3. Cloth (Icon Bearer R85W settings).
+# 3. Cloth: the Icon Bearer's author-accepted R85W settings, softened for a free cloak (bend .05,
+# lighter damping, less air drag) so it swings with his steps and blows.
 cl = cloak.modifiers.new('Cloth', 'CLOTH'); s = cl.settings; c = cl.collision_settings
-s.quality = 12; s.mass = .3; s.air_damping = 1
-s.tension_stiffness = s.compression_stiffness = s.shear_stiffness = 15; s.bending_stiffness = .5
-s.tension_damping = s.compression_damping = s.shear_damping = 5; s.bending_damping = .5
+s.quality = 12; s.mass = .3; s.air_damping = .4
+s.tension_stiffness = s.compression_stiffness = s.shear_stiffness = 15; s.bending_stiffness = .05
+s.tension_damping = s.compression_damping = s.shear_damping = 2; s.bending_damping = .2
 s.vertex_group_mass = 'Lord_Cloak_Sewn'; s.pin_stiffness = 1
+s.rest_shape_key = flat
 c.collision_quality = 8; c.distance_min = .005; c.use_self_collision = True; c.self_distance_min = .0015; c.friction = 5
 pc = cl.point_cache; pc.frame_start = start - PREROLL; pc.frame_end = sc.frame_end
 sol = cloak.modifiers.new('Thickness', 'SOLIDIFY'); sol.thickness = .002; sol.offset = 0

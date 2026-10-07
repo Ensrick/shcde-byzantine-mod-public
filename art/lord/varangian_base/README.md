@@ -152,3 +152,36 @@ cache baked beside it (`blendcache_<name>`).
     held the cloak up off his body.
 - **Pre-roll:** the cloak settles over 40 frames before each action.
 - Review: `lord_reel_r7_cloak.gif` (front and back: rest stance, armed walk, both attacks, death).
+
+## Round 8: game team colours and free cloth (author 2026-10-06)
+
+The author: "The cloak is a light Salmon. Can you show me preview's with the game's RGB? Use the
+in-game Crusader lord's team colored element samples to get the RGB values to more closely match
+what we need for the brightness of his team-colored elements.", then "The cloak does need cloth
+physics though".
+
+**Team colours.** The stock Crusader Lord's sprites (`body_lord-*` in the game's `body14Sprites`,
+team mask in `body14Sprites_m`, read-only) store team parts as a neutral grey:
+- mean brightness 0.486 (10th to 90th percentile 0.24 to 0.74);
+- mask red about 0.97.
+
+The game shows them as colour x ((1 - m) + m x player colour).
+- `team_preview.py` renders our Lord at the game camera (30 degrees, his in-game size), with team
+  materials as a neutral grey, and a team-mask pass.
+- At linear grey 0.84 our team parts average 0.488 over all eight facings, matching the stock
+  Lord's.
+- `team_board.py` tints both with the game's eight player colours:
+  `lord_team_colours_r1.png` in the author's Downloads. The board holds stock Firefly pixels: a
+  local review image, never committed.
+- `game_team_tint.py` makes the review previews (`../rebuild/render_review.py`, `closeup.py`)
+  show team parts in the game's red at that brightness, so the cloak no longer shows the cloth's
+  own salmon.
+
+**Free cloth.** Round 7's cloak kept the curved shape it was built in as its cloth rest shape, so
+it moved like a stiff tube. It now has:
+- a flat-fabric rest shape, which keeps each row's length along the cloth and the row spacing;
+- bend stiffness .05 instead of .5;
+- damping 2 instead of 5, bend damping .2, air .4.
+
+It swings with the steps, flares in the attacks and sways from behind. Review:
+`lord_reel_r8_cloth.gif` (front-quarter and back).
