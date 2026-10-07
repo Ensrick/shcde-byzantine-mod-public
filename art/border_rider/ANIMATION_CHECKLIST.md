@@ -1,8 +1,8 @@
 # Border Rider animation checklist
 
-Updated 2026-10-05. Both complete shooting banks are approved: moving R80–R87
-and stationary R88. Next remaining art gate: current shield and waist-length
-mantle coverage through the remaining action families.
+Updated 2026-10-07. Both complete shooting banks and subsequent cape rounds are
+recorded in the live tracker below. Current art gate: target-height lance attacks;
+new middle/low-target R119 is PROPOSED, not installed. Preserve approved R117/R118.
 The full R80–R87 riding bank was accepted: “Good, next! All 8 look good!”
 
 This is the live review index. Older round READMEs describe their generation-time
@@ -45,6 +45,7 @@ eight-facing sprite export, then install for the author's in-game test. One comm
 | Upper lance attack | R40 (separate two-thrust action; no cape yet, old shield) | Not yet shown with the cape |
 | Low lance thrust | [R117](review/jab_shoulders_r117/README.md) (deeper recoil, shoulder turn; cape in cape_jab_r117) | Approved: "Great!" (2026-10-07) (asked on R113: "recoil the weapon back more and turn his shoulders out and in") |
 | Underhand downward stab (new) | [R118](review/underhand_stab_r118/README.md) (cape in cape_stab_r118) | Approved: "Great!" (2026-10-07) (requested: "holds the spear underhand and stabs down") |
+| Middle/low-target thrust | [R119](review/middle_low_stab_r119/README.md), [cape review](review/cape_middle_r119/README.md) | PROPOSED; 61 cm forward / 9 cm down, native bounds and original fist preserved; author multi-angle review pending |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |

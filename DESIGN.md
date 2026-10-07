@@ -828,3 +828,7 @@ arm. The wrist can tilt pretty far forward for a stab." R94 restores R61's own s
 the blade lies nearly in line with the forearm at full extension. Author: "Excellent! Much better." Every Icon
 Bearer animation is now approved in 3D; his disease death (doubled-over slot 113) is the approved melee death
 without the blood, per "Death and ladder requirements for every unit" above.
+
+### Border Rider target-height melee continuation — 2026-10-07 (Sol)
+
+Author: "Make note we need a more middle stab attack that will work for Low, Then we'll need high and middle"; continuation authorized: "Ok, let's do that". First prepare a shallower middle/low-target thrust as a separate R119 candidate, retaining the approved palm-down grip, connected body recoil/shoulder movement, round shield and cape. R117/R118 stay protected. Per-height runtime selection and replacement of the native attack pair remain separate decisions after 3D review.
