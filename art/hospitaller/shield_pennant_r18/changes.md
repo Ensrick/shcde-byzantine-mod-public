@@ -1,0 +1,5 @@
+- Heater board +10%, 55 mm toward the wrist, top tipped inward 10 degrees; fixed hand grip and recalibrated board returns.
+- Retain kite and triangular kite, fit their mounts to the unchanged hand; remove only the triangular variant's edge metal on a derived mesh.
+- Lengthen swallowtail fly 25%; map all three crosses in equal physical UV units rather than stretching the print with the flag.
+- Include shared Bay, Black, Iron Grey and Chestnut recipes, plus opt-in Palomino/White static previews; preserve approved horse/rider proportions.
+- Review all eight angles, native team RGB, three crosses/patterns/shields and steel/gold/fitting options in a local on-demand Cycles gallery; no motion or install.

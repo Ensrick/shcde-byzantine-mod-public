@@ -46,3 +46,14 @@ See cross_cleanup_r16/manifest.json for the packed scene and reviewed media hash
 The verdict preserves the colour/normal cleanup, not mounted proportions,
 garment contact quality, gait, sprites or installation. R17 addresses horse size
 as a separate static proposal.
+
+## Larger Horse R17, 2026-10-06
+
+State: 3D-APPROVED, shown static horse/rider proportions only.
+Author: "Ah, that's much better."
+Candidate: `39ad4eb5b43244bd1f05df647fda21ccdbad41b5`, trial E.
+Packed scene SHA-256: `15b45ba3b2473ba5770adbc5284788b2625399f2a112e16ce2224ce2b91d8804`.
+See horse_scale_r17/manifest.json for the fixed-camera reviewed media.
+The verdict does not clear mount/saddle/barding contacts, riding motion,
+sprite export or installation. R18 keeps these proportions while revising
+shield/pennant attachments and adding the shared horse-coat review options.

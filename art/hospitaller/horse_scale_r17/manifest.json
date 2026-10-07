@@ -1,6 +1,6 @@
 {
   "schema": "byzantine_review_manifest/1",
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "renderer": "cycles-atlas",
   "author_facing": true,
   "baseline_commit": "9d138d8bd92930fd0dfaeb7fa3ed68a4beb30277",
@@ -1184,7 +1184,6 @@
   "rights": "Private purchased rider redistribution unresolved; inherited Kenchoo horse CC BY-NC-SA, Naminoff tack CC BY. No new asset imported; no licensed binaries redistributed in Git.",
   "rollback": "Untouched packed R16 source and all five private trials retained. Cloth Basis remains exact; shape-key zero removes only static garment fitting.",
   "deferred": [
-    "Author proportion verdict",
     "Full mount/saddle/barding contact correction",
     "Inherited 45 upper mail/tunic pairs",
     "Riding anatomy and strain",
@@ -1192,6 +1191,11 @@
     "Mounted actions and cloth bake",
     "All atlas exports and installation"
   ],
-  "verdict": null,
+  "verdict": {
+    "date": "2026-10-06",
+    "state": "3D-APPROVED",
+    "author": "Ah, that's much better.",
+    "scope": "Shown static larger-horse proportions only. Mount/saddle/barding contacts, riding anatomy, motion, atlas export and installation are not approved by this verdict."
+  },
   "installed": false
 }

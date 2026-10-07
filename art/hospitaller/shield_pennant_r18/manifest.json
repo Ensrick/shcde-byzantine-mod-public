@@ -1,0 +1,760 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "39ad4eb5b43244bd1f05df647fda21ccdbad41b5",
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/build.py",
+      "sha256": "6d05d6dcdb5e6edbe94fd2851f688cd6bf53f4083e2d3408022ccba5986cf31d",
+      "bytes": 12525
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/changes.md",
+      "sha256": "3142151dd76dd03d78441c4b79b762369e7503197bc56237447e5bb177b1daa8",
+      "bytes": 707
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/common.py",
+      "sha256": "9c7b554514a5de45b1d2d7a00de26cb31192cf08a8a75ed7fc91a9dd297d0050",
+      "bytes": 2568
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/compose_details.py",
+      "sha256": "6d48bbe92ad61effe3851fe9c2c81e12486851e26c4343b7db3c2c06da73d126",
+      "bytes": 2579
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/DESIGN.md",
+      "sha256": "9c9bd5c9b07428e9f45a6ad1f5a04002986dd4766706d8ee1b9b1c29162f89d5",
+      "bytes": 1084
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/details.py",
+      "sha256": "eab954357ff3f9c87fc99f43ecc9d24cc404d6922cde19b4da6f81a7840cd544",
+      "bytes": 5025
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/index.html",
+      "sha256": "159dcbd1a1c45fcc54d38f25eb257569425db308fc5581bbc3aee0651598a2fe",
+      "bytes": 7647
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/inventory.py",
+      "sha256": "a13a8de864a8e80ca258e6104505f9b584d3084a2decd74e225aa489f14831b1",
+      "bytes": 3534
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/qa.py",
+      "sha256": "7a7b795af1c74a7e8a50ba1f5c32b8b4845533f05141c1261637d7efbc1b1f40",
+      "bytes": 5817
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/README.md",
+      "sha256": "affe414bf85a7531fd136c0b9f7045e57bbc6efa52b5dc252924e7b03ca6c6c1",
+      "bytes": 6480
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/record.py",
+      "sha256": "bc2e4d9abc8a32ab42c47a4f1e7f7e6c28ed9137dcd1176d47afde7d0feb2df3",
+      "bytes": 6658
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/review.py",
+      "sha256": "77cfa104657bd8deab6243670792846590a716bbb39a758b9b7242cf53b522ca",
+      "bytes": 4884
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/server.py",
+      "sha256": "f42b50b6af5ea03101699c7c4af0f514f703d03d7898be01682c9b7c892a898f",
+      "bytes": 9042
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/verify.py",
+      "sha256": "65edc0b6a4bba600a20dc98fb7ffb28ac5e4e0d7910132e9a45b3fe2dd653086",
+      "bytes": 7608
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/worker.py",
+      "sha256": "8001f07c4d8752e64213e51e27481987307e40c76240f657dab1fbb6dd7b8f24",
+      "bytes": 5230
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+      "bytes": 10258
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/selection.py",
+      "sha256": "d52cb56be4e6864e7a3e703ad81b5c06cd84ea24e7d2e89975c261c8ad7cb437",
+      "bytes": 373
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/horse/kenchoo_coats/apply_coat.py",
+      "sha256": "4b470b0ae39a40aa9d140c01cefdf1a506daa3ff9d31a83dd5d4fa053946efdc",
+      "bytes": 4966
+    },
+    {
+      "path_base": "repo",
+      "path": "art/horse/kenchoo_coats/six_coats_r49/material_coats.py",
+      "sha256": "cbc686f1bce5aa36c2e3f0193735e673aa94a147d2953f5c7a316cc8086efe4b",
+      "bytes": 6153
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/settings.json",
+      "sha256": "2ad4ba946bae27b30fdfb6d7d9e47145389df989e0058f2e45700a6585f5866b",
+      "bytes": 1095
+    },
+    {
+      "path_base": "repo",
+      "path": "art/horse/kenchoo_coats/_work/textures/manifest.json",
+      "sha256": "345d405fc8cdccc353ef151460af30c176ecea7e68a7f14e623c8b45b89809f1",
+      "bytes": 1357
+    },
+    {
+      "path_base": "palette_source",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/crusader_larger_horse_r17.blend",
+      "sha256": "15b45ba3b2473ba5770adbc5284788b2625399f2a112e16ce2224ce2b91d8804"
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/e/crusader_shield_pennant_r18.blend",
+      "sha256": "29e9f57b2aeef2e9c1414e00f016f637d494b0e9e2de62f2e03d6bb0738755f1",
+      "bytes": 341011169
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/e/build_receipt.json",
+      "sha256": "646998cbe90507e9b99933225e6820059e4c4f1dde46ea6d7312a109c4e4e812",
+      "bytes": 7010
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/e/verify.json",
+      "sha256": "f8dfe6608450db599795146113024b92d995336f305c5b06498d60cf2e39f5ef",
+      "bytes": 5747
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/review_receipt.json",
+      "sha256": "68b4192e0cae5ba0b6fba48c8a826ac53bdadc5fa543f3c8fc181d1a4460e126",
+      "bytes": 188883
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/details_e/details_receipt.json",
+      "sha256": "81427962beb0c8a9d8414ce919f5184593905c1b9dc72cb06aca373026e89bbc",
+      "bytes": 2600
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/details_tint_checks.json",
+      "sha256": "a6b4857e509db0dd4b7ab44bf3af17ff7df2f7dff41f575da727ee135570cdee",
+      "bytes": 841
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/qa/qa_receipt.json",
+      "sha256": "fdc998da307e82d3f077ff4baae696ad06e5f52e929d87abb2709ad418c23225",
+      "bytes": 2719
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/preview_f/server.json",
+      "sha256": "c9b93e123a70fd82ae3b157b41fdc202b0eb02a8ad427aa6e9b8720c9c36eaa9",
+      "bytes": 242
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/trial_summary.json",
+      "sha256": "51fd78bd6d27b16adde5f7bfdada803651e89b61274e2f3e201760dacb195203",
+      "bytes": 1945
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS, fbe6228777e7",
+    "python": "3.12.14",
+    "engine": "CYCLES",
+    "device": "CUDA RTX 3080 Ti",
+    "samples": 32
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections",
+      "status": "fail",
+      "measurement": {
+        "new_board_crossings": {
+          "heater": {
+            "crossings": {
+              "R15 | close seated tabard and mail": 0,
+              "R14 | fitted shoulder mantle": 0,
+              "R14 | fitted back cape": 0,
+              "Mounted lance shaft": 0,
+              "Mounted lance steel leaf": 0,
+              "actual_hand": 0
+            },
+            "projected_hand_vertices": 134,
+            "all_hand_rays_hit": true,
+            "upward_normal_z": 0.1736479550600052,
+            "board_vertices": 60,
+            "straps": 4,
+            "lowest_world_z": 1.328460693359375,
+            "paint_outward": true,
+            "paint_slot": 1,
+            "front_depth": -0.24993852831794924,
+            "rear_depth": -0.20693722878839763,
+            "reversed_paint_fixture_rejected": true,
+            "mount_crossings": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Kenchoo_Sphere": 0,
+              "Kenchoo_Sphere.001": 0,
+              "Naminoff_Gear_01": 0,
+              "Crusader R3 | cloth-cleared bridle 03": 0,
+              "Crusader R3 | cloth-cleared bridle 04": 0,
+              "Crusader R3 | cloth-cleared bridle 05": 0,
+              "Crusader R3 | cloth-cleared bridle 06": 0,
+              "Crusader R6 | saddle-tucked front split mail hem": 0,
+              "Crusader R6 | layered saddle underside": 0,
+              "Crusader R7 | wrapped rear mail hem": 0,
+              "Crusader R9 | quarter-turned stirrup irons": 0,
+              "R12 | plain head cloth": 0,
+              "R12 | turned neck seam": 0,
+              "R12 | front dark cloth equal print": 0,
+              "R12 | rear dark cloth equal print": 0,
+              "R12 | neck clasps": 0,
+              "R14 | 40 mm round bridle junction fittings": 0
+            }
+          },
+          "kite": {
+            "crossings": {
+              "R15 | close seated tabard and mail": 0,
+              "R14 | fitted shoulder mantle": 0,
+              "R14 | fitted back cape": 0,
+              "Mounted lance shaft": 0,
+              "Mounted lance steel leaf": 0,
+              "actual_hand": 0
+            },
+            "projected_hand_vertices": 134,
+            "all_hand_rays_hit": true,
+            "upward_normal_z": 0.17364846169948578,
+            "board_vertices": 64,
+            "straps": 4,
+            "lowest_world_z": 1.3208427429199219,
+            "paint_outward": true,
+            "paint_slot": 1,
+            "front_depth": -0.22903924129930875,
+            "rear_depth": -0.18965898821085914,
+            "reversed_paint_fixture_rejected": true,
+            "mount_crossings": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Kenchoo_Sphere": 0,
+              "Kenchoo_Sphere.001": 0,
+              "Naminoff_Gear_01": 0,
+              "Crusader R3 | cloth-cleared bridle 03": 0,
+              "Crusader R3 | cloth-cleared bridle 04": 0,
+              "Crusader R3 | cloth-cleared bridle 05": 0,
+              "Crusader R3 | cloth-cleared bridle 06": 0,
+              "Crusader R6 | saddle-tucked front split mail hem": 0,
+              "Crusader R6 | layered saddle underside": 0,
+              "Crusader R7 | wrapped rear mail hem": 0,
+              "Crusader R9 | quarter-turned stirrup irons": 0,
+              "R12 | plain head cloth": 0,
+              "R12 | turned neck seam": 0,
+              "R12 | front dark cloth equal print": 0,
+              "R12 | rear dark cloth equal print": 0,
+              "R12 | neck clasps": 0,
+              "R14 | 40 mm round bridle junction fittings": 0
+            }
+          },
+          "cataphract_kite_no_boss": {
+            "crossings": {
+              "R15 | close seated tabard and mail": 0,
+              "R14 | fitted shoulder mantle": 0,
+              "R14 | fitted back cape": 0,
+              "Mounted lance shaft": 0,
+              "Mounted lance steel leaf": 0,
+              "actual_hand": 0
+            },
+            "projected_hand_vertices": 134,
+            "all_hand_rays_hit": true,
+            "upward_normal_z": 0.17364846169948578,
+            "board_vertices": 360,
+            "straps": 4,
+            "lowest_world_z": 1.347931146621704,
+            "paint_outward": true,
+            "paint_slot": 0,
+            "front_depth": -0.3441998276568337,
+            "rear_depth": -0.3063008430282176,
+            "reversed_paint_fixture_rejected": true,
+            "mount_crossings": {
+              "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+              "Kenchoo_Sphere": 0,
+              "Kenchoo_Sphere.001": 0,
+              "Naminoff_Gear_01": 0,
+              "Crusader R3 | cloth-cleared bridle 03": 0,
+              "Crusader R3 | cloth-cleared bridle 04": 0,
+              "Crusader R3 | cloth-cleared bridle 05": 0,
+              "Crusader R3 | cloth-cleared bridle 06": 0,
+              "Crusader R6 | saddle-tucked front split mail hem": 0,
+              "Crusader R6 | layered saddle underside": 0,
+              "Crusader R7 | wrapped rear mail hem": 0,
+              "Crusader R9 | quarter-turned stirrup irons": 0,
+              "R12 | plain head cloth": 0,
+              "R12 | turned neck seam": 0,
+              "R12 | front dark cloth equal print": 0,
+              "R12 | rear dark cloth equal print": 0,
+              "R12 | neck clasps": 0,
+              "R14 | 40 mm round bridle junction fittings": 0
+            }
+          }
+        },
+        "inherited_upper_mail_tunic_pairs": 45,
+        "protected_evaluated_errors_m": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0.0,
+          "Mounted lance shaft": 0.0,
+          "Mounted lance steel leaf": 0.0,
+          "R14 | fitted shoulder mantle": 0.0,
+          "R14 | fitted back cape": 0.0,
+          "R15 | close seated tabard and mail": 0.0
+        }
+      },
+      "scope": "New board/equipped body, actual hand and 18 mount meshes checked. Inherited full mount/saddle/barding and upper mail contacts persist unchanged. No coplanar, containment or motion qualification."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "pass",
+      "measurement": {
+        "heater": 1.328460693359375,
+        "kite": 1.3208427429199219,
+        "cataphract_kite_no_boss": 1.347931146621704
+      },
+      "scope": "Held boards only, at least 5 mm. Inherited hoof placement is not a gait check."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Not newly qualified by a static attachment/material review."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "pass",
+      "measurement": {
+        "rigs_exact": 3,
+        "changed_pose_bones": 0
+      },
+      "scope": "All source rest/pose matrices exact after reopen; no limb stretching or anatomical motion claim."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Not newly qualified by a static attachment/material review."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Not newly qualified by a static attachment/material review."
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Not newly qualified by a static attachment/material review."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_applicable",
+      "measurement": null,
+      "scope": "No motion authored."
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_applicable",
+      "measurement": null,
+      "scope": "No motion authored."
+    },
+    {
+      "name": "Balance",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Not newly qualified by a static attachment/material review."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_measured",
+      "measurement": {
+        "actual_projected_hand_vertices": 134,
+        "all_three_boards_covered": true,
+        "source_fingers_preserved": true,
+        "mount_endpoint_maximum_error_m": 1.5781166666783975e-06
+      },
+      "scope": "Whole-hand board coverage and fixed-palm attachment endpoints only; not a complete grip-enclosure metric."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "pass",
+      "measurement": {
+        "real_looks": 19,
+        "paired_view_alpha_checks": 152,
+        "native_palette_tinted_pngs": 1368,
+        "zero_mask_rgb_error": 0,
+        "formula_quantization": "round to nearest 8-bit",
+        "black_density_material_copies": 54
+      },
+      "scope": "All eight views/nine native palette entries for 19 actual looks; other combinations render on demand. Not live acceptance or every Cartesian combination visually inspected."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Not newly qualified by a static attachment/material review."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_applicable",
+      "measurement": {
+        "gallery_resolution": 512,
+        "views": 8,
+        "minimum_gallery_edge_margin_px": 27
+      },
+      "scope": "Full-model gallery framing verified. No native mounted atlas or weapon ready-to-hit motion metric."
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_applicable",
+      "measurement": null,
+      "scope": "No atlas or carrier changes."
+    }
+  ],
+  "media": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_All_Angles_R18.png",
+      "sha256": "fdc4171e4bbad6ac1bb02f235eb5441d0b9ca121c7f52af6bb5ff6eff9c8b517",
+      "bytes": 322071,
+      "downloads_name": "Crusader_All_Angles_R18.png",
+      "dimensions": [
+        1660,
+        970
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_All_Teams_R18.png",
+      "sha256": "0ab55885d0556bbd5ef66275c359223d35277d5b72cf9872cd5bb5b564500eab",
+      "bytes": 294791,
+      "downloads_name": "Crusader_All_Teams_R18.png",
+      "dimensions": [
+        1248,
+        1422
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Crosses_Patterns_R18.png",
+      "sha256": "d9ac69f5351b84c0ca9c7153c06a3406621af354bc2bcc0b7f4fc2192463e1b7",
+      "bytes": 368614,
+      "downloads_name": "Crusader_Crosses_Patterns_R18.png",
+      "dimensions": [
+        1248,
+        1422
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Horse_Coats_R18.png",
+      "sha256": "f35d3764136a7803a4b942caee966c635f99c08d8a321393660edb683470f384",
+      "bytes": 186000,
+      "downloads_name": "Crusader_Horse_Coats_R18.png",
+      "dimensions": [
+        1248,
+        970
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Metal_Fittings_R18.png",
+      "sha256": "c11bdcdd6abe51d44ed229ecf301f879a74144b1ff4d26ce39a15892a37bc93d",
+      "bytes": 104682,
+      "downloads_name": "Crusader_Metal_Fittings_R18.png",
+      "dimensions": [
+        836,
+        970
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Pennant_Prints_R18.png",
+      "sha256": "5d40c930b22ea868c315e241a593ca44ace05b2a38e94285aad64281bcdf09fd",
+      "bytes": 117917,
+      "downloads_name": "Crusader_Pennant_Prints_R18.png",
+      "dimensions": [
+        1398,
+        562
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Shield_Grip_Diagnostics_R18.png",
+      "sha256": "2528055debbb6fe0637482d28ee276049ed3d7185f48e0d969179e674932c600",
+      "bytes": 133906,
+      "downloads_name": "Crusader_Shield_Grip_Diagnostics_R18.png",
+      "dimensions": [
+        1398,
+        562
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Shield_Pennant_Before_After_R18.png",
+      "sha256": "4358b7a44c10f220e0f47fac390d1e2a60f201fa9d4c611d686166ec2be2a7a7",
+      "bytes": 150230,
+      "downloads_name": "Crusader_Shield_Pennant_Before_After_R18.png",
+      "dimensions": [
+        1276,
+        732
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-shield-pennant-r18/review_f/Crusader_Three_Shields_R18.png",
+      "sha256": "0b51e6340dc6d8b0400e5e2fb10cfc6f246ad1a1d2006fc8a910c2f64c284b7b",
+      "bytes": 168755,
+      "downloads_name": "Crusader_Three_Shields_R18.png",
+      "dimensions": [
+        1248,
+        970
+      ],
+      "visually_inspected": true
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "private_modeling_trials": 5,
+  "choice_coverage": {
+    "static_configs": 648,
+    "real_looks_rendered": 19,
+    "teams": 9,
+    "angles": 8,
+    "possible_team_views": 46656,
+    "exhaustive_render": false,
+    "on_demand": true,
+    "horse_coats": [
+      "Bay",
+      "Black",
+      "IronGrey",
+      "Chestnut",
+      "Palomino",
+      "White"
+    ]
+  },
+  "preservation": {
+    "meshes": 102,
+    "matrices": 123,
+    "rigs": 3,
+    "materials": 131,
+    "images": 43
+  },
+  "gallery_qa": {
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1060,
+        "overflow": false,
+        "images": [
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          }
+        ],
+        "controls": [
+          {
+            "id": "cross",
+            "width": 233.109375
+          },
+          {
+            "id": "pattern",
+            "width": 233.125
+          },
+          {
+            "id": "shield",
+            "width": 233.125
+          },
+          {
+            "id": "coat",
+            "width": 233.125
+          },
+          {
+            "id": "finish",
+            "width": 233.125
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "images": [
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          },
+          {
+            "width": 512,
+            "height": 512
+          }
+        ],
+        "controls": [
+          {
+            "id": "cross",
+            "width": 176
+          },
+          {
+            "id": "pattern",
+            "width": 176
+          },
+          {
+            "id": "shield",
+            "width": 176
+          },
+          {
+            "id": "coat",
+            "width": 176
+          },
+          {
+            "id": "finish",
+            "width": 195.609375
+          }
+        ]
+      }
+    ],
+    "selectors": {
+      "cross": 3,
+      "pattern": 3,
+      "shield": 3,
+      "coat": 6,
+      "finish": 2,
+      "teams": 9
+    },
+    "security": {
+      "/../c/crusader_shield_pennant_r18.blend": 404,
+      "/status/000000000000000000000000": 404,
+      "invalid_selection": 400,
+      "foreign_origin": 403
+    },
+    "errors": [],
+    "shield_control_changed_images": true,
+    "horse_control_changed_images": true,
+    "failure_state_visible": true,
+    "screenshots_nonblank": true
+  },
+  "method_change": "Whole-hand ray coverage, independently reopened source preservation, physical print UVs, front-depth paint checks and nonclipping fixed turnarounds; retained failed trials.",
+  "rights": "Inherited private rider; Kenchoo CC BY-NC-SA, Naminoff CC BY. No licensed assets in Git.",
+  "installed": false,
+  "verdict": null,
+  "deferred": [
+    "Author static appearance verdict",
+    "Inherited mount/saddle/barding and upper mail contacts",
+    "Full riding anatomy, grip enclosure and motion/cloth bake",
+    "Mounted atlas and runtime variant selection/install"
+  ]
+}
