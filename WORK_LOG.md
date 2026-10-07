@@ -236,3 +236,13 @@ frames pass source/pose/mask checks; 15,064 PPU ratios checked. Deployment is
 recorded separately after production checks. No game launch or desktop control.
 
 | Sol 2026-10-07 | Border Rider straight rear draw R124 | art/border_rider/candidates/shared_mount/*r124*, review/rear_draw_r124/, review/cape_rear_draw_r124/, own current/checklist/design rows | PROPOSED; complete medium before/after and multi-angle native review; original fist/guards/model/materials preserved, 97 native poses and61 cased-bow poses checked; cape armor278 residual disclosed. Other heights queued, no export/install |
+
+### Sol — Sentinel R67 deployment receipt, 2026-10-07
+
+Installed Units 0.1.48 from f033dc8b: 85% apparent size, exact WALK at live
+Crossbowman base, six forward R53 alternate entries and native axe kill cues.
+All 404 production checks passed before/after installation; 792 unrelated
+compiled methods / 165 types and other installed troop/plugin assets preserved.
+R51/R53 source approvals retained; current native melee/live movement review
+pending. Four supplied strike recordings are copied for listening, not deployed.
+Receipt: art/sentinel/game_ready_r67/install_receipt.json. No game launched.

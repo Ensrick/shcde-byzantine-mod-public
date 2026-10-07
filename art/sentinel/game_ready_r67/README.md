@@ -4,7 +4,7 @@ Author, 2026-10-07: reduce apparent in-game size by 15%; Sentinels must WALK at
 Crossbowman speed; restore the second melee attack; use axe melee-kill sounds;
 review melee animations and verify the approved stats.
 
-Status: candidate prepared and checked; installation receipt will record deployment.
+Status: R67 / 0.1.48 INSTALLED from f033dc8b. All 404 production checks passed before and after installation. [Receipt](install_receipt.json) records deployment, hashes and rollback backup.
 The approved R51 overhead and R53 horizontal source actions remain unchanged.
 Their earlier 3D approvals remain valid; this native playback correction needs
 the author's in-game timing/readability review.
@@ -41,7 +41,7 @@ Validation: 336 actual render pose/mask/source checks; every new crop round trip
 all 15,064 PPU ratios verified; 794 actual-runtime fixture checks; 3,154 roster
 checks; native function fingerprints; compiled preservation comparison. The
 fixture controls the engine boundary and is not a live native movement test.
-Production atlas checks and installation outcome belong in the install receipt.
+Production atlas checks passed before and after install; 792 unrelated compiled methods across 165 types were preserved. The install receipt records the outcome.
 
 Review media: `D:/CodexArtReviews/sentinel_game_ready_r67/` contains
 `melee_chop_native.gif`, `melee_sweep_native.gif`, full decoded temporal sheets,

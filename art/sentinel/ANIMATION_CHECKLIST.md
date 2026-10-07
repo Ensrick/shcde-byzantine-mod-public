@@ -1,9 +1,11 @@
 # Sentinel animation checklist
 
-**Current installation:** R66 / 0.1.47 is installed with seven shield banks and
-R65 deeper colors. All selected approved motions are present; dig/fill uses the
-visible standing placeholder. All 401 offline checks passed; author game
-acceptance remains pending. [Receipt](game_ready_r66/install_receipt.json).
+**Current installation:** R67 / 0.1.48 is installed: 15% smaller across all
+seven shield banks, WALK at live Crossbowman pace, six forward entries for the
+second axe attack, and axe kill cues. The approved R51/R53 source motions and
+R65 colours are retained. All 404 production checks passed; current native
+melee timing and live movement still need author review.
+[Receipt](game_ready_r67/install_receipt.json). Dig/fill remains the visible placeholder.
 
 **Latest sequence (author, 2026-10-07):** preview the seven approved shield variants
 and team colors first ([R62](review/shields_team_r62/README.md)), then prepare the
@@ -39,7 +41,7 @@ Author scope updated 2026-10-05. [Machine-readable queue](ANIMATION_CHECKLIST.js
 | Melee death | Author-approved in 3D | deaths R57 (axe and shield in hand, Hoplite R4) |
 
 All selected motions except the final dig/fill are author-approved in 3D.
-R66 exports those approved versions; live-game acceptance remains separate.
+R67 retains those approved sources; native playback review and live-game acceptance remain separate.
 
 **Excluded by current author instruction:** axe stab, ladder fall, separate backward death.
 
@@ -51,7 +53,7 @@ The bloodless death may be disease-related, but that attribution is **unconfirme
 The existing Pikeman research documents a clean bloodless collapse also used by some melee
 and siege causes. Preserve that finding without treating it as a confirmed disease animation.
 
-Default movement uses walk at Crossbowman speed; approved sprint is for the faster-speed add-on.
+R67 enforces walking at the live Crossbowman base; the approved sprint source is reserved for a separately authorized faster-speed add-on.
 Approved level shot R27 retains separately approved R29 recurve deformation; up/down are R31.
 The carrier sit/rest block reuses the approved R39 relaxed idle; no separate rest motion (author 2026-10-05).
 

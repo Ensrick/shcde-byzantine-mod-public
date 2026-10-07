@@ -1,0 +1,21 @@
+{
+  "installed_roster_version": "0.1.3",
+  "installed_roster_dll_hash_matches": true,
+  "installed_source_snapshot_hashes_match": true,
+  "all_profile_switches_enabled": true,
+  "native_crossbowman_speed_tier": 2,
+  "sentinel_hp": 15000,
+  "arrow_damage_taken": 1000,
+  "bolt_damage_taken": 3000,
+  "melee_light": 14,
+  "melee_heavy": 12,
+  "ranged": "75% ordinary bow; 187.5% vs native crossbowman; 240% vs heavy camel; native cadence",
+  "live_acceptance": "pending author game test",
+  "existing_log_evidence": [
+    "[Info   :Byzantine roster balance] Exact Byzantine stats armed: HP=True, movement=False, default melee=False, arrow/bolt resistance=False; one saved global-ID record per unit, singleplayer only.",
+    "[Info   :Byzantine roster balance] Exact Byzantine stats armed: HP=True, movement=True, default melee=False, arrow/bolt resistance=False; one saved global-ID record per unit, singleplayer only.",
+    "[Info   :Byzantine roster balance] Exact Byzantine stats armed: HP=True, movement=True, default melee=False, arrow/bolt resistance=False; one saved global-ID record per unit, singleplayer only.",
+    "[Info   :Byzantine roster balance] Exact Byzantine stats armed: HP=False, movement=False, default melee=True, arrow/bolt resistance=True; one saved global-ID record per unit, singleplayer only.",
+    "[Info   :Byzantine roster balance] Byzantine roster combat installed: approved HP and combined matrices for eight exact unit identities / ten kits. Sentinel/Rider use the approved lower-damage bow fallback. Recruitment, ammunition/depot, armour economy and final fire attack remain separate routes."
+  ]
+}

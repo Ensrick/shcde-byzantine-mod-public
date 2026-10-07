@@ -1,5 +1,17 @@
 # Sentinel: hand-off to Codex, 2026-10-07
 
+## Current installed correction: R67 / 0.1.48
+
+The author's in-game findings requested 15% smaller sprites, WALK at Crossbowman
+pace, a visible second axe attack and axe kill cues. R67 is installed from
+f033dc8b with 404 production, 794 runtime-fixture and 3,154 roster checks passing.
+792 unrelated compiled methods were preserved. Follow
+[game_ready_r67](game_ready_r67/README.md) and its installation receipt.
+Both source motions retain earlier 3D approvals; native timing/readability and
+live travel remain pending author review. Four supplied axe strike WAVs were
+found and copied for listening; custom nonfatal strikes are not installed yet.
+Dig/fill remains the stationary placeholder. No game was launched.
+
 ## Latest staged integration update
 
 The author superseded the all-at-once hold: preview shields and team colors, then

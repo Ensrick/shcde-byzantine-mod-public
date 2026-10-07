@@ -1,5 +1,22 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.48 (2026-10-07)
+
+- Sentinel R67 shrinks all actions/patterns by 15% through PPU. Exact Sentinels
+  use the native walking condition at the live Crossbowman base speed.
+- Play the approved horizontal axe cut through six forward alternate entries,
+  retaining native attack order, hit counter and damage cadence. R51 primary is
+  preserved for the author's native-timing review.
+- Replace confirmed exact-Sentinel fatal spear cues with native axe kill banks
+  in their newly appended positional records. Existing Hoplite audio hooks and
+  all other voices/reactions remain intact. Four supplied custom strike masters
+  are identified for listening; nonfatal custom strikes are not installed.
+- INSTALLED from f033dc8b: 404 production checks passed before/after install,
+  794 actual-runtime fixture cases and 3,154 roster checks passed. 792 unrelated
+  compiled methods / 165 types and unrelated installed assets were preserved.
+  Author live travel and native melee acceptance remain pending. No game launch.
+  Receipt: art/sentinel/game_ready_r67/install_receipt.json.
+
 ## 0.1.47 (2026-10-07)
 
 - Wire the approved Sentinel R66 sprites to the Archer carrier. Exact tagged
