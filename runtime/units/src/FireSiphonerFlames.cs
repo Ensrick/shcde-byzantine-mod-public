@@ -36,6 +36,7 @@ namespace ByzantineUnits
         private int generation, paintedGeneration;
         private volatile bool disposed, failed;
         private bool firstDraw;
+        private int aimNotes;
         private long releases;
 
         internal FireSiphonerFlames(ManualLogSource log, UnitPlacement placement, string unitsDirectory)
@@ -113,7 +114,7 @@ namespace ByzantineUnits
 
         private static FlameProfile CreateProfile() => new FlameProfile
         {
-            BurstTicks = FireStreamRule.EmitTicks, Speed = 9.65 * 0.75,
+            BurstTicks = FireStreamRule.EmitTicks, Speed = 40.0 / FireStreamRule.TravelTicks, Rise = 0,
             WidthStartPixels = 12, WidthEndPixels = 48, LengthStartPixels = 28, LengthEndPixels = 64,
         };
 
@@ -137,7 +138,7 @@ namespace ByzantineUnits
         private void Draw()
         {
             int epoch = Volatile.Read(ref generation);
-            if (paintedGeneration != epoch) { ClearEmitters(); paintedGeneration = epoch; }
+            if (paintedGeneration != epoch) { ClearEmitters(); paintedGeneration = epoch; aimNotes = 0; }
             long tick = UnitSprites.SimulationTick;
             Release[] queued;
             lock (pendingGate)
@@ -158,6 +159,7 @@ namespace ByzantineUnits
                     emitters.Add(release.Unit, emitter = new Emitter());
                 }
                 emitter.Global = release.Global; emitter.Started = release.Tick; emitter.Captured = false;
+                emitter.AimNoted = false;
                 emitter.Profile.BurstTicks = emittedTicks;
             }
             removed.Clear();
@@ -185,8 +187,27 @@ namespace ByzantineUnits
                 if (!emitter.Captured || (active && hasSocket && socket.Held))
                 {
                     emitter.Nozzle = body.transform.TransformPoint(socket.Offset);
-                    Vector3 axis = body.transform.TransformVector(socket.Axis);
-                    emitter.Axis = new Vector2(axis.x, axis.y); emitter.Captured = true;
+                    // Origin stays attached to approved eight-facing artwork. The separate
+                    // fire effect follows the actual combat ray in the current map rotation.
+                    if (Combat != null && Combat.TryGetAim(pair.Key, emitter.Global, emitter.Started,
+                        out double dx, out double dy, out double slope, out double targetDistance) && MainControls.instance != null && GameMap.instance != null)
+                    {
+                        Vector2 xb = FineBasis(402, 400), yb = FineBasis(400, 402);
+                        Vector3 delta = emitter.Nozzle - body.transform.position - Vector3.up * (30f / 32f);
+                        if (!FireAimRule.Endpoint(dx, dy, slope, FireStreamRule.RangeFine, targetDistance,
+                            xb.x, xb.y, yb.x, yb.y, delta.x, delta.y, out double ax, out double ay))
+                            throw new InvalidDataException("Invalid projected fire ray.");
+                        emitter.Axis = new Vector2((float)ax, (float)ay);
+                        emitter.Guided = true;
+                    }
+                    else
+                    {
+                        // Native fallback has no replaced combat stream. Keep its socket visual.
+                        Vector3 axis = body.transform.TransformVector(socket.Axis);
+                        emitter.Axis = new Vector2(axis.x, axis.y) * (float)(9.65 * .75 / profile.Speed);
+                        emitter.Guided = false;
+                    }
+                    emitter.Captured = true;
                 }
                 if (!body.enabled || !body.gameObject.activeInHierarchy || body.color.a <= 0 || GameMap.instance == null)
                 { emitter.Hide(); continue; }
@@ -227,11 +248,31 @@ namespace ByzantineUnits
                     log.LogInfo("Fire Siphoner flame: first native 2D stream drawn, displayed art slot " + slot +
                         ", global " + emitter.Global + ". Stream combat/occlusion require author QA.");
                 }
+                if (emitter.Guided && !emitter.AimNoted && aimNotes < 8)
+                {
+                    emitter.AimNoted = true; aimNotes++;
+                    log.LogInfo("fire_visual source_global=" + emitter.Global + " slot=" + slot +
+                        " guided=" + emitter.Guided + " range_fine=" + FireStreamRule.RangeFine +
+                        " stop_fine=" + stop.ToString("F2", CultureInfo.InvariantCulture) +
+                        " ray_x=" + emitter.Axis.x.ToString("F4", CultureInfo.InvariantCulture) +
+                        " ray_y=" + emitter.Axis.y.ToString("F4", CultureInfo.InvariantCulture) +
+                        " particles=" + emitter.Samples.Count);
+                }
             }
             foreach (int id in removed) { emitters[id].Dispose(); emitters.Remove(id); }
         }
 
         private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        // Two-tile difference avoids odd/even integer stagger in the native cell mapper.
+        // mapGameTileToTilemapCoord applies the game's actual currentRotation.
+        private static Vector2 FineBasis(int x, int y)
+        {
+            GameMap.instance.mapGameTileToTilemapCoord(400, 400, out int u0, out int v0);
+            GameMap.instance.mapGameTileToTilemapCoord(x, y, out int u1, out int v1);
+            Vector3 a = MainControls.instance.getCellCentre(u0, v0);
+            Vector3 b = MainControls.instance.getCellCentre(u1, v1);
+            return new Vector2((b.x - a.x) / 16f, (b.y - a.y) / 16f);
+        }
         private void ClearEmitters() { foreach (var emitter in emitters.Values) emitter.Dispose(); emitters.Clear(); }
         public void Dispose()
         {
@@ -258,7 +299,7 @@ namespace ByzantineUnits
         {
             internal int Global;
             internal long Started;
-            internal bool Captured;
+            internal bool Captured, Guided, AimNoted;
             internal Vector3 Nozzle;
             internal Vector2 Axis;
             internal SpriteRenderer[] Pool;

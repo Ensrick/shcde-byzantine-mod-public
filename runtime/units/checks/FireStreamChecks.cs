@@ -10,19 +10,19 @@ internal static class FireStreamChecks
 {
     internal static void Check(string game, string units, Action<bool, string> report)
     {
-        bool Hit(double x, double y, int age = 30, double stop = 84, double bottom = 0) =>
+        bool Hit(double x, double y, int age = 30, double stop = 56, double bottom = 0) =>
             FireStreamRule.Hits(x, y, bottom, 100, 100, 30, 1, 0, 0, stop, age);
-        report(FireStreamRule.RangeFine == 84 && FireStreamRule.RangeTiles == 11,
-            "Fire stream: 10.5 tiles / 84 native fine units, separate from the carrier range table");
-        report(!Hit(180, 100, 0) && Hit(180, 100) && !Hit(180, 100, 46),
+        report(FireStreamRule.RangeFine == 56 && FireStreamRule.RangeTiles == 7,
+            "Fire stream: 7 tiles / 56 native fine units, separate from the carrier range table");
+        report(!Hit(148, 100, 0) && Hit(148, 100) && !Hit(148, 100, 46),
             "Fire stream: flame front travels; its tail clears a victim after emission ends");
-        report(Hit(180, 103) && !Hit(180, 116) && !Hit(99, 100),
+        report(Hit(148, 103) && !Hit(148, 116) && !Hit(99, 100),
             "Fire stream: hits its widening line, rejects beside/behind the source");
-        report(!Hit(180, 100, stop: 70) && Hit(160, 100, stop: 70),
+        report(!Hit(148, 100, stop: 40) && Hit(132, 100, stop: 40),
             "Fire stream: obstruction stops contacts behind it, keeps contacts before it");
-        report(!Hit(180, 100, bottom: 80) && !Hit(180, 100, bottom: -80),
+        report(!Hit(148, 100, bottom: 80) && !Hit(148, 100, bottom: -80),
             "Fire stream: a level shot cannot damage a wall-top unit or one far below it");
-        report(FireStreamRule.Hits(180, 100, 80, 100, 100, 30, 1, 0, 1, 84, 30),
+        report(FireStreamRule.Hits(148, 100, 80, 100, 100, 30, 1, 0, 2, 56, 30),
             "Fire stream: elevated aim reaches a victim's body at the matching height");
         int ignition = Enumerable.Range(1, 10000).Count(i => FireStreamRule.Ignites(17, 1234, i));
         report(ignition >= 1700 && ignition <= 2300 && Enumerable.Range(1, 1000).All(i =>
@@ -31,11 +31,11 @@ internal static class FireStreamChecks
         report(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent) == 60 &&
             AuraRule.Scale(AuraRule.Scale(600, FireStreamRule.DamageTakenPercent), 70) == 42,
             "Fire stream: Siphoner takes 10% fire damage, composing with Icon Bearer resistance");
-        report(Enumerable.Range(30, 10000).All(age => FireStreamRule.Hits(180, 100, 0,
-            100, 100, 30, 1, 0, 0, 84, age, int.MaxValue)) && !FireStreamRule.Finished(10000, int.MaxValue),
+        report(Enumerable.Range(30, 10000).All(age => FireStreamRule.Hits(148, 100, 0,
+            100, 100, 30, 1, 0, 0, 56, age, int.MaxValue)) && !FireStreamRule.Finished(10000, int.MaxValue),
             "Fire stream: sustained contact has no burst gaps and continuous lifetime does not overflow");
-        report(FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 84, 1010, 1000) &&
-            !FireStreamRule.Hits(180, 100, 0, 100, 100, 30, 1, 0, 0, 84, 1030, 1000) &&
+        report(FireStreamRule.Hits(148, 100, 0, 100, 100, 30, 1, 0, 0, 56, 1010, 1000) &&
+            !FireStreamRule.Hits(148, 100, 0, 100, 100, 30, 1, 0, 0, 56, 1030, 1000) &&
             FireStreamRule.Finished(1030, 1000), "Fire stream: stop advances the tail and ends it after 30 ticks");
         report(FireStreamRule.DamagePerPulse * 40.0 / FireStreamRule.PulseTicks == 500 &&
             Math.Abs(1800 * 40.0 / FireStreamRule.IgnitionWindowTicks - 500) < 5,
@@ -61,13 +61,13 @@ internal static class FireStreamChecks
             FireStreamRule.ContactDamage(100, false, 75) == 100 &&
             FireStreamRule.ContactDamage(100, true, 0) == 100,
             "Fire stream: exact contact overrides a zero native table value; unscoped burns remain native");
-        report(Math.Abs(FireStreamRule.SpriteScale - .9) < .000001 && 112 * .75 == FireStreamRule.RangeFine,
-            "Fire stream: 10% smaller sprite bounds and exactly 25% shorter contact range");
+        report(Math.Abs(FireStreamRule.SpriteScale - .9) < .000001 && FireStreamRule.RangeFine == 7 * 8,
+            "Fire stream: 10% smaller sprite bounds and seven-tile contact range");
         string melee = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerMelee.cs"));
         string art = File.ReadAllText(Path.Combine(units, "src", "UnitArt.cs"));
         string flames = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerFlames.cs"));
         report(art.Contains("variant.Key == FireSiphonerFlames.Key ? FireStreamRule.SpriteScale : 1f") &&
-            flames.Contains("Speed = 9.65 * 0.75") &&
+            flames.Contains("Speed = 40.0 / FireStreamRule.TravelTicks") && flames.Contains("Combat.TryGetAim(") &&
             flames.Split(new[] {"* FireStreamRule.SpriteScale"}, StringSplitOptions.None).Length == 3,
             "Fire stream: exact identity scale adjusts every sprite and both nozzle coordinates; flame travel also shorter");
         report(melee.Contains("unit.N0000005B = 1;") && melee.Contains("unit.r_AIState == 106 || unit.r_AIState == 107") &&
@@ -84,7 +84,7 @@ internal static class FireStreamChecks
             combat.Contains("(int)args.ProjectileType != 0x22 && (int)args.ProjectileType != 0x24") &&
             combat.Contains("variant.Key != FireSiphonerFlames.Key") && combat.Contains("!GameNetworkAPI.IsMultiplayerGame()"),
             "Fire stream: replaces both unit/ground grenades only for exact live identities in singleplayer");
-        report(hook.Contains("finally { streamVictim = oldVictim; streamGlobal = oldGlobal; streamAmount = oldAmount; }") &&
+        report(hook.Contains("finally { streamVictim = oldVictim; streamGlobal = oldGlobal; streamAmount = oldAmount;") &&
             hook.Contains("unit->r_GlobalId == (uint)streamGlobal") && combat.Contains("burns.ApplyStreamBurn(") &&
             !combat.Contains("r_Hitpoints ="), "Fire stream: scoped exact victim uses native burn routine, never manual health writes");
         report(combat.Contains("b.GroundChecked.Add(tile)") && combat.Contains("obstruction > ground || gap < 0 || gap > 35") &&

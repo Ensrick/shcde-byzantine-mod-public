@@ -60,6 +60,9 @@ namespace ByzantineUnits
         private delegate long BurnDelegate(IntPtr manager, int victim, int player, int half);
         private readonly BurnDelegate burn;
         [ThreadStatic] private static int streamVictim, streamGlobal, streamAmount;
+        [ThreadStatic] private static int streamObservedAmount, streamObservedRoute;
+        internal int LastStreamAmount { get; private set; }
+        internal string LastStreamRoute { get; private set; }
         private readonly ulong manager;
         private readonly ContextHookDelegate callback;
         private readonly HookHandle<X64InlineHook> handle = new HookHandle<X64InlineHook>();
@@ -126,12 +129,19 @@ namespace ByzantineUnits
                 if (id < GameUnitManager.FirstLiveUnitId || id > GameUnitManager.LastLiveUnitId ||
                     !GameUnitManagerAPI.Instance.TryGetUnitById((int)id, out GameUnit* unit) ||
                     (ulong)unit != record + UnitArrayOffset) { aura?.CountBurnRejected(); return; }
-                int scaled = FireStreamRule.ContactDamage(amount,
-                    (int)id == streamVictim && unit->r_GlobalId == (uint)streamGlobal, streamAmount);
+                bool exactStream = (int)id == streamVictim && unit->r_GlobalId == (uint)streamGlobal && streamAmount > 0;
+                int scaled = FireStreamRule.ContactDamage(amount, exactStream, streamAmount);
+                int route = exactStream ? 1 : 0;
                 if (scaled <= 0) return;
                 if (!GameNetworkAPI.IsMultiplayerGame() && placement.IsLiveFireSiphoner((int)id, (int)unit->r_GlobalId, out _))
+                {
                     scaled = AuraRule.Scale(scaled, FireStreamRule.DamageTakenPercent);
+                    route |= 2;
+                }
+                int beforeAura = scaled;
                 aura?.TryScaleBurn((int)id, ref scaled);
+                if (beforeAura != scaled) route |= 4;
+                if (exactStream) { streamObservedAmount = scaled; streamObservedRoute = route; }
                 if (scaled == amount) return;
                 registers->RCX = (uint)scaled;
             }
@@ -151,18 +161,26 @@ namespace ByzantineUnits
         // health bars and cleanup. A scoped override affects only this exact victim's subtraction.
         internal int ApplyStreamBurn(int victim, int global, int player, int amount)
         {
+            LastStreamAmount = 0; LastStreamRoute = "identity_rejected";
             if (disposed || amount <= 0 || !GameUnitManagerAPI.Instance.TryGetUnitById(victim, out GameUnit* unit) ||
                 unit == null || unit->r_GlobalId != (uint)global || unit->r_AliveState != SHCDESE.Interop.Enums.AliveState.IsAlive) return 0;
             uint healthBefore = unit->r_CurrentHealth;
             int oldVictim = streamVictim, oldGlobal = streamGlobal, oldAmount = streamAmount;
+            int oldObserved = streamObservedAmount, oldRoute = streamObservedRoute;
             try
             {
                 streamVictim = victim; streamGlobal = global; streamAmount = amount;
+                streamObservedAmount = streamObservedRoute = 0;
                 burn(new IntPtr(unchecked((long)manager)), victim, player, 0);
+                LastStreamAmount = streamObservedAmount;
+                LastStreamRoute = streamObservedRoute == 0 ? "native_skipped_or_hook_rejected" :
+                    "exact" + ((streamObservedRoute & 2) != 0 ? "+siphoner_resistance" : "") +
+                    ((streamObservedRoute & 4) != 0 ? "+icon_aura" : "");
                 return unit->r_GlobalId == (uint)global && unit->r_CurrentHealth < healthBefore
                     ? checked((int)(healthBefore - unit->r_CurrentHealth)) : 0;
             }
-            finally { streamVictim = oldVictim; streamGlobal = oldGlobal; streamAmount = oldAmount; }
+            finally { streamVictim = oldVictim; streamGlobal = oldGlobal; streamAmount = oldAmount;
+                streamObservedAmount = oldObserved; streamObservedRoute = oldRoute; }
         }
 
         public void Dispose()

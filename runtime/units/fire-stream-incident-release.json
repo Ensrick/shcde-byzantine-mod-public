@@ -1,0 +1,8 @@
+{
+  "version": "0.1.51",
+  "baselineVersion": "0.1.49",
+  "baselineSha256": "A4289025483D1566E725F9FB2E9A06058FC707AC172A5E4558EF78F8D55B140D",
+  "delta": ["FireAimRule.cs", "FireStreamRule.cs", "FireSiphonerCombat.cs", "FireSiphonerFlames.cs", "FireDamageHook.cs"],
+  "reason": "F-04/F-05: shared exact combat/visual ray, seven-tile range and bounded recipient/target HP diagnostics",
+  "customAttackAudio": "withdrawn; unchanged"
+}

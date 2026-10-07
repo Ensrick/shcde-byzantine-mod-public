@@ -1,5 +1,11 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.51 candidate (2026-10-07)
+
+- F-04/F-05: seven-tile range and separate 2D flame projected through the actual target; bounded target/HP/resistance/stop/draw diagnostics. Raw damage and resistance unchanged; no custom attack SFX.
+- Correct zero-emission cancellation before visual sampling. Scoped offline build passes; NOT INSTALLED. Preserve concurrent Sentinel 0.1.50 plan, rebase/audit before install.
+- Incident: runtime/units/FIRE_STREAM_INCIDENT_2026-10-07.md.
+
 ## 0.1.48 (2026-10-07)
 
 - Sentinel R67 shrinks all actions/patterns by 15% through PPU. Exact Sentinels

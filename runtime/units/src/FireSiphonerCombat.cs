@@ -38,7 +38,8 @@ namespace ByzantineUnits
         private UnitTakeDamageByProjectileEventArgs hitFrame;
         private bool disposed, warned;
         private volatile bool clearRequested;
-        private long releases, hits, fires, damageApplied, noDamage;
+        private long releases, hits, fires, damageApplied, noDamage, targetChecks, targetMisses, targetHits, targetHp;
+        private int contactNotes, targetNotes;
         private volatile RenderStop[] renderStops = Array.Empty<RenderStop>();
 
         internal FireSiphonerCombat(ManualLogSource log, UnitPlacement placement, FireDamageHook burns,
@@ -65,12 +66,25 @@ namespace ByzantineUnits
                 GameTimeManagerAPI.Instance.OnTick += tickHandler;
             }
             catch { Dispose(); throw; }
-            log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 10.5-tile flame strip, native burning deaths, " +
+            log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 7-tile flame strip, native burning deaths, " +
                 "continuous held firing, 75 damage per 6-tick contact pulse (500/s), half the original ground-fire windows, 90% fire resistance. Singleplayer.");
         }
 
         private bool Enabled => !disposed && placement.IsReady && !GameNetworkAPI.IsMultiplayerGame();
-        private void Clear() { bursts.Clear(); hitFrame = null; renderStops = Array.Empty<RenderStop>(); }
+        private void Clear()
+        {
+            bursts.Clear(); hitFrame = null; renderStops = Array.Empty<RenderStop>();
+            contactNotes = targetNotes = 0;
+            releases = hits = fires = damageApplied = noDamage = targetChecks = targetMisses = targetHits = targetHp = 0;
+            notedContacts.Clear();
+        }
+        internal bool TryGetAim(int unit, int global, long started, out double dx, out double dy, out double slope, out double distance)
+        {
+            foreach (RenderStop item in renderStops)
+                if (item.Unit == unit && item.Global == global && item.Start == started)
+                { dx = item.Dx; dy = item.Dy; slope = item.Slope; distance = item.Distance; return true; }
+            dx = dy = slope = distance = 0; return false;
+        }
         internal bool TryGetStop(int unit, int global, long started, out double stop)
         {
             foreach (RenderStop item in renderStops)
@@ -105,6 +119,7 @@ namespace ByzantineUnits
                 var burst = new Burst(global, source->r_ControllableForPlayerId | (source->N00000569 << 8), tick,
                     x, y, height, dx / length, dy / length, (args.TargetElevation - height) / length);
                 burst.Target = source->r_RangedAttackTargetUnitId;
+                burst.Distance = Math.Min(length, FireStreamRule.RangeFine);
                 if (burst.Target > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(burst.Target, out GameUnit* target) && target != null)
                     burst.TargetGlobal = target->r_GlobalId;
                 burst.Stop = Trace(burst);
@@ -152,8 +167,15 @@ namespace ByzantineUnits
                     int age = (int)elapsed;
                     if (b.Active)
                     {
-                        if (state != 6 || !KeepFiring(pair.Key, b))
+                        string stopReason = "state_changed";
+                        if (state != 6 || !KeepFiring(pair.Key, b, out stopReason))
                         {
+                            if (targetNotes < 8)
+                            {
+                                targetNotes++;
+                                log.LogInfo("fire_stream_stop source_global=" + b.Global + " target=" + b.Target +
+                                    " target_global=" + b.TargetGlobal + " age=" + age + " state=" + state + " reason=" + stopReason);
+                            }
                             b.Active = false; b.EmittedTicks = age;
                             ReleaseHold(pair.Key, b);
                         }
@@ -167,21 +189,45 @@ namespace ByzantineUnits
                         ref GameUnit unit = ref units[i];
                         int id = i + 1;
                         if (id == pair.Key || unit.r_AliveState != AliveState.IsAlive || unit.r_GlobalId == 0 || unit.r_GlobalId > int.MaxValue) continue;
+                        bool intended = id == b.Target && unit.r_GlobalId == b.TargetGlobal;
+                        if (intended) targetChecks++;
                         if (!FireStreamRule.Hits(unit.r_CurrentWorldPositionX, unit.r_CurrentWorldPositionY,
-                            unit.r_HeightElevation + unit.N0000006A, b.X, b.Y, b.Height, b.Dx, b.Dy, b.Slope, b.Stop, age, b.EmittedTicks)) continue;
+                            unit.r_HeightElevation + unit.N0000006A, b.X, b.Y, b.Height, b.Dx, b.Dy, b.Slope, b.Stop, age, b.EmittedTicks))
+                        {
+                            if (intended) NoteMiss(id, b, age, "geometry/front/range/height");
+                            continue;
+                        }
                         double vx = unit.r_CurrentWorldPositionX - b.X, vy = unit.r_CurrentWorldPositionY - b.Y;
                         double distance = Math.Sqrt(vx * vx + vy * vy), along = vx * b.Dx + vy * b.Dy;
                         // The stream has width: an off-centre victim still needs an unobstructed
                         // ray, so the edge cannot burn through a wall beside the centreline.
                         if (distance < 1 || TraceRay(b.X, b.Y, b.Height, vx / distance, vy / distance,
-                            b.Slope * along / distance, distance) < distance) continue;
+                            b.Slope * along / distance, distance) < distance)
+                        {
+                            if (intended) NoteMiss(id, b, age, "victim-line-of-sight");
+                            continue;
+                        }
+                        uint before = unit.r_CurrentHealth;
                         int applied = burns.ApplyStreamBurn(id, (int)unit.r_GlobalId, b.Player, FireStreamRule.DamagePerPulse);
                         if (applied > 0) { hits++; damageApplied += applied; }
                         else noDamage++;
-                        if (hits + noDamage <= 4)
-                            log.LogInfo("Fire Siphoner direct contact: victim=" + id + ", requested=" +
-                                FireStreamRule.DamagePerPulse + ", verified HP loss=" + applied +
-                                ", native flags=" + ((ushort)unit.N0000019A) + ".");
+                        if (intended && applied > 0) { targetHits++; targetHp += applied; }
+                        // One sample per source/recipient identity, capped to 16 per map.
+                        // No per-pulse audio, disk writes, or unbounded diagnostic history.
+                        long identity = ((long)b.Global << 32) | unit.r_GlobalId;
+                        if (contactNotes < 16 && notedContacts.Add(identity))
+                        {
+                            contactNotes++;
+                            string key = placement.TryReadTag(id, out _, out UnitVariant tagged, out _, out _) ? tagged.Key : "native";
+                            log.LogInfo("fire_contact source_global=" + b.Global + " source_player=" + (b.Player & 255) +
+                                " target=" + b.Target + " target_global=" + b.TargetGlobal + " victim=" + id +
+                                " victim_global=" + unit.r_GlobalId + " victim_key=" + key +
+                                " victim_type=" + (int)unit.r_UnitChimp + " victim_player=" + unit.r_ControllableForPlayerId +
+                                " intended=" + intended + " hp_before=" + before + " hp_after=" + unit.r_CurrentHealth +
+                                " requested=" + FireStreamRule.DamagePerPulse + " hp_removed=" + applied +
+                                " burn_route=" + burns.LastStreamRoute + " applied_amount=" + burns.LastStreamAmount +
+                                " flags=" + ((ushort)unit.N0000019A));
+                        }
                     }
                     IgniteReachedGround(b, age);
                 }
@@ -192,13 +238,36 @@ namespace ByzantineUnits
                 if (tick % 1200 == 0 && releases > 0)
                     log.LogInfo("Fire Siphoner totals: streams=" + releases + ", verified damaging contacts=" + hits +
                         ", HP removed=" + damageApplied + ", contacts without HP loss=" + noDamage +
-                        ", successful ground-fire calls=" + fires + ".");
+                        ", successful ground-fire calls=" + fires + ", intended checks=" + targetChecks +
+                        ", intended misses=" + targetMisses + ", intended hits=" + targetHits + ", intended HP=" + targetHp + ".");
             }
             catch (Exception ex) { Clear(); Warn("Stream tick failed; active bursts cleared.", ex); }
         }
 
-        private bool KeepFiring(int id, Burst b)
+        private readonly HashSet<long> notedContacts = new HashSet<long>();
+        private void NoteMiss(int id, Burst b, int age, string reason)
         {
+            targetMisses++;
+            if (targetNotes >= 8 || !b.Active || age < FireStreamRule.TravelTicks || b.MissNoted) return;
+            targetNotes++; b.MissNoted = true;
+            string details = "";
+            if (GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* target) && target != null && target->r_GlobalId == b.TargetGlobal)
+            {
+                double vx = target->r_CurrentWorldPositionX - b.X, vy = target->r_CurrentWorldPositionY - b.Y;
+                double along = vx * b.Dx + vy * b.Dy;
+                details = " along=" + along.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) +
+                    " across=" + Math.Abs(vx * b.Dy - vy * b.Dx).ToString("F2", System.Globalization.CultureInfo.InvariantCulture) +
+                    " ray_height=" + (b.Height + b.Slope * along).ToString("F2", System.Globalization.CultureInfo.InvariantCulture) +
+                    " victim_bottom=" + (target->r_HeightElevation + target->N0000006A) + " victim_hp=" + target->r_CurrentHealth;
+            }
+            log.LogInfo("fire_target_miss source_global=" + b.Global + " target=" + id +
+                " target_global=" + b.TargetGlobal + " age=" + age + " stop=" + b.Stop.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) +
+                " reason=" + reason + details);
+        }
+
+        private bool KeepFiring(int id, Burst b, out string reason)
+        {
+            reason = "identity/order/position_changed";
             if (!GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* source) || source == null ||
                 source->r_RangedAttackTargetUnitId != b.Target ||
                 (source->r_ControllableForPlayerId | (source->N00000569 << 8)) != b.Player ||
@@ -213,9 +282,10 @@ namespace ByzantineUnits
             }
             else if (b.Target != -1) return false;
             double dx = tx - b.X, dy = ty - b.Y, distance = Math.Sqrt(dx * dx + dy * dy);
-            if (distance < 1 || distance > FireStreamRule.RangeFine) return false;
+            if (distance < 1 || distance > FireStreamRule.RangeFine) { reason = "target_out_of_range"; return false; }
             b.Dx = dx / distance; b.Dy = dy / distance; b.Slope = (th - b.Height) / distance;
-            if (Trace(b) + 1 < distance) return false;
+            b.Distance = distance;
+            if (Trace(b) + 1 < distance) { reason = "target_obstructed"; return false; }
             // Counter 2/3 produces native phases 20/21: safely past the one-shot
             // release at phase 19, still inside the approved aim-held art.
             source->r_AnimationTimer = FireStreamRule.HoldCounter;
@@ -288,12 +358,12 @@ namespace ByzantineUnits
             internal readonly int Global, Player;
             internal readonly long Start;
             internal readonly double X, Y, Height;
-            internal double Dx, Dy, Slope;
+            internal double Dx, Dy, Slope, Distance;
             internal double Stop;
             internal int LastPulse = -1, Fires;
             internal int Target, EmittedTicks = int.MaxValue;
             internal uint TargetGlobal;
-            internal bool Active = true;
+            internal bool Active = true, MissNoted;
             internal long GroundWindow = -1;
             internal readonly HashSet<int> GroundChecked = new HashSet<int>();
             internal Burst(int global, int player, long start, double x, double y, double height, double dx, double dy, double slope)
@@ -303,10 +373,10 @@ namespace ByzantineUnits
         {
             internal readonly int Unit, Global;
             internal readonly long Start;
-            internal readonly double Stop;
+            internal readonly double Stop, Dx, Dy, Slope, Distance;
             internal readonly int EmittedTicks;
             internal RenderStop(int unit, Burst b)
-            { Unit = unit; Global = b.Global; Start = b.Start; Stop = b.Stop; EmittedTicks = b.EmittedTicks; }
+            { Unit = unit; Global = b.Global; Start = b.Start; Stop = b.Stop; EmittedTicks = b.EmittedTicks; Dx = b.Dx; Dy = b.Dy; Slope = b.Slope; Distance = b.Distance; }
         }
     }
 }

@@ -5,8 +5,8 @@ namespace ByzantineUnits
     // Native fine-world coordinates (8 per map tile), not Unity coordinates.
     public static class FireStreamRule
     {
-        // Native search accepts whole tiles; exact distance/contact remains 10.5 tiles.
-        public const int RangeTiles = 11, RangeFine = 84;
+        // Short-range candidate: same bound for acquisition, contact and visuals.
+        public const int RangeTiles = 7, RangeFine = 56;
         public const float SpriteScale = 0.9f;
         public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 6;
         // The old three-contact burst was about 1,800 damage per 143-tick action.
@@ -19,7 +19,7 @@ namespace ByzantineUnits
             exactContact && contactAmount > 0 ? contactAmount : nativeAmount;
         public static double Front(int age) => Math.Min(RangeFine, Math.Max(0, age) * (double)RangeFine / TravelTicks);
         public static double Tail(int age, int emittedTicks = EmitTicks) => Math.Max(0L, (long)age - emittedTicks) * (double)RangeFine / TravelTicks;
-        public static bool Finished(long age, int emittedTicks) => age < 0 || age >= (long)emittedTicks + TravelTicks;
+        public static bool Finished(long age, int emittedTicks) => emittedTicks <= 0 || age < 0 || age >= (long)emittedTicks + TravelTicks;
         // One of every two original-cadence windows may create ground fire. This
         // halves the old opportunities without multiplying rolls by particle rate.
         public static bool IgnitionWindowEnabled(int global, long window) =>
