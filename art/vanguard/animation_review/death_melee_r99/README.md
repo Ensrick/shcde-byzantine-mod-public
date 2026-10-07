@@ -3,7 +3,7 @@
 Author, 2026-10-05 (for the deaths): "We'll need a javelin in hand version with the same motion for when he dies while
 having 3 javelins because the third is always in hand. He also holds them with the shield hand." Kit javelin3
 (art/vanguard/gear/kits.py): javelin in the right hand, spares B and C in the shield hand, sword sheathed. Built on the
-R98 straps scene (approved 2026-10-06, then its two boot-toe fixes, so the boots match R98), as R97 was built on R95/R96.
+R98 straps scene (approved 2026-10-06, then its boot-toe and ankle fixes, so the feet match R98), as R97 was built on R95/R96.
 
 ## Motion
 
@@ -26,7 +26,7 @@ blood and scabbard are unchanged. Spare and javelin meshes are checked against R
   throws paired in one world (18 pairings) so javelin and spares also collide; the first pairing with no surface
   intersection with the body, the shield or each other, at every whole frame and every native sprite frame, is used
   (`manifest.json` `throw_scan`, `pair_scan`). Result: the javelin thrown forward and a little to his right at 2.2 m/s
-  (75 deg forward of his right), the spares dropped straight back past his legs at 1.5 m/s. The chosen trajectories are
+  (75 deg forward of his right), the spares dropped back past his legs at 1.1 m/s (105 deg back from his left). The chosen trajectories are
   saved with the scene (`equipment_trajectory.json` in the output folder).
 - One floor clamp (props at least 1 mm above the floor) for the scan and the baked keys.
 - Sheathed sword follows R98's floor-fitted scabbard copy (R97 method).
@@ -50,7 +50,7 @@ blood and scabbard are unchanged. Spare and javelin meshes are checked against R
 
 ## Checks (saved_checks.json, preservation.json)
 
-Same motion as R98 (above); floor minimum 1.0 mm over 169 half-frame samples; finger error 0; corpse hold 4.8e-7. No
+Same motion as R98 (above); floor minimum 1.5 mm over 169 half-frame samples; finger error 0; corpse hold 4.2e-7. No
 surface intersections of javelin, spares or shield with torso, helmet, legs, feet, arms or each other at native phases
 from frame 7; before that only the shafts inside the gripping fists. Sheathed-sword contacts reported, not gated.
 Original meshes/materials/images/hierarchy and native rest rig equal R90. Not a continuous-collision certificate.

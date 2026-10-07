@@ -1,14 +1,14 @@
 {
   "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r99\\vanguard_melee_death_r99.blend",
-  "sha256": "41a3d6045f0de19b620f11e1c5bed3f1ee16c8d32815293a6444288bba26e603",
+  "sha256": "0a475ee59df766c699075fee0702728c9cfde0ff03963d8ab6c64a88c23bca10",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R99_Javelin3_Melee_Death",
   "kit": "javelin3",
   "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
-  "source_sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
+  "source_sha256": "2281cc9f383510c8b325b4d196d4093f0d377e0a0cd971abed1c9eaadd2ad53e",
   "approved_motion": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
-    "sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
+    "sha256": "2281cc9f383510c8b325b4d196d4093f0d377e0a0cd971abed1c9eaadd2ad53e",
     "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
     "note": "R98 straps approved 2026-10-06 at 8d508c01; this is its boot-toe fix scene"
   },
@@ -56,7 +56,7 @@
     "hand_r": 44.99999100695533
   },
   "fit_check": {
-    "hand_r_world_vs_r85_m": 0.04673802808710107,
+    "hand_r_world_vs_r85_m": 0.04673806008809868,
     "hand_l_local_rotation_vs_r85_deg": 0.08846931922527276
   },
   "equipment_method": "R98 shield (strapped, then dropped) unchanged. New Blender 4.4 Bullet drops for the javelin (to his right) and spares B/C (to his left): following the hand over frames 2-4 with the throw (4 deg outward tip, outward speed) added over the last frame, free from 4 (R98 release), at 4x time resolution (20 substeps per quarter frame, 100 iterations), against the floor, R98's shield path as an animated mesh collider and his body as one kinematic convex hull per bone (fist and forearm excepted for the shafts they hold); spares collide with each other. Throws chosen in two passes: each candidate alone (own collision group), then the best javelin and spare throws paired in one world (each pairing its own group), keeping the first pairing with no surface intersection with the baked body, the shield or each other. No post-impact settle (a round javelin has no flat side). Spares tip together about the R85 fist centre, top away from the helmet, 25 deg by frame 3; low spin damping; no settle. Sheathed sword follows R98 scabbard copy.",
@@ -70,20 +70,20 @@
     "javelin1": {
       "angle_back_deg": -90,
       "speed_mps": 2.6,
-      "hits": 0,
+      "hits": 173,
       "rise_m": 0.0
     },
     "javelin2": {
       "angle_back_deg": -75,
       "speed_mps": 2.2,
-      "hits": 693,
+      "hits": 0,
       "rise_m": 0.0
     },
     "spares0": {
       "angle_back_deg": 60,
       "speed_mps": 1.1,
-      "hits": 30,
-      "rise_m": 0.004
+      "hits": 214,
+      "rise_m": 0.003
     },
     "spares1": {
       "angle_back_deg": 90,
@@ -94,85 +94,85 @@
     "spares2": {
       "angle_back_deg": 120,
       "speed_mps": 0.8,
-      "hits": 1087,
-      "rise_m": 0.025
+      "hits": 0,
+      "rise_m": 0.0
     },
     "spares3": {
       "angle_back_deg": 60,
       "speed_mps": 0.6,
-      "hits": 502,
+      "hits": 678,
       "rise_m": 0.0
     },
     "spares4": {
       "angle_back_deg": 90,
       "speed_mps": 0.6,
-      "hits": 118,
+      "hits": 0,
       "rise_m": 0.0
     },
     "spares5": {
       "angle_back_deg": 30,
       "speed_mps": 0.8,
-      "hits": 3643,
-      "rise_m": 0.002
+      "hits": 1752,
+      "rise_m": 0.001
     },
     "spares6": {
       "angle_back_deg": 45,
       "speed_mps": 1.5,
-      "hits": 43,
-      "rise_m": 0.005
+      "hits": 316,
+      "rise_m": 0.166
     },
     "spares7": {
       "angle_back_deg": 90,
       "speed_mps": 0.3,
-      "hits": 938,
+      "hits": 132,
       "rise_m": 0.0
     },
     "spares8": {
       "angle_back_deg": 75,
       "speed_mps": 1.1,
-      "hits": 500,
+      "hits": 223,
       "rise_m": 0.0
     },
     "spares9": {
       "angle_back_deg": 105,
       "speed_mps": 1.1,
-      "hits": 192,
+      "hits": 0,
       "rise_m": 0.0
     },
     "spares10": {
       "angle_back_deg": 90,
       "speed_mps": 1.5,
       "hits": 0,
-      "rise_m": 0.0
+      "rise_m": 0.008
     },
     "spares11": {
       "angle_back_deg": 60,
       "speed_mps": 1.5,
-      "hits": 563,
-      "rise_m": 0.009
+      "hits": 315,
+      "rise_m": 0.008
     },
     "spares12": {
       "angle_back_deg": 120,
       "speed_mps": 1.2,
-      "hits": 200,
+      "hits": 0,
       "rise_m": 0.0
     },
     "spares13": {
       "angle_back_deg": 135,
       "speed_mps": 1.0,
-      "hits": 284,
+      "hits": 0,
       "rise_m": 0.0
     },
     "spares14": {
       "angle_back_deg": 75,
       "speed_mps": 0.8,
-      "hits": 773,
+      "hits": 69,
       "rise_m": 0.0
     },
     "spares15": {
       "angle_back_deg": 150,
       "speed_mps": 0.8,
-      "hits": 0,
+      "hits": 48,
       "rise_m": 0.0
     }
   },
@@ -180,117 +180,117 @@
     "pair0_0": {
       "javelin": "javelin0",
       "spares": "spares1",
-      "hits": 1801,
-      "rise_m": 0.0
+      "hits": 160,
+      "rise_m": 7.165
     },
     "pair0_1": {
       "javelin": "javelin0",
-      "spares": "spares10",
-      "hits": 170,
+      "spares": "spares2",
+      "hits": 937,
       "rise_m": 0.0
     },
     "pair0_2": {
       "javelin": "javelin0",
-      "spares": "spares15",
-      "hits": 28,
-      "rise_m": 0.0
+      "spares": "spares4",
+      "hits": 135,
+      "rise_m": 0.233
     },
     "pair0_3": {
       "javelin": "javelin0",
-      "spares": "spares0",
-      "hits": 995,
-      "rise_m": 17.037
+      "spares": "spares9",
+      "hits": 993,
+      "rise_m": 0.0
     },
     "pair0_4": {
       "javelin": "javelin0",
-      "spares": "spares6",
-      "hits": 1874,
-      "rise_m": 0.004
+      "spares": "spares10",
+      "hits": 513,
+      "rise_m": 0.0
     },
     "pair0_5": {
       "javelin": "javelin0",
-      "spares": "spares4",
-      "hits": 1291,
-      "rise_m": 0.732
+      "spares": "spares12",
+      "hits": 450,
+      "rise_m": 0.0
     },
     "pair1_0": {
+      "javelin": "javelin2",
+      "spares": "spares1",
+      "hits": 65,
+      "rise_m": 0.0
+    },
+    "pair1_1": {
+      "javelin": "javelin2",
+      "spares": "spares2",
+      "hits": 28,
+      "rise_m": 0.0
+    },
+    "pair1_2": {
+      "javelin": "javelin2",
+      "spares": "spares4",
+      "hits": 418,
+      "rise_m": 0.0
+    },
+    "pair1_3": {
+      "javelin": "javelin2",
+      "spares": "spares9",
+      "hits": 0,
+      "rise_m": 0.0
+    },
+    "pair1_4": {
+      "javelin": "javelin2",
+      "spares": "spares10",
+      "hits": 50,
+      "rise_m": 0.0
+    },
+    "pair1_5": {
+      "javelin": "javelin2",
+      "spares": "spares12",
+      "hits": 8,
+      "rise_m": 0.0
+    },
+    "pair2_0": {
       "javelin": "javelin1",
       "spares": "spares1",
       "hits": 72,
       "rise_m": 0.0
     },
-    "pair1_1": {
-      "javelin": "javelin1",
-      "spares": "spares10",
-      "hits": 144,
-      "rise_m": 0.0
-    },
-    "pair1_2": {
-      "javelin": "javelin1",
-      "spares": "spares15",
-      "hits": 2349,
-      "rise_m": 0.0
-    },
-    "pair1_3": {
-      "javelin": "javelin1",
-      "spares": "spares0",
-      "hits": 512,
-      "rise_m": 0.021
-    },
-    "pair1_4": {
-      "javelin": "javelin1",
-      "spares": "spares6",
-      "hits": 39,
-      "rise_m": 0.012
-    },
-    "pair1_5": {
-      "javelin": "javelin1",
-      "spares": "spares4",
-      "hits": 80,
-      "rise_m": 0.0
-    },
-    "pair2_0": {
-      "javelin": "javelin2",
-      "spares": "spares1",
-      "hits": 241,
-      "rise_m": 0.0
-    },
     "pair2_1": {
-      "javelin": "javelin2",
-      "spares": "spares10",
+      "javelin": "javelin1",
+      "spares": "spares2",
       "hits": 0,
       "rise_m": 0.0
     },
     "pair2_2": {
-      "javelin": "javelin2",
-      "spares": "spares15",
-      "hits": 756,
-      "rise_m": 0.298
+      "javelin": "javelin1",
+      "spares": "spares4",
+      "hits": 0,
+      "rise_m": 0.0
     },
     "pair2_3": {
-      "javelin": "javelin2",
-      "spares": "spares0",
-      "hits": 664,
-      "rise_m": 0.009
+      "javelin": "javelin1",
+      "spares": "spares9",
+      "hits": 26,
+      "rise_m": 0.0
     },
     "pair2_4": {
-      "javelin": "javelin2",
-      "spares": "spares6",
-      "hits": 409,
-      "rise_m": 0.005
+      "javelin": "javelin1",
+      "spares": "spares10",
+      "hits": 0,
+      "rise_m": 0.0
     },
     "pair2_5": {
-      "javelin": "javelin2",
-      "spares": "spares4",
-      "hits": 12,
+      "javelin": "javelin1",
+      "spares": "spares12",
+      "hits": 1259,
       "rise_m": 0.0
     }
   },
-  "pair": "pair2_1",
+  "pair": "pair1_3",
   "scan_record": "this build",
   "body_hull_vertices": {
     "pelvis": 138,
-    "spine_01": 876,
+    "spine_01": 878,
     "spine_02": 107,
     "spine_03": 104,
     "neck_01": 868,
@@ -304,13 +304,13 @@
     "lowerarm_r": 1096,
     "hand_r": 1086,
     "thigh_l": 621,
-    "calf_l": 778,
-    "foot_l": 234,
+    "calf_l": 808,
+    "foot_l": 202,
     "ball_l": 66,
-    "thigh_r": 536,
-    "calf_r": 782,
-    "foot_r": 230,
-    "ball_r": 65
+    "thigh_r": 537,
+    "calf_r": 783,
+    "foot_r": 226,
+    "ball_r": 67
   },
   "throws": {
     "javelin": {
@@ -318,18 +318,18 @@
       "angle_back_from_right_deg": -75,
       "speed_mps": 2.2,
       "direction": [
-        -0.2359328269958496,
-        -0.9717694520950317,
+        -0.25853613018989563,
+        -0.9660016298294067,
         0.0
       ]
     },
     "spares": {
-      "name": "spares10",
-      "angle_back_from_left_deg": 90,
-      "speed_mps": 1.5,
+      "name": "spares9",
+      "angle_back_from_left_deg": 105,
+      "speed_mps": 1.1,
       "direction": [
-        -0.02361886017024517,
-        0.999721109867096,
+        -0.2591020166873932,
+        0.9658499956130981,
         0.0
       ]
     }
@@ -364,8 +364,8 @@
   },
   "prop_release_frame": 4,
   "prop_floor_max_lift_m": {
-    "javelin": 2.4402514100074768e-05,
-    "spare_b": 0.0017753317952156067,
+    "javelin": 0.0,
+    "spare_b": 0.0,
     "spare_c": 0.0
   },
   "equipment_settle": {},
