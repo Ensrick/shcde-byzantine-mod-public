@@ -57,3 +57,13 @@ See horse_scale_r17/manifest.json for the fixed-camera reviewed media.
 The verdict does not clear mount/saddle/barding contacts, riding motion,
 sprite export or installation. R18 keeps these proportions while revising
 shield/pennant attachments and adding the shared horse-coat review options.
+
+## Larger Kite Shields R20, 2026-10-06
+
+State: 3D-APPROVED, shown static enlarged kite and triangular kite size only.
+Author: "Excellent. Now let's begin animation. Start with mounting and dismounting"
+Candidate: `239ae098298d9676c792b18b07038159eee8f26a`.
+Packed scene SHA-256: `e7a82193ef3f1b672d7eb912bbe6211fdd5f874dfb33cee06212c5700e830f9e`.
+See kite_scale_r20/manifest.json for the exact fixed-camera review evidence.
+This does not clear inherited saddle/garment contacts, mounted motion, sprites
+or installation. R21 starts mounting/dismounting as a separate proposed action.

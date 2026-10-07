@@ -1,6 +1,6 @@
 {
   "schema": "byzantine_review_manifest/1",
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "renderer": "cycles-atlas",
   "author_facing": true,
   "baseline_commit": "4fde3ecf7095b0d48afd8f3f1a093f871ee4f63f",
@@ -261,7 +261,12 @@
     }
   ],
   "rounds_on_same_defect": 1,
-  "verdict": null,
+  "verdict": {
+    "date": "2026-10-06",
+    "author": "Excellent. Now let's begin animation. Start with mounting and dismounting",
+    "candidate_commit": "239ae098298d9676c792b18b07038159eee8f26a",
+    "scope": "Shown static enlarged kite and triangular kite size only; full mounted contacts/motion, sprites and installation remain pending"
+  },
   "protected": "Heater, original R18 data, arms/fingers, mount/tack, cloth, materials and all cosmetic choices",
   "review_coverage": "Three Templar/team-on-white shield looks x 8 views x 9 native colours; other looks render on demand.",
   "diagnostic": "Initial 3 um seat gate rejected 7.6 um float32 world/local residual; geometry unchanged, 25 um precision bound with 1 mm bad fixture.",
