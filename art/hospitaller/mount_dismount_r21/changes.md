@@ -1,0 +1,5 @@
+- PROPOSED: complete 144-frame/24fps mount and supported reverse dismount; R20 sizes, cosmetics and mounted endpoint retained.
+- Longsword remains sheathed; stored front-left shield and right-side lance are taken after seating and returned before stepping down.
+- 287 half-frame samples: all three board/body crossings zero, chain gaps zero, mounted body endpoint error 3.24 micrometres, lance palm/axis error 0.294 mm.
+- Wrist-axis maxima 7.27/16.52 degrees; largest world turn 33.83 degrees/frame. These are diagnostics, not anatomical certification.
+- Four production-lit/native-red review angles per action; native cloth, storage hardware, full mounted contacts, game timing and author approval remain pending. No install.

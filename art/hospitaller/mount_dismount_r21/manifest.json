@@ -1,0 +1,396 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "239ae098298d9676c792b18b07038159eee8f26a",
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/build.py",
+      "sha256": "d61907b9aca3a5983c3089a16921e46b881415e94e2bc738ca6424afbbb99266",
+      "bytes": 27143
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/changes.md",
+      "sha256": "389b585cff21b0a6d15f8a423dba2db577820a02540eacdf72771eba3e7c38e1",
+      "bytes": 727
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/clearance_probe.py",
+      "sha256": "a1d68d3eb38b24350333792460adaf03d39785896e36e7ab971dc1d214090ca4",
+      "bytes": 2421
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/compose.py",
+      "sha256": "d7754e38696285c7b0ba8a90f1a2a848c96933bff780b46b6bdeb09e06aecb64",
+      "bytes": 5014
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/DESIGN.md",
+      "sha256": "42668862e61ccb1e79d52858244fb77c3aa91f4eebbf4d24135c2c0298a5c7a2",
+      "bytes": 1888
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/inspect_media.py",
+      "sha256": "d3e4b0d868f687942329ab9da5714c077aa764c2e9a14db1018939d8511d5596",
+      "bytes": 2279
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/inventory.py",
+      "sha256": "ba51b04d6032ee19a7b77f63ad00c778be994d9105c4c3f4b8c2bcb545c7e3c9",
+      "bytes": 2167
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/probe.py",
+      "sha256": "2206b4f2c579c8ed0c6bdc2159e448d1109780ab10b4caa34fb284b5b01e8c45",
+      "bytes": 1627
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/README.md",
+      "sha256": "1c3e9c2ab64bdfbb737c02205e808d973884a5578b511725fb8d26dd422ebed7",
+      "bytes": 6645
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/record.py",
+      "sha256": "f9cc000e8933ea05ccb22e15f28e2286d96a92821d9c7826a03d0c76c208cc9e",
+      "bytes": 9069
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/render.py",
+      "sha256": "8077d81f6499b1093ec060384b6004133c591986303db668d16229380e93a4d6",
+      "bytes": 4997
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/rotations.py",
+      "sha256": "693c992456500a65a9e5028a244c3e2de5458418e250a9439cd056a03e27cedf",
+      "bytes": 1838
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_dismount_r21/verify.py",
+      "sha256": "5e7986b12033e2e9a732142369607792243da676143b6289b2cabbe98b394abd",
+      "bytes": 11460
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+      "bytes": 10258
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/common.py",
+      "sha256": "9c7b554514a5de45b1d2d7a00de26cb31192cf08a8a75ed7fc91a9dd297d0050",
+      "bytes": 2568
+    },
+    {
+      "path_base": "private_source",
+      "path": "r20/crusader_kites_r20.blend",
+      "sha256": "e7a82193ef3f1b672d7eb912bbe6211fdd5f874dfb33cee06212c5700e830f9e"
+    },
+    {
+      "path_base": "private_candidate",
+      "path": "crusader_mount_r21.blend",
+      "sha256": "21cfd4c334234fe9a8dedd61cfafb9a98e64eded0a614f29966447b4a791cdc3"
+    },
+    {
+      "path_base": "private_candidate",
+      "path": "crusader_dismount_r21.blend",
+      "sha256": "76670268b435aeca77f5f15e2695ef59a1e33c9c04a22062b92a84f329c41c33"
+    },
+    {
+      "path_base": "private_palette",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    },
+    {
+      "path_base": "private_reference",
+      "path": "wsu-beginning-horsemanship.pdf",
+      "sha256": "0ebe600200c8c7e41b80e1a17617db0471cbaffba09c892bf4a998bab66fb5f2"
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "cycles_samples": 16,
+    "device": "CUDA",
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0
+  },
+  "action": {
+    "frames": [
+      1,
+      144
+    ],
+    "fps": 24,
+    "choreography": "Left-stirrup ascent, right leg over croup, seat, shield, lance; supported reverse dismount",
+    "appearance": {
+      "cross": "templar",
+      "pattern": "team_on_white",
+      "shield": "cataphract_kite_no_boss",
+      "coat": "Bay",
+      "finish": "gold",
+      "ornaments": true
+    }
+  },
+  "reference": {
+    "author": "Jennifer Leach, WSU Extension",
+    "title": "Beginning Horsemanship",
+    "pages": "37-38",
+    "figures": "43-46",
+    "url": "https://s3.wp.wsu.edu/uploads/sites/2050/2023/01/em4842e-Beginning-Horsemanship.pdf",
+    "use": "Both pages visually inspected; custom reference-guided motion, no donor clip or reference redistribution"
+  },
+  "gates": [
+    {
+      "name": "Source Preservation",
+      "status": "pass",
+      "measured": {
+        "source_meshes": 129,
+        "unchanged_source_meshes": 127,
+        "intentional_garment_rebinding": [
+          "R14 | fitted back cape",
+          "R14 | fitted shoulder mantle"
+        ],
+        "rest_rig_exact": true,
+        "packed_images_exact": 47,
+        "coverage": "Mesh coordinates/topology/UV/weights/selected attributes/rest rig/packed image bytes; not semantic material network validation"
+      }
+    },
+    {
+      "name": "Prop and garment intersections (crossings)",
+      "status": "partial",
+      "shield_body_pairs_max": 0,
+      "shield_status": "pass",
+      "samples_per_board": 287,
+      "shapes": 3,
+      "scope": "Board/body triangles only; twelve selected-board/horse phases. Cloth/self/body/tack, lance/body and containment pending"
+    },
+    {
+      "name": "Ground clearance",
+      "status": "partial",
+      "lance_min_z_m": 0.01086311787366867,
+      "sheath_min_sampled_z_m": 0.10428601503372192,
+      "grounded_sole_min_z_m": {
+        "Left": 0.00088407943258062,
+        "Right": 0.00015808276657480747
+      },
+      "scope": "Sampled surfaces, not all equipment at every frame"
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "partial",
+      "axis_max_degrees": {
+        "Left": 7.2709242016807485,
+        "Right": 16.52371658349991
+      },
+      "scope": "Longitudinal axis diagnostic only; not calibrated flexion/ulnar/radial limits or enclosure"
+    },
+    {
+      "name": "Bone integrity",
+      "status": "partial",
+      "max_scale_error": 3.5762786865234375e-07,
+      "selected_chain_connection_error_m": 0.0,
+      "rest_rig_exact": true
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "partial",
+      "scope": "Fixed native chains and visual study; no calibrated mounting-specific direction gate"
+    },
+    {
+      "name": "Mesh strain",
+      "status": "pending"
+    },
+    {
+      "name": "Joint limits",
+      "status": "pending"
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "partial",
+      "max_half_frame_turn_deg": 16.914147271930762,
+      "max_full_frame_turn_deg": 33.82816477026729,
+      "scope": "World angular diagnostics, not a motion-quality pass"
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_applicable",
+      "reason": "Finite transfers, not loops"
+    },
+    {
+      "name": "Balance",
+      "status": "pending"
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "pending"
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "partial",
+      "palette_index": 1,
+      "palette_sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "scope": "Paired alpha/protected-mask pixels exact and native tint applied; no new all-team/all-pattern review"
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "pending",
+      "reason": "Materials unchanged; no native-size metal-region check in this case"
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "pending"
+    },
+    {
+      "name": "Frame budget",
+      "status": "pending",
+      "reason": "No game event mapping yet"
+    },
+    {
+      "name": "Lance palm socket",
+      "status": "pass",
+      "maximum_axis_distance_m": 0.0002940391069342492,
+      "threshold_m": 0.001,
+      "scope": "Calibrated palm point to shaft axis, not finger enclosure"
+    },
+    {
+      "name": "Mounted endpoint",
+      "status": "pass",
+      "bone_position_error_m": 2.9598972840154496e-06,
+      "body_mesh_error_m": 3.236889284350603e-06,
+      "threshold_m": 2e-05
+    },
+    {
+      "name": "Left ankle plant",
+      "status": "pass",
+      "maximum_error_m": 1.5433949190933422e-05,
+      "threshold_m": 2e-05
+    },
+    {
+      "name": "Complete reversal",
+      "status": "pass",
+      "measured": {
+        "candidate_sha256": "76670268b435aeca77f5f15e2695ef59a1e33c9c04a22062b92a84f329c41c33",
+        "sample_count": 287,
+        "matrix_and_shape_time_max_error": 1.1920928955078125e-07
+      },
+      "scope": "All native bones, transferred prop matrices and skirt key time at 287 matching samples"
+    },
+    {
+      "name": "Unobstructed shoulder-to-hand visual proof",
+      "status": "pending",
+      "reason": "Author requested the current draft before further work; no additional diagnostic render started"
+    },
+    {
+      "name": "Native cloth, full mounted contacts and author acceptance",
+      "status": "pending"
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R21.gif",
+      "sha256": "ee2538b6b52e6db322e06a39d082d109610199f70b873c34428bb4d67f631769",
+      "bytes": 3946468,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Rear_Right_R21.gif",
+      "sha256": "3853f2fc5eb30bce234838c6be9864858c31d0c8440acd2d3be0b039ca218dd5",
+      "bytes": 3999726,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_Phases_R21.png",
+      "sha256": "9037ddde3fc98dd1d35050a231afc07533be393996c639a5238dd9bb1dc4a7e3",
+      "bytes": 1429933,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Dismount_R21.gif",
+      "sha256": "b2b8ade14df680399848d42507be83d4e71cbfcd7f55a35b540b7a871b82e841",
+      "bytes": 3949498,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Dismount_Rear_Right_R21.gif",
+      "sha256": "c1e4045c2a9e896bc013d481861680232af9cd63dcf1d889b0fef92c4b4a7b72",
+      "bytes": 4000440,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Dismount_Phases_R21.png",
+      "sha256": "630a483e1e32d94d60a2b023f15cca14e5bf9706fdd037746efe75c498f6980b",
+      "bytes": 1432760,
+      "inspected": true
+    }
+  ],
+  "render_checks": {
+    "Mount": {
+      "receipt_sha256": "4ef8e39db29417242bf09ec13025deeaf0f238ac4372b4aa5fe755741cd7783a",
+      "rendered_frames": 73,
+      "views": [
+        "front_left",
+        "left",
+        "back_left",
+        "right"
+      ],
+      "framing_min_pixels": 16
+    },
+    "Dismount": {
+      "receipt_sha256": "dc4eac3e6f28e87f2b44b31d8a143fdeaa8d13018a273b0585a7a8988f344904",
+      "rendered_frames": 73,
+      "views": [
+        "front_left",
+        "left",
+        "back_left",
+        "right"
+      ],
+      "framing_min_pixels": 16
+    }
+  },
+  "private_report_hashes": {
+    "build.json": "98c0c79806673a54cd62eeda74a99e360b68a18adb3888b962db397b445dd31a",
+    "verify.json": "5487e2c422fb99f725019904c6b02801908b9055235ccb0be873607bf2aa2511",
+    "rotations.json": "2e0d83114cb9bdce4607a409f0894be8c599b16d43ee63aad9bdd1fb8e572e23"
+  },
+  "rounds_on_same_defect": 1,
+  "verdict": null,
+  "cloth": "Preliminary deterministic binding and keyed skirt drape; NOT native cloth physics",
+  "storage": "World-keyed while horse is planted; hanger hardware and moving-horse attachment pending",
+  "review_coverage": "Two complete transfers, four fixed camera angles, one Templar/team-on-white/Bay/gold/triangle look; all three boards sampled numerically",
+  "method_change": "Coarse key-pose checks missed brief contacts; dense half-frame inspection led to body/knee changes after prop-only placement scans failed. Elbow pole uses an arc, not a line through its axis.",
+  "visual_inspection": "Twelve decoded phases per delivered paired-view GIF, not every frame or author acceptance",
+  "author_direction": "Show the current draft and hold further refinement for guidance",
+  "deployment": "No sprites, game launch, runtime edits or installation"
+}
