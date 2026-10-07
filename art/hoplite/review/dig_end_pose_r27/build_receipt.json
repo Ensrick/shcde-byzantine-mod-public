@@ -1,0 +1,143 @@
+{
+  "schema": "hoplite_static_end_pose_r27/1",
+  "scope": "One static destination only; no interpolation, keys, recovery or motion approval.",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "params": "art/hoplite/actions/dig_end_pose_r27/end_pose.json",
+  "params_sha256": "93e3a5cb8211cc6dae46998170b36de23eec4c6e31815604dccb8da3c8981209",
+  "candidate": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+  "candidate_sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+  "build_script_sha256": "51ee5d46dd581049c4d0005e26a3e1841dd64e82ddd66b327efe24a3addc368a",
+  "native_helper_sha256": "b4a51c0291f0ef15f4a6e655c4ced177f6143c6e3fb0f1476d4361613502408f",
+  "arm_solver_sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19",
+  "arms": {
+    "l": {
+      "supination": 92.62175834521574,
+      "extension": 9.79406087123169,
+      "deviation_radial": -5.469108150844646,
+      "palm_up": 0.45122817158699036,
+      "thumb_to_blade": 0.8640860766172409,
+      "side": "l",
+      "elbow": [
+        -0.023063572123646736,
+        -0.34086424112319946,
+        0.7883502244949341
+      ],
+      "shoulder": [
+        0.06784218549728394,
+        -0.36168816685676575,
+        1.0111830234527588
+      ],
+      "wrist": [
+        -0.1294240653514862,
+        -0.47477614879608154,
+        0.6196079254150391
+      ],
+      "elbow_flexion": 39.96239692055559,
+      "swivel_delta_deg": -0.6700000000000159,
+      "cost": 0.474809927532172,
+      "upperarm_quaternion": [
+        0.23179233074188232,
+        -0.4392184317111969,
+        0.6995530724525452,
+        -0.5137947201728821
+      ],
+      "upperarm_rotation_delta_quaternion": null,
+      "upperarm_rotation_step_deg": null,
+      "upperarm_rotation_prediction_error_deg": null,
+      "cost_components": {
+        "guide": 0.009266411211683586,
+        "continuity": 0.4655435163204884,
+        "clearance": 0.0,
+        "upper_rotation": 0.0,
+        "wrist_boundary_margin": 0.0
+      },
+      "candidate_count": 61,
+      "full_circle_fallback": false,
+      "rejections": {
+        "supination": 15
+      },
+      "clearance_m": {
+        "torso": 0.07183540612459183,
+        "shield": 0.38387587666511536
+      },
+      "clearance_status": "checked",
+      "reach_error_m": 0.0,
+      "elbow_step_m": 0.0009626220032641883,
+      "position_error_m": 1.9314112360500873e-07,
+      "rotation_error_deg": 0.0
+    },
+    "r": {
+      "supination": -25.16801268100177,
+      "extension": -46.16833176162989,
+      "deviation_radial": -33.45317350370241,
+      "palm_up": -0.7198882699012756,
+      "thumb_to_blade": 0.9786861836910248,
+      "side": "r",
+      "elbow": [
+        -0.2709357440471649,
+        -0.3290543258190155,
+        1.0921165943145752
+      ],
+      "shoulder": [
+        -0.24804694950580597,
+        -0.11763101816177368,
+        1.1712828874588013
+      ],
+      "wrist": [
+        -0.32751041650772095,
+        -0.22708533704280853,
+        0.8857881426811218
+      ],
+      "elbow_flexion": 94.19008654241121,
+      "swivel_delta_deg": -0.3575000000000159,
+      "cost": 0.8779912374710483,
+      "upperarm_quaternion": [
+        0.14256814122200012,
+        -0.9021246433258057,
+        0.11752697825431824,
+        -0.38991421461105347
+      ],
+      "upperarm_rotation_delta_quaternion": null,
+      "upperarm_rotation_step_deg": null,
+      "upperarm_rotation_prediction_error_deg": null,
+      "cost_components": {
+        "guide": 0.011222562799062526,
+        "continuity": 0.8282625075861263,
+        "clearance": 0.0,
+        "upper_rotation": 0.0,
+        "wrist_boundary_margin": 0.03850616708585952
+      },
+      "candidate_count": 61,
+      "full_circle_fallback": false,
+      "rejections": {
+        "elbow_step": 8,
+        "extension": 6,
+        "deviation_radial": 10
+      },
+      "clearance_m": {
+        "torso": 0.06833407282829285,
+        "shield": 0.3240889608860016
+      },
+      "clearance_status": "checked",
+      "reach_error_m": 0.0,
+      "elbow_step_m": 0.0010593659801533429,
+      "position_error_m": 1.959941750461743e-07,
+      "rotation_error_deg": 0.0
+    }
+  },
+  "knees_deg": {
+    "l": 43.14901657207104,
+    "r": 56.56590549837476
+  },
+  "gaze_error_deg": 0.1384764158313889,
+  "finger_basis_max_element_error": 8.940696716308594e-08,
+  "author_approved": false,
+  "installed": false,
+  "saved_frame_range": [
+    1,
+    1
+  ],
+  "captured_receipt_sha256": "079e3e689f43c3fa33f84835c72d65d0b90c24765660f1cef8d61a0f9ca184f7",
+  "path_normalization": "Repository paths made relative; measured results unchanged. Raw receipt remains in ignored out."
+}

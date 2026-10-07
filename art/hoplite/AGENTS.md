@@ -120,3 +120,5 @@ Original bounds/lengths/rests/scales remain; left clavicle timing clears added
 upperarm contacts. 217 full/half checks and all109 native mesh poses pass scope;
 only inherited p14 join contacts remain. Actual54 sampled images reviewed. Full
 dig/fill and U-HOP-02 remain open; no approved bank/export/install, B4 unchanged.
+
+2026-10-07 latest author correction on R26: shovel became too vertical. Read actions/dig_end_pose_r27/README.md and DIG_CURRENT.json. Restore the exact approved p14 starting stance and work ONLY on the static destination; the author defers all in-betweens. R27 is a proposed one-frame end pose with45degree slant, original palm/finger orientations and conditional LH axial slide. No new motion/full dig/shared bank/export/install approval; B4 remains unchanged. Do not resume R26 interpolation or infer destination approval from native checks.

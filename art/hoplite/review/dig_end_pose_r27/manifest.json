@@ -1,0 +1,206 @@
+{
+  "schema": "hoplite_static_end_pose_review_r27/1",
+  "status": "PROPOSED_STATIC_DESTINATION",
+  "author_approved": false,
+  "installed": false,
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "bytes": 18491498
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+    "sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+    "bytes": 18492436
+  },
+  "preview": {
+    "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
+    "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
+    "bytes": 730313
+  },
+  "params": {
+    "path": "art/hoplite/actions/dig_end_pose_r27/end_pose.json",
+    "sha256": "93e3a5cb8211cc6dae46998170b36de23eec4c6e31815604dccb8da3c8981209",
+    "bytes": 915
+  },
+  "checks": {
+    "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
+    "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
+    "bytes": 22052
+  },
+  "pixel_review": {
+    "path": "art/hoplite/review/dig_end_pose_r27/static_pixel_review.md",
+    "sha256": "76703b16239cc5961604c4efdb4addecb618a97d9057d558f8123b015e8ad6de",
+    "bytes": 2768
+  },
+  "failure_review": {
+    "path": "art/hoplite/review/dig_end_pose_r27/FAILURE_REVIEW.md",
+    "sha256": "0fa68c411df8c13cfdc258ccf816e0a12e3ec5a017a511ad8c8a0c81321f228e",
+    "bytes": 3786
+  },
+  "scope": "One static destination from approved p14. No interpolation, keys, recovery, loaded movement, shared bank, sprite export or installation. Full dig/fill U-HOP-02 remains open; B4 unchanged.",
+  "native_frame_count": 1,
+  "reviewed_native_images": 6,
+  "static_checks_passed": true,
+  "protected_original_anatomy_and_assets": true,
+  "all_scoped_distal_mesh_pairs_zero": true,
+  "limitations": [
+    "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
+    "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
+    "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
+    "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
+    "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
+    "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
+    "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim.",
+    "Blade is surface-contacting; deep soil burial is not authored.",
+    "Preferred35\u201340degree sampled static targets did not produce an accepted native fit;45degrees preserves the starting slant without steepening.",
+    "The supporting hand station moves28cm toward handle using prior conditional authorization; no approval of the destination or that slide path is claimed."
+  ],
+  "files": [
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/.gitattributes",
+      "sha256": "d819df01d127ea81233e237dd026a930dfe91134fa3cf6d6b020931859231dbd",
+      "bytes": 58
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/assemble_static.py",
+      "sha256": "0fb20f56381b0ab074360181dcfb02d11b4e3f1443843fbfecaf045da9b2cb5e",
+      "bytes": 2399
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/build_pose.py",
+      "sha256": "51ee5d46dd581049c4d0005e26a3e1841dd64e82ddd66b327efe24a3addc368a",
+      "bytes": 5052
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/case.json",
+      "sha256": "537f3966e9d306ac033f037436747b5d95855ab56184f43b8a8dba6af1ee0311",
+      "bytes": 2660
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/end_pose.json",
+      "sha256": "93e3a5cb8211cc6dae46998170b36de23eec4c6e31815604dccb8da3c8981209",
+      "bytes": 915
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+      "sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+      "bytes": 18492436
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/README.md",
+      "sha256": "360827b02992cde2c941d722049eefc62f6fc67b82909d06cc3e873883f7ecb0",
+      "bytes": 3710
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/reference/inspect_static.py",
+      "sha256": "4c6c7a500917799efdf9b39e57d050317878f4660734d3bb425b4c9a4e721aee",
+      "bytes": 19034
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/reference/low_angle_probe.py",
+      "sha256": "5809383290ad54bf3e01dc751ddd0b2a98e14646291f2c6c9d8998988e9ea163",
+      "bytes": 10385
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/reference/shaft_pitch_regression.py",
+      "sha256": "9e38f192ee086b9237505c5050b335357ada8603bfca0655b766a98d90d76b44",
+      "bytes": 1793
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r27/render_static.py",
+      "sha256": "c23df473a90257091b964a636554b2ed2010b623867928950918a9c544bc1665",
+      "bytes": 12763
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/.gitattributes",
+      "sha256": "d819df01d127ea81233e237dd026a930dfe91134fa3cf6d6b020931859231dbd",
+      "bytes": 58
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/bounded_probe_summary.json",
+      "sha256": "139bdfd1e718c21dbf9d262435f9046ff49d60603da9b9cb27b0bf39397dfd5f",
+      "bytes": 4114
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/build_receipt.json",
+      "sha256": "64860448dc456768526295121824492ab42656aa7e163e6e6e3e909ec5da7bcd",
+      "bytes": 4752
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/comparison_receipt.json",
+      "sha256": "8f86a8c9870556f849da64eeb33d7f19c857938b2ca634ba2274004a4d60ee1a",
+      "bytes": 1490
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/end/front/f00001.png",
+      "sha256": "b29518046179fd46983f89b7ff15b01b3bf5c75e789be12bb3367d6be5ffb627",
+      "bytes": 142584
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/end/front34/f00001.png",
+      "sha256": "9192bcbfa04f8c9e3fac5f7dce4257e19110950e6eb3f21ac0cac44ea350faa2",
+      "bytes": 151823
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/end/render_manifest.json",
+      "sha256": "6ceda13a38a99185782a85b024661abcd297ae281c98d1e237bdea2509c0b121",
+      "bytes": 6254
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/end/right/f00001.png",
+      "sha256": "958ec59a60a9c0acfdc3afcd9a07c926839b05830fe3a0a169d22bbceff9adbd",
+      "bytes": 119899
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/FAILURE_REVIEW.md",
+      "sha256": "0fa68c411df8c13cfdc258ccf816e0a12e3ec5a017a511ad8c8a0c81321f228e",
+      "bytes": 3786
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/shaft_pitch_r26_red.json",
+      "sha256": "17fb0b3add20d11865ddc9ebaec90884431a5253cc4dcdcc41937febd579f8d1",
+      "bytes": 589
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/shaft_pitch_r27_green.json",
+      "sha256": "ac39834a729087f8b92da5a7b975dc30f82e8c602a76d59e864821b18497a855",
+      "bytes": 584
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/start/front/f00001.png",
+      "sha256": "130b02e6fa36a256b25f4918c65d8716993f05aec2521bfbac3464378b4c052c",
+      "bytes": 144487
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/start/front34/f00001.png",
+      "sha256": "804ba60d7d39ef53e6c6221ade87a06e3b1b33fccdfa7c07eaf88aecf58dd042",
+      "bytes": 157480
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/start/render_manifest.json",
+      "sha256": "c02d7dcee2e735244b13a1f556b5d64d937fe2adcb4668aa2c66870cbc04d07c",
+      "bytes": 6233
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/start/right/f00001.png",
+      "sha256": "55c95fbe1bec86f8435aab3c2b78447306a0a00f5bbb210dd3b6d849636d1092",
+      "bytes": 121705
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
+      "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
+      "bytes": 730313
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
+      "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
+      "bytes": 22052
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/static_pixel_review.md",
+      "sha256": "76703b16239cc5961604c4efdb4addecb618a97d9057d558f8123b015e8ad6de",
+      "bytes": 2768
+    }
+  ]
+}

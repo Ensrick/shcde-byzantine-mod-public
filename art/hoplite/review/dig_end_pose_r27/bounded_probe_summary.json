@@ -1,0 +1,114 @@
+{
+  "schema": "hoplite_r27_bounded_low_angle_probe_summary/1",
+  "scope": "Single static end-of-shove stance only. No interpolation or animation authored; no source, historical action, core, authority, or documentation files changed.",
+  "status": "PREFERRED_35_TO_40_NOT_ACHIEVED_BY_BOUNDED_PROBE_NATIVE_45_COUNTERPART_FOUND",
+  "preferred_pitch_deg": [
+    35,
+    40
+  ],
+  "maximum_source_pitch_deg": 47.010156,
+  "source_axial_roll_difference_deg": 6.38835e-06,
+  "preferred_probe": {
+    "initial_receipt": "art/hoplite/actions/dig_end_pose_r27/out/probe_low_angle_results_40_initial.json",
+    "final_forward_receipt": "art/hoplite/actions/dig_end_pose_r27/out/probe_low_angle_results_forward40.json",
+    "final_forward_targets_tested": 30,
+    "final_forward_native_fits": 0,
+    "gate": "Original p14 wrist/elbow limits and native reach, combined with sampled right-elbow workspace and closed-hull point guards. Last forwarded40-degree batch required elbow front>=5cm, below own shoulder>=15cm, side magnitude<=15cm and source elbow descent>=20cm; left axial slide capped32cm.",
+    "interpretation": "No accepted native pose was found in these bounded sampled targets. This is not a proof that all35\u00e2\u20ac\u201c40-degree end stances are impossible."
+  },
+  "feasible_counterpart": {
+    "receipt": "art/hoplite/actions/dig_end_pose_r27/out/inspect_feasibility.json",
+    "receipt_sha256": "0099448a6ff931e62f0c4f877fd5afdc3c8115119e46360ed1124a5d8adb838e",
+    "params": {
+      "pitch": 45,
+      "yaw": 0,
+      "roll": 0,
+      "tip": [
+        0.20000000298023224,
+        -0.949999988079071,
+        0.0
+      ],
+      "lean": 10,
+      "drop": 0.05,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 30,
+      "shoulder_drop_l": 25,
+      "shoulder_r": 15,
+      "shoulder_drop_r": 0,
+      "slide_l": 0.28
+    },
+    "right_workspace": {
+      "front_m": 0.20684323273599148,
+      "down_m": 0.07888495922088623,
+      "side_m": 0.04984019696712494,
+      "elbow_down_vs_p14_m": 0.22495722770690918,
+      "wrist_down_vs_p14_m": 0.4052659869194031
+    },
+    "right_wrist_torso_carriage_m": 0.12086466493169291,
+    "right_wrist_residual_from_arm_and_girdle_m": 0.3118370785658944,
+    "contacts": {
+      "l": [
+        3.538829710196828e-07,
+        9.809113527613722e-06,
+        2.980232238769531e-07
+      ],
+      "r": [
+        3.332000937312528e-07,
+        2.8277828675836874e-05,
+        7.748603820800781e-07
+      ]
+    },
+    "mesh": {
+      "l_cuirass": {
+        "narrow_phase": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "skin_ids": [],
+        "new_skin_ids": []
+      },
+      "l_shield": {
+        "narrow_phase": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "skin_ids": [],
+        "new_skin_ids": []
+      },
+      "r_cuirass": {
+        "narrow_phase": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "skin_ids": [],
+        "new_skin_ids": []
+      },
+      "r_shield": {
+        "narrow_phase": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "skin_ids": [],
+        "new_skin_ids": []
+      }
+    },
+    "gate_note": "The45-degree counterpart uses a different elbow workspace gate: front>5cm and below own shoulder positive. Its actual descent below own shoulder is7.89cm, so it does not satisfy the stricter15cm gate of the final preferred40-degree probe."
+  },
+  "review_limit": "The45-degree pose remains a proposed isolated stance for the human pixel review; no motion or approval is implied.",
+  "captured_receipt_sha256": "c40b75f62a0370ff9a0765a907615ab7e66e99f39e24abf97066233e0cbf212f",
+  "path_normalization": "Repository paths made relative; measured results unchanged. Raw receipt remains in ignored out."
+}

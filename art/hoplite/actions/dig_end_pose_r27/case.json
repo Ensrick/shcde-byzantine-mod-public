@@ -1,0 +1,50 @@
+{
+  "schema": "hoplite_static_end_pose_case_r27/1",
+  "status": "PROPOSED_STATIC_DESTINATION",
+  "scope": "Static end-of-shove destination only. No animation, interpolation, keys, recovery, export or installation.",
+  "author_request": "Why is he trying to orient the shovel vertically, no this isn't right either. Go back the the stance that was working. and try again. Instead of animating try to get the correct end of motion stance and we'll work out what happens inbetween",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "approved_source_scope": "Primed stance only; source approval does not approve the destination or any motion.",
+  "failed_candidate": "art/hoplite/actions/dig_arm_push_r26/out/hoplite_arm_push_r26_d.blend",
+  "failed_candidate_sha256": "cf96ebe7535d0b36eae0f035366579ce01f29df54f8fd1bc663c6b6b1457c555",
+  "failed_source_commit": "67971b106096fe39fa83f5f0bded9cb5721bf85e",
+  "reference": {
+    "creator": "Kay Lousberg",
+    "asset": "KayKit Tools 1.1 Dig/Digging",
+    "license": "CC0",
+    "source": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+    "source_sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+    "opened_image": "art/reference_workflow/dig_reference_kaykit/prop_fit_review/camera_b_contact_sheet.png",
+    "use": "Human-authored blade/handle/support relationship viewed; reference stylization does not certify Hoplite anatomy."
+  },
+  "constraints": {
+    "maximum_pitch_deg": 47.0099,
+    "preferred_pitch_deg": [
+      35,
+      40
+    ],
+    "tip_at_or_below_ground": true,
+    "native_fingers_and_contact_orientations": "exact p14",
+    "right_contact": "full p14 matrix",
+    "left_contact": "prior conditional axial-only translation, no palm/radial/finger change",
+    "body": "modest accommodation; substantial right elbow down/forward articulation",
+    "source_assets_rest_lengths_scales": "unchanged",
+    "feet": "source planted world transforms",
+    "shield": "source back mount"
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+    "sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979"
+  },
+  "author_approved": false,
+  "installed": false,
+  "installed_game_state": "B4 unchanged; no game launch or desktop control",
+  "selected_target": {
+    "pitch_deg": 45,
+    "left_axial_slide_m": 0.28,
+    "body_lean_support_deg": 10,
+    "hip_support_drop_m": 0.05,
+    "blade_contact": "Native tip at ground plane; no deep soil burial or loaded movement authored."
+  }
+}

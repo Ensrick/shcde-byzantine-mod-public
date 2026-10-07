@@ -1084,3 +1084,7 @@ Author says the previous attempt was better and wants continued work. Resume fro
 
 
 R127 complete medium candidate:61 frames at24fps,9.55cm additional rear draw over R124,79.59cm stroke; original30cm extra draw remains unmet. Fresh121-sample verification preserves original fists/guards, mesh/material data and connected seated hip/leg sockets. Earlier full-world thigh cancellation was rejected and corrected with original local translations/scales. Complete equipped review keeps round shield, horse-mounted cased bow and fresh native cape. Author review, other heights, transitions, export/install remain pending. See art/border_rider/review/shoulder_draw_r127/README.md and incident record.
+
+### Hoplite R27 static destination (2026-10-07)
+
+R26 D was author-rejected for orienting the shovel too vertically. Latest direction explicitly pauses animation and asks to settle the destination from approved p14. R27 proposes one45degree ground-contact stance, with right elbow down/front, modest body support and original grasp orientations/fingers; LH28cm axial slide uses prior conditional authorization. Six matched production views, reopened one-pose original bounds/assets/contacts/feet/shield and scoped distal mesh checks support review only. Blade surface contact, no deep burial or loaded action yet. Full dig/fill U-HOP-02 remains open; B4 unchanged. See art/hoplite/review/dig_end_pose_r27/manifest.json and static_pixel_review.md.

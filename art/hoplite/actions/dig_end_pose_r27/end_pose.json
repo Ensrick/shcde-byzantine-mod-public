@@ -1,0 +1,39 @@
+{
+  "schema": "hoplite_static_end_pose_params_r27/1",
+  "scope": "Single destination only; no motion or in-betweens.",
+  "params": {
+    "pitch": 45,
+    "yaw": 0,
+    "roll": 0,
+    "tip": [
+      0.20000000298023224,
+      -0.949999988079071,
+      0.0
+    ],
+    "lean": 10,
+    "drop": 0.05,
+    "forward": 0,
+    "shift": 0,
+    "turn": 0,
+    "shoulder_l": 30,
+    "shoulder_drop_l": 25,
+    "shoulder_r": 15,
+    "shoulder_drop_r": 0,
+    "slide_l": 0.28
+  },
+  "elbow_guides_world": {
+    "l": [
+      -0.022202782332897186,
+      -0.3410854637622833,
+      0.7879804372787476
+    ],
+    "r": [
+      -0.27195703983306885,
+      -0.32904642820358276,
+      1.092397928237915
+    ]
+  },
+  "feasibility_source": "art/hoplite/actions/dig_end_pose_r27/out/inspect_feasibility.json",
+  "feasibility_source_sha256": "0099448a6ff931e62f0c4f877fd5afdc3c8115119e46360ed1124a5d8adb838e",
+  "author_approved": false
+}
