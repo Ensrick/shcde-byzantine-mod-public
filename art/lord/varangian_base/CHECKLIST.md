@@ -1,4 +1,4 @@
-# The Lord: animation checklist (Varangian base, 2026-10-06)
+# The Lord: animation checklist (Varangian base, 2026-10-06; hand-off to Codex 2026-10-07)
 
 The game's Lord asks for these eight animations and nothing else. Source: the native slot survey
 in `../ANIMATION_REQUIREMENTS_2026-10-02.md`, from the installed game's Lord handler.
@@ -7,13 +7,13 @@ Author 2026-10-06: "Make sure you have a proper list of all needed lord animatio
 | # | Animation | When the game plays it | Source for the Lord | State |
 |---|---|---|---|---|
 | 1 | Calm walk | Peaceful walks: visiting troops and buildings, patrol, returning to the keep | To build: a relaxed walk with the mace carried at rest in one hand | not started |
-| 2 | Armed walk | Alert movement. One of its poses doubles as his standing guard at the keep door | Varangian walk R3 with the mace | 3D review |
+| 2 | Armed walk | Alert movement. One of its poses doubles as his standing guard at the keep door | Varangian walk R3 with the mace | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
 | 3 | Greeting troops | When he visits and addresses his troops | To build: from the Quaternius talking idle | not started |
-| 4 | Inspecting buildings, and his long at-rest stance | Visiting buildings; its first pose is held for long stretches as his rest idle | Rest stance: the two-handed stance (Varangian alert idle R1 with the mace), hands centred on the handle (author 2026-10-06: "I want him holding it like he does in the top row. I don't need the Varangian-style rest animation at all"). The inspection gesture is still to build | rest stance: 3D review; inspection: not started |
-| 5 | Attack 1, overhead chop | First swing of the attack cycle (1, 2, 3, 2) | Varangian overhead R9 with the mace, sliding grip | 3D review |
-| 6 | Attack 2, sweeping swing | Second and fourth swing | Varangian side swing R21 with the mace | 3D review |
+| 4 | Inspecting buildings, and his long at-rest stance | Visiting buildings; its first pose is held for long stretches as his rest idle | Rest stance: the two-handed stance (Varangian alert idle R1 with the mace), hands centred on the handle (author 2026-10-06: "I want him holding it like he does in the top row. I don't need the Varangian-style rest animation at all"). The inspection gesture is still to build | rest stance: 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good"); inspection: not started |
+| 5 | Attack 1, overhead chop | First swing of the attack cycle (1, 2, 3, 2) | Varangian overhead R9 with the mace, sliding grip | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+| 6 | Attack 2, sweeping swing | Second and fourth swing | Varangian side swing R21 with the mace | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
 | 7 | Attack 3, diagonal chop | Third swing | To build (no Varangian source) | not started |
-| 8 | Death | Every death: melee, arrow, fire | Varangian melee death R4 with the mace | 3D review |
+| 8 | Death | Every death: melee, arrow, fire | Varangian melee death R4 with the mace | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
 
 Also filled from these: two spare attack poses the game never shows (a guard pose goes there).
 Attacks on buildings reuse attacks 1 to 3.
@@ -28,10 +28,10 @@ to make him bigger in game (author 2026-10-06); no 3D scale-up.
 
 | Item | State |
 |---|---|
-| Mace in the right hand, both hands on the shaft | Hands centred on the handle at rest, same placement at the start of every action (author: "his hands should be positioned closer to the center of the shaft at rest, but not by moving his arms or hands, just the mace's position in them"); 3D review |
-| Lord outfit: helmet, cuirass, belt, purple trousers, gold bracers and greaves | 3D review |
-| Armoured skirt from the previous Lord (author 2026-10-06: "We'll also need the armored skirt") | Added in place of the Varangian's padded skirt; 3D review |
-| Cloak: full length, free cloth per action (author 2026-10-06: "A full cloak", "The cloak does need cloth physics though") | 3D review |
-| Team colours: brightness matched to the stock Crusader Lord, all eight player colours (author 2026-10-06) | 3D review |
-| Posture: straighter legs, head up; darker purple trousers (author 2026-10-06) | 3D review |
-| Feet turned out 12 degrees in every action (author: toes "inward too much") | 3D review |
+| Mace in the right hand, both hands on the shaft | Hands centred on the handle at rest, same placement at the start of every action (author: "his hands should be positioned closer to the center of the shaft at rest, but not by moving his arms or hands, just the mace's position in them"); 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+| Lord outfit: helmet, cuirass, belt, purple trousers, gold bracers and greaves | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+| Armoured skirt from the previous Lord (author 2026-10-06: "We'll also need the armored skirt") | Added in place of the Varangian's padded skirt; 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+| Cloak: full length, free cloth per action (author 2026-10-06: "A full cloak", "The cloak does need cloth physics though") | **Not working** (author 2026-10-07: "the cloak physics are not working"); handed to Codex, see `../CODEX_HANDOFF_2026-10-07.md` |
+| Team colours: brightness matched to the stock Crusader Lord, all eight player colours (author 2026-10-06) | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+| Posture: straighter legs, head up; darker purple trousers (author 2026-10-06) | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
+| Feet turned out 12 degrees in every action (author: toes "inward too much") | 3D-APPROVED 2026-10-07 ("the aniamtions are good, and the model is good") |
