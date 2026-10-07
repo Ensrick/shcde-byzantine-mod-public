@@ -41,7 +41,14 @@ $verify=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks\verify_atlas
 if ($verify.ExitCode -ne 0) { throw $verify.Output };Write-Host $verify.Output
 $manifest=Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
 # Prove these frames were exported by the committed module, not a later working-tree edit.
-$moduleHash=Get-Sha (Join-Path $source 'runtime\preview\tools\unit_icon_bearer_attacks.py')
+$exportModule=Join-Path $source 'runtime\preview\tools\unit_icon_bearer_attacks.py'
+$liveModule=Join-Path $repo 'runtime\preview\tools\unit_icon_bearer_attacks.py'
+# Windows git archive can checkout CRLF while the rendered working module used LF.
+# Prove committed text equivalence, then compare the raw frames' exact source bytes.
+if ([IO.File]::ReadAllText($exportModule).Replace("`r`n","`n") -cne [IO.File]::ReadAllText($liveModule).Replace("`r`n","`n")) {
+ throw 'Attack export module differs from the selected committed source.'
+}
+$moduleHash=Get-Sha $liveModule
 $sceneHashes=[ordered]@{}
 foreach ($block in @('thrust','cut')) {
  $raw=Get-Content -LiteralPath (Join-Path $repo "runtime\preview\out\icon_bearer_attacks\raw\$block\frames.json") -Raw | ConvertFrom-Json
