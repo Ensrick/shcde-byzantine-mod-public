@@ -35,3 +35,14 @@ Author: "Excellent". Candidate: 9e1e1f76cdcedc0614a78b1533be1154762ddfda.
 See templar_variant_r1/manifest.json and its matched Cycles/native-RGB previews.
 Complete animation-bank render, receipted deployment and live QA are pending.
 This verdict does not approve the new mounted/Jerusalem proposal or riding motion.
+
+## Donor Cross Cleanup R16, 2026-10-06
+
+State: 3D-APPROVED, shown static cloth material cleanup only.
+Author: "Ok good, another little issue, the Knight is too big on horseback. I
+think we should increase the size of the horse to fit him on it."
+Candidate: `9d138d8bd92930fd0dfaeb7fa3ed68a4beb30277`.
+See cross_cleanup_r16/manifest.json for the packed scene and reviewed media hashes.
+The verdict preserves the colour/normal cleanup, not mounted proportions,
+garment contact quality, gait, sprites or installation. R17 addresses horse size
+as a separate static proposal.

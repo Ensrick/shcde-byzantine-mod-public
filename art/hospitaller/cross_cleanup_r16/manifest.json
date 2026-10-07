@@ -1,6 +1,6 @@
 {
   "schema": "byzantine_review_manifest/1",
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "renderer": "cycles-atlas",
   "author_facing": true,
   "baseline_commit": "68d8bd804e745ce11b8d97a5ec115912c9c8f7bd",
@@ -1000,13 +1000,18 @@
   "reference": "Private purchased donor albedo/normal and retained cloth weave; earlier AI previews are diagnostic history, not appearance-quality references.",
   "rights": "Purchased rider redistribution rights unresolved; Kenchoo horse CC BY-NC-SA and Naminoff tack CC BY retained. No new asset or release clearance; no binaries redistributed in Git.",
   "deferred": [
-    "Author visual verdict",
     "Dynamic cloth/mounted actions",
     "R15 inherited 45 upper mail/tunic contacts",
     "All other anatomy/contact/strain qualifications",
     "Historical foot-atlas rebuild",
     "All exports and installation"
   ],
-  "verdict": null,
+  "verdict": {
+    "date": "2026-10-06",
+    "author_words": "Ok good, another little issue, the Knight is too big on horseback. I think we should increase the size of the horse to fit him on it.",
+    "state": "3D-APPROVED",
+    "scope": "Shown static R16 donor-cross cleanup only; mounted proportions explicitly need another round. Not gait, contact, atlas or installation approval.",
+    "candidate_commit": "9d138d8bd92930fd0dfaeb7fa3ed68a4beb30277"
+  },
   "installed": false
 }

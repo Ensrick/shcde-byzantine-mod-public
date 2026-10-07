@@ -1,0 +1,5 @@
+- PROPOSED: horse, barding, saddle and tack uniformly +15%; knight size and upper pose unchanged.
+- Reseat rider +205.488 mm; six leg pose bones fitted to actual irons, original foot orientations retained.
+- Reversible skirt key preserves width; side-hem/local fit removes newly introduced leg and layer crossings.
+- 102 mesh Bases, 131 material networks, 43 packed images and 108 appearance options preserved; native red/blue proof and fixed-scale views.
+- Full mount contacts still fail; inherited 45 upper-mail contacts, anatomy, gait, moving cloth, atlas and installation deferred.

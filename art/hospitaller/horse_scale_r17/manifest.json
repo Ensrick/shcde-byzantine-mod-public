@@ -1,0 +1,1197 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "9d138d8bd92930fd0dfaeb7fa3ed68a4beb30277",
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/build.py",
+      "sha256": "3493427d71005f2caf0d660acba4d7c843a7cf64fae344ba50454884590e9790",
+      "bytes": 6501
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/changes.md",
+      "sha256": "cf61baf6a4f77193ad262b2e78c71e1c3457a82942a04e199facf3b65f307a6b",
+      "bytes": 586
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/compose.py",
+      "sha256": "87456d7ff903ab28aea6c61b56c5c99035f6feedf4b8ab4ce4425480f642c566",
+      "bytes": 4067
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/DESIGN.md",
+      "sha256": "f8af486d156926fbb007087c41a777aa0125a1eb9f4194e5a4ccc059066ea3a9",
+      "bytes": 3094
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/inventory.py",
+      "sha256": "dc8c1bc53ef8a917d4bfeea015c5d767ed6cd0ecc0cbf6b38050668fc37017cb",
+      "bytes": 2305
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/measure.py",
+      "sha256": "65a67ac7461622449e82068ba91466c009e9918102671c68ee46a331b590d252",
+      "bytes": 4123
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/README.md",
+      "sha256": "73eaa58add54e179d01d1cf6788793e9b5330ec978f5fc8935428999b9e7d98c",
+      "bytes": 5405
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/record.py",
+      "sha256": "c88375aaa43d66897ab47a42f878503aa890818488d99b6d09f7aa825f2a28fb",
+      "bytes": 9850
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/render.py",
+      "sha256": "828aec6feecec31b1adf3fe3d50d69d9fd4823f0759d15345c06974b87ff8968",
+      "bytes": 4469
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/settings.json",
+      "sha256": "2ad4ba946bae27b30fdfb6d7d9e47145389df989e0058f2e45700a6585f5866b",
+      "bytes": 1095
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/verify.py",
+      "sha256": "542717aa7a71151eca0344e577e2da29b66cf0501b09f59e07791c9a852845bc",
+      "bytes": 10044
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+      "bytes": 10258
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/selection.py",
+      "sha256": "d52cb56be4e6864e7a3e703ad81b5c06cd84ea24e7d2e89975c261c8ad7cb437",
+      "bytes": 373
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/compose.py",
+      "sha256": "2ac9533f8452cdea96c5a6178ec5f03af6198248880ed6f972198783dda99271",
+      "bytes": 6228
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_barding_r8/tack.py",
+      "sha256": "0a43b04197d4ae3754730c8f934d2e0ac14afc97808b2ae9cde5db1c649e5462",
+      "bytes": 1579
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_skirt_r15/check.py",
+      "sha256": "39c6f877c361d58ded27f47a13b5417a7454034cfe64004fad964f4f3b3070f3",
+      "bytes": 2887
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-cross-cleanup-r16/candidate/crusader_clean_cloth_r16.blend",
+      "sha256": "53631b12ea8d1108057f1a9f2fbe2e7b3c76d7a892651c23db53beed191d1992",
+      "bytes": 337431068
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/crusader_larger_horse_r17.blend",
+      "sha256": "15b45ba3b2473ba5770adbc5284788b2625399f2a112e16ce2224ce2b91d8804",
+      "bytes": 337502044
+    },
+    {
+      "path_base": "palette_repo",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+      "bytes": 1429
+    },
+    {
+      "path_base": "system_font",
+      "path": "segoeui.ttf",
+      "sha256": "704eada12961a27fd271f7d3b09e2066520e758390c1776744eff430fee30f6e",
+      "bytes": 960076
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS",
+    "blender_build": "fbe6228777e7",
+    "threads": 4,
+    "python": "3.12.14",
+    "pillow": "12.3.0",
+    "scripts": [
+      "art/hospitaller/horse_scale_r17/build.py",
+      "art/hospitaller/horse_scale_r17/compose.py",
+      "art/hospitaller/horse_scale_r17/inventory.py",
+      "art/hospitaller/horse_scale_r17/measure.py",
+      "art/hospitaller/horse_scale_r17/record.py",
+      "art/hospitaller/horse_scale_r17/render.py",
+      "art/hospitaller/horse_scale_r17/verify.py",
+      "art/hospitaller/mounted_posture_r14/fit.py",
+      "art/hospitaller/mounted_posture_r14/selection.py",
+      "art/hospitaller/cosmetics_r12/appearance.py",
+      "art/hospitaller/cosmetics_r12/gear.py",
+      "art/hospitaller/cosmetics_r12/compose.py",
+      "art/hospitaller/mounted_barding_r8/tack.py",
+      "art/hospitaller/mounted_skirt_r15/check.py"
+    ]
+  },
+  "renderer_settings": {
+    "state": "PROPOSED",
+    "source_sha256": "15b45ba3b2473ba5770adbc5284788b2625399f2a112e16ce2224ce2b91d8804",
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "adaptive_sampling": false,
+    "seed": 0,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0,
+    "inherited_lighting": true,
+    "paired_jobs": 10,
+    "jobs": [
+      "mounted",
+      "front",
+      "left",
+      "right",
+      "back",
+      "saddle",
+      "feet_left",
+      "feet_right",
+      "native",
+      "native_side"
+    ],
+    "views": {
+      "mounted": [
+        0.7853981633974483,
+        [
+          0,
+          -0.22,
+          1.82
+        ],
+        4.4,
+        18,
+        900,
+        "equipped"
+      ],
+      "front": [
+        0,
+        [
+          0,
+          -0.22,
+          1.82
+        ],
+        4.4,
+        8,
+        900,
+        "equipped"
+      ],
+      "left": [
+        1.5707963267948966,
+        [
+          0,
+          -0.22,
+          1.82
+        ],
+        4.4,
+        8,
+        900,
+        "equipped"
+      ],
+      "right": [
+        -1.5707963267948966,
+        [
+          0,
+          -0.22,
+          1.82
+        ],
+        4.4,
+        8,
+        900,
+        "equipped"
+      ],
+      "back": [
+        3.141592653589793,
+        [
+          0,
+          -0.22,
+          1.82
+        ],
+        4.4,
+        8,
+        900,
+        "equipped"
+      ],
+      "saddle": [
+        1.35,
+        [
+          0,
+          -0.15,
+          1.42
+        ],
+        2.3,
+        12,
+        900,
+        "cutaway"
+      ],
+      "feet_left": [
+        1.5707963267948966,
+        [
+          0.32,
+          -0.15,
+          1.0
+        ],
+        1.55,
+        8,
+        900,
+        "cutaway"
+      ],
+      "feet_right": [
+        -1.5707963267948966,
+        [
+          -0.32,
+          -0.15,
+          1.0
+        ],
+        1.55,
+        8,
+        900,
+        "cutaway"
+      ],
+      "native": [
+        0.7853981633974483,
+        [
+          0,
+          -0.2,
+          1.85
+        ],
+        5.229213874847481,
+        30,
+        300,
+        "equipped"
+      ],
+      "native_side": [
+        1.5707963267948966,
+        [
+          0,
+          -0.2,
+          1.85
+        ],
+        5.229213874847481,
+        30,
+        300,
+        "equipped"
+      ]
+    },
+    "fixed_world_scale": true,
+    "native_pixels_per_metre": 57.37,
+    "cutaways": "Hide cloak, mantle and shield only for saddle/boot diagnostics; not the equipped look."
+  },
+  "preservation": {
+    "state": "PROPOSED",
+    "source_sha256": "53631b12ea8d1108057f1a9f2fbe2e7b3c76d7a892651c23db53beed191d1992",
+    "candidate_sha256": "15b45ba3b2473ba5770adbc5284788b2625399f2a112e16ce2224ce2b91d8804",
+    "raw_meshes_uv_weights_faces_colors_material_slots_exact": 102,
+    "protected_upper_pose_rest_and_pose_scales_exact": true,
+    "changed_pose_bones": [
+      "mixamorig:LeftUpLeg",
+      "mixamorig:LeftLeg",
+      "mixamorig:LeftFoot",
+      "mixamorig:RightUpLeg",
+      "mixamorig:RightLeg",
+      "mixamorig:RightFoot"
+    ],
+    "unrelated_object_local_matrices_exact": true,
+    "rider_scale_unchanged": true,
+    "materials_networks_exact": 131,
+    "packed_images_exact": 43,
+    "cosmetic_and_cleanup_banks_exact": true,
+    "appearance_combinations": 108,
+    "mount_uniform_scale": 1.15,
+    "mount_affine_errors_m": {
+      "Kenchoo_Body_CC0_Gaits_PROOF": 1.1920928955078125e-07,
+      "Kenchoo_Sphere": 0.0,
+      "Kenchoo_Sphere.001": 0.0,
+      "Naminoff_Gear_01": 3.725290298461914e-09,
+      "Crusader R3 | cloth-cleared bridle 03": 0.0,
+      "Crusader R3 | cloth-cleared bridle 04": 0.0,
+      "Crusader R3 | cloth-cleared bridle 05": 0.0,
+      "Crusader R3 | cloth-cleared bridle 06": 0.0,
+      "Crusader R6 | saddle-tucked front split mail hem": 0.0,
+      "Crusader R6 | layered saddle underside": 3.725290298461914e-09,
+      "Crusader R7 | wrapped rear mail hem": 1.3328003944934608e-07,
+      "Crusader R9 | quarter-turned stirrup irons": 0.0,
+      "R12 | plain head cloth": 0.0,
+      "R12 | turned neck seam": 0.0,
+      "R12 | front dark cloth equal print": 0.0,
+      "R12 | rear dark cloth equal print": 2.4575624024691933e-07,
+      "R12 | neck clasps": 0.0,
+      "R14 | 40 mm round bridle junction fittings": 0.0
+    },
+    "reversible_static_cloth_key": true,
+    "protected_cloth_width_error_m": 2.682209014892578e-07,
+    "cloth_maximum_local_depth_move_m": 0.0459994375705719,
+    "cloth_maximum_side_hem_lift_m": 0.15268051624298096,
+    "held_props_upper_garments_translation_errors_m": {
+      "Mounted lance shaft": 2.384185791015625e-07,
+      "Mounted lance steel leaf": 2.384185791015625e-07,
+      "R12 | swallowtail pennon": 2.384185791015625e-07,
+      "R14 | enlarged forearm-supported heater": 1.1920928955078125e-07,
+      "R14 | fitted shoulder mantle": 4.76837158203125e-07,
+      "R14 | fitted back cape": 4.76837158203125e-07,
+      "R13 helmet | full stem and eye rims": 4.7706993200336e-07
+    },
+    "scope": "One reopened static pose; not joint physiology, drape quality, gait or in-game acceptance."
+  },
+  "seated_fit": {
+    "state": "PROPOSED",
+    "source_sha256": "53631b12ea8d1108057f1a9f2fbe2e7b3c76d7a892651c23db53beed191d1992",
+    "candidate_sha256": "15b45ba3b2473ba5770adbc5284788b2625399f2a112e16ce2224ce2b91d8804",
+    "settings_sha256": "2ad4ba946bae27b30fdfb6d7d9e47145389df989e0058f2e45700a6585f5866b",
+    "uniform_horse_scale": 1.15,
+    "scale_pivot": [
+      0.0,
+      -0.04000000283122063,
+      -0.004160434938967228
+    ],
+    "source_saddle_seat": [
+      0.0,
+      -0.04000000283122063,
+      1.365760326385498
+    ],
+    "source_hip": [
+      0.0,
+      -0.04000000283122063,
+      1.5299999713897705
+    ],
+    "rider_translation": [
+      0.0,
+      0.0,
+      0.20548808574676514
+    ],
+    "mount_objects": 19,
+    "mount_roots": [
+      "R14 | 40 mm round bridle junction fittings",
+      "AnimalArmature",
+      "Kenchoo_Body_CC0_Gaits_PROOF",
+      "Kenchoo_Sphere",
+      "Crusader R6 | layered saddle underside",
+      "Crusader R9 | quarter-turned stirrup irons",
+      "Kenchoo_Sphere.001",
+      "Naminoff_Gear_01",
+      "Crusader R3 | cloth-cleared bridle 03",
+      "Crusader R3 | cloth-cleared bridle 04",
+      "Crusader R3 | cloth-cleared bridle 05",
+      "Crusader R3 | cloth-cleared bridle 06"
+    ],
+    "rider_size_upper_pose_materials": "unchanged; fresh-open validation pending",
+    "unparented_rider": [],
+    "leg_fit": {
+      "Right": {
+        "target": [
+          -0.47080230712890625,
+          -0.10670508444309235,
+          0.9679746031761169
+        ],
+        "elbow_or_knee": [
+          -0.35577091574668884,
+          -0.247283935546875,
+          1.3445007801055908
+        ],
+        "endpoint_error_m": 3.6911893750937306e-06,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.4391145122170424,
+          0.4180508866347213
+        ],
+        "distal_axis_angle_degrees": 82.66383292075088
+      },
+      "Left": {
+        "target": [
+          0.4663678705692291,
+          -0.06952764838933945,
+          0.9605612754821777
+        ],
+        "elbow_or_knee": [
+          0.35840436816215515,
+          -0.23621538281440735,
+          1.328192114830017
+        ],
+        "endpoint_error_m": 4.475138998065127e-06,
+        "connection_error_m": 0.0,
+        "segment_lengths_m": [
+          0.439115288469595,
+          0.41784251926084104
+        ],
+        "distal_axis_angle_degrees": 86.41017118993535
+      }
+    },
+    "static_cloth_shape_key": "R17 | preserve approved seated cloth",
+    "cloth_vertices": 2681,
+    "cloth_target_error_m": 4.933724740488322e-07,
+    "side_hem_lift_limit_m": 0.16,
+    "cloth_maximum_lift_m": 0.15268057584762573,
+    "cloth_contact_fit": {
+      "mail_skirt/legs": {
+        "before": 2,
+        "after": 0,
+        "iterations": 2,
+        "step_m": 0.001,
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "outer_skirt/legs": {
+        "before": 35,
+        "after": 0,
+        "iterations": 46,
+        "step_m": 0.001,
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "outer_skirt/mail_skirt": {
+        "before": 0,
+        "after": 0,
+        "iterations": 0,
+        "step_m": 0.001,
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      }
+    },
+    "cloth_maximum_local_depth_move_m": 0.04599940776824951,
+    "inherited_hoof_floor_m": -0.004160434938967228,
+    "scope": "Uniform mount scale, seated root lift, fixed-length leg fit and reversible static cloth skinning compensation; mesh Basis and materials unchanged; not a motion bake or install."
+  },
+  "gates": [
+    {
+      "name": "Prop and garment intersections",
+      "status": "fail",
+      "measurement": {
+        "source_mount": {
+          "legs/horse": 31,
+          "outer_skirt/horse": 201,
+          "mail_skirt/horse": 222,
+          "legs/saddle": 294,
+          "outer_skirt/saddle": 416,
+          "mail_skirt/saddle": 430,
+          "legs/saddle_underlay": 243,
+          "outer_skirt/saddle_underlay": 383,
+          "mail_skirt/saddle_underlay": 447,
+          "legs/front_barding": 79,
+          "outer_skirt/front_barding": 337,
+          "mail_skirt/front_barding": 326,
+          "legs/rear_barding": 0,
+          "outer_skirt/rear_barding": 0,
+          "mail_skirt/rear_barding": 0,
+          "horse/lance": 0
+        },
+        "candidate_mount": {
+          "legs/horse": 27,
+          "outer_skirt/horse": 193,
+          "mail_skirt/horse": 200,
+          "legs/saddle": 263,
+          "outer_skirt/saddle": 470,
+          "mail_skirt/saddle": 430,
+          "legs/saddle_underlay": 258,
+          "outer_skirt/saddle_underlay": 537,
+          "mail_skirt/saddle_underlay": 573,
+          "legs/front_barding": 22,
+          "outer_skirt/front_barding": 277,
+          "mail_skirt/front_barding": 268,
+          "legs/rear_barding": 0,
+          "outer_skirt/rear_barding": 0,
+          "mail_skirt/rear_barding": 0,
+          "horse/lance": 0
+        },
+        "source_internal": {
+          "outer_skirt/legs": 0,
+          "mail_skirt/legs": 0,
+          "outer_skirt/mail_skirt": 0,
+          "outer_skirt/other_body": 0,
+          "outer_skirt/Mounted lance shaft": 0,
+          "outer_skirt/R14 | enlarged forearm-supported heater": 0,
+          "outer_skirt/R14 | fitted back cape": 0,
+          "outer_skirt/R14 | fitted shoulder mantle": 0,
+          "mail_skirt/other_body": 45,
+          "mail_skirt/Mounted lance shaft": 0,
+          "mail_skirt/R14 | enlarged forearm-supported heater": 0,
+          "mail_skirt/R14 | fitted back cape": 0,
+          "mail_skirt/R14 | fitted shoulder mantle": 0,
+          "legs/lance": 0,
+          "Right_arm/Hospitaller R11 | shoulder mantle": 0,
+          "Right_arm/Hospitaller R11 | back cape": 0,
+          "Right_hand/Hospitaller R11 | shoulder mantle": 0,
+          "Right_hand/Hospitaller R11 | back cape": 0
+        },
+        "candidate_internal": {
+          "outer_skirt/legs": 0,
+          "mail_skirt/legs": 0,
+          "outer_skirt/mail_skirt": 0,
+          "outer_skirt/other_body": 0,
+          "outer_skirt/Mounted lance shaft": 0,
+          "outer_skirt/R14 | enlarged forearm-supported heater": 0,
+          "outer_skirt/R14 | fitted back cape": 0,
+          "outer_skirt/R14 | fitted shoulder mantle": 0,
+          "mail_skirt/other_body": 45,
+          "mail_skirt/Mounted lance shaft": 0,
+          "mail_skirt/R14 | enlarged forearm-supported heater": 0,
+          "mail_skirt/R14 | fitted back cape": 0,
+          "mail_skirt/R14 | fitted shoulder mantle": 0,
+          "legs/lance": 0,
+          "Right_arm/Hospitaller R11 | shoulder mantle": 0,
+          "Right_arm/Hospitaller R11 | back cape": 0,
+          "Right_hand/Hospitaller R11 | shoulder mantle": 0,
+          "Right_hand/Hospitaller R11 | back cape": 0
+        }
+      },
+      "scope": "Nonempty actual triangle selectors. New internal garment crossings removed; 45 inherited upper mail/tunic and many mount/saddle/barding crossings remain. Not containment/coplanar/motion coverage."
+    },
+    {
+      "name": "Ground clearance",
+      "status": "pass",
+      "measurement": {
+        "Mounted lance shaft": 1.007227897644043,
+        "Mounted lance steel leaf": 3.7101588249206543,
+        "R14 | enlarged forearm-supported heater": 1.3308088779449463
+      },
+      "scope": "Selected held lance/leaf/heater only. Lowest hoof remains inherited -4.160 mm; not a gait or ground-plane qualification."
+    },
+    {
+      "name": "Wrist bend while gripping",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Protected source upper pose/fingers and held props exact apart from seated translation; no anatomical wrist metric calibrated in this round."
+    },
+    {
+      "name": "Bone integrity",
+      "status": "pass",
+      "measurement": {
+        "rest_matrices_exact": true,
+        "pose_scales_and_translations_exact": true,
+        "changed_pose_bones": [
+          "mixamorig:LeftUpLeg",
+          "mixamorig:LeftLeg",
+          "mixamorig:LeftFoot",
+          "mixamorig:RightUpLeg",
+          "mixamorig:RightLeg",
+          "mixamorig:RightFoot"
+        ],
+        "maximum_leg_connection_error_m": 0.0
+      },
+      "scope": "No rider limb stretch. Horse object/rig uniformly scaled intentionally; rest bone data unchanged. Does not certify anatomical motion."
+    },
+    {
+      "name": "Knee and elbow direction",
+      "status": "not_measured",
+      "measurement": {
+        "Right": {
+          "target": [
+            -0.47080230712890625,
+            -0.10670508444309235,
+            0.9679746031761169
+          ],
+          "elbow_or_knee": [
+            -0.35577091574668884,
+            -0.247283935546875,
+            1.3445007801055908
+          ],
+          "endpoint_error_m": 3.6911893750937306e-06,
+          "connection_error_m": 0.0,
+          "segment_lengths_m": [
+            0.4391145122170424,
+            0.4180508866347213
+          ],
+          "distal_axis_angle_degrees": 82.66383292075088
+        },
+        "Left": {
+          "target": [
+            0.4663678705692291,
+            -0.06952764838933945,
+            0.9605612754821777
+          ],
+          "elbow_or_knee": [
+            0.35840436816215515,
+            -0.23621538281440735,
+            1.328192114830017
+          ],
+          "endpoint_error_m": 4.475138998065127e-06,
+          "connection_error_m": 0.0,
+          "segment_lengths_m": [
+            0.439115288469595,
+            0.41784251926084104
+          ],
+          "distal_axis_angle_degrees": 86.41017118993535
+        }
+      },
+      "scope": "Fixed lengths and original foot world orientations, not a clinical knee-direction test; static visual review only."
+    },
+    {
+      "name": "Mesh strain",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Basis/UV/weights unchanged; dependent pose and reversible cloth key do deform the evaluated surface. No edge-strain comparator."
+    },
+    {
+      "name": "Joint limits",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "No physiological riding limits calibrated; do not interpret fixed-length IK or rest preservation as limits validation."
+    },
+    {
+      "name": "Rotation spikes",
+      "status": "not_applicable",
+      "measurement": null,
+      "scope": "No motion authored."
+    },
+    {
+      "name": "Loop seam",
+      "status": "not_applicable",
+      "measurement": null,
+      "scope": "No motion authored."
+    },
+    {
+      "name": "Balance",
+      "status": "not_measured",
+      "measurement": {
+        "hip_to_seat_z_m": 0.1642392873764038,
+        "boot_irons": [
+          {
+            "side": "Right",
+            "part_id": 3226,
+            "vertices": 186,
+            "sole_band_vertices": 72,
+            "iron_floor_m": 0.836277186870575,
+            "iron_center": [
+              -0.4726218581199646,
+              -0.14832289516925812,
+              0.8421667814254761
+            ],
+            "boot_floor_m": 0.8451089262962341,
+            "boot_low_center": [
+              -0.4754997789859772,
+              -0.15202322602272034,
+              0.8562099933624268
+            ],
+            "ankle": [
+              -0.47080546617507935,
+              -0.10670343041419983,
+              0.9679755568504333
+            ],
+            "boot_to_iron_floor_m": 0.00883173942565918,
+            "horizontal_center_error_m": 0.004687736798305473
+          },
+          {
+            "side": "Left",
+            "part_id": 3412,
+            "vertices": 186,
+            "sole_band_vertices": 72,
+            "iron_floor_m": 0.836277186870575,
+            "iron_center": [
+              0.47160986065864563,
+              -0.14479927718639374,
+              0.8421667218208313
+            ],
+            "boot_floor_m": 0.8394724130630493,
+            "boot_low_center": [
+              0.4791845381259918,
+              -0.12466416507959366,
+              0.8502135872840881
+            ],
+            "ankle": [
+              0.46637162566185,
+              -0.06952715665102005,
+              0.9605636596679688
+            ],
+            "boot_to_iron_floor_m": 0.0031952261924743652,
+            "horizontal_center_error_m": 0.021512751354370474
+          }
+        ]
+      },
+      "scope": "Actual sampled saddle and iron surfaces only, not mass or complete boot support/enclosure."
+    },
+    {
+      "name": "Grip enclosure",
+      "status": "not_measured",
+      "measurement": {
+        "maximum_held_prop_translation_error_m": 4.7706993200336e-07
+      },
+      "scope": "Source fingers and prop sockets preserved; original enclosure not newly certified."
+    },
+    {
+      "name": "Team-colour mask",
+      "status": "pass",
+      "measurement": {
+        "paired_alpha_checks": 20,
+        "native_red_blue_tint_checks": 40,
+        "formula_error": 0,
+        "zero_mask_rgb_error": 0,
+        "material_networks_exact": 131
+      },
+      "scope": "Exact native formula and paired alpha on ten before/after static views; visually inspected red/blue sheet. Not in-game colour acceptance."
+    },
+    {
+      "name": "Blown-out metal",
+      "status": "not_measured",
+      "measurement": null,
+      "scope": "Metal networks preserved; no metal-only pixel segmentation, so no numeric glint qualification."
+    },
+    {
+      "name": "Readable at sprite size",
+      "status": "not_applicable",
+      "measurement": {
+        "native_pixels_per_metre": 57.37,
+        "framing": [
+          {
+            "source": "before",
+            "view": "mounted",
+            "bbox": [
+              276,
+              134,
+              639,
+              834
+            ],
+            "minimum_edge_margin_px": 66
+          },
+          {
+            "source": "before",
+            "view": "front",
+            "bbox": [
+              328,
+              95,
+              580,
+              834
+            ],
+            "minimum_edge_margin_px": 66
+          },
+          {
+            "source": "before",
+            "view": "left",
+            "bbox": [
+              209,
+              77,
+              639,
+              825
+            ],
+            "minimum_edge_margin_px": 75
+          },
+          {
+            "source": "before",
+            "view": "right",
+            "bbox": [
+              261,
+              64,
+              691,
+              825
+            ],
+            "minimum_edge_margin_px": 64
+          },
+          {
+            "source": "before",
+            "view": "back",
+            "bbox": [
+              320,
+              47,
+              572,
+              843
+            ],
+            "minimum_edge_margin_px": 47
+          },
+          {
+            "source": "before",
+            "view": "native",
+            "bbox": [
+              100,
+              81,
+              203,
+              256
+            ],
+            "minimum_edge_margin_px": 44
+          },
+          {
+            "source": "before",
+            "view": "native_side",
+            "bbox": [
+              81,
+              65,
+              202,
+              248
+            ],
+            "minimum_edge_margin_px": 52
+          },
+          {
+            "source": "after",
+            "view": "mounted",
+            "bbox": [
+              246,
+              94,
+              639,
+              839
+            ],
+            "minimum_edge_margin_px": 61
+          },
+          {
+            "source": "after",
+            "view": "front",
+            "bbox": [
+              328,
+              53,
+              580,
+              837
+            ],
+            "minimum_edge_margin_px": 53
+          },
+          {
+            "source": "after",
+            "view": "left",
+            "bbox": [
+              167,
+              36,
+              662,
+              826
+            ],
+            "minimum_edge_margin_px": 36
+          },
+          {
+            "source": "after",
+            "view": "right",
+            "bbox": [
+              238,
+              23,
+              733,
+              826
+            ],
+            "minimum_edge_margin_px": 23
+          },
+          {
+            "source": "after",
+            "view": "back",
+            "bbox": [
+              320,
+              5,
+              572,
+              846
+            ],
+            "minimum_edge_margin_px": 5
+          },
+          {
+            "source": "after",
+            "view": "native",
+            "bbox": [
+              92,
+              70,
+              202,
+              258
+            ],
+            "minimum_edge_margin_px": 42
+          },
+          {
+            "source": "after",
+            "view": "native_side",
+            "bbox": [
+              69,
+              55,
+              209,
+              249
+            ],
+            "minimum_edge_margin_px": 51
+          }
+        ]
+      },
+      "scope": "Static 1x/nearest 4x silhouettes inspected; weapon ready-to-hit metric cannot apply without motion."
+    },
+    {
+      "name": "Frame budget",
+      "status": "not_applicable",
+      "measurement": null,
+      "scope": "No atlas packed or carrier slot changed."
+    }
+  ],
+  "evidence": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/inventory.json",
+      "sha256": "4196b00d5a73b100cd4ab94bbf5ac63a9747f7eab29b84436cc57c4e563479f2",
+      "bytes": 280467
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/source_measure.json",
+      "sha256": "0ca8c7e6891676aca5df3e5dcd2daacfc77c6b3bfc4c770de50e94a81ff05623",
+      "bytes": 2845
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/source_skirt_check.json",
+      "sha256": "75e37a15dc92984a0a29e64458e7b3308fae1873bb90d7926be9c12cd021b83e",
+      "bytes": 3503
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/a/build_before_leg_fit.py",
+      "sha256": "32c7c4543c34be465352aca7115dad0916ec055a71cee1ecab2671461e381663",
+      "bytes": 3100
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/a/build_receipt.json",
+      "sha256": "31718ab29c3f9170428bd5060f6ce97bf9c48d5e8c692fd769b43e90ea45f4cd",
+      "bytes": 1472
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/a/measure.json",
+      "sha256": "86da5ab4573f79b185a6f2d9cdf31c46958b6dd0d10fd2c48f60e4ea3b8b197f",
+      "bytes": 2841
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/a/settings_before_leg_fit.json",
+      "sha256": "733be37611fa5d0bdaf230bcc19b1645b53579c8b54b2dd105c66c83196ceda1",
+      "bytes": 1023
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/b/build_before_cloth_preservation.py",
+      "sha256": "25bb777e3afe02009714dc5e6346a26e8bc6cfbf817d747acddf54aae1dd7825",
+      "bytes": 4689
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/b/build_receipt.json",
+      "sha256": "07b6403db5750a0b64798c221450b37ece779a617d54159ec302d118efa058ec",
+      "bytes": 2532
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/b/measure.json",
+      "sha256": "6af483874ab2a026eea74cba7f4836ab52b6d7e37e22c658e813cb22345b1c95",
+      "bytes": 2841
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/b/settings_before_cloth_preservation.json",
+      "sha256": "2ad4ba946bae27b30fdfb6d7d9e47145389df989e0058f2e45700a6585f5866b",
+      "bytes": 1095
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/b/skirt_check.json",
+      "sha256": "7c22d97c1a648d5afc3276b609b959740c2050a0d5cfa3921feb35be6ff70c21",
+      "bytes": 5676
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/c/build_before_side_hem_fit.py",
+      "sha256": "a19cb7285c83e3be43e01ac3d705ebeeb661a62d9edc56f1207158832df0967f",
+      "bytes": 5406
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/c/build_receipt.json",
+      "sha256": "af3a4480debf94896760a330a705103a4553f8cc5564405bc80f6f440332f7df",
+      "bytes": 2718
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/c/measure.json",
+      "sha256": "9369009a8e042485775e45f41dac8f6b66f6e0795be733a2e13cda99b35afb94",
+      "bytes": 2840
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/c/skirt_check.json",
+      "sha256": "bf396a28e7332a2c45f868d845487c0238f111eaf073b9ac4862a3bc1144f910",
+      "bytes": 6769
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/d/build_before_local_contact_fit.py",
+      "sha256": "4b40fe15d2ae866ab96ece88f4b4bf1e678c8c1d1f7d805385390db17eb9aff7",
+      "bytes": 5692
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/d/build_receipt.json",
+      "sha256": "f2875c2c1bc3f8d62ac650c85ee8ca8c67dfab09328a1373feaf2ba50e639fc1",
+      "bytes": 2795
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/d/measure.json",
+      "sha256": "86d24cc294f62b125e02f80fd3849da17a9a543aa10badbd87252fba4447c0fa",
+      "bytes": 2840
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/d/skirt_check.json",
+      "sha256": "0ce9ab516814020cb7b49e8df43a1cf7855d61249453d075f7834edf64a64752",
+      "bytes": 6058
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/d/verify.json",
+      "sha256": "d872d53b16add239abd0ccbc788b6aed5b7dc85d43a6e19de1ae89c3216f6c01",
+      "bytes": 2469
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/build_receipt.json",
+      "sha256": "32f029777ecae6be6168698f8168844c1139f7a9b8f6d41c3da93c427a6b2aab",
+      "bytes": 3478
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/measure.json",
+      "sha256": "2598006f9f4fb5908dfcf43892ec995fad67f611bf244b3923b5208d52f56be4",
+      "bytes": 3043
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/skirt_check.json",
+      "sha256": "eafe61902205802e7ec0500909b425373b44eb475e556046ae408c0e937d70c5",
+      "bytes": 3507
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/verify.json",
+      "sha256": "b0d6e3b4a792d798588d8d6d2f0d6e5719a7ffa67d11c81c498b9407ccb34681",
+      "bytes": 2522
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/source_review/render_receipt.json",
+      "sha256": "288d0d7c6beffb6e39d31e150c437f6599c0b60ddaf6a39a3d147f2c87169d06",
+      "bytes": 2371
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/source_review/tint_checks.json",
+      "sha256": "e28f3c212e6f9d7f238e584db5006a5f0ec47ea6623543af73da0516970825b5",
+      "bytes": 11327
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/review/render_receipt.json",
+      "sha256": "e09eab1f71d4bbb8ffc1e4ffd32a304e378d0d55e9090ddcaf8f35f660993d4a",
+      "bytes": 2371
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/e/review/tint_checks.json",
+      "sha256": "d409d206bb8dc9f510636c8119c769301f78f1f38eb6aa11a908a7efcff1cc01",
+      "bytes": 11327
+    }
+  ],
+  "media": [
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/review/Crusader_Larger_Horse_Angles_R17.png",
+      "sha256": "20749b540898dfd5a8e8190cfe17fdb2e515d73770e6a79f87d3ab4b73d4e505",
+      "bytes": 545874,
+      "downloads_name": "Crusader_Larger_Horse_Angles_R17.png",
+      "dimensions": [
+        1620,
+        1222
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/review/Crusader_Larger_Horse_Before_After_R17.png",
+      "sha256": "736502fa85e7ceae5772b1aaedd6c1d1d169756846723378b30dbc4ec3fd43c9",
+      "bytes": 365715,
+      "downloads_name": "Crusader_Larger_Horse_Before_After_R17.png",
+      "dimensions": [
+        1240,
+        1382
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/review/Crusader_Larger_Horse_Fit_R17.png",
+      "sha256": "1b11da759d6a68961c0d138ce8befdec6a6ff9caf09d6c2d8ebd007f7313c6c2",
+      "bytes": 1210680,
+      "downloads_name": "Crusader_Larger_Horse_Fit_R17.png",
+      "dimensions": [
+        1240,
+        1382
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/review/Crusader_Larger_Horse_Native_R17.png",
+      "sha256": "a1185078a54fee556420fa6a75df9cc4eb054ceed235f1f2f7db84dae9602a93",
+      "bytes": 217730,
+      "downloads_name": "Crusader_Larger_Horse_Native_R17.png",
+      "dimensions": [
+        2100,
+        2140
+      ],
+      "visually_inspected": true
+    },
+    {
+      "path_base": "private_scratch",
+      "path": "hospitaller-horse-scale-r17/review/Crusader_Larger_Horse_Teams_R17.png",
+      "sha256": "ba95223154f81fb0a3a98a2ae45d845700212a5d2f37fed4c7478345a52e0e17",
+      "bytes": 171036,
+      "downloads_name": "Crusader_Larger_Horse_Teams_R17.png",
+      "dimensions": [
+        1240,
+        724
+      ],
+      "visually_inspected": true
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "private_trial_count": 5,
+  "method_change": "After fixed legs, unchecked leg-weight cloth and analytic-only hem trials failed, use reversible evaluated-surface compensation and bounded triangle-based contact fitting; fresh-open internal checks match source.",
+  "reference": "Human-authored purchased rider and Kenchoo horse; no installed riding donor/route was found, no new motion. Earlier AI fits are checkpoints, not quality evidence.",
+  "rights": "Private purchased rider redistribution unresolved; inherited Kenchoo horse CC BY-NC-SA, Naminoff tack CC BY. No new asset imported; no licensed binaries redistributed in Git.",
+  "rollback": "Untouched packed R16 source and all five private trials retained. Cloth Basis remains exact; shape-key zero removes only static garment fitting.",
+  "deferred": [
+    "Author proportion verdict",
+    "Full mount/saddle/barding contact correction",
+    "Inherited 45 upper mail/tunic pairs",
+    "Riding anatomy and strain",
+    "Full boot enclosure/support",
+    "Mounted actions and cloth bake",
+    "All atlas exports and installation"
+  ],
+  "verdict": null,
+  "installed": false
+}
