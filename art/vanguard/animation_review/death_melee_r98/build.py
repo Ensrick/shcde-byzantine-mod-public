@@ -121,19 +121,34 @@ def scan(fn,lo,hi):
         a=math.radians(i*.5);e=fn(a)
         if e is not None and (best is None or e<best[0]):best=(e,a)
     assert best is not None;return best[1]
-gamma={};beta={};P={};V={};S={};STOE={};RAISE=[0.]
+# Author 2026-10-07: "as long as the left foot and anklets aren't mangled on the real model". Measured (ankle_deform.py,
+# ankle_angles.py): standing feet built by turning R4's kneeling foot back upright twisted the left ankle 66 deg against
+# the shin from frame 0 (approved R90 walk: within 3 deg apart from flexion) and crushed boot faces to 3% of their area;
+# rolled onto their tops the boots stretched 2.8x. Now each foot lives in its own vertical plane (its R4 standing
+# direction): the heel rises about the planted ball of the foot in that plane, the foot's sideways axis follows the
+# knee hinge of its own leg (no twist or roll against the shin), and (straps) the feet stay tucked on the boot toe caps.
+FOOTG={}
+for s_ in 'lr':
+    Fi_=rig.data.bones['foot_'+s_].matrix_local.inverted();bh_=Fi_@rig.data.bones['ball_'+s_].head_local;up_=Fi_.to_3x3()@ZUP
+    FOOTG[s_]=dict(d=bh_.normalized(),lf=bh_.normalized().cross(up_).normalized(),L=bh_.length)
+def foot_rot(s_,dirw,nW):
+    """World rotation taking the foot's ankle-to-ball direction to dirw and its sideways (right) axis as close to nW."""
+    g_=FOOTG[s_];e1=g_['d'];e2=(g_['lf']-e1*g_['lf'].dot(e1)).normalized();e3=e1.cross(e2)
+    w1=dirw.normalized();w2=(nW-w1*nW.dot(w1)).normalized();w3=w1.cross(w2)
+    return (Matrix((w1,w2,w3)).transposed()@Matrix((e1,e2,e3))).to_quaternion()
+gamma={};beta={};P={};V={};S={};STOE={};RAISE=[0.];FW={};AL0={}
+def foot_pose(s_,al,nW=None):
+    """Pre-DELTA foot matrix with the ball of the foot at P, pitched al (0 = flat, -90 deg = vertical) in its plane."""
+    dir_=FW[s_]*math.cos(al)+ZUP*math.sin(al);A_=P[s_]-dir_*FOOTG[s_]['L']
+    return Matrix.LocRotScale(A_,foot_rot(s_,dir_,nW if nW is not None else FW[s_].cross(ZUP)),Vector((1,1,1)))
 def prepare(h):
     """Planted toe joint height h above the R4-derived position (a tucked toe joint sits on the boot sole, not the floor)."""
     global s_loc,s_rot,DELTA
     RAISE[0]=h;up=Vector((0,0,h))
     for s in 'lr':
-        A=K['ankle_'+s];d=K['ball_'+s]-A
-        gamma[s]=scan(lambda a:1-(Matrix.Rotation(a,3,lat)@d).normalized().dot(-ZUP),-180,180)
-        V[s]=T(up)@about(A,lat,gamma[s])@K['foot_'+s];P[s]=A+Matrix.Rotation(gamma[s],3,lat)@d+up
-        def err(a,A=A,s=s):
-            an=P[s]+Matrix.Rotation(a,3,lat)@(A+up-P[s])
-            return None if (an-P[s]).dot(fwd)>0 else abs(an.z-F0['ankle_'+s].z)
-        beta[s]=scan(err,-150,150);S[s]=about(P[s],lat,beta[s])@V[s]
+        P[s]=K['ankle_'+s]-ZUP*FOOTG[s]['L']+up   # tucked: ball of the foot straight below R4's kneeling ankle
+        dF=F0['toe_'+s].translation-F0['ankle_'+s];fh=Vector((dF.x,dF.y,0));FW[s]=fh.normalized();AL0[s]=math.atan2(dF.z,fh.length)
+        S[s]=foot_pose(s,AL0[s]);V[s]=foot_pose(s,-math.pi/2);beta[s]=AL0[s];gamma[s]=math.pi/2
         STOE[s]=(S[s]@F0['foot_'+s].inverted()@F0['toe_'+s]).to_quaternion()
     S_ank=(S['l'].translation+S['r'].translation)/2
     s_loc=S_ank+offset;s_loc.z=F0['pelvis'].translation.z;s_rot=F0['pelvis'].to_quaternion()
@@ -146,7 +161,7 @@ def hip(pel,s):return pel@K['hip_'+s]
 prepare(0.)
 kneel_record=dict(knees_down_frame=KA,KF=KF,delta_m=list(DELTA),tuck_deg={s:math.degrees(a) for s,a in gamma.items()},stand_pitch_deg={s:math.degrees(a) for s,a in beta.items()},
     start_pelvis_z=s_loc.z,source_start_pelvis_z=F0['pelvis'].translation.z,ankle_error_m=0.,toe_joint_drift_while_planted_m=0.,
-    method='0-KA: toes planted, heels rise onto tucked toes, knees forward and down, hips down; KA-KF: knees and hips still, feet roll from tucked toes onto their tops (R4 kneel); from KF: R4')
+    method='0-KA: balls of the feet planted, heels rise in each foot\'s own plane (foot on its knee hinge, toes within the boot cap), knees forward and down, hips down; straps: feet stay tucked on the toe caps into the ragdoll (other variants roll onto the tops of the feet into R4\'s kneel by KF)')
 def keep_scale(n):
     PB[n].scale=ready[n][2];bpy.context.view_layer.update()
 # Author 2026-10-06: "I don't know why the feet keep deforming. From frame one they look like melted plastic." The
@@ -194,36 +209,39 @@ def toe_rule(s_,foot_w):
         else:hi_=mid_
     return hi_,0.
 toe_calibrate()
+def solve_leg(s,A):
+    PB['thigh_'+s].rotation_quaternion=K['thighq_'+s];PB['calf_'+s].rotation_quaternion=K['calfq_'+s];bpy.context.view_layer.update()
+    H=W@PB['thigh_'+s].head;N0=W@PB['calf_'+s].head;A0=W@PB['foot_'+s].head
+    a=(N0-H).length;b=(A0-N0).length;d=min((A-H).length,(a+b)*.9999);u=(A-H).normalized()
+    x=(a*a-b*b+d*d)/(2*d);h=math.sqrt(max(a*a-x*x,0));n0=N0-H;perp=(n0-u*n0.dot(u)).normalized();N=H+u*x+perp*h
+    q1=(N0-H).rotation_difference(N-H).to_matrix().to_4x4();PB['thigh_'+s].matrix=Wi@(T(H)@q1@T(-H)@(W@PB['thigh_'+s].matrix));keep_scale('thigh_'+s)
+    N1=W@PB['calf_'+s].head;A1=W@PB['foot_'+s].head;q2=(A1-N1).rotation_difference(A-N1).to_matrix().to_4x4()
+    PB['calf_'+s].matrix=Wi@(T(N1)@q2@T(-N1)@(W@PB['calf_'+s].matrix));keep_scale('calf_'+s)
+    hinge=(N-H).cross(A-N)
+    if hinge.length<1e-6:hinge=FW[s].cross(ZUP)
+    hinge.normalize()
+    return hinge if hinge.dot(lat)>=0 else -hinge
 def kneel(t):
     wA=smooth(0,KA,t);wB=smooth(KA,KF,t)
     loc=(s_loc+DELTA).lerp(K['pelvis'].translation+DELTA,wA);rot=s_rot.slerp(K['pelvis'].to_quaternion(),wA)
     PB['pelvis'].matrix=Wi@Matrix.LocRotScale(loc,rot,K['pelvis'].to_scale());keep_scale('pelvis')
     for s in 'lr':
-        thKA,liftKA=toe_rule(s,T(DELTA)@V[s])
-        if t<KA:
-            foot=T(DELTA)@about(P[s],lat,beta[s]*(1-wA))@V[s];th_,lift_=toe_rule(s,foot);foot=T(Vector((0,0,lift_)))@foot
-        else:foot=T(DELTA)@T(Vector((0,0,(RAISE[0]+liftKA)*(1-wB))))@about(K['ankle_'+s],lat,gamma[s]*(1-wB))@K['foot_'+s]
-        A=foot.translation
-        PB['thigh_'+s].rotation_quaternion=K['thighq_'+s];PB['calf_'+s].rotation_quaternion=K['calfq_'+s];bpy.context.view_layer.update()
-        H=W@PB['thigh_'+s].head;N0=W@PB['calf_'+s].head;A0=W@PB['foot_'+s].head
-        a=(N0-H).length;b=(A0-N0).length;d=min((A-H).length,(a+b)*.9999);u=(A-H).normalized()
-        x=(a*a-b*b+d*d)/(2*d);h=math.sqrt(max(a*a-x*x,0));n0=N0-H;perp=(n0-u*n0.dot(u)).normalized();N=H+u*x+perp*h
-        q1=(N0-H).rotation_difference(N-H).to_matrix().to_4x4();PB['thigh_'+s].matrix=Wi@(T(H)@q1@T(-H)@(W@PB['thigh_'+s].matrix));keep_scale('thigh_'+s)
-        N1=W@PB['calf_'+s].head;A1=W@PB['foot_'+s].head;q2=(A1-N1).rotation_difference(A-N1).to_matrix().to_4x4()
-        PB['calf_'+s].matrix=Wi@(T(N1)@q2@T(-N1)@(W@PB['calf_'+s].matrix));keep_scale('calf_'+s)
+        al=AL0[s]+(-math.pi/2-AL0[s])*wA if t<KA else -math.pi/2
+        base=T(DELTA)@foot_pose(s,al);dir_=(P[s]+DELTA)-base.translation;lift_=0.
+        for _ in range(4):   # leg solve to the ankle, foot on the knee hinge, toe rule; again with the accumulated lift
+            A=base.translation+ZUP*lift_;hinge=solve_leg(s,A)
+            foot=Matrix.LocRotScale(A,foot_rot(s,dir_,hinge),Vector((1,1,1)))
+            if VARIANT!='straps' and t>=KA:   # legacy variants: roll onto the tops of the feet into R4's kneel by KF
+                foot=Matrix.LocRotScale(A.lerp(K['ankle_'+s]+DELTA,wB),foot.to_quaternion().slerp(K['foot_'+s].to_quaternion(),wB),Vector((1,1,1)))
+            th_,l2=toe_rule(s,foot)
+            if l2<1e-5:break
+            lift_+=l2
         head=W@PB['foot_'+s].head;PB['foot_'+s].matrix=Wi@Matrix.LocRotScale(head,foot.to_quaternion(),Vector((1,1,1)));keep_scale('foot_'+s)
-        if t<KA:toe=toe_world(s,foot,th_).to_quaternion();kneel_record['toe_bend_max_deg']=max(kneel_record.get('toe_bend_max_deg',0),math.degrees(th_));kneel_record['toe_lift_max_m']=max(kneel_record.get('toe_lift_max_m',0),lift_)
-        else:
-            # Author 2026-10-06: "the toes of his boots crumple like they are empty". Blended in world space, the planted
-            # toe (flat, pointing forward) and R4's kneel toe (instep down, pointing back) are ~180 deg apart, so the roll
-            # swung the toe joint the long way and folded the boot toes back 130-175 deg. Blend it relative to the foot:
-            # from the tucked bend at KA straight back to R4's own (6-9 deg) as the foot rolls onto its top.
-            r0=(T(DELTA)@V[s]).to_quaternion().inverted()@toe_world(s,T(DELTA)@V[s],thKA).to_quaternion();r1=K['foot_'+s].to_quaternion().inverted()@K['toe_'+s].to_quaternion()
-            if r0.dot(r1)<0:r1=-r1
-            toe=foot.to_quaternion()@r0.slerp(r1,wB)
+        toe=toe_world(s,foot,th_).to_quaternion()
+        kneel_record['toe_bend_max_deg']=max(kneel_record.get('toe_bend_max_deg',0),math.degrees(th_));kneel_record['toe_lift_max_m']=max(kneel_record.get('toe_lift_max_m',0),lift_)
         th=W@PB['ball_'+s].head;PB['ball_'+s].matrix=Wi@Matrix.LocRotScale(th,toe,Vector((1,1,1)));keep_scale('ball_'+s)
         kneel_record['ankle_error_m']=max(kneel_record['ankle_error_m'],((W@PB['foot_'+s].head)-A).length)
-        if t<KA and lift_==0:kneel_record['toe_joint_drift_while_planted_m']=max(kneel_record['toe_joint_drift_while_planted_m'],((W@PB['ball_'+s].head)-(P[s]+DELTA)).length)   # planted until the toe cap; then the ball lifts
+        if lift_==0 and (t<KA or VARIANT=='straps'):kneel_record['toe_joint_drift_while_planted_m']=max(kneel_record['toe_joint_drift_while_planted_m'],((W@PB['ball_'+s].head)-(P[s]+DELTA)).length)   # planted until the toe cap; then the ball lifts
 # Standing fit (run 7 of the kneel: R4's standing toe angle on this steeper standing foot put the toe tips 5 cm under
 # the floor): scan the planted toe-joint height until the lowest boot vertex rests on the floor; the boot-toe rule
 # above sets the toe bend (it replaced a fixed 21 deg pitch about the body's sideways axis).
@@ -444,7 +462,10 @@ for n in RSPEC:
             lim=[(-3,125) if flex>0 else (-125,3),(-3,3),(-3,3)]
     elif n.startswith('upperarm'):q=body_frame(par);lim=[(-50,50),(-35,35),(-35,35)] if (n=='upperarm_l' and KP) else [(-80,80),(-50,50),(-60,60)]
     elif n.startswith('thigh'):q=body_frame(par);lim=[(-90,90) if IMP else HIP,(-12,12),(-10,10)]
-    elif n.startswith('foot') and IMP:lim=[(-50,50),(-15,15),(-15,15)]
+    elif n.startswith('foot') and IMP:
+        # ankle-fix: +-50 deg let the lying boots roll 79 deg against the shin; boot range about the foot's own sideways axis
+        x_=(bwS(n).to_3x3()@FOOTG[n[-1]]['lf']).normalized();y_=bwS(par).to_3x3()@Vector((0,1,0));y_=(y_-x_*y_.dot(x_)).normalized()
+        q=Matrix((x_,y_,x_.cross(y_))).transposed().to_quaternion();lim=[(-30,30),(-8,8),(-8,8)]
     elif n.startswith(('hand','foot')):lim=[(-15,15),(-10,10),(-12,12)]
     elif n.startswith('ball_'):
         # toe-crumple report: +-35 deg about the (already folded) handoff pose let the boots crumple. A boot toe may
@@ -650,7 +671,11 @@ if IMP:
         # simulates several throws to his right and back in one world, keeping the first that never intersects the
         # baked body or the shield.
         SCAN=[(0,.8),(30,.8),(60,.8),(0,1.4),(30,1.4),(60,1.4),(90,1.),(-30,1.2),(45,2.)]
-        DROP={'shield':dict(prop='shield',at=TC,speed=0.,tip=6.,out=None)}
+        # ankle-fix run: with the feet tucked on the toe caps he falls further onto his left; his helmet, arm and skirt
+        # then lay through the shield dropped beside him (frames 38-82). The shield may also slide outward as the straps
+        # give; candidates are scanned like the sword's and the first that the body never intersects is kept.
+        SHS=[0.,.5,.8,1.1,1.4]
+        DROP={'shield%d'%i_:dict(prop='shield',at=TC,speed=v_,tip=6.,out=None) for i_,v_ in enumerate(SHS)}
         for i_,(ang,spd) in enumerate(SCAN):
             dr_=(lat_rb*math.cos(math.radians(ang))-fwd*math.sin(math.radians(ang)));dr_.z=0;DROP['sword%d'%i_]=dict(prop='sword',at=RB,speed=spd,tip=0.,out=dr_.normalized(),angle_deg=ang)
         dprox={};doff={}
@@ -694,22 +719,54 @@ if IMP:
             e_=o_.evaluated_get(dg_);me_=e_.to_mesh();M_=e_.matrix_world;tr_=BVHTree.FromPolygons([M_@v.co for v in me_.vertices],[list(f_.vertices) for f_ in me_.polygons],all_triangles=False);e_.to_mesh_clear();return tr_
         polys_={k_:[list(f_.vertices) for f_ in copies[k_].data.polygons] for k_ in copies}
         ptree=lambda pr_,M_:BVHTree.FromPolygons([M_@v for v in localcoords[pr_]],polys_[pr_],all_triangles=False)
-        hits_={k:0 for k in DROP if k!='shield'}
-        for f in range(RB,83):
-            setf(f);dg=bpy.context.evaluated_depsgraph_get();bt_=[wtree(bpy.data.objects[n_],dg) for n_ in BODYM]
-            Msh=held('shield',f) if f<TC else STRJ['shield'][SUB*f]
-            st_=ptree('shield',Msh)
+        def trj(k,f):
+            ft=min(f,82)*SUB;a_=int(ft);b_=min(a_+1,SUB*82);la,qa,sa=STRJ[k][a_].decompose();lb,qb,sb=STRJ[k][b_].decompose()
+            return Matrix.LocRotScale(la.lerp(lb,ft-a_),qa.slerp(qb,ft-a_),sa.lerp(sb,ft-a_))
+        SCANF=sorted(set(range(RB,83))|{f for f in phases if f>=RB})   # whole frames and the native sprite frames
+        BT={}
+        def btrees(f):
+            if f not in BT:setf(f);dg=bpy.context.evaluated_depsgraph_get();BT[f]=[wtree(bpy.data.objects[n_],dg) for n_ in BODYM]
+            return BT[f]
+        # the shipped shield path: R95's flat settle 8-28 frames after the straps give (straps run 10), exactly as baked
+        # below; scanned raw, every slide was clean while the settle turned the shield into his helmet (frames 42-82)
+        # (the sword gets the same settle 8-28 frames after its own release)
+        SNORM={};STC={}
+        for pr_ in ('shield','sword'):_v,_ax=np.linalg.eigh(np.cov(np.asarray([list(v) for v in localcoords[pr_]]).T));SNORM[pr_]=Vector(_ax[:,0])
+        def srow(k,t):
+            pr_=DROP[k]['prop'];T0=DROP[k]['at'];sc0=localcoords[pr_];M_=held(pr_,t) if t<T0 else trj(k,t)
+            M_=M_.copy();M_.translation.z+=max(0,.004-min((M_@v).z for v in sc0));return M_
+        def settled(k,t):
+            pr_=DROP[k]['prop'];T0=DROP[k]['at'];sc0=localcoords[pr_]
+            if k not in STC:
+                ref_=srow(k,T0+8);bq_=ref_.to_quaternion();wn_=bq_@SNORM[pr_];tq_=wn_.rotation_difference(Vector((0,0,1 if wn_.z>=0 else -1)))@bq_;e_=srow(k,82)
+                tg_=Matrix.LocRotScale(e_.translation.copy(),tq_,e_.to_scale());tg_.translation.z+=.004-min((tg_@v).z for v in sc0);STC[k]=tg_
+            b_=srow(k,t);w_=smooth(T0+8,T0+28,t);l1,q1,s1=b_.decompose();l2,q2,s2=STC[k].decompose()
+            M_=Matrix.LocRotScale(l1.lerp(l2,w_),q1.slerp(q2,w_),s1.lerp(s2,w_));M_.translation.z+=max(0,.004-min((M_@v).z for v in sc0));return M_
+        shits={k:0 for k in DROP if k.startswith('shield')}
+        for f in SCANF:
+            if f<TC:continue
+            bt_=btrees(f)
+            for k in shits:
+                tr_=ptree('shield',settled(k,f));shits[k]+=sum(len(tr_.overlap(t_)) for i_,t_ in enumerate(bt_) if not (BODYM[i_]=='Male_Peasant_Arms' and f<TC+3))
+        sok=[k for k in shits if shits[k]==0 and drop_rise[k]<.05]
+        spick=sok[0] if sok else min(shits,key=lambda k:(drop_rise[k]>=.05,shits[k]))
+        print('## R98 shield scan',json.dumps({k:dict(speed=DROP[k]['speed'],hits=shits[k],rise=round(drop_rise[k],3)) for k in shits}),'pick',spick,flush=True)
+        STRJ['shield']=STRJ[spick]
+        hits_={k:0 for k in DROP if k.startswith('sword')}
+        for f in SCANF:
+            bt_=btrees(f);Msh=held('shield',f) if f<TC else settled(spick,f);st_=ptree('shield',Msh)
             for k in hits_:
                 # as verify.py: the grip is inside the fist until 3 frames after the release
-                tr_=ptree('sword',STRJ[k][SUB*f]);hits_[k]+=sum(len(tr_.overlap(t_)) for i_,t_ in enumerate(bt_+[st_]) if not (BODYM[i_:i_+1]==('Male_Peasant_Arms',) and f<RB+3))
+                tr_=ptree('sword',settled(k,f));hits_[k]+=sum(len(tr_.overlap(t_)) for i_,t_ in enumerate(bt_+[st_]) if not (BODYM[i_:i_+1]==('Male_Peasant_Arms',) and f<RB+3))
         ok_=[k for k in hits_ if hits_[k]==0 and drop_rise[k]<.05]
         pick=ok_[0] if ok_ else min(hits_,key=lambda k:(hits_[k],drop_rise[k]))
         print('## R98 sword scan',json.dumps({k:dict(angle_deg=DROP[k]['angle_deg'],speed=DROP[k]['speed'],hits=hits_[k],rise=round(drop_rise[k],3)) for k in hits_}),'pick',pick,flush=True)
-        assert drop_rise['shield']<.05 and drop_rise[pick]<.05,drop_rise
-        SPEED={'shield':0.,'sword':DROP[pick]['speed']};ROLL={'shield':6.,'sword':0.};ANGDAMP={'shield':.3,'sword':.3};GUIDE={}   # manifest record
+        assert drop_rise[spick]<.05 and drop_rise[pick]<.05,drop_rise
+        SPEED={'shield':DROP[spick]['speed'],'sword':DROP[pick]['speed']};ROLL={'shield':6.,'sword':0.};ANGDAMP={'shield':.3,'sword':.3};GUIDE={}   # manifest record
         STRJ['sword']=STRJ[pick];sword_throw=dict(angle_back_from_right_deg=DROP[pick]['angle_deg'],speed_mps=DROP[pick]['speed'],scan_hits=hits_[pick])
+        shield_slide=dict(speed_mps=DROP[spick]['speed'],scan_hits=shits[spick],candidates_mps=SHS)
         REL['sword']=RB
-        REL['shield']=TC;strap_record=dict(gave_at_frame=TC,method='follows the baked forearm until first ground contact, then a separate Bullet drop',sword_throw=sword_throw)
+        REL['shield']=TC;strap_record=dict(gave_at_frame=TC,method='follows the baked forearm until first ground contact, then a separate Bullet drop',sword_throw=sword_throw,shield_slide=shield_slide)
         print('## R98 straps give at',TC,'sword drops at',RB,flush=True)
     for k in copies:
         rows=[];lf=[]

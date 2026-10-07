@@ -22,14 +22,15 @@ one-knee clip (UAL1 Fixing_Kneeling): the right foot lifted 24 cm and swung back
 rose 15 cm, and R4's 11 cm floor correction lifted the hips 4 cm (frames 9-12) before the knees landed.
 The approved Hoplite R4 has the same onset. Rebuilt here:
 
-- 0-15: toe joints planted until the boot-toe cap (drift 0.1 mm in build), then the feet rock onto the toe caps,
-  heels rise, knees go forward and down, hips only go down (0.84 m to 0.45 m;
-  largest rise 0.5 mm per quarter frame, float noise), two-bone leg solve with R4's kneel twist.
-- 15-20: knees and hips still; feet roll from tucked toes onto their tops into R4's own kneel (boots
-  within 2.6 cm of the floor). From frame 20 (R4's support beat) R4 is unchanged.
+- 0-15: balls of the feet planted until the boot-toe cap (drift under 0.1 mm), then the feet rock onto the toe caps
+  (up to 3.8 cm); each heel rises in its own foot's vertical plane, from R4's standing foot pitch (31 deg) to upright;
+  knees go forward and down, hips only go down (0.84 m to 0.45 m); two-bone leg solve with R4's kneel twist, the foot
+  turned to its own knee hinge (see Ankles).
+- 15 on (straps): knees and hips still, the feet stay tucked on the toe caps into the ragdoll (the earlier roll onto
+  the tops of the feet into R4's kneel stretched the boot fronts 2.8x; legacy variants still roll by KF).
 - Boot toes (see Boot toes): bent only in the foot's own plane, 0-35 deg, just enough to keep the boot's toe box on
-  the floor; the toe joint sits 4.5 cm up, solved on the boot mesh (lowest boot vertex 4.1 mm); floor correction
-  during the kneel 0.9 mm.
+  the floor; the toe joint sits 1.5 cm up, solved on the boot mesh (lowest boot vertex 4.1 mm); floor correction
+  during the kneel 6.0 mm (gate 6).
 - The whole fall is shifted 0.43 m forward so the standing start sits where R4 starts.
 - R4 upper-body rotations and the sword-carry arm blend are unchanged.
 
@@ -50,12 +51,15 @@ like the shield is strapped to the arm." Choice: "Straps give on impact".
   and at 17 hands over to the Bullet ragdoll below (same bodies, limits and arm-first collision; heavier limbs, 80
   substeps, 250 iterations). There is no kneeling hold: he keeps falling forward from the moment his knees touch.
 - Shield: strapped, it follows the forearm exactly until it first meets the ground (frame 18). There the straps give:
-  it tips outward 6 deg over that frame and drops on its own (Bullet, floor only), falls flat beside his left side and
-  gets R95's flat settle 26-46. It is not a ragdoll body, so it cannot lever the arm.
+  it tips outward 6 deg over that frame, slides outward at 0.5 m/s and drops on its own (Bullet, floor only), falls
+  flat beside his left side and gets R95's flat settle 26-46. It is not a ragdoll body, so it cannot lever the arm.
+  The slide is the first of 0-1.4 m/s whose settled path never intersects the body (ankle fix: without it his helmet,
+  arm and skirt came to rest through the shield).
 - Sword: dropped flat as the ragdoll takes over (17), thrown to his right at 1.4 m/s. The build simulates nine throws
   (0-90 deg back from his right, 0.8-2.0 m/s) in one world, each in its own collision group with the floor, and keeps
-  the first whose surface never intersects the baked body or the shield (straight right, 1.4 m/s); settle 25-45.
-- Head: helmet peak drop 2.3 m/s, rests 1.6 cm above the floor at 82, no rebound (reported, not gated).
+  the first whose settled path never intersects the baked body or the shield (straight right, 1.4 m/s); settle 25-45.
+  Both scans check whole frames and the native sprite frames, on the settled paths that are baked.
+- Head: helmet peak drop 2.4 m/s, lowest 1.6 cm at frame 34, 1.3 cm rebound, rests 2.8 cm up (reported, not gated).
 
 Rejected straps passes:
 1. Shove at frame 3 from standing (`impulse`): knees buckled under physics, but the standing body had no support beat.
@@ -90,6 +94,35 @@ bend against the foot: sagittal and sideways) and gated in `verify.py`.
    - Result: bend 0-35 deg through the kneel with 0 deg sideways; the frames 14-17 handoff blend overshoots the cap by up
      to 4 deg (right toe 39 deg); sideways at most 4 deg anywhere; both toes straight (-5 deg) lying.
    - `verify.py` gates every quarter frame: bend within -10.5 deg and the cap plus 5 deg, sideways at most 8 deg.
+
+## Ankles (fix after approval)
+
+Author, 2026-10-07: "as long as the left foot and anklets aren't mangled on the real model, this will be fine." Measured on
+the saved scenes, left boot and lower left trouser leg (`ankle_deform.py`: deformed/bind edge length and face area over
+every vertex weighted to calf_l/foot_l/ball_l; `ankle_angles.py`: foot against shin). The standing feet had been built by
+turning R4's kneeling foot back upright, which twisted the left ankle 66 deg against the shin from frame 0 (the approved
+R90 walk and R97 arrow death stay within a few degrees apart from flexion) and crushed boot faces to 3% of their area;
+rolled onto their tops the boots stretched 2.8x. Now:
+
+- each foot lives in its own vertical plane (its R4 standing direction): the heel rises about the planted ball of the
+  foot in that plane, and the foot's sideways axis follows the knee hinge of its own leg (no twist or roll against it);
+- (straps) the feet stay tucked on the toe caps into the fall instead of rolling onto their tops;
+- the ragdoll ankles hinge on each foot's own sideways axis with a boot range (30 deg either way, 8 deg roll and twist;
+  they had 50/15/15 about the shin).
+
+| left boot (Male_Peasant_Feet) | stretch max | squash min | face area min |
+|---|---|---|---|
+| R90 walk (approved) | 1.86 | 0.52 | 0.52 |
+| R97 arrow death (approved) | 1.76 | 0.61 | 0.56 |
+| R98 before | 2.83 | 0.05 | 0.03 |
+| R98 now, frame 0 / lying (33-82) | 1.20 / 1.11 | 0.70 / 0.76 | 0.60 / 0.76 |
+| R98 now, worst (heel fully up, frames 6-27) | 1.27 | 0.20 | 0.09 |
+
+Ankle angles now: left pitch -37 to -5 deg (toes down while the heel is up), roll -14 to 0, twist -13 to 3; right similar.
+The remaining squeeze is the front of the ankle while the heel is fully raised (37 deg toes-down against the walk's 9);
+the close-ups (`feet_closeup.py`) show the boots holding their shape. Lower trouser leg: the deep kneel squeezes the
+back of the knee (area 0.08, walk 0.14), hidden behind the calf.
+
 
 ## Ragdoll topple, arms first (from frame 24; `ragdoll` build)
 
@@ -134,7 +167,7 @@ unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the bod
 Straps build: floor minimum 4.0 mm over half-frame samples; fingers 0; corpse hold 6.6e-7; R4 fidelity 0.0 deg; no
 surface intersections of sword or shield with torso, helmet, legs, feet, arms or each other at any native phase (grip
 inside the fist to 3 frames after release excepted); every dropped prop's centre never rises after release; boot toe bend
-within -10.5 deg and the 35 deg cap plus 5 (min -5.1, max 39.1) and sideways at most 8 deg (max 4.1) at every quarter frame. Scabbard contacts reported, not gated. Original
+within -10.5 deg and the 35 deg cap plus 5 (min -5.0, max 37.1) and sideways at most 8 deg (max 4.2) at every quarter frame. Scabbard contacts reported, not gated. Original
 meshes/materials/images/hierarchy and native rest rig equal R90. Not a continuous-collision certificate.
 
 ## Reproduce
@@ -143,5 +176,6 @@ From the repository root with `../victory_dig_r70/run.ps1`: `build.py` on the R9
 `-ScriptArgs straps` is the default), `verify.py` and `render.py` on the saved scene, then `py -3 compose.py`.
 Output: `D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98/variant_straps/`.
 
-State: straps version 3D-APPROVED 2026-10-06 ("Ok good!", scene 8d508c01); two boot-toe fixes rebuilt the scene, author
-check pending; javelin kit in R99; not exported or installed.
+State: straps version 3D-APPROVED 2026-10-06 ("Ok good!", scene 8d508c01); two boot-toe fixes and the ankle fix rebuilt
+the scene (the fall now ends with the boots on their toe caps), author check pending; javelin kit in R99; not exported or
+installed.

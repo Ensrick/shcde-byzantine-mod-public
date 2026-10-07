@@ -1,6 +1,6 @@
 {
   "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
-  "sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
+  "sha256": "2281cc9f383510c8b325b4d196d4093f0d377e0a0cd971abed1c9eaadd2ad53e",
   "rig": "Vanguard_R73_Original_Motion_Review_Rig",
   "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
   "kit": "sword_shield_default",
@@ -16,50 +16,50 @@
     "knees_down_frame": 15,
     "KF": 20,
     "delta_m": [
-      0.024442322552204132,
-      -0.4325261116027832,
+      -0.028647195547819138,
+      -0.3976243734359741,
       0.0
     ],
     "tuck_deg": {
-      "l": 100.0,
-      "r": 100.0
+      "l": 90.0,
+      "r": 90.0
     },
     "stand_pitch_deg": {
-      "l": 74.0,
-      "r": 74.0
+      "l": -30.719274215970607,
+      "r": -30.708545156993264
     },
     "start_pelvis_z": 0.8433060050010681,
     "source_start_pelvis_z": 0.8433060050010681,
-    "ankle_error_m": 3.886233123885629e-06,
-    "toe_joint_drift_while_planted_m": 6.523787764014877e-05,
-    "method": "0-KA: toes planted, heels rise onto tucked toes, knees forward and down, hips down; KA-KF: knees and hips still, feet roll from tucked toes onto their tops (R4 kneel); from KF: R4",
-    "toe_joint_raise_m": 0.045,
-    "standing_lowest_boot_z_m": 0.004072797019034624,
+    "ankle_error_m": 3.84265093750585e-06,
+    "toe_joint_drift_while_planted_m": 1.7881092690506753e-05,
+    "method": "0-KA: balls of the feet planted, heels rise in each foot's own plane (foot on its knee hinge, toes within the boot cap), knees forward and down, hips down; straps: feet stay tucked on the toe caps into the ragdoll (other variants roll onto the tops of the feet into R4's kneel by KF)",
+    "toe_joint_raise_m": 0.015,
+    "standing_lowest_boot_z_m": 0.004118867684155703,
     "toe_cap_deg": 35.0,
     "toe_min_deg": -10.0,
     "toe_sole_target_m": 0.004,
     "toe_bend_max_deg": 35.0,
-    "toe_lift_max_m": 0.009289179536199527,
-    "max_floor_lift_during_kneel_m": 0.0008917318619787694,
+    "toe_lift_max_m": 0.03845365604675588,
+    "max_floor_lift_during_kneel_m": 0.0059506573444232345,
     "dips": []
   },
   "ragdoll": {
     "handoff_frame": 17,
     "toe_handoff": {
       "ball_l": {
-        "pitch_deg": 24.939893681430792,
+        "pitch_deg": 35.00164750573852,
         "sign": -1,
         "limit": [
           -2.0,
-          29.939893681430792
+          40.00164750573852
         ]
       },
       "ball_r": {
-        "pitch_deg": 24.941269305951216,
+        "pitch_deg": 35.00000250262727,
         "sign": -1,
         "limit": [
           -2.0,
-          29.941269305951216
+          40.00000250262727
         ]
       }
     },
@@ -118,6 +118,10 @@
       [
         "Head",
         "clavicle_r"
+      ],
+      [
+        "thigh_l",
+        "thigh_r"
       ]
     ],
     "springs": {
@@ -151,17 +155,17 @@
       "neck_01": 265,
       "Head": "helmet",
       "clavicle_l": 92,
-      "upperarm_l": 375,
-      "lowerarm_l": 889,
-      "hand_l": 1171,
+      "upperarm_l": 373,
+      "lowerarm_l": 890,
+      "hand_l": 1172,
       "thigh_l": 415,
       "calf_l": 825,
       "foot_l": 298,
       "ball_l": 64,
       "clavicle_r": 86,
-      "upperarm_r": 375,
-      "lowerarm_r": 970,
-      "hand_r": 1088,
+      "upperarm_r": 377,
+      "lowerarm_r": 956,
+      "hand_r": 1100,
       "thigh_r": 389,
       "calf_r": 825,
       "foot_r": 298,
@@ -404,8 +408,8 @@
       ],
       "calf_l": [
         [
-          -10.04925298730835,
-          100.95074701269165
+          -8.124478358442076,
+          102.87552164155792
         ],
         [
           -2,
@@ -418,22 +422,22 @@
       ],
       "foot_l": [
         [
-          -50,
-          50
+          -30,
+          30
         ],
         [
-          -15,
-          15
+          -8,
+          8
         ],
         [
-          -15,
-          15
+          -8,
+          8
         ]
       ],
       "ball_l": [
         [
           -2.0,
-          29.939893681430792
+          40.00164750573852
         ],
         [
           -3,
@@ -474,8 +478,8 @@
       ],
       "lowerarm_r": [
         [
-          -20.96217562159221,
-          117.03782437840779
+          -20.962158546119284,
+          117.03784145388072
         ],
         [
           -2,
@@ -516,8 +520,8 @@
       ],
       "calf_r": [
         [
-          -10.101688349566544,
-          100.89831165043346
+          -8.40071852923407,
+          102.59928147076593
         ],
         [
           -2,
@@ -530,22 +534,22 @@
       ],
       "foot_r": [
         [
-          -50,
-          50
+          -30,
+          30
         ],
         [
-          -15,
-          15
+          -8,
+          8
         ],
         [
-          -15,
-          15
+          -8,
+          8
         ]
       ],
       "ball_r": [
         [
           -2.0,
-          29.941269305951216
+          40.00000250262727
         ],
         [
           -3,
@@ -569,253 +573,253 @@
       "hand_r": 24,
       "hand_l": 26,
       "lowerarm_l": 30,
-      "lowerarm_r": 35,
-      "Head": 36
+      "lowerarm_r": 32,
+      "Head": 33
     },
-    "head_fall_m": 0.7742610424757004,
-    "peak_head_bone_drop_mps": 2.2528624534606934,
-    "max_floor_lift_after_handoff_m": 0.01810212554037571,
+    "head_fall_m": 0.7753545939922333,
+    "peak_head_bone_drop_mps": 2.4037617444992065,
+    "max_floor_lift_after_handoff_m": 0.02459047855436802,
     "floor_dips": [
       [
+        19.0,
+        0.006,
+        "Male_Peasant_Legs"
+      ],
+      [
+        19.25,
+        0.0068,
+        "Male_Peasant_Legs"
+      ],
+      [
+        19.5,
+        0.0075,
+        "Male_Peasant_Legs"
+      ],
+      [
         19.75,
-        0.0065,
+        0.0083,
         "Male_Peasant_Legs"
       ],
       [
         20.0,
-        0.0071,
-        "Male_Peasant_Legs"
-      ],
-      [
-        20.25,
-        0.0076,
-        "Male_Peasant_Legs"
-      ],
-      [
-        20.5,
-        0.0081,
-        "Male_Peasant_Legs"
-      ],
-      [
-        20.75,
-        0.0086,
-        "Male_Peasant_Legs"
-      ],
-      [
-        21.0,
         0.009,
         "Male_Peasant_Legs"
       ],
       [
-        21.25,
-        0.0095,
+        20.25,
+        0.0096,
         "Male_Peasant_Legs"
       ],
       [
-        21.5,
-        0.01,
-        "Male_Peasant_Legs"
-      ],
-      [
-        21.75,
-        0.0105,
-        "Male_Peasant_Legs"
-      ],
-      [
-        22.0,
-        0.0108,
-        "Male_Peasant_Legs"
-      ],
-      [
-        22.25,
-        0.0107,
-        "Male_Peasant_Legs"
-      ],
-      [
-        22.5,
-        0.0105,
-        "Male_Peasant_Legs"
-      ],
-      [
-        22.75,
-        0.0101,
-        "Male_Peasant_Legs"
-      ],
-      [
-        23.0,
-        0.0095,
-        "Male_Peasant_Legs"
-      ],
-      [
-        23.25,
-        0.0099,
-        "Male_Peasant_Legs"
-      ],
-      [
-        23.5,
-        0.0101,
-        "Male_Peasant_Legs"
-      ],
-      [
-        23.75,
+        20.5,
         0.0102,
         "Male_Peasant_Legs"
       ],
       [
-        24.0,
-        0.0101,
+        20.75,
+        0.0107,
         "Male_Peasant_Legs"
       ],
       [
-        24.25,
-        0.0108,
-        "Male_Peasant_Legs"
-      ],
-      [
-        24.5,
+        21.0,
         0.0112,
         "Male_Peasant_Legs"
       ],
       [
+        21.25,
+        0.0116,
+        "Male_Peasant_Legs"
+      ],
+      [
+        21.5,
+        0.012,
+        "Male_Peasant_Legs"
+      ],
+      [
+        21.75,
+        0.0122,
+        "Male_Peasant_Legs"
+      ],
+      [
+        22.0,
+        0.0124,
+        "Male_Peasant_Legs"
+      ],
+      [
+        22.25,
+        0.0129,
+        "Male_Peasant_Legs"
+      ],
+      [
+        22.5,
+        0.0134,
+        "Male_Peasant_Legs"
+      ],
+      [
+        22.75,
+        0.0138,
+        "Male_Peasant_Legs"
+      ],
+      [
+        23.0,
+        0.0141,
+        "Male_Peasant_Legs"
+      ],
+      [
+        23.25,
+        0.0148,
+        "Male_Peasant_Legs"
+      ],
+      [
+        23.5,
+        0.0155,
+        "Male_Peasant_Legs"
+      ],
+      [
+        23.75,
+        0.016,
+        "Male_Peasant_Legs"
+      ],
+      [
+        24.0,
+        0.0164,
+        "Male_Peasant_Legs"
+      ],
+      [
+        24.25,
+        0.0173,
+        "Male_Peasant_Legs"
+      ],
+      [
+        24.5,
+        0.018,
+        "Male_Peasant_Legs"
+      ],
+      [
         24.75,
-        0.0113,
+        0.0185,
         "Male_Peasant_Legs"
       ],
       [
         25.0,
-        0.0113,
+        0.0189,
         "Male_Peasant_Legs"
       ],
       [
         25.25,
-        0.0119,
+        0.0198,
         "Male_Peasant_Legs"
       ],
       [
         25.5,
-        0.0123,
+        0.0206,
         "Male_Peasant_Legs"
       ],
       [
         25.75,
-        0.013,
+        0.021,
         "Male_Peasant_Legs"
       ],
       [
         26.0,
-        0.0135,
+        0.0215,
         "Male_Peasant_Legs"
       ],
       [
         26.25,
-        0.0136,
-        "Male_Peasant_Legs"
-      ],
-      [
-        26.5,
-        0.0143,
-        "Male_Peasant_Legs"
-      ],
-      [
-        26.75,
-        0.014,
-        "Male_Peasant_Legs"
-      ],
-      [
-        27.0,
-        0.013,
+        0.0225,
         "Male_Peasant_Legs"
       ]
     ],
-    "bone_reconstruction_max_m": 0.0396876902523195,
+    "bone_reconstruction_max_m": 0.04119329946536739,
     "bone_reconstruction_by_bone": {
       "pelvis": [
         0.0,
-        55
+        63
       ],
       "spine_01": [
-        0.0044,
-        28
+        0.0045,
+        27
       ],
       "spine_02": [
-        0.0071,
-        40
+        0.0072,
+        35
       ],
       "spine_03": [
-        0.0109,
-        40
+        0.011,
+        36
       ],
       "neck_01": [
-        0.011,
-        40
+        0.0122,
+        36
       ],
       "Head": [
-        0.0149,
-        38
+        0.0153,
+        36
       ],
       "clavicle_l": [
-        0.0098,
-        22
+        0.0111,
+        21
       ],
       "upperarm_l": [
-        0.0286,
-        40
+        0.0274,
+        35
       ],
       "lowerarm_l": [
-        0.0251,
-        46
+        0.024,
+        37
       ],
       "hand_l": [
-        0.0245,
-        46
+        0.024,
+        41
       ],
       "thigh_l": [
-        0.0082,
-        41
+        0.009,
+        35
       ],
       "calf_l": [
-        0.0083,
-        41
+        0.0091,
+        35
       ],
       "foot_l": [
-        0.0144,
-        26
-      ],
-      "ball_l": [
-        0.014,
-        26
-      ],
-      "clavicle_r": [
-        0.0141,
-        40
-      ],
-      "upperarm_r": [
-        0.0341,
-        40
-      ],
-      "lowerarm_r": [
-        0.0397,
+        0.0088,
         39
       ],
-      "hand_r": [
+      "ball_l": [
+        0.0168,
+        40
+      ],
+      "clavicle_r": [
+        0.0144,
+        36
+      ],
+      "upperarm_r": [
+        0.0329,
+        39
+      ],
+      "lowerarm_r": [
         0.0384,
+        40
+      ],
+      "hand_r": [
+        0.0412,
         39
       ],
       "thigh_r": [
-        0.0043,
-        25
+        0.0065,
+        35
       ],
       "calf_r": [
-        0.0043,
-        25
+        0.0065,
+        35
       ],
       "foot_r": [
-        0.0139,
-        26
+        0.008,
+        37
       ],
       "ball_r": [
-        0.021,
-        26
+        0.0102,
+        40
       ]
     }
   },
@@ -824,7 +828,7 @@
     26
   ],
   "rest_max_difference": 0.0,
-  "body_floor_max_lift_m": 0.024154373720288277,
+  "body_floor_max_lift_m": 0.02459047855436802,
   "equipment_method": "Shield strapped: follows the baked forearm exactly until its first ground contact (frame 18), then the straps give: tipped outward 6 deg over the last kinematic frame and dropped. Sword dropped flat at the handoff (frame 17), thrown to his right at 1.4 m/s (the first of 9 scanned throws with no surface intersection with the baked body or the shield). Each a separate Blender 4.4 Bullet drop at 4x time resolution (20 substeps, 100 iterations), floor only, in its own collision group; R95 flat settle 8-28 frames after release. Scabbard: R95 belt-anchored floor fit.",
   "prop_release_frames": {
     "shield": 18,
@@ -837,10 +841,21 @@
       "angle_back_from_right_deg": 0,
       "speed_mps": 1.4,
       "scan_hits": 0
+    },
+    "shield_slide": {
+      "speed_mps": 0.5,
+      "scan_hits": 0,
+      "candidates_mps": [
+        0.0,
+        0.5,
+        0.8,
+        1.1,
+        1.4
+      ]
     }
   },
   "prop_release_speed_mps": {
-    "shield": 0.0,
+    "shield": 0.5,
     "sword": 1.4
   },
   "prop_release_roll_deg_per_frame": {
@@ -853,8 +868,8 @@
   },
   "prop_outward_guide": {},
   "prop_floor_max_lift_m": {
-    "shield": 0.08342812889814377,
-    "sword": 0.0020257113929837943
+    "shield": 0.08010379904508591,
+    "sword": 0.002049980029463768
   },
   "equipment_settle": {
     "shield": {
@@ -864,22 +879,22 @@
       ],
       "target_matrix": [
         [
-          -0.694858968257904,
-          0.0010002152994275093,
-          0.7191460728645325,
-          0.8652990460395813
+          -0.6733689308166504,
+          0.00056000507902354,
+          0.7393065094947815,
+          0.8286030292510986
         ],
         [
-          -0.7190559506416321,
-          0.0149247907102108,
-          -0.6947925686836243,
-          -2.1362011432647705
+          -0.7392187118530273,
+          0.014948072843253613,
+          -0.6732997298240662,
+          -2.2009310722351074
         ],
         [
-          -0.011428150348365307,
-          -0.9998890161514282,
-          -0.009651673957705498,
-          0.07063848525285721
+          -0.011428240686655045,
+          -0.9998888373374939,
+          -0.009651555679738522,
+          0.07063846290111542
         ],
         [
           0.0,
@@ -896,22 +911,22 @@
       ],
       "target_matrix": [
         [
-          -0.9666261672973633,
-          3.222623234933053e-08,
-          0.25619155168533325,
-          -0.5959985256195068
+          -0.9781315922737122,
+          2.288721958620954e-07,
+          0.2079858034849167,
+          -0.6523938179016113
         ],
         [
-          -0.25619158148765564,
-          -2.3601738519118953e-07,
-          -0.9666260480880737,
-          -1.0661797523498535
+          -0.20798586308956146,
+          -2.2821569078956827e-09,
+          -0.9781313538551331,
+          -1.0249441862106323
         ],
         [
-          1.1329372107127256e-08,
-          -1.0000001192092896,
-          9.833236447320814e-08,
-          0.0195000059902668
+          -2.112436305878873e-07,
+          -0.9999999403953552,
+          1.653809533763706e-07,
+          0.01950000785291195
         ],
         [
           0.0,

@@ -3253,13 +3253,13 @@
   },
   "melee_death_r98": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r98\\variant_straps\\vanguard_melee_death_r98.blend",
-    "sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
+    "sha256": "2281cc9f383510c8b325b4d196d4093f0d377e0a0cd971abed1c9eaadd2ad53e",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
     "kit": "sword_shield_default",
     "manifest": "death_melee_r98/manifest.json",
     "native_blocks": "Backward death without arrow 1944-2135 and forward death 2172-2363 (Hoplite precedent: R4 fills both non-arrow blocks)",
-    "status": "Author approved 2026-10-06 (\"Ok good!\") at scene 8d508c01: straps version (no pause at the knees, strapped shield, sword dropped flat), with R96 blood. Then \"the toes of his boots crumple like they are empty\": the toe roll and ragdoll toe joints were fixed; then \"From frame one they look like melted plastic\": toes now bend only in the foot's own plane, capped at 35 deg (this scene); author check of the boots pending. Not exported or installed.",
+    "status": "Author approved 2026-10-06 (\"Ok good!\") at scene 8d508c01: straps version (no pause at the knees, strapped shield, sword dropped flat), with R96 blood. Then \"the toes of his boots crumple like they are empty\": the toe roll and ragdoll toe joints were fixed; then \"From frame one they look like melted plastic\": toes now bend only in the foot's own plane, capped at 35 deg; then \"as long as the left foot and anklets aren't mangled on the real model\": the ankles no longer twist against the shins and the feet stay on their toe caps (left boot squash 0.20 at worst, was 0.05; walk 0.52) (this scene); author check pending. Not exported or installed.",
     "author_review": "accepted_melee_death",
     "approval": "death_melee_r98/approval.json",
     "preview_gifs": [
