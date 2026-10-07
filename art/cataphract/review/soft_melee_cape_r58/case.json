@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-07",
+  "author_request": "The cape looks stiff",
+  "baseline": "R55b two-blow mace motion, approved on 2026-10-05",
+  "allowed_changes": ["Cape solve parameters and isolated cape motion cache"],
+  "protected": ["R55b keys and native guarded pose driver", "Original fists and mace socket", "Horse gait and body", "Plume cache", "Shields and weapons", "Current appearance materials, UVs and team regions", "Cape's 15 sewn root vertices"],
+  "dependencies": {
+    "pose_driver": {
+      "path": "art/cataphract/review/mace_swing_r55/melee.py",
+      "sha256": "3ffa36af4150a0d5f500021fd5e5f2b8114fc7a5ac20134afc6a324cb0c39476"
+    },
+    "keys": {
+      "path": "art/cataphract/review/mace_swing_r55/keys.json",
+      "sha256": "353fb88d55f0ef512d2cea63ca19d0264c0fa71386c943ae62d56dc2e809db65"
+    },
+    "original_cape_solver": {
+      "path": "art/cataphract/review/mace_swing_r55/cape_pbd.py",
+      "sha256": "362ead8e34001398c93974610abb7442b30090d63f3e2af4b33ba5fe4cce2bf0"
+    }
+  },
+  "diagnostic": "R55c fixed-drape goal nearly freezes the hem; R55b retains motion but author finds it stiff too.",
+  "required_review": ["Complete 72-frame equipped contact and native guard checks", "Side and rear cape close views", "Complete whole-horse view", "Preserved source hashes and exact plume cache", "Raw cloth seam and strain before closure", "Author visual verdict"],
+  "status": "IN PROGRESS, not approved or deployed"
+}

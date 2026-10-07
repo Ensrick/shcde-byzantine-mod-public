@@ -1,0 +1,60 @@
+{
+  "status": "PROPOSED R58; author review pending; not exported or installed",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\Cataphract_Soft_Melee_Cape_R58.blend",
+  "scene_sha256": "ec351369d7d66754461a02df4f4ba2e8f58864b2bb8c91f2e365f0322f70322b",
+  "shown_assembly": "Steel / mace / small-round floral / Black; protected R43 appearance and R55b attack",
+  "cape_solve": "soft_clear_04; fresh custom PBD, separate raw and fitted trajectories",
+  "prepared_loop": {
+    "status": "PROPOSED, pending complete equipped review and author verdict",
+    "cape_cache_sha256": "16ac2a8a760f657e0284b95e0486faf8300b45e9ee9a0f9382864575d25f5ade",
+    "loop_sha256": "539250d435af351726cda35e20099ed4ab0ba1eaedadfedbfa5c9b37d3f253d1",
+    "raw_seam_mm": 25.320729619186288,
+    "loop_processing": "Explicit half-cosine drift closure",
+    "physical_loop_is_exact": false,
+    "loop_adjustment_max_mm": 25.320729619186288,
+    "amplitude_filter_or_gain": null,
+    "root_vertices": 15,
+    "plume_exactly_matches_approved": true,
+    "period_frames": 72,
+    "fps": 40,
+    "scope": "Cape solve only. Original R55b attack controls and appearance remain protected."
+  },
+  "processed_loop_check": {
+    "processed_structural_edges": 536,
+    "p95_stretch": 1.017626454782568,
+    "max_stretch": 1.1376627683538978,
+    "minimum_ratio": 0.7913749017935516,
+    "endpoint_error_m": 0.0
+  },
+  "media": {
+    "cape_rear": {
+      "gif": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\review\\cape_rear_soft.gif",
+      "sha256": "e87caf987426bc15cd66bc06215b42cd2339323a8d9e970a997c2bb9a25e54fe",
+      "frames": 36,
+      "duration_ms": 1800
+    },
+    "cape_side": {
+      "gif": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\review\\cape_side_soft.gif",
+      "sha256": "ca85dad50f9b8da3ecb0343678b380d67a2d778e175a57048bbdc40a321c4db9",
+      "frames": 36,
+      "duration_ms": 1800
+    },
+    "right": {
+      "gif": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\review\\right_soft.gif",
+      "sha256": "9680d838da735f6d2f5a6929adbbd270e46dcec40d379256ab695824c1086131",
+      "frames": 36,
+      "duration_ms": 1800
+    }
+  },
+  "production_renders": 108,
+  "displayed_phases_per_view": 36,
+  "source_full_equipped_check_samples": 72,
+  "reopened_integer_samples": 73,
+  "reopened_pose_max_error": 0.0,
+  "saved_cape_key_max_error": 1.1895097928871223e-07,
+  "reopened_cape_lamellar_triangle_pairs": 0,
+  "native_guard_failures": [],
+  "other_mesh_signatures_preserved": 91,
+  "visual_review": "All three complete timestamped sheets and full-resolution impact/backswing/recovery neighborhoods inspected. Agent did not watch interactive playback; GIFs supplied for author verdict.",
+  "limits": "Integer samples of shown assembly only. No complete cloth/body or arbitrary subframe audit. No other action/loadout integration or runtime change."
+}
