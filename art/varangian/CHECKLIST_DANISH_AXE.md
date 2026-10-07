@@ -14,7 +14,7 @@ column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts and 
 | 6 | Death A (disease) | B3 backward fall | Melee death R4 (fd93c652) without the blood splatter | Decided by the author 2026-10-06 | Render from R4 without blood | [ ] |
 | 7 | Death C (melee) | B3 forward fall | Forward melee death R4 (fd93c652): eased chest-blow recoil, hang, slump, ragdoll fall; axe knocked loose | 3D-APPROVED 2026-10-06: "Excellent!" | Blood version R1 (96f7030a) awaiting verdict; phase mapping, render and install | [ ] |
 | 8 | Death B (arrow) | B3 arrow death | Arrow death R2 (65680f6e): limp the instant the arrow hits, axe falls from his hands, back onto the shield | 3D-APPROVED 2026-10-06: "Excellent." | Render and install | [ ] |
-| 9 | Ladder climb | none | Ladder climb R1 (583034f4): the Vanguard's R94 climb, greataxe slung across the back shield, cloak re-baked with Cloth | PROPOSED 2026-10-06; author review pending | Author verdict; then render and the runtime ladder route | [ ] |
+| 9 | Ladder climb | none | Ladder climb R2 (39b8a70c): the Vanguard's R94 climb, knees over the feet, toes flat except push-off, greataxe slung across the back shield, cloak re-baked with Cloth | PROPOSED 2026-10-06; author review pending | Author verdict; then render and the runtime ladder route | [ ] |
 
 Native coverage in game: 8 of 8 blocks (placeholder art), 0 of 1 ladder block. Current-model
 approvals: 8 of 9 (walk, idle, both swings, celebrate, melee death, disease death = melee without blood).
@@ -22,7 +22,7 @@ approvals: 8 of 9 (walk, idle, both swings, celebrate, melee death, disease deat
 ## What is left (2026-10-05)
 
 2. Melee death: blood version R1 for your verdict (the disease death is R4 without it).
-3. Ladder climb: R1 (axe slung across the back shield) for your verdict.
+3. Ladder climb: R2 (axe slung across the back shield, knees and toes corrected) for your verdict.
 4. Production, after the animations: choose which approved idle fills the native idle block,
    render the atlas from the approved scenes, install, then verify in game. Ladder climbing also
    needs its runtime route.
