@@ -2,6 +2,8 @@
 
 ## Current author direction
 
+**2026-10-07, saddle coverage:** "The horse armor coverage has a gap between the rear and the saddle likely hidden back when the armor was created on the cataphract. Now we can fix that." Extend coverage only. Keep the restored horse, gait, rear shape, existing cloth bake, equipment and materials. R56 is a separate native-3D candidate, not deployment.
+
 **2026-10-07, after R55 isolation review — restore original motion:** "I see the
 problem now, It was never hoe horse armor to begin with. That's just how the
 horse moves. Nevermind, then back to how it was originally bubbling up".
