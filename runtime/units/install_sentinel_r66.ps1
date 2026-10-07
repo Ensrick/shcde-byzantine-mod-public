@@ -4,14 +4,19 @@ Keep every other installed troop asset, voice, icon and config byte-identical.
 Never starts or closes the game. -DryRun prepares and verifies a concrete build.
 #>
 [CmdletBinding()]
-param([string]$AtlasPath,[string]$GamePath,[switch]$DryRun,[switch]$BuildOnly)
+param([string]$AtlasPath,[string]$GamePath,[switch]$DryRun,[switch]$BuildOnly,[string]$SourceCommit='HEAD')
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if(-not $GamePath){$GamePath=$DefaultGamePath}
 $paths=Get-UnitsPaths $GamePath
 $repo=Split-Path (Split-Path $PSScriptRoot)
-$commit=(& git -C $repo rev-parse HEAD).Trim()
+$commit=(& git -C $repo rev-parse $SourceCommit).Trim()
 $before=Read-Record
+function Assert-Within([string]$root,[string]$child){
+ $r=[IO.Path]::GetFullPath($root).TrimEnd('\')+'\'
+ $c=[IO.Path]::GetFullPath($child)
+ if(-not $c.StartsWith($r,[StringComparison]::OrdinalIgnoreCase)){throw "Path escapes intended directory: $child"}
+}
 $receiptHash=Get-Sha $RecordPath
 $installedDll=Join-Path $paths.Target 'ByzantineUnits.dll'
 if($before.version -cne '0.1.46' -or (Get-Sha $installedDll) -cne '5E104D771F6162287865F944A2CF83ADE1A63331B985EBDD6DA033773FFB11E6'){
@@ -25,6 +30,12 @@ if(-not $BuildOnly){
  $coverage=Get-Content -LiteralPath (Join-Path $AtlasPath 'coverage.json') -Raw | ConvertFrom-Json
  if($coverage.normal -ne 13272 -or $coverage.alternate -ne 1792 -or @($coverage.banks).Count -ne 7 -or
      @($coverage.banks | Where-Object status -ne 'complete').Count){throw 'Incomplete Sentinel action/pattern banks.'}
+ $inputs=Get-Content -LiteralPath (Join-Path $AtlasPath 'export_inputs.json') -Raw | ConvertFrom-Json
+ if($inputs.unit -cne 'Sentinel' -or $inputs.file -cne 'body_archer'){throw 'Wrong candidate input record.'}
+ foreach($property in $inputs.inputs.PSObject.Properties){
+  $path=if([IO.Path]::IsPathRooted($property.Name)){$property.Name}else{Join-Path $repo $property.Name}
+  if((Get-Sha $path) -cne $property.Value.sha256){throw "Rendered source changed: $path"}
+ }
 }
 $run=Join-Path ([IO.Path]::GetTempPath()) ('shcde-sentinel-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 $source=Join-Path $run 'src';New-Item -ItemType Directory -Force $source | Out-Null
@@ -63,6 +74,8 @@ if($BuildOnly){Write-Host "BUILD ONLY: committed Sentinel runtime verified; game
 $stage=Join-Path $run 'staged-plugin'
 Copy-Item -LiteralPath $paths.Target -Destination $stage -Recurse
 $stageAtlas=Join-Path $stage 'units/Sentinel/body_archer'
+Assert-Within $stage $stageAtlas
+Assert-Within $run (Join-Path $run 'old-staged-sentinel')
 Move-Item -LiteralPath $stageAtlas -Destination (Join-Path $run 'old-staged-sentinel')
 Copy-Item -LiteralPath $AtlasPath -Destination $stageAtlas -Recurse
 Copy-Item -LiteralPath $dll -Destination (Join-Path $stage 'ByzantineUnits.dll') -Force
@@ -82,6 +95,8 @@ $unrelated=@(Get-ChildItem -LiteralPath $paths.Target -Recurse -File | Where-Obj
 } | ForEach-Object { [pscustomobject]@{path=$_.FullName;sha256=Get-Sha $_.FullName} })
 $external=Get-OthersFingerprint $paths
 $backup=New-BackupFolder 'sentinel-r66'
+Assert-Within $paths.Target $targetAtlas
+Assert-Within $PSScriptRoot $backup
 Copy-Item -LiteralPath $RecordPath -Destination (Join-Path $backup 'installed.json')
 foreach($name in $changed){Copy-Item -LiteralPath (Join-Path $paths.Target $name) -Destination (Join-Path $backup $name)}
 $moved=$false
