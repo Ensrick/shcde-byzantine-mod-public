@@ -22,18 +22,20 @@ one-knee clip (UAL1 Fixing_Kneeling): the right foot lifted 24 cm and swung back
 rose 15 cm, and R4's 11 cm floor correction lifted the hips 4 cm (frames 9-12) before the knees landed.
 The approved Hoplite R4 has the same onset. Rebuilt here:
 
-- 0-15: toe joints planted (drift 0.1 mm in build, 0.9 mm in the saved scene),
-  heels rise onto tucked toes, knees go forward and down, hips only go down (0.84 m to 0.45 m;
+- 0-15: toe joints planted until the boot-toe cap (drift 0.1 mm in build), then the feet rock onto the toe caps,
+  heels rise, knees go forward and down, hips only go down (0.84 m to 0.45 m;
   largest rise 0.5 mm per quarter frame, float noise), two-bone leg solve with R4's kneel twist.
 - 15-20: knees and hips still; feet roll from tucked toes onto their tops into R4's own kneel (boots
   within 2.6 cm of the floor). From frame 20 (R4's support beat) R4 is unchanged.
-- The tucked toe joint sits 4 cm up and the planted toes pitch 21 deg, both solved on the boot mesh
-  (lowest boot vertex 3.1 mm); floor correction during the kneel 1.9 mm.
+- Boot toes (see Boot toes): bent only in the foot's own plane, 0-35 deg, just enough to keep the boot's toe box on
+  the floor; the toe joint sits 4.5 cm up, solved on the boot mesh (lowest boot vertex 4.1 mm); floor correction
+  during the kneel 0.9 mm.
 - The whole fall is shifted 0.43 m forward so the standing start sits where R4 starts.
 - R4 upper-body rotations and the sword-carry arm blend are unchanged.
 
 Rejected kneel passes: planting the toes at R4's instep-down kneel stood him on backward-pointing feet;
-R4's standing toe angle on the steeper standing foot put the toe tips 5 cm under the floor.
+R4's standing toe angle on the steeper standing foot put the toe tips 5 cm under the floor; a fixed 21 deg toe pitch about
+the body's sideways axis fixed that but twisted the toes (see Boot toes).
 
 ## Straps: no pause at the knees, shield strapped to the arm (current)
 
@@ -65,22 +67,29 @@ Rejected straps passes:
    hilt levered up and it stood on its point (it is held nearly flat, 7 deg); dropped flat beside him, his arm and
    helmet fell through it; thrown forward, it hit the still-strapped shield and flew 3.8 m.
 
-## Boot toes (fix after approval)
+## Boot toes (fixes after approval)
 
-Author, 2026-10-06, after approving the straps version: "the toes of his boots crumple like they are empty". The approved
-R4 source keeps the toe joints nearly straight (6-9 deg). Measured on the approved scene (`toe_closeup.py`, close-up
-renders plus the toe bend against the foot), the boot toes folded back 130-175 deg from frame 17 to the end: the roll
-from tucked toes onto the tops of the feet (frames 15-20) blended the toe in world space between "flat, pointing forward"
-and R4's "instep down, pointing back", about 180 deg apart, so it swung the long way; the ragdoll's +-35 deg toe joints
-then held the fold.
+The approved R4 source keeps the toe joints nearly straight (6-9 deg); the approved R90 walk bends them at most 23 deg,
+always in the foot's own plane. Measured with `feet_closeup.py` (review-renderer close-ups of both boots, plus the toe
+bend against the foot: sagittal and sideways) and gated in `verify.py`.
 
-- The roll now blends the toe relative to the foot, from the tucked bend straight back to R4's own toe angle as the foot
-  rolls onto its top. Handoff bends 44 deg (left) and 65 deg (right), as in the tuck.
-- Ragdoll toe joints: from the handoff bend they may only straighten, to 5 deg toward the sole, and not bend further
-  toward the top (limit sense measured: the first sign bent them on to 100/120 deg). The floor straightens them as the
-  feet lie on their tops: final 14 and 5 deg.
-- `verify.py` gates the toe bend at every quarter frame: never past -10 deg toward the sole and never past 100 deg (the
-  tucked-toe kneel peaks at 98).
+1. Author, 2026-10-06, after approving the straps version: "the toes of his boots crumple like they are empty". The roll
+   from tucked toes onto the tops of the feet (frames 15-20) blended the toe in world space between "flat, pointing
+   forward" and R4's "instep down, pointing back", about 180 deg apart, so it swung the long way and folded the boot toes
+   back 130-175 deg; the ragdoll's +-35 deg toe joints held the fold. The roll now blends the toe relative to the foot.
+2. Author, same day: "I don't know why the feet keep deforming. From frame one they look like melted plastic." The planted
+   toes were pitched 21 deg about the body's sideways axis, which twisted the toed-out left boot's toes 16 deg sideways
+   from frame 0, and held flat on the floor while the heel rose almost vertical (bends 45-97 deg, with up to 41 deg
+   sideways); the boot mesh collapses there. Now:
+   - the toe bends only about the foot's own lateral axis, 0 to 35 deg (`KTOE_CAP`), just enough to keep every vertex of
+     the boot's toe box on or above the floor; clear of the floor it stays straight;
+   - past the cap he rocks onto the toe caps: the foot lifts by what the cap cannot give (at most 9 mm);
+   - the ragdoll's toe joints hinge on each foot's own lateral axis (on the body's sideways axis they let the toed-out
+     feet's toes bend up to 18 deg sideways in the fall); from the handoff bend they may only straighten, to 5 deg toward
+     the sole (limit sense measured: the first sign bent them on to 100/120 deg).
+   - Result: bend 0-35 deg through the kneel with 0 deg sideways; the frames 14-17 handoff blend overshoots the cap by up
+     to 4 deg (right toe 39 deg); sideways at most 4 deg anywhere; both toes straight (-5 deg) lying.
+   - `verify.py` gates every quarter frame: bend within -10.5 deg and the cap plus 5 deg, sideways at most 8 deg.
 
 ## Ragdoll topple, arms first (from frame 24; `ragdoll` build)
 
@@ -125,7 +134,7 @@ unsimulated toes (meshes sank up to 8 cm and the floor correction lifted the bod
 Straps build: floor minimum 4.0 mm over half-frame samples; fingers 0; corpse hold 6.6e-7; R4 fidelity 0.0 deg; no
 surface intersections of sword or shield with torso, helmet, legs, feet, arms or each other at any native phase (grip
 inside the fist to 3 frames after release excepted); every dropped prop's centre never rises after release; boot toe bend
-within -10..100 deg at every quarter frame (min 2.9, max 97.7). Scabbard contacts reported, not gated. Original
+within -10.5 deg and the 35 deg cap plus 5 (min -5.1, max 39.1) and sideways at most 8 deg (max 4.1) at every quarter frame. Scabbard contacts reported, not gated. Original
 meshes/materials/images/hierarchy and native rest rig equal R90. Not a continuous-collision certificate.
 
 ## Reproduce
@@ -134,5 +143,5 @@ From the repository root with `../victory_dig_r70/run.ps1`: `build.py` on the R9
 `-ScriptArgs straps` is the default), `verify.py` and `render.py` on the saved scene, then `py -3 compose.py`.
 Output: `D:/Codex-art-work/shcde-byzantine-mod/vanguard-melee-death-r98/variant_straps/`.
 
-State: straps version 3D-APPROVED 2026-10-06 ("Ok good!", scene 8d508c01); boot-toe fix rebuilt the scene, author check
-pending; javelin kit (R99) next; not exported or installed.
+State: straps version 3D-APPROVED 2026-10-06 ("Ok good!", scene 8d508c01); two boot-toe fixes rebuilt the scene, author
+check pending; javelin kit in R99; not exported or installed.

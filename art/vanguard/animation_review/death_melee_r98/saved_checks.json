@@ -1,17 +1,19 @@
 {
-  "sha256": "e90ca71562c97394cb75d5d98a052205171f828a27d99f126585e54886154cc4",
+  "sha256": "417bf5cf0a180f1de066e97c68e2a61d8c66e1d77d75c8661a4848d38aa7b265",
   "toes": {
     "l": {
-      "min_deg": 9.176696564642588,
-      "max_deg": 79.99753643950069,
-      "max_after_handoff_deg": 49.04760558545456,
-      "final_deg": 13.775227935751634
+      "min_deg": -5.048127202731234,
+      "max_deg": 35.10981769813127,
+      "max_after_handoff_deg": 26.85743340276579,
+      "final_deg": -4.978974621886253,
+      "max_sideways_deg": 4.13239998628012
     },
     "r": {
-      "min_deg": 2.9347092302167206,
-      "max_deg": 97.67438293986632,
-      "max_after_handoff_deg": 67.4799593784706,
-      "final_deg": 4.9047394121303025
+      "min_deg": -5.096510635464033,
+      "max_deg": 39.070011496891496,
+      "max_after_handoff_deg": 24.49146885286447,
+      "final_deg": -4.975440095240205,
+      "max_sideways_deg": 3.3752374357932484
     }
   },
   "kneel": {
@@ -20,44 +22,44 @@
       20
     ],
     "knees_down_frame": 15,
-    "pelvis_start_z": 0.8442118167877197,
-    "pelvis_kf_z": 0.4262148439884186,
-    "max_hip_rise_per_quarter_frame_m": 0.0022216439247131348,
-    "max_toe_joint_drift_while_planted_m": 0.02318300342978043,
-    "max_toe_joint_height_while_untucking_m": 0.10821930319070816,
-    "max_lowest_boot_height_while_untucking_m": 0.03200513729825616
+    "pelvis_start_z": 0.8433060646057129,
+    "pelvis_kf_z": 0.4228402078151703,
+    "max_hip_rise_per_quarter_frame_m": 0.005955398082733154,
+    "max_toe_joint_drift_while_planted_m": 0.029086548588342805,
+    "max_toe_joint_height_while_untucking_m": 0.17642322182655334,
+    "max_lowest_boot_height_while_untucking_m": 0.03663075575605035
   },
   "head": {
-    "max_helmet_drop_speed_mps": 2.48262593545169,
-    "helmet_lowest_m": 0.018561618844602654,
-    "helmet_lowest_frame": 34.0,
-    "helmet_rebound_after_lowest_m": 0.0053637279130967636,
-    "helmet_rest_m": 0.019208566588609255
+    "max_helmet_drop_speed_mps": 2.3418538788486165,
+    "helmet_lowest_m": 0.020755889472945377,
+    "helmet_lowest_frame": 82.0,
+    "helmet_rebound_after_lowest_m": 0.0,
+    "helmet_rest_m": 0.020755889472945377
   },
   "source_fall_max_deg_non_arm": 0.0,
   "arm_max_deg_after_blend": 0.0,
   "minimum_floor_m": {
-    "Byzantine_Padded_Sleeve_L": 0.004206756129860878,
-    "Byzantine_Padded_Sleeve_R": 0.006865024100989103,
-    "CC0_Eyebrows": 0.040620720479637384,
-    "CC0_Eyes": 0.0517005086876452,
+    "Byzantine_Padded_Sleeve_L": 0.004000071436166763,
+    "Byzantine_Padded_Sleeve_R": 0.006970816291868687,
+    "CC0_Eyebrows": 0.042848745826631784,
+    "CC0_Eyes": 0.054090423975139856,
     "Male_Peasant_Arms": 0.003999805543571711,
-    "Male_Peasant_Feet": 0.003999932669103146,
-    "Male_Peasant_Legs": 0.003999894950538874,
-    "Vanguard_Closed_Brown_Torso_Lining_R60": 0.1132435561157763,
+    "Male_Peasant_Feet": 0.003999887499958277,
+    "Male_Peasant_Legs": 0.003999924752861261,
+    "Vanguard_Closed_Brown_Torso_Lining_R60": 0.11882517347112298,
     "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 0.003999924752861261,
-    "Vanguard_Leather_Scale_Arms_R24_L": 0.0319963026515202,
-    "Vanguard_Leather_Scale_Arms_R24_R": 0.09741985342231596,
-    "Vanguard_Neck_Collar_Fit_R29": 0.036062987986952066,
-    "Vanguard_r5_Scabbard_Suspension": 0.17162996890762,
-    "Vanguard_War_Helmet": 0.018561618844602654,
-    "Vanguard_R98_Death_sword": 0.003999838997639865,
-    "Vanguard_R98_Death_shield": 0.003999999874918628,
-    "Vanguard_R98_Death_Scabbard": 0.004018446871388859
+    "Vanguard_Leather_Scale_Arms_R24_L": 0.03347747263920142,
+    "Vanguard_Leather_Scale_Arms_R24_R": 0.10000612583836188,
+    "Vanguard_Neck_Collar_Fit_R29": 0.03850481892004609,
+    "Vanguard_r5_Scabbard_Suspension": 0.16027505333666886,
+    "Vanguard_War_Helmet": 0.02075588935190799,
+    "Vanguard_R98_Death_sword": 0.003999723277370547,
+    "Vanguard_R98_Death_shield": 0.003999971070805519,
+    "Vanguard_R98_Death_Scabbard": 0.00408898379774747
   },
   "original_finger_max_error": 0,
   "digit_bones_checked": 41,
-  "corpse_hold_max_matrix_error": 6.556510925292969e-07,
+  "corpse_hold_max_matrix_error": 4.76837158203125e-07,
   "contact_hit_frames": [],
   "scabbard_body_contacts": [
     {
@@ -88,7 +90,7 @@
       "frame": 9.473684210526315,
       "hits": {
         "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 84,
-        "Male_Peasant_Feet": 87
+        "Male_Peasant_Feet": 89
       }
     },
     {
@@ -102,126 +104,123 @@
       "frame": 14.210526315789474,
       "hits": {
         "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 93,
-        "Male_Peasant_Feet": 91
+        "Male_Peasant_Feet": 97
       }
     },
     {
       "frame": 16.57894736842105,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 93,
-        "Male_Peasant_Feet": 62
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 86,
+        "Male_Peasant_Feet": 27
       }
     },
     {
       "frame": 18.94736842105263,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 85,
-        "Male_Peasant_Feet": 247
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 80
       }
     },
     {
       "frame": 21.31578947368421,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 88
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 78
       }
     },
     {
       "frame": 23.68421052631579,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 89
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 79
       }
     },
     {
       "frame": 26.05263157894737,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 82
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 64
       }
     },
     {
       "frame": 28.42105263157895,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 66
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 70
       }
     },
     {
       "frame": 30.789473684210527,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 176,
-        "Male_Peasant_Legs": 156,
-        "Male_Peasant_Feet": 136
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124
       }
     },
     {
       "frame": 33.1578947368421,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 182,
-        "Male_Peasant_Legs": 161,
-        "Male_Peasant_Feet": 93
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 109,
+        "Male_Peasant_Legs": 34
       }
     },
     {
       "frame": 35.526315789473685,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 192,
-        "Male_Peasant_Legs": 167,
-        "Male_Peasant_Feet": 34
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 124,
+        "Male_Peasant_Legs": 58
       }
     },
     {
       "frame": 37.89473684210526,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 194,
-        "Male_Peasant_Legs": 149,
-        "Male_Peasant_Feet": 46
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 169,
+        "Male_Peasant_Legs": 170,
+        "Male_Peasant_Feet": 50
       }
     },
     {
       "frame": 40.26315789473684,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 186,
-        "Male_Peasant_Legs": 122
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 171,
+        "Male_Peasant_Legs": 149,
+        "Male_Peasant_Feet": 32
       }
     },
     {
       "frame": 42.63157894736842,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 192,
-        "Male_Peasant_Legs": 86
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 171,
+        "Male_Peasant_Legs": 155,
+        "Male_Peasant_Feet": 10
       }
     },
     {
       "frame": 45.0,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 188,
-        "Male_Peasant_Legs": 86
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 163,
+        "Male_Peasant_Legs": 90
       }
     },
     {
       "frame": 51,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 186,
-        "Male_Peasant_Legs": 92
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 161,
+        "Male_Peasant_Legs": 78
       }
     },
     {
       "frame": 60,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 186,
-        "Male_Peasant_Legs": 92
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 161,
+        "Male_Peasant_Legs": 78
       }
     },
     {
       "frame": 70,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 186,
-        "Male_Peasant_Legs": 92
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 161,
+        "Male_Peasant_Legs": 78
       }
     },
     {
       "frame": 82,
       "hits": {
-        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 186,
-        "Male_Peasant_Legs": 92
+        "Vanguard_Fantasy_Scale_Torso_Skirt_R17": 161,
+        "Male_Peasant_Legs": 78
       }
     }
   ],

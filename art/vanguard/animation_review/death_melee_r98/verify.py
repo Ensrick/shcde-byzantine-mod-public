@@ -83,14 +83,17 @@ def toe_pitch(side):
  fr=rig.data.bones['foot_'+side];br=rig.data.bones['ball_'+side];Mf=rig.pose.bones['foot_'+side].matrix.to_3x3();Mb=rig.pose.bones['ball_'+side].matrix.to_3x3()
  tp=Mf.inverted()@(Mb@Vector((0,1,0)));tr=fr.matrix_local.to_3x3().inverted()@(br.matrix_local.to_3x3()@Vector((0,1,0)))
  up=fr.matrix_local.to_3x3().inverted()@Vector((0,0,1));lt=tr.cross(up).normalized();up=lt.cross(tr).normalized()
- return math.degrees(math.atan2(tp.dot(up),tp.dot(tr)))
-toes={s:{} for s in 'lr'}
+ return math.degrees(math.atan2(tp.dot(up),tp.dot(tr))),math.degrees(math.asin(max(-1,min(1,tp.dot(lt)))))
+toes={s:{} for s in 'lr'};side_={s:{} for s in 'lr'}
 for t in [i*.25 for i in range(83*4)]:
  scene.frame_set(int(t),subframe=t%1);bpy.context.view_layer.update()
- for s in 'lr':toes[s][t]=toe_pitch(s)
-toe_check={s:dict(min_deg=min(v.values()),max_deg=max(v.values()),max_after_handoff_deg=max(x for t,x in v.items() if t>=RB),final_deg=v[82.]) for s,v in toes.items()}
+ for s in 'lr':toes[s][t],side_[s][t]=toe_pitch(s)
+toe_check={s:dict(min_deg=min(v.values()),max_deg=max(v.values()),max_after_handoff_deg=max(x for t,x in v.items() if t>=RB),final_deg=v[82.],max_sideways_deg=max(abs(x) for x in side_[s].values())) for s,v in toes.items()}
 print('## R98 toes',json.dumps(toe_check),flush=True)
-assert all(c['min_deg']>=-10 and c['max_deg']<=100 for c in toe_check.values()),toe_check
+CAP=m['kneel'].get('toe_cap_deg',35.)
+# author 2026-10-06, "melted plastic" from frame one: the bend stays within the boot cap (the frames 14-17 handoff
+# blend overshoots it by up to 4 deg) and in the foot's own plane
+assert all(c['min_deg']>=-10.5 and c['max_deg']<=CAP+5 and c['max_sideways_deg']<=8 for c in toe_check.values()),toe_check
 BODY=('Vanguard_Fantasy_Scale_Torso_Skirt_R17','Vanguard_War_Helmet','Male_Peasant_Legs','Male_Peasant_Feet','Male_Peasant_Arms')
 # A strapped shield (impulse) never leaves the forearm: its strap/grip contact with the arm is always expected.
 REL={'Vanguard_R98_Death_'+k:(1e9 if v is None else v) for k,v in m['prop_release_frames'].items()}
