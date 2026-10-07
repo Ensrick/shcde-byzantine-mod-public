@@ -1,7 +1,8 @@
 # Sentinel action placeholder
 
-**Stopped for now (2026-10-05):** [Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md)
-records approved assets, corrected scope and the unfinished R50 axe-swing failures.
+**Handed to Codex (2026-10-07):** [Codex hand-off](CODEX_HANDOFF_2026-10-07.md). Basically done:
+all approved in 3D except dig / fill, which waits on the shared Hoplite dig; export waits for the dig.
+Earlier: [Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) (2026-10-05).
 
 **Current action approvals and remaining work:** [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md),
 reconciled 2026-10-05 from the measured Archer list and author receipts. The

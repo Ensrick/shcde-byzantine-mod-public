@@ -30,8 +30,9 @@ should be resting on the belt".
 | Walk R48 with the arm curve (40 samples) | 0, arm/body 0 | 0 | none |
 | Alert idle R38, relaxed idle R39 | 0 | 0 | 1 deg (resting against the skirt) |
 | Level shot R27 (16 samples; render 51 frames) | 0 | 0 | 8-17 deg (render 7-18) |
-| Up shot R31 / down shot R30 | 0 | 0 | 8-17 / 1-18 deg |
+| Up shot R31 / superseded down shot R30 | 0 | 0 | 8-17 / 1-18 deg |
 | Celebration R54 (12 phases) | 0 | 0 | 1 deg at phases 1-3 |
+| Approved down shot R31 (16 samples, `check_down_r31.json`) | 0 | 0 | 1-17 deg |
 
 Inspected: before/after close-ups at the belt (front, three-quarter), the level shot frame by
 frame, walk and celebration. Not done: baking the walk arm into the action, native saves,
@@ -49,6 +50,7 @@ blender -b -t 2 --python-exit-code 1 --python r61.py -- render
 blender -b -t 2 --python-exit-code 1 --python r61.py -- celebrate
 blender -b -t 2 --python-exit-code 1 --python shot_r61.py
 blender -b -t 2 --python-exit-code 1 --python closeup.py
+blender -b -t 2 --python-exit-code 1 --python check_down_r31.py
 py -3 compose.py
 ```
 `r61.py` runs R60's commands (`belt_axe_angle_r60/r60.py`) with the new height and shift.
