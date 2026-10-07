@@ -20,4 +20,4 @@ wind-up. Result (`build_receipt.json`): stab drop 13.5 cm, forward travel
 
 Round shield mounted (`shield_swap_r117.py`); cape in `review/cape_stab_r118/`,
 six angles: [stab_loop_six_views.mp4](../cape_stab_r118/stab_loop_six_views.mp4).
-Author review pending; not exported or installed.
+**3D-APPROVED, author 2026-10-07: "Great!"** Not exported or installed.

@@ -12,6 +12,10 @@ an older installed atlas does not mean this newer assembly is game-ready.
 
 ## Road to in-game (live tracker)
 
+**Handed to Sol/Codex 2026-10-07:** [CODEX_HANDOFF_2026-10-07.md](CODEX_HANDOFF_2026-10-07.md).
+Author note, verbatim: "Make note we need a more middle stab attack that will work for
+Low, Then we'll need high and middle".
+
 **Not ready for in-game yet.** Every action below now has the cape + round shield
 (2026-10-06). Remaining, in order: author verdicts on the last ones sent, then the
 eight-facing sprite export, then install for the author's in-game test. One command builds each cape action:
@@ -39,8 +43,8 @@ eight-facing sprite export, then install for the author's in-game test. One comm
 | Attentive / selected stance | [R110](review/cape_stance_r110/README.md) | Approved: "Excellent! What's next?" |
 | Riding / gallop movement | [R109](review/cape_gallop_r109/README.md) | Approved: "Excellent! What's next?" |
 | Upper lance attack | R40 (separate two-thrust action; no cape yet, old shield) | Not yet shown with the cape |
-| Low lance thrust | [R117](review/jab_shoulders_r117/README.md) (deeper recoil, shoulder turn; cape in cape_jab_r117) | Sent for review (R113 had: "recoil the weapon back more and turn his shoulders out and in") |
-| Underhand downward stab (new) | [R118](review/underhand_stab_r118/README.md) (cape in cape_stab_r118) | Sent for review (requested: "holds the spear underhand and stabs down") |
+| Low lance thrust | [R117](review/jab_shoulders_r117/README.md) (deeper recoil, shoulder turn; cape in cape_jab_r117) | Approved: "Great!" (2026-10-07) (asked on R113: "recoil the weapon back more and turn his shoulders out and in") |
+| Underhand downward stab (new) | [R118](review/underhand_stab_r118/README.md) (cape in cape_stab_r118) | Approved: "Great!" (2026-10-07) (requested: "holds the spear underhand and stabs down") |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |
 | Arrow death + corpse | [R115](review/cape_arrow_death_r115/README.md) | Approved: "Excellent!" (with the idle, cheer and deaths; melee held for a six-angle look) |

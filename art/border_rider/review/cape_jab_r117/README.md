@@ -5,4 +5,4 @@ The approved cape on the R117 jab (round shield), built with
 -SpearInHand -FitLimit 0.13`; six angles via `render_views_r116.py` /
 `compose_views_r116.py`: [jab_loop_six_views.mp4](jab_loop_six_views.mp4).
 Loop from cycle 5: shield/arms/horse/quiver/spear 0. Raw and loop audits pass.
-Author review pending; not exported or installed. Motion: [R117](../jab_shoulders_r117/README.md).
+**3D-APPROVED, author 2026-10-07: "Great!"** Not exported or installed. Motion: [R117](../jab_shoulders_r117/README.md).

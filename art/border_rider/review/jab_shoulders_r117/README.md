@@ -25,4 +25,4 @@ The turn bows the hand path 6.7 cm off the straight line mid-stroke
 `shield_swap_r117.py` mounts the approved round Chi-Rho shield as R51 did
 (`_work/...R117_Round_Shield.blend`). Cape: `review/cape_jab_r117/`, six angles:
 [jab_loop_six_views.mp4](../cape_jab_r117/jab_loop_six_views.mp4).
-Author review pending; not exported or installed.
+**3D-APPROVED, author 2026-10-07: "Great!"** Not exported or installed.
