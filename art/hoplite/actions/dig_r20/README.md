@@ -100,3 +100,18 @@ side, forearm reaching forward and down under the shaft, palm up (rotation 93, w
 The left hand no longer presses into its sleeve (hand overlaps: shaft only). Left grips between 0.64 and
 0.72 m found no valid arm pair in the searched lines.
 State: PROPOSED primed key pose; no motion, sprites or install.
+
+## Primed key v14 (2026-10-06)
+
+Author on v13: right hand and the shovel top tucked too close to his head and body, so the right elbow
+stretches back through the shield; lower the shovel a bit. Measured: v13 right sleeve and arm overlap the
+back shield (254 / 206 face pairs). New in `ik_key.py`: the back shield is placed before the arm searches and
+both right-arm searches reject arm points closer than 6 cm to it (`shield_clearance_m`); the shaft search
+rejects right hands closer than 15 cm to the shoulder joint or 5 cm to the cuirass. Lowering the right hand
+(0-9 cm above the shoulder joint) left only placements with the forearm turned palm-up 80 deg on a palm-down
+grip, or with the hand sunk into the shoulder (v14 trial: hand overlaps sleeve, shoulder cover and body).
+v14 (`key_primed_v14.json`) moves the right hand 9 cm further forward and 6 cm further out at about the v13
+height instead: elbow 7 cm up, 20 cm out, 9 cm back; right wrist rotation -20, flexion 11, ulnar 34 (over the
+30 deg typical range). Arm-shield overlaps: 0. Shaft 40 deg left of straight ahead, pitch 40; left grip 0.78 m
+down, palm up.
+State: PROPOSED primed key pose; no motion, sprites or install.

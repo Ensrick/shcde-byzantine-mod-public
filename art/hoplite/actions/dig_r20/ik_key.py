@@ -147,6 +147,28 @@ def heads(names):
 # thumbs toward the blade, wrist bent back as in the hand photo; shovel out front). Upper-arm direction, forearm
 # direction, forearm rotation, wrist extension and deviation are searched; the hand's calibrated fist channel
 # (R14) then fixes the shaft line, and the right hand is placed on that line. The shovel follows the hands.
+# shield on the back is placed before the arms so the arm searches can keep the elbows out of it
+# (author 2026-10-06: "the elbow ... stretch all the way back and through his shield").
+_shield = bpy.data.objects['Byzantine_Left_Forearm_Shield']
+_shield_mount = Matrix(json.loads((A / 'dig_complete_r13' / 'out' / 'cycle_checks.json').read_text())['equipment']['shield_mount'])
+_shield.parent = None
+_shield.matrix_world = W @ pb['spine_02'].matrix @ _shield_mount
+bpy.context.view_layer.update()
+_dg = bpy.context.evaluated_depsgraph_get()
+_seo = _shield.evaluated_get(_dg); _sme = _seo.to_mesh()
+SHIELD_T = BVHTree.FromPolygons([_seo.matrix_world @ v.co for v in _sme.vertices], [list(q.vertices) for q in _sme.polygons], all_triangles=False)
+_seo.to_mesh_clear()
+
+
+def shield_clear(pts):
+    best = 1.0
+    for q in pts:
+        hit = SHIELD_T.find_nearest(q)
+        if hit[0] is not None:
+            best = min(best, hit[3])
+    return best
+
+
 LEFT_FK = None
 if P.get('left_fk'):
     FK = P['left_fk']
@@ -252,6 +274,10 @@ if P.get('left_fk'):
                         continue
                     if E_.z - S_r.z < WR.get('elbow_min_rise', -1.0) or (E_ - S_r).dot(-sb) < WR.get('elbow_min_out', -1.0):
                         continue
+                    if WR.get('elbow_max_back') is not None and -(E_ - S_r).dot(fb) > WR['elbow_max_back']:
+                        continue
+                    if WR.get('shield_clearance_m') and shield_clear([S_r.lerp(E_, t) for t in (0.5, 0.75, 1.0)] + [E_.lerp(Wr_, t) for t in (0.25, 0.5)]) < WR['shield_clearance_m']:
+                        continue
                     c_ = ((dc_['supination'] - WR['sup']) / 15) ** 2 + ((dc_['extension'] - WR['ext']) / 15) ** 2 + ((dc_['deviation_radial'] - WR['dev']) / 10) ** 2
                     c_ += WR['elbow_w'] * (((max(0, WR['elbow_rise'] - (E_.z - S_r.z))) / 0.05) ** 2 + ((max(0, WR['elbow_out'] - (E_ - S_r).dot(-sb))) / 0.05) ** 2)
                     if best_ is None or c_ < best_[0]:
@@ -311,6 +337,8 @@ if P.get('left_fk'):
             for upv in JS.get('up', [0.0, 0.06, 0.12]):
                 for ou in JS.get('out', [-0.04, 0.02, 0.08]):
                     Rp = S_r + fb * fw + ub * upv - sb * ou
+                    if (Rp - S_r).length < JS.get('hand_min_dist', 0.0) or _clr(Rp) < JS.get('hand_body_clear', -1.0):
+                        continue
                     for azb in JS.get('az_body', [0, 15, 30, 45]):
                         for pit_ in JS.get('pitch', [35, 45, 55, 65]):
                             hd = fb * math.cos(rad(azb)) + sb * math.sin(rad(azb))
@@ -680,6 +708,8 @@ if P.get('wrist_solver'):
                     why = 'palm_not_down'
                 elif s_ == 'r' and (E.z - S.z < WP.get('elbow_min_rise', -1.0) or (E - S).dot(outward) < WP.get('elbow_min_out', -1.0)):
                     why = 'elbow_low'
+                elif WP.get('shield_clearance_m') and shield_clear([S.lerp(E, t) for t in (0.5, 0.75, 1.0)] + [E.lerp(Wr, t) for t in (0.25, 0.5)]) < WP['shield_clearance_m']:
+                    why = 'shield'
                 clr = min(clearance(p) for p in [S.lerp(E, t) for t in (0.6, 0.8, 1.0)] + [E.lerp(Wr, t) for t in (0.25, 0.5, 0.75)])
                 if not why and clr < WP.get('clearance_m', P.get('arm_clearance_m', 0.03)):
                     why = 'torso'
@@ -751,6 +781,8 @@ mw = shield.matrix_world.copy()
 shield.parent = None
 shield.matrix_world = W @ pb['spine_02'].matrix @ mount
 bpy.context.view_layer.update()
+_hh = heads(['upperarm_r', 'lowerarm_r', 'hand_r'])
+print('SHIELD_CLEAR r %.3f' % shield_clear([_hh['upperarm_r'].lerp(_hh['lowerarm_r'], t) for t in (0.5, 0.75, 1.0)] + [_hh['lowerarm_r'].lerp(_hh['hand_r'], t) for t in (0.25, 0.5)]), flush=True)
 
 # --- measurements.
 def ang(a, b):
