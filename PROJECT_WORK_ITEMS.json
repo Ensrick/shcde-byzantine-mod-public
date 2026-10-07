@@ -660,7 +660,7 @@
         "runtime/icon-bearer/INCIDENT_2026-10-07.md"
       ],
       "current_parts": "Current two attacks/gait/idle/deaths approved in 3D; art/aura have installation evidence.",
-      "remaining": "Failed controller activation, native playback, aura/pace/role acceptance.",
+      "remaining": "Review installed 0.1.2 activation correction in-game; native playback and aura/pace/role acceptance remain open after failed 0.1.0/0.1.1 results.",
       "items": [
         {
           "id": "U-ICO-01",
@@ -675,7 +675,7 @@
           "title": "Activate melee and default walking",
           "status": "open",
           "required": true,
-          "evidence": "0.1.0 loaded but controller never activated; actual live review FAILED; incident/candidate documented.",
+          "evidence": "0.1.0 and 0.1.1 FAILED live review. The 0.1.1 log confirms owner-ready followed by missing System.Runtime.Serialization in the production attack-art loader, aborting activation. 0.1.2 installed 2026-10-07 18:48 from 2bd8453b removes that dependency; exact baseline RED/candidate GREEN and 61 production startup/art assertions pass in installed game Mono. Seven owned installed files verified; 4184 other files unchanged. Author review of the corrected walking/attack behavior remains required; item stays open.",
           "acceptance": "Resolve earliest activation failure; demonstrate attacking without healing and Crossbowman-speed default walk, then live acceptance."
         },
         {
