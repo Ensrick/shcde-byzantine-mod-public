@@ -1,5 +1,12 @@
 # R107 — equipped alert idle
 
+**Author role correction, 2026-10-07:** "He doesn't need to have his javelin
+raised that much, but that's a good combat stance for ranged attacks. The alert
+stance is idle, but paying attention". Preserve this raised pose as a ranged
+combat stance reference. It is not approved for the alert-idle slot. R108 is the
+separate lowered attentive-idle correction. `role_verdict.json` records scope;
+no full ranged action, transition, export or install approval is implied.
+
 Author approved R105's corrected grip and equipped relaxed idle, then requested
 the next review. The next unresolved native coverage item is alert idle with
 javelins (see `../GAME_STATE_CHECKLIST.md`). No new invented animation slot.

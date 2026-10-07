@@ -1,7 +1,15 @@
 {
   "sha256": "eff39f64891482d78fe9db89d6aaf801afa1c6775fe3298f31c6992a01a27d43",
-  "state": "PROPOSED",
-  "author_review": "pending",
+  "state": "RETAINED_RANGED_COMBAT_STANCE",
+  "author_review": {
+    "date": "2026-10-07",
+    "author_quote": "He doesn't need to have his javelin raised that much, but that's a good combat stance for ranged attacks. The alert stance is idle, but paying attention",
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\vanguard_alert_javelin3_r107.blend",
+    "sha256": "eff39f64891482d78fe9db89d6aaf801afa1c6775fe3298f31c6992a01a27d43",
+    "review_commit": "af5f1b28",
+    "state": "RETAINED_RANGED_COMBAT_STANCE",
+    "scope": "Author accepts raised pose as a ranged-combat stance reference, not alert idle. Full native ranged action/transitions and installation remain unapproved. Preserve scene; prepare lowered attentive R108 separately."
+  },
   "visual_inspection": "All 312 rendered phases across four complete current-material views inspected. Shield and corrected spare grip preserved; right weapon raised in the source early prethrow hold, with complete original slow look-around idle body/head channels. No new visible prop/body contact found. Not an anatomical certification or author approval.",
   "source_pose": "Five-bone right chain and actual hand-relative held weapon at R85 frame17. Original UAL2 OverhandThrow adaptation; whole idle motion originates in UAL1 Idle_Loop, CC0.",
   "gif_verification": "78 decoded phases per view, 6500ms, exact quantized pixels and timing checked; native timing separate.",

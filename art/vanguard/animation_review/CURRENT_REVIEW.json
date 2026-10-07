@@ -3489,8 +3489,8 @@
     "action": "Vanguard_R107_Equipped_Alert_Idle",
     "kit": "javelin3",
     "manifest": "javelin_alert_r107/manifest.json",
-    "status": "PROPOSED equipped alert idle: complete saved checks and four-view material review ready; author verdict pending, no native export/install.",
-    "author_review": "pending",
+    "status": "RETAINED as author-selected ranged combat stance reference; rejected for alert-idle role, lowered R108 replaces idle candidate; no export/install.",
+    "author_review": "accepted_pose_for_ranged_combat_not_alert_idle",
     "checks": "javelin_alert_r107/saved_checks.json",
     "media_review": "javelin_alert_r107/media_review.json",
     "preview_gifs": [
@@ -3498,6 +3498,49 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_side_r107.gif",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_sword_side_r107.gif",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_rear_quarter_r107.gif"
+    ],
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "role_verdict": "javelin_alert_r107/role_verdict.json"
+  },
+  "javelin_ranged_combat_stance_r107": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\vanguard_alert_javelin3_r107.blend",
+    "sha256": "eff39f64891482d78fe9db89d6aaf801afa1c6775fe3298f31c6992a01a27d43",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R107_Equipped_Alert_Idle",
+    "kit": "javelin3",
+    "manifest": "javelin_alert_r107/manifest.json",
+    "status": "RETAINED as author-selected ranged combat stance reference; rejected for alert-idle role, lowered R108 replaces idle candidate; no export/install.",
+    "author_review": "accepted_pose_for_ranged_combat_not_alert_idle",
+    "checks": "javelin_alert_r107/saved_checks.json",
+    "media_review": "javelin_alert_r107/media_review.json",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_front_quarter_r107.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_side_r107.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_sword_side_r107.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\review\\vanguard_javelin3_alert_idle_rear_quarter_r107.gif"
+    ],
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "role_verdict": "javelin_alert_r107/role_verdict.json",
+    "role": "Ranged combat stance reference only; no full-action or native-routing approval"
+  },
+  "javelin_attentive_idle_r108": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\vanguard_attentive_javelin3_r108.blend",
+    "sha256": "7021fcdb70b58d880fc1a9786cd9dda29f774b7c75f6aa7ca753b87c7fa37fa2",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R108_Attentive_Javelin_Idle",
+    "kit": "javelin3",
+    "manifest": "javelin_attentive_r108/manifest.json",
+    "status": "PROPOSED equipped attentive idle: complete saved checks and four-view material review ready; author verdict pending, no native export/install.",
+    "author_review": "pending",
+    "checks": "javelin_attentive_r108/saved_checks.json",
+    "media_review": "javelin_attentive_r108/media_review.json",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\review\\vanguard_javelin3_alert_idle_front_quarter_r108.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\review\\vanguard_javelin3_alert_idle_side_r108.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\review\\vanguard_javelin3_alert_idle_sword_side_r108.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\review\\vanguard_javelin3_alert_idle_rear_quarter_r108.gif"
     ],
     "installed_in_game": false,
     "native_export_migration_done": false

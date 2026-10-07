@@ -3,6 +3,7 @@ import json,hashlib,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;AR=HERE.parent
 assert sys.argv[1:]==['--all-phase-sheets-inspected'];assert not (HERE/'approval.json').exists() and not (HERE/'rejection.json').exists()
+assert not (HERE/'role_verdict.json').exists(), 'Do not overwrite an author role verdict with proposal metadata.'
 m=json.loads((HERE/'manifest.json').read_text());c=json.loads((HERE/'saved_checks.json').read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();assert sha(m['scene'])==m['sha256']==c['sha256'] and c['samples']==313 and not any(r['hits'] for r in c['rows'])
 root=Path(m['raw_render_root'])/'review';views={};gifs=[]
 for view in ('front_quarter','side','sword_side','rear_quarter'):

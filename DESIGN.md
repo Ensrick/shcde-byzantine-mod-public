@@ -1047,3 +1047,7 @@ R126 outcome: no usable complete animation. Fixed-length and native guard diagno
 ## Sentinel vertical source selection (2026-10-07)
 
 Author: "The swing attack was updated on the Varangian for the vertical attack, use that animation instead." Select approved Varangian R4 one-handed overhead for Sentinel, retaining its kit/fingers, current 85% size/palette, R53 horizontal, Crossbowman walking/stats/axe kill cues. R69 transfer/native preview is pending author review; original R51 approval remains historical. Refresh dense playback source freeze and guard joins before release.
+
+### Vanguard attentive idle and ranged combat stance - 2026-10-07 (Sol)
+
+Author: "He doesn't need to have his javelin raised that much, but that's a good combat stance for ranged attacks. The alert stance is idle, but paying attention". Retain the raised R107 pose as a ranged-combat stance reference, not the alert idle. Lower the right-hand javelin/arm for an attentive idle; preserve the corrected spare grip, shield assembly, original hands and appearance. Review the complete corrected 3D loop before any native export/install.
