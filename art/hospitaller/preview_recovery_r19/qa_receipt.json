@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "reported_kite_and_refresh": true,
+    "slow_progress_and_image_completion": true,
+    "stale_failure_does_not_override_latest": true,
+    "select_checkbox_share_debounce": true,
+    "hung_fetch_timeout_and_retry_seconds": 15.67,
+    "image_failure_not_reported_ready_and_retry": true,
+    "real_uncached_kite": {
+      "job": "62c2f73cd45dd867c0bff7c0",
+      "elapsed_seconds": 79.66,
+      "views": 8,
+      "paired_checks": 8
+    },
+    "scene_unchanged": true,
+    "screenshots_nonblank": true
+  },
+  "errors": [],
+  "scene_sha256": "29e9f57b2aeef2e9c1414e00f016f637d494b0e9e2de62f2e03d6bb0738755f1",
+  "reported_job": "87af2f6ce51bbc67e679b08c",
+  "ui_sha256": "c99e359c65334e16ff4e498e94a1386812ad42e069134ff8d35c31298dac858b"
+}

@@ -1,0 +1,145 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1060,
+      "overflow": false,
+      "images": [
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "controls": [
+        {
+          "id": "cross",
+          "width": 233.109375
+        },
+        {
+          "id": "pattern",
+          "width": 233.125
+        },
+        {
+          "id": "shield",
+          "width": 233.125
+        },
+        {
+          "id": "coat",
+          "width": 233.125
+        },
+        {
+          "id": "finish",
+          "width": 233.125
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "images": [
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        },
+        {
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "controls": [
+        {
+          "id": "cross",
+          "width": 176
+        },
+        {
+          "id": "pattern",
+          "width": 176
+        },
+        {
+          "id": "shield",
+          "width": 176
+        },
+        {
+          "id": "coat",
+          "width": 176
+        },
+        {
+          "id": "finish",
+          "width": 195.609375
+        }
+      ]
+    }
+  ],
+  "selectors": {
+    "cross": 3,
+    "pattern": 3,
+    "shield": 3,
+    "coat": 6,
+    "finish": 2,
+    "teams": 9
+  },
+  "security": {
+    "/../c/crusader_shield_pennant_r18.blend": 404,
+    "/status/000000000000000000000000": 404,
+    "invalid_selection": 400,
+    "foreign_origin": 403
+  },
+  "errors": [],
+  "shield_control_changed_images": true,
+  "horse_control_changed_images": true,
+  "failure_state_visible": true,
+  "screenshots_nonblank": true
+}
