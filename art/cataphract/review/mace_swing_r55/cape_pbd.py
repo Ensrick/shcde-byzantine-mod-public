@@ -30,7 +30,7 @@ W = Path('D:/CodexScratch/shcde-byzantine-mod/cataphract/canter_headwind_r54')
 CONFIG = {'tag': 'cape_pbd', 'wind_speed': 6.0, 'drag': 2.8, 'pressure': 2.0,
           'gust': 0.15, 'yaw_deg': 3.0, 'flutter_deg': 5.0, 'flutter_period': 16,
           'stretch': 1.0, 'shear': 0.6, 'bend': 0.15, 'iters': 6, 'substeps': 10, 'damp': 0.15,
-          'margin': 0.035, 'back_margin': 0.03, 'cycles': 8, 'top_window': 0.06, 'friction': 0.0, 'goal': 0.0, 'inputs': 'D:/CodexScratch/shcde-byzantine-mod/cataphract/mace_swing_r55'}
+          'margin': 0.035, 'back_margin': 0.03, 'cycles': 8, 'top_window': 0.06, 'friction': 0.0, 'goal': 0.0, 'goal_frame': -1, 'goal_rows': 0, 'bend_compress': 1.0, 'inputs': 'D:/CodexScratch/shcde-byzantine-mod/cataphract/mace_swing_r55'}
 for arg in sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []:
     k, v = arg.split('=', 1); CONFIG[k] = type(CONFIG[k])(v) if not isinstance(CONFIG[k], str) else v
 
@@ -59,6 +59,13 @@ rest = T[0]
 sets = [(c, np.linalg.norm(rest[c[:, 0]] - rest[c[:, 1]], axis=1), k) for c, k in
         [(C_STRETCH, CONFIG['stretch']), (C_SHEAR, CONFIG['shear']), (C_BEND, CONFIG['bend'])]]
 invm = np.ones(285); invm[PIN] = 0
+# R56f: the goal can pull toward one fixed captured frame (goal_frame >= 0: the horse stands, so its rest drape on the
+# rump stays put) instead of the drape carried rigidly by the chest, weighted by row (goal_rows=1: 0 at the neckline,
+# full at the hem), and bending pairs can resist folding less than stretching (bend_compress < 1).
+GOAL_W = np.ones(285)
+if CONFIG['goal_rows']:
+    for r in range(19): GOAL_W[G[r]] = r / 18
+GOAL_W = GOAL_W[FREE][:, None]
 # Tethers (long-range attachments): no vertex may be farther from its column's sewn vertex than
 # the cloth's rest length down that column; stops drag load from stretching the cape.
 vert_len = np.linalg.norm(rest[G[1:]] - rest[G[:-1]], axis=2)
@@ -142,13 +149,15 @@ for frame in range(frames_total + 1):
             xp = x.copy(); x = x + v * dt + acc * dt * dt
             x[PIN] = pins; xp[PIN] = at(tf - 1 / sub, T)[PIN]
             if CONFIG['goal'] > 0:                       # weak pull toward the captured rest drape (R52-style, far weaker)
-                x[FREE] += CONFIG['goal'] * (at(tf, T)[FREE] - x[FREE])
+                tgt = T[CONFIG['goal_frame']] if CONFIG['goal_frame'] >= 0 else at(tf, T)
+                x[FREE] += CONFIG['goal'] * GOAL_W * (tgt[FREE] - x[FREE])
             for _ in range(CONFIG['iters']):
                 dx = np.zeros_like(x); cnt = np.zeros(285)
                 for c, L, k in sets:
                     a, b = c[:, 0], c[:, 1]; d = x[b] - x[a]; ln = np.maximum(np.linalg.norm(d, axis=1), 1e-9)
                     wsum = invm[a] + invm[b]; ok = wsum > 0
-                    corr = (k * (ln - L) / ln / np.where(ok, wsum, 1))[:, None] * d * ok[:, None]
+                    kk = np.where(ln < L, k * CONFIG['bend_compress'], k) if c is C_BEND else k
+                    corr = (kk * (ln - L) / ln / np.where(ok, wsum, 1))[:, None] * d * ok[:, None]
                     np.add.at(dx, a, corr * invm[a][:, None]); np.add.at(dx, b, -corr * invm[b][:, None])
                     np.add.at(cnt, a, ok * invm[a]); np.add.at(cnt, b, ok * invm[b])
                 x = x + dx / np.maximum(cnt, 1)[:, None]; x[PIN] = pins

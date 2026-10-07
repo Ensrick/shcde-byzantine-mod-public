@@ -1,6 +1,6 @@
 # R55 Cataphract melee: two mace blows from the saddle
 
-Status: **3D-APPROVED** R55b shown clip (author 2026-10-05: "Excellent, how about an uppercut attack?", [author_approval.json](author_approval.json)); not installed.
+Status: **3D-APPROVED** R55b shown clip (author 2026-10-05: "Excellent, how about an uppercut attack?", [author_approval.json](author_approval.json)); not installed. **PROPOSED R55c** (Claude, 2026-10-07): the same arm motion with the cape re-solved by the R56f recipe, author review pending.
 
 Author direction (2026-10-05, after approving the R54 canter): "Ok, let's see a mace swing".
 
@@ -101,3 +101,25 @@ combine both into `cloth_loop.npz` (cape, plume; endpoint = frame 0), then `mele
   the dome as in the approved idle (up to 18 pairs beyond the root; idle 11).
 - Run in the foreground in chunks: on 2026-10-05 Claude Code's background-shell memory reaper stopped the
   first chained run while other sessions held five Blender jobs.
+
+## Revision c (cape re-solve, 2026-10-07)
+
+On the R56 uppercut the author found the cape "rubbery or starched" (R56f in `../mace_uppercut_r56/README.md`).
+The cause is in this recipe too: the goal pulled the cape toward the drape carried rigidly by the chest, so the lower
+half of R55b's cape lifted 22 cm off the rump as he turned and leaned (cape_r55b_f6g3). The author asked for R55b
+to be re-solved the same way ("Ok, when done let me know").
+
+- [cape_pbd.py](cape_pbd.py) gains the R56f options (`goal_frame`, `goal_rows`, `bend_compress`); defaults are
+  unchanged, so the approved R55b recipe still reproduces.
+- cape_r55c (`goal_frame=0,goal_rows=1,bend_compress=0.1,bend=0.05`, otherwise the R55b settings): lower half
+  3.4 cm height range over the loop (was 22), lower rows move at most 8 cm (was 37), upper rows still follow his
+  shoulders (16 cm). Seam under 0.01 mm, 95th-percentile edge 0.9 % over rest, at least 40 mm above the lamellar top.
+  One neckline corner edge stretches up to 41 % over frames 64-68 (the second blow's follow-through). More solver
+  iterations and lower contact friction did not change it, and it is not visible in the renders
+  (cape_compare_*.png in the work folder: old cape top row, new bottom row).
+- All 72 frames (full_c_checks.json), plus 36 each from the right and rear-right runs: arm guard passes; 0 mace,
+  hand or cape intersections; plume resting contact 7-18 pairs, as approved. Arm, torso, plume and horse are R55b's.
+
+Reproduce: `cape_pbd.py` with `tag=cape_r55c,iters=20,wind_speed=1.5,flutter_period=12,cycles=14,friction=0.6,goal=0.003,goal_frame=0,goal_rows=1,bend_compress=0.1,bend=0.05`;
+`cloth_loop_c.npz` = cape_r55c + plume_r55b_d0.10; `melee.py review,cloth=cloth_loop_c.npz,views=front,out=full_c`
+(and `probe` runs for `right`, `rear_right`); `py -3 compose.py full_c c`.

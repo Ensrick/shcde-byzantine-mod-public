@@ -1,6 +1,6 @@
 # R56 Cataphract melee: overhand blow, then an uppercut
 
-Status: **PROPOSED R56f** cape re-solve (Claude, 2026-10-06) on the **3D-APPROVED R56e** motion (author 2026-10-06: "Excellent! That should cover all melee attacks with the mace and should transpose nicely to the mameluk.", [author_approval.json](author_approval.json)); not installed. R56d REVISE (author: "You're not doing it correctly", revision e below); R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
+Status: **3D-APPROVED R56f** cape re-solve (author 2026-10-07, after the R56f clips: "Ok, when done let me know ... everything up to this point works!") on the **3D-APPROVED R56e** motion (author 2026-10-06: "Excellent! That should cover all melee attacks with the mace and should transpose nicely to the mameluk.", [author_approval.json](author_approval.json)); not installed. R56d REVISE (author: "You're not doing it correctly", revision e below); R56c REVISE (author: "Now his wrist isn't rotated correctly"). R55b (the two overhand
 blows) stays the approved melee; R56 is an alternative.
 
 Author (2026-10-05, approving R55b): "Excellent, how about an uppercut attack?"

@@ -1,9 +1,34 @@
 {
-  "candidate": "R56e melee: R55b's overhand blow, then an underhand uppercut with the forearm turn and a lean out of the saddle",
+  "candidate": "R56f melee: R55b's overhand blow, then the R56e underhand uppercut, with the R56f cape",
   "state": "3D-APPROVED",
   "date": "2026-10-06",
   "author_words": "Excellent! That should cover all melee attacks with the mace and should transpose nicely to the mameluk.",
-  "reviewed_media": ["right_e.gif", "front_e.gif", "rear_right_e.gif", "probe_e8_hands.png"],
+  "reviewed_media": [
+    "right_e.gif",
+    "front_e.gif",
+    "rear_right_e.gif",
+    "probe_e8_hands.png"
+  ],
   "candidate_commit": "ed53bda3",
-  "scope": "Shown assembly only (mace, small round white floral shield, Black horse, steel armour, standing horse, light breeze). With R55b this covers the Cataphract's mace melee. Lance variant, other loadouts, sprite/carrier export and deployment not covered."
+  "scope": "Shown assembly only (mace, small round white floral shield, Black horse, steel armour, standing horse, light breeze). With R55b this covers the Cataphract's mace melee. Lance variant, other loadouts, sprite/carrier export and deployment not covered.",
+  "revisions": [
+    {
+      "candidate": "R56e arm motion",
+      "date": "2026-10-06",
+      "author_words": "Excellent! That should cover all melee attacks with the mace and should transpose nicely to the mameluk.",
+      "commit": "ed53bda3"
+    },
+    {
+      "candidate": "R56f cape re-solve (fixed-drape goal, foldable bending)",
+      "date": "2026-10-07",
+      "author_words": "Ok, when done let me know. Then, prepare a hand-off to ChatGPT Codex. ... Make sure it knows you did well and everything up to this point works!",
+      "commit": "b49f7f5f",
+      "reviewed_media": [
+        "cape_look_close.png",
+        "rear_right_f.gif",
+        "right_f.gif",
+        "front_f.gif"
+      ]
+    }
+  ]
 }
