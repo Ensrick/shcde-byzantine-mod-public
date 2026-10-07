@@ -1,0 +1,30 @@
+{
+  "schema": "byzantine_scoped_art_approval/1",
+  "state": "3D-APPROVED",
+  "scope": "Standing-relative sword/scabbard angle shown at the seated endpoint only",
+  "user_quote": "Good enough, what's next?",
+  "date": "2026-10-07",
+  "timezone": "America/Chicago",
+  "source_commit": "ed64cb34986c06d7fae132abedca19914d65d68d",
+  "proof": {
+    "path_base": "downloads",
+    "path": "Crusader_Standing_Angle_Transfer_R26.png",
+    "sha256": "0c94ce0f8a181f04fc0920658c8db481beb074d56b9b70d074730dd9b5a7e19e"
+  },
+  "endpoint": {
+    "candidate": "trial-c2",
+    "frame": 144,
+    "candidate_sha256": "7676decbb87753626e6ee28d389a36abb52a4a3fda472c91e4e7412c163ed205",
+    "standing_reference_sha256": "0225670a38d15b4764506618b2eeccde210908f0ec43acee6f32ca2d5e6ec0c0",
+    "protected_motion_source_sha256": "7e42ff70cf592640a825cbbe2222517f2a139585bf466fc8f14bf5e95965d635"
+  },
+  "whole_action_approved": false,
+  "selected_action": null,
+  "not_approved": [
+    "Complete mounting motion and intermediate clearance",
+    "Dismounting",
+    "Cloth clearance and modeled belt suspension",
+    "Sprite export, installation or in-game behavior"
+  ],
+  "next": "Preserve the accepted standing-relative angle while completing mounting clearance, then review dismounting with the sword sheathed and lance/shield stowed on the horse."
+}

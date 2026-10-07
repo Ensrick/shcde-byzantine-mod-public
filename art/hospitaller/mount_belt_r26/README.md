@@ -1,6 +1,9 @@
 # Standing Angle Transfer R26
 
-State: PROPOSED diagnostic only. No complete action is selected or approved.
+Angle: 3D-APPROVED by the author on 2026-10-07: "Good enough, what's next?"
+This applies only to the standing-relative sword/scabbard angle in the seated
+comparison. See angle_approval.json. Preserve that angle in subsequent fitting.
+Whole-action state: PROPOSED. No complete action is selected or approved.
 R24 L remains a protected motion checkpoint, not a clearance certificate.
 R25 F is author-rejected. This case does not install or export anything.
 

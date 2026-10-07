@@ -93,6 +93,11 @@
   "inputs": [
     {
       "path_base": "repo",
+      "path": "art/hospitaller/mount_belt_r26/angle_approval.json",
+      "sha256": "c7ef2de838d5f8afbafea3fedbba5ca99da2624cd33cd90094a9357913f32d8a"
+    },
+    {
+      "path_base": "repo",
       "path": "art/hospitaller/mount_belt_r26/arm_screen.py",
       "sha256": "fd2cf324a7d086561e81a2077916f4d0c0ace8d6abee33f57b22b058d767c2ed"
     },
@@ -104,7 +109,7 @@
     {
       "path_base": "repo",
       "path": "art/hospitaller/mount_belt_r26/changes.md",
-      "sha256": "9f259929ac6b3435aba1afe6c69c9ef56f497a3ae03225ff399e26d0b9cd0946"
+      "sha256": "e48ac2c3dc18968654233ccc52dac54ce344e8f7bd0bace89c5de12d07f107da"
     },
     {
       "path_base": "repo",
@@ -149,12 +154,12 @@
     {
       "path_base": "repo",
       "path": "art/hospitaller/mount_belt_r26/README.md",
-      "sha256": "591685e6c961ffd68bea697b8d5f088ead47b19fe3445bb618c108b6b0c183c7"
+      "sha256": "cbdf796df8e85f06c701c891d92231b85be3cedafd3992d1bc50ef096f10911c"
     },
     {
       "path_base": "repo",
       "path": "art/hospitaller/mount_belt_r26/record.py",
-      "sha256": "66eb904618460e03017aa2537052216377bdf3eec174e64f6d4165d76837dd60"
+      "sha256": "03e2d22137efb4910fd0c46548c0fa4729827d4a8b3cb4c270e554247d7b5898"
     },
     {
       "path_base": "repo",
@@ -162,7 +167,36 @@
       "sha256": "771510c9b2ad0ba1a4c725289361ba5ac6d9b21452229eaf718c738fda9a4d19"
     }
   ],
-  "verdict": null,
+  "verdict": {
+    "schema": "byzantine_scoped_art_approval/1",
+    "state": "3D-APPROVED",
+    "scope": "Standing-relative sword/scabbard angle shown at the seated endpoint only",
+    "user_quote": "Good enough, what's next?",
+    "date": "2026-10-07",
+    "timezone": "America/Chicago",
+    "source_commit": "ed64cb34986c06d7fae132abedca19914d65d68d",
+    "proof": {
+      "path_base": "downloads",
+      "path": "Crusader_Standing_Angle_Transfer_R26.png",
+      "sha256": "0c94ce0f8a181f04fc0920658c8db481beb074d56b9b70d074730dd9b5a7e19e"
+    },
+    "endpoint": {
+      "candidate": "trial-c2",
+      "frame": 144,
+      "candidate_sha256": "7676decbb87753626e6ee28d389a36abb52a4a3fda472c91e4e7412c163ed205",
+      "standing_reference_sha256": "0225670a38d15b4764506618b2eeccde210908f0ec43acee6f32ca2d5e6ec0c0",
+      "protected_motion_source_sha256": "7e42ff70cf592640a825cbbe2222517f2a139585bf466fc8f14bf5e95965d635"
+    },
+    "whole_action_approved": false,
+    "selected_action": null,
+    "not_approved": [
+      "Complete mounting motion and intermediate clearance",
+      "Dismounting",
+      "Cloth clearance and modeled belt suspension",
+      "Sprite export, installation or in-game behavior"
+    ],
+    "next": "Preserve the accepted standing-relative angle while completing mounting clearance, then review dismounting with the sword sheathed and lance/shield stowed on the horse."
+  },
   "limitations": [
     "No action authority selected; endpoint comparison does not certify mounting",
     "Surface crossings do not establish continuous or volumetric clearance",

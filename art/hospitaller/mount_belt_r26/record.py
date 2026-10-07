@@ -51,7 +51,8 @@ else:
         receipts=receipts,
         inputs=[dict(path_base='repo', path='art/hospitaller/mount_belt_r26/' + f.name, sha256=sha(f))
                 for f in sorted(here.iterdir()) if f.suffix in ('.py', '.md', '.json') and f.name != 'manifest.json'],
-        verdict=None, limitations=['No action authority selected; endpoint comparison does not certify mounting',
+        verdict=json.loads((here / 'angle_approval.json').read_text()) if (here / 'angle_approval.json').exists() else None,
+        limitations=['No action authority selected; endpoint comparison does not certify mounting',
             'Surface crossings do not establish continuous or volumetric clearance',
             'No new modeled suspension straps, full cloth certification, dismount, export or installation'])
     (here / 'manifest.json').write_text(json.dumps(result, indent=2) + '\n')
