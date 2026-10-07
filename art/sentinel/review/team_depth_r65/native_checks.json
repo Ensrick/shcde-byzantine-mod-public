@@ -1,0 +1,35 @@
+{
+  "reopened": true,
+  "candidate_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+  "protected": {
+    "geometry_bindings_pose_actions_and_packed_images_sha256": "13e5615cf8ab8b56c83a112b755b608973c210fd45a1495e4aaa8c79a8236ae2",
+    "objects": 72,
+    "meshes": 48,
+    "actions": 194,
+    "packed_images": 35
+  },
+  "named_component_differences": {
+    "objects": {
+      "missing": [],
+      "added": [],
+      "changed": []
+    },
+    "meshes": {
+      "missing": [],
+      "added": [],
+      "changed": []
+    },
+    "actions": {
+      "missing": [],
+      "added": [],
+      "changed": []
+    },
+    "images": {
+      "missing": [],
+      "added": [],
+      "changed": []
+    }
+  },
+  "retention": "Unused imported objects and legacy stored actions retain fake users; no data dropped by native save.",
+  "scope": "Full geometry/UV/weights, rest/pose, stored keyframes and packed artwork match before and after native save/reopen."
+}

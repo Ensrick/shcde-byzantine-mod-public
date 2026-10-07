@@ -1,0 +1,132 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "ba9bdb79",
+  "inputs": [
+    {
+      "path": "art/sentinel/review/team_depth_r65/material_depth.json",
+      "sha256": "c378ca1c46be12d54b12d4b45d25056ab162d95185d7be27205a385a00aedef8"
+    },
+    {
+      "path": "art/sentinel/review/team_depth_r65/materials.py",
+      "sha256": "6f10fbecb8cc785b24d7319aed025450529fd82090e5ab5e3fbcf0221d004faf"
+    },
+    {
+      "path": "art/sentinel/review/team_palette_r64/APPROVED_PATTERNS.json",
+      "sha256": "02b3197da437cc837b6699f0f1848db6efee79c48608ebf0d8b00d8cc57e13f9"
+    },
+    {
+      "path": "art/sentinel/review/shields_team_r62/render.py",
+      "sha256": "b7120fcaf5b19b03f871a7f250a6f5a05d5c902dc501a224fda6030336f60cc5"
+    }
+  ],
+  "native_inputs": [
+    {
+      "path": "D:\\CodexArtReviews\\sentinel_walk_free_swing_r48\\Sentinel_Walk_Free_Swing_R48.blend",
+      "sha256": "279b0708601ddc10169d312066ceac857ecc4a3bfa7eaa5f51bb9c12dd06a429"
+    },
+    {
+      "path": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d"
+    },
+    {
+      "path": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_flower_border_R63.blend",
+      "sha256": "1a3b5160bc89b23516aa8372749f65402a75c8e1611fcae86a2d8dac91308b2a"
+    },
+    {
+      "path": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104"
+    },
+    {
+      "path": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_tetragrammatic_cross_R63.blend",
+      "sha256": "999ae484344cf83807820647cb409d629e4563d8576ebd4da2c417e830b3d25e"
+    },
+    {
+      "path": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_four_discs_cross_R63.blend",
+      "sha256": "7a3c6581b4fddf3fd4a3a2a72acaa7bf621f8f2b0a4a133dfcde88fed8467086"
+    },
+    {
+      "path": "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877"
+    },
+    {
+      "path": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_diamond_ring_R63.blend",
+      "sha256": "54716154ae2b77228384628359f491489bf509ee5556f5394814c88793641e47"
+    }
+  ],
+  "tools": {
+    "Blender": "4.4",
+    "scripts": [
+      "materials.py",
+      "render.py",
+      "preservation.py",
+      "verify_native.py",
+      "compose.py",
+      "compare.py"
+    ]
+  },
+  "gates": [
+    {
+      "name": "Native geometry, rest/pose, stored motions and packed paint",
+      "measured": {
+        "geometry_bindings_pose_actions_and_packed_images_sha256": "13e5615cf8ab8b56c83a112b755b608973c210fd45a1495e4aaa8c79a8236ae2",
+        "objects": 72,
+        "meshes": 48,
+        "actions": 194,
+        "packed_images": 35
+      },
+      "pass": true
+    },
+    {
+      "name": "Matched R64 mask and silhouette",
+      "measured": {
+        "pairs": 15,
+        "mask_max_delta": 1,
+        "mask_changed_pixels": 1,
+        "alpha_max_delta": 0
+      },
+      "pass": true,
+      "limit": "14 masks exact; one quantized interior pixel differs by one byte in diamond close view"
+    },
+    {
+      "name": "Native palette proofs",
+      "measured": {
+        "proofs": 120,
+        "alpha_and_zero_mask_rgb_exact": true
+      },
+      "pass": true
+    },
+    {
+      "name": "Vanilla brightness reference",
+      "measured": {
+        "vanilla_mean": 130.78,
+        "current_front": {
+          "pixels": 4360,
+          "encoded_luma_mean": 117.187,
+          "encoded_luma_p90": 180.213
+        },
+        "current_shield_close": {
+          "pixels": 34554,
+          "encoded_luma_mean": 142.622,
+          "encoded_luma_p90": 208.0
+        }
+      },
+      "pass": true,
+      "limit": "Calibration proxy, not artistic acceptance"
+    }
+  ],
+  "media": {
+    "sentinel_eight_teams_front.jpg": "e0195f83dd373f2724c0ff9f3afc7c12e057b930b909ee8adb6da3fe9dc75aa6",
+    "sentinel_eight_teams_back.jpg": "6c6441a804f6baf451d805212cf842f800c0b6bc206290cc081287d34b2e713d",
+    "shields_teams_red_blue_orange_yellow.jpg": "ba567153f8fe88d9b3a4ea3c217cecfa4a0892898eabc9536e073d69d3fa0b44",
+    "shields_teams_purple_black_cyan_green.jpg": "52d7b75dd386d304dce79813fcc42a30d1cd69164ecbdb627b7c098280631bae",
+    "team_depth_before_after.jpg": "7bf2e7ae98e451059caf5c2d4065355ffad920685a540ed7acac94c5cbd5d058",
+    "vanilla_sentinel_eight_teams.jpg": "ac2070f5d961fb2c84a4b45095cb88e71999bf7178200fd51966ad380f974031"
+  },
+  "rounds_on_same_defect": 1,
+  "verdict": {
+    "state": "PROPOSED",
+    "author_words": null
+  }
+}

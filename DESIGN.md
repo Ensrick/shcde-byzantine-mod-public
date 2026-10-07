@@ -855,3 +855,7 @@ as an unapproved low-target candidate. R120 raises the attack to a near-level
 shaft with full recoil and recovery, using the protected R46 complete donor.
 Original fists, native joint guards, seat/legs, horse and approved equipment
 remain protected. 3D review comes first; no export or installation in this round.
+
+### Sentinel deeper team materials - 2026-10-07 (Sol)
+
+Author: "As I suspected it's too bright. Deepen the colors till the match the vanilla units a bit better. Black should be more charcoal than grey". R64 brightness is rejected. Retain the approved white/gold designs and native game palette; deepen only the team-eligible source cloth and shield fields, with the extracted vanilla Archer as a brightness reference. Review all eight colors before staged sprite export. Geometry and motions remain protected.

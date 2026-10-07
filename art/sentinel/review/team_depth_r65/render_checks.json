@@ -1,0 +1,306 @@
+{
+  "native": {
+    "candidate": "D:\\CodexArtReviews\\sentinel_team_depth_r65\\Sentinel_Team_Depth_R65_v4.blend",
+    "candidate_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+    "protected": {
+      "geometry_bindings_pose_actions_and_packed_images_sha256": "13e5615cf8ab8b56c83a112b755b608973c210fd45a1495e4aaa8c79a8236ae2",
+      "objects": 72,
+      "meshes": 48,
+      "actions": 194,
+      "packed_images": 35
+    },
+    "scope": "Complete current R39/R61 review assembly with deeper cloth and Chi-Rho shield. Export applies the material recipe to each original approved action source."
+  },
+  "cloth_edits": [
+    {
+      "material": "Byzantine_Brown_Padded_Linen",
+      "region": "team cloth branch",
+      "linear_factor": 0.72,
+      "node": "Team_Cloth_Depth_R65_Mix (Legacy).001"
+    },
+    {
+      "material": "MI_Peasant",
+      "region": "team cloth branch",
+      "linear_factor": 0.72,
+      "node": "Team_Cloth_Depth_R65_Mix (Legacy).001"
+    }
+  ],
+  "patterns": [
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.001",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R11",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 1,
+      "key": "chi_rho",
+      "source": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "source_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "mask_signals": [
+        {
+          "material": "Sentinel_Shield_Pattern_R11",
+          "mask": "Sprite_Team_Mask_R11"
+        },
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    },
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.002",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R11.001",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 2,
+      "key": "flower_border",
+      "source": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_flower_border_R63.blend",
+      "source_sha256": "1a3b5160bc89b23516aa8372749f65402a75c8e1611fcae86a2d8dac91308b2a",
+      "mask_signals": [
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R11.001",
+          "mask": "Sprite_Team_Mask_R11"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    },
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.003",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R12",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 3,
+      "key": "crescent_star",
+      "source": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "source_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "mask_signals": [
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R12",
+          "mask": "Sprite_Team_Mask_R12"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    },
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.004",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R12.001",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 4,
+      "key": "tetragrammatic_cross",
+      "source": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_tetragrammatic_cross_R63.blend",
+      "source_sha256": "999ae484344cf83807820647cb409d629e4563d8576ebd4da2c417e830b3d25e",
+      "mask_signals": [
+        {
+          "material": "Sentinel_Shield_Pattern_R12.001",
+          "mask": "Sprite_Team_Mask_R12"
+        },
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    },
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.005",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R12.002",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 5,
+      "key": "four_discs_cross",
+      "source": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_four_discs_cross_R63.blend",
+      "source_sha256": "7a3c6581b4fddf3fd4a3a2a72acaa7bf621f8f2b0a4a133dfcde88fed8467086",
+      "mask_signals": [
+        {
+          "material": "Sentinel_Shield_Pattern_R12.002",
+          "mask": "Sprite_Team_Mask_R12"
+        },
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    },
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.006",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R11.002",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 6,
+      "key": "scalloped_star",
+      "source": "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "source_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "mask_signals": [
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R11.002",
+          "mask": "Sprite_Team_Mask_R11"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    },
+    {
+      "shield_depth": [
+        {
+          "material": "Sentinel_Shield_Team_Paint_R9.007",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R15.001",
+          "region": "shield field before fixed motif mix",
+          "linear_factor": 0.23880597014925373,
+          "node": "Team_Shield_Depth_R65"
+        }
+      ],
+      "number": 7,
+      "key": "diamond_ring",
+      "source": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_diamond_ring_R63.blend",
+      "source_sha256": "54716154ae2b77228384628359f491489bf509ee5556f5394814c88793641e47",
+      "mask_signals": [
+        {
+          "material": "Byzantine_Brown_Padded_Linen",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "MI_Peasant",
+          "mask": "sprite_team garment faces"
+        },
+        {
+          "material": "Sentinel_Shield_Pattern_R15.001",
+          "mask": "Sprite_Team_Mask_R15"
+        },
+        {
+          "material": "sentinel_b3_string",
+          "mask": "fixed prop: black emission, legacy non-node material"
+        }
+      ],
+      "pose_exact": true
+    }
+  ],
+  "shield_neutral_albedo": 0.16,
+  "cloth_linear_factor": 0.72,
+  "coverage": "Current approved R39 idle + R61 belt axe, 15 matched neutral/mask camera pairs. Material-only source depth preview; original sources unchanged, no sprites/install."
+}

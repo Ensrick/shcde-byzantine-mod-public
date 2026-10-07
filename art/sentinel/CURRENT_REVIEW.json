@@ -2032,7 +2032,12 @@
     "status": "author_approved_3d",
     "author_verdict": "Excellent.",
     "approval": "review/shields_finish_r63/approval.json",
-    "changed": ["flower_border", "diamond_ring", "tetragrammatic_cross", "four_discs_cross"],
+    "changed": [
+      "flower_border",
+      "diamond_ring",
+      "tetragrammatic_cross",
+      "four_discs_cross"
+    ],
     "preserved": "Seven approved pattern layouts, shield geometry/UV/weights/team eligibility, current appearance and all animation approvals. Historical approved color hashes remain in shield_patterns_r15/APPROVED_PATTERNS.json.",
     "export_note": "Use the approved R63 finish overlay and current approved pattern registry when preparing the staged export. Dig/fill placeholder plan is unchanged."
   },
@@ -2040,10 +2045,39 @@
     "date": "2026-10-07",
     "request": "Excellent. I don't recall seeing all 8 of the game's team colors on him",
     "review": "review/team_palette_r64",
-    "status": "offline_native_palette_preview",
-    "teams": ["red", "blue", "orange", "yellow", "purple", "black", "cyan", "green"],
+    "status": "brightness_rejected",
+    "teams": [
+      "red",
+      "blue",
+      "orange",
+      "yellow",
+      "purple",
+      "black",
+      "cyan",
+      "green"
+    ],
     "method": "Neutral current-model Cycles renders plus exact garment/shield masks; inspected native Gamma-space TeamColour RGB operation and installed default palette.",
     "coverage": "Current R39 idle + R61 belt axe, all seven approved shields; front, rear and close proofs. No motion, geometry or installed game changes.",
-    "verification": "review/team_palette_r64/verification.json"
+    "verification": "review/team_palette_r64/verification.json",
+    "author_verdict": "As I suspected it's too bright. Deepen the colors till the match the vanilla units a bit better. Black should be more charcoal than grey",
+    "superseded_by": "team_depth_r65"
+  },
+  "team_depth_r65": {
+    "date": "2026-10-07",
+    "state": "PROPOSED",
+    "review": "review/team_depth_r65",
+    "author_request": "As I suspected it's too bright. Deepen the colors till the match the vanilla units a bit better. Black should be more charcoal than grey",
+    "scope": "Deeper selected cloth and shield source albedo; native eight-color palette, masks and approved white/gold artwork retained.",
+    "recipe": "review/team_depth_r65/materials.py",
+    "parameters": "review/team_depth_r65/material_depth.json",
+    "native": "D:\\CodexArtReviews\\sentinel_team_depth_r65\\Sentinel_Team_Depth_R65_v4.blend",
+    "native_sha256": "f5a6b85e709d8795ee038b54ceaeef99d7984283a5cfdc9ce9c7bb02465c3a9e",
+    "export_note": "After author approval, apply this recipe after each approved action scene's team-neutralization and pattern material setup. Preserve R64 selected designs and the staged dig/fill placeholder plan.",
+    "checks": [
+      "review/team_depth_r65/native_checks.json",
+      "review/team_depth_r65/comparison_checks.json",
+      "review/team_depth_r65/verification.json"
+    ],
+    "deferred": "Author color verdict, sprites, spawn-bank integration, staged export/install and live-game acceptance."
   }
 }

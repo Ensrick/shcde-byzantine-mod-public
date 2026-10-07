@@ -1,0 +1,366 @@
+{
+  "vanilla_reference": "../ranger-sprite-prototype/output/vanilla-style-reference/body_archer-0..7.png and matching _m.png; extracted resources.assets, provenance TEAM_COLOR_AUDIT.md and VANILLA_STYLE_FINDINGS.md",
+  "vanilla": [
+    {
+      "facing": 0,
+      "source_sha256": "6ea1448025e59a48474a0bb6f84568321429afddb99408c89adbbf822932b2c9",
+      "mask_sha256": "93335398154e03ce230084f39baeeb1e4aed62d7cdc2a39a011a0265000a821e",
+      "pixels": 283,
+      "encoded_luma_mean": 118.642,
+      "encoded_luma_p90": 156.8
+    },
+    {
+      "facing": 1,
+      "source_sha256": "b74f836c0bf6994aeaf73dd16272491e343c9a465adae5e70b7b028f06789599",
+      "mask_sha256": "460ba61e4f9de860f7a39ee17d1ffd5beb4e2e36110b4309bbfdb104f90f165b",
+      "pixels": 299,
+      "encoded_luma_mean": 122.468,
+      "encoded_luma_p90": 166.2
+    },
+    {
+      "facing": 2,
+      "source_sha256": "07a341f0973a6a2b00db742ed64cdaaf5b2ec2948089854d6a43ea6332e7293b",
+      "mask_sha256": "e0dd288da4b84631da39c4c381fa44fc9701bf5e886891712ac2a4f1c68baa89",
+      "pixels": 337,
+      "encoded_luma_mean": 129.296,
+      "encoded_luma_p90": 176.0
+    },
+    {
+      "facing": 3,
+      "source_sha256": "ed4134f8050536a7498e94b2b1aeea317567e7b60aa7a1759b0ce74c1755bc0b",
+      "mask_sha256": "4d9f7cabcad2ccb13ce83ad6b5d89a5aeb16e5a185980214679d1ec8fcfbb06c",
+      "pixels": 343,
+      "encoded_luma_mean": 138.307,
+      "encoded_luma_p90": 189.0
+    },
+    {
+      "facing": 4,
+      "source_sha256": "eef9aa8b9baeec143a766c539e0d12cd68d137a3f66b3da76f2ff555b8b2d5ea",
+      "mask_sha256": "eac3a184ab68dd13b0d5b6ebac270272763836b9cd61cfba8185346209f368cd",
+      "pixels": 247,
+      "encoded_luma_mean": 134.739,
+      "encoded_luma_p90": 192.144
+    },
+    {
+      "facing": 5,
+      "source_sha256": "ae7a077c349187faff1de0cac08b7c638ef3f35f328359f00b3332705f91a39e",
+      "mask_sha256": "2c1b599202d1942bcfded14af13a555cbc349b8dfa99b199f83766a50076aa2b",
+      "pixels": 326,
+      "encoded_luma_mean": 134.249,
+      "encoded_luma_p90": 197.5
+    },
+    {
+      "facing": 6,
+      "source_sha256": "0af14ba0b82bd496e7fdd7216f6a5bb88057067ad2f8b7d1b192c0683d6249dc",
+      "mask_sha256": "480e53a88e7062c0e54ed09d46cfd702cc186706c44d8b4bb641fe2686cb91b1",
+      "pixels": 381,
+      "encoded_luma_mean": 132.34,
+      "encoded_luma_p90": 189.0
+    },
+    {
+      "facing": 7,
+      "source_sha256": "ac361398251524d7d302bb5b9d3e8bbd9b9c0b76bcd7d8d4bf495e8c490f639d",
+      "mask_sha256": "e780a35e5253f7c8ac75c059af1f1b3a61cba9e7003556ce9de3a5b83914bbe5",
+      "pixels": 378,
+      "encoded_luma_mean": 136.201,
+      "encoded_luma_p90": 206.3
+    }
+  ],
+  "vanilla_mean_team_luma": 130.78,
+  "pairs": [
+    {
+      "image": "1_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 54434,
+        "encoded_luma_mean": 220.421,
+        "encoded_luma_p90": 249.0
+      },
+      "after": {
+        "pixels": 54434,
+        "encoded_luma_mean": 138.02,
+        "encoded_luma_p90": 190.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0456
+    },
+    {
+      "image": "1_front_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 4362,
+        "encoded_luma_mean": 135.26,
+        "encoded_luma_p90": 208.0
+      },
+      "after": {
+        "pixels": 4360,
+        "encoded_luma_mean": 117.187,
+        "encoded_luma_p90": 180.213
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 5,
+      "untinted_mean_rgb_delta": 0.0387
+    },
+    {
+      "image": "1_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 8403,
+        "encoded_luma_mean": 196.485,
+        "encoded_luma_p90": 251.0
+      },
+      "after": {
+        "pixels": 8403,
+        "encoded_luma_mean": 129.769,
+        "encoded_luma_p90": 187.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.0908
+    },
+    {
+      "image": "2_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 34554,
+        "encoded_luma_mean": 213.044,
+        "encoded_luma_p90": 250.0
+      },
+      "after": {
+        "pixels": 34554,
+        "encoded_luma_mean": 142.622,
+        "encoded_luma_p90": 208.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0326
+    },
+    {
+      "image": "2_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 6219,
+        "encoded_luma_mean": 180.99,
+        "encoded_luma_p90": 251.0
+      },
+      "after": {
+        "pixels": 6219,
+        "encoded_luma_mean": 128.944,
+        "encoded_luma_p90": 199.213
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.075
+    },
+    {
+      "image": "3_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 49438,
+        "encoded_luma_mean": 219.631,
+        "encoded_luma_p90": 249.0
+      },
+      "after": {
+        "pixels": 49438,
+        "encoded_luma_mean": 139.455,
+        "encoded_luma_p90": 195.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0428
+    },
+    {
+      "image": "3_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 7828,
+        "encoded_luma_mean": 193.795,
+        "encoded_luma_p90": 252.0
+      },
+      "after": {
+        "pixels": 7828,
+        "encoded_luma_mean": 130.366,
+        "encoded_luma_p90": 191.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.0862
+    },
+    {
+      "image": "4_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 42214,
+        "encoded_luma_mean": 216.95,
+        "encoded_luma_p90": 249.0
+      },
+      "after": {
+        "pixels": 42214,
+        "encoded_luma_mean": 140.946,
+        "encoded_luma_p90": 201.361
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0373
+    },
+    {
+      "image": "4_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 6975,
+        "encoded_luma_mean": 187.734,
+        "encoded_luma_p90": 251.0
+      },
+      "after": {
+        "pixels": 6975,
+        "encoded_luma_mean": 130.051,
+        "encoded_luma_p90": 195.128
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.0813
+    },
+    {
+      "image": "5_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 37788,
+        "encoded_luma_mean": 214.768,
+        "encoded_luma_p90": 250.0
+      },
+      "after": {
+        "pixels": 37788,
+        "encoded_luma_mean": 141.89,
+        "encoded_luma_p90": 205.042
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0332
+    },
+    {
+      "image": "5_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 6503,
+        "encoded_luma_mean": 183.812,
+        "encoded_luma_p90": 251.0
+      },
+      "after": {
+        "pixels": 6503,
+        "encoded_luma_mean": 129.63,
+        "encoded_luma_p90": 198.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.0771
+    },
+    {
+      "image": "6_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 44832,
+        "encoded_luma_mean": 209.113,
+        "encoded_luma_p90": 248.0
+      },
+      "after": {
+        "pixels": 44832,
+        "encoded_luma_mean": 135.829,
+        "encoded_luma_p90": 199.213
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0385
+    },
+    {
+      "image": "6_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 7332,
+        "encoded_luma_mean": 184.173,
+        "encoded_luma_p90": 250.0
+      },
+      "after": {
+        "pixels": 7332,
+        "encoded_luma_mean": 126.997,
+        "encoded_luma_p90": 193.993
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.0826
+    },
+    {
+      "image": "7_close_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": false,
+      "mask_max_byte_delta": 1,
+      "mask_changed_pixels": 1,
+      "before": {
+        "pixels": 57632,
+        "encoded_luma_mean": 221.618,
+        "encoded_luma_p90": 249.0
+      },
+      "after": {
+        "pixels": 57632,
+        "encoded_luma_mean": 137.985,
+        "encoded_luma_p90": 186.0
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 10,
+      "untinted_mean_rgb_delta": 0.0499
+    },
+    {
+      "image": "7_rear_neutral.png",
+      "alpha_exact": true,
+      "mask_rgba_exact": true,
+      "mask_max_byte_delta": 0,
+      "mask_changed_pixels": 0,
+      "before": {
+        "pixels": 8789,
+        "encoded_luma_mean": 198.784,
+        "encoded_luma_p90": 251.0
+      },
+      "after": {
+        "pixels": 8789,
+        "encoded_luma_mean": 130.225,
+        "encoded_luma_p90": 184.099
+      },
+      "untinted_max_rgb_delta_from_indirect_light": 16,
+      "untinted_mean_rgb_delta": 0.0924
+    }
+  ],
+  "media": {
+    "sentinel_eight_teams_front.jpg": "e0195f83dd373f2724c0ff9f3afc7c12e057b930b909ee8adb6da3fe9dc75aa6",
+    "sentinel_eight_teams_back.jpg": "6c6441a804f6baf451d805212cf842f800c0b6bc206290cc081287d34b2e713d",
+    "shields_teams_red_blue_orange_yellow.jpg": "ba567153f8fe88d9b3a4ea3c217cecfa4a0892898eabc9536e073d69d3fa0b44",
+    "shields_teams_purple_black_cyan_green.jpg": "52d7b75dd386d304dce79813fcc42a30d1cd69164ecbdb627b7c098280631bae",
+    "team_depth_before_after.jpg": "7bf2e7ae98e451059caf5c2d4065355ffad920685a540ed7acac94c5cbd5d058",
+    "vanilla_sentinel_eight_teams.jpg": "ac2070f5d961fb2c84a4b45095cb88e71999bf7178200fd51966ad380f974031"
+  },
+  "limitations": "Encoded RGB luma proxy, fixed current idle and lighting. Native geometry and texture colors differ; comparison calibrates depth, not exact artistic equivalence. No game/export/install acceptance."
+}
