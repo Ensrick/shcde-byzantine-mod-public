@@ -113,3 +113,10 @@ add diagnostics and regression tests, and review the candidate before deployment
 Never close an issue unless the fix is verified against all in-scope requirements.
 For visible/gameplay changes, the corrected installed version needs the author's
 in-game confirmation. Compilation and offline tests alone cannot establish that.
+
+## Runtime incident evidence and test gates
+
+The author's 2026-10-07 no-op requirement also mandates the explicit lifecycle,
+identity, output-observation and deployment gates in
+[ENGINEERING_REVIEW.md](ENGINEERING_REVIEW.md). Silent readiness gates and tests
+that bypass the failed production entry point cannot establish that it works.

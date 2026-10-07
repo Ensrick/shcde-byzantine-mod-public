@@ -3,6 +3,8 @@
 Required by the author on 2026-10-07. Applies to runtime, art, configuration,
 packaging and deployment work. See [CONVENTIONS.md](CONVENTIONS.md) for shared
 checkout ownership and [TRACKING.md](TRACKING.md) for issue records.
+These detailed runtime/lifecycle gates supplement the shared
+[failed-change review protocol](FAILED_CHANGE_REVIEW.md); both apply.
 
 ## Trigger and immediate response
 

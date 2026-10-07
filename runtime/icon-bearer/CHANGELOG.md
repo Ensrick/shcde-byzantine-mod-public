@@ -2,7 +2,8 @@
 
 ## 0.1.1 (2026-10-07)
 
-- Candidate for I-05/I-06 after the author's failed live review of 0.1.0.
+- INSTALLED from d414e3b9e4 at 2026-10-07 17:36 Chicago, after the author's
+  failed live review of 0.1.0. I-05/I-06 remain open; live acceptance pending.
   Reproduce its silent startup rejection of a destroyed Unity owner shell
   with valid managed static state. Check managed reference existence instead.
 - Add bounded startup, dependency-wait, movement bank/speed/slot and camera
