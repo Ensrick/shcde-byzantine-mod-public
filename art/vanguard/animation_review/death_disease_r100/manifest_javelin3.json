@@ -1,0 +1,62 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-disease-death-r100\\javelin3\\vanguard_disease_death_r100.blend",
+  "sha256": "84f43e37088394194bf113e10e4ba8e873324368d11e34fe91b6cb336f7bd05e",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R99_Javelin3_Melee_Death",
+  "kit": "javelin3",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r99\\vanguard_melee_death_r99.blend",
+  "source_sha256": "0a475ee59df766c699075fee0702728c9cfde0ff03963d8ab6c64a88c23bca10",
+  "source_manifest": "../death_melee_r99/manifest.json",
+  "source_approval": "../death_melee_r99/approval.json",
+  "native_phase_source_frames": [
+    0.0,
+    2.3684210526315788,
+    4.7368421052631575,
+    7.105263157894737,
+    9.473684210526315,
+    11.842105263157896,
+    14.210526315789474,
+    16.57894736842105,
+    18.94736842105263,
+    21.31578947368421,
+    23.68421052631579,
+    26.05263157894737,
+    28.42105263157895,
+    30.789473684210527,
+    33.1578947368421,
+    35.526315789473685,
+    37.89473684210526,
+    40.26315789473684,
+    42.63157894736842,
+    45.0,
+    51,
+    60,
+    70,
+    82
+  ],
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-disease-death-r100\\javelin3",
+  "hidden_blood_object": "Vanguard_Death_Blood_R98",
+  "preservation_digest_before": "5c11d3216b679f8e4a72badd2695b1061e0c1130f07ff0ce5cfd4c30b52c7960",
+  "preservation_digest_after": "5c11d3216b679f8e4a72badd2695b1061e0c1130f07ff0ce5cfd4c30b52c7960",
+  "sampled_poses": [
+    0,
+    7,
+    15,
+    27,
+    60,
+    82
+  ],
+  "sampled_pose_max_error": 0,
+  "unused_image_datablocks_excluded": {
+    "source": [
+      "Magpie_Base_Colour.001"
+    ],
+    "copy": []
+  },
+  "method": "Approved complete fall unchanged; hide blood object in derived scene only.",
+  "check_scope": "Bulk exact curves/handles/interpolation for all actions; mesh/UV/weights, material-node inputs/links, hierarchy/rest bones and used image references. Zero-user images without fake users can disappear during normal Blender save and are logged separately. Exact visible-object and review-bone matrices at six frames. Modifier/constraint types and visibility, not all parameter graphs. No new collision/anatomical certificate.",
+  "initial_audit": "Sword-kit initial per-key/full-object audit timed out; bulk independent verifier is used for both kits.",
+  "source_scene_unchanged": true,
+  "status": "PROPOSED; preservation checks passed and full three-angle material review ready; author review pending; no export or installation.",
+  "media_review": "media_review_javelin3.json"
+}

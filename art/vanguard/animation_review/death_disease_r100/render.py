@@ -4,7 +4,8 @@ from pathlib import Path
 from mathutils import Vector
 HERE=Path(__file__).resolve().parent;REPO=HERE.parents[3]
 sys.path.insert(0,str(REPO/'art/hoplite/sprites'));import render_sprites as rs
-m=json.loads((HERE/'manifest.json').read_text());assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()==m['sha256']
+args=sys.argv[sys.argv.index('--')+1:];kit='javelin3' if 'javelin3' in args else 'sword';args=[v for v in args if v!='javelin3'];prefix='javelin3_' if kit=='javelin3' else ''
+m=json.loads((HERE/f'manifest_{kit}.json').read_text());assert hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()==m['sha256']
 scene=bpy.context.scene;cfg=json.loads((REPO/'art/hoplite/game_ready_r1/sprite_config.json').read_text());rs.setup_render(cfg,6);rs.setup_lights(cfg,cfg['lighting']['preset']);scene.cycles.device='CPU';scene.render.threads=2;scene.render.resolution_x=480;scene.render.resolution_y=480
 cam=bpy.data.objects.new('R100 Review Camera',bpy.data.cameras.new('R100 Camera'));scene.collection.objects.link(cam);scene.camera=cam;cam.data.type='ORTHO'
 # Neutral floor is review-only and makes contact visible; original saved materials stay intact.
@@ -16,7 +17,7 @@ for f in frames:
  scene.frame_set(int(f),subframe=f%1);bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
  for o in visible:
   ev=o.evaluated_get(dg);points.extend(ev.matrix_world@Vector(c) for c in ev.bound_box)
-args=sys.argv[sys.argv.index('--')+1:];probe='probe' in args;views=[v for v in args if v!='probe'] or ['front_quarter','side','rear_quarter']
+probe='probe' in args;views=[v for v in args if v!='probe'] or ['front_quarter','side','rear_quarter']
 bank={}
 for view in views:
  az={'front_quarter':-30,'side':90,'rear_quarter':150}[view];theta=math.radians(az);offset=Vector((math.sin(theta),-math.cos(theta),math.tan(math.radians(24))))*6
@@ -29,5 +30,5 @@ for view in views:
  indices=[0,7,13,23] if probe else list(range(24))
  for idx in indices:
   f=frames[idx];scene.frame_set(int(f),subframe=f%1);bpy.context.view_layer.update();scene.render.filepath=str(out/f'p{idx:02d}.png');bpy.ops.render.render(write_still=True);print('## R100 render',view,idx,flush=True)
- (HERE/f'{view}_{"probe_" if probe else ""}receipt.json').write_text(json.dumps(dict(sha256=m['sha256'],view=view,indices=indices,source_frames=[frames[i] for i in indices],camera=bank[view],render_root=str(out),resolution=[480,480],samples=6,preview='75ms phases; native phase 24 held for four entries plus a 1-second review hold. Timing mapping subject to in-game QA'),indent=2)+'\n')
-(HERE/('camera_bank_'+'_'.join(views)+'.json')).write_text(json.dumps(bank,indent=2)+'\n')
+ (HERE/f'{prefix}{view}_{"probe_" if probe else ""}receipt.json').write_text(json.dumps(dict(sha256=m['sha256'],view=view,indices=indices,source_frames=[frames[i] for i in indices],camera=bank[view],render_root=str(out),resolution=[480,480],samples=6,preview='75ms phases; native phase 24 held for four entries plus a 1-second review hold. Timing mapping subject to in-game QA'),indent=2)+'\n')
+(HERE/(prefix+'camera_bank_'+'_'.join(views)+'.json')).write_text(json.dumps(bank,indent=2)+'\n')

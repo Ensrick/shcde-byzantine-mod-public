@@ -16,7 +16,14 @@ out.mkdir(parents=True,exist_ok=True)
 dest=out/'vanguard_disease_death_r100.blend'
 assert not dest.exists(), 'Use a new output directory rather than overwrite a review scene.'
 bpy.ops.wm.open_mainfile(filepath=str(src))
-blood=bpy.data.objects[m['blood']['object']]
+blood_name=m['blood'] if isinstance(m['blood'],str) else m['blood']['object']
+if blood_name not in bpy.data.objects:
+    # R99 stores a provenance description here, not an object identifier.
+    inherited=json.loads((HERE.parent/'death_melee_r98/manifest.json').read_text())
+    assert m['source_sha256']==inherited['sha256']
+    blood_name=inherited['blood']['object']
+assert [o.name for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Vanguard_Death_Blood_')]==[blood_name]
+blood=bpy.data.objects[blood_name]
 assert blood.name=='Vanguard_Death_Blood_R98'
 assert not any(f.data_path in ('hide_render','hide_viewport') for f in blood.animation_data.action.fcurves) if blood.animation_data and blood.animation_data.action else True
 blood.hide_render=True;blood.hide_viewport=True;blood.hide_set(True)

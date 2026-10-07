@@ -19,7 +19,11 @@ source_path = Path(source['scene'])
 work = Path(os.environ.get('BYZANTINE_ART_WORK', 'D:/Codex-art-work/shcde-byzantine-mod'))
 dest = work / 'vanguard-disease-death-r100' / kit / 'vanguard_disease_death_r100.blend'
 assert hashlib.sha256(source_path.read_bytes()).hexdigest() == source['sha256'] == approval['scene_sha256']
-blood_name = source['blood']['object']
+blood_name = source['blood'] if isinstance(source['blood'], str) else source['blood']['object']
+if isinstance(source['blood'], str) and kit == 'javelin3':
+    inherited = json.loads((HERE.parent/'death_melee_r98/manifest.json').read_text())
+    assert source['source_sha256'] == inherited['sha256']
+    blood_name = inherited['blood']['object']
 assert dest.exists()
 
 def capture(path):
@@ -74,10 +78,14 @@ def capture(path):
                 if n.type == 'TEX_IMAGE': add(n.image.name if n.image else None)
             add([(l.from_node.name, l.from_socket.name, l.to_node.name, l.to_socket.name)
                  for l in m.node_tree.links])
+    unused_images=[]
     for im in sorted(bpy.data.images, key=lambda v: v.name):
-        if im.name != 'Render Result':
+        if im.name != 'Render Result' and not (im.users or im.use_fake_user):
+            unused_images.append(im.name)
+        elif im.name != 'Render Result':
             add((im.name, bpy.path.abspath(im.filepath) if im.filepath else '',
                  tuple(im.size), im.colorspace_settings.name))
+    print('## R100 unused image datablocks excluded', unused_images, flush=True)
     print('## R100 assets checked', path.name, round(time.monotonic()-start, 1), flush=True)
     poses = {}
     scene = bpy.context.scene
@@ -92,10 +100,10 @@ def capture(path):
         matrices.pop(blood_name, None)
         poses[t] = matrices
         print('## R100 sampled', path.name, t, round(time.monotonic()-start, 1), flush=True)
-    return h.hexdigest(), poses, bpy.data.objects[blood_name].hide_render
+    return h.hexdigest(), poses, bpy.data.objects[blood_name].hide_render, unused_images
 
-before, poses_before, source_hidden = capture(source_path)
-after, poses_after, hidden = capture(dest)
+before, poses_before, source_hidden, source_unused_images = capture(source_path)
+after, poses_after, hidden, copy_unused_images = capture(dest)
 assert before == after, (before, after)
 assert poses_before == poses_after, 'Sampled body/equipment pose changed'
 assert hidden and not source_hidden
@@ -109,11 +117,13 @@ manifest = dict(scene=str(dest), sha256=hashlib.sha256(dest.read_bytes()).hexdig
                 raw_render_root=str(dest.parent), hidden_blood_object=blood_name,
                 preservation_digest_before=before, preservation_digest_after=after,
                 sampled_poses=[0,7,15,27,60,82], sampled_pose_max_error=0,
+                unused_image_datablocks_excluded=dict(source=source_unused_images,copy=copy_unused_images),
                 method='Approved complete fall unchanged; hide blood object in derived scene only.',
-                check_scope='Bulk exact curves/handles/interpolation for all actions; mesh/UV/weights, material-node inputs/links, hierarchy/rest bones. Exact visible-object and review-bone matrices at six frames. Modifier/constraint types and visibility, not all parameter graphs. No new collision/anatomical certificate.',
-                initial_audit='Initial per-key/full-object 24-pose audit timed out after saving the candidate; this independent scoped verifier reopens source and saved copy.',
+                check_scope='Bulk exact curves/handles/interpolation for all actions; mesh/UV/weights, material-node inputs/links, hierarchy/rest bones and used image references. Zero-user images without fake users can disappear during normal Blender save and are logged separately. Exact visible-object and review-bone matrices at six frames. Modifier/constraint types and visibility, not all parameter graphs. No new collision/anatomical certificate.',
+                initial_audit='Sword-kit initial per-key/full-object audit timed out; bulk independent verifier is used for both kits.',
                 source_scene_unchanged=True,
-                status='PROPOSED; blood-free sword-kit disease variant pending author review; no export or install.')
+                status=f'PROPOSED; blood-free {kit} disease variant pending author review; no export or install.')
 for name in ([f'manifest_{kit}.json'] + (['manifest.json'] if kit == 'sword' else [])):
     (HERE/name).write_text(json.dumps(manifest,indent=2)+'\n')
 print('## R100 blood-free copy independently verified', manifest['sha256'], flush=True)
+
