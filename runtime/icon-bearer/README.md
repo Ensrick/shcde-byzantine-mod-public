@@ -8,9 +8,12 @@ plugin but contains no controller-ready message. A reproduced startup defect
 can prevent activation. See
 [the formal incident audit](INCIDENT_2026-10-07.md) and
 [mandatory engineering gates](../../ENGINEERING_REVIEW.md).
-The 0.1.1 candidate corrects the reproduced startup guard and adds diagnostic
-coverage. The current [receipt](installed.json) controls deployment state;
-in-game acceptance is pending until the author tests that exact version.
+0.1.1 also FAILED in game: diagnostics reach owner-ready, then the production
+attack loader throws for `System.Runtime.Serialization`, absent from the
+installed game. The 0.1.2 correction removes that dependency. Its entire art
+loader and startup now run in the game's embedded Mono in an isolated offline
+fixture; the current [receipt](installed.json) controls deployment state.
+That test does not establish in-game acceptance.
 
 This separate add-on preserves the installed `ByzantineUnits` DLL, saves, voices,
 armor/support aura and existing art. It reads exact identities from that owner's
@@ -83,7 +86,8 @@ scene without its caches. Source and gear provenance remain in the generated
 ## Install and test
 
 Commit the add-on inputs, then run `install.ps1 -GamePath <Steam game folder>`.
-It builds and runs startup/identity/renderer, session-audit and native checks
+It builds and runs startup/identity/real-art-loader/renderer, package dependency,
+installed-Mono, exact baseline regression, session-audit and native checks
 from `git archive`, verifies 1024 private
 frames and all file hashes, checks the installed owner ABI, and refuses a
 running game. Only its own plugin folder is installed; the receipt records all
@@ -97,12 +101,25 @@ target acquisition, attack-state entry, both fighter sequences, Healer
 trampoline, fingerprints and inline detour removal execute real code. It does
 not assert live mouse orders, damage balance or Unity rendering.
 
-The separate startup harness links the real `Plugin`, `IdentityAdapter`, rules
-and diagnostics. It exercises `Awake`, a persistent driver's callbacks, late
+The separate startup harness links the real `Plugin`, `IdentityAdapter`, rules,
+diagnostics, `AttackArt` and portable manifest parser. It exercises `Awake`, a persistent driver's callbacks, late
 library replay, destroyed Unity owner shells, waiting/failure recovery, exact
-bindings and actual sprite/material assignments. Its native hook and attack
-atlas are doubles, tested by the native harness and asset verifier separately.
-It does not emulate the whole Unity/game process.
+bindings and actual sprite/material assignments. It parses the unchanged
+private atlas, verifies its bytes and creates all 1024 frame entries and team
+materials. Unity texture/sprite hosting and the native hook are doubles; PNG
+pixel validation and native behavior have separate real checks. The net481
+fixture executes these same managed sources with the installed game's embedded
+Mono and active managed assemblies, in a separate process. It does not execute
+the actual Unity renderer, game process or player commands.
+
+`checks/reproduce_serialization_failure.ps1` exports the failed 0.1.1 loader,
+requires its exact missing-assembly error/exit17 under installed Mono, then
+requires the corrected actual loader to load the same atlas there.
+`checks/check_game_dependencies.ps1` checks every direct reference of the
+compiled controller against active installed files with exact assembly
+identity, without SDK/GAC or archived-plugin fallback. Both gate installation.
+The embedded-runtime runner never opens a game/Blender window or attaches to
+the user's game process.
 
 ## Diagnostics after a failed live result
 

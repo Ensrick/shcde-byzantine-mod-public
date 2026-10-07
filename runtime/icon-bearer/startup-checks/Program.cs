@@ -19,6 +19,7 @@ internal static class Program {
  private static bool Reason(string reason)=>plugin.Logger.Messages.Any(m=>m.Contains("reason="+reason));
  private static void Reset(bool register=true) {
   var flags=BindingFlags.Static|BindingFlags.NonPublic;
+  (typeof(Plugin).GetField("attacks",flags).GetValue(null) as IDisposable)?.Dispose();
   (typeof(Plugin).GetField("diagnostics",flags).GetValue(null) as IDisposable)?.Dispose();
   foreach(var field in typeof(Plugin).GetFields(flags))field.SetValue(null,field.FieldType.IsValueType?Activator.CreateInstance(field.FieldType):null);
   GameObject.Hosts.Clear();Camera.Reset();Time.realtimeSinceStartup=0;
@@ -26,7 +27,7 @@ internal static class Program {
   UnitSprites.Reset();UnitsPlugin.placement=new Placement();
   if(register)Register();plugin=new Plugin();
   IconBearerController.FailInstall=false;IconBearerController.Installs=IconBearerController.Disposals=0;IconBearerController.Motions.Clear();
-  AttackArt.FailLoad=false;AttackArt.Disposals=0;GameNetworkAPI.Multiplayer=false;GameUnitManagerAPI.Instance.Crossbow=2;
+  Shader.Available=true;GameNetworkAPI.Multiplayer=false;GameUnitManagerAPI.Instance.Crossbow=2;
  }
  private static void Register()=>Chainloader.PluginInfos["ByzantineUnits"]=new PluginInfo{Instance=new UnitsPlugin{Destroyed=true}};
  private static void Start(bool replay=true){if(replay)CrusaderLibrary.Instance.Raise();Call(plugin,"Awake");if(!replay)CrusaderLibrary.Instance.Raise();Tick();}
@@ -37,7 +38,16 @@ internal static class Program {
   IconBearerController.Motions[global]=new IconBearerController.Motion{Global=(uint)global,State=101,Speed=speed,Facing=facing,LastBeat=40};return r;
  }
  private static void Paint()=>Call(Driver(),"LateUpdate");
- public static void Main() {
+ private static void RejectLoader(string atlas,string message) {
+  bool rejected=false;try{using(var art=new AttackArt(atlas)) {}}
+  catch(InvalidDataException){rejected=true;}
+  Check(rejected,message);Check(UnityEngine.Object.Assets.Count==0,message+" cleanup");
+ }
+ public static void Main(string[] args) {
+  if(args.Length!=1)throw new ArgumentException("Supply the verified private attack atlas directory.");
+  string atlas=Path.Combine(AppContext.BaseDirectory,"attacks");Directory.CreateDirectory(atlas);
+  foreach(string file in new[]{"manifest.json","frames.tsv","page0.png","page0_m.png"})
+   File.Copy(Path.Combine(args[0],file),Path.Combine(atlas,file),true);
   Reset();var owner=Chainloader.PluginInfos["ByzantineUnits"].Instance;
   Check(owner==null&&!ReferenceEquals(owner,null),"Destroyed Unity shell fixture");
   var adapter=new IdentityAdapter();Check(adapter.Initialize(),"Production adapter must survive owner Unity destruction");
@@ -62,9 +72,12 @@ internal static class Program {
    Start();Check(Reason(pair.Item2+"-art-not-ready")&&!Stage("controller-ready"),"Missing "+pair.Item2+" blocks native attach");
    UnitSprites.artByVariant[0].Normal[pair.Item1]=held;Tick();Check(Stage("controller-ready"),"Restored art recovers");
   }
-  Reset();AttackArt.FailLoad=true;Start();Check(Stage("inactive")&&!Stage("controller-ready")&&IconBearerController.Installs==0,"Private atlas failure fails closed");
-  Reset();IconBearerController.FailInstall=true;Start();Check(Stage("inactive")&&!Stage("controller-ready")&&IconBearerController.Disposals==1&&AttackArt.Disposals==1,"Hook failure disposes staged resources");
+  Reset();Shader.Available=false;Start();Check(Stage("inactive")&&!Stage("controller-ready")&&IconBearerController.Installs==0,"Production atlas shader failure fails closed");
+  Check(UnityEngine.Object.Assets.Count==0,"Shader failure leaves no owned texture/material/sprite assets");
+  Reset();IconBearerController.FailInstall=true;Start();Check(Stage("inactive")&&!Stage("controller-ready")&&IconBearerController.Disposals==1&&UnityEngine.Object.Assets.Count==0,"Hook failure disposes actual loaded resources");
   Reset();Start();
+  Check(UnityEngine.Object.Assets.OfType<Sprite>().Count()==1024,"Complete production loader creates all private frames");
+  Check(UnityEngine.Object.Assets.OfType<Material>().Count()==7&&UnityEngine.Object.Assets.OfType<Material>().All(m=>m.Textures.ContainsKey("_TeamMask")),"Production team mask and seven chop materials");
   for(int facing=0;facing<8;facing++) {
    var r=Bind(id:7+facing,global:30+facing,nativeSlot:1472+8*5+facing,facing:facing);Paint();
    Check(ReferenceEquals(r.sprite,UnitSprites.artByVariant[0].Normal[8*5+facing].Sprite),"Default walk actual sprite facing "+facing);
@@ -79,11 +92,20 @@ internal static class Program {
   var mp=Bind(id:24,global:54);GameNetworkAPI.Multiplayer=true;Paint();Check(mp.sprite.name=="native-run"&&Reason("multiplayer-disabled"),"Multiplayer untouched");GameNetworkAPI.Multiplayer=false;
   UnitSprites.bindings[normal].CheerDrawn=true;normal.sprite=new Sprite("cheer");Paint();Check(normal.sprite.name=="cheer","Cheer override retained");
   UnitsPlugin.placement=new Placement();normal.sprite=new Sprite("owner-replaced");Paint();Check(normal.sprite.name=="owner-replaced"&&Reason("identity-not-ready"),"Owner replacement suspends stale adapter");
+  Reset();string manifestPath=Path.Combine(atlas,"manifest.json"),manifest=File.ReadAllText(manifestPath);
+  string maskPath=Path.Combine(atlas,"page0_m.png");byte[] mask=File.ReadAllBytes(maskPath);
+  try {
+   File.WriteAllText(manifestPath,manifest.Replace("IconBearerAttacks","WrongUnit"));RejectLoader(atlas,"Wrong manifest unit fails closed");
+   File.WriteAllText(manifestPath,"{\"unit\":\"x\",\"unit\":\"y\"}");RejectLoader(atlas,"Duplicate manifest keys fail closed");
+   File.WriteAllText(manifestPath,manifest.Replace("\"width\": 4096","\"width\": 4095"));RejectLoader(atlas,"Declared/decoded dimensions must agree");
+   File.WriteAllText(manifestPath,manifest);var bad=(byte[])mask.Clone();bad[bad.Length-1]^=1;File.WriteAllBytes(maskPath,bad);
+   RejectLoader(atlas,"Changed team mask checksum fails closed after partial page load");
+  } finally {File.WriteAllText(manifestPath,manifest);File.WriteAllBytes(maskPath,mask);}
   Reset();var logger=new BepInEx.Logging.ManualLogSource();
   using(var d=new Diagnostics(logger,true,Path.Combine(AppContext.BaseDirectory,"out","trace-cap"))) {
    for(int i=0;i<Diagnostics.MaxRecords+5;i++)d.Event("fixture");
    Check(logger.Messages.Count==Diagnostics.MaxRecords+1,"Trace cap emits one warning, no unbounded output");
   }
-  Console.WriteLine("ALL ICON BEARER STARTUP CHECKS PASSED: "+assertions+" assertions; real entry point, adapter and renderer assignment. Native/atlas hosts are doubles.");
+  Console.WriteLine("ALL ICON BEARER STARTUP CHECKS PASSED: "+assertions+" assertions; real entry point, adapter, entire atlas loader and renderer assignment. Native hook and Unity hosting are doubles.");
  }
 }

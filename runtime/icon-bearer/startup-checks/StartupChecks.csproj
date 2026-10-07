@@ -1,11 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType><TargetFrameworks>net9.0;net481</TargetFrameworks><LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs"/><Compile Include="TestEnvironment.cs"/>
     <Compile Include="../src/IdentityAdapter.cs"/><Compile Include="../src/IconBearerRule.cs"/>
     <Compile Include="../src/Plugin.cs"/><Compile Include="../src/Diagnostics.cs"/>
+    <Compile Include="../src/AttackArt.cs"/><Compile Include="../src/AttackManifest.cs"/><Compile Include="../src/AtlasJson.cs"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net481'">
+    <Reference Include="System.Memory"><HintPath>$(GameDir)/BepInEx/plugins/000shcdese/System.Memory.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

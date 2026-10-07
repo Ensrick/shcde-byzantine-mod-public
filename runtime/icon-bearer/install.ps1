@@ -32,15 +32,25 @@ if ($unpack.ExitCode -ne 0) { throw $unpack.Output }
 $project=Join-Path $source 'runtime\icon-bearer'
 $built=Invoke-Native dotnet @('build',(Join-Path $project 'IconBearerController.csproj'),'-c','Release','--no-incremental','--nologo',"-p:GameDir=$($paths.Game)")
 if ($built.ExitCode -ne 0) { throw $built.Output };Write-Host $built.Output
+& (Join-Path $project 'checks\check_game_dependencies.ps1') -GamePath $paths.Game -AssemblyPath (Join-Path $project 'bin\Release\net481\ByzantineIconBearerController.dll')
+$atlas=Join-Path $repo 'runtime\preview\out\identity_units\IconBearerAttacks\body_bedouin_healer'
+& (Join-Path $project 'checks\reproduce_serialization_failure.ps1') -GamePath $paths.Game -AtlasPath $atlas -RepoPath $repo
 # The regression exports its failed baseline from Git; the archive has no .git.
 # Run from the actual repository using the committed candidate fixture copies.
 $env:ICON_BEARER_REGRESSION_REPO=$repo
 try { & (Join-Path $project 'checks\reproduce_startup_guard.ps1') }
 finally { Remove-Item Env:\ICON_BEARER_REGRESSION_REPO -ErrorAction SilentlyContinue }
-$startup=Invoke-Native dotnet @('run','--project',(Join-Path $project 'startup-checks\StartupChecks.csproj'),'-c','Release')
+$startup=Invoke-Native dotnet @('run','--project',(Join-Path $project 'startup-checks\StartupChecks.csproj'),'-c','Release','--framework','net9.0','--',$atlas)
 [IO.File]::WriteAllText((Join-Path $run 'startup-checks.log'),$startup.Output,$Utf8NoBom)
 if ($startup.ExitCode -ne 0 -or $startup.Output -notmatch 'ALL ICON BEARER STARTUP CHECKS PASSED') { throw $startup.Output }
 Write-Host $startup.Output
+$monoBuild=Invoke-Native dotnet @('build',(Join-Path $project 'startup-checks\StartupChecks.csproj'),'-c','Release','--framework','net481','--no-incremental',"-p:GameDir=$($paths.Game)")
+if ($monoBuild.ExitCode -ne 0) {throw $monoBuild.Output}
+$monoCheck=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks\run_game_mono.py'),'--game',$paths.Game,
+ '--assembly',(Join-Path $project 'startup-checks\bin\Release\net481\StartupChecks.exe'),'--atlas',$atlas)
+[IO.File]::WriteAllText((Join-Path $run 'installed-mono-checks.log'),$monoCheck.Output,$Utf8NoBom)
+if ($monoCheck.ExitCode -ne 0 -or $monoCheck.Output -notmatch 'ALL INSTALLED MONO CHECKS PASSED') {throw $monoCheck.Output}
+Write-Host $monoCheck.Output
 $audit=Invoke-Native py @('-3.13','-B','-m','unittest','discover','-s',(Join-Path $project 'checks'),'-p','test_audit_session.py')
 [IO.File]::WriteAllText((Join-Path $run 'audit-checks.log'),$audit.Output,$Utf8NoBom)
 if ($audit.ExitCode -ne 0) { throw $audit.Output };Write-Host $audit.Output
@@ -105,21 +115,24 @@ try {
   if ((Get-Sha $target) -cne $item.Sha) { throw "Install checksum failed: $($item.Name)" }
  }
  if ((Compare-Fingerprint $before (Get-OthersFingerprint $paths)).Count -or (Get-Sha $owner) -cne $ownerSha) { throw 'Other installed files changed during install.' }
- $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.1';state='INSTALLED';
+ $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.2';state='INSTALLED';
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
   ownerDllSha256=$ownerSha;approvedSceneSha256=$sceneHashes;
   files=@($plan | ForEach-Object {[ordered]@{name=$_.Name.Replace('\','/');sha256=$_.Sha}});
   nativeChecks='passed; actual native acquisition, FSM, ordinary-Healer passthrough and detach';
-  startupChecks='passed; production Awake, dependency replay, destroyed Unity owner, identity adapter, persistent driver, actual sprite/material assignment, delayed and failed startup';
+  startupChecks='passed; production Awake, dependency replay, destroyed Unity owner, identity adapter, persistent driver, complete production AttackArt manifest/hash/texture/material/sprite loader, actual renderer assignment, delayed and failed startup';
+  dependencyChecks='passed; compiled controller direct references resolve with matching identity from active installed game/core/extender directories, no SDK/GAC fallback or System.Runtime.Serialization';
+  installedMonoChecks='passed; complete production managed startup and art loader run in isolated process using game embedded Mono and installed managed profile; Unity hosting and native hook are controlled doubles';
   baselineRegression='failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds';
+  serializationRegression='failed 0.1.1 actual loader RED (exact FileNotFoundException/exit17) in installed Mono; candidate same atlas GREEN';
   auditChecks='passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence';
   review='runtime/icon-bearer/INCIDENT_2026-10-07.md; formal self-audit; live verification pending';
   diagnostics='IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true';
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
  Write-Json $RecordPath $record
- Write-Host "INSTALLED 0.1.1 from $commit. Rollback: runtime/icon-bearer/rollback.ps1. Live acceptance pending."
+ Write-Host "INSTALLED 0.1.2 from $commit. Rollback: runtime/icon-bearer/rollback.ps1. Previous live versions failed; corrected-version acceptance not yet established."
 } catch {
  if (Test-Path -LiteralPath $paths.Target) { Move-Item -LiteralPath $paths.Target -Destination (Join-Path $backup 'failed') }
  if ($hadPrevious) { Move-Item -LiteralPath (Join-Path $backup 'previous') -Destination $paths.Target }

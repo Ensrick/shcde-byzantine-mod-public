@@ -5,19 +5,44 @@ using System.Collections.Generic;
 namespace UnityEngine {
  public class Object {
   public bool Destroyed;
+  public HideFlags hideFlags;
+  public static readonly List<Object> Assets=new List<Object>();
+  public static void DontDestroyOnLoad(Object o){if(o is GameObject g)g.Persistent=true;else Assets.Add(o);}
+  public static void Destroy(Object o){o.Destroyed=true;Assets.Remove(o);}
   public static bool operator ==(Object a, Object b) =>
    (ReferenceEquals(a,null) || a.Destroyed) && (ReferenceEquals(b,null) || b.Destroyed) || ReferenceEquals(a,b);
   public static bool operator !=(Object a,Object b) => !(a==b);
   public override bool Equals(object x)=>ReferenceEquals(this,x);
   public override int GetHashCode()=>System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this);
  }
- public class Sprite : Object { public string name; public Sprite(string n){name=n;} }
- public class Material : Object { public string name; public Material(string n){name=n;} }
+ public class Sprite : Object {
+  public string name; public Sprite(string n){name=n;}
+  public static Sprite Create(Texture2D texture,Rect rect,Vector2 pivot,float ppu,uint extrude,SpriteMeshType type)=>new Sprite("loaded");
+ }
+ public class Material : Object {
+  public string name;public readonly Dictionary<string,Object> Textures=new Dictionary<string,Object>();
+  public readonly Dictionary<string,float> Floats=new Dictionary<string,float>();
+  public Material(string n){name=n;}public Material(Shader shader){name="loaded";}
+  public void SetTexture(string key,Object value){Textures[key]=value;}public void SetFloat(string key,float value){Floats[key]=value;}
+ }
+ public class Shader : Object { public static bool Available=true;public static Shader Find(string name)=>Available?new Shader():null; }
+ public class Texture2D : Object {
+  public int width,height;public FilterMode filterMode;public TextureWrapMode wrapMode;
+  public Texture2D(int w,int h,TextureFormat f,bool mip){width=w;height=h;}
+  public bool LoadImage(byte[] bytes,bool nonReadable) {
+   if(bytes.Length<24||bytes[0]!=0x89||bytes[1]!=0x50||bytes[2]!=0x4e||bytes[3]!=0x47)return false;
+   width=bytes[16]<<24|bytes[17]<<16|bytes[18]<<8|bytes[19];height=bytes[20]<<24|bytes[21]<<16|bytes[22]<<8|bytes[23];return true;
+  }
+ }
+ public enum TextureFormat { RGBA32 }public enum FilterMode {Point}public enum TextureWrapMode {Clamp}public enum SpriteMeshType {FullRect}
+ public struct Rect { public Rect(int x,int y,int w,int h){} }
+ public struct Vector2 { public Vector2(float x,float y){} }
+ public static class SystemInfo { public static int maxTextureSize=8192; }
  public class SpriteRenderer : Object { public Sprite sprite; public Material sharedMaterial; }
- public class MonoBehaviour : Object { protected static void DontDestroyOnLoad(Object o){((GameObject)o).Persistent=true;} }
+ public class MonoBehaviour : Object {}
  public enum HideFlags { HideAndDontSave }
  public class GameObject : Object {
-  public HideFlags hideFlags; public bool Persistent; public static readonly List<GameObject> Hosts=new List<GameObject>();
+  public bool Persistent; public static readonly List<GameObject> Hosts=new List<GameObject>();
   public readonly List<MonoBehaviour> Components=new List<MonoBehaviour>();
   public GameObject(string name){Hosts.Add(this);}
   public T AddComponent<T>() where T:MonoBehaviour,new(){var c=new T();Components.Add(c);return c;}
@@ -81,8 +106,8 @@ namespace SHCDESE.API {
  }
 }
 namespace ByzantineIconBearer {
- // Native hook and atlas loading are the two doubles here; their real tests
- // remain in ControllerChecks and verify_atlas.py. Startup/identity/paint are real.
+ // Native hook is a double; ControllerChecks exercises the actual native route.
+ // Startup/identity/paint AND the complete production attack loader are real.
  internal sealed class IconBearerController : IDisposable {
   internal const int HealerUpdate=0x174100;
   internal static bool FailInstall=false;internal static int Installs=0,Disposals=0;
@@ -93,14 +118,6 @@ namespace ByzantineIconBearer {
   internal void Install(IntPtr module,byte[] image){if(FailInstall)throw new InvalidOperationException("hook fixture failure");Installs++;}
   internal bool Snapshot(int id,int global,out Motion motion) {
    motion=null;return identity.Exact(id,out int tagged)&&tagged==global&&Motions.TryGetValue(global,out motion);
-  }
-  public void Dispose(){Disposals++;}
- }
- internal sealed class AttackArt : IDisposable {
-  internal static bool FailLoad=false;internal static int Disposals=0;
-  internal AttackArt(string folder){if(FailLoad)throw new System.IO.InvalidDataException("atlas fixture failure");}
-  internal void Frame(int phase,int facing,bool thrust,out UnityEngine.Sprite sprite,out UnityEngine.Material[] materials) {
-   sprite=new UnityEngine.Sprite((thrust?"thrust":"cut")+phase+"-"+facing);materials=new[]{new UnityEngine.Material("attack")};
   }
   public void Dispose(){Disposals++;}
  }

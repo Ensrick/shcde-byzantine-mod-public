@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Runtime.Serialization;
-using System.Runtime.Serialization.Json;
 using System.Security.Cryptography;
 using UnityEngine;
 
@@ -11,21 +9,6 @@ namespace ByzantineIconBearer
 {
     internal sealed class AttackArt : IDisposable
     {
-        [DataContract] internal sealed class Manifest
-        {
-            [DataMember(Name = "unit")] public string Unit { get; set; }
-            [DataMember(Name = "framesSha256")] public string FramesHash { get; set; }
-            [DataMember(Name = "pages")] public Page[] Pages { get; set; }
-        }
-        [DataContract] internal sealed class Page
-        {
-            [DataMember(Name = "name")] public string Name { get; set; }
-            [DataMember(Name = "mask")] public string Mask { get; set; }
-            [DataMember(Name = "sha256")] public string Hash { get; set; }
-            [DataMember(Name = "maskSha256")] public string MaskHash { get; set; }
-            [DataMember(Name = "width")] public int Width { get; set; }
-            [DataMember(Name = "height")] public int Height { get; set; }
-        }
         private readonly Sprite[] sprites = new Sprite[1024];
         private readonly Material[][] mats = new Material[1024][];
         private readonly List<UnityEngine.Object> assets = new List<UnityEngine.Object>();
@@ -33,9 +16,7 @@ namespace ByzantineIconBearer
         {
             try
             {
-                var serializer = new DataContractJsonSerializer(typeof(Manifest));
-                Manifest manifest;
-                using (var stream = File.OpenRead(Path.Combine(directory, "manifest.json"))) manifest = (Manifest)serializer.ReadObject(stream);
+                AttackManifest manifest = AttackManifest.Parse(File.ReadAllText(Path.Combine(directory, "manifest.json")));
                 if (manifest.Unit != "IconBearerAttacks" || manifest.Pages == null || manifest.Pages.Length == 0)
                     throw new InvalidDataException("Wrong Icon Bearer private attack manifest.");
                 byte[] table = Verified(directory, "frames.tsv", manifest.FramesHash);
@@ -44,7 +25,7 @@ namespace ByzantineIconBearer
                 Shader shader = Shader.Find("Unlit/TeamColour") ?? throw new InvalidOperationException("TeamColour shader missing.");
                 for (int i = 0; i < manifest.Pages.Length; i++)
                 {
-                    Page page = manifest.Pages[i];
+                    AttackManifest.Page page = manifest.Pages[i];
                     colours[i] = Texture(Verified(directory, page.Name, page.Hash), page);
                     var mask = Texture(Verified(directory, page.Mask, page.MaskHash), page);
                     materials[i] = new Material[7];
@@ -84,7 +65,7 @@ namespace ByzantineIconBearer
                     throw new InvalidDataException("Attack atlas checksum mismatch: " + name);
             return bytes;
         }
-        private Texture2D Texture(byte[] bytes, Page page)
+        private Texture2D Texture(byte[] bytes, AttackManifest.Page page)
         {
             if (page.Width < 1 || page.Height < 1 || page.Width > SystemInfo.maxTextureSize || page.Height > SystemInfo.maxTextureSize)
                 throw new InvalidDataException("Attack texture exceeds device limits.");

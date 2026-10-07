@@ -22,5 +22,18 @@
   "baselineRegression": "actual production adapter rejects destroyed Unity shell despite valid static owner state",
   "candidateRegression": "managed reference check succeeds; full startup/paint harness passes",
   "liveCauseConfidence": "reproduced defect consistent with session, live confirmation pending",
-  "independentPeerReview": false
+  "independentPeerReview": false,
+  "followup011": {
+    "authorVerdict": "Nothing worked then",
+    "state": "FAILED live review",
+    "logSha256": "380AAD36AAB5036B06416948C3559DF328413C21810A4CF86AB2C303C0EC74B5",
+    "ownerReady": true,
+    "attackArtReady": false,
+    "controllerReady": false,
+    "failure": "FileNotFoundException: System.Runtime.Serialization, Version=4.0.0.0",
+    "allSevenOwnedFilesMatchReceipt": true,
+    "auditResult": "CONTROLLER_ERROR",
+    "exactProductionLoaderReproducedInInstalledMono": true,
+    "candidateLoadsSameAtlasInInstalledMono": true
+  }
 }

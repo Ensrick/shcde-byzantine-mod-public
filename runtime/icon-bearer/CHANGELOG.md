@@ -1,9 +1,28 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.2 (2026-10-07)
+
+- Correct the confirmed 0.1.1 activation blocker: its production attack loader
+  depended on `System.Runtime.Serialization`, absent from the game's Mono
+  profile. Use the repository's existing managed JSON parser instead; no new
+  third-party library or approved art changes.
+- Reproduce the exact failed loader in the installed embedded Mono, then load
+  the same unchanged atlas with the candidate. Add matching-identity dependency
+  checks for the actual compiled package against active installed directories.
+- Replace the startup harness's fake attack loader with the complete production
+  loader. Run all 61 assertions on desktop .NET and the installed game Mono,
+  including 1024 actual frame entries, mask/material creation, corrupted input
+  rejection and cleanup.
+- Installer now gates both the exact Mono RED/GREEN regression and these
+  runtime/dependency checks. Receipt determines installation; previous live
+  versions FAILED, no acceptance is inferred for the replacement.
+
 ## 0.1.1 (2026-10-07)
 
 - INSTALLED from d414e3b9e4 at 2026-10-07 17:36 Chicago, after the author's
-  failed live review of 0.1.0. I-05/I-06 remain open; live acceptance pending.
+  failed live review of 0.1.0. **0.1.1 also FAILED live review**: its 18:27 session
+  reaches owner-ready then throws a missing-serialization exception. Controller
+  remains inactive. The fake attack loader left this gap uncovered.
   Reproduce its silent startup rejection of a destroyed Unity owner shell
   with valid managed static state. Check managed reference existence instead.
 - Add bounded startup, dependency-wait, movement bank/speed/slot and camera
