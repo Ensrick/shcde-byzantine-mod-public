@@ -4,6 +4,28 @@ Repeatable lessons from individual rounds, one dated section each (TRACKING.md: 
 to art/LESSONS.md"). A lesson is a local measurement with its round named, not a universal rule;
 recheck it before relying on it.
 
+## 2026-10-06: natural legs and boots in a walk (Varangian one-handed walk R2)
+
+- The Quaternius UAL walk clips (Walk_Loop, Walk_Formal_Loop, Walk_Carry_Loop) retargeted to the shared humanoid all
+  hold the toe joint 6.4 degrees past its bind angle (foot-to-ball 30.7 against 24.3) in flat stance, and the approved
+  Varangian rests carry it too; the boot kinks at the ball. Reset the toe joint to bind in stance and bend it only
+  while the heel rises with the ball on the floor.
+- The three UAL walks share one ankle path (same stride, 0.62 m step); they differ only in pelvis height. Walk_Carry_Loop
+  is the same steps slowed from 1.33 s to 2.0 s with the pelvis 3-8 cm lower, which is where the 33-45 degree loading knees came
+  from. Setting the pelvis height from a stance-knee target (about 9 at heel strike, 16 at loading, 7 at mid-stance)
+  gives natural knees on the same feet.
+- A reach limit of 99 % of the straight leg forces at least 16 degrees of knee bend on this rig; 99.5 % forces 11.
+  Use the leg length at the bend you actually want (5 degrees here).
+- When a straighter stance leg makes the trailing foot unreachable at push-off, pivot that foot about its ball
+  (more heel rise) instead of lowering the pelvis.
+- A knee-plane term (knee in the plane of hip, ankle and boot direction) removes the outward bow, but use a fixed
+  per-side boot direction: the swing foot's own heel-to-toe direction flips when it points down, and the leg solve
+  then twisted the swing knee 150-250 mm out of plane.
+- The trousers and the quilted skirt are one mesh (Varangian_Armour_Torso, two materials). A forward-swinging thigh
+  pierces the front skirt panels. Letting the front panels follow the thigh (0 at the belt to 60 % at the hem) cleared
+  it; letting the back panels follow pushed them into the baked mantle; tucking the trousers under the skirt per frame
+  flickered at the hem edge (vertices switching between tucked and visible).
+
 ## 2026-10-06: walking with a one-handed weapon and a Cloth cloak (Varangian one-handed walk R1)
 
 - The approved one-handed rest carry (sword or axe hanging at the right side) crosses the right shin
