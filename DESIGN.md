@@ -933,3 +933,11 @@ installation, game launch, or changes to shooting/idle/gallop motion.
 Review: art/border_rider/review/bow_case_r122/README.md.
 Old code-built R40 retention and empty-case consistency in drawn-bow banks
 remain in the final assembly/export decision; apply the same equipment rule.
+
+
+## Border Rider deeper spear windup R123 (2026-10-07)
+
+Author: all spear attacks need more pullback, shoulder rotation and the right hand behind the waist before delivery. Develop one complete medium attack first, retaining original fists, native arm guards, mounted support and the approved saddle-mounted Mameluke bow case. Other attack heights remain unchanged pending this review. The preceding Excellent! Next? accepted the shown R122 bow-case fit, not the unshown death-case behavior; attack windup now needs revision. No sprite export or install.
+
+
+R123 PROPOSED complete medium: actual14.7cm additional pullback vs R120,80.1cm forward stroke,2.5s full action. Preparation shaft follows shoulders; aligns before delivery. Original fist and native limits preserved,121 half-frame saved audit,3782 protected local-bone comparisons exact. New case clears76 equipped samples and preserves21 display meshes. Fresh541-frame cloth, cycle4 fit6.42cm; armor residual84 disclosed. Three complete native views include weapon side, rear-right and game angle; widened side framing includes spear tip. Low/downward/high actions remain queued behind the medium verdict. Human source prior is Quaternius CC0 Punch_Cross, not cavalry mocap.

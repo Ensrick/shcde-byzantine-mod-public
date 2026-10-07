@@ -177,3 +177,8 @@ R93 clearance trials ([README](review/collar_clearance_r93/README.md)): three co
 changes all made the crossings worse; R92 stays the current cape. Next: standing cape.
 **R94 standing cape** ([README](review/standing_cape_r94/README.md)): forward stationary
 shot, loop armour peak 75, other contacts 0; author review pending.
+
+
+## R123 deeper windup correction (2026-10-07)
+
+The author accepted the shown R122 bow-case fit with Excellent! Next?, then requested a deeper draw behind the waist with shoulder rotation on ALL spear attacks. Existing attack approvals remain historical; no frozen export yet. First revise one complete medium thrust and review it before carrying the approach across low, downward and high targets. Preserve the original fists and current native guards; do not keep the shaft world-forward during the entire preparation. Re-align before straight delivery. Empty-case bow-action assembly and new death-case review remain separate.

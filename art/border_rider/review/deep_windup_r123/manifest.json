@@ -1,0 +1,80 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "date": "2026-10-07",
+  "state": "PROPOSED",
+  "baseline_commit": "6398ec63",
+  "candidate": "art/border_rider/review/deep_windup_r123/_work/windup_r123_horse_cased_r122.blend",
+  "candidate_sha256": "ea021dff1d1e5171d1e59693708949da5d23232242478c044ff4e3add313c91e",
+  "receipts": {
+    "art/border_rider/review/deep_windup_r123/build_receipt.json": "38f1e81821582679c1383fef249b9a0e66fd5627c8991d14755b4c103e91f800",
+    "art/border_rider/review/deep_windup_r123/inputs.json": "a2ca4e9de478e6115fa31d409f93182ef209d4701aa2fbddf89786375ed5a7d3",
+    "art/border_rider/review/deep_windup_r123/media_receipt.json": "5b804e20cecaac2226ab63ee5bafaa12479d545e479abaca752e6886c41b4192",
+    "art/border_rider/review/deep_windup_r123/motion_summary.json": "aafb6a4a7d40ae1334c00d8bc8ba235237b489e930d0a46f251649b60af70918",
+    "art/border_rider/review/deep_windup_r123/saved_motion_audit.json": "f0f8eaeb5b4aa70cd822d251b23952c505305d472561db93bb844cf8ec8694c3",
+    "art/border_rider/review/deep_windup_r123/windup_r123_contacts.json": "7ddbcb00ac8e5ea06f5671cc3d9a45d5a9895f6ad18c92c5fa0a695792bdb728",
+    "art/border_rider/review/deep_windup_r123/windup_r123_receipt.json": "b527695b650cdd11b2b1fc6d880bd5caddd306190774cfbc0514c7dcbb812ff5",
+    "art/border_rider/review/deep_windup_r123/windup_r123_views.json": "88c9f97d594fca3befa373baa44e4d1e73227f97e1454a89c9e5aafd582c6209",
+    "art/border_rider/review/cape_windup_r123/loop_cycle_probe.json": "d10b76fd3abaee6ea0671db8c9c3e6cec96653cd62a8506196b7a9c73b03f19f",
+    "art/border_rider/review/cape_windup_r123/saved_segmented_input_fit.json": "738a21e7253dbe48369c843b94ff823fa622d8447f8a8499fb7db0bcd5da6c98",
+    "art/border_rider/review/cape_windup_r123/windup_loop_media_receipt.json": "7ac9c23adb322f0462e1c93ae8efdb21210be142d9d542362b748db5a7aa603f",
+    "art/border_rider/review/cape_windup_r123/windup_loop_receipt.json": "280eaf3929d86bdac678167c529a81f06aebb5ce61d159db0787f76c313c647a",
+    "art/border_rider/review/cape_windup_r123/windup_loop_saved_audit.json": "376930ccc62851938e84fe83a725db52919891fe998d1ca4a1241fd599341740",
+    "art/border_rider/review/cape_windup_r123/windup_shot_capture_receipt.json": "d96510f9b959d388637990231d34cb8a3d176f4ccac7cbf4394fbfd6b7226c75",
+    "art/border_rider/review/cape_windup_r123/windup_shot_receipt.json": "ca02f7d281eb3d6c033e20fa97cb264f5d70fc14dfa3278b673dbc10a0e599d2",
+    "art/border_rider/review/cape_windup_r123/windup_shot_saved_audit.json": "0c80edbd185107a1cfd5e739ad04117ba2d94b46999dc4a8adcebdd264b88d2d"
+  },
+  "tools": {
+    "art/border_rider/candidates/shared_mount/build_deep_windup_r123.py": "695cf0750ddb048c6a555cd10856a5fc3f122f3840bd0f7e73b03a4e4fcdb948",
+    "art/border_rider/candidates/shared_mount/case_windup_r123.py": "12e9c1731c0d3d34f8bb0b3bf1925209604ed8d074597faa504bd8bd37d6cb9c",
+    "art/border_rider/candidates/shared_mount/check_windup_case_r123.py": "a75fac3ba5317476e4208d163c6e4043065eed18918408ea096a0b86f2d40cf9",
+    "art/border_rider/candidates/shared_mount/compact_windup_r123.py": "0fcc1b148ef7d062308e075117e6a82db8e9d8d7937ea632cfdf165fdd0278a5",
+    "art/border_rider/candidates/shared_mount/compose_windup_r123.py": "90d3e8dc04ef5489202ddb2429e446667554664518066d2c562dece73c7e8078",
+    "art/border_rider/candidates/shared_mount/deep_windup_r123.py": "74502e30b4c0d57d84ec6ed03e3052ac9796bd021280b906299eebbf46e193dc",
+    "art/border_rider/candidates/shared_mount/probe_windup_r123.py": "646d813ef4c974c6d552785a821eaeef0020e3d505c70dc3085ca2fe368cf2fa",
+    "art/border_rider/candidates/shared_mount/render_windup_r123.py": "05c76fb819f85c79224da37e46758d843aaa25790572c162068195bfe2abff99",
+    "art/border_rider/candidates/shared_mount/verify_deep_windup_r123.py": "9aee5a12282b8641f32ab66f637db4a8044b38bd437ad278673417aee02a7c0b"
+  },
+  "author_review": "pending",
+  "installed": false,
+  "gates": [
+    {
+      "gate": "Protected model and original fists",
+      "state": "pass",
+      "samples": 121,
+      "mesh_count": 50,
+      "material_count": 65
+    },
+    {
+      "gate": "Native guarded arm and straight delivery",
+      "state": "pass",
+      "samples": 121,
+      "scope": "Action-specific guards, not universal human anatomy or visual certification"
+    },
+    {
+      "gate": "New cased bow clearance",
+      "state": "pass",
+      "samples": 76,
+      "surface_crossings": 0
+    },
+    {
+      "gate": "Cape clearance",
+      "state": "partial",
+      "armor_triangle_pairs": 84,
+      "other_sampled_pairs": 0
+    },
+    {
+      "gate": "Complete native multi-angle review",
+      "state": "complete",
+      "native_frames": 75,
+      "directions": 3,
+      "repeat_count": 3,
+      "whole_video_decode": true,
+      "inspection": "Opened complete phase sheets at all three final cameras; draw-back, delivery, recovery, sheath, shield and cloth reviewed as native pixels; cannot claim real-time playback through still image tool"
+    },
+    {
+      "gate": "All melee variants and game integration",
+      "state": "deferred",
+      "scope": "Medium prototype only; other three heights, native events/cadence, final export and user game QA remain"
+    }
+  ]
+}
