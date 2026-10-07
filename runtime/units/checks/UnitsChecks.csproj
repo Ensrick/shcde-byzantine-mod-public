@@ -43,6 +43,8 @@
     <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
     <Compile Include="..\src\AtlasManifest.cs" Link="AtlasManifest.cs" />
     <Compile Include="..\src\SlotRemap.cs" Link="SlotRemap.cs" />
+    <Compile Include="..\src\SentinelSlots.cs" Link="SentinelSlots.cs" />
+    <Compile Include="SentinelSlotChecks.cs" />
     <Compile Include="..\src\FireSiphonerAnimation.cs" Link="FireSiphonerAnimation.cs" />
     <Compile Include="FireSiphonerAnimationChecks.cs" />
     <Compile Include="FireStreamChecks.cs" />

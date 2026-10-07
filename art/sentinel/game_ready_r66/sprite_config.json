@@ -1,0 +1,565 @@
+{
+  "schema": "hoplite_sprites_config/1",
+  "notes": [
+    "Sentinel R66: approved independent actions, approved R65 source depth, native team masks."
+  ],
+  "px_per_m": 57.37,
+  "atlas": {
+    "pixels_per_unit": 64,
+    "width": 2048,
+    "padding": 2
+  },
+  "ground_z": -0.004,
+  "camera": {
+    "elevation_deg": 30.0,
+    "looks_from": "-Y",
+    "distance_m": 30.0
+  },
+  "canvas": {
+    "width": 384,
+    "height": 384,
+    "pivot_px": [
+      192,
+      144
+    ],
+    "pivot_from": "bottom-left",
+    "margin_px": 2
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "OPTIX",
+    "samples": 64,
+    "adaptive_sampling": false,
+    "denoise": false,
+    "filter_width": 0.75,
+    "view_transform": "Standard",
+    "look": "None",
+    "mask_view_transform": "Raw",
+    "threads": 2,
+    "seed": 0,
+    "persistent_data": true
+  },
+  "lighting": {
+    "preset": "hoplite-b",
+    "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
+    "target_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+    "presets": {
+      "native-v7": {
+        "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+        "key": {
+          "offset_m": [
+            -3.3,
+            -2.6,
+            5.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 80.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.22
+        }
+      },
+      "hoplite-a": {
+        "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-b": {
+        "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 380.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 220.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.4
+        }
+      },
+      "hoplite-c": {
+        "source": "calibration candidate: key lower and further left than hoplite-a",
+        "key": {
+          "offset_m": [
+            -5.4,
+            -2.2,
+            3.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-d": {
+        "source": "calibration candidate: as hoplite-b, flatter still",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.5
+        }
+      },
+      "hoplite-e": {
+        "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+        "key": {
+          "offset_m": [
+            -4.2,
+            -2.6,
+            5.0
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.55
+        }
+      },
+      "balanced-v6": {
+        "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+        "key": {
+          "offset_m": [
+            -1.95,
+            -2.8,
+            4.95
+          ],
+          "energy_w": 325.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            2.6,
+            -0.8,
+            1.8
+          ],
+          "energy_w": 70.0,
+          "size_m": 4.0,
+          "aim": false,
+          "rotation_euler": [
+            1.18084574,
+            0.0,
+            1.405648
+          ]
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.18
+        }
+      }
+    }
+  },
+  "readability": {
+    "source": "ANIMATION_PLAYBOOK.md 5.9 'Props at sprite size'; team lead 2026-09-25: 1.4x shaft diameter on the render copy, heads and blades unchanged (the Expansion's sword fix used 1.45x on its blade)",
+    "shaft_scale": 1.4,
+    "shafts": [
+      {
+        "object": "Byzantine_Right_Hand_Spear",
+        "material": "spear_wood"
+      },
+      {
+        "object": "B2_Shovel",
+        "material": "B2_Shovel_Wood"
+      }
+    ],
+    "note": "only the wooden shaft faces scale, radially about the prop's own axis; the spearhead with its socket, the butt ferrule, the shovel's collar and blade keep their size; the approved model file is never saved"
+  },
+  "shadow": {
+    "source": "WGP:106, VSF:15-24: posed-mesh silhouette projected to (x + 0.035 z, y - 0.09 z), union rasterised at 3x, Lanczos down, black at alpha 149/255.",
+    "shear": [
+      0.035,
+      -0.09
+    ],
+    "alpha": 149,
+    "supersample": 3,
+    "exclude_objects": [
+      "Byzantine_Right_Hand_Spear",
+      "B2_Blood"
+    ],
+    "exclude_note": "the spear per the brief; the deaths' blood pool lies flat on the ground and casts nothing"
+  },
+  "mask": {
+    "source": "VSF:28-51: the Unlit/TeamColour shader reads R (team tint) and G (lower-sprite cutaway); B and A unused. G = clamp(round(189.84 + 2.23457 x (imageY - groundPivotY)), 0, 255), top-origin rows, native px (our px are native px at PPU 64).",
+    "green_intercept": 189.84,
+    "green_slope_per_px": 2.23457
+  },
+  "team_colour": {
+    "status": "Downloaded gold symbol, no stretching; field team color; local shader-key mask",
+    "regions": [
+      {
+        "object": "Byzantine_Left_Forearm_Shield",
+        "material": "Hoplite_Shield_Reference_Pattern",
+        "expected_faces": 384
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "material": "MI_Peasant",
+        "polygon_vertex_count": 4,
+        "expected_faces": 52
+      },
+      {
+        "object": "Male_Peasant_Arms",
+        "material": "MI_Peasant"
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "material": "Byzantine_Brown_Padded_Linen"
+      }
+    ],
+    "region_forms": "each region is {object, material} (faces using that material slot) or {object, vertex_group, min_weight} (faces whose vertices all carry at least min_weight)",
+    "neutral_albedo": 0.67,
+    "neutral_note": "The shield paint alone drops from 0.70 to 0.61; garment masks use 0.67. The shield value remains independently configurable.",
+    "neutral_albedo_by_material": {
+      "team_colour": 0.61,
+      "Hoplite_Shield_Chi_Rho_Paint": 0.61,
+      "Hoplite_Shield_Reference_Pattern": 0.61
+    }
+  },
+  "blocks": {
+    "walk": {
+      "source": "../medieval_guard_candidate/round3/walk.json",
+      "action": "Hoplite_B3_Walk_Phases"
+    },
+    "walk_x": {
+      "source": "../medieval_guard_candidate/round3/walk.json",
+      "action": "Hoplite_B3_Walk_X"
+    },
+    "idle": {
+      "source": "b3\\alert.json",
+      "action": "Hoplite_B3_Alert_Phases"
+    },
+    "sit": {
+      "source": "../medieval_guard_candidate/round3/rest.json",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "extras": "props"
+    },
+    "celebrate": {
+      "source": "b3\\celebrate.json",
+      "action": "Hoplite_B3_Celebrate_Phases"
+    },
+    "dig": {
+      "source": "b4_dig\\dig.json",
+      "action": "Hoplite_B4_Dig_Phases",
+      "extras": "dig"
+    },
+    "melee_level": {
+      "source": "b3/melee.json",
+      "action": "Hoplite_B3_Melee_Level_Phases"
+    },
+    "melee_up": {
+      "source": "b3/melee_up.json",
+      "action": "Hoplite_B3_Melee_Up_Phases"
+    },
+    "melee_down": {
+      "source": "b3/melee_down.json",
+      "action": "Hoplite_B3_Melee_Down_Phases"
+    },
+    "death_back": {
+      "source": "b3\\death_back.json",
+      "action": "Hoplite_B3_Death_Back_Phases",
+      "extras": "props"
+    },
+    "death_back_arrow": {
+      "source": "b4_arrow\\death_back_arrow.json",
+      "action": "Hoplite_B3_Death_BackArrow_Phases",
+      "extras": "props"
+    },
+    "death_forward": {
+      "source": "b3\\death_forward.json",
+      "action": "Hoplite_B3_Death_Forward_Phases",
+      "extras": "props"
+    },
+    "alert_private": {
+      "source": "b4\\alert.json",
+      "action": "Hoplite_B4_Alert_Phases"
+    },
+    "rest_private": {
+      "source": "../medieval_guard_candidate/round3/rest.json",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "extras": "props"
+    },
+    "dig_private": {
+      "source": "b4_dig\\dig.json",
+      "action": "Hoplite_B4_Dig_Phases",
+      "extras": "dig"
+    },
+    "run_private": {
+      "source": "../medieval_guard_candidate/round3/run.json",
+      "action": "Hoplite_Run_Phases"
+    },
+    "ladder_private": {
+      "source": "ladder_candidate\\round2\\climb.json",
+      "action": "Hoplite_Ladder_Climb_Phases",
+      "extras": "ladder"
+    }
+  },
+  "lighting_test": {
+    "frames": [
+      [
+        "idle",
+        1,
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ]
+    ],
+    "presets": [
+      "hoplite-b"
+    ]
+  },
+  "shaft_test": {
+    "scales": [
+      1.0,
+      1.4
+    ],
+    "frames": [
+      [
+        "idle",
+        1,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "walk",
+        0,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "walk",
+        8,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "melee_level",
+        1,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "melee_level",
+        4,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "melee_level",
+        7,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "melee_up",
+        4,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "melee_down",
+        4,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "celebrate",
+        2,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "sit",
+        20,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "dig",
+        5,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "dig",
+        13,
+        [
+          1,
+          5
+        ]
+      ],
+      [
+        "death_back",
+        8,
+        [
+          1,
+          5
+        ]
+      ]
+    ]
+  },
+  "render_material_overrides": [
+    {
+      "object": "Male_Peasant_Body",
+      "material": "MI_Peasant",
+      "polygon_vertex_count": 3,
+      "expected_faces": 1577,
+      "to_material": "Byzantine_Brown_Padded_Linen"
+    }
+  ],
+  "sleeve_colour_candidate": {
+    "kind": "match_trousers"
+  }
+}

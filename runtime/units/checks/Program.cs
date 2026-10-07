@@ -59,6 +59,7 @@ internal static class Program
         CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
+        SentinelSlotChecks.Check(Report);
         FireSiphonerAnimationChecks.Check(Report);
         FireStreamChecks.Check(game, units, Report);
         CheckRelaxedIdle();
@@ -438,8 +439,9 @@ internal static class Program
         Report(layout, "Relaxed idle: the Vanguard's clips fill whole 32-phase, 8-facing blocks from 2428: javelin spin " +
             "2428-2683, glance at the sword 2684-2939, practice swing 2940-3195");
         Report(UnitCatalog.Variants.Where(x => !ReferenceEquals(x, vanguard)).All(x => x.IdleClips == null &&
-            x.MaxArtSlot == (x.Key == "byzantine:fire_siphoner" ? FireSiphonerAnimation.MaxSlot : x.File.MaxSlot)),
-            "Relaxed idle: Vanguard owns its optional clips; only Fire Siphoner has separate private animation banks");
+            x.MaxArtSlot == (x.Key == "byzantine:sentinel" ? SentinelSlots.MaxSlot :
+                x.Key == "byzantine:fire_siphoner" ? FireSiphonerAnimation.MaxSlot : x.File.MaxSlot)),
+            "Relaxed idle: Vanguard owns its optional clips; Sentinel and Fire Siphoner own their private animation banks");
         if (!layout) return;
 
         bool loopB = true;
@@ -1529,7 +1531,8 @@ internal static class Program
                sprites.Contains("SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt)") &&
                sprites.Contains("(!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot]"),
             "Sprite hook shows one private idle frame on an armed editor cursor and remaps only live tagged units");
-        Report(sprites.Contains("binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying) &&") &&
+        Report(sprites.Contains("binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying ||") &&
+               sprites.Contains("binding.DrawnVariant.Key == \"byzantine:sentinel\"") &&
                sprites.Contains("RemapChanged(binding))") &&
                sprites.Contains("binding.DrawnArtSlot = artSlot;"),
             "A shown remappable request or idle clip is repainted when the unit's AI state changes the choice (same image, no native repaint)");

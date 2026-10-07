@@ -1,5 +1,18 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.47 (2026-10-07)
+
+- Wire the approved Sentinel R66 sprites to the Archer carrier. Exact tagged
+  Sentinels select one of seven shield banks by saved global ID; the editor
+  ghost uses Chi-Rho. Ordinary Archers retain their native art and behavior.
+- Separate alert and relaxed idle appearances, and select the approved direct
+  up/down draw from the live target height. Missing private banks retain the
+  previous atlas. Approved movement, shooting, axe attacks, celebration,
+  climbing and deaths use the native carrier slots; dig/fill uses the author's
+  visible stationary placeholder until the shared Hoplite motion is approved.
+- State: PROPOSED; offline routing and atlas checks, staged install and live
+  acceptance are recorded separately in art/sentinel/game_ready_r66.
+
 ## 0.1.44 (2026-10-04)
 
 - Correct armor-order group validation to test only the low word of the packed

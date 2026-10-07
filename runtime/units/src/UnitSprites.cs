@@ -172,7 +172,8 @@ namespace ByzantineUnits
                         }
                         // A celebrate remap or an idle clip follows the live AI state, but the game does not
                         // repaint while the image number stays the same, so repaint when the decision changes.
-                        if (binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying) &&
+                        if (binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying ||
+                            (binding.DrawnVariant != null && binding.DrawnVariant.Key == "byzantine:sentinel")) &&
                             RemapChanged(binding))
                             SpriteMapping.SetBodySprite(chimp.sprRenderer, binding.File, binding.Image, binding.Colour,
                                 binding.Alternate, binding.ChopFeet, binding.Transparency);
@@ -414,6 +415,9 @@ namespace ByzantineUnits
             int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
             if (aiState > 0) binding.LastState = aiState;
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
+            if (live.Key == "byzantine:sentinel")
+                artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
+                    route.SentinelAimBand(binding.UnitId, global), global, false, art.HasFrameAt);
             if (live.Key == "byzantine:fire_siphoner")
             {
                 route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
@@ -509,6 +513,10 @@ namespace ByzantineUnits
                     EditorCheerSequence.TrySlot(file, slot, CheerUpdate(), facing, out cheerSlot);
                 int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant, art.HasFrameAt) : cheer ? cheerSlot :
                     SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
+                if (variant.Key == "byzantine:sentinel")
+                    artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
+                        ghost || binding == null ? 0 : route.SentinelAimBand(binding.UnitId, global),
+                        global, ghost, art.HasFrameAt);
                 if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
                 {
                     route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);

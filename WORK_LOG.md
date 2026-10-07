@@ -203,3 +203,5 @@ Format: `| date | session | subject | paths | state |`
 | 2026-10-07 | Astra (Codex, landscape chat) | ~~Kermes oak R2 crown compression and rebound~~ | ../shcde-landscape-themes/tools/*kermes_oak*spring*, art/kermes_oak/review/r2/, work/kermes_oak_r2/, own L-19 row | CLOSED: PROPOSED fall-only R2 at 9918fd5; 97 quarter-frame contact checks, exact endpoint geometry/normals and four-view review; R1 and runtime/install preserved. Author bounce/timing verdict pending; no export/game launch/install |
 
 | 2026-10-07 | Codex (Hoplite chat) | ~~Hoplite dig R23 deeper shoulder/elbow drive~~ | art/hoplite/actions/dig_deep_drive_r23/, review/dig_deep_drive_r23/, own DIG_CURRENT/AGENTS/DESIGN rows | PROPOSED committed; deeper fixed-grip shoulder/elbow stroke,325 reopened samples pass, four-view preview; author review pending, installed B4 unchanged |
+
+2026-10-07 CLAIM: Codex Sentinel R66 staged animation export/wiring - art/sentinel/game_ready_r66, R65 approval, own Sentinel ledgers, narrow Sentinel carrier runtime/tests and additive DESIGN/WORK_LOG sections. Approved sources only; visible stationary dig/fill placeholder; preserve all other chats and never launch game.

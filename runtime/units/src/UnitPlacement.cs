@@ -110,6 +110,25 @@ namespace ByzantineUnits
             }
         }
 
+        /// <summary>Read only the exact Sentinel's live ranged target height for its approved draw.</summary>
+        internal unsafe int SentinelAimBand(int unitId, int global)
+        {
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)global || !identities.TryGet(global, out UnitVariant variant) ||
+                    variant.Key != "byzantine:sentinel" || (int)unit->r_UnitChimp != variant.Chimp) return 0;
+                int targetId = unit->r_RangedAttackTargetUnitId;
+                if (targetId > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(targetId, out GameUnit* target) &&
+                    target != null && target->r_AliveState == AliveState.IsAlive)
+                {
+                    int difference = (int)target->r_HeightElevation - (int)unit->r_HeightElevation;
+                    return difference >= 15 ? 1 : difference <= -15 ? -1 : 0;
+                }
+                return 0;
+            }
+        }
+
         /// <summary>Read only the exact Fire Siphoner's motion and current ranged target height.</summary>
         internal unsafe bool TryReadFireMotion(int unitId, int global, out int speed, out int aimBand)
         {
