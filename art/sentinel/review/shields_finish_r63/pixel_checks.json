@@ -1,0 +1,185 @@
+{
+  "rows": [
+    {
+      "image": "1_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 1,
+      "unchanged_design": true
+    },
+    {
+      "image": "1_blue_front.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "1_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "1_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 1,
+      "unchanged_design": true
+    },
+    {
+      "image": "1_red_front.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "1_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 1,
+      "unchanged_design": true
+    },
+    {
+      "image": "2_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 110,
+      "unchanged_design": false
+    },
+    {
+      "image": "2_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 113,
+      "unchanged_design": false
+    },
+    {
+      "image": "2_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 110,
+      "unchanged_design": false
+    },
+    {
+      "image": "2_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 113,
+      "unchanged_design": false
+    },
+    {
+      "image": "3_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 1,
+      "unchanged_design": true
+    },
+    {
+      "image": "3_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "3_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "3_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "4_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 56,
+      "unchanged_design": false
+    },
+    {
+      "image": "4_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 60,
+      "unchanged_design": false
+    },
+    {
+      "image": "4_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 56,
+      "unchanged_design": false
+    },
+    {
+      "image": "4_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 60,
+      "unchanged_design": false
+    },
+    {
+      "image": "5_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 56,
+      "unchanged_design": false
+    },
+    {
+      "image": "5_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 60,
+      "unchanged_design": false
+    },
+    {
+      "image": "5_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 56,
+      "unchanged_design": false
+    },
+    {
+      "image": "5_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 60,
+      "unchanged_design": false
+    },
+    {
+      "image": "6_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 1,
+      "unchanged_design": true
+    },
+    {
+      "image": "6_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "6_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 1,
+      "unchanged_design": true
+    },
+    {
+      "image": "6_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 0,
+      "unchanged_design": true
+    },
+    {
+      "image": "7_blue_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 112,
+      "unchanged_design": false
+    },
+    {
+      "image": "7_blue_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 115,
+      "unchanged_design": false
+    },
+    {
+      "image": "7_red_close.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 112,
+      "unchanged_design": false
+    },
+    {
+      "image": "7_red_full.png",
+      "alpha_max_delta": 0,
+      "rgb_max_delta": 115,
+      "unchanged_design": false
+    }
+  ],
+  "scope": "All 30 matched rendered silhouettes exact. Three unchanged designs and front body retain prior RGB within two levels. Changed paint RGB is intentionally different; team-mask alpha is verified separately in artwork_checks.json."
+}

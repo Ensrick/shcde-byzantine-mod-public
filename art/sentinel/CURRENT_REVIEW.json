@@ -2020,5 +2020,18 @@
     "sequence": "Preview all seven approved shields and team color, then prepare approved actions with a stationary dig/fill placeholder for game verification. Replace only dig/fill later after shared Hoplite approval and Sentinel fit review.",
     "placeholder": "Retain valid carrier slots, frames and masks; no motion rather than missing sprites. Exact pose is an export implementation decision.",
     "preservation": "All existing author approvals remain intact; sprite export, spawn-selector integration and installation have not been performed in this preview round."
+  },
+  "shield_finish_r63": {
+    "date": "2026-10-07",
+    "author_words": [
+      "make the flower and diamonds white like the moon one.",
+      "make the gold crosses paler like the Chi Rho, less yellow, more gold"
+    ],
+    "review": "review/shields_finish_r63",
+    "candidate_inventory": "review/shields_finish_r63/candidate_inventory.json",
+    "status": "requested_color_revisions_preview_pending",
+    "changed": ["flower_border", "diamond_ring", "tetragrammatic_cross", "four_discs_cross"],
+    "preserved": "Seven approved pattern layouts, shield geometry/UV/weights/team eligibility, current appearance and all animation approvals. Historical approved color hashes remain in shield_patterns_r15/APPROVED_PATTERNS.json.",
+    "export_note": "Use the latest approved finish overlay when preparing the staged export; final color verdict remains pending. Dig/fill placeholder plan is unchanged."
   }
 }

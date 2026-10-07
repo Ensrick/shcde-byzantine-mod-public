@@ -832,3 +832,13 @@ without the blood, per "Death and ladder requirements for every unit" above.
 ### Border Rider target-height melee continuation — 2026-10-07 (Sol)
 
 Author: "Make note we need a more middle stab attack that will work for Low, Then we'll need high and middle"; continuation authorized: "Ok, let's do that". First prepare a shallower middle/low-target thrust as a separate R119 candidate, retaining the approved palm-down grip, connected body recoil/shoulder movement, round shield and cape. R117/R118 stay protected. Per-height runtime selection and replacement of the native attack pair remain separate decisions after 3D review.
+
+### Sentinel staged export and shield preview - 2026-10-07 (Sol)
+
+Author: "Since each animation is a separate action, perhaps we can just use a null animation placeholder for digging and get the rest in-game so I can verify which ones look right. Then we can get the dig in there too." First: "Before we do that, I want to preview all the shield variants he can spawn with and see how he looks with team color."
+
+Preview all seven approved Sentinel patterns on the current look with team color before export. The latest direction supersedes the October 6 hold: prepare the approved motions for game checking with a stationary dig/fill placeholder, retaining valid carrier slots. Transfer and fit the complete author-approved Hoplite dig later, replacing only dig/fill. Existing animation approvals remain intact. R62 is a static Cycles preview; sprite banks, spawn selection and installation remain subsequent work.
+
+### Sentinel shield paint finishes - 2026-10-07 (Sol)
+
+Author: "make the flower and diamonds white like the moon one." Then: "make the gold crosses paler like the Chi Rho, less yellow, more gold". R63 changes flower/border and diamond paint to the crescent white, and both cross designs to pale gold sampled from the original Chi-Rho motif. Approved layout, shield geometry, current appearance and animations remain protected. New paint previews precede the staged export; dig/fill placeholder sequence remains unchanged.

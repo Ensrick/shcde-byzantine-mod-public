@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-07",
+  "scope": "Three unchanged approved patterns, four new paint-color candidates. Geometry/layout approval retained; color preview pending.",
+  "source_approval_registry": "shield_patterns_r15/APPROVED_PATTERNS.json",
+  "patterns": [
+    {
+      "number": 1,
+      "key": "chi_rho",
+      "candidate": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "candidate_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "status": "approved current shield pattern",
+      "previous_version_accepted": true,
+      "excluded": false
+    },
+    {
+      "number": 2,
+      "key": "flower_border",
+      "candidate": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_flower_border_R63.blend",
+      "candidate_sha256": "1a3b5160bc89b23516aa8372749f65402a75c8e1611fcae86a2d8dac91308b2a",
+      "status": "requested color revision, author preview pending",
+      "previous_version_accepted": true,
+      "excluded": false
+    },
+    {
+      "number": 3,
+      "key": "crescent_star",
+      "candidate": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "candidate_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "status": "approved current shield pattern",
+      "previous_version_accepted": true,
+      "excluded": false,
+      "audit_sha256": "fc88a7bccfb1bbc555d60f198ef3a2f9024907cefac5475095cb451064a3abca",
+      "render_input_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "previews": {
+        "blue_close.png": "08a4cf60fc5a7cba158e8f6a8bb1a6f021d940376049509a0d99653789e29b88",
+        "blue_full.png": "82ae37293fe3e02782f3c8d5a3bc82ecc7bd9eef524b66f4b078a3f6950352ec",
+        "blue_native.png": "e017df1a6007f7b458e068a8bf66ab1bf29028ff80b247e801bb87e84ae39b64",
+        "blue_side.png": "871e5f93f9e7875a2a6a97b228eac95b2d7332bee9998e8a4c73c3e748dd9f38",
+        "blue_threequarter.png": "10357c088064421ced9e2d169fe75a017745e3ad646483cbfefc6b933f8a6b91",
+        "red_close.png": "8e3fbb4ad949a86895fa1869521fa40dfd5186cf9a8419f4794b6e066424d2e3",
+        "red_full.png": "8add429b6d69277189ab6e04e73577fff3eb8fde6deb8497ea0e9d1ffb85141d",
+        "red_native.png": "dd98f67e55e6ebed140eb5ccbb0887bdba1741a635e443cc647c824310c18e10",
+        "red_side.png": "ea78b57baa171529924d792695e6470982899ec2a7ba0ed00287ab969639bc7c",
+        "red_threequarter.png": "f3f07c3baade0ee3b1a74730e0354a47386e217f87336281630a3baec4f33800"
+      }
+    },
+    {
+      "number": 4,
+      "key": "tetragrammatic_cross",
+      "candidate": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_tetragrammatic_cross_R63.blend",
+      "candidate_sha256": "999ae484344cf83807820647cb409d629e4563d8576ebd4da2c417e830b3d25e",
+      "status": "requested color revision, author preview pending",
+      "previous_version_accepted": true,
+      "excluded": false,
+      "audit_sha256": "fc88a7bccfb1bbc555d60f198ef3a2f9024907cefac5475095cb451064a3abca",
+      "render_input_sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "previews": {
+        "blue_close.png": "bff1f8d514fa6154b2e3404f334811d0fc1af8e0e27953f0a6371ac127c1b595",
+        "blue_full.png": "b082ab95b0bf200fcdce2c778644c9c7e61c70303e6afda67e251cf25b1d05c2",
+        "blue_native.png": "64e30e3530fe4af602b880f32384eb796e55b90d7a368af0ce80bbb10616a0b5",
+        "blue_side.png": "ac472c85d6da0e214811e97612714f2e47a9de34de566f1fd7209468b2a85f77",
+        "blue_threequarter.png": "85e8e589b366b5bf56742a2a5ae399a22eb5e3e0704767975a9c83844f9ed027",
+        "red_close.png": "bc9d89e1267abc95bdc88eae3aa28ee1b08fdc325d5fe6972ee8be38f6abdda4",
+        "red_full.png": "604645e5c97ae7a67233f791918e2f4e1c399f4a51f112ae9296b01e7bf8be7b",
+        "red_native.png": "c7b6d242a0029940804a86eea01a7198051545dff85f5638b6c2e10e2c5f3b78",
+        "red_side.png": "1b6d437d2371d8951fa33e7090bf95ed82cda9844a10898a2d87075fa4a86497",
+        "red_threequarter.png": "4a994a294d7164d871092293ce1603e018c7734c0e89b0f964f1ccaebe55ce95"
+      }
+    },
+    {
+      "number": 5,
+      "key": "four_discs_cross",
+      "candidate": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_four_discs_cross_R63.blend",
+      "candidate_sha256": "7a3c6581b4fddf3fd4a3a2a72acaa7bf621f8f2b0a4a133dfcde88fed8467086",
+      "status": "requested color revision, author preview pending",
+      "previous_version_accepted": true,
+      "excluded": false,
+      "audit_sha256": "fc88a7bccfb1bbc555d60f198ef3a2f9024907cefac5475095cb451064a3abca",
+      "render_input_sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "previews": {
+        "blue_close.png": "2be6a98bd3b816d3ca56e771878cd9ad1e9722d6838c48a3f4b716839f3ed670",
+        "blue_full.png": "b5623d3ecb7e85a4906bee37bf75efa1fd8d972174dc99bbf5d738ed1fed926d",
+        "blue_native.png": "46564f2cad71e915b80fd2ce1261dbaac8018bab832fd4b3fb31b77b70af53e1",
+        "blue_side.png": "969b84fdff851d07304fde2dd617702227294224c5b4f0848d75e38254f17145",
+        "blue_threequarter.png": "0cc95046af425c5758ec222f8c74e1620debfdc66fb84134ea5b7a2e5dfddcd7",
+        "red_close.png": "d67dd5982ebc9764b9e76a53906fe147ce800f78e2c4282e6652f8eb1f12cd40",
+        "red_full.png": "e874e7e554910cddbd72c26b6dfd2237fb410a89472e54a64a6d728eb6636d9c",
+        "red_native.png": "2617603188210e79779bc86813c86dd46b0c32ea5dceb404de5e6414df3d3a07",
+        "red_side.png": "fdfb659080bbd725eb3d320b033fdc4bc23487dc2ff8d2923ff1abab4ea7c9a0",
+        "red_threequarter.png": "ee83d29331a3b37393798daf892f65ffa069ed638e4e2af311028d98413e63af"
+      }
+    },
+    {
+      "number": 6,
+      "key": "scalloped_star",
+      "candidate": "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "candidate_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "status": "approved current shield pattern",
+      "previous_version_accepted": true,
+      "excluded": false
+    },
+    {
+      "number": 7,
+      "key": "diamond_ring",
+      "candidate": "D:\\CodexArtReviews\\sentinel_shields_finish_r63\\candidates\\Sentinel_diamond_ring_R63.blend",
+      "candidate_sha256": "54716154ae2b77228384628359f491489bf509ee5556f5394814c88793641e47",
+      "status": "requested color revision, author preview pending",
+      "previous_version_accepted": false,
+      "excluded": false,
+      "audit_sha256": "7088d0809df1709a8151b0e2bef7cc1fb52d30ee2103a32501188c27fe5e27fa",
+      "render_input_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+      "previews": {
+        "blue_close.png": "f949bc5cecd1529da7fde3fa72d244b1091e466cad6883a8504bfeb9605c9ff0",
+        "blue_full.png": "a7e1082fbfb303ffe226497312252a0ecac360dcb9e24754717e2414296c4d3e",
+        "blue_native.png": "32f1b97156ce630b528e8726f166d13224d7cfb7c18795ad2da81958cbb689de",
+        "blue_side.png": "c9a578d75ca6a3aeda3ff170783a8d15fa97f15f850506bff521c5212f01f6b7",
+        "blue_threequarter.png": "fd2791be9d02801a3b48c92217b57e56c2fa48c7b86c1b45f2ab34cdf2a45224",
+        "red_close.png": "b15f1e13938c25bd04ed4134e0437c0035843170f55546f3b8279c6ed756e59a",
+        "red_full.png": "043fe6fdf3bb745437d81d3e974c49112d1a21484206d18cb689969b079494f8",
+        "red_native.png": "2b3805d0b3f7addf34b6abb94bab873b00a83c997655828f267219809f07e2d8",
+        "red_side.png": "5f65500068e9edac103575287fd5e31bfc3ea976ae9416aa04bfacbffacdd00e",
+        "red_threequarter.png": "7e55fdbd0856511045e05d4d07542f7ee7eaaaaa22912354da51a0d1a64ddcac"
+      }
+    }
+  ]
+}

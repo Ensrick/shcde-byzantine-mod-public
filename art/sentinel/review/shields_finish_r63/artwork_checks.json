@@ -1,0 +1,39 @@
+{
+  "white": "#ecebdc",
+  "gold": "#f1be6a",
+  "gold_reference": "Original Chi-Rho sign: median motif interior RGB with R>210/G>110/B>60; 486812 pixels. Original sign remains untouched.",
+  "patterns": {
+    "flower_border": {
+      "source": "shield_patterns_r11/artwork/flower_border.json",
+      "source_sha256": "e8a080223498cf7209c4cd4213875bd4bab5b3d89558f0c17935e987373218ef",
+      "artwork_sha256": "551b1f73c412d28e93ddeb2e5e0a7387cb17cb8a74a8b5568ac8b175bb377135",
+      "vector_coordinates_exact": true,
+      "alpha_exact": true,
+      "fill": "#ecebdc"
+    },
+    "diamond_ring": {
+      "source": "shield_patterns_r15/artwork/diamond_ring.json",
+      "source_sha256": "3804b353b750cba123af629cd171fb45a607e81412d90de3d362b95579a5a211",
+      "artwork_sha256": "64b53198251e142fab16506af82a53050d0073bea9f1868eaba46bad51c934d6",
+      "vector_coordinates_exact": true,
+      "alpha_exact": true,
+      "fill": "#ecebdc"
+    },
+    "tetragrammatic_cross": {
+      "source": "shield_patterns_r12/artwork/tetragrammatic_cross.json",
+      "source_sha256": "ccf4f17eafcede70b869e26f7a8b888e74c0d750036e5b5c660c385a9feb78cf",
+      "artwork_sha256": "81a8f3da7cc50157e15753f5f07b54f1f01af16827df81eb433d6f8e2047a418",
+      "vector_coordinates_exact": true,
+      "alpha_exact": true,
+      "fill": "#f1be6a"
+    },
+    "four_discs_cross": {
+      "source": "shield_patterns_r12/artwork/four_discs_cross.json",
+      "source_sha256": "a718a7c40542c7dd8025b9d61fdc427460925a10ea9502efbb2cd45d3a22abe5",
+      "artwork_sha256": "62dedaa102556856a8ab77bf800e82e81d2e29889e155504d79a43886c4560e0",
+      "vector_coordinates_exact": true,
+      "alpha_exact": true,
+      "fill": "#f1be6a"
+    }
+  }
+}
