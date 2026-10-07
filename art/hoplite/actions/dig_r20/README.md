@@ -39,3 +39,32 @@ profile is the author's call (it was frozen after his R9 wrist rejection).
 `arm_r20.py` (author arm cost, right elbow may rise, upper-arm torso test), `fit_key.py` (posture metrics,
 score), `fit_key_leftfirst.py` (left-arm-first construction), `scan_left_tuck.py` (feasibility scan).
 CMU reference: `../dig_ref_cmu/`.
+
+## Primed key v11 (2026-10-06), from p7
+
+Author, after p8-p10: "Undo what you just did and go back and follow my instructions"; "I asked for the
+shovel to be out front which requires a change in orientation too"; left hand photo: "you're bending the
+wrist around the wrong way".
+
+Findings (measured in `ik_key.py`, not proposals):
+- The master rig's rest wrist is folded about 118 deg (wrist ring and hand bone head at the same point, the
+  fist lying back along the forearm). "Wrist bend vs rest" in p1-p10 reports therefore said nothing about
+  the real wrist posture.
+- p1-p10 moved half the hand twist into the forearm the long way round whenever it exceeded 180 deg (p7
+  left: 112 deg left in the wrist). Fixed for `wrist_solver` runs (shortest twist); old params unchanged.
+- New anatomical wrist measure: fingers = wrist to middle knuckle, radial = pinky to index knuckle; forearm
+  rotation from the elbow hinge (neutral palm perpendicular to the arm plane, supination toward the
+  shoulder side); extension = fingers toward the back of the hand.
+- With the elbow at his side, a palm-up left grip with the thumb toward the blade needs the shaft running
+  about 45-50 deg left of his chest; the right elbow out to the side needs it nearly straight ahead. v11
+  searches both arms together and settles near 40 deg.
+
+v11 (`key_primed_v11.json`, `left_fk`): left arm posed first (upper arm 50 deg forward, forearm level,
+supination 95, wrist extension 48, ulnar 25); the shovel line follows the left fist; right hand on that line
+at his right chest (19 cm ahead of the shoulder), elbow 15 cm out at shoulder height, wrist sup 29 / ext 15 /
+ulnar 30 (at the limit). Torso turned 18 deg (p7 35); shaft heading 23 deg left of straight ahead, pitch 40;
+blade 16 cm left of centre, 39 cm up. Left arm vs cuirass: 194 crossing pairs, mostly at the shoulder
+(p7 36): not yet inspected for visible penetration.
+
+Tools: `plan_primed.py` (numeric reach plan), `sweep_primed.py` (scan-mode sweeps of `ik_key.py`).
+State: PROPOSED primed key pose; no motion, sprites or install.

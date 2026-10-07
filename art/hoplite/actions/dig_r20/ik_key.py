@@ -85,10 +85,230 @@ world_rot('neck_01', side, P.get('neck_deg', -15))
 world_rot('Head', side, P.get('head_deg', -15))
 for n, e in P.get('clavicles', {}).items():
     world_rot(n, (0, 1, 0), e)
+_up = ((W @ pb['neck_01'].matrix).translation - (W @ pb['pelvis'].matrix).translation).normalized()
+for n, e in P.get('clavicle_protract', {}).items():   # shoulder forward around the torso's up axis
+    world_rot(n, _up, -e if n.endswith('_l') else e)
 
-# --- shovel: blade tip at the dig spot, shaft toward the right grip point.
-tip = Vector(P['blade_tip'])
+# --- anatomical wrist solver (author 2026-10-06: left palm up with the wrist bent BACK and the forearm rising
+# from below, as in the downloaded hand photo). Hand axes from the rig: fingers = wrist -> middle knuckle,
+# radial = pinky -> index knuckle, palm normal from their cross product. Forearm rotation is measured from the
+# elbow hinge: neutral palm = perpendicular to the arm plane (palm down in the T-pose), supination = palm
+# turning toward the flexion side (toward the shoulder). Wrist extension = fingers toward the back of the hand.
+def hand_axes(s_):
+    inv = rig.data.bones['hand_' + s_].matrix_local.inverted()
+    f = (inv @ rig.data.bones['middle_01_' + s_].head_local).normalized()
+    r = (inv @ rig.data.bones['index_01_' + s_].head_local) - (inv @ rig.data.bones['pinky_01_' + s_].head_local)
+    r = (r - f * r.dot(f)).normalized()
+    return f, r, (f.cross(r) if s_ == 'l' else r.cross(f))
+
+
+HAX = {s_: hand_axes(s_) for s_ in 'lr'}
+for s_ in 'lr':   # rest wrist offsets: fingers vs forearm axis, along the palm normal and the radial axis
+    _Rr = (W @ rig.data.bones['hand_' + s_].matrix_local).to_3x3().normalized()
+    _f, _r, _n = [(_Rr @ v).normalized() for v in HAX[s_]]
+    _a = (W @ rig.data.bones['hand_' + s_].head_local - W @ rig.data.bones['lowerarm_' + s_].head_local).normalized()
+    print('REST_WRIST', s_, 'ext %.1f dev %.1f palm' % (math.degrees(math.asin(-_f.dot(_n) if False else -_a.dot(_n))), math.degrees(math.asin(_a.dot(_r)))),
+          [round(c, 2) for c in _n], 'f.a %.3f' % _f.dot(_a), flush=True)
+
+
+def wrist_decomp(s_, S, E, Wr, Rh):
+    a = (Wr - E).normalized()
+    se = S - E
+    fd = se - a * se.dot(a)
+    if fd.length < 1e-6:
+        return None
+    fd.normalize()
+    h = se.cross(Wr - E).normalized()
+    n0 = -h if s_ == 'l' else h
+    f, r, n = [(Rh @ v).normalized() for v in HAX[s_]]
+    npj = n - a * n.dot(a)
+    ps = math.degrees(math.atan2(npj.dot(fd), npj.dot(n0)))
+    n1 = n0 * math.cos(math.radians(ps)) + fd * math.sin(math.radians(ps))
+    r1 = n1.cross(a) if s_ == 'l' else a.cross(n1)
+    ext = math.degrees(math.asin(max(-1, min(1, -f.dot(n1)))))
+    dev = math.degrees(math.asin(max(-1, min(1, f.dot(r1)))))
+    return {'supination': ps, 'extension': ext, 'deviation_radial': dev, 'palm_up': n.z, 'thumb_to_blade': r.dot(zt) if 'zt' in globals() else 0.0}
+
+
+def cuirass_tree_early():
+    dg = bpy.context.evaluated_depsgraph_get()
+    eo = bpy.data.objects['Byzantine_Quilted_Cuirass'].evaluated_get(dg)
+    me = eo.to_mesh()
+    t = BVHTree.FromPolygons([eo.matrix_world @ v.co for v in me.vertices], [list(p.vertices) for p in me.polygons], all_triangles=False)
+    eo.to_mesh_clear()
+    return t
+
+
+def heads(names):
+    bpy.context.view_layer.update()
+    return {n: (W @ pb[n].matrix).translation.copy() for n in names}
+
+# --- left arm first, by forward kinematics from a natural underhand grip (author 2026-10-06: "Left forearm up",
+# thumbs toward the blade, wrist bent back as in the hand photo; shovel out front). Upper-arm direction, forearm
+# direction, forearm rotation, wrist extension and deviation are searched; the hand's calibrated fist channel
+# (R14) then fixes the shaft line, and the right hand is placed on that line. The shovel follows the hands.
+LEFT_FK = None
+if P.get('left_fk'):
+    FK = P['left_fk']
+    _cal = json.loads((A / 'dig_grip_r14' / 'surface_calibration.json').read_text())['l']
+    C_l = Matrix(_cal['channel_hand_local']); nrm_l = Vector(_cal['normal_hand_local']).normalized()
+    _tz = math.radians(P.get('turn_deg', 0))
+    ub = ((W @ pb['neck_01'].matrix).translation - (W @ pb['pelvis'].matrix).translation).normalized()
+    fb = Matrix.Rotation(_tz, 3, 'Z') @ Vector((0, -1, 0)); fb = (fb - ub * fb.dot(ub)).normalized()
+    sb = ub.cross(fb)                                                   # body left
+    S_l = (W @ pb['upperarm_l'].matrix).translation.copy(); S_r = (W @ pb['upperarm_r'].matrix).translation.copy()
+    _bl = rig.data.bones
+    La_ = (_bl['lowerarm_l'].head_local - _bl['upperarm_l'].head_local).length
+    Lb_ = (_bl['hand_l'].head_local - _bl['lowerarm_l'].head_local).length
+    Bl = Matrix(HAX['l']).transposed()
+    _off = P.get('palm_offset_m', 0.0)
+    _str = P.get('station_r', 0.18)
+    tR = FK.get('right_target', [0.22, 0.0, 0.0])                      # right grip [forward, up, outward] of the right shoulder
+    rad = math.radians
+    cands = []
+    for ff in FK.get('upper_flex', [0, 10, 20, 30, 40]):
+        for ab in FK.get('upper_abd', [0, 8, 16, 24]):
+            ud = (-ub * math.cos(rad(ff)) + fb * math.sin(rad(ff)))
+            ud = (ud * math.cos(rad(ab)) + sb * math.sin(rad(ab))).normalized()
+            E = S_l + ud * La_
+            for psi in FK.get('fore_yaw', list(range(0, 90, 10))):
+                for th in FK.get('fore_elev', list(range(-10, 50, 10))):
+                    a = (fb * math.cos(rad(th)) * math.cos(rad(psi)) - sb * math.cos(rad(th)) * math.sin(rad(psi)) + ub * math.sin(rad(th))).normalized()
+                    inner = math.degrees((S_l - E).angle(a))
+                    if not FK.get('elbow_inner_min', 40) <= inner <= 170:
+                        continue
+                    Wr = E + a * Lb_
+                    se = S_l - E
+                    fd = (se - a * se.dot(a)).normalized()
+                    n0 = -se.cross(Wr - E).normalized()
+                    for sup in FK.get('sup', [50, 65, 80, 90]):
+                        n1 = n0 * math.cos(rad(sup)) + fd * math.sin(rad(sup)); r1 = n1.cross(a)
+                        for ext in FK.get('ext', [10, 25, 40, 55]):
+                            f1 = a * math.cos(rad(ext)) - n1 * math.sin(rad(ext)); nn = n1 * math.cos(rad(ext)) + a * math.sin(rad(ext))
+                            if nn.z < FK.get('palm_up_min', 0.4):
+                                continue
+                            for dev in FK.get('dev', [-30, -20, -10, 0, 10]):
+                                f = f1 * math.cos(rad(dev)) + r1 * math.sin(rad(dev)); r = r1 * math.cos(rad(dev)) - f1 * math.sin(rad(dev))
+                                Rh = Matrix((f, r, nn)).transposed() @ Bl.transposed()
+                                Mh = Rh.to_4x4(); Mh.translation = Wr
+                                Cw = Mh @ Matrix.Translation(nrm_l * _off) @ C_l
+                                Lc = Cw.translation.copy(); zc = Vector(Cw.to_3x3().col[2]).normalized()
+                                if zc.dot(r) < 0:
+                                    zc = -zc
+                                az = math.degrees(math.atan2(zc.x, -zc.y)); pit = math.degrees(math.asin(max(-1, min(1, -zc.z))))
+                                for g in FK.get('gap', [0.36, 0.40, 0.44, 0.48]):
+                                    R = Lc - zc * g
+                                    rel = R - S_r
+                                    tipv = R + zc * (1.3 - _str)
+                                    cost = (((rel.dot(fb) - tR[0]) / FK.get('right_tol', [0.05, 0.06, 0.06])[0]) ** 2 + ((rel.dot(ub) - tR[1]) / FK.get('right_tol', [0.05, 0.06, 0.06])[1]) ** 2 + ((-rel.dot(sb) - tR[2]) / FK.get('right_tol', [0.05, 0.06, 0.06])[2]) ** 2
+                                            + ((az - FK.get('az', 10)) / 8) ** 2 + ((pit - FK.get('pitch', 40)) / FK.get('pitch_tol', 6)) ** 2
+                                            + ((tipv.x - FK.get('tip_x', 0.12)) / 0.08) ** 2
+                                            + ((sup - FK.get('sup_t', 80)) / 25) ** 2 + ((ext - FK.get('ext_t', 35)) / 20) ** 2 + ((dev - FK.get('dev_t', -12)) / 15) ** 2
+                                            + ((tipv.z - FK.get('tip_z', 0.35)) / 0.1) ** 2)
+                                    cands.append((cost, ff, ab, psi, th, sup, ext, dev, g, E.copy(), Mh.copy(), R.copy(), zc.copy(), tipv.copy(), az, pit))
+    cands.sort(key=lambda t: t[0])
+    print('LEFT_FK candidates', len(cands), flush=True)
+    _CT = cuirass_tree_early()
+    _pr = heads(['spine_02'])['spine_02']
+    _ll, _nn, _ii, _dd = _CT.find_nearest(_pr)
+    _flip = -1 if (_pr - _ll).dot(_nn) > 0 else 1
+
+    def _clr(p):
+        l_, n_, i_, d_ = _CT.find_nearest(p)
+        return 1.0 if l_ is None else (d_ if _flip * (p - l_).dot(n_) >= 0 else -d_)
+    # right arm on each candidate shaft (author: right elbow up and out, palm down on top, thumb toward the blade):
+    # roll of the fist about the shaft and elbow swivel are sampled; the best anatomical right arm is added to the cost.
+    _calr = json.loads((A / 'dig_grip_r14' / 'surface_calibration.json').read_text())['r']
+    C_r = Matrix(_calr['channel_hand_local']); nrm_r = Vector(_calr['normal_hand_local']).normalized()
+    _hbr = rig.data.bones['hand_r'].matrix_local.inverted()
+    rad_r = (_hbr @ _bl['index_01_r'].head_local) - (_hbr @ _bl['pinky_01_r'].head_local)
+    Lar = (_bl['lowerarm_r'].head_local - _bl['upperarm_r'].head_local).length
+    Lbr = (_bl['hand_r'].head_local - _bl['lowerarm_r'].head_local).length
+    WR = {**dict(sup=-10, ext=15, dev=-5, palm_up_max=-0.05, elbow_rise=0.0, elbow_out=0.2, elbow_w=4.0), **P.get('wrist_r', {})}
+
+    def right_best(R, zc):
+        upp_ = (Vector((0, 0, 1)) - zc * zc.z).normalized()
+        best_ = None
+        for roll_ in range(-180, 180, 15):
+            for s1 in (1, -1):
+                zc_ = zc * s1; xc = upp_; yc = zc_.cross(xc)
+                Cw = Matrix((xc, yc, zc_)).transposed().to_4x4(); Cw.translation = R
+                Cw = Matrix.Translation(R) @ Matrix.Rotation(rad(roll_), 4, zc) @ Matrix.Translation(-R) @ Cw
+                Mh_ = Cw @ C_r.inverted() @ Matrix.Translation(-nrm_r * _off)
+                if (Mh_.to_3x3() @ rad_r).normalized().dot(zc) <= 0:
+                    continue
+                Rh_ = Mh_.to_3x3(); Wr_ = Mh_.translation
+                d_ = (Wr_ - S_r).length
+                if d_ > Lar + Lbr - 0.005 or d_ < abs(Lar - Lbr) + 0.02:
+                    continue
+                u_ = (Wr_ - S_r) / d_
+                ca = (Lar * Lar + d_ * d_ - Lbr * Lbr) / (2 * Lar * d_)
+                Cc = S_r + u_ * Lar * ca; rho = Lar * math.sqrt(max(0, 1 - ca * ca))
+                v1 = Vector((0, 0, -1)); v1 = (v1 - u_ * v1.dot(u_)).normalized(); v2 = u_.cross(v1)
+                for phi_ in range(0, 360, 15):
+                    E_ = Cc + rho * (math.cos(rad(phi_)) * v1 + math.sin(rad(phi_)) * v2)
+                    dc_ = wrist_decomp('r', S_r, E_, Wr_, Rh_)
+                    if dc_ is None or not (-80 <= dc_['supination'] <= 88 and -55 <= dc_['extension'] <= 65 and -32 <= dc_['deviation_radial'] <= 20) or dc_['palm_up'] > WR['palm_up_max']:
+                        continue
+                    c_ = ((dc_['supination'] - WR['sup']) / 15) ** 2 + ((dc_['extension'] - WR['ext']) / 15) ** 2 + ((dc_['deviation_radial'] - WR['dev']) / 10) ** 2
+                    c_ += WR['elbow_w'] * (((max(0, WR['elbow_rise'] - (E_.z - S_r.z))) / 0.05) ** 2 + ((max(0, WR['elbow_out'] - (E_ - S_r).dot(-sb))) / 0.05) ** 2)
+                    if best_ is None or c_ < best_[0]:
+                        best_ = (c_, roll_, phi_, dc_, E_ - S_r)
+        return best_
+
+    pool = []
+    for c in cands[:FK.get('pool', 3000)]:
+        E, Mh = c[9], c[10]
+        Wr = Mh.translation
+        if min(_clr(p) for p in [S_l.lerp(E, t) for t in (0.6, 0.8, 1.0)] + [E.lerp(Wr, t) for t in (0.25, 0.5, 0.75, 1.0)]) < P.get('arm_clearance_m', 0.02):
+            continue
+        pool.append(c)
+        if len(pool) >= FK.get('pool_right', 300):
+            break
+    joint = []
+    for c in pool:
+        rb = right_best(c[11], c[12])
+        if rb is None:
+            continue
+        joint.append((c[0] + FK.get('right_w', 1.0) * rb[0], c, rb))
+    joint.sort(key=lambda t: t[0])
+    print('JOINT pool', len(pool), 'with right arm', len(joint), flush=True)
+    assert joint, 'no left-arm FK candidate with a valid right arm'
+    LEFT_FK = joint[0][1]
+    _rb = joint[0][2]
+    print('RIGHT_PRE', json.dumps({'cost': round(_rb[0], 2), 'roll': _rb[1], 'swivel': _rb[2], 'wrist': {k: round(v, 1) for k, v in _rb[3].items()},
+                                   'elbow_minus_shoulder': [round(v, 3) for v in _rb[4]]}), flush=True)
+    cost, ff, ab, psi, th, sup, ext, dev, g, E, Mh, R, zc, tipv, az, pit = LEFT_FK
+    P['right_grip'] = list(R); P['station_l'] = _str + g
+    P['blade_tip'] = list(tipv)
+    print('LEFT_FK', json.dumps({'cost': round(cost, 2), 'upper_flex': ff, 'upper_abd': ab, 'fore_yaw': psi, 'fore_elev': th, 'sup': sup, 'ext': ext, 'dev': dev,
+                                 'gap': g, 'shaft_az': round(az, 1), 'pitch': round(pit, 1), 'right_grip': [round(v, 3) for v in R], 'tip': [round(v, 3) for v in tipv],
+                                 'right_rel_shoulder_fwd_up_out': [round((R - S_r).dot(fb), 3), round((R - S_r).dot(ub), 3), round(-(R - S_r).dot(sb), 3)]}), flush=True)
+    if P.get('scan_only'):
+        import os
+        os._exit(0)
+
+# --- shovel: blade tip at the dig spot, shaft toward the right grip point (or heading/pitch from the right grip).
+if 'right_grip_body' in P and not LEFT_FK:   # [forward, down, outward] from the posed right shoulder, in the turned body frame
+    _f = Matrix.Rotation(math.radians(P.get('turn_deg', 0)), 3, 'Z') @ Vector((0, -1, 0))
+    _s = Matrix.Rotation(math.radians(P.get('turn_deg', 0)), 3, 'Z') @ Vector((1, 0, 0))
+    _u = ((W @ pb['neck_01'].matrix).translation - (W @ pb['pelvis'].matrix).translation).normalized()
+    _a, _b, _c = P['right_grip_body']
+    P['right_grip'] = list((W @ pb['upperarm_r'].matrix).translation + _f * _a - _u * _b - _s * _c)
 rgrip = Vector(P['right_grip'])
+if 'left_grip_body' in P and not LEFT_FK:   # shaft through both hands: left grip [forward, down, outward] from the posed left shoulder
+    _a, _b, _c = P['left_grip_body']
+    _lg = (W @ pb['upperarm_l'].matrix).translation + _f * _a - _u * _b + _s * _c
+    P['station_l'] = P.get('station_r', 0.18) + (_lg - rgrip).length
+    _z = (_lg - rgrip).normalized()
+    tip = rgrip + (1.3 - P.get('station_r', 0.18)) * _z
+    print('SHOVEL', json.dumps({'az': round(math.degrees(math.atan2(_z.x, -_z.y)), 1), 'pitch': round(math.degrees(math.asin(-_z.z)), 1),
+                                'station_l': round(P['station_l'], 3), 'tip': [round(c, 3) for c in tip]}), flush=True)
+elif 'shovel_az_deg' in P and not LEFT_FK:
+    _az, _pt = math.radians(P['shovel_az_deg']), math.radians(P['shovel_pitch_deg'])
+    tip = rgrip + (1.3 - P.get('station_r', 0.18)) * Vector((math.sin(_az) * math.cos(_pt), -math.cos(_az) * math.cos(_pt), -math.sin(_pt)))
+else:
+    tip = Vector(P['blade_tip'])
 z = (tip - rgrip).normalized()                       # shaft axis top -> blade
 st_r = 0.18
 top = tip - z * 1.3
@@ -103,6 +323,9 @@ shovel.matrix_world = W @ T
 soil.matrix_world = W @ T @ Matrix.Translation((0, -.032, 1.17)) @ Matrix.Diagonal((1, .6, .75, 1))
 
 # --- analytic two-bone IK on joint positions (this rig's bone tails do not point at child joints).
+SHORTEST_TWIST = bool(P.get('wrist_solver'))
+
+
 def heads(names):
     bpy.context.view_layer.update()
     return {n: (W @ pb[n].matrix).translation.copy() for n in names}
@@ -148,7 +371,10 @@ def two_bone(upper, lower, end, target, pole, end_rot=None, twist_share=0.5):
         q = delta.to_quaternion()
         swing_axis = Vector((q.x, q.y, q.z))
         tw = Quaternion((q.w, *(fa * swing_axis.dot(fa)))).normalized()
-        part = Quaternion(fa, tw.angle * twist_share * (1 if Vector((tw.x, tw.y, tw.z)).dot(fa) >= 0 else -1))
+        tw_ang = tw.angle
+        if SHORTEST_TWIST and tw_ang > math.pi:   # p1-p10 took the long way round (residual wrist twist > 100 deg)
+            tw_ang -= 2 * math.pi
+        part = Quaternion(fa, tw_ang * twist_share * (1 if Vector((tw.x, tw.y, tw.z)).dot(fa) >= 0 else -1))
         rotate_world(lower, part.to_matrix(), h[lower])
         M = W @ pb[end].matrix
         newM = end_rot.to_4x4(); newM.translation = M.translation
@@ -213,24 +439,175 @@ for s_ in 'lr':
     two_bone('thigh_' + s_, 'calf_' + s_, 'foot_' + s_, Vector(P['ankle_' + s_]), Vector(P['knee_pole_' + s_]),
              end_rot=Matrix.Rotation(math.radians(P.get('foot_yaw_' + s_, 0)), 3, 'Z') @ foot_rot, twist_share=0.0)
 targets = {}
-for s_ in 'lr':
-    rolls = range(-180, 180, 10) if P.get('auto_roll_' + s_) else [P.get('grip_roll_' + s_, 0.0)]
-    best = None
-    for roll in rolls:
-        Mh, thumb, palm_up, ok = make_grip(s_, roll)
-        if (s_ == 'r' and palm_up > P.get('right_palm_up_max', -0.15)) or (s_ == 'l' and palm_up < 0.15):
+WRIST = {}
+
+
+def place_arm(s_, Mh, E, share):
+    """Upper arm aimed at the elbow and rolled so its rest hinge (vertical in the T-pose) is the hinge of the
+    shoulder-elbow-wrist plane; forearm swung in that plane; hand set to the grip; part of the forearm rotation
+    moved into the forearm bone (shortest way)."""
+    up, lo, en = 'upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_
+    for n in (up, lo, en):
+        pb[n].matrix_basis = Matrix()
+    h0 = heads([up, lo, en])
+    S, E0 = h0[up], h0[lo]
+    Wr = Mh.translation
+    rotate_world(up, (E0 - S).rotation_difference(E - S).to_matrix(), S)
+    Rrest = (W @ rig.data.bones[up].matrix_local).to_3x3().normalized()
+    hcur = (W @ pb[up].matrix).to_3x3().normalized() @ (Rrest.inverted() @ Vector((0, 0, 1 if s_ == 'l' else -1)))
+    hwant = (S - E).cross(Wr - E).normalized()
+    ax = (E - S).normalized()
+    c1 = (hcur - ax * hcur.dot(ax)).normalized(); c2 = (hwant - ax * hwant.dot(ax)).normalized()
+    ang = math.atan2(c1.cross(c2).dot(ax), c1.dot(c2))
+    rotate_world(up, Matrix.Rotation(ang, 3, ax), S)
+    h = heads([lo, en])
+    rotate_world(lo, (h[en] - h[lo]).rotation_difference(Wr - h[lo]).to_matrix(), h[lo])
+    h = heads([lo, en])
+    fa = (h[en] - h[lo]).normalized()
+    q = (Mh.to_3x3() @ (W @ pb[en].matrix).to_3x3().inverted()).to_quaternion()
+    tw = Quaternion((q.w, *(fa * Vector((q.x, q.y, q.z)).dot(fa)))).normalized()
+    t_ang = tw.angle if tw.angle <= math.pi else tw.angle - 2 * math.pi
+    rotate_world(lo, Matrix.Rotation(t_ang * share * (1 if Vector((tw.x, tw.y, tw.z)).dot(fa) >= 0 else -1), 3, fa), h[lo])
+    M = W @ pb[en].matrix
+    newM = Mh.to_3x3().to_4x4(); newM.translation = M.translation
+    pb[en].matrix = W.inverted() @ newM
+    bpy.context.view_layer.update()
+
+
+def cuirass_tree():
+    dg = bpy.context.evaluated_depsgraph_get()
+    eo = bpy.data.objects['Byzantine_Quilted_Cuirass'].evaluated_get(dg)
+    me = eo.to_mesh()
+    t = BVHTree.FromPolygons([eo.matrix_world @ v.co for v in me.vertices], [list(p.vertices) for p in me.polygons], all_triangles=False)
+    eo.to_mesh_clear()
+    return t
+
+
+if P.get('wrist_solver'):
+    CT = cuirass_tree()
+    _probe = heads(['spine_02'])['spine_02']
+    _l, _n, _i, _d = CT.find_nearest(_probe)
+    FLIP = -1 if (_probe - _l).dot(_n) > 0 else 1        # outward normals: the spine point must read inside
+
+    def clearance(p):
+        l_, n_, i_, d_ = CT.find_nearest(p)
+        return 1.0 if l_ is None else (d_ if FLIP * (p - l_).dot(n_) >= 0 else -d_)
+
+    body_up = ((W @ pb['neck_01'].matrix).translation - (W @ pb['pelvis'].matrix).translation).normalized()
+    body_side = Matrix.Rotation(math.radians(P.get('turn_deg', 0)), 3, 'Z') @ Vector((1, 0, 0))
+    for s_ in P.get('arm_order', 'lr'):
+        if s_ == 'l' and LEFT_FK:
+            E, Mh = LEFT_FK[9], LEFT_FK[10]
+            targets['l'] = Mh
+            place_arm('l', Mh, E, P.get('twist_share', 0.5))
+            hh = heads(['upperarm_l', 'lowerarm_l', 'hand_l'])
+            dc_rig = wrist_decomp('l', hh['upperarm_l'], hh['lowerarm_l'], hh['hand_l'], (W @ pb['hand_l'].matrix).to_3x3())
+            WRIST['l'] = {'left_fk': True, 'rig': dc_rig, 'elbow_minus_shoulder': list(E - hh['upperarm_l'])}
+            print('ARM l FK rig', {k: round(v, 2) for k, v in dc_rig.items()}, flush=True)
             continue
+        WP = {**{'l': dict(sup=70, ext=30, dev=-12, palm_up_min=0.45), 'r': dict(sup=-10, ext=15, dev=-5, palm_up_max=-0.1)}[s_],
+              **P.get('wrist_' + s_, {})}
+        up, lo, en = 'upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_
+        for n in (up, lo, en):
+            pb[n].matrix_basis = Matrix()
+        h0 = heads([up, lo, en])
+        S = h0[up]; La = (h0[lo] - S).length; Lb = (h0[en] - h0[lo]).length
+        outward = body_side if s_ == 'l' else -body_side
+        best = None
+        n_valid = 0
+        REJ = {}
+        near = None
+        NEAR = {}
+        for roll in range(-180, 180, 5):
+            Mh, thumb, palm_up, ok = make_grip(s_, roll)
+            Rh = Mh.to_3x3()
+            Wr = Mh.translation
+            d = (Wr - S).length
+            if d > La + Lb - 0.005 or d < abs(La - Lb) + 0.02:
+                REJ['reach %.2f/%.2f' % (d, La + Lb)] = REJ.get('reach %.2f/%.2f' % (d, La + Lb), 0) + 1
+                continue
+            u = (Wr - S) / d
+            ca = (La * La + d * d - Lb * Lb) / (2 * La * d)
+            C = S + u * La * ca; rho = La * math.sqrt(max(0, 1 - ca * ca))
+            v1 = Vector((0, 0, -1)); v1 = (v1 - u * v1.dot(u)).normalized(); v2 = u.cross(v1)
+            for phi in range(0, 360, 5):
+                E = C + rho * (math.cos(math.radians(phi)) * v1 + math.sin(math.radians(phi)) * v2)
+                dc = wrist_decomp(s_, S, E, Wr, Rh)
+                why = None
+                if dc is None or dc['thumb_to_blade'] < 0.2:
+                    why = 'thumb'
+                elif not WP.get('sup_min', -80) <= dc['supination'] <= WP.get('sup_max', 95):
+                    why = 'forearm_rotation'
+                elif not WP.get('ext_min', -55) <= dc['extension'] <= 65:
+                    why = 'wrist_flex_ext'
+                elif not WP.get('dev_min', -32) <= dc['deviation_radial'] <= 20:
+                    why = 'wrist_deviation'
+                elif s_ == 'l' and dc['palm_up'] < WP['palm_up_min']:
+                    why = 'palm_not_up'
+                elif s_ == 'l' and (E.z > S.z - 0.03 or E.z > Wr.z + WP.get('elbow_above_wrist_max', 1.0)):
+                    why = 'elbow_high'
+                elif s_ == 'r' and dc['palm_up'] > WP['palm_up_max']:
+                    why = 'palm_not_down'
+                clr = min(clearance(p) for p in [S.lerp(E, t) for t in (0.6, 0.8, 1.0)] + [E.lerp(Wr, t) for t in (0.25, 0.5, 0.75)])
+                if not why and clr < P.get('arm_clearance_m', 0.03):
+                    why = 'torso'
+                if why:
+                    REJ[why] = REJ.get(why, 0) + 1
+                    if s_ == 'r' and dc is not None and dc['thumb_to_blade'] >= 0.2 and (E - S).dot(outward) > 0.12 and E.z > S.z - 0.06:
+                        NEAR.setdefault('r_elbow_up_out:' + why, []).append((round(E.z - S.z, 3), roll, phi, {k: round(v, 1) for k, v in dc.items()}, [round(c, 2) for c in E - S]))
+                    if dc is not None and dc['thumb_to_blade'] >= 0.2:
+                        viol = max(0, -80 - dc['supination'], dc['supination'] - WP.get('sup_max', 95)) + max(0, -55 - dc['extension'], dc['extension'] - 65)                             + max(0, WP.get('dev_min', -32) - dc['deviation_radial'], dc['deviation_radial'] - 20)
+                        if why in ('torso', 'elbow_high', 'palm_not_up'):
+                            NEAR.setdefault(why, []).append((round(clr, 3), roll, phi, {k: round(v, 1) for k, v in dc.items()}, [round(c, 2) for c in E - S], [round(c, 2) for c in Wr - S]))
+                        if near is None or viol < near[0]:
+                            near = (viol, roll, phi, why, {k: round(v, 2) for k, v in dc.items()}, [round(c, 2) for c in E - S])
+                    continue
+                n_valid += 1
+                cost = ((dc['supination'] - WP['sup']) / 15) ** 2 + ((dc['extension'] - WP['ext']) / 15) ** 2 + ((dc['deviation_radial'] - WP['dev']) / 10) ** 2
+                if s_ == 'l':
+                    tuck = S - body_up * 0.26 + outward * 0.06
+                    cost += WP.get('tuck_w', 0.5) * ((E - tuck).length / 0.10) ** 2 + ((max(0, 0.75 - dc['palm_up'])) / 0.2) ** 2
+                else:
+                    cost += WP.get('elbow_w', 1.0) * (((max(0, WP.get('elbow_rise', 0.0) - (E.z - S.z))) / 0.05) ** 2
+                                                       + ((max(0, WP.get('elbow_out', 0.15) - (E - S).dot(outward))) / 0.05) ** 2)
+                if best is None or cost < best[0]:
+                    best = (cost, roll, phi, Mh, E, dc)
+        print('REJECT', s_, json.dumps(REJ), 'nearest', near, flush=True)
+        for k_, v_ in NEAR.items():
+            print('NEAR', s_, k_, sorted(v_, key=lambda t: -t[0])[:3], flush=True)
+        if P.get('scan_only') and s_ == P.get('arm_order', 'lr')[0]:
+            print('SCAN', json.dumps({'best': None if not best else [round(best[0], 2), best[1], best[2], {k: round(v, 1) for k, v in best[5].items()}, [round(c, 2) for c in best[4] - S]],
+                                      'n_valid': n_valid, 'torso_near': sorted(NEAR.get('torso', []), key=lambda t: -t[0])[:2]}), flush=True)
+            import os; os._exit(0)
+        assert best, 'no anatomical arm pose for ' + s_
+        cost, roll, phi, Mh, E, dc = best
+        targets[s_] = Mh
+        place_arm(s_, Mh, E, P.get('twist_share', 0.5))
+        hh = heads([up, lo, en])
+        dc_rig = wrist_decomp(s_, hh[up], hh[lo], hh[en], (W @ pb[en].matrix).to_3x3())
+        WRIST[s_] = {'grip_roll': roll, 'swivel_deg': phi, 'valid_poses': n_valid, 'cost': cost,
+                     'search': dc, 'rig': dc_rig, 'elbow_minus_shoulder': list(E - S)}
+        print('ARM', s_, json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in WRIST[s_].items() if k not in ('search', 'rig')}),
+              'rig', {k: round(v, 2) for k, v in dc_rig.items()}, flush=True)
+else:
+    for s_ in 'lr':
+        rolls = range(-180, 180, 10) if P.get('auto_roll_' + s_) else [P.get('grip_roll_' + s_, 0.0)]
+        best = None
+        for roll in rolls:
+            Mh, thumb, palm_up, ok = make_grip(s_, roll)
+            if (s_ == 'r' and palm_up > P.get('right_palm_up_max', -0.15)) or (s_ == 'l' and palm_up < 0.15):
+                continue
+            two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, Mh.translation, Vector(P['pole_' + s_]),
+                     end_rot=Mh.to_3x3(), twist_share=P.get('twist_share', 0.5))
+            tw = wrist_twist(s_)
+            if best is None or tw < best[0]:
+                best = (tw, roll, Mh, thumb, palm_up)
+        assert best, 'no grip roll meets the intent for ' + s_
+        tw, roll, Mh, thumb, palm_up = best
+        targets[s_] = Mh
         two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, Mh.translation, Vector(P['pole_' + s_]),
                  end_rot=Mh.to_3x3(), twist_share=P.get('twist_share', 0.5))
-        tw = wrist_twist(s_)
-        if best is None or tw < best[0]:
-            best = (tw, roll, Mh, thumb, palm_up)
-    assert best, 'no grip roll meets the intent for ' + s_
-    tw, roll, Mh, thumb, palm_up = best
-    targets[s_] = Mh
-    two_bone('upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_, Mh.translation, Vector(P['pole_' + s_]),
-             end_rot=Mh.to_3x3(), twist_share=P.get('twist_share', 0.5))
-    print('GRIP', s_, 'roll %d twist %.0f thumb_to_blade %.2f palm_up %.2f' % (roll, tw, thumb, palm_up), flush=True)
+        print('GRIP', s_, 'roll %d twist %.0f thumb_to_blade %.2f palm_up %.2f' % (roll, tw, thumb, palm_up), flush=True)
 empties = {}
 for s_ in 'lr':
     e = bpy.data.objects.new('grip_' + s_, None); scene.collection.objects.link(e); e.matrix_world = targets[s_]; empties[s_] = e
@@ -248,7 +625,9 @@ def ang(a, b):
     return math.degrees(a.angle(b))
 
 
-report = {'tag': tag, 'params': P}
+report = {'tag': tag, 'params': P, 'wrist': WRIST}
+for s_ in 'lr':
+    print('REST_PALM', s_, [round(c, 2) for c in ((W @ rig.data.bones['hand_' + s_].matrix_local).to_3x3().normalized() @ HAX[s_][2])], flush=True)
 REST = {n: rig.data.bones[n].matrix_local.to_3x3() for n in ('lowerarm_l', 'hand_l', 'lowerarm_r', 'hand_r')}
 for s_ in 'lr':
     h = heads(['upperarm_' + s_, 'lowerarm_' + s_, 'hand_' + s_])
