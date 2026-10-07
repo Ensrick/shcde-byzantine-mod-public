@@ -62,3 +62,18 @@ phase: FUN_180196D30 is hurt audio, not damage. Animation timing and melee DPS
 are separate. Fire Siphoner custom attack sounds are withdrawn; leave them
 absent until the user explicitly reopens the issue. Do not substitute a cooldown,
 random gate, kill-only cue or another sound implementation for that removal.
+
+Project delivery tracking (author, 2026-10-07): track the confirmed project
+scope and unit completion as work items, not only defect reports. Before work,
+read the subject's parent and child items in `PROJECT_WORK_ITEMS.json` or the
+project-delivery section of `ISSUES.md`, then its linked current approval,
+checklist and installation records. Preserve existing source approvals.
+When your owned part changes approval, export, installation, rejection or live
+acceptance state, update only its work items and evidence; run
+`python tools/project_work_items.py --render` and then run the script without
+arguments to validate references, dependencies and completion. Shared items are
+row-owned: never reseed the entire board or reset another session's statuses.
+A fully completed unit requires its required parts and the author's acceptance
+of the current in-game version. An installed or 3D-approved part is credited at
+that stage; failed game integration remains open. Later/separate scope does not
+become part of the current eight-unit roster without the author's direction.
