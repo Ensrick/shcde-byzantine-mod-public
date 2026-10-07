@@ -1,0 +1,725 @@
+{
+  "blend": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\victory_head_r53\\_work\\Border_Rider_Mounted_Lance_Salute_Head_R53_DRAFT.blend",
+  "sha256": "949f1c2a92fed5f7afe687dce15b2fe47768694c4daf9aef2ac5b83dae90e516",
+  "rig": "Shared_Humanoid_CC0_Rig",
+  "action": "Border_Rider_Mounted_Lance_Salute_Head_R53_DRAFT",
+  "frame_start": 1,
+  "frame_end": 97,
+  "fps": 24,
+  "fps_base": 1.0,
+  "chest_first": [
+    [
+      0.9999991059303284,
+      -0.0010894999140873551,
+      0.0008284474024549127,
+      -6.525689968839288e-05
+    ],
+    [
+      0.0009032230009324849,
+      0.0705258771777153,
+      -0.9975100755691528,
+      -0.3139495849609375
+    ],
+    [
+      0.0010283588198944926,
+      0.9975094199180603,
+      0.07052651792764664,
+      1.841234564781189
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "chest_last": [
+    [
+      0.9999991059303284,
+      -0.0010894999140873551,
+      0.0008284474024549127,
+      -6.525689968839288e-05
+    ],
+    [
+      0.0009032230009324849,
+      0.0705258771777153,
+      -0.9975100755691528,
+      -0.3139495849609375
+    ],
+    [
+      0.0010283588198944926,
+      0.9975094199180603,
+      0.07052651792764664,
+      1.841234564781189
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "needed": {
+    "Warrior_Part_Upper": true,
+    "Warrior_Part_Upper_R44_Live": true,
+    "Male_Peasant_Arms": true,
+    "BR_Spear": true,
+    "BR_Quiver": true,
+    "Kenchoo_Body_CC0_Gaits_PROOF": true,
+    "shield_parts": [
+      "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+      "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+      "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009"
+    ]
+  },
+  "actions": [
+    "Border_Rider_Mounted_Lance_Salute_Head_R53_DRAFT",
+    "Border_Rider_Mounted_Lance_Salute_R52_DRAFT",
+    "Border_Rider_Straight_Low_Second_Jab_R47_REVIEW",
+    "Byzantine_Spear_Guard_Idle",
+    "Byzantine_Spear_Underarm_Thrust",
+    "Byzantine_Walk_Carry",
+    "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+    "Idle_Loop_Shared_Retargeted",
+    "Idle_Loop_Shared_Soldier",
+    "Idle_Loop_Shared_Upright",
+    "Walk_Loop_Shared_Retargeted",
+    "Walk_Loop_Shared_Upright"
+  ],
+  "meshes": [
+    {
+      "name": "BR_Bow",
+      "render": true,
+      "viewport": true,
+      "vertices": 8586,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "hand_l",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Bow_Case",
+      "render": false,
+      "viewport": true,
+      "vertices": 16,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "pelvis",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Chi_Rho_Shield_Arm",
+      "render": false,
+      "viewport": true,
+      "vertices": 1353,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "lowerarm_l",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Chi_Rho_Shield_Saddle",
+      "render": false,
+      "viewport": true,
+      "vertices": 1353,
+      "parent": "AnimalArmature",
+      "parent_bone": "Torso2",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Death_Arrow",
+      "render": false,
+      "viewport": true,
+      "vertices": 48,
+      "parent": "Review_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Felt_Cap",
+      "render": false,
+      "viewport": true,
+      "vertices": 37,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "Head",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Quiver",
+      "render": true,
+      "viewport": true,
+      "vertices": 2354,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "pelvis",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_R30_Fitted_Harness",
+      "render": true,
+      "viewport": true,
+      "vertices": 3536,
+      "parent": "AnimalArmature",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_R30_Reins",
+      "render": true,
+      "viewport": true,
+      "vertices": 716,
+      "parent": "Review_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_R31_Rear_Saddle_Connections",
+      "render": true,
+      "viewport": true,
+      "vertices": 200,
+      "parent": "Review_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Reins",
+      "render": false,
+      "viewport": true,
+      "vertices": 0,
+      "parent": "Review_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Spear",
+      "render": true,
+      "viewport": true,
+      "vertices": 56,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "hand_r",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Spear_Strap",
+      "render": false,
+      "viewport": true,
+      "vertices": 32,
+      "parent": "Review_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "BR_Tack",
+      "render": true,
+      "viewport": true,
+      "vertices": 2936,
+      "parent": "AnimalArmature",
+      "parent_bone": "Torso2",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Fitted_Helmet",
+      "render": false,
+      "viewport": true,
+      "vertices": 806,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "Head",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Left_Forearm_Shield",
+      "render": false,
+      "viewport": true,
+      "vertices": 1258,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "lowerarm_l",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "render": false,
+      "viewport": true,
+      "vertices": 24,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Mail_Gorget",
+      "render": false,
+      "viewport": true,
+      "vertices": 68,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_L",
+      "render": false,
+      "viewport": true,
+      "vertices": 144,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_R",
+      "render": false,
+      "viewport": true,
+      "vertices": 144,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE",
+        "SOLIDIFY",
+        "SUBSURF"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Quilted_Cuirass",
+      "render": false,
+      "viewport": true,
+      "vertices": 912,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Byzantine_Right_Hand_Spear",
+      "render": false,
+      "viewport": true,
+      "vertices": 179,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "hand_r",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "CC0_Eyebrows",
+      "render": false,
+      "viewport": true,
+      "vertices": 646,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "CC0_Eyes",
+      "render": false,
+      "viewport": true,
+      "vertices": 556,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "CC0_Head_Only",
+      "render": false,
+      "viewport": true,
+      "vertices": 1603,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Ground",
+      "render": false,
+      "viewport": true,
+      "vertices": 4,
+      "parent": null,
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "render": true,
+      "viewport": true,
+      "vertices": 7422,
+      "parent": "Horse_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "render": true,
+      "viewport": true,
+      "vertices": 553,
+      "parent": "Horse_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "render": true,
+      "viewport": true,
+      "vertices": 553,
+      "parent": "Horse_Turntable",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Male_Peasant_Arms",
+      "render": true,
+      "viewport": true,
+      "vertices": 3315,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE",
+        "MASK"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Male_Peasant_Body",
+      "render": false,
+      "viewport": true,
+      "vertices": 2932,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Male_Peasant_Feet",
+      "render": false,
+      "viewport": true,
+      "vertices": 1878,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Male_Peasant_Legs",
+      "render": false,
+      "viewport": true,
+      "vertices": 656,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+      "render": true,
+      "viewport": true,
+      "vertices": 77,
+      "parent": "BR_Sentinel_Shield_chi_rho",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+      "render": true,
+      "viewport": true,
+      "vertices": 211,
+      "parent": "BR_Sentinel_Shield_chi_rho",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+      "render": true,
+      "viewport": true,
+      "vertices": 195,
+      "parent": "BR_Sentinel_Shield_chi_rho",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Shared_Humanoid_Rectangular_Buckle",
+      "render": true,
+      "viewport": true,
+      "vertices": 88,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Shield_Band_lower_Rivet",
+      "render": false,
+      "viewport": true,
+      "vertices": 62,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Shield_Band_upper_Rivet",
+      "render": false,
+      "viewport": true,
+      "vertices": 62,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Shield_Leather_Forearm_Band",
+      "render": false,
+      "viewport": true,
+      "vertices": 532,
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Bow_String",
+      "render": true,
+      "viewport": true,
+      "vertices": 48,
+      "parent": "BR_Bow",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Outfit",
+      "render": false,
+      "viewport": true,
+      "vertices": 8424,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Outfit_Draped",
+      "render": false,
+      "viewport": true,
+      "vertices": 8424,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Leg_L",
+      "render": false,
+      "viewport": true,
+      "vertices": 395,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Leg_L_R44_Live",
+      "render": true,
+      "viewport": true,
+      "vertices": 395,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Leg_R",
+      "render": false,
+      "viewport": true,
+      "vertices": 395,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Leg_R_R44_Live",
+      "render": true,
+      "viewport": true,
+      "vertices": 395,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Skirt_L",
+      "render": false,
+      "viewport": true,
+      "vertices": 415,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Skirt_L_R44_Live",
+      "render": true,
+      "viewport": true,
+      "vertices": 415,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Skirt_R",
+      "render": false,
+      "viewport": true,
+      "vertices": 414,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Skirt_R_R44_Live",
+      "render": true,
+      "viewport": true,
+      "vertices": 414,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Upper",
+      "render": false,
+      "viewport": true,
+      "vertices": 6885,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [],
+      "shape_keys": false
+    },
+    {
+      "name": "Warrior_Part_Upper_R44_Live",
+      "render": true,
+      "viewport": true,
+      "vertices": 6885,
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "parent_bone": "",
+      "animated": false,
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "shape_keys": false
+    }
+  ]
+}

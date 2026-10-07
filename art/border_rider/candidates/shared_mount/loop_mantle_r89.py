@@ -16,7 +16,7 @@ def main():
     assert recipe.sha(bpy.data.filepath)==source['candidate_sha256']
     raw_path=Path(source['native_samples']);assert recipe.sha(raw_path)==source['native_samples_sha256']
     raw=np.load(raw_path)['world'];start,end=source['start'],source['end']
-    N=recipe.COUNT
+    N=recipe.COUNT=source.get('cycle_samples',recipe.COUNT)
     if LOOP_CYCLE is not None:start=91+N*LOOP_CYCLE;end=start+N
     current=raw[start-1:end];previous=raw[start-N-1:end-N]
     assert current.shape==previous.shape==(N+1,735,3)

@@ -15,6 +15,12 @@ EXTRA_COLLIDERS=None
 # Optional per-collider outer thickness by name fragment (R95: the round shield
 # 'VikingShiel' 0.02 m keeps the cape off its inner face). Empty = 0.004 for all.
 COLLISION_THICKNESS={}
+# The R60 slung-spear allowance applies to bow actions only; lance-in-hand
+# actions (R112+: cheer, thrusts, deaths) set this False.
+SPEAR_CARRY=True
+# Pre-physics input-fit limit. 0.09 m for the bow actions; a lance action whose
+# first pose draws an arm back (R112 cheer) may need the cape draped further out.
+FIT_LIMIT_M=.09
 
 def rigid(a,b):
     ac=a.mean(axis=0);bc=b.mean(axis=0);u,d,vt=np.linalg.svd((a-ac).T@(b-bc))
@@ -130,7 +136,7 @@ def main():
     # R60 already required this carry-only allowance for the mantle. Restore
     # it in the current shot capture; do not change an active melee palm mount.
     spear=next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and o.get('source_object')=='BR_Spear')
-    carry_offset=Vector(donor['slung_spear_display_offset_m'])
+    carry_offset=Vector(donor['slung_spear_display_offset_m']) if SPEAR_CARRY else Vector((0,0,0))
     for key,m in zip(spear.data.shape_keys.key_blocks,transforms):
         shift=(m@delta).to_3x3()@carry_offset
         key.data.foreach_set('co',np.array([tuple(v.co+shift) for v in key.data],dtype=np.float32).ravel())
@@ -164,7 +170,8 @@ def main():
         input='R60 native cut with widened front opening below the sewn neckline; unfurled back hem')
     (OUT/'saved_segmented_input_fit.json').write_text(json.dumps(fit,indent=2))
     print('## R89 saved input fit',fit,flush=True)
-    assert fit['maximum_pattern_fit_m']<.09 and fit['maximum_neckline_fit_m']<.05,fit
+    fit['limit_m']=FIT_LIMIT_M
+    assert fit['maximum_pattern_fit_m']<FIT_LIMIT_M and fit['maximum_neckline_fit_m']<.05,fit
     for key,m in zip(cape.data.shape_keys.key_blocks,transforms):
         key.data.foreach_set('co',np.array([tuple(m@Vector(v)) for v in fitted],dtype=np.float32).ravel())
     cape.data.vertices.foreach_set('co',fitted.ravel());cape.data.update();scene.frame_set(0);scene.frame_set(1)
@@ -176,7 +183,7 @@ def main():
     cc=cloth.collision_settings;cc.use_collision=True;cc.collection=collection;cc.distance_min=.007
     cc.collision_quality=6;cc.friction=.15;cc.use_self_collision=True;cc.self_distance_min=.004
     # N samples per motion cycle: 120 for the 4 s actions, recipe.COUNT for longer ones (R111 idle).
-    N=recipe.COUNT
+    N=recipe.COUNT=old.get('cycle_samples',recipe.COUNT)
     cycles=6;end=91 if mode=='probe' else 91+cycles*N;scene.frame_start=1;scene.frame_end=end
     if mode!='probe':
         # Repeat the exact existing native actor samples and visibility events;

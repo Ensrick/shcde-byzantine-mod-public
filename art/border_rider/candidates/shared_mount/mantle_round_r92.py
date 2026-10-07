@@ -47,6 +47,9 @@ def main():
         # Longer cycles (R111 idle: 320 samples) set COUNT on the adapter.
         recipe.COUNT=getattr(aim,'COUNT',recipe.COUNT)
     # run_cape_action.ps1 sets BR_SHIELD_CLEARANCE (R95+): extra room off the round shield.
+    # BR_SPEAR_IN_HAND=1 (lance actions): no slung-spear carry allowance.
+    if os.environ.get('BR_SPEAR_IN_HAND')=='1':refit.SPEAR_CARRY=False
+    if os.environ.get('BR_FIT_LIMIT'):refit.FIT_LIMIT_M=float(os.environ['BR_FIT_LIMIT'])
     if os.environ.get('BR_SHIELD_CLEARANCE'):refit.COLLISION_THICKNESS={'VikingShiel':float(os.environ['BR_SHIELD_CLEARANCE'])}
     redirect()
     if stage=='capture':
