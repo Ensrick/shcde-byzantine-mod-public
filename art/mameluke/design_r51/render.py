@@ -55,6 +55,7 @@ else:
     loop = np.load(W / f'native_physics_loop{SUFFIX}.npz')
     OUT = W / f'review{SUFFIX}' if SUFFIX else W; RECEIPT = HERE / f'review_receipt{SUFFIX}.json'
 if 'tag' in ARGS: RECEIPT = RECEIPT.with_name(RECEIPT.stem + '_' + ARGS['tag'] + '.json')
+if 'outdir' in ARGS: OUT = W / ARGS['outdir']                  # e.g. review_r51h
 # fix_bindings=1 re-points R50's hidden gear dependencies to the scene horse/rider (mameluke_scene.fix_bindings).
 # Default on for nolegs; off for the earlier modes, whose 'before' stills show R50 as rendered.
 FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g') else '0') == '1'
@@ -191,6 +192,9 @@ def state(after):
     m['enforce']()
 
 
+TAIL = {}                                                     # R51h: rigged tail pieces {name: (copy, positions (32,n,3))}
+
+
 def set_barding(position):
     """position in gallop phases [0, 32); linear between closed-loop samples (R53 preview uses LINEAR shape keys)."""
     i = int(math.floor(position)) % 32; u = position - math.floor(position)
@@ -206,6 +210,8 @@ def set_barding(position):
                 off = normal * .002; v.extend([p + off, r + off, r + inside * .018 + off, p + inside * .018 + off])
             trim.data.vertices.foreach_set('co', np.array(v).ravel()); trim.data.update()
     if STIRRUPS == 'rehang': stirrup_update()
+    for nm, (cp, TP) in TAIL.items():
+        tq = (1 - u) * TP[i % 32] + u * TP[(i + 1) % 32]; cp.data.vertices.foreach_set('co', tq.ravel()); cp.data.update()
     bpy.context.view_layer.update()
 
 
@@ -511,6 +517,69 @@ if 'closeups' in MODES:
     for s, d in (('l', (-1, .2, -.1)), ('r', (1, .2, -.1))):
         VIEWS['foot_' + s] = (rig.matrix_world @ rig.pose.bones['ball_' + s].head + Vector((0, 0, .12)), d, .8)
         shoot(OUT / 'stills' / f'foot_stirrup_{s}_p00.png', 'foot_' + s, 640)
+# ---- R51h: identify and rig the resting tail pieces ---------------------------------------------------------------
+TAIL_NAMES = ['Cataphract_R13_Upper_Tail_Lamellar_Closure', 'Cataphract_R13_Arched_Tail_Opening_Leather', 'Cataphract_R12_Leather_Tail_Parting_Edges']
+RPH = int(ARGS.get('rump_phase', '25'))
+if 'rumpobjects' in MODES:
+    # (1) which piece fills the creased right-rear rump (x < -0.05, y 0.35-0.80, z 0.95-1.45) at the review phase
+    state(True); m['pose'](RPH * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(RPH)
+    counts = {}
+    for nm in TAIL_NAMES:
+        q = surface(by[nm])[0]
+        counts[nm] = int(((q[:, 0] < -.05) & (q[:, 1] > .35) & (q[:, 1] < .8) & (q[:, 2] > .95) & (q[:, 2] < 1.45)).sum())
+    q = surface(garments[ARMOR[1]])[0]
+    counts['R7 (R51f physics hind, rendered)'] = int(((q[:, 0] < -.05) & (q[:, 1] > .35) & (q[:, 1] < .8) & (q[:, 2] > .95) & (q[:, 2] < 1.45)).sum())
+    report['rump_region_vertex_counts'] = counts; print('## rump right-rear region vertex counts', json.dumps(counts), flush=True)
+    cols = {TAIL_NAMES[0]: (.9, .1, .8), TAIL_NAMES[1]: (.1, .85, .9), TAIL_NAMES[2]: (.2, .9, .2)}; saved = {}
+    for nm, rgb in cols.items():
+        ob = by[nm]; mt = bpy.data.materials.new('R51h_' + nm[-12:]); mt.use_nodes = True; bs = mt.node_tree.nodes['Principled BSDF']
+        bs.inputs['Base Color'].default_value = (*rgb, 1); bs.inputs['Emission Color'].default_value = (*rgb, 1); bs.inputs['Emission Strength'].default_value = .6
+        saved[nm] = [(s.link, s.material) for s in ob.material_slots]
+        for s in ob.material_slots: s.link = 'OBJECT'; s.material = mt
+    VIEWS['rump'] = (Vector((0., .55, 1.15)), (-.55, -.7, -.45), 1.3)
+    shoot(OUT / 'stills' / f'rump_objects_r51f_p{RPH:02d}.png', 'rump', 640)
+    for nm, sl in saved.items():
+        for s, (lk, mt) in zip(by[nm].material_slots, sl): s.link = lk; s.material = mt
+if 'tailrig' in MODES:
+    # (2) the R51f resting treatment for exactly these pieces: rigid_barding rig to the galloping body (legs excluded),
+    # rest tangent capped 15 mm; each vertex keeps its own rest offset as a constant (>= 32 mm) so the pieces stay on R7.
+    import rigid_partition as rp
+    hw = np.load(W / 'horse_weights.npz'); legs = (hw['lower_leg'] + hw['upper_leg']) > .5
+    bfaces = json.loads((W / 'capture_topology.json').read_text())['collider_faces']['Horse']; bph = capture['collider_Horse']
+    m['pose'](0., 'riding', upper_t=UPPER_T); bpy.context.view_layer.update(); tail_report = {}
+    for nm in TAIL_NAMES:
+        ob = by[nm]; sol = [x for x in ob.modifiers if x.type == 'SOLIDIFY']; vis = [(x, x.show_viewport) for x in sol]
+        for x in sol: x.show_viewport = False
+        dg = bpy.context.evaluated_depsgraph_get(); e = ob.evaluated_get(dg)
+        me = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg); me.transform(e.matrix_world)
+        for x, v in vis: x.show_viewport = v
+        ref = np.array([list(v.co) for v in me.vertices])
+        sd = rp.signed_depths(ref, bph[0], bfaces, legs)
+        extra = np.maximum(sd - .032, 0.)
+        r = rp.rigid_barding(ref, bph, bfaces, legs, 0, .032, 10., None, np.ones(len(ref), bool), keep_tangent=.015, extra_offset=extra)
+        TP = r['positions']; cp = bpy.data.objects.new(nm + '_R51h_Rigged', me); scene.collection.objects.link(cp)
+        for i, s in enumerate(ob.material_slots):
+            if i < len(cp.material_slots): cp.material_slots[i].link = 'DATA'; cp.material_slots[i].material = s.material
+        for x in sol:
+            so = cp.modifiers.new(x.name, 'SOLIDIFY'); so.thickness = x.thickness; so.offset = x.offset; so.use_rim = x.use_rim; so.use_even_offset = x.use_even_offset
+        inside = [int((rp.signed_depths(TP[k], bph[k], bfaces) < 0).sum()) for k in range(32)]
+        tail_report[nm] = {'vertices': len(ref), 'rest_inside_vertices': int((sd < 0).sum()), 'rest_offset_mm': [float(sd.min() * 1000), float(sd.max() * 1000)],
+                           'inside_per_phase_after': inside}
+        TAIL[nm] = (cp, TP); m['extra_hidden'].add(ob); cp.hide_render = False
+        print('## tail rig', nm, json.dumps({k: v for k, v in tail_report[nm].items() if k != 'inside_per_phase_after'}), 'inside after max', max(inside), flush=True)
+    report['tail_rig'] = tail_report
+    _state0 = state
+
+
+    def state(after):                                            # keep the rigged tail copies in the 'after' state
+        _state0(after)
+        for nm, (cp, _) in TAIL.items(): cp.hide_render = not after
+        if after: m['extra_hidden'].update(by[nm] for nm in TAIL); m['enforce']()
+    state(True)
+    for v, d in (('rump', (Vector((0., .55, 1.15)), (-.55, -.7, -.45), 1.3)), ('side', VIEWS['side'])):
+        VIEWS[v] = d; m['pose'](RPH * .8 / 32, 'riding', upper_t=UPPER_T); set_barding(RPH)
+        shoot(OUT / 'stills' / f'{v}_r51h_p{RPH:02d}.png', v, 640)
+
 # ---- R51d: colour-coded partition still, and tail-root / cantle close-ups ----------------------------------------
 SHELL = {'tailroot': ((.035, .54, 1.14), 23), 'cantle': ((.045, .13, 1.31), 17)}     # R51c fitted-shell dips (phase)
 if 'shellstill' in MODES:

@@ -380,3 +380,20 @@ its phase-0 fitted pose, with a 60 mm smoothstep band back to the baked pin traj
 
 Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51g/`mameluke_r51g_rump_partition_r51f_r51g.png`
 (partition | R51f | R51g, rump rear three-quarter, phase 25).
+
+## 13. R51h: which piece is the creased rump, and the tail pieces rigged (time-boxed, no bake)
+
+Gallop-scene check at the review view/phase (`render.py cache=r51f,modes=rumpobjects`, `review_receipt_r51f_r51h.json`).
+**Correction to section 12:** in the gallop scene the creased right-rear rump region (x < -0.05, y 0.35-0.80, z
+0.95-1.45, phase 25) holds 981 rendered R7 (R51f hind) points, 132 `Cataphract_R12_Leather_Tail_Parting_Edges`
+vertices, and 0 of either R13 piece. The colour-coded still shows the crumpled area is R7 itself. The tail pieces only
+line the tail opening. Section 12's attribution came from rest-pose data in the R42 scene and was wrong.
+
+Rigging the three tail pieces with the R51f resting treatment (`modes=tailrig`: `rigid_barding` to the galloping body,
+legs excluded, capped tangent, each vertex's own rest offset kept constant, at least 32 mm) does not work:
+- R12 parting edges hang up to 316 mm off the body. 111 of them end up inside the body at some phase, and they render
+  mangled.
+- The R13 closure has 5 vertices inside, the same as its raw skinning; the R13 arch has 0.
+
+Not adopted; R51f stays the base. Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51h/
+`mameluke_r51h_rump_objects_r51f_r51h.png` (colour-coded | R51f | R51h) and `stills/side_r51h_p25.png`.

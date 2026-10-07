@@ -1,0 +1,442 @@
+{
+ "variant": "lance",
+ "cache": "r51f",
+ "form": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "boundary_edges": 140,
+   "leather_edges_below_z": 124,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "boundary_edges": 276,
+   "leather_edges_below_z": 170,
+   "z_limit_m": 1.18,
+   "hem_material_effective": "Mameluke_Horse_Armor_Gold_Edging_R15",
+   "hem_material_data": "Cataphract_R10_Rider_Matching_Hem_Leather"
+  }
+ },
+ "old_trims_hidden": [
+  "Cataphract_R10_Hind_Leather_Hem",
+  "Cataphract_R15_Open_Front_Seam_Leather",
+  "Cataphract_R15_Split_Front_Leather_Hem"
+ ],
+ "material_bindings": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "source_effective": [
+    {
+     "link": "OBJECT",
+     "material": "R35_Ruddy_gold_Mameluke_Helmet_Metal_Cataphract_Varangian_Steel"
+    }
+   ],
+   "uv_maps": [
+    "Fitted_armor_lamellae"
+   ]
+  }
+ },
+ "leg_vertices": 4482,
+ "leg_triangles": 7838,
+ "checks": [],
+ "total_leg_contacts": 0,
+ "opening": {
+  "slit_pairs": [
+   [
+    505,
+    534
+   ],
+   [
+    480,
+    533
+   ],
+   [
+    455,
+    532
+   ],
+   [
+    430,
+    531
+   ],
+   [
+    405,
+    530
+   ],
+   [
+    380,
+    529
+   ],
+   [
+    355,
+    528
+   ],
+   [
+    330,
+    527
+   ],
+   [
+    305,
+    526
+   ],
+   [
+    280,
+    525
+   ],
+   [
+    255,
+    524
+   ],
+   [
+    230,
+    523
+   ],
+   [
+    205,
+    522
+   ],
+   [
+    180,
+    521
+   ],
+   [
+    155,
+    520
+   ],
+   [
+    130,
+    519
+   ],
+   [
+    106,
+    518
+   ]
+  ],
+  "slit_pair_count": 17,
+  "rest_gap_mm": 4.999999152488361,
+  "after_hem_opening_mm_per_phase": [
+   19.2,
+   11.3,
+   16.6,
+   17.9,
+   22.8,
+   26.3,
+   31.6,
+   78.3,
+   113.6,
+   131.9,
+   146.4,
+   154.4,
+   187.6,
+   215.2,
+   221.7,
+   241.2,
+   242.0,
+   253.2,
+   225.5,
+   222.3,
+   217.0,
+   217.7,
+   236.0,
+   251.2,
+   213.5,
+   215.0,
+   218.0,
+   215.6,
+   213.1,
+   162.7,
+   61.2,
+   38.8
+  ],
+  "after_max_opening_any_pair_mm_per_phase": [
+   19.3,
+   18.7,
+   16.7,
+   22.4,
+   24.2,
+   26.5,
+   31.6,
+   78.3,
+   125.0,
+   170.1,
+   196.4,
+   198.0,
+   211.3,
+   228.5,
+   240.7,
+   255.8,
+   252.1,
+   253.2,
+   225.5,
+   222.3,
+   217.0,
+   217.7,
+   236.0,
+   251.2,
+   213.5,
+   215.0,
+   218.0,
+   215.6,
+   213.1,
+   162.7,
+   61.2,
+   38.8
+  ],
+  "before_r50_hem_opening_mm_per_phase": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "before_r50_max_opening_any_pair_mm": 4.999995524894991,
+  "widest_phase_by_hem": 17,
+  "widest_hem_opening_mm": 253.23062237077144,
+  "widest_any_pair_mm": 255.8248507922823,
+  "widest_any_pair_phase": 15
+ },
+ "upper_t_for_checks": 0.0,
+ "bindings_fixed": [
+  {
+   "object": "Kenchoo_Barding_Collider",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "Horse_Turntable.001",
+   "parent_after": "Horse_Turntable",
+   "parent_world_matrix_change": 0.0
+  },
+  {
+   "object": "Cataphract_R15_Unthickened_Front_Driver",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "AnimalArmature.001",
+   "parent_after": "AnimalArmature",
+   "parent_world_matrix_change": 0.0
+  },
+  {
+   "object": "Kenchoo_Body_CC0_Gaits_PROOF.001",
+   "armature_before": [
+    "AnimalArmature.001"
+   ],
+   "armature_after": [
+    "AnimalArmature"
+   ],
+   "parent_before": "Horse_Turntable.001",
+   "parent_after": "Horse_Turntable",
+   "parent_world_matrix_change": 0.0
+  }
+ ],
+ "binding_check": {
+  "phase": 8,
+  "barding_collider": "Kenchoo_Barding_Collider",
+  "collider_vs_horse_body_max_mm": 0.0,
+  "front_driver": "Cataphract_R15_Unthickened_Front_Driver",
+  "driver_vs_R6_without_solidify_max_mm": 0.0
+ },
+ "boot_mesh": null,
+ "boot_inside_vertex_phase_sum": {
+  "R6_l": 0,
+  "R6_r": 0,
+  "R7_l": 0,
+  "R7_r": 0
+ },
+ "boot_max_depth_mm": {
+  "R6_l": 0.0,
+  "R6_r": 0.0,
+  "R7_l": 0.0,
+  "R7_r": 0.0
+ },
+ "boot_inside_per_phase": [],
+ "worst_boot_phase": 0,
+ "boots": [],
+ "leg_gate": [],
+ "leg_gate_pass": true,
+ "worst_leg_phase": {
+  "phase": 0
+ },
+ "stirrups": "rehang",
+ "rigid_gate": null,
+ "frames": {
+  "stills\\rump_objects_r51f_p25.png": "b1eb6ac88a296e8dcb993fcab81b4aefd7e1bef8b67f8f05ebf8b74f64d881e3",
+  "stills\\rump_r51h_p25.png": "81a6df10ed06f2ea89f8b75261a96c82ccf21663fb3b0c06d20671adca65d1f1",
+  "stills\\side_r51h_p25.png": "e440d4ba67d8bacbc9ec1ff3795f661f14c2f0da1face9fa3d261384c3d7e699"
+ },
+ "rump_region_vertex_counts": {
+  "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0,
+  "Cataphract_R13_Arched_Tail_Opening_Leather": 0,
+  "Cataphract_R12_Leather_Tail_Parting_Edges": 132,
+  "R7 (R51f physics hind, rendered)": 981
+ },
+ "tail_rig": {
+  "Cataphract_R13_Upper_Tail_Lamellar_Closure": {
+   "vertices": 1330,
+   "rest_inside_vertices": 5,
+   "rest_offset_mm": [
+    -26.223418634132052,
+    52.586386508117656
+   ],
+   "inside_per_phase_after": [
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "Cataphract_R13_Arched_Tail_Opening_Leather": {
+   "vertices": 295,
+   "rest_inside_vertices": 0,
+   "rest_offset_mm": [
+    19.386939795922103,
+    58.053476764985575
+   ],
+   "inside_per_phase_after": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "Cataphract_R12_Leather_Tail_Parting_Edges": {
+   "vertices": 532,
+   "rest_inside_vertices": 0,
+   "rest_offset_mm": [
+    19.755623804655357,
+    316.32316829756917
+   ],
+   "inside_per_phase_after": [
+    111,
+    70,
+    65,
+    62,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    16,
+    26,
+    35,
+    58,
+    62,
+    57,
+    57,
+    49,
+    103
+   ]
+  }
+ }
+}
