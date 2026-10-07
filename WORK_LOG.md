@@ -234,3 +234,5 @@ kill substitution; four downloaded strike masters identified for review.
 794 actual-runtime fixture and 3,154 roster checks pass; 336 rendered sweep
 frames pass source/pose/mask checks; 15,064 PPU ratios checked. Deployment is
 recorded separately after production checks. No game launch or desktop control.
+
+| Sol 2026-10-07 | Border Rider straight rear draw R124 | art/border_rider/candidates/shared_mount/*r124*, review/rear_draw_r124/, review/cape_rear_draw_r124/, own current/checklist/design rows | PROPOSED; complete medium before/after and multi-angle native review; original fist/guards/model/materials preserved, 97 native poses and61 cased-bow poses checked; cape armor278 residual disclosed. Other heights queued, no export/install |

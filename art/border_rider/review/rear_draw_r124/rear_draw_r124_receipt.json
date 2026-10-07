@@ -1,0 +1,72 @@
+{
+  "id": "rear_draw_r124",
+  "source": "art/border_rider/review/cape_rear_draw_r124/_work/segmented/rear_loop_fit.blend",
+  "sha256": "4f7c2315cf6b64bfe20985c8ad74a603f95404771ba5684ae455884903813544",
+  "receipt": "art/border_rider/review/cape_rear_draw_r124/rear_loop_receipt.json",
+  "start": 391,
+  "end": 451,
+  "samples": 60,
+  "one_shot": false,
+  "candidate": "art/border_rider/review/rear_draw_r124/_work/rear_draw_r124_horse_cased_r122.blend",
+  "candidate_sha256": "cdb92f7d98735f652840bd8e99e35960e51e88c3e5923df66fb6d81e51ec02bd",
+  "donor_sha256": "0ac7e271d7114a93c65e4ef30d19688fd9120fa9308798212bb73300a1ebb4d5",
+  "donor_case_objects": [
+    "Mameluke_R38_Curved_Leather_Bow_Case",
+    "Mameluke_R38_Bow_Case_Rolled_Lip",
+    "Mameluke_R38_BR_Braced_Bowstring"
+  ],
+  "donor_mount_world": [
+    [
+      1.0,
+      -3.552713678800501e-15,
+      -2.842170943040401e-14,
+      0.4750000238418579
+    ],
+    [
+      -1.4210854715202004e-14,
+      0.5735763907432556,
+      0.8191520571708679,
+      0.14500004053115845
+    ],
+    [
+      -3.552713678800501e-15,
+      -0.8191520571708679,
+      0.5735763907432556,
+      1.3799998760223389
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "clearance_adaptation_rearward_m": 0.125,
+  "mount": "Exact native horse Torso2 bone, saddle suspension; independent of every rider bone",
+  "horse_anchor_bone": "AnimalArmature/Torso2",
+  "captured_horse_source_phase_max_error_m": 1.1920928955078125e-07,
+  "fresh_saved_mount_max_abs": 4.487699101218823e-10,
+  "fresh_saved_equipment_local_error": 0.0,
+  "protected_visible_meshes": 21,
+  "protected_frames": 61,
+  "protected_world_geometry_exact": true,
+  "hidden_rider_bows": [
+    "BR_Bow",
+    "BR_R89_Display_BR_Bow",
+    "BR_R89_Display_Warrior_Bow_String",
+    "Warrior_Bow_String"
+  ],
+  "added_objects": [
+    "BR_R122_Curved_Leather_Bow_Case",
+    "BR_R122_Bow_Case_Rolled_Lip",
+    "BR_R122_BR_Braced_Bowstring",
+    "BR_R122_Cased_Cavalry_Bow",
+    "BR_R122_Saddle_Suspension_1",
+    "BR_R122_Saddle_Suspension_2"
+  ],
+  "cloth": "Original complete cached cape exactly preserved; new case collision separately reviewed, not resimulated",
+  "pose_motion_changed": false,
+  "sprite_exported": false,
+  "installed": false,
+  "state": "PROPOSED"
+}

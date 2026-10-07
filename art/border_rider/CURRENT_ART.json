@@ -1,5 +1,17 @@
 {
   "date": "2026-10-07",
+  "rear_draw_r124": {
+    "review": "art/border_rider/review/rear_draw_r124/README.md",
+    "state": "PROPOSED complete medium rear draw; author review pending",
+    "active": false,
+    "candidate": "art/border_rider/review/rear_draw_r124/_work/rear_draw_r124_horse_cased_r122.blend",
+    "candidate_sha256": "cdb92f7d98735f652840bd8e99e35960e51e88c3e5923df66fb6d81e51ec02bd",
+    "native_receipt": "art/border_rider/review/rear_draw_r124/build_receipt.json",
+    "review_video": "art/border_rider/review/rear_draw_r124/rear_draw_r124_before_after.mp4",
+    "scope": "Medium only: original fist and guards; modest shoulder turn, straight rear draw and delivery. R123 sweep remains rejected. Other heights queued after review.",
+    "cape_residual_armor_triangle_pairs": 278,
+    "installed": false
+  },
   "current_melee_review_baseline": {
     "baseline_commit": "6398ec63",
     "state": "Restored pre-R123 review inputs; original thrust motion and R122 horse-mounted bow case retained",

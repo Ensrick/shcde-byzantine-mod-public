@@ -1,0 +1,38 @@
+{
+  "candidate": "art/border_rider/review/rear_draw_r124/_work/Border_Rider_Straight_Rear_Draw_R124.blend",
+  "candidate_sha256": "db1427cd08dcb94bea204e74269606e579783152191f48d2e64a78febde10758",
+  "source_sha256": "b400632c681fb8fe29114dd4a3f24d5f7ab72d75f505a635f146847b29ede9e6",
+  "original_meshes_preserved": 50,
+  "original_material_networks_preserved": 65,
+  "excluded_zero_user_donor_materials": {
+    "M_Joints": 0,
+    "M_Main": 0
+  },
+  "native_half_frame_samples": 97,
+  "direction_half_frame_samples": 97,
+  "max_joint_rotation_speed_deg_s": 548.5919968517732,
+  "loop_closure_deg": 0.0,
+  "max_fist_error_m": 6.966292858123779e-07,
+  "max_prop_matrix_error": 1.7881393432617188e-07,
+  "direction_summary": {
+    "pullback_added_m": 0.17678547650575638,
+    "stab_drop_m": 0.022480487823486328,
+    "forward_stroke_m": 0.7003617659211159,
+    "r46_forward_stroke_m": 0.5516324937343597,
+    "stroke_increase_percent": 26.961659053097243,
+    "maximum_grip_line_deviation_m": 0.045843177558895075,
+    "maximum_tip_line_deviation_m": 0.04771043011979439,
+    "minimum_pitch_deg": -0.689164188643997,
+    "maximum_pitch_deg": 0.2799747304159009,
+    "maximum_abs_yaw_deg": 0.40682108611767875,
+    "protected_bone_frame_comparisons": 3038,
+    "maximum_protected_bone_error": 0.0,
+    "maximum_single_spine_overlay_deg": 9.706578197443758,
+    "scope": "97 evaluated half-frame samples, original palm socket and shaft endpoint. Not a continuous-collision proof or visual approval."
+  },
+  "verifier_sha256": "3657aa492de1cc6128d0d4a4a4b484648c4e428f7f71d750ebb9b7bb52a81d30",
+  "sampled_proof_sha256": null,
+  "review_state": "PROPOSED",
+  "author_review": "pending",
+  "installed": false
+}

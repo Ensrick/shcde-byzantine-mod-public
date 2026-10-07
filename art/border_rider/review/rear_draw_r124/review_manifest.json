@@ -1,0 +1,56 @@
+{
+  "state": "PROPOSED",
+  "active_export_input": false,
+  "author_review": "pending",
+  "installed": false,
+  "candidate": "art/border_rider/review/rear_draw_r124/_work/rear_draw_r124_horse_cased_r122.blend",
+  "candidate_sha256": "cdb92f7d98735f652840bd8e99e35960e51e88c3e5923df66fb6d81e51ec02bd",
+  "native_candidate": "art/border_rider/review/rear_draw_r124/_work/Border_Rider_Straight_Rear_Draw_R124.blend",
+  "native_candidate_sha256": "db1427cd08dcb94bea204e74269606e579783152191f48d2e64a78febde10758",
+  "receipts": {
+    "art/border_rider/review/rear_draw_r124/arm_proof_frames.json": "c2b8a095b0158b2659dd352540a72b8360eec79eaaf4a53b84f1951a8c9278f7",
+    "art/border_rider/review/rear_draw_r124/build_receipt.json": "aa2dae2aec2c9759c0e61745db88253dcac22e41f103c3fe1bf27ad9bd1f8e53",
+    "art/border_rider/review/rear_draw_r124/comparison_frames.json": "58327a1fde393826b77bc54c8044879f85db52391ff604a036101b1b36fdd4bb",
+    "art/border_rider/review/rear_draw_r124/comparison_media.json": "2c19315b0c67fe58060cf55d8587d4fdae485769cb9d5d696597518010a148e1",
+    "art/border_rider/review/rear_draw_r124/inputs.json": "d0af6a0bd2d807fd07d9867eef9f900977f36dcc9e5e09acad21f5f0284a81b2",
+    "art/border_rider/review/rear_draw_r124/media_receipt.json": "4396b4a8292fe777addcc994adfb29bbd09710c1fe5812cad40eca01c519427a",
+    "art/border_rider/review/rear_draw_r124/proof_media.json": "25d0f42ee741ef1dd561be19815bc7efcd31f2b43b86a8a44c5706bebd66176e",
+    "art/border_rider/review/rear_draw_r124/rear_draw_r124_contacts.json": "b1fba6fd406bfd13b458818f052a221174e662aacff220a9fcdfa34887745b64",
+    "art/border_rider/review/rear_draw_r124/rear_draw_r124_receipt.json": "c170e6072a33a77f9afa8e81b0c3a14a3258f1517589cd23faaf6d8a81762752",
+    "art/border_rider/review/rear_draw_r124/rear_draw_r124_views.json": "ac455116cdc20c9c81d9cb2237498a743559c8b30dda0817fe7b8917e38364dd",
+    "art/border_rider/review/rear_draw_r124/saved_motion_audit.json": "afe8d2a8cd6c369b4eb23fc175009663aed4e9e9e0aa087185bd27c303424154",
+    "art/border_rider/review/cape_rear_draw_r124/loop_cycle_probe.json": "a501f4fa28ddd0ba13a437ab328c22697b8a4761586130d7f4d55cc5b85e2e51",
+    "art/border_rider/review/cape_rear_draw_r124/rear_loop_media_receipt.json": "91eba5d8bf24af0fa50fa4460d3fa47a47a890bef40350ad3ea7e9b0c59c82f9",
+    "art/border_rider/review/cape_rear_draw_r124/rear_loop_receipt.json": "04a9a3e37f64d9bc2e5ce61be6a715b600a50b1aef68875de98c176ab957bf64",
+    "art/border_rider/review/cape_rear_draw_r124/rear_loop_saved_audit.json": "e30286d8d060393533132124140aa68fb77f5b9441ec82c4caf98e1a2d2ddada",
+    "art/border_rider/review/cape_rear_draw_r124/rear_shot_capture_receipt.json": "e5536aa1320b79100bcaaf0ac8802a68258970aca16e3e0ee18e390d5363d675",
+    "art/border_rider/review/cape_rear_draw_r124/rear_shot_receipt.json": "80581b3d8aab26ab475924096105f79a16f9de3bc0bede374de6f912ce854ff2",
+    "art/border_rider/review/cape_rear_draw_r124/rear_shot_saved_audit.json": "0a5500ecdcf4a86ac545c710cb7331eddc406e8c5d50c26b32b8125af3a97e7d",
+    "art/border_rider/review/cape_rear_draw_r124/saved_segmented_input_fit.json": "738a21e7253dbe48369c843b94ff823fa622d8447f8a8499fb7db0bcd5da6c98"
+  },
+  "complete_action": true,
+  "protected_four_equipped_inputs_verified": true,
+  "limits": [
+    "Author visual approval pending",
+    "Cape/armor residual278 pairs",
+    "Other thrust heights still require deeper windups"
+  ],
+  "visual_review": {
+    "opened": [
+      "rear_draw_r124_windup_comparison.jpg",
+      "rear_draw_r124_delivery_comparison.jpg",
+      "rear_draw_r124_recovery_comparison.jpg",
+      "rear_draw_r124_right_weapon_side_cycle.jpg",
+      "rear_draw_r124_rear_right_cycle.jpg",
+      "rear_draw_r124_game_cycle.jpg",
+      "_work/proof/front/009.png",
+      "_work/proof/front_quarter/015.png",
+      "_work/proof/arm_unobstructed/009.png",
+      "_work/proof/arm_unobstructed/021.png"
+    ],
+    "observations": "Deeper rear draw with small torso preparation; shaft forward throughout, connected original fist; completed delivery/return. More cape folding remains subject to author review.",
+    "static_complete_phase_review": true,
+    "video_complete_decode": true,
+    "realtime_playback_claimed": false
+  }
+}

@@ -974,3 +974,37 @@ kill cues. Review both axe attacks and verify the approved stats; downloaded axe
 strike recordings may be considered separately. The approved R51/R53 source
 motions and existing balance values remain the authority. R67 native playback
 and live movement acceptance await the author's game review.
+
+
+## Border Rider straight rearward draw R124 (2026-10-07)
+
+Author: "pull back, rotate the shoulders a bit and really thrust from a position where he pulls back his right and all the way behind his waist"; R123 rejected and withdrawn. Correct the existing complete medium thrust first. Preserve forward aim, original fist, native joint guards, seated support, equipment and horse-mounted bow case. Obtain the deeper draw from connected shoulder and elbow motion, with a small distributed torso turn. No sideways sweep or separate alignment phase. Other thrust heights remain queued for the same treatment after review.
+
+
+### Hoplite dig R24 arm-driven lever and side toss (2026-10-07, Codex)
+
+State: **PROPOSED**, author review pending. R23 was rejected for squatting and
+insufficient arms. The requested sequence is right-arm shovel insertion, pull
+the upper handle down as a lever to lift dirt, and toss it to the side. R24 keeps
+both approved p14 complete grasps and fingers fixed, with the original wide hand
+stations and all source geometry, rests, lengths and anatomical limits.
+
+The right elbow extends about 63 degrees and advances 42 cm during insertion.
+The lower-hand fulcrum stays fixed during the lever: the upper handle drops 22 cm
+as the blade rises 15 cm, while additional hip drop stays 8 cm. Dirt loads, releases
+with the tool's actual velocity, lands stationary and hides before the source
+reset. Continuous total-twist unwrapping prevents half-twist forearm/hand flips.
+The saved complete 3.2 second action passes 385 full/half-frame mechanical samples;
+all 193 native frames receive scoped mesh contact checks. Coverage and retained
+contact limitations are pinned in art/hoplite/review/dig_lever_r24/manifest.json.
+The four-view GIF and unobstructed arm diagnostics are for author review; no new
+approved shared dig bank, sprite export or installation. B4 remains installed.
+
+### Sentinel in-game correction R67 — author, 2026-10-07
+
+Reduce the Sentinel's apparent size by 15% across every action and shield variant.
+It must WALK at Crossbowman speed. Restore the second melee attack and use axe
+kill cues. Review both axe attacks and verify the approved stats; downloaded axe
+strike recordings may be considered separately. The approved R51/R53 source
+motions and existing balance values remain the authority. R67 native playback
+and live movement acceptance await the author's game review.
