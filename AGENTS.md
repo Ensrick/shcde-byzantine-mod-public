@@ -77,3 +77,11 @@ A fully completed unit requires its required parts and the author's acceptance
 of the current in-game version. An installed or 3D-approved part is credited at
 that stage; failed game integration remains open. Later/separate scope does not
 become part of the current eight-unit roster without the author's direction.
+
+GitHub work-item publication: see `tools/GITHUB_WORK_ITEMS.md`. The connected
+integration's 403 does not establish that the account cannot publish. For
+authorized issue work, use the authenticated `gh` route through
+`tools/github_work_items.py`: read-only plan, explicit publish, final readback
+and receipt. Preserve remote manual notes and owned local statuses; reconcile
+remote edits instead of forcing an overwrite. This route does not authorize a
+tester release or uploading source/assets to the public builds repository.

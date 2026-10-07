@@ -5,6 +5,8 @@
 
 Reviewed 2026-10-07. Confirmed unit, system and companion scope organized as parent deliverables and reviewable child work items. This reconciliation credits existing approvals without pretending all older status prose is current.
 
+GitHub mirror: [scope/completion index](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/5). [Publication guide](tools/GITHUB_WORK_ITEMS.md) and [verified issue mapping](PROJECT_GITHUB_PUBLICATION.json). The mirror records a dated snapshot; these owned local items remain the current source record.
+
 **Completion:** A unit is complete only when every required child is accepted or explicitly moot and the author accepts the current in-game version. Source approval, export, installation and failed live review remain separate. Later/separate scope remains visible without becoming part of the current eight-unit roster.
 
 The table below separates a whole deliverable from the completed parts inside it. Existing approvals remain valid; review changed parts only. `open` on a parent does not erase its accepted children. The evidence column records what is known; acceptance describes what still closes that work item.
@@ -237,7 +239,7 @@ Authority: [ISSUES.md](ISSUES.md), [TRACKING.md](TRACKING.md). Owner: See OWNERS
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
-| S-EDITOR-01 - Spear outline and selected red dot | open | E-03, author October 7; GitHub writing denied. | Native matching outline/color/thickness and selected appearance without stray red dot. |
+| S-EDITOR-01 - Spear outline and selected red dot | open | E-03, author October 7; connector write denied (403), authenticated CLI issue publication verified through PUB-01 (GitHub #4). | Native matching outline/color/thickness and selected appearance without stray red dot. |
 | S-EDITOR-02 - Actual troop placement ghosts | open | GitHub issue #2: donor walk image. | Correct current idle/facing for every exact Byzantine placement preview. |
 | S-EDITOR-03 - Editor placement speech | open | GitHub issue #3: recruitment voice on editor placement. | No recruitment bark from editor placement; keep actual paid recruitment voices. |
 | S-EDITOR-04 - Catalog/portraits/hover/stock tabs | QA | E-01/custom HUD route exists; whole live acceptance pending. | Agreed order/three Varangian choices, current selected/recruit images and native states; preserve stock controls. |
@@ -380,7 +382,7 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 | D-04 | Give every troop helmet a readable polished-metal sheen at sprite scale, while keeping brass helmets brass. | **Review/QA.** Several current art passes have it; newer gear still needs consistent final renders and in-game comparison. |
 | E-01 | Native-style Byzantine editor tab with the spear-shield icon, hover/selection states, page sound, ten full-body choices for eight troop types, correct order, and Byzantine placement preview. | **QA.** Confirm every button, preview, and stock-tab restoration. |
 | E-02 | Cheer button for comparing our troops with all stock troops. | **Partly fixed.** The small button covers troops with known victory art; a native-menu callback fix is committed but not installed. Unmapped stock victory frames remain open. |
-| E-03 | Byzantine spear icon in the troop placement menu lacks a matching outline and gains a red dot when selected. | **open (author report, 2026-10-07).** Match neighboring native menu icons' outline style, color and thickness in normal/hover/selected states; use the native selected appearance without a stray red dot. Cause not established; no fix or installation claimed. Related: E-01. GitHub publication blocked by integration write permissions (403). |
+| E-03 | Byzantine spear icon in the troop placement menu lacks a matching outline and gains a red dot when selected. | **open (author report, 2026-10-07).** Match neighboring native menu icons' outline style, color and thickness in normal/hover/selected states; use the native selected appearance without a stray red dot. Cause not established; no fix or installation claimed. Related: E-01. Published via authenticated CLI: [GitHub #6](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/6). |
 | G-01 | Imperial Garrison as a separate native building with eight recruits in the agreed order, Bedouin panel placeholder, equipment/gold payments, native Barracks coexistence, and save/load. | **QA of experimental 0.4.5.** Place on a disposable map and test each slot, resources, footprint, selection, and persistence. Prices are provisional. |
 | G-02 | Bespoke Byzantine recruitment panel. | **Later.** Native Bedouin panel remains the approved placeholder. |
 

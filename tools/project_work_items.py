@@ -82,6 +82,12 @@ def cell(value):
 def render(data):
     lines = [START.decode(), '## Project delivery work items', '',
              'Reviewed '+data['reviewed']+'. '+data['description'], '',
+             'GitHub mirror: [scope/completion index](https://github.com/Ensrick/'
+             'shcde-byzantine-mod-builds/issues/5). '
+             '[Publication guide](tools/GITHUB_WORK_ITEMS.md) and '
+             '[verified issue mapping](PROJECT_GITHUB_PUBLICATION.json). '
+             'The mirror records a dated snapshot; these owned local items '
+             'remain the current source record.', '',
              '**Completion:** '+data['completion_rule'], '',
              'The table below separates a whole deliverable from the completed '
              'parts inside it. Existing approvals remain valid; review changed '
