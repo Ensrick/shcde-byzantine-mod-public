@@ -1,0 +1,253 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "scope": "Partial mounting clearance trial; reviewable full action, unresolved contacts",
+  "selected_action": null,
+  "candidate_sha256": "c4c8dcea0564fb01d50954235de166330ca1b5a7132e573fe183899b1e9d18ca",
+  "candidate_label": "R27 E",
+  "whole_action_complete": false,
+  "candidate": {
+    "path_base": "private_review",
+    "path": "hospitaller-mount-clearance-r27/trial-e/crusader_mount_clearance_r27.blend",
+    "sha256": "c4c8dcea0564fb01d50954235de166330ca1b5a7132e573fe183899b1e9d18ca"
+  },
+  "source_sha256": "173ec8c00309fc928b9ccf2a28d336b61296a49eace1d151d5803850d1863ee6",
+  "accepted_angle_approval": "art/hospitaller/mount_belt_r26/angle_approval.json",
+  "angle_approval_commit": "95354a78",
+  "preserved": {
+    "meshes": 196,
+    "actions": 48,
+    "rest_bones": 78,
+    "materials": 209,
+    "packed_images": 47
+  },
+  "measurements": {
+    "half_frame_samples": 287,
+    "surface_samples": 144,
+    "contact_target_max_matrix_error": 0.004260629415512085,
+    "finger_basis_max_matrix_error": 2.980232238769531e-07,
+    "connected_joint_max_gap_m": 0,
+    "standing_angle_max_matrix_error": 4.172325134277344e-07,
+    "endpoint_mount_max_matrix_error": 4.76837158203125e-07,
+    "native_control_max_half_frame_step_degrees": 18.880759249990064,
+    "sheath_min_z_m": 0.030457444489002228
+  },
+  "contact_gate": "FAIL",
+  "contact_phases": 94,
+  "live_simulation": [],
+  "renderer": {
+    "renderer": "CYCLES",
+    "device": "CPU",
+    "samples": 16,
+    "views": [
+      "front_left",
+      "left",
+      "back_left",
+      "right"
+    ],
+    "frames": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      43,
+      46,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      67,
+      70,
+      73,
+      76,
+      79,
+      82,
+      85,
+      88,
+      91,
+      94,
+      97,
+      100,
+      103,
+      106,
+      109,
+      112,
+      115,
+      118,
+      121,
+      124,
+      127,
+      130,
+      133,
+      136,
+      139,
+      142,
+      144
+    ],
+    "fps": 24,
+    "game_timing_verified": false
+  },
+  "palette_sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R27.gif",
+      "sha256": "3967bb322ee76dbdfe15ac254c30984e31f7414b8f192893bcefaf82d76f061b",
+      "bytes": 2698622
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R27_Rear_Right.gif",
+      "sha256": "2675a06d933d60de532e6ef896dfcaa1f159ee99822ca1b231f9cb36fc4201ed",
+      "bytes": 2703565
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Mount_R27_Before_After.png",
+      "sha256": "9537519cd6474b3522f5eefadf76a17bf1fc45302563eafeefdb6d4b0d282202",
+      "bytes": 1117663
+    }
+  ],
+  "receipts": [
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/build.json",
+      "sha256": "19590b84721a887cd55dd43403ba5c0888b3fff419befb21f4f8faa78d8e7f0e"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/audit.json",
+      "sha256": "ab42a6db95ad926320927b9b3a2c66db2d8b111069a55ad22ac1ab80b5fcc5d4"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/assets.json",
+      "sha256": "07c249de468dd8488d02a325ca284c3794ef1bf234ad72fd25a4d46e127d375a"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/review-raw/render.json",
+      "sha256": "1e2129e87592f8aabe4b9c6545abe02591d5bfc99c2f123ec0f18b72701fbb5d"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/review/media.json",
+      "sha256": "17de3bc2e26fb76c942d4a6b2c512d719e4559feaca218f5ba9e3086c4772a01"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/before-raw/render.json",
+      "sha256": "c2e675b98b3d60aabfff4a38bb06af2e39d043da8dd2199a0d1c807493aa3ac0"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/unobstructed-raw/render.json",
+      "sha256": "2033eb2dc591c81ae3443382abe38e6df2130f6eb98091f8985a9164107f7e98"
+    },
+    {
+      "path_base": "private_review",
+      "path": "hospitaller-mount-clearance-r27/trial-e/unobstructed-review/media.json",
+      "sha256": "2c4f2f3b2fd3afc2296ad7db7f08f9b6e0952bad7674198f33d7594983887ec6"
+    }
+  ],
+  "inspection": [
+    "Decoded front/left and rear/right GIF phase sheets",
+    "Matched before/after complete-material sheet",
+    "Three-view unobstructed actual-material arm/saddle/belt phase sheet"
+  ],
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/assets.py",
+      "sha256": "f46f753ba9650ec22eee9ba498b6040b3282325e470698b4ff511966104d7a39"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/audit.py",
+      "sha256": "7a47ede8752886a08e23354d45eb4b3a5e69b9e1725519a94ca0bf91d265f48d"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/build.py",
+      "sha256": "bfd4e84aa30519767391d2899a7a06e46884cdc9ecb977091e89572516fcfc88"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/changes.md",
+      "sha256": "9ca292f9841a10b93623d50bf53281b1fc8b87e210a0a0229da2236838d01260"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/compose.py",
+      "sha256": "74abb108ed66de59f5311b26f0276c85c31835998b69389be0f9c4c7fe1496ac"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/controls.json",
+      "sha256": "aa3503a09333ea06f5adb375162e283f4a5f11c397a73abe9b653da2da308a6d"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/DESIGN.md",
+      "sha256": "e398d59bf1c27d6d59ccb17fa68e81d513d91a4aa3132091b253f826f17a444f"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/inspect.py",
+      "sha256": "063d2412415d335de049a48bc233297df8eaec532801342c84a7d8e85cb7ecf1"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/probe.py",
+      "sha256": "b9a2f5d0362f8a0d5fbb927681f3326c57ed2c2a614ee4247138736bcf63aab6"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/README.md",
+      "sha256": "3414eda00505e3833f750e1f986e08ac86f717e0c2c58178fe73b17d55d79cef"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/record.py",
+      "sha256": "a01a43fe5ba5358531868ba65a0611a634cd0585a99cafa87e6ae75c3c1acb77"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mount_clearance_r27/render.py",
+      "sha256": "abd4a90e8924aea2a245c9817bb0f3409ddaa0534ce8fd0cf448a999a24b7f8a"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e"
+    },
+    {
+      "path_base": "repo",
+      "path": "art/reference_workflow/checks/compare_preservation.py",
+      "sha256": "623a86390b87fd41f494dd30ae9d4d33b37140a0ccf4247e47e0361ccaf7f3eb"
+    }
+  ],
+  "verdict": null,
+  "limitations": [
+    "Sampled triangle crossings only; no containment or continuous clearance certificate",
+    "Original actions, base meshes/UV/weights and rest rig checked; materials, images and modified absolute cloth keys not fingerprinted here",
+    "Native lengths/connectivity and motion steps are geometric diagnostics, not clinical anatomical limits",
+    "Cloth checkpoint is rigid chest transport; no newly baked physics or whole-garment clearance certificate",
+    "No new cloth bake, dismount, sprites, installation or live game test",
+    "Inherited grey/weak heraldry appearance during ascent remains an unverified coordinate/paint issue",
+    "WSU mounting reference inherited; no suitable local Mount donor in rechecked UAL/KayKit library",
+    "Paid rider and horse CC BY-NC-SA restrictions remain; private review only"
+  ]
+}
