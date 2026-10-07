@@ -47,6 +47,22 @@ RP = np.load(W / f"rigid_partition_{ARGS.get('rigid', 'r51d')}.npz") if PARTITIO
 # snap displacements (weight exp(-(d/carry)^2), divided by max(sum of weights, 1), so it falls off to zero), so the
 # curtain comes along with its snapped attachment. Without it the R51f hind curtain exploded (seam 827 m).
 CARRY = float(ARGS.get('carry', '0')); CARRY_PIECES = ARGS.get('carry_pieces', 'R7').split('+')
+# start=harmonic (R51f, lead decision): the rigid snap displacement (rig - original rest at phase 0) is extended into the
+# hanging curtain by a harmonic solve on the mesh graph (uniform Laplacian; rigid vertices are Dirichlet, the hem is
+# free). The displaced mesh is the cloth's start AND rest shape, and each hanging vertex's goals shift by the same
+# constant, so the curtain starts consistent with its snapped attachment. Cloth settings are unchanged.
+START = ARGS.get('start', 'capture')
+
+
+def harmonic_extension(n_vertices, faces, fixed_idx, fixed_disp):
+    A = np.zeros((n_vertices, n_vertices))
+    for f in faces:
+        for a, b in zip(f, f[1:] + f[:1]): A[a, b] = A[b, a] = 1.
+    free = np.setdiff1d(np.arange(n_vertices), fixed_idx)
+    L = np.diag(A.sum(1)) - A
+    Lff = L[np.ix_(free, free)] + 1e-9 * np.eye(len(free)); rhs = A[np.ix_(free, fixed_idx)] @ fixed_disp
+    D = np.zeros((n_vertices, 3)); D[fixed_idx] = fixed_disp; D[free] = np.linalg.solve(Lff, rhs)
+    return D
 # cycles=N: settle N cycles (R53: 10). keep_cycles=1 also stores every 33-sample window from cycle 10 on.
 CYCLES_RUN = int(ARGS.get('cycles', '10')); KEEP_CYCLES = ARGS.get('keep_cycles', '0') == '1'
 rider_filter = None
@@ -196,6 +212,13 @@ for source_name in meta['armor']:
         assert Fq.shape == q.shape, (Fq.shape, q.shape)
         q_orig = q; q = q.copy(); q[:, fitted_mask] = Fq[:, fitted_mask]
         carry_note = None
+        if START == 'harmonic' and a in CARRY_PIECES:
+            rig_i = np.where(fitted_mask)[0]; free_i = np.where(~fitted_mask)[0]
+            Dh = harmonic_extension(len(q_orig[0]), [list(pl.vertices) for pl in ob.data.polygons], rig_i, Fq[0, rig_i] - q_orig[0, rig_i])
+            q[:, free_i] = q[:, free_i] + Dh[free_i][None]
+            nd = np.linalg.norm(Dh[free_i], axis=1)
+            carry_note = {'start': 'harmonic extension of the rigid snap', 'free_displacement_mm': {'max': float(nd.max() * 1000), 'mean': float(nd.mean() * 1000)},
+                          'rigid_snap_max_mm': float(np.linalg.norm(Dh[rig_i], axis=1).max() * 1000)}
         if CARRY > 0 and a in CARRY_PIECES:
             rig_i = np.where(fitted_mask)[0]; free_i = np.where(~fitted_mask)[0]
             D = Fq[0, rig_i] - q_orig[0, rig_i]
@@ -345,8 +368,15 @@ for frame in range(1, END + 1):
         assert q.shape == native_inputs[n][0].shape and np.isfinite(q).all(), ('Invalid native cloth', n, frame, q.shape)
         if start <= frame <= start + PERIOD: raw[n].append(q)
         if KEEP_CYCLES and frame >= start: every[n].append(q)
+        if TEST_FRAMES: every[n].append(q)                       # test mode: keep every frame for diagnosis
     if (frame - 1) % 32 == 0 or TEST_FRAMES: print('## gallop armour', frame, 'of', END, round(time.time() - T0, 1), 's', flush=True)
 if TEST_FRAMES:
+    np.savez_compressed(W / f'debug_test_frames{SUFFIX}.npz', **{n: np.array(v) for n, v in every.items()}, **{'goals_' + n: native_inputs[n] for n in garments})
+    for n, (ob, mod) in garments.items():
+        e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = e.to_mesh()
+        qq = np.array([list(e.matrix_world @ v.co) for v in me.vertices]); e.to_mesh_clear()
+        dev = np.linalg.norm(qq - native_inputs[n][(END - 1) % 32], axis=1)
+        print('## test end deviation from goals', n.split('_')[1], 'max mm', round(float(dev.max() * 1000), 1), 'p99', round(float(np.percentile(dev, 99) * 1000), 1), flush=True)
     print('## test timing', round((time.time() - T0) / END, 2), 's per frame', flush=True); sys.exit(0)
 data = {n: np.array(v) for n, v in raw.items()}
 if KEEP_CYCLES: np.savez_compressed(W / f'native_physics_cycles{SUFFIX}.npz', **{n: np.array(v) for n, v in every.items()})

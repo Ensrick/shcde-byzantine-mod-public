@@ -32,6 +32,13 @@ Rule (all at the reference phase):
      deformed triangle plus `offset` along the surface normal averaged over the trunk vertices within `normal_radius`
      of the anchor (Gaussian weights; a single triangle's normal flips where the skinned horse folds, e.g. the spine
      crease at gallop phase 8). It follows the galloping horse exactly and stays `offset` outside the surface.
+     `keep_tangent=True` (R51f): each rigid vertex also keeps its rest TANGENTIAL offset from its anchor (the part of
+     x - p in the anchor's tangent plane), rotated each phase with the smoothed normal. Without it, vertices sitting
+     off the body whose nearest point is the same triangle edge or corner snap onto ONE point. R51f had zero-length
+     edges and degenerate cloth-boundary triangles, and the cloth exploded on the first step.
+     A float `keep_tangent` (metres) compresses the kept tangent smoothly: |t| -> tau * tanh(|t| / tau). It stays
+     monotone, so vertices remain distinct, but the vertex can sit at most about sqrt(offset^2 + tau^2) from the body.
+     Uncompressed tangents kept rest-pose outliers up to 88.6 mm off the horse (R51f lift-off gate).
   4. Envelope: the offset of each rigid vertex is a per-vertex CONSTANT (the same at every phase, so the piece stays
      rigid): max(offset, highest point of the whole body (legs included) lying within `clear_radius` of the normal
      line through the anchor, at any phase, + `clear_margin`). This lifts the shell over folds such as the hip crease
@@ -95,7 +102,8 @@ def closest_on_triangles(X, P, tris, chunk=24):
 
 def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=None, ref_phase=0,
                   offset=.032, max_gap=.075, min_normal_z=0., force=None, normal_radius=.06, clear_radius=0.,
-                  clear_margin=.008, extra_offset=None, widest_exclude=None, widest_floor=None, widest_level=None):
+                  clear_margin=.008, extra_offset=None, widest_exclude=None, widest_floor=None, widest_level=None,
+                  keep_tangent=False):
     """Partition barding vertices into rigid (resting on a top surface) and hanging, and rig the rigid ones.
 
     ref_barding   (n,3)    barding vertices at the reference phase (world)
@@ -148,8 +156,20 @@ def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=No
                 off[s:s + 64] = np.maximum(off[s:s + 64], hh + clear_margin)
     if extra_offset is not None: off = off + extra_offset[rigid]          # per-vertex constant (see local_lift)
     nrm = np.full_like(pos, np.nan)
+    tang = None
+    if keep_tangent:
+        n0 = frames[ref_phase][1]; rel = ref_barding[rigid] - frames[ref_phase][0]
+        tang = rel - (rel * n0).sum(1)[:, None] * n0                  # rest tangential offset from the anchor
+        if not isinstance(keep_tangent, bool):                        # smooth cap: |t| -> tau * tanh(|t| / tau)
+            tau = float(keep_tangent); m = np.linalg.norm(tang, axis=1)
+            tang = tang * (tau * np.tanh(m / tau) / np.maximum(m, 1e-12))[:, None]
     for k, (pt, nk) in enumerate(frames):
-        pos[k, rigid] = pt + off[:, None] * nk; nrm[k, rigid] = nk
+        tk = 0.
+        if tang is not None:                                          # rotate tang with the normal (Rodrigues, n0 -> nk)
+            n0 = frames[ref_phase][1]; ax = np.cross(n0, nk); s = np.linalg.norm(ax, axis=1); c = (n0 * nk).sum(1)
+            ax = ax / np.maximum(s, 1e-12)[:, None]
+            tk = tang * c[:, None] + np.cross(ax, tang) * s[:, None] + ax * (ax * tang).sum(1)[:, None] * (1 - c)[:, None]
+        pos[k, rigid] = pt + tk + off[:, None] * nk; nrm[k, rigid] = nk
     move = np.linalg.norm(pos[ref_phase, rigid] - ref_barding[rigid], axis=1)
     stats = {'rule': {'max_gap_m': max_gap, 'min_normal_z': min_normal_z, 'offset_m': offset, 'ref_phase': ref_phase, 'normal_radius_m': normal_radius,
                       'clear_radius_m': clear_radius, 'clear_margin_m': clear_margin},
@@ -204,7 +224,7 @@ if __name__ == '__main__':
             # One level for the hind piece (author: "down to the widest line of the hindquarters"): per-slice trunk lines
             # rise to z 1.22 at y 0.45-0.55 (thighs excluded) and left the flying rump curtain below them.
             r = rigid_barding(fw['fitted_' + n][0], body, faces, legs_all, 0, OFFSET, HIND_GAP, None, neck, clear_radius=CLEAR,
-                              widest_level=(-1., float(w[2])))
+                              widest_level=(-1., float(w[2])), keep_tangent=float(args.get('tangent_cap', '.015')))
             r['stats']['hindquarter_widest_point'] = w.round(3).tolist()
             r['stats']['rule_note'] = 'R51f hind: proximity + above the trunk widest line, no normal test; legs excluded'
         else:
@@ -212,6 +232,10 @@ if __name__ == '__main__':
         depth = [float(signed_depths(r['positions'][k][r['rigid']], body[k], faces).min() * 1000) for k in range(len(body))]
         r['stats']['self_check_min_signed_distance_mm_per_phase'] = [round(x, 1) for x in depth]
         r['stats']['self_check_inside_phases'] = [k for k, x in enumerate(depth) if x < 0]
+        # Lift-off check (R51f): unsigned distance of rigid vertices to the nearest body surface, every phase.
+        tris_all, _ = triangulate(faces)
+        gap = [float(closest_on_triangles(r['positions'][k][r['rigid']], body[k], tris_all)[3].max() * 1000) for k in range(len(body))]
+        r['stats']['rig_max_gap_mm'] = round(max(gap), 1)
         old = fw[f'w_{a}_Full_upper_barding'] > .5
         r['stats']['vs_old_Full_upper_barding'] = {'old': int(old.sum()), 'both': int((old & r['rigid']).sum()),
                                                     'old_only': int((old & ~r['rigid']).sum()), 'new_only': int((~old & r['rigid']).sum())}

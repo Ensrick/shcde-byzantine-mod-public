@@ -1,0 +1,22 @@
+{
+  "native_sha256": "6d495aaa4762455d8f4d3497cc7bcdce1314bd96193ffbc1e768c4777956323c",
+  "loop_sha256": "0efc6e65916b14e771069819ace3fbaa66ccc8512c24a67c838baf92b84633ac",
+  "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope); collision and visual review required afterward. No collision pushout, noise, or replacement motion.",
+  "armour_limit_mm": 60.0,
+  "limit_note": "R53 limit",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "maximum_correction_mm": 18.26829394800535,
+      "maximum_added_frame_step_mm": 0.8953029657416535,
+      "position_seam_mm": 0.0,
+      "source": "native gallop armour (Mameluke R51_r51f0)",
+      "post_bake_collision_pushout": false
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "unclosed": true,
+      "raw_seam_mm": 73.08090914593693,
+      "reason": "closure pushed the curtain into the legs; author accepted the visible seam"
+    }
+  },
+  "r51f": "r51f0 closed loop; only the locally lifted pinned rigid vertices change (fold_lift_r51f.json); cloth vertices unchanged"
+}

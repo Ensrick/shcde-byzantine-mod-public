@@ -3,7 +3,7 @@
  "fps": 40,
  "period_frames": 32,
  "settle_cycles": 10,
- "simulation_end": 481,
+ "simulation_end": 801,
  "kept_samples": "frames 321..353 (33 samples)",
  "wind": {
   "strength": 0.15,
@@ -50,22 +50,22 @@
     "moving_sewn_target_fits": 0,
     "sewn_face_envelope": "not applied: fitted vertices keep their own shrinkwrapped surface"
    },
-   "raw_loop_join_mm": 72.25682589205186,
-   "maximum_frame_step_mm": 127.9337968224458,
+   "raw_loop_join_mm": 21.523674090950717,
+   "maximum_frame_step_mm": 119.5680189586426,
    "raw_bbox_m": [
     [
-     -0.28065773844718933,
+     -0.2850446403026581,
      -1.7327674627304077,
-     0.47120627760887146
+     0.47095856070518494
     ],
     [
-     0.29276376962661743,
-     -0.3124001920223236,
+     0.2992943823337555,
+     -0.31494051218032837,
      1.7762885093688965
     ]
    ],
    "output_object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
-   "max_departure_from_targets_mm": 206.26829349941167
+   "max_departure_from_targets_mm": 207.39872888661034
   },
   "Cataphract_R7_Hind_Quarter_Armor": {
    "vertices": 2162,
@@ -79,10 +79,12 @@
     "free_vertices": 1326,
     "hind_crown_refinement": "not applied",
     "carry": {
-     "carry_radius_m": 0.08,
-     "carried_free_vertices_over_1mm": 486,
-     "carry_max_mm": 235.48390132516965,
-     "rigid_snap_max_mm": 267.7632320254811
+     "start": "harmonic extension of the rigid snap",
+     "free_displacement_mm": {
+      "max": 225.85952633234345,
+      "mean": 59.48026772763238
+     },
+     "rigid_snap_max_mm": 254.74449004429172
     },
     "fully_sewn_panels_triangulated_before_fit": true
    },
@@ -98,30 +100,30 @@
    "collision_gap": 0.017999999225139618,
    "self_collision": true,
    "initial_fit": {
-    "adjusted_initial_vertices": 151,
-    "initial_adjustment_max_m": 0.05566241803196007,
+    "adjusted_initial_vertices": 173,
+    "initial_adjustment_max_m": 0.06380058428396077,
     "post_bake_pushout": false,
     "initial_fit_applied_to": "free vertices only",
-    "adjusted_free_vertices": 145,
+    "adjusted_free_vertices": 170,
     "moving_sewn_target_fits": 0,
     "sewn_face_envelope": "not applied: fitted vertices keep their own shrinkwrapped surface"
    },
-   "raw_loop_join_mm": 6847396.30858055,
-   "maximum_frame_step_mm": 214324.3576383915,
+   "raw_loop_join_mm": 93.11256801275253,
+   "maximum_frame_step_mm": 113.3986991617101,
    "raw_bbox_m": [
     [
-     -36411.78515625,
-     -7227.84130859375,
-     -43833.04296875
+     -0.32934147119522095,
+     -0.19384118914604187,
+     0.5607203245162964
     ],
     [
-     14810.0732421875,
-     45519.11328125,
-     6884.875
+     0.39025819301605225,
+     0.7871723175048828,
+     1.571155071258545
     ]
    ],
    "output_object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
-   "max_departure_from_targets_mm": 57227482.93681145
+   "max_departure_from_targets_mm": 216.5221543199608
   }
  },
  "collider_sources": {
