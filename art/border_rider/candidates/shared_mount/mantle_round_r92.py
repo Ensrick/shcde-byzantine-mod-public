@@ -49,6 +49,7 @@ def main():
     # run_cape_action.ps1 sets BR_SHIELD_CLEARANCE (R95+): extra room off the round shield.
     # BR_SPEAR_IN_HAND=1 (lance actions): no slung-spear carry allowance.
     if os.environ.get('BR_SPEAR_IN_HAND')=='1':refit.SPEAR_CARRY=False
+    if os.environ.get('BR_ONE_SHOT_HOLD'):refit.ONE_SHOT_HOLD=int(os.environ['BR_ONE_SHOT_HOLD'])
     if os.environ.get('BR_FIT_LIMIT'):refit.FIT_LIMIT_M=float(os.environ['BR_FIT_LIMIT'])
     if os.environ.get('BR_SHIELD_CLEARANCE'):refit.COLLISION_THICKNESS={'VikingShiel':float(os.environ['BR_SHIELD_CLEARANCE'])}
     redirect()

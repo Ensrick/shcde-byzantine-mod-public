@@ -16,6 +16,9 @@ FPS=30;COUNT=120;WARM=90;CYCLES=3
 # Shot the refit/loop stages read and write (R94: 'stationary_shot'); file
 # names use its first word ('riding', 'stationary').
 SHOT='riding_shot'
+# Review camera for render(): the R89 close back/quarter views by default; the
+# deaths (R114) use a wide ground-level framing so the fall stays in view.
+CAM=dict(target=(0,-.2,1.95),distance=1.75,views={'back':(0,-1,-.16),'quarter':(-.8,-.6,-.16)})
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -120,12 +123,12 @@ def render(mode,receipt):
     for d in prefs.devices:d.use=d.type=='OPTIX'
     bpy.context.scene.cycles.device='GPU'
     cam=base.hc.gk.ensure_camera('BR_R89_Cape_Review');frames={}
-    views={'back':(0,-1,-.16),'quarter':(-.8,-.6,-.16)}
+    views=CAM['views']
     for i in range(COUNT):
         bpy.context.scene.frame_set(receipt['start']+i)
         for view,direction in views.items():
             path=WORK/mode/view/f'{i+1:03d}.png';path.parent.mkdir(parents=True,exist_ok=True)
-            base.hc.gk.aim_camera(cam,Vector((0,-.2,1.95)),Vector(direction),1.75)
+            base.hc.gk.aim_camera(cam,Vector(CAM['target']),Vector(direction),CAM['distance'])
             base.hc.gk.render_png(cam,path,(512,512));frames[str(path.relative_to(OUT)).replace('\\','/')]=sha(path)
         if i%30==0:print('## R89 cloth rendered',mode,i,flush=True)
     receipt['frames']=frames;receipt['render_root']=str(WORK/mode)

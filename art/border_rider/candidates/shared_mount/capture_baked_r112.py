@@ -35,8 +35,13 @@ def main():
     ref=json.loads(REF.read_text());scene=bpy.context.scene
     rig=bpy.data.objects[ref['rig']];assert rig.name==base.br.RIG
     start,end,fps=scene.frame_start,scene.frame_end,scene.render.fps/scene.render.fps_base
-    duration=(end-start)/fps;N=round(duration*repeats*30);recipe.COUNT=N
+    duration=(end-start)/fps
+    # One-shot (R114 deaths, BR_ONE_SHOT_HOLD): every frame once, including the last; one cycle.
+    one_shot=bool(int(__import__('os').environ.get('BR_ONE_SHOT_HOLD','0') or 0))
+    N=round(duration*30)+1 if one_shot else round(duration*repeats*30);recipe.COUNT=N
+    if one_shot:recipe.CYCLES=1
     def source_frame(i):
+        if one_shot:return min(start+i/30*fps,end)
         t=(i/30)%duration if i<N else 0.
         return start+t*fps
     def go(frame):scene.frame_set(int(frame),subframe=frame-int(frame))
@@ -87,7 +92,7 @@ def main():
         fps=30,checks=checks,colliders=planned,native_capture_samples=N,cycle_samples=N,
         baked_source=dict(path=str(source),sha256=source_sha,rig_action=rig.animation_data.action.name if rig.animation_data and rig.animation_data.action else None,
             frame_start=start,frame_end=end,fps=fps,duration_s=duration,repeats=repeats),
-        loop_closure_chest_max_abs=closure,cape_reference=str(REF),armour_alias={ARMOUR_LIVE:'BR_R89_Display_Warrior_Part_Upper'},
+        loop_closure_chest_max_abs=None if one_shot else closure,one_shot=one_shot,cape_reference=str(REF),armour_alias={ARMOUR_LIVE:'BR_R89_Display_Warrior_Part_Upper'},
         original_rider_motion_unchanged=True,protected_materials_preserved=True,capture_only=True,
         native_cache_baked=False,installed=False,
         note='Baked action sampled at 30 fps; no pose edited. Equipment colliders planned, not enabled.')

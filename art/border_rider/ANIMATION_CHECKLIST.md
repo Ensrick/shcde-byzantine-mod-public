@@ -41,8 +41,8 @@ in-game test. One command builds each cape action:
 | Upper lance attack | [R113](review/cape_melee_r113/README.md) (one melee loop with the low thrust) | Sent for review |
 | Low lance thrust | [R113](review/cape_melee_r113/README.md) (same melee loop) | Sent for review |
 | Victory / cheer | [R112](review/cape_cheer_r112/README.md) | Sent for review |
-| Ordinary death + corpse | R114, in progress | |
-| Arrow death + corpse | to do | |
+| Ordinary death + corpse | [R114](review/cape_death_r114/README.md) | Sent for review |
+| Arrow death + corpse | R115, in progress | |
 | Eight-facing sprite export (layers, team colour, shadows) | not started | |
 | Install + in-game test | not started | |
 

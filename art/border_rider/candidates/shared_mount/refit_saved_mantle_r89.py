@@ -21,6 +21,9 @@ SPEAR_CARRY=True
 # Pre-physics input-fit limit. 0.09 m for the bow actions; a lance action whose
 # first pose draws an arm back (R112 cheer) may need the cape draped further out.
 FIT_LIMIT_M=.09
+# One-shot actions (R114 deaths): >0 plays the capture once, then holds its last
+# sample this many frames on a ground collider; no repeated cycles or loop.
+ONE_SHOT_HOLD=0
 
 def rigid(a,b):
     ac=a.mean(axis=0);bc=b.mean(axis=0);u,d,vt=np.linalg.svd((a-ac).T@(b-bc))
@@ -109,6 +112,13 @@ def main():
         hull,rows=recipe.hull_copy(arms,states(arms),ids,'BR_R89_Closed_UpperArm_'+side)
         recipe.keys(hull,rows,clock);enable(hull,'actual upper arm');closed.append(hull)
     if EXTRA_COLLIDERS:EXTRA_COLLIDERS(enable,armor,armstates,clock)
+    if ONE_SHOT_HOLD:
+        # Ground under the falling rider/horse: the standing horse's lowest hoof.
+        hooves=states(next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and o.get('source_object')=='Kenchoo_Body_CC0_Gaits_PROOF'))[0]
+        z=float(hooves[:,2].min());mesh=bpy.data.meshes.new('BR_R114_Ground')
+        mesh.from_pydata([(-6,-6,z),(6,-6,z),(6,6,z),(-6,6,z)],[],[(0,1,2,3)])
+        ground=bpy.data.objects.new('BR_R114_Ground',mesh);scene.collection.objects.link(ground)
+        enable(ground,'ground plane at the standing hooves');ground.hide_render=True
     kite_fitting=None;kite_display=None
     if mode=='full':
         settings=json.loads((kite.OUT/'fitting_parameters.json').read_text())['chosen'];assert settings
@@ -184,8 +194,23 @@ def main():
     cc.collision_quality=6;cc.friction=.15;cc.use_self_collision=True;cc.self_distance_min=.004
     # N samples per motion cycle: 120 for the 4 s actions, recipe.COUNT for longer ones (R111 idle).
     N=recipe.COUNT=old.get('cycle_samples',recipe.COUNT)
-    cycles=6;end=91 if mode=='probe' else 91+cycles*N;scene.frame_start=1;scene.frame_end=end
-    if mode!='probe':
+    cycles=1 if ONE_SHOT_HOLD else 6;span=N+ONE_SHOT_HOLD if ONE_SHOT_HOLD else N
+    end=91 if mode=='probe' else 91+(span if ONE_SHOT_HOLD else cycles*N);scene.frame_start=1;scene.frame_end=end
+    if mode!='probe' and ONE_SHOT_HOLD:
+        # Play once, then hold the last captured sample (and its visibility).
+        visibility=[]
+        for obj in bpy.data.objects:
+            if obj.animation_data and obj.animation_data.action:
+                fc=obj.animation_data.action.fcurves.find('hide_render')
+                if fc:visibility.append((obj,bool(fc.evaluate(91+N-1)>.5)))
+        for j in range(N-1,span+1):
+            clock['sample']=float(N-1);clock.keyframe_insert(data_path='["sample"]',frame=91+j)
+            for obj,value in visibility:
+                obj.hide_render=value;obj.keyframe_insert(data_path='hide_render',frame=91+j)
+        for fc in clock.animation_data.action.fcurves:
+            for point in fc.keyframe_points:point.interpolation='LINEAR'
+        scene.frame_set(0);scene.frame_set(1)
+    elif mode!='probe':
         # Repeat the exact existing native actor samples and visibility events;
         # never hold the final body pose while claiming later cloth cycles.
         visibility=[]
@@ -218,7 +243,7 @@ def main():
     show.data.shape_keys.use_relative=False;show.data.shape_keys.driver_add('eval_time').driver.expression=f'min(max(frame-1,0),{end-1})*10'
     sub=show.modifiers.new('Native cloth surface subdivision','SUBSURF');sub.levels=sub.render_levels=1
     solid=show.modifiers.new('Woven cloth thickness','SOLIDIFY');solid.thickness=.002;solid.offset=0;cape.hide_render=True
-    start=91 if mode=='probe' else end-N
+    start=91 if mode=='probe' else end-span
     targets={'armor':armor,'arms':arms}
     for key,source_name in (('horse','Kenchoo_Body_CC0_Gaits_PROOF'),('quiver','BR_Quiver'),('spear','BR_Spear')):
         targets[key]=next(o for o in bpy.data.objects if o.name.startswith('BR_R89_Display_') and o.get('source_object')==source_name)
@@ -238,7 +263,8 @@ def main():
         'solver_damping':dict(air=10,tension=15,compression=15,shear=15,bending=8,bending_stiffness=.12),
         'refit_recipe_sha256':recipe_sha,
         'author_review':'pending','installed':False}
-    result.update(fps=recipe.FPS,cycle_samples=N,native_cache_baked=True,exact_native_samples=True,wind=0,turbulence=0)
+    recipe.COUNT=span
+    result.update(fps=recipe.FPS,cycle_samples=span,one_shot_hold_frames=ONE_SHOT_HOLD,native_cache_baked=True,exact_native_samples=True,wind=0,turbulence=0)
     scene.frame_start=start;scene.frame_set(start);bpy.ops.wm.save_as_mainfile(filepath=str(candidate),compress=True)
     result['candidate_sha256']=recipe.sha(candidate)
     destination=OUT/(recipe.SHOT+('_preflight_receipt.json' if mode=='probe' else '_receipt.json'))

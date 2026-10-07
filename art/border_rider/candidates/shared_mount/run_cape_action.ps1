@@ -11,12 +11,14 @@ param(
     [string]$Baked = '',
     [int]$Repeats = 1,
     [switch]$SpearInHand,
-    [double]$FitLimit = 0.09
+    [double]$FitLimit = 0.09,
+    [int]$OneShotHold = 0
 )
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $env:BR_SHIELD_CLEARANCE = [string]$ShieldClearance
 $env:BR_FIT_LIMIT = [string]$FitLimit
+$env:BR_ONE_SHOT_HOLD = [string]$OneShotHold
 $env:BR_SPEAR_IN_HAND = $(if ($SpearInHand) { '1' } else { '0' })
 $here = 'art/border_rider/candidates/shared_mount'
 $run = 'art/varangian/gear/run_blender.ps1'
@@ -32,6 +34,14 @@ $seg = "$review/_work/segmented"
 if ($Baked -and -not $SkipCapture) { & pwsh -File $run -Blend $Baked -Script "$here/capture_baked_r112.py" -Tag "br_${Folder}_capture" -TimeoutSec 3000 -ScriptArgs "$Shot,$Folder,$Repeats"; $SkipCapture = $true }
 if (-not $SkipCapture) { & pwsh -File $run -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script "$here/mantle_round_r92.py" -Tag "br_${Folder}_capture" -TimeoutSec 3000 -ScriptArgs ((@('capture') + $tail) -join ',') }
 & pwsh -File $run -Blend "$seg/${Shot}_capture.blend" -Script "$here/mantle_round_r92.py" -Tag "br_${Folder}_refit" -TimeoutSec 5400 -ScriptArgs ((@('refit') + $tail) -join ',')
+if ($OneShotHold -gt 0) {
+    & pwsh -File $run -Blend "$seg/${pre}_full_cycles6.blend" -Script "$here/render_wide_r114.py" -Tag "br_${Folder}_wide" -TimeoutSec 3000 -ScriptArgs "$Shot,$Folder"
+    & pwsh -File $run -Blend "$seg/${pre}_full_cycles6.blend" -Script "$here/verify_mantle_r89b.py" -Tag "br_${Folder}_audit_shot" -TimeoutSec 1500 -ScriptArgs "$Shot,$Folder"
+    & py -3 "$here/compose_round_r92.py" $Shot $Folder
+    if ($LASTEXITCODE -ne 0) { throw "compose failed for $Folder" }
+    "## cape action complete $Folder one-shot"
+    return
+}
 & pwsh -File $run -Blend "$seg/${pre}_full_cycles6.blend" -Script "$here/probe_loop_cycle_r94.py" -Tag "br_${Folder}_probe" -TimeoutSec 3000 -ScriptArgs "$Shot,$Folder"
 $probe = Get-Content "$review/loop_cycle_probe.json" -Raw | ConvertFrom-Json
 $clean = @($probe.cycles | Where-Object { $_.clean } | Sort-Object { $_.maximum.armor })
