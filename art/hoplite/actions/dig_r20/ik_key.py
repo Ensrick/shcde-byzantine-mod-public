@@ -170,6 +170,7 @@ def shield_clear(pts):
 
 
 LEFT_FK = None
+RIGHT_FIX = None
 if P.get('left_fk'):
     FK = P['left_fk']
     _cal = json.loads((A / 'dig_grip_r14' / 'surface_calibration.json').read_text())['l']
@@ -276,12 +277,16 @@ if P.get('left_fk'):
                         continue
                     if WR.get('elbow_max_back') is not None and -(E_ - S_r).dot(fb) > WR['elbow_max_back']:
                         continue
+                    if WR.get('elbow_max_rise') is not None and E_.z - S_r.z > WR['elbow_max_rise']:
+                        continue
                     if WR.get('shield_clearance_m') and shield_clear([S_r.lerp(E_, t) for t in (0.5, 0.75, 1.0)] + [E_.lerp(Wr_, t) for t in (0.25, 0.5)]) < WR['shield_clearance_m']:
                         continue
                     c_ = ((dc_['supination'] - WR['sup']) / 15) ** 2 + ((dc_['extension'] - WR['ext']) / 15) ** 2 + ((dc_['deviation_radial'] - WR['dev']) / 10) ** 2
                     c_ += WR['elbow_w'] * (((max(0, WR['elbow_rise'] - (E_.z - S_r.z))) / 0.05) ** 2 + ((max(0, WR['elbow_out'] - (E_ - S_r).dot(-sb))) / 0.05) ** 2)
                     if best_ is None or c_ < best_[0]:
-                        best_ = (c_, roll_, phi_, dc_, E_ - S_r)
+                        if WR.get('presearch_clearance') and min(_clr(p_) for p_ in [S_r.lerp(E_, t) for t in (0.6, 0.8, 1.0)] + [E_.lerp(Wr_, t) for t in (0.25, 0.5, 0.75, 1.0)]) < WR.get('clearance_m', 0.01):
+                            continue
+                        best_ = (c_, roll_, phi_, dc_, E_ - S_r, E_.copy(), Mh_.copy())
         return best_
 
     if P.get('joint_shaft'):   # search the shaft line itself against both arms (author: right elbow up, looking down)
@@ -333,16 +338,36 @@ if P.get('left_fk'):
 
         found = []
         JSD = {}
-        for fw in JS.get('fwd', [0.06, 0.10, 0.14]):
-            for upv in JS.get('up', [0.0, 0.06, 0.12]):
-                for ou in JS.get('out', [-0.04, 0.02, 0.08]):
-                    Rp = S_r + fb * fw + ub * upv - sb * ou
-                    if (Rp - S_r).length < JS.get('hand_min_dist', 0.0) or _clr(Rp) < JS.get('hand_body_clear', -1.0):
-                        continue
+        _head_c = heads(['Head'])['Head'] + ub * 0.08          # middle of the head (the head is not yet turned to the blade)
+
+        def shaft_lines():
+            if 'tips' in JS:   # blade tip fixed (e.g. in the ground); the right hand follows from heading and pitch
+                for tp in JS['tips']:
                     for azb in JS.get('az_body', [0, 15, 30, 45]):
                         for pit_ in JS.get('pitch', [35, 45, 55, 65]):
                             hd = fb * math.cos(rad(azb)) + sb * math.sin(rad(azb))
                             zc_ = (hd * math.cos(rad(pit_)) - Vector((0, 0, 1)) * math.sin(rad(pit_))).normalized()
+                            Rp = Vector(tp) - zc_ * (1.3 - _str)
+                            rel = Rp - S_r
+                            yield (round(rel.dot(fb), 2), round(rel.dot(ub), 2), round(-rel.dot(sb), 2)), azb, pit_, Rp, zc_
+                return
+            for fw in JS.get('fwd', [0.06, 0.10, 0.14]):
+                for upv in JS.get('up', [0.0, 0.06, 0.12]):
+                    for ou in JS.get('out', [-0.04, 0.02, 0.08]):
+                        Rp = S_r + fb * fw + ub * upv - sb * ou
+                        for azb in JS.get('az_body', [0, 15, 30, 45]):
+                            for pit_ in JS.get('pitch', [35, 45, 55, 65]):
+                                hd = fb * math.cos(rad(azb)) + sb * math.sin(rad(azb))
+                                zc_ = (hd * math.cos(rad(pit_)) - Vector((0, 0, 1)) * math.sin(rad(pit_))).normalized()
+                                yield (fw, upv, ou), azb, pit_, Rp, zc_
+
+        for (fw, upv, ou), azb, pit_, Rp, zc_ in shaft_lines():
+                    if (Rp - S_r).length < JS.get('hand_min_dist', 0.0) or (Rp - S_r).length > 0.5 or _clr(Rp) < JS.get('hand_body_clear', -1.0):
+                        continue
+                    if (Rp - _head_c).length < JS.get('hand_head_clear', 0.0):
+                        continue
+                    if True:
+                        if True:
                             tipv = Rp + zc_ * (1.3 - _str)
                             if not (JS.get('tip_z', [0.08, 0.45])[0] <= tipv.z <= JS.get('tip_z', [0.08, 0.45])[1]):
                                 continue
@@ -355,6 +380,8 @@ if P.get('left_fk'):
                                 if lb is None:
                                     continue
                                 cost = rb[0] + lb[0] + ((tipv.x - JS.get('tip_x', 0.12)) / 0.08) ** 2 + ((pit_ - JS.get('pitch_t', 45)) / JS.get('pitch_tol', 10)) ** 2
+                                if 'tip_y' in JS:
+                                    cost += ((tipv.y - JS['tip_y']) / JS.get('tip_y_tol', 0.1)) ** 2
                                 found.append((cost, fw, upv, ou, azb, pit_, g, rb, lb, Rp.copy(), zc_.copy(), tipv.copy()))
         found.sort(key=lambda t: t[0])
         print('JOINT_SHAFT found', len(found), JSD, flush=True)
@@ -370,6 +397,7 @@ if P.get('left_fk'):
         LEFT_FK = (f_[0], None, None, None, None, lb[3]['supination'], lb[3]['extension'], lb[3]['deviation_radial'], g, lb[4], lb[5], R, zc, tipv,
                    math.degrees(math.atan2(zc.x, -zc.y)), math.degrees(math.asin(-zc.z)))
         P['right_grip'] = list(R); P['station_l'] = _str + g; P['blade_tip'] = list(tipv)
+        RIGHT_FIX = (f_[7][5], f_[7][6])
         if P.get('scan_only'):
             import os
             os._exit(0)
@@ -654,6 +682,15 @@ if P.get('wrist_solver'):
     body_up = ((W @ pb['neck_01'].matrix).translation - (W @ pb['pelvis'].matrix).translation).normalized()
     body_side = Matrix.Rotation(math.radians(P.get('turn_deg', 0)), 3, 'Z') @ Vector((1, 0, 0))
     for s_ in P.get('arm_order', 'lr'):
+        if s_ == 'r' and RIGHT_FIX and P.get('use_joint_right', False):
+            E, Mh = RIGHT_FIX
+            targets['r'] = Mh
+            place_arm('r', Mh, E, P.get('twist_share', 0.5))
+            hh = heads(['upperarm_r', 'lowerarm_r', 'hand_r'])
+            dc_rig = wrist_decomp('r', hh['upperarm_r'], hh['lowerarm_r'], hh['hand_r'], (W @ pb['hand_r'].matrix).to_3x3())
+            WRIST['r'] = {'joint_shaft': True, 'rig': dc_rig, 'elbow_minus_shoulder': list(E - hh['upperarm_r'])}
+            print('ARM r joint rig', {k: round(v, 2) for k, v in dc_rig.items()}, 'elbow-shoulder', [round(v, 3) for v in E - hh['upperarm_r']], flush=True)
+            continue
         if s_ == 'l' and LEFT_FK:
             E, Mh = LEFT_FK[9], LEFT_FK[10]
             targets['l'] = Mh

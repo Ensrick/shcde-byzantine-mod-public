@@ -1,0 +1,13 @@
+{
+ "note": "First dig stroke from the approved primed pose (tag hoplite-dig-primed-v14). 10 fps game frames: primed 0, blade in the ground 3, pry 4 (soil on), lift 7, hold 8, back to primed 11 (= frame 0, loop). Soil disappears on the way back (throw not authored).",
+ "params": "key_primed_v14.json",
+ "loop": true,
+ "keys": [
+  {"key": "p14", "frame": 0, "soil": false},
+  {"key": "c1", "frame": 3, "soil": false},
+  {"key": "c1", "frame": 4, "soil": true},
+  {"key": "l1", "frame": 7, "soil": true},
+  {"key": "l1", "frame": 8, "soil": true},
+  {"key": "p14", "frame": 11, "soil": false}
+ ]
+}

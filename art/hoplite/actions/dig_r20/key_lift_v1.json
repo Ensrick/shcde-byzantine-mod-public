@@ -1,0 +1,179 @@
+{
+ "note": "Dig stroke key L1 (lift): from the contact key. Author 2026-10-06: bend him over to hit the ground and dig soil. Lever and lift: right hand pressed down toward his right hip, left hand under the middle of the shaft lifting, blade up with soil (line drawing 13HS reference); torso partly straightened.",
+ "pelvis_offset": [
+  0.0,
+  0.0,
+  -0.12
+ ],
+ "pelvis_bend_deg": 18,
+ "spine_bend_deg": [
+  5,
+  5,
+  4
+ ],
+ "turn_deg": -20,
+ "neck_deg": 0,
+ "head_deg": 0,
+ "station_r": 0.06,
+ "ankle_l": [
+  0.3,
+  -0.26,
+  0.078
+ ],
+ "ankle_r": [
+  -0.31,
+  0.16,
+  0.078
+ ],
+ "knee_pole_l": [
+  0.45,
+  -0.8,
+  0.5
+ ],
+ "knee_pole_r": [
+  -0.45,
+  -0.5,
+  0.5
+ ],
+ "foot_yaw_l": 8,
+ "foot_yaw_r": -28,
+ "twist_share": 0.5,
+ "shaft_radius": 0.017,
+ "finger_open": 0.35,
+ "palm_offset_m": 0.0085,
+ "focus": [
+  0.0,
+  -0.35,
+  0.8
+ ],
+ "soil": true,
+ "wrist_solver": true,
+ "wrist_l": {
+  "sup_min": 30,
+  "ext_min": 0,
+  "ext_max": 55,
+  "palm_up_min": 0.35,
+  "sup": 75,
+  "ext": 30,
+  "dev": -10,
+  "tuck_w": 0.05,
+  "elbow_above_wrist_max": 0.3
+ },
+ "wrist_r": {
+  "sup": -10,
+  "ext": 15,
+  "dev": -5,
+  "palm_up_max": -0.05,
+  "elbow_rise": -0.5,
+  "elbow_out": 0.08,
+  "elbow_w": 0.2,
+  "dev_min": -35,
+  "clearance_m": 0.01,
+  "shield_clearance_m": 0.06,
+  "presearch_clearance": true,
+  "elbow_max_rise": -0.12
+ },
+ "clavicle_protract": {
+  "clavicle_l": 12,
+  "clavicle_r": -8
+ },
+ "left_fk": {
+  "right_target": [
+   0.2,
+   0.03,
+   0.0
+  ],
+  "az": 10,
+  "pitch": 40,
+  "tip_x": 0.14,
+  "tip_z": 0.35,
+  "sup_t": 80,
+  "ext_t": 35,
+  "dev_t": -12,
+  "palm_up_min": 0.4,
+  "right_tol": [
+   0.03,
+   0.05,
+   0.05
+  ],
+  "upper_flex": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60
+  ],
+  "fore_yaw": [
+   -20,
+   -10,
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80
+  ],
+  "dev": [
+   -35,
+   -25,
+   -15,
+   -5,
+   5
+  ],
+  "sup": [
+   55,
+   70,
+   82,
+   95
+  ],
+  "pool": 20000,
+  "pool_right": 800,
+  "pitch_tol": 3,
+  "right_w": 1.0
+ },
+ "arm_clearance_m": 0.02,
+ "look_at_blade": {
+  "neck_share": 0.5,
+  "amount": 0.45,
+  "max_deg": 25
+ },
+ "clavicles": {
+  "clavicle_r": 20
+ },
+ "joint_shaft": {
+  "tips": [
+   [
+    0.24,
+    -0.75,
+    0.32
+   ]
+  ],
+  "az_body": [
+   40
+  ],
+  "pitch": [
+   20
+  ],
+  "gap": [
+   0.6
+  ],
+  "tip_z": [
+   0.1,
+   0.5
+  ],
+  "tip_x": 0.16,
+  "tip_y": -0.85,
+  "tip_y_tol": 0.15,
+  "pitch_t": 25,
+  "pitch_tol": 8,
+  "hand_min_dist": 0.15,
+  "hand_body_clear": 0.05,
+  "hand_head_clear": 0.22
+ },
+ "use_joint_right": true
+}

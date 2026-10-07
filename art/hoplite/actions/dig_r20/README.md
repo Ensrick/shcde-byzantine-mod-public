@@ -115,3 +115,24 @@ height instead: elbow 7 cm up, 20 cm out, 9 cm back; right wrist rotation -20, f
 30 deg typical range). Arm-shield overlaps: 0. Shaft 40 deg left of straight ahead, pitch 40; left grip 0.78 m
 down, palm up.
 State: PROPOSED primed key pose; no motion, sprites or install.
+
+## Dig stroke v1 (2026-10-07), from the approved primed pose
+
+Author: "We've got a great starting position, now you may need to bend him over some to have the shovel hit
+the ground and dig soil ... make sure we can roll it back to this point." Rollback: git tag
+`hoplite-dig-primed-v14` (commit 6e98a28b); `key_primed_v14.json` is unchanged and re-runs to the same elbow
+positions with the current `ik_key.py` (checked, 0.1 mm).
+
+Keys (all `ik_key.py`, joint shaft search, same planted feet):
+- `key_contact_v1.json` (c1): torso bent ~45 deg, knees bent, blade tip fixed 5 cm into the ground; shaft
+  pitch 60; right hand on top pushing down, elbow out; left hand slid up the shaft to 0.42 m; right hand kept
+  22 cm from the head (`hand_head_clear`, new).
+- `key_lift_v1.json` (l1): torso partly up, blade 32 cm up with soil, shaft pitch 20; right hand pressed down
+  by his right hip, left hand under the shaft at 0.66 m lifting (palm up, rotation 93). Right wrist
+  extension 53 / radial 20 (at the limit); right hand overlaps its sleeve cuff and grazes the shield edge.
+
+`stroke.py` + `dump_key.py`, `stroke_v1.json`: 10 fps frames, primed 0, blade in 3, pry 4, lift 7, hold 8,
+back to primed 11 (loop). Per frame: bone poses blended (smoothstep), blade tip on a straight line, legs
+re-solved to the planted ankles, both hands re-pinned to the shaft (0.0 mm error every frame, no overreach).
+Soil appears at the pry and vanishes on the way back (the throw is not authored).
+State: PROPOSED first stroke; no sprites or install.
