@@ -248,7 +248,9 @@ if P.get('left_fk'):
                 for phi_ in range(0, 360, 15):
                     E_ = Cc + rho * (math.cos(rad(phi_)) * v1 + math.sin(rad(phi_)) * v2)
                     dc_ = wrist_decomp('r', S_r, E_, Wr_, Rh_)
-                    if dc_ is None or not (-80 <= dc_['supination'] <= 88 and -55 <= dc_['extension'] <= 65 and -32 <= dc_['deviation_radial'] <= 20) or dc_['palm_up'] > WR['palm_up_max']:
+                    if dc_ is None or not (-80 <= dc_['supination'] <= 88 and WR.get('ext_min', -55) <= dc_['extension'] <= 65 and WR.get('dev_min', -32) <= dc_['deviation_radial'] <= 20) or dc_['palm_up'] > WR['palm_up_max']:
+                        continue
+                    if E_.z - S_r.z < WR.get('elbow_min_rise', -1.0) or (E_ - S_r).dot(-sb) < WR.get('elbow_min_out', -1.0):
                         continue
                     c_ = ((dc_['supination'] - WR['sup']) / 15) ** 2 + ((dc_['extension'] - WR['ext']) / 15) ** 2 + ((dc_['deviation_radial'] - WR['dev']) / 10) ** 2
                     c_ += WR['elbow_w'] * (((max(0, WR['elbow_rise'] - (E_.z - S_r.z))) / 0.05) ** 2 + ((max(0, WR['elbow_out'] - (E_ - S_r).dot(-sb))) / 0.05) ** 2)
@@ -256,8 +258,113 @@ if P.get('left_fk'):
                         best_ = (c_, roll_, phi_, dc_, E_ - S_r)
         return best_
 
+    if P.get('joint_shaft'):   # search the shaft line itself against both arms (author: right elbow up, looking down)
+        JS = P['joint_shaft']
+        _hbl = rig.data.bones['hand_l'].matrix_local.inverted()
+        rad_l = (_hbl @ _bl['index_01_l'].head_local) - (_hbl @ _bl['pinky_01_l'].head_local)
+        WL = {**dict(sup=75, ext=35, dev=-15, sup_min=30, ext_min=0, palm_up_min=0.3, tuck_w=0.3, elbow_above_wrist_max=0.06), **P.get('wrist_l', {})}
+
+        def left_best(Lp, zc):
+            upp_ = (Vector((0, 0, 1)) - zc * zc.z).normalized()
+            best_ = None
+            for roll_ in range(-180, 180, 15):
+                for s1 in (1, -1):
+                    zc_ = zc * s1; xc = upp_; yc = zc_.cross(xc)
+                    Cw = Matrix((xc, yc, zc_)).transposed().to_4x4(); Cw.translation = Lp
+                    Cw = Matrix.Translation(Lp) @ Matrix.Rotation(rad(roll_), 4, zc) @ Matrix.Translation(-Lp) @ Cw
+                    Mh_ = Cw @ C_l.inverted() @ Matrix.Translation(-nrm_l * _off)
+                    if (Mh_.to_3x3() @ rad_l).normalized().dot(zc) <= 0:
+                        continue
+                    Rh_ = Mh_.to_3x3(); Wr_ = Mh_.translation
+                    d_ = (Wr_ - S_l).length
+                    if d_ > La_ + Lb_ - 0.005 or d_ < abs(La_ - Lb_) + 0.02:
+                        continue
+                    u_ = (Wr_ - S_l) / d_
+                    ca = (La_ * La_ + d_ * d_ - Lb_ * Lb_) / (2 * La_ * d_)
+                    Cc = S_l + u_ * La_ * ca; rho = La_ * math.sqrt(max(0, 1 - ca * ca))
+                    v1 = Vector((0, 0, -1)); v1 = (v1 - u_ * v1.dot(u_)).normalized(); v2 = u_.cross(v1)
+                    for phi_ in range(0, 360, 15):
+                        E_ = Cc + rho * (math.cos(rad(phi_)) * v1 + math.sin(rad(phi_)) * v2)
+                        dc_ = wrist_decomp('l', S_l, E_, Wr_, Rh_)
+                        if dc_ is None:
+                            continue
+                        why_ = ('sup' if not WL['sup_min'] <= dc_['supination'] <= 95 else 'ext' if not WL['ext_min'] <= dc_['extension'] <= WL.get('ext_max', 65) else
+                                'dev' if not -35 <= dc_['deviation_radial'] <= 20 else 'palm' if dc_['palm_up'] < WL['palm_up_min'] else
+                                'elbow_high' if E_.z > S_l.z - 0.03 else 'forearm_down' if E_.z > Wr_.z + WL['elbow_above_wrist_max'] else None)
+                        if why_:
+                            JSD['L_' + why_] = JSD.get('L_' + why_, 0) + 1
+                            continue
+                        tuck = S_l - ub * 0.24 + sb * 0.05
+                        c_ = ((dc_['supination'] - WL['sup']) / 20) ** 2 + ((dc_['extension'] - WL['ext']) / 20) ** 2 + ((dc_['deviation_radial'] - WL['dev']) / 12) ** 2
+                        c_ += WL['tuck_w'] * ((E_ - tuck).length / 0.10) ** 2
+                        if best_ is not None and c_ >= best_[0]:
+                            continue
+                        if min(_clr(p_) for p_ in [S_l.lerp(E_, t) for t in (0.6, 0.8, 1.0)] + [E_.lerp(Wr_, t) for t in (0.25, 0.5, 0.75, 1.0)]) < P.get('arm_clearance_m', 0.02):
+                            JSD['L_torso'] = JSD.get('L_torso', 0) + 1
+                            continue
+                        best_ = (c_, roll_, phi_, dc_, E_.copy(), Mh_.copy())
+            return best_
+
+        found = []
+        JSD = {}
+        for fw in JS.get('fwd', [0.06, 0.10, 0.14]):
+            for upv in JS.get('up', [0.0, 0.06, 0.12]):
+                for ou in JS.get('out', [-0.04, 0.02, 0.08]):
+                    Rp = S_r + fb * fw + ub * upv - sb * ou
+                    for azb in JS.get('az_body', [0, 15, 30, 45]):
+                        for pit_ in JS.get('pitch', [35, 45, 55, 65]):
+                            hd = fb * math.cos(rad(azb)) + sb * math.sin(rad(azb))
+                            zc_ = (hd * math.cos(rad(pit_)) - Vector((0, 0, 1)) * math.sin(rad(pit_))).normalized()
+                            tipv = Rp + zc_ * (1.3 - _str)
+                            if not (JS.get('tip_z', [0.08, 0.45])[0] <= tipv.z <= JS.get('tip_z', [0.08, 0.45])[1]):
+                                continue
+                            rb = right_best(Rp, zc_)
+                            if rb is None:
+                                continue
+                            JSD['right_ok'] = JSD.get('right_ok', 0) + 1
+                            for g in JS.get('gap', [0.40, 0.46, 0.52]):
+                                lb = left_best(Rp + zc_ * g, zc_)
+                                if lb is None:
+                                    continue
+                                cost = rb[0] + lb[0] + ((tipv.x - JS.get('tip_x', 0.12)) / 0.08) ** 2 + ((pit_ - JS.get('pitch_t', 45)) / JS.get('pitch_tol', 10)) ** 2
+                                found.append((cost, fw, upv, ou, azb, pit_, g, rb, lb, Rp.copy(), zc_.copy(), tipv.copy()))
+        found.sort(key=lambda t: t[0])
+        print('JOINT_SHAFT found', len(found), JSD, flush=True)
+        for f_ in found[:5]:
+            print('JS', json.dumps({'cost': round(f_[0], 1), 'hand_fwd_up_out': f_[1:4], 'az_body': f_[4], 'pitch': f_[5], 'gap': f_[6],
+                                    'right': [round(f_[7][0], 1), {k: round(v) for k, v in f_[7][3].items() if k != 'thumb_to_blade'}, [round(v, 2) for v in (f_[7][4].dot(fb), f_[7][4].z, f_[7][4].dot(-sb))]],
+                                    'left': [round(f_[8][0], 1), {k: round(v) for k, v in f_[8][3].items() if k != 'thumb_to_blade'}, [round(v, 2) for v in (f_[8][4] - S_l)]],
+                                    'tip': [round(v, 2) for v in f_[11]]}), flush=True)
+        assert found, 'no shaft line suits both arms'
+        f_ = found[0]
+        lb = f_[8]
+        R, zc, tipv, g = f_[9], f_[10], f_[11], f_[6]
+        LEFT_FK = (f_[0], None, None, None, None, lb[3]['supination'], lb[3]['extension'], lb[3]['deviation_radial'], g, lb[4], lb[5], R, zc, tipv,
+                   math.degrees(math.atan2(zc.x, -zc.y)), math.degrees(math.asin(-zc.z)))
+        P['right_grip'] = list(R); P['station_l'] = _str + g; P['blade_tip'] = list(tipv)
+        if P.get('scan_only'):
+            import os
+            os._exit(0)
+    if P.get('right_scan'):   # feasibility map: right hand placement x shaft direction -> best right arm
+        RS = P['right_scan']
+        for fw in RS.get('fwd', [0.08, 0.14, 0.20, 0.26]):
+            for upv in RS.get('up', [-0.05, 0.03, 0.11]):
+                for ou in RS.get('out', [-0.10, -0.03, 0.04]):
+                    Rp = S_r + fb * fw + ub * upv - sb * ou
+                    hits = []
+                    for azb in RS.get('az_body', [0, 15, 30, 45]):
+                        for pit_ in RS.get('pitch', [35, 45, 55, 65]):
+                            hd = fb * math.cos(rad(azb)) + sb * math.sin(rad(azb))
+                            zc_ = (hd * math.cos(rad(pit_)) - Vector((0, 0, 1)) * math.sin(rad(pit_))).normalized()
+                            rb = right_best(Rp, zc_)
+                            if rb:
+                                hits.append((round(rb[0], 1), azb, pit_, [round(v, 2) for v in (rb[4].dot(fb), rb[4].z, rb[4].dot(-sb))], {k: round(v) for k, v in rb[3].items() if k != 'thumb_to_blade'}))
+                    hits.sort(key=lambda t: t[0])
+                    print('RSCAN', json.dumps({'hand_fwd_up_out': [fw, upv, ou], 'n': len(hits), 'best': hits[:2]}), flush=True)
+        import os
+        os._exit(0)
     pool = []
-    for c in cands[:FK.get('pool', 3000)]:
+    for c in ([] if P.get('joint_shaft') else cands[:FK.get('pool', 3000)]):
         E, Mh = c[9], c[10]
         Wr = Mh.translation
         if min(_clr(p) for p in [S_l.lerp(E, t) for t in (0.6, 0.8, 1.0)] + [E.lerp(Wr, t) for t in (0.25, 0.5, 0.75, 1.0)]) < P.get('arm_clearance_m', 0.02):
@@ -272,10 +379,13 @@ if P.get('left_fk'):
             continue
         joint.append((c[0] + FK.get('right_w', 1.0) * rb[0], c, rb))
     joint.sort(key=lambda t: t[0])
-    print('JOINT pool', len(pool), 'with right arm', len(joint), flush=True)
-    assert joint, 'no left-arm FK candidate with a valid right arm'
-    LEFT_FK = joint[0][1]
-    _rb = joint[0][2]
+    if not P.get('joint_shaft'):
+        print('JOINT pool', len(pool), 'with right arm', len(joint), flush=True)
+        assert joint, 'no left-arm FK candidate with a valid right arm'
+        LEFT_FK = joint[0][1]
+        _rb = joint[0][2]
+    else:
+        _rb = f_[7]
     print('RIGHT_PRE', json.dumps({'cost': round(_rb[0], 2), 'roll': _rb[1], 'swivel': _rb[2], 'wrist': {k: round(v, 1) for k, v in _rb[3].items()},
                                    'elbow_minus_shoulder': [round(v, 3) for v in _rb[4]]}), flush=True)
     cost, ff, ab, psi, th, sup, ext, dev, g, E, Mh, R, zc, tipv, az, pit = LEFT_FK
@@ -320,6 +430,26 @@ roll = P.get('shaft_roll_deg', 0)
 if roll:
     T = T @ Matrix.Rotation(math.radians(roll), 4, 'Z')
 shovel.matrix_world = W @ T
+if P.get('look_at_blade'):
+    _look = tip - z * P['look_at_blade'].get('back_m', 0.12)
+    _face_l = (W @ rig.data.bones['Head'].matrix_local).to_3x3().normalized().inverted() @ Vector((0, -1, 0))
+    for _n, _share in (('neck_01', P['look_at_blade'].get('neck_share', 0.45)), ('Head', 1.0)):
+        bpy.context.view_layer.update()
+        _Mh = (W @ pb['Head'].matrix)
+        _eye = _Mh.translation + _Mh.to_3x3().normalized() @ Vector(P['look_at_blade'].get('eye_local', (0, 0.09, 0)))
+        _face = (_Mh.to_3x3().normalized() @ _face_l).normalized()
+        _q = _face.rotation_difference((_look - _eye).normalized())
+        if _n == 'neck_01':   # people look down with the eyes too: turn the head only part way, capped
+            _LOOK_TOTAL = min(_q.angle * P['look_at_blade'].get('amount', 1.0), math.radians(P['look_at_blade'].get('max_deg', 180)))
+            _q = Quaternion(_q.axis, _LOOK_TOTAL * _share)
+        else:
+            _q = Quaternion(_q.axis, min(_q.angle, max(0.0, _LOOK_TOTAL * (1 - P['look_at_blade'].get('neck_share', 0.45)))))
+        _M = W @ pb[_n].matrix
+        _piv = _M.translation.copy()
+        pb[_n].matrix = W.inverted() @ (Matrix.Translation(_piv) @ _q.to_matrix().to_4x4() @ Matrix.Translation(-_piv) @ _M)
+    bpy.context.view_layer.update()
+    _Mh = (W @ pb['Head'].matrix)
+    print('LOOK', json.dumps({'face_to_blade_deg': round(math.degrees(((_Mh.to_3x3().normalized() @ _face_l)).angle(_look - _Mh.translation)), 1)}), flush=True)
 soil.matrix_world = W @ T @ Matrix.Translation((0, -.032, 1.17)) @ Matrix.Diagonal((1, .6, .75, 1))
 
 # --- analytic two-bone IK on joint positions (this rig's bone tails do not point at child joints).
@@ -548,8 +678,10 @@ if P.get('wrist_solver'):
                     why = 'elbow_high'
                 elif s_ == 'r' and dc['palm_up'] > WP['palm_up_max']:
                     why = 'palm_not_down'
+                elif s_ == 'r' and (E.z - S.z < WP.get('elbow_min_rise', -1.0) or (E - S).dot(outward) < WP.get('elbow_min_out', -1.0)):
+                    why = 'elbow_low'
                 clr = min(clearance(p) for p in [S.lerp(E, t) for t in (0.6, 0.8, 1.0)] + [E.lerp(Wr, t) for t in (0.25, 0.5, 0.75)])
-                if not why and clr < P.get('arm_clearance_m', 0.03):
+                if not why and clr < WP.get('clearance_m', P.get('arm_clearance_m', 0.03)):
                     why = 'torso'
                 if why:
                     REJ[why] = REJ.get(why, 0) + 1

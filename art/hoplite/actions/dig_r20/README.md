@@ -68,3 +68,25 @@ blade 16 cm left of centre, 39 cm up. Left arm vs cuirass: 194 crossing pairs, m
 
 Tools: `plan_primed.py` (numeric reach plan), `sweep_primed.py` (scan-mode sweeps of `ik_key.py`).
 State: PROPOSED primed key pose; no motion, sprites or install.
+
+## Primed key v12 (2026-10-06)
+
+Author on v11: "Is this really what you think those pictures display? Raise his right elbow more, have him
+looking down at the head of the shovel." Reference: the worker photo (images2), right elbow raised up and
+back, top hand by the head, head bent to the blade.
+
+Findings (measured):
+- Right elbow up needs the right hand close to the right shoulder (upper arm and forearm 24 cm each). A
+  feasibility map (`right_scan`) found up-and-out elbows only for hands within 14 cm ahead of the shoulder.
+- With the right elbow up, the left-first search found no shaft line: the left palm-up grip and the right
+  raised elbow want different shaft headings. `joint_shaft` searches the shaft line (right hand position,
+  heading, pitch, hand gap) against both arms at once; 3-58 lines pass depending on limits.
+
+v12 (`key_primed_v12.json`): right hand 12 cm above and 10 cm ahead of the right shoulder joint, 6 cm out;
+right elbow 10 cm up, 21 cm back, 10 cm out (shoulder shrugged 20 deg, back 8); right wrist rotation -22,
+extension 16, ulnar 31. Left: forearm rotation 73 (palm up), wrist bent back 49 (capped at 52), ulnar 6.
+Shaft 30 deg left of straight ahead, pitch 40; blade 15 cm left of centre, 37 cm up. Head and neck turned
+down toward the blade (55 percent, max 32 deg; eyes do the rest). Hands touch only the shaft, except the
+left hand pressing into its own sleeve cuff (411 overlapping face pairs); the shaft passes closer to his
+chest than v11.
+State: PROPOSED primed key pose; no motion, sprites or install.
