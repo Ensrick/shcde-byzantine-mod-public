@@ -1,5 +1,17 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current status: R55
+
+R53 and R54 are rejected by the author. Read `design_r55/README.md` before further
+barding work. The original horse's upper-haunch skin protrudes through the original
+rear when its shape is held rigid; prior fitted armor followed that bulge. R55
+separates an upper-haunch binding probe from strictly rigid original rear geometry
+(32 native phases, verified edge-length invariance). Its lower skirt is deliberately
+locked in the isolation proof and still clips legs. Two fast lower-only cloth trials
+were rejected for upward folding/large seams. No finished garment, export, deployment
+or author approval. Rebuild hanging panels and sewn edges; do not restore the rejected
+inflated envelope or R54 surface-fitting/fairing operation. All original inputs preserved.
+
 Claude hands the Mameluke back to Codex. The author directs by looking at
 previews: show a visible change quickly, one step at a time, and let him steer.
 

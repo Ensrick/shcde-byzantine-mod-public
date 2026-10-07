@@ -2,13 +2,22 @@
 
 ## Current author direction
 
+**2026-10-07, after R54 review:** "the armor around the rear has been deformed,
+receeded and is still popping up. in a smaller spot." "We may have to scrap the
+physics and go back and redo it correctly if we can't fix this. We're burning
+through time and usage on this single issue". R54 is rejected despite its sampled
+contact checks. Stop surface-pushing, shape fairing and full-scene render cycles.
+R55 starts a fast no-physics diagnostic with the original horse and original
+standing armor shape, including the R13 upper rear closure. No modified horse
+weights, inflated clearance envelope or corrective vertex fitting. A rigid
+attachment baseline must be visibly sound before any new hanging-cloth bake.
+No candidate has been exported or deployed.
+
 **2026-10-07, after R53 review:** "Now it's just statically ballooned instead
 of ballooning. That's just as bad." R53 is rejected. Its stable silhouette and
-contact checks did not establish a close natural fit. R54 corrects the upper
-horse skin weights and fits the supported panel to its actual moving surface.
-Native complete-stride candidate ready for author review; the more exposed
-forward rim/saddle overlap also needs visual review. Hanging cloth and pins
-are unchanged. No export or deployment.
+contact checks did not establish a close natural fit. R54's horse-weight and
+supported-panel fitting experiment was subsequently rejected too; retain it
+only as diagnostic history. No export or deployment.
 
 **2026-10-07, after R52 review:** "It's still ballooning up when the horse
 moves in the back. Fix it!" "The armor resting on the rump should not be

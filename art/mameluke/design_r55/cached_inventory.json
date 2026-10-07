@@ -1,0 +1,304 @@
+{
+  "frames": [
+    0,
+    60
+  ],
+  "objects": [
+    {
+      "name": "AnimalArmature",
+      "type": "ARMATURE",
+      "scene": true,
+      "parent": "Horse_Turntable",
+      "hidden": true,
+      "verts": null,
+      "mods": [],
+      "action": "Idle",
+      "keys": 0
+    },
+    {
+      "name": "Cataphract_R13_Arched_Tail_Opening_Leather",
+      "type": "MESH",
+      "scene": true,
+      "parent": "AnimalArmature",
+      "hidden": false,
+      "verts": 295,
+      "mods": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          null,
+          null
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Cataphract_R13_Upper_Tail_Lamellar_Closure",
+      "type": "MESH",
+      "scene": true,
+      "parent": "AnimalArmature",
+      "hidden": false,
+      "verts": 1330,
+      "mods": [
+        [
+          "Native_Horse_Leather_Edge_Skin",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ],
+        [
+          "Leather_Thickness",
+          "SOLIDIFY",
+          true,
+          null,
+          null
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Cataphract_R15_Unthickened_Front_Driver",
+      "type": "MESH",
+      "scene": true,
+      "parent": "AnimalArmature",
+      "hidden": true,
+      "verts": 4274,
+      "mods": [
+        [
+          "R6_Curved_Saddle_Opening",
+          "MASK",
+          true,
+          null,
+          null
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          null,
+          null
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          null,
+          "Kenchoo_Barding_Collider"
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Cataphract_R5_Hind_Quarter_Armor",
+      "type": "MESH",
+      "scene": true,
+      "parent": "AnimalArmature",
+      "hidden": true,
+      "verts": 4257,
+      "mods": [
+        [
+          "Saddle_Gap_Fixed_Rest_Selection",
+          "MASK",
+          true,
+          null,
+          null
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          null,
+          null
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          null,
+          "Kenchoo_Barding_Collider"
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          null,
+          null
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Cataphract_R6_Hind_Quarter_Armor",
+      "type": "MESH",
+      "scene": true,
+      "parent": "AnimalArmature",
+      "hidden": true,
+      "verts": 4257,
+      "mods": [
+        [
+          "R6_Curved_Saddle_Opening",
+          "MASK",
+          true,
+          null,
+          null
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          null,
+          null
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          null,
+          "Kenchoo_Barding_Collider"
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          null,
+          null
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Cataphract_R7_Hind_Quarter_Armor",
+      "type": "MESH",
+      "scene": true,
+      "parent": "AnimalArmature",
+      "hidden": false,
+      "verts": 4257,
+      "mods": [
+        [
+          "R7_Rear_Leading_Edge_Trim",
+          "MASK",
+          true,
+          null,
+          null
+        ],
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true,
+          null,
+          null
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true,
+          null,
+          "Kenchoo_Barding_Collider"
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true,
+          null,
+          null
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Horse_Turntable",
+      "type": "EMPTY",
+      "scene": true,
+      "parent": "Review_Turntable",
+      "hidden": false,
+      "verts": null,
+      "mods": [],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "type": "MESH",
+      "scene": true,
+      "parent": "Horse_Turntable",
+      "hidden": false,
+      "verts": 7422,
+      "mods": [
+        [
+          "CC0_Gait_Rig",
+          "ARMATURE",
+          true,
+          "AnimalArmature",
+          null
+        ]
+      ],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Review_Turntable",
+      "type": "EMPTY",
+      "scene": true,
+      "parent": null,
+      "hidden": false,
+      "verts": null,
+      "mods": [],
+      "action": null,
+      "keys": 0
+    },
+    {
+      "name": "Shared_Humanoid_CC0_Rig",
+      "type": "ARMATURE",
+      "scene": true,
+      "parent": "Shared_Humanoid_Height",
+      "hidden": false,
+      "verts": null,
+      "mods": [],
+      "action": null,
+      "keys": 0
+    }
+  ]
+}

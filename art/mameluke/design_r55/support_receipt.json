@@ -1,0 +1,23 @@
+{
+  "scope": "All original rear parts rigid to native Back pivot and polar rotation; inherited scale/shear removed; includes lower hem for diagnosis, no new cloth bake",
+  "source": "R42 original standing evaluated shape; original R51 gallop horse, original registered Kenchoo gait action",
+  "gait_source_blend": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend",
+  "gait_source_action": "Kenchoo_Proof_Gallop_Registered",
+  "anchors": [
+    "Back"
+  ],
+  "native_vs_cached_skeleton_max_mm": 0.0008450416850303308,
+  "no_horse_weight_edits": false,
+  "no_per_vertex_fitting": true,
+  "no_cloth_or_shrinkwrap": true,
+  "author_review": "pending",
+  "production_candidate": false,
+  "horse_binding_probe": {
+    "affected_vertices": 561,
+    "reference_shape_max_change_mm": 0.00013348812510944095,
+    "full_attachment_vertices": 324,
+    "transition": "z .94-1.10; y .04-.12 and .72-.84; above widest trunk line tied to Back",
+    "gait_and_skeleton_unchanged": true,
+    "unselected_vertices_gallop_max_change_mm": 0.0008940696716308594
+  }
+}
