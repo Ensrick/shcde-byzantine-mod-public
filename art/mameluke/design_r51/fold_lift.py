@@ -14,8 +14,9 @@ Factory-scene Blender job (BVH only, no .blend):
    smallest value with zero crossings at all phases.
 4. If no lifted vertex (> 0.1 mm) shares a face with a hanging vertex, the R51d bake is kept: only those pinned rigid
    positions change in the closed loop (pinned vertices equal the rig), written as the *_r51e files on D:.
-Writes fold_lift_r51e.json next to this file.
+Writes fold_lift_<dst>.json next to this file.
     pwsh -NoProfile -File art/varangian/gear/run_blender.ps1 -Script <this> -Tag claude_mameluke_r51e_lift -TimeoutSec 3600
+      (defaults src=r51d part=r51d dst=r51e; R51f: -ScriptArgs "src=r51f0,part=r51f,dst=r51f")
 """
 import json, shutil, hashlib, sys
 from pathlib import Path
@@ -26,14 +27,20 @@ from mathutils.bvhtree import BVHTree
 import rigid_partition as rp
 W = Path('D:/CodexArt/shcde-mameluke-design/design_r51')
 HIND = 'Cataphract_R7_Hind_Quarter_Armor'
+ARGS = dict(a.split('=', 1) for a in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []))
+SRC, PART, DST = ARGS.get('src', 'r51d'), ARGS.get('part', 'r51d'), ARGS.get('dst', 'r51e')
 cap = np.load(W / 'capture.npz'); fw = np.load(W / 'capture_fitted.npz'); hw = np.load(W / 'horse_weights.npz')
 topo = json.loads((W / 'capture_topology.json').read_text())
 faces = topo['collider_faces']['Horse']; body = cap['collider_Horse']; legset = set(fw['horse_leg_vertices'].tolist())
 lower = (hw['lower_leg'] + hw['upper_leg']) > .5
 ref = fw['fitted_' + HIND][0]
-base = rp.rigid_barding(ref, body, faces, lower, 0, .032, .05, .1, None)
-rig = base['rigid']
-loop = np.load(W / 'native_physics_loop_r51d.npz')[HIND]
+PN = np.load(W / f'rigid_partition_{PART}.npz')
+if 'normals_R7' in PN.files:                                      # R51f+: the partition file carries the rig normals
+    base = {'rigid': PN['rigid_R7'], 'positions': PN['positions_R7'], 'normals': PN['normals_R7']}
+else:                                                             # R51d file: recompute the identical rig
+    base = rp.rigid_barding(ref, body, faces, lower, 0, .032, .05, .1, None)
+rig = base['rigid']; assert np.array_equal(rig, PN['rigid_R7'])
+loop = np.load(W / f'native_physics_loop_{SRC}.npz')[HIND]
 assert np.abs(loop[:32][:, rig] - base['positions'][:, rig]).max() < 1e-4, 'loop rigid vertices differ from the rig'
 htris, _ = rp.triangulate(topo['topology'][HIND])
 btris, _ = rp.triangulate(faces); legtris = [tuple(int(i) for i in t) for t in btris if all(int(i) in legset for i in t)]
@@ -85,22 +92,23 @@ report.update({'radius_m': chosen[0] if chosen else None, 'amount_m': chosen[1] 
                'falloff': 'amount * (1 - (r/R)^2)^2, r = reference-phase distance to the centre; 0 beyond R'})
 print('## fold lift', json.dumps({k: v for k, v in report.items() if 'per_phase' not in k}), flush=True)
 if not on_boundary:
-    old = np.load(W / 'rigid_partition_r51d.npz'); new = {k: old[k] for k in old.files}
+    old = PN; new = {k: old[k] for k in old.files}
     pos = new['positions_R7'].copy(); pos[:, rig] = Q[:, rig]; new['positions_R7'] = pos; new['lift_R7'] = lift
-    np.savez_compressed(W / 'rigid_partition_r51e.npz', **new)
+    np.savez_compressed(W / f'rigid_partition_{DST}.npz', **new)
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     for kind in ('raw', 'loop'):
-        z = np.load(W / f'native_physics_{kind}_r51d.npz'); out = {k: z[k].copy() for k in z.files}
+        z = np.load(W / f'native_physics_{kind}_{SRC}.npz'); out = {k: z[k].copy() for k in z.files}
         q = out[HIND]
         if kind == 'loop': q[:32, rig] = Q[:, rig]; q[32, rig] = Q[0, rig]
         else:
             q[:, lifted] = q[:, lifted] + np.concatenate([lift[lifted][None, :, None] * base['normals'][:, lifted]] * 2)[:len(q)]
-        np.savez_compressed(W / f'native_physics_{kind}_r51e.npz', **out)
-    cl = json.loads((H / 'loop_closure_r51d.json').read_text())
-    cl.update({'native_sha256': sha(W / 'native_physics_raw_r51e.npz'), 'loop_sha256': sha(W / 'native_physics_loop_r51e.npz'),
-               'r51e': 'R51d closed loop; only the locally lifted pinned rigid vertices change (fold_lift_r51e.json); cloth vertices unchanged'})
-    (H / 'loop_closure_r51e.json').write_text(json.dumps(cl, indent=2))
-    st = json.loads((H / 'physics_settings_r51d.json').read_text()); st['r51e'] = 'same bake as R51d; see fold_lift_r51e.json'
-    (H / 'physics_settings_r51e.json').write_text(json.dumps(st, indent=1))
-    shutil.copyfile(W / 'Native_Physics_Baked_R51_r51d.blend', W / 'Native_Physics_Baked_R51_r51e.blend')
-(H / 'fold_lift_r51e.json').write_text(json.dumps(report, indent=1))
+        np.savez_compressed(W / f'native_physics_{kind}_{DST}.npz', **out)
+    cl = json.loads((H / f'loop_closure_{SRC}.json').read_text())
+    cl.update({'native_sha256': sha(W / f'native_physics_raw_{DST}.npz'), 'loop_sha256': sha(W / f'native_physics_loop_{DST}.npz'),
+               DST: f'{SRC} closed loop; only the locally lifted pinned rigid vertices change (fold_lift_{DST}.json); cloth vertices unchanged'})
+    (H / f'loop_closure_{DST}.json').write_text(json.dumps(cl, indent=2))
+    st = json.loads((H / f'physics_settings_{SRC}.json').read_text()); st[DST] = f'same bake as {SRC}; see fold_lift_{DST}.json'
+    (H / f'physics_settings_{DST}.json').write_text(json.dumps(st, indent=1))
+    shutil.copyfile(W / f'Native_Physics_Baked_R51_{SRC}.blend', W / f'Native_Physics_Baked_R51_{DST}.blend')
+report.update({'src': SRC, 'partition': PART, 'dst': DST})
+(H / f'fold_lift_{DST}.json').write_text(json.dumps(report, indent=1))

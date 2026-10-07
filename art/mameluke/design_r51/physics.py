@@ -41,7 +41,12 @@ COLLIDERS = ARGS.get('colliders', 'faithful')
 PARTITION = ARGS.get('partition', 'r53'); assert PARTITION in ('r53', 'fitted', 'fitted53', 'geom'), PARTITION
 SUFFIX = ARGS.get('suffix', ('' if COLLIDERS == 'faithful' else '_' + COLLIDERS) if PARTITION == 'r53' else '_r51c' if PARTITION == 'fitted' else '_r51d')
 FW = np.load(W / 'capture_fitted.npz') if PARTITION in ('fitted', 'fitted53') else None
-RP = np.load(W / 'rigid_partition_r51d.npz') if PARTITION == 'geom' else None
+# rigid=<name>: partition file rigid_partition_<name>.npz (R51d default; R51f: rigid=r51f suffix=_r51f0)
+RP = np.load(W / f"rigid_partition_{ARGS.get('rigid', 'r51d')}.npz") if PARTITION == 'geom' else None
+# carry=<m>,carry_pieces=R7 (R51f): hanging vertices take a constant offset = Gaussian-weighted mean of the nearby rigid
+# snap displacements (weight exp(-(d/carry)^2), divided by max(sum of weights, 1), so it falls off to zero), so the
+# curtain comes along with its snapped attachment. Without it the R51f hind curtain exploded (seam 827 m).
+CARRY = float(ARGS.get('carry', '0')); CARRY_PIECES = ARGS.get('carry_pieces', 'R7').split('+')
 # cycles=N: settle N cycles (R53: 10). keep_cycles=1 also stores every 33-sample window from cycle 10 on.
 CYCLES_RUN = int(ARGS.get('cycles', '10')); KEEP_CYCLES = ARGS.get('keep_cycles', '0') == '1'
 rider_filter = None
@@ -189,14 +194,23 @@ for source_name in meta['armor']:
             fitted_mask = (FW[f'w_{a}_Full_upper_barding'] > .5) | neck
             Fq = FW['fitted_' + source_name]
         assert Fq.shape == q.shape, (Fq.shape, q.shape)
-        q = q.copy(); q[:, fitted_mask] = Fq[:, fitted_mask]
+        q_orig = q; q = q.copy(); q[:, fitted_mask] = Fq[:, fitted_mask]
+        carry_note = None
+        if CARRY > 0 and a in CARRY_PIECES:
+            rig_i = np.where(fitted_mask)[0]; free_i = np.where(~fitted_mask)[0]
+            D = Fq[0, rig_i] - q_orig[0, rig_i]
+            dist = np.linalg.norm(q_orig[0, free_i][:, None, :] - q_orig[0, rig_i][None, :, :], axis=2)
+            wgt = np.exp(-(dist / CARRY) ** 2); disp = (wgt @ D) / np.maximum(wgt.sum(1), 1.)[:, None]
+            q[:, free_i] = q[:, free_i] + disp[None]
+            carry_note = {'carry_radius_m': CARRY, 'carried_free_vertices_over_1mm': int((np.linalg.norm(disp, axis=1) > .001).sum()),
+                          'carry_max_mm': float(np.linalg.norm(disp, axis=1).max() * 1000), 'rigid_snap_max_mm': float(np.linalg.norm(D, axis=1).max() * 1000)}
         pinned = set(np.where(fitted_mask)[0].tolist())
         group = ob.vertex_groups[pin_name]; group.remove(list(range(len(q[0])))); group.add(sorted(pinned), 1., 'REPLACE')
         for v in ob.data.vertices:
             if v.index not in pinned: group.add([v.index], .35, 'REPLACE')
         eligible = sorted(pinned); cutoff = None
         topology_note = {'partition': 'R51d geometric rigid/hanging' if PARTITION == 'geom' else 'R51c fitted/free', 'fitted_vertices': int(fitted_mask.sum()), 'neck_vertices': int(neck.sum()),
-                         'free_vertices': int((~fitted_mask).sum()), 'hind_crown_refinement': 'not applied'}
+                         'free_vertices': int((~fitted_mask).sum()), 'hind_crown_refinement': 'not applied', 'carry': carry_note}
         bm = bmesh.new(); bm.from_mesh(ob.data); bm.verts.ensure_lookup_table()
         fixed = [face for face in bm.faces if all(v.index in pinned for v in face.verts)]
         bmesh.ops.triangulate(bm, faces=fixed, quad_method='FIXED', ngon_method='EAR_CLIP')

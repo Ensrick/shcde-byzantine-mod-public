@@ -1,0 +1,155 @@
+{
+ "solver": "Blender 4.4 native CLOTH, sequential scene evaluation",
+ "fps": 40,
+ "period_frames": 32,
+ "settle_cycles": 10,
+ "simulation_end": 481,
+ "kept_samples": "frames 321..353 (33 samples)",
+ "wind": {
+  "strength": 0.15,
+  "world_direction": [
+   0,
+   1,
+   0
+  ],
+  "noise": 0,
+  "turbulence": 0
+ },
+ "garments": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "vertices": 591,
+   "pinned_vertices": 84,
+   "eligible_upper_vertices": 84,
+   "pin_cutoff_z_m": null,
+   "topology": {
+    "partition": "R51d geometric rigid/hanging",
+    "fitted_vertices": 84,
+    "neck_vertices": 22,
+    "free_vertices": 507,
+    "hind_crown_refinement": "not applied",
+    "carry": null,
+    "fully_sewn_panels_triangulated_before_fit": true
+   },
+   "distributed_goal_weight": 0.35,
+   "total_mass_kg": 7.5,
+   "mass_per_vertex": 0.012690355069935322,
+   "bending_stiffness": 80.0,
+   "bending_damping": 30.0,
+   "structural_stiffness": 2500.0,
+   "wind_weight": 0.029999999329447746,
+   "collision_collection": "R50_Horse_Collision",
+   "collision_quality": 8,
+   "collision_gap": 0.017999999225139618,
+   "self_collision": true,
+   "initial_fit": {
+    "adjusted_initial_vertices": 49,
+    "initial_adjustment_max_m": 0.022211741664174514,
+    "post_bake_pushout": false,
+    "initial_fit_applied_to": "free vertices only",
+    "adjusted_free_vertices": 49,
+    "moving_sewn_target_fits": 0,
+    "sewn_face_envelope": "not applied: fitted vertices keep their own shrinkwrapped surface"
+   },
+   "raw_loop_join_mm": 72.25682589205186,
+   "maximum_frame_step_mm": 127.9337968224458,
+   "raw_bbox_m": [
+    [
+     -0.28065773844718933,
+     -1.7327674627304077,
+     0.47120627760887146
+    ],
+    [
+     0.29276376962661743,
+     -0.3124001920223236,
+     1.7762885093688965
+    ]
+   ],
+   "output_object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor",
+   "max_departure_from_targets_mm": 206.26829349941167
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "vertices": 2162,
+   "pinned_vertices": 836,
+   "eligible_upper_vertices": 836,
+   "pin_cutoff_z_m": null,
+   "topology": {
+    "partition": "R51d geometric rigid/hanging",
+    "fitted_vertices": 836,
+    "neck_vertices": 0,
+    "free_vertices": 1326,
+    "hind_crown_refinement": "not applied",
+    "carry": {
+     "carry_radius_m": 0.08,
+     "carried_free_vertices_over_1mm": 486,
+     "carry_max_mm": 235.48390132516965,
+     "rigid_snap_max_mm": 267.7632320254811
+    },
+    "fully_sewn_panels_triangulated_before_fit": true
+   },
+   "distributed_goal_weight": 0.35,
+   "total_mass_kg": 7.5,
+   "mass_per_vertex": 0.003469010116532445,
+   "bending_stiffness": 80.0,
+   "bending_damping": 30.0,
+   "structural_stiffness": 2500.0,
+   "wind_weight": 0.029999999329447746,
+   "collision_collection": "R50_Horse_Collision",
+   "collision_quality": 8,
+   "collision_gap": 0.017999999225139618,
+   "self_collision": true,
+   "initial_fit": {
+    "adjusted_initial_vertices": 151,
+    "initial_adjustment_max_m": 0.05566241803196007,
+    "post_bake_pushout": false,
+    "initial_fit_applied_to": "free vertices only",
+    "adjusted_free_vertices": 145,
+    "moving_sewn_target_fits": 0,
+    "sewn_face_envelope": "not applied: fitted vertices keep their own shrinkwrapped surface"
+   },
+   "raw_loop_join_mm": 6847396.30858055,
+   "maximum_frame_step_mm": 214324.3576383915,
+   "raw_bbox_m": [
+    [
+     -36411.78515625,
+     -7227.84130859375,
+     -43833.04296875
+    ],
+    [
+     14810.0732421875,
+     45519.11328125,
+     6884.875
+    ]
+   ],
+   "output_object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor",
+   "max_departure_from_targets_mm": 57227482.93681145
+  }
+ },
+ "collider_sources": {
+  "Horse": [
+   "Kenchoo_Body_CC0_Gaits_PROOF"
+  ],
+  "Rider": [
+   "Mameluke_Dark_Metal_Lamellar_R8",
+   "Byzantine_Mail_Front_Slit_Liner.001",
+   "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+   "Cataphract_Varangian_Gloved_Hands_R2"
+  ],
+  "Saddle": [
+   "Cataphract_R6_Curved_Saddle_Seat",
+   "Cataphract_R6_Curved_Pommel",
+   "Cataphract_R6_Curved_Cantle"
+  ]
+ },
+ "collider_set": "nolegs",
+ "partition": "geom",
+ "rider_filter": {
+  "removed_vertices": 3884,
+  "kept_vertices": 7517,
+  "removed_faces": 5641,
+  "kept_faces": 10267,
+  "rule": "dominant deform bone in thigh_l/thigh_r subtrees (rider_labels.json)"
+ },
+ "post_bake_fitting": false,
+ "recipe": "shcde-byzantine-mod art/cataphract/review/canter_current_r53 native_physics.py (armour branch) + simulate_armor.py + fit_sewn_envelope.py",
+ "status": "native output complete; loop closure, collision and visual review pending"
+}

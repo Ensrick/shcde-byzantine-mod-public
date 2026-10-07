@@ -18,6 +18,16 @@ Rule (all at the reference phase):
      n_z >= 0 means the surface faces upward or horizontally outward. Together: back, croup, withers, neck top and the
      tops of the shoulders and haunches. `force` adds vertices that must be rigid regardless (the Mameluke passes its
      neck-weighted vertices, "neck static").
+     R51f (hind): `min_normal_z=None` drops the normal test. The rear slope over the buttocks faces backward, so an
+     upward-normal test misses it. The hind then uses proximity plus height above the trunk's widest line only, with
+     a generous `max_gap` so parts sitting off the body at rest are included and snapped to `offset`. `widest_exclude`
+     lets a caller compute the widest line from other vertices; including the thighs was tried and rejected
+     (11 thigh-side vertices up to 31 mm inside the swinging legs). `widest_floor=(y_from, z)` keeps the line from
+     dropping below z behind y_from: the Mameluke hind uses the hindquarters' widest point (y 0.30, z 1.128), because
+     the trunk slices behind the haunch are only the tail root and their line falls onto the buttocks/thighs.
+     `widest_level=(y_from, z)` replaces the line by one level z behind y_from. The Mameluke R51f hind uses one level at
+     the hindquarters' widest point (z 1.128) for the whole piece: per-slice lines rose to z 1.22 at y 0.45-0.55 and
+     left the flying rump curtain (R51e, up to 105 mm off the horse) below them.
   3. A rigid vertex is fastened to its bound triangle: at phase k its position is the same barycentric point of the
      deformed triangle plus `offset` along the surface normal averaged over the trunk vertices within `normal_radius`
      of the anchor (Gaussian weights; a single triangle's normal flips where the skinned horse folds, e.g. the spine
@@ -85,7 +95,7 @@ def closest_on_triangles(X, P, tris, chunk=24):
 
 def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=None, ref_phase=0,
                   offset=.032, max_gap=.075, min_normal_z=0., force=None, normal_radius=.06, clear_radius=0.,
-                  clear_margin=.008, extra_offset=None):
+                  clear_margin=.008, extra_offset=None, widest_exclude=None, widest_floor=None, widest_level=None):
     """Partition barding vertices into rigid (resting on a top surface) and hanging, and rig the rigid ones.
 
     ref_barding   (n,3)    barding vertices at the reference phase (world)
@@ -102,11 +112,17 @@ def rigid_barding(ref_barding, body_phases, body_faces, exclude_body_vertices=No
     n = (bw[:, :, None] * N0[tris[t]]).sum(1); n /= np.linalg.norm(n, axis=1, keepdims=True)
     side = ((ref_barding - p) * n).sum(1)
     trunk = np.ones(len(P0), bool) if exclude_body_vertices is None else ~exclude_body_vertices
-    Q = P0[trunk]; edges = np.arange(Q[:, 1].min(), Q[:, 1].max() + .02, .02); bins = np.digitize(Q[:, 1], edges)
+    wide_src = trunk if widest_exclude is None else ~widest_exclude
+    Q = P0[wide_src]; edges = np.arange(Q[:, 1].min(), Q[:, 1].max() + .02, .02); bins = np.digitize(Q[:, 1], edges)
     zw = {b: Q[bins == b][np.abs(Q[bins == b][:, 0]).argmax(), 2] for b in np.unique(bins)}
     xb = np.clip(np.digitize(ref_barding[:, 1], edges), min(zw), max(zw))
     widest = np.array([zw.get(b, zw[min(zw, key=lambda k: abs(k - b))]) for b in xb])
-    rigid = (d <= max_gap) & (n[:, 2] >= min_normal_z) & (ref_barding[:, 2] >= widest)
+    if widest_floor is not None:                                  # (y_from, z): behind y_from the line never drops below z
+        y_from, z_floor = widest_floor; widest = np.where(ref_barding[:, 1] >= y_from, np.maximum(widest, z_floor), widest)
+    if widest_level is not None:                                  # (y_from, z): one level for the whole region behind y_from
+        y_from, z_level = widest_level; widest = np.where(ref_barding[:, 1] >= y_from, z_level, widest)
+    up = np.ones(len(d), bool) if min_normal_z is None else n[:, 2] >= min_normal_z
+    rigid = (d <= max_gap) & up & (ref_barding[:, 2] >= widest)
     by_rule = rigid.copy()
     if force is not None: rigid |= force
     pos = np.full((len(body_phases), len(ref_barding), 3), np.nan)
@@ -166,27 +182,42 @@ if __name__ == '__main__':
     import sys
     H = Path(__file__).resolve().parent; W = Path('D:/CodexArt/shcde-mameluke-design/design_r51')
     args = dict(a.split('=', 1) for a in sys.argv[1:])
-    # R51d bake: max_gap=0.05 min_normal_z=0.1 offset=0.032 (clear_radius 0). Defaults below are those values.
+    OUT = args.get('out', 'r51d')
+    # R51d (both pieces) / R51f front: max_gap 50 mm, n_z >= 0.1, legs (upper+lower) excluded, offset 32 mm.
+    # R51f hind (out=r51f): max_gap HIND_GAP (default 150 mm), no normal test, bind to non-lower-leg triangles,
+    # widest line of the hindquarters from all non-lower-leg vertices.
     MAX_GAP = float(args.get('max_gap', '.05')); MIN_NZ = float(args.get('min_normal_z', '.1')); OFFSET = float(args.get('offset', '.032'))
-    CLEAR = float(args.get('clear_radius', '0'))
+    CLEAR = float(args.get('clear_radius', '0')); HIND_GAP = float(args.get('hind_gap', '.15'))
     cap = np.load(W / 'capture.npz'); fw = np.load(W / 'capture_fitted.npz'); hw = np.load(W / 'horse_weights.npz')
     faces = json.loads((W / 'capture_topology.json').read_text())['collider_faces']['Horse']
-    body = cap['collider_Horse']; lower = (hw['lower_leg'] + hw['upper_leg']) > .5
-    out = {}; report = {'source': 'R51d: rigid_partition.rigid_barding on the Mameluke gallop capture', 'body_excluded': 'legs (upper + lower leg weight > .5)'}
+    body = cap['collider_Horse']; legs_all = (hw['lower_leg'] + hw['upper_leg']) > .5; lower_only = hw['lower_leg'] > .5
+    out = {}; report = {'source': f'{OUT}: rigid_partition.rigid_barding on the Mameluke gallop capture', 'body_excluded': 'legs (upper + lower leg weight > .5)'}
     for n in ('Cataphract_R6_Front_Quarter_Armor', 'Cataphract_R7_Hind_Quarter_Armor'):
         a = n.split('_')[1]
         neck = sum(fw[f'w_{a}_{b}'] for b in ('Neck1', 'Neck2', 'Neck3', 'Head') if f'w_{a}_{b}' in fw.files) > .5
-        r = rigid_barding(fw['fitted_' + n][0], body, faces, lower, 0, OFFSET, MAX_GAP, MIN_NZ, neck, clear_radius=CLEAR)
-        # Self-check over every phase against the whole body (legs included): rigid vertices must stay outside.
+        if OUT == 'r51f' and a == 'R7':
+            # Thigh-inclusive variant (lower legs only excluded) was rejected: its widest line sits on the thighs and 11
+            # thigh-side vertices went up to 31 mm inside the swinging legs. Trunk widest line + trunk binding kept.
+            # Hindquarters' widest line: the non-leg vertex with the largest |x| over y 0.1-0.8 (the haunch). Behind it the
+            # per-slice trunk line falls onto the tail root (|x| 0.08 m, z down to 0.61), so it is floored at that height.
+            T = body[0][~legs_all]; hq = T[(T[:, 1] > .1) & (T[:, 1] < .8)]; w = hq[np.abs(hq[:, 0]).argmax()]
+            # One level for the hind piece (author: "down to the widest line of the hindquarters"): per-slice trunk lines
+            # rise to z 1.22 at y 0.45-0.55 (thighs excluded) and left the flying rump curtain below them.
+            r = rigid_barding(fw['fitted_' + n][0], body, faces, legs_all, 0, OFFSET, HIND_GAP, None, neck, clear_radius=CLEAR,
+                              widest_level=(-1., float(w[2])))
+            r['stats']['hindquarter_widest_point'] = w.round(3).tolist()
+            r['stats']['rule_note'] = 'R51f hind: proximity + above the trunk widest line, no normal test; legs excluded'
+        else:
+            r = rigid_barding(fw['fitted_' + n][0], body, faces, legs_all, 0, OFFSET, MAX_GAP, MIN_NZ, neck, clear_radius=CLEAR)
         depth = [float(signed_depths(r['positions'][k][r['rigid']], body[k], faces).min() * 1000) for k in range(len(body))]
         r['stats']['self_check_min_signed_distance_mm_per_phase'] = [round(x, 1) for x in depth]
         r['stats']['self_check_inside_phases'] = [k for k, x in enumerate(depth) if x < 0]
         old = fw[f'w_{a}_Full_upper_barding'] > .5
         r['stats']['vs_old_Full_upper_barding'] = {'old': int(old.sum()), 'both': int((old & r['rigid']).sum()),
                                                     'old_only': int((old & ~r['rigid']).sum()), 'new_only': int((~old & r['rigid']).sum())}
-        out[f'rigid_{a}'] = r['rigid']; out[f'by_rule_{a}'] = r['by_rule']; out[f'positions_{a}'] = r['positions']
+        out[f'rigid_{a}'] = r['rigid']; out[f'by_rule_{a}'] = r['by_rule']; out[f'positions_{a}'] = r['positions']; out[f'normals_{a}'] = r['normals']
         out[f'gap_{a}'] = r['gap']; out[f'normal_z_{a}'] = r['normal_z']; report[a] = r['stats']
         print('##', a, json.dumps({k: v for k, v in r['stats'].items() if k != 'self_check_min_signed_distance_mm_per_phase'}),
               'min signed mm', min(depth), flush=True)
-    np.savez_compressed(W / 'rigid_partition_r51d.npz', **out)
-    (H / 'rigid_partition_r51d.json').write_text(json.dumps(report, indent=1))
+    np.savez_compressed(W / f'rigid_partition_{OUT}.npz', **out)
+    (H / f'rigid_partition_{OUT}.json').write_text(json.dumps(report, indent=1))

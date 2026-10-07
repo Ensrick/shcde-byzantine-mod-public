@@ -312,3 +312,40 @@ All gates re-checked (`render.py cache=r51e`, `review_receipt_r51e.json`):
 
 Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51e/`mameluke_gallop_barding_shot.gif` and
 `mameluke_gallop_barding_cycle.gif`.
+
+## 11. R51f, author 2026-10-06: whole hind top surface rigid and taut (BLOCKED: hind cloth explodes)
+
+Author: "I see the rear of the horse still has the armor on it's butt flying upwards. It's not securely attached on
+the top surface where it ought to be rigged and taut." Evidence in R51e: 50 hanging hind vertices above z 1.128 and
+behind y 0.3 lift up to 105 mm off the horse (phases 23-29, worst 25-26, vertex 777).
+
+Partition (done, `py -3 rigid_partition.py out=r51f`, `rigid_partition_r51f.json`). Front unchanged. Hind: proximity
+`max_gap` 150 mm, no normal test (the rear slope faces backward), above **one hindquarters widest line** (`widest_level`,
+z 1.128 m: the non-leg body vertex with the largest |x| over y 0.1-0.8, at (0.304, 0.301, 1.128)), legs excluded,
+rigid vertices snapped to the 32 mm rig.
+- Hind: 836 rigid / 1,326 hanging (R51d: 702), including 49 of the 50 flying rump vertices (the 50th sits on the line).
+  Self-check: every rigid vertex at least 7.3 mm outside the whole body at all phases.
+- Tried and rejected on the way: thigh-inclusive widest line (11 thigh-side vertices up to 31 mm inside the swinging
+  legs), and per-slice trunk lines. The tail-root slices fall to z 0.61, or rise to z 1.22 at y 0.45-0.55 and leave
+  the rump curtain hanging.
+
+Bake (`physics.py colliders=nolegs,partition=geom,rigid=r51f,suffix=_r51f0,cycles=14`): **the hind cloth explodes**.
+Same R53 settings that are stable in R51d.
+- Raw hind seam 827,456 mm. 1,322 of 1,326 hanging vertices end more than 1 m from their goals; the front stays normal
+  (17-22 mm).
+- Second try with a curtain carry (hanging vertices offset by the Gaussian-weighted mean rigid snap within 80 mm,
+  `carry=0.08`): hind seam 6,847,396 mm. 486 curtain vertices were carried up to 235 mm; rigid snaps were up to 268 mm
+  from the trunk-capture goals.
+- Ruled out: rigid motion (max per-phase step 60 mm in both R51d and R51f, none over 100 mm) and implied boundary-edge
+  stretch (max 8.3x in R51d vs 9.3x in R51f).
+- Differing input: 145 newly rigid vertices, mostly the upper `Full_upper_barding` band and rear slope (z 1.13-1.51).
+  Their rig positions sit 56-144 mm (32 of them over 60 mm) from their designed fitted place, and up to 268 mm from
+  the trunk-carried goals that the adjacent hanging curtain is driven toward.
+- Not yet tested: whether the snapped rigid band starts the bake intersecting the curtain (a self-collision lock).
+
+Not produced: the R51f GIFs, rump before/after still and gates. Scripts are ready: `fold_lift.py src=r51f0,part=r51f,
+dst=r51f`, `render.py cache=r51f` (adds the rigid lift-off gate `rigid_max_gap_mm` and `rumpstill`), `compose.py r51f`.
+Needs a decision before the next bake. Options: snap rigid vertices only within a smaller distance of their designed
+place (keeps the explosion inputs out, but leaves far-off rest parts unsnapped); or drive the hanging hind curtain's
+goals from the fitted surface instead of the trunk-only capture (a change to the approved recipe). R51e remains the
+last complete, gated result.

@@ -16,12 +16,13 @@ R51C = 'r51c' in sys.argv[1:]                                # py -3 compose.py 
 C20 = 'r51c20' in sys.argv[1:]                               # py -3 compose.py r51c20 -> review_r51c20_raw_unclosed/
 R51D = 'r51d' in sys.argv[1:]                                # py -3 compose.py r51d   -> review_r51d/
 R51E = 'r51e' in sys.argv[1:]                                # py -3 compose.py r51e   -> review_r51e/
+R51F = 'r51f' in sys.argv[1:]                                # py -3 compose.py r51f   -> review_r51f/
 R51C = R51C or C20
-ROOT = Path('D:/CodexArt/shcde-mameluke-design/design_r51') / ('review_raw_unclosed' if RAW else 'review_nolegs' if NOLEGS else 'review_r51c20_raw_unclosed' if C20 else 'review_r51c' if R51C else 'review_r51d' if R51D else 'review_r51e' if R51E else ''); FR = ROOT / 'frames'
+ROOT = Path('D:/CodexArt/shcde-mameluke-design/design_r51') / ('review_raw_unclosed' if RAW else 'review_nolegs' if NOLEGS else 'review_r51c20_raw_unclosed' if C20 else 'review_r51c' if R51C else 'review_r51d' if R51D else 'review_r51e' if R51E else 'review_r51f' if R51F else ''); FR = ROOT / 'frames'
 font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 20); small = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 16)
 BG = (32, 33, 37)
-rec = json.loads((HERE / ('review_receipt_raw_unclosed.json' if RAW else 'review_receipt_nolegs.json' if NOLEGS else 'review_receipt_r51c20_raw_unclosed.json' if C20 else 'review_receipt_r51c.json' if R51C else 'review_receipt_r51d.json' if R51D else 'review_receipt_r51e.json' if R51E else 'review_receipt.json')).read_text()); op = rec['opening']
-TAG = '  R51e: rigid parts rigged to the horse (croup lifted over hip fold), hanging parts cloth' if R51E else '  R51d: resting parts rigid (rigged to the horse), hanging parts cloth' if R51D else '  UNCLOSED native bake: front seam fails the 60 mm gate' if RAW else '  (R51b: rider legs not colliding, closed loop)' if NOLEGS else '  R51c: fitted parts skinned, curtains simulated, stirrups re-hung; UNCLOSED (hind seam 67 mm > 60)' if C20 else '  (R51c: fitted parts skinned, curtain physics, stirrups re-hung)' if R51C else ''
+rec = json.loads((HERE / ('review_receipt_raw_unclosed.json' if RAW else 'review_receipt_nolegs.json' if NOLEGS else 'review_receipt_r51c20_raw_unclosed.json' if C20 else 'review_receipt_r51c.json' if R51C else 'review_receipt_r51d.json' if R51D else 'review_receipt_r51e.json' if R51E else 'review_receipt_r51f.json' if R51F else 'review_receipt.json')).read_text()); op = rec['opening']
+TAG = '  R51f: whole hind top surface rigid and taut, side curtains cloth' if R51F else '  R51e: rigid parts rigged to the horse (croup lifted over hip fold), hanging parts cloth' if R51E else '  R51d: resting parts rigid (rigged to the horse), hanging parts cloth' if R51D else '  UNCLOSED native bake: front seam fails the 60 mm gate' if RAW else '  (R51b: rider legs not colliding, closed loop)' if NOLEGS else '  R51c: fitted parts skinned, curtains simulated, stirrups re-hung; UNCLOSED (hind seam 67 mm > 60)' if C20 else '  (R51c: fitted parts skinned, curtain physics, stirrups re-hung)' if R51C else ''
 
 
 def tile(path):
@@ -95,4 +96,12 @@ if R51D and (ROOT / 'stills').exists():
     for k, (lab, im) in enumerate(tiles):
         x, y = (k % 2) * 480, (k // 2) * 514; sheet.paste(im, (x, y + 34)); d.text((x + 8, y + 8), lab, font=small, fill='white')
     path = ROOT / 'mameluke_r51d_partition_and_shell.png'; sheet.save(path); out.append(path)
+if R51F:
+    b = sorted((ROOT.parent / 'review_r51e' / 'stills').glob('rump_rear_quarter_p*.png')); a = sorted((ROOT / 'stills').glob('rump_rear_quarter_p*.png'))
+    if b and a:
+        A, B = tile(b[0]), tile(a[0]); w, h = A.size
+        sheet = Image.new('RGB', (2 * w, h + 34), BG); d = ImageDraw.Draw(sheet); sheet.paste(A, (0, 34)); sheet.paste(B, (w, 34))
+        d.text((8, 8), f'Rump, rear three-quarter, phase {a[0].stem[-2:]}: before R51e (curtain lifts off)', font=small, fill='white')
+        d.text((w + 8, 8), 'after R51f (top surface rigid and taut)', font=small, fill='white')
+        path = ROOT / 'mameluke_r51f_rump_before_after.png'; sheet.save(path); out.append(path)
 for o in out: print(o)

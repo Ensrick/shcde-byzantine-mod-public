@@ -1,0 +1,51 @@
+{
+ "windows": [
+  {
+   "cycle": 10,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 72.25682589205186,
+    "Cataphract_R7_Hind_Quarter_Armor": 6847396.30858055
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 11,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 19.028853773845196,
+    "Cataphract_R7_Hind_Quarter_Armor": 6819273.470310609
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 12,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 37.05476728367135,
+    "Cataphract_R7_Hind_Quarter_Armor": 6802441.7110361345
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 13,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 22.553341627982896,
+    "Cataphract_R7_Hind_Quarter_Armor": 6766172.287723566
+   },
+   "passes_60mm": false
+  },
+  {
+   "cycle": 14,
+   "seam_mm": {
+    "Cataphract_R6_Front_Quarter_Armor": 16.01746252935164,
+    "Cataphract_R7_Hind_Quarter_Armor": 6579815.430591342
+   },
+   "passes_60mm": false
+  }
+ ],
+ "chosen_cycle": null,
+ "deviation": "No window passes the 60 mm gate; the window with the smallest worst seam is written for UNCLOSED review only",
+ "best_unclosed_cycle": 14,
+ "best_unclosed_seam_mm": {
+  "Cataphract_R6_Front_Quarter_Armor": 16.01746252935164,
+  "Cataphract_R7_Hind_Quarter_Armor": 6579815.430591342
+ }
+}
