@@ -1,0 +1,41 @@
+{
+  "state": "SPATIAL TARGET ONLY",
+  "source": "art/border_rider/review/rear_draw_r124/_work/rear_draw_r124_horse_cased_r122.blend",
+  "source_sha256": "cdb92f7d98735f652840bd8e99e35960e51e88c3e5923df66fb6d81e51ec02bd",
+  "source_frame": 398.5,
+  "current_hand_world": [
+    -0.37370237708091736,
+    -0.10573971271514893,
+    1.6505544185638428
+  ],
+  "proposed_hand_world": [
+    -0.3738522529602051,
+    0.19426026940345764,
+    1.6505720615386963
+  ],
+  "shaft_axis": [
+    0.0004995491472072899,
+    -0.9999999403953552,
+    -5.884091297048144e-05
+  ],
+  "proposed_extra_draw_m": 0.3,
+  "target_off_axis_m": 1.4506047208953548e-08,
+  "protected_visible_meshes": 23,
+  "protected_pose_geometry_unchanged": true,
+  "source_unchanged": true,
+  "model_or_animation_modified": false,
+  "arm_fitted": false,
+  "anatomical_reach_verified": false,
+  "marker_meanings": {
+    "amber": "proposed palm position",
+    "grey": "current palm position"
+  },
+  "media": {
+    "hand_target_side.png": "ecd682727fc4da345a51a80c75c9483613f698e68bbe2feda536fa2b09f54f03",
+    "hand_target_quarter.png": "0c464591344c419357409f30b3140da7de2bb898304ec031391cd05741838221"
+  },
+  "render": "Cycles16 OPTIX with atlas lights; native pixels",
+  "recipe_sha256": "4de6fea77cb8fc5cfda5d2130279efb9f25687999966cc8e7432dd3759926bb8",
+  "author_review": "pending target distance review",
+  "installed": false
+}

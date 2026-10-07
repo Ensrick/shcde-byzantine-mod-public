@@ -1008,3 +1008,8 @@ kill cues. Review both axe attacks and verify the approved stats; downloaded axe
 strike recordings may be considered separately. The approved R51/R53 source
 motions and existing balance values remain the authority. R67 native playback
 and live movement acceptance await the author's game review.
+
+
+## Border Rider hand target first R125 (2026-10-07)
+
+Author wants to establish how far rearward the hand will go before animation changes, keeping the spear "PERFECTLY ALIGNED", then clarifies "It needs to be way more". First show a static proposed hand location on the existing spear axis. R125's proposed30cm additional rearward target is an agent suggestion for review, not an author-approved amount, a fitted arm pose or verified anatomical reach. Preserve the current animation and original hand while this distance is reviewed.
