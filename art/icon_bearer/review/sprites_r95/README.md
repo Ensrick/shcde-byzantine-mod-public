@@ -1,8 +1,8 @@
 # Icon Bearer sprite export R95 (ISSUES.md I-04)
 
 One frozen sprite export of every Icon Bearer action approved in 3D on the current outfit
-([checklist](../../ANIMATION_CHECKLIST.md)). Status: **atlas built, author review of the game-size preview pending;
-not installed.**
+([checklist](../../ANIMATION_CHECKLIST.md)). Status: **superseded by the R96 team-colour rebuild, which is INSTALLED 2026-10-07 01:47 (art only,
+game closed; backup runtime/units/backups/20261007-014726-unit-art). Author in-game check pending.**
 
 - Renderer: `runtime/preview/tools/render_identity_sprites.py` with the unit module
   `runtime/preview/tools/unit_icon_bearer_final.py` (the shared Hoplite sprite camera, scale, pivot and lights;
@@ -24,3 +24,7 @@ not installed.**
 Previews (offline, the game's TeamColour multiply, not an in-game capture): `icon_bearer_sprites_r95.gif` (each
 animation in two facings, red, 2x pixels) and `icon_bearer_palettes_r95.png` (all eight player colours).
 Build: `art/icon_bearer/review/tools/preview_sprites_r95.py`.
+
+R96 (2026-10-07): the author found the team colours far too bright ("The Black has to be BLACK"); team cloth
+darkened x0.374 and packed at mask 1.0 ([team_colours_r96](../team_colours_r96/README.md)), approved on the 3D and
+sprite boards ("Yeah, I think that's good. Get him all set in-game."), then installed with install_unit_art.ps1.

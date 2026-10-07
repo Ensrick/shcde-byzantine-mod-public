@@ -4,7 +4,7 @@ Carrier: Bedouin healer ([slot table](../hoplite/CARRIER_BEDOUIN_HEALER.md)). Cu
 team sleeves, the R85W cape and the R84D banners. [Machine-readable](ANIMATION_CHECKLIST.json); per-action history in
 [APPROVALS.md](APPROVALS.md). Updated 2026-10-06.
 
-**Every animation is author-approved in 3D. Next: one frozen sprite export of all of them (I-04).**
+**Every animation is author-approved in 3D. Sprites (R96, team colours approved) INSTALLED 2026-10-07 for the author's in-game check; the two attacks wait for a runtime route (I-05).**
 
 | Animation | Carrier slots | Status | Version / evidence | Author |
 |---|---|---|---|---|
