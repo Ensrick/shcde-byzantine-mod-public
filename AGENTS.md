@@ -1,5 +1,14 @@
 # Instructions for agents working in this repository
 
+Mandatory engineering rule (author, 2026-10-07): after any failed change or
+missed specification, read [ENGINEERING_REVIEW.md](ENGINEERING_REVIEW.md) and
+[FAILED_CHANGE_REVIEW.md](FAILED_CHANGE_REVIEW.md) before further corrections.
+Reopen the issue, preserve installed/log evidence, audit the production path,
+reproduce the failure and add bounded diagnostics and regression tests.
+Never close an issue without verified correction of every in-scope requirement;
+visible/gameplay changes need the author's verdict on the corrected installation.
+Builds, mock tests and plugin startup messages are not in-game verification.
+
 For art, model, equipment, pose, animation or sprite work, read
 [art/AGENTS.md](art/AGENTS.md) before editing. It routes you to the relevant
 modeling and animation procedures. Read the unit's latest notes and the user's
