@@ -259,3 +259,8 @@ remain pending; the installed R67 receipt is retained as historical evidence.
 ## Imported action slot and exported pose verification (Sentinel R69, 2026-10-07)
 
 Blender 4.4 can leave an appended legacy action with no selected action slot. Assigning animation_data.action alone then silently retains the checkpoint pose. R69 pixel phase sheets caught this despite the separate saved-action audit passing. R69 now explicitly binds the imported action slot for every native evaluation, asserts a changing attack arm and compares every exported pose against separately evaluated saved-action controls. All complete equipped phases must still be inspected; a render-versus-cache equality check alone can consistently validate the wrong pose. Historical R68 helpers and frozen evidence were preserved.
+
+
+## Original-grip control coverage (Sentinel R70, 2026-10-07)
+
+A digit helper that selects only three named finger joints can omit weighted terminal controls. R69 left ten donor fingertip controls active although its 30-control original-fist check passed. Inspect actual armature/skin weights, include all 40 original digit controls and explicitly test the rejected baseline before a corrective export. R70 preserves every approved body control and all original finger controls; source SHA/evaluated-pose checks run on native exports. Never exclude a terminal bone from motion checks on the assumption that it is unweighted. Complete decoded equipped motion, source approval and installed live acceptance remain separate.

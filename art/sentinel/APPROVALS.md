@@ -39,3 +39,5 @@ In-game ACCEPTED verdicts: none recorded here yet.
 | Deeper team fields and charcoal black R65 | 3D-APPROVED 2026-10-07 | R65 v4 / aadbc03e | review/team_depth_r65/approval.json; author: "Excellent, wire up what animations you can now" | staged R66 export/wiring; visible stationary dig/fill placeholder; game acceptance |
 
 | Approved selected actions, seven shield banks and R65 team fields R66 | INSTALLED 2026-10-07; author game acceptance pending | 0.1.47 / b69042fe | game_ready_r66/export_receipt.json and install_receipt.json; 154 groups, 15,064 slots, 401 offline checks, 780 unrelated compiled methods preserved | Final shared dig/fill; placeholder installed. Native timing, shot joins and ladder fit await author game test. This supersedes earlier sprite/install deferrals above. |
+
+| R69 Varangian R4 overhead on Sentinel | Shown vertical playback APPROVED 2026-10-07 | R69 / 966b71a7 | review/axe_varangian_r69/approval.json; author: "Much better, next?" | R70 full paired export/installation for requested in-game review; live acceptance pending |

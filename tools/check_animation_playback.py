@@ -104,21 +104,50 @@ def input_errors(root):
         if not source.exists() or sha(source) != record['sha256']:errors.append('frozen review input changed: '+name)
     return errors
 
+def requested_review_errors(root, trace_path):
+    """An explicit installation request allows author review in the game.
+
+    This is separate from approving a paired GIF or accepting live gameplay;
+    full timing/assets/freeze/agent pixel checks still apply.
+    """
+    path=root/'in_game_review_authorization.json'
+    if not path.exists():return ['explicit author in-game review request missing']
+    request=read(path);errors=[]
+    if request.get('status')!='author_requested_in_game_review' or not request.get('author_words'):
+        errors.append('explicit author in-game review request missing')
+    if request.get('trace_sha256')!=sha(trace_path):errors.append('in-game review request bound to stale trace')
+    outputs=request.get('review_outputs',[])
+    if not {'melee_chop_40fps.gif','melee_sweep_40fps.gif','melee_pair_40fps.gif'}.issubset({r['file'] for r in outputs}):
+        errors.append('complete paired agent review outputs missing')
+    for item in outputs:
+        output=root/item['file']
+        if not output.exists() or sha(output)!=item['sha256']:errors.append('agent review media changed after release request binding')
+    path=root/'review_receipt.json'
+    if not path.exists():errors.append('agent complete pixel review missing')
+    else:
+        review=read(path)
+        if review.get('trace_sha256')!=sha(trace_path):errors.append('pixel review belongs to a different playback trace')
+        if review.get('agent_pixel_review')!='complete_decoded_motion_and_multiview_inspected':errors.append('agent complete pixel review missing')
+        if len(review.get('guard_join_checks',[]))!=2 or not all(r['passed'] for r in review['guard_join_checks']):errors.append('guard transitions unchecked')
+    return errors
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--contract',type=Path,required=True)
     ap.add_argument('--trace',type=Path,required=True); ap.add_argument('--root',type=Path)
     ap.add_argument('--release',action='store_true'); ap.add_argument('--report',type=Path,required=True)
+    ap.add_argument('--in-game-review',action='store_true',help='Explicit author request to install for live review; never grants live acceptance')
     args=ap.parse_args(); contract=read(args.contract); errors=validate(contract,read(args.trace)); summaries=[]
     if args.root:
         extra,summaries=assets(contract,args.root,args.release);errors+=extra
         if args.release or (args.root/'review_inputs.json').exists():errors+=input_errors(args.root)
     if args.release:
         if args.root is None: errors.append('release requires full rendered asset bank and author approval')
-        else: errors+=approval_errors(args.root,args.trace)
+        else: errors+=(requested_review_errors(args.root,args.trace) if args.in_game_review else approval_errors(args.root,args.trace))
+    if args.in_game_review and not args.release:errors.append('in-game review authorization requires full release coverage')
     report={'passed':not errors,'release_requested':args.release,'errors':errors,'assets':summaries,
         'trace_sha256':sha(args.trace),'contract_sha256':sha(args.contract),
         'coverage':'Compiled selector timing, complete forward action order, duration, sampling, source hashes and optional rendered coverage. Pixel quality and live gameplay are separate.',
-        'author_review':'Only explicit playback_approval.json can satisfy the release gate.'}
+        'author_review':('Explicit author-requested in-game review; paired/live acceptance pending.' if args.in_game_review else 'Only explicit playback_approval.json can satisfy the release gate.')}
     args.report.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
     raise SystemExit(0 if not errors else 1)

@@ -1,0 +1,59 @@
+{
+  "collected_at": "2026-10-07T18:04:05-0500",
+  "files": [
+    {
+      "file": "installed.json",
+      "sha256": "7628c035f33dfb760ad01cbdd9ec2ffb913fea61ef55bbe5ab8fb80d6f120c66",
+      "bytes": 218328,
+      "source_hash_before": "7628c035f33dfb760ad01cbdd9ec2ffb913fea61ef55bbe5ab8fb80d6f120c66",
+      "source_hash_after": "7628c035f33dfb760ad01cbdd9ec2ffb913fea61ef55bbe5ab8fb80d6f120c66",
+      "source_mtime_before": 1791411523.0406182,
+      "source_mtime_after": 1791411523.0406182,
+      "changed_during_collection": false
+    },
+    {
+      "file": "ByzantineUnits.dll",
+      "sha256": "a4289025483d1566e725f9fb2e9a06058fc707ac172a5e4558ef78f8d55b140d",
+      "bytes": 315904,
+      "source_hash_before": "a4289025483d1566e725f9fb2e9a06058fc707ac172a5e4558ef78f8d55b140d",
+      "source_hash_after": "a4289025483d1566e725f9fb2e9a06058fc707ac172a5e4558ef78f8d55b140d",
+      "source_mtime_before": 1791411513.466066,
+      "source_mtime_after": 1791411513.466066,
+      "changed_during_collection": false
+    },
+    {
+      "file": "info.json",
+      "sha256": "abfa3f17e974985f92cd3f42c285187b1cf51a31df8b15ca33e3991ca8597d14",
+      "bytes": 360,
+      "source_hash_before": "abfa3f17e974985f92cd3f42c285187b1cf51a31df8b15ca33e3991ca8597d14",
+      "source_hash_after": "abfa3f17e974985f92cd3f42c285187b1cf51a31df8b15ca33e3991ca8597d14",
+      "source_mtime_before": 1791411504.0,
+      "source_mtime_after": 1791411504.0,
+      "changed_during_collection": false
+    },
+    {
+      "file": "manifest.json",
+      "sha256": "0bf15971481128df2b9c822765b4896632099079ac78c738ba8a9084773c5aa8",
+      "bytes": 169224,
+      "source_hash_before": "0bf15971481128df2b9c822765b4896632099079ac78c738ba8a9084773c5aa8",
+      "source_hash_after": "0bf15971481128df2b9c822765b4896632099079ac78c738ba8a9084773c5aa8",
+      "source_mtime_before": 1791408766.0,
+      "source_mtime_after": 1791408766.0,
+      "changed_during_collection": false
+    },
+    {
+      "file": "LogOutput.log",
+      "sha256": "ef18827bd2cfa91b37ae731ded14fd95bbd0286857ad6825f4676a9007735a37",
+      "bytes": 182068,
+      "source_hash_before": "ef18827bd2cfa91b37ae731ded14fd95bbd0286857ad6825f4676a9007735a37",
+      "source_hash_after": "ef18827bd2cfa91b37ae731ded14fd95bbd0286857ad6825f4676a9007735a37",
+      "source_mtime_before": 1791411048.0493157,
+      "source_mtime_after": 1791411048.0493157,
+      "changed_during_collection": false
+    }
+  ],
+  "game_started": false,
+  "version": "0.1.49",
+  "scope": "Current installed runtime and unchanged R67 Sentinel atlas before R70 correction; existing log only.",
+  "log_session_boundary": "Existing log may predate latest runtime install. No new game session was started; it does not prove behavior of 0.1.49."
+}

@@ -17,26 +17,26 @@ for (int pattern = 0; pattern < 7; pattern++)
     for (int facing = 0; facing < 8; facing++)
     {
         var state = new SentinelMeleeAnimation.State();
-        for (int tick = 0; tick < 336; tick++)
+        for (int tick = 0; tick < 368; tick++)
         {
             // Feed the native ping-pong images, including alternate 10/11/12.
             int[] carrier = {1,2,3,4,5,6,6,6,5,4,3,2,1,10,11,12,11,10};
             int native = 784 + carrier[(tick / 4) % carrier.Length] * 8 + facing;
             int slot = SentinelMeleeAnimation.ArtSlot(ref state, tick, g, owner, native, facing, 800, Available);
-            int phase = tick % 168;
-            int stage = phase < 64 ? 0 : phase < 72 ? 1 : phase < 160 ? 2 : 3;
-            int local = phase - new[] {0,64,72,160}[stage];
-            int count = new[] {64,8,88,8}[stage];
-            int first = new[] {14336,15552,14848,15616}[stage];
+            int phase = tick % 184;
+            int stage = phase < 64 ? 0 : phase < 80 ? 1 : phase < 168 ? 2 : 3;
+            int local = phase - new[] {0,64,80,168}[stage];
+            int count = new[] {64,16,88,16}[stage];
+            int first = new[] {14336,15552,14848,15680}[stage];
             string action = new[] {"chop","chop_to_sweep","sweep","sweep_to_chop"}[stage];
             Check(slot == first + pattern * 2048 + local * 8 + facing, "continuous native-independent forward playback");
             int repaint = SentinelMeleeAnimation.ArtSlot(ref state, tick, g, owner, native, facing, 800, Available);
             Check(repaint == slot, "paint/pause does not advance time");
             if (pattern == 0 && owner == 106 && facing == 3)
             {
-                trace.Add(new {tick, cycle = (tick / 168) * 4 + stage,
+                trace.Add(new {tick, cycle = (tick / 184) * 4 + stage,
                     action, phase = local, slot,
-                    source_u = stage == 1 || stage == 3 ? (double)(local+1)/9 : (double)local/(count-1)});
+                    source_u = stage == 1 || stage == 3 ? (double)(local+1)/17 : (double)local/(count-1)});
             }
         }
         // A different unit cannot inherit the previous unit's elapsed action.
@@ -59,7 +59,7 @@ foreach (int native in new[] {0,688,791,888,1000})
     var state = new SentinelMeleeAnimation.State();
     Check(SentinelMeleeAnimation.ArtSlot(ref state, 0, global, 106, native, 3, 42, Available) == 42, "native action ownership");
 }
-foreach (int missing in new[] {14336,14848,15551,14339,15552,15616,15679})
+foreach (int missing in new[] {14336,14848,15551,14339,15552,15680,15807})
 {
     var state = new SentinelMeleeAnimation.State();
     Check(SentinelMeleeAnimation.ArtSlot(ref state, 0, global, 106, 800, 3, 42,
@@ -71,13 +71,13 @@ File.WriteAllText(args[0], JsonSerializer.Serialize(new {
     tick_hz = 40, samples = trace,
     contracts = new[] {
         new {action="chop", duration_s=1.6, minimum_unique_phases=64, minimum_pose_hz=40,
-            source_sha256="ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01"},
+            source_sha256="bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a"},
         new {action="sweep", duration_s=2.2, minimum_unique_phases=88, minimum_pose_hz=40,
             source_sha256="83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421"},
-        new {action="chop_to_sweep", duration_s=.2, minimum_unique_phases=8, minimum_pose_hz=40,
-            source_sha256="ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01"},
-        new {action="sweep_to_chop", duration_s=.2, minimum_unique_phases=8, minimum_pose_hz=40,
-            source_sha256="ef4bcafa5b7baa9ebab7708f0d53e1ab697bec3cdd6e6a601c6f3cc5f43bef01"}
+        new {action="chop_to_sweep", duration_s=.4, minimum_unique_phases=16, minimum_pose_hz=40,
+            source_sha256="bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a"},
+        new {action="sweep_to_chop", duration_s=.4, minimum_unique_phases=16, minimum_pose_hz=40,
+            source_sha256="bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a"}
     }
 }, new JsonSerializerOptions {WriteIndented=true}));
 Console.WriteLine($"Sentinel dense melee: {checks} assertions passed; compiled selector trace emitted.");

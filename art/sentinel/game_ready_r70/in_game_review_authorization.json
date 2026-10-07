@@ -1,0 +1,40 @@
+{
+  "status": "author_requested_in_game_review",
+  "author_words": "I want to see in-game I think if that's all",
+  "date": "2026-10-07",
+  "vertical_approval": {
+    "state": "author_approved_3d_and_shown_native_vertical_playback",
+    "date": "2026-10-07",
+    "author_words": "Much better, next?",
+    "candidate": "D:\\CodexArtReviews\\sentinel_axe_varangian_r69\\Sentinel_Varangian_Overhead_R69.blend",
+    "candidate_sha256": "bc40dff02f592801c5372d5a58b789ad5222dcd35f4182800e7836eade48dfbf",
+    "action": "Sentinel_Varangian_R4_Overhead_R69",
+    "preview": "D:\\CodexArtReviews\\sentinel_axe_varangian_r69\\sentinel_varangian_overhead_40fps.gif",
+    "preview_sha256": "a3ea8c6496f85a90731273ebffa06a3d77d58742fa66a4aafb7d81e6c185c715",
+    "coverage": "Complete 64-frame vertical attack/recovery in four facings; does not approve unshown paired guards or live gameplay."
+  },
+  "horizontal_source_approval": "art/sentinel/review/axe_sweep_r53/approval.json",
+  "meaning": "Author requests installation to judge full paired playback in game. Paired guards and live appearance remain unapproved until the author tests the corrected installed version.",
+  "trace_sha256": "4074b7df96eebdcda7f01750bb689dea424d0bdd2123102bc14cbd6504628cdd",
+  "review_outputs": [
+    {
+      "file": "melee_chop_40fps.gif",
+      "sha256": "193f743f56501947eb33a0f8fedabd897cab5d1a8b6898d94b62ac6de64fc462",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_sweep_40fps.gif",
+      "sha256": "bdbf4fc9cf8458813674c7b809e5fb1b8723f03180d35dcc4ff7abb34644068a",
+      "frames": 88,
+      "duration_ms": 2200
+    },
+    {
+      "file": "melee_pair_40fps.gif",
+      "sha256": "87456ce3e158dc498282235aca76649192a4b979a9f6fd64dbdb019b4e022964",
+      "frames": 184,
+      "duration_ms": 4600
+    }
+  ],
+  "paired_live_acceptance": "pending actual author test; explicit request authorizes installation only"
+}

@@ -98,7 +98,7 @@
       "id": "melee_swing",
       "label": "Hand-axe swing (primary / alternate carrier blocks)",
       "slots": "792-839, 864-887",
-      "status": "vertical_replacement_pending_author_review_horizontal_approved_3d",
+      "status": "selected_sources_author_approved_3d_vertical_shown_playback_approved_full_game_review_pending",
       "historical_action": "Sentinel_Melee",
       "historical_evidence": "art/sentinel/melee_b3_report.json",
       "note": "Original R51 overhead and R53 horizontal 3D approvals are retained as historical evidence. Current author direction selects Varangian R4 overhead transferred in R69; this Sentinel transfer is pending review. R53 horizontal is unchanged.",
@@ -111,9 +111,9 @@
       "approval": "review/axe_chop_r51/approval.json",
       "alternate_action": "Sentinel_Axe_Sweep_R53",
       "alternate_approval": "review/axe_sweep_r53/approval.json",
-      "sprite_stage": "R67 installed playback rejected; R69 vertical replacement review pending, 64 frames/1.6 seconds. R53 horizontal retains R68 dense 88-frame candidate.",
+      "sprite_stage": "R70 exporting complete dense melee for requested in-game review; R67 rejected playback remains installed.",
       "vertical_replacement": {
-        "state": "candidate_pending_author_review",
+        "state": "author_approved_vertical_playback",
         "installed": false,
         "recipe": "review/axe_varangian_r69/README.md",
         "source_action": "Varangian_R4_Deep_Overhead_Backswing",
@@ -126,7 +126,9 @@
         "pose_hz": 40,
         "author_direction": "The swing attack was updated on the Varangian for the vertical attack, use that animation instead.",
         "horizontal": "R53 retained",
-        "remaining": "Author review, update source freeze and regenerate both guard transitions, complete eight-facing/seven-pattern export, scoped release checks and deployment."
+        "remaining": "Full R70 export, scoped release/install; author explicitly requests in-game review.",
+        "author_words": "Much better, next?",
+        "approval": "review/axe_varangian_r69/approval.json"
       },
       "selected_primary_action": "Sentinel_Varangian_R4_Overhead_R69",
       "original_primary_approval_status": "author_approved_3d_historical"
@@ -308,7 +310,7 @@
     "finding": "Pikeman clean backward collapse is bloodless and also selected by some melee/siege writers. Notes do not prove disease as its cause. Do not add a disease motion merely from this hypothesis."
   },
   "work_state": {
-    "status": "R67 / 0.1.48 remains installed with rejected melee playback. R69 transfers approved Varangian R4 overhead to Sentinel, pending author review at 40 Hz. R53 horizontal retained; refresh source freeze and guard joins before release. Shared dig deferred.",
+    "status": "R69 vertical approved; preparing full R70 R69/R53 paired playback for author-requested installation. Live acceptance pending; dig placeholder retained.",
     "handoff": "CODEX_HANDOFF_2026-10-07.md",
     "previous_handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md",
     "export_receipt": "game_ready_r66/export_receipt.json",

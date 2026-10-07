@@ -4,7 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sp=importlib.util.spec_from_file_location('gate',HERE/'check_animation_playback.py')
 gate=importlib.util.module_from_spec(sp);sp.loader.exec_module(gate)
-contract=json.loads((HERE.parent/'art/sentinel/game_ready_r68/playback_contract.json').read_text())
+contract=json.loads((HERE.parent/'art/sentinel/game_ready_r70/playback_contract.json').read_text())
 def complete():
     samples=[]; tick=0
     for cycle,name in enumerate(contract['order']*2):
@@ -41,6 +41,17 @@ class Regression(unittest.TestCase):
         t=complete();t['samples']=[];self.reject(t,'missing complete')
     def test_release_missing_author_verdict(self):
         self.assertTrue(gate.approval_errors(HERE,'unused'))
+    def test_missing_explicit_in_game_request(self):
+        self.assertTrue(gate.requested_review_errors(HERE,'unused'))
+    def test_in_game_request_needs_complete_agent_review_and_trace(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);trace=root/'trace.json';trace.write_text('{}')
+            request={'status':'author_requested_in_game_review','author_words':'I want to see in-game I think if that is all'}
+            (root/'in_game_review_authorization.json').write_text(json.dumps(request))
+            errors=gate.requested_review_errors(root,trace)
+            self.assertTrue(any('stale trace' in e for e in errors))
+            self.assertTrue(any('outputs missing' in e for e in errors))
+            self.assertTrue(any('pixel review missing' in e for e in errors))
     def fixture(self,root):
         trace=root/'trace.json';trace.write_text('{}')
         outputs=[]
@@ -54,6 +65,20 @@ class Regression(unittest.TestCase):
     def test_release_accepts_bound_author_verdict(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);trace,_=self.fixture(root);self.assertEqual(gate.approval_errors(root,trace),[])
+    def test_explicit_live_review_request_accepts_complete_bound_agent_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);trace,v=self.fixture(root);v['status']='author_requested_in_game_review'
+            (root/'in_game_review_authorization.json').write_text(json.dumps(v))
+            self.assertEqual(gate.requested_review_errors(root,trace),[])
+            self.assertTrue(gate.approval_errors(root,trace)==[]) # distinct existing author-verdict fixture
+            (root/'playback_approval.json').unlink()
+            self.assertTrue(gate.approval_errors(root,trace)) # request is not a fabricated approval
+    def test_live_review_request_rejects_changed_media(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);trace,v=self.fixture(root);v['status']='author_requested_in_game_review'
+            (root/'in_game_review_authorization.json').write_text(json.dumps(v))
+            (root/'melee_pair_40fps.gif').write_bytes(b'changed pair')
+            self.assertTrue(any('media changed' in e for e in gate.requested_review_errors(root,trace)))
     def test_source_approval_does_not_replace_playback(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);trace,v=self.fixture(root);v['status']='author_approved_source'

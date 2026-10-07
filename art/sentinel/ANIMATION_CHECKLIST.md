@@ -71,3 +71,5 @@ sprites, then deployment and author in-game acceptance. Carrier data may expose 
 states; it does not override the author's selected animation scope.
 
 Current vertical replacement (2026-10-07): the author selected the updated Varangian R4 overhead. R69 transfers that complete 1.6-second action to Sentinel with 64 native frames at 40 Hz. Sentinel transfer/playback approval is pending. Original R51 approval remains historical; R53 horizontal is retained. R68 source freeze and both guard transitions must be refreshed before release. No new installation. See review/axe_varangian_r69/README.md.
+
+2026-10-07: author approved R69 vertical ("Much better, next?") and requested in-game review. R70 full eight-facing/seven-pattern dense melee export is in progress; live/paired acceptance remains pending.

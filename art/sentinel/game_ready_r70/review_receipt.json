@@ -1,0 +1,176 @@
+{
+  "status": "agent_reviewed_author_requested_live_review",
+  "native_pixels": true,
+  "fps": 40,
+  "world_size": 0.85,
+  "shared_crop": [
+    97,
+    111,
+    290,
+    296
+  ],
+  "trace_sha256": "4074b7df96eebdcda7f01750bb689dea424d0bdd2123102bc14cbd6504628cdd",
+  "outputs": [
+    {
+      "file": "melee_chop_40fps.gif",
+      "sha256": "193f743f56501947eb33a0f8fedabd897cab5d1a8b6898d94b62ac6de64fc462",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_sweep_40fps.gif",
+      "sha256": "bdbf4fc9cf8458813674c7b809e5fb1b8723f03180d35dcc4ff7abb34644068a",
+      "frames": 88,
+      "duration_ms": 2200
+    },
+    {
+      "file": "melee_pair_40fps.gif",
+      "sha256": "87456ce3e158dc498282235aca76649192a4b979a9f6fd64dbdb019b4e022964",
+      "frames": 184,
+      "duration_ms": 4600
+    }
+  ],
+  "pixel_checks": [
+    {
+      "action": "chop",
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "render_evaluated_pose_max_error": 1.3113021850585938e-06,
+      "largest_rotation_steps": [
+        {
+          "phase": 13,
+          "degrees": 11.489683884514148,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 14,
+          "degrees": 11.431716474713845,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 38,
+          "degrees": 11.42612976165444,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 12,
+          "degrees": 11.3700357380149,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 37,
+          "degrees": 11.343359559935037,
+          "bone": "upperarm_r"
+        }
+      ]
+    },
+    {
+      "action": "chop_to_sweep",
+      "frames": 128,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "action": "sweep",
+      "frames": 704,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "83daa247fbe7da72f152dc6ded2a06ac35389d060db31fe220e74d0090e62421",
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06,
+      "largest_rotation_steps": [
+        {
+          "phase": 8,
+          "degrees": 12.909984014768312,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 9,
+          "degrees": 12.656564944875482,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 7,
+          "degrees": 12.26584973138185,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 40,
+          "degrees": 11.72513874640619,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 6,
+          "degrees": 11.08660388694604,
+          "bone": "upperarm_r"
+        }
+      ]
+    },
+    {
+      "action": "sweep_to_chop",
+      "frames": 128,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    }
+  ],
+  "guard_join_checks": [
+    {
+      "join": "chop_to_sweep",
+      "max_bone_step_degrees": 2.614533444747215,
+      "max_local_translation_m": 0.0002906093975352166,
+      "passed": true
+    },
+    {
+      "join": "sweep_to_chop",
+      "max_bone_step_degrees": 2.614538411765118,
+      "max_local_translation_m": 0.0002906093975352166,
+      "passed": true
+    }
+  ],
+  "installed": false,
+  "live_game_test": "pending",
+  "agent_pixel_review": "complete_decoded_motion_and_multiview_inspected",
+  "reviewer": "Sol (ChatGPT Codex), self-audit",
+  "decoded_review": {
+    "pair_phases": 184,
+    "facings": [
+      3,
+      1,
+      2,
+      7
+    ],
+    "sheets": 23,
+    "coverage": "All decoded paired phases including both attacks, recoveries and 16-key guards each way inspected; enlarged fast-rotation and grip neighborhoods inspected. Complete source motion retained; no assertion of continuous clean anatomy."
+  },
+  "full_bank_review": {
+    "dense_frames": 10304,
+    "patterns": 7,
+    "facings": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "native_player_colours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "variant_spot_cells": 672,
+    "agent_spot_review": "12 equipped native sheets inspected; all seven shield patterns/eight facings/eight player colours, both attacks and both guard endpoints. Complete phase inspection is the separate 184-phase four-view decoded pair."
+  }
+}

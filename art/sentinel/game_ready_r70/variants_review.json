@@ -1,0 +1,101 @@
+{
+  "outputs": [
+    {
+      "file": "variants_chop_01.png",
+      "sha256": "e5a30fae8ff729571dc04fe18815f2e3f292bd1f959c8b3b107ec897c3081213",
+      "action": "chop",
+      "phase": 1
+    },
+    {
+      "file": "variants_chop_19.png",
+      "sha256": "f9d38ff4b17bcbf7f4f06a8acfbdec79b6e999f6a13d1d4022bd6c31e2607498",
+      "action": "chop",
+      "phase": 19
+    },
+    {
+      "file": "variants_chop_38.png",
+      "sha256": "a72da93cee6308fdae34c87e5ec86b1cb74c02e86b6a12dc48507fec3f8b2841",
+      "action": "chop",
+      "phase": 38
+    },
+    {
+      "file": "variants_chop_64.png",
+      "sha256": "8149eae8933e42abe3d3bdf5c0768530a4bd1581158ad997fddf6163566c8c2c",
+      "action": "chop",
+      "phase": 64
+    },
+    {
+      "file": "variants_sweep_01.png",
+      "sha256": "b56f7751d49d65f139edf8f5646a19f0ebf1c7c619083b7bd74fdf4a043b0bee",
+      "action": "sweep",
+      "phase": 1
+    },
+    {
+      "file": "variants_sweep_13.png",
+      "sha256": "77a4899046bbe692b733d70e8eddb28fafc4daec623294e0d932e4e4029f6539",
+      "action": "sweep",
+      "phase": 13
+    },
+    {
+      "file": "variants_sweep_37.png",
+      "sha256": "5d2adb0363d4ed38bfd38375265a053cab7366ed866a96f59c1a6302b71b7911",
+      "action": "sweep",
+      "phase": 37
+    },
+    {
+      "file": "variants_sweep_88.png",
+      "sha256": "0350da2a114123445aaab936202997dce770ec2613cdbd407f2746b7184eedb9",
+      "action": "sweep",
+      "phase": 88
+    },
+    {
+      "file": "variants_chop_to_sweep_01.png",
+      "sha256": "c032674a30ab1764aa2e8b955bc89fd6c9be5163f78c1934e9489fd5d1c32785",
+      "action": "chop_to_sweep",
+      "phase": 1
+    },
+    {
+      "file": "variants_chop_to_sweep_16.png",
+      "sha256": "bad862a5bc662d094a13019e94c2082f98ecdfa7b9c45f8ab583d8ae8351ed5c",
+      "action": "chop_to_sweep",
+      "phase": 16
+    },
+    {
+      "file": "variants_sweep_to_chop_01.png",
+      "sha256": "19cb3760048ff509f7410f2ebf91115ac861e6ce750ba6d6fbe2faa6695b71f9",
+      "action": "sweep_to_chop",
+      "phase": 1
+    },
+    {
+      "file": "variants_sweep_to_chop_16.png",
+      "sha256": "1990ac2de2c8853e02ba8aacea9f83c89ef0e8c9d01616b9dd92dd257544c09b",
+      "action": "sweep_to_chop",
+      "phase": 16
+    }
+  ],
+  "cells": 672,
+  "patterns": 7,
+  "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "native_player_colours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "agent_pixel_review": "all_672_variant_facing_colour_spot_cells_inspected",
+  "reviewer": "Sol (ChatGPT Codex), self-audit",
+  "live_acceptance": "pending author"
+}

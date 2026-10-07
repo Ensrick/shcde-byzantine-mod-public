@@ -1108,3 +1108,8 @@ source value at its actual retained time. Review complete
 material clips, recovery and contact at fixed multiple angles before export.
 Evidence: art/vanguard/animation_review/javelin_throw_revision_r110/.
 No native export, installation or author acceptance implied by numerical gates.
+
+
+## Sentinel requested live melee review R70 (2026-10-07)
+
+Author approved R69 vertical with "Much better, next?" and then requested "I want to see in-game I think if that's all". Export/install the complete approved Varangian R4 body motion and R53 horizontal at 40 Hz across all seven shields/eight facings, with 16 guard transitions each way. Restore all original Sentinel finger controls while preserving approved body motion, kit, 85% size, Crossbowman walking/stats and axe kill cues. Keep the authorized dig/fill placeholder until shared dig is ready. Installation is for author review; corrected live acceptance and whole-unit completion remain pending.

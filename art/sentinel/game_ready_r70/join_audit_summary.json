@@ -1,0 +1,49 @@
+{
+  "reports": [
+    {
+      "block": "chop_to_sweep",
+      "keys": 16,
+      "body_hits_max": 680,
+      "axe_crossings_nonzero_keys": 0,
+      "shield_crossings_nonzero_keys": 0,
+      "all_original_fingers_checked": 40,
+      "terminal_leaf_max_weights": {
+        "pinky_04_leaf_l": 0,
+        "index_04_leaf_r": 0.6441219449043274,
+        "middle_04_leaf_l": 0.6295859813690186,
+        "ball_leaf_l": 0,
+        "ring_04_leaf_l": 0.6517766118049622,
+        "thumb_04_leaf_r": 0,
+        "ball_leaf_r": 0,
+        "middle_04_leaf_r": 0.6296133995056152,
+        "thumb_04_leaf_l": 0,
+        "pinky_04_leaf_r": 0,
+        "index_04_leaf_l": 0.6441442966461182,
+        "ring_04_leaf_r": 0.6518427729606628
+      }
+    },
+    {
+      "block": "sweep_to_chop",
+      "keys": 16,
+      "body_hits_max": 680,
+      "axe_crossings_nonzero_keys": 0,
+      "shield_crossings_nonzero_keys": 0,
+      "all_original_fingers_checked": 40,
+      "terminal_leaf_max_weights": {
+        "ball_leaf_r": 0,
+        "ring_04_leaf_r": 0.6518427729606628,
+        "ring_04_leaf_l": 0.6517766118049622,
+        "thumb_04_leaf_l": 0,
+        "middle_04_leaf_r": 0.6296133995056152,
+        "thumb_04_leaf_r": 0,
+        "pinky_04_leaf_l": 0,
+        "index_04_leaf_r": 0.6441219449043274,
+        "middle_04_leaf_l": 0.6295859813690186,
+        "ball_leaf_l": 0,
+        "index_04_leaf_l": 0.6441442966461182,
+        "pinky_04_leaf_r": 0
+      }
+    }
+  ],
+  "coverage": "32 fresh equipped guard keys across two fresh Blender processes. Retained body/armor diagnostics do not certify zero clipping or continuous anatomy."
+}

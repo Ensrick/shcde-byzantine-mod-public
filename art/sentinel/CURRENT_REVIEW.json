@@ -2,7 +2,7 @@
   "date": "2026-10-07",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R48 remains the protected appearance checkpoint. R67 / 0.1.48 remains installed with rejected sparse melee playback. R69 replaces the pending vertical source with approved Varangian R4 motion; Sentinel transfer/native playback author review pending. R53 horizontal and dense 40 Hz playback remain selected.",
+  "current_candidate_note": "R69 vertical shown playback approved (Much better, next?). Author requests the complete R69/R53 dense pair in-game. R70 full export/release in progress; R67 remains installed with rejected sparse melee. No live acceptance yet.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -2157,7 +2157,7 @@
     }
   },
   "vertical_replacement_r69": {
-    "state": "candidate_pending_author_review",
+    "state": "author_approved_vertical_playback",
     "installed": false,
     "recipe": "review/axe_varangian_r69/README.md",
     "source_action": "Varangian_R4_Deep_Overhead_Backswing",
@@ -2170,6 +2170,18 @@
     "pose_hz": 40,
     "author_direction": "The swing attack was updated on the Varangian for the vertical attack, use that animation instead.",
     "horizontal": "R53 retained",
-    "remaining": "Author review, update source freeze and regenerate both guard transitions, complete eight-facing/seven-pattern export, scoped release checks and deployment."
+    "remaining": "Full R70 export, scoped release/install; author explicitly requests in-game review.",
+    "author_words": "Much better, next?",
+    "approval": "review/axe_varangian_r69/approval.json"
+  },
+  "staged_export_r70": {
+    "state": "exporting_for_author_requested_in_game_review",
+    "installed": false,
+    "recipe": "game_ready_r70",
+    "pose_hz": 40,
+    "chop_phases": 64,
+    "sweep_phases": 88,
+    "guards_each": 16,
+    "author_words": "I want to see in-game I think if that's all"
   }
 }

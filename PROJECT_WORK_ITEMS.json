@@ -128,10 +128,11 @@
       "sources": [
         "art/sentinel/ANIMATION_CHECKLIST.json",
         "art/sentinel/APPROVALS.md",
-        "art/sentinel/game_ready_r68/README.md"
+        "art/sentinel/game_ready_r68/README.md",
+        "art/sentinel/game_ready_r70/README.md"
       ],
-      "current_parts": "Current gait, aim heights, idles, axe sources, cheer, climb and deaths approved in 3D; shield paints approved.",
-      "remaining": "Native melee playback after R67 rejection, dig/fill transfer, full export and live pace/role acceptance.",
+      "current_parts": "Current source approvals retained; R69 full vertical playback approved October 7. R70 exports the approved Varangian body motion with original Sentinel fingers, R53 horizontal, current kit and seven shield paints.",
+      "remaining": "Full R70 export/install for explicit author-requested in-game review, exact-version live melee/pace/role acceptance, and actual shared dig/fill transfer.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -144,9 +145,9 @@
         {
           "id": "U-SEN-02",
           "title": "Native axe playback",
-          "status": "open",
+          "status": "staged",
           "required": true,
-          "evidence": "R67 choppy/repeated game playback rejected; complete dense R68 candidate prepared.",
+          "evidence": "R67 choppy/repeated game playback rejected. Author approved R69 vertical and explicitly requested in-game review; full dense R70/R53 pair exporting at 40 Hz. Live acceptance pending.",
           "acceptance": "Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions."
         },
         {
@@ -173,7 +174,7 @@
           "title": "Complete current sprites and native routing",
           "status": "open",
           "required": true,
-          "evidence": "Older installations do not certify every current source action.",
+          "evidence": "R70 full seven-pattern/eight-facing dense melee export in progress; existing other actions and dig placeholder retained. Complete source freeze/atlas and installed checks still required.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
