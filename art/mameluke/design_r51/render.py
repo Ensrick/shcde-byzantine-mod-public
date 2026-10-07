@@ -42,7 +42,7 @@ CACHE = ARGS.get('cache', 'loop')
 #             rider legs out of collision); outputs in review_r51c/, stirrups re-hung to his feet.
 # cache=<name>_raw (e.g. r51c_raw): that bake's last 33 native samples, unclosed, for measurement (review_<name>_raw/).
 SUFFIX = {'nolegs': '_nolegs', 'r51c': '_r51c', 'r51c_raw': '_r51c', 'r51c20': '_r51c20', 'r51c20_raw': '_r51c20',
-          'r51d': '_r51d', 'r51d_raw': '_r51d', 'r51e': '_r51e', 'r51f': '_r51f', 'r51g': '_r51g', 'r51i': '_r51i'}.get(CACHE, '')
+          'r51d': '_r51d', 'r51d_raw': '_r51d', 'r51e': '_r51e', 'r51f': '_r51f', 'r51g': '_r51g', 'r51i': '_r51i', 'r51j': '_r51j'}.get(CACHE, '')
 SKIP = ARGS.get('skip_checks', '0') == '1'                     # stills-only runs (e.g. the R51c 'before' close-ups)
 settings = json.loads((HERE / f'physics_settings{SUFFIX}.json').read_text())
 if CACHE.endswith('_raw'):
@@ -58,12 +58,12 @@ if 'tag' in ARGS: RECEIPT = RECEIPT.with_name(RECEIPT.stem + '_' + ARGS['tag'] +
 if 'outdir' in ARGS: OUT = W / ARGS['outdir']                  # e.g. review_r51h
 # fix_bindings=1 re-points R50's hidden gear dependencies to the scene horse/rider (mameluke_scene.fix_bindings).
 # Default on for nolegs; off for the earlier modes, whose 'before' stills show R50 as rendered.
-FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g', 'r51i') else '0') == '1'
+FIX = ARGS.get('fix_bindings', '1' if CACHE in ('nolegs', 'r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g', 'r51i', 'r51j') else '0') == '1'
 # stirrups=rehang (default for r51c): the R6 irons and leathers follow the balls of his (Border Rider) feet.
-STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g', 'r51i') else 'r6')
+STIRRUPS = ARGS.get('stirrups', 'rehang' if CACHE in ('r51c', 'r51c_raw', 'r51c20', 'r51c20_raw', 'r51d', 'r51d_raw', 'r51e', 'r51f', 'r51g', 'r51i', 'r51j') else 'r6')
 # R51d rigid (fastened) vertex ids per armour piece, from rigid_partition.py (physics vertex order, no refinement).
 RIG = {}
-if SUFFIX in ('_r51d', '_r51e', '_r51f', '_r51g', '_r51i'):
+if SUFFIX in ('_r51d', '_r51e', '_r51f', '_r51g', '_r51i', '_r51j'):
     _rp = np.load(W / f'rigid_partition{SUFFIX}.npz')
     RIG = {'Cataphract_R6_Front_Quarter_Armor': np.where(_rp['rigid_R6'])[0], 'Cataphract_R7_Hind_Quarter_Armor': np.where(_rp['rigid_R7'])[0]}
 capture = np.load(W / 'capture.npz')
@@ -556,6 +556,26 @@ if 'tailrig' in MODES:
         me = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg); me.transform(e.matrix_world)
         for x, v in vis: x.show_viewport = v
         ref = np.array([list(v.co) for v in me.vertices])
+        if nm == 'Cataphract_R12_Leather_Tail_Parting_Edges' and ARGS.get('tail_r12') == 'r7surface':
+            # R51j: the R12 leather lines R7's tail parting edges; bind it to the (cloth) R7 surface so it hangs with it.
+            R7q = loop[ARMOR[1]]; r7t = np.array([tuple(x.vertices) for x in garments[ARMOR[1]].data.loop_triangles]) if garments[ARMOR[1]].data.loop_triangles else None
+            if r7t is None: garments[ARMOR[1]].data.calc_loop_triangles(); r7t = np.array([tuple(x.vertices) for x in garments[ARMOR[1]].data.loop_triangles])
+            tt, bw, pp, dd = rp.closest_on_triangles(ref, R7q[0], r7t)
+            N0 = rp.vertex_normals(R7q[0], r7t); n0 = (bw[:, :, None] * N0[r7t[tt]]).sum(1); n0 /= np.linalg.norm(n0, axis=1, keepdims=True)
+            offs = ((ref - pp) * n0).sum(1); TP = np.zeros((32, len(ref), 3))
+            for k in range(32):
+                Nk = rp.vertex_normals(R7q[k], r7t); nk = (bw[:, :, None] * Nk[r7t[tt]]).sum(1); nk /= np.linalg.norm(nk, axis=1, keepdims=True)
+                TP[k] = (bw[:, :, None] * R7q[k][r7t[tt]]).sum(1) + offs[:, None] * nk
+            cp = bpy.data.objects.new(nm + '_R51j_OnR7', me); scene.collection.objects.link(cp)
+            for i, s in enumerate(ob.material_slots):
+                if i < len(cp.material_slots): cp.material_slots[i].link = 'DATA'; cp.material_slots[i].material = s.material
+            for x in sol:
+                so = cp.modifiers.new(x.name, 'SOLIDIFY'); so.thickness = x.thickness; so.offset = x.offset; so.use_rim = x.use_rim; so.use_even_offset = x.use_even_offset
+            inside = [int((rp.signed_depths(TP[k], bph[k], bfaces) < 0).sum()) for k in range(32)]
+            tail_report[nm] = {'vertices': len(ref), 'mode': 'bound to the R7 surface', 'offset_from_R7_mm': [float(offs.min() * 1000), float(offs.max() * 1000)], 'inside_per_phase_after': inside}
+            TAIL[nm] = (cp, TP); m['extra_hidden'].add(ob); cp.hide_render = False
+            print('## tail bind', nm, 'inside after max', max(inside), flush=True)
+            continue
         sd = rp.signed_depths(ref, bph[0], bfaces, legs)
         extra = np.maximum(sd - .032, 0.)
         r = rp.rigid_barding(ref, bph, bfaces, legs, 0, .032, 10., None, np.ones(len(ref), bool), keep_tangent=.015, extra_offset=extra)

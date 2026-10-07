@@ -409,3 +409,36 @@ front is the unchanged R51f cloth. No bake.
   R13 closure: 5 (as raw). R13 arch: 0.
 - Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51i/ (`mameluke_r51i_shot.gif`,
   `mameluke_r51i_rump_r51f_vs_r51i.png`, `stills/side_r51i_p25.png`).
+
+## 15. R51j (author OK'd 2026-10-07): rigid hind top as R51i, cloth only on the hanging hind
+
+- Hind top: the R51f resting set (836 vertices) at the R51i rig positions (`rigid_partition_r51j.npz`).
+- Hanging hind (1,326 vertices): cloth with the unchanged approved settings, harmonic consistent-rest start, pinned to
+  the top (`physics.py partition=geom,rigid=r51j,start=harmonic,cycles=24,keep_cycles=1`).
+- Front: R51f cloth, unchanged.
+- R13 pieces: rigged as in R51i.
+- R12 tail edges: bound to the simulated R7 surface they line (`render.py tail_r12=r7surface`), so they hang with it.
+
+Window (`window_gate_r51j0.json`): cycle 11 is the best window with **0 horse-leg crossings on both pieces**. Front
+seam 22.5 mm (closed); hind raw seam 89.9 mm, left unclosed as in R51f. The final loop's leg-crossing check
+(`fold_lift_r51j.json`) gives 0 at all 32 phases.
+
+Open items: R12 bound to the R7 cloth has up to 94 vertices inside the body at some phase, and one gold fragment
+sticks out at phase 25 on the right. R13 closure keeps the 5 inside vertices of its raw skinning. The hind seam
+(90 mm) is larger than the 67-73 mm accepted earlier.
+
+### Author's lift question (`lift_question.py`, `lift_question.json`), measurement only
+"the rump is still popping up above the horses legs ... lifting up too much on top of the rump where the horses
+calf/shoulder meet it". Region: 132 rigid top vertices whose nearest horse vertex has thigh weight above 0.2.
+- Over a stride the armour there rises 222 mm, and the horse surface directly under it rises 216 mm (correlation
+  1.00).
+- The armour-to-horse gap stays 31.9-32.2 mm (max 33.4 mm), the fitted offset.
+- Relative to the croup top, the armour rises 87 mm and the surface under it 79 mm.
+- The trunk-only R51f rig gives the same numbers (221 / 215 mm, gap 32-35 mm).
+
+**The rump is not lifting off the horse. The horse's own hip/thigh surface bulges up about 8 cm above the croup line
+as the hind leg swings, and the fastened armour rides on it.** Reducing that would mean not following the thigh
+(e.g. bridging over the bulge), which is a design choice.
+
+Media: D:/CodexArt/shcde-mameluke-design/design_r51/review_r51j/ (`mameluke_r51j_shot.gif`,
+`mameluke_r51j_rump_r51i_vs_r51j.png`, `stills/side_r51j_p25.png`).
