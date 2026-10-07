@@ -3272,13 +3272,13 @@
   },
   "melee_death_r99": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r99\\vanguard_melee_death_r99.blend",
-    "sha256": "41a3d6045f0de19b620f11e1c5bed3f1ee16c8d32815293a6444288bba26e603",
+    "sha256": "0a475ee59df766c699075fee0702728c9cfde0ff03963d8ab6c64a88c23bca10",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R99_Javelin3_Melee_Death",
     "kit": "javelin3",
     "manifest": "death_melee_r99/manifest.json",
     "native_blocks": "Backward death without arrow 1944-2135 and forward death 2172-2363, 3-javelin kit",
-    "status": "3D-APPROVED 2026-10-07: author \"That's good. Next?\" after three current R99 views at scene 41a3d604. Not exported or installed.",
+    "status": "3D-APPROVED 2026-10-07: author \"That's good. Next?\" after three current R99 views at scene 0a475ee5. Not exported or installed.",
     "author_review": "accepted_melee_death_javelin3",
     "preview_gifs": [
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r99\\review\\vanguard_javelin3_melee_death_front_quarter_r99.gif",
@@ -3307,5 +3307,25 @@
     "installed_in_game": false,
     "native_export_migration_done": false,
     "approval": "death_disease_r100/approval_sword.json"
+  },
+  "javelin_walk_r101": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-r101\\equipped\\vanguard_walk_javelin3_r101.blend",
+    "sha256": "58998123ae5b99725ad11b315c16fe0b6e4ed89a40c0f563ef66dd73d9461b80",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R90_Approved_Elbow_Down_Walk",
+    "kit": "javelin3",
+    "manifest": "javelin_walk_r101/manifest.json",
+    "status": "PROPOSED; complete four-angle equipped walk ready for author review. R90 body motion unchanged; checked at 161 half frames. One- and two-javelin copies prepared, not separately reviewed.",
+    "author_review": "pending",
+    "checks": "javelin_walk_r101/saved_checks.json",
+    "media_review": "javelin_walk_r101/media_review.json",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-r101\\equipped\\javelin3\\review\\vanguard_javelin3_walk_front_quarter_r101.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-r101\\equipped\\javelin3\\review\\vanguard_javelin3_walk_side_r101.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-r101\\equipped\\javelin3\\review\\vanguard_javelin3_walk_rear_quarter_r101.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-r101\\equipped\\javelin3\\review\\vanguard_javelin3_walk_sword_side_r101.gif"
+    ],
+    "installed_in_game": false,
+    "native_export_migration_done": false
   }
 }
