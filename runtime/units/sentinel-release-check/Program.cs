@@ -1,6 +1,7 @@
 using Mono.Cecil;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 if(args.Length!=4) throw new Exception("Pass installed DLL, candidate DLL, game directory, report path.");
 string Sha(string p)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
@@ -13,7 +14,11 @@ using var before=ModuleDefinition.ReadModule(args[0],new ReaderParameters{Assemb
 using var after=ModuleDefinition.ReadModule(args[1],new ReaderParameters{AssemblyResolver=resolver});
 IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> ts)=>ts.SelectMany(t=>new[]{t}.Concat(Types(t.NestedTypes)));
 bool Owned(string n)=>n=="ByzantineUnits.SentinelSlots"||n.StartsWith("ByzantineUnits.SentinelSlots/",StringComparison.Ordinal);
-string Norm(object v)=>(v?.ToString()??"null").Replace("0.1.46","RELEASE_VERSION").Replace("0.1.47","RELEASE_VERSION");
+// Adding SentinelAimBand before Install changes only Roslyn's lexical method
+// ordinal in UnitPlacement's generated callback names. Keep callback identity,
+// lambda ordinal, instructions, operands and all other names in the comparison.
+string Norm(object v)=>Regex.Replace((v?.ToString()??"null").Replace("0.1.46","RELEASE_VERSION").Replace("0.1.47","RELEASE_VERSION"),
+    @"(ByzantineUnits\.UnitPlacement(?:/<>c)?::<[^>]+>b__)\d+_(\d+)","$1ORDINAL_$2");
 string Method(MethodDefinition m)=>m.Attributes+"|"+m.ImplAttributes+"|"+
     (!m.HasBody?"no-body":m.Body.InitLocals+"|"+string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+
     string.Join("\n",m.Body.Instructions.Select(i=>i.OpCode.Code+":"+Norm(i.Operand)))+"|"+
@@ -37,8 +42,8 @@ var errors=new List<string>();int preserved=0;
 foreach(var p in oldTypes)
 {
     var other=newTypes[p.Key];if(Layout(p.Value)!=Layout(other))errors.Add("layout: "+p.Key);
-    var oldMethods=p.Value.Methods.Where(m=>!Allowed(m)).ToDictionary(m=>m.FullName,Method);
-    var newMethods=other.Methods.Where(m=>!Allowed(m)).ToDictionary(m=>m.FullName,Method);
+    var oldMethods=p.Value.Methods.Where(m=>!Allowed(m)).ToDictionary(m=>Norm(m.FullName),Method);
+    var newMethods=other.Methods.Where(m=>!Allowed(m)).ToDictionary(m=>Norm(m.FullName),Method);
     if(!oldMethods.Keys.Order().SequenceEqual(newMethods.Keys.Order()))errors.Add("members: "+p.Key);
     foreach(var m in oldMethods)
         if(!newMethods.TryGetValue(m.Key,out var body)||body!=m.Value)errors.Add(m.Key);else preserved++;
