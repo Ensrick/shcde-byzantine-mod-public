@@ -1,0 +1,58 @@
+{
+  "baseline": "D:\\CodexArtReviews\\sentinel_walk_free_swing_r48\\Sentinel_Walk_Free_Swing_R48.blend",
+  "pose": "Sentinel_Alert_Idle_R39 at start",
+  "belt_axe": "approved R61",
+  "patterns": [
+    {
+      "key": "chi_rho",
+      "source": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "geometry_exact": true
+    },
+    {
+      "key": "flower_border",
+      "source": "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
+      "sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "geometry_exact": true
+    },
+    {
+      "key": "crescent_star",
+      "source": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "geometry_exact": true
+    },
+    {
+      "key": "tetragrammatic_cross",
+      "source": "shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
+      "sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "geometry_exact": true
+    },
+    {
+      "key": "four_discs_cross",
+      "source": "shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
+      "sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "geometry_exact": true
+    },
+    {
+      "key": "scalloped_star",
+      "source": "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "geometry_exact": true
+    },
+    {
+      "key": "diamond_ring",
+      "source": "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
+      "sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+      "geometry_exact": true
+    }
+  ],
+  "body_pose_unchanged": true,
+  "render": "Cycles, inherited sprite lighting; red/blue historical review tints",
+  "scope": "RAM-only shield mesh/material swap, exact source geometry. No native saves, motion changes, sprites or install.",
+  "media": {
+    "sentinel_all_variants_red_blue.jpg": "1fdc9d1eefd47a55213195cf94052903c823ca9517fa3f795d4e0a3def3bb10d",
+    "sentinel_front_red_blue.jpg": "68736a64c1100f76cef9d92bb6f8eba7dcde7518306bd1dd720c35a86889b9f0",
+    "shield_patterns_red_blue.jpg": "0437aa24bfbd83a4a10df875f34e20fda1821ce1dba52962d8514299e0e6d5e2"
+  },
+  "raw_images": 30
+}

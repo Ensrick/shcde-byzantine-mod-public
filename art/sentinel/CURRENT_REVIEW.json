@@ -2003,6 +2003,7 @@
     "export_requirement": "keep the Ground plane as a holdout in the death renders (hides the strap and quiver pressed into the ground under the arrow corpse)"
   },
   "export_hold": {
+    "status": "superseded_by_author_2026-10-07; retained as historical instruction",
     "date": "2026-10-06",
     "author_words": [
       "Ok, get the game export completed",
@@ -2010,5 +2011,14 @@
     ],
     "rule": "No native saves or sprite export until the dig / fill is reviewed; then export everything together.",
     "waits_on": "shared Hoplite dig (another chat, at R20 with no author verdict yet), then the Sentinel dig / fill"
+  },
+  "staged_export_request": {
+    "date": "2026-10-07",
+    "author_words": "Since each animation is a separate action, perhaps we can just use a null animation placeholder for digging and get the rest in-game so I can verify which ones look right. Then we can get the dig in there too. I don't think we have to go through them all at once as a package do we? Before we do that, I want to preview all the shield variants he can spawn with and see how he looks with team color.",
+    "status": "shield_and_team_color_preview_first",
+    "review": "review/shields_team_r62",
+    "sequence": "Preview all seven approved shields and team color, then prepare approved actions with a stationary dig/fill placeholder for game verification. Replace only dig/fill later after shared Hoplite approval and Sentinel fit review.",
+    "placeholder": "Retain valid carrier slots, frames and masks; no motion rather than missing sprites. Exact pose is an export implementation decision.",
+    "preservation": "All existing author approvals remain intact; sprite export, spawn-selector integration and installation have not been performed in this preview round."
   }
 }

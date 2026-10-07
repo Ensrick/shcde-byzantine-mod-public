@@ -1,5 +1,11 @@
 # Sentinel animation checklist
 
+**Latest sequence (author, 2026-10-07):** preview the seven approved shield variants
+and team colors first ([R62](review/shields_team_r62/README.md)), then prepare the
+approved animations for game review with a stationary dig/fill placeholder.
+The finished approved Hoplite dig replaces those slots later. This supersedes the
+October 6 export hold below; existing approvals remain intact.
+
 **R51 axe chop author-approved in 3D** (2026-10-05, "axe chop is good, what's next?"; [round](review/axe_chop_r51/README.md)).
 Rest block reuses the approved R39 relaxed idle (author: "We already have a rest idle. He just holds it down by his side").
 Deaths (R57) and belt axe (R61) approved. Dig / fill waits on the shared Hoplite dig; export waits for the dig. See [the Claude handoff](HANDOFF_TO_CLAUDE_2026-10-05.md) for history.
