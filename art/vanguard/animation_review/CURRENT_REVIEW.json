@@ -3259,7 +3259,7 @@
     "kit": "sword_shield_default",
     "manifest": "death_melee_r98/manifest.json",
     "native_blocks": "Backward death without arrow 1944-2135 and forward death 2172-2363 (Hoplite precedent: R4 fills both non-arrow blocks)",
-    "status": "Author approved 2026-10-06 (\"Ok good!\") at scene 8d508c01: straps version (no pause at the knees, strapped shield, sword dropped flat), with R96 blood. Then \"the toes of his boots crumple like they are empty\": the toe roll and ragdoll toe joints were fixed; then \"From frame one they look like melted plastic\": toes now bend only in the foot's own plane, capped at 35 deg; then \"as long as the left foot and anklets aren't mangled on the real model\": the ankles no longer twist against the shins and the feet stay on their toe caps (left boot squash 0.20 at worst, was 0.05; walk 0.52) (this scene); author check pending. Not exported or installed.",
+    "status": "3D-APPROVED 2026-10-07: author \"Good! next?\" after all three current R98 views, including boot-toe and ankle fixes at scene 2281cc9f. Prior approval and correction history retained in approval.json. Not exported or installed.",
     "author_review": "accepted_melee_death",
     "approval": "death_melee_r98/approval.json",
     "preview_gifs": [
@@ -3272,7 +3272,7 @@
   },
   "melee_death_r99": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-melee-death-r99\\vanguard_melee_death_r99.blend",
-    "sha256": "0a475ee59df766c699075fee0702728c9cfde0ff03963d8ab6c64a88c23bca10",
+    "sha256": "41a3d6045f0de19b620f11e1c5bed3f1ee16c8d32815293a6444288bba26e603",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R99_Javelin3_Melee_Death",
     "kit": "javelin3",

@@ -1,11 +1,22 @@
 {
   "status": "accepted_melee_death",
-  "author_quote": "Ok good!",
-  "scene_sha256": "8d508c01fb13376d48f962e3981b32a05650e005a8bb23b7656fcbb5f17e610e",
+  "author_quote": "Good! next?",
+  "scene_sha256": "2281cc9f383510c8b325b4d196d4093f0d377e0a0cd971abed1c9eaadd2ad53e",
   "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
   "kit": "sword_shield_default",
   "variant": "straps",
-  "review_commit": "be05e6c8",
-  "recorded_utc": "2026-10-07T00:37:47.098218+00:00",
-  "scope": "Displayed R98 straps melee/forward death (planted-feet kneel, no pause at the knees, forward tip into the Vanguard ragdoll at 17, shield strapped until ground contact then dropped flat, sword dropped flat to his right, R96 blood). Fills the backward-without-arrow and forward blocks; the disease death is this without the blood. Javelin kit, native migration, export and in-game acceptance remain separate."
+  "review_commit": "2d05722d",
+  "recorded_utc": "2026-10-07T08:13:20.738380+00:00",
+  "scope": "Complete corrected R98 sword/shield melee/forward death shown from front quarter, side and rear quarter, including current boot-toe and ankle fixes. 3D-APPROVED only. R99 javelin kit, native migration, export, installation and in-game acceptance remain separate.",
+  "prior_approval": {
+    "status": "accepted_melee_death",
+    "author_quote": "Ok good!",
+    "scene_sha256": "8d508c01fb13376d48f962e3981b32a05650e005a8bb23b7656fcbb5f17e610e",
+    "action": "Vanguard_R98_Guided_Bullet_Melee_Death",
+    "kit": "sword_shield_default",
+    "variant": "straps",
+    "review_commit": "be05e6c8",
+    "recorded_utc": "2026-10-07T00:37:47.098218+00:00",
+    "scope": "Displayed R98 straps melee/forward death (planted-feet kneel, no pause at the knees, forward tip into the Vanguard ragdoll at 17, shield strapped until ground contact then dropped flat, sword dropped flat to his right, R96 blood). Fills the backward-without-arrow and forward blocks; the disease death is this without the blood. Javelin kit, native migration, export and in-game acceptance remain separate."
+  }
 }
