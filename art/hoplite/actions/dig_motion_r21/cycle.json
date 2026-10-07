@@ -1,0 +1,210 @@
+{
+  "status": "PROPOSED",
+  "baseline": "../dig_r20/out/key/p14.blend",
+  "baseline_dump": "../dig_r20/out/key/p14_key.json",
+  "duration": 3.0,
+  "fps": 60,
+  "notes": "Fresh coupled motion, not R20 stroke-v1 keys. Complete approved grips are constant. Hermite timing follows inspected KayKit phases, adapted to this shaft and fixed contact.",
+  "knots": [
+    {
+      "t": 0.0,
+      "phase": "primed",
+      "tip": [
+        0.1955054,
+        -0.8253185,
+        0.374606
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 0.34,
+      "phase": "prepare",
+      "tip": [
+        0.2465,
+        -0.7873,
+        0.4117
+      ],
+      "pitch": 47.215,
+      "yaw": 7.795,
+      "lean": 0,
+      "drop": 0.035,
+      "forward": 0.055,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 14,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 0.86,
+      "phase": "contact",
+      "tip": [
+        0.225,
+        -0.87,
+        0.015
+      ],
+      "pitch": 49.7358,
+      "yaw": 13.5722,
+      "lean": 28.264,
+      "drop": 0.167,
+      "forward": 0.0037,
+      "shift": 0.0096,
+      "turn": -3.8214,
+      "shoulder_l": 6.2377,
+      "shoulder_r": 1.4846,
+      "shoulder_drop_l": 16.0658,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 1.16,
+      "phase": "insert",
+      "tip": [
+        0.24,
+        -0.91,
+        -0.06
+      ],
+      "pitch": 52,
+      "yaw": 12,
+      "lean": 26,
+      "drop": 0.25,
+      "forward": -0.045,
+      "shift": 0.024,
+      "turn": 1.5,
+      "shoulder_l": 7,
+      "shoulder_r": -6,
+      "shoulder_drop_l": 20,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 1.4,
+      "phase": "pry",
+      "tip": [
+        0.24,
+        -0.91,
+        -0.035
+      ],
+      "pitch": 51,
+      "yaw": 10,
+      "lean": 22,
+      "drop": 0.25,
+      "forward": -0.04,
+      "shift": 0.022,
+      "turn": 1,
+      "shoulder_l": 6,
+      "shoulder_r": -10,
+      "shoulder_drop_l": 20,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 1.8,
+      "phase": "lift",
+      "tip": [
+        0.265,
+        -0.85,
+        0.29
+      ],
+      "pitch": 46,
+      "yaw": 7,
+      "lean": 10,
+      "drop": 0.065,
+      "forward": 0.025,
+      "shift": -0.012,
+      "turn": -1,
+      "shoulder_l": 4,
+      "shoulder_r": 1,
+      "shoulder_drop_l": 8,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 2.06,
+      "phase": "loaded",
+      "tip": [
+        0.28,
+        -0.9,
+        0.32
+      ],
+      "pitch": 46,
+      "yaw": 7,
+      "lean": 8,
+      "drop": 0.055,
+      "forward": 0.015,
+      "shift": -0.02,
+      "turn": -2,
+      "shoulder_l": 2,
+      "shoulder_r": -4,
+      "shoulder_drop_l": 6,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 2.3,
+      "phase": "deposit",
+      "tip": [
+        0.34,
+        -0.94,
+        0.3
+      ],
+      "pitch": 45,
+      "yaw": 8,
+      "lean": 10,
+      "drop": 0.055,
+      "forward": -0.07,
+      "shift": 0,
+      "turn": 2,
+      "shoulder_l": 5,
+      "shoulder_r": -4,
+      "shoulder_drop_l": 5,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 2.53,
+      "phase": "empty",
+      "tip": [
+        0.265,
+        -0.875,
+        0.34
+      ],
+      "pitch": 46,
+      "yaw": 5,
+      "lean": 6,
+      "drop": 0.035,
+      "forward": -0.025,
+      "shift": 0.005,
+      "turn": 1,
+      "shoulder_l": 3,
+      "shoulder_r": 1,
+      "shoulder_drop_l": 2,
+      "shoulder_drop_r": 0
+    },
+    {
+      "t": 3.0,
+      "phase": "primed",
+      "tip": [
+        0.1955054,
+        -0.8253185,
+        0.374606
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0
+    }
+  ]
+}

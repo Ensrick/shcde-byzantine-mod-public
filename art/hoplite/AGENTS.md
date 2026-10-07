@@ -58,3 +58,14 @@ Latest author direction, 2026-10-05 (on R17): the sleeve fix is a MODEL repair (
 2026-10-05 (on R18): the blade enters beside the INSIDE of the left foot. R19 (actions/dig_r19/README.md) does this with a near-vertical shaft and a blade-vs-leg clearance check (clearance.py). Its lift is capped at ~6 cm by the guard's 120 deg/s joint speed (legs only; the left forearm has no twist room for the arms to lift). Do not widen the speed limit or change the grasp without the author's choice.
 
 2026-10-07, hand-off to Codex: read CODEX_HANDOFF_2026-10-07.md first. The R20 primed key pose v14 (tag hoplite-dig-primed-v14, actions/dig_r20/key_primed_v14.json) is the author-approved dig starting position; the R20 stroke v1 animation is REJECTED ("We're not going to use this animation, it's not good."). No R13-R20 dig motion is accepted; the installed game dig/fill stays B4.
+
+2026-10-07, R21 motion: read actions/DIG_CURRENT.json and
+actions/dig_motion_r21/README.md for the new review candidate and dense shared
+human bank. R21 starts and ends at the exact approved R20 primed v14 pose;
+both complete hand-to-shovel matrices and all fingers remain fixed. Body/tool
+accommodation uses the R20 source-calibrated physical hand axes on its plain
+master, as directed in the handoff; the historical R13 guard is not its authoring
+source. R10-R13 files and bounds remain immutable. R21 is PROPOSED pending the
+author's multi-angle review, with its saved-scene and media receipts under
+review/dig_motion_r21/. Do not treat its shared bank as an approved game action
+or apply older fixed-ten-fps phase adapters to its dense sixty-fps review motion.

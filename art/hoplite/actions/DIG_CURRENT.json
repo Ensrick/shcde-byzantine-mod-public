@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-07: hand the Hoplite to Codex; the dig stroke v1 is rejected ('We're not going to use this animation, it's not good.')",
-  "dig_motion_status": "No accepted dig motion from R13-R20. Approved: the R20 primed key pose v14 only (author 2026-10-07: 'We've got a great starting position'). Stroke v1 (shove/pry/lift) REJECTED. Installed game dig/fill stays B4.",
+  "latest_request": "2026-10-07: animate from the approved Opus primed v14 pose; full body, mostly arms, accommodating shoulders/torso, head watching the shovel blade, exact unchanged grips.",
+  "dig_motion_status": "R21 complete three-second equipped motion is PROPOSED for author review. Approved source: R20 primed v14 only. Installed game dig/fill remains B4.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,34 +23,41 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/actions/dig_complete_r13/out/reopened_checks.json",
-    "sha256": "93edd573b29ae67bd2279aa54c965cbb4189a35ff4d07d09b986082541e2de8b"
+    "path": "art/hoplite/review/dig_motion_r21/reopened_checks.json",
+    "sha256": "d11b4f2100ec05d63f26fc231d4d97ba3c5477df3cd51e8f1619099182b3f194",
+    "bytes": 500576
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_complete_r13/README.md",
+  "current_review_notes": "art/hoplite/actions/dig_motion_r21/README.md",
   "manifest": {
-    "path": "art/hoplite/actions/dig_complete_r13/manifest.json",
-    "sha256": "3c120d040347757e3ab7045daed43997bf0fcd731563ebdeb1a201f7915c9212"
+    "path": "art/hoplite/review/dig_motion_r21/manifest.json",
+    "sha256": "ee53a0e9762b9e9e21e91ebb1b95bc569ee6c43b9fa847a8ce963841dbb0b3a5",
+    "bytes": 8063
   },
   "current_dig_candidate": {
-    "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_dig_complete_r13_final.blend",
-    "sha256": "85c8e02c48919ce39587ac67f4c9b189e9d711d9687ce3e635b08b61c2883138"
+    "path": "art/hoplite/actions/dig_motion_r21/out/hoplite_dig_r21.blend",
+    "sha256": "78cc18a268865b2a54ab3cde7287d5944d666ccc4432c4163fec042adb6b54f1",
+    "bytes": 19107862
   },
-  "current_shared_dig_candidate": null,
+  "current_shared_dig_candidate": {
+    "path": "art/hoplite/review/dig_motion_r21/shared_human_dig_r21_review.json",
+    "sha256": "4dad4a3ccd32f3bc19157201caa3363fbb9a82ee08c460c4dbece7878638705e",
+    "bytes": 4662954
+  },
   "preview": {
-    "path": "art/hoplite/actions/dig_complete_r13/out/dig_complete_review.gif",
-    "sha256": "9da729d00d6d32eaa57a9918b89191de7fc9b8660513d7eb8cd880eecb92fc3b"
+    "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_multiview.gif",
+    "sha256": "a08f3cc16e540c9a51ad3e2373b8de89290b06b08c37ecbb9c32b2d78b8dd43b",
+    "bytes": 2603057
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Dig motion from the approved primed pose needs a new approach (see the hand-off); keep v14 as the start.",
+  "next_work": "Author review of R21 equipped loop; then native dig/fill retiming and one sprite export/install. Shared human bank is available for matching-rest body-only review transfers.",
   "limitations": [
-    "R20 works outside the frozen R13 profile/guard on the plain master rig (author direction); the R13 guard admits no pose with the tucked left elbow.",
-    "R13 full loop right grip was rejected. R14 passes static anatomy/contact checks only; complete motion is not corrected or accepted.",
-    "Native constraints persist; complete live anatomy/contact refusal requires session_r13.py.",
-    "65-bone transfer proves sampled skeleton equivalence; receiver equipment and native forearm skin deformation need their own fit review.",
-    "No sprite export, game installation or deployment.",
-    "R18 covers game phases 2-13 only; arms fixed relative to the chest during the stroke."
+    "R13 source/guard keys remain immutable historical authority; R21 uses the approved plain R20 master/source calibration.",
+    "Source-adjacent hidden garment joins plus four additional skin triangles persist in prep/recovery; no universal collision-free claim.",
+    "Dense bank transfers matching shared humanoid rests; different proportions/native controls need an adapter and receiver gear review.",
+    "Mechanical checks and rendered evidence do not grant author approval.",
+    "No native game-phase retiming, sprite export or installation; installed B4 remains current."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -62,14 +69,14 @@
   ],
   "quarantine_retained": true,
   "author_feedback": {
-    "date": "2026-10-05",
-    "on": "R18",
-    "quote": "The spot where he's digging is a bit odd, have him shoving the shovel into the ground next to his left foot on the inside of his stance. / You'll have to adjust the animation to fit",
-    "active_chunk": "R19 phases 2-13",
-    "scope": "No sprite export or installation"
+    "date": "2026-10-07",
+    "on": "approved R20 primed v14",
+    "quote": "Hands right where they are on the shovel without moving them or messing up the grip",
+    "active_chunk": "R21 full dig review",
+    "scope": "3D motion; game dig/fill unchanged"
   },
   "current_grip_study": {
-    "superseded_by": "current_motion (R18 ready pose = phase 2)",
+    "superseded_by": "approved_primed_pose (R20 primed v14); R21 preserves both complete source contacts",
     "r17_notes": "art/hoplite/actions/dig_r17/README.md"
   },
   "previous_grip_study": {
@@ -173,38 +180,41 @@
   },
   "current_motion": {
     "scene": {
-      "path": "art/hoplite/actions/dig_r19/out/hoplite_dig_r19.blend",
-      "sha256": "9e55451a8f62cbeecadd3cddffdf3756910bcede268dadedb25be562ec73d8dd"
+      "path": "art/hoplite/actions/dig_motion_r21/out/hoplite_dig_r21.blend",
+      "sha256": "78cc18a268865b2a54ab3cde7287d5944d666ccc4432c4163fec042adb6b54f1",
+      "bytes": 19107862
     },
-    "action": "Hoplite_Dig_R19_Shove_Lift_Phases_2_13",
-    "ready_pose": {
-      "path": "art/hoplite/actions/dig_r19/ready.json",
-      "sha256": "f9b29bdfd317f91aeedd7c746f2b17ca3aaf096fae55287f4076fe99aeaccc20"
-    },
-    "samples": {
-      "path": "art/hoplite/actions/dig_r19/motion.json",
-      "sha256": "ed3ac93e8f65e23d2aba90580148addee8b38155949392ebb7eb38614a4cb419"
+    "action": "Hoplite_R21_Dig",
+    "recipe": {
+      "path": "art/hoplite/actions/dig_motion_r21/cycle.json",
+      "sha256": "5d6f39d253e3321bf36a38f54a9163773bf7f08d607251c3c2a6da1f50ec5cdf",
+      "bytes": 4230
     },
     "checks": {
-      "path": "art/hoplite/actions/dig_r19/out/motion_checks.json",
-      "sha256": "a442720452039348e5b85aec19263d495678bc94920221f5e9ae854a28e6f042"
+      "path": "art/hoplite/review/dig_motion_r21/reopened_checks.json",
+      "sha256": "d11b4f2100ec05d63f26fc231d4d97ba3c5477df3cd51e8f1619099182b3f194",
+      "bytes": 500576
+    },
+    "native_mesh_checks": {
+      "path": "art/hoplite/review/dig_motion_r21/native_collision_checks.json",
+      "sha256": "163fabc3ba8c31c0460f2336fecfc25e1cb01ccaa11e7e6f1249def46c94b350",
+      "bytes": 42588
+    },
+    "shared_human_bank": {
+      "path": "art/hoplite/review/dig_motion_r21/shared_human_dig_r21_review.json",
+      "sha256": "4dad4a3ccd32f3bc19157201caa3363fbb9a82ee08c460c4dbece7878638705e",
+      "bytes": 4662954
     },
     "previews": [
       {
-        "path": "art/hoplite/actions/dig_r19/out/dig_side.gif",
-        "sha256": "c70378530e71263945a671ec49b56790bbd48f31ae0b3f00265fb0849e54bbe7"
-      },
-      {
-        "path": "art/hoplite/actions/dig_r19/out/dig_front34.gif",
-        "sha256": "ba4ea0e86edcc4571222aa4d5815c27ed8bb87e74df37ecba7a9ce2492392a16"
-      },
-      {
-        "path": "art/hoplite/actions/dig_r19/out/dig_game.gif",
-        "sha256": "73dc7a99ab8749300e895a42c3269744ab5bc5200cfd8d3bbe1be52ca5247ac8"
+        "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_multiview.gif",
+        "sha256": "a08f3cc16e540c9a51ad3e2373b8de89290b06b08c37ecbb9c32b2d78b8dd43b",
+        "bytes": 2603057
       }
     ],
-    "notes": "art/hoplite/actions/dig_r19/README.md",
-    "game_phases": "2-13 of 15 at 10 fps (40 fps samples)",
+    "notes": "art/hoplite/actions/dig_motion_r21/README.md",
+    "fps": 60,
+    "duration_s": 3,
     "author_approved": false,
     "installed": false
   },
@@ -279,5 +289,95 @@
     ],
     "author": "We're not going to use this animation, it's not good.",
     "date": "2026-10-07"
-  }
+  },
+  "historical_r13_authority": {
+    "protected_authoring_reference": {
+      "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
+      "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
+    },
+    "profile": {
+      "path": "art/hoplite/actions/dig_complete_r13/profile.json",
+      "sha256": "80a986a40a30b271aab900c42c15be6a6b6274dd56da30301dfc12bad45f1362"
+    },
+    "guard": {
+      "path": "art/hoplite/actions/dig_complete_r13/guard_r13.py",
+      "sha256": "36f50d7fdad3287568a98063e15be2be2a8e5cc97fd4fcca4da1e01286b3440a"
+    },
+    "contact_guard": {
+      "path": "art/hoplite/actions/dig_complete_r13/contact_guard.py",
+      "sha256": "04be3e9c7a1458fb55f1ad516cc11a3383bffefa9f2889fe99a4defd61969070"
+    },
+    "session": {
+      "path": "art/hoplite/actions/dig_complete_r13/session_r13.py",
+      "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
+    },
+    "verification": {
+      "path": "art/hoplite/actions/dig_complete_r13/out/reopened_checks.json",
+      "sha256": "93edd573b29ae67bd2279aa54c965cbb4189a35ff4d07d09b986082541e2de8b"
+    },
+    "manifest": {
+      "path": "art/hoplite/actions/dig_complete_r13/manifest.json",
+      "sha256": "3c120d040347757e3ab7045daed43997bf0fcd731563ebdeb1a201f7915c9212"
+    },
+    "current_dig_candidate": {
+      "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_dig_complete_r13_final.blend",
+      "sha256": "85c8e02c48919ce39587ac67f4c9b189e9d711d9687ce3e635b08b61c2883138"
+    },
+    "preview": {
+      "path": "art/hoplite/actions/dig_complete_r13/out/dig_complete_review.gif",
+      "sha256": "9da729d00d6d32eaa57a9918b89191de7fc9b8660513d7eb8cd880eecb92fc3b"
+    }
+  },
+  "historical_motion_r19": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r19/out/hoplite_dig_r19.blend",
+      "sha256": "9e55451a8f62cbeecadd3cddffdf3756910bcede268dadedb25be562ec73d8dd"
+    },
+    "action": "Hoplite_Dig_R19_Shove_Lift_Phases_2_13",
+    "ready_pose": {
+      "path": "art/hoplite/actions/dig_r19/ready.json",
+      "sha256": "f9b29bdfd317f91aeedd7c746f2b17ca3aaf096fae55287f4076fe99aeaccc20"
+    },
+    "samples": {
+      "path": "art/hoplite/actions/dig_r19/motion.json",
+      "sha256": "ed3ac93e8f65e23d2aba90580148addee8b38155949392ebb7eb38614a4cb419"
+    },
+    "checks": {
+      "path": "art/hoplite/actions/dig_r19/out/motion_checks.json",
+      "sha256": "a442720452039348e5b85aec19263d495678bc94920221f5e9ae854a28e6f042"
+    },
+    "previews": [
+      {
+        "path": "art/hoplite/actions/dig_r19/out/dig_side.gif",
+        "sha256": "c70378530e71263945a671ec49b56790bbd48f31ae0b3f00265fb0849e54bbe7"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r19/out/dig_front34.gif",
+        "sha256": "ba4ea0e86edcc4571222aa4d5815c27ed8bb87e74df37ecba7a9ce2492392a16"
+      },
+      {
+        "path": "art/hoplite/actions/dig_r19/out/dig_game.gif",
+        "sha256": "73dc7a99ab8749300e895a42c3269744ab5bc5200cfd8d3bbe1be52ca5247ac8"
+      }
+    ],
+    "notes": "art/hoplite/actions/dig_r19/README.md",
+    "game_phases": "2-13 of 15 at 10 fps (40 fps samples)",
+    "author_approved": false,
+    "installed": false
+  },
+  "historical_author_feedback": {
+    "date": "2026-10-05",
+    "on": "R18",
+    "quote": "The spot where he's digging is a bit odd, have him shoving the shovel into the ground next to his left foot on the inside of his stance. / You'll have to adjust the animation to fit",
+    "active_chunk": "R19 phases 2-13",
+    "scope": "No sprite export or installation"
+  },
+  "historical_limitations": [
+    "R20 works outside the frozen R13 profile/guard on the plain master rig (author direction); the R13 guard admits no pose with the tucked left elbow.",
+    "R13 full loop right grip was rejected. R14 passes static anatomy/contact checks only; complete motion is not corrected or accepted.",
+    "Native constraints persist; complete live anatomy/contact refusal requires session_r13.py.",
+    "65-bone transfer proves sampled skeleton equivalence; receiver equipment and native forearm skin deformation need their own fit review.",
+    "No sprite export, game installation or deployment.",
+    "R18 covers game phases 2-13 only; arms fixed relative to the chest during the stroke."
+  ]
 }

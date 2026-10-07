@@ -1,0 +1,215 @@
+{
+  "schema": "hoplite_dig_r21_review/1",
+  "date": "2026-10-07",
+  "state": "PROPOSED",
+  "author_approved": false,
+  "installed": false,
+  "installed_dig_fill": "B4",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_motion_r21/out/hoplite_dig_r21.blend",
+    "sha256": "78cc18a268865b2a54ab3cde7287d5944d666ccc4432c4163fec042adb6b54f1",
+    "bytes": 19107862
+  },
+  "action": "Hoplite_R21_Dig",
+  "duration_s": 3,
+  "fps": 60,
+  "baseline": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_motion_r21/../dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498
+    },
+    "tag": "hoplite-dig-primed-v14",
+    "commit": "6e98a28b",
+    "approved_detail": "Primed v14 pose only; R20 stroke v1 rejected",
+    "repaired_master": {
+      "path": "art/hoplite/sleeve_join_r1/model/hoplite_sleeve_join.blend",
+      "sha256": "9e711895fa6b36ef92ebe4ec672f7b6d1623de31c13ac27604e402624357384c",
+      "bytes": 18484700
+    },
+    "frozen_key": {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    }
+  },
+  "recipe_inputs": [
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/cycle.json",
+      "sha256": "5d6f39d253e3321bf36a38f54a9163773bf7f08d607251c3c2a6da1f50ec5cdf",
+      "bytes": 4230
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/build_cycle.py",
+      "sha256": "f0031739c06eba4e59b9610f66d794a4dfe57a5a22c228c580374d2258184a99",
+      "bytes": 14139
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/arm_solver.py",
+      "sha256": "b95abca9e24db563e5a3896f6149c1f39397142eb1754b7934551c9aa5b707df",
+      "bytes": 25238
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/validate_cycle.py",
+      "sha256": "a0dc56799a00e4fd79b858bf7d453490174c5f0a7a9a5479b4ebd9f76bc3608b",
+      "bytes": 27496
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/render_review.py",
+      "sha256": "cbac45a1f0fd22b8f6966568dcfa4609562f5f5eb15bfe5647bb5f21a966a9b2",
+      "bytes": 10299
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/assemble_review.py",
+      "sha256": "b1c1578bd071ecd4f149a0db9cd18eec1c1e76563c2054908f02358544fb1879",
+      "bytes": 7697
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/inspect_frames.py",
+      "sha256": "0ffdde2ba260695af191dc66d724485ced05e9c301594b5756c19598fe03619b",
+      "bytes": 6836
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/export_body_bank.py",
+      "sha256": "cf6b8bbc6ab98ba9402f5e5d9f66f130087407658870887107073de11a7caed3",
+      "bytes": 3196
+    },
+    {
+      "path": "art/hoplite/actions/dig_motion_r21/apply_body_bank.py",
+      "sha256": "ced451b7f93dc250554748a6572b56fdf3fb188e77cf8b3d891ad92e500bd062",
+      "bytes": 4001
+    }
+  ],
+  "reference": {
+    "path": "art/hoplite/actions/dig_motion_r21/reference/research_receipt.json",
+    "sha256": "fd3d6b7d2339eda10d1592b11dba47624d3b9e488d9ae20539c81a25f5fd636e",
+    "bytes": 6357
+  },
+  "mechanical": {
+    "samples": 361,
+    "failures": 0,
+    "original_meshes": 23,
+    "bones": 65,
+    "full_hand_position_error_m": 7.934431083031064e-07,
+    "half_hand_position_error_m": 6.970790958963435e-05,
+    "half_hand_rotation_error_deg": 0.009815427676826877
+  },
+  "visual_inspection": {
+    "reviewer": "Sol (ChatGPT Codex)",
+    "rendered_views": [
+      "front34",
+      "right",
+      "game"
+    ],
+    "frames_per_view": 45,
+    "images": 135,
+    "all_rendered_frame_pages_opened": true,
+    "phase_and_hand_sheets_opened": true,
+    "unobstructed_arm_sheet_opened": true,
+    "enlarged_residual_frames": [
+      9,
+      13,
+      165,
+      169
+    ],
+    "observed": "No exposed skin bleed in the residual under-cuirass region in inspected production views; fixed grips and complete body motion are reviewable.",
+    "playback_duration_ms": 3000,
+    "limitations": "15fps visual samples plus dense mechanical/native collision checks; author animation verdict still pending."
+  },
+  "mesh_scope": {
+    "right_arm_shield_crossings_all181": 0,
+    "left_arm_cuirass_crossings_lift1_5_to2_1": 0,
+    "residual": "Source-adjacent hidden joins persist; four additional skin triangles in prep/recovery. Surface crossing tests do not certify all clothing/anatomy."
+  },
+  "body_transfer": {
+    "bank_sha256": "4dad4a3ccd32f3bc19157201caa3363fbb9a82ee08c460c4dbece7878638705e",
+    "source_sha256": "9e711895fa6b36ef92ebe4ec672f7b6d1623de31c13ac27604e402624357384c",
+    "output_sha256": "6aa9eb92d423720b775aed6404379ae8dd16a266106697c320f2436f0642e40b",
+    "position_error_m_max": 0.0,
+    "rotation_error_deg_max": 7.63638364166568e-06,
+    "bones": 65,
+    "frames": 181,
+    "source_unchanged": true,
+    "equipment_checked": false,
+    "author_approved": false
+  },
+  "artifacts": [
+    {
+      "path": "art/hoplite/review/dig_motion_r21/changes.md",
+      "sha256": "e33ab6061d794e3187811659a3831e77295c1e049372e61e04f0225c0e4e6e0e",
+      "bytes": 700
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/diagnostic_render_manifest.json",
+      "sha256": "9602b5b7f8bb5f65240d9d3874b0567344f4b840ceeb5a5fd72287005681d52d",
+      "bytes": 19897
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_arms_unobstructed.png",
+      "sha256": "64a42207617c9b4cb41fdd36cdeb40b46c355acba671b4357ea37af6e79002c6",
+      "bytes": 721688
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_hand_strips.png",
+      "sha256": "b7b4659ece1ce7454c7b35aafdf8e965589483c4508b081bba4cabfa4439c168",
+      "bytes": 800876
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_multiview.gif",
+      "sha256": "a08f3cc16e540c9a51ad3e2373b8de89290b06b08c37ecbb9c32b2d78b8dd43b",
+      "bytes": 2603057
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_phases.png",
+      "sha256": "2fb32fcab6c7cf4e6002ad5110818483a6b879bf0d8baff576e3f527c2697e08",
+      "bytes": 789345
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/inspection_manifest.json",
+      "sha256": "1f07802890fa7bea5b1586be103db493059ca0fb12ccdabf933eb89ee9df438e",
+      "bytes": 7153
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/matching_rest_transfer.json",
+      "sha256": "8ce31855dc3be8e3d6f026b4c87be6e00bce1b851c6b2abbdb47182fe836fb74",
+      "bytes": 473
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/media_manifest.json",
+      "sha256": "381d733de2997849226bc2d69a9f3e311ac47cd2ff7a1e55e1b9dfe36cb7c8d8",
+      "bytes": 2691
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/native_collision_checks.json",
+      "sha256": "163fabc3ba8c31c0460f2336fecfc25e1cb01ccaa11e7e6f1249def46c94b350",
+      "bytes": 42588
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/render_manifest.json",
+      "sha256": "07b9d37b31e74e68939f41577fbbd74ce16327f1292983d13134e3f73ec4cb6b",
+      "bytes": 82277
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/reopened_checks.json",
+      "sha256": "d11b4f2100ec05d63f26fc231d4d97ba3c5477df3cd51e8f1619099182b3f194",
+      "bytes": 500576
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/shared_human_dig_r21_review.json",
+      "sha256": "4dad4a3ccd32f3bc19157201caa3363fbb9a82ee08c460c4dbece7878638705e",
+      "bytes": 4662954
+    }
+  ],
+  "deferred": [
+    "Author multi-angle review",
+    "Receiver equipment fitting",
+    "Native dig/fill phase retiming",
+    "Sprite export",
+    "Installation"
+  ]
+}
