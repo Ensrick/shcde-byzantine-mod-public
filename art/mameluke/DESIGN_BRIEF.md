@@ -2,6 +2,14 @@
 
 ## Current author direction
 
+**2026-10-07, after R53 review:** "Now it's just statically ballooned instead
+of ballooning. That's just as bad." R53 is rejected. Its stable silhouette and
+contact checks did not establish a close natural fit. R54 corrects the upper
+horse skin weights and fits the supported panel to its actual moving surface.
+Native complete-stride candidate ready for author review; the more exposed
+forward rim/saddle overlap also needs visual review. Hanging cloth and pins
+are unchanged. No export or deployment.
+
 **2026-10-07, after R52 review:** "It's still ballooning up when the horse
 moves in the back. Fix it!" "The armor resting on the rump should not be
 blasting up like a bubble when the horse moves. I'm not 100% but I don't

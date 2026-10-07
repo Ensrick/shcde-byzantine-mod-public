@@ -1,0 +1,72 @@
+{
+  "user_request": "Now it is just statically ballooned instead of ballooning. That is just as bad.",
+  "allowed_changes": [
+    "Supported R7 crown conformance, local surface fairing and bounded contact clearance",
+    "R12 tail ribbon follows corrected garment boundary",
+    "362 high-croup horse skin weights; gait controls and every other horse vertex preserved",
+    "R13 upper tail closure: bounded correction of actual evaluated contacts; clear phases and leather arch unchanged"
+  ],
+  "protected": [
+    "input scenes, source meshes and caches",
+    "native gait controls, head, forward torso, lower legs and hooves",
+    "rider materials, pose, equipment and armor finishes",
+    "R6 front, free R7 curtain and all 91 pin paths",
+    "R13 topology, materials, thickness and full leather arch"
+  ],
+  "source_reason": "Author rejected R53 static inflated silhouette; fit the crown to the actual moving horse rather than a union-of-stride envelope.",
+  "status": "native lower fitted gallop candidate ready for author review; not exported or deployed",
+  "sources": [
+    {
+      "path": "art\\mameluke\\design_r52\\render.py",
+      "sha256": "e998f88cc39271a0feab0c8f30a979df98f46ab63fd4f3d56165be61b40995ee"
+    },
+    {
+      "path": "art\\mameluke\\design_r51\\render.py",
+      "sha256": "aa9a2cf91c09cbac032e9094296d19cd1dd7d828801e7c25b8604c69ec5853ae"
+    },
+    {
+      "path": "art\\mameluke\\design_r51\\mameluke_scene.py",
+      "sha256": "fbcda4746b64669abc5a6fca5bb3cb38f7b226ea545d3ba4b775b1666e396cc7"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\native_physics_loop_r51j.npz",
+      "sha256": "27f05da77023a05fa746c8d0d6624b9019beef9616687c0671bfa1ef4cf8811c"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\capture.npz",
+      "sha256": "652487f33043532a7941cf7a9a60b2314a7ac8672144332b398360f664a58135"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\horse_weights.npz",
+      "sha256": "55ce8962af720f0dfa36bc819c572039a92f1fbea08d5c2d8523cb3a3d994095"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\Native_Physics_Baked_R51_r51j.blend",
+      "sha256": "4ffb558d46da3d7700bc7e9a061df2618bdb4a06ea78d317067e823c34f02be8"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r42\\Mameluke_Ruddy_gold_Lance_Clear_Sheathed_Hilt_R42.blend",
+      "sha256": "3b1bed2fff23489a4a84f8f170de594da59de4ed63fa76466a1e2cf4160a5dcc"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\native_physics_loop_r53.npz",
+      "sha256": "54bd9c949dec3a9dc36d36f1ea04d752ae683f1daa5868dc935afea0b25ba4f2"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r53\\tail_trim_candidate.npz",
+      "sha256": "a2571ddd0fb65b3e57e5a79780722f6dcbaa5d0a8ccf38f9c8def1e7dd4c1571"
+    },
+    {
+      "path": "art\\mameluke\\design_r53\\render.py",
+      "sha256": "53bd79fe0f02b004bfe4702adf11060121ad5eec53555dbfc6a8bd1422b0496a"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\capture_topology.json",
+      "sha256": "05c44a3de76e9c5ff2fc53944646e348bfbcfe933b30e9cb5362b23edccd1f1f"
+    },
+    {
+      "path": "D:\\CodexArt\\shcde-mameluke-design\\design_r51\\rigid_partition_r51j.npz",
+      "sha256": "5fc621a66ac4b88deb715efcad617c4b92d62a02674bbba0500fa1ea09d1faec"
+    }
+  ]
+}
