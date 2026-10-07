@@ -1,6 +1,6 @@
 {
   "schema": "byzantine_review_manifest/1",
-  "state": "PROPOSED",
+  "state": "3D-APPROVED",
   "author_facing": true,
   "renderer": "cycles-atlas",
   "date": "2026-10-07",
@@ -137,7 +137,12 @@
     "art\\border_rider\\review\\cape_medium_r120\\medium_vs_r119.jpg": "0a2f5c82fcacc802f8f8926c6f5d74aad13fd24b13a20e29bfdc73c93e1e0ee1"
   },
   "rounds_on_same_defect": 2,
-  "verdict": "",
+  "verdict": {
+    "date": "2026-10-07",
+    "author_words": "Perfect! Next?",
+    "reviewed_commit": "e100407f",
+    "scope": "Shown R120 medium thrust, including current round shield/cape; no in-game acceptance"
+  },
   "author_direction": "That's too low for a medium attack",
   "installed": false,
   "evidence": "Sampled native checks and rendered phase inspection; full timing judgment pending author playback review. Armor intersection gate remains failed and disclosed."
