@@ -217,3 +217,16 @@ generator are recorded in companion `shcde-landscape-themes/docs/assets/landscap
 The legacy unidentified CGTrader stones are retained as unverified references;
 R13 uses original procedural stones instead. This preview does not distribute
 third-party source files or install a new terrain atlas.
+
+## Landscape Kermes-oak candidate - Jagobo
+
+| Source | Creator | Licence | Use |
+|---|---|---|---|
+| Animated Oak Trees | Jagobo | CC BY4.0; https://creativecommons.org/licenses/by/4.0/ | Stylized Kermes-oak candidate; https://sketchfab.com/3d-models/animated-oak-trees-fcb0374d91334eb7a119bfc316167f7e |
+
+Our changes to Jagobo's Animated Oak Trees:
+- Selected the upright tree, compacted the crown, adjusted leaf material, sampled
+  the source wind excursion and made four growth stages, cuts, falls and harvest
+  states for isometric sprites. Original generic oak leaf silhouettes retained.
+- Primary Sketchfab API licence verified2026-10-07. Source and archive hashes:
+  companion docs/assets/animated_oak_intake_2026-10-07.json and landscape_assets.json.

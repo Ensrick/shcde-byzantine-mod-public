@@ -103,3 +103,9 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 | X-03 | Arabian Mamluk mounted archer and any wider cross-faction economy/production mod. | **Later, separate scope.** |
 
 Sources for this ledger: [current installed status](CURRENT_STATUS.md), [design](DESIGN.md), [animation coverage](art/ANIMATION_TRACKER.md), [Border Rider audit](art/border_rider/ANIMATION_COMPLETION_AUDIT.md), and [night work tracker](art/NIGHT_2026-09-27.md). The older handoff and animation tables include stale install claims; the live receipts control deployment status.
+
+## Landscape companion
+
+| ID | Issue | State and acceptance |
+| --- | --- | --- |
+| L-00 | Mediterranean landscape and mixed editor palette work | **staged** — Companion [ISSUES.md](../shcde-landscape-themes/ISSUES.md) owns detailed tasks. Installed groundR1 is0.2.7; textureR8 not installed. New tree-only0.3.0 and complete Kermes-oak R1 are PROPOSED:592 frames,13 persistence checks, verified Jagobo CC BY4.0. Source/review committed6a4d061/c597a29; art/live QA pending. Broader mixed terrain/building painting remains open. No install in this round. |

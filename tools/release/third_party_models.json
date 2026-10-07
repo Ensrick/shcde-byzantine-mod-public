@@ -1,6 +1,21 @@
 {
   "note": "Third-party models whose renders can appear in shipped sprites, keyed like the prepared gear files (art/<unit>/gear/_source/prepared/<key>.blend and its sidecar .json's key), which the identity renderer records per atlas in sources.json. build_release.ps1 fails when a packaged file (approved_art.json) contains a model that is missing here or not 'verified', when an atlas's recorded gear names a model its review did not list, or when the repo-root CREDITS.md shipped with the build lacks the model's credit: every string of each creditsRows entry must appear in one table row, and a model with a 'changes' heading needs that heading followed by at least one '- ' line. Record the evidence for a model's status in its note.",
   "models": {
+    "landscape_jagobo_animated_oak": {
+      "title": "Animated Oak Trees (Kermes-oak landscape candidate)",
+      "licence": "CC BY4.0",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [
+        [
+          "Animated Oak Trees",
+          "Jagobo",
+          "CC BY4.0"
+        ]
+      ],
+      "changes": "Our changes to Jagobo's Animated Oak Trees:",
+      "note": "Primary Sketchfab API and CC BY4.0 verified2026-10-07; source https://sketchfab.com/3d-models/animated-oak-trees-fcb0374d91334eb7a119bfc316167f7e. All6 original file hashes in companion landscape registry. Attribution and modifications supplied with rendered candidate. Generic donor leaf silhouettes retained; no source-model archive in package."
+    },
       "landscape_polyhaven_dirt": {
           "title": "dirt (Poly Haven, landscape source)",
           "licence": "CC0 1.0",
