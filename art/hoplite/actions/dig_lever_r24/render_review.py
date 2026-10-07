@@ -1,0 +1,235 @@
+"""Production review of R24 motion without saving or modifying the source scene.
+
+blender -b out/hoplite_dig_r24.blend -t 2 -P render_review.py -- --out out/review
+Optional: --frames 1,28,33,41,62,70 --views front34,right,game
+
+Material marking, neutralization, overrides, mask and red tint are copied from
+R20 prod_render.py. Only camera, resolution, samples and review timing change.
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+
+H = Path(__file__).resolve().parent
+HOP = H.parents[1]
+sys.path[:0] = [str(HOP / 'sleeve_join_r1'), str(HOP / 'actions'), str(HOP / 'sprites'), str(HOP / 'gear')]
+sys.dont_write_bytecode = True
+os.environ['HOPLITE_HELMET'] = 'metal'
+import render_sprites as rs
+import sleeve_colour_r2 as sleeve_colour, helmet_metal
+
+VIEW_OFFSETS = {
+    'front': (0, -4, .8), 'right': (-4, 0, .5), 'left': (4, 0, .5),
+    'front34': (-2.8, -4, 1.5), 'game': (-2.4, -2.4, 3.0),
+}
+
+
+def sha(path):
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def parse_frames(spec, start, end, step):
+    if not spec:
+        return list(range(start, end, step))  # R24 end is exact duplicate start.
+    result = []
+    for item in spec.split(','):
+        if ':' in item:
+            values = list(map(int, item.split(':')))
+            if len(values) not in (2, 3):
+                raise ValueError('Frame range must be START:END[:STEP], inclusive')
+            a, b = values[:2]
+            stride = values[2] if len(values) == 3 else step
+            if stride <= 0: raise ValueError('Frame step must be positive')
+            result.extend(range(a, b + 1, stride))
+        else:
+            result.append(int(item))
+    result = sorted(set(result))
+    if not result or any(f < start or f > end for f in result):
+        raise ValueError(f'Frames must be inside saved timeline {start}..{end}')
+    return result
+
+
+def load(path):
+    im = bpy.data.images.load(str(path), check_existing=False)
+    a = np.array(im.pixels[:], dtype=np.float64).reshape(im.size[1], im.size[0], 4)
+    bpy.data.images.remove(im)
+    return a
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=H / 'out/review')
+    parser.add_argument('--views', default='front34,right,game')
+    parser.add_argument('--frames', help='Comma list or inclusive START:END:STEP ranges')
+    parser.add_argument('--step', type=int, default=2)
+    parser.add_argument('--size', type=int, default=480)
+    parser.add_argument('--samples', type=int, default=16)
+    parser.add_argument('--ortho', type=float, default=2.2)
+    parser.add_argument('--focus', type=float, nargs=3, default=(0, -.40, .72))
+    # Avoid Blender/Cycles' startup parser treating --cycle as an ambiguous
+    # abbreviation of its own --cycles-* flags, before this script can run.
+    parser.add_argument('--recipe-json', dest='cycle', type=Path, default=H / 'cycle.json')
+    parser.add_argument('--diagnostic-hide-shield', action='store_true', help='Review-only unobstructed arm chain; never saves the scene')
+    parser.add_argument('--soil-preview', action='store_true', help='Preview-only dirt patch at z=0, for judging blade penetration; never saved')
+    args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
+    if min(args.step, args.size, args.samples) <= 0 or args.ortho <= 0:
+        raise ValueError('Size, samples, step and ortho must be positive')
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    views = args.views.split(',')
+    if not views or any(v not in VIEW_OFFSETS for v in views) or len(set(views)) != len(views):
+        raise ValueError('Unknown or duplicate view; choices: ' + ','.join(VIEW_OFFSETS))
+    scene = bpy.context.scene
+    frames = parse_frames(args.frames, scene.frame_start, scene.frame_end, args.step)
+    source = Path(bpy.data.filepath).resolve()
+    if not source.is_file(): raise RuntimeError('Load a saved candidate scene first')
+    source_hash = sha(source)
+    metadata_path = out / 'render_manifest.json'
+    if metadata_path.exists():
+        existing = json.loads(metadata_path.read_text())
+        if existing['source_sha256'] != source_hash:
+            raise RuntimeError('Output belongs to another candidate hash; use a fresh output folder')
+    cycle = json.loads(args.cycle.read_text())
+    knots = cycle['knots']
+    cfgpath = HOP / 'sprites/candidates/sleeve_match/sprite_config.candidate.json'
+    cfg = json.loads(cfgpath.read_text())
+    TEAM_RED = np.array((220, 57, 46)) / 255.0
+
+    # Preserve the R20 production material/mask recipe exactly.
+    sleeve_colour.apply(cfg.get('sleeve_colour_candidate'))
+    touched, regions = rs.mark_team_region(None, cfg['team_colour'])
+    rs.remap_render_materials(cfg.get('render_material_overrides', []))
+    rs.helmet_material_override(cfg['render'].get('helmet_material_candidate'))
+    helmet_metal.apply_from_env()
+    by_mat = cfg['team_colour'].get('neutral_albedo_by_material', {})
+    for m in touched:
+        rs.neutralize_team(bpy.data.materials[m], by_mat.get(m, cfg['team_colour']['neutral_albedo']))
+    rs.setup_render(cfg, args.samples)
+    rs.setup_lights(cfg, cfg['lighting']['preset'])
+    scene.cycles.device = 'GPU'
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    prefs.compute_device_type = 'OPTIX'; prefs.get_devices()
+    for d in prefs.devices: d.use = d.type == 'OPTIX'
+    if not any(d.use for d in prefs.devices):
+        raise RuntimeError('No enabled OptiX device; review renderer requires requested GPU')
+    scene.render.resolution_x = scene.render.resolution_y = args.size
+    scene.render.resolution_percentage = 100
+    for o in bpy.data.objects:
+        if o.name in ('Ground', 'R13_Review_Ground') or o.name.startswith('IK_') or o.name.startswith('grip_'):
+            o.hide_render = True
+    if args.diagnostic_hide_shield:
+        bpy.data.objects['Byzantine_Left_Forearm_Shield'].hide_render=True
+    if args.soil_preview:
+        # Native procedural review context, independent of the saved character.
+        # Top is exactly z=0; it occludes the buried blade during the deep press.
+        material=bpy.data.materials.new('R24_Context_Soil_Material')
+        material.use_nodes=True
+        shader=material.node_tree.nodes.get('Principled BSDF')
+        shader.inputs['Base Color'].default_value=(.12,.075,.035,1)
+        shader.inputs['Roughness'].default_value=1.0
+        shader.inputs['Metallic'].default_value=0.0
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=1,depth=.22,location=(0,-.5,-.11))
+        patch=bpy.context.object;patch.name='R24_Preview_Soil'
+        patch.scale=(1.10,.85,1)
+        patch.data.materials.append(material)
+        patch['review_only']=True
+    mask_mat = rs.mask_material()
+    cam = scene.camera
+    if cam is None:
+        cd = bpy.data.cameras.new('ReviewCam')
+        cam = bpy.data.objects.new('ReviewCam', cd)
+        scene.collection.objects.link(cam)
+        scene.camera = cam
+    cam.data.type = 'ORTHO'
+    vl = bpy.context.view_layer
+    focus = Vector(args.focus)
+    rig = bpy.data.objects.get('Shared_Humanoid_CC0_Rig')
+    if rig is None: raise RuntimeError('Expected Hoplite armature missing')
+    fps = scene.render.fps / scene.render.fps_base
+    metadata = {
+        'source_scene': str(source), 'source_sha256': source_hash,
+        'render_script_sha256': sha(__file__), 'production_recipe': str(HOP / 'actions/dig_r20/prod_render.py'),
+        'production_recipe_sha256': sha(HOP / 'actions/dig_r20/prod_render.py'),
+        'sprite_config_sha256': sha(cfgpath), 'cycle_sha256': sha(args.cycle),
+        'fps': fps, 'default_sample_step': args.step, 'frames': frames, 'views': views,
+        'size_px': args.size, 'samples': args.samples, 'team_rgb': [220,57,46],
+        'focus': list(focus), 'ortho_scale': args.ortho, 'team_regions': regions,
+        'diagnostic_hidden_objects': ['Byzantine_Left_Forearm_Shield'] if args.diagnostic_hide_shield else [],
+        'preview_soil': {'enabled':args.soil_preview,'top_z_m':0.0,'bottom_z_m':-.22,'saved_in_candidate':False},
+        'scene_saved': False, 'coverage': 'Rendered selected frames only; anatomy/contact validation belongs to motion reports.',
+        'cameras': {}, 'records': [],
+    }
+    for name in views:
+        (out / name).mkdir(exist_ok=True)
+    for frame in frames:
+        scene.frame_set(frame)
+        vl.update()
+        t = (frame-scene.frame_start)/fps
+        left_knot = max((k for k in knots if k['t'] <= t + 1e-8), key=lambda k:k['t'])
+        phase = {'primed':'ready arms', 'ready arms':'arm-driven shove',
+                 'shove':'lever blade up', 'lever':'loaded side toss',
+                 'side toss':'empty return', 'empty return':'recover ready'}[left_knot['phase']]
+        if frame==scene.frame_start: phase='primed'
+        if frame==scene.frame_end: phase='primed'
+        row = {'frame': frame, 't': t, 'phase': phase, 'views': {}}
+        for name in views:
+            off = Vector(VIEW_OFFSETS[name])
+            cam.location = focus + off
+            cam.rotation_euler = (-off).to_track_quat('-Z', 'Y').to_euler()
+            cam.data.ortho_scale = args.ortho
+            vl.update()
+            metadata['cameras'][name] = {
+                'matrix_world': [list(r) for r in cam.matrix_world], 'offset': list(off),
+                'projection': 'ORTHO', 'focus': list(focus), 'ortho_scale': args.ortho,
+            }
+            bp = out / name / f'_f{frame:05d}_beauty.png'
+            mp = out / name / f'_f{frame:05d}_mask.png'
+            vl.material_override = None
+            rs.set_view(scene, cfg['render']['view_transform'], cfg['render']['look'])
+            rs.render_to(bp)
+            vl.material_override = mask_mat
+            rs.set_view(scene, cfg['render']['mask_view_transform'])
+            rs.render_to(mp)
+            vl.material_override = None
+            b, m = load(bp), load(mp)
+            amt = m[:, :, 0:1]
+            rgb = b[:, :, :3] * (1 - amt + amt * TEAM_RED)
+            alpha = b[:, :, 3:4]
+            bg = np.array((.86,.85,.82))
+            comp = rgb * alpha + bg * (1-alpha)
+            img = bpy.data.images.new(f'R24_{name}_{frame}', b.shape[1], b.shape[0], alpha=False)
+            img.pixels = np.concatenate([comp, np.ones_like(alpha)],axis=2).ravel().tolist()
+            image_path = out / name / f'f{frame:05d}.png'
+            img.filepath_raw = str(image_path); img.file_format = 'PNG'; img.save()
+            bpy.data.images.remove(img)
+            # Only these exact temporary outputs created by this render are removed.
+            bp.unlink(); mp.unlink()
+            hand_points = {}
+            for side in 'lr':
+                bone = rig.pose.bones['hand_'+side]
+                centre = rig.matrix_world @ bone.head.lerp(bone.tail, .65)
+                uv = world_to_camera_view(scene, cam, centre)
+                hand_points[side] = [uv.x*args.size, (1-uv.y)*args.size]
+            row['views'][name] = {
+                'image': str(image_path.relative_to(out)), 'sha256': sha(image_path),
+                'hand_crop_centres_px': hand_points,
+                'hand_crop_limit': 'Projected hand-bone centre, not measured palm contact; occlusion may hide fingers.',
+            }
+            print('R24_REVIEW_FRAME', frame, name, phase, flush=True)
+        metadata['records'].append(row)
+        metadata_path.write_text(json.dumps(metadata,indent=2))
+    rs.set_view(scene, cfg['render']['view_transform'], cfg['render']['look'])
+    print('R24_REVIEW_DONE', str(metadata_path), flush=True)
+
+
+if __name__ == '__main__': main()

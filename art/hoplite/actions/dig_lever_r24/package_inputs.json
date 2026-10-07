@@ -1,0 +1,17 @@
+{
+  "candidate_sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
+  "checks": "reopened_G.json",
+  "renders": "review_G",
+  "diagnostics": "diagnostic_G",
+  "inspection": "inspection_G",
+  "observations": [
+    "The right elbow extends 63.43 degrees and advances 42.20 cm during insertion; arm displacement is greater than the torso-carried component. Additional hip drop reaches 8 cm and stays constant through the shove, lever and toss.",
+    "The lower hand is the lever fulcrum from 0.88 to 1.36 seconds: upper handle drops 22.04 cm while blade tip rises 15.32 cm; pelvis height stays constant during this lever.",
+    "Dirt releases at 1.57 seconds with actual tool velocity, speed 0.944 m/s, and lands stationary near 1.867 seconds. It is hidden before the exact source reset; the toss remains short and low, for author assessment.",
+    "Recovery torso accommodation adds 6 cm back at the 2.57 second knot compared with E. Both complete hand-to-tool matrices and all fingers remain fixed; wrists and elbows stay within original limits at 385 reopened full/half samples.",
+    "The distal mesh sweep across all 193 native frames removes all 13 added C/E skin identities, including all 4 retained in F. Only source skin 8/202/203 and known R23 neighbors 24/25 remain. No new skin identity beyond R23 or nonadjacent/mixed forearm-weighted skin contact remains.",
+    "Right arm/cuirass and both arm/shield pairings have zero crossings in the native sweep. Left sleeve/source contacts remain during preparation and recovery; this is not universal collision freedom or half-frame mesh certification.",
+    "Continuous projected total-twist unwrapping removes the compensated approximately 170 degree forearm/hand branch jumps without changing hard bounds or grasp matrices. Remaining native left forearm step peaks near 14.38 degrees and final upperarm source-closure step near 9.50 degrees; these are recorded diagnostics, not a human-motion certification.",
+    "All 192 production images at 48 timestamps across four views and 33 shield-hidden diagnostics were reviewed as sampled sequences. Skipped native instants and buried garment interiors are outside pixel coverage. Author approval remains pending."
+  ]
+}

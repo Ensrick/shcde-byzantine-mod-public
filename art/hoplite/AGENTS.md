@@ -88,3 +88,16 @@ clavicle/shoulder/elbow accommodation uses original limbs and bounds. Soil marke
 is render-only context; actual load/pry/deposit and the approved shared full dig
 remain pending. R22 acknowledgment is limited to general motion, not full action
 approval. Preserve R10-R22 history and installed B4.
+
+
+2026-10-07, R24 lever correction: R23 was rejected for squatting with insufficient
+arm movement. Read actions/dig_lever_r24/README.md and actions/DIG_CURRENT.json.
+R24 is a complete PROPOSED equipped shove, lower-hand-supported handle-down /
+blade-up lever, dirt load and lateral release, then empty recovery. Preserve both
+entire p14 hand-to-tool matrices, fingers, wide grip stations and immutable source
+assets/limits. The lower-socket controller fixes the lower fulcrum during the
+lever. Projected total forearm twist is unwrapped before half-twist sharing to
+avoid compensated 180-degree forearm/hand flips; this changes no hard wrist bound.
+Native mesh and sampled pixel reviews have separate coverage and limitations in
+the pinned manifest. Author review remains pending; do not promote a shared bank
+or export/install from this preview. Installed dig/fill remains B4.

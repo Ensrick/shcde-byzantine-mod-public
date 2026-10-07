@@ -1,0 +1,164 @@
+{
+  "status": "PROPOSED",
+  "baseline": "../dig_r20/out/key/p14.blend",
+  "baseline_dump": "../../review/dig_motion_r21/protected_baseline_key.json",
+  "duration": 3.2,
+  "fps": 60,
+  "output_scene": "hoplite_lever_r24.blend",
+  "notes": "R23 rejected for squatting. Arm-driven shove then handle-down/blade-up lever and sideways loaded release; complete exact p14 grasps remain fixed.",
+  "tool_control": "lower_socket",
+  "drive_time": 0.88,
+  "lift_time": 1.36,
+  "soil_load_start": 0.81,
+  "soil_load_full": 1.25,
+  "soil_release_time": 1.57,
+  "knots": [
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 0,
+      "phase": "primed",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0
+    },
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 14,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 0.18,
+      "phase": "ready arms",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0
+    },
+    {
+      "roll": 0,
+      "lean": 12,
+      "drop": 0.08,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 30,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 50,
+      "shoulder_drop_r": 0,
+      "t": 0.88,
+      "phase": "shove",
+      "tip": [
+        0.2,
+        -0.72,
+        -0.04
+      ],
+      "pitch": 70,
+      "yaw": 30
+    },
+    {
+      "roll": 0,
+      "lean": 12,
+      "drop": 0.08,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 30,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 50,
+      "shoulder_drop_r": 0,
+      "t": 1.36,
+      "phase": "lever",
+      "tip": [
+        0.436954,
+        -0.79536,
+        0.113334
+      ],
+      "pitch": 40,
+      "yaw": 30
+    },
+    {
+      "roll": 0,
+      "lean": 12,
+      "drop": 0.08,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 10,
+      "shoulder_l": 30,
+      "shoulder_r": 20,
+      "shoulder_drop_l": 50,
+      "shoulder_drop_r": 0,
+      "t": 1.78,
+      "phase": "side toss",
+      "tip": [
+        0.607708,
+        -0.614898,
+        0.290581
+      ],
+      "pitch": 35,
+      "yaw": 45
+    },
+    {
+      "roll": 0,
+      "lean": 7,
+      "drop": 0.035,
+      "forward": 0.07,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 10,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 12,
+      "shoulder_drop_r": 0,
+      "t": 2.57,
+      "phase": "empty return",
+      "tip": [
+        0.265,
+        -0.8,
+        0.35
+      ],
+      "pitch": 48,
+      "yaw": 7
+    },
+    {
+      "roll": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "t": 3.2,
+      "phase": "primed",
+      "tip": [
+        0.19550541043281555,
+        -0.8253185153007507,
+        0.37460601329803467
+      ],
+      "pitch": 47.0099,
+      "yaw": 0
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "candidate_scene_sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
+  "render_manifest": "art/hoplite/actions/dig_lever_r24/out/review_G/render_manifest.json",
+  "render_manifest_sha256": "a9ec7277b5c73a3c7c1f6caf9a7389751cde483d4eb516db64375b68f27f6d24",
+  "inspection_script_sha256": "555f63d694acb093e12ac2c33b102dc07c2f65f70189617627d3299a47c4e97a",
+  "requested_rendered_frames": [
+    1,
+    5,
+    9,
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97,
+    101,
+    105,
+    109,
+    113,
+    117,
+    121,
+    125,
+    129,
+    133,
+    137,
+    141,
+    145,
+    149,
+    153,
+    157,
+    161,
+    165,
+    169,
+    173,
+    177,
+    181,
+    185,
+    189
+  ],
+  "coverage": {
+    "nonempty": true,
+    "complete_for_rendered_selection": true,
+    "each_frame_once_per_view": true,
+    "source_png_hashes_verified": true,
+    "source_pngs_unchanged_after_assembly": true,
+    "frame_count_per_view": {
+      "front34": 48,
+      "right": 48,
+      "front": 48,
+      "game": 48
+    },
+    "image_count_total": 192
+  },
+  "layout": {
+    "columns": 3,
+    "rows": 5,
+    "images_per_page": 15,
+    "image_width_px": 240
+  },
+  "pages": [
+    {
+      "view": "front34",
+      "page": 1,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front34_page01.png",
+      "frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57
+      ],
+      "sha256": "f008ca41c798ec14239bc8a5f515418bd0c59817bbbb5f5f0cc323518ec387f0",
+      "bytes": 465575,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front34",
+      "page": 2,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front34_page02.png",
+      "frames": [
+        61,
+        65,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        97,
+        101,
+        105,
+        109,
+        113,
+        117
+      ],
+      "sha256": "75ec51e2aa3b92d0208f3c684444f29b53a7e03776d77da0d87f5515f7bacf99",
+      "bytes": 482735,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front34",
+      "page": 3,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front34_page03.png",
+      "frames": [
+        121,
+        125,
+        129,
+        133,
+        137,
+        141,
+        145,
+        149,
+        153,
+        157,
+        161,
+        165,
+        169,
+        173,
+        177
+      ],
+      "sha256": "06d4360197bf682f9533fd320d59358c5774587bb796fb062c726d5c1660dac2",
+      "bytes": 517960,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front34",
+      "page": 4,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front34_page04.png",
+      "frames": [
+        181,
+        185,
+        189
+      ],
+      "sha256": "1dac9814c3a2d7b9805a329423f7beb1bc994699046aab04e4cf8b84289d6754",
+      "bytes": 110790,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "right",
+      "page": 1,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/right_page01.png",
+      "frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57
+      ],
+      "sha256": "c6557b33995981f0fd73ff15d265063cfedc8f8fbbdbd41e14b058cd68d74010",
+      "bytes": 443227,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "right",
+      "page": 2,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/right_page02.png",
+      "frames": [
+        61,
+        65,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        97,
+        101,
+        105,
+        109,
+        113,
+        117
+      ],
+      "sha256": "55031609711393d6b8c9f878a27a46893f6859987b99e02e0c393f0a2c5bbaa7",
+      "bytes": 455872,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "right",
+      "page": 3,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/right_page03.png",
+      "frames": [
+        121,
+        125,
+        129,
+        133,
+        137,
+        141,
+        145,
+        149,
+        153,
+        157,
+        161,
+        165,
+        169,
+        173,
+        177
+      ],
+      "sha256": "045de1f06682a5b45d5475e28b49bb5e72595c687f98a0b7b3d8b3b023375877",
+      "bytes": 479505,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "right",
+      "page": 4,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/right_page04.png",
+      "frames": [
+        181,
+        185,
+        189
+      ],
+      "sha256": "367194682793e386fe5296ae93f7a7fab36950f7c985763ee6f3d5c81c659710",
+      "bytes": 99057,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front",
+      "page": 1,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front_page01.png",
+      "frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57
+      ],
+      "sha256": "5f3922fe4c7b17789f0194f3696a975e03855cf294867dbcfd3d18b5f31d4714",
+      "bytes": 439796,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front",
+      "page": 2,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front_page02.png",
+      "frames": [
+        61,
+        65,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        97,
+        101,
+        105,
+        109,
+        113,
+        117
+      ],
+      "sha256": "474eb10e69a5d878b5f24373f1fbc735f90e2f179b49aa7262c703413abec6e7",
+      "bytes": 467401,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front",
+      "page": 3,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front_page03.png",
+      "frames": [
+        121,
+        125,
+        129,
+        133,
+        137,
+        141,
+        145,
+        149,
+        153,
+        157,
+        161,
+        165,
+        169,
+        173,
+        177
+      ],
+      "sha256": "7bfc27e4725c261b0e796ae56fe5d5249582c0ccb76092e2ca849af5e8f85f63",
+      "bytes": 466505,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "front",
+      "page": 4,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/front_page04.png",
+      "frames": [
+        181,
+        185,
+        189
+      ],
+      "sha256": "d49e9d5c4a7a81ff42c412c955377cbc51f7aca0655d4749d265ccd2b7a94698",
+      "bytes": 99673,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "game",
+      "page": 1,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/game_page01.png",
+      "frames": [
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        37,
+        41,
+        45,
+        49,
+        53,
+        57
+      ],
+      "sha256": "87b8b0d840e351cb09136f0dcf340fea4c4560581ed61cac75355fe54f6338ce",
+      "bytes": 511760,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "game",
+      "page": 2,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/game_page02.png",
+      "frames": [
+        61,
+        65,
+        69,
+        73,
+        77,
+        81,
+        85,
+        89,
+        93,
+        97,
+        101,
+        105,
+        109,
+        113,
+        117
+      ],
+      "sha256": "3e245a7c5a885b0c3339f0af083256b4c533466f9de561371302c5b2cd455048",
+      "bytes": 528025,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "game",
+      "page": 3,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/game_page03.png",
+      "frames": [
+        121,
+        125,
+        129,
+        133,
+        137,
+        141,
+        145,
+        149,
+        153,
+        157,
+        161,
+        165,
+        169,
+        173,
+        177
+      ],
+      "sha256": "934bcfeafc761b2413ce549d16c8ec96ec3939aae9e76a4c5ecb7904803b5628",
+      "bytes": 557998,
+      "size_px": [
+        720,
+        1340
+      ]
+    },
+    {
+      "view": "game",
+      "page": 4,
+      "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/game_page04.png",
+      "frames": [
+        181,
+        185,
+        189
+      ],
+      "sha256": "ff57ba1fd514c4d899657202bcc7b104a0099ee8f053a16e2e82e9ffe4dc76d7",
+      "bytes": 117957,
+      "size_px": [
+        720,
+        1340
+      ]
+    }
+  ],
+  "author_approved": false,
+  "limitations": [
+    "Coverage is every image in this render receipt; frames skipped by the 3D renderer remain unviewed.",
+    "PNG decoding, hashes and page coverage do not establish visual quality or anatomical correctness.",
+    "Inspect every page and the complete playback before claiming motion review complete."
+  ],
+  "raw_receipt": {
+    "path": "art/hoplite/actions/dig_lever_r24/out/inspection_G/inspection_manifest.json",
+    "sha256": "fc6ee1ad87a6b7c24136d684669e35a4d621c2fc2543f38929327ad0d386ea50",
+    "bytes": 10736
+  }
+}

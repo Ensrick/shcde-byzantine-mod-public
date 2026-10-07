@@ -1,0 +1,5 @@
+- PROPOSED R24 replaces rejected R23 squatting with a right-arm shove, handle-down/blade-up lever, sideways dirt toss and empty recovery; author review is pending.
+- Exact p14 grips, fingers and source assets are protected; continuous total-twist unwrapping removes fractional forearm/hand counter-twist without widening hard bounds; installed B4 is unchanged.
+- The right elbow advances about 42 cm; the lever lowers the upper hand about 22 cm and raises the blade about 15 cm while additional hip drop stays at 8 cm.
+- Dirt releases at 1.57 seconds during the stronger side toss, launching at about 0.944 m/s; G passes all 385 reopened checks and its motion/soil receipt matches the final scene hash.
+- G shifts the recovery torso 6 cm backward versus E and removes all 13 additional C/E skin identities across 193 native mesh samples; 4,852 left sleeve/skin-cuirass crossings remain. Author review is pending; no approved bank, export or installation.

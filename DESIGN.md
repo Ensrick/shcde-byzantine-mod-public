@@ -946,3 +946,22 @@ R123 PROPOSED complete medium: actual14.7cm additional pullback vs R120,80.1cm f
 ## Border Rider R123 withdrawal (2026-10-07)
 
 Author rejected R123 and requested undo and rereading the instructions. R123 motion and its new cloth are withdrawn from active/export selection; the four pre-R123 R122 equipped thrust scenes are verified intact and restored as the current review baseline. Preserve the accepted horse-mounted bow-case fit. Original request was rearward hand draw behind waist, a small shoulder turn and a stronger thrust. The 45-degree outward spear sweep, extra alignment phase and changed cycle were the agents additions, not the requested result. Do not carry them to the other attacks or cite numerical checks as proof of correct motion. Reread unit authority, animation runbook and combat guide; no new motion attempted in this withdrawal. Exact verdict and restored SHA-256 inputs: art/border_rider/review/deep_windup_r123/rejection.json.
+
+### Hoplite dig R24 arm-driven lever and side toss (2026-10-07, Codex)
+
+State: **PROPOSED**, author review pending. R23 was rejected for squatting and
+insufficient arms. The requested sequence is right-arm shovel insertion, pull
+the upper handle down as a lever to lift dirt, and toss it to the side. R24 keeps
+both approved p14 complete grasps and fingers fixed, with the original wide hand
+stations and all source geometry, rests, lengths and anatomical limits.
+
+The right elbow extends about 63 degrees and advances 42 cm during insertion.
+The lower-hand fulcrum stays fixed during the lever: the upper handle drops 22 cm
+as the blade rises 15 cm, while additional hip drop stays 8 cm. Dirt loads, releases
+with the tool's actual velocity, lands stationary and hides before the source
+reset. Continuous total-twist unwrapping prevents half-twist forearm/hand flips.
+The saved complete 3.2 second action passes 385 full/half-frame mechanical samples;
+all 193 native frames receive scoped mesh contact checks. Coverage and retained
+contact limitations are pinned in art/hoplite/review/dig_lever_r24/manifest.json.
+The four-view GIF and unobstructed arm diagnostics are for author review; no new
+approved shared dig bank, sprite export or installation. B4 remains installed.

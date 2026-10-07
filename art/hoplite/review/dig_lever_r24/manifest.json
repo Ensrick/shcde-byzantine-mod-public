@@ -1,0 +1,383 @@
+{
+  "schema": "hoplite_dig_lever_r24_review/1",
+  "date": "2026-10-07",
+  "state": "PROPOSED",
+  "author_approved": false,
+  "installed": false,
+  "scope": "Complete equipped shove, lower-hand-supported lever, loaded side release and empty recovery; author review pending.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_lever_r24/out/hoplite_lever_r24.blend",
+    "sha256": "33b6e8f6c3547f1290d8f71758a582770917ab9358e6abcf2f077fc6e3f532aa",
+    "bytes": 19095117
+  },
+  "fps": 60,
+  "duration_s": 3.2,
+  "baseline": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498
+    },
+    "key": {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    },
+    "repaired_master": {
+      "path": "art/hoplite/sleeve_join_r1/model/hoplite_sleeve_join.blend",
+      "sha256": "9e711895fa6b36ef92ebe4ec672f7b6d1623de31c13ac27604e402624357384c",
+      "bytes": 18484700
+    },
+    "tag": "hoplite-dig-primed-v14",
+    "commit": "6e98a28b",
+    "approved_detail": "Primed pose and both complete grasps only."
+  },
+  "rejected_predecessor": {
+    "revision": "R23",
+    "commit": "e4d1527c",
+    "reason": "Author says squatting, insufficient arms, then requests lever and side toss."
+  },
+  "recipe_inputs": [
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/cycle.json",
+      "sha256": "e302cb13b9c88202f7a0d672ce232e34e5dbba765f7e6d69ccc5ba4655a4ea64",
+      "bytes": 3491
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/build_cycle.py",
+      "sha256": "f351ac7ce6ab6da063388014c3031eca2c08735b6ec86e7fb51135159175ae00",
+      "bytes": 16525
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/arm_solver.py",
+      "sha256": "4679b659348fc3e86f5973e97e6fa73754d819f0084d65be33e4c268aa9c0661",
+      "bytes": 26822
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/validate_cycle.py",
+      "sha256": "04ec32308dda2e790c3a6527ec1c7ca91d18fa32f5a85a22693a1fb8f1e2922e",
+      "bytes": 28003
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/render_review.py",
+      "sha256": "da776e813d7208c7fa950213bdebd84fb34cd86605a484596b7c8bb7609ef519",
+      "bytes": 12073
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/assemble_review.py",
+      "sha256": "7fc1e8a87e1bb2474e62a2208f419341790171ee683a3270e1da166202b6bd84",
+      "bytes": 8151
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/inspect_frames.py",
+      "sha256": "555f63d694acb093e12ac2c33b102dc07c2f65f70189617627d3299a47c4e97a",
+      "bytes": 6978
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/package_review.py",
+      "sha256": "23a8d36f5ee9193c77441c9ec43319cc91e255f18182026cd957f6b78c7d4645",
+      "bytes": 7193
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/package_inputs.json",
+      "sha256": "fd8a094d7f7f83a3e08563dee42bfbb77b76e2d646ed1a8128e61e4014cfa8a4",
+      "bytes": 2261
+    }
+  ],
+  "reports": [
+    {
+      "path": "art/hoplite/review/dig_lever_r24/reopened_checks.json",
+      "sha256": "7516773f375b522f1b330d7f0ec51cc817e7821aaae0495c1568048a20f0a044",
+      "bytes": 519814
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/render_manifest.json",
+      "sha256": "6f16027d1f3f2131c8f3dfa53ba2691dd5497349eeaac9e06f5a85fc30473792",
+      "bytes": 114349
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/diagnostic_render_manifest.json",
+      "sha256": "0f89f2a96256df71c15b49fe6b0fcae268f719dd8c39dce30d1c0d3b4c983685",
+      "bytes": 23630
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/inspection_manifest.json",
+      "sha256": "ae47eccf163a0f6cc3830a1d351c4ab22151d454f6b2d0080048ca691e4ece03",
+      "bytes": 9939
+    }
+  ],
+  "references": [
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/arm_motion_plan.md",
+      "sha256": "4dea1d6fdb0f86d17433ac7878f514aacb89ee416be9a2e085cfb91636864bf8",
+      "bytes": 3641
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/arm_shove_endpoints.json",
+      "sha256": "9338b740ebab8b12643e028723a911177a31471c26ee7896f29c221d550138e4",
+      "bytes": 9982
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/audit_native_mesh.py",
+      "sha256": "85b7efd4bab7390b98f77583a9b31b87d3f9ad1bf9b176ff0f8b3f17f137eb3d",
+      "bytes": 15383
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/audit_saved_motion.py",
+      "sha256": "8a2f295d9a7dc949ac2a61d6dde1c74ff791beda7cb87b1df70daab8ae1728ca",
+      "bytes": 21388
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/check_arm_entry.py",
+      "sha256": "d504b7fe238ce0f20d1f67b7b3e32db1347cc580aa21ac486e3cf23756f31260",
+      "bytes": 4711
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/check_lever_targets.py",
+      "sha256": "95b7871174d8fa9093c1d1d9038069f0a2ddc508c07841341d9f640544c2d7aa",
+      "bytes": 5053
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/check_side_margin.py",
+      "sha256": "cf91d76812ff99a69654acf42ae073b195413fb4d4dd87bd5ac01f9b16bbd014",
+      "bytes": 3147
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/check_target_margin.py",
+      "sha256": "1f34d39686b0f3e9e40d6889ecc9f2412cb5b9000db414a02e1a10c5592a31b4",
+      "bytes": 1660
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/entry_motion_check.json",
+      "sha256": "946dfad535e9a8f2b7eda64b07145f1a0a5432ca9da78ff5f9c615e39dd93d6b",
+      "bytes": 269421
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/lever_target_neighbours.json",
+      "sha256": "11bfa984a1dcdf97c2aacf2d4a1179e906f2bc89102be5c597d1750c429db99c",
+      "bytes": 10985
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/lever_targets.json",
+      "sha256": "0a5e5100482764665d86d62976318f3ed1ebc2716adfbe7a7c24f37fd84e2c3d",
+      "bytes": 17008
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/motion_review_r24.md",
+      "sha256": "c301cdecd1e8f32ece5304e5ef7fba1d4869bdbce1662e3924d21296852a979a",
+      "bytes": 3171
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/r24_native_mesh_audit.json",
+      "sha256": "93cf2108ba7457b561da5cd79cb55805ca483182776d9228ec2f740062553671",
+      "bytes": 412649
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/r24_saved_motion_audit.json",
+      "sha256": "8bae89c32c39a563846594d31ed7c2c30a4bf3bf45ae036c6972386348140493",
+      "bytes": 310024
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/root_visual_review.md",
+      "sha256": "ac841c9a353d8b1c78fcd6fec560d57b0f87b3bdb1ddc5b1a1b098ed73fe99a7",
+      "bytes": 1888
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/search_arm_shove.py",
+      "sha256": "812ff3cbe342c0cbe9eaf508b3d7edc3e04c9fb940428dfdeaa592173b38203d",
+      "bytes": 4194
+    },
+    {
+      "path": "art/hoplite/actions/dig_lever_r24/reference/side_margin_targets.json",
+      "sha256": "9cb569047cd1545ab4151a45b1596a397d3b17c13fa3108746f3593bab1c9e6c",
+      "bytes": 4864
+    }
+  ],
+  "human_reference": {
+    "research_receipt": {
+      "path": "art/hoplite/actions/dig_motion_r21/reference/research_receipt.json",
+      "sha256": "fd3d6b7d2339eda10d1592b11dba47624d3b9e488d9ae20539c81a25f5fd636e",
+      "bytes": 6357
+    },
+    "source": {
+      "path": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+      "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+      "bytes": 1461204
+    },
+    "license": {
+      "path": "art/reference_workflow/sources/kaykit_tools_1_1/LICENSE_animations.txt",
+      "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+      "bytes": 1548
+    },
+    "adapted_detail": "Inspected handle-down/blade-up and lateral release mechanics; original narrow grips and one-handed recovery not copied."
+  },
+  "media": [
+    {
+      "path": "art/hoplite/review/dig_lever_r24/dig_lever_r24_multiview.gif",
+      "sha256": "4615797aaa3176d4b21398ee4225f14bc62351220ef69a387e05401405943493",
+      "bytes": 6528013
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/dig_lever_r24_phases.png",
+      "sha256": "276b4259ceaf72250bc2eb617c657f62b0de2efed4657f7143258783dce2726a",
+      "bytes": 1221386
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/dig_lever_r24_hand_strips.png",
+      "sha256": "db698f4b70053c6cece0c7f658ca0f1edb7545b4e7bea7444d8d58c8ab20c426",
+      "bytes": 521423
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/media_manifest.json",
+      "sha256": "864809b1d372da1decdbaa41b26bbeef22e12441e986f3b73612ce432d7a01d1",
+      "bytes": 2489
+    },
+    {
+      "path": "art/hoplite/review/dig_lever_r24/changes.md",
+      "sha256": "b4f352c4ca15cbb925da61e385399fcd47869078b023127da068554a042986d6",
+      "bytes": 955
+    }
+  ],
+  "unobstructed_diagnostic": {
+    "media": {
+      "path": "art/hoplite/review/dig_lever_r24/arms_unobstructed_r24.png",
+      "sha256": "2e6b576708b9bf88c93694e17c3a22102b058e2b5937af70f3a46bd1662f6743",
+      "bytes": 955328
+    },
+    "source_images": [
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00001.png",
+        "sha256": "27507c59a786787a647d38b2b528c1896ce052327316866fb1f8001327c27c95",
+        "bytes": 125949
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00001.png",
+        "sha256": "5e05f88da5e79b2f27802a3c2ba11c6e50fe82880e98346c795d0b34367d6030",
+        "bytes": 116672
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00001.png",
+        "sha256": "0052e168ce2b95e50af78e4fa8aa25025168f7be79da321e6c425445569592ce",
+        "bytes": 142449
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00054.png",
+        "sha256": "c196cf46c2f2f779cb8a505c9b4a49720c52c64f2de234a2999d38656aeed3d0",
+        "bytes": 121091
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00054.png",
+        "sha256": "e38c7a7749957f522bfae39b01a9ec17da258ba24c91a66857bbdfdd9eb9e449",
+        "bytes": 117369
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00054.png",
+        "sha256": "cb0644eab4ca5d0be5bcd3d2aa9f1a97af64bd15e1ef6f440e4c429bd122d152",
+        "bytes": 128428
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00083.png",
+        "sha256": "0d1bebd13712bffb72683d7e7fb7e72e33fdfdabbcf1d50e9901c7a86d38dbc3",
+        "bytes": 126784
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00083.png",
+        "sha256": "e3f2edeb09be6baaf53779c57cc469b7e17fc7846b011109e16949f046208bbb",
+        "bytes": 116463
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00083.png",
+        "sha256": "4cd6207b60f5a01883a2ff610c1124b6ab2ccec77e71a89c714b860de2689009",
+        "bytes": 131963
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00109.png",
+        "sha256": "67005e0b048799d7e820af361144b7739242f89775b78b820681995e229d6695",
+        "bytes": 124722
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00109.png",
+        "sha256": "0c18de52222d7d2076ec2b762deeff5a33edfadf72b58fada2df4da2d54b80c5",
+        "bytes": 116543
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00109.png",
+        "sha256": "70661901f285504b7598f69f0c2848e7495231bc156f0d2e833ea1ba9938f92b",
+        "bytes": 133921
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00155.png",
+        "sha256": "78e4bed0955060dd55a50886b2b18403202186becaa0db49b72ec47394c98ec1",
+        "bytes": 122081
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00155.png",
+        "sha256": "3f67cec241a97f027998275b0521f8df81f8e6450af91081f90bfd72481f8687",
+        "bytes": 117682
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00155.png",
+        "sha256": "c996c487be7cf08b588784df1c5024148a81eef2fd50a27f66aa8cec1ca51b7c",
+        "bytes": 139548
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00189.png",
+        "sha256": "662a06fd90ee835f79fbea52b123c9f6d5555bcf2fbd3851e347e359d98a7f32",
+        "bytes": 125805
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00189.png",
+        "sha256": "146fc364463602e48d2e565dbe8a55a6b96b9689b9184ca5094a63562e301813",
+        "bytes": 116545
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00189.png",
+        "sha256": "1b44ce88e2634155feff22d4a9fc3dfbfcd924ce675058588df59360f634096b",
+        "bytes": 141967
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front/f00193.png",
+        "sha256": "be7f00f9c556dad14d6a5528b677b56b5245242f18167ecf11a27573cabf02f9",
+        "bytes": 125989
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/right/f00193.png",
+        "sha256": "71fc4fb6db81af7b26cfbc2e17a6b4dd1bfd69cbba5e3235e5eca688eb3c8425",
+        "bytes": 116673
+      },
+      {
+        "path": "art/hoplite/actions/dig_lever_r24/out/diagnostic_G/front34/f00193.png",
+        "sha256": "b21b7ff98400180877d6a44d60b6233888d7712585a20e7f3a5b83a4cee2d152",
+        "bytes": 142448
+      }
+    ],
+    "scope": "Render-only shield hiding; equipped candidate unchanged."
+  },
+  "checks": {
+    "full_and_half_samples": 385,
+    "native_frames": 193,
+    "max_full_grip_position_m": 7.392237636335172e-07,
+    "max_half_grip_position_m": 0.00020295890293404705,
+    "phase_mesh_crossing_pairs": 334,
+    "original_assets_rests_fingers_lengths_feet_shield_mount_endpoints_preserved": true
+  },
+  "observations": [
+    "The right elbow extends 63.43 degrees and advances 42.20 cm during insertion; arm displacement is greater than the torso-carried component. Additional hip drop reaches 8 cm and stays constant through the shove, lever and toss.",
+    "The lower hand is the lever fulcrum from 0.88 to 1.36 seconds: upper handle drops 22.04 cm while blade tip rises 15.32 cm; pelvis height stays constant during this lever.",
+    "Dirt releases at 1.57 seconds with actual tool velocity, speed 0.944 m/s, and lands stationary near 1.867 seconds. It is hidden before the exact source reset; the toss remains short and low, for author assessment.",
+    "Recovery torso accommodation adds 6 cm back at the 2.57 second knot compared with E. Both complete hand-to-tool matrices and all fingers remain fixed; wrists and elbows stay within original limits at 385 reopened full/half samples.",
+    "The distal mesh sweep across all 193 native frames removes all 13 added C/E skin identities, including all 4 retained in F. Only source skin 8/202/203 and known R23 neighbors 24/25 remain. No new skin identity beyond R23 or nonadjacent/mixed forearm-weighted skin contact remains.",
+    "Right arm/cuirass and both arm/shield pairings have zero crossings in the native sweep. Left sleeve/source contacts remain during preparation and recovery; this is not universal collision freedom or half-frame mesh certification.",
+    "Continuous projected total-twist unwrapping removes the compensated approximately 170 degree forearm/hand branch jumps without changing hard bounds or grasp matrices. Remaining native left forearm step peaks near 14.38 degrees and final upperarm source-closure step near 9.50 degrees; these are recorded diagnostics, not a human-motion certification.",
+    "All 192 production images at 48 timestamps across four views and 33 shield-hidden diagnostics were reviewed as sampled sequences. Skipped native instants and buried garment interiors are outside pixel coverage. Author approval remains pending."
+  ],
+  "review_scope": "All rendered timestamps and shield-hidden selected poses; native mesh contacts and mechanical checks are separate. No universal collision or natural-motion claim.",
+  "preview_ground": {
+    "top_z_m": 0,
+    "bottom_z_m": -0.22,
+    "saved_in_candidate": false
+  },
+  "shared_animation_status": "Full native human rig is reusable candidate data, but no approved new shared full dig bank has been promoted.",
+  "installed_dig_fill": "B4",
+  "protected_sources_saved": false
+}
