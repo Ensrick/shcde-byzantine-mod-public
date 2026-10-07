@@ -1,0 +1,29 @@
+{
+  "quarter": {
+    "candidate_sha256": "45c827bc91dd61b00553b247e15c4a3873856c35380cfd2783822c2f08c2551a",
+    "video_sha256": "cdc85a208ba829c4be9db6091e24dbff99e6f9b06eefc788fdd32687c6250e18",
+    "frames": 135,
+    "fps": 30,
+    "duration_seconds": 4.5,
+    "file": "varangian_sword_horizontal_quarter_flow_r4.mp4",
+    "method": "Native Blender VSE encodes all reviewed RGB frame samples; no optical flow or interpolated frames."
+  },
+  "side": {
+    "candidate_sha256": "45c827bc91dd61b00553b247e15c4a3873856c35380cfd2783822c2f08c2551a",
+    "video_sha256": "6ffc1e3b384c5779d9507d7fe2acc9700039d22718699307e13b3c018a4749d5",
+    "frames": 135,
+    "fps": 30,
+    "duration_seconds": 4.5,
+    "file": "varangian_sword_horizontal_side_flow_r4.mp4",
+    "method": "Native Blender VSE encodes all reviewed RGB frame samples; no optical flow or interpolated frames."
+  },
+  "game": {
+    "candidate_sha256": "45c827bc91dd61b00553b247e15c4a3873856c35380cfd2783822c2f08c2551a",
+    "video_sha256": "612df1196ed7092722c4c55f16f3dff75fdebfaaf29b2deec1648f6fd6f564be",
+    "frames": 135,
+    "fps": 30,
+    "duration_seconds": 4.5,
+    "file": "varangian_sword_horizontal_game_flow_r4.mp4",
+    "method": "Native Blender VSE encodes all reviewed RGB frame samples; no optical flow or interpolated frames."
+  }
+}
