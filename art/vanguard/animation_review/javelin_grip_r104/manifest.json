@@ -1,0 +1,163 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\vanguard_relaxed_javelin3_r104.blend",
+  "sha256": "1fa08cc886aaac6be6c96f7f87b0d767b364479846c768991510945ae45a40d0",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+  "kit": "javelin3",
+  "body_source_scene": "art\\vanguard\\animation_review\\rest_idle_r37\\vanguard_rest_idle_r37.blend",
+  "body_source_sha256": "4567c8fc6f7d83e122175f2709e630082dc10f52b0fe7cf942fc65653f5d659f",
+  "body_source_action": "Vanguard_Relaxed_Look_Around_Idle_R37",
+  "body_source_rig": "Shared_Humanoid_CC0_Rig",
+  "appearance_source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-r102\\equipped\\vanguard_sprint_javelin3_r102.blend",
+  "appearance_source_sha256": "cb3b1cf7d6e2cfd0ec6460ff43fcea7769dc99b8afa2e77c2b9bfd4dcaca9f2b",
+  "approved_grip_source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-shield-wrist-r85\\straight_wrist_trial.blend",
+  "approved_grip_source_sha256": "c67253e0ded8df6b4fefa69b5d0f937e6fef0d62aec618d36ad9827f93995ab0",
+  "grip_source_frame": 1,
+  "allowed_changed_quaternion_paths": [
+    "pose.bones[\"hand_l\"].rotation_quaternion",
+    "pose.bones[\"lowerarm_l\"].rotation_quaternion",
+    "pose.bones[\"upperarm_l\"].rotation_quaternion"
+  ],
+  "mounts": {
+    "Vanguard_Kite_Shield": {
+      "bone": "lowerarm_l",
+      "relative": [
+        [
+          -0.02854311466217041,
+          -0.9993203282356262,
+          -0.02333521470427513,
+          -0.11578626185655594
+        ],
+        [
+          0.9975966811180115,
+          -0.027003750205039978,
+          -0.06381042301654816,
+          0.19629508256912231
+        ],
+        [
+          0.06313689053058624,
+          -0.025100450962781906,
+          0.9976893663406372,
+          -0.0007708538323640823
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Vanguard_Javelin_Left_B": {
+      "bone": "hand_l",
+      "relative": [
+        [
+          0.718303382396698,
+          0.6926099061965942,
+          -0.06580790132284164,
+          0.052167076617479324
+        ],
+        [
+          -0.6919706463813782,
+          0.7014008164405823,
+          -0.1709166169166565,
+          0.1334359347820282
+        ],
+        [
+          -0.07222087681293488,
+          0.16830730438232422,
+          0.9830844402313232,
+          -0.29935312271118164
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "along_haft_floor_raise_m": 0.0
+    },
+    "Vanguard_Javelin_Left_C": {
+      "bone": "hand_l",
+      "relative": [
+        [
+          0.726410984992981,
+          0.6722601056098938,
+          -0.14280155301094055,
+          0.07568608224391937
+        ],
+        [
+          -0.6869552135467529,
+          0.7164261937141418,
+          -0.12175797671079636,
+          0.14317534863948822
+        ],
+        [
+          0.020453743636608124,
+          0.18654471635818481,
+          0.9822331070899963,
+          -0.289663165807724
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "along_haft_floor_raise_m": 0.07196283496893591
+    },
+    "Vanguard_Javelin_Throw": {
+      "bone": "hand_r",
+      "relative": [
+        [
+          0.9714235663414001,
+          0.2312791496515274,
+          0.0533498078584671,
+          -0.03355512022972107
+        ],
+        [
+          0.23616653680801392,
+          -0.9193951487541199,
+          -0.314544141292572,
+          0.09472191333770752
+        ],
+        [
+          -0.02369798719882965,
+          0.3181550204753876,
+          -0.9477425813674927,
+          -0.0028635170310735703
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "frames": [
+    1,
+    157
+  ],
+  "source_fps": 24,
+  "preview_fps": 12,
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear",
+  "status": "PROPOSED corrected javelin relaxed idle; original approved left-arm assembly and shaft axes preserved, shield forearm-mounted; complete saved checks and material review ready; author review pending; no export/install.",
+  "unraised_source_sha256": "195d6fc4b20aaaf3bc5b237a25828a61d87365cb9a4d3b5bb573cd9e59ae1a4e",
+  "floor_correction": {
+    "Vanguard_Javelin_Left_B": 0.0,
+    "Vanguard_Javelin_Left_C": 0.07196283496893591
+  },
+  "checks": "saved_checks.json",
+  "media_review": "media_review.json",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_front_quarter_r104.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_side_r104.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_sword_side_r104.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_rear_quarter_r104.gif"
+  ],
+  "grip_proof": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\grip_proof\\restored_r104.png"
+}

@@ -1,5 +1,10 @@
 # Vanguard R103 — relaxed idle with javelins
 
+**REJECTED by the author:** "That's not what I recall the javelin grip looking
+like. Something got messed up with the shield arm". See `rejection.json` and
+`../javelin_grip_r104/README.md`. The following recipe/checks are preserved
+diagnostic history, not the current approved carry or a recipe to integrate.
+
 Reuse the author-approved R37 relaxed look-around idle on the current R102
 appearance. R37 derives from Quaternius UAL1 `Idle_Loop` (CC0) with coordinated
 small idle offsets and two slow head glances with pauses. The R37 source scene
@@ -70,8 +75,8 @@ error under 0.00000018; finger error under 0.00000012; mount error under
 0.00000024; minimum shaft floor clearance 0.06498 m; zero tested intersection
 frames. These numbers do not replace the full material review.
 
-State: **PROPOSED**. Three-javelin complete-motion review is the current candidate.
-Reduced-count copies are prepared, not separately visually approved. No native
+State: **REJECTED**. R104 corrects the equipped carry as one sourced assembly.
+Reduced-count copies inherit this rejected fit, not separate approval. No native
 migration, sprite export, installation or game launch.
 
 Local process lesson: fitting equipment in one arm posture does not validate its

@@ -3379,8 +3379,8 @@
     "manifest": "javelin_idle_r103/manifest.json",
     "body_source": "relaxed_idle_review",
     "appearance_source": "javelin_sprint_r102",
-    "status": "PROPOSED; complete six-and-a-half-second relaxed look-around with upright spares and four-degree left shoulder carry correction. Original elbow/wrist/fist local pose and other body channels unchanged. Full four-angle material review and 313 saved samples complete; author review pending.",
-    "author_review": "pending",
+    "status": "Shield arm and spare-javelin grip differ from the approved assembly. Previous sampled clearance and channel-preservation checks did not establish the correct grip. REJECTED; preserved as diagnostic history. R104 correction in progress.",
+    "author_review": "rejected_shield_arm_javelin_grip",
     "checks": "javelin_idle_r103/saved_checks.json",
     "media_review": "javelin_idle_r103/media_review.json",
     "preview_gifs": [
@@ -3389,6 +3389,32 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-r103\\equipped\\carry_arm_fit\\javelin3\\review\\vanguard_javelin3_relaxed_idle_rear_quarter_r103.gif",
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-r103\\equipped\\carry_arm_fit\\javelin3\\review\\vanguard_javelin3_relaxed_idle_sword_side_r103.gif"
     ],
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "author_quote": "That's not what I recall the javelin grip looking like. Something got messed up with the shield arm",
+    "rejection": "javelin_idle_r103/rejection.json"
+  },
+  "javelin_relaxed_idle_r104": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\vanguard_relaxed_javelin3_r104.blend",
+    "sha256": "1fa08cc886aaac6be6c96f7f87b0d767b364479846c768991510945ae45a40d0",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "kit": "javelin3",
+    "manifest": "javelin_grip_r104/manifest.json",
+    "body_source": "relaxed_idle_review",
+    "appearance_source": "javelin_sprint_r102",
+    "grip_source": "shield_wrist_r85/manifest.json, frame 1",
+    "status": "PROPOSED corrected javelin relaxed idle; original approved left-arm assembly and shaft axes preserved, shield forearm-mounted; complete saved checks and material review ready; author review pending; no export/install.",
+    "author_review": "pending",
+    "checks": "javelin_grip_r104/saved_checks.json",
+    "media_review": "javelin_grip_r104/media_review.json",
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_front_quarter_r104.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_side_r104.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_sword_side_r104.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\review\\vanguard_javelin3_relaxed_idle_rear_quarter_r104.gif"
+    ],
+    "grip_proof": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-grip-r104\\floor_clear\\grip_proof\\restored_r104.png",
     "installed_in_game": false,
     "native_export_migration_done": false
   }

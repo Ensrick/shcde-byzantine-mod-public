@@ -1,7 +1,7 @@
 {
   "sha256": "0a1ee9c78dca40b1f5be08bf005f308d8ee3e3721da67ae057e3e7b846175860",
-  "state": "PROPOSED",
-  "author_review": "pending",
+  "state": "REJECTED",
+  "author_review": "rejected_shield_arm_javelin_grip",
   "material_renderer": "Cycles CPU, original sprite config and preset, six samples, 512x512, 13-degree elevation",
   "visual_inspection": "All 78 phases in each of four views inspected through 40 phase sheets / eight complete phase mosaics (312 rendered poses). Slow look-around, modest coordinated motion, lowered shield and upright spare pair reviewed; no obvious new surface/material/framing discontinuity. Source timing retained. Original hands also inspected in opposite-side diagnostic views. Author review remains required.",
   "gif_checks": "All 78 decoded phase pixels and durations independently verified by compose.py; 6500 ms per complete loop. Native game cadence remains separate.",
@@ -223,5 +223,7 @@
       }
     ]
   },
-  "coverage_limit": "Sampled rendered phases and actual surface tests; not real-time playback, continuous collision, containment, universal anatomy certification or in-game acceptance."
+  "coverage_limit": "Sampled rendered phases and actual surface tests; not real-time playback, continuous collision, containment, universal anatomy certification or in-game acceptance.",
+  "rejection": "rejection.json",
+  "historical_agent_review_notice": "Original phase inspection text is retained as diagnostic history; author subsequently rejected the shield-arm/grip assembly."
 }

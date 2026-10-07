@@ -1,0 +1,13 @@
+"""Actual approved/rejected/restored grip renders from the shield's back."""
+import bpy,json,sys,math,hashlib,gc
+from pathlib import Path
+from mathutils import Vector
+HERE=Path(__file__).resolve().parent;AR=HERE.parent;REPO=HERE.parents[3]
+sys.path[:0]=[str(REPO/'art/tools'),str(REPO/'art/hoplite/sprites')];import anim_cookbook as ac,render_sprites as rs
+current=json.loads((HERE/'manifest.json').read_text());out=Path(current['raw_render_root'])/'grip_proof';out.mkdir(parents=True,exist_ok=True);rows=[];labels=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+for label,file in [('approved_r85',AR/'shield_wrist_r85/manifest.json'),('rejected_r103',AR/'javelin_idle_r103/manifest.json'),('restored_r104',HERE/'manifest.json')]:
+    if labels and label not in labels:continue
+    m=json.loads(file.read_text());assert hashlib.sha256(Path(m['scene']).read_bytes()).hexdigest()==m['sha256'];bpy.ops.wm.read_factory_settings(use_empty=True);gc.collect();bpy.ops.wm.open_mainfile(filepath=m['scene']);rig=bpy.data.objects[m['rig']];ac.play(rig,bpy.data.actions[m['action']]);bpy.data.objects['Shared_Humanoid_Height'].rotation_euler.z=0;scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
+    cfg=json.loads((REPO/'art/hoplite/game_ready_r1/sprite_config.json').read_text());rs.setup_render(cfg,12);rs.setup_lights(cfg,cfg['lighting']['preset']);scene.cycles.device='CPU';scene.render.threads=2;scene.render.resolution_x=640;scene.render.resolution_y=640
+    shield=bpy.data.objects['Vanguard_Kite_Shield'];normal=shield.matrix_world.to_3x3().col[1].normalized();across=shield.matrix_world.to_3x3().col[0].normalized();offset=-normal*4+across*.5+Vector((0,0,.3));focus=rig.matrix_world@rig.pose.bones['hand_l'].head+Vector((0,0,.05));cam=bpy.data.objects.new('R104 grip proof',bpy.data.cameras.new('R104 grip proof'));scene.collection.objects.link(cam);scene.camera=cam;cam.data.type='ORTHO';cam.data.ortho_scale=.85;cam.location=focus+offset;cam.rotation_euler=(-offset).to_track_quat('-Z','Y').to_euler();dest=out/f'{label}.png';scene.render.filepath=str(dest);bpy.ops.render.render(write_still=True);rows.append({'label':label,'sha256':m['sha256'],'frame':1,'path':str(dest),'camera':list(cam.location),'focus':list(focus),'coverage':'Close-up of actual shield back, original fist and spare axes, shield-relative camera. Not an identical world-space camera across differently posed assemblies.'});print('## R104 grip proof',label,flush=True)
+(HERE/'grip_proof_receipt.json').write_text(json.dumps({'resolution':[640,640],'engine':'CYCLES','samples':12,'rows':rows},indent=2)+'\n')

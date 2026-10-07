@@ -184,7 +184,7 @@
   "extra_bridge_bone": "VANGUARD_R55_ARM_R_Twist",
   "body_source_author_quote": "Ok, good good. Let's see the attack animations",
   "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-r103\\equipped\\carry_arm_fit\\javelin2",
-  "status": "Prepared reduced-count copy; complete separate material review pending; no export/install.",
+  "status": "Prepared copy inheriting the REJECTED R103 fit; no approval/export/install.",
   "carry_arm_adjustment": {
     "bone": "upperarm_l",
     "forward_swing_degrees": 4,
@@ -197,5 +197,6 @@
     "method": "Constant quaternion premultiplication of upperarm_l source quaternion points AND handles. Only those four curves change. Wrist, elbow, fingers and all other local channels are untouched."
   },
   "spare_carry_fit": "carry_arm_trials.json",
-  "source_unfitted_sha256": "523102a1fa5612de5137f1d896b456553621ae51ee77ba596f8d7569e12a055c"
+  "source_unfitted_sha256": "523102a1fa5612de5137f1d896b456553621ae51ee77ba596f8d7569e12a055c",
+  "rejection": "rejection.json"
 }
