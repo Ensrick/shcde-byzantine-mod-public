@@ -1,0 +1,139 @@
+// Unity/BepInEx/owner fixtures. The actual reflection adapter and (after the red
+// regression) plugin entry point are linked, never replaced by a fake adapter.
+using System;
+using System.Collections.Generic;
+namespace UnityEngine {
+ public class Object {
+  public bool Destroyed;
+  public static bool operator ==(Object a, Object b) =>
+   (ReferenceEquals(a,null) || a.Destroyed) && (ReferenceEquals(b,null) || b.Destroyed) || ReferenceEquals(a,b);
+  public static bool operator !=(Object a,Object b) => !(a==b);
+  public override bool Equals(object x)=>ReferenceEquals(this,x);
+  public override int GetHashCode()=>System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this);
+ }
+ public class Sprite : Object { public string name; public Sprite(string n){name=n;} }
+ public class Material : Object { public string name; public Material(string n){name=n;} }
+ public class SpriteRenderer : Object { public Sprite sprite; public Material sharedMaterial; }
+ public class MonoBehaviour : Object { protected static void DontDestroyOnLoad(Object o){((GameObject)o).Persistent=true;} }
+ public enum HideFlags { HideAndDontSave }
+ public class GameObject : Object {
+  public HideFlags hideFlags; public bool Persistent; public static readonly List<GameObject> Hosts=new List<GameObject>();
+  public readonly List<MonoBehaviour> Components=new List<MonoBehaviour>();
+  public GameObject(string name){Hosts.Add(this);}
+  public T AddComponent<T>() where T:MonoBehaviour,new(){var c=new T();Components.Add(c);return c;}
+ }
+ public class Camera : Object {
+  public static event Action<Camera> onPreCull;
+  public static void Observe(){onPreCull?.Invoke(new Camera());} public static void Reset(){onPreCull=null;}
+ }
+ public static class Time { public static float realtimeSinceStartup=0; }
+}
+namespace BepInEx.Logging {
+ public sealed class ManualLogSource {
+  public readonly List<string> Messages=new List<string>();
+  public void LogInfo(object value){Messages.Add(value.ToString());}
+  public void LogWarning(object value){Messages.Add(value.ToString());}
+  public void LogError(object value){Messages.Add(value.ToString());}
+ }
+}
+namespace BepInEx.Configuration {
+ public sealed class ConfigEntry<T> { public T Value; }
+ public sealed class ConfigFile {
+  public readonly Dictionary<string,object> Values=new Dictionary<string,object>();
+  public ConfigEntry<T> Bind<T>(string section,string key,T value,string description)=>
+   new ConfigEntry<T> {Value=Values.TryGetValue(section+"/"+key,out var v)?(T)v:value};
+ }
+}
+namespace BepInEx {
+ public class BaseUnityPlugin : UnityEngine.MonoBehaviour {
+  public BepInEx.Logging.ManualLogSource Logger=new BepInEx.Logging.ManualLogSource();
+  public BepInEx.Configuration.ConfigFile Config=new BepInEx.Configuration.ConfigFile();
+ }
+ public sealed class BepInPlugin : Attribute { public BepInPlugin(string id,string name,string version){} }
+ [AttributeUsage(AttributeTargets.Class,AllowMultiple=true)] public sealed class BepInDependency : Attribute { public BepInDependency(string id){} }
+}
+namespace BepInEx.Bootstrap {
+ public sealed class PluginInfo { public BepInEx.BaseUnityPlugin Instance; }
+ public static class Chainloader { public static readonly Dictionary<string,PluginInfo> PluginInfos=new Dictionary<string,PluginInfo>(); }
+}
+namespace SHCDESE.API.LowLevel {
+ public sealed class Context {
+  public IntPtr ModuleHandle=(IntPtr)1234;
+  public ReadOnlyMemory<byte> Memory=new byte[0x175000];
+ }
+ public sealed class CrusaderLibrary {
+  public static CrusaderLibrary Instance=new CrusaderLibrary();
+  private Action<Context> loaded;private Context context;
+  // Replay is verified separately against the installed Script Extender IL.
+  public event Action<Context> LibraryLoaded {
+   add { loaded+=value;if(context!=null)value(context); } remove {loaded-=value;}
+  }
+  public void Raise(){context=new Context();loaded?.Invoke(context);}
+ }
+}
+namespace SHCDESE.Interop {}
+public enum eChimps { CHIMP_TYPE_XBOWMAN,CHIMP_TYPE_BEDOUIN_HEALER }
+namespace SHCDESE.API {
+ public static class GameNetworkAPI { public static bool Multiplayer=false;public static bool IsMultiplayerGame()=>Multiplayer; }
+ public sealed class GameUnitManagerAPI {
+  public static readonly GameUnitManagerAPI Instance=new GameUnitManagerAPI();public int Crossbow=2,Carrier=1;
+  public int GetDefaultSpeed(eChimps type)=>type==eChimps.CHIMP_TYPE_XBOWMAN?Crossbow:Carrier;
+ }
+}
+namespace ByzantineIconBearer {
+ // Native hook and atlas loading are the two doubles here; their real tests
+ // remain in ControllerChecks and verify_atlas.py. Startup/identity/paint are real.
+ internal sealed class IconBearerController : IDisposable {
+  internal const int HealerUpdate=0x174100;
+  internal static bool FailInstall=false;internal static int Installs=0,Disposals=0;
+  internal static readonly Dictionary<int,Motion> Motions=new Dictionary<int,Motion>();
+  private readonly IdentityAdapter identity;
+  internal sealed class Motion { internal uint Global=0,Started=0,LastBeat=0;internal int State=0,Variant=0,Speed=0,Facing=0; }
+  internal IconBearerController(BepInEx.Logging.ManualLogSource log,IdentityAdapter adapter){identity=adapter;}
+  internal void Install(IntPtr module,byte[] image){if(FailInstall)throw new InvalidOperationException("hook fixture failure");Installs++;}
+  internal bool Snapshot(int id,int global,out Motion motion) {
+   motion=null;return identity.Exact(id,out int tagged)&&tagged==global&&Motions.TryGetValue(global,out motion);
+  }
+  public void Dispose(){Disposals++;}
+ }
+ internal sealed class AttackArt : IDisposable {
+  internal static bool FailLoad=false;internal static int Disposals=0;
+  internal AttackArt(string folder){if(FailLoad)throw new System.IO.InvalidDataException("atlas fixture failure");}
+  internal void Frame(int phase,int facing,bool thrust,out UnityEngine.Sprite sprite,out UnityEngine.Material[] materials) {
+   sprite=new UnityEngine.Sprite((thrust?"thrust":"cut")+phase+"-"+facing);materials=new[]{new UnityEngine.Material("attack")};
+  }
+  public void Dispose(){Disposals++;}
+ }
+}
+namespace ByzantineUnits {
+ public sealed class UnitVariant { public string Key {get;set;}="byzantine:icon_bearer"; }
+ public sealed class Placement {
+  public bool IsReady {get;set;}=true;
+  public readonly Dictionary<int,Tuple<int,UnitVariant>> Tags=new Dictionary<int,Tuple<int,UnitVariant>>();
+  public bool TryReadTag(int id,out int global,out UnitVariant variant,out int state,out int facing) {
+   global=0;variant=null;state=facing=0;
+   if(!Tags.TryGetValue(id,out var t))return false;global=t.Item1;variant=t.Item2;return true;
+  }
+ }
+ public sealed class UnitsPlugin : BepInEx.BaseUnityPlugin { internal static Placement placement=new Placement(); }
+ public sealed class FrameArt {
+  public UnityEngine.Sprite Sprite {get;set;}
+  public UnityEngine.Material[] ChopMaterials {get;set;}
+ }
+ public sealed class VariantArt {
+  public UnitVariant Variant {get;set;}=new UnitVariant();
+  public FrameArt[] Normal {get;set;}=new FrameArt[1600];
+  public FrameArt[] Alternate {get;set;}=new FrameArt[1600];
+ }
+ public static class UnitSprites {
+  internal sealed class Binding { public int UnitId=0,File=0,Image=0,ChopFeet=0; public bool Alternate=false,CheerDrawn=false; }
+  internal static Dictionary<UnityEngine.SpriteRenderer,Binding> bindings=new Dictionary<UnityEngine.SpriteRenderer,Binding>();
+  internal static VariantArt[] artByVariant;
+  public static void Reset() {
+   bindings.Clear();var a=new VariantArt();
+   for(int i=0;i<a.Normal.Length;i++)a.Normal[i]=new FrameArt {
+    Sprite=new UnityEngine.Sprite("slot-"+i),ChopMaterials=new[]{new UnityEngine.Material("mat-"+i)} };
+   artByVariant=new[]{a};
+  }
+ }
+}

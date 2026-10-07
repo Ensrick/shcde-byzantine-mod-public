@@ -18,19 +18,28 @@ namespace ByzantineIconBearer
         private PropertyInfo ready, key;
         private PropertyInfo normal, alternate, sprite, materials;
         private FieldInfo unitId, file, image, chop, alt, cheer;
+        internal string WaitReason { get; private set; } = "not-initialized";
+        private bool Wait(string reason) { WaitReason = reason; return false; }
         internal bool Initialize()
         {
-            if (!Chainloader.PluginInfos.TryGetValue("ByzantineUnits", out var plugin) || plugin.Instance == null) return false;
-            Type type = plugin.Instance.GetType();
+            if (!Chainloader.PluginInfos.TryGetValue("ByzantineUnits", out var plugin)) return Wait("owner-not-registered");
+            // Unity's overloaded == null also means the native object was destroyed.
+            // The owner deliberately keeps its placement and art in static managed fields
+            // after that startup destruction. Check the managed shell, not Unity liveness.
+            object owner = plugin.Instance;
+            if (ReferenceEquals(owner, null)) return Wait("owner-managed-instance-missing");
+            Type type = owner.GetType();
             placementField = type.GetField("placement", Hidden);
+            if (placementField == null) throw new MissingMemberException("ByzantineUnits placement ABI changed.");
             placement = placementField?.GetValue(null);
-            if (placement == null) return false;
+            if (placement == null) return Wait("placement-not-created");
             Type pt = placement.GetType();
             read = pt.GetMethod("TryReadTag", Hidden);
             ready = pt.GetProperty("IsReady", Hidden);
             if (read == null || read.GetParameters().Length != 5 || ready == null)
                 throw new MissingMemberException("ByzantineUnits exact identity ABI changed.");
-            key = read.GetParameters()[2].ParameterType.GetElementType().GetProperty("Key", Hidden);
+            Type variant = read.GetParameters()[2].ParameterType.GetElementType();
+            key = variant?.GetProperty("Key", Hidden);
             Type sprites = type.Assembly.GetType("ByzantineUnits.UnitSprites", true);
             bindingsField = sprites.GetField("bindings", Hidden);
             artField = sprites.GetField("artByVariant", Hidden);
@@ -39,17 +48,23 @@ namespace ByzantineIconBearer
             Type frame = type.Assembly.GetType("ByzantineUnits.FrameArt", true);
             sprite = frame.GetProperty("Sprite", Hidden); materials = frame.GetProperty("ChopMaterials", Hidden);
             Type binding = sprites.GetNestedType("Binding", BindingFlags.NonPublic);
+            if (binding == null) throw new MissingMemberException("ByzantineUnits Binding ABI changed.");
             unitId = binding.GetField("UnitId", Hidden); file = binding.GetField("File", Hidden);
             image = binding.GetField("Image", Hidden); chop = binding.GetField("ChopFeet", Hidden);
             alt = binding.GetField("Alternate", Hidden); cheer = binding.GetField("CheerDrawn", Hidden);
-            if (key == null || bindingsField == null || artField == null || sprite == null || materials == null || unitId == null)
+            if (key == null || bindingsField == null || artField == null || normal == null || alternate == null ||
+                sprite == null || materials == null || unitId == null || file == null || image == null ||
+                chop == null || alt == null || cheer == null)
                 throw new MissingMemberException("ByzantineUnits sprite ABI changed.");
             // Identity can become ready before its render owner has populated the atlas.
             // Never change behavior while idle/walk/sprint art is unavailable.
-            return Ready && ExistingFrame(640, false, out _, out _) &&
-                ExistingFrame(0, false, out _, out _) && ExistingFrame(1472, false, out _, out _);
+            if (!Ready) return Wait("identity-save-handler-not-ready");
+            if (!ExistingFrame(640, false, out _, out _)) return Wait("idle-art-not-ready");
+            if (!ExistingFrame(0, false, out _, out _)) return Wait("walk-art-not-ready");
+            if (!ExistingFrame(1472, false, out _, out _)) return Wait("sprint-art-not-ready");
+            WaitReason = "ready"; return true;
         }
-        internal bool Ready => placement != null && ReferenceEquals(placementField.GetValue(null), placement) && (bool)ready.GetValue(placement);
+        internal bool Ready => placement != null && ready != null && ReferenceEquals(placementField.GetValue(null), placement) && (bool)ready.GetValue(placement);
         internal bool Exact(int id, out int global)
         {
             global = 0;
@@ -61,6 +76,7 @@ namespace ByzantineIconBearer
         internal IEnumerable<Paint> Paints()
         {
             var bindings = (IDictionary)bindingsField.GetValue(null);
+            if (bindings == null) yield break;
             // Unity thread: the dictionary's owning hook is not called while this iterator runs.
             foreach (DictionaryEntry e in bindings)
             {
@@ -85,11 +101,12 @@ namespace ByzantineIconBearer
             }
             if (art == null) return false;
             Array frames = (Array)normal.GetValue(art);
-            if (slot < 0 || slot >= frames.Length) return false;
-            object f = isAlternate ? ((Array)alternate.GetValue(art)).GetValue(slot) : null;
+            if (frames == null || slot < 0 || slot >= frames.Length) return false;
+            Array alternateFrames = (Array)alternate.GetValue(art);
+            object f = isAlternate && alternateFrames != null && slot < alternateFrames.Length ? alternateFrames.GetValue(slot) : null;
             f = f ?? frames.GetValue(slot);
             if (f == null) return false;
-            s = (Sprite)sprite.GetValue(f); m = (Material[])materials.GetValue(f); return s != null;
+            s = (Sprite)sprite.GetValue(f); m = (Material[])materials.GetValue(f); return s != null && m != null && m.Length > 0;
         }
         internal readonly struct Paint
         {

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.0")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.1")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -22,69 +22,117 @@ namespace ByzantineIconBearer
         private static bool warned;
         private static IntPtr module;
         private static byte[] image;
+        private static Diagnostics diagnostics;
+        private static bool driverCreated;
+        private static int updates;
         private void Awake()
         {
             log = Logger;
-            if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value) return;
+            string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
+            bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
+            diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));
+            diagnostics.Event("awake", "version=0.1.1 movementTracing=" + tracing);
+            if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value)
+            { diagnostics.Event("disabled", "reason=config"); return; }
+            diagnostics.Event("library-subscribed");
             CrusaderLibrary.Instance.LibraryLoaded += c =>
             {
-                module = c.ModuleHandle; image = c.Memory.Slice(0, IconBearerController.HealerUpdate + 0xE8B).ToArray();
-                var host = new GameObject("Byzantine.IconBearer.Controller") { hideFlags = HideFlags.HideAndDontSave };
-                DontDestroyOnLoad(host); host.AddComponent<Driver>();
+                if (driverCreated) return;
+                try
+                {
+                    module = c.ModuleHandle; image = c.Memory.Slice(0, IconBearerController.HealerUpdate + 0xE8B).ToArray();
+                    diagnostics.Event("library-captured", "bytes=" + image.Length);
+                    var host = new GameObject("Byzantine.IconBearer.Controller") { hideFlags = HideFlags.HideAndDontSave };
+                    DontDestroyOnLoad(host); host.AddComponent<Driver>(); driverCreated = true;
+                    Camera.onPreCull += ObserveCamera;
+                    diagnostics.Event("driver-created", "persistent=true");
+                }
+                catch (Exception ex) { Fail("library", ex); }
             };
+        }
+        private static void ObserveCamera(Camera camera) { diagnostics?.ObserveFinal(); }
+        private static void Fail(string stage, Exception ex)
+        {
+            warned = true; diagnostics.Event("inactive", "reason=" + stage + " exception=" + ex.GetType().Name);
+            log.LogError("Icon Bearer controller inactive; inspect IBDIAG startup stages: " + ex);
         }
         private static void TryAttach()
         {
             identity = new IdentityAdapter();
-            if (!identity.Initialize()) { identity = null; return; }
+            if (!identity.Initialize()) { diagnostics.Waiting(identity.WaitReason, retries / 30); identity = null; return; }
+            diagnostics.Event("owner-ready", "identity=exact-managed-state");
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             // Require both attack banks before changing behavior; no invisible or stock attacks.
             attacks = new AttackArt(Path.Combine(folder, "attacks"));
-            controller = new IconBearerController(log, identity);
-            try { controller.Install(module, image); image = null; }
-            catch { controller.Dispose(); controller = null; attacks.Dispose(); attacks = null; throw; }
+            diagnostics.Event("attack-art-ready", "frames=1024");
+            try
+            {
+                controller = new IconBearerController(log, identity);
+                controller.Install(module, image); image = null;
+                diagnostics.Event("controller-ready", "nativeHook=true");
+            }
+            catch { controller?.Dispose(); controller = null; attacks.Dispose(); attacks = null; throw; }
         }
         private static void Paint()
         {
-            if (controller == null || identity == null || !identity.Ready || GameNetworkAPI.IsMultiplayerGame()) return;
+            if (controller == null) return;
+            if (identity == null || !identity.Ready) { diagnostics.Route("identity-not-ready"); return; }
+            if (GameNetworkAPI.IsMultiplayerGame()) { diagnostics.Route("multiplayer-disabled"); return; }
             int crossbow = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_XBOWMAN);
+            int carrier = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_BEDOUIN_HEALER);
+            int bindings = 0, snapshots = 0, painted = 0;
             foreach (var p in identity.Paints())
             {
+                bindings++;
                 if (!controller.Snapshot(p.Unit, p.Global, out var motion)) continue;
+                snapshots++;
                 Sprite s = null; Material[] material = null;
+                int selected = -1; string bank = "unmapped";
                 if (IconBearerRule.Fighting(motion.State))
                 {
                     int phase = IconBearerRule.CombatPhase(unchecked(motion.LastBeat - motion.Started), motion.State, motion.Variant);
                     attacks.Frame(phase, motion.Facing, motion.State == 106 && motion.Variant != 0, out s, out material);
+                    bank = motion.State == 106 && motion.Variant != 0 ? "thrust" : "cut";
+                    selected = (bank == "cut" ? 512 : 0) + phase * 8 + motion.Facing;
                 }
                 else if (IconBearerRule.Moves(motion.State))
                 {
-                    int slot = IconBearerRule.TravelSlot(p.Slot, motion.Speed, crossbow, motion.Facing);
-                    identity.ExistingFrame(slot, p.Alternate, out s, out material);
+                    selected = IconBearerRule.TravelSlot(p.Slot, motion.Speed, crossbow, motion.Facing);
+                    bank = IconBearerRule.Runs(motion.Speed, crossbow) ? "run" : "walk";
+                    identity.ExistingFrame(selected, p.Alternate, out s, out material);
                 }
                 else if (motion.State == 0 || motion.State == 1 || motion.State == 2 || motion.State == 3)
                 {
                     int phase = (int)(unchecked(motion.LastBeat - motion.Started) % 160) / 5;
-                    identity.ExistingFrame(640 + phase * 8 + motion.Facing, false, out s, out material);
+                    selected = 640 + phase * 8 + motion.Facing; bank = "idle";
+                    identity.ExistingFrame(selected, false, out s, out material);
                 }
-                if (s == null || material == null) continue;
+                if (s == null || material == null || material.Length == 0)
+                { diagnostics.Route("frame-unavailable-bank-" + bank + "-slot-" + selected); continue; }
                 // Keep native renderer position, player tint, sorting, fading and property block.
                 p.Renderer.sprite = s;
-                p.Renderer.sharedMaterial = material[p.Chop > 0 ? Math.Min(6, p.Chop / 4) : 0];
+                p.Renderer.sharedMaterial = material[Math.Min(material.Length - 1, p.Chop > 0 ? Math.Min(6, p.Chop / 4) : 0)];
+                painted++;
+                diagnostics.Paint(p.Unit, p.Global, motion.State, motion.LastBeat, motion.Speed, carrier, crossbow,
+                    motion.Facing, p.Slot, selected, bank, p.Renderer);
             }
+            diagnostics.Route(bindings == 0 ? "no-exact-bindings" : snapshots == 0 ? "no-native-snapshot" : painted > 0 ? "painting" : "no-mapped-frame");
         }
         public sealed class Driver : MonoBehaviour
         {
             private void Update()
             {
+                if (++updates == 1) diagnostics.Event("driver-update", "callback=alive");
+                if (updates == 1800 && controller == null && !warned)
+                    diagnostics.Event("startup-stalled", "reason=controller-not-ready retries=" + retries / 30 + "; retrying");
                 if (controller != null || warned || ++retries % 30 != 0) return;
                 try { TryAttach(); }
-                catch (Exception ex) { warned = true; log.LogError("Icon Bearer controller inactive; native behavior retained: " + ex); }
+                catch (Exception ex) { Fail("attach", ex); }
             }
             private void LateUpdate()
             {
                 try { Paint(); }
-                catch (Exception ex) { if (!warned) { warned = true; log.LogError("Icon Bearer visual route: " + ex); } }
+                catch (Exception ex) { if (!warned) { Fail("paint", ex); } }
             }
         }
     }

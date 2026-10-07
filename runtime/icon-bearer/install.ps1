@@ -12,9 +12,9 @@ $paths.Target=Join-Path $paths.Plugins 'ByzantineIconBearerController'
 $paths.ConfigFile=Join-Path $paths.Config 'ByzantineIconBearerController.cfg'
 $script:RecordPath=Join-Path $PSScriptRoot 'installed.json'
 if (-not $DryRun) { Assert-GameClosed }
-$owned=@('runtime/icon-bearer/src','runtime/icon-bearer/checks','runtime/icon-bearer/IconBearerController.csproj',
+$owned=@('runtime/icon-bearer/src','runtime/icon-bearer/checks','runtime/icon-bearer/startup-checks','runtime/icon-bearer/IconBearerController.csproj',
  'runtime/icon-bearer/info.json','runtime/icon-bearer/install.ps1','runtime/icon-bearer/rollback.ps1',
- 'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_final.py','runtime/units/src/NativeGuard.cs')
+ 'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_final.py','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1')
 $dirty=Invoke-Native git (@('-C',$repo,'status','--porcelain','--')+$owned)
 if ($dirty.ExitCode -ne 0 -or $dirty.Output.Trim()) { throw "Commit install inputs first: $($dirty.Output)" }
 $resolved=Invoke-Native git @('-C',$repo,'rev-parse',"$SourceCommit^{commit}")
@@ -22,7 +22,7 @@ if ($resolved.ExitCode -ne 0) { throw $resolved.Output };$commit=$resolved.Outpu
 $run=Join-Path ([IO.Path]::GetTempPath()) ('icon-bearer-controller-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 $source=Join-Path $run 'src';New-Item -ItemType Directory -Path $source | Out-Null
 $export=Invoke-Native git @('-C',$repo,'archive','--format=tar','-o',(Join-Path $run 'source.tar'),$commit,'--',
- 'runtime/icon-bearer','runtime/units/src/NativeGuard.cs','runtime/preview/tools/unit_icon_bearer_attacks.py')
+ 'runtime/icon-bearer','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1','runtime/preview/tools/unit_icon_bearer_attacks.py')
 if ($export.ExitCode -ne 0) { throw $export.Output }
 $unpack=Invoke-Native tar.exe @('-xf',(Join-Path $run 'source.tar'),'-C',$source)
 if ($unpack.ExitCode -ne 0) { throw $unpack.Output }
@@ -32,6 +32,18 @@ if ($unpack.ExitCode -ne 0) { throw $unpack.Output }
 $project=Join-Path $source 'runtime\icon-bearer'
 $built=Invoke-Native dotnet @('build',(Join-Path $project 'IconBearerController.csproj'),'-c','Release','--no-incremental','--nologo',"-p:GameDir=$($paths.Game)")
 if ($built.ExitCode -ne 0) { throw $built.Output };Write-Host $built.Output
+# The regression exports its failed baseline from Git; the archive has no .git.
+# Run from the actual repository using the committed candidate fixture copies.
+$env:ICON_BEARER_REGRESSION_REPO=$repo
+try { & (Join-Path $project 'checks\reproduce_startup_guard.ps1') }
+finally { Remove-Item Env:\ICON_BEARER_REGRESSION_REPO -ErrorAction SilentlyContinue }
+$startup=Invoke-Native dotnet @('run','--project',(Join-Path $project 'startup-checks\StartupChecks.csproj'),'-c','Release')
+[IO.File]::WriteAllText((Join-Path $run 'startup-checks.log'),$startup.Output,$Utf8NoBom)
+if ($startup.ExitCode -ne 0 -or $startup.Output -notmatch 'ALL ICON BEARER STARTUP CHECKS PASSED') { throw $startup.Output }
+Write-Host $startup.Output
+$audit=Invoke-Native py @('-3.13','-B','-m','unittest','discover','-s',(Join-Path $project 'checks'),'-p','test_audit_session.py')
+[IO.File]::WriteAllText((Join-Path $run 'audit-checks.log'),$audit.Output,$Utf8NoBom)
+if ($audit.ExitCode -ne 0) { throw $audit.Output };Write-Host $audit.Output
 $checked=Invoke-Native dotnet @('run','--project',(Join-Path $project 'checks\ControllerChecks.csproj'),'-c','Release',"-p:GameDir=$($paths.Game)",'--',$paths.Game)
 [IO.File]::WriteAllText((Join-Path $run 'native-checks.log'),$checked.Output,$Utf8NoBom)
 if ($checked.ExitCode -ne 0 -or $checked.Output -notmatch 'ALL ICON BEARER CHECKS PASSED') { throw $checked.Output }
@@ -93,16 +105,21 @@ try {
   if ((Get-Sha $target) -cne $item.Sha) { throw "Install checksum failed: $($item.Name)" }
  }
  if ((Compare-Fingerprint $before (Get-OthersFingerprint $paths)).Count -or (Get-Sha $owner) -cne $ownerSha) { throw 'Other installed files changed during install.' }
- $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.0';state='INSTALLED';
+ $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.1';state='INSTALLED';
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
   ownerDllSha256=$ownerSha;approvedSceneSha256=$sceneHashes;
   files=@($plan | ForEach-Object {[ordered]@{name=$_.Name.Replace('\','/');sha256=$_.Sha}});
   nativeChecks='passed; actual native acquisition, FSM, ordinary-Healer passthrough and detach';
+  startupChecks='passed; production Awake, dependency replay, destroyed Unity owner, identity adapter, persistent driver, actual sprite/material assignment, delayed and failed startup';
+  baselineRegression='failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds';
+  auditChecks='passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence';
+  review='runtime/icon-bearer/INCIDENT_2026-10-07.md; formal self-audit; live verification pending';
+  diagnostics='IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true';
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
  Write-Json $RecordPath $record
- Write-Host "INSTALLED 0.1.0 from $commit. Rollback: runtime/icon-bearer/rollback.ps1. Live acceptance pending."
+ Write-Host "INSTALLED 0.1.1 from $commit. Rollback: runtime/icon-bearer/rollback.ps1. Live acceptance pending."
 } catch {
  if (Test-Path -LiteralPath $paths.Target) { Move-Item -LiteralPath $paths.Target -Destination (Join-Path $backup 'failed') }
  if ($hadPrevious) { Move-Item -LiteralPath (Join-Path $backup 'previous') -Destination $paths.Target }

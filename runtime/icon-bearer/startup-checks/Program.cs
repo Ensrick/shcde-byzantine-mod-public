@@ -1,0 +1,89 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using BepInEx.Bootstrap;
+using ByzantineIconBearer;
+using ByzantineUnits;
+using SHCDESE.API;
+using SHCDESE.API.LowLevel;
+using UnityEngine;
+internal static class Program {
+ private static int assertions;
+ private static Plugin plugin;
+ private static void Check(bool condition,string message){assertions++;if(!condition)throw new Exception(message);}
+ private static void Call(object instance,string name)=>instance.GetType().GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(instance,null);
+ private static Plugin.Driver Driver()=>GameObject.Hosts.SelectMany(h=>h.Components).OfType<Plugin.Driver>().Single();
+ private static void Tick(int count=30){for(int i=0;i<count;i++){Time.realtimeSinceStartup+=1f/60;Call(Driver(),"Update");}}
+ private static bool Stage(string stage)=>plugin.Logger.Messages.Any(m=>m.Contains("stage="+stage+" "));
+ private static bool Reason(string reason)=>plugin.Logger.Messages.Any(m=>m.Contains("reason="+reason));
+ private static void Reset(bool register=true) {
+  var flags=BindingFlags.Static|BindingFlags.NonPublic;
+  (typeof(Plugin).GetField("diagnostics",flags).GetValue(null) as IDisposable)?.Dispose();
+  foreach(var field in typeof(Plugin).GetFields(flags))field.SetValue(null,field.FieldType.IsValueType?Activator.CreateInstance(field.FieldType):null);
+  GameObject.Hosts.Clear();Camera.Reset();Time.realtimeSinceStartup=0;
+  Chainloader.PluginInfos.Clear();CrusaderLibrary.Instance=new CrusaderLibrary();
+  UnitSprites.Reset();UnitsPlugin.placement=new Placement();
+  if(register)Register();plugin=new Plugin();
+  IconBearerController.FailInstall=false;IconBearerController.Installs=IconBearerController.Disposals=0;IconBearerController.Motions.Clear();
+  AttackArt.FailLoad=false;AttackArt.Disposals=0;GameNetworkAPI.Multiplayer=false;GameUnitManagerAPI.Instance.Crossbow=2;
+ }
+ private static void Register()=>Chainloader.PluginInfos["ByzantineUnits"]=new PluginInfo{Instance=new UnitsPlugin{Destroyed=true}};
+ private static void Start(bool replay=true){if(replay)CrusaderLibrary.Instance.Raise();Call(plugin,"Awake");if(!replay)CrusaderLibrary.Instance.Raise();Tick();}
+ private static SpriteRenderer Bind(int id=7,int global=30,int nativeSlot=1472,int speed=2,int facing=0,string key="byzantine:icon_bearer") {
+  UnitsPlugin.placement.Tags[id]=Tuple.Create(global,new UnitVariant{Key=key});
+  var r=new SpriteRenderer{sprite=new Sprite("native-run"),sharedMaterial=new Material("native")};
+  UnitSprites.bindings[r]=new UnitSprites.Binding{UnitId=id,File=209,Image=nativeSlot+1};
+  IconBearerController.Motions[global]=new IconBearerController.Motion{Global=(uint)global,State=101,Speed=speed,Facing=facing,LastBeat=40};return r;
+ }
+ private static void Paint()=>Call(Driver(),"LateUpdate");
+ public static void Main() {
+  Reset();var owner=Chainloader.PluginInfos["ByzantineUnits"].Instance;
+  Check(owner==null&&!ReferenceEquals(owner,null),"Destroyed Unity shell fixture");
+  var adapter=new IdentityAdapter();Check(adapter.Initialize(),"Production adapter must survive owner Unity destruction");
+  Reset();plugin.Config.Values["General/Enabled"]=false;Call(plugin,"Awake");CrusaderLibrary.Instance.Raise();
+  Check(Stage("awake")&&Stage("disabled")&&GameObject.Hosts.Count==0,"Disabled startup must explain itself");
+  Reset();Call(plugin,"Awake");Check(Stage("library-subscribed")&&GameObject.Hosts.Count==0&&!Stage("controller-ready"),"No library: no false readiness");
+  CrusaderLibrary.Instance.Raise();Tick();Check(Stage("controller-ready"),"Deferred library callback startup");
+  Reset();Start();Check(Stage("library-captured")&&Stage("driver-created")&&Stage("driver-update")&&Stage("owner-ready")&&Stage("attack-art-ready")&&Stage("controller-ready"),"Complete replay startup pipeline");
+  Check(GameObject.Hosts.Single().Persistent&&IconBearerController.Installs==1,"Persistent driver, one native attach");
+  CrusaderLibrary.Instance.Raise();Check(GameObject.Hosts.Count==1,"Duplicate event cannot create duplicate driver");
+  Reset(false);Start();Check(Reason("owner-not-registered")&&!Stage("controller-ready"),"Missing owner emits precise waiting reason");
+  Tick(1770);Check(Stage("startup-stalled"),"Prolonged startup wait is explicit and continues retrying");
+  Register();Tick();Check(Stage("controller-ready"),"Delayed owner can recover");
+  Reset();Chainloader.PluginInfos["ByzantineUnits"].Instance=null;Start();Check(Reason("owner-managed-instance-missing"),"Real null explained");
+  Register();Tick();Check(Stage("controller-ready"),"Managed instance arrival recovers");
+  Reset();UnitsPlugin.placement=null;Start();Check(Reason("placement-not-created"),"Placement waiting reason");
+  UnitsPlugin.placement=new Placement();Tick();Check(Stage("controller-ready"),"Placement creation recovers");
+  Reset();UnitsPlugin.placement.IsReady=false;Start();Check(Reason("identity-save-handler-not-ready"),"Save handler waiting reason");
+  UnitsPlugin.placement.IsReady=true;Tick();Check(Stage("controller-ready"),"Save readiness recovers");
+  foreach(var pair in new[]{Tuple.Create(640,"idle"),Tuple.Create(0,"walk"),Tuple.Create(1472,"sprint")}) {
+   Reset();var held=UnitSprites.artByVariant[0].Normal[pair.Item1];UnitSprites.artByVariant[0].Normal[pair.Item1]=null;
+   Start();Check(Reason(pair.Item2+"-art-not-ready")&&!Stage("controller-ready"),"Missing "+pair.Item2+" blocks native attach");
+   UnitSprites.artByVariant[0].Normal[pair.Item1]=held;Tick();Check(Stage("controller-ready"),"Restored art recovers");
+  }
+  Reset();AttackArt.FailLoad=true;Start();Check(Stage("inactive")&&!Stage("controller-ready")&&IconBearerController.Installs==0,"Private atlas failure fails closed");
+  Reset();IconBearerController.FailInstall=true;Start();Check(Stage("inactive")&&!Stage("controller-ready")&&IconBearerController.Disposals==1&&AttackArt.Disposals==1,"Hook failure disposes staged resources");
+  Reset();Start();
+  for(int facing=0;facing<8;facing++) {
+   var r=Bind(id:7+facing,global:30+facing,nativeSlot:1472+8*5+facing,facing:facing);Paint();
+   Check(ReferenceEquals(r.sprite,UnitSprites.artByVariant[0].Normal[8*5+facing].Sprite),"Default walk actual sprite facing "+facing);
+   Check(ReferenceEquals(r.sharedMaterial,UnitSprites.artByVariant[0].Normal[8*5+facing].ChopMaterials[0]),"Walk actual material facing "+facing);
+  }
+  Camera.Observe();Check(plugin.Logger.Messages.Any(m=>m.Contains("finalMatches=true")),"Camera verifies selected sprite survives to observation");
+  var fast=Bind(id:20,global:50,speed:1,facing:3);Paint();Check(ReferenceEquals(fast.sprite,UnitSprites.artByVariant[0].Normal[1475].Sprite),"Faster override actual sprint frame");
+  var slow=Bind(id:21,global:51,speed:3,facing:4);Paint();Check(ReferenceEquals(slow.sprite,UnitSprites.artByVariant[0].Normal[4].Sprite),"Slower override remains walk");
+  var normal=Bind(id:22,global:52);Paint();normal.sprite=new Sprite("later-plugin-overwrite");Camera.Observe();
+  Check(plugin.Logger.Messages.Any(m=>m.Contains("global=52")&&m.Contains("finalMatches=false")),"Later renderer overwrite detected");
+  var stock=Bind(id:23,global:53,key:"stock:healer");Paint();Check(stock.sprite.name=="native-run","Ordinary Healer renderer unchanged");
+  var mp=Bind(id:24,global:54);GameNetworkAPI.Multiplayer=true;Paint();Check(mp.sprite.name=="native-run"&&Reason("multiplayer-disabled"),"Multiplayer untouched");GameNetworkAPI.Multiplayer=false;
+  UnitSprites.bindings[normal].CheerDrawn=true;normal.sprite=new Sprite("cheer");Paint();Check(normal.sprite.name=="cheer","Cheer override retained");
+  UnitsPlugin.placement=new Placement();normal.sprite=new Sprite("owner-replaced");Paint();Check(normal.sprite.name=="owner-replaced"&&Reason("identity-not-ready"),"Owner replacement suspends stale adapter");
+  Reset();var logger=new BepInEx.Logging.ManualLogSource();
+  using(var d=new Diagnostics(logger,true,Path.Combine(AppContext.BaseDirectory,"out","trace-cap"))) {
+   for(int i=0;i<Diagnostics.MaxRecords+5;i++)d.Event("fixture");
+   Check(logger.Messages.Count==Diagnostics.MaxRecords+1,"Trace cap emits one warning, no unbounded output");
+  }
+  Console.WriteLine("ALL ICON BEARER STARTUP CHECKS PASSED: "+assertions+" assertions; real entry point, adapter and renderer assignment. Native/atlas hosts are doubles.");
+ }
+}

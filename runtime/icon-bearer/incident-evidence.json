@@ -1,0 +1,26 @@
+{
+  "schema": "icon-bearer-incident-evidence/1",
+  "date": "2026-10-07",
+  "failedVersion": "0.1.0",
+  "failedSourceCommit": "c7baa4980d221a8ce0e3e7545c49a5073374f157",
+  "authorVerdict": "Changes did not take place",
+  "logSha256": "EF18827BD2CFA91B37AE731DED14FD95BBD0286857AD6825F4676A9007735A37",
+  "gameClosedDuringCollection": true,
+  "baselineSession": {
+    "ownerVersion": "0.1.48",
+    "controllerLoaded": true,
+    "controllerReadyMessagePresent": false,
+    "controllerErrorMessagePresent": false,
+    "exactIconPlaced": {"unit": 7, "global": 30},
+    "ownerAuraDrawn": true,
+    "enabled": true,
+    "allSevenOwnedFilesMatchReceipt": true,
+    "auditResult": "LOADED_NOT_READY"
+  },
+  "scriptExtenderSha256": "D7013CE2C112F0189458DA8D6D2A739D1F05BB05271B6FCA3C10F084AD5A12B0",
+  "installedLibraryLoadedReplayVerifiedByIL": true,
+  "baselineRegression": "actual production adapter rejects destroyed Unity shell despite valid static owner state",
+  "candidateRegression": "managed reference check succeeds; full startup/paint harness passes",
+  "liveCauseConfidence": "reproduced defect consistent with session, live confirmation pending",
+  "independentPeerReview": false
+}

@@ -2,8 +2,15 @@
 
 The author's 2026-10-07 correction is the contract: Crossbowman speed and walking
 by default; reserve the sprint for an editor setting a faster speed; remove
-inherited Healer behavior so he can attack. State: INSTALLED0.1.0 from
-`c7baa4980d` at 2026-10-07 14:04; in-game acceptance remains the author's check.
+inherited Healer behavior so he can attack. The author's live review of 0.1.0
+FAILED: the requested changes had no effect. The preserved session loaded the
+plugin but contains no controller-ready message. A reproduced startup defect
+can prevent activation. See
+[the formal incident audit](INCIDENT_2026-10-07.md) and
+[mandatory engineering gates](../../ENGINEERING_REVIEW.md).
+The 0.1.1 candidate corrects the reproduced startup guard and adds diagnostic
+coverage. The current [receipt](installed.json) controls deployment state;
+in-game acceptance is pending until the author tests that exact version.
 
 This separate add-on preserves the installed `ByzantineUnits` DLL, saves, voices,
 armor/support aura and existing art. It reads exact identities from that owner's
@@ -76,7 +83,8 @@ scene without its caches. Source and gear provenance remain in the generated
 ## Install and test
 
 Commit the add-on inputs, then run `install.ps1 -GamePath <Steam game folder>`.
-It builds and runs native checks from `git archive`, verifies 1024 private
+It builds and runs startup/identity/renderer, session-audit and native checks
+from `git archive`, verifies 1024 private
 frames and all file hashes, checks the installed owner ABI, and refuses a
 running game. Only its own plugin folder is installed; the receipt records all
 files, source commit, provenance hashes and backup. `rollback.ps1` moves this
@@ -88,6 +96,51 @@ facing/bookkeeping and final damage during the acquisition fixture. Native
 target acquisition, attack-state entry, both fighter sequences, Healer
 trampoline, fingerprints and inline detour removal execute real code. It does
 not assert live mouse orders, damage balance or Unity rendering.
+
+The separate startup harness links the real `Plugin`, `IdentityAdapter`, rules
+and diagnostics. It exercises `Awake`, a persistent driver's callbacks, late
+library replay, destroyed Unity owner shells, waiting/failure recovery, exact
+bindings and actual sprite/material assignments. Its native hook and attack
+atlas are doubles, tested by the native harness and asset verifier separately.
+It does not emulate the whole Unity/game process.
+
+## Diagnostics after a failed live result
+
+`[IBDIAG]` records appear in `BepInEx/LogOutput.log` and in this add-on's own
+`diagnostics/session-*.log`. Stages distinguish awake, library subscription and
+capture, persistent driver/update, exact owner readiness, attack-art readiness
+and native controller readiness. Prerequisite waits give explicit reasons and
+remain recoverable. After 1800 driver updates without readiness, a stalled
+startup record is emitted. Exceptions are terminal and identify the stage.
+
+Movement samples report exact unit/global IDs, state, effective speed tier,
+live carrier/Crossbowman tiers, facing, source/selected slots and selected bank.
+Tier 2 versus Crossbowman tier 2 must select `walk`; a smaller tier selects
+`run`. They also sample idle and attack routing. A camera pre-cull observer
+compares sprite/material references after assignment; `finalMatches=false`
+indicates a later overwrite. It is an observation at that callback, not proof
+of final pixels. If a render pipeline does not invoke this callback, camera
+coverage remains unknown. It never changes a sprite or sends game input.
+
+Detailed tracing defaults on for this diagnostic release. Set
+`[Diagnostics] TraceMovement = false` and restart to keep startup diagnostics
+without movement/camera samples. There are at most 3000 records and 32 tracked
+global IDs; caps announce themselves. Samples occur on state/speed/facing
+changes or after 40 native beats. This bounded synchronous logging has an I/O
+cost; it is a temporary diagnostic aid, not a permanent hot-loop profiler.
+
+The read-only audit tool checks receipt hashes, config and session version;
+preserves local raw evidence and refuses to infer acceptance:
+
+```powershell
+py -3.13 -B runtime/icon-bearer/checks/audit_session.py --game <Steam game folder>
+```
+
+Its JSON distinguishes loaded-without-readiness, wrong movement route, later
+overwrite, ready-without-movement and no current-version session. An ordinary
+restart without an Icon Bearer movement sample is insufficient evidence.
+Nonzero exit means incomplete or failed evidence, not permission to launch the
+game automatically. The author supplies the live result; the agent reads logs.
 
 Author's live checks:
 
