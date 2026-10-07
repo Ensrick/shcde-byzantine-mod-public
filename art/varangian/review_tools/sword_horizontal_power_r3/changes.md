@@ -1,0 +1,1 @@
+PROPOSED: slow the backswing, shorten the delivered stroke, remove its creeping lead-in and accelerate across the entire cut. Preserve the R2 body trajectory, fitted equipment, original fingers/grasp and complete guard recovery; rebake native cloth. Author verdict pending. Approved overhead protected; no export or install.
