@@ -41,7 +41,7 @@ async function json(url,options={},signal){
   finally{clearTimeout(timeout);signal?.removeEventListener('abort',abort)}
 }
 function chosen(){const v={};for(const id of ['cross','pattern','shield','coat','finish'])v[id]=$(id).value;v.ornaments=$('ornaments').checked;return v}
-function saveChoice(){const params=new URLSearchParams(chosen());params.set('team',team);history.replaceState(null,'','?'+params)}
+function saveChoice(){const params=new URLSearchParams(chosen());params.set('team',team);const review=new URLSearchParams(location.search).get('review');if(/^R\d+$/.test(review||''))params.set('review',review);history.replaceState(null,'','?'+params)}
 function name(selection){return ['cross','pattern','shield','coat','finish'].map(id=>labels[selection[id]]||selection[id]).join(' / ')}
 function tint(){document.querySelectorAll('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.team)===team)));$('teamName').textContent=config.teams.find(t=>t.index===team).name;if(!result)return;const urls=result.urls[String(team)];document.querySelectorAll('figure img').forEach((img,i)=>{img.src=urls[i]});$('shown').textContent='Shown: '+name(result.selection);$('shown').hidden=false}
 function cancel(){++serial;controller?.abort();clearTimeout(timer);clearTimeout(debounce);clearInterval(clock)}
@@ -74,7 +74,7 @@ async function request(){
 }
 function schedule(){cancel();saveChoice();busy();debounce=setTimeout(request,300)}
 async function start(){
-  config=await json('/config');const params=new URLSearchParams(location.search);
+  config=await json('/config');const params=new URLSearchParams(location.search);const review=params.get('review');if(/^R\d+$/.test(review||'')){document.querySelector('header span').textContent=review+' \u00b7 Static Review';document.title='Mounted Crusader '+review}
   for(const id of ['cross','pattern','shield','coat','finish']){
     for(const key of config[id]){const option=document.createElement('option');option.value=key;option.textContent=labels[key]||key;$(id).append(option)}
     $(id).value=config[id].includes(params.get(id))?params.get(id):config.default[id];$(id).addEventListener('change',schedule);

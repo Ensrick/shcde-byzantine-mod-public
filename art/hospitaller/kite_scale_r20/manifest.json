@@ -1,0 +1,269 @@
+{
+  "schema": "byzantine_review_manifest/1",
+  "state": "PROPOSED",
+  "renderer": "cycles-atlas",
+  "author_facing": true,
+  "baseline_commit": "4fde3ecf7095b0d48afd8f3f1a093f871ee4f63f",
+  "source_art_commit": "af2fd5d5",
+  "inputs": [
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/appearance.py",
+      "sha256": "228d50559fc4cd35a531c6e8fdc6987ab8b69c973f6dc0aca5ed619c5690aafb",
+      "bytes": 8566
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/cosmetics_r12/gear.py",
+      "sha256": "8d2af8e1cca5e1ce9508c91a9dc57ee42dfb98af65b596dc3c03025413da036f",
+      "bytes": 15338
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/horse_scale_r17/settings.json",
+      "sha256": "2ad4ba946bae27b30fdfb6d7d9e47145389df989e0058f2e45700a6585f5866b",
+      "bytes": 1095
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/build.py",
+      "sha256": "a054ebbf6c8e2935e69a3035d32fe42fccc3707e48c5ebe5d840c5e692e75266",
+      "bytes": 6708
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/changes.md",
+      "sha256": "4117e46670bfca2487b0d761ff2ac81675124ce446dd0b9b544a2ae79fb8147e",
+      "bytes": 421
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/DESIGN.md",
+      "sha256": "b6e8b189f95d5718ecedccdb5d19ed1babf897a76980f40032b51f666ff60090",
+      "bytes": 1524
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/qa.py",
+      "sha256": "323ce550fb5daf827daa2be40ebff9c1a812dffdbd2ec915d89d9f42a4d82441",
+      "bytes": 3308
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/README.md",
+      "sha256": "c4b8060e1431bb8000f07a33e3eb045a65217cb7f5c7f31c4560a7a6083fd270",
+      "bytes": 4608
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/record.py",
+      "sha256": "5205c08d87af09635c6925551e68f43465ab277685af1e6320624fa5c86b7ac0",
+      "bytes": 5182
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/review.py",
+      "sha256": "e2f86d3631190beb41d95d0ae90be018e814fc844e526810053b964c4645312e",
+      "bytes": 6734
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/serve.py",
+      "sha256": "25eb11429d09f83ade29be6d99029de934e5180a1276232ee13670096554db28",
+      "bytes": 392
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/kite_scale_r20/verify.py",
+      "sha256": "bcb593630bf2a7529e6dd77e89fee7abca37e0549f5a1b4f7e1fedc659fa98da",
+      "bytes": 9311
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/mounted_posture_r14/fit.py",
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+      "bytes": 10258
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/common.py",
+      "sha256": "9c7b554514a5de45b1d2d7a00de26cb31192cf08a8a75ed7fc91a9dd297d0050",
+      "bytes": 2568
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/index.html",
+      "sha256": "8952e1b7535684db54649a4990cb3fac45cac16f51eead829f6b4d1247413a72",
+      "bytes": 11882
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/server.py",
+      "sha256": "f42b50b6af5ea03101699c7c4af0f514f703d03d7898be01682c9b7c892a898f",
+      "bytes": 9042
+    },
+    {
+      "path_base": "repo",
+      "path": "art/hospitaller/shield_pennant_r18/worker.py",
+      "sha256": "8001f07c4d8752e64213e51e27481987307e40c76240f657dab1fbb6dd7b8f24",
+      "bytes": 5230
+    },
+    {
+      "path_base": "private_source",
+      "path": "r18/crusader_shield_pennant_r18.blend",
+      "sha256": "29e9f57b2aeef2e9c1414e00f016f637d494b0e9e2de62f2e03d6bb0738755f1"
+    },
+    {
+      "path_base": "private_round",
+      "path": "a/crusader_kites_r20.blend",
+      "sha256": "e7a82193ef3f1b672d7eb912bbe6211fdd5f874dfb33cee06212c5700e830f9e"
+    },
+    {
+      "path_base": "private_palette",
+      "path": "native-palette.json",
+      "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0"
+    }
+  ],
+  "tools": {
+    "blender": "5.2.0 LTS fbe6228777e7",
+    "cycles_samples": 32,
+    "device": "CUDA",
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0
+  },
+  "gates": [
+    {
+      "name": "Source Preservation",
+      "status": "pass",
+      "measured": {
+        "meshes": 119,
+        "matrices": 140,
+        "rigs": 3,
+        "materials": 191,
+        "images": 47
+      }
+    },
+    {
+      "name": "Uniform Grip-Anchored Scale",
+      "status": "pass",
+      "maximum_error_m": 2.5288109106536417e-07,
+      "threshold_m": 2e-06,
+      "factor": 1.15
+    },
+    {
+      "name": "Static Board Crossings",
+      "status": "pass",
+      "maximum_pairs": 0,
+      "threshold": 0
+    },
+    {
+      "name": "Hand Coverage",
+      "status": "pass",
+      "vertices_per_shape": 134,
+      "shapes": 3,
+      "displaced_fixture_rejected": true
+    },
+    {
+      "name": "Fixed Palm And Strap Guide",
+      "status": "pass",
+      "maximum_error_m": 0,
+      "threshold_m": 1e-07
+    },
+    {
+      "name": "Saved Board Seating",
+      "status": "pass",
+      "maximum_error_m": 7.604207439726451e-06,
+      "threshold_m": 2.5e-05,
+      "one_mm_fixture_rejected": true
+    },
+    {
+      "name": "Ground Clearance",
+      "status": "pass",
+      "minimum_z_m": 1.22589111328125,
+      "threshold_m": 0.005
+    },
+    {
+      "name": "Paired Alpha, Framing And Native Tint",
+      "status": "pass",
+      "checked_after_views": 24,
+      "palette_entries": 9
+    },
+    {
+      "name": "Protected Heater Silhouette",
+      "status": "pass",
+      "compared_colour_views": 72,
+      "maximum_rgb_code_delta": 1,
+      "threshold_code_delta": 1,
+      "exact_rgba": false
+    },
+    {
+      "name": "Headless Preview",
+      "status": "pass",
+      "shields": 3,
+      "views_each": 8,
+      "swatches": 9,
+      "page_errors": 0,
+      "desktop_mobile": true
+    },
+    {
+      "name": "Full Mounted Contact And Motion",
+      "status": "pending",
+      "scope": "Inherited mount/saddle and 45 upper-mail/tunic contacts unresolved; no mounted animation reassessed"
+    },
+    {
+      "name": "Author Review And Game Acceptance",
+      "status": "pending"
+    }
+  ],
+  "media": [
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Kite_Before_After_R20.png",
+      "sha256": "6e57caca5dc9be2c96ede1998068c31205ef0c00b2ea40d86fb0bcf9f472c68c",
+      "bytes": 227075,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Three_Shields_R20.png",
+      "sha256": "d9728d4e350f75c94fceea706a0c4a755cad00b1c7e4902d58faeb881413d1dd",
+      "bytes": 186262,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Kite_All_Angles_R20.png",
+      "sha256": "e1a55d5d2f1ba4fcb0d6d7b75696dc5bffac6a42e06202585324cd07eeebdfa6",
+      "bytes": 307938,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Triangular_Kite_All_Angles_R20.png",
+      "sha256": "bfa8e3529ad2717bd4ca416a165aefa9f1daffb7adf3c032297e8deb52090c26",
+      "bytes": 309492,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Kite_Red_Blue_R20.png",
+      "sha256": "e11efb3cac8a9de2188bfec2cdd6c3dfcb5fe324e7e20b9993aa3aec8175d61d",
+      "bytes": 88803,
+      "inspected": true
+    },
+    {
+      "path_base": "downloads",
+      "path": "Crusader_Kite_Reduced_Review_R20.png",
+      "sha256": "193ccaafc967d26671dcbc2937f2b2590455d75cd19be5da5647b991b5246547",
+      "bytes": 27639,
+      "inspected": true
+    }
+  ],
+  "rounds_on_same_defect": 1,
+  "verdict": null,
+  "protected": "Heater, original R18 data, arms/fingers, mount/tack, cloth, materials and all cosmetic choices",
+  "review_coverage": "Three Templar/team-on-white shield looks x 8 views x 9 native colours; other looks render on demand.",
+  "diagnostic": "Initial 3 um seat gate rejected 7.6 um float32 world/local residual; geometry unchanged, 25 um precision bound with 1 mm bad fixture.",
+  "deployment": "No game or runtime installation"
+}

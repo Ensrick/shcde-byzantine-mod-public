@@ -1,0 +1,138 @@
+{
+  "state": "PROPOSED",
+  "source_sha256": "29e9f57b2aeef2e9c1414e00f016f637d494b0e9e2de62f2e03d6bb0738755f1",
+  "factor": 1.15,
+  "shields": {
+    "kite": {
+      "source_board": "R18 | clean mounted kite",
+      "candidate_board": "R20 | enlarged mounted kite",
+      "source_vertices": 64,
+      "anchor_world": [
+        0.616773247718811,
+        -0.5207268595695496,
+        1.9538542032241821
+      ],
+      "local_anchor": [
+        -0.4151792526245117,
+        -0.19138546288013458,
+        -0.5444005131721497
+      ],
+      "source_dimensions_m": [
+        0.5202676804704254,
+        1.0800207946449518
+      ],
+      "candidate_dimensions_m": [
+        0.5983078630883796,
+        1.2420241497457027
+      ],
+      "outward_clearance_m": 0.0,
+      "hand_coverage": 134,
+      "crossings": {
+        "R15 | close seated tabard and mail": 0,
+        "R14 | fitted shoulder mantle": 0,
+        "R14 | fitted back cape": 0,
+        "Mounted lance shaft": 0,
+        "Mounted lance steel leaf": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Naminoff_Gear_01": 0,
+        "Crusader R3 | cloth-cleared bridle 03": 0,
+        "Crusader R3 | cloth-cleared bridle 04": 0,
+        "Crusader R3 | cloth-cleared bridle 05": 0,
+        "Crusader R3 | cloth-cleared bridle 06": 0,
+        "Crusader R6 | saddle-tucked front split mail hem": 0,
+        "Crusader R6 | layered saddle underside": 0,
+        "Crusader R7 | wrapped rear mail hem": 0,
+        "Crusader R9 | quarter-turned stirrup irons": 0,
+        "R12 | plain head cloth": 0,
+        "R12 | turned neck seam": 0,
+        "R12 | front dark cloth equal print": 0,
+        "R12 | rear dark cloth equal print": 0,
+        "R12 | neck clasps": 0,
+        "R14 | 40 mm round bridle junction fittings": 0,
+        "actual_hand": 0
+      },
+      "source_straps": [
+        "R18 | kite forearm enarme",
+        "R18 | kite fixed palm grip",
+        "R18 | kite grip return 0",
+        "R18 | kite grip return 1"
+      ],
+      "candidate_straps": [
+        "R20 | R18 | kite forearm enarme",
+        "R20 | R18 | kite fixed palm grip",
+        "R20 | R18 | kite grip return 0",
+        "R20 | R18 | kite grip return 1"
+      ],
+      "fixed_palm_grip": true,
+      "maximum_mount_residual_m": 1.6082212823675945e-06
+    },
+    "cataphract_kite_no_boss": {
+      "source_board": "R18 | clean mounted cataphract_kite_no_boss",
+      "candidate_board": "R20 | enlarged mounted cataphract_kite_no_boss",
+      "source_vertices": 360,
+      "anchor_world": [
+        0.5994065403938293,
+        -0.5231440663337708,
+        1.9507625102996826
+      ],
+      "local_anchor": [
+        0.15557530522346497,
+        -0.3063804507255554,
+        -1.1895216703414917
+      ],
+      "source_dimensions_m": [
+        0.49691846342847157,
+        1.0199998221360147
+      ],
+      "candidate_dimensions_m": [
+        0.5714562027678767,
+        1.1729997913353145
+      ],
+      "outward_clearance_m": 0.0,
+      "hand_coverage": 134,
+      "crossings": {
+        "R15 | close seated tabard and mail": 0,
+        "R14 | fitted shoulder mantle": 0,
+        "R14 | fitted back cape": 0,
+        "Mounted lance shaft": 0,
+        "Mounted lance steel leaf": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Naminoff_Gear_01": 0,
+        "Crusader R3 | cloth-cleared bridle 03": 0,
+        "Crusader R3 | cloth-cleared bridle 04": 0,
+        "Crusader R3 | cloth-cleared bridle 05": 0,
+        "Crusader R3 | cloth-cleared bridle 06": 0,
+        "Crusader R6 | saddle-tucked front split mail hem": 0,
+        "Crusader R6 | layered saddle underside": 0,
+        "Crusader R7 | wrapped rear mail hem": 0,
+        "Crusader R9 | quarter-turned stirrup irons": 0,
+        "R12 | plain head cloth": 0,
+        "R12 | turned neck seam": 0,
+        "R12 | front dark cloth equal print": 0,
+        "R12 | rear dark cloth equal print": 0,
+        "R12 | neck clasps": 0,
+        "R14 | 40 mm round bridle junction fittings": 0,
+        "actual_hand": 0
+      },
+      "source_straps": [
+        "R18 | cataphract_kite_no_boss forearm enarme",
+        "R18 | cataphract_kite_no_boss fixed palm grip",
+        "R18 | cataphract_kite_no_boss grip return 0",
+        "R18 | cataphract_kite_no_boss grip return 1"
+      ],
+      "candidate_straps": [
+        "R20 | R18 | cataphract_kite_no_boss forearm enarme",
+        "R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+        "R20 | R18 | cataphract_kite_no_boss grip return 0",
+        "R20 | R18 | cataphract_kite_no_boss grip return 1"
+      ],
+      "fixed_palm_grip": true,
+      "maximum_mount_residual_m": 1.4901161193847656e-08
+    }
+  },
+  "candidate_sha256": "e7a82193ef3f1b672d7eb912bbe6211fdd5f874dfb33cee06212c5700e830f9e"
+}

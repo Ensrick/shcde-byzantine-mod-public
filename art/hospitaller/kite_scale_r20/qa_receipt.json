@@ -1,0 +1,86 @@
+{
+  "state": "PROPOSED",
+  "errors": [],
+  "shields": [
+    {
+      "shield": "heater",
+      "images": [
+        "/renders/e545f88e391f8e5b6dca2b10/1_front.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_front_left.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_left.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_back_left.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_back.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_back_right.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_right.png",
+        "/renders/e545f88e391f8e5b6dca2b10/1_front_right.png"
+      ]
+    },
+    {
+      "shield": "kite",
+      "images": [
+        "/renders/567614fe23bf28bb3a608101/1_front.png",
+        "/renders/567614fe23bf28bb3a608101/1_front_left.png",
+        "/renders/567614fe23bf28bb3a608101/1_left.png",
+        "/renders/567614fe23bf28bb3a608101/1_back_left.png",
+        "/renders/567614fe23bf28bb3a608101/1_back.png",
+        "/renders/567614fe23bf28bb3a608101/1_back_right.png",
+        "/renders/567614fe23bf28bb3a608101/1_right.png",
+        "/renders/567614fe23bf28bb3a608101/1_front_right.png"
+      ]
+    },
+    {
+      "shield": "cataphract_kite_no_boss",
+      "images": [
+        "/renders/39c31fb2211c221b01bf21fe/1_front.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_front_left.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_left.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_back_left.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_back.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_back_right.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_right.png",
+        "/renders/39c31fb2211c221b01bf21fe/1_front_right.png"
+      ]
+    }
+  ],
+  "teams": 9,
+  "viewports": [
+    {
+      "shield": "heater",
+      "width": 1440,
+      "height": 1060,
+      "overflow": false
+    },
+    {
+      "shield": "heater",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "shield": "kite",
+      "width": 1440,
+      "height": 1060,
+      "overflow": false
+    },
+    {
+      "shield": "kite",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "shield": "cataphract_kite_no_boss",
+      "width": 1440,
+      "height": 1060,
+      "overflow": false
+    },
+    {
+      "shield": "cataphract_kite_no_boss",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    }
+  ],
+  "refresh_round_and_shield_preserved": true,
+  "enlarge": true
+}
