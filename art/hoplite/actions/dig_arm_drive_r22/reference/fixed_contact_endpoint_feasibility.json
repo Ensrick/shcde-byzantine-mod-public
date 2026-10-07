@@ -1,0 +1,3130 @@
+{
+  "scope": "p14 exact frozen sockets, source anatomy bounds, rigid tool/body in memory, no blend saved. Endpoint feasibility only; no continuity or appearance certification.",
+  "tested_geometric_targets": 51840,
+  "geometric_hits": 493,
+  "solver_passes": [],
+  "solver_failures": [
+    {
+      "score": 1.1697184185576792,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 39.29524179979394,
+        "r": 97.32447273818171
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.1791856621732066,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.606964402305234,
+        "r": 92.5168390177578
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.233661795786816,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 30.563985677939538,
+        "r": 97.15972701560909
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.2384397224140362,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 38.44397652121378,
+        "r": 86.39068870807526
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 61}"
+    },
+    {
+      "score": 1.2592694669697175,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 31.740062459344696,
+        "r": 97.32447273818171
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.273663388791584,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 39.298454040478916,
+        "r": 84.54701467684895
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.304426571337469,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 34.31513069119951,
+        "r": 97.59115409529085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.3895218591356495,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 28.126563402525925,
+        "r": 86.39068870807526
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 60}"
+    },
+    {
+      "score": 1.401777106808632,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.589303222897147,
+        "r": 84.54701467684895
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.4051786074628685,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 28.23804056797989,
+        "r": 83.98109461903782
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 11, 'supination': 61}"
+    },
+    {
+      "score": 1.4053792856954554,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.40837190255467,
+        "r": 81.88990767032085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4160561999733292,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.610155781784684,
+        "r": 82.81618111836762
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.4171553878591854,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 22.35565358366165,
+        "r": 91.75132777854128
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4418196911515901,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 24.03634834689995,
+        "r": 96.87428569398341
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4468678265980264,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 23.799140961444106,
+        "r": 86.7175276625642
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4625011360888598,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 22.43322625819524,
+        "r": 88.55700479658047
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.4657989227276735,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 23.197602234889956,
+        "r": 98.79659206818474
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 59, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.4780906498432227,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 25.200278846525322,
+        "r": 97.59115409529085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4801723052596414,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 22.893920897450748,
+        "r": 95.8562649173185
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.505697655992204,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 19.629625823899328,
+        "r": 97.15972701560909
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.5163641127209988,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 15.832286129216499,
+        "r": 91.9373595372118
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.5395187046634595,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 16.478457038647033,
+        "r": 92.5168390177578
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.545991100832998,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.3,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 25.126214201488434,
+        "r": 92.13335412951515
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.582483464757403,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 35.28428006545954,
+        "r": 103.18298837295075
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 60}"
+    },
+    {
+      "score": 1.589041772981273,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 31.36155618474536,
+        "r": 103.52817510852978
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.6331651790660697,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 24.870064152390356,
+        "r": 101.50474216656801
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.6622534892236525,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 35.04453867169704,
+        "r": 76.25153851790583
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 61}"
+    },
+    {
+      "score": 1.6815153080086886,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 18.82909053108357,
+        "r": 81.88990767032085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.6853222036365552,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 28.9282741564263,
+        "r": 104.26360363151169
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 61}"
+    },
+    {
+      "score": 1.6958039031928902,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 17.115246409075,
+        "r": 81.97950808425662
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.71916046638371,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 35.386585182624856,
+        "r": 105.42583386532968
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.7502078936937129,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 37.82609366169265,
+        "r": 75.31621559543373
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.7557613834412862,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 25.722036317581676,
+        "r": 103.18298837295075
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.7678628674985062,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 13.54248286294448,
+        "r": 97.32447273818171
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.7734988321078948,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 39.55136855907147,
+        "r": 90.8211191742914
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.786889868728849,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 18.323830486681764,
+        "r": 102.1139606452934
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.7936912058645558,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 45.56218590245623,
+        "r": 89.69329313898778
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.794137118941305,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.3,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 19.9538535468221,
+        "r": 83.23804136821194
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.7990604402816548,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 41.79187015327832,
+        "r": 90.4977467572019
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.7991126072623616,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 42.001617898697745,
+        "r": 89.69329313898778
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.7997068508405696,
+      "body": {
+        "lean": 6,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 33.34851851938897,
+        "r": 91.067747705674
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8029604408327295,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 65,
+      "yaw": -10,
+      "tip": [
+        0.3,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 17.936380113567107,
+        "r": 94.23920935951038
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.8051557869817758,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 46.86162446884327,
+        "r": 87.90417000284826
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8111507036161825,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 41.38648200806378,
+        "r": 87.90417000284826
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8165980999450213,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 35.06790993201948,
+        "r": 90.8211191742914
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.8194649517503274,
+      "body": {
+        "lean": 6,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 35.6995518110879,
+        "r": 89.07371895654117
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8214127935491737,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 24.426950055007026,
+        "r": 104.56533972861175
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.822455686560011,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 40.80774317303837,
+        "r": 87.30090379975026
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8253489875464561,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 40.99510844108555,
+        "r": 86.94608351146988
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8258391608125253,
+      "body": {
+        "lean": 10,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 34.13188963446047,
+        "r": 89.94247960689505
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8396629782438523,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 25.415671357856887,
+        "r": 77.02404881302823
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.8406757237782618,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 42.479186995634514,
+        "r": 94.22826973602204
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8418653627074448,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 36.12419169907942,
+        "r": 90.4977467572019
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8426387405928397,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 48.08144854026526,
+        "r": 94.22826973602204
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8435096195386516,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 36.01227331829394,
+        "r": 90.63689880608902
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8435275637718327,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 44.46631947224993,
+        "r": 90.19084491690356
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8438618132019766,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 48.103918589995274,
+        "r": 88.47266649763031
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8443714254565926,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 41.767401939506904,
+        "r": 88.47266649763031
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8448875632503166,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 33.562126403215906,
+        "r": 88.01370012432068
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.845321308466851,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 48.19229237501218,
+        "r": 88.33343444927904
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8463435336427079,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 14.197469940111583,
+        "r": 84.54701467684895
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.848913590750436,
+      "body": {
+        "lean": 10,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 37.70823300779198,
+        "r": 92.22925320074023
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8522590542347794,
+      "body": {
+        "lean": 6,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 32.17476739403076,
+        "r": 86.12978374704883
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8569971690595963,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 49.672920218249104,
+        "r": 90.19084491690356
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8576005494081547,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 32.28587383485149,
+        "r": 91.15089909524387
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 59, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.8584250241985862,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 44.93859138066832,
+        "r": 92.4628574714754
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8597664895924515,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 14.230148384310807,
+        "r": 82.81618111836762
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8618846771827382,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 27.002901642660383,
+        "r": 76.1372230937609
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8635065704608829,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 13.782165083599764,
+        "r": 99.06426632262362
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.8663940079412036,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 35.62576235029672,
+        "r": 87.30090379975026
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.874744746045943,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 21.411239902212262,
+        "r": 77.54258864448029
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8763663311879908,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 39.641841528885564,
+        "r": 92.4628574714754
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8770730795703956,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 52.80983766625353,
+        "r": 88.33343444927904
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 10}"
+    },
+    {
+      "score": 1.8789992584265485,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 36.99528573007899,
+        "r": 88.33343444927904
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8852878642183861,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 44.38931959778543,
+        "r": 94.08882783312552
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.8858759899708746,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 23.624612016272287,
+        "r": 76.25153851790583
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 11, 'supination': 61}"
+    },
+    {
+      "score": 1.8907500098903596,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 38.234673263878925,
+        "r": 87.25151087058273
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.8983273260131557,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 40.12610746371107,
+        "r": 90.29803236642822
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9024944376994581,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 27.820843950880505,
+        "r": 75.31621559543373
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9028680589847906,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 33.164896675567235,
+        "r": 86.94608351146988
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9034144953517822,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 18.751123728916074,
+        "r": 103.52817510852978
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.9044698112597127,
+      "body": {
+        "lean": 10,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 35.702409018477645,
+        "r": 96.2748087611467
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9061917573186595,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 51.02809410544486,
+        "r": 90.29803236642822
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 10}"
+    },
+    {
+      "score": 1.910230322241736,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 25.04681695007611,
+        "r": 105.42583386532968
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9150728541877555,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 49.33140908213056,
+        "r": 95.34185974318974
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 63, 'deviation_radial': 10}"
+    },
+    {
+      "score": 1.9195785064487891,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 43.09449762285758,
+        "r": 84.55754947177363
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9218487449419945,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 37.32729906021208,
+        "r": 94.08882783312552
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.930455709043892,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 38.414130854125524,
+        "r": 95.34185974318974
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9334524380659022,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 34.52004317999101,
+        "r": 84.60368630553714
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9335094606574976,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 11.013340484185058,
+        "r": 86.39068870807526
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.93501161318282,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 16.298151192499077,
+        "r": 78.46950937596463
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.9351617824422558,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.2,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 43.3095508182716,
+        "r": 97.51976784002674
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9386993549462135,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 32.334163888456956,
+        "r": 108.58145556401243
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9391203412432914,
+      "body": {
+        "lean": 10,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 30.94650695886525,
+        "r": 92.22925320074023
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9443545142142242,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 43.98701301262648,
+        "r": 85.08249351535329
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.948056110734499,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 10,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 32.056643014813915,
+        "r": 90.19084491690356
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9506303756171612,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 45.28632662500206,
+        "r": 95.18924411767436
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.9517346650464062,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 27.329018443659777,
+        "r": 91.15089909524387
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9519842695498624,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 27.88068297423146,
+        "r": 74.12793164194557
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.9520679636574905,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": -10,
+      "tip": [
+        0.15,
+        -0.6,
+        0.015
+      ],
+      "flex": {
+        "l": 55.47567891290242,
+        "r": 90.29803236642822
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    }
+  ],
+  "top_geometric": [
+    {
+      "score": 1.1697184185576792,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 39.29524179979394,
+        "r": 97.32447273818171
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.1791856621732066,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.606964402305234,
+        "r": 92.5168390177578
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.233661795786816,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 30.563985677939538,
+        "r": 97.15972701560909
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.2384397224140362,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 38.44397652121378,
+        "r": 86.39068870807526
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 61}"
+    },
+    {
+      "score": 1.2592694669697175,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 31.740062459344696,
+        "r": 97.32447273818171
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.273663388791584,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 39.298454040478916,
+        "r": 84.54701467684895
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.304426571337469,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 34.31513069119951,
+        "r": 97.59115409529085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.3895218591356495,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 28.126563402525925,
+        "r": 86.39068870807526
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 12, 'supination': 60}"
+    },
+    {
+      "score": 1.401777106808632,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.589303222897147,
+        "r": 84.54701467684895
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.4051786074628685,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 28.23804056797989,
+        "r": 83.98109461903782
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 11, 'supination': 61}"
+    },
+    {
+      "score": 1.4053792856954554,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.40837190255467,
+        "r": 81.88990767032085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4160561999733292,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 29.610155781784684,
+        "r": 82.81618111836762
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'deviation_radial': 11}"
+    },
+    {
+      "score": 1.4171553878591854,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 22.35565358366165,
+        "r": 91.75132777854128
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4418196911515901,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 24.03634834689995,
+        "r": 96.87428569398341
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4468678265980264,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 0,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 23.799140961444106,
+        "r": 86.7175276625642
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 60, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4625011360888598,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 75,
+      "yaw": 10,
+      "tip": [
+        0.15,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 22.43322625819524,
+        "r": 88.55700479658047
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.4657989227276735,
+      "body": {
+        "lean": 12,
+        "drop": 0.08,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 23.197602234889956,
+        "r": 98.79659206818474
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 59, 'deviation_radial': 13}"
+    },
+    {
+      "score": 1.4780906498432227,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 0,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 25.200278846525322,
+        "r": 97.59115409529085
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    },
+    {
+      "score": 1.4801723052596414,
+      "body": {
+        "lean": 12,
+        "drop": 0.1,
+        "forward": 0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 8,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": 10,
+      "tip": [
+        0.25,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 22.893920897450748,
+        "r": 95.8562649173185
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 13, 'supination': 60}"
+    },
+    {
+      "score": 1.505697655992204,
+      "body": {
+        "lean": 10,
+        "drop": 0.1,
+        "forward": -0.015,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 0,
+        "shoulder_r": 0,
+        "shoulder_drop_l": 20,
+        "shoulder_drop_r": 0
+      },
+      "pitch": 70,
+      "yaw": -10,
+      "tip": [
+        0.2,
+        -0.675,
+        0.015
+      ],
+      "flex": {
+        "l": 19.629625823899328,
+        "r": 97.15972701560909
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 61, 'deviation_radial': 12}"
+    }
+  ]
+}

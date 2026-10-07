@@ -69,3 +69,12 @@ source. R10-R13 files and bounds remain immutable. R21 is PROPOSED pending the
 author's multi-angle review, with its saved-scene and media receipts under
 review/dig_motion_r21/. Do not treat its shared bank as an approved game action
 or apply older fixed-ten-fps phase adapters to its dense sixty-fps review motion.
+
+2026-10-07, R22 arm-first correction: R21 motion is rejected for torso pumping.
+Read actions/dig_arm_drive_r22/README.md and actions/DIG_CURRENT.json. R22 is a
+PROPOSED empty-shovel approach/press/lift/recovery study, not a finished dig. Both
+approved p14 hand matrices and grip stations stay fixed; no hand slide this pass.
+The right elbow extension now occurs during descent. Fist-to-helmet proximity
+and steeper shaft remain author review points; soil/pry/load/deposit follows.
+R21's full body bank is quarantined for new transfers; no approved shared dig
+exists yet. Installed B4 and all historical R10-R21 files remain unchanged.

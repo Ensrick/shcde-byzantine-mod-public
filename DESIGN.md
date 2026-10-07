@@ -869,3 +869,14 @@ thrust with recoil and complete recovery using the protected complete R46
 source. R121 uses a reachable upward aim; original fist, native joint bounds,
 seat/legs, horse, current round shield and cape remain protected. Full
 native multi-angle review precedes export and installation.
+
+## Hoplite digging: review arm motion before grip spacing (2026-10-07)
+
+Author direction after R21: use the right elbow's room to push the shovel, with
+shoulders and torso supporting more arm movement. The approved R20 primed v14
+pose remains the start. Both full underhand-left/overhand-right contacts and wide
+spacing stay fixed for this first arm-motion review: "First, see if you can get
+the arm motion right". A natural left-hand slide toward the upper hand may be
+considered later if necessary. R22 is a proposed empty-shovel study; it is not
+approval of the arm motion, shaft angle, soil cycle or shared bank. Game B4 stays
+installed until a completed digging motion is reviewed and exported.

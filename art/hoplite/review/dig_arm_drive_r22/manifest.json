@@ -1,0 +1,195 @@
+{
+  "schema": "hoplite_arm_drive_r22_review/1",
+  "date": "2026-10-07",
+  "state": "PROPOSED",
+  "author_approved": false,
+  "installed": false,
+  "scope": "Focused empty-shovel approach, press, lift and exact primed recovery; soil/pry/throw choreography remains pending.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_arm_drive_r22/out/hoplite_arm_drive_r22.blend",
+    "sha256": "32477469a1a500b7f11f3116506187af5deab789c12eb4950fb4bb5b6dba4e63",
+    "bytes": 19001352
+  },
+  "fps": 60,
+  "duration_s": 2.7,
+  "baseline": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498
+    },
+    "key": {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    },
+    "repaired_master": {
+      "path": "art/hoplite/sleeve_join_r1/model/hoplite_sleeve_join.blend",
+      "sha256": "9e711895fa6b36ef92ebe4ec672f7b6d1623de31c13ac27604e402624357384c",
+      "bytes": 18484700
+    },
+    "tag": "hoplite-dig-primed-v14",
+    "commit": "6e98a28b",
+    "approved_detail": "Primed pose only; both full contact matrices and all fingers preserved."
+  },
+  "recipe_inputs": [
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/cycle.json",
+      "sha256": "f738b2edf4d4496ff480f5992cc7b5b12c1a0b84dd95cd4b264236185f7d4508",
+      "bytes": 2810
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/build_cycle.py",
+      "sha256": "1f39197b3d24dfaa812199606d518ea508d978a047e3e0c96904321740b7cc78",
+      "bytes": 14617
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/arm_solver.py",
+      "sha256": "6a213fcb9feba72fde27668767fefbf4d778f5586fc17222c4bf96b753cf12b2",
+      "bytes": 25739
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/validate_cycle.py",
+      "sha256": "3db5a07db966a1633e5e10bcb618c5ae2b052d1d25abfeacd145e9575300acd6",
+      "bytes": 28003
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/render_review.py",
+      "sha256": "c9e75ed529e35248ee4715e04e380578084cba8b5ce50777ab43c2799d1bce5f",
+      "bytes": 10512
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/assemble_review.py",
+      "sha256": "bd3a365145b43e2511522bb14892d5509b2d0c5559db851572d4457dd2bb883b",
+      "bytes": 8163
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/inspect_frames.py",
+      "sha256": "84f065f3a3b17928a8402bfca958d28bdda36de678ad850e0a530d2b1995901f",
+      "bytes": 6978
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/package_review.py",
+      "sha256": "a766a263450f340bb3a0ad4e9038408f7a9f166b006fd42042614df365f12697",
+      "bytes": 8252
+    }
+  ],
+  "reports": [
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/reopened_checks.json",
+      "sha256": "f2a91366438eceedb7a349f817ffd45629877ce6891609eb6bba2fe5b4e97f57",
+      "bytes": 444157
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/render_manifest.json",
+      "sha256": "50740cf7cb6b185e89476fb1da9297d73db312cbf7279a2eabeee5d46d62732d",
+      "bytes": 98073
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/diagnostic_render_manifest.json",
+      "sha256": "9196a70731cd758543ce2d8a5414f9b44038145fe2361a9e1d501b8f8694bc65",
+      "bytes": 21674
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/inspection_manifest.json",
+      "sha256": "dd9ef5aaa8f5edd3e2229e94975f772d5b42f1f8d452f7de3513392f6a86aa2e",
+      "bytes": 8184
+    }
+  ],
+  "references": [
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/reference/r21_world_relative_audit.json",
+      "sha256": "fd2e0cb4982e6d9491598625f97fa93d2b1c5c6253223ee8bf542a9f0312a037",
+      "bytes": 57502
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/reference/r22_world_relative_audit.json",
+      "sha256": "a357436c99d724e8dbad13f718f960593f239bb5047baea4f6d47236d4e25676",
+      "bytes": 2922127
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/reference/r22_native_mesh_audit.json",
+      "sha256": "95f5d3328aab76c7523fe8cc27c3c6f05e3a2bea2d367646ae3019c3958af176",
+      "bytes": 123346
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/reference/motion_review.md",
+      "sha256": "fa7ba29fa07fe0f9a724dae42b9085568d8550cc6be8e46c05910147d3e10ea7",
+      "bytes": 2144
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/reference/motion_review_r22.md",
+      "sha256": "44fece9c2484192431f276fedb96dfc6d171182d7940b39a64e541e83c23a0a6",
+      "bytes": 1886
+    }
+  ],
+  "media": [
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/dig_arm_drive_r22_multiview.gif",
+      "sha256": "5ddf98cefc7f3544097b8c052c1ac15217540bdbeaac9ad54967c54c66ce72b3",
+      "bytes": 2228719
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/dig_arm_drive_r22_phases.png",
+      "sha256": "eb700f8fcbcc30cb515fbd5627a9b92fbc167dde6ab0584d8e0cb0f7599e46f7",
+      "bytes": 584480
+    },
+    {
+      "path": "art/hoplite/review/dig_arm_drive_r22/dig_arm_drive_r22_hand_strips.png",
+      "sha256": "185d496a44e45bada4aaeb3471d8652ab52e014963f20494cf225989d91297e0",
+      "bytes": 445213
+    }
+  ],
+  "comparison": {
+    "media": {
+      "path": "art/hoplite/review/dig_arm_drive_r22/press_comparison_r21_r22.png",
+      "sha256": "6e7523fb42e43de6fce84fe48bed65265d77db9684aff8f5263569e744da2b18",
+      "bytes": 271128
+    },
+    "source_images": [
+      {
+        "path": "art/hoplite/actions/dig_motion_r21/out/review_final_C/right/f00073.png",
+        "sha256": "1b44201f2533a5ce0026d0d5d4675d101d360cd49a4c8b3037f46abed26d2162",
+        "bytes": 74234
+      },
+      {
+        "path": "art/hoplite/actions/dig_arm_drive_r22/out/review_B/right/f00073.png",
+        "sha256": "301282c63f370f9c0d7d0b27baacacfe3a6705e5edff9fd099cd68f40544c37b",
+        "bytes": 82516
+      },
+      {
+        "path": "art/hoplite/actions/dig_motion_r21/out/review_final_C/front34/f00073.png",
+        "sha256": "c0f749750e3467c27f8f21d4b084ee576a2f7c7edb2c5fc89c18691d49314e95",
+        "bytes": 63249
+      },
+      {
+        "path": "art/hoplite/actions/dig_arm_drive_r22/out/review_B/front34/f00073.png",
+        "sha256": "b2feba70a780cdae7c0b5f6c3c962d3d918871f2a3e63ce93e3528a87d785995",
+        "bytes": 67812
+      }
+    ],
+    "scope": "Same camera, materials, light, time and size; empty R22 shovel versus R21 illustrative soil."
+  },
+  "unobstructed_diagnostic": {
+    "path": "art/hoplite/review/dig_arm_drive_r22/arms_unobstructed_r22.png",
+    "sha256": "e87e0a683fca1b0656873d25e3a7c7a7e173bf9f541897bb7197ecda8f081c81",
+    "bytes": 493170
+  },
+  "checks": {
+    "full_and_half_samples": 325,
+    "full_grip_position_m": 8.454357357325722e-07,
+    "half_grip_position_m": 5.687723111239044e-05,
+    "mesh_phase_sample_crossing_pairs": 335,
+    "original_assets_rest_fingers_feet_loop_preserved": true
+  },
+  "observations": [
+    "Right elbow stays137.91 degrees at preparation; unfolds to105.41 during descent, then110.51 at press. Final6cm lowering refolds3.95 degrees from approach.",
+    "Press right-arm residual after torso carriage is13.05cm versus4.16cm in R21; pelvis drop13cm versus25cm.",
+    "Right fist remains close to helmet; evaluated eye-center distance22.62cm versus27.02cm in R21. Do not claim increased face separation.",
+    "Shaft pitch changes47 to60 degrees and looks steeper in side view; author arm/angle review remains pending.",
+    "Mesh phase checks retain source under-cuirass joins and additional preparation contact; inspected production pixels do not show an exposed sleeve gap."
+  ],
+  "shared_animation_status": "R21 full bank rejected with its motion; R22 is an arm study and is not an approved shared dig bank.",
+  "installed_dig_fill": "B4",
+  "source_files_saved": false
+}

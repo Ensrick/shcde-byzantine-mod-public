@@ -1,0 +1,137 @@
+{
+  "status": "PROPOSED",
+  "baseline": "../dig_r20/out/key/p14.blend",
+  "baseline_dump": "../../review/dig_motion_r21/protected_baseline_key.json",
+  "duration": 2.7,
+  "fps": 60,
+  "notes": "Focused first arm-drive study, complete approach/press/empty recovery, no hand sliding. Not a finalized dig/load/deposit action.",
+  "knots": [
+    {
+      "t": 0.0,
+      "phase": "primed",
+      "tip": [
+        0.1955054,
+        -0.8253185,
+        0.374606
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "roll": 0
+    },
+    {
+      "t": 0.3,
+      "phase": "ready arms",
+      "tip": [
+        0.1955054,
+        -0.8253185,
+        0.374606
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 14,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "roll": 0
+    },
+    {
+      "t": 0.94,
+      "phase": "approach",
+      "tip": [
+        0.15,
+        -0.78,
+        0.075
+      ],
+      "pitch": 60,
+      "yaw": 18,
+      "lean": 16,
+      "drop": 0.13,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 10,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 20,
+      "shoulder_drop_r": 0,
+      "roll": 0
+    },
+    {
+      "t": 1.2,
+      "phase": "press",
+      "tip": [
+        0.15,
+        -0.78,
+        0.015
+      ],
+      "pitch": 60,
+      "yaw": 18,
+      "lean": 16,
+      "drop": 0.13,
+      "forward": -0.02,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 10,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 20,
+      "shoulder_drop_r": 0,
+      "roll": 0
+    },
+    {
+      "t": 1.95,
+      "phase": "empty lift",
+      "tip": [
+        0.265,
+        -0.85,
+        0.29
+      ],
+      "pitch": 46,
+      "yaw": 7,
+      "lean": 10,
+      "drop": 0.065,
+      "forward": 0.025,
+      "shift": -0.012,
+      "turn": -1,
+      "shoulder_l": 4,
+      "shoulder_r": 1,
+      "shoulder_drop_l": 8,
+      "shoulder_drop_r": 0,
+      "roll": 0
+    },
+    {
+      "t": 2.7,
+      "phase": "primed",
+      "tip": [
+        0.1955054,
+        -0.8253185,
+        0.374606
+      ],
+      "pitch": 47.0099,
+      "yaw": 0,
+      "lean": 0,
+      "drop": 0,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 0,
+      "shoulder_r": 0,
+      "shoulder_drop_l": 0,
+      "shoulder_drop_r": 0,
+      "roll": 0
+    }
+  ],
+  "output_scene": "hoplite_arm_drive_r22.blend"
+}

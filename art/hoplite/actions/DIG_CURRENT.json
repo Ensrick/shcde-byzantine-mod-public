@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-07: animate from the approved Opus primed v14 pose; full body, mostly arms, accommodating shoulders/torso, head watching the shovel blade, exact unchanged grips.",
-  "dig_motion_status": "R21 complete three-second equipped motion is PROPOSED for author review. Approved source: R20 primed v14 only. Installed game dig/fill remains B4.",
+  "latest_request": "2026-10-07: use the right elbow room to drive the shovel with more arm motion, body/shoulders supporting; first preserve both approved full grips and wide spacing. Consider natural left-hand slide later only if needed.",
+  "dig_motion_status": "R21 motion rejected. R22 empty-shovel arm-drive study is PROPOSED for focused review; complete soil digging motion remains unfinished. Approved source is R20 primed v14; installed B4 dig/fill unchanged.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,41 +23,35 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/review/dig_motion_r21/reopened_checks.json",
-    "sha256": "d11b4f2100ec05d63f26fc231d4d97ba3c5477df3cd51e8f1619099182b3f194",
-    "bytes": 500576
+    "path": "art/hoplite/review/dig_arm_drive_r22/reopened_checks.json",
+    "sha256": "f2a91366438eceedb7a349f817ffd45629877ce6891609eb6bba2fe5b4e97f57",
+    "bytes": 444157
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_motion_r21/README.md",
+  "current_review_notes": "art/hoplite/actions/dig_arm_drive_r22/README.md",
   "manifest": {
-    "path": "art/hoplite/review/dig_motion_r21/manifest.json",
-    "sha256": "ee53a0e9762b9e9e21e91ebb1b95bc569ee6c43b9fa847a8ce963841dbb0b3a5",
-    "bytes": 8063
+    "path": "art/hoplite/review/dig_arm_drive_r22/manifest.json",
+    "sha256": "0023e576dc0fa6dccb2a7081bd79b87e422465a2e7da2cd0da23988aff602abb",
+    "bytes": 8161
   },
-  "current_dig_candidate": {
-    "path": "art/hoplite/actions/dig_motion_r21/out/hoplite_dig_r21.blend",
-    "sha256": "78cc18a268865b2a54ab3cde7287d5944d666ccc4432c4163fec042adb6b54f1",
-    "bytes": 19107862
-  },
-  "current_shared_dig_candidate": {
-    "path": "art/hoplite/review/dig_motion_r21/shared_human_dig_r21_review.json",
-    "sha256": "4dad4a3ccd32f3bc19157201caa3363fbb9a82ee08c460c4dbece7878638705e",
-    "bytes": 4662954
-  },
+  "current_dig_candidate": null,
+  "current_shared_dig_candidate": null,
   "preview": {
-    "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_multiview.gif",
-    "sha256": "a08f3cc16e540c9a51ad3e2373b8de89290b06b08c37ecbb9c32b2d78b8dd43b",
-    "bytes": 2603057
+    "path": "art/hoplite/review/dig_arm_drive_r22/dig_arm_drive_r22_multiview.gif",
+    "sha256": "5ddf98cefc7f3544097b8c052c1ac15217540bdbeaac9ad54967c54c66ce72b3",
+    "bytes": 2228719
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Author review of R21 equipped loop; then native dig/fill retiming and one sprite export/install. Shared human bank is available for matching-rest body-only review transfers.",
+  "next_work": "Author arm-motion/shaft-angle review, then actual soil insertion/pry/load/deposit and complete recovery; new shared body bank only for finished approved action. No native retiming, sprites or install yet.",
   "limitations": [
-    "R13 source/guard keys remain immutable historical authority; R21 uses the approved plain R20 master/source calibration.",
-    "Source-adjacent hidden garment joins plus four additional skin triangles persist in prep/recovery; no universal collision-free claim.",
-    "Dense bank transfers matching shared humanoid rests; different proportions/native controls need an adapter and receiver gear review.",
+    "R22 is a focused empty-shovel study, not a completed dig action or approved shared animation.",
+    "Both full p14 contacts, fingers, original assets/rests/weights and planted feet preserved.",
+    "Right fist remains close to helmet; last6cm descent refolds about4deg; shaft pitch47 to60 looks steeper from side.",
+    "Source under-cuirass joins plus two directly adjacent skin triangles persist in prep/recovery; no universal collision-free claim.",
     "Mechanical checks and rendered evidence do not grant author approval.",
-    "No native game-phase retiming, sprite export or installation; installed B4 remains current."
+    "R21 full body bank quarantined with rejected motion; no new shared full dig bank, sprite export or installation.",
+    "Historical R10-R13 sources/guards immutable; R22 uses handoff-approved plain R20 source calibration."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -65,18 +59,20 @@
     "R6",
     "R7",
     "R8",
-    "R9"
+    "R9",
+    "R21"
   ],
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-07",
-    "on": "approved R20 primed v14",
-    "quote": "Hands right where they are on the shovel without moving them or messing up the grip",
-    "active_chunk": "R21 full dig review",
-    "scope": "3D motion; game dig/fill unchanged"
+    "on": "R21 motion",
+    "quote": "First, see if you can get the arm motion right",
+    "grip_spacing_quote": "His grip on the shovel is very very wide, but I'd rather not risk breaking the pose by having you move his left hand up the shaft a bit closer to the right hand yet.",
+    "active_chunk": "R22 arm-drive study",
+    "scope": "Review arm motion before grip spacing changes; installed B4 unchanged"
   },
   "current_grip_study": {
-    "superseded_by": "approved_primed_pose (R20 primed v14); R21 preserves both complete source contacts",
+    "superseded_by": "approved_primed_pose (R20 primed v14); R22 preserves both full matrices and original wide spacing",
     "r17_notes": "art/hoplite/actions/dig_r17/README.md"
   },
   "previous_grip_study": {
@@ -379,5 +375,48 @@
     "65-bone transfer proves sampled skeleton equivalence; receiver equipment and native forearm skin deformation need their own fit review.",
     "No sprite export, game installation or deployment.",
     "R18 covers game phases 2-13 only; arms fixed relative to the chest during the stroke."
-  ]
+  ],
+  "historical_motion_r21": {
+    "state": "REJECTED; arm-driven correction requested",
+    "date": "2026-10-07",
+    "candidate": {
+      "path": "art/hoplite/actions/dig_motion_r21/out/hoplite_dig_r21.blend",
+      "sha256": "78cc18a268865b2a54ab3cde7287d5944d666ccc4432c4163fec042adb6b54f1",
+      "bytes": 19107862
+    },
+    "shared_body_bank": {
+      "path": "art/hoplite/review/dig_motion_r21/shared_human_dig_r21_review.json",
+      "sha256": "4dad4a3ccd32f3bc19157201caa3363fbb9a82ee08c460c4dbece7878638705e",
+      "bytes": 4662954
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_motion_r21/dig_motion_r21_multiview.gif",
+      "sha256": "a08f3cc16e540c9a51ad3e2373b8de89290b06b08c37ecbb9c32b2d78b8dd43b",
+      "bytes": 2603057
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_motion_r21/manifest.json",
+      "sha256": "ee53a0e9762b9e9e21e91ebb1b95bc569ee6c43b9fa847a8ce963841dbb0b3a5",
+      "bytes": 8063
+    },
+    "verification": {
+      "path": "art/hoplite/review/dig_motion_r21/reopened_checks.json",
+      "sha256": "d11b4f2100ec05d63f26fc231d4d97ba3c5477df3cd51e8f1619099182b3f194",
+      "bytes": 500576
+    },
+    "notes": "art/hoplite/actions/dig_motion_r21/README.md",
+    "quarantined_for_new_transfers": true,
+    "reason": "Author describes shovel use as awkward and requests more arm motion before changing grip spacing."
+  },
+  "current_arm_drive_study": {
+    "state": "PROPOSED",
+    "candidate": {
+      "path": "art/hoplite/actions/dig_arm_drive_r22/out/hoplite_arm_drive_r22.blend",
+      "sha256": "32477469a1a500b7f11f3116506187af5deab789c12eb4950fb4bb5b6dba4e63",
+      "bytes": 19001352
+    },
+    "scope": "Empty approach/press/lift/recovery; both hand matrices and grip spacing fixed, no dirt load/pry/deposit yet.",
+    "author_approved": false,
+    "installed": false
+  }
 }

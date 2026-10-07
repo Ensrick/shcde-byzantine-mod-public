@@ -1,0 +1,4783 @@
+{
+  "scope": "All native integer frames using R22 validate_cycle.evaluated_triangles distal=True selection and overlap_report narrow phase. Same source inherited sleeve/skin boundaries retained. Source-adjacent IDs do not certify concealment or appearance; surface crossings do not measure depth or detect nesting. No scene saved.",
+  "candidate": "art/hoplite/actions/dig_arm_drive_r22/out/hoplite_arm_drive_r22.blend",
+  "candidate_sha256": "32477469a1a500b7f11f3116506187af5deab789c12eb4950fb4bb5b6dba4e63",
+  "frame_start": 1,
+  "frame_end": 163,
+  "frames_checked": 163,
+  "fps": 60.0,
+  "aggregates": {
+    "l_cuirass": {
+      "crossing_pairs_total": 9162,
+      "frames_with_crossings": 99,
+      "maximum_pairs": 134,
+      "maximum_frame": 26,
+      "mesh_pair_counts_total": {
+        "Byzantine_Padded_Sleeve_L": 8515,
+        "Male_Peasant_Arms": 647
+      }
+    },
+    "l_shield": {
+      "crossing_pairs_total": 0,
+      "frames_with_crossings": 0,
+      "maximum_pairs": 0,
+      "maximum_frame": null,
+      "mesh_pair_counts_total": {}
+    },
+    "r_cuirass": {
+      "crossing_pairs_total": 0,
+      "frames_with_crossings": 0,
+      "maximum_pairs": 0,
+      "maximum_frame": null,
+      "mesh_pair_counts_total": {}
+    },
+    "r_shield": {
+      "crossing_pairs_total": 0,
+      "frames_with_crossings": 0,
+      "maximum_pairs": 0,
+      "maximum_frame": null,
+      "mesh_pair_counts_total": {}
+    }
+  },
+  "skin_identity_receipt": {
+    "l_cuirass": {
+      "source_skin_triangles": [
+        {
+          "object": "Male_Peasant_Arms",
+          "loop_triangle_id": 8,
+          "polygon_id": 8,
+          "vertices": [
+            194,
+            193,
+            11
+          ]
+        },
+        {
+          "object": "Male_Peasant_Arms",
+          "loop_triangle_id": 203,
+          "polygon_id": 203,
+          "vertices": [
+            193,
+            104,
+            11
+          ]
+        },
+        {
+          "object": "Male_Peasant_Arms",
+          "loop_triangle_id": 202,
+          "polygon_id": 202,
+          "vertices": [
+            193,
+            199,
+            104
+          ]
+        }
+      ],
+      "unique_crossing_skin_triangles": 5,
+      "new_skin_triangle_count": 2,
+      "new_nonadjacent_skin_triangle_count": 0,
+      "triangles": [
+        {
+          "triangle": {
+            "object": "Male_Peasant_Arms",
+            "loop_triangle_id": 8,
+            "polygon_id": 8,
+            "vertices": [
+              194,
+              193,
+              11
+            ]
+          },
+          "first_frame": 1,
+          "last_frame": 163,
+          "frames": 65,
+          "in_source_crossing_set": true,
+          "shares_vertex_with_source_crossing_skin": true
+        },
+        {
+          "triangle": {
+            "object": "Male_Peasant_Arms",
+            "loop_triangle_id": 203,
+            "polygon_id": 203,
+            "vertices": [
+              193,
+              104,
+              11
+            ]
+          },
+          "first_frame": 1,
+          "last_frame": 163,
+          "frames": 65,
+          "in_source_crossing_set": true,
+          "shares_vertex_with_source_crossing_skin": true
+        },
+        {
+          "triangle": {
+            "object": "Male_Peasant_Arms",
+            "loop_triangle_id": 202,
+            "polygon_id": 202,
+            "vertices": [
+              193,
+              199,
+              104
+            ]
+          },
+          "first_frame": 1,
+          "last_frame": 163,
+          "frames": 69,
+          "in_source_crossing_set": true,
+          "shares_vertex_with_source_crossing_skin": true
+        },
+        {
+          "triangle": {
+            "object": "Male_Peasant_Arms",
+            "loop_triangle_id": 25,
+            "polygon_id": 25,
+            "vertices": [
+              199,
+              16,
+              104
+            ]
+          },
+          "first_frame": 9,
+          "last_frame": 154,
+          "frames": 44,
+          "in_source_crossing_set": false,
+          "shares_vertex_with_source_crossing_skin": true
+        },
+        {
+          "triangle": {
+            "object": "Male_Peasant_Arms",
+            "loop_triangle_id": 24,
+            "polygon_id": 24,
+            "vertices": [
+              199,
+              198,
+              16
+            ]
+          },
+          "first_frame": 9,
+          "last_frame": 155,
+          "frames": 45,
+          "in_source_crossing_set": false,
+          "shares_vertex_with_source_crossing_skin": true
+        }
+      ]
+    }
+  },
+  "first_last_crossing_coordinates": {
+    "l_cuirass": {
+      "first": {
+        "frame": 1,
+        "t": 0.0,
+        "mesh_crossing_bounds_world_m": {
+          "Byzantine_Padded_Sleeve_L": {
+            "minimum": [
+              0.013156960718333721,
+              -0.2904402017593384,
+              0.9780282378196716
+            ],
+            "maximum": [
+              0.08998683840036392,
+              -0.24349620938301086,
+              1.0475722551345825
+            ]
+          },
+          "Male_Peasant_Arms": {
+            "minimum": [
+              0.03456529974937439,
+              -0.273476243019104,
+              0.9971871972084045
+            ],
+            "maximum": [
+              0.06433442234992981,
+              -0.2612820863723755,
+              1.0317906141281128
+            ]
+          }
+        },
+        "mesh_pair_counts": {
+          "Byzantine_Padded_Sleeve_L": 99,
+          "Male_Peasant_Arms": 3
+        }
+      },
+      "last": {
+        "frame": 163,
+        "t": 2.7,
+        "mesh_crossing_bounds_world_m": {
+          "Byzantine_Padded_Sleeve_L": {
+            "minimum": [
+              0.013156694360077381,
+              -0.29044055938720703,
+              0.9780285358428955
+            ],
+            "maximum": [
+              0.08998661488294601,
+              -0.24349649250507355,
+              1.0475724935531616
+            ]
+          },
+          "Male_Peasant_Arms": {
+            "minimum": [
+              0.03456529974937439,
+              -0.273476243019104,
+              0.9971872568130493
+            ],
+            "maximum": [
+              0.06433442234992981,
+              -0.2612821161746979,
+              1.0317906141281128
+            ]
+          }
+        },
+        "mesh_pair_counts": {
+          "Byzantine_Padded_Sleeve_L": 99,
+          "Male_Peasant_Arms": 3
+        }
+      }
+    }
+  },
+  "first_last_new_skin_coordinates": {
+    "l_cuirass": {
+      "first": {
+        "frame": 9,
+        "t": 0.13333333333333333,
+        "skin_crossing_bounds_world_m": {
+          "minimum": [
+            0.03185272216796875,
+            -0.26978838443756104,
+            0.9844118356704712
+          ],
+          "maximum": [
+            0.07948502898216248,
+            -0.2567107379436493,
+            1.027143120765686
+          ]
+        }
+      },
+      "last": {
+        "frame": 155,
+        "t": 2.566666666666667,
+        "skin_crossing_bounds_world_m": {
+          "minimum": [
+            0.027169138193130493,
+            -0.27514922618865967,
+            0.9825937151908875
+          ],
+          "maximum": [
+            0.07186815142631531,
+            -0.25994548201560974,
+            1.027611494064331
+          ]
+        }
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame": 1,
+      "t": 0.0,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 102,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 99,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 2,
+      "t": 0.016666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 102,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 99,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 3,
+      "t": 0.03333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 104,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 101,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 4,
+      "t": 0.05,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 105,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 102,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "t": 0.06666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 108,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 101,
+            "Male_Peasant_Arms": 7
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 6,
+      "t": 0.08333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 111,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 104,
+            "Male_Peasant_Arms": 7
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 7,
+      "t": 0.1,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 111,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 103,
+            "Male_Peasant_Arms": 8
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 8,
+      "t": 0.11666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 111,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 103,
+            "Male_Peasant_Arms": 8
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 9,
+      "t": 0.13333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 120,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 109,
+            "Male_Peasant_Arms": 11
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "t": 0.15,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 123,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 112,
+            "Male_Peasant_Arms": 11
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 11,
+      "t": 0.16666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 126,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 114,
+            "Male_Peasant_Arms": 12
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 12,
+      "t": 0.18333333333333332,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 125,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 113,
+            "Male_Peasant_Arms": 12
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 13,
+      "t": 0.2,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 127,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 113,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 14,
+      "t": 0.21666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 127,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 113,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "t": 0.23333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 127,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 113,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 16,
+      "t": 0.25,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 127,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 113,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 17,
+      "t": 0.26666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 131,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 18,
+      "t": 0.2833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 130,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 13
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 19,
+      "t": 0.3,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 130,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 13
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 20,
+      "t": 0.31666666666666665,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 130,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 13
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 21,
+      "t": 0.3333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 133,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 119,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 22,
+      "t": 0.35,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 131,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 23,
+      "t": 0.36666666666666664,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 131,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 24,
+      "t": 0.38333333333333336,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 15
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 25,
+      "t": 0.4,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 15
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 26,
+      "t": 0.4166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 134,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 119,
+            "Male_Peasant_Arms": 15
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 27,
+      "t": 0.43333333333333335,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 118,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 28,
+      "t": 0.45,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 134,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 120,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 29,
+      "t": 0.4666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 133,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 119,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 30,
+      "t": 0.48333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 118,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 31,
+      "t": 0.5,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 118,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 32,
+      "t": 0.5166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 118,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 33,
+      "t": 0.5333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 132,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 116,
+            "Male_Peasant_Arms": 16
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 34,
+      "t": 0.55,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 133,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 118,
+            "Male_Peasant_Arms": 15
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "t": 0.5666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 133,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 119,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 36,
+      "t": 0.5833333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 133,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 118,
+            "Male_Peasant_Arms": 15
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 37,
+      "t": 0.6,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 125,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 111,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 38,
+      "t": 0.6166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 122,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 108,
+            "Male_Peasant_Arms": 14
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 39,
+      "t": 0.6333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 116,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 104,
+            "Male_Peasant_Arms": 12
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 40,
+      "t": 0.65,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 107,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 102,
+            "Male_Peasant_Arms": 5
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 41,
+      "t": 0.6666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 99,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 94,
+            "Male_Peasant_Arms": 5
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 42,
+      "t": 0.6833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 90,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 86,
+            "Male_Peasant_Arms": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 43,
+      "t": 0.7,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 86,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 83,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 44,
+      "t": 0.7166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 75,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 75
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "t": 0.7333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 69,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 69
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 46,
+      "t": 0.75,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 59,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 59
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 47,
+      "t": 0.7666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 44,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 44
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 48,
+      "t": 0.7833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 38,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 38
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 49,
+      "t": 0.8,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 24,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 24
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 50,
+      "t": 0.8166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 19,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 19
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 51,
+      "t": 0.8333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 11,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 11
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 52,
+      "t": 0.85,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 4,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 53,
+      "t": 0.8666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 2,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 2
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 54,
+      "t": 0.8833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 55,
+      "t": 0.9,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 56,
+      "t": 0.9166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 57,
+      "t": 0.9333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 58,
+      "t": 0.95,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 59,
+      "t": 0.9666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "t": 0.9833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 61,
+      "t": 1.0,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 62,
+      "t": 1.0166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 63,
+      "t": 1.0333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 64,
+      "t": 1.05,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 65,
+      "t": 1.0666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 66,
+      "t": 1.0833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 67,
+      "t": 1.1,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 68,
+      "t": 1.1166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 69,
+      "t": 1.1333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 70,
+      "t": 1.15,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 71,
+      "t": 1.1666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 72,
+      "t": 1.1833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 73,
+      "t": 1.2,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 74,
+      "t": 1.2166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 75,
+      "t": 1.2333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 76,
+      "t": 1.25,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 77,
+      "t": 1.2666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 78,
+      "t": 1.2833333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 79,
+      "t": 1.3,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 80,
+      "t": 1.3166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 81,
+      "t": 1.3333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 82,
+      "t": 1.35,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 83,
+      "t": 1.3666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 84,
+      "t": 1.3833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 85,
+      "t": 1.4,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 86,
+      "t": 1.4166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 87,
+      "t": 1.4333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 88,
+      "t": 1.45,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 89,
+      "t": 1.4666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "t": 1.4833333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 91,
+      "t": 1.5,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 92,
+      "t": 1.5166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 93,
+      "t": 1.5333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 94,
+      "t": 1.55,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 95,
+      "t": 1.5666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 96,
+      "t": 1.5833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 97,
+      "t": 1.6,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 98,
+      "t": 1.6166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 99,
+      "t": 1.6333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 100,
+      "t": 1.65,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 101,
+      "t": 1.6666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 102,
+      "t": 1.6833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 103,
+      "t": 1.7,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 104,
+      "t": 1.7166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 105,
+      "t": 1.7333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 106,
+      "t": 1.75,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 107,
+      "t": 1.7666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 108,
+      "t": 1.7833333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 109,
+      "t": 1.8,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 110,
+      "t": 1.8166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 111,
+      "t": 1.8333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 112,
+      "t": 1.85,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 113,
+      "t": 1.8666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 114,
+      "t": 1.8833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 115,
+      "t": 1.9,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 116,
+      "t": 1.9166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 117,
+      "t": 1.9333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 118,
+      "t": 1.95,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 1,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 1
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 119,
+      "t": 1.9666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 4,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 120,
+      "t": 1.9833333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 4,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 121,
+      "t": 2.0,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 6,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 6
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 122,
+      "t": 2.0166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 11,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 11
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 123,
+      "t": 2.033333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 11,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 11
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 124,
+      "t": 2.05,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 11,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 11
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 125,
+      "t": 2.066666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 16,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 16
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 126,
+      "t": 2.0833333333333335,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 20,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 20
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 127,
+      "t": 2.1,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 24,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 24
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 128,
+      "t": 2.1166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 36,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 36
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 129,
+      "t": 2.1333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 41,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 41
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 130,
+      "t": 2.15,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 42,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 42
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 131,
+      "t": 2.1666666666666665,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 52,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 52
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 132,
+      "t": 2.183333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 60,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 60
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 133,
+      "t": 2.2,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 63,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 63
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 134,
+      "t": 2.216666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 64,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 64
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 135,
+      "t": 2.2333333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 68,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 68
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 136,
+      "t": 2.25,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 71,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 71
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 137,
+      "t": 2.2666666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 78,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 78
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 138,
+      "t": 2.283333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 83,
+          "skin_crossing_triangles": 1,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 82,
+            "Male_Peasant_Arms": 1
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 139,
+      "t": 2.3,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 85,
+          "skin_crossing_triangles": 1,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 84,
+            "Male_Peasant_Arms": 1
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 140,
+      "t": 2.316666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 91,
+          "skin_crossing_triangles": 1,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 90,
+            "Male_Peasant_Arms": 1
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 141,
+      "t": 2.3333333333333335,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 96,
+          "skin_crossing_triangles": 1,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 95,
+            "Male_Peasant_Arms": 1
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 142,
+      "t": 2.35,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 106,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 99,
+            "Male_Peasant_Arms": 7
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 143,
+      "t": 2.3666666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 110,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 102,
+            "Male_Peasant_Arms": 8
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 144,
+      "t": 2.3833333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 111,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 102,
+            "Male_Peasant_Arms": 9
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 145,
+      "t": 2.4,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 117,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 108,
+            "Male_Peasant_Arms": 9
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 146,
+      "t": 2.4166666666666665,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 118,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 108,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 147,
+      "t": 2.433333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 121,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 111,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 148,
+      "t": 2.45,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 121,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 111,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 149,
+      "t": 2.466666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 121,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 111,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 150,
+      "t": 2.4833333333333334,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 123,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 113,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 151,
+      "t": 2.5,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 124,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 114,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 152,
+      "t": 2.5166666666666666,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 125,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 115,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 153,
+      "t": 2.533333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 127,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 117,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 154,
+      "t": 2.55,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 126,
+          "skin_crossing_triangles": 5,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 116,
+            "Male_Peasant_Arms": 10
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 155,
+      "t": 2.566666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 122,
+          "skin_crossing_triangles": 4,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 116,
+            "Male_Peasant_Arms": 6
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 156,
+      "t": 2.5833333333333335,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 115,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 111,
+            "Male_Peasant_Arms": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 157,
+      "t": 2.6,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 114,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 110,
+            "Male_Peasant_Arms": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 158,
+      "t": 2.6166666666666667,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 109,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 105,
+            "Male_Peasant_Arms": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 159,
+      "t": 2.6333333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 109,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 105,
+            "Male_Peasant_Arms": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 160,
+      "t": 2.65,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 107,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 103,
+            "Male_Peasant_Arms": 4
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 161,
+      "t": 2.6666666666666665,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 105,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 102,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 162,
+      "t": 2.683333333333333,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 105,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 102,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    },
+    {
+      "frame": 163,
+      "t": 2.7,
+      "pairs": {
+        "l_cuirass": {
+          "crossing_pairs": 102,
+          "skin_crossing_triangles": 3,
+          "mesh_pair_counts": {
+            "Byzantine_Padded_Sleeve_L": 99,
+            "Male_Peasant_Arms": 3
+          }
+        },
+        "l_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_cuirass": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        },
+        "r_shield": {
+          "crossing_pairs": 0,
+          "skin_crossing_triangles": 0,
+          "mesh_pair_counts": {}
+        }
+      }
+    }
+  ]
+}
