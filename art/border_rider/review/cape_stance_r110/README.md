@@ -4,7 +4,7 @@ The approved cape on the R34 upright selected stance (R28 relaxed frame 0 ->
 R33 raised bow forearm -> R34 upright spine), held 4 s over the standing horse.
 Adapter `candidates/shared_mount/stance_upright_r110.py`, built with
 `run_cape_action.ps1 -Shot stationary_shot -Folder cape_stance_r110 -Aim stance_upright_r110`
-(shield clearance 0.02 m). Author review pending; not exported or installed.
+(shield clearance 0.02 m). **3D-APPROVED, author 2026-10-06: "Excellent! What's next?"** Not exported or installed.
 First check of the round shield on this raised forearm: shield contacts 0.
 
 The first run stopped on the shot stack's elbow guard: the approved R28/R34
