@@ -1088,3 +1088,23 @@ R127 complete medium candidate:61 frames at24fps,9.55cm additional rear draw ove
 ### Hoplite R27 static destination (2026-10-07)
 
 R26 D was author-rejected for orienting the shovel too vertically. Latest direction explicitly pauses animation and asks to settle the destination from approved p14. R27 proposes one45degree ground-contact stance, with right elbow down/front, modest body support and original grasp orientations/fingers; LH28cm axial slide uses prior conditional authorization. Six matched production views, reopened one-pose original bounds/assets/contacts/feet/shield and scoped distal mesh checks support review only. Blade surface contact, no deep burial or loaded action yet. Full dig/fill U-HOP-02 remains open; B4 unchanged. See art/hoplite/review/dig_end_pose_r27/manifest.json and static_pixel_review.md.
+
+
+### Vanguard R110 - outward throwing elbow, wider brace, quicker recovery (2026-10-07)
+
+The author rejected R109 complete motion for an inward elbow, slow post-release
+lowering and legs/feet too close during the backstep. Reopen U-VAN-02 evidence;
+retain independent R105 grip/relaxed-idle and R108 attentive-idle approvals.
+R110 is a separate complete 3D candidate: original palm/shaft target, coupled
+calibrated right-arm hinge solve, rear-foot lateral backstep widened by 140mm,
+front support planted, post-release lowering shortened from 1.0s to 0.45s.
+Protect original fingers, shield wrist/mount, spare grip, appearance and meshes.
+Keep original source F-curve corners when retiming protected motion; uniform
+samples alone aliased them and failed the first saved regression. Protected
+body/spares now use corners plus sixteenth-frame keys; changed arm/leg quarter-
+frame solves have independent bounded interpolation checks. Blender merges nearby
+keys; avoid extra samples near source corners and assert each surviving key's
+source value at its actual retained time. Review complete
+material clips, recovery and contact at fixed multiple angles before export.
+Evidence: art/vanguard/animation_review/javelin_throw_revision_r110/.
+No native export, installation or author acceptance implied by numerical gates.

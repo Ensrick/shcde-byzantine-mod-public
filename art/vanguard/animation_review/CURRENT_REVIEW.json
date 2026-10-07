@@ -3553,8 +3553,8 @@
     "action": "Vanguard_R85_Straight_Shield_Wrist_TRIAL",
     "kit": "javelin3",
     "manifest": "javelin_throw_grip_r109/manifest.json",
-    "status": "PROPOSED corrected spare grip through original approved R85 throw; complete saved/material review ready, author verdict pending; no export/install.",
-    "author_review": "pending",
+    "status": "REJECTED complete 3D throw; grip preservation evidence retained",
+    "author_review": "rejected",
     "checks": "javelin_throw_grip_r109/saved_checks.json",
     "media_review": "javelin_throw_grip_r109/media_review.json",
     "preview_gifs": [
@@ -3565,6 +3565,32 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-grip-r109\\review\\vanguard_javelin_throw_game_r109.gif"
     ],
     "installed_in_game": false,
+    "native_export_migration_done": false,
+    "rejection": "javelin_throw_grip_r109/rejection.json"
+  },
+  "javelin_throw_revision_r110": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\vanguard_javelin_throw_r110.blend",
+    "sha256": "b9bc1a73baae2066fc6252f6dce75512b051e6d96621ff01611a978e18631762",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R110_Braced_Throw_Recovery",
+    "frames": [
+      1,
+      101
+    ],
+    "release_frame": 58,
+    "status": "PROPOSED complete wider-stance/outward-elbow/shorter-recovery throw; saved checks and multi-angle review done, author verdict pending; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\review\\vanguard_javelin_throw_front_quarter_r110.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\review\\vanguard_javelin_throw_side_r110.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\review\\vanguard_javelin_throw_sword_side_r110.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\review\\vanguard_javelin_throw_rear_quarter_r110.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\review\\vanguard_javelin_throw_game_r110.gif"
+    ],
+    "manifest": "javelin_throw_revision_r110/manifest.json",
+    "checks": "javelin_throw_revision_r110/saved_checks.json",
+    "media_review": "javelin_throw_revision_r110/media_review.json",
     "native_export_migration_done": false
   }
 }
