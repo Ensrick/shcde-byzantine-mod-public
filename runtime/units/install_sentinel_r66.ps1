@@ -40,7 +40,8 @@ if(-not $BuildOnly){
 $run=Join-Path ([IO.Path]::GetTempPath()) ('shcde-sentinel-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 $source=Join-Path $run 'src';New-Item -ItemType Directory -Force $source | Out-Null
 $archive=Join-Path $run 'source.tar'
-$export=Invoke-Native 'git' @('-C',$repo,'archive','--format=tar','-o',$archive,$commit,'--','runtime/units','runtime/shared','runtime/preview/src','runtime/fire-siphoner-flame/FlamePlan.cs')
+$export=Invoke-Native 'git' @('-C',$repo,'archive','--format=tar','-o',$archive,$commit,'--','runtime/units','runtime/shared','runtime/preview/src','runtime/fire-siphoner-flame/FlamePlan.cs',
+ 'art/cataphract/lamellar/material_mask.py','art/cataphract/lamellar/render_lamellar_masks.py','art/cataphract/lamellar/recolor_lamellar.py')
 if($export.ExitCode){throw 'Committed source export failed.'}
 $unpack=Invoke-Native 'tar.exe' @('-xf',$archive,'-C',$source)
 if($unpack.ExitCode){throw 'Source unpack failed.'}

@@ -25,7 +25,25 @@ def unique_pack(frames,size):
                     'shared_rectangles':len(frames)-len(unique)})
     return {i:placed[u] for i,u in enumerate(indices)}
 shared.shelf_pack=unique_pack
-shared.main()
-out=Path(sys.argv[sys.argv.index('--out')+1])
-(out/'deduplication.json').write_text(json.dumps(summary,indent=2)+'\n')
-print('R66 texture sharing',summary)
+
+def correct_page_counts(out):
+    for path in Path(out).glob('Sentinel/*/manifest.json'):
+        man=json.loads(path.read_text())
+        # The shared packer sums per slot. With shared rectangles, the production
+        # contract instead counts physical red pixels across the saved pages.
+        count=sum(int(shared.np.count_nonzero(shared.np.asarray(
+            shared.Image.open(path.parent/p['mask']).convert('RGBA'))[:,:,0]))
+            for p in man['pages'])
+        man['teamMaskRedPixelsPerSlot']=man.get('teamMaskRedPixelsPerSlot',man['teamMaskRedPixels'])
+        man['teamMaskRedPixels']=count
+        path.write_text(json.dumps(man,indent=1)+'\n')
+        print('R66 physical page team pixels',count)
+
+def main():
+    shared.main()
+    out=Path(sys.argv[sys.argv.index('--out')+1])
+    correct_page_counts(out)
+    (out/'deduplication.json').write_text(json.dumps(summary,indent=2)+'\n')
+    print('R66 texture sharing',summary)
+
+if __name__=='__main__':main()
