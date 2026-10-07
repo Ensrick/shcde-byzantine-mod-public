@@ -8,7 +8,7 @@ and ISSUES.md R-03 to R-07. Updated 2026-10-07.
 |---|---|---|---|---|---|---|
 | 1 | Walk | B3 placeholder walk | Walk R2: shared one-handed body motion on the approved rest look with natural legs and boots, sword carried clear of the leg, native Cloth cloak ([review/onehand_walk_r2](review/onehand_walk_r2/README.md)); R1 superseded | Motion liked 2026-10-07: "Sword and axe walk look good"; shield too close to the chest, and on the space preview "tilted too inward on the topside" | Shield space with the top tilted outward, applied to both walks | [ ] |
 | 2 | Idle | B3 guard with breathing | Relaxed rest pose, round 3 (outward elbow, lower shield) | Pose 3D-APPROVED 2026-09-29; its motion clips' underhand sword grip was rejected (round 4), the overhand-grip candidate awaits your verdict; upright alert idle candidate also awaits your verdict | Verdicts on the overhand grip and the alert idle | [ ] |
-| 3 | Melee 1, overhead chop | B3 sword cut | none | not started | Author on the current model | [ ] |
+| 3 | Melee 1, overhead chop | B3 sword cut | R1: approved Vanguard R53 body motion on the Varangian sword/shield rest look, original grips, fresh native Cloth cloak ([round](review_tools/sword_overhead_r1/README.md)) | PROPOSED 2026-10-07; author verdict pending | Review the overhead chop | [ ] |
 | 4 | Melee 2 | B3 sword lunge | none | not started | Author on the current model | [ ] |
 | 5 | Celebrate | B3 cheer | none | not started | Author on the current model | [ ] |
 | 6 | Death A (disease) | B3 backward fall | none | not started | The melee death without the blood splatter | [ ] |
