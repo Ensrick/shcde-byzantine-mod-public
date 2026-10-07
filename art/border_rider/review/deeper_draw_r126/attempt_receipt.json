@@ -1,0 +1,143 @@
+{
+  "state": "NOT READY; endpoint trials rejected visually",
+  "author_request": "Show complete animation following R125 target review",
+  "target": [
+    -0.3738522529602051,
+    0.19426026940345764,
+    1.6505720615386963
+  ],
+  "source_hashes": {
+    "art/border_rider/review/rear_draw_r124/_work/rear_draw_r124_horse_cased_r122.blend": "cdb92f7d98735f652840bd8e99e35960e51e88c3e5923df66fb6d81e51ec02bd",
+    "art/border_rider/review/rear_draw_r124/_work/Border_Rider_Straight_Rear_Draw_R124.blend": "db1427cd08dcb94bea204e74269606e579783152191f48d2e64a78febde10758",
+    "art/border_rider/review/body_jab_r46/_work/Border_Rider_Body_Second_Jab_R46.blend": "b400632c681fb8fe29114dd4a3f24d5f7ab72d75f505a635f146847b29ede9e6"
+  },
+  "preserved_sources_unchanged": true,
+  "latest_coupled_endpoint_trials": [
+    {
+      "controls": [
+        -36.18526759725171,
+        -34.0,
+        -6.4776858601400695,
+        0.3228867785660115,
+        15.0,
+        -40.967242749605106,
+        -59.984701539845865,
+        -42.34613368296281,
+        75.2127737554748,
+        -22.43962501368479,
+        -35.0,
+        -15.0,
+        -12.0
+      ],
+      "metrics": {
+        "grip": [
+          -0.3573586642742157,
+          0.0883369892835617,
+          1.5946274995803833
+        ],
+        "target_error_m": 0.12091969796032433,
+        "shaft": [
+          -0.010167419910430908,
+          -0.999948263168335,
+          0.00033453464857302606
+        ],
+        "shaft_angle_deg": 0.5828266586229465,
+        "palm_down_dot": 0.9662762880325317,
+        "elbow_outward_chest_m": 0.1978168711066246,
+        "hinge_outward_angle_deg": 31.656109972689876,
+        "cost": 769.1656614299095
+      }
+    },
+    {
+      "controls": [
+        -22.617502820997753,
+        -33.992474382215796,
+        4.257096715332868,
+        -10.1232282098903,
+        15.0,
+        -31.252695317689568,
+        -60.0,
+        -45.0,
+        76.29823937682256,
+        10.06520593861869,
+        -2.7874950383689274,
+        -15.0,
+        -12.0
+      ],
+      "metrics": {
+        "grip": [
+          -0.36290034651756287,
+          0.05845748260617256,
+          1.643137812614441
+        ],
+        "target_error_m": 0.13644636400673302,
+        "shaft": [
+          -0.0011833396274596453,
+          -0.9999992251396179,
+          0.0002868322771973908
+        ],
+        "shaft_angle_deg": 0.06852804166478502,
+        "palm_down_dot": 0.7759361863136292,
+        "elbow_outward_chest_m": 0.1913474714383483,
+        "hinge_outward_angle_deg": 31.134631859748573,
+        "cost": 223.11825248765422
+      }
+    },
+    {
+      "controls": [
+        -39.560904332733365,
+        -33.987634705270324,
+        -5.997831156872807,
+        8.016982472888516,
+        15.0,
+        -42.64877806219774,
+        -60.0,
+        -45.0,
+        76.29058482931283,
+        -19.568900689643403,
+        -35.0,
+        -15.0,
+        -12.0
+      ],
+      "metrics": {
+        "grip": [
+          -0.36808279156684875,
+          0.08231858909130096,
+          1.6137559413909912
+        ],
+        "target_error_m": 0.11798157937857158,
+        "shaft": [
+          -0.0013718614354729652,
+          -0.999998927116394,
+          -0.0004739310825243592
+        ],
+        "shaft_angle_deg": 0.08392937119122329,
+        "palm_down_dot": 0.9710385203361511,
+        "elbow_outward_chest_m": 0.20745715126395226,
+        "hinge_outward_angle_deg": 30.77865606058585,
+        "cost": 307.0688681473723
+      }
+    }
+  ],
+  "diagnostics": {
+    "analytic_reach.json": "5f9f7c100a97d0f27f9ec2257898e20435f15ba40b63a1fdb9f688437d394702",
+    "coupled_reach.json": "e352e66c717c6e527613e82d9cbdc27e7680d27884d9795616dbf0cbe8e84727",
+    "girdle_reach.json": "a6152b79c62c848a480527030cfcd726481ba3390fa86414240de1a95a699fd8",
+    "reach.json": "f5630dc8bbd40c6795f4f81ef4419ddfd9a5b5674b94d089aacc9222ec9a3e61",
+    "side_reach.json": "1c1ceec5fa5b088071300d7b2464030220d9970d03cf9d609f717c135c5c46ae"
+  },
+  "inspected_images": {
+    "_work/endpoint/front.png": "1d428bc0ebf327f04f8a8b5afb78f0a2cd135ed37e3875dea420178cfe5142ab",
+    "_work/endpoint/quarter.png": "8c074adce57ca6ac268d1c2429505e6ece37fa4ec93d4b8944a3458c527cf74f",
+    "_work/endpoint/rear.png": "e8a462f9b8b4853506c463048f50fa2ad22f1a3ea648ab4c9d36bdbd05f520a3",
+    "_work/endpoint/side.png": "02d4c9fad74080f51bc4a958dd119c4f0cd8b92ace3b06c151e921fb75e9e383"
+  },
+  "recipe_sha256": "d6912990d325222b8f5fedcddbc9221b5032b58b578299bc9ae97c151f73d7dd",
+  "full_animation_built": false,
+  "native_constraints_modified": false,
+  "original_fingers_modified": false,
+  "limb_lengths_modified": false,
+  "complete_anatomy_and_contact_checks_passed": false,
+  "installed": false,
+  "visual_verdict": "Closest endpoint leans backwards excessively, as if falling; unsuitable to bake. Requested target not reached."
+}

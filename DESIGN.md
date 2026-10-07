@@ -1035,3 +1035,11 @@ identities beyond the p14 source. Source endpoint sleeve/skin contacts and the
 deep-hunch/visor silhouette remain recorded. See art/hoplite/review/dig_thrust_r25/.
 Loaded lever, lift and side toss await entry review. B4 stays installed; no new
 shared bank, sprites, full-motion approval or install.
+
+
+## Border Rider deeper draw animation R126 (2026-10-07)
+
+Author says 'Ok, let''s see the animation' after the R125 proposed30cm rearward target. Attempt a complete medium thrust and recovery with the same spear alignment. The target-distance review does not establish reachable anatomy. Preserve fingers, limb lengths, original native guards and all unrelated equipment; no export/install before author reviews the complete action.
+
+
+R126 outcome: no usable complete animation. Fixed-length and native guard diagnosis found the R125 marker unsupported in the tested poses; closest full-chain endpoint misses by about12cm and leans backwards excessively. Visually rejected, no bake/export/install. Do not infer anatomical feasibility from a marker approval. Preserve current sources and test actual equipped reach before proposing future targets.
