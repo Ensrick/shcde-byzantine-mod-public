@@ -34,7 +34,7 @@ if(-not $BuildOnly){
  if($inputs.unit -cne 'Sentinel' -or $inputs.file -cne 'body_archer'){throw 'Wrong candidate input record.'}
  foreach($property in $inputs.inputs.PSObject.Properties){
   $path=if([IO.Path]::IsPathRooted($property.Name)){$property.Name}else{Join-Path $repo $property.Name}
-  if((Get-Sha $path) -cne $property.Value.sha256){throw "Rendered source changed: $path"}
+  if((Get-Sha $path) -ine $property.Value.sha256){throw "Rendered source changed: $path"}
  }
 }
 $run=Join-Path ([IO.Path]::GetTempPath()) ('shcde-sentinel-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
