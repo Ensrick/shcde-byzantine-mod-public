@@ -1,6 +1,6 @@
 # R55 Cataphract melee: two mace blows from the saddle
 
-Status: **3D-APPROVED** R55b shown clip (author 2026-10-05: "Excellent, how about an uppercut attack?", [author_approval.json](author_approval.json)); not installed. **PROPOSED R55c** (Claude, 2026-10-07): the same arm motion with the cape re-solved by the R56f recipe, author review pending.
+Status: **3D-APPROVED** R55b shown clip (author 2026-10-05: "Excellent, how about an uppercut attack?", [author_approval.json](author_approval.json)); retained baseline, not installed. **REVISE R55c**, author feedback 2026-10-07: the cape looks as though its physics were removed. See [cape feedback and cache audit](R55C_CAPE_FEEDBACK_2026-10-07.md). Do not replace R55b with R55c.
 
 Author direction (2026-10-05, after approving the R54 canter): "Ok, let's see a mace swing".
 
