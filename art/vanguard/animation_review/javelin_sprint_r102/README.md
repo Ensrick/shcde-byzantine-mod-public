@@ -41,7 +41,8 @@ Production material review uses the original sprite lighting through Cycles,
 20 phases per angle at 512x512. The compositor checks every decoded GIF phase
 and duration. Review timing is not verified native game timing.
 
-State: **PROPOSED**. Author review, native migration, sprite export and in-game
+State: **3D-APPROVED** for the displayed three-javelin complete sprint, author
+2026-10-07: "Excellent! Next?"; see `approval.json`. Native migration, sprite export and in-game
 acceptance remain separate. Reduced-count scenes are prepared copies, not
 separately visually approved complete actions. No installation or game launch.
 
@@ -49,4 +50,4 @@ Saved result: 81 half-frame samples, 79 protected mesh hashes, exact full R92
 curves/handles and original fingers, maximum mount matrix error below 0.00000024,
 minimum shaft clearance 0.06491 m, zero tested surface intersection frames.
 All 80 rendered phases inspected, GIF pixels and durations verified. See
-`media_review.json`. Four-angle preview ready; author approval pending.
+`media_review.json`. Four-angle preview checked; author approved the three displayed views.
