@@ -20,8 +20,8 @@ The old R8 queue in README.md is historical, not the remaining-work authority.
 | Celebrate | Reuses idle loop A natively | Separate R33/R70/R71 cheer attempts not approved | Separate cheer is an author-requested feature, not an additional native sprite requirement; resolve source/routing before review |
 | Javelin throw | 1496–1751; release phase 20 | R84 throw and R85 shield wrist/spares approved | Native phase/release mapping and count-kit export checks |
 | Arrow death | 1752–1943 | R95 sword kit, R96 blood and R97 3-javelin kit approved 2026-10-05 | 2- and 1-javelin kits if wanted; native export and in-game QA. Existing game sounds retained |
-| Backward death without arrow; the disease death is the melee death without the blood splatter (author 2026-10-06) | 1944–2135 | Legacy export exists; R98 sword kit approved 2026-10-06 (Hoplite R4 precedent: R4 fills both non-arrow blocks) | R99 3-javelin kit PROPOSED; disease variant without blood; native export and in-game QA; reuse existing game sounds |
-| Forward death | 2172–2363 | Legacy export exists; R98 sword kit approved 2026-10-06: knees-first melee death from the approved Hoplite R4, no pause at the knees, strapped shield | R99 3-javelin kit PROPOSED; native export and in-game QA; reuse existing game sounds |
+| Backward death without arrow; disease uses the melee death without blood (author 2026-10-06) | 1944–2135 | Corrected R98 sword and R99 3-javelin melee deaths 3D-approved 2026-10-07 | R100 blood-free sword-kit disease preview PROPOSED; javelin disease copy; native export and in-game QA; existing sounds |
+| Forward death | 2172–2363 | Corrected R98 sword and R99 3-javelin melee deaths 3D-approved 2026-10-07 | Native export and in-game QA; existing sounds |
 | Ladder-loss death, state 112 | 2364–2427 | Not needed | Author 2026-10-06: the game has no fall-from-ladder animation; leave the legacy block as is, no review or new work (DESIGN.md) |
 | Corpse fade | Holds last death image | Engine behavior | No new animation |
 
