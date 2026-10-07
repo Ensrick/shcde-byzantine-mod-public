@@ -203,3 +203,17 @@ part of this repository (`art/hoplite/gear/_source/`, ignored). Only our renders
 ## Voices
 
 The unit voice lines are made by the author with ElevenLabs (https://elevenlabs.io).
+
+## Landscape ground previews — verified Poly Haven sources
+
+| Source | Creator | Licence | Use |
+|---|---|---|---|
+| Landscape dirt | Charlotte Baglioni | CC0 1.0; https://polyhaven.com/license | Shared Mediterranean soil; https://polyhaven.com/a/dirt |
+| Landscape grass_medium_01 | Rico Cilliers; Rob Tuytel | CC0 1.0; https://polyhaven.com/license | Grass scatter; https://polyhaven.com/a/grass_medium_01 |
+| Landscape grass_medium_02 | Rico Cilliers | CC0 1.0; https://polyhaven.com/license | Grass scatter; https://polyhaven.com/a/grass_medium_02 |
+
+Per-file hashes, verification dates, intended uses and the original limestone
+generator are recorded in companion `shcde-landscape-themes/docs/assets/landscape_assets.json`.
+The legacy unidentified CGTrader stones are retained as unverified references;
+R13 uses original procedural stones instead. This preview does not distribute
+third-party source files or install a new terrain atlas.

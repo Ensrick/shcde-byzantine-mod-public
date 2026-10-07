@@ -1,6 +1,51 @@
 {
   "note": "Third-party models whose renders can appear in shipped sprites, keyed like the prepared gear files (art/<unit>/gear/_source/prepared/<key>.blend and its sidecar .json's key), which the identity renderer records per atlas in sources.json. build_release.ps1 fails when a packaged file (approved_art.json) contains a model that is missing here or not 'verified', when an atlas's recorded gear names a model its review did not list, or when the repo-root CREDITS.md shipped with the build lacks the model's credit: every string of each creditsRows entry must appear in one table row, and a model with a 'changes' heading needs that heading followed by at least one '- ' line. Record the evidence for a model's status in its note.",
   "models": {
+      "landscape_polyhaven_dirt": {
+          "title": "dirt (Poly Haven, landscape source)",
+          "licence": "CC0 1.0",
+          "status": "verified",
+          "prepared": [],
+          "creditsRows": [
+              [
+                  "Landscape dirt",
+                  "Charlotte Baglioni",
+                  "CC0 1.0"
+              ]
+          ],
+          "changes": null,
+          "note": "Landscape ground preview input; source https://polyhaven.com/a/dirt; licence https://polyhaven.com/license verified 2026-10-05. Exact blends and external map hashes in companion shcde-landscape-themes/docs/assets/landscape_assets.json. R13 retains original UV/PBR structure and adjusts shaders, geometry scatter and common lighting. No source asset or new native terrain atlas packaged by this preview."
+      },
+      "landscape_polyhaven_grass_medium_01": {
+          "title": "grass_medium_01 (Poly Haven, landscape source)",
+          "licence": "CC0 1.0",
+          "status": "verified",
+          "prepared": [],
+          "creditsRows": [
+              [
+                  "Landscape grass_medium_01",
+                  "Rico Cilliers; Rob Tuytel",
+                  "CC0 1.0"
+              ]
+          ],
+          "changes": null,
+          "note": "Landscape ground preview input; source https://polyhaven.com/a/grass_medium_01; licence https://polyhaven.com/license verified 2026-10-04. Exact blends and external map hashes in companion shcde-landscape-themes/docs/assets/landscape_assets.json. R13 retains original UV/PBR structure and adjusts shaders, geometry scatter and common lighting. No source asset or new native terrain atlas packaged by this preview."
+      },
+      "landscape_polyhaven_grass_medium_02": {
+          "title": "grass_medium_02 (Poly Haven, landscape source)",
+          "licence": "CC0 1.0",
+          "status": "verified",
+          "prepared": [],
+          "creditsRows": [
+              [
+                  "Landscape grass_medium_02",
+                  "Rico Cilliers",
+                  "CC0 1.0"
+              ]
+          ],
+          "changes": null,
+          "note": "Landscape ground preview input; source https://polyhaven.com/a/grass_medium_02; licence https://polyhaven.com/license verified 2026-10-04. Exact blends and external map hashes in companion shcde-landscape-themes/docs/assets/landscape_assets.json. R13 retains original UV/PBR structure and adjusts shaders, geometry scatter and common lighting. No source asset or new native terrain atlas packaged by this preview."
+      },
     "quaternius": {
       "title": "Quaternius CC0 packs (characters, animations, horse)",
       "licence": "CC0 1.0",
