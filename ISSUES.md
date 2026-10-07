@@ -76,6 +76,7 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 | I-02 | Icon Bearer nearby armor/support aura, costs, and exact-ID stats. | **Open** gameplay. |
 | F-01 | Fire Siphoner helmet/armor sheen, gloves, fire projectile, and complete art/team color. | **QA/open.** Current atlas is installed; projectile remap and final polish remain. |
 | F-02 | Fire Siphoner spray, clear line of sight, pitch/resource cost, damage, and risk. | **Open** gameplay. |
+| F-03 | Fire Siphoner attack sounds spam at every rapid melee damage interval, saturating the mix. | **Open / deferred; producer withdrawn in 0.1.49.** Remove all custom Siphoner attack sounds, with no replacement sound fix. Visual bash cadence is separate from melee DPS. [Failure, evidence, removal and process correction](runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md); install receipt controls deployment. |
 | L-01 | Lord atlas, gilded helmet/portrait, newer masked helmet, animation polish, and correct native-size scale. | **QA/staged.** One-page gilded atlas is installed; masked-helmet variant remains under development. |
 | L-02 | Ninth pregame Lord choice, Byzantine/Cathedral style, save/load persistence, and native choices unaffected. | **QA.** Config requires selecting the ninth tile; player and stock-lord trials remain. |
 | L-03 | Four Byzantine AI lords with appearance keys, distinct castles, personalities, troop choices, and difficulty. | **Open.** Art/selection framework exists, AI packages and AIVs do not. |

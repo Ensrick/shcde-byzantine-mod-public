@@ -72,11 +72,11 @@ internal static class FireStreamChecks
             "Fire stream: exact identity scale adjusts every sprite and both nozzle coordinates; flame travel also shorter");
         report(melee.Contains("unit.N0000005B = 1;") && melee.Contains("unit.r_AIState == 106 || unit.r_AIState == 107") &&
             melee.Contains("placement.IsLiveFireSiphoner(i + 1") &&
-            melee.Contains("target->r_CurrentHealth >= observed.Health") &&
-            melee.Contains("target->r_GlobalId != observed.VictimGlobal") &&
-            melee.Contains("target->r_CurrentTilePositionY, 185)") &&
-            melee.Contains("EventHookPhase.Pre") && melee.Contains("EventHookPhase.Post"),
-            "Fire Siphoner: faster complete native melee phases; mace accents only after verified exact-unit HP loss");
+            !melee.Contains("OnUnitTakeMeleeDamage") && !melee.Contains("OnMelee") &&
+            !melee.Contains("SoundDelegate") && !melee.Contains("GetDelegateForFunctionPointer") &&
+            !melee.Contains("soundManager") && !melee.Contains("sound("),
+            "Fire Siphoner: exact visual cadence retained; custom attack sound producer and damage subscriptions removed");
+
         string combat = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerCombat.cs"));
         string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
         string range = File.ReadAllText(Path.Combine(units, "src", "FireSiphonerRange.cs"));

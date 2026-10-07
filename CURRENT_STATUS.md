@@ -1,14 +1,26 @@
 # Byzantine mod: current in-game status
 
-## Latest scoped update — Fire Siphoner, 2026-10-07
+## Fire Siphoner attack audio removal — 2026-10-07
+
+**Prepared: ByzantineUnits 0.1.49; installation receipt controls deployment.**
+The author rejects the per-damage-interval cacophony. The custom attack-sound
+producer, damage-event subscription, native sound binding and hit/kill playback
+are removed completely. Only the previously requested visual bash cadence remains;
+its timing does not change melee DPS. No replacement sound fix is attempted.
+Issue [F-03](runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md) records the repeated
+failure, existing swap-only policy, mistaken hurt-sound/damage interpretation,
+and entry-point process correction. Sentinel 0.1.48 work and all other installed
+art, audio, voices, configs, flame mechanics and unit sizing are preserved.
+
+## Previous scoped update — Fire Siphoner, 2026-10-07
 
 **Installed: ByzantineUnits 0.1.46**, source `51fa88ee`, at 13:33 America/Chicago.
 Exact Siphoners draw 10% smaller in every pose/shadow, with matching nozzle offsets;
 flame range is 10.5 tiles instead of 14. A zero native fire-table result no longer
 prevents the scoped direct-contact override. Logs now measure actual HP removed.
 Both complete native melee bashes advance in two updates per phase, approximately
-1.5 times faster against units, with native macebasic accents on confirmed hits
-and kills. 90% fire resistance and half-frequency ground ignition are retained.
+1.5 times faster visually. This does **not** increase melee DPS. The macebasic
+accents from this release were rejected as sound spam and withdrawn in 0.1.49. 90% fire resistance and half-frequency ground ignition are retained.
 
 398 offline checks, zero-warning builds, 11 isolated native burn/cadence cases,
 and preservation of 702 unrelated compiled methods/148 type layouts passed.

@@ -1,4 +1,10 @@
-# Fire Siphoner: size, direct damage and melee test (0.1.46)
+# Fire Siphoner: attack audio withdrawn (0.1.49)
+
+The author rejected the added hit/kill sounds as rapid sound spam. All custom
+Siphoner attack-sound production is removed in 0.1.49; no replacement sound fix
+is authorized. See [issue F-03](FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md) and its scoped
+installation receipt. The 0.1.46 gameplay/size changes below are retained.
+The earlier claim that faster bash animation raises melee DPS is retracted.
 
 2026-10-07 correction: the author reports that only ground fires hurt enemies.
 The scoped contact override now runs even when the native type table gives zero
@@ -14,16 +20,15 @@ whole-tile target search uses 11 and the exact contact check stops at 84 fine un
 Visual particle travel also drops 25%.
 
 Melee states 106/107 use two updates per native phase rather than three (four
-for the former building attack). All native phases/contact beats and both bash
-animations remain. Enemy melee is approximately **1.5 times faster and more
-frequent**. Confirmed exact-unit melee HP loss queues native **macebasic_01..03
-(sound group 185)** at the victim's tile, for both hits and kills. Ordinary Fire
-Throwers and native victim death voices remain unchanged.
+for the former building attack). All native animation phases and both bash
+animations remain. Visible bashes loop approximately **1.5 times faster**; this
+does not change native melee DPS. The added per-HP-loss mace sound producer
+was rejected and removed completely in 0.1.49. Native audio and voices remain.
 
 **Team trousers are prepared, not installed:** see
 [the 3D review](../../art/fire_siphoner/trousers_scale_r1/README.md).
 The author must review the red/blue material previews before sprite export.
-Version 0.1.46 deliberately retains the currently installed atlas.
+Version 0.1.49 deliberately retains the currently installed atlas.
 
 Author direction: a steady stream while attacking, with half the previous ground
 ignition opportunities per unit of game time, regardless of emission rate.
@@ -88,8 +93,9 @@ continuous pose behavior still require the author's in-game review.
    the Icon Bearer aura. Pause/unpause, save/load and leave the map: no stale fire
    damage or old visual emitter should remain.
 6. Force melee: compare both complete bashes with the prior build. They should
-   cycle faster and play a mace impact on damage, including a kill. Compare an
-   ordinary Fire Thrower to confirm its timing and sounds remain unchanged.
+   cycle faster visually without the added mace sound spam. Native melee damage
+   cadence is independent. Compare an ordinary Fire Thrower to confirm its
+   timing and sounds remain unchanged.
 7. Compare character height and shadows with other troops: 10% smaller in every
    action. Trousers retain the old color until the separate art review/export.
 
@@ -140,3 +146,12 @@ counter counted attempts and is not evidence of damage. New first-contact logs
 include actual HP loss and victim flags; `Fire Siphoner mace accents` counts
 confirmed hit/kill sound requests, not proof that the author heard them.
 Live acceptance is pending the author; packaging is not in-game acceptance.
+
+## Sound-removal release
+
+`install_fire_siphoner_audio_removal.ps1` builds the committed installed 0.1.48
+baseline plus only the committed removal class, matching version metadata and
+absence checks. It compares every unrelated compiled method/type with the actual
+installed DLL, preserves all installed art/audio/config, and replaces DLL/info
+only while the game is closed. It does not launch or close the game. The older
+0.1.46 installer above is historical, not the removal deployment route.

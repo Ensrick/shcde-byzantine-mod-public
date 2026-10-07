@@ -115,7 +115,7 @@ def run(dll, output):
     burn("native protected record is never bypassed", protected=True, expected=1000)
 
     # Same native elapsed > duration rule; keep all 32 phases, do not skip the
-    # phase-4 contact or either action's recovery while increasing loop rate.
+    # phase-four hurt-cue or either action's recovery while increasing loop rate.
     for duration, expected in ((2, 96), (1, 64)):
         last, phase, ticks, visited = 0, 0, 0, []
         while phase < 32:

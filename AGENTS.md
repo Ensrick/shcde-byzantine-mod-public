@@ -1,0 +1,55 @@
+# Instructions for agents working in this repository
+
+For art, model, equipment, pose, animation or sprite work, read
+[art/AGENTS.md](art/AGENTS.md) before editing. It routes you to the relevant
+modeling and animation procedures. Read the unit's latest notes and the user's
+current correction; historical plans do not override current direction.
+
+The user should be able to open a chat in this repository and describe the
+desired result in ordinary language. You identify the files, anatomy, references,
+constraints and verification steps. Do not require the user to read the guides,
+fill out a technical brief, name bones or choose solver parameters.
+
+For animation correction or authoring, start with
+[art/reference_workflow/RUNBOOK.md](art/reference_workflow/RUNBOOK.md) and run the
+workbench's `doctor`, action-specific `routes`, and local `sources` discovery.
+Use the actual installed source clips and implemented render/inspection tools.
+Resolve current appearance and action separately; a file called CURRENT can be
+limited to an old helmet change. Produce and inspect a complete candidate action,
+including recovery, before reporting the correction complete. Do not stop at a
+source list or instructions for the user to acquire/implement the animation.
+
+Use human-authored source assets and animations as quality references, with their
+provenance recorded. Existing AI work is not evidence that our methods succeed.
+Preserve it as a checkpoint where needed, while evaluating its quality independently.
+Never describe a proposed tool, a numerical check, or limited past approval as proof
+that a complete model or animation is correct.
+
+Other chats may be working in this checkout. Inspect current changes, keep edits
+scoped, and preserve unrelated work. Do not launch the game or control the desktop
+without the user's explicit request; Blender work is headless by default.
+
+Game testing preference (user, 2026-10-03): use programmatic tests that do not
+interfere with the user's work. Offline source checks, isolated native-code
+harnesses and reading existing logs are appropriate. If live testing cannot run
+without taking focus, sending game/desktop input, or otherwise disrupting the
+user, leave in-game testing to the user and wait for their results. Do not keep
+asking to launch or take control as a substitute. The earlier one-time permission
+to launch and test the Garrison was withdrawn after computer use was stopped;
+it is not continuing authorization. A later explicit user request can change
+this preference. Keep live acceptance marked pending until actual results exist.
+
+These art procedures do not authorize unrelated runtime or deployment changes.
+
+Combat-audio prerequisite (user rejection, 2026-10-07): read
+`runtime/combat-audio/README.md` and
+`runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md` before any attack-SFX work,
+including audio embedded in another gameplay plugin. Melee damage events are
+rapid simulation updates, not audible strikes. Do not play or enqueue an impact
+per HP-loss callback. The existing design swaps a native sound request and
+forwards it exactly once; passing identity/HP tests does not establish safe
+audio cadence. Read native callees before attributing damage to an animation
+phase: FUN_180196D30 is hurt audio, not damage. Animation timing and melee DPS
+are separate. Fire Siphoner custom attack sounds are withdrawn; leave them
+absent until the user explicitly reopens the issue. Do not substitute a cooldown,
+random gate, kill-only cue or another sound implementation for that removal.
