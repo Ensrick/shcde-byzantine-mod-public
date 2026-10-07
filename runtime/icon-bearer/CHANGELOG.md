@@ -2,6 +2,9 @@
 
 ## 0.1.2 (2026-10-07)
 
+- INSTALLED at 18:48 Chicago from 2bd8453bd8. Both previous live versions
+  remain FAILED. This corrected version has not yet received an author verdict.
+
 - Correct the confirmed 0.1.1 activation blocker: its production attack loader
   depended on `System.Runtime.Serialization`, absent from the game's Mono
   profile. Use the repository's existing managed JSON parser instead; no new

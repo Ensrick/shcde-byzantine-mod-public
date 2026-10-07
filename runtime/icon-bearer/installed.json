@@ -1,11 +1,11 @@
 {
   "schema": "byzantine-icon-bearer-controller/1",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "state": "INSTALLED",
-  "sourceCommit": "d414e3b9e4414ed5773196752e9ace76bbd4c28a",
-  "installed": "2026-10-07T17:36:50.6165726-05:00",
+  "sourceCommit": "2bd8453bd8172e1b0c19ac7cad793e598c842a38",
+  "installed": "2026-10-07T18:48:27.3949777-05:00",
   "target": "BepInEx/plugins/ByzantineIconBearerController",
-  "backup": "runtime/icon-bearer/backups/20261007-173649-controller",
+  "backup": "runtime/icon-bearer/backups/20261007-184826-controller",
   "hadPrevious": true,
   "ownerDllSha256": "A4289025483D1566E725F9FB2E9A06058FC707AC172A5E4558EF78F8D55B140D",
   "approvedSceneSha256": {
@@ -15,11 +15,11 @@
   "files": [
     {
       "name": "ByzantineIconBearerController.dll",
-      "sha256": "D6BF25946111DC2319E7655DFCE4C0E8CA856ED7EF459675700861238231118E"
+      "sha256": "99C8833D5EEE9B13858F77D2A890E28C572CA943F8E14DE3A7A1485092A38EF8"
     },
     {
       "name": "info.json",
-      "sha256": "BD663194E5947B919DE375D1A80E167227B4B369A79DBD5CC4B819E55F2F45AC"
+      "sha256": "51A09AEFA97E553D143B6F44B76351C0A1E0D129A6B12957F571808147A30B8A"
     },
     {
       "name": "attacks/sources.json",
@@ -43,8 +43,11 @@
     }
   ],
   "nativeChecks": "passed; actual native acquisition, FSM, ordinary-Healer passthrough and detach",
-  "startupChecks": "passed; production Awake, dependency replay, destroyed Unity owner, identity adapter, persistent driver, actual sprite/material assignment, delayed and failed startup",
+  "startupChecks": "passed; production Awake, dependency replay, destroyed Unity owner, identity adapter, persistent driver, complete production AttackArt manifest/hash/texture/material/sprite loader, actual renderer assignment, delayed and failed startup",
+  "dependencyChecks": "passed; compiled controller direct references resolve with matching identity from active installed game/core/extender directories, no SDK/GAC fallback or System.Runtime.Serialization",
+  "installedMonoChecks": "passed; complete production managed startup and art loader run in isolated process using game embedded Mono and installed managed profile; Unity hosting and native hook are controlled doubles",
   "baselineRegression": "failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds",
+  "serializationRegression": "failed 0.1.1 actual loader RED (exact FileNotFoundException/exit17) in installed Mono; candidate same atlas GREEN",
   "auditChecks": "passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence",
   "review": "runtime/icon-bearer/INCIDENT_2026-10-07.md; formal self-audit; live verification pending",
   "diagnostics": "IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true",
