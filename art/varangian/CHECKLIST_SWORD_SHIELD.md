@@ -2,11 +2,11 @@
 
 One-handed sword, round shield held on the left arm. Required set and column meanings:
 [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md). Verdicts: [review/REVIEW_GATE.md](review/REVIEW_GATE.md)
-and ISSUES.md R-03 to R-07. Updated 2026-10-06.
+and ISSUES.md R-03 to R-07. Updated 2026-10-07.
 
 | # | Animation | In game now | Current-model 3D review | State | Next | Verified in game |
 |---|---|---|---|---|---|---|
-| 1 | Walk | B3 placeholder walk | Walk R2: shared one-handed body motion on the approved rest look with natural legs and boots, sword carried clear of the leg, native Cloth cloak ([review/onehand_walk_r2](review/onehand_walk_r2/README.md)); R1 superseded | PROPOSED 2026-10-06; author review pending | Your verdict on R2 | [ ] |
+| 1 | Walk | B3 placeholder walk | Walk R2: shared one-handed body motion on the approved rest look with natural legs and boots, sword carried clear of the leg, native Cloth cloak ([review/onehand_walk_r2](review/onehand_walk_r2/README.md)); R1 superseded | Motion liked 2026-10-07: "Sword and axe walk look good"; shield too close to the chest, and on the space preview "tilted too inward on the topside" | Shield space with the top tilted outward, applied to both walks | [ ] |
 | 2 | Idle | B3 guard with breathing | Relaxed rest pose, round 3 (outward elbow, lower shield) | Pose 3D-APPROVED 2026-09-29; its motion clips' underhand sword grip was rejected (round 4), the overhand-grip candidate awaits your verdict; upright alert idle candidate also awaits your verdict | Verdicts on the overhand grip and the alert idle | [ ] |
 | 3 | Melee 1, overhead chop | B3 sword cut | none | not started | Author on the current model | [ ] |
 | 4 | Melee 2 | B3 sword lunge | none | not started | Author on the current model | [ ] |

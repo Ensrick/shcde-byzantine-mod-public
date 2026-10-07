@@ -2,11 +2,11 @@
 
 One-handed axe, round shield held on the left arm; shares body motion with the sword variant
 where noted. Required set and column meanings: [ANIMATION_CHECKLIST.md](ANIMATION_CHECKLIST.md).
-Verdicts: [review/REVIEW_GATE.md](review/REVIEW_GATE.md) and ISSUES.md R-04 to R-07. Updated 2026-10-06.
+Verdicts: [review/REVIEW_GATE.md](review/REVIEW_GATE.md) and ISSUES.md R-04 to R-07. Updated 2026-10-07.
 
 | # | Animation | In game now | Current-model 3D review | State | Next | Verified in game |
 |---|---|---|---|---|---|---|
-| 1 | Walk | B3 placeholder walk | Walk R2: shared one-handed body motion on the approved rest look with natural legs and boots, axe carried clear of the leg, native Cloth cloak ([review/onehand_walk_r2](review/onehand_walk_r2/README.md)); R1 superseded | PROPOSED 2026-10-06; author review pending | Your verdict on R2 | [ ] |
+| 1 | Walk | B3 placeholder walk | Walk R2: shared one-handed body motion on the approved rest look with natural legs and boots, axe carried clear of the leg, native Cloth cloak ([review/onehand_walk_r2](review/onehand_walk_r2/README.md)); R1 superseded | Motion liked 2026-10-07: "Sword and axe walk look good"; shield too close to the chest, and on the space preview "tilted too inward on the topside" | Shield space with the top tilted outward, applied to both walks | [ ] |
 | 2 | Idle | B3 guard with breathing | Relaxed rest in the shared stance with the outward-facing blade; weapon-inspection idle r9 | Rest pose and blade facing 3D-APPROVED; inspection idle r9 3D-APPROVED 2026-09-29: "That's much better, you fixed both"; upright alert idle candidate awaits your verdict | Verdict on the alert idle | [ ] |
 | 3 | Melee 1, overhead chop | B3 hand-axe chop | none | not started | Author on the current model | [ ] |
 | 4 | Melee 2 | B3 hand-axe cut | none | not started | Author on the current model | [ ] |
