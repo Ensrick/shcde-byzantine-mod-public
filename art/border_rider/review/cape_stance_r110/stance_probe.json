@@ -1,0 +1,70 @@
+{
+  "0": {
+    "failures": [
+      "elbow_body"
+    ],
+    "elbow_contacts": {
+      "l": {
+        "elbow_triangles": 239,
+        "torso_triangles": 936,
+        "elbow_torso_pairs": 0,
+        "elbow_center_signed_distance_m": 0.12312394380569458,
+        "nearest_face_signed_distance_m": 0.12312394380569458,
+        "torso_hull_planes": 476,
+        "elbow_hull_plane_separation_m": 0.11766340269241482,
+        "elbow_capsule_clearance_m": 0.06766340269241482
+      },
+      "r": {
+        "elbow_triangles": 245,
+        "torso_triangles": 936,
+        "elbow_torso_pairs": 17,
+        "elbow_center_signed_distance_m": 0.04885222017765045,
+        "nearest_face_signed_distance_m": 0.04885222017765045,
+        "torso_hull_planes": 476,
+        "elbow_hull_plane_separation_m": 0.04867077886592597,
+        "elbow_capsule_clearance_m": -0.001329221134074035
+      }
+    },
+    "shield_contacts": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 224,
+      "horse": 0
+    }
+  },
+  "16": {
+    "failures": [
+      "elbow_body"
+    ],
+    "elbow_contacts": {
+      "l": {
+        "elbow_triangles": 239,
+        "torso_triangles": 936,
+        "elbow_torso_pairs": 0,
+        "elbow_center_signed_distance_m": 0.12312399595975876,
+        "nearest_face_signed_distance_m": 0.12312399595975876,
+        "torso_hull_planes": 476,
+        "elbow_hull_plane_separation_m": 0.11766341456677765,
+        "elbow_capsule_clearance_m": 0.06766341456677764
+      },
+      "r": {
+        "elbow_triangles": 245,
+        "torso_triangles": 936,
+        "elbow_torso_pairs": 17,
+        "elbow_center_signed_distance_m": 0.04885217919945717,
+        "nearest_face_signed_distance_m": 0.04885217919945717,
+        "torso_hull_planes": 476,
+        "elbow_hull_plane_separation_m": 0.048670806689187884,
+        "elbow_capsule_clearance_m": -0.0013291933108121184
+      }
+    },
+    "shield_contacts": {
+      "bow": 0,
+      "string": 0,
+      "arrow": 0,
+      "torso": 224,
+      "horse": 0
+    }
+  }
+}
