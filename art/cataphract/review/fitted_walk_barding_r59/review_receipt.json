@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-07",
+  "state": "PROPOSED, author review pending",
+  "shown_assembly": "steel, mace, small round white floral shield, Black horse",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\fitted_walk_barding_r59\\Cataphract_Walk_R59_Preview.blend",
+  "scene_sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74",
+  "armor_loop_sha256": "8429b02e8a7ba7f9bec0f7bc7855ede82c0f2029a5d320792eebb659f8a9e14b",
+  "cape_and_original_plume_cache_sha256": "d92233ece1cb79a35586fe5a9790910b89052ee5de77bd717362dbbe9bb2717c",
+  "native_armor_window": {
+    "cycle": 4,
+    "start_frame": 129,
+    "seams_mm": {
+      "Cataphract_R6_Front_Quarter_Armor": 16.225027084350586,
+      "Cataphract_R7_Hind_Quarter_Armor": 19.983566284179688
+    }
+  },
+  "cape_processing": {
+    "method": "128-frame physical wind response; explicit half-cosine seam closure, followed by 12 cape cyclic binomial passes on deviations from the repeated 32-frame gait response. That stride-phase mean is preserved exactly; no projection, clamp or amplitude multiplier. Gain remains 1.0; root locations follow exact native carry. Approved R52 plume copied exactly unchanged. No collision pushout.",
+    "surfaces": {
+      "Cataphract_Native_Cloth_Cloak_R1": {
+        "native_seam_mm": 70.85775637526925,
+        "native_root_error_mm": 1.862645149230957e-06,
+        "smoothing_displacement_max_mm": 63.452623949882366,
+        "native_closed_motion": {
+          "step_rms_mm": 15.750195286382294,
+          "second_difference_rms_mm": 24.650846607234747,
+          "maximum_vertex_range_mm": 233.1845867644704
+        },
+        "smoothed_motion": {
+          "step_rms_mm": 9.224491014876659,
+          "second_difference_rms_mm": 12.471798661824083,
+          "maximum_vertex_range_mm": 186.207646482291
+        },
+        "excursion_gain": 1.0,
+        "cyclic_binomial_passes": 12,
+        "protected_roots": 15,
+        "preserved_stride_phase_mean": true
+      }
+    },
+    "raw_sha256": "e4fa8f79bd65511ae6c4956fc3b5c044cbb45c231be12f9d1b7b40256f4f08a9",
+    "loop_sha256": "d92233ece1cb79a35586fe5a9790910b89052ee5de77bd717362dbbe9bb2717c"
+  },
+  "gate": {
+    "status": "PASS for stated coverage",
+    "errors": [],
+    "leg_samples": 33,
+    "cape_samples": 128,
+    "native_guard_samples": 129,
+    "protected_geometry_samples": 129,
+    "original_plume_exact": true,
+    "fit_heuristics": {
+      "R6": {
+        "max_mm": 34.35323844235166,
+        "limit_mm": 46,
+        "pass": true
+      },
+      "R7": {
+        "max_mm": 44.09850880305115,
+        "limit_mm": 46,
+        "pass": true
+      }
+    },
+    "limits": "Integer source samples and listed surfaces only. Fitting distance is an independent heuristic retained without threshold relaxation; author inspection required. Not all-body/subframe proof, all variants or runtime."
+  },
+  "media": {
+    "quarter": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/fitted_walk_barding_r59/review/walk_quarter_r59.gif",
+      "sha256": "a3b0fae24d7b1a5724cbbc7a58808b8aa7734f4125c0ae89d2e1b0a8a41798d9",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        600,
+        600
+      ]
+    },
+    "flank": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/fitted_walk_barding_r59/review/walk_flank_r59.gif",
+      "sha256": "3531b6d33f18f302b8715931c8cf8e8b20c6f7a81c7737e968a8290448fb1c30",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        600,
+        600
+      ]
+    }
+  },
+  "production_render_count": 128,
+  "production_render_source_sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74",
+  "protected_visible_objects": 33,
+  "protected_geometry_and_pose_samples": 129,
+  "protected_changes": [],
+  "armor_analysis_reuse": {
+    "original_analysis": "D:/CodexScratch/shcde-byzantine-mod/cataphract/fitted_walk_barding_r59/rejected_cape_filter/verify_walk_candidate.json",
+    "exact_arrays_equal": 17,
+    "current_dump_sha256": "4a2c997558e522efe2666b2ee72c524413e592e51d6ba4a68e6015b9d979966f",
+    "note": "All horse, armor, head armor, edge and triangle/anatomical arrays match independently checked prior input exactly. New cape results and native guard checks come from reopened candidate."
+  },
+  "review_limits": "Author movement/style verdict pending; actual integer samples and shown equipment only, not subframes/all variants/canter/melee/sprite export/runtime. Complete timeline sheets and critical PNG neighborhoods must be visually inspected before presentation.",
+  "deployed": false
+}

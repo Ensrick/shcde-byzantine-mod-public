@@ -1,0 +1,37 @@
+{
+  "rule": "Smallest maximum seam of cycles 4..6; same 60 mm gate; subsequent rendered geometry checks remain required",
+  "windows": [
+    {
+      "cycle": 4,
+      "start_frame": 129,
+      "seams_mm": {
+        "Cataphract_R6_Front_Quarter_Armor": 16.225027084350586,
+        "Cataphract_R7_Hind_Quarter_Armor": 19.983566284179688
+      }
+    },
+    {
+      "cycle": 5,
+      "start_frame": 161,
+      "seams_mm": {
+        "Cataphract_R6_Front_Quarter_Armor": 14.125720977783203,
+        "Cataphract_R7_Hind_Quarter_Armor": 57.445762634277344
+      }
+    },
+    {
+      "cycle": 6,
+      "start_frame": 193,
+      "seams_mm": {
+        "Cataphract_R6_Front_Quarter_Armor": 14.699934005737305,
+        "Cataphract_R7_Hind_Quarter_Armor": 71.85983276367188
+      }
+    }
+  ],
+  "selected": {
+    "cycle": 4,
+    "start_frame": 129,
+    "seams_mm": {
+      "Cataphract_R6_Front_Quarter_Armor": 16.225027084350586,
+      "Cataphract_R7_Hind_Quarter_Armor": 19.983566284179688
+    }
+  }
+}

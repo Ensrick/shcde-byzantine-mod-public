@@ -1,0 +1,656 @@
+{
+ "shrink_factor": 0.96875,
+ "method": "(numpy; the build step verifies the result on the real evaluated R9 in Blender):\n  1. Rendered R9 (SIMPLE subdivision + 5 mm centred shell, probe_<gait>.npz) is tested against the horse at all 32\n     phases of each gait (generalized winding number per horse shell > 0.5 = inside); depth = distance to the skin.\n  2. Each rendered point is assigned to its nearest R9 base vertex (same phase). needed_i = deepest point + MARGIN.\n  3. needed is spread smoothly with a compact bump of radius RADIUS in rest space:\n        o_i = max_j needed_j * (1 - (|x_i - x_j| / RADIUS)^2)^2      (so o_i >= needed_i, zero beyond RADIUS)\n  4. The displaced rendered points are predicted (point + o of its base vertex along the deformed base normal) and\n     re-tested; vertices still inside get their needed raised by the remaining depth + MARGIN; repeat to 0 inside.\n  5. The converged field is scaled down by the smallest common factor (bisection, 5 steps) that keeps 0 inside.",
+ "margin_m": 0.002,
+ "radius_m": 0.04,
+ "outward_normal_fraction_near_horse": 0.9397331037451572,
+ "before": {
+  "canter": {
+   "phases_with_inside": 32,
+   "inside_points_max": 1473,
+   "max_depth_mm": 22.925764382201663,
+   "worst_phase": 27,
+   "per_phase": [
+    {
+     "phase": 0,
+     "inside": 696,
+     "max_depth_mm": 12.991654480390341
+    },
+    {
+     "phase": 1,
+     "inside": 678,
+     "max_depth_mm": 12.771402151202462
+    },
+    {
+     "phase": 2,
+     "inside": 657,
+     "max_depth_mm": 12.431892897555137
+    },
+    {
+     "phase": 3,
+     "inside": 616,
+     "max_depth_mm": 11.98426293785817
+    },
+    {
+     "phase": 4,
+     "inside": 563,
+     "max_depth_mm": 11.453561375585323
+    },
+    {
+     "phase": 5,
+     "inside": 548,
+     "max_depth_mm": 10.873314445470136
+    },
+    {
+     "phase": 6,
+     "inside": 519,
+     "max_depth_mm": 10.279603567505808
+    },
+    {
+     "phase": 7,
+     "inside": 479,
+     "max_depth_mm": 9.719627278728767
+    },
+    {
+     "phase": 8,
+     "inside": 426,
+     "max_depth_mm": 9.110818518586983
+    },
+    {
+     "phase": 9,
+     "inside": 392,
+     "max_depth_mm": 8.258520516311044
+    },
+    {
+     "phase": 10,
+     "inside": 313,
+     "max_depth_mm": 7.304459324047683
+    },
+    {
+     "phase": 11,
+     "inside": 249,
+     "max_depth_mm": 6.510047085189178
+    },
+    {
+     "phase": 12,
+     "inside": 234,
+     "max_depth_mm": 6.068187061699199
+    },
+    {
+     "phase": 13,
+     "inside": 233,
+     "max_depth_mm": 6.016313976356693
+    },
+    {
+     "phase": 14,
+     "inside": 242,
+     "max_depth_mm": 6.292098189585481
+    },
+    {
+     "phase": 15,
+     "inside": 270,
+     "max_depth_mm": 6.890847652848183
+    },
+    {
+     "phase": 16,
+     "inside": 357,
+     "max_depth_mm": 7.81692703199866
+    },
+    {
+     "phase": 17,
+     "inside": 425,
+     "max_depth_mm": 9.059308102935528
+    },
+    {
+     "phase": 18,
+     "inside": 539,
+     "max_depth_mm": 10.614979367261846
+    },
+    {
+     "phase": 19,
+     "inside": 664,
+     "max_depth_mm": 12.467495216767531
+    },
+    {
+     "phase": 20,
+     "inside": 795,
+     "max_depth_mm": 11.738433726570452
+    },
+    {
+     "phase": 21,
+     "inside": 984,
+     "max_depth_mm": 16.449329766103556
+    },
+    {
+     "phase": 22,
+     "inside": 1112,
+     "max_depth_mm": 18.329895739175427
+    },
+    {
+     "phase": 23,
+     "inside": 1268,
+     "max_depth_mm": 19.9814684768701
+    },
+    {
+     "phase": 24,
+     "inside": 1380,
+     "max_depth_mm": 21.314603580449763
+    },
+    {
+     "phase": 25,
+     "inside": 1421,
+     "max_depth_mm": 22.271343002700974
+    },
+    {
+     "phase": 26,
+     "inside": 1462,
+     "max_depth_mm": 22.823197641210662
+    },
+    {
+     "phase": 27,
+     "inside": 1473,
+     "max_depth_mm": 22.925764382201663
+    },
+    {
+     "phase": 28,
+     "inside": 1338,
+     "max_depth_mm": 20.63118255156801
+    },
+    {
+     "phase": 29,
+     "inside": 975,
+     "max_depth_mm": 16.26865641979948
+    },
+    {
+     "phase": 30,
+     "inside": 724,
+     "max_depth_mm": 13.382317505005888
+    },
+    {
+     "phase": 31,
+     "inside": 713,
+     "max_depth_mm": 13.100528361020798
+    }
+   ]
+  },
+  "walk": {
+   "phases_with_inside": 0,
+   "inside_points_max": 0,
+   "max_depth_mm": 0.0,
+   "worst_phase": 0,
+   "per_phase": [
+    {
+     "phase": 0,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 1,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 2,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 3,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 4,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 5,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 6,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 7,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 8,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 9,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 10,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 11,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 12,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 13,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 14,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 15,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 16,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 17,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 18,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 19,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 20,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 21,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 22,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 23,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 24,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 25,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 26,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 27,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 28,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 29,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 30,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    },
+    {
+     "phase": 31,
+     "inside": 0,
+     "max_depth_mm": 0.0
+    }
+   ]
+  }
+ },
+ "offset": {
+  "base_vertices": 4838,
+  "raised_vertices": 631,
+  "max_mm": 35.65060304235611,
+  "mean_raised_mm": 10.474131657957534,
+  "raised_over_10mm": 283,
+  "raised_over_20mm": 103,
+  "directly_needed_vertices": 275
+ },
+ "iterations": [
+  {
+   "iteration": 0,
+   "inside_total": 22745,
+   "max_offset_mm": 0.0,
+   "per_gait_phase_inside": {
+    "canter": [
+     696,
+     678,
+     657,
+     616,
+     563,
+     548,
+     519,
+     479,
+     426,
+     392,
+     313,
+     249,
+     234,
+     233,
+     242,
+     270,
+     357,
+     425,
+     539,
+     664,
+     795,
+     984,
+     1112,
+     1268,
+     1380,
+     1421,
+     1462,
+     1473,
+     1338,
+     975,
+     724,
+     713
+    ],
+    "walk": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "iteration": 1,
+   "inside_total": 758,
+   "max_offset_mm": 24.925764382201663,
+   "per_gait_phase_inside": {
+    "canter": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     62,
+     84,
+     145,
+     192,
+     199,
+     69,
+     0,
+     0,
+     0
+    ],
+    "walk": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "iteration": 2,
+   "inside_total": 15,
+   "max_offset_mm": 33.479830666881234,
+   "per_gait_phase_inside": {
+    "canter": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     6,
+     6,
+     0,
+     0,
+     0,
+     0
+    ],
+    "walk": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "iteration": 3,
+   "inside_total": 0,
+   "max_offset_mm": 36.80062249533534,
+   "per_gait_phase_inside": {
+    "canter": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "walk": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

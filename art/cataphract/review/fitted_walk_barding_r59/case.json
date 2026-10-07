@@ -1,0 +1,26 @@
+{
+  "status": "IN PROGRESS, separate walking barding candidate; author review pending",
+  "request": "Next correction after R58 cape approval: fastened horse armor fitted, hanging panels physical; resolve saved R57 walk leg/cape contacts",
+  "protected": "Approved R52 walk rider/horse/body/grips/equipment/materials. R58 approved mace cape and all other original actions unchanged.",
+  "sources": {
+    "art/cataphract/review/rigid_barding_r57/common_r57.py": "ffdfc0c42ee7ce8d69719830e95fb05918a7790dab049e39b366a47c4f507f9b",
+    "art/cataphract/review/rigid_barding_r57/bake.py": "0a2f63a38be6ffb7054b9a967e6388f596356878216375f2d803c728e516e5cc",
+    "art/cataphract/review/rigid_barding_r57/close_loop.py": "4ef6c696729d64c9c26c41af5461cc68de7172e3beca335a748e254ee0bedf26",
+    "art/cataphract/review/rigid_barding_r57/build.py": "cb3a7190c462de5923704e6e70646181eeac30f0198ad2655be5aba35d8ed937",
+    "art/cataphract/review/rigid_barding_r57/verify.py": "3650cb9a6bc7aebec410507c0bf799a8869f321be31332eb2c205161c5d95f21",
+    "art/cataphract/review/rigid_barding_r57/analyze.py": "61a0621cede7ebd69431867abbd551d00d2b9c30fb9f6e7fb77c2f5df55817c4",
+    "art/cataphract/review/rigid_barding_r57/render.py": "89f55b264b04a278dd377c9d5e75dc692f624cf1ab6f912b14a77c77e476cd90",
+    "art/cataphract/review/rigid_barding_r57/rigid_partition.py": "3467eb5478966d93ad82d4001f901a34f0bf9c444000cefa189386f4812d6a32",
+    "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rigid_barding_r57\\partition_walk.npz": "31c6925560173d343d6115b8b3190aa0472590822d97407b752024c5547eb897",
+    "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rigid_barding_r57\\targets_walk.npz": "93c1b7383dde76a39ce0f9d6b7b6b61ba6c6771a0f5869f3370e61c418448834",
+    "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rigid_barding_r57\\poll_fix.npz": "e2c114551840282a78c7d2dd2f1036a923bd7a0f924d101abeb8d75b57eff59f",
+    "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rigid_barding_r57\\probe_walk.npz": "d1682b13b6ce501779f8d5ac599ff8213d303a758cc86f6bdc48303c3ff9ec9d",
+    "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\rigid_barding_r57\\probe_walk.json": "01b014415107df8a669e2f962f0196123e8d6629d35f7042bf2710958f2f020f",
+    "D:/CodexScratch/shcde-byzantine-mod/cataphract/rigid_barding_r57/targets_walk_rerun_check.npz": "b94b87df77f1b9e7c058ee5b5c2286caf1a48a98428068bbc4689453605116b5",
+    "art/cataphract/review/soft_cloth_r52/simulate.py": "22e0175720eeb65093c9ce7d5ee57fbfec0f9096571af62d8f46ca6ac636c155",
+    "art/cataphract/review/soft_cloth_r52/prepare_cache.py": "b37a66595300e0151f269240fd595777343d35bb4e6019992ca2ba1b009b372c"
+  },
+  "initial_changes": "Blender cloth object collision gap .018 -> .026 m; original sewn target/partition and armor cloth settings retained. Cape must be resimulated if armor changes.",
+  "target_input_audit": "target_input_audit.json: corrected archive with rigid metadata exactly matches targets_walk_baked coordinates. No guard weakened.",
+  "current_changes": "Armor collision gap .022m; rejected .026m trial retained. Same rigid/hanging target coordinates. Cape collision gap .040m and new native physical solve on fitted armor. Original walking plume/head armor unchanged."
+}

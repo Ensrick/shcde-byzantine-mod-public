@@ -1,0 +1,26 @@
+{
+  "method": "128-frame physical wind response; explicit half-cosine seam closure, followed by 12 cape cyclic binomial passes on deviations from the repeated 32-frame gait response. That stride-phase mean is preserved exactly; no projection, clamp or amplitude multiplier. Gain remains 1.0; root locations follow exact native carry. Approved R52 plume copied exactly unchanged. No collision pushout.",
+  "surfaces": {
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "native_seam_mm": 70.85775637526925,
+      "native_root_error_mm": 1.862645149230957e-06,
+      "smoothing_displacement_max_mm": 63.452623949882366,
+      "native_closed_motion": {
+        "step_rms_mm": 15.750195286382294,
+        "second_difference_rms_mm": 24.650846607234747,
+        "maximum_vertex_range_mm": 233.1845867644704
+      },
+      "smoothed_motion": {
+        "step_rms_mm": 9.224491014876659,
+        "second_difference_rms_mm": 12.471798661824083,
+        "maximum_vertex_range_mm": 186.207646482291
+      },
+      "excursion_gain": 1.0,
+      "cyclic_binomial_passes": 12,
+      "protected_roots": 15,
+      "preserved_stride_phase_mean": true
+    }
+  },
+  "raw_sha256": "e4fa8f79bd65511ae6c4956fc3b5c044cbb45c231be12f9d1b7b40256f4f08a9",
+  "loop_sha256": "d92233ece1cb79a35586fe5a9790910b89052ee5de77bd717362dbbe9bb2717c"
+}

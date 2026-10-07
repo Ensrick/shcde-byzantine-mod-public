@@ -1,0 +1,88 @@
+{
+ "pin_ramp_cycles": 0,
+ "gait": "walk",
+ "setup_scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\heavy_walk_r50\\Native_Physics_Setup_R50.blend",
+ "setup_sha256": "b9668c5ccddd892782891d219a2c153dd674a54a4191c409db8d0f4ab917c3e3",
+ "settle_cycles": 4,
+ "kept_frames": [
+  129,
+  161
+ ],
+ "extra_cycles_for_diagnosis": 2,
+ "partition_sha256": "31c6925560173d343d6115b8b3190aa0472590822d97407b752024c5547eb897",
+ "targets_sha256": "b94b87df77f1b9e7c058ee5b5c2286caf1a48a98428068bbc4689453605116b5",
+ "armor": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "setup_keys_vs_approved_input_m": 5.960464477539063e-08,
+   "vertices": 591,
+   "rigid_pinned": 99,
+   "hanging_goal_0.35": 492,
+   "target_change_rigid_mm_max": 161.75612479328998,
+   "target_change_hanging_mm_max": 5.108081330786531,
+   "settings": {
+    "mass_kg": 7.499999846331775,
+    "quality": 16,
+    "air_damping": 2.0,
+    "tension": 2500.0,
+    "compression": 2500.0,
+    "shear": 1500.0,
+    "bending": 80.0,
+    "tension_damping": 20.0,
+    "shear_damping": 20.0,
+    "bending_damping": 20.0,
+    "goal_friction": 8.0,
+    "pin_stiffness": 25.0,
+    "wind_weight": 0.029999999329447746,
+    "collision_quality": 8,
+    "collision_gap_m": 0.02199999988079071,
+    "self_collision": true,
+    "self_distance_m": 0.0020000000949949026,
+    "collision_collection": "R50_Horse_Collision"
+   },
+   "max_departure_from_targets_m": 0.06889056691739494,
+   "raw_seam_mm": 16.22502766495475,
+   "raw_seam_hanging_mm": 16.22502766495475,
+   "rigid_vs_rig_max_mm": 5.960046167707844e-05,
+   "max_frame_step_mm": 40.183921438596876
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "setup_keys_vs_approved_input_m": 5.960464477539063e-08,
+   "vertices": 3854,
+   "rigid_pinned": 2292,
+   "hanging_goal_0.35": 1562,
+   "target_change_rigid_mm_max": 169.08425565881188,
+   "target_change_hanging_mm_max": 19.01232471829517,
+   "settings": {
+    "mass_kg": 7.499999882886186,
+    "quality": 16,
+    "air_damping": 2.0,
+    "tension": 2500.0,
+    "compression": 2500.0,
+    "shear": 1500.0,
+    "bending": 80.0,
+    "tension_damping": 20.0,
+    "shear_damping": 20.0,
+    "bending_damping": 20.0,
+    "goal_friction": 8.0,
+    "pin_stiffness": 25.0,
+    "wind_weight": 0.029999999329447746,
+    "collision_quality": 8,
+    "collision_gap_m": 0.02199999988079071,
+    "self_collision": true,
+    "self_distance_m": 0.0020000000949949026,
+    "collision_collection": "R50_Horse_Collision"
+   },
+   "max_departure_from_targets_m": 0.24336675360005355,
+   "raw_seam_mm": 19.98356518484356,
+   "raw_seam_hanging_mm": 19.98356518484356,
+   "rigid_vs_rig_max_mm": 5.960383719916251e-05,
+   "max_frame_step_mm": 73.6453358780508
+  }
+ },
+ "cloth_switched_off": [
+  "Cataphract_Native_Cloth_Cloak_R1",
+  "R50_Physics_Cataphract_Native_Cloth_Cloak_R1",
+  "R50_Physics_Cataphract_Plume"
+ ],
+ "seconds": 212.7
+}

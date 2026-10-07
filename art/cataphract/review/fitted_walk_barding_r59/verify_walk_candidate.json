@@ -1,0 +1,1849 @@
+{
+ "summary": {
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\fitted_walk_barding_r59\\Cataphract_Walk_R59_Preview.blend",
+  "sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74",
+  "R6": {
+   "inside_rigid_points_all_phases": 0,
+   "inside_hanging_points_all_phases": 0,
+   "max_depth_rigid_mm": 0.0,
+   "max_depth_hanging_mm": 0.0,
+   "inside_on_limb_points": 0,
+   "phases_with_inside": [],
+   "min_clearance_rigid_mm": 23.42299888562671,
+   "lift_off_rigid_interior_max_mm": 34.35323844235166,
+   "lift_off_limit_mm": 46,
+   "lift_off_pass": true,
+   "leg_gate_triangle_pairs": 0
+  },
+  "R6_edges": {
+   "inside_points_all_phases": 0,
+   "max_depth_mm": 0.0
+  },
+  "R7": {
+   "inside_rigid_points_all_phases": 0,
+   "inside_hanging_points_all_phases": 0,
+   "max_depth_rigid_mm": 0.0,
+   "max_depth_hanging_mm": 0.0,
+   "inside_on_limb_points": 0,
+   "phases_with_inside": [],
+   "min_clearance_rigid_mm": 17.787131502374557,
+   "lift_off_rigid_interior_max_mm": 44.09850880305115,
+   "lift_off_limit_mm": 46,
+   "lift_off_pass": true,
+   "leg_gate_triangle_pairs": 0
+  },
+  "R7_edges": {
+   "inside_points_all_phases": 0,
+   "max_depth_mm": 0.0
+  },
+  "R8": {
+   "inside_points_all_phases": 0,
+   "phases_with_inside": [],
+   "max_depth_mm": 0.0,
+   "min_clearance_mm": 13.388192772795692,
+   "worst_phase": 0
+  },
+  "R9": {
+   "inside_points_all_phases": 0,
+   "phases_with_inside": [],
+   "max_depth_mm": 0.0,
+   "min_clearance_mm": 2.6767969715774425,
+   "worst_phase": 0
+  },
+  "feet_ball_to_tread_mm": {
+   "l": [
+    21.915598442374787,
+    21.915753751101764
+   ],
+   "r": [
+    21.91582478477713,
+    21.915977258927388
+   ]
+  },
+  "cape_vs_barding": {
+   "R6": {
+    "frames_with_triangle_pairs": 0,
+    "triangle_pairs_total": 0,
+    "frames_with_cape_under_lamellar_top": 0,
+    "max_under_mm": 0.0
+   },
+   "R7": {
+    "frames_with_triangle_pairs": 0,
+    "triangle_pairs_total": 0,
+    "frames_with_cape_under_lamellar_top": 0,
+    "max_under_mm": 0.0
+   },
+   "R6_edges": {
+    "frames_with_triangle_pairs": 0,
+    "triangle_pairs_total": 0,
+    "frames_with_cape_under_lamellar_top": 0,
+    "max_under_mm": 0.0
+   },
+   "R7_edges": {
+    "frames_with_triangle_pairs": 0,
+    "triangle_pairs_total": 0,
+    "frames_with_cape_under_lamellar_top": 0,
+    "max_under_mm": 0.0
+   }
+  },
+  "native_guard_failures_129_frames": 0,
+  "saved_barding_vs_loop_cache_max_m": 5.960464477539063e-08
+ },
+ "phases": [
+  {
+   "phase": 0,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.75381997799429,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.833956468685557,
+    "lift_rigid_interior_max_mm": 34.17237790239976,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.422796613983262,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.342546511299528,
+    "lift_rigid_interior_max_mm": 36.14086590809536,
+    "lift_rigid_interior_points": 16761
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.69018084681455
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 25.894579539965424
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.819103065385612
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6768547586709937
+   }
+  },
+  {
+   "phase": 1,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.718034557206483,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.858597114570443,
+    "lift_rigid_interior_max_mm": 34.1364465231182,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.706451642288645,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.46731594271106,
+    "lift_rigid_interior_max_mm": 36.20021457429028,
+    "lift_rigid_interior_points": 16763
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.559044050024106
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.650344200192766
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.817703245221685
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676962704962089
+   }
+  },
+  {
+   "phase": 2,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.672705865854297,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.845424537217703,
+    "lift_rigid_interior_max_mm": 34.13783347845632,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.973812311922014,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.094000350501226,
+    "lift_rigid_interior_max_mm": 35.861560898412854,
+    "lift_rigid_interior_points": 16765
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.68130224636066
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.27315767317631
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.561071377444419
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676905428317406
+   }
+  },
+  {
+   "phase": 3,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.58005349279941,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.722602587631975,
+    "lift_rigid_interior_max_mm": 34.14030805796248,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.730681903359887,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 18.730681903359887,
+    "lift_rigid_interior_max_mm": 38.28098837663649,
+    "lift_rigid_interior_points": 16761
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.212698447629993
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 15.684115192189093
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.800111232102683
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769746398225998
+   }
+  },
+  {
+   "phase": 4,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.47612660079268,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.609372632053766,
+    "lift_rigid_interior_max_mm": 34.15068085538786,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 17.787131502374557,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 17.787131502374557,
+    "lift_rigid_interior_max_mm": 38.5358400299658,
+    "lift_rigid_interior_points": 16760
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.70005045853416
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 12.423749858853071
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.782402282196664
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769340761348883
+   }
+  },
+  {
+   "phase": 5,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.384893144871956,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.54040770105987,
+    "lift_rigid_interior_max_mm": 34.16713677137141,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.097341762028424,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 19.097341762028424,
+    "lift_rigid_interior_max_mm": 38.52300291225076,
+    "lift_rigid_interior_points": 16746
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.180263618194473
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.30916618634284
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.440298557729966
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769246229476225
+   }
+  },
+  {
+   "phase": 6,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.38139139252727,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.526252233124048,
+    "lift_rigid_interior_max_mm": 34.17596468849506,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.702546255941282,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.654252984108492,
+    "lift_rigid_interior_max_mm": 37.51586898702995,
+    "lift_rigid_interior_points": 16742
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.096159549508926
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.295034775576188
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.130279303087475
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6770224097155775
+   }
+  },
+  {
+   "phase": 7,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.436167496943234,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.5465071374384,
+    "lift_rigid_interior_max_mm": 34.180964188493604,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.545933087434257,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.153098704626405,
+    "lift_rigid_interior_max_mm": 37.060099889916934,
+    "lift_rigid_interior_points": 16724
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.40252886069811
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.73589134098713
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 13.601667582709755
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769059067769403
+   }
+  },
+  {
+   "phase": 8,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.42299888562671,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.42299888562671,
+    "lift_rigid_interior_max_mm": 34.191083664423736,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.251158251013322,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.99234959384864,
+    "lift_rigid_interior_max_mm": 36.94282433665667,
+    "lift_rigid_interior_points": 16697
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.76347006389382
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.504943405292313
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 13.771846628349277
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6768850814116694
+   }
+  },
+  {
+   "phase": 9,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.42242030357731,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.670356661808686,
+    "lift_rigid_interior_max_mm": 34.21059593267879,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.18989855391742,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 22.667017266939634,
+    "lift_rigid_interior_max_mm": 37.38198456187414,
+    "lift_rigid_interior_points": 16707
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.43785448153425
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.907299669511453
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 13.388192772795692
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6768674386450275
+   }
+  },
+  {
+   "phase": 10,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.439589008499812,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.753671345500383,
+    "lift_rigid_interior_max_mm": 34.23528558284332,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 17.553509389200546,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 22.61001516415358,
+    "lift_rigid_interior_max_mm": 37.84990700479569,
+    "lift_rigid_interior_points": 16723
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.986021703540217
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 16.512308313469767
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.329143617326851
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769693309165583
+   }
+  },
+  {
+   "phase": 11,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.466838607526366,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.83171657860844,
+    "lift_rigid_interior_max_mm": 34.2554291552647,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.96048303549901,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 22.326311549435687,
+    "lift_rigid_interior_max_mm": 38.604506478434985,
+    "lift_rigid_interior_points": 16746
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.71492689381954
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 13.769446172958277
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.796543307180025
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6768028164005684
+   }
+  },
+  {
+   "phase": 12,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.517274025240777,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.888847834636564,
+    "lift_rigid_interior_max_mm": 34.26809348541526,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.74406226001773,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 22.33157236346857,
+    "lift_rigid_interior_max_mm": 38.73307125048725,
+    "lift_rigid_interior_points": 16751
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.58867527003361
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.55776130066647
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.566833446582924
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769219345319812
+   }
+  },
+  {
+   "phase": 13,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.572780785702722,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.928166188026285,
+    "lift_rigid_interior_max_mm": 34.29724360800027,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.28141296544462,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 22.228169045861126,
+    "lift_rigid_interior_max_mm": 38.25433083810557,
+    "lift_rigid_interior_points": 16758
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.99102779008758
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.42606190541096
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.831082975340724
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676920320624882
+   }
+  },
+  {
+   "phase": 14,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.587934964716684,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.938730780478632,
+    "lift_rigid_interior_max_mm": 34.32968662554718,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.068904239975286,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 22.147977578449158,
+    "lift_rigid_interior_max_mm": 38.69470526272364,
+    "lift_rigid_interior_points": 16757
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.047152179285522
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.9440955879655
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.851264891782243
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676845392287696
+   }
+  },
+  {
+   "phase": 15,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.637942027906615,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.942897828032198,
+    "lift_rigid_interior_max_mm": 34.34984699495563,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.928271000928135,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.928271000928135,
+    "lift_rigid_interior_max_mm": 41.30292687600267,
+    "lift_rigid_interior_points": 16756
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.121739134654142
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.07777114108045
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.86878025418483
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676950060144648
+   }
+  },
+  {
+   "phase": 16,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.621552244932374,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.944417399105596,
+    "lift_rigid_interior_max_mm": 34.35323844235166,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.54199112786442,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.54199112786442,
+    "lift_rigid_interior_max_mm": 41.14659881088671,
+    "lift_rigid_interior_points": 16754
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.244639319755493
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.689771414997466
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.883078935936188
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6767969715774425
+   }
+  },
+  {
+   "phase": 17,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.646056645186736,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.907057249751308,
+    "lift_rigid_interior_max_mm": 34.2988439799677,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.026874493459083,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 19.026874493459083,
+    "lift_rigid_interior_max_mm": 42.989256211682005,
+    "lift_rigid_interior_points": 16743
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.091987664303538
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.155285430044206
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.938632616314962
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769052970192333
+   }
+  },
+  {
+   "phase": 18,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.631474690772922,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.916143984826608,
+    "lift_rigid_interior_max_mm": 34.24083316023989,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.485180118773687,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 19.485180118773687,
+    "lift_rigid_interior_max_mm": 41.644008796102604,
+    "lift_rigid_interior_points": 16736
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.50143884905503
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.85913850091914
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.899804984846336
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676984792867788
+   }
+  },
+  {
+   "phase": 19,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.479093317943725,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.842688937470694,
+    "lift_rigid_interior_max_mm": 34.15685455924209,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.509209518919985,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 19.509209518919985,
+    "lift_rigid_interior_max_mm": 44.09850880305115,
+    "lift_rigid_interior_points": 16706
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.373274149066372
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.534216450699972
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.899843703385454
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676886900967608
+   }
+  },
+  {
+   "phase": 20,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.421254795739866,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.6888740838182,
+    "lift_rigid_interior_max_mm": 34.10872481996115,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 17.895733617638676,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 17.895733617638676,
+    "lift_rigid_interior_max_mm": 43.37596788203829,
+    "lift_rigid_interior_points": 16692
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.129213645474714
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.248224554994007
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.88398258070038
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676939498191292
+   }
+  },
+  {
+   "phase": 21,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.54079306512591,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.635807746983243,
+    "lift_rigid_interior_max_mm": 34.12620066527691,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 18.03183784422882,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 18.03183784422882,
+    "lift_rigid_interior_max_mm": 43.04380434899748,
+    "lift_rigid_interior_points": 16684
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.2539822289861
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 17.92888239346099
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.836149541503552
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6770220469823665
+   }
+  },
+  {
+   "phase": 22,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.624019075985924,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.624019075985924,
+    "lift_rigid_interior_max_mm": 34.14540307052671,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.50602182213181,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 19.50602182213181,
+    "lift_rigid_interior_max_mm": 42.8657549784615,
+    "lift_rigid_interior_points": 16706
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 25.099426384652148
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 16.47356613814481
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.81294442389613
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769202222971535
+   }
+  },
+  {
+   "phase": 23,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.57475378101177,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.57475378101177,
+    "lift_rigid_interior_max_mm": 34.16562250274441,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.590167823533005,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.590167823533005,
+    "lift_rigid_interior_max_mm": 43.305314371252685,
+    "lift_rigid_interior_points": 16711
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.540871239626217
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.91247911941657
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.777452432884814
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676946775220388
+   }
+  },
+  {
+   "phase": 24,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.545785532366413,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.545785532366413,
+    "lift_rigid_interior_max_mm": 34.18366389986062,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.28029459496193,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.76001017869018,
+    "lift_rigid_interior_max_mm": 42.34586093323693,
+    "lift_rigid_interior_points": 16706
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.02522757528387
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.287185196172226
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.725256972899677
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6768624728659276
+   }
+  },
+  {
+   "phase": 25,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.552197740044587,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.552197740044587,
+    "lift_rigid_interior_max_mm": 34.19709146362063,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.296964122006585,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.829775021557495,
+    "lift_rigid_interior_max_mm": 42.04041247729818,
+    "lift_rigid_interior_points": 16713
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.54148319218385
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 15.245772146092888
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.726672211364908
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676984874871383
+   }
+  },
+  {
+   "phase": 26,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.578097681838955,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.578097681838955,
+    "lift_rigid_interior_max_mm": 34.20904894116205,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.87488359711461,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.87488359711461,
+    "lift_rigid_interior_max_mm": 42.390015614347085,
+    "lift_rigid_interior_points": 16728
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.052001918965175
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 17.803135034939277
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.716231311488075
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.676980302716785
+   }
+  },
+  {
+   "phase": 27,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.64354109055288,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.64354109055288,
+    "lift_rigid_interior_max_mm": 34.22516394403615,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 21.92086866902399,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.92086866902399,
+    "lift_rigid_interior_max_mm": 42.16759030585823,
+    "lift_rigid_interior_points": 16742
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.527932897879026
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.814667829484552
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.726975351440098
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.67697559227442
+   }
+  },
+  {
+   "phase": 28,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.723141258142718,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.723141258142718,
+    "lift_rigid_interior_max_mm": 34.24286169157137,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.829177104182047,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.829177104182047,
+    "lift_rigid_interior_max_mm": 41.08558986378007,
+    "lift_rigid_interior_points": 16741
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.97983767830222
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.003555030594725
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.758882674409625
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769818198707647
+   }
+  },
+  {
+   "phase": 29,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.81061895865004,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.81061895865004,
+    "lift_rigid_interior_max_mm": 34.25348554730277,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 20.355704152493175,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.357504897586942,
+    "lift_rigid_interior_max_mm": 41.226295481936745,
+    "lift_rigid_interior_points": 16762
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 22.615950128968556
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 25.054702675115536
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.500686317591695
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.677053847522623
+   }
+  },
+  {
+   "phase": 30,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.88545861328773,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.88545861328773,
+    "lift_rigid_interior_max_mm": 34.244159137836405,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.096062108490308,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.22191252015329,
+    "lift_rigid_interior_max_mm": 41.18157023483843,
+    "lift_rigid_interior_points": 16760
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.035754661891314
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 26.155422916275533
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.813863151516472
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769647203315996
+   }
+  },
+  {
+   "phase": 31,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.840858520967778,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.840858520967778,
+    "lift_rigid_interior_max_mm": 34.18409187575573,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.6750407756138,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 20.673826055892498,
+    "lift_rigid_interior_max_mm": 38.96161160078223,
+    "lift_rigid_interior_points": 16765
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 24.19705277544204
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 26.237418555611075
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.81986364734678
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6769806761213597
+   }
+  },
+  {
+   "phase": 32,
+   "R6": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.75381997799429,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 23.833956468685557,
+    "lift_rigid_interior_max_mm": 34.17237790239976,
+    "lift_rigid_interior_points": 302
+   },
+   "R7": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 19.422796613983262,
+    "inside_rigid": 0,
+    "inside_hanging": 0,
+    "max_depth_rigid_mm": 0.0,
+    "max_depth_hanging_mm": 0.0,
+    "min_clearance_rigid_mm": 21.342546511299528,
+    "lift_rigid_interior_max_mm": 36.14086590809536,
+    "lift_rigid_interior_points": 16761
+   },
+   "R6_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 23.69018084681455
+   },
+   "R7_edges": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 25.894579539965424
+   },
+   "R8": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 14.819103065385612
+   },
+   "R9": {
+    "inside": 0,
+    "max_depth_mm": 0.0,
+    "inside_on_limb": 0,
+    "min_clearance_mm": 2.6768547586709937
+   }
+  }
+ ],
+ "armor_measurement_reuse": {
+  "original_analysis": "D:/CodexScratch/shcde-byzantine-mod/cataphract/fitted_walk_barding_r59/rejected_cape_filter/verify_walk_candidate.json",
+  "exact_arrays_equal": 17,
+  "current_dump_sha256": "4a2c997558e522efe2666b2ee72c524413e592e51d6ba4a68e6015b9d979966f",
+  "note": "All horse, armor, head armor, edge and triangle/anatomical arrays match independently checked prior input exactly. New cape results and native guard checks come from reopened candidate."
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Closed base simulation mesh only, not render-surface contact or artistic acceptance",
+  "surfaces": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "edges": 1014,
+      "edge_length_ratio_min": 0.7725781807972186,
+      "edge_length_ratio_p95": 1.033000604228836,
+      "edge_length_ratio_max": 4.7533876427805986,
+      "seam_m": 2.3283064365386963e-10,
+      "rigid_vs_preserved_targets_m": 5.960046167707844e-08
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "edges": 7222,
+      "edge_length_ratio_min": 0.19023969612059186,
+      "edge_length_ratio_p95": 1.230232002022336,
+      "edge_length_ratio_max": 13.79699122465912,
+      "seam_m": 2.9103830456733704e-11,
+      "rigid_vs_preserved_targets_m": 5.960383719916251e-08
+    }
+  }
+}

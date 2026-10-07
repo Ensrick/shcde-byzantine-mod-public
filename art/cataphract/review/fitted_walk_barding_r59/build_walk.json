@@ -1,0 +1,37 @@
+{
+ "gait": "walk",
+ "source": {
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_cloth_r52\\Cataphract_Soft_Cloth_R52_Preview.blend",
+  "sha256": "eebca8d9c50475e2804b491d5993f52d0f87243605883b5039fc2a838bbb5b05"
+ },
+ "barding_source": "R57 loop",
+ "loop_sha256": "8429b02e8a7ba7f9bec0f7bc7855ede82c0f2029a5d320792eebb659f8a9e14b",
+ "poll_fix_sha256": "e2c114551840282a78c7d2dd2f1036a923bd7a0f924d101abeb8d75b57eff59f",
+ "dependents_of_changed_objects": {},
+ "protected_objects": 33,
+ "barding": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "approved_keys_vs_approved_loop_m": 5.960464477539063e-08,
+   "approved_strip_rebuild_error_m": 5.960217830391912e-08,
+   "boundary_edges": 128,
+   "rigid": 99,
+   "hanging": 492,
+   "max_change_vs_approved_mm": 161.7561247248193
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "approved_keys_vs_approved_loop_m": 5.960464477539063e-08,
+   "approved_strip_rebuild_error_m": 5.9597152546331245e-08,
+   "boundary_edges": 206,
+   "rigid": 2292,
+   "hanging": 1562,
+   "max_change_vs_approved_mm": 169.0842735166072
+  }
+ },
+ "r9": "Protected original; no displacement added",
+ "cape_cache_sha256": "d92233ece1cb79a35586fe5a9790910b89052ee5de77bd717362dbbe9bb2717c",
+ "cape_scope": "Re-solved on new walking barding; approved R52 plume untouched",
+ "protected_changed": [],
+ "protected_frames_checked": 129,
+ "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\fitted_walk_barding_r59\\Cataphract_Walk_R59_Preview.blend",
+ "sha256": "5778b799771b875e338c62da2d03669a1c0ffba6ec12596b4ce95c6c70f99b74"
+}

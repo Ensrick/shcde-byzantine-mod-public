@@ -1,0 +1,22 @@
+{
+  "status": "PASS for stated coverage",
+  "errors": [],
+  "leg_samples": 33,
+  "cape_samples": 128,
+  "native_guard_samples": 129,
+  "protected_geometry_samples": 129,
+  "original_plume_exact": true,
+  "fit_heuristics": {
+    "R6": {
+      "max_mm": 34.35323844235166,
+      "limit_mm": 46,
+      "pass": true
+    },
+    "R7": {
+      "max_mm": 44.09850880305115,
+      "limit_mm": 46,
+      "pass": true
+    }
+  },
+  "limits": "Integer source samples and listed surfaces only. Fitting distance is an independent heuristic retained without threshold relaxation; author inspection required. Not all-body/subframe proof, all variants or runtime."
+}

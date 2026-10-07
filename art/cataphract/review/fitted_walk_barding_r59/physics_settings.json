@@ -1,0 +1,235 @@
+{
+  "solver": "Blender 4.4 native CLOTH, sequential scene evaluation",
+  "fps": 40,
+  "period_frames": 128,
+  "settle_cycles": 6,
+  "simulation_end": 897,
+  "wind": {
+    "range": [
+      0.2,
+      0.8
+    ],
+    "period_seconds": 3.2,
+    "world_yaw_degrees": 8,
+    "noise": 0,
+    "turbulence": 0,
+    "description": "Smooth deterministic headwind strength/direction cycle; cloth responds through native physics, not keyed garment shapes"
+  },
+  "garments": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "vertices": 591,
+      "pinned_vertices": 57,
+      "topology": {},
+      "distributed_goal_weight": 0.35,
+      "total_mass_kg": 7.5,
+      "mass_per_vertex": 0.012690355069935322,
+      "bending_stiffness": 80.0,
+      "bending_damping": 20.0,
+      "structural_stiffness": 2500.0,
+      "wind_weight": 0.029999999329447746,
+      "collision_collection": "R50_Horse_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.017999999225139618,
+      "self_collision": true,
+      "initial_fit": {
+        "adjusted_initial_vertices": 54,
+        "initial_adjustment_max_m": 0.036380917633291994,
+        "post_bake_pushout": false,
+        "moving_sewn_target_fits": 1806,
+        "moving_sewn_target_max_shift_m": 0.05699177177855121,
+        "target_clearance_m": 0.045
+      },
+      "raw_loop_join_mm": 12.868606550969105,
+      "maximum_frame_step_mm": 109.68269492698712,
+      "raw_bbox_m": [
+        [
+          -0.2782900929450989,
+          -1.417635202407837,
+          0.47341689467430115
+        ],
+        [
+          0.27362388372421265,
+          -0.3655920922756195,
+          1.829398274421692
+        ]
+      ],
+      "output_object": "R50_Physics_Cataphract_R6_Front_Quarter_Armor"
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "vertices": 3854,
+      "pinned_vertices": 2072,
+      "topology": {
+        "original_vertices": 2162,
+        "simulation_vertices": 3854,
+        "refinement": "Two cuts on sewn-crown edges only; UVs and native per-phase targets interpolate, lower curtains unchanged."
+      },
+      "distributed_goal_weight": 0.35,
+      "total_mass_kg": 7.5,
+      "mass_per_vertex": 0.0019460300682112575,
+      "bending_stiffness": 80.0,
+      "bending_damping": 20.0,
+      "structural_stiffness": 2500.0,
+      "wind_weight": 0.029999999329447746,
+      "collision_collection": "R50_Horse_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.017999999225139618,
+      "self_collision": true,
+      "initial_fit": {
+        "adjusted_initial_vertices": 188,
+        "initial_adjustment_max_m": 0.042611294432827636,
+        "post_bake_pushout": false,
+        "moving_sewn_target_fits": 66436,
+        "moving_sewn_target_max_shift_m": 0.05800768350242581,
+        "target_clearance_m": 0.045
+      },
+      "raw_loop_join_mm": 27.38595381457344,
+      "maximum_frame_step_mm": 110.97915923568286,
+      "raw_bbox_m": [
+        [
+          -0.3435084819793701,
+          -0.16163966059684753,
+          0.4434051811695099
+        ],
+        [
+          0.3419828712940216,
+          0.8014522194862366,
+          1.43491530418396
+        ]
+      ],
+      "output_object": "R50_Physics_Cataphract_R7_Hind_Quarter_Armor"
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "vertices": 285,
+      "pinned_vertices": 15,
+      "topology": {},
+      "distributed_goal_weight": 0.16,
+      "total_mass_kg": 0.75,
+      "mass_per_vertex": 0.0026315790601074696,
+      "bending_stiffness": 0.054999999701976776,
+      "bending_damping": 4.0,
+      "structural_stiffness": 80.0,
+      "wind_weight": 0.11999999731779099,
+      "collision_collection": "R50_Cloak_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.03999999910593033,
+      "self_collision": true,
+      "initial_fit": {
+        "initial_fitted_to_horse_armor": true,
+        "post_bake_pushout": false
+      },
+      "raw_loop_join_mm": 70.85775637526925,
+      "maximum_frame_step_mm": 109.46600614540684,
+      "raw_bbox_m": [
+        [
+          -0.35975784063339233,
+          -0.15242518484592438,
+          0.9946141839027405
+        ],
+        [
+          0.4585988223552704,
+          0.6028484106063843,
+          2.0428895950317383
+        ]
+      ],
+      "output_object": "R50_Physics_Cataphract_Native_Cloth_Cloak_R1",
+      "air_damping": 0.05999999865889549,
+      "structural_damping": 4.0,
+      "shear_stiffness": 45.0,
+      "internal_springs": false,
+      "time_scale": 1,
+      "protected_root_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "Cataphract_Plume": {
+      "vertices": 52,
+      "pinned_vertices": 11,
+      "topology": {},
+      "distributed_goal_weight": 0.04,
+      "total_mass_kg": 0.12,
+      "mass_per_vertex": 0.0023076923098415136,
+      "bending_stiffness": 0.054999999701976776,
+      "bending_damping": 12.0,
+      "structural_stiffness": 100.0,
+      "wind_weight": 0.6499999761581421,
+      "collision_collection": "R50_Plume_Collision",
+      "collision_quality": 8,
+      "collision_gap": 0.008999999612569809,
+      "self_collision": false,
+      "initial_fit": {},
+      "raw_loop_join_mm": 9.666036346110452,
+      "maximum_frame_step_mm": 29.574068512890296,
+      "raw_bbox_m": [
+        [
+          -0.07580425590276718,
+          -0.374453604221344,
+          2.1795475482940674
+        ],
+        [
+          0.0599142350256443,
+          -0.062199342995882034,
+          2.453263282775879
+        ]
+      ],
+      "output_object": "R50_Physics_Cataphract_Plume",
+      "air_damping": 2.0,
+      "structural_damping": 18.0,
+      "shear_stiffness": 60.0,
+      "internal_springs": false,
+      "time_scale": 1,
+      "protected_root_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        50
+      ]
+    }
+  },
+  "hidden_old_independent_trims": [
+    "Cataphract_R10_Hind_Leather_Hem",
+    "Cataphract_R15_Split_Front_Leather_Hem",
+    "Cataphract_R15_Open_Front_Seam_Leather"
+  ],
+  "collider_sources": {
+    "Horse": [
+      "Kenchoo_Body_CC0_Gaits_PROOF"
+    ],
+    "Rider": [
+      "Cataphract_Varangian_Torso_R1",
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+      "Cataphract_Varangian_Gloved_Hands_R2"
+    ],
+    "Helmet": [
+      "Cataphract_Helmet"
+    ],
+    "Saddle": [
+      "Cataphract_R6_Curved_Saddle_Seat",
+      "Cataphract_R6_Curved_Pommel",
+      "Cataphract_R6_Curved_Cantle"
+    ]
+  },
+  "post_bake_fitting": false,
+  "status": "PROPOSED; simulation and visual review pending",
+  "scope": "R59 cape native physics re-solve on new hanging/fastened armor; approved R52 plume is retained independently unchanged"
+}

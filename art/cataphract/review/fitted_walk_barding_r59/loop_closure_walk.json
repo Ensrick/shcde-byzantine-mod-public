@@ -1,0 +1,97 @@
+{
+ "native_sha256": "b67026e00688fd0a401af65abd14aadde08a2650ff0d78574442f4b5f20c7f7e",
+ "loop_sha256": "8429b02e8a7ba7f9bec0f7bc7855ede82c0f2029a5d320792eebb659f8a9e14b",
+ "method": "Subtract measured end-to-start drift with half-cosine weighting (zero endpoint slope), as the approved R53/R50 closures; rigid vertices unchanged; no collision pushout.",
+ "surfaces": {
+  "Cataphract_R6_Front_Quarter_Armor": {
+   "anchor": "start",
+   "raw_seam_mm": 16.225026920437813,
+   "raw_seam_rigid_mm": 0.0,
+   "vertices_over_10mm": 20,
+   "worst_vertices": [
+    434,
+    508,
+    389,
+    184,
+    461
+   ],
+   "worst_vertex_xyz_phase0_m": [
+    [
+     -0.1379999965429306,
+     -0.8090000152587891,
+     0.6340000033378601
+    ],
+    [
+     -0.1080000028014183,
+     -0.843999981880188,
+     0.5429999828338623
+    ],
+    [
+     -0.23999999463558197,
+     -0.5569999814033508,
+     0.6690000295639038
+    ],
+    [
+     -0.13699999451637268,
+     -0.7760000228881836,
+     0.9399999976158142
+    ],
+    [
+     -0.19099999964237213,
+     -0.734000027179718,
+     0.593999981880188
+    ]
+   ],
+   "maximum_added_frame_step_mm": 0.7951654067434384,
+   "position_seam_mm": 0.0,
+   "limit_mm": 60.0,
+   "approved_raw_seam_mm": 12.868606550969105,
+   "post_bake_collision_pushout": false
+  },
+  "Cataphract_R7_Hind_Quarter_Armor": {
+   "anchor": "start",
+   "raw_seam_mm": 19.9835654348135,
+   "raw_seam_rigid_mm": 0.0,
+   "vertices_over_10mm": 44,
+   "worst_vertices": [
+    782,
+    702,
+    864,
+    1112,
+    1192
+   ],
+   "worst_vertex_xyz_phase0_m": [
+    [
+     -0.050999999046325684,
+     0.6439999938011169,
+     0.9589999914169312
+    ],
+    [
+     -0.05700000002980232,
+     0.6499999761581421,
+     1.0010000467300415
+    ],
+    [
+     -0.05299999937415123,
+     0.6650000214576721,
+     0.9259999990463257
+    ],
+    [
+     0.20900000631809235,
+     0.6169999837875366,
+     0.8080000281333923
+    ],
+    [
+     0.21299999952316284,
+     0.6190000176429749,
+     0.7770000100135803
+    ]
+   ],
+   "maximum_added_frame_step_mm": 0.9793659565038688,
+   "position_seam_mm": 0.0,
+   "limit_mm": 60.0,
+   "approved_raw_seam_mm": 27.38595381457344,
+   "post_bake_collision_pushout": false
+  }
+ }
+}
