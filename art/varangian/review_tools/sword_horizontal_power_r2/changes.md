@@ -1,0 +1,1 @@
+PROPOSED: smoother complete-pose transitions and a sharper late acceleration in the horizontal sword strike. Preserves the Varangian appearance, original fingers, rigid grasp, fitted shield carry and original guard recovery. Fresh native cloak and complete higher-frame-rate production views replace the R1 preview for author review. No sprites exported or installed.
