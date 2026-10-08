@@ -90,3 +90,13 @@ connector403/CLI-success comparison. Preserve remote manual notes and owned
 local statuses; reconcile remote edits instead of forcing an overwrite. This
 route does not authorize a
 tester release or uploading source/assets to the public builds repository.
+
+Private GitLab source backup: read `tools/GITLAB_MIRROR.md`. The local `gitlab`
+remote is the private `ensrick7/shcde-byzantine-mod` project, accessed through
+the authenticated local `glab` route. Use `tools/gitlab_mirror.py` to prepare an
+isolated LFS conversion and publish committed heads/tags. Never rewrite this
+shared checkout's history with `git lfs migrate`, force-push it, or set its native
+main branch upstream to the converted GitLab branch. The provenance branch and
+restoration tool preserve original source IDs for approvals and receipts.
+Keep other owners' dirty/untracked/ignored work outside a backup until they
+commit it; record the actual mirrored source head and verification results.

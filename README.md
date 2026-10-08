@@ -25,6 +25,7 @@ This page is the entry point for people and for every AI session. Read it, then
 | Plugins, how they fit, how to build and install | [runtime/README.md](runtime/README.md) |
 | Third-party materials and licences | [CREDITS.md](CREDITS.md), `tools/release/third_party_models.json`, rejected or unused ones in [art/EVALUATED_SOURCES.md](art/EVALUATED_SOURCES.md) |
 | Tester releases | [tools/release/README.md](tools/release/README.md), published at https://github.com/Ensrick/shcde-byzantine-mod-builds/releases |
+| Private source backup and original-history recovery | [tools/GITLAB_MIRROR.md](tools/GITLAB_MIRROR.md), https://gitlab.com/ensrick7/shcde-byzantine-mod |
 | The audit of 2026-10-03 and its plan | [AUDIT_2026-10-03.md](AUDIT_2026-10-03.md) |
 
 ## The project's repositories
