@@ -64,3 +64,19 @@ these changed constants or rebase their snapshot.
 Author QA: continuous direct damage in small0.1s steps; full-health Spearman
 roughly1.2s exposure before ground fire matters; multiple enemies in the fixed
 cone; moving targets do not pull the stream off the gun. No extra attack sounds.
+
+## Tested candidate, not installed
+
+Committed export `2c5b21933e`: **558** production-binary/geometry regressions,
+**404** production checks, zero warnings/errors, **739 unrelated methods /158
+layouts** preserved. **17 native cases**, including the same-record twelve-hit
+Spearman test. Candidate DLL:
+`ED50256E9AF18923BACC5BC64A9B42744B7F679F80C1556B678382260D6DB503`.
+Installer stopped at its initial game-running guard before any file mutation.
+Installed DLL still hashes to the0.1.53 baseline above. State: **STAGED / NOT
+INSTALLED / AUTHOR QA PENDING**. Install from the preserved committed plan when
+the game is closed; if another release changes the baseline, rebase/audit first.
+
+Health configuration evidence, read-only:
+Units TOML `5C364E0F8DCB40DFF75C5251E847C5FA3A08421379C1738C3BD8AC21E238D32A`;
+global multipliers `A27EAF4F34934CFBD9589481F3E18BAFAD6FE6E6D475AB0965E6C631B6333C73`.
