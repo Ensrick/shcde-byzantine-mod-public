@@ -1,0 +1,28 @@
+{
+  "schema": "mounted-hybrid-source-verification/1",
+  "date": "2026-10-07",
+  "version": "0.1.0",
+  "state": "source-prototype",
+  "installed": false,
+  "enabled_by_default": false,
+  "native_dll_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+  "checks_passed": 41,
+  "build_warnings": 0,
+  "build_errors": 0,
+  "review": "self-audit; second technical review pending",
+  "author_live_acceptance": "pending",
+  "named_test_boundaries": [
+    "Unity/BepInEx/save host doubles",
+    "tribe stance API",
+    "native move path builder",
+    "native idle collision and tribe bookkeeping"
+  ],
+  "pending": [
+    "real navigation data and full native path building",
+    "full simulation/order processing and repeated identical commands",
+    "save/map lifecycle on live game",
+    "lance-out pursuit presentation",
+    "Mameluk exact identity owner registration",
+    "independent technical review and committed-source installer"
+  ]
+}

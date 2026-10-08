@@ -1,0 +1,165 @@
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using BepInEx.Logging;
+using ByzantineMountedHybrid;
+using PolyHook2.Managed;
+using SHCDESE.API;
+using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
+internal static unsafe class Program
+{
+ [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void Book(IntPtr p);
+ [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate long Two(IntPtr p,int id);
+ private static int passed;
+ private static void Need(bool b,string text) { if(!b)throw new Exception("FAIL "+text);passed++;Console.WriteLine("PASS "+text); }
+ private static void W(GameUnit* u,int off,ushort v)=>NativeWorld.W(u,off,v);
+ private static void I(GameUnit* u,int off,int v)=>*(int*)((byte*)u+off)=v;
+ private static int Main(string[] args)
+ {
+  try { Run(args[0]);Console.WriteLine("RESULT PASS checks="+passed+" installation=none liveQA=pending");return 0; }
+  catch(Exception ex) { Console.Error.WriteLine(ex);return 1; }
+ }
+ private static void Run(string game)
+ {
+  using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","000shcdese","SHCDESE.dll"))) {
+   int Offset(string type,string field) {
+    var t=assembly.MainModule.GetType(type);int offset=0;
+    foreach(var f in t.Fields) {
+     if(f.IsStatic)continue;var ft=f.FieldType;var enumType=assembly.MainModule.GetType(ft.FullName);
+     if(enumType!=null&&enumType.IsEnum)ft=enumType.Fields[0].FieldType;
+     var fixedBuffer=System.Linq.Enumerable.FirstOrDefault(f.CustomAttributes,a=>a.AttributeType.FullName=="System.Runtime.CompilerServices.FixedBufferAttribute");
+     if(fixedBuffer!=null)ft=(Mono.Cecil.TypeReference)fixedBuffer.ConstructorArguments[0].Value;
+     int elementSize=ft.FullName switch {"System.Byte" or "System.SByte" or "System.Boolean"=>1,"System.Int16" or "System.UInt16"=>2,"System.Int32" or "System.UInt32" or "System.Single"=>4,"System.Int64" or "System.UInt64" or "System.Double"=>8,_=>throw new Exception("Unresolved layout field "+f.FullName)};
+     int size=elementSize*(fixedBuffer==null?1:(int)fixedBuffer.ConstructorArguments[1].Value);
+     int align=Math.Min(t.PackingSize>0?t.PackingSize:8,elementSize);offset=(offset+align-1)/align*align;
+     if(f.Name==field)return offset;offset+=size;
+    }throw new Exception("Missing native field "+field);
+   }
+   Need(Offset("SHCDESE.Interop.GameUnit","r_GlobalId")==0x94&&Offset("SHCDESE.Interop.GameUnit","r_AI_ContextTargetUnitId")==0x39A&&Offset("SHCDESE.Interop.GameUnit","r_AI_ContextTargetUnitGlobalId")==0x39C,"installed Script Extender metadata confirms actual command/global offsets despite inaccurate source comments");
+   Need(Offset("SHCDESE.Interop.GameBuilding","r_GlobalId")==0xD8&&Offset("SHCDESE.Interop.GameBuilding","r_AliveState")==0xD0,"installed building metadata confirms audited global/alive offsets");
+  }
+  using(var assembly=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","ByzantinePreview","ByzantinePreview.dll"))) {
+   var t=assembly.MainModule.GetType("ByzantinePreview.BorderRiderPlacement");
+   Need(t!=null&&System.Linq.Enumerable.Any(t.Properties,p=>p.Name=="Active")&&System.Linq.Enumerable.Any(t.Methods,m=>m.Name=="ReadIdentity"&&m.Parameters.Count==3),"installed Border Rider identity owner exposes the production adapter ABI");
+  }
+  var adapter=new BorderIdentity();
+  Need(!adapter.Initialize(),"missing Border Rider owner waits");
+  BepInEx.Bootstrap.Chainloader.PluginInfos.Add("ByzantinePreview",new BepInEx.Bootstrap.Info { Instance=new ByzantinePreview.OwnerShell() });
+  Need(!adapter.Initialize(),"delayed placement Active waits despite managed owner shell");
+  ByzantinePreview.BorderRiderPlacement.Active=new ByzantinePreview.BorderRiderPlacement();
+  var tags=ByzantinePreview.BorderRiderPlacement.Active.Tags;tags.Add(1,101);
+  Need(adapter.Initialize()&&adapter.Read(1)==101&&adapter.Read(2)==0,"production reflection adapter reads exact tags and preserves stock carriers");
+  using var owner=HybridUnits.RegisterIdentityProvider("byzantine:border_rider",adapter.Read,new HybridSettings());
+  using(var duplicate=HybridUnits.RegisterIdentityProvider("test:overlap",id=>id==1?101:0,new HybridSettings()))
+   Need(!HybridUnits.Read(1,out _,out _),"overlapping identity owners fail closed");
+  bool rejected=false;try { using var bad=HybridUnits.RegisterIdentityProvider("byzantine:border_rider",adapter.Read,new HybridSettings()); }catch(InvalidOperationException){rejected=true;}
+  Need(rejected,"duplicate owner key rejected");
+  using(var mam=HybridUnits.RegisterIdentityProvider("arabian:mameluk",id=>id==3?103:0,new HybridSettings(4,7,14)))
+   Need(HybridUnits.Read(3,out int g,out var s)&&g==103&&s.EngageTiles==4,"Mameluk can register independent exact identity and pursuit settings");
+  Need(!HybridUnits.Read(3,out _,out _),"provider unload releases Mameluk identity");
+  IntPtr module=NativeLibrary.Load(Path.Combine(game,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll"));
+  byte[] image=new byte[HybridController.ImageLength];Marshal.Copy(module,image,0,image.Length);
+  ByzantineUnits.NativeGuard.RequirePinnedDll(module);
+  IntPtr manager=module+0x67E8400;GameUnitManagerAPI.Instance.Manager=manager;Marshal.WriteInt32(manager,4);
+  GameUnitManagerAPI.Instance.TryGetUnitById(1,out GameUnit* u);GameUnitManagerAPI.Instance.TryGetUnitById(2,out GameUnit* e);
+  GameUnitManagerAPI.Instance.TryGetUnitById(3,out GameUnit* stock);
+  new Span<byte>(u,0x490*3).Clear();
+  foreach(int id in new[]{1,2,3}) {
+   GameUnitManagerAPI.Instance.TryGetUnitById(id,out var p);p->r_GlobalId=(uint)(100+id);p->r_UnitChimp=eChimps.HorseArcher;p->r_AliveState=AliveState.IsAlive;
+   W(p,0x92,(ushort)(id==2?2:1));W(p,0x2D4,1);W(p,0x2CC,1);I(p,0x434,1000);W(p,0xF4,8);
+  }
+  Marshal.WriteInt32(module+0x37EDF3C+4,1);Marshal.WriteInt32(module+0x37EDF3C+8,2);
+  void Position(GameUnit* p,int x,int y) {W(p,0xC0,(ushort)x);W(p,0xC2,(ushort)y);W(p,0xB2,(ushort)(x*8+4));W(p,0xB4,(ushort)(y*8+4));I(p,0xD0,y*800+x);}
+  for(int y=8;y<=18;y++) {
+   Marshal.WriteInt32(module+0x402FF2C+y*12,y*800);
+   for(int x=8;x<=22;x++){int tile=y*800+x;Marshal.WriteByte(module+0x3A11EA4+tile,1);Marshal.WriteInt16(module+0x50EC690+tile*2,1);Marshal.WriteInt16(module+0x3AAE2A4+tile*2,(short)y);}
+  }
+  Position(u,10,10);Position(e,15,10);Position(stock,10,12);
+  var world=new NativeWorld(module);
+  Need(world.Enemy(1,u,2,102,out _)&&!world.Enemy(1,u,2,999,out _),"actual native enemy eligibility accepts enemy and rejects recycled target global");
+  Need(world.Contact(u,e,out int cx,out int cy)&&cx==14&&cy==9,"actual native PCL graph plus mounted contact selects closest valid contact tile");
+  W(e,0xB6,48);Need(!world.Contact(u,e,out _,out _),"elevated wall enemy is not mounted-reachable");W(e,0xB6,0);
+  for(int y=9;y<=11;y++)for(int x=14;x<=16;x++)if(x!=15||y!=10)Marshal.WriteInt32(module+0x48F71B0+(y*800+x)*4,0x100);
+  Need(!world.Contact(u,e,out _,out _),"all obstructed contact tiles reject melee instead of charging wall");
+  for(int y=9;y<=11;y++)for(int x=14;x<=16;x++)Marshal.WriteInt32(module+0x48F71B0+(y*800+x)*4,0);
+  // Native graph query returns 0 between disconnected regions with no gates in this fixture.
+  Marshal.WriteInt32(module+0x60AD660,1);
+  for(int y=9;y<=11;y++)for(int x=14;x<=16;x++)Marshal.WriteInt16(module+0x50EC690+(y*800+x)*2,2);
+  Need(!world.Contact(u,e,out _,out _),"actual graph rejects disconnected ground rather than comparing height alone");
+  for(int y=9;y<=11;y++)for(int x=14;x<=16;x++)Marshal.WriteInt16(module+0x50EC690+(y*800+x)*2,1);
+  W(u,0x332,1);I(u,0x39C,201);I(u,0x3A4,10*800+15);
+  Marshal.WriteInt32(module+0x64CCBB0+0x32C+0x134,201);Marshal.WriteInt16(module+0x64CCBB0+0x32C+0x12C,2);
+  Need(world.Building(u,out _,out _),"reachable native building contact is eligible for mounted melee");
+  I(u,0x39C,999);Need(!world.Building(u,out _,out _),"recycled building global refuses melee");
+  W(u,0x332,4000);Need(!world.Building(u,out _,out _),"invalid building slot is bounded before pointer read");W(u,0x332,0);I(u,0x39C,0);
+  // Named fixture boundaries: tribe stance API, move path builder, per-tribe housekeeping,
+  // idle collision and path-completion; controller and native Horse Archer FSM are real.
+  int moves=0,lastX=0,lastY=0;bool moveWorks=true;
+  NativeWorld.MoveFn move=(p,id,x,y,a)=>{moves++;lastX=x;lastY=y;GameUnitManagerAPI.Instance.TryGetUnitById(id,out var q);W(q,0xE8,(ushort)x);W(q,0xEA,(ushort)y);return moveWorks?1:0;};
+  Book book=_=>{};Two idle=(_,id)=>0,completion=(_,id)=>0;
+  using var mh=new X64ManagedFunctionDetour<NativeWorld.MoveFn>((ulong)(module+0x196280).ToInt64(),move,true);
+  using var bh=new X64ManagedFunctionDetour<Book>((ulong)(module+0x118660).ToInt64(),book,true);
+  using var ih=new X64ManagedFunctionDetour<Two>((ulong)(module+0x181890).ToInt64(),idle,true);
+  using var ch=new X64ManagedFunctionDetour<Two>((ulong)(module+0x188340).ToInt64(),completion,true);
+  using var c=new HybridController(new ManualLogSource());c.Install(module,image);
+  var tick=Marshal.GetDelegateForFunctionPointer<HybridController.UpdateFn>(module+HybridController.UpdateRva);
+  void Call(int id,int beat){Marshal.WriteInt32(module+0x9302C4,id);Marshal.WriteInt32(module+0x9302CC,0);GameUnitManagerAPI.Instance.TryGetUnitById(id,out var p);I(p,0x3C,beat);tick();}
+  void Attack(){c.Clear();u->r_AIState=0;W(u,0x398,4);W(u,0x39A,2);I(u,0x39C,102);W(u,0x420,5);W(u,0x340,2);}
+  Attack();Call(1,100);
+  Need(u->r_AIState==101&&moves==1&&lastX==14&&lastY==9&&NativeWorld.U(u,0x420)==0,"production hook converts explicit reachable attack to native mounted pursuit and retires bow sequence");
+  Need(u->r_GlobalId==101&&(int)u->r_UnitChimp==74&&NativeWorld.U(u,0x398)==4,"pursuit preserves carrier, saved global and explicit order");
+  Call(1,101);Need(moves==1,"pursuit replanning is throttled rather than reissued every native tick");
+  byte[] saved=c.Save();c.Clear();c.Load(saved);Call(1,102);Need(moves==1,"save roundtrip preserves engagement without issuing a duplicate move");
+  byte[] corrupt=(byte[])saved.Clone();corrupt[0]=99;bool badSave=false;try{c.Load(corrupt);}catch(InvalidDataException){badSave=true;}
+  Need(badSave&&c.Save().Length==8,"invalid save clears ephemeral engagements and is rejected");
+  c.Load(saved);W(u,0x398,3);W(u,0x39A,0);I(u,0x39C,0);W(u,0xE8,20);W(u,0xEA,14);u->r_AIState=1;
+  Call(1,104);Need(moves==1&&NativeWorld.U(u,0xE8)==20,"replacement player move cancels obsolete melee commitment without restoring old order");
+  GameTribeManagerAPI.Instance.Stance(TribeStance.Defensive);c.Clear();u->r_AIState=0;
+  Marshal.WriteInt32(module+0x379CE58+0x583C,1);Marshal.WriteInt16(module+0x38C19E8+20000,2);Marshal.WriteInt32(module+0x38ED908+40000,102);
+  Call(1,107);Need(moves==2&&u->r_AIState==101,"moving defensive hybrid acquires reachable visible enemy for melee");
+  e->r_AliveState=AliveState.None;Call(1,108);Need(moves==3&&lastX==20&&lastY==14,"automatic engagement resumes original player destination after target dies");
+  e->r_AliveState=AliveState.IsAlive;c.Clear();u->r_AIState=0;GameTribeManagerAPI.Instance.Stance(TribeStance.Hold);int before=moves;Call(1,119);
+  Need(moves==before,"hold-ground stance does not chase opportunistic targets");
+  Attack();GameNetworkAPI.Multiplayer=true;u->r_AIState=1;Call(1,120);Need(moves==before&&NativeWorld.U(u,0x420)==5,"multiplayer falls through without touching exact hybrid bow/pursuit");GameNetworkAPI.Multiplayer=false;
+  c.Clear();u->r_AIState=1;u->r_GlobalId=999;Call(1,121);Need(moves==before,"recycled rider slot refuses old exact identity");u->r_GlobalId=101;
+  c.Clear();stock->r_AIState=0;
+  byte[] stockInitial=new ReadOnlySpan<byte>(stock,0x490).ToArray();Call(3,122);
+  byte[] stockOutput=new ReadOnlySpan<byte>(stock,0x490).ToArray();
+  Need(moves==before,"stock Horse Archer never receives custom melee route");
+  // Compare the original native query from an identical fixture after detach.
+  var qn=Marshal.GetDelegateForFunctionPointer<HybridController.QueryFn>(module+HybridController.QueryRva);
+  byte[] queryInitial=new ReadOnlySpan<byte>(stock,0x490).ToArray();long queryResult=qn(manager,3);
+  byte[] queryOutput=new ReadOnlySpan<byte>(stock,0x490).ToArray();
+  Attack();u->r_AIState=106;W(u,0x33A,2);Call(1,130);Need(u->r_AIState==106&&moves==before,"native melee state is retained without extra movement or damage dispatch");
+  c.Clear();Attack();u->r_AIState=0;moveWorks=false;Call(1,140);Need(NativeWorld.U(u,0x420)==0,"temporary path crowding keeps melee commitment and suppresses new bow sequence");moveWorks=true;
+  c.Dispose();stockInitial.CopyTo(new Span<byte>(stock,0x490));Call(3,122);
+  Need(new ReadOnlySpan<byte>(stock,0x490).SequenceEqual(stockOutput),"untagged carrier output matches original native update byte for byte after detachment");
+  queryInitial.CopyTo(new Span<byte>(stock,0x490));
+  Need(qn(manager,3)==queryResult&&new ReadOnlySpan<byte>(stock,0x490).SequenceEqual(queryOutput),"unscoped query matches original native return and output after detachment");
+  using(var competing=new X64ManagedFunctionDetour<HybridController.UpdateFn>((ulong)(module+HybridController.UpdateRva).ToInt64(),()=>{},true)) {
+   using var rejectedController=new HybridController(new ManualLogSource());bool conflict=false;
+   try{rejectedController.Install(module,image);}catch(InvalidOperationException){conflict=true;}
+   Need(conflict,"existing native detour conflict rejected without replacing other mod");
+  }
+  // Full production Awake -> library event -> persistent driver -> native hook route.
+  // Unity/BepInEx/save host doubles are explicit; no game/Steam/desktop process runs.
+  owner.Dispose();BepInEx.Settings.Enable=false;var disabled=new Plugin();
+  var awake=typeof(Plugin).GetMethod("Awake",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+  awake.Invoke(disabled,null);Need(disabled.Logger.Messages.Exists(s=>s.Contains("disabled reason=config")),"production plugin disabled gate is observable");
+  BepInEx.Settings.Enable=true;var plugin=new Plugin();awake.Invoke(plugin,null);
+  SHCDESE.API.LowLevel.CrusaderLibrary.Instance.Raise(module,image);
+  Need(ModSaveDataAPI.Instance.Registered&&UnityEngine.GameObject.LastDriver is Plugin.Driver,"production library callback installs hooks, registers save owner and creates driver");
+  var driver=UnityEngine.GameObject.LastDriver;
+  var driverUpdate=driver.GetType().GetMethod("Update",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+  for(int i=0;i<60;i++)driverUpdate.Invoke(driver,null);
+  Need(HybridUnits.Read(1,out int finalGlobal,out _)&&finalGlobal==101,"production readiness driver registers exact Border Rider owner");
+  u->r_AIState=0;W(u,0x398,4);W(u,0x39A,2);I(u,0x39C,102);int prior=moves;Call(1,200);
+  Need(moves==prior+1&&u->r_AIState==101,"production startup reaches actual native hybrid decision and movement assignment");
+  var payload=ModSaveDataAPI.Instance.Save(null);ModSaveDataAPI.Instance.Reset();ModSaveDataAPI.Instance.Load(payload,null);
+  Need(ModSaveDataAPI.Instance.Save(null).Length==payload.Length,"production save callbacks preserve engagement payload");
+  driver.GetType().GetMethod("OnDestroy",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(driver,null);
+  Need(!ModSaveDataAPI.Instance.Registered&&!HybridUnits.Read(1,out _,out _),"production driver teardown detaches hooks and unregisters identities/save owner");
+ }
+}

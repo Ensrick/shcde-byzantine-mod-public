@@ -1,8 +1,10 @@
 # Mounted lance/bow hybrid combat
 
 Date: 2026-10-07. Owner: Sol, Border Rider gameplay-design chat.
-State: author-directed behavior contract; implementation details below are
-proposals, not verified engine capabilities. No runtime or installation change.
+State: author-directed behavior contract. A shared executable source prototype
+now exists in [runtime/mounted-hybrid](../../runtime/mounted-hybrid/README.md);
+it is uninstalled and disabled by default. Engine integration and author live
+acceptance remain pending; proposed safeguards below are not all verified.
 Applies to Border Rider and Mameluk/Mameluke. The Mameluk remains a separate
 Arabian addition, outside the eight Byzantine units.
 

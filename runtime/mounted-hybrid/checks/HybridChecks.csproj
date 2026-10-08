@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir><ExtenderDir>$(GameDir)/BepInEx/plugins/000shcdese</ExtenderDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs"/><Compile Include="TestEnvironment.cs"/>
+    <Compile Include="../src/HybridController.cs"/><Compile Include="../src/NativeWorld.cs"/><Compile Include="../src/HybridUnits.cs"/><Compile Include="../src/BorderIdentity.cs"/>
+    <Compile Include="../src/Plugin.cs"/>
+    <Compile Include="../../units/src/NativeGuard.cs"/>
+    <Reference Include="PolyHook2.NET"><HintPath>$(ExtenderDir)/PolyHook2.NET.dll</HintPath></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(GameDir)/BepInEx/core/Mono.Cecil.dll</HintPath></Reference>
+    <Content Include="$(ExtenderDir)/runtimes/win-x64/native/*.dll" Link="runtimes/win-x64/native/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

@@ -361,3 +361,5 @@ Receipt: art/sentinel/game_ready_r67/install_receipt.json. No game launched.
 2026-10-07 Sol: claim Sentinel R75 after R74 author rejection: left foot twists before repositioning and must move with hips. Preserve R74 source/media; couple pelvic turn to front-foot lift after rear landing. Scope source recovery only; no deployment.
 
 2026-10-07 Sol: R75 complete current-look level shooting preview ready after R74 rejection. Rear foot lands before left lift; pelvic turn shares left-foot placement/rotation curve. Preserved R74 RED measured88.8% normalized rotation mismatch, R75 below0.001% at all24 post-release poses. All69 equipped arm/body samples clear and24 boot soles supported above ground. All newly decoded complete-shot/foot-return pixels inspected. Author source verdict pending; no runtime install or game interaction.
+
+| 2026-10-07 | ~~Sol (mounted hybrid runtime)~~ | Mounted hybrid prototype | runtime/mounted-hybrid/; owned U-BOR-05/X-MAMELUKE-02 evidence | COMMITTED SOURCE PROTOTYPE: shared controller, exact Border Rider adapter/Mameluk API, 41 headless checks; uninstalled/default off; native integration and live QA pending |
