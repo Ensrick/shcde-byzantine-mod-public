@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks for the Byzantine units plugin; never starts the game and never writes to it. Run:
+         dotnet build runtime\units\checks\UnitsChecks.csproj -c Release
+         dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll <gameDir> <unitsDir> <artRoot> source|installed -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Metadata.cs" />
+    <Compile Include="TeamMaskChecks.cs" />
+    <Compile Include="VoiceChecks.cs" />
+    <Compile Include="SentinelVoiceChecks.cs" />
+    <Compile Include="VanguardVoiceChecks.cs" />
+    <Compile Include="IconBearerVoiceChecks.cs" />
+    <Compile Include="FireSiphonerVoiceChecks.cs" />
+    <Compile Include="CataphractVoiceChecks.cs" />
+    <Compile Include="../src/CataphractVoiceNames.cs" Link="CataphractVoiceNames.cs" />
+    <Compile Include="../src/CataphractVoicePack.cs" Link="CataphractVoicePack.cs" />
+    <Compile Include="../src/FireSiphonerVoiceNames.cs" Link="FireSiphonerVoiceNames.cs" />
+    <Compile Include="../src/FireSiphonerVoicePack.cs" Link="FireSiphonerVoicePack.cs" />
+    <Compile Include="..\src\IconBearerVoiceNames.cs" Link="IconBearerVoiceNames.cs" />
+    <Compile Include="..\src\IconBearerVoicePack.cs" Link="IconBearerVoicePack.cs" />
+    <Compile Include="..\src\VanguardVoiceNames.cs" Link="VanguardVoiceNames.cs" />
+    <Compile Include="..\src\VanguardVoicePack.cs" Link="VanguardVoicePack.cs" />
+    <Compile Include="ArmorOrderChecks.cs" />
+    <Compile Include="..\src\ByzantineVoiceApi.cs" Link="ByzantineVoiceApi.cs" />
+    <Compile Include="..\src\VarangianVoiceNames.cs" Link="VarangianVoiceNames.cs" />
+    <Compile Include="..\src\VarangianVoicePack.cs" Link="VarangianVoicePack.cs" />
+    <Compile Include="..\src\SentinelVoiceNames.cs" Link="SentinelVoiceNames.cs" />
+    <Compile Include="..\src\SentinelVoicePack.cs" Link="SentinelVoicePack.cs" />
+    <Compile Include="..\src\ArmorOrderPack.cs" Link="ArmorOrderPack.cs" />
+    <Compile Include="..\src\ArmorOrderRecord.cs" Link="ArmorOrderRecord.cs" />
+    <Compile Include="..\src\UnitCatalog.cs" Link="UnitCatalog.cs" />
+    <Compile Include="..\src\EditorGhostFrame.cs" Link="EditorGhostFrame.cs" />
+    <Compile Include="..\src\EditorCheerSequence.cs" Link="EditorCheerSequence.cs" />
+    <Compile Include="..\src\ByzantineEditorMenuApi.cs" Link="ByzantineEditorMenuApi.cs" />
+    <Compile Include="..\src\UnitIdentities.cs" Link="UnitIdentities.cs" />
+    <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
+    <Compile Include="..\src\AtlasManifest.cs" Link="AtlasManifest.cs" />
+    <Compile Include="..\src\SlotRemap.cs" Link="SlotRemap.cs" />
+    <Compile Include="..\src\SentinelSlots.cs" Link="SentinelSlots.cs" />
+    <Compile Include="..\src\SentinelRangedAnimation.cs" Link="SentinelRangedAnimation.cs" />
+    <Compile Include="..\src\SentinelMeleeAnimation.cs" Link="SentinelMeleeAnimation.cs" />
+    <Compile Include="SentinelSlotChecks.cs" />
+    <Compile Include="..\src\SentinelGameplayRule.cs" Link="SentinelGameplayRule.cs" />
+    <Compile Include="SentinelGameplayChecks.cs" />
+    <Compile Include="..\src\FireSiphonerAnimation.cs" Link="FireSiphonerAnimation.cs" />
+    <Compile Include="FireSiphonerAnimationChecks.cs" />
+    <Compile Include="FireStreamChecks.cs" />
+    <Compile Include="../src/FireStreamRule.cs" Link="FireStreamRule.cs" />
+    <Compile Include="../../fire-siphoner-flame/FlamePlan.cs" Link="FlamePlan.cs" />
+    <Compile Include="..\src\RelaxedIdle.cs" Link="RelaxedIdle.cs" />
+    <Compile Include="..\src\MoatRule.cs" Link="MoatRule.cs" />
+    <Compile Include="..\src\AuraRule.cs" Link="AuraRule.cs" />
+    <Compile Include="..\src\RingGeometry.cs" Link="RingGeometry.cs" />
+    <Compile Include="..\src\PitchScoopRule.cs" Link="PitchScoopRule.cs" />
+    <Compile Include="..\src\CataphractWeaponSlots.cs" Link="CataphractWeaponSlots.cs" />
+    <Compile Include="..\..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
+    <Compile Include="..\..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
+  </ItemGroup>
+<ItemGroup><Compile Include="../src/VanguardAnimation.cs" Link="VanguardAnimation.cs" /></ItemGroup></Project>

@@ -1,0 +1,639 @@
+{
+  "installed_version": "0.1.57",
+  "installed_dll_sha256": "887916911C05929675F862448EAD6A949C80DBCEB742CB777193DE4FA6A9E8EC",
+  "files": [
+    {
+      "path": "runtime/fire-siphoner-flame/FlamePlan.cs",
+      "sha256": "ED5F82110997129E8F8262B9489825297B4DE8B8B58F4DB13901855A9319F6EB"
+    },
+    {
+      "path": "runtime/preview/src/BorderRiderIdentities.cs",
+      "sha256": "D2B473EF8459C173D9D79705F13F9F59846A4949EFCD0499E3B19D40DB1CC2E0"
+    },
+    {
+      "path": "runtime/preview/src/BorderRiderPlacement.cs",
+      "sha256": "BA480F366BF8237B7649727F793FC82EF800CEEA1762FA853C43138832F6EA0E"
+    },
+    {
+      "path": "runtime/preview/src/BorderRiderSlots.cs",
+      "sha256": "91CE5BFEADD0F5DB730CAB59C3E344D8E81FC8921B4BC9DEB5059CB0FB1F64FF"
+    },
+    {
+      "path": "runtime/preview/src/BorderRiderVoiceNames.cs",
+      "sha256": "65DF76A98CF369DC81F71E42A8917BE2F9215644153CBED22B642951F8A9553C"
+    },
+    {
+      "path": "runtime/preview/src/BorderRiderVoicePack.cs",
+      "sha256": "FFA874AC22831E293B65D3115F1B47005DEEF164A65861B7E354AD8EB54C3435"
+    },
+    {
+      "path": "runtime/preview/src/BorderRiderVoices.cs",
+      "sha256": "C3779C58522A72321A36DDCCF2A184C84C0A244748EE024A9F09818313711850"
+    },
+    {
+      "path": "runtime/preview/src/ByzantineVoiceBridge.cs",
+      "sha256": "69ADDC15813372B392319942C5208E6674D771DE91AA12942FE08054E603CECC"
+    },
+    {
+      "path": "runtime/preview/src/EditorButtons.cs",
+      "sha256": "FDA0AF699201F40EE6FFA6CF3B50E80F8C80F01F305A4282ECBDDD74E1341B3D"
+    },
+    {
+      "path": "runtime/preview/src/EditorGhostFrame.cs",
+      "sha256": "769153159A06AC879DC222BC4C301BD837B1F71E71CC06BA0AC352F9242D4F86"
+    },
+    {
+      "path": "runtime/preview/src/EditorMenuBridge.cs",
+      "sha256": "A9850ACB5752460197D347430EE484A31AC691FC7E22803271237197254AB697"
+    },
+    {
+      "path": "runtime/preview/src/FrameTable.cs",
+      "sha256": "77F69DA617F46F4673F8D5AE615D604D257D2CE87DB81F5F964876A7F2261474"
+    },
+    {
+      "path": "runtime/preview/src/GarrisonReceiptBridge.cs",
+      "sha256": "610D3453B715B0917D593891E304D369471722A2E95BB01609D32B9DEDAAFB45"
+    },
+    {
+      "path": "runtime/preview/src/HopliteAlertSequence.cs",
+      "sha256": "593BEC19CC79FC2C4A5E94E2999493F00A34BCF878D7D3245EC0A9E1CBE3FA70"
+    },
+    {
+      "path": "runtime/preview/src/HopliteAppearance.cs",
+      "sha256": "257291D8CF6F82B424DF9960625C286779AADF9BDFF53F39061C9F3767142F20"
+    },
+    {
+      "path": "runtime/preview/src/HopliteAppearanceArt.cs",
+      "sha256": "8253BC8C636530BB8E1E928BCFC847AE9006F88719E8006A07D7BFAE266969CB"
+    },
+    {
+      "path": "runtime/preview/src/HopliteAttackSequence.cs",
+      "sha256": "F3424506EA72A07F1F13896A554D793BE3D2784B40866DC9933801A2FE359426"
+    },
+    {
+      "path": "runtime/preview/src/HopliteAudioRuntime.cs",
+      "sha256": "98D2088DE2848228344DE7FEF60D0714D7DD645E47B8361F39C405D7576F3057"
+    },
+    {
+      "path": "runtime/preview/src/HopliteCelebrateSequence.cs",
+      "sha256": "9314CEA19F134ED45D85F993B02D1822445F27F1B4701D3B7F7D0CA912B08215"
+    },
+    {
+      "path": "runtime/preview/src/HopliteCombatRuntime.cs",
+      "sha256": "99A4F339F4B4D7CA7E683BD9E3A2F4BA34411B7BBA788E6C409EF193C1E712FE"
+    },
+    {
+      "path": "runtime/preview/src/HopliteCombatSequence.cs",
+      "sha256": "78FB60A3CDA3557F5BD76684CCE4FD3EA1CA4935F4C014263818F7124BFF2BF5"
+    },
+    {
+      "path": "runtime/preview/src/HopliteDigSequence.cs",
+      "sha256": "4DDD1E8FEA1EFAA8DBDA698B54BCEFB6766C73ABF59A9B749EB9FD154188631C"
+    },
+    {
+      "path": "runtime/preview/src/HopliteIdentities.cs",
+      "sha256": "B7023E37BD21D6F54C36132D002E39C85DEB324432A6730F2051745318256961"
+    },
+    {
+      "path": "runtime/preview/src/HopliteLadderRoute.cs",
+      "sha256": "51CE61553AFC79975257DB275DCCA7B58C681411DB141BA8EF01233870910816"
+    },
+    {
+      "path": "runtime/preview/src/HopliteLadderSequence.cs",
+      "sha256": "DBA35AC83AC0D7A2B209C8EC1C7F707A26615613BEC5B8C4DC7C6EAC24F2C433"
+    },
+    {
+      "path": "runtime/preview/src/HopliteMeleeSequence.cs",
+      "sha256": "689710C30A43C6BC0D8DCCFC181C9B7D745E65576223B9C0D27AEF89F1A58E51"
+    },
+    {
+      "path": "runtime/preview/src/HopliteMovementTrace.cs",
+      "sha256": "A96E20502FC597F0142BC803190F1CB74105CACA93E55DD94A4898C71EF8D39B"
+    },
+    {
+      "path": "runtime/preview/src/HoplitePlacement.cs",
+      "sha256": "608800971068878094E30C9C615E27E0B25E057924F41682F43C4B4BCEDFBC99"
+    },
+    {
+      "path": "runtime/preview/src/HopliteRestSequence.cs",
+      "sha256": "E2D16555966F140C62A9FF2158942DCAECCF578A6BB15FD5C18819568534147F"
+    },
+    {
+      "path": "runtime/preview/src/HopliteRunSequence.cs",
+      "sha256": "09F8BF8A87536BE6D63AE6743A1ECB595D668BBE67BAD671D4BC345D4FE6B29D"
+    },
+    {
+      "path": "runtime/preview/src/HopliteTravelSequence.cs",
+      "sha256": "42424F72946780FC7E08D0D29641FF609D5886EB47A6D7931D9071678EF39D2E"
+    },
+    {
+      "path": "runtime/preview/src/HopliteVoiceNames.cs",
+      "sha256": "7414DB9705D1085900D182219517E1EB40980FE57DD0D6E9374035DE6A1404DB"
+    },
+    {
+      "path": "runtime/preview/src/HopliteVoicePack.cs",
+      "sha256": "14C6C9E28112350EBFC502880A943F43203FB297562CB511C1B46419ECD69A0E"
+    },
+    {
+      "path": "runtime/preview/src/LordAppearanceData.cs",
+      "sha256": "6401BC4CB9AD5B78DD0B2472130FCD0F7287B3234EA97BDE8A92FB817BDE9EFA"
+    },
+    {
+      "path": "runtime/preview/src/LordAppearanceRoute.cs",
+      "sha256": "43607E682E89747C832A7EA283A4ACD2FEE2EB814603B94BDF6E3169C08FC72D"
+    },
+    {
+      "path": "runtime/preview/src/LordOptionsSelector.cs",
+      "sha256": "1B246F58A4E8101E6C59D579537BC275EF47FE823113C64764C9C09D7947AFB8"
+    },
+    {
+      "path": "runtime/preview/src/PreviewArt.cs",
+      "sha256": "01EB2E814F2DA8F586B3640D1C7E97E14AB84D41A3BF81354D46265C8B787FD3"
+    },
+    {
+      "path": "runtime/preview/src/PreviewCatalog.cs",
+      "sha256": "1544C0E94C332E6262A33A41058E77A342BB33A3753A81AC2D83F935EFC73BDA"
+    },
+    {
+      "path": "runtime/preview/src/PreviewDriver.cs",
+      "sha256": "ABFC047A0828FDBAB93040C9BFE943AFD9110DE5CE2EF9696F44DAA8A3ED92A9"
+    },
+    {
+      "path": "runtime/preview/src/PreviewPlugin.cs",
+      "sha256": "0C557C3C6656098F97F93854E080397BA9C3FCA8FB7D18AC187320AA7652CF3F"
+    },
+    {
+      "path": "runtime/preview/src/SpearHitShuffle.cs",
+      "sha256": "43549744CE6B9516A8F6BC3038ADF8170374204C938382EA89B346B357CBE7FE"
+    },
+    {
+      "path": "runtime/preview/src/SpearImpactAudioRuntime.cs",
+      "sha256": "5AC19AD5F412DEDD6BFC94AC6DCD0DBF136E734A06CC21E64D59058D794AD505"
+    },
+    {
+      "path": "runtime/preview/src/SpearImpactCadence.cs",
+      "sha256": "6F98B6A028762711A6044AA9652574CAC746D31C673F7357808A33E2DDBE0873"
+    },
+    {
+      "path": "runtime/preview/src/SpearKillAudioRoute.cs",
+      "sha256": "66BB0D6A0CC7E46063D70EAF7594006CCB8051CE7B0586D1FF327D4CA2DBB1AB"
+    },
+    {
+      "path": "runtime/preview/src/SpearKillMix.cs",
+      "sha256": "5E10B891869A9B5D2DF1FB49F2484F8AA730E47ED3629062D45BA03DD21CCC02"
+    },
+    {
+      "path": "runtime/preview/src/SpriteSlotSelection.cs",
+      "sha256": "5C27E5070081BF6B41116E1E1FECABE04F32214E80624A6FD64E30337A9B4AD4"
+    },
+    {
+      "path": "runtime/preview/src/SpriteSwap.cs",
+      "sha256": "565FF8BFBE1C49D66C7982F7BED1852A6FFC39AC41555CDE59C92B743333BB26"
+    },
+    {
+      "path": "runtime/shared/CataphractVariantState.cs",
+      "sha256": "D09010651FC484CF97D07B2026AAC33AAA43064041BDE6310EF00FEF643C37F2"
+    },
+    {
+      "path": "runtime/shared/checks/HorseCoatChecks.csproj",
+      "sha256": "0DB9C1E2F049201E5B6CE4DD6346033E34A268BCE836E31CD44D4ECB6D6693CA"
+    },
+    {
+      "path": "runtime/shared/checks/Program.cs",
+      "sha256": "6239290D379F75FE75A02C4EC0F65CC1B3DB2C26BA562908F44E9F335A59967C"
+    },
+    {
+      "path": "runtime/shared/DefaultMeleeRow.cs",
+      "sha256": "F9B7DD278EC7F700DB0817236FCD70EB6C6795EC100F55AE687B641E02562528"
+    },
+    {
+      "path": "runtime/shared/ExactUnitStatsRuntime.cs",
+      "sha256": "963EDDC540E52BF61506F7429577620316C101A83F57D4AFAC36EF7C7EFA3EBC"
+    },
+    {
+      "path": "runtime/shared/HorseCoatState.cs",
+      "sha256": "DDB8EF831EEF77610400C0D69844A4A06B063C513BEA130264ACE6AC1BD7F448"
+    },
+    {
+      "path": "runtime/shared/ProjectileDamageRatio.cs",
+      "sha256": "DEBA2985708D2862FCD379432B815772A7B7CE01B343D57C1F5E1BD007DA5058"
+    },
+    {
+      "path": "runtime/units/assets/fire_siphoner_sockets.tsv",
+      "sha256": "0E10B1839E543EC910490D46AA4797E9B4B9E92AE92A81062D0D1153E1E8FFD7"
+    },
+    {
+      "path": "runtime/units/attack-audio-removal-check/AttackAudioRemovalCheck.csproj",
+      "sha256": "EF2796FD366B11556DF26756461CF86FFFE7C62B921AFAE82AA7E7F7614AF80D"
+    },
+    {
+      "path": "runtime/units/attack-audio-removal-check/Program.cs",
+      "sha256": "3DDE288515EDD9DD6B643F67D8F23FA46BD8F7D3DC1636CA4302CA517CE97EE0"
+    },
+    {
+      "path": "runtime/units/ByzantineUnits.csproj",
+      "sha256": "8418081514E3026D70FE286E79885B3D9356EF306CEE64BB85A309382351CA90"
+    },
+    {
+      "path": "runtime/units/checks/ArmorOrderChecks.cs",
+      "sha256": "08A571BB24DD45F30E38EE2B6BD88C97D61C8F950831A4120E7C973D961423F0"
+    },
+    {
+      "path": "runtime/units/checks/CataphractVoiceChecks.cs",
+      "sha256": "0EA8BE174265219B635A68B388C99BDC0F6B9E1AE6EF957DD9587B44409071FA"
+    },
+    {
+      "path": "runtime/units/checks/FireSiphonerAnimationChecks.cs",
+      "sha256": "AEBFE0B20BD15B6312CBC6E32EE0F830AAEFBBDF7C0AFF6E5E7E0B5996CB26EB"
+    },
+    {
+      "path": "runtime/units/checks/FireSiphonerVoiceChecks.cs",
+      "sha256": "6D23DDE85C153CC204BC65926ED077E99F98B3251B9DC71E71CCB4D3EE769986"
+    },
+    {
+      "path": "runtime/units/checks/FireStreamChecks.cs",
+      "sha256": "7FC3E85A22695A4C7790EF0B1F77773B95351CE20FC5291CC93AB5BED53AA10B"
+    },
+    {
+      "path": "runtime/units/checks/IconBearerVoiceChecks.cs",
+      "sha256": "ADB2BD8D7DA59978AA37EB970151A46A3B657AA8A01D6BD196BE83D4C6569610"
+    },
+    {
+      "path": "runtime/units/checks/Metadata.cs",
+      "sha256": "89DF5E11AC4FB3F9A793AC86F193AED2EDE8776D266D1F9BEE10B18EE6F9EF86"
+    },
+    {
+      "path": "runtime/units/checks/Program.cs",
+      "sha256": "EE0EB0B98859A9C25FD8A073B3A798300690EC4AFE414AB4CE3405D3868B52FC"
+    },
+    {
+      "path": "runtime/units/checks/SentinelGameplayChecks.cs",
+      "sha256": "BF0578AB54F3374C3B800398836B8BD623DED12B3FDB7AB18176B5EFE57C083F"
+    },
+    {
+      "path": "runtime/units/checks/SentinelSlotChecks.cs",
+      "sha256": "3107CC3BF019E9F5836FC818B09A08A8D1BF118E28D36E6B7C6B510B2849C2F5"
+    },
+    {
+      "path": "runtime/units/checks/SentinelVoiceChecks.cs",
+      "sha256": "F601085A641AF0BB3353B65BD82E55E17A1A0C39DF06D9AF86EFEBAE8F99362B"
+    },
+    {
+      "path": "runtime/units/checks/TeamMaskChecks.cs",
+      "sha256": "9F8C9CE1785E275A347E61F217171FC2D77C4AAB256DFC33AF44953E4DA6CDE4"
+    },
+    {
+      "path": "runtime/units/checks/UnitsChecks.csproj",
+      "sha256": "B1F8294F39D17FF713F86BC8391880F4F6A82414596007F8036123D50480EADB"
+    },
+    {
+      "path": "runtime/units/checks/VanguardVoiceChecks.cs",
+      "sha256": "47A0475AE5EAE07BF68AAD62EAE1212E896EFA41FFD77082A84AB8CEB4EEF20C"
+    },
+    {
+      "path": "runtime/units/checks/VoiceChecks.cs",
+      "sha256": "099DD1A9B643D85D72D646706E8541BBD1CA6902696C28697341A2521AFFBCFF"
+    },
+    {
+      "path": "runtime/units/fire-stream-incident-check/Checks.csproj",
+      "sha256": "A67FCA858871995D1675A3FA4CFD915D59E1BC72268673FD6C5CBB18688D389E"
+    },
+    {
+      "path": "runtime/units/fire-stream-incident-check/Program.cs",
+      "sha256": "C5323AE9CE89A23B7047AE824C9ED6E68F2AFA1DE808FAD772F1629A889D2E3D"
+    },
+    {
+      "path": "runtime/units/fire-stream-scope-check/Checks.csproj",
+      "sha256": "EF2796FD366B11556DF26756461CF86FFFE7C62B921AFAE82AA7E7F7614AF80D"
+    },
+    {
+      "path": "runtime/units/fire-stream-scope-check/Program.cs",
+      "sha256": "521A34B8290D987FBD005EA67FE4A3C9BBA97A5010B152E780EC66B206A87288"
+    },
+    {
+      "path": "runtime/units/flame-release-check/FlameReleaseCheck.csproj",
+      "sha256": "EF2796FD366B11556DF26756461CF86FFFE7C62B921AFAE82AA7E7F7614AF80D"
+    },
+    {
+      "path": "runtime/units/flame-release-check/Program.cs",
+      "sha256": "A2566A74B81E2A9DB56B7F4CAAE6EF5B0B86121925083C2914BAC1307DA5142F"
+    },
+    {
+      "path": "runtime/units/info.json",
+      "sha256": "5A23442C949FBF0E51117669DD310AD9BECC206D3E4EBF7C6662049A2751E83E"
+    },
+    {
+      "path": "runtime/units/receipt-checks/Program.cs",
+      "sha256": "9B15418ABE19A2E65BD66013550245726F6A9C903FCD5BBA43F9B43E4BAF5225"
+    },
+    {
+      "path": "runtime/units/receipt-checks/ReceiptChecks.csproj",
+      "sha256": "92A225004AA26E50B6EF06AFFD92A7A5BD94B0AD890E7BF51DAB8A73B6940090"
+    },
+    {
+      "path": "runtime/units/sentinel-gameplay-checks/Checks.csproj",
+      "sha256": "9B88E9EBE4AA28E513D351D8DF5D9CF73BA3F9B5FF3ADDED3A1AD3B745F9DFBA"
+    },
+    {
+      "path": "runtime/units/sentinel-gameplay-checks/Fixture.cs",
+      "sha256": "7652EAF569480DEAB598667576CB6460D1C0A1FDD71523C3035C9C6582ADF5C9"
+    },
+    {
+      "path": "runtime/units/sentinel-gameplay-checks/Program.cs",
+      "sha256": "7D3436860B9E237A82C0A3FF8DC2E77F29B68C4FA0AA8E1F414C3AC383A01356"
+    },
+    {
+      "path": "runtime/units/sentinel-melee-checks/Checks.csproj",
+      "sha256": "2CD02AF89D3AC8E7BDE7C718721683CEC4B246D0D4F3F1FEDB5F97E633F8E347"
+    },
+    {
+      "path": "runtime/units/sentinel-melee-checks/Program.cs",
+      "sha256": "6B8D795985AF339A5B38A36A476E5FFE53AFF9C19F6BE292211459E8629E0D20"
+    },
+    {
+      "path": "runtime/units/sentinel-r67-release-check/Program.cs",
+      "sha256": "C3727B7286FDC282EB9A50029A6425E78020C0A6EA286642663C2848A2F4C9ED"
+    },
+    {
+      "path": "runtime/units/sentinel-r67-release-check/SentinelReleaseCheck.csproj",
+      "sha256": "EF2796FD366B11556DF26756461CF86FFFE7C62B921AFAE82AA7E7F7614AF80D"
+    },
+    {
+      "path": "runtime/units/sentinel-r70-release-check/Checks.csproj",
+      "sha256": "EF2796FD366B11556DF26756461CF86FFFE7C62B921AFAE82AA7E7F7614AF80D"
+    },
+    {
+      "path": "runtime/units/sentinel-r70-release-check/Program.cs",
+      "sha256": "2BDFEEDF3126DD93205464555390996F83BEC86373ECCA1180471E0A248696D2"
+    },
+    {
+      "path": "runtime/units/sentinel-release-check/Program.cs",
+      "sha256": "6511371DD37937C8995B921E9CBBF51A5A6603D7375299D61FB3957254F52A28"
+    },
+    {
+      "path": "runtime/units/sentinel-release-check/SentinelReleaseCheck.csproj",
+      "sha256": "EF2796FD366B11556DF26756461CF86FFFE7C62B921AFAE82AA7E7F7614AF80D"
+    },
+    {
+      "path": "runtime/units/src/ArmorOrderAudioRuntime.cs",
+      "sha256": "FF8C403282B3073463D5D729BA176AA7AF53286AC1A403AE30427B8DF27BD038"
+    },
+    {
+      "path": "runtime/units/src/ArmorOrderPack.cs",
+      "sha256": "4D05D529613F41F489CED4BFD54D67147562748CB4819D3BFB5BF5B9185651FB"
+    },
+    {
+      "path": "runtime/units/src/ArmorOrderRecord.cs",
+      "sha256": "925B8828A4F067322529CCC6F020E30A4F1D27E64AF9C08F2D1415E7EAB0B26A"
+    },
+    {
+      "path": "runtime/units/src/AtlasManifest.cs",
+      "sha256": "8D4CFEB956139492607AF34F58D7C8B83557C9CEA737CC80BFEF73193A973667"
+    },
+    {
+      "path": "runtime/units/src/AuraRing.cs",
+      "sha256": "5A66D5C137E1FBFD2094F360F1D84022A106FB015FD95264D6D9E4B24EA6C478"
+    },
+    {
+      "path": "runtime/units/src/AuraRule.cs",
+      "sha256": "31E2873D7DA21B30622723BA882DA9624935260408B50F229198A484361BECF6"
+    },
+    {
+      "path": "runtime/units/src/ByzantineCheerApi.cs",
+      "sha256": "0251695B6552FF98E5CA598D04A439E1FD60B78B5CDDF3C3EE0BD86F1E2EC6EC"
+    },
+    {
+      "path": "runtime/units/src/ByzantineEditorMenuApi.cs",
+      "sha256": "8DF4E4D48AF7678AACCCC321E4F306CB4CA5B1A5B262D3624D5693F641605D63"
+    },
+    {
+      "path": "runtime/units/src/ByzantineVoiceApi.cs",
+      "sha256": "1210B2596D874E0891D6460B7616400A3D26171BDB6E705154CF5F4CC091FC61"
+    },
+    {
+      "path": "runtime/units/src/CataphractVoiceNames.cs",
+      "sha256": "E0B8A4C041A5563CEDEBD5A6B94332C462E23960644448D39F2EA7CE0312C120"
+    },
+    {
+      "path": "runtime/units/src/CataphractVoicePack.cs",
+      "sha256": "B0C0A5BD21888611651E165CACC3EF9C1F4BA2D859C105CF06FCF365F78B257E"
+    },
+    {
+      "path": "runtime/units/src/CataphractVoices.cs",
+      "sha256": "F79CC201201B13BB786B89825D5CD19F82959CE51C834C80BFB0C93FB1360C6B"
+    },
+    {
+      "path": "runtime/units/src/CataphractWeaponSlots.cs",
+      "sha256": "7E7890696BBE215E7BA6487FB0C83680A8C1231EEF6DD701C59196E05621999C"
+    },
+    {
+      "path": "runtime/units/src/EditorCheerSequence.cs",
+      "sha256": "E363B64748CF0A3E446BDD4415DB7002B1CAD9D48A9F5BB5877757CBCFF8CD57"
+    },
+    {
+      "path": "runtime/units/src/EditorGhostFrame.cs",
+      "sha256": "E3E108CB0A3E2EDE33842FDCB6E8BE2AB9C40BA44090C2DB291038DA94605FAC"
+    },
+    {
+      "path": "runtime/units/src/EditorPanel.cs",
+      "sha256": "D5E4540222BDA8CBDA642981BF2A206435977D2B8F3F6FBA89A007583623FF6F"
+    },
+    {
+      "path": "runtime/units/src/FireAimRule.cs",
+      "sha256": "36EC65C28F4ADEB7529A21C5E69C2F9F1F77D0AF11E0F9D91CA67C4DC8988A61"
+    },
+    {
+      "path": "runtime/units/src/FireDamageHook.cs",
+      "sha256": "5C73B674D4BFA5B765109877E2C126DD58C24C01C9267874D7EC3EDE53A543AD"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerAnimation.cs",
+      "sha256": "7E3003B91F3E4BDEF684B34420D413ECFF7146CD0E8F2F5D1E964E0C3BF5F44D"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerCombat.cs",
+      "sha256": "010364180301DCF918201C13433BE481C31F41815DA19F4BFDAF7D4BE97C9F4E"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerFlames.cs",
+      "sha256": "7DB99E95203F8107BA1AD0772560405B2EFD26C334EC690AD3E02A0E959EA9BD"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerMelee.cs",
+      "sha256": "98E004A40BAE045311603BB9615A72704911F4FC71649CEFE252319E2255BDE7"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerRange.cs",
+      "sha256": "9E3062977C1710A48E4BC7AB3EE3E4D94D8D7114C21F6C1839C22AC3D3961791"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerVoiceNames.cs",
+      "sha256": "D083E04165FC6BDE4BFAC9B23C81694366819989005586151F7357D446FBEC0E"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerVoicePack.cs",
+      "sha256": "5B1223A15F4EADC2E607CB13E74ABB4B0D1DF477975F85F5BBF18DA82E5E15FC"
+    },
+    {
+      "path": "runtime/units/src/FireSiphonerVoices.cs",
+      "sha256": "A26A98758CBFD7A2E1FC18F588C7D0BD4BE64C86DD9B98BD1345AC290C88CA02"
+    },
+    {
+      "path": "runtime/units/src/FireStreamRule.cs",
+      "sha256": "F9BDBD2FF078A2D9238A5F53D6FA56ED2E5368DB8CF56132B76A7FEDFA4A7F10"
+    },
+    {
+      "path": "runtime/units/src/FrameTable.cs",
+      "sha256": "BE89CD62E9CDB11C1417A3EA6CF707E6741335CEED50B5095BF45470BDA45E48"
+    },
+    {
+      "path": "runtime/units/src/GarrisonEquipmentContract.cs",
+      "sha256": "C8DD3B45C287E227ED8B62D638ED3B3DCD58353622360762CAFBFACD72637784"
+    },
+    {
+      "path": "runtime/units/src/GarrisonReceiptBridge.cs",
+      "sha256": "B8A62372AA671B74499D601B3CE2B149767CB94E80285A1D054E962A71036049"
+    },
+    {
+      "path": "runtime/units/src/IconBearerAura.cs",
+      "sha256": "6EC9A71F7776C37E6EDE436218B2B58455FDF9B774630922BFD7A1D8A8C3E755"
+    },
+    {
+      "path": "runtime/units/src/IconBearerVoiceNames.cs",
+      "sha256": "36D82B7BDDB495A921402188862164AEBA6B2B3788138ECD79E2148860403B69"
+    },
+    {
+      "path": "runtime/units/src/IconBearerVoicePack.cs",
+      "sha256": "A9CEDB785D3DA594FEA1EC219CB930EFA2B7B0BE346C48795AFD5BD06219B2FD"
+    },
+    {
+      "path": "runtime/units/src/IconBearerVoices.cs",
+      "sha256": "C17449DC8ED920CF0E6487613B93DE6C2624969E707F9E9A3256D34E27C4F66A"
+    },
+    {
+      "path": "runtime/units/src/MoatRule.cs",
+      "sha256": "98382B5BA16EA060912665D208A1A1EC5F1F2FBAF2D69F4B67277FE4D8C7B9AE"
+    },
+    {
+      "path": "runtime/units/src/NativeGuard.cs",
+      "sha256": "2344C7CE6358DA339389A26D77DF310599A9BB1103E8021B94EA6560A809FA51"
+    },
+    {
+      "path": "runtime/units/src/PitchScoopRule.cs",
+      "sha256": "E796D2B45D46C441D979B4F6B5ECDA651AD0ABB0B69F30DFB248C4021242A3B8"
+    },
+    {
+      "path": "runtime/units/src/RelaxedIdle.cs",
+      "sha256": "35AB97CE6D38CCF25BBF188099984E692D6BA57F99ECAA4BFFB980FAAD7C9F2E"
+    },
+    {
+      "path": "runtime/units/src/RingGeometry.cs",
+      "sha256": "9D533E6A2E30CFEC319213981BF58D4BE4F11C1D512780BD5567837A43D59322"
+    },
+    {
+      "path": "runtime/units/src/SentinelGameplay.cs",
+      "sha256": "88DB91D507BB9E8C4477717B5719657ED63B149BE4C1A830AD23EDED71AA10FC"
+    },
+    {
+      "path": "runtime/units/src/SentinelGameplayRule.cs",
+      "sha256": "1D0AFEC1DD214C4654A28BCE927442AF3CB5A07ECEDCE5221473F0E9B4524973"
+    },
+    {
+      "path": "runtime/units/src/SentinelMeleeAnimation.cs",
+      "sha256": "F29007D5F71833F1FECE5C414D506D55BECCD7997FB202BD5875814AB6B43187"
+    },
+    {
+      "path": "runtime/units/src/SentinelRangedAnimation.cs",
+      "sha256": "117F0BE018A8942CE0B08DD4D20B4954A8DCC41E3D57AAFD6E5314701174A7F6"
+    },
+    {
+      "path": "runtime/units/src/SentinelSlots.cs",
+      "sha256": "449D64265B9B3878CEBA292F381770EE6151801C9DCD30B7CDEC28704C7AC059"
+    },
+    {
+      "path": "runtime/units/src/SentinelVoiceNames.cs",
+      "sha256": "9E0BE1A2271670BB297AEB562A0A517A2B94E7384F31DE1AD5F5A5303DC43E34"
+    },
+    {
+      "path": "runtime/units/src/SentinelVoicePack.cs",
+      "sha256": "53C6148C6CB969FA6D90F08F36CEAE041325EAD7D4B3E7371819B49A9BEA66E7"
+    },
+    {
+      "path": "runtime/units/src/SentinelVoices.cs",
+      "sha256": "878995CD21BEE6634C276EC6CD6E7E22416350EB438157423E5D4A785914DCD5"
+    },
+    {
+      "path": "runtime/units/src/SlotRemap.cs",
+      "sha256": "849EC373976F42C180637EA049AB85D3396412F0E3AC58075704E0ABC48AEF16"
+    },
+    {
+      "path": "runtime/units/src/UnitArt.cs",
+      "sha256": "3039C43B0BBEC00D095C5B17A4B26DF1EA68660F167E26A3913B50D7656388EB"
+    },
+    {
+      "path": "runtime/units/src/UnitCatalog.cs",
+      "sha256": "BD9297E03EFBF392EA004166F9C4AA4CCF54FAC84F0C34225929970D8DB9DB17"
+    },
+    {
+      "path": "runtime/units/src/UnitIdentities.cs",
+      "sha256": "46C939CC7C32E6FEEE636DF3250546EB89110B183F77491E3E131589CE04BEEE"
+    },
+    {
+      "path": "runtime/units/src/UnitPlacement.cs",
+      "sha256": "E18DCCC04D4CE5779CE2B0C7353B87E588D3B11EB631CDA489E206A967866542"
+    },
+    {
+      "path": "runtime/units/src/UnitsDriver.cs",
+      "sha256": "4673B269A0DFF3B164EEF0E88299C26ED6DF62354C2C956EE1D2CD5199AFA25F"
+    },
+    {
+      "path": "runtime/units/src/UnitsPlugin.cs",
+      "sha256": "57BAC994F927D4C17E7DFD69165189A087C610155CB0B1AFD32B57E07323792B"
+    },
+    {
+      "path": "runtime/units/src/UnitSprites.cs",
+      "sha256": "8F85D2ECF3D462BFB67DE9EE0F22D025055BE0D677205FD7C6C16D9EC9D0E9C1"
+    },
+    {
+      "path": "runtime/units/src/VanguardAnimation.cs",
+      "sha256": "1E678AFC72B4B2BC15ABD8542311C0FD85E936CB9F2AAD7969B57DA757521159"
+    },
+    {
+      "path": "runtime/units/src/VanguardPitchScoop.cs",
+      "sha256": "AC7870FB0B781E266F74EFDACAEFAAA77DA999DC5F4AE35DDE4511A18A25B632"
+    },
+    {
+      "path": "runtime/units/src/VanguardVoiceNames.cs",
+      "sha256": "F1E037223EB687D568D4F05531FD90F32AB1D018FFDD596751C52905F236299F"
+    },
+    {
+      "path": "runtime/units/src/VanguardVoicePack.cs",
+      "sha256": "8F87C8199F4D4CE087FDA13F023F8BFFCBB0EBD57463A7C5753B832E59553CE1"
+    },
+    {
+      "path": "runtime/units/src/VanguardVoices.cs",
+      "sha256": "13F805B4030C861F163F5D7C35FCA300C991C68A46B5041112B4136BEB825D85"
+    },
+    {
+      "path": "runtime/units/src/VarangianRecruitmentOrder.cs",
+      "sha256": "0E8F0189F817285B9FD7CFC56939E8330E3D7E729704053C1C62202EA6A95839"
+    },
+    {
+      "path": "runtime/units/src/VarangianVoiceNames.cs",
+      "sha256": "DD8D211A1655AFC418AA2A32C52A698EA7656B9E81CA8BD8C12B87DA53F6317F"
+    },
+    {
+      "path": "runtime/units/src/VarangianVoicePack.cs",
+      "sha256": "7C1B272C7A48929A834B5B4F697315E1E472375DA9B161C99004BA36AFFBE7D9"
+    },
+    {
+      "path": "runtime/units/src/VarangianVoices.cs",
+      "sha256": "F48914E2C01479900B63CDC3D78CEBB4C2180FE2A5145772531332CDB66D4046"
+    },
+    {
+      "path": "Directory.Build.props",
+      "sha256": "46CDAC3BCDF09B0FBA6C67E218D15265606E6CAE3CAEEB5853EEB94C9A3F4BF8"
+    }
+  ],
+  "source": "Exact installed 0.1.57 source snapshot, previously built from d270e0d7. Frozen to make this release reproducible from committed code; dependency binaries stay in the game."
+}

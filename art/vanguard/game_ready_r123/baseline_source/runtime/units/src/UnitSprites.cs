@@ -1,0 +1,751 @@
+using BepInEx.Logging;
+using MonoMod.RuntimeDetour;
+using R3;
+using SHCDESE.EventAPI;
+using SHCDESE.EventAPI.Units;
+using SHCDESE.API;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using UnityEngine;
+using GameGM = Enums.GM;
+using ByzantineHorse;
+
+namespace ByzantineUnits
+{
+    /// <summary>
+    /// After the game's own SpriteMapping.SetBodySprite, draw our frame for the same slot, but only
+    /// on a renderer bound to a live unit whose exact global ID we tagged. The stock call (and any
+    /// other mod's hook in the chain) runs first, so colour, transparency and sort order stay native;
+    /// if the sprite on the renderer is then not the stock one, another mod changed it and we leave
+    /// it alone. A slot our atlas lacks keeps the native frame. Adapted from ByzantinePreview's
+    /// committed SpriteSwap.
+    /// </summary>
+    internal static class UnitSprites
+    {
+        private delegate void SetBodySpriteDelegate(SpriteRenderer renderer, int file, int image, int colour,
+            bool alternateFrame, int chopFeet, int transparency);
+
+        private const int MissingSlotLogLimit = 40;
+
+        // Static roots: the hook and its art live for the whole process.
+        private static readonly VariantArt[] artByVariant = new VariantArt[UnitCatalog.Variants.Length];
+        private static VariantArt[] cataphractCoats;
+        private static VariantArt[] cataphractGoldCoats;
+        private static readonly bool[] coveredFile = new bool[1024];
+        private static readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
+        private static readonly Dictionary<SpriteRenderer, Binding> bindings =
+            new Dictionary<SpriteRenderer, Binding>(RendererReferenceComparer.Instance);
+        private static readonly List<SpriteRenderer> staleBindings = new List<SpriteRenderer>();
+        private static readonly List<RefreshRequest> pendingRefresh = new List<RefreshRequest>();
+        private static readonly List<IDisposable> subscriptions = new List<IDisposable>();
+        private static readonly FieldInfo cursorField = typeof(GameMap).GetField("mouseCursorGO", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo secondCursorField = typeof(GameMap).GetField("mouseCursorGO2", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static ManualLogSource log;
+        private static UnitPlacement placement;
+        private static Hook hook;
+        private static SetBodySpriteDelegate original;
+        private static int missingSlotLogs, lastRefreshRevision = -1, cursorCacheFrame = -1;
+        private static SpriteRenderer cursorRenderer, secondCursorRenderer;
+        private static SpriteRenderer ghostRenderer;
+        private static Sprite ghostNativeSprite;
+        private static Material ghostNativeMaterial;
+        private static bool cheerActive;
+        private static float cheerStarted;
+        private static int lastCheerStep = -1;
+        private static long simulationTick;
+        private static Action<int> simulationTickHandler;
+
+        internal static void StartCheer()
+        {
+            if (placement == null) return;
+            cheerStarted = Time.realtimeSinceStartup;
+            lastCheerStep = -1;
+            cheerActive = true;
+            log?.LogInfo("Developer Cheer preview started for idle Archers, Spearmen, Macemen, Swordsmen and Knights, stock and Byzantine, plus tagged Fire Siphoners and Vanguards.");
+        }
+
+        internal static void StopCheer()
+        {
+            if (!cheerActive && lastCheerStep < 0) return;
+            cheerActive = false;
+            lastCheerStep = -1;
+            RefreshCheer(force: true);
+        }
+
+        /// <summary>True when this variant's art is installed in the hook.</summary>
+        internal static bool Covers(UnitVariant variant) => artByVariant[variant.Index] != null;
+
+        // Unity thread only. Return the final displayed pose, including low/high remaps;
+        // an editor cursor, dead unit or renderer reused for another identity never qualifies.
+        internal static bool TryGetFireVisual(int unitId, int global, out SpriteRenderer renderer,
+            out int artSlot, out bool alternate)
+        {
+            renderer = null; artSlot = -1; alternate = false;
+            if (placement == null || !placement.IsLiveFireSiphoner(unitId, global, out _)) return false;
+            foreach (var pair in bindings)
+            {
+                Binding b = pair.Value;
+                if (b.UnitId != unitId || pair.Key == null || !b.Drawn || b.CheerDrawn ||
+                    b.Chimp == null || b.FireAnimation.Global != global ||
+                    b.DrawnVariant?.Key != "byzantine:fire_siphoner" || IsEditorCursor(pair.Key)) continue;
+                renderer = pair.Key; artSlot = b.DrawnArtSlot;
+                VariantArt art = artByVariant[b.DrawnVariant.Index];
+                alternate = b.Alternate && art.Alternate[artSlot] != null;
+                return true;
+            }
+            return false;
+        }
+
+        internal static long SimulationTick => Interlocked.Read(ref simulationTick);
+
+        private static VariantArt ArtFor(UnitVariant variant, CataphractAppearance appearance) =>
+            variant.Key == "byzantine:cataphract" &&
+            appearance.Lamellar == CataphractLamellar.Gold && cataphractGoldCoats != null
+                ? cataphractGoldCoats[(int)appearance.Coat] :
+            variant.Key == "byzantine:cataphract" && cataphractCoats != null
+                ? cataphractCoats[(int)appearance.Coat] : artByVariant[variant.Index];
+
+        internal static void Install(ManualLogSource logSource, IEnumerable<VariantArt> art, UnitPlacement route,
+            VariantArt[] horseCoats = null, VariantArt[] goldCoats = null)
+        {
+            if (hook != null) throw new InvalidOperationException("The sprite hook is already installed.");
+            log = logSource;
+            placement = route ?? throw new ArgumentNullException(nameof(route));
+            if (horseCoats != null && (horseCoats.Length != 4 ||
+                Array.Exists(horseCoats, a => a == null || a.Variant.Key != "byzantine:cataphract")))
+                throw new ArgumentException("Cataphract horse-coat atlases must contain all four exact variants.", nameof(horseCoats));
+            if (goldCoats != null && (goldCoats.Length != 4 ||
+                Array.Exists(goldCoats, a => a == null || a.Variant.Key != "byzantine:cataphract")))
+                throw new ArgumentException("Cataphract gold atlases must contain all four exact variants.", nameof(goldCoats));
+            cataphractCoats = horseCoats;
+            cataphractGoldCoats = goldCoats;
+            try
+            {
+                foreach (VariantArt entry in art)
+                {
+                    int gm = entry.Variant.File.Gm;
+                    if (gm < 0 || gm >= coveredFile.Length)
+                        throw new ArgumentOutOfRangeException(nameof(art), $"GM {gm} is outside the hook's table.");
+                    artByVariant[entry.Variant.Index] = entry;
+                    coveredFile[gm] = true;
+                    if (entry.Variant.Key == "byzantine:fire_siphoner")
+                        log.LogInfo(entry.HasFrameAt(FireSiphonerAnimation.ReadyFirst) &&
+                            entry.HasFrameAt(FireSiphonerAnimation.MaxSlot)
+                            ? "Fire Siphoner private animation banks present: directional alert/rest/inspection, reserve run, second bash, cheer and low/high aim. Flames are separate."
+                            : "Fire Siphoner uses the native replacement fallback; private animation banks are not installed.");
+                    if (entry.IdleClipLengths != null)
+                        log.LogInfo(RelaxedIdle.Describe(entry.Variant.DisplayName, entry.Variant.IdleClips,
+                            entry.IdleClipLengths, entry.HasFrameAt));
+                }
+                MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
+                    BindingFlags.Public | BindingFlags.Static, null,
+                    new[] { typeof(SpriteRenderer), typeof(int), typeof(int), typeof(int), typeof(bool), typeof(int), typeof(int) }, null)
+                    ?? throw new MissingMethodException(nameof(SpriteMapping), nameof(SpriteMapping.SetBodySprite));
+                hook = new Hook(method, (SetBodySpriteDelegate)SetBodySpriteHook);
+                original = hook.GenerateTrampoline<SetBodySpriteDelegate>();
+                subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(args =>
+                {
+                    if (args != null && args.UnitId > 0 && args.SpriteRenderer != null)
+                        bindings[args.SpriteRenderer] = new Binding { UnitId = args.UnitId };
+                }));
+                subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualInterpolate.Observable.Subscribe(args =>
+                {
+                    try
+                    {
+                        Chimp chimp = args?.Chimp;
+                        if (chimp == null || chimp.objectID <= 0 || chimp.sprRenderer == null) return;
+                        if (!bindings.TryGetValue(chimp.sprRenderer, out Binding binding) || binding.UnitId != chimp.objectID)
+                            bindings[chimp.sprRenderer] = binding = new Binding { UnitId = chimp.objectID };
+                        binding.Chimp = chimp;
+                        if (!binding.HasFrame)
+                        {
+                            // A renderer bound after its first native paint: paint it once through the hook.
+                            if ((uint)chimp.file1 >= (uint)coveredFile.Length ||
+                                (!coveredFile[chimp.file1] &&
+                                 !(cheerActive && EditorCheerSequence.HasVictoryArt(chimp.file1)))) return;
+                            SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
+                                chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                            return;
+                        }
+                        // A celebrate remap or an idle clip follows the live AI state, but the game does not
+                        // repaint while the image number stays the same, so repaint when the decision changes.
+                        if (binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying ||
+                            (binding.DrawnVariant != null && binding.DrawnVariant.Key == "byzantine:sentinel")) &&
+                            RemapChanged(binding))
+                            SpriteMapping.SetBodySprite(chimp.sprRenderer, binding.File, binding.Image, binding.Colour,
+                                binding.Alternate, binding.ChopFeet, binding.Transparency);
+                    }
+                    catch (Exception ex) { LogFailure("visual interpolation", ex); }
+                }));
+                subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(args =>
+                {
+                    SpriteRenderer renderer = args?.Chimp?.sprRenderer;
+                    if (ReferenceEquals(renderer, null)) return;
+                    if (bindings.TryGetValue(renderer, out Binding binding) &&
+                        (binding.Drawn || binding.CheerDrawn) && renderer != null && original != null)
+                    {
+                        // The renderer may be pooled for an ordinary unit: put its native frame back first.
+                        try
+                        {
+                            original(renderer, binding.File, binding.Image, binding.Colour, binding.Alternate,
+                                binding.ChopFeet, binding.Transparency);
+                        }
+                        catch (Exception ex) { LogFailure("visual removal", ex); }
+                    }
+                    bindings.Remove(renderer);
+                }));
+                simulationTickHandler = _ => Interlocked.Increment(ref simulationTick);
+                GameTimeManagerAPI.Instance.OnTick += simulationTickHandler;
+            }
+            catch
+            {
+                if (simulationTickHandler != null)
+                {
+                    GameTimeManagerAPI.Instance.OnTick -= simulationTickHandler;
+                    simulationTickHandler = null;
+                }
+                for (int i = subscriptions.Count - 1; i >= 0; i--)
+                {
+                    try { subscriptions[i].Dispose(); }
+                    catch (Exception ex) { log?.LogWarning("Visual subscription could not unwind: " + ex.Message); }
+                }
+                subscriptions.Clear();
+                bool hookDisposed = hook == null;
+                try { hook?.Dispose(); hookDisposed = true; }
+                catch (Exception ex) { log?.LogWarning("Sprite hook could not unwind: " + ex.Message); }
+                // If Dispose itself fails, keep its trampoline: with the tables cleared below, a
+                // still-active detour passes every stock sprite through untouched.
+                if (hookDisposed) { hook = null; original = null; }
+                Array.Clear(artByVariant, 0, artByVariant.Length);
+                cataphractCoats = null;
+                cataphractGoldCoats = null;
+                Array.Clear(coveredFile, 0, coveredFile.Length);
+                bindings.Clear();
+                placement = null;
+                cheerActive = false;
+                lastCheerStep = -1;
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Each frame, on the Unity thread: give the editor cursor its native sprite back once our
+        /// session has ended, and when tags changed (a placement, a load, a delete, a map close),
+        /// repaint every bound renderer whose tag state no longer matches what it shows, from its
+        /// last native request.
+        /// </summary>
+        internal static void Refresh()
+        {
+            UnitPlacement route = placement;
+            if (route == null) return;
+            // Every way a session can end (another tool, leaving the tab, a map unload) lands here.
+            if (ghostRenderer != null && route.ArmedVariant == null) ReleaseGhost();
+            RefreshCheer(force: false);
+            RefreshFireAnimations();
+            RefreshSentinelMeleeAnimations();
+            RefreshVanguardAnimations();
+            int revision = route.Revision;
+            if (revision == lastRefreshRevision) return;
+            staleBindings.Clear();
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                try
+                {
+                    SpriteRenderer renderer = pair.Key;
+                    Binding binding = pair.Value;
+                    if (renderer == null) { staleBindings.Add(renderer); continue; }
+                    if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
+                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _, out _);
+                    bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
+                    CataphractAppearance appearance = new CataphractAppearance(
+                        HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
+                    if (shouldDraw && variant.Key == "byzantine:cataphract" &&
+                        route.TryReadTag(binding.UnitId, out int coatGlobal, out _, out _, out _))
+                        appearance = route.CataphractAppearanceFor(coatGlobal);
+                    if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null) &&
+                        (!shouldDraw || variant.Key != "byzantine:cataphract" ||
+                         (binding.DrawnCoat == appearance.Coat && binding.DrawnWeapon == appearance.Weapon &&
+                          binding.DrawnLamellar == appearance.Lamellar))) continue;
+                    pendingRefresh.Add(new RefreshRequest(renderer, binding));
+                }
+                catch (Exception ex) { LogFailure("visual refresh", ex); }
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try
+                {
+                    SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image, request.Colour,
+                        request.Alternate, request.ChopFeet, request.Transparency);
+                }
+                catch (Exception ex) { LogFailure("visual refresh", ex); }
+            }
+            staleBindings.Clear();
+            pendingRefresh.Clear();
+            lastRefreshRevision = revision;
+        }
+
+        private static void RefreshCheer(bool force)
+        {
+            int update = cheerActive ? (int)((Time.realtimeSinceStartup - cheerStarted) *
+                EditorCheerSequence.UpdatesPerSecond) : -1;
+            if (update >= EditorCheerSequence.TotalUpdates) cheerActive = false;
+            int step = cheerActive ? update / 5 : -1;
+            if (!force && step == lastCheerStep) return;
+            lastCheerStep = step;
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                SpriteRenderer renderer = pair.Key;
+                Binding binding = pair.Value;
+                if (renderer == null) { staleBindings.Add(renderer); continue; }
+                if (!binding.HasFrame || binding.Chimp == null || IsEditorCursor(renderer)) continue;
+                bool eligible = cheerActive && EditorCheerSequence.TrySlot(binding.File,
+                    binding.Image - 1, update, binding.Chimp.rotation8TargetFacing & 7, out _);
+                eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:fire_siphoner" &&
+                    FireSiphonerAnimation.CanCheer(binding.Image - 1, binding.LastState);
+                eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:vanguard" &&
+                    VanguardAnimation.CanCheer(binding.Image - 1, binding.LastState);
+                if (eligible || binding.CheerDrawn)
+                    pendingRefresh.Add(new RefreshRequest(renderer, binding));
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("developer Cheer refresh", ex); }
+            }
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+        }
+
+        private static void RefreshVanguardAnimations()
+        {
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (pair.Key == null || !binding.Drawn || binding.CheerDrawn ||
+                    binding.DrawnVariant?.Key != "byzantine:vanguard") continue;
+                try { if (RemapChanged(binding)) pendingRefresh.Add(new RefreshRequest(pair.Key, binding)); }
+                catch (Exception ex) { LogFailure("Vanguard visual refresh", ex); }
+            }
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("Vanguard visual paint", ex); }
+            }
+            pendingRefresh.Clear();
+        }
+
+        private static void RefreshSentinelMeleeAnimations()
+        {
+            // Native Archer images can hold or reverse. Dense melee follows
+            // completed simulation ticks, including when the native image holds.
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (pair.Key == null || !binding.Drawn || binding.CheerDrawn ||
+                    binding.DrawnVariant?.Key != "byzantine:sentinel") continue;
+                try
+                {
+                    if (RemapChanged(binding)) pendingRefresh.Add(new RefreshRequest(pair.Key, binding));
+                }
+                catch (Exception ex) { LogFailure("Sentinel melee refresh", ex); }
+            }
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("Sentinel melee paint", ex); }
+            }
+            pendingRefresh.Clear();
+        }
+
+        private static void RefreshFireAnimations()
+        {
+            // A front-only native idle may never change its image when the unit
+            // turns. Re-evaluate our private, simulation-clocked bank separately.
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (pair.Key == null || !binding.Drawn || binding.CheerDrawn ||
+                    binding.DrawnVariant?.Key != "byzantine:fire_siphoner") continue;
+                try
+                {
+                    if (RemapChanged(binding)) pendingRefresh.Add(new RefreshRequest(pair.Key, binding));
+                }
+                catch (Exception ex) { LogFailure("Fire Siphoner animation refresh", ex); }
+            }
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("Fire Siphoner animation paint", ex); }
+            }
+            pendingRefresh.Clear();
+        }
+
+        /// <summary>Put the editor cursor's native sprite back when our placement session ends.</summary>
+        internal static void ReleaseGhost()
+        {
+            SpriteRenderer renderer = ghostRenderer;
+            Sprite sprite = ghostNativeSprite;
+            Material material = ghostNativeMaterial;
+            ForgetGhost();
+            if (renderer != null)
+            {
+                try { renderer.sprite = sprite; renderer.sharedMaterial = material; }
+                catch (Exception ex) { LogFailure("editor ghost release", ex); }
+            }
+        }
+
+        private static void ForgetGhost()
+        {
+            ghostRenderer = null;
+            ghostNativeSprite = null;
+            ghostNativeMaterial = null;
+        }
+
+        /// <summary>The map editor's two pooled cursor renderers, read once per frame.</summary>
+        private static bool IsEditorCursor(SpriteRenderer renderer)
+        {
+            int frame = Time.frameCount;
+            if (frame != cursorCacheFrame)
+            {
+                cursorCacheFrame = frame;
+                cursorRenderer = secondCursorRenderer = null;
+                GameMap map = GameMap.instance;
+                if (map != null && cursorField != null)
+                {
+                    if (cursorField.GetValue(map) is GameObject first && first != null)
+                        cursorRenderer = first.GetComponent<SpriteRenderer>();
+                    if (secondCursorField != null && secondCursorField.GetValue(map) is GameObject second && second != null)
+                        secondCursorRenderer = second.GetComponent<SpriteRenderer>();
+                }
+            }
+            // Unity identity, not managed reference identity (the Expansion mod's EDITOR-01 finding).
+            return (cursorRenderer != null && cursorRenderer == renderer) ||
+                   (secondCursorRenderer != null && secondCursorRenderer == renderer);
+        }
+
+        /// <summary>
+        /// True when the art on show no longer matches what the live unit should get for the same
+        /// native request: its celebrate remap now picks another slot, or its tag is gone.
+        /// </summary>
+        private static bool RemapChanged(Binding binding)
+        {
+            if (binding.CheerDrawn) return false; // the audition clock owns this frame until its next step
+            UnitPlacement route = placement;
+            UnitVariant drawn = binding.DrawnVariant;
+            CataphractAppearance drawnAppearance = new CataphractAppearance(
+                binding.DrawnCoat, binding.DrawnWeapon, binding.DrawnLamellar);
+            VariantArt art = drawn == null ? null : ArtFor(drawn, drawnAppearance);
+            if (route == null || art == null) return false;
+            CataphractAppearance liveAppearance;
+            if (!route.TryReadTag(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
+                !ReferenceEquals(live, drawn))
+                return true;
+            if (live.Key == "byzantine:cataphract")
+            {
+                liveAppearance = route.CataphractAppearanceFor(global);
+                if (liveAppearance.Coat != drawnAppearance.Coat || liveAppearance.Weapon != drawnAppearance.Weapon ||
+                    liveAppearance.Lamellar != drawnAppearance.Lamellar) return true;
+            }
+            int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
+            if (aiState > 0) binding.LastState = aiState;
+            int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
+            if (live.Key == "byzantine:sentinel")
+            {
+                int sentinelAimBand = route.SentinelAimBand(binding.UnitId, global, out bool sentinelHasTarget);
+                artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
+                    sentinelAimBand, global, false, art.HasFrameAt);
+                artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
+                    Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
+                    facing, artSlot, art.HasFrameAt);
+                artSlot = SentinelRangedAnimation.ArtSlot(ref binding.SentinelRanged,
+                    Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
+                    facing, sentinelAimBand, sentinelHasTarget, artSlot, art.HasFrameAt);
+            }
+            if (live.Key == "byzantine:fire_siphoner")
+            {
+                route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
+                    Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
+                    facing, speed, aimBand, -1, art.HasFrameAt);
+            }
+            if (live.Key == "byzantine:vanguard")
+                artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
+                    route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt);
+            if (live.Key == "byzantine:cataphract")
+                artSlot = CataphractWeaponSlots.ArtSlot(artSlot, drawnAppearance.Weapon, art.HasFrameAt);
+            if (art.IdleClipLengths != null)
+            {
+                int clipSlot = RelaxedIdle.ArtSlot(binding.Idle, live.IdleClips, art.IdleClipLengths, binding.Image - 1, owner);
+                if (clipSlot != binding.Image - 1) artSlot = clipSlot;
+            }
+            return artSlot != binding.DrawnArtSlot;
+        }
+
+        private static void LogFailure(string operation, Exception ex)
+        {
+            if (loggedOnce.Add("failure:" + operation))
+                log?.LogError("Byzantine units " + operation + " failed; stock art is kept: " + ex);
+        }
+
+        private static void SetBodySpriteHook(SpriteRenderer renderer, int file, int image, int colour,
+            bool alternateFrame, int chopFeet, int transparency)
+        {
+            original(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
+            Binding binding = null;
+            bool newImage = false;
+            if (!ReferenceEquals(renderer, null) && bindings.TryGetValue(renderer, out binding))
+            {
+                // Our own repaints replay the recorded request; only a new image steps idle clips.
+                newImage = !binding.HasFrame || binding.File != file || binding.Image != image;
+                // Record every native paint, covered or not, so a later refresh can never replay a
+                // stale request onto a renderer the game has reused for another sprite file.
+                binding.File = file; binding.Image = image; binding.Colour = colour;
+                binding.Alternate = alternateFrame; binding.ChopFeet = chopFeet;
+                binding.Transparency = transparency; binding.HasFrame = true;
+                binding.Drawn = false; binding.DrawnVariant = null; binding.CheerDrawn = false;
+            }
+            // The game just repainted this renderer, so any ghost art we put on it is gone.
+            if (ReferenceEquals(ghostRenderer, renderer)) ForgetGhost();
+            if ((uint)file >= (uint)coveredFile.Length || renderer == null ||
+                (!coveredFile[file] && !(cheerActive && EditorCheerSequence.HasVictoryArt(file)))) return;
+            UnitVariant variant = null;
+            try
+            {
+                UnitPlacement route = placement;
+                if (route == null) return;
+                bool ghost = false;
+                int aiState = -1, facing = 0, global = 0;
+                UnitVariant armed = route.ArmedVariant;
+                if ((armed != null || binding != null) && IsEditorCursor(renderer))
+                {
+                    // The cursor has no unit ID; our armed button is its identity. A binding on the
+                    // pooled cursor can only be stale, so it never counts as a unit.
+                    if (binding != null) { bindings.Remove(renderer); binding = null; }
+                    if (armed == null || armed.File.Gm != file) return;
+                    if (ghostRenderer != null && !ReferenceEquals(ghostRenderer, renderer)) ReleaseGhost();
+                    variant = armed;
+                    ghost = true;
+                }
+                else
+                {
+                    if (binding == null) return;
+                    if (!route.TryReadTag(binding.UnitId, out global, out variant, out aiState, out facing) ||
+                        variant.File.Gm != file)
+                    {
+                        // An ordinary Archer, Swordsman or Knight can join the temporary
+                        // comparison without inheriting any Byzantine identity or stats.
+                        TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame);
+                        return;
+                    }
+                }
+                CataphractAppearance appearance = variant.Key == "byzantine:cataphract" && !ghost
+                    ? route.CataphractAppearanceFor(global)
+                    : new CataphractAppearance(HorseCoat.Bay, CataphractWeapon.Native, CataphractLamellar.Steel);
+                VariantArt art = ArtFor(variant, appearance);
+                if (art == null) return;
+                // All six carrier files map image to slot image - 1 (SpriteMapping.getBodyImage).
+                int slot = image - 1;
+                if (slot < 0 || slot >= art.Normal.Length) return;
+                // A tagged unit's celebrate can draw from another art slot (SlotRemap, gated on the
+                // state that owns the image); the conflict guard below still compares the native slot.
+                if (binding != null)
+                {
+                    int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
+                    if (aiState > 0) binding.LastState = aiState;
+                    aiState = owner;
+                }
+                int cheerSlot = -1;
+                bool cheer = !ghost && cheerActive &&
+                    EditorCheerSequence.TrySlot(file, slot, CheerUpdate(), facing, out cheerSlot);
+                int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant, art.HasFrameAt) : cheer ? cheerSlot :
+                    SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
+                if (variant.Key == "byzantine:sentinel")
+                {
+                    bool sentinelHasTarget = false;
+                    int sentinelAimBand = ghost || binding == null ? 0 :
+                        route.SentinelAimBand(binding.UnitId, global, out sentinelHasTarget);
+                    artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
+                        sentinelAimBand, global, ghost, art.HasFrameAt);
+                    if (!ghost && binding != null)
+                    {
+                        artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
+                            Interlocked.Read(ref simulationTick), global, aiState, slot,
+                            facing, artSlot, art.HasFrameAt);
+                        if (cheer) binding.SentinelRanged = default;
+                        else artSlot = SentinelRangedAnimation.ArtSlot(ref binding.SentinelRanged,
+                            Interlocked.Read(ref simulationTick), global, aiState, slot,
+                            facing, sentinelAimBand, sentinelHasTarget, artSlot, art.HasFrameAt);
+                    }
+                }
+                if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
+                {
+                    route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                    int fireCheer = cheerActive && FireSiphonerAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
+                    artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
+                        Interlocked.Read(ref simulationTick), global, aiState, slot, facing, speed,
+                        aimBand, fireCheer, art.HasFrameAt);
+                    cheer = fireCheer >= 0 && artSlot >= FireSiphonerAnimation.CheerFirst &&
+                        artSlot < FireSiphonerAnimation.CheerFirst + FireSiphonerAnimation.CheerPhases * 8;
+                }
+                if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
+                {
+                    int vanguardCheer = cheerActive && VanguardAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
+                    artSlot = VanguardAnimation.ArtSlot(slot, artSlot, aiState, facing,
+                        route.VanguardMeleeVariant(binding.UnitId, global), vanguardCheer, art.HasFrameAt);
+                    cheer = vanguardCheer >= 0 && artSlot >= VanguardAnimation.CheerFirst &&
+                        artSlot <= VanguardAnimation.MaxSlot;
+                }
+                int[] clipLengths = ghost || cheer || binding == null ||
+                    (variant.Key == "byzantine:vanguard" && artSlot >= VanguardAnimation.PassingFirst)
+                    ? null : art.IdleClipLengths;
+                if (clipLengths != null)
+                {
+                    // Occasional relaxed-idle clips (RelaxedIdle, IDLE_CLIPS.md), gated on the state
+                    // that owns the image, like the celebrate remaps.
+                    if (newImage) RelaxedIdle.Advance(ref binding.Idle, variant.IdleClips, clipLengths, slot, aiState, global);
+                    int clipSlot = RelaxedIdle.ArtSlot(binding.Idle, variant.IdleClips, clipLengths, slot, aiState);
+                    if (clipSlot != slot) artSlot = clipSlot;
+                }
+                bool idleClip = clipLengths != null && artSlot > variant.File.MaxSlot;
+                if (!ghost && variant.Key == "byzantine:cataphract")
+                    artSlot = CataphractWeaponSlots.ArtSlot(artSlot, appearance.Weapon, art.HasFrameAt);
+                if (artSlot < 0 || artSlot >= art.Normal.Length) return;
+                // The editor's preview is one still pose, even if the stock cursor requests
+                // alternate walk frames. A live tagged unit retains its normal alternate frames.
+                FrameArt frame = (!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
+                if (frame == null)
+                {
+                    if (missingSlotLogs < MissingSlotLogLimit && loggedOnce.Add($"missing:{variant.Index}:{artSlot}"))
+                    {
+                        missingSlotLogs++;
+                        log.LogInfo($"{variant.DisplayName}: no frame for {variant.File.Name} slot {artSlot}; the stock frame is shown.");
+                    }
+                    return;
+                }
+                if (!ghost && !cheer && !idleClip && variant.Key != "byzantine:fire_siphoner" && variant.Key != "byzantine:sentinel" &&
+                    artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
+                    log.LogInfo($"{variant.DisplayName}: " + SlotRemap.Describe(file, aiState) +
+                        $" request for {variant.File.Name} slot {slot} " +
+                        $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
+                if (idleClip && loggedOnce.Add($"clip:{variant.Index}:{binding.Idle.Clip}"))
+                {
+                    IdleClip clip = variant.IdleClips[binding.Idle.Clip];
+                    log.LogInfo($"{variant.DisplayName}: first relaxed idle clip '{clip.Name}' drawn over {variant.File.Name} " +
+                        $"slot {slot} from our slots {clip.First}-{clip.Last}; later ones are not logged.");
+                }
+                if (spriteLoader.instance != null)
+                {
+                    Sprite stock = spriteLoader.instance.GetGMSprite((GameGM)file, slot, alternateFrame);
+                    if (!ReferenceEquals(renderer.sprite, stock))
+                    {
+                        if (loggedOnce.Add($"conflict:{file}"))
+                            log.LogWarning($"{variant.DisplayName}: another mod already changed a {variant.File.Name} sprite; that result is left alone.");
+                        return;
+                    }
+                }
+                if (ghost)
+                {
+                    ghostRenderer = renderer;
+                    ghostNativeSprite = renderer.sprite;
+                    ghostNativeMaterial = renderer.sharedMaterial;
+                }
+                renderer.sprite = frame.Sprite;
+                renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
+                if (binding != null)
+                {
+                    binding.Drawn = true; binding.DrawnVariant = variant;
+                    binding.DrawnArtSlot = artSlot; binding.CheerDrawn = cheer;
+                    binding.DrawnCoat = appearance.Coat;
+                    binding.DrawnWeapon = appearance.Weapon;
+                    binding.DrawnLamellar = appearance.Lamellar;
+                }
+                if (!ghost && !cheer && binding != null && variant.Key == "byzantine:sentinel")
+                {
+                    string diagnosticKey = SentinelRangedAnimation.DiagnosticKey(artSlot, aiState, binding.SentinelRanged.Ready);
+                    if (diagnosticKey != null && loggedOnce.Add(diagnosticKey))
+                        log.LogInfo($"{diagnosticKey}: first managed frame assigned (native {slot}, art {artSlot}, direction {facing}); native cadence unchanged. Author game acceptance pending.");
+                }
+                if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))
+                    log.LogInfo($"{variant.DisplayName}: first frame drawn over the {variant.Carrier} " +
+                        $"({variant.File.Name} native slot {slot}, art slot {artSlot}{(ghost ? ", editor cursor idle" : "")}).");
+            }
+            catch (Exception ex)
+            {
+                if (loggedOnce.Add($"error:{file}:{ex.GetType().Name}"))
+                    log.LogError($"{variant?.DisplayName ?? "Byzantine unit"}: frame failed, stock frame kept: {ex}");
+            }
+        }
+
+        private static int CheerUpdate() => (int)((Time.realtimeSinceStartup - cheerStarted) *
+            EditorCheerSequence.UpdatesPerSecond);
+
+        private static void TryDrawStockCheer(SpriteRenderer renderer, Binding binding, int file,
+            int nativeSlot, bool alternateFrame)
+        {
+            if (!cheerActive || binding.Chimp == null || IsEditorCursor(renderer) ||
+                !EditorCheerSequence.TrySlot(file, nativeSlot, CheerUpdate(),
+                    binding.Chimp.rotation8TargetFacing & 7, out int cheerSlot) ||
+                spriteLoader.instance == null) return;
+            Sprite native = spriteLoader.instance.GetGMSprite((GameGM)file, nativeSlot, alternateFrame);
+            if (!ReferenceEquals(renderer.sprite, native)) return;
+            Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file, cheerSlot, false);
+            if (victory == null) return;
+            renderer.sprite = victory;
+            binding.CheerDrawn = true;
+        }
+
+        private sealed class Binding
+        {
+            // LastState: the unit's last non-zero AI state, which owns the image while it decides in 0.
+            internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
+            internal bool Alternate, HasFrame, Drawn, CheerDrawn;
+            internal HorseCoat DrawnCoat;
+            internal CataphractWeapon DrawnWeapon;
+            internal CataphractLamellar DrawnLamellar;
+            internal UnitVariant DrawnVariant;
+            internal Chimp Chimp;
+            // The unit's relaxed-idle clip clock (RelaxedIdle); stepped only by new native images.
+            internal RelaxedIdle.State Idle;
+            internal FireSiphonerAnimation.State FireAnimation;
+            internal SentinelMeleeAnimation.State SentinelMelee;
+            internal SentinelRangedAnimation.State SentinelRanged;
+        }
+
+        private readonly struct RefreshRequest
+        {
+            internal readonly SpriteRenderer Renderer;
+            internal readonly int File, Image, Colour, ChopFeet, Transparency;
+            internal readonly bool Alternate;
+
+            internal RefreshRequest(SpriteRenderer renderer, Binding binding)
+            {
+                Renderer = renderer;
+                File = binding.File; Image = binding.Image; Colour = binding.Colour;
+                ChopFeet = binding.ChopFeet; Transparency = binding.Transparency;
+                Alternate = binding.Alternate;
+            }
+        }
+
+        private sealed class RendererReferenceComparer : IEqualityComparer<SpriteRenderer>
+        {
+            internal static readonly RendererReferenceComparer Instance = new RendererReferenceComparer();
+            public bool Equals(SpriteRenderer x, SpriteRenderer y) => ReferenceEquals(x, y);
+            public int GetHashCode(SpriteRenderer value) => RuntimeHelpers.GetHashCode(value);
+        }
+    }
+}
