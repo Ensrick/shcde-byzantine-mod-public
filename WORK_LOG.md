@@ -1,5 +1,7 @@
 # Work log: who is editing what right now
 
+| 2026-10-08 | Sol (Codex, Vanguard chat) | ~~Vanguard approved attacks and Cheer R122~~ | art/vanguard/game_ready_r122/, owned Vanguard runtime delta/checklist | INSTALLED0.1.56 from06a96a26:608 frames,407 staged+installed checks,11408 route cases;3288 old rows/120 dig frames and other units preserved. Team previews supplied; author game QA pending; no game/desktop launch |
+
 | 2026-10-08 | Astra (ChatGPT Codex, Landscape chat) | ~~Oak slower gust and young-stage review~~ | ../shcde-landscape-themes/tools/retime_oak_gust_r1.py, art/kermes_oak/review/wind_r4_timing_r1/, own CURRENT/L-26/provenance entries | PROPOSED committed3d4bc82: gust review2.5 to3.5s,25 decoded frames/pixels unchanged, delay-only payload check; four baby/growth stages already animated. Native clock/export/live timing and other2 variants remain open L-26; no scene/game changes |
 
 | 2026-10-08 | Sol (ChatGPT Codex, Cataphract chat) | ~~Downward lance thrust R67~~ | art/cataphract/review/downward_lance_r67/author_approval.json, own approval/current/U-CAT evidence | 3D-APPROVED 37563d96 (author: Good, next?): complete downward thrust, original R66 grip/fists/bounds/appearance retained; exact scene/media hashes verified. Original proposal/failure/flag evidence preserved; current-kit deaths next, no export/install |

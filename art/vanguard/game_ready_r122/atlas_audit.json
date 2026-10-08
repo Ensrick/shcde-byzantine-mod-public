@@ -1,0 +1,30 @@
+{
+  "schema": "vanguard_scoped_atlas_audit/1",
+  "baseline": {
+    "manifest": "2767BBB5F0F3632EAFF172967576B77B1DAF6323022A4520AFAA15B9BBED2CDF",
+    "frames": "D3D10B812EE425A5BD25865CB4A04B248085C15B87189FD108075099D8818458",
+    "pages": {
+      "page0.png": "E0AC91701E00B831C0C83E6EFC53BC2CC26A4CA313AD233E7474568B7812FCF7",
+      "page0_m.png": "293E43843F8FE90EC0192C54451014CCE61C3C56A103806D574105854F9990C6",
+      "page1.png": "E4680E6452D262FCF5623B123D96C7EBF75759515BCE7B6441996AE96623B501",
+      "page1_m.png": "5065BA8BFF748FF477392A2F5EB5850EF002AAD9208227D375D7E2DD9877AB14"
+    }
+  },
+  "replaced_native_slots": [
+    512,
+    767
+  ],
+  "appended_slots": [
+    3200,
+    3551
+  ],
+  "new_frames": 608,
+  "untouched_rows": 3288,
+  "frames": 3896,
+  "all_new_crops_roundtrip": true,
+  "all_new_frames_have_team_shadow": true,
+  "old_rows_pivots_ppu_identical": true,
+  "installed_dig_rows_preserved": 120,
+  "source_hashes_unchanged": true,
+  "live_acceptance": "pending author"
+}

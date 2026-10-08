@@ -54,3 +54,23 @@ Walk, sprint, climb, idles, throw and deaths remain their installed versions in
 this scoped update; their approved current-model exports are separate work.
 Corrected digging remains blocked. In-game acceptance requires the author's
 review of melee timing, celebration completion/rest transition and team colour.
+
+## Installation evidence
+
+INSTALLED2026-10-08 at06:21, version0.1.56, source06a96a26. See the frozen
+`install_receipt.json`, `compiled_scope.json` and `atlas_audit.json` here.
+11,408 route cases;828 unrelated methods/173 type layouts;407 production checks
+both staged and installed.157 unrelated owned files and4045 external files
+hash-preserved. All608 new pixels/masks round-trip and3288 old entries, including
+120 dig frames, are exact. Review assets are in `review/`.
+
+The first **offline** preflight rejected the old3195-max test and stale manifest
+team-pixel count before any game writes. Fix06a96a26 retains strict legacy idle
+clip bounds, admits the new private maximum and recounts all mask pages. Its
+failed log remains at the external output's `preflight_failed_v1.log`; this is
+not an in-game failure or a claim of author acceptance.
+
+Author test list: place Vanguards on red/blue teams; observe repeated melee for
+thrust/overhead/passing cut and recovery; trigger developer Cheer in different
+facings, verify the complete gesture and return to idle. Ordinary Skirmishers
+should still look and behave as before. No game launch or desktop use occurred.

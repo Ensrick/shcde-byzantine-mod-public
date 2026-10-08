@@ -257,7 +257,7 @@
           "title": "Sword/shield action set",
           "status": "staged",
           "required": true,
-          "evidence": "R90 walk/R92 sprint/R94 climb and corrected deaths 3D-approved; melee mapping remains. R121 complete current-model no-javelin attentive sword/shield idle 3D-approved by author: This one is approved (2026-10-08), exact scene/media bound to review commit 6fb082fd. Native routing/export and game acceptance remain open; do not repeat this idle review absent a new correction.",
+          "evidence": "R122 approved R49/R53/R69 melee INSTALLED0.1.56 from06a96a26; all8 facings/masks/shadows, native A/B/B routing and continuous thrust timing. R121 attentive idle and R90/R92/R94/deaths remain3D-approved with current exports pending. Author in-game melee acceptance pending.",
           "acceptance": "Map selected approved attacks and complete current sword kit; no new ladder-loss animation required by author."
         },
         {
@@ -273,7 +273,7 @@
           "title": "Dig/fill and requested cheer",
           "status": "open",
           "required": true,
-          "evidence": "R119 corrected complete celebration 3D-approved and R120 complete offline eight-facing sprite-camera/shadow preview author-approved (Good, next?; exact81995c0b media bound in sword_attentive_r121/r120_approval.json). Native Cheer routing, idle transition/masks/atlas/export/game acceptance and corrected complete Hoplite dig/fill transfer remain open.",
+          "evidence": "R119/R120 approved celebration INSTALLED in R122/0.1.56: separate28-pose eight-facing Cheer/native celebrate bank,3.5seconds, team masks/shadows.407 staged+installed checks pass; return-to-idle/live acceptance pending. Corrected complete digging remains blocked; author explicitly authorized proceeding without it.",
           "acceptance": "Use corrected approved dig source; separately complete requested cheer/source routing.",
           "depends_on": [
             "U-HOP-02"
@@ -311,7 +311,7 @@
           "title": "Complete current sprites and native routing",
           "status": "open",
           "required": true,
-          "evidence": "Older installations do not certify every current source action.",
+          "evidence": "Partial R122 export INSTALLED0.1.56:608 approved attack/cheer frames; frozen inputs unchanged, model-derived0.94 masks and geometric shadows.3288 old rows/pivots/scale and120 dig frames preserved. Remaining current-model gait/idle/climb/throw/death exports and author game QA remain open.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {

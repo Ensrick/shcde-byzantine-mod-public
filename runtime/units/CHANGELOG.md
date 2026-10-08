@@ -1,11 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
 
-## 0.1.56 Vanguard R122 candidate (2026-10-08)
+## 0.1.56 Vanguard R122 installed (2026-10-08)
 
 - Exact-tagged Vanguard melee uses approved R49 thrust, R53 overhead and R69 passing cut. Read the stock A/B/B variant counter; no damage, attack-rate, AI or native memory writes. Keep the native1.6-second attack cadence; remove the thrust's long holds. R69's2.2-second clip is compressed into that cadence for in-game review.
 - Approved R119 victory has its own eight-facing private bank for developer Cheer and native celebrate. Cheer runs the complete3.5-second action and restores normal idle; stock Skirmisher idles/Cheer stay unchanged.
 - Model-derived team masks retain authored0.94 strength and the production projected shadow. Preserve all installed unrelated atlas rows/pages, including120 blocked-dig frames. Current-model gaits/idles/throw/deaths are outside this scoped export.
 - Built from the exact installed0.1.55 source snapshot with a committed Vanguard-only delta;11,408 route cases and828 unrelated compiled methods/173 type layouts pass. Installation and author in-game acceptance must be recorded separately below.
+- Installed at06:21 from06a96a26; DLL7EA3C9C9 matches candidate.407 staged and407 installed checks pass;157 unrelated owned files and4045 external plugin/config files hash-preserved. Backup: `backups/vanguard-r122-20261008-062113`. Author live QA pending; later runtime installs must preserve the actual0.1.56 source snapshot in installed.json.
 
 ## 0.1.55 attack-reach installed (2026-10-08)
 
