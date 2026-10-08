@@ -11,13 +11,13 @@ The old R8 queue in README.md is historical, not the remaining-work authority.
 |---|---|---|---|
 | Walk without javelin | 128–255 plus x alternates | R90 approved | Native migration/export; game review |
 | Run without javelin | 384–511 plus x alternates | R92 sprint approved | Native migration/export; game review |
-| Walk/run with javelin | 0–127 / 256–383 plus x alternates | R106 full-count gait and R116 reduced-count walk 3D-approved; R117 reduced-count sprint proposed after complete saved/material review | Native migration/export and game review remain |
+| Walk/run with javelin | 0–127 / 256–383 plus x alternates | R106 full-count gait,R116 reduced walk and R117 reduced sprint 3D-approved; author waives further count-only previews | Native migration/export and game review remain |
 | Melee; building attack reuses first melee block | 512–767; building 512–639 | R49 thrust, R53 overhead and later powered passing cut have author approvals | Resolve which approved attacks fill the carrier's two attacks; preserve requested continuous thrust timing; export review |
 | Dig/fill moat | 768–887; fill reverses dig | R70/R71 transfers rejected | Resolve corrected Hoplite source and review transfer; do not reuse rejected transfer |
 | Climb up/down | 888–983; down reverses climb | Complete R94 climb approved | Native phase/cadence mapping, reverse playback and export review |
 | Alert/relaxed idle with javelin | 984–1239 | R105/R114 relaxed full/reduced-count idles and R108/R115 attentive full/reduced-count idles 3D-approved; R107 ranged combat only; R103/R104 rejected | Native migration/export and game review remain |
 | Alert/relaxed idle without javelin | 1240–1495 | R37 relaxed look-around approved; combat guard is a separate approval | Check exact alert/relaxed routing and current equipment |
-| Celebrate | Reuses idle loop A natively | Separate R33/R70/R71 cheer attempts not approved | Separate cheer is an author-requested feature, not an additional native sprite requirement; resolve source/routing before review |
+| Celebrate | Reuses idle loop A natively | R118 actual B3 celebration on current R90 sword/shield appearance PROPOSED after complete donor/preservation/contact/material review; R33/R70/R71 not approved | Author review, relaxed-idle transition and separate runtime cheer routing remain |
 | Javelin throw | 1496–1751; release phase20 | R109/R110 full motion rejected; R111 complete throw and R112/R113 reduced-count derivatives 3D-approved 2026-10-07 | Native phase/release mapping, reduced-count kit export and game QA remain open |
 | Arrow death | 1752–1943 | R95 sword kit, R96 blood and R97 3-javelin kit approved 2026-10-05 | 2- and 1-javelin kits if wanted; native export and in-game QA. Existing game sounds retained |
 | Backward death without arrow; disease uses the melee death without blood (author 2026-10-06) | 1944–2135 | Corrected R98 sword and R99 3-javelin melee deaths 3D-approved 2026-10-07 | R100 blood-free sword-kit disease 3D-approved; three-javelin disease PROPOSED with complete preview; native export and in-game QA; existing sounds |

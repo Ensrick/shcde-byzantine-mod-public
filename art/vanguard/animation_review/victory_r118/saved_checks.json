@@ -1,0 +1,1741 @@
+{
+  "sha256": "9fe288140ab778f85f5ff94baf84ff00a0f16cf0e874dc9f776dc5ccd881fa9d",
+  "source_sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+  "categories": {
+    "source": {
+      "meshes": "2d4004bdf0ab41fb95126ef88d6b2841ba70d3dc11d3e69de8c4f405604c1c38",
+      "materials": "47c794fa01a700ea532e6f451b3aba3d46fdfae674ebdf892f42fd2a464832b0",
+      "rig": "91f5c4af2014c9ccf7164bb821c5e5ad660a67344bd718d71da9ff9d00ad3268",
+      "authored_images": "c1d989191241ca10228e3ca2fe9c35952a9d215d7827c0558b7e646af20aa03c"
+    },
+    "candidate": {
+      "meshes": "2d4004bdf0ab41fb95126ef88d6b2841ba70d3dc11d3e69de8c4f405604c1c38",
+      "materials": "47c794fa01a700ea532e6f451b3aba3d46fdfae674ebdf892f42fd2a464832b0",
+      "rig": "91f5c4af2014c9ccf7164bb821c5e5ad660a67344bd718d71da9ff9d00ad3268",
+      "authored_images": "c1d989191241ca10228e3ca2fe9c35952a9d215d7827c0558b7e646af20aa03c"
+    }
+  },
+  "counts": {
+    "source": {
+      "meshes": 84,
+      "materials": 87
+    },
+    "candidate": {
+      "meshes": 84,
+      "materials": 87
+    }
+  },
+  "protected_assets_equal": true,
+  "donor_keys": [
+    {
+      "frame": 1,
+      "source_phase": 1,
+      "body_matrix_max_error": 0.0,
+      "reopened_body_matrix_error": 0.0
+    },
+    {
+      "frame": 4,
+      "source_phase": 2,
+      "body_matrix_max_error": 1.7881393432617188e-07,
+      "reopened_body_matrix_error": 1.7881393432617188e-07
+    },
+    {
+      "frame": 7,
+      "source_phase": 3,
+      "body_matrix_max_error": 3.5762786865234375e-07,
+      "reopened_body_matrix_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 10,
+      "source_phase": 4,
+      "body_matrix_max_error": 2.384185791015625e-07,
+      "reopened_body_matrix_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 13,
+      "source_phase": 3,
+      "body_matrix_max_error": 2.980232238769531e-07,
+      "reopened_body_matrix_error": 2.980232238769531e-07
+    },
+    {
+      "frame": 16,
+      "source_phase": 2,
+      "body_matrix_max_error": 1.8998980522155762e-07,
+      "reopened_body_matrix_error": 1.8998980522155762e-07
+    },
+    {
+      "frame": 19,
+      "source_phase": 1,
+      "body_matrix_max_error": 3.129243850708008e-07,
+      "reopened_body_matrix_error": 3.129243850708008e-07
+    },
+    {
+      "frame": 22,
+      "source_phase": 2,
+      "body_matrix_max_error": 3.5762786865234375e-07,
+      "reopened_body_matrix_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 25,
+      "source_phase": 3,
+      "body_matrix_max_error": 2.384185791015625e-07,
+      "reopened_body_matrix_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 28,
+      "source_phase": 4,
+      "body_matrix_max_error": 3.5762786865234375e-07,
+      "reopened_body_matrix_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 31,
+      "source_phase": 3,
+      "body_matrix_max_error": 2.905726432800293e-07,
+      "reopened_body_matrix_error": 2.905726432800293e-07
+    },
+    {
+      "frame": 34,
+      "source_phase": 2,
+      "body_matrix_max_error": 2.682209014892578e-07,
+      "reopened_body_matrix_error": 2.682209014892578e-07
+    },
+    {
+      "frame": 37,
+      "source_phase": 5,
+      "body_matrix_max_error": 2.384185791015625e-07,
+      "reopened_body_matrix_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 40,
+      "source_phase": 5,
+      "body_matrix_max_error": 3.5762786865234375e-07,
+      "reopened_body_matrix_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 43,
+      "source_phase": 6,
+      "body_matrix_max_error": 2.086162567138672e-07,
+      "reopened_body_matrix_error": 2.086162567138672e-07
+    },
+    {
+      "frame": 46,
+      "source_phase": 6,
+      "body_matrix_max_error": 2.682209014892578e-07,
+      "reopened_body_matrix_error": 2.682209014892578e-07
+    },
+    {
+      "frame": 49,
+      "source_phase": 7,
+      "body_matrix_max_error": 3.5762786865234375e-07,
+      "reopened_body_matrix_error": 3.5762786865234375e-07
+    },
+    {
+      "frame": 52,
+      "source_phase": 7,
+      "body_matrix_max_error": 4.172325134277344e-07,
+      "reopened_body_matrix_error": 4.172325134277344e-07
+    },
+    {
+      "frame": 55,
+      "source_phase": 8,
+      "body_matrix_max_error": 3.8743019104003906e-07,
+      "reopened_body_matrix_error": 3.8743019104003906e-07
+    },
+    {
+      "frame": 58,
+      "source_phase": 8,
+      "body_matrix_max_error": 2.384185791015625e-07,
+      "reopened_body_matrix_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 61,
+      "source_phase": 5,
+      "body_matrix_max_error": 3.427267074584961e-07,
+      "reopened_body_matrix_error": 3.427267074584961e-07
+    },
+    {
+      "frame": 64,
+      "source_phase": 5,
+      "body_matrix_max_error": 1.7881393432617188e-07,
+      "reopened_body_matrix_error": 1.7881393432617188e-07
+    },
+    {
+      "frame": 67,
+      "source_phase": 6,
+      "body_matrix_max_error": 2.980232238769531e-07,
+      "reopened_body_matrix_error": 2.980232238769531e-07
+    },
+    {
+      "frame": 70,
+      "source_phase": 6,
+      "body_matrix_max_error": 2.0116567611694336e-07,
+      "reopened_body_matrix_error": 2.0116567611694336e-07
+    },
+    {
+      "frame": 73,
+      "source_phase": 7,
+      "body_matrix_max_error": 2.384185791015625e-07,
+      "reopened_body_matrix_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 76,
+      "source_phase": 7,
+      "body_matrix_max_error": 3.2782554626464844e-07,
+      "reopened_body_matrix_error": 3.2782554626464844e-07
+    },
+    {
+      "frame": 79,
+      "source_phase": 8,
+      "body_matrix_max_error": 2.980232238769531e-07,
+      "reopened_body_matrix_error": 2.980232238769531e-07
+    },
+    {
+      "frame": 82,
+      "source_phase": 8,
+      "body_matrix_max_error": 2.384185791015625e-07,
+      "reopened_body_matrix_error": 2.384185791015625e-07
+    },
+    {
+      "frame": 85,
+      "source_phase": 1,
+      "body_matrix_max_error": 3.5762786865234375e-07,
+      "reopened_body_matrix_error": 3.5762786865234375e-07
+    }
+  ],
+  "samples": 169,
+  "coverage": {
+    "Male_Peasant_Arms/hand_r": 141,
+    "Male_Peasant_Arms/lowerarm_r": 0,
+    "Byzantine_Padded_Sleeve_R/lowerarm_r": 256,
+    "Vanguard_Leather_Scale_Arms_R24_R/lowerarm_r": 0,
+    "Male_Peasant_Arms/hand_l": 141,
+    "Male_Peasant_Arms/lowerarm_l": 27,
+    "Byzantine_Padded_Sleeve_L/lowerarm_l": 1536,
+    "Vanguard_Leather_Scale_Arms_R24_L/lowerarm_l": 0
+  },
+  "rows": [
+    {
+      "frame": 1.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030000191181898117,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 1.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 18.293462993679817,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998915269970894,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 2.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 20.86426252745528,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998826794326305,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 2.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 22.439579065174318,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029999283142387867,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 3.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 22.439579065174318,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998605605214834,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 3.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 20.864300093495718,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029999243561178446,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 4.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 18.293420304997504,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003000020980834961,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 4.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999962540343404,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 5.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2867187017176525,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998610261827707,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 5.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.32570138000294,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998512472957373,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 6.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.325709690368317,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999821212142706,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 6.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2865940507652995,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999865682795644,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 7.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997683595865965,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 7.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.694051973910172,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999786287546158,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 8.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.759943235720108,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998556710779667,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 8.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.792534337118471,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998556710779667,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 9.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.7909202780402325,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999846125021577,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 9.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.754844072617871,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998065438121557,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 10.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.685623520474377,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997690580785275,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 10.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.685623520474377,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999817254021764,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 11.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.754844072617871,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998482204973698,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 11.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.7909202780402325,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998556710779667,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 12.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.7926495965607145,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999842632561922,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 12.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.759827549391042,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999786753207445,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 13.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.694051973910172,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997793026268482,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 13.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998538084328175,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 14.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2865940507652995,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999821212142706,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 14.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.325709690368317,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999852644279599,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 15.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.32570138000294,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998510144650936,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 15.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2867187017176525,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999955788254738,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 16.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003000022144988179,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 16.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 18.293420304997504,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029999115504324436,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 17.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 20.864300093495718,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998489189893007,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 17.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 22.439544914228467,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029999210964888334,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 18.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 22.439579065174318,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998812824487686,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 18.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 20.86426252745528,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999891061335802,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 19.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 18.293420304997504,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029999283142387867,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 19.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 18.29337761631519,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998908285051584,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 20.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 20.86426252745528,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998826794326305,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 20.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 22.439579065174318,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999967895448208,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 21.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 22.439544914228467,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998691752552986,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 21.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 20.86426252745528,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999922726303339,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 22.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 18.293420304997504,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030000093393027782,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 22.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999950898811221,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 23.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2867187017176525,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998610261827707,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 23.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.32583798378634,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998491518199444,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 24.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.3258334875470235,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999821212142706,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 24.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2865940507652995,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999852178618312,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 25.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997669626027346,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 25.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.694051973910172,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999786287546158,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 26.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.759943235720108,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998442623764277,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 26.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.7926495965607145,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998442623764277,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 27.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.7909202780402325,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998477548360825,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 27.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.754844072617871,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998139943927526,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 28.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.685740487463913,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997690580785275,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 28.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.685623520474377,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999817254021764,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 29.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.754844072617871,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999847289174795,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 29.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.7909202780402325,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998524114489555,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 30.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.792534337118471,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999842632561922,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 30.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.759943235720108,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997844249010086,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 31.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.694051973910172,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997793026268482,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 31.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998640529811382,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 32.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2865940507652995,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998193494975567,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 32.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.325709690368317,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998491518199444,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 33.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.32570138000294,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998612590134144,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 33.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.2865940507652995,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999954391270876,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 34.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 6.209768082980997,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003000020980834961,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 34.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 11.06097653532696,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998915269970894,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 35.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 11.33477405971703,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998549725860357,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 35.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 11.474115895200814,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029998114332556725,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 36.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 11.466802470147023,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997206293046474,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 36.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 11.3125503317051,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996593948453665,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 37.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 11.024275367595543,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996903613209724,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 37.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996903613209724,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 38.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996917583048344,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 38.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996922239661217,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 39.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996903613209724,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 39.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996903613209724,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 40.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996903613209724,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 40.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.446084631881871,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030702657531946898,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 41.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.482766162819424,
+      "mount_error": 0.0,
+      "foot_min_z": -0.00311259925365448,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 41.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.502011501466405,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031266980804502964,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 42.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.503434315247883,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031125142704695463,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 42.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.487048691429022,
+      "mount_error": 0.0,
+      "foot_min_z": -0.00307021988555789,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 43.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.452981415396291,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999730873852968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 43.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999730873852968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 44.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999730873852968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 44.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996996745467186,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 45.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996996745467186,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 45.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996996745467186,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 46.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996996745467186,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 46.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3167123267581005,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031721557024866343,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 47.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.324727126862287,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0032753897830843925,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 47.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329667914953145,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0033094792161136866,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 48.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.331313136769472,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003274722956120968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 48.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329432700313603,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031713417265564203,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 49.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.324256270696379,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029995031654834747,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 49.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029995031654834747,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 50.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999501768499613,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 50.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999513177201152,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 51.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999443793669343,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 51.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999430987983942,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 52.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999430987983942,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 52.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3240208426134257,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003171208780258894,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 53.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329197699117472,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003274729708209634,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 53.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.331313136769472,
+      "mount_error": 0.0,
+      "foot_min_z": -0.00330942589789629,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 54.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329667914953145,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0032752803526818752,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 54.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.324962554945241,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031720679253339767,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 55.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3162404033751347,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996996745467186,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 55.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996996745467186,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 56.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996742960065603,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 56.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999703399837017,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 57.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997017700225115,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 57.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996742960065603,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 58.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996742960065603,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 58.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.453124849368861,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030700983479619026,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 59.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.487048691429022,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003112521953880787,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 59.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.5035764685599835,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031267309095710516,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 60.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.502153654778505,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031125948298722506,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 60.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.482766162819424,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003070297185331583,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 61.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.446228492741264,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999620046466589,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 61.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999620046466589,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 62.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996903613209724,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 62.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996922239661217,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 63.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999695483595133,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 63.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996922239661217,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 64.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996922239661217,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 64.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.446084631881871,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030703034717589617,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 65.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.482908743018348,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003112603910267353,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 65.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.502011501466405,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031267423182725906,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 66.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.5035764685599835,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003112516365945339,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 66.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.487048691429022,
+      "mount_error": 0.0,
+      "foot_min_z": -0.00307021988555789,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 67.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 5.452981415396291,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999730873852968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 67.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999730873852968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 68.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999730873852968,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 68.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.00299972016364336,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 69.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997285455465317,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 69.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997285455465317,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 70.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029997285455465317,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 70.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3164764717883233,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0031721284613013268,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 71.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.324727126862287,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0032753795385360718,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 71.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329667914953145,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0033094570972025394,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 72.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.331078135573341,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0032746954821050167,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 72.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329197699117472,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003171341959387064,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 73.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3240208426134257,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029995033983141184,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 73.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029995033983141184,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 74.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999511081725359,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 74.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999501535668969,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 75.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029994335491210222,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 75.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999430987983942,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 76.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999430987983942,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 76.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3240208426134257,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003171152900904417,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 77.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329432700313603,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003274743678048253,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 77.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.331313136769472,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003309418447315693,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 78.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.329667914953145,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0032752803526818752,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 78.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.324727126862287,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003172098658978939,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 79.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 3.3164764717883233,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996728990226984,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 79.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996728990226984,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 80.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996742960065603,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 80.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996854718774557,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 81.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996854718774557,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 81.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996843077242374,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 82.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 0.0,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0029996742960065603,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 82.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 15.259452210596217,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030702385120093822,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 83.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 16.507665638950378,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003112544072791934,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 83.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 17.212756312254548,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003126775845885277,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 84.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 17.212802416031447,
+      "mount_error": 0.0,
+      "foot_min_z": -0.003112651174888015,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 84.5,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 16.507665638950378,
+      "mount_error": 0.0,
+      "foot_min_z": -0.0030703602824360132,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    },
+    {
+      "frame": 85.0,
+      "finger_error_rad": 0.0,
+      "joint_half_frame_step_deg": 15.259441737941378,
+      "mount_error": 0.0,
+      "foot_min_z": -0.002999989315867424,
+      "sword_shield_pairs": 0,
+      "surface_hits": {}
+    }
+  ],
+  "gates_passed": true,
+  "scope": "Exact reopened25 body matrices at29 original table/recovery keys;40 original fists unchanged; authored meshes/materials/images/native rest rig exact.169 half-frame evaluated sword/shield and actual visible forearm/hand surface checks against torso, helmet, boots and legs; rigid mounts preserved. Intentional grasp excluded; no continuous collision, complete containment or clinical joint certification. Native migration, idle transitions and game cadence pending."
+}

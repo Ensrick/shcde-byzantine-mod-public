@@ -73,4 +73,6 @@ These approvals concern displayed motion on the revised armor/helmet, not the le
 
 | Reduced-count walk (R116) | 3D-APPROVED | animation_review/javelin_walk_counts_r116/approval.json; exact scene hashes, review commit 479a305d | Author: "Good, next?" (2026-10-07), after both complete matched-count views | R106 body/arm/grips/appearance preserved; only surplus-spare visibility differs. Native export and game QA remain open. |
 
-| Reduced-count sprint (R117) | PROPOSED | animation_review/javelin_sprint_counts_r117/manifest2.json and manifest1.json | Author verdict pending | Approved R106 sprint retained, surplus spares hidden only. Saved original active curves/model/materials and 321 exact poses per candidate checked; complete paired front/side material views inspected. Death count coverage, native export and game QA open. |
+| Reduced-count sprint (R117) | 3D-APPROVED | animation_review/victory_r118/sprint_approval.json | Author says shown counts look fine and waives further count-only previews,2026-10-07 | Saved R117 hashes bound to verdict. Native export and game QA open. |
+
+| Victory (R118) | PROPOSED | animation_review/victory_r118/manifest.json | Author verdict pending | Actual B3 full-body key poses on current R90 sword/shield appearance; original fists and mounts preserved. Full saved/contact checks and complete front/side material review. Smoothed timing proposed; relaxed-idle transition/native export/game QA pending. |

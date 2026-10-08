@@ -3817,8 +3817,8 @@
       1,
       41
     ],
-    "status": "PROPOSED visibility-only reduced-count sprint; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count sprint; further count-only previews waived; no export/install",
+    "author_review": "We can skip these 1 2 and 3 javelins I've already seen it looks fine. What's next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3827,7 +3827,8 @@
     ],
     "manifest": "javelin_sprint_counts_r117/manifest2.json",
     "checks": "javelin_sprint_counts_r117/saved_checks2.json",
-    "media_review": "javelin_sprint_counts_r117/media_review.json"
+    "media_review": "javelin_sprint_counts_r117/media_review.json",
+    "approval": "victory_r118/sprint_approval.json"
   },
   "javelin_count1_sprint_r117": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-sprint-counts-r117\\count1\\vanguard_sprint_javelin1_r117.blend",
@@ -3839,8 +3840,8 @@
       1,
       41
     ],
-    "status": "PROPOSED visibility-only reduced-count sprint; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count sprint; further count-only previews waived; no export/install",
+    "author_review": "We can skip these 1 2 and 3 javelins I've already seen it looks fine. What's next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3849,6 +3850,28 @@
     ],
     "manifest": "javelin_sprint_counts_r117/manifest1.json",
     "checks": "javelin_sprint_counts_r117/saved_checks1.json",
-    "media_review": "javelin_sprint_counts_r117/media_review.json"
+    "media_review": "javelin_sprint_counts_r117/media_review.json",
+    "approval": "victory_r118/sprint_approval.json"
+  },
+  "victory_r118": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-r118\\vanguard_victory_r118.blend",
+    "sha256": "9fe288140ab778f85f5ff94baf84ff00a0f16cf0e874dc9f776dc5ccd881fa9d",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R118_Actual_Hoplite_Celebration",
+    "frames": [
+      1,
+      85
+    ],
+    "status": "PROPOSED complete celebration preview; saved checks and complete front/side inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-r118\\review\\vanguard_victory_front_quarter_r118.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-r118\\review\\vanguard_victory_sword_side_r118.gif"
+    ],
+    "manifest": "victory_r118/manifest.json",
+    "checks": "victory_r118/saved_checks.json",
+    "media_review": "victory_r118/media_review.json"
   }
 }
