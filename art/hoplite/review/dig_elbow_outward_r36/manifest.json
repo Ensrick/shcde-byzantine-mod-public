@@ -1,0 +1,41 @@
+{
+  "status": "STATIC_DIAGNOSTIC_GEOMETRY_REFUSED_AUTHOR_PENDING",
+  "source_sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969",
+  "scope": "One initial hold only; full motion is a separate R36 branch.",
+  "native_upper_body_passed": true,
+  "equipped_geometry_passed": false,
+  "remaining_failure": "Nine new LH arm/cuirass triangle identities and148 combined crossing pairs; visible left sleeve/shoulder defects.",
+  "independent_check": {
+    "path": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+    "sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969"
+  },
+  "records": {
+    "full_equipped": {
+      "public_manifest_sha256": "eba80881a656225978a11d496809ef7d3abca1f8e8d0011c7e623bd390c0ed10",
+      "views": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ]
+    },
+    "upper_unobstructed": {
+      "public_manifest_sha256": "6925b2f8bbaf030fe80e084b8a18a53f64527b1b46cb842d05b518c50453f9e4",
+      "views": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front34"
+      ]
+    }
+  },
+  "boards": {
+    "full_equipped_four_directions.png": "0317a387ab08cb4770775c7071da91018d7bca8bd590f2360cfa3cb710320543",
+    "arms_four_directions.png": "a473e9e4b4e03c91c92a88ffb73ce3f6d0d6b7a4180177b5de1c6a9bc7845b29",
+    "left_elbow_before_after.png": "514d7c0771093ac4e2256f87ed2d8199199276443d166974b57b4dd1799d39ca"
+  },
+  "assembler_sha256": "1977979a97cad715d53c6ab87f05c2069f78d64a1659b32d41ba1e5c1f1e7a58",
+  "author_approved": false,
+  "installed": false
+}

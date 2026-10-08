@@ -1,0 +1,430 @@
+{
+  "schema": "hoplite_r36_pixel_review_staging/1",
+  "status": "PIXEL_REVIEW_COMPLETE_GEOMETRY_REFUSED",
+  "author_approved": false,
+  "installed": false,
+  "review_note": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/pages_ao/motion_pixel_review.md",
+    "sha256": "e60b2fa11ac1f850332112e5c1be799ac0281ad6e1e918a6abeb41f8c06d944c"
+  },
+  "scene": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_ao.blend",
+    "sha256": "01e0d0f271f417c98c65fc09262e3f48ef2a5cb2ada9b9028d22b99a6a84fd3c"
+  },
+  "recipe": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/recipe_ao.json",
+    "sha256": "acec6d65b7c7725382682d1333dfe5a25750861d32ebe5cccf3083145df63aaf"
+  },
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/render_manifest.json",
+    "sha256": "e6fb0892782662f98863b921e9dbfe527462524c5c658c98e8426eff2190529c"
+  },
+  "independent_geometry_refusal": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_geometry.json",
+    "sha256": "837b227e4392da826c642a0e230e9cf37f8b1f71704c010cf51c23c8329bdda1"
+  },
+  "independent_geometry_summary": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_geometry_summary.json",
+    "sha256": "0705068f3d9333e2999966839763a0bd60e1859e825e2d021f03a38295d72293"
+  },
+  "independent_mechanical_receipt": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_mechanical.json",
+    "sha256": "8c181dc232b9927e05b5c531f6f76901cc093ab0cbb6c77d3e44f58944c03135"
+  },
+  "independent_mechanical_summary": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_mechanical_summary.json",
+    "sha256": "1693b3acfcf37a0656425a7147d6ce2a62d41239322f58ab5b4665206f97dcf4"
+  },
+  "page_provenance": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/pages_ao/pixel_pages_manifest.json",
+    "sha256": "c8c379923296b331c7fdb92c4f0e5c3e0bcb1f2a00d80ed408f0c4aad6b45a14"
+  },
+  "paging_helper": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/visual_review_helper.py",
+    "sha256": "b1c2b7d422a1d6b40b0868e3798a07f32577e27321c752c0990249b2f324a42e"
+  },
+  "actual_visual_coverage": {
+    "reviewer": "arm_motion_review",
+    "pages_opened": 32,
+    "views": [
+      "front",
+      "back",
+      "left",
+      "right"
+    ],
+    "timestamp_count_per_view": 95,
+    "native_png_count": 380,
+    "all_rendered_samples_reviewed": true,
+    "all_saved_native_frames_visually_reviewed": false,
+    "unrendered_integer_frame_count": 260,
+    "native_png_size_px": 480,
+    "page_png_source_resizing": false,
+    "hidden_objects_by_view": {
+      "front": [],
+      "back": [],
+      "left": [],
+      "right": []
+    },
+    "frames": [
+      1,
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      29,
+      33,
+      37,
+      41,
+      45,
+      49,
+      53,
+      57,
+      61,
+      65,
+      69,
+      73,
+      77,
+      81,
+      85,
+      89,
+      93,
+      97,
+      101,
+      105,
+      109,
+      113,
+      117,
+      121,
+      125,
+      129,
+      133,
+      137,
+      139,
+      141,
+      145,
+      149,
+      153,
+      157,
+      161,
+      165,
+      169,
+      172,
+      173,
+      177,
+      181,
+      185,
+      189,
+      193,
+      197,
+      201,
+      202,
+      205,
+      209,
+      213,
+      217,
+      220,
+      221,
+      225,
+      229,
+      233,
+      237,
+      238,
+      241,
+      245,
+      249,
+      253,
+      257,
+      261,
+      265,
+      269,
+      273,
+      277,
+      281,
+      285,
+      289,
+      293,
+      297,
+      301,
+      305,
+      309,
+      313,
+      317,
+      321,
+      325,
+      329,
+      333,
+      337,
+      341,
+      345,
+      349,
+      353,
+      355
+    ]
+  },
+  "native_png_rechecks": [
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/front/f00065.png",
+      "sha256": "19fe6146eea0534c16c892dc6010ee49877d4306c93bef6c96b367107ad1c679"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/right/f00139.png",
+      "sha256": "1036a0573e869187bf1a1e708b0eda4a508dfc9df42648b9daec3112c8e45e04"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/left/f00139.png",
+      "sha256": "44b86011ec49ad6f6367dfc4732d9dceb2f56c81f0c542017baaa15a36ed1d8f"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/front/f00172.png",
+      "sha256": "2acaab14c96508f472dbb086a43915fbfc0e60a70abaf1f909e7d03c16766e91"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/right/f00202.png",
+      "sha256": "93b16dd2b1f8700132355e93ee6f7828f6000a697fb38006f305156434d43029"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/front/f00229.png",
+      "sha256": "080a3d791d57ce0715b96aa88f47d6fda84c5198ece6efa5c4ed605f4f88c027"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/right/f00277.png",
+      "sha256": "925fd811d048363ed0d5947e16afa1e5d09a5497ff4bb29d8f6417f1109a3cd9"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/left/f00355.png",
+      "sha256": "b781147c5e3c4d0f3458dca192b88f8e40c55ac7e9771eb31fd77a31eec5e041"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/front/f00139.png",
+      "sha256": "8cc74250e6e6b82b44a3f72c2d54ff3f0b1d742f2602082475039e2fc2c1ca35"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/left/f00229.png",
+      "sha256": "a1469a6925e3624399a1f228f06eac177e64ff5acaa5f63bfaec650a40197330"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/front/f00001.png",
+      "sha256": "3f12ac88161752676127fd48ab27ab5d4b0fdf801bd17156d45c659e58475724"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/front/f00355.png",
+      "sha256": "7328c4be22a2cd116727d6e03d3b9134cc61595c00468accb523c7615979f677"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/left/f00349.png",
+      "sha256": "e14da6e12b6b23be0dbdc1b78dab88ef0a04d75333436d76a3444f970dc4ec4e"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_ao_merged/left/f00353.png",
+      "sha256": "d4d81e15d013988dfbda1b54136f9924db23516c40ac928fac4c30c4b5ad1d67"
+    }
+  ],
+  "af_native_png_comparison": [
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_af_merged/front/f00139.png",
+      "sha256": "fdba412b037d7514a3fa9d6999421da19ccaf57757f5b7f4382c613976536761"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_af_merged/right/f00139.png",
+      "sha256": "d493d19b4fa501939717918011c144d723914143c13958732552245ffea4411f"
+    }
+  ],
+  "gif": {
+    "path": "art/hoplite/review/dig_complete_r36_motion/review_ao/dig_complete_r36_motion_4view.gif",
+    "sha256": "b62f681268e1bd1befaa359b894ad35c9a6b8c0b4e02fcc511c4564cf7defb01"
+  },
+  "media_manifest": {
+    "path": "art/hoplite/review/dig_complete_r36_motion/review_ao/media_manifest.json",
+    "sha256": "31d887b6bd541332d865533e741c48d6225f65ecccd055843cc9fbb0b5bb92ac"
+  },
+  "gif_encoded_readback": {
+    "decoded_frames": 95,
+    "size_px": [
+      960,
+      1056
+    ],
+    "total_duration_ms": 5900,
+    "frame_durations_ms": [
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      30,
+      30,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      50,
+      20,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      20,
+      50,
+      70,
+      60,
+      70,
+      50,
+      20,
+      60,
+      70,
+      70,
+      60,
+      20,
+      50,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      60,
+      70,
+      70,
+      20,
+      10
+    ],
+    "real_time_playback_observed": false
+  },
+  "critical_samples": [
+    {
+      "frames": [
+        1,
+        61
+      ],
+      "issue": "Preparation deepens squat and retains bowed canted hunch."
+    },
+    {
+      "frames": [
+        65,
+        139
+      ],
+      "issue": "Visible blade entry and lower/flatter right elbow arch than AF, but elbow remains near shoulder and upper body changes."
+    },
+    {
+      "frames": [
+        139,
+        172
+      ],
+      "issue": "Handle-down blade-up lever is shallow in side pixels."
+    },
+    {
+      "frames": [
+        49,
+        65,
+        93
+      ],
+      "view": "left",
+      "issue": "Lower sleeve is obscured behind cuirass/thigh; known garment patch persists."
+    },
+    {
+      "frames": [
+        229,
+        233,
+        237,
+        238
+      ],
+      "issue": "Separated clod falls low beside boot; short dump rather than outward throw."
+    },
+    {
+      "frames": [
+        269,
+        273,
+        277,
+        293
+      ],
+      "view": "right",
+      "issue": "Sleeve/elbow overlap shield edge; native crossings not cleared by pixels."
+    },
+    {
+      "frames": [
+        349,
+        353,
+        355
+      ],
+      "issue": "Soil preview disappears before endpoint; endpoint stance visually returns."
+    }
+  ],
+  "independent_geometry_context": {
+    "mechanical_stage_passed": true,
+    "overall_geometry_passed": false,
+    "refused_checks": [
+      "Actual arm-mesh/cuirass source-new contacts l",
+      "Additional arm-mesh/cuirass contacts beyond refused seed l",
+      "Source-new forearm enclosure l",
+      "Actual arm/shield contact r/crossing"
+    ],
+    "all_strict_native_guard_samples_pass": true,
+    "native_samples": 709,
+    "geometry_samples": 355
+  },
+  "page_generation_inspection_binding": null,
+  "page_generation_binding_note": "Pages were generated before the final geometry report. Source/render/dependency/native PNG hashes were verified by the unchanged helper; the final refused geometry receipt is pinned separately here.",
+  "commit_scope_suggestion": "Review note and this concise provenance record; all 32 native-resolution page PNGs need not be committed.",
+  "limitations": [
+    "No geometry or native-rule waiver.",
+    "260 saved integer frames and half-frame intervals were not visually rendered.",
+    "All views are equipped; shield and coat occlude proximal and left forearm surfaces.",
+    "No continuous speed/finger/anatomy or author-quality certification.",
+    "Soil preview reset and short near-boot release remain visible quality findings."
+  ]
+}

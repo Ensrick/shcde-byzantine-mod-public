@@ -1,0 +1,678 @@
+{
+  "schema": "r36_packaging_native_dependencies/1",
+  "scope": "Read-only saved native metadata; no scene fit, rendering or save. AA is a historical latest-saved diagnostic, not selected final motion.",
+  "script": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/audit_packaging_native_dependencies.py",
+    "sha256": "70f8e4dec8ee5732de0e3f488740e4a292f57349c1eb2f06dd073137169fb049"
+  },
+  "scenes": [
+    {
+      "scene": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498,
+      "images": [
+        {
+          "name": "chainmail_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "iron_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "Metal009_1K-PNG_Color.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Displacement.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Roughness.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "quilted_leather_brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "quilted_leather_brown.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Render Result",
+          "source": "VIEWER",
+          "packed": false,
+          "used_by_material_or_world_node": false,
+          "users": 0
+        },
+        {
+          "name": "shield_back_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_paint.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "spear_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Eye_Brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_ORM",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Dark_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Roughness",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Superhero_Male_Dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        }
+      ],
+      "libraries": [],
+      "external_used_image_count": 0,
+      "linked_library_count": 0,
+      "scene_saved": false
+    },
+    {
+      "scene": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+      "sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969",
+      "bytes": 18491819,
+      "images": [
+        {
+          "name": "chainmail_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "iron_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "Metal009_1K-PNG_Color.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Displacement.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Roughness.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "quilted_leather_brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "quilted_leather_brown.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_back_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_paint.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "spear_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Eye_Brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_ORM",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Dark_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Roughness",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Superhero_Male_Dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        }
+      ],
+      "libraries": [],
+      "external_used_image_count": 0,
+      "linked_library_count": 0,
+      "scene_saved": false
+    },
+    {
+      "scene": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "bytes": 18491853,
+      "images": [
+        {
+          "name": "chainmail_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "iron_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "Metal009_1K-PNG_Color.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Displacement.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Roughness.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "quilted_leather_brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "quilted_leather_brown.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_back_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_paint.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "spear_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Eye_Brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_ORM",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Dark_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Roughness",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Superhero_Male_Dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        }
+      ],
+      "libraries": [],
+      "external_used_image_count": 0,
+      "linked_library_count": 0,
+      "scene_saved": false
+    },
+    {
+      "scene": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_aa.blend",
+      "sha256": "164ae6743b589595fe2120959e6d5b41c214790bbec26f06e20660b82eba6dc4",
+      "bytes": 20375197,
+      "images": [
+        {
+          "name": "chainmail_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "iron_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "Metal009_1K-PNG_Color.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Displacement.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "Metal009_1K-PNG_Roughness.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "quilted_leather_brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 2
+        },
+        {
+          "name": "quilted_leather_brown.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_back_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "shield_paint.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "spear_wood.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "strap_leather_dark.png.001",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Eye_Brown.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Hair_1_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Peasant_ORM",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Dark_BaseColor",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Normal",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Regular_Male_Roughness",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        },
+        {
+          "name": "T_Superhero_Male_Dark.png",
+          "source": "FILE",
+          "packed": true,
+          "used_by_material_or_world_node": true,
+          "users": 1
+        }
+      ],
+      "libraries": [],
+      "external_used_image_count": 0,
+      "linked_library_count": 0,
+      "scene_saved": false
+    }
+  ],
+  "outside_repository_paths_sanitized": true
+}

@@ -1,0 +1,566 @@
+{
+  "schema": "r36_final_packaging_audit/1",
+  "status": "RECOMMENDATION_ONLY_NO_FINAL_CANDIDATE_SELECTION",
+  "collected_utc": "2026-10-08T22:57:08.012806+00:00",
+  "scope": "Read-only disk/dependency audit; only this receipt and the separately source-pinned native dependency metadata were created. No scene/source/commit/tracking edits, deletion, installation or approval.",
+  "size_snapshot": [
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/",
+      "file_count": 24,
+      "bytes": 21575480
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/",
+      "file_count": 777,
+      "bytes": 232186840
+    },
+    {
+      "path": "art/hoplite/review/dig_elbow_outward_r36/",
+      "file_count": 16,
+      "bytes": 4394975
+    },
+    {
+      "path": "art/hoplite/review/dig_complete_r36_motion/",
+      "file_count": 466,
+      "bytes": 75494251
+    }
+  ],
+  "broad_force_add_cost": {
+    "top_level_text_file_count": 152,
+    "top_level_text_bytes": 34394862,
+    "top_level_native_file_count": 7,
+    "top_level_native_bytes": 132221948
+  },
+  "minimum_reconstruction_inputs": [
+    "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/correct_initial_both_bind.py",
+    "art/hoplite/actions/dig_complete_r36_motion/build_cycle.py",
+    "art/hoplite/actions/dig_complete_r36_motion/motion_controller.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_left_arm_solver.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_arm_solver.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_motion_solver.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+    "art/hoplite/actions/dig_arm_push_r26/build_cycle.py",
+    "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+    "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+    "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+    "art/hoplite/actions/dig_arm_push_r26/cycle.json",
+    "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+    "art/hoplite/actions/dig_left_hinge_r35/guard_left_bind_hinge.py",
+    "art/hoplite/actions/dig_reset_r34/reference/inspect_initial.py",
+    "art/hoplite/actions/dig_pose_r31/reference/inspect_static_pair.py",
+    "art/hoplite/actions/dig_thrust_r30/reference/inspect_motion.py",
+    "art/hoplite/actions/dig_initial_pose_r33/reference/inspect_initial_pose.py",
+    "art/hoplite/actions/dig_initial_pose_r33/reference/initial_workspace_audit.py",
+    "art/hoplite/actions/dig_reset_r34/case.json",
+    "art/hoplite/actions/dig_reset_r34/out/source_comparison.json",
+    "art/hoplite/actions/dig_reset_r34/out/left_forearm_nesting_independent_portable.json"
+  ],
+  "input_scope": "Rebuild corrected both-bind seed from immutable H36 native checkpoint, then final motion. Does not recursively regenerate the earlier H36 checkpoint from R35; that exact H36 native and its source receipt are retained.",
+  "essential_source_and_seed_proofs": [
+    "art/hoplite/actions/dig_elbow_outward_r36/case.json",
+    "art/hoplite/actions/dig_elbow_outward_r36/fit_elbow.py",
+    "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.json",
+    "art/hoplite/actions/dig_elbow_outward_r36/out/reopened.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_original_bind_hinges.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_source_proof.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_mechanical.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_geometry.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/test_both_bind_helper.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/both_bind_helper_checks.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/test_native_both_helper.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/native_both_helper_checks.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/test_native_both_motion_helper.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/native_both_motion_helper_checks.json",
+    "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+    "art/hoplite/actions/dig_complete_r36_motion/render_motion.py",
+    "art/hoplite/actions/dig_complete_r36_motion/assemble_review.py",
+    "art/hoplite/actions/dig_complete_r36_motion/merge_render_shards.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/audit_packaging_native_dependencies.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/packaging_native_dependencies.json"
+  ],
+  "files": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "exists": true,
+      "bytes": 18491498,
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "exists": true,
+      "bytes": 13778,
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+      "exists": true,
+      "bytes": 18491819,
+      "sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "exists": true,
+      "bytes": 18491853,
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/correct_initial_both_bind.py",
+      "exists": true,
+      "bytes": 6917,
+      "sha256": "9f622dae1c6eaf7106306ce72af354ca8dd406a845c54653c515ef060aff05ce",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/build_cycle.py",
+      "exists": true,
+      "bytes": 25121,
+      "sha256": "68276c8c78eadbfc6bc37189335dd2a32e35d175a8a76e3e0309d41492d427fe",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/motion_controller.py",
+      "exists": true,
+      "bytes": 8398,
+      "sha256": "c4665605f13b855252e0fc7f4a9236350ec45bc0485b6a7af0b6804adeef7ddc",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/native_left_arm_solver.py",
+      "exists": true,
+      "bytes": 32139,
+      "sha256": "b0e382bf2c168bdcb04ce5949dea09272fd7ac6bf9625dfb0cb6d12b94dd15c5",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_arm_solver.py",
+      "exists": true,
+      "bytes": 4875,
+      "sha256": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_motion_solver.py",
+      "exists": true,
+      "bytes": 4020,
+      "sha256": "81709d8d025561833ffa075bc888cf1538eff3f6650c9b61679f8b2faffd8276",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "exists": true,
+      "bytes": 4238,
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/build_cycle.py",
+      "exists": true,
+      "bytes": 18257,
+      "sha256": "b4a51c0291f0ef15f4a6e655c4ced177f6143c6e3fb0f1476d4361613502408f",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "exists": true,
+      "bytes": 26403,
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "exists": true,
+      "bytes": 28094,
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+      "exists": true,
+      "bytes": 1022,
+      "sha256": "c097c0c11ec054e72058fbb0aabf235061f1b08bb044bd6f481ef77b04634c02",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/cycle.json",
+      "exists": true,
+      "bytes": 3829,
+      "sha256": "d59bb8d8cbf87eccae612cad5e2b5631f9d02d55b4338c1419fc79e834472def",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "exists": true,
+      "bytes": 30541,
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_left_hinge_r35/guard_left_bind_hinge.py",
+      "exists": true,
+      "bytes": 3537,
+      "sha256": "2a7f0e9e6ca9cd9f5246f31ce8290cb99e17da99eac91a8c8d95304f1d89eda9",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/inspect_initial.py",
+      "exists": true,
+      "bytes": 82616,
+      "sha256": "0a8087ee1847b17c845914affe4f1a7a4dd76332a7f773c6b8724d8887d494ca",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/reference/inspect_static_pair.py",
+      "exists": true,
+      "bytes": 20434,
+      "sha256": "1dda5cec6edccd1cedc2865e27ad894a8a2ca90a7dc70516653977659e8d2f42",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r30/reference/inspect_motion.py",
+      "exists": true,
+      "bytes": 24877,
+      "sha256": "61206be14806cf07e62e41bcd7bb4ea0cdd316bfd27555af373d60577db91852",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/inspect_initial_pose.py",
+      "exists": true,
+      "bytes": 14582,
+      "sha256": "34aaf5c9196a5d0bcac3f9ec313230aa869bbc533a541aee29e11c077b887f60",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/initial_workspace_audit.py",
+      "exists": true,
+      "bytes": 12661,
+      "sha256": "a4f99c83f898a6f6f83a4f85232487702d0cb602fa5b15a1d995605ec60ad494",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "exists": true,
+      "bytes": 14791,
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/source_comparison.json",
+      "exists": true,
+      "bytes": 23937,
+      "sha256": "2f627b4155f61ae7003c768105e73cef7b230d67e5e0f0c7c7e40e9681f11d68",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/left_forearm_nesting_independent_portable.json",
+      "exists": true,
+      "bytes": 30745,
+      "sha256": "9f49a376b95bfd09b0da4078f8292916f0ac63da1c453d068e5e9176b19402ab",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/case.json",
+      "exists": true,
+      "bytes": 867,
+      "sha256": "56758e5dbc6e2e81f5cf4d220fb42e19a095d49929d6880898fa1ef9abf03db6",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/fit_elbow.py",
+      "exists": true,
+      "bytes": 6514,
+      "sha256": "a45dfd3b2ea4d0c5fdd40c79450195842be2e3b8b6658d9d5cbeebd2e898f60c",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.json",
+      "exists": true,
+      "bytes": 611079,
+      "sha256": "a956c46e814123f08bdf700f17957bed7f11d40695f6efc0e74a60644e4babc3",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/out/reopened.json",
+      "exists": true,
+      "bytes": 96952,
+      "sha256": "fde34bc4da137b91a6b861a5e57498a7f2b07167de19a0b8be692ef83f94a69e",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.json",
+      "exists": true,
+      "bytes": 293329,
+      "sha256": "c71dde245e1a1a5e2d8e4f6a5e57dd348484a5c5104e5c0f109c0172c5bcfdc7",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_original_bind_hinges.json",
+      "exists": true,
+      "bytes": 2821,
+      "sha256": "8f0233cfb6f1e0f058e30d22f588d6cf992f2f0202bff238f2a38c3cc6260ba5",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_source_proof.json",
+      "exists": true,
+      "bytes": 46488,
+      "sha256": "df692bdcf9bb342377fbc1a23ec6cc81c5ef2aa65b11df07fb39b01470215d13",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_mechanical.json",
+      "exists": true,
+      "bytes": 77717,
+      "sha256": "ed140393eb9423de468ade3c76abc34f170713435bb8b187e485be5a3858ce38",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_geometry.json",
+      "exists": true,
+      "bytes": 109349,
+      "sha256": "b91cf3707f00ce51e3848eddc58f09bb48b1c1b36531936b549afce61fd26c7b",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/test_both_bind_helper.py",
+      "exists": true,
+      "bytes": 5729,
+      "sha256": "171805b7784a58b1a5ed74579dad1641458b333e697c85deb36e2dd3dd14a8c4",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/both_bind_helper_checks.json",
+      "exists": true,
+      "bytes": 59822,
+      "sha256": "4ea0a0088b6c43bb38141ad4cec32972d11cc543962f78a7db7d3fce5d3444f5",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/test_native_both_helper.py",
+      "exists": true,
+      "bytes": 4210,
+      "sha256": "869960c5656833c1bdff27ea88cee8fc681a7649fddf45df47ec1601427038f6",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/native_both_helper_checks.json",
+      "exists": true,
+      "bytes": 1026,
+      "sha256": "5db0ea9cf69f5355096bea64d73fd6d2623424a30ca198b7cbeba5c5f7ae2114",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/test_native_both_motion_helper.py",
+      "exists": true,
+      "bytes": 7006,
+      "sha256": "300878d203ea84f16c799db87b5342e1c98fa37aea92c3ceb3ff3d9260700311",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/native_both_motion_helper_checks.json",
+      "exists": true,
+      "bytes": 14630,
+      "sha256": "1c70fa4530b44086be48a68e409bb9854831c6527acf1a99ee79d3ae1f2500af",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+      "exists": true,
+      "bytes": 58207,
+      "sha256": "6ae58f4e93bdb55e57c8b356be235a7eca28edfc8af9a4c6bdf508553e0e8eb7",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/render_motion.py",
+      "exists": true,
+      "bytes": 18789,
+      "sha256": "3a27017cfec913baebf2dcccb684b357231beeff7336dca90b53258fb01caea2",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/assemble_review.py",
+      "exists": true,
+      "bytes": 19128,
+      "sha256": "bc123e8c690e2951cc5b13cce441a2284439e2e7f2923b42d7cc9508a9264464",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/merge_render_shards.py",
+      "exists": true,
+      "bytes": 16338,
+      "sha256": "51b99af759152524c4371a9c91004509c8c8d5aa6d6e2471619e5d547cb9e30d",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/audit_packaging_native_dependencies.py",
+      "exists": true,
+      "bytes": 3324,
+      "sha256": "70f8e4dec8ee5732de0e3f488740e4a292f57349c1eb2f06dd073137169fb049",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/packaging_native_dependencies.json",
+      "exists": true,
+      "bytes": 19413,
+      "sha256": "d9d0beff8772eeb880364ffab86f9a819685f2581c73ce4f9452a451c95b6da2",
+      "already_tracked": false
+    }
+  ],
+  "new_explicit_force_add_paths": [
+    "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/correct_initial_both_bind.py",
+    "art/hoplite/actions/dig_complete_r36_motion/build_cycle.py",
+    "art/hoplite/actions/dig_complete_r36_motion/motion_controller.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_left_arm_solver.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_arm_solver.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/native_both_motion_solver.py",
+    "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+    "art/hoplite/actions/dig_elbow_outward_r36/case.json",
+    "art/hoplite/actions/dig_elbow_outward_r36/fit_elbow.py",
+    "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.json",
+    "art/hoplite/actions/dig_elbow_outward_r36/out/reopened.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_original_bind_hinges.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_source_proof.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_mechanical.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_geometry.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/test_both_bind_helper.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/both_bind_helper_checks.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/test_native_both_helper.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/native_both_helper_checks.json",
+    "art/hoplite/actions/dig_complete_r36_motion/out/test_native_both_motion_helper.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/native_both_motion_helper_checks.json",
+    "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+    "art/hoplite/actions/dig_complete_r36_motion/render_motion.py",
+    "art/hoplite/actions/dig_complete_r36_motion/assemble_review.py",
+    "art/hoplite/actions/dig_complete_r36_motion/merge_render_shards.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/audit_packaging_native_dependencies.py",
+    "art/hoplite/actions/dig_complete_r36_motion/out/packaging_native_dependencies.json"
+  ],
+  "final_motion_roles_required_before_staging": [
+    "Exactly one root-selected complete saved native scene with full matching hash; do not select latest by filename.",
+    "Its exact out/recipe_REV.json; default cycle.json is an old development recipe and does not reproduce AA/AB.",
+    "Its matching build_REV.json and current-source native full/half mechanical report.",
+    "Its matching actual equipped geometry report/classification with inherited donor clothing refusal still explicit.",
+    "Soil visibility/attachment/release/reset proof including actual camera visibility, not hide_render alone.",
+    "Final render_manifest.json and merge_receipt.json plus pinned shard manifest identities, or equivalent serial render provenance.",
+    "Compact public final review manifest enumerating only committed review outputs and explicitly labeling local reproducible raw PNG inventory."
+  ],
+  "current_saved_and_attempted_outputs": [
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/build_aa.json",
+      "status": "IN_DEVELOPMENT",
+      "scene_saved": true,
+      "passed": null,
+      "mechanical_passed": null,
+      "scene": {
+        "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_aa.blend",
+        "sha256": "164ae6743b589595fe2120959e6d5b41c214790bbec26f06e20660b82eba6dc4"
+      }
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/build_ab.json",
+      "status": "IN_DEVELOPMENT",
+      "scene_saved": false,
+      "passed": null,
+      "mechanical_passed": null,
+      "scene": null
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_aa_mechanical.json",
+      "status": "DIAGNOSTIC_REFUSED",
+      "scene_saved": null,
+      "passed": false,
+      "mechanical_passed": false,
+      "scene": {
+        "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_aa.blend",
+        "sha256": "164ae6743b589595fe2120959e6d5b41c214790bbec26f06e20660b82eba6dc4",
+        "bytes": 20375197
+      }
+    }
+  ],
+  "candidate_selection_warning": "AA is a saved historical candidate whose independent mechanical report is DIAGNOSTIC_REFUSED. AB report currently has scene_saved=false. Neither is selected here as final or accepted.",
+  "recommended_public_media": {
+    "commit": [
+      "One final equipped four-view looping GIF at native game-speed timing",
+      "One final four-view key-phase board",
+      "Unaltered native four-view PNGs at initial, shove, lever, loaded lift, release/toss, ground deposit and complete recovery",
+      "Compact publication manifest with source/recipe/renderer/camera/render/merge hashes and sampled frame/duration coverage",
+      "Initial both-bind seed four-direction proof/manifest plus the small H36 static review"
+    ],
+    "keep_local": [
+      "All intermediate draft_z native copies/GIF variants",
+      "Full final raw rendered PNGs and their duplicate public native copies, except selected native proof frames",
+      "Per-direction GIF variants when the four-view GIF is published",
+      "Synthetic smoke directories, diagnostic checkpoint renders, pages_z duplication and long render logs"
+    ],
+    "art_guideline_assessment": "ART_PROCESS requires complete looping changed-action media, production rendering and view/proof coverage, but does not require committing every raw rendered PNG. Raw exclusion is coherent only if the public manifest distinguishes committed proofs from a hash-listed local inventory and records exact regeneration commands. Retain native PNG proof frames because GIF palette quantization changes colours. Generic guidance recommends game/three-quarter views and GIFs around5MB; the four-view source draft is13.10MiB, so disclose that montage size and retain appropriate existing angle proofs rather than claiming the montage meets that size preference.",
+    "public_manifest_warning": "Do not publish an unqualified full media_manifest whose outputs inventory implies all omitted raw PNGs are included. Preserve full local inventory separately and create a compact publication view of selected artifacts."
+  },
+  "known_draft_duplicate_sizes": {
+    "public_draft_z": {
+      "path": "art/hoplite/review/dig_complete_r36_motion/draft_z",
+      "file_count": 388,
+      "bytes": 74462257
+    },
+    "local_raw_z": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/review_z_draft",
+      "file_count": 369,
+      "bytes": 37660515
+    },
+    "local_pages_z": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/pages_z",
+      "file_count": 34,
+      "bytes": 24185742
+    },
+    "four_view_gif": {
+      "path": "art/hoplite/review/dig_complete_r36_motion/draft_z/dig_complete_r36_motion_4view.gif",
+      "exists": true,
+      "bytes": 13740768,
+      "sha256": "63a4265bcfc9c22fee9a03515420fd987f720e7360f06015b680f1c39f7d9de1"
+    },
+    "public_native_png_copies": {
+      "path": "art/hoplite/review/dig_complete_r36_motion/draft_z/native",
+      "file_count": 368,
+      "bytes": 37434801
+    }
+  },
+  "local_only_native_examples": [
+    "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_z.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_aa.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/diagnostic_valid_f031.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/diagnostic_valid_f052.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/rh_pressure_lateral_15.blend",
+    "art/hoplite/actions/dig_complete_r36_motion/out/rh_pressure_lateral_fit_horizontal.blend"
+  ],
+  "preservation": "No files deleted. Keep historical native and failed trial evidence local and hash-ledgered; do not stage them merely because they have .json/.py/.log suffixes.",
+  "asset_metadata": {
+    "receipt": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/packaging_native_dependencies.json",
+      "exists": true,
+      "bytes": 19413,
+      "sha256": "d9d0beff8772eeb880364ffab86f9a819685f2581c73ce4f9452a451c95b6da2"
+    },
+    "all_four_audited_saved_scenes_external_used_image_count": 0,
+    "all_four_audited_saved_scenes_linked_library_count": 0,
+    "coverage": "Untouched p14, H36 static, corrected both-bind seed and historical AA only; final native should repeat or inherit-check this metadata when selected."
+  },
+  "soil_visibility_source_gap": {
+    "builder": "build_cycle.py keys hide_render; no explicit inherited hide_viewport/visible_camera normalization in audited source.",
+    "inspector": "soil_visible currently means not soil.hide_render. Actual camera-ray eligibility is separate and checker-owned.",
+    "renderer": "Does not force-hide B3_Soil_Lump; existing inherited object flags can affect pixels."
+  },
+  "author_approved": false,
+  "accepted_shared_bank": false,
+  "installed": false
+}

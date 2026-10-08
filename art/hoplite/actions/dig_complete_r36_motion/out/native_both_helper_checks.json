@@ -1,0 +1,20 @@
+{
+  "schema": "hoplite_r36_native_both_helper_bounded_regression/1",
+  "scope": "Source-only initialization, reopened ONE outward seed, identical holds and three 0.1mm hand translations with both-side guard checks. No full digging motion, geometry clearance, bake or scene save.",
+  "helper_sha256": "9fa46a5a05062cfee79ee86c99a65891a3e6e894e2d78ebf4f2dbe0ce3c5baa5",
+  "seed_sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+  "physical_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "checks": {
+    "pose_pure_solve_error": 0,
+    "identical_hold_elbow_drift_m": 0,
+    "maximum_hand_error_m": 1.5359765386647212e-07,
+    "maximum_hand_rotation_error_deg": 1.4080795695456127e-05,
+    "pre_mutation_refusal_basis_error": 0.0,
+    "injected_post_mutation_refusal_basis_error": 0.0,
+    "trial_initialization_refused": true,
+    "continuity_widening_refused": true,
+    "both_guard_after_each_pair_passed": true
+  },
+  "passed": true,
+  "scene_saved": false
+}

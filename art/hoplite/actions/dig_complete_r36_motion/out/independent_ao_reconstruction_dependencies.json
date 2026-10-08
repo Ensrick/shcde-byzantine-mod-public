@@ -1,0 +1,176 @@
+{
+  "schema": "hoplite_independent_native_audit_minimal_reconstruction/1",
+  "scope": "Read-only inspection of selected AO native scene, not motion builder reconstruction. This lists the source inputs and import closure required by current inspector, plus existing proof/review receipts. No new run, source change, fitted calibration or approval.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_ao.blend",
+    "sha256": "01e0d0f271f417c98c65fc09262e3f48ef2a5cb2ada9b9028d22b99a6a84fd3c",
+    "bytes": 20570596
+  },
+  "checker_import_closure": [
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+      "sha256": "6ae58f4e93bdb55e57c8b356be235a7eca28edfc8af9a4c6bdf508553e0e8eb7",
+      "bytes": 58207,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+      "bytes": 4238,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59",
+      "bytes": 30541,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/inspect_initial.py",
+      "sha256": "0a8087ee1847b17c845914affe4f1a7a4dd76332a7f773c6b8724d8887d494ca",
+      "bytes": 82616,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19",
+      "bytes": 26403,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a",
+      "bytes": 28094,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+      "sha256": "c097c0c11ec054e72058fbb0aabf235061f1b08bb044bd6f481ef77b04634c02",
+      "bytes": 1022,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/reference/inspect_static_pair.py",
+      "sha256": "1dda5cec6edccd1cedc2865e27ad894a8a2ca90a7dc70516653977659e8d2f42",
+      "bytes": 20434,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/inspect_initial_pose.py",
+      "sha256": "34aaf5c9196a5d0bcac3f9ec313230aa869bbc533a541aee29e11c077b887f60",
+      "bytes": 14582,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/initial_workspace_audit.py",
+      "sha256": "a4f99c83f898a6f6f83a4f85232487702d0cb602fa5b15a1d995605ec60ad494",
+      "bytes": 12661,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r30/reference/inspect_motion.py",
+      "sha256": "61206be14806cf07e62e41bcd7bb4ea0cdd316bfd27555af373d60577db91852",
+      "bytes": 24877,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    }
+  ],
+  "runtime_read_inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+      "sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969",
+      "bytes": 18491819,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "bytes": 18491853,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61",
+      "bytes": 14791,
+      "pin_scope": "frozen in AO full audit before and after"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/source_comparison.json",
+      "sha256": "2f627b4155f61ae7003c768105e73cef7b230d67e5e0f0c7c7e40e9681f11d68",
+      "bytes": 23937,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_ao.blend",
+      "sha256": "01e0d0f271f417c98c65fc09262e3f48ef2a5cb2ada9b9028d22b99a6a84fd3c",
+      "bytes": 20570596,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/recipe_ao.json",
+      "sha256": "acec6d65b7c7725382682d1333dfe5a25750861d32ebe5cccf3083145df63aaf",
+      "bytes": 3249,
+      "pin_scope": "frozen in AO full audit before and after"
+    }
+  ],
+  "existing_evidence": [
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_source_proof.json",
+      "sha256": "df692bdcf9bb342377fbc1a23ec6cc81c5ef2aa65b11df07fb39b01470215d13",
+      "bytes": 46488,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_both_seed_mechanical.json",
+      "sha256": "ed140393eb9423de468ade3c76abc34f170713435bb8b187e485be5a3858ce38",
+      "bytes": 77717,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_mechanical.json",
+      "sha256": "8c181dc232b9927e05b5c531f6f76901cc093ab0cbb6c77d3e44f58944c03135",
+      "bytes": 3874902,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_geometry.json",
+      "sha256": "837b227e4392da826c642a0e230e9cf37f8b1f71704c010cf51c23c8329bdda1",
+      "bytes": 5793532,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_mechanical_summary.json",
+      "sha256": "1693b3acfcf37a0656425a7147d6ce2a62d41239322f58ab5b4665206f97dcf4",
+      "bytes": 21881,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/independent_ao_geometry_summary.json",
+      "sha256": "0705068f3d9333e2999966839763a0bd60e1859e825e2d021f03a38295d72293",
+      "bytes": 5065,
+      "pin_scope": "current receipt from existing read-only dependency; no new candidate check"
+    }
+  ],
+  "necessary_hidden_dependency": "R34/out/source_comparison.json is read by inspect_initial.untouched_source_pose_errors to verify original p14 pelvis before original forearm calibration. Retain it.",
+  "import_closure_explanation": "inspect_saved_motion imports R34 inspect_initial, which imports R31 inspect_static_pair, R33 inspect_initial_pose and initial_workspace_audit, and R30 inspect_motion; these import R26 contact_path, arm_solver and validate_cycle. Imports define helpers only; this inspector never runs their solver/reset/builder paths.",
+  "not_required_for_this_saved_native_audit": [
+    "Rejected R33/R31/R30 scenes and old preview image banks named only as dormant constants in helper main routines.",
+    "Z/AA/AF candidates and geometry receipts; source geometry is initialized from untouched original p14, never rebased from a prior candidate.",
+    "Z three-knot material classification, except if final documentation specifically repeats those material claims.",
+    "Motion candidate builder/native fitting helper files are needed for rebaking, but not for inspecting exact already keyed AO. Drive owner supplies the rebake closure."
+  ],
+  "known_scope_limit": "Original AO frozen_inputs list covers direct source/guard/inspector/helpers, not every transitive import or source_comparison file. This manifest records their current hashes separately, without pretending they were added to the already completed frozen run.",
+  "author_approved": false,
+  "installed": false
+}

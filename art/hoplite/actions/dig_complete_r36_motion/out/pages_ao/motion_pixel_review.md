@@ -1,0 +1,20 @@
+# AO sampled native pixel review
+
+AO is a review candidate with visible pressure improvement, unresolved motion quality and independently refused equipment geometry. Author approval is pending; this review does not select an export or clear those refusals.
+
+Reviewed all 32 native-resolution pages: front/back/left/right pages 001–008, containing all 95 rendered timestamps per direction (380 original 480px PNGs). Panels were not scaled. All four directions retain the shield and production outfit. The saved timeline is frames 1–355 at 60fps (5.9s); 260 integer frames and half-frame intervals were not visually rendered. Exact sample IDs and image/page hashes are retained by the page manifest and `../ao_pixel_review_staging.json`.
+
+The scene was rehashed as `01e0d0f271f417c98c65fc09262e3f48ef2a5cb2ada9b9028d22b99a6a84fd3c`. Raw and media manifests agree on that scene and recipe. The GIF was decoded as 95 frames, 960×1056px, totaling 5900ms. This is encoded-media verification; real-time playback was not observed.
+
+- Preparation, frames 1–61: the squat deepens and the head stays bowed over a canted torso. Boots retain their planted appearance in the sampled images; no obvious reverse knee, neck break or detached waist is visible. The preparation still carries substantial body motion.
+- Pressure, frames 65–139: the blade visibly enters the ground. Against AF's actual front/right frame 139, AO's right elbow arch is lower and flatter and the forearm is more extended. The elbow remains beside the shoulder, with substantial bend, rather than making a conspicuous forward/downward near-lockout. Head, chest and shield also change placement during the shove. This is improvement, not a clear strong isolated arm thrust.
+- Lever, frames 139–172: handle-down/blade-up is present, but shallow and subtle in side views. The change does not strongly read as levering a buried load free.
+- Loaded lift and release, frames 173–238: the clod rides the blade and separates by left frame 229. It is immediately low and beside the boot in frames 233–238. The result reads as a short nearby dump rather than a convincing outward throw. Projected boot proximity alone does not establish clearance in depth.
+- Arms and garments: visible fists stay wrapped around the shaft; sampled cuffs stay connected without an obvious palm inversion, detached hand or sudden elbow branch. Left frames 49–93, especially 65, hide much of the lower sleeve behind the cuirass and raised thigh. The known red/maroon patch and jagged armpit join persist. These pixels do not identify every intersecting face as bare skin or prove an impossible joint. Right frames 269–293 place the upper sleeve/elbow against the shield edge; dark overlaps and the back shield conceal local clearance.
+- Recovery and loop: the empty shovel returns continuously through the sampled poses. Raw front frames 1 and 355 match visually. The landed clod is visible in left frame 349 and absent in 353/355, so the preview resets soil visibility before the loop. This is a visible reset convention, not persistent soil at the endpoint or proof of seamless continuous playback.
+
+Raw native PNGs were additionally reopened at front 1/65/139/172/229/355, right 139/202/277, and left 139/229/349/353/355. AF front/right 139 were reopened for the pressure comparison. The back direction was examined completely, but its shield hides the head and most proximal arm anatomy; it cannot certify hidden chains.
+
+The independently reopened geometry receipt remains RED: additional left arm-mesh/cuirass contacts, left forearm vertex enclosure and right arm/shield crossings. Its mechanical stage and joint safeguards pass separately. AO's materials were not independently classified here; hull enclosure is a conservative surface gate, not a measured anatomical penetration depth. Visible occlusion does not waive those actual failures, and no all-pairs-zero or full-animation anatomical guarantee is made.
+
+No scene, pose, renderer, production helper or game files were changed by this review.

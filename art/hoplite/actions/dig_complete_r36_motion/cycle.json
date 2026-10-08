@@ -1,0 +1,23 @@
+{
+  "schema": "hoplite_complete_dig_motion_r36/1",
+  "status": "IN_DEVELOPMENT",
+  "seed_scene": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+  "seed_sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969",
+  "fps": 60,
+  "duration": 3.6,
+  "source_grasps_constant": true,
+  "phase_times": {"ready": 0.16, "shove": 0.78, "lever": 1.2, "lift": 1.62, "toss": 2.18, "return": 3.12, "reset": 3.6},
+  "actual_blade_burial_m": 0.08,
+  "shove_pitch_delta_deg": 5.0,
+  "lever_pitch_delta_deg": -18.0,
+  "loaded_lift_world_m": [0.025, -0.025, 0.13],
+  "side_toss_yaw_deg": 28.0,
+  "side_toss_pivot_world_m": [0.09, 0.035, 0.065],
+  "soil_release_time": 2.02,
+  "soil_hide_before_reset_s": 0.1,
+  "maximum_small_body_drop_m": 0.055,
+  "maximum_body_forward_m": 0.025,
+  "maximum_body_yaw_deg": 4.0,
+  "head_tracking_max_deg": 14.0,
+  "review_limits": "Current seed has nine added LH skin/cuirass faces. Retain that RED and report any new motion identities separately. Full-cycle physical/continuous fitting, evaluated collisions and author pixels are still pending; no approval or installation."
+}

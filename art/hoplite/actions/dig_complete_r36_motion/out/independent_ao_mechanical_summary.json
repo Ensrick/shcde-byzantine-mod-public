@@ -1,0 +1,777 @@
+{
+  "schema": "hoplite_independent_saved_motion_mechanical_summary/1",
+  "receipt_sha256": "8c181dc232b9927e05b5c531f6f76901cc093ab0cbb6c77d3e44f58944c03135",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_ao.blend",
+    "sha256": "01e0d0f271f417c98c65fc09262e3f48ef2a5cb2ada9b9028d22b99a6a84fd3c",
+    "bytes": 20570596
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+    "sha256": "6ae58f4e93bdb55e57c8b356be235a7eca28edfc8af9a4c6bdf508553e0e8eb7",
+    "bytes": 58207
+  },
+  "source_policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "complete_motion_coverage": true,
+  "native_samples": 709,
+  "mechanical_passed": true,
+  "overall_passed": false,
+  "dynamic_equipment_checks_deferred": true,
+  "refusals": [
+    {
+      "check": "Actual arm-mesh donor-cloth/cuirass source-new contacts at protected seed l",
+      "frames": [
+        1
+      ],
+      "frame_count": 1
+    }
+  ],
+  "all_strict_native_guard_samples_pass": true,
+  "physical_extrema": {
+    "l": {
+      "wrist_ellipse": {
+        "value": 0.9720859776440882,
+        "frame": 55.0
+      },
+      "native_hinge_plane_error_deg": {
+        "value": 0.0,
+        "frame": 1.0
+      },
+      "humerus_elevation_from_torso_down_deg": {
+        "value": 86.55205470956403,
+        "frame": 139.0
+      },
+      "native_lowerarm_axial_deg": {
+        "value": -24.54727928842596,
+        "frame": 49.5
+      },
+      "native_hand_axial_deg": {
+        "value": -24.54731523265978,
+        "frame": 49.5
+      }
+    },
+    "r": {
+      "wrist_ellipse": {
+        "value": 0.9999013019263496,
+        "frame": 125.0
+      },
+      "native_hinge_plane_error_deg": {
+        "value": 0.0,
+        "frame": 1.0
+      },
+      "humerus_elevation_from_torso_down_deg": {
+        "value": 119.88730521799901,
+        "frame": 334.5
+      },
+      "native_lowerarm_axial_deg": {
+        "value": 35.13096873522329,
+        "frame": 306.0
+      },
+      "native_hand_axial_deg": {
+        "value": 35.13096978884076,
+        "frame": 306.0
+      }
+    }
+  },
+  "motion_and_contact_extrema": {
+    "rigid_tool_gram_element_error": {
+      "value": 1.9669532775878906e-06,
+      "frame": 281.5
+    },
+    "complete_l_grasp_matrix_error": {
+      "value": 1.2069940567016602e-06,
+      "frame": 96.0
+    },
+    "complete_r_grasp_matrix_error": {
+      "value": 9.5367431640625e-07,
+      "frame": 96.0
+    },
+    "source_l_foot_matrix_error": {
+      "value": 8.344650268554688e-07,
+      "frame": 37.0
+    },
+    "l_knee_flexion_deg": {
+      "value": 93.8507402151263,
+      "frame": 61.0
+    },
+    "source_r_foot_matrix_error": {
+      "value": 6.854534149169922e-07,
+      "frame": 71.0
+    },
+    "r_knee_flexion_deg": {
+      "value": 70.86905928081183,
+      "frame": 61.0
+    },
+    "shield_mount_matrix_error": {
+      "value": 5.364418029785156e-07,
+      "frame": 74.0
+    },
+    "neck_01_rotation_from_initial_deg": {
+      "value": 6.300009407136502,
+      "frame": 256.0
+    },
+    "Head_rotation_from_initial_deg": {
+      "value": 7.700006877184746,
+      "frame": 181.5
+    },
+    "baseline_relative_shovel_gaze_error_deg": {
+      "value": 2.966825214353619,
+      "frame": 203.0
+    },
+    "shaft_pitch_from_ground_deg": {
+      "value": 45.00002316779458,
+      "frame": 71.5
+    },
+    "native_rotation_speed_deg_s/pelvis": {
+      "value": 34.99119025250987,
+      "frame": 220.5
+    },
+    "native_rotation_speed_deg_s/spine_01": {
+      "value": 8.333877902935004,
+      "frame": 98.5
+    },
+    "native_rotation_speed_deg_s/spine_02": {
+      "value": 5.0000777499310445,
+      "frame": 98.5
+    },
+    "native_rotation_speed_deg_s/spine_03": {
+      "value": 3.3337078393412307,
+      "frame": 98.5
+    },
+    "native_rotation_speed_deg_s/neck_01": {
+      "value": 7.23289237159494,
+      "frame": 281.0
+    },
+    "native_rotation_speed_deg_s/Head": {
+      "value": 8.839122337484705,
+      "frame": 281.0
+    },
+    "native_rotation_speed_deg_s/clavicle_l": {
+      "value": 0.0,
+      "frame": 1.5
+    },
+    "native_rotation_speed_deg_s/clavicle_r": {
+      "value": 0.0,
+      "frame": 1.5
+    },
+    "native_rotation_speed_deg_s/upperarm_l": {
+      "value": 135.65559269321295,
+      "frame": 355.0
+    },
+    "native_rotation_speed_deg_s/upperarm_r": {
+      "value": 239.85605628764102,
+      "frame": 296.5
+    },
+    "native_rotation_speed_deg_s/lowerarm_l": {
+      "value": 85.43665370599517,
+      "frame": 355.0
+    },
+    "native_rotation_speed_deg_s/lowerarm_r": {
+      "value": 107.78597656703991,
+      "frame": 290.0
+    },
+    "native_rotation_speed_deg_s/hand_l": {
+      "value": 55.6826935061203,
+      "frame": 355.0
+    },
+    "native_rotation_speed_deg_s/hand_r": {
+      "value": 142.97685594177722,
+      "frame": 301.5
+    },
+    "native_rotation_speed_deg_s/thigh_l": {
+      "value": 43.92278901382652,
+      "frame": 23.5
+    },
+    "native_rotation_speed_deg_s/thigh_r": {
+      "value": 50.46524082724155,
+      "frame": 190.5
+    },
+    "native_rotation_speed_deg_s/calf_l": {
+      "value": 82.22422144137245,
+      "frame": 22.5
+    },
+    "native_rotation_speed_deg_s/calf_r": {
+      "value": 85.35953092502129,
+      "frame": 191.5
+    },
+    "native_rotation_speed_deg_s/foot_l": {
+      "value": 48.923989263903294,
+      "frame": 219.5
+    },
+    "native_rotation_speed_deg_s/foot_r": {
+      "value": 44.28403279940438,
+      "frame": 30.5
+    },
+    "wrist_change_deg_s/l/extension": {
+      "value": 46.98402327838401,
+      "frame": 184.5
+    },
+    "wrist_change_deg_s/l/deviation_radial": {
+      "value": 27.254686691215753,
+      "frame": 39.0
+    },
+    "wrist_change_deg_s/l/supination": {
+      "value": 129.6965759576662,
+      "frame": 355.0
+    },
+    "native_twist_change_deg_s/l/native_lowerarm_axial_deg": {
+      "value": 85.42505140544449,
+      "frame": 355.0
+    },
+    "native_twist_change_deg_s/l/native_hand_axial_deg": {
+      "value": 85.42661977667535,
+      "frame": 355.0
+    },
+    "elbow_world_speed_m_s/l": {
+      "value": 0.31477488008390253,
+      "frame": 187.0
+    },
+    "wrist_change_deg_s/r/extension": {
+      "value": 102.77011986481881,
+      "frame": 290.0
+    },
+    "wrist_change_deg_s/r/deviation_radial": {
+      "value": 80.24403903304105,
+      "frame": 301.5
+    },
+    "wrist_change_deg_s/r/supination": {
+      "value": 197.8552894171483,
+      "frame": 301.5
+    },
+    "native_twist_change_deg_s/r/native_lowerarm_axial_deg": {
+      "value": 106.95744176355561,
+      "frame": 290.0
+    },
+    "native_twist_change_deg_s/r/native_hand_axial_deg": {
+      "value": 106.955941381824,
+      "frame": 290.0
+    },
+    "elbow_world_speed_m_s/r": {
+      "value": 0.4292700647203611,
+      "frame": 290.0
+    }
+  },
+  "loop_seam": {
+    "native_maximum_matrix_error": 2.1457672119140625e-06,
+    "tool_error": [
+      0.0,
+      0.0,
+      1.1920928955078125e-07
+    ],
+    "start_vs_protected_native_maximum_matrix_error": 2.4586915969848633e-07
+  },
+  "preparation_metrics": {
+    "baseline_frame": 1.0,
+    "end_frame": 61.0,
+    "end_time_s": 1.0,
+    "pelvis_delta_m": [
+      0.04823000729084015,
+      -0.14000004529953003,
+      -0.14991706609725952
+    ],
+    "right_shoulder_delta_m": [
+      0.04833466559648514,
+      -0.1403200477361679,
+      -0.14997172355651855
+    ],
+    "right_hand_delta_m": [
+      0.035796672105789185,
+      -0.07841254770755768,
+      -0.08738505840301514
+    ],
+    "blade_edge_delta_m": [
+      0.03275299072265625,
+      -0.08023321628570557,
+      -0.08685889840126038
+    ]
+  },
+  "ground_press_metrics": {
+    "contact_frame": 69.0,
+    "contact_time_s": 1.1333333333333333,
+    "contact_actual_blade_low_z_m": 1.1631753295660019e-05,
+    "finish_frame": 139.0,
+    "finish_time_s": 2.3,
+    "finish_actual_blade_low_z_m": -0.08000042289495468,
+    "body_pelvis_z_delta_m": 0.09697932004928589,
+    "body_chest_z_delta_m": 0.07353460788726807,
+    "both_hand_z_delta_m": {
+      "l": -0.07371821999549866,
+      "r": -0.07651764154434204
+    },
+    "both_shoulder_z_delta_m": {
+      "l": 0.011065661907196045,
+      "r": 0.07435816526412964
+    },
+    "both_elbow_z_delta_m": {
+      "l": -0.03907454013824463,
+      "r": -0.04352366924285889
+    },
+    "elbow_relative_chest_z_delta_m": {
+      "l": -0.1126091480255127,
+      "r": -0.11705827713012695
+    },
+    "hand_relative_shoulder_z_delta_m": {
+      "l": -0.0847838819026947,
+      "r": -0.15087580680847168
+    },
+    "arm_share_of_vertical_hand_drive": {
+      "l": 1.150107556963146,
+      "r": 1.971778060109694
+    },
+    "right_elbow_flexion_start_end_deg": [
+      65.01713943628532,
+      53.010185969779826
+    ],
+    "forearm_vertical_projection_start_end_m": {
+      "l": [
+        -0.12422794103622437,
+        -0.1588716208934784
+      ],
+      "r": [
+        -0.09319722652435303,
+        -0.12619119882583618
+      ]
+    }
+  },
+  "phase_metrics": {
+    "ready": {
+      "sample_count": 121,
+      "sampled_time_range_s": [
+        0.0,
+        1.0
+      ],
+      "blade_low_z_m": 0.0024374336935579777,
+      "blade_edge_delta_m": [
+        0.03275299072265625,
+        -0.08023321628570557,
+        -0.08685889840126038
+      ],
+      "handle_top_delta_m": [
+        0.03300201892852783,
+        -0.08023788034915924,
+        -0.08675974607467651
+      ],
+      "lower_hand_pivot_delta_m": [
+        0.03268272429704666,
+        -0.07817262411117554,
+        -0.08879131078720093
+      ],
+      "pelvis_delta_m": [
+        0.04823000729084015,
+        -0.14000004529953003,
+        -0.14991706609725952
+      ],
+      "right_elbow_delta_m": [
+        0.08895814418792725,
+        -0.028557665646076202,
+        -0.1587200164794922
+      ],
+      "right_hand_delta_m": [
+        0.035796672105789185,
+        -0.07841254770755768,
+        -0.08738505840301514
+      ],
+      "right_shoulder_delta_m": [
+        0.04833466559648514,
+        -0.1403200477361679,
+        -0.14997172355651855
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        -0.012537986040115356,
+        0.061907507479190826,
+        0.06258666515350342
+      ],
+      "right_flexion_change_deg": -10.437922410370177,
+      "soil_visible_samples": 0
+    },
+    "shove": {
+      "sample_count": 156,
+      "sampled_time_range_s": [
+        1.0,
+        2.3
+      ],
+      "blade_low_z_m": -0.08000042289495468,
+      "blade_edge_delta_m": [
+        0.03092629835009575,
+        -0.07400274276733398,
+        -0.07979661971330643
+      ],
+      "handle_top_delta_m": [
+        0.030430704355239868,
+        -0.07398627698421478,
+        -0.07999998331069946
+      ],
+      "lower_hand_pivot_delta_m": [
+        0.030971840023994446,
+        -0.07814246416091919,
+        -0.07595056295394897
+      ],
+      "pelvis_delta_m": [
+        0.0,
+        7.450580596923828e-09,
+        0.09991699457168579
+      ],
+      "right_elbow_delta_m": [
+        0.006052315700799227,
+        -0.05827603489160538,
+        -0.045920372009277344
+      ],
+      "right_hand_delta_m": [
+        0.024783805012702942,
+        -0.07757322490215302,
+        -0.07883065938949585
+      ],
+      "right_shoulder_delta_m": [
+        0.025425150990486145,
+        -0.07776474207639694,
+        0.07664120197296143
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        -0.0006413459777832031,
+        0.00019150972366333008,
+        -0.15547186136245728
+      ],
+      "right_flexion_change_deg": -12.344610698314241,
+      "soil_visible_samples": 128,
+      "right_hand_axial_world_drive_m": 0.11313706263899803,
+      "right_hand_shoulder_relative_axial_drive_m": 0.10963747411733493,
+      "arm_share_of_measured_axial_hand_drive": 0.9690677092012746
+    },
+    "lever": {
+      "sample_count": 66,
+      "sampled_time_range_s": [
+        2.308333333333333,
+        2.85
+      ],
+      "blade_low_z_m": -0.07996482402086258,
+      "blade_edge_delta_m": [
+        0.018807485699653625,
+        -0.04975259304046631,
+        0.05562175065279007
+      ],
+      "handle_top_delta_m": [
+        -0.015502333641052246,
+        0.03485259413719177,
+        -0.04476839303970337
+      ],
+      "lower_hand_pivot_delta_m": [
+        -1.5832483768463135e-08,
+        5.960464477539063e-08,
+        -5.960464477539063e-08
+      ],
+      "pelvis_delta_m": [
+        0.0,
+        2.2351741790771484e-08,
+        -0.019986331462860107
+      ],
+      "right_elbow_delta_m": [
+        -0.012137658894062042,
+        -0.018559489399194717,
+        -0.03752964735031128
+      ],
+      "right_hand_delta_m": [
+        -0.01143607497215271,
+        0.042271167039871216,
+        -0.0359271764755249
+      ],
+      "right_shoulder_delta_m": [
+        -4.470348358154297e-08,
+        -8.940696716308594e-08,
+        -0.019986271858215332
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        -0.011436015367507935,
+        0.04227124899625778,
+        -0.01594090461730957
+      ],
+      "right_flexion_change_deg": -19.99413570078339,
+      "soil_visible_samples": 66
+    },
+    "lift": {
+      "sample_count": 60,
+      "sampled_time_range_s": [
+        2.8583333333333334,
+        3.35
+      ],
+      "blade_low_z_m": -0.02418196201324463,
+      "blade_edge_delta_m": [
+        0.024979382753372192,
+        -0.024979233741760254,
+        0.12989312410354614
+      ],
+      "handle_top_delta_m": [
+        0.02497941255569458,
+        -0.024979397654533386,
+        0.12989288568496704
+      ],
+      "lower_hand_pivot_delta_m": [
+        0.024979375302791595,
+        -0.024979323148727417,
+        0.1298930048942566
+      ],
+      "pelvis_delta_m": [
+        0.014987632632255554,
+        -0.014987625181674957,
+        0.06994229555130005
+      ],
+      "right_elbow_delta_m": [
+        0.034593649208545685,
+        0.011458825320005417,
+        0.11897093057632446
+      ],
+      "right_hand_delta_m": [
+        0.024979352951049805,
+        -0.02497945912182331,
+        0.1298930048942566
+      ],
+      "right_shoulder_delta_m": [
+        0.01498742401599884,
+        -0.01498761773109436,
+        0.06994259357452393
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        0.00999191403388977,
+        -0.009991839528083801,
+        0.059950411319732666
+      ],
+      "right_flexion_change_deg": 20.225528849485087,
+      "soil_visible_samples": 60
+    },
+    "toss": {
+      "sample_count": 72,
+      "sampled_time_range_s": [
+        3.3583333333333334,
+        3.95
+      ],
+      "blade_low_z_m": 0.10573423653841019,
+      "blade_edge_delta_m": [
+        0.1795448362827301,
+        0.07027864456176758,
+        0.03997696936130524
+      ],
+      "handle_top_delta_m": [
+        -0.033597856760025024,
+        -0.050721876323223114,
+        0.039977073669433594
+      ],
+      "lower_hand_pivot_delta_m": [
+        0.05996568128466606,
+        0.024985671043395996,
+        0.03997701406478882
+      ],
+      "pelvis_delta_m": [
+        -0.061655253171920776,
+        0.06045658141374588,
+        0.03997695446014404
+      ],
+      "right_elbow_delta_m": [
+        -0.019686901941895485,
+        0.023718848824501038,
+        0.02959132194519043
+      ],
+      "right_hand_delta_m": [
+        -0.01697002351284027,
+        -0.03382864594459534,
+        0.039977192878723145
+      ],
+      "right_shoulder_delta_m": [
+        0.009346425533294678,
+        0.06087645888328552,
+        0.03997695446014404
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        -0.026316434144973755,
+        -0.09470511227846146,
+        2.384185791015625e-07
+      ],
+      "right_flexion_change_deg": 4.0981135029483085e-05,
+      "soil_visible_samples": 72
+    },
+    "return": {
+      "sample_count": 174,
+      "sampled_time_range_s": [
+        3.9583333333333335,
+        5.4
+      ],
+      "blade_low_z_m": 0.11295866966247559,
+      "blade_edge_delta_m": [
+        -0.28712326288223267,
+        0.13370472192764282,
+        -0.03399959206581116
+      ],
+      "handle_top_delta_m": [
+        -0.03929305076599121,
+        0.1700739711523056,
+        0.06655079126358032
+      ],
+      "lower_hand_pivot_delta_m": [
+        -0.1486404687166214,
+        0.1313037872314453,
+        0.01973932981491089
+      ],
+      "pelvis_delta_m": [
+        -0.005775555968284607,
+        0.07884488999843597,
+        -0.03345692157745361
+      ],
+      "right_elbow_delta_m": [
+        -0.08703339099884033,
+        0.028734810650348663,
+        0.1011732816696167
+      ],
+      "right_hand_delta_m": [
+        -0.057146891951560974,
+        0.14751297235488892,
+        0.057160019874572754
+      ],
+      "right_shoulder_delta_m": [
+        -0.08907856792211533,
+        0.1414787471294403,
+        -0.012614727020263672
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        0.031931668519973755,
+        0.0060342177748680115,
+        0.06977474689483643
+      ],
+      "right_flexion_change_deg": 19.363306259230185,
+      "soil_visible_samples": 174
+    },
+    "reset": {
+      "sample_count": 60,
+      "sampled_time_range_s": [
+        5.408333333333333,
+        5.9
+      ],
+      "blade_low_z_m": 0.08795899152755737,
+      "blade_edge_delta_m": [
+        -2.7939677238464355e-08,
+        0.02497929334640503,
+        -0.024979472160339355
+      ],
+      "handle_top_delta_m": [
+        0.0,
+        0.024979397654533386,
+        -0.024979352951049805
+      ],
+      "lower_hand_pivot_delta_m": [
+        7.450580596923828e-09,
+        0.02497933804988861,
+        -0.024979352951049805
+      ],
+      "pelvis_delta_m": [
+        0.004135116934776306,
+        0.015183553099632263,
+        -0.006346344947814941
+      ],
+      "right_elbow_delta_m": [
+        -0.010732375085353851,
+        0.04048716276884079,
+        -0.00812685489654541
+      ],
+      "right_hand_delta_m": [
+        -1.1920928955078125e-07,
+        0.024979449808597565,
+        -0.024979233741760254
+      ],
+      "right_shoulder_delta_m": [
+        -0.008717559278011322,
+        0.029780734330415726,
+        -0.003941893577575684
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        0.008717447519302368,
+        -0.0048012882471084595,
+        -0.02103734016418457
+      ],
+      "right_flexion_change_deg": 2.9789323649877133,
+      "soil_visible_samples": 48
+    }
+  },
+  "soil_metrics": {
+    "attached_visible_samples": 276,
+    "maximum_attached_position_error_m": 5.543433265923122e-07,
+    "maximum_attached_orientation_error_deg": 1.543200246817367e-05,
+    "first_actual_ground_impact": {
+      "frame": 233.0,
+      "t": 3.8666666666666667,
+      "soil_world_m": [
+        0.2571156322956085,
+        -0.7686992883682251,
+        0.06534016132354736
+      ],
+      "soil_bottom_world_z_m": -1.862645149230957e-08
+    },
+    "minimum_visible_flight_bottom_z_m": -3.5390257835388184e-08,
+    "postimpact_maximum_translation_m": 0.0
+  },
+  "loop_endpoint_velocity_observation": {
+    "schema": "report_only_no_new_guard_cap",
+    "finite_difference_dt_s": 0.008333333333333333,
+    "arms": {
+      "l": {
+        "E_world_m": {
+          "start_finite_difference_velocity_m_s": [
+            0.010617971420288086,
+            0.005012154579162598,
+            -0.014719963073730469
+          ],
+          "end_finite_difference_velocity_m_s": [
+            -0.0722309947013819,
+            -0.05015373229980219,
+            0.08847713470458544
+          ],
+          "difference_norm_m_s": 0.1433766621610353
+        },
+        "W_world_m": {
+          "start_finite_difference_velocity_m_s": [
+            0.0007671117782592773,
+            -0.0016576051712036133,
+            -0.002524852752685547
+          ],
+          "end_finite_difference_velocity_m_s": [
+            -8.940696716308149e-07,
+            0.0024712085723875726,
+            -0.002481937408447142
+          ],
+          "difference_norm_m_s": 0.004199854478252149
+        }
+      },
+      "r": {
+        "E_world_m": {
+          "start_finite_difference_velocity_m_s": [
+            0.014134347438812256,
+            0.07834509015083313,
+            0.006308555603027344
+          ],
+          "end_finite_difference_velocity_m_s": [
+            -0.012565255165099473,
+            -0.07327079772948854,
+            -0.01017093658447215
+          ],
+          "difference_norm_m_s": 0.15482835625202165
+        },
+        "W_world_m": {
+          "start_finite_difference_velocity_m_s": [
+            0.0013089179992675781,
+            -0.00171661376953125,
+            -0.0022602081298828125
+          ],
+          "end_finite_difference_velocity_m_s": [
+            -1.4305114746093038e-05,
+            0.002481043338775511,
+            -0.0024604797363280027
+          ],
+          "difference_norm_m_s": 0.004405831740401176
+        }
+      }
+    }
+  },
+  "author_approved": false,
+  "installed": false,
+  "limitations": [
+    "Mechanical pass is not equipped geometry clearance or naturalness approval.",
+    "Nine inherited LEFT arm-mesh donor-cloth/cuirass face contacts remain refused.",
+    "Endpoint velocity differences are observations from positions, not clinical or jerk-cap certification."
+  ]
+}

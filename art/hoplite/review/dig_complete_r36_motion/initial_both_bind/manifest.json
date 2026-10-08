@@ -1,0 +1,42 @@
+{
+  "schema": "hoplite_r36_both_initial_four_view/1",
+  "source_scene": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+  "source_sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+  "raw_manifest": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_review/render_manifest.json",
+  "raw_manifest_sha256": "9fbaeaf68d67ff6c8acb9cc3ac74bdcc52f962acf31c1dfb5af7222d4e51e0b0",
+  "static_only": true,
+  "author_approved": false,
+  "installed": false,
+  "known_open_defect": "Left donor clothing emerges through padding; no surface-clearance claim.",
+  "native_images": [
+    {
+      "view": "front",
+      "path": "art/hoplite/review/dig_complete_r36_motion/initial_both_bind/front.png",
+      "sha256": "c0bff14802d25047092aa9291c5bb3e239e5f96e683033af9553083dcb12b39d",
+      "native_pixels_unchanged": true
+    },
+    {
+      "view": "back",
+      "path": "art/hoplite/review/dig_complete_r36_motion/initial_both_bind/back.png",
+      "sha256": "8fcba18d66d7b112c2c10ea01b08bebd8ede14147970ae6da271d1d31d61064b",
+      "native_pixels_unchanged": true
+    },
+    {
+      "view": "left",
+      "path": "art/hoplite/review/dig_complete_r36_motion/initial_both_bind/left.png",
+      "sha256": "8f2ee27bd613c0fa67cf552df28bf9f2ed78fd28e760b26f8c8fc0b172c769bb",
+      "native_pixels_unchanged": true
+    },
+    {
+      "view": "right",
+      "path": "art/hoplite/review/dig_complete_r36_motion/initial_both_bind/right.png",
+      "sha256": "bd2bad43baa85f689ffb4572f0b6fd4a8a3d27cd3f39a02a3715b534ea46ef44",
+      "native_pixels_unchanged": true
+    }
+  ],
+  "board": {
+    "path": "art/hoplite/review/dig_complete_r36_motion/initial_both_bind/four_directions.png",
+    "sha256": "5d2031b815ea9e14d200c167697ba0864c69c6f3aea0d35de7c7767934d489f5",
+    "native_pixels_resized": false
+  }
+}

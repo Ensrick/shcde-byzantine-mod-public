@@ -1,0 +1,80 @@
+{
+  "scope": "Read-only immutable ORIGINAL p14 rest geometry and source-only guard initialization. No fitted scene, guard modification, fitting, keying or save. Plane/axis agreement is a source calibration diagnostic, not motion acceptance.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "key": {
+    "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+  "calibration_sha256": "87c78d0d86d1e875e5b5a278b14b7e745e0988cef3d85c4dbfbd7796d9266e5b",
+  "rows": {
+    "l": {
+      "original_rest_S": [
+        0.1977585107088089,
+        0.025457721203565598,
+        1.2980378866195679
+      ],
+      "original_rest_E": [
+        0.22236494719982147,
+        -0.16865773499011993,
+        1.1563845872879028
+      ],
+      "original_rest_W": [
+        0.03615165129303932,
+        -0.3192911148071289,
+        1.1375935077667236
+      ],
+      "original_rest_elbow_flexion_deg": 61.91671166634144,
+      "actual_rest_hinge_world": [
+        0.3454970419406891,
+        -0.5242022275924683,
+        0.7783596515655518
+      ],
+      "legacy_projected_world_Z_hinge_world": [
+        0.07374390214681625,
+        -0.5817514657974243,
+        0.8100166916847229
+      ],
+      "actual_vs_legacy_oriented_axis_angle_deg": 16.071274607594507,
+      "actual_vs_legacy_unoriented_plane_angle_deg": 16.071274607594507,
+      "actual_vs_current_guard_angle_deg": 0.0,
+      "source_rest_cross_magnitude_m2": 0.051201819654136206
+    },
+    "r": {
+      "original_rest_S": [
+        -0.17829084396362305,
+        0.05792089179158211,
+        1.300866961479187
+      ],
+      "original_rest_E": [
+        -0.20555274188518524,
+        0.02007858082652092,
+        1.0787954330444336
+      ],
+      "original_rest_W": [
+        -0.27552342414855957,
+        -0.19043605029582977,
+        0.9953838586807251
+      ],
+      "original_rest_elbow_flexion_deg": 58.127541280871796,
+      "actual_rest_hinge_world": [
+        0.9544973373413086,
+        -0.2904370129108429,
+        -0.0676836147904396
+      ],
+      "legacy_projected_world_Z_hinge_world": [
+        0.5720427632331848,
+        0.7940540313720703,
+        -0.20553655922412872
+      ],
+      "actual_vs_legacy_oriented_axis_angle_deg": 70.77358006640421,
+      "actual_vs_legacy_unoriented_plane_angle_deg": 70.77358006640421,
+      "actual_vs_current_guard_angle_deg": 70.77358006640421,
+      "source_rest_cross_magnitude_m2": 0.04567096624902773
+    }
+  },
+  "scene_saved": false
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "hoplite_independent_saved_motion_geometry_summary/1",
+  "receipt_sha256": "837b227e4392da826c642a0e230e9cf37f8b1f71704c010cf51c23c8329bdda1",
+  "mechanical_receipt_sha256": "8c181dc232b9927e05b5c531f6f76901cc093ab0cbb6c77d3e44f58944c03135",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/hoplite_complete_r36_ao.blend",
+    "sha256": "01e0d0f271f417c98c65fc09262e3f48ef2a5cb2ada9b9028d22b99a6a84fd3c",
+    "bytes": 20570596
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+    "sha256": "6ae58f4e93bdb55e57c8b356be235a7eca28edfc8af9a4c6bdf508553e0e8eb7",
+    "bytes": 58207
+  },
+  "native_samples": 709,
+  "geometry_samples": 355,
+  "complete_motion_coverage": true,
+  "mechanical_stage_passed": true,
+  "overall_geometry_passed": false,
+  "refusals": [
+    {
+      "check": "Actual arm-mesh/cuirass source-new contacts l",
+      "failed_frame_count": 293,
+      "frame_ranges": [
+        [
+          1.0,
+          115.0
+        ],
+        [
+          178.0,
+          355.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 1.0,
+      "first_evidence": {
+        "count": 9
+      }
+    },
+    {
+      "check": "Additional arm-mesh/cuirass contacts beyond refused seed l",
+      "failed_frame_count": 290,
+      "frame_ranges": [
+        [
+          3.0,
+          115.0
+        ],
+        [
+          178.0,
+          354.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 3.0,
+      "first_evidence": {
+        "count": 3
+      }
+    },
+    {
+      "check": "Source-new forearm enclosure l",
+      "failed_frame_count": 196,
+      "frame_ranges": [
+        [
+          20.0,
+          99.0
+        ],
+        [
+          197.0,
+          312.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 20.0,
+      "first_evidence": {
+        "new_inside_centerline_sample_ids": 0,
+        "new_inside_forearm_skin_vertex_ids": 1,
+        "passed": false
+      }
+    },
+    {
+      "check": "Actual arm/shield contact r/crossing",
+      "failed_frame_count": 97,
+      "frame_ranges": [
+        [
+          46.0,
+          108.0
+        ],
+        [
+          259.0,
+          292.0
+        ]
+      ],
+      "sample_spacing_frames": 1.0,
+      "first_frame": 46.0,
+      "first_evidence": 16
+    }
+  ],
+  "geometry_extrema": [
+    {
+      "side": "l",
+      "max_actual_coat_crossing_pairs": 367,
+      "max_actual_coat_crossing_pairs_frame": 66.0,
+      "actual_coat_crossing_pairs_positive_frame_ranges": [
+        [
+          1.0,
+          122.0
+        ],
+        [
+          160.0,
+          355.0
+        ]
+      ],
+      "max_actual_shield_crossing_pairs": 0,
+      "max_actual_shield_crossing_pairs_frame": 1.0,
+      "actual_shield_crossing_pairs_positive_frame_ranges": [],
+      "max_source_new_centerline_samples": 0,
+      "max_source_new_centerline_samples_frame": 1.0,
+      "source_new_centerline_samples_positive_frame_ranges": [],
+      "max_source_new_forearm_vertices": 30,
+      "max_source_new_forearm_vertices_frame": 54.0,
+      "source_new_forearm_vertices_positive_frame_ranges": [
+        [
+          20.0,
+          99.0
+        ],
+        [
+          197.0,
+          312.0
+        ]
+      ]
+    },
+    {
+      "side": "r",
+      "max_actual_coat_crossing_pairs": 21,
+      "max_actual_coat_crossing_pairs_frame": 166.0,
+      "actual_coat_crossing_pairs_positive_frame_ranges": [
+        [
+          155.0,
+          177.0
+        ]
+      ],
+      "max_actual_shield_crossing_pairs": 191,
+      "max_actual_shield_crossing_pairs_frame": 77.0,
+      "actual_shield_crossing_pairs_positive_frame_ranges": [
+        [
+          46.0,
+          108.0
+        ],
+        [
+          259.0,
+          292.0
+        ]
+      ],
+      "max_source_new_centerline_samples": 0,
+      "max_source_new_centerline_samples_frame": 1.0,
+      "source_new_centerline_samples_positive_frame_ranges": [],
+      "max_source_new_forearm_vertices": 0,
+      "max_source_new_forearm_vertices_frame": 1.0,
+      "source_new_forearm_vertices_positive_frame_ranges": []
+    }
+  ],
+  "all_strict_native_guard_samples_pass": true,
+  "all_blade_left_leg_phase_tests_clear": true,
+  "native_contact_loop_and_soil_pass_except_equipment": true,
+  "author_approved": false,
+  "installed": false,
+  "limitations": [
+    "Actual arm-mesh selection includes donor cloth and skin; new AO materials have not been independently classified.",
+    "Conservative cuirass hull enclosure is a vertex gate, not anatomical solid penetration depth; centerline zero does not waive surface failures.",
+    "RIGHT arm-plus-padding/cuirass crossings are reported even when no source-new arm-mesh face identity triggered the corresponding refusal. They are not geometry-cleared.",
+    "Numeric motion pass is not naturalness approval."
+  ]
+}

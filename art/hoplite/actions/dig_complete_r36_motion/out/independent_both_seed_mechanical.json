@@ -1,0 +1,2559 @@
+{
+  "schema": "hoplite_r36_independent_saved_complete_motion/1",
+  "status": "DIAGNOSTIC_REFUSED",
+  "passed": false,
+  "mechanical_passed": false,
+  "complete_motion_coverage": false,
+  "scope": "Read-only saved native full+half frames. Frozen original p14 BOTH-bind physical guard; exact full historical R36 hand/tool contacts; original fingers/rest/meshes/UV/weights; original feet, signed knees/limb lengths; shield mount; bounded head change; native/wrist/twist/pole continuity. Actual evaluated distal arm/shield/coat and source-new forearm hull enclosure on declared full-frame stride. Blade geometry uses original indices32..43. Pixel quality, proximal upperarm/clothing joins, dynamics/forces and game behavior remain separate.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+    "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+    "bytes": 18491853
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+    "sha256": "083d89012db61dac521ec2ca51d73e3307e18da748722d9c04d59c9107a70cfd",
+    "bytes": 45988
+  },
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "bytes": 18491498
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    },
+    {
+      "path": "art/hoplite/actions/dig_elbow_outward_r36/out/initial_elbow_outward.blend",
+      "sha256": "2c9a501f28e595c9a0c4e62912e04c7f3de7f75dfa0d08fc38fac648fc119969",
+      "bytes": 18491819
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/out/initial_both_bind_seed.blend",
+      "sha256": "a46cb7f3228d9d4c810eec999160b4e66754b072f1b6b4ed87cdc7eb0c9d2f5b",
+      "bytes": 18491853
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/cycle.json",
+      "sha256": "b4594d8ff07dca34a8095250d30b1c2f25efb3b93804877d6c1f840e7ed86d6f",
+      "bytes": 1140
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755",
+      "bytes": 4238
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59",
+      "bytes": 30541
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/inspect_initial.py",
+      "sha256": "0a8087ee1847b17c845914affe4f1a7a4dd76332a7f773c6b8724d8887d494ca",
+      "bytes": 82616
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19",
+      "bytes": 26403
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a",
+      "bytes": 28094
+    },
+    {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/inspect_saved_motion.py",
+      "sha256": "083d89012db61dac521ec2ca51d73e3307e18da748722d9c04d59c9107a70cfd",
+      "bytes": 45988
+    }
+  ],
+  "source_guard": {
+    "policy": {
+      "angle_numeric_tolerance_deg": 0.001,
+      "arm_length_error_max_m": 2e-05,
+      "clavicle_elevation_excursion_from_native_rest_abs_deg": 20.0,
+      "clavicle_protraction_excursion_from_native_rest_abs_deg": 30.0,
+      "clavicle_source_relative_rotation_max_deg": 8.0,
+      "elbow_flexion_deg": [
+        3.0,
+        150.0
+      ],
+      "ellipse_numeric_tolerance": 1e-05,
+      "finger_basis_error_max": 2e-06,
+      "forearm_supination_abs_deg": 65.0,
+      "humerus_elevation_from_torso_down_max_deg": 120.0,
+      "humerus_neutral_transported_roll_abs_deg": 75.0,
+      "local_joint_translation_error_max_m": 2e-05,
+      "matrix_orthogonality_error_max": 3e-05,
+      "native_hand_axial_abs_deg": 40.0,
+      "native_hinge_plane_error_max_deg": 2.0,
+      "native_lowerarm_axial_abs_deg": 40.0,
+      "native_split_twist_difference_abs_deg": 3.0,
+      "native_split_twist_sum_abs_deg": 80.0,
+      "rig_world_element_error_max": 2e-05,
+      "scale_error_max": 2e-05,
+      "schema": "hoplite_r34_initial_upper_body_policy/1",
+      "scope": "ONE new initial working hold; conservative task restrictions, not clinical ROM.",
+      "wrist_deviation_abs_deg": 12.0,
+      "wrist_ellipse_max": 1.0,
+      "wrist_extension_abs_deg": 25.0
+    },
+    "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+    "source_calibration": {
+      "bone_count": 65,
+      "both_hinge_correction": {
+        "arms": {
+          "l": {
+            "corrected_hinge_local": [
+              -0.5621134042739868,
+              -3.315508081414009e-07,
+              0.8270601034164429
+            ],
+            "historical_hinge_local": [
+              -0.3111875057220459,
+              2.3283060812673284e-08,
+              0.9503484964370728
+            ],
+            "original_rest_hinge_cross_magnitude_m2": 0.051201819654136206,
+            "original_rest_hinge_world": [
+              0.3454970419406891,
+              -0.5242022275924683,
+              0.7783596515655518
+            ],
+            "source_axis_discrepancy_deg": 16.071274607594507
+          },
+          "r": {
+            "corrected_hinge_local": [
+              -0.9887166023254395,
+              6.370246978804062e-07,
+              0.14979805052280426
+            ],
+            "historical_hinge_local": [
+              -0.46702948212623596,
+              2.607703493140434e-07,
+              -0.8842418193817139
+            ],
+            "original_rest_hinge_cross_magnitude_m2": 0.04567096624902773,
+            "original_rest_hinge_world": [
+              0.9544973373413086,
+              -0.2904370129108429,
+              -0.0676836147904396
+            ],
+            "source_axis_discrepancy_deg": 70.77358006640421
+          }
+        },
+        "corrected_guard_script": {
+          "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+          "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+        },
+        "derivation": "Immutable ORIGINAL native rest heads: normalize((S-E) cross (W-E)), converted by ORIGINAL upper-arm rest rotation. No fitted pose or clinical cap inferred.",
+        "historical_r34_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "physical_caps_changed": false,
+        "source_key_rest_fingers_changed": false
+      },
+      "finger_count": 40,
+      "hand_anatomical_axes": {
+        "l": [
+          [
+            0.06482992321252823,
+            0.9963103532791138,
+            0.05623885244131088
+          ],
+          [
+            0.044948745518922806,
+            -0.05921575054526329,
+            0.9972327351570129
+          ],
+          [
+            0.9968835115432739,
+            -0.0621226541697979,
+            -0.048621851950883865
+          ]
+        ],
+        "r": [
+          [
+            -0.06455735862255096,
+            0.9963157176971436,
+            0.05645710974931717
+          ],
+          [
+            -0.03169528394937515,
+            -0.0585937537252903,
+            0.9977787137031555
+          ],
+          [
+            -0.9974106550216675,
+            -0.06262453645467758,
+            -0.03536117076873779
+          ]
+        ]
+      },
+      "helpers": [
+        {
+          "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+          "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+        },
+        {
+          "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+          "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+        }
+      ],
+      "key": {
+        "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+        "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+      },
+      "native_forearm_hand_twist_axes": {
+        "l": {
+          "hand_l": [
+            -0.8556653261184692,
+            -0.40096113085746765,
+            -0.3272109925746918
+          ],
+          "lowerarm_l": [
+            1.2619417475434602e-06,
+            1.0,
+            -3.091990095072106e-07
+          ]
+        },
+        "r": {
+          "hand_r": [
+            0.10044590383768082,
+            0.9745408892631531,
+            -0.20045159757137299
+          ],
+          "lowerarm_r": [
+            -5.215406986280868e-07,
+            1.0,
+            1.8253925304634322e-07
+          ]
+        }
+      },
+      "native_rest_clavicle_angles_in_torso_frame_deg": {
+        "l": {
+          "elevation": -17.462467323614725,
+          "protraction": -29.21451018975969
+        },
+        "r": {
+          "elevation": -18.28763479201474,
+          "protraction": -31.333851064786458
+        }
+      },
+      "native_upper_hinge_local": {
+        "l": [
+          -0.5621134042739868,
+          -3.315508081414009e-07,
+          0.8270601034164429
+        ],
+        "r": [
+          -0.9887166023254395,
+          6.370246978804062e-07,
+          0.14979805052280426
+        ]
+      },
+      "protected_arm_lengths_m": {
+        "l": [
+          0.2415614760337914,
+          0.24024760832043296
+        ],
+        "r": [
+          0.2269163216825067,
+          0.23700168381687114
+        ]
+      },
+      "rest_anatomical_frame_columns_left_back_up": [
+        [
+          0.9962934255599976,
+          0.08601988852024078,
+          -0.00019762117881327868
+        ],
+        [
+          -0.08478300273418427,
+          0.981574296951294,
+          -0.1712421029806137
+        ],
+        [
+          -0.014536246657371521,
+          0.17062413692474365,
+          0.985228955745697
+        ]
+      ],
+      "rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+      "schema": "hoplite_r36_both_bind_hinge_source_calibration/1",
+      "source": {
+        "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+        "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+      }
+    },
+    "source_calibration_sha256": "c5dc0c5909d30f54fc86e5fe31dcbf6c232488f973210b26b12d196785f47adb",
+    "guard_script": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+    },
+    "definitions": {
+      "wrist": "Existing original-finger anatomical wrist_decomp axes; candidate ellipse/supination caps do not expand from source.",
+      "native_split_twist": "Projected matrix_basis quaternion axial component about protected native forearm longitudinal axis in each bone rest frame. Rig intentionally shares turn half in lowerarm and hand; these are not clinical wrist-twist angles.",
+      "torso_frame": "Protected rest up from pelvis to spine03, left from shoulderline, back=up cross left; follows current spine03 relative to protected rest.",
+      "humeral_roll": "Torso-down arm with torso-forward elbow is neutral. Transport its +left hinge by minimal rotation from down to current upperarm direction; compare actual protected native hinge about humerus.",
+      "clavicle_source_delta": "Shortest quaternion difference of source and candidate clavicle matrix_basis in moving-parent joint frame; fixed quiet-hold restriction <=8 degrees.",
+      "clavicle_excursion": "Actual clavicle direction elevation/protraction in the moving torso frame minus the protected native REST clavicle direction angles. Absolute direction is also reported; arbitrary asymmetric native bind direction is not called pathological movement.",
+      "native_proper_rotation": "Reported raw shortest matrix_basis quaternion angle only. Native hand bind offsets make this angle unsuitable as a clinical wrist cap; physical ellipse, native projected axial twist and shoulder-relative swing/roll are refusal checks.",
+      "historical_source": "Optional exception only for exact complete source basis/world/rest/fingers/constraints, labeled historical. It never changes candidate policy.",
+      "native_hinge": "Actual original BENT bind-plane hinge for BOTH arms, transported by actual native upper-arm matrix. Legacy world-Z projected axes are rejected as bind geometry."
+    },
+    "limitations": [
+      "ONE static upper-body guard only; no motion/timing or medical guarantee.",
+      "Equipment triangle crossings, full hand-tool contacts, feet/knees, boot/blade direction and asset meshes require independent inspector.",
+      "Shoulder and wrist restrictions are conservative task-specific geometric checks, not universal human joint ROM."
+    ],
+    "research": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15844264/",
+        "use": "ISB segment-relative joint coordinates; does not supply these caps."
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3968403/",
+        "use": "Functional wrist movement is task-dependent; not a clinical certification of this guard."
+      }
+    ]
+  },
+  "seed_guard_audit": {
+    "schema": "hoplite_r36_both_bind_hinge_upper_body_check/1",
+    "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+    "passed": true,
+    "strict_candidate_passed": true,
+    "historical_exact_source_exception": false,
+    "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+    "source_calibration_sha256": "c5dc0c5909d30f54fc86e5fe31dcbf6c232488f973210b26b12d196785f47adb",
+    "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+    "arms": {
+      "l": {
+        "S_world_m": [
+          0.28746557235717773,
+          -0.19670994579792023,
+          0.9093111753463745
+        ],
+        "E_world_m": [
+          0.09067045897245407,
+          -0.14867624640464783,
+          0.7777194976806641
+        ],
+        "W_world_m": [
+          -0.0781804770231247,
+          -0.19828219711780548,
+          0.6141728162765503
+        ],
+        "wrist": {
+          "supination": 39.81546635026725,
+          "extension": -7.205004674619299,
+          "deviation_radial": 1.8076225466355516,
+          "palm_up": 0.5274728536605835,
+          "thumb_to_blade": null
+        },
+        "wrist_ellipse": 0.10575031493851027,
+        "elbow_flexion_deg": 25.530859617957816,
+        "native_lowerarm_axial_deg": -4.859710517832419,
+        "native_hand_axial_deg": -4.859698856270462,
+        "native_split_twist_sum_deg": -9.71940937410288,
+        "native_split_twist_difference_deg": -1.1661561956088917e-05,
+        "humerus_direction_in_torso_frame": [
+          -0.47484415769577026,
+          -0.8707301616668701,
+          -0.127874955534935
+        ],
+        "humerus_elevation_from_torso_down_deg": 82.65319148602399,
+        "humerus_neutral_transported_roll_deg": -31.879378344239164,
+        "native_hinge_plane_error_deg": 0.0,
+        "clavicle_direction_in_torso_frame": [
+          0.9618051052093506,
+          0.22567936778068542,
+          -0.15491846203804016
+        ],
+        "clavicle_outward_component": 0.9618051052093506,
+        "clavicle_elevation_deg": -8.91206735085475,
+        "clavicle_protraction_deg": -13.20508268586568,
+        "clavicle_elevation_excursion_from_native_rest_deg": 8.550399972759974,
+        "clavicle_protraction_excursion_from_native_rest_deg": 16.009427503894017,
+        "clavicle_source_relative_rotation_deg": 7.5000226803788435,
+        "native_proper_rotation_deg": {
+          "upperarm_l": 136.13519926136445,
+          "lowerarm_l": 36.69811136258168,
+          "hand_l": 110.9743696505058
+        },
+        "actual_arm_head_lengths_m": [
+          0.24156142266022154,
+          0.24024758748418368
+        ],
+        "minimum_margin_deg": {
+          "native_lowerarm_axial_deg": 35.14028948216758,
+          "native_hand_axial_deg": 35.14030114372954,
+          "native_split_twist_sum_deg": 70.28059062589712,
+          "native_split_twist_difference_deg": 2.999988338438044,
+          "humerus_elevation_from_torso_down_deg": 37.346808513976015,
+          "humerus_neutral_transported_roll_deg": 43.120621655760836,
+          "native_hinge_plane_error_deg": 2.0,
+          "clavicle_elevation_excursion_from_native_rest_deg": 11.449600027240026,
+          "clavicle_protraction_excursion_from_native_rest_deg": 13.990572496105983,
+          "clavicle_source_relative_rotation_deg": 0.49997731962115655,
+          "physical_forearm_supination": 25.18453364973275
+        }
+      },
+      "r": {
+        "S_world_m": [
+          0.09328749775886536,
+          0.04176793247461319,
+          1.1214816570281982
+        ],
+        "E_world_m": [
+          -0.1001458615064621,
+          0.057673919945955276,
+          1.2390460968017578
+        ],
+        "W_world_m": [
+          -0.26478683948516846,
+          0.10199929028749466,
+          1.074430227279663
+        ],
+        "wrist": {
+          "supination": 49.51498881508574,
+          "extension": 1.5794812455654685e-05,
+          "deviation_radial": 7.086321263890036e-05,
+          "palm_up": -0.46606865525245667,
+          "thumb_to_blade": null
+        },
+        "wrist_ellipse": 3.527134860460661e-11,
+        "elbow_flexion_deg": 75.79271907846424,
+        "native_lowerarm_axial_deg": 31.73615383859827,
+        "native_hand_axial_deg": 31.736146716882814,
+        "native_split_twist_sum_deg": 63.472300555481084,
+        "native_split_twist_difference_deg": 7.121715441371634e-06,
+        "humerus_direction_in_torso_frame": [
+          -0.8666144609451294,
+          -0.08894872665405273,
+          0.4909861981868744
+        ],
+        "humerus_elevation_from_torso_down_deg": 119.40542171167627,
+        "humerus_neutral_transported_roll_deg": -30.50827909568838,
+        "native_hinge_plane_error_deg": 0.0,
+        "clavicle_direction_in_torso_frame": [
+          -0.591925859451294,
+          0.7572755217552185,
+          -0.2759665548801422
+        ],
+        "clavicle_outward_component": 0.591925859451294,
+        "clavicle_elevation_deg": -16.01962279740423,
+        "clavicle_protraction_deg": -51.98697045044999,
+        "clavicle_elevation_excursion_from_native_rest_deg": 2.2680119946105073,
+        "clavicle_protraction_excursion_from_native_rest_deg": -20.65311938566353,
+        "clavicle_source_relative_rotation_deg": 7.999995349469893,
+        "native_proper_rotation_deg": {
+          "upperarm_r": 122.13496512179351,
+          "lowerarm_r": 36.21062672934584,
+          "hand_r": 36.18343208152764
+        },
+        "actual_arm_head_lengths_m": [
+          0.22691598429962315,
+          0.23700163322322457
+        ],
+        "minimum_margin_deg": {
+          "native_lowerarm_axial_deg": 8.26384616140173,
+          "native_hand_axial_deg": 8.263853283117186,
+          "native_split_twist_sum_deg": 16.527699444518916,
+          "native_split_twist_difference_deg": 2.9999928782845586,
+          "humerus_elevation_from_torso_down_deg": 0.5945782883237314,
+          "humerus_neutral_transported_roll_deg": 44.49172090431162,
+          "native_hinge_plane_error_deg": 2.0,
+          "clavicle_elevation_excursion_from_native_rest_deg": 17.731988005389493,
+          "clavicle_protraction_excursion_from_native_rest_deg": 9.34688061433647,
+          "clavicle_source_relative_rotation_deg": 4.650530106786732e-06,
+          "physical_forearm_supination": 15.485011184914264
+        }
+      }
+    },
+    "moving_torso_frame_columns_left_back_up": [
+      [
+        0.7212123870849609,
+        0.5945312976837158,
+        -0.35550689697265625
+      ],
+      [
+        -0.5579341053962708,
+        0.19438216090202332,
+        -0.8067992925643921
+      ],
+      [
+        -0.4105634391307831,
+        0.7802233099937439,
+        0.4719000458717346
+      ]
+    ],
+    "structural_maxima": {
+      "scale_error": 8.344650268554688e-07,
+      "finger_basis_error": 4.172325134277344e-07,
+      "joint_location_error_m": 3.5907558245568114e-07,
+      "native_orthogonality_error": 1.3783574104309082e-07
+    },
+    "strict_candidate_failures": [],
+    "failures": [],
+    "protected_finger_count": 40,
+    "scene_saved": false,
+    "guard_script": {
+      "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+      "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+    },
+    "both_source_hinge_correction": {
+      "arms": {
+        "l": {
+          "corrected_hinge_local": [
+            -0.5621134042739868,
+            -3.315508081414009e-07,
+            0.8270601034164429
+          ],
+          "historical_hinge_local": [
+            -0.3111875057220459,
+            2.3283060812673284e-08,
+            0.9503484964370728
+          ],
+          "original_rest_hinge_cross_magnitude_m2": 0.051201819654136206,
+          "original_rest_hinge_world": [
+            0.3454970419406891,
+            -0.5242022275924683,
+            0.7783596515655518
+          ],
+          "source_axis_discrepancy_deg": 16.071274607594507
+        },
+        "r": {
+          "corrected_hinge_local": [
+            -0.9887166023254395,
+            6.370246978804062e-07,
+            0.14979805052280426
+          ],
+          "historical_hinge_local": [
+            -0.46702948212623596,
+            2.607703493140434e-07,
+            -0.8842418193817139
+          ],
+          "original_rest_hinge_cross_magnitude_m2": 0.04567096624902773,
+          "original_rest_hinge_world": [
+            0.9544973373413086,
+            -0.2904370129108429,
+            -0.0676836147904396
+          ],
+          "source_axis_discrepancy_deg": 70.77358006640421
+        }
+      },
+      "corrected_guard_script": {
+        "path": "art/hoplite/actions/dig_complete_r36_motion/reference/guard_both_bind_hinge.py",
+        "sha256": "d6ed5fc4293dbf4032b789fd81b46971f6ae1162979b6209bfa41977ac2fb755"
+      },
+      "derivation": "Immutable ORIGINAL native rest heads: normalize((S-E) cross (W-E)), converted by ORIGINAL upper-arm rest rotation. No fitted pose or clinical cap inferred.",
+      "historical_r34_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+      "physical_caps_changed": false,
+      "source_key_rest_fingers_changed": false
+    }
+  },
+  "preserved_assets": {
+    "original_p14": [
+      {
+        "object": "B3_Shovel",
+        "equal": true,
+        "expected_sha256": "292719a74e3b08962f2c162f510d4e8119b4599274f720fd3cb407ee2719245b",
+        "actual_sha256": "292719a74e3b08962f2c162f510d4e8119b4599274f720fd3cb407ee2719245b"
+      },
+      {
+        "object": "B3_Soil_Lump",
+        "equal": true,
+        "expected_sha256": "a660e8a83885b0b1399bfaa201e32d5f8437832e4e9f6ea25bc0c2543425df11",
+        "actual_sha256": "a660e8a83885b0b1399bfaa201e32d5f8437832e4e9f6ea25bc0c2543425df11"
+      },
+      {
+        "object": "Byzantine_Fitted_Helmet",
+        "equal": true,
+        "expected_sha256": "16442637afef4eb159b4d9e11d28415acfd3f200427ad99e5ecaf01cb4ef60fd",
+        "actual_sha256": "16442637afef4eb159b4d9e11d28415acfd3f200427ad99e5ecaf01cb4ef60fd"
+      },
+      {
+        "object": "Byzantine_Left_Forearm_Shield",
+        "equal": true,
+        "expected_sha256": "4374b08b87156f4b7dd9920e23dcfb21034433386e297b201c1580f8a4610d6e",
+        "actual_sha256": "4374b08b87156f4b7dd9920e23dcfb21034433386e297b201c1580f8a4610d6e"
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_L",
+        "equal": true,
+        "expected_sha256": "c03b05547a137d30d9315bac30931b66488983a28f2978c75d7b6e27fd4a7607",
+        "actual_sha256": "c03b05547a137d30d9315bac30931b66488983a28f2978c75d7b6e27fd4a7607"
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_R",
+        "equal": true,
+        "expected_sha256": "e2f3b206f1130e23530b46e07aca42a61f629c62dcabec9ec18c9dac59d6b96c",
+        "actual_sha256": "e2f3b206f1130e23530b46e07aca42a61f629c62dcabec9ec18c9dac59d6b96c"
+      },
+      {
+        "object": "Byzantine_Quilted_Cuirass",
+        "equal": true,
+        "expected_sha256": "2fdf5243ab535e9fb20de19b19c479e49b677753d1cfb30f224573656aa349a6",
+        "actual_sha256": "2fdf5243ab535e9fb20de19b19c479e49b677753d1cfb30f224573656aa349a6"
+      },
+      {
+        "object": "Byzantine_Right_Hand_Spear",
+        "equal": true,
+        "expected_sha256": "f2de4b66e06932e33fbec5356190d07d4630aa2c4fa58e34882c7754084aaf4d",
+        "actual_sha256": "f2de4b66e06932e33fbec5356190d07d4630aa2c4fa58e34882c7754084aaf4d"
+      },
+      {
+        "object": "CC0_Eyebrows",
+        "equal": true,
+        "expected_sha256": "0b040a225405e9f7be3b2cfa5368f5c18c72dda38d9bedfe6fdc916360cb5460",
+        "actual_sha256": "0b040a225405e9f7be3b2cfa5368f5c18c72dda38d9bedfe6fdc916360cb5460"
+      },
+      {
+        "object": "CC0_Eyes",
+        "equal": true,
+        "expected_sha256": "1ec70fbdd95362acc1172f677e5fdc1c285e3ed048fcad3c10e6437c5d8c430e",
+        "actual_sha256": "1ec70fbdd95362acc1172f677e5fdc1c285e3ed048fcad3c10e6437c5d8c430e"
+      },
+      {
+        "object": "CC0_Head_Only",
+        "equal": true,
+        "expected_sha256": "e2989bd5cb9125133d13a861207703364405b355da79835a2d94fccb23a9bb10",
+        "actual_sha256": "e2989bd5cb9125133d13a861207703364405b355da79835a2d94fccb23a9bb10"
+      },
+      {
+        "object": "Ground",
+        "equal": true,
+        "expected_sha256": "90b4a18e7725e72439b97b76bdef897b529491f7e0c6c83610ca922dbf7e7631",
+        "actual_sha256": "90b4a18e7725e72439b97b76bdef897b529491f7e0c6c83610ca922dbf7e7631"
+      },
+      {
+        "object": "Hoplite_CC0_Black_Beard",
+        "equal": true,
+        "expected_sha256": "9eb12303ab1c1b07958b92a3c45f854221dc933acf540ed22afa9f43bb12a89d",
+        "actual_sha256": "9eb12303ab1c1b07958b92a3c45f854221dc933acf540ed22afa9f43bb12a89d"
+      },
+      {
+        "object": "Hoplite_Shoulder_Cover_L",
+        "equal": true,
+        "expected_sha256": "3dfb9509a8aa991737185f3ae4a28ec0c80c978bd1c869281552580dd30f6c56",
+        "actual_sha256": "3dfb9509a8aa991737185f3ae4a28ec0c80c978bd1c869281552580dd30f6c56"
+      },
+      {
+        "object": "Hoplite_Shoulder_Cover_R",
+        "equal": true,
+        "expected_sha256": "7ad3ec9502e3e986c7b70a63ee357010071dba98cf8ebe60c2045b5d39eebe38",
+        "actual_sha256": "7ad3ec9502e3e986c7b70a63ee357010071dba98cf8ebe60c2045b5d39eebe38"
+      },
+      {
+        "object": "Male_Peasant_Arms",
+        "equal": true,
+        "expected_sha256": "1549c4b93c6ec9b6a9038572608409ad9f112fb646a215dfdff7c03bba1783c4",
+        "actual_sha256": "1549c4b93c6ec9b6a9038572608409ad9f112fb646a215dfdff7c03bba1783c4"
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "equal": true,
+        "expected_sha256": "d26ee8559c355f1419bd15763d43d88c3a8b7129c04389b3d30a01a01c55fe71",
+        "actual_sha256": "d26ee8559c355f1419bd15763d43d88c3a8b7129c04389b3d30a01a01c55fe71"
+      },
+      {
+        "object": "Male_Peasant_Feet",
+        "equal": true,
+        "expected_sha256": "a94e5512852cffe055147037c7a27a7eae1eb85a7be9bb3483eee67a4a64ab7e",
+        "actual_sha256": "a94e5512852cffe055147037c7a27a7eae1eb85a7be9bb3483eee67a4a64ab7e"
+      },
+      {
+        "object": "Male_Peasant_Legs",
+        "equal": true,
+        "expected_sha256": "95da3bf2fcf5794efae2aaf481e17b66b9e314e6bb9dcebca99d7c1a5dd463ac",
+        "actual_sha256": "95da3bf2fcf5794efae2aaf481e17b66b9e314e6bb9dcebca99d7c1a5dd463ac"
+      },
+      {
+        "object": "Shared_Humanoid_Rectangular_Buckle",
+        "equal": true,
+        "expected_sha256": "b75cc656e03bfd2ad92c0d321ba66bc1f67d590407596099d2206884cf345626",
+        "actual_sha256": "b75cc656e03bfd2ad92c0d321ba66bc1f67d590407596099d2206884cf345626"
+      },
+      {
+        "object": "Shield_Band_lower_Rivet",
+        "equal": true,
+        "expected_sha256": "9047ba329e1d214126e34bac4ce60aa2f5e6e1222ce14a3b2543289829a813df",
+        "actual_sha256": "9047ba329e1d214126e34bac4ce60aa2f5e6e1222ce14a3b2543289829a813df"
+      },
+      {
+        "object": "Shield_Band_upper_Rivet",
+        "equal": true,
+        "expected_sha256": "48b6bef042e724e5ba69b9a714eb851094fde30e6783c294b91e7882d24bd92d",
+        "actual_sha256": "48b6bef042e724e5ba69b9a714eb851094fde30e6783c294b91e7882d24bd92d"
+      },
+      {
+        "object": "Shield_Leather_Forearm_Band",
+        "equal": true,
+        "expected_sha256": "8f1f18b18a0e31a8d783d46513b42fb127e1a3530a6fbceb2157bdbe8e7e0c33",
+        "actual_sha256": "8f1f18b18a0e31a8d783d46513b42fb127e1a3530a6fbceb2157bdbe8e7e0c33"
+      }
+    ],
+    "protected_r36": [
+      {
+        "object": "B3_Shovel",
+        "equal": true,
+        "expected_sha256": "292719a74e3b08962f2c162f510d4e8119b4599274f720fd3cb407ee2719245b",
+        "actual_sha256": "292719a74e3b08962f2c162f510d4e8119b4599274f720fd3cb407ee2719245b"
+      },
+      {
+        "object": "B3_Soil_Lump",
+        "equal": true,
+        "expected_sha256": "a660e8a83885b0b1399bfaa201e32d5f8437832e4e9f6ea25bc0c2543425df11",
+        "actual_sha256": "a660e8a83885b0b1399bfaa201e32d5f8437832e4e9f6ea25bc0c2543425df11"
+      },
+      {
+        "object": "Byzantine_Fitted_Helmet",
+        "equal": true,
+        "expected_sha256": "16442637afef4eb159b4d9e11d28415acfd3f200427ad99e5ecaf01cb4ef60fd",
+        "actual_sha256": "16442637afef4eb159b4d9e11d28415acfd3f200427ad99e5ecaf01cb4ef60fd"
+      },
+      {
+        "object": "Byzantine_Left_Forearm_Shield",
+        "equal": true,
+        "expected_sha256": "4374b08b87156f4b7dd9920e23dcfb21034433386e297b201c1580f8a4610d6e",
+        "actual_sha256": "4374b08b87156f4b7dd9920e23dcfb21034433386e297b201c1580f8a4610d6e"
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_L",
+        "equal": true,
+        "expected_sha256": "c03b05547a137d30d9315bac30931b66488983a28f2978c75d7b6e27fd4a7607",
+        "actual_sha256": "c03b05547a137d30d9315bac30931b66488983a28f2978c75d7b6e27fd4a7607"
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_R",
+        "equal": true,
+        "expected_sha256": "e2f3b206f1130e23530b46e07aca42a61f629c62dcabec9ec18c9dac59d6b96c",
+        "actual_sha256": "e2f3b206f1130e23530b46e07aca42a61f629c62dcabec9ec18c9dac59d6b96c"
+      },
+      {
+        "object": "Byzantine_Quilted_Cuirass",
+        "equal": true,
+        "expected_sha256": "2fdf5243ab535e9fb20de19b19c479e49b677753d1cfb30f224573656aa349a6",
+        "actual_sha256": "2fdf5243ab535e9fb20de19b19c479e49b677753d1cfb30f224573656aa349a6"
+      },
+      {
+        "object": "Byzantine_Right_Hand_Spear",
+        "equal": true,
+        "expected_sha256": "f2de4b66e06932e33fbec5356190d07d4630aa2c4fa58e34882c7754084aaf4d",
+        "actual_sha256": "f2de4b66e06932e33fbec5356190d07d4630aa2c4fa58e34882c7754084aaf4d"
+      },
+      {
+        "object": "CC0_Eyebrows",
+        "equal": true,
+        "expected_sha256": "0b040a225405e9f7be3b2cfa5368f5c18c72dda38d9bedfe6fdc916360cb5460",
+        "actual_sha256": "0b040a225405e9f7be3b2cfa5368f5c18c72dda38d9bedfe6fdc916360cb5460"
+      },
+      {
+        "object": "CC0_Eyes",
+        "equal": true,
+        "expected_sha256": "1ec70fbdd95362acc1172f677e5fdc1c285e3ed048fcad3c10e6437c5d8c430e",
+        "actual_sha256": "1ec70fbdd95362acc1172f677e5fdc1c285e3ed048fcad3c10e6437c5d8c430e"
+      },
+      {
+        "object": "CC0_Head_Only",
+        "equal": true,
+        "expected_sha256": "e2989bd5cb9125133d13a861207703364405b355da79835a2d94fccb23a9bb10",
+        "actual_sha256": "e2989bd5cb9125133d13a861207703364405b355da79835a2d94fccb23a9bb10"
+      },
+      {
+        "object": "Ground",
+        "equal": true,
+        "expected_sha256": "90b4a18e7725e72439b97b76bdef897b529491f7e0c6c83610ca922dbf7e7631",
+        "actual_sha256": "90b4a18e7725e72439b97b76bdef897b529491f7e0c6c83610ca922dbf7e7631"
+      },
+      {
+        "object": "Hoplite_CC0_Black_Beard",
+        "equal": true,
+        "expected_sha256": "9eb12303ab1c1b07958b92a3c45f854221dc933acf540ed22afa9f43bb12a89d",
+        "actual_sha256": "9eb12303ab1c1b07958b92a3c45f854221dc933acf540ed22afa9f43bb12a89d"
+      },
+      {
+        "object": "Hoplite_Shoulder_Cover_L",
+        "equal": true,
+        "expected_sha256": "3dfb9509a8aa991737185f3ae4a28ec0c80c978bd1c869281552580dd30f6c56",
+        "actual_sha256": "3dfb9509a8aa991737185f3ae4a28ec0c80c978bd1c869281552580dd30f6c56"
+      },
+      {
+        "object": "Hoplite_Shoulder_Cover_R",
+        "equal": true,
+        "expected_sha256": "7ad3ec9502e3e986c7b70a63ee357010071dba98cf8ebe60c2045b5d39eebe38",
+        "actual_sha256": "7ad3ec9502e3e986c7b70a63ee357010071dba98cf8ebe60c2045b5d39eebe38"
+      },
+      {
+        "object": "Male_Peasant_Arms",
+        "equal": true,
+        "expected_sha256": "1549c4b93c6ec9b6a9038572608409ad9f112fb646a215dfdff7c03bba1783c4",
+        "actual_sha256": "1549c4b93c6ec9b6a9038572608409ad9f112fb646a215dfdff7c03bba1783c4"
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "equal": true,
+        "expected_sha256": "d26ee8559c355f1419bd15763d43d88c3a8b7129c04389b3d30a01a01c55fe71",
+        "actual_sha256": "d26ee8559c355f1419bd15763d43d88c3a8b7129c04389b3d30a01a01c55fe71"
+      },
+      {
+        "object": "Male_Peasant_Feet",
+        "equal": true,
+        "expected_sha256": "a94e5512852cffe055147037c7a27a7eae1eb85a7be9bb3483eee67a4a64ab7e",
+        "actual_sha256": "a94e5512852cffe055147037c7a27a7eae1eb85a7be9bb3483eee67a4a64ab7e"
+      },
+      {
+        "object": "Male_Peasant_Legs",
+        "equal": true,
+        "expected_sha256": "95da3bf2fcf5794efae2aaf481e17b66b9e314e6bb9dcebca99d7c1a5dd463ac",
+        "actual_sha256": "95da3bf2fcf5794efae2aaf481e17b66b9e314e6bb9dcebca99d7c1a5dd463ac"
+      },
+      {
+        "object": "Shared_Humanoid_Rectangular_Buckle",
+        "equal": true,
+        "expected_sha256": "b75cc656e03bfd2ad92c0d321ba66bc1f67d590407596099d2206884cf345626",
+        "actual_sha256": "b75cc656e03bfd2ad92c0d321ba66bc1f67d590407596099d2206884cf345626"
+      },
+      {
+        "object": "Shield_Band_lower_Rivet",
+        "equal": true,
+        "expected_sha256": "9047ba329e1d214126e34bac4ce60aa2f5e6e1222ce14a3b2543289829a813df",
+        "actual_sha256": "9047ba329e1d214126e34bac4ce60aa2f5e6e1222ce14a3b2543289829a813df"
+      },
+      {
+        "object": "Shield_Band_upper_Rivet",
+        "equal": true,
+        "expected_sha256": "48b6bef042e724e5ba69b9a714eb851094fde30e6783c294b91e7882d24bd92d",
+        "actual_sha256": "48b6bef042e724e5ba69b9a714eb851094fde30e6783c294b91e7882d24bd92d"
+      },
+      {
+        "object": "Shield_Leather_Forearm_Band",
+        "equal": true,
+        "expected_sha256": "8f1f18b18a0e31a8d783d46513b42fb127e1a3530a6fbceb2157bdbe8e7e0c33",
+        "actual_sha256": "8f1f18b18a0e31a8d783d46513b42fb127e1a3530a6fbceb2157bdbe8e7e0c33"
+      }
+    ]
+  },
+  "additional_mesh_objects": [],
+  "deformation_bindings": {
+    "objects": [
+      {
+        "object": "Male_Peasant_Feet",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        }
+      },
+      {
+        "object": "Male_Peasant_Legs",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        }
+      },
+      {
+        "object": "Male_Peasant_Arms",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        }
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Armature",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": false,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        }
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_L",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Shared humanoid skin",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": true,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            },
+            {
+              "name": "Thin quilt thickness",
+              "type": "SOLIDIFY",
+              "show_viewport": true,
+              "show_render": true,
+              "vertex_group": "",
+              "invert_vertex_group": false
+            },
+            {
+              "name": "Smooth sleeve",
+              "type": "SUBSURF",
+              "show_viewport": true,
+              "show_render": true
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Shared humanoid skin",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": true,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            },
+            {
+              "name": "Thin quilt thickness",
+              "type": "SOLIDIFY",
+              "show_viewport": true,
+              "show_render": true,
+              "vertex_group": "",
+              "invert_vertex_group": false
+            },
+            {
+              "name": "Smooth sleeve",
+              "type": "SUBSURF",
+              "show_viewport": true,
+              "show_render": true
+            }
+          ]
+        }
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_R",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Shared humanoid skin",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": true,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            },
+            {
+              "name": "Thin quilt thickness",
+              "type": "SOLIDIFY",
+              "show_viewport": true,
+              "show_render": true,
+              "vertex_group": "",
+              "invert_vertex_group": false
+            },
+            {
+              "name": "Smooth sleeve",
+              "type": "SUBSURF",
+              "show_viewport": true,
+              "show_render": true
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Shared humanoid skin",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": true,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            },
+            {
+              "name": "Thin quilt thickness",
+              "type": "SOLIDIFY",
+              "show_viewport": true,
+              "show_render": true,
+              "vertex_group": "",
+              "invert_vertex_group": false
+            },
+            {
+              "name": "Smooth sleeve",
+              "type": "SUBSURF",
+              "show_viewport": true,
+              "show_render": true
+            }
+          ]
+        }
+      },
+      {
+        "object": "Byzantine_Quilted_Cuirass",
+        "preserved": true,
+        "local_matrix_errors": {
+          "matrix_basis": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          },
+          "matrix_parent_inverse": {
+            "position_m": 0.0,
+            "rotation_deg": 0.0,
+            "maximum_matrix_element": 0.0
+          }
+        },
+        "source": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Shared 65 bone skin",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": true,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        },
+        "candidate": {
+          "parent": "Shared_Humanoid_CC0_Rig",
+          "parent_type": "OBJECT",
+          "parent_bone": "",
+          "matrix_basis": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_parent_inverse": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "modifiers": [
+            {
+              "name": "Shared 65 bone skin",
+              "type": "ARMATURE",
+              "show_viewport": true,
+              "show_render": true,
+              "use_deform_preserve_volume": true,
+              "use_vertex_groups": true,
+              "use_bone_envelopes": false,
+              "vertex_group": "",
+              "invert_vertex_group": false,
+              "use_multi_modifier": false,
+              "object": "Shared_Humanoid_CC0_Rig"
+            }
+          ]
+        }
+      }
+    ],
+    "passed": true,
+    "scope": "Original mesh parent/local transforms and listed deformation modifier bindings/settings; coherent bone-driven world movement remains permitted."
+  },
+  "saved_frame_range": [
+    1,
+    1
+  ],
+  "fps": 30.0,
+  "duration_s": 0.0,
+  "sampled_frame_range": [
+    1,
+    1
+  ],
+  "native_half_frame_sample_count": 1,
+  "actual_geometry_frame_stride": 1,
+  "actual_geometry_sample_count": 0,
+  "dynamic_equipment_checks_deferred": true,
+  "protected_seed_geometry_refusal": {
+    "l": {
+      "new_skin_faces_vs_original": [
+        [
+          11,
+          104,
+          109
+        ],
+        [
+          16,
+          111,
+          116
+        ],
+        [
+          16,
+          116,
+          70
+        ],
+        [
+          104,
+          16,
+          70
+        ],
+        [
+          104,
+          70,
+          109
+        ],
+        [
+          198,
+          111,
+          16
+        ],
+        [
+          198,
+          196,
+          111
+        ],
+        [
+          199,
+          16,
+          104
+        ],
+        [
+          199,
+          198,
+          16
+        ]
+      ],
+      "new_skin_faces_vs_refused_seed": null,
+      "coat": {
+        "crossing": 148,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "skin_selected_triangles": 757,
+      "equipped_selected_triangles": 3393
+    },
+    "r": {
+      "new_skin_faces_vs_original": [],
+      "new_skin_faces_vs_refused_seed": null,
+      "coat": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "shield": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "skin_selected_triangles": 799,
+      "equipped_selected_triangles": 3474
+    }
+  },
+  "arm_mesh_contact_classification": "Legacy new_skin_faces fields select Male_Peasant_Arms. R36 garment diagnosis identifies its nine current added triangles as MI_Peasant clothing, not exposed bare anatomy. Refusal remains unchanged; extra garment/sleeve crossings are not called broken elbows or empty shoulder holes.",
+  "failures": [
+    {
+      "check": "Saved action duration/fps differs from recipe",
+      "frames": [],
+      "frame_count": 1,
+      "first": {
+        "frame": null,
+        "detail": {
+          "saved": [
+            1,
+            1,
+            30.0
+          ],
+          "expected": [
+            1,
+            217,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "check": "Actual arm-mesh donor-cloth/cuirass source-new contacts at protected seed l",
+      "frames": [
+        1
+      ],
+      "frame_count": 1,
+      "first": {
+        "frame": 1,
+        "detail": [
+          [
+            11,
+            104,
+            109
+          ],
+          [
+            16,
+            111,
+            116
+          ],
+          [
+            16,
+            116,
+            70
+          ],
+          [
+            104,
+            16,
+            70
+          ],
+          [
+            104,
+            70,
+            109
+          ],
+          [
+            198,
+            111,
+            16
+          ],
+          [
+            198,
+            196,
+            111
+          ],
+          [
+            199,
+            16,
+            104
+          ],
+          [
+            199,
+            198,
+            16
+          ]
+        ]
+      }
+    }
+  ],
+  "maxima": {
+    "rigid_tool_gram_element_error": {
+      "value": 0.0,
+      "frame": 1.0
+    },
+    "complete_l_grasp_matrix_error": {
+      "value": 0.0,
+      "frame": 1.0
+    },
+    "complete_r_grasp_matrix_error": {
+      "value": 0.0,
+      "frame": 1.0
+    },
+    "source_l_foot_matrix_error": {
+      "value": 5.364418029785156e-07,
+      "frame": 1.0
+    },
+    "l_knee_flexion_deg": {
+      "value": 39.098526564051305,
+      "frame": 1.0
+    },
+    "source_r_foot_matrix_error": {
+      "value": 4.3213367462158203e-07,
+      "frame": 1.0
+    },
+    "r_knee_flexion_deg": {
+      "value": 41.1488195792949,
+      "frame": 1.0
+    },
+    "shield_mount_matrix_error": {
+      "value": 5.960464477539063e-08,
+      "frame": 1.0
+    },
+    "neck_01_rotation_from_initial_deg": {
+      "value": 0.0,
+      "frame": 1.0
+    },
+    "Head_rotation_from_initial_deg": {
+      "value": 0.0,
+      "frame": 1.0
+    },
+    "baseline_relative_shovel_gaze_error_deg": {
+      "value": 0.0,
+      "frame": 1.0
+    },
+    "shaft_pitch_from_ground_deg": {
+      "value": 45.00000384909771,
+      "frame": 1.0
+    }
+  },
+  "minima": {
+    "l_knee_flexion_deg": {
+      "value": 39.098526564051305,
+      "frame": 1.0
+    },
+    "l_source_knee_plane_alignment": {
+      "value": 0.8268837258219719,
+      "frame": 1.0
+    },
+    "r_knee_flexion_deg": {
+      "value": 41.1488195792949,
+      "frame": 1.0
+    },
+    "r_source_knee_plane_alignment": {
+      "value": 0.981342576444149,
+      "frame": 1.0
+    },
+    "actual_blade_minimum_z_m": {
+      "value": 0.08795899897813797,
+      "frame": 1.0
+    },
+    "shaft_pitch_from_ground_deg": {
+      "value": 45.00000384909771,
+      "frame": 1.0
+    }
+  },
+  "loop_seam": {
+    "native_maximum_matrix_error": 0.0,
+    "tool_error": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start_vs_protected_native_maximum_matrix_error": 0.0
+  },
+  "phase_metrics": {
+    "ready": {
+      "sample_count": 1,
+      "sampled_time_range_s": [
+        0.0,
+        0.0
+      ],
+      "blade_low_z_m": 0.08795899897813797,
+      "blade_edge_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "handle_top_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_hand_pivot_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pelvis_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_elbow_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_shoulder_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_relative_shoulder_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_flexion_change_deg": 0.0,
+      "soil_visible_samples": 0
+    }
+  },
+  "preparation_metrics": {
+    "baseline_frame": 1.0,
+    "end_frame": 1.0,
+    "end_time_s": 0.0,
+    "pelvis_delta_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_shoulder_delta_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_hand_delta_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "blade_edge_delta_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "soil_metrics": {
+    "attached_visible_samples": 0,
+    "maximum_attached_position_error_m": null,
+    "maximum_attached_orientation_error_deg": null,
+    "first_actual_ground_impact": null,
+    "minimum_visible_flight_bottom_z_m": null
+  },
+  "ground_press_metrics": null,
+  "soil_attachment_reference": "Immutable original p14 key soil relative to shovel; the corrected static R36 seed retains an invisible old world soil position which is not a valid new blade-relative load socket.",
+  "native_samples": [
+    {
+      "frame": 1.0,
+      "t": 0.0,
+      "phase": "ready",
+      "native_guard_passed": true,
+      "grasp_errors": {
+        "l": [
+          0.0,
+          1.7075472925031875e-06,
+          0.0
+        ],
+        "r": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "feet_errors": {
+        "l": [
+          4.3450365399787824e-07,
+          2.5702746714425582e-05,
+          5.364418029785156e-07
+        ],
+        "r": [
+          1.914088812271525e-07,
+          2.1893301812531915e-05,
+          4.3213367462158203e-07
+        ]
+      },
+      "knees": {
+        "l": {
+          "flexion_deg": 39.098526564051305,
+          "source_forward_plane_alignment": 0.8268837258219719,
+          "length_error_m": 2.1024702939742568e-07
+        },
+        "r": {
+          "flexion_deg": 41.1488195792949,
+          "source_forward_plane_alignment": 0.981342576444149,
+          "length_error_m": 4.585014129476761e-08
+        }
+      },
+      "shield_error": [
+        5.960464477539063e-08,
+        3.9414855916781695e-06,
+        5.960464477539063e-08
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.28746557235717773,
+            -0.19670994579792023,
+            0.9093111753463745
+          ],
+          "E_world_m": [
+            0.09067045897245407,
+            -0.14867624640464783,
+            0.7777194976806641
+          ],
+          "W_world_m": [
+            -0.0781804770231247,
+            -0.19828219711780548,
+            0.6141728162765503
+          ],
+          "elbow_flexion_deg": 25.530859617957816,
+          "wrist_ellipse": 0.10575031493851027,
+          "native_lowerarm_axial_deg": -4.859710517832419,
+          "native_hand_axial_deg": -4.859698856270462,
+          "native_split_twist_difference_deg": -1.1661561956088917e-05,
+          "humerus_elevation_from_torso_down_deg": 82.65319148602399,
+          "humerus_neutral_transported_roll_deg": -31.879378344239164,
+          "native_hinge_plane_error_deg": 0.0,
+          "clavicle_source_relative_rotation_deg": 7.5000226803788435,
+          "wrist": {
+            "extension": -7.205004674619299,
+            "deviation_radial": 1.8076225466355516,
+            "supination": 39.81546635026725,
+            "palm_up": 0.5274728536605835
+          }
+        },
+        "r": {
+          "S_world_m": [
+            0.09328749775886536,
+            0.04176793247461319,
+            1.1214816570281982
+          ],
+          "E_world_m": [
+            -0.1001458615064621,
+            0.057673919945955276,
+            1.2390460968017578
+          ],
+          "W_world_m": [
+            -0.26478683948516846,
+            0.10199929028749466,
+            1.074430227279663
+          ],
+          "elbow_flexion_deg": 75.79271907846424,
+          "wrist_ellipse": 3.527134860460661e-11,
+          "native_lowerarm_axial_deg": 31.73615383859827,
+          "native_hand_axial_deg": 31.736146716882814,
+          "native_split_twist_difference_deg": 7.121715441371634e-06,
+          "humerus_elevation_from_torso_down_deg": 119.40542171167627,
+          "humerus_neutral_transported_roll_deg": -30.50827909568838,
+          "native_hinge_plane_error_deg": 0.0,
+          "clavicle_source_relative_rotation_deg": 7.999995349469893,
+          "wrist": {
+            "extension": 1.5794812455654685e-05,
+            "deviation_radial": 7.086321263890036e-05,
+            "supination": 49.51498881508574,
+            "palm_up": -0.46606865525245667
+          }
+        }
+      },
+      "pelvis_world_m": [
+        0.15264882147312164,
+        0.25318652391433716,
+        0.6728078126907349
+      ],
+      "chest_world_m": [
+        0.16265632212162018,
+        0.03011840209364891,
+        0.9098793268203735
+      ],
+      "actual_blade_minimum_z_m": 0.08795899897813797,
+      "actual_blade_edge_world_m": [
+        0.027660345658659935,
+        -0.6604658365249634,
+        0.11541971564292908
+      ],
+      "nominal_tip_world_m": [
+        0.02558627724647522,
+        -0.6662713289260864,
+        0.11999982595443726
+      ],
+      "handle_top_world_m": [
+        -0.3240775167942047,
+        0.18386703729629517,
+        1.039238691329956
+      ],
+      "lower_hand_fulcrum_world_m": [
+        -0.0781804770231247,
+        -0.19828230142593384,
+        0.6141728758811951
+      ],
+      "soil_visible": false,
+      "soil_scale": [
+        1.0,
+        0.6000000834465027,
+        0.75
+      ],
+      "soil_world_m": [
+        0.15155242383480072,
+        -0.7771120667457581,
+        0.4915179908275604
+      ],
+      "soil_bottom_world_z_m": 0.4282089173793793,
+      "soil_tool_relative_position_m": [
+        -0.26099416613578796,
+        -0.2713296115398407,
+        1.143662929534912
+      ],
+      "soil_attachment_position_error_m": 0.35509180817924574,
+      "soil_attachment_orientation_error_deg": 48.88912145581405,
+      "head_neck_from_initial_deg": {
+        "neck_01": 0.0,
+        "Head": 0.0
+      },
+      "baseline_relative_gaze_error_deg": 0.0
+    }
+  ],
+  "actual_equipped_geometry_samples": [],
+  "blade_left_leg_phase_samples": [],
+  "author_approved": false,
+  "installed": false,
+  "limitations": [
+    "R36 seed remains geometry-refused: its source-new contact identities are RED, never rebased as clear.",
+    "The source-native physical guard is a conservative static task policy sampled across motion, not a clinical guarantee.",
+    "Full-frame geometry stride does not certify unsampled half-frame surfaces, proximal65percent upperarms or intentional clothing joins.",
+    "Gaze is measured relative to the starting look direction; it is not an anatomical eye tracker.",
+    "Animation speed continuity limits are review targets, separate from unchanged physical caps.",
+    "Soil trajectories and blade/lever metrics are measurements; no contact-force physics is asserted."
+  ]
+}

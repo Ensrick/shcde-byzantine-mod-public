@@ -1,0 +1,119 @@
+{
+  "schema": "r36_final_packaging_render_dependencies/1",
+  "scope": "Read-only render import/asset dependency addendum; no render, download, deletion, source or commit changes. Native dependency audit remains separately pinned.",
+  "base_audit": {
+    "path": "art/hoplite/actions/dig_complete_r36_motion/out/final_packaging_audit.json",
+    "bytes": 27084,
+    "sha256": "9496e0de8f6e8b56a43842a49a59d1bf0ab87b0671c976bb25fa0a36c8631223"
+  },
+  "required_render_code_config_camera": [
+    {
+      "path": "art/hoplite/sprites/render_sprites.py",
+      "bytes": 46124,
+      "sha256": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/gear/sleeve_colour.py",
+      "bytes": 3792,
+      "sha256": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/b1_common.py",
+      "bytes": 43439,
+      "sha256": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/b2_common.py",
+      "bytes": 54866,
+      "sha256": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/sprites/carrier.py",
+      "bytes": 6912,
+      "sha256": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/sleeve_join_r1/sleeve_colour_r2.py",
+      "bytes": 4060,
+      "sha256": "3bfdadfe8023f92da8740ac76a786869e842d86a8b7d0700abb2da84f130b0e6",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/gear/helmet_metal.py",
+      "bytes": 9502,
+      "sha256": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/gear/helmet_metal.json",
+      "bytes": 1789,
+      "sha256": "fbf00a3f593814485f81dc564012618bb16841eec12eb2f247b15c09f5060925",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json",
+      "bytes": 13155,
+      "sha256": "9d64b4449e1a4a34f9242a90c001d210d8f6e6d22cd9dcf62c8793c2d62caed9",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/actions/dig_r20/prod_render.py",
+      "bytes": 4099,
+      "sha256": "743fd6cdb488449a6488526927f45f69fe3c20ce7671368328d128af464d3cb1",
+      "already_tracked": true
+    },
+    {
+      "path": "art/hoplite/review/dig_reset_r34/author_four_directions_r1/full_equipped/direction_receipt.json",
+      "bytes": 1198,
+      "sha256": "2ac14e0be4fc4437c2b8790e03f81499624a04c347f58da9bd7745eb2e1c09b6",
+      "already_tracked": true
+    }
+  ],
+  "runtime_helmet_PBR_cache": [
+    {
+      "path": "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Color.png",
+      "bytes": 524749,
+      "sha256": "de0bfe65264422cc2e48545e747110d715bbf7d767aa443b9f9ffe333fcba888",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Roughness.png",
+      "bytes": 420839,
+      "sha256": "d3307a704f1708d6643c263983469827ea13818ba366083c4e93a1cec27c7317",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_NormalGL.png",
+      "bytes": 4505266,
+      "sha256": "faa2530947b54f2bb0c2b5bfc654e2c075f4bd7ca2d603640cb2188f5d8668e5",
+      "already_tracked": false
+    },
+    {
+      "path": "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Displacement.png",
+      "bytes": 1849060,
+      "sha256": "6b9360f731adcb5ed1af1fa70c897b8a3cc5e02e703eb7e104467f5f21c96afc",
+      "already_tracked": false
+    }
+  ],
+  "cache_bytes": 7299914,
+  "preset_upstream_source": {
+    "id": "Metal009",
+    "title": "Metal 009",
+    "site": "ambientCG",
+    "page": "https://ambientcg.com/a/Metal009",
+    "licence": "CC0 1.0 (https://ambientcg.com/license)",
+    "credits": "CREDITS.md, 'Public domain (CC0 1.0) textures'",
+    "download": "Metal009_1K-PNG.zip, SHA-256 ec44086a3bee042418ac2b38a74c8cedfa8313d942bf08c1c91be4ef63c8a97f",
+    "folder": "_source/metal/Metal009_1K-PNG"
+  },
+  "availability_rule": "These _source maps are local ignored render cache. A clean clone must restore the exact preset-named Metal009_1K-PNG.zip and validate its pinned upstream SHA, then validate extracted map hashes. Do not claim a self-contained production renderer merely because all native scenes have no linked images. Preserve existing downloaded-asset cache conventions unless root deliberately supplies a permitted asset package.",
+  "reconstruction_inputs_tracked_except_cache": true,
+  "source_discovery_note": "Initial read-only pin attempt used two incorrect module locations and wrote no receipt; rg located actual gear/sleeve_colour.py and sprites/carrier.py before this corrected collection.",
+  "author_approved": false,
+  "installed": false
+}
