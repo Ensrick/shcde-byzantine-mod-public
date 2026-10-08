@@ -1,5 +1,36 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Latest: R58 eight-aim bow review
+
+The complete standing/riding native bow review bank is ready, with all eight relative
+aims taken from the accepted Border Rider R80–R87 actions. R49 had already shown
+the forward shot in both modes. R57's full standing bank exposed rear-shot
+lance/bow and lance/string contact; preserve its failed receipts and original
+media as history. R58 corrects only the rigid back-lance mount (2 cm outward,
+2 cm sideways, -10 degree mounting yaw). See `design_r58/CONTACT_REVIEW.md`,
+`README.md` and the current `review_receipt.json` for the exact results/status.
+Keep the original body, hands, donor motion, horse gait and R51j/R52 barding.
+
+R56's underlap is now live and reproduces all 32 approved stride samples within
+0.000060 mm. R58 compares whole-pose replay to all 16 original full-draw poses
+before using the R57 stationary cache for faster evaluation. Whole-pose replay
+goes through the original adapter; never apply the cache as raw independent
+native bone animation. Critical extra times use original donor callbacks.
+
+R58 completed successfully: 16 full four-second actions, 736 sampled equipped
+checks clear, 640 native animation frames and 32 game/side full-draw stills.
+Author review is pending. Review backup:
+`C:/Users/danjo/Downloads/Mameluke_R58_Bow_Review.zip` (see package receipt for
+CRC/SHA verification). Full unit acceptance remains open in the shared ledger.
+
+Media are in `D:/CodexArt/shcde-mameluke-design/design_r58/`. The author must
+review complete motion before baking/export. No sprites, runtime or installation
+are included. Eight relative shooting aims still need eight sprite camera
+facings, full-rate export and game assignment. The saved `.blend` is an initial
+live review setup, not 16 baked timeline actions. Slung ornament physics, the
+existing rear cloth seam, melee/idles/deaths/walk remain separate open items.
+The older proposed "next" steps below are historical and superseded here.
+
 ## Latest: R56 saddle coverage approved
 
 The author approved the exposed-wedge correction after the R56 before/after and full-stride GIF ("Good, what's next?"). `design_r56/README.md` is the current correction. All 11 protected baseline hashes are unchanged. No deployment. Keep original R51j/R52 motion; do not resume R53–R55 flattening. The R56 `.blend` assembly is a frozen preview; next integrate its documented fitting recipe into the live pose/render callback. Then adapt and review the remaining seven bow aims, stationary and riding, checking shield/lance carry and draw clearance. This approval covers the saddle-gap correction only.
