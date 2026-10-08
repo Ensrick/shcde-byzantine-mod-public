@@ -15,7 +15,7 @@ def main():
     cur['current_candidate_note']=f'R76 level chain approved; R77 installed in {version} with all heights/seven shields/eight directions and eight-second idle, plus approved R72 faster axe swing. Exact-version live acceptance pending.';write(UNIT/'CURRENT_REVIEW.json',cur)
     check=read(UNIT/'ANIMATION_CHECKLIST.json')
     for row in check['rows']:
-        if row['id'] in ('shoot_level','shoot_up','shoot_down','alert','relaxed','rest','chop','sweep','melee_chop','melee_sweep'):
+        if row['id'] in ('shoot_level','shoot_up','shoot_down','alert_idle','relaxed_idle','standing_rest','melee_swing'):
             row['sprite_stage']=f'R77 installed for author review in {version}, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.'
             row['current_integration_correction']='game_ready_r77/README.md'
     write(UNIT/'ANIMATION_CHECKLIST.json',check)
