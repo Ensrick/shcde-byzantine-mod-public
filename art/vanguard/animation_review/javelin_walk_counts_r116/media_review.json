@@ -1,0 +1,42 @@
+{
+  "state": "PROPOSED",
+  "author_review": "pending",
+  "scene_hashes": {
+    "2": "279872070840c8e59b778868432378cdbf41d4c404fa2071811f7b84cdd9b50e",
+    "1": "5981a062e8807e7edee1c133e9332cbb06a3696d9dbd618558e49f2d9441c49f"
+  },
+  "views": {
+    "front_quarter": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\vanguard_walk_counts_front_quarter_r116.gif",
+        "sha256": "bf6a48f1b8a5595da8642b8f525eb1b9966e5bed12c0f34144163f2605431a0b"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\all_phases_front_quarter_1.jpg",
+        "sha256": "10065bab92f1b6f168e365d2d87160cb5940858e99672155f7820eac923b7e80"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\all_phases_front_quarter_2.jpg",
+        "sha256": "fa86a513659260ae14332b2bc3a32ed24a53000cf430197a76f9638d52373833"
+      }
+    ],
+    "sword_side": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\vanguard_walk_counts_sword_side_r116.gif",
+        "sha256": "5b84245e5fe0336ac5d5636e3bd9cbe379f4ea139ea31ec42c82b3f04e9cd883"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\all_phases_sword_side_1.jpg",
+        "sha256": "7589dc7fe914a6f99eb68832f6027a1ad304d1e53f4e68fa08f655fb79cbe661"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\all_phases_sword_side_2.jpg",
+        "sha256": "7c68f4bb7666f87c4e3503da9a817a8152b9f4e98901d7de8baf60de50ea153e"
+      }
+    ]
+  },
+  "timing": "Both complete 40-phase walk cycles, 30fps, 1330ms GIF; decoded pixels and durations checked.",
+  "inspected": "Sol self-review: all80 paired phases across front-quarter and throwing-arm side,160 unit poses. Approved gait, original fists, right-hand javelin and shield retained. Count2 carries one left spare; count1 carries none. No surplus prop reappears. Current appearance retained.",
+  "scope": "Original active body/equipment curves, mesh/UV/weights/materials and original action-name inventory compared. Inactive curve values not all rehashed. Complete sampled bone and mesh transforms exact; visibility checked after evaluation at every eighth-frame. No new contact surfaces or grasp changes; inherits R106 contact/grip limits. Not a new anatomical test, native count transition, gameplay or author approval.",
+  "renderer": "Production sprite lighting; Cycles CPU512px/6samples; fixed R106 walk cameras. Paired delivery scaled only."
+}

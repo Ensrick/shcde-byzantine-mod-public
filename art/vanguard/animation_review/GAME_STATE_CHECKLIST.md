@@ -11,11 +11,11 @@ The old R8 queue in README.md is historical, not the remaining-work authority.
 |---|---|---|---|
 | Walk without javelin | 128–255 plus x alternates | R90 approved | Native migration/export; game review |
 | Run without javelin | 384–511 plus x alternates | R92 sprint approved | Native migration/export; game review |
-| Walk/run with javelin | 0�127 / 256�383 plus x alternates | R101/R102 gait motion approved; R106 corrected-grip walk and sprint now 3D-approved 2026-10-07 | Reduced-count visual coverage and native migration/export remain |
+| Walk/run with javelin | 0–127 / 256–383 plus x alternates | R106 corrected-grip walk and sprint 3D-approved; R116 reduced-count walk proposed after complete saved/material review | Reduced-count sprint and native migration/export remain |
 | Melee; building attack reuses first melee block | 512–767; building 512–639 | R49 thrust, R53 overhead and later powered passing cut have author approvals | Resolve which approved attacks fill the carrier's two attacks; preserve requested continuous thrust timing; export review |
 | Dig/fill moat | 768–887; fill reverses dig | R70/R71 transfers rejected | Resolve corrected Hoplite source and review transfer; do not reuse rejected transfer |
 | Climb up/down | 888–983; down reverses climb | Complete R94 climb approved | Native phase/cadence mapping, reverse playback and export review |
-| Alert/relaxed idle with javelin | 984–1239 | R103/R104 rejected; R105 corrected grip/relaxed idle and R114 reduced-count relaxed idles approved; R107 ranged combat only; R108 attentive idle approved; R115 one/two-javelin attentive idles proposed after full checks/material review | Reduced-count gait/death coverage and native migration/export remain |
+| Alert/relaxed idle with javelin | 984–1239 | R105/R114 relaxed full/reduced-count idles and R108/R115 attentive full/reduced-count idles 3D-approved; R107 ranged combat only; R103/R104 rejected | Native migration/export and game review remain |
 | Alert/relaxed idle without javelin | 1240–1495 | R37 relaxed look-around approved; combat guard is a separate approval | Check exact alert/relaxed routing and current equipment |
 | Celebrate | Reuses idle loop A natively | Separate R33/R70/R71 cheer attempts not approved | Separate cheer is an author-requested feature, not an additional native sprite requirement; resolve source/routing before review |
 | Javelin throw | 1496–1751; release phase20 | R109/R110 full motion rejected; R111 complete throw and R112/R113 reduced-count derivatives 3D-approved 2026-10-07 | Native phase/release mapping, reduced-count kit export and game QA remain open |

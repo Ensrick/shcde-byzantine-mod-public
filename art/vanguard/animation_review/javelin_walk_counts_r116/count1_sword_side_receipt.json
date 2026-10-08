@@ -1,0 +1,300 @@
+{
+  "scene_sha256": "5981a062e8807e7edee1c133e9332cbb06a3696d9dbd618558e49f2d9441c49f",
+  "source_sha256": "d22348dfe2627d5212cdac20e624e017c48d4bbbad4b64c9f56e5c593945cff3",
+  "view": "sword_side",
+  "frames": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79
+  ],
+  "preview_fps": 30,
+  "render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\count1\\frames\\sword_side",
+  "camera": [
+    -5.923220634460449,
+    -0.5182146430015564,
+    1.6197746992111206
+  ],
+  "focus": [
+    0.05394768342375755,
+    0.0047198194079101086,
+    0.2345656305551529
+  ],
+  "ortho_scale": 3.2677266597747803,
+  "resolution": [
+    512,
+    512
+  ],
+  "samples": 6,
+  "production_lighting": {
+    "preset": "hoplite-b",
+    "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
+    "target_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+    "presets": {
+      "native-v7": {
+        "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+        "key": {
+          "offset_m": [
+            -3.3,
+            -2.6,
+            5.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 80.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.22
+        }
+      },
+      "hoplite-a": {
+        "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-b": {
+        "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 380.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 220.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.4
+        }
+      },
+      "hoplite-c": {
+        "source": "calibration candidate: key lower and further left than hoplite-a",
+        "key": {
+          "offset_m": [
+            -5.4,
+            -2.2,
+            3.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-d": {
+        "source": "calibration candidate: as hoplite-b, flatter still",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.5
+        }
+      },
+      "hoplite-e": {
+        "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+        "key": {
+          "offset_m": [
+            -4.2,
+            -2.6,
+            5.0
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.55
+        }
+      },
+      "balanced-v6": {
+        "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+        "key": {
+          "offset_m": [
+            -1.95,
+            -2.8,
+            4.95
+          ],
+          "energy_w": 325.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            2.6,
+            -0.8,
+            1.8
+          ],
+          "energy_w": 70.0,
+          "size_m": 4.0,
+          "aim": false,
+          "rotation_euler": [
+            1.18084574,
+            0.0,
+            1.405648
+          ]
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.18
+        }
+      }
+    }
+  },
+  "camera_source": "../javelin_carry_r106/walk_sword_side_receipt.json"
+}

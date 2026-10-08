@@ -1523,7 +1523,7 @@
     "scene": "wrist_ease_r48/vanguard_wrist_ease_r48.blend",
     "sha256": "77e12ce5ba7baa5e920a0e419df1a9a484317ce76c74a554bdbe44c4c0fba398",
     "action": "Vanguard_Upward_Blade_Natural_Wrist_Combat_Stance_R48",
-    "status": "Author-approved static combat stance on 2026-10-02: \u201cThat's good, we have our combat stance\u201d; preserved as R49 entry/exit.",
+    "status": "Author-approved static combat stance on 2026-10-02: “That's good, we have our combat stance”; preserved as R49 entry/exit.",
     "checks": "wrist_ease_r48/manifest.json",
     "notes": "wrist_ease_r48/README.md",
     "review_media": [
@@ -3725,8 +3725,8 @@
       1,
       157
     ],
-    "status": "PROPOSED visibility-only reduced-count attentive idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count attentive idle; no export/install",
+    "author_review": "Ok next",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3735,7 +3735,8 @@
     ],
     "manifest": "javelin_attentive_counts_r115/manifest2.json",
     "checks": "javelin_attentive_counts_r115/saved_checks2.json",
-    "media_review": "javelin_attentive_counts_r115/media_review.json"
+    "media_review": "javelin_attentive_counts_r115/media_review.json",
+    "approval": "javelin_attentive_counts_r115/approval.json"
   },
   "javelin_count1_attentive_idle_r115": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\count1\\vanguard_attentive_javelin1_r115.blend",
@@ -3747,8 +3748,8 @@
       1,
       157
     ],
-    "status": "PROPOSED visibility-only reduced-count attentive idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count attentive idle; no export/install",
+    "author_review": "Ok next",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3757,6 +3758,51 @@
     ],
     "manifest": "javelin_attentive_counts_r115/manifest1.json",
     "checks": "javelin_attentive_counts_r115/saved_checks1.json",
-    "media_review": "javelin_attentive_counts_r115/media_review.json"
+    "media_review": "javelin_attentive_counts_r115/media_review.json",
+    "approval": "javelin_attentive_counts_r115/approval.json"
+  },
+  "javelin_count2_walk_r116": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\count2\\vanguard_walk_javelin2_r116.blend",
+    "sha256": "279872070840c8e59b778868432378cdbf41d4c404fa2071811f7b84cdd9b50e",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R90_Approved_Elbow_Down_Walk",
+    "kit": "javelin2",
+    "frames": [
+      1,
+      81
+    ],
+    "status": "PROPOSED visibility-only reduced-count walk; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\vanguard_walk_counts_front_quarter_r116.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\vanguard_walk_counts_sword_side_r116.gif"
+    ],
+    "manifest": "javelin_walk_counts_r116/manifest2.json",
+    "checks": "javelin_walk_counts_r116/saved_checks2.json",
+    "media_review": "javelin_walk_counts_r116/media_review.json"
+  },
+  "javelin_count1_walk_r116": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\count1\\vanguard_walk_javelin1_r116.blend",
+    "sha256": "5981a062e8807e7edee1c133e9332cbb06a3696d9dbd618558e49f2d9441c49f",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R90_Approved_Elbow_Down_Walk",
+    "kit": "javelin1",
+    "frames": [
+      1,
+      81
+    ],
+    "status": "PROPOSED visibility-only reduced-count walk; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\vanguard_walk_counts_front_quarter_r116.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-walk-counts-r116\\review\\vanguard_walk_counts_sword_side_r116.gif"
+    ],
+    "manifest": "javelin_walk_counts_r116/manifest1.json",
+    "checks": "javelin_walk_counts_r116/saved_checks1.json",
+    "media_review": "javelin_walk_counts_r116/media_review.json"
   }
 }
