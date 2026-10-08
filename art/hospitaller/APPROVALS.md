@@ -156,3 +156,16 @@ See mount_cloth_r33/manifest.json, evidence and review_coverage.json. Failed F,
 all rejected trials and R32 GIFs retained. R28/R26 approvals remain scoped;
 X-ORDERS-01 open, author verdict pending. No accepted pointer/dismount/game/export/
 install progression. Self-audit, not independent review.
+
+## Mounting R33 Author Approval, 2026-10-08
+
+State: 3D-APPROVED shown complete mounting motion/cloth, source515bd553,
+scene SHA256 `a156275612588e9cbfc9fae68f7bca513c897df565ec240e9acce44cc89b2fcf`.
+Author: "Excellent! The frame rate was low, but the motion was good. Now, de we
+have dismount? I take it we can use this in reverse?"
+Both shown R33 four-angle GIF hashes are frozen in
+mount_cloth_r33/AUTHOR_APPROVAL_2026-10-08.json. Disclosed minor contacts remain;
+approval does not manufacture a collision-free measurement. R34 derives
+dismount body/equipment from this actual current source with fresh forward-time
+cloth and a full-rate review. Dismount/other variants/actions/export/runtime/game
+acceptance remain open. No accepted input overwritten or installation performed.
