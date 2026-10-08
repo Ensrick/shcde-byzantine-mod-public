@@ -2,7 +2,7 @@
   "date": "2026-10-07",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R69 vertical shown playback approved (Much better, next?). Author requests the complete R69/R53 dense pair in-game. R70 full export/release in progress; R67 remains installed with rejected sparse melee. No live acceptance yet.",
+  "current_candidate_note": "R70 / 0.1.50 is installed for explicit author-requested review. Approved R69 Varangian body motion with all original Sentinel fingers and R53 horizontal have complete 40 Hz seven-shield/eight-facing banks. Size/walking/stats/axe kill cues preserved. R67 sparse playback is historical/rejected; current paired/live acceptance remains pending. Shared dig/fill placeholder retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -2170,18 +2170,22 @@
     "pose_hz": 40,
     "author_direction": "The swing attack was updated on the Varangian for the vertical attack, use that animation instead.",
     "horizontal": "R53 retained",
-    "remaining": "Full R70 export, scoped release/install; author explicitly requests in-game review.",
+    "remaining": "Installed as R70 / 0.1.50 with original Sentinel fingers restored; author corrected-version in-game acceptance pending.",
     "author_words": "Much better, next?",
     "approval": "review/axe_varangian_r69/approval.json"
   },
   "staged_export_r70": {
-    "state": "exporting_for_author_requested_in_game_review",
-    "installed": false,
+    "state": "installed_for_author_requested_in_game_review",
+    "installed": true,
     "recipe": "game_ready_r70",
     "pose_hz": 40,
     "chop_phases": 64,
     "sweep_phases": 88,
     "guards_each": 16,
-    "author_words": "I want to see in-game I think if that's all"
+    "author_words": "I want to see in-game I think if that's all",
+    "version": "0.1.50",
+    "source_commit": "24c26a2c5f304dff729488dc6c07b1ec30bff188",
+    "receipt": "game_ready_r70/install_receipt.json",
+    "live_acceptance": "pending author test"
   }
 }

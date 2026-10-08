@@ -123,3 +123,9 @@ Full corrected pack passed: 10,304 new crops and masks round-tripped; all 15,064
 ### Staged suite/source mismatch, 2026-10-07
 
 The first committed dry run stopped before any installation: four FireStreamChecks assertions expected newer seven-tile/scale behavior while the preserved installed 0.1.49 source retains its original rules. Actual compiled preservation had passed (801 methods/168 types), and the Sentinel playback gate/82,903 assertions passed. A file-by-file comparison found only the check project Sentinel-selector reference and unrelated Fire Stream checks/harness differed from the installed snapshot. Cause: the scoped builder exported the entire current checks directory, accidentally pairing newer unrelated tests with intentionally preserved runtime sources. Failed build and staging logs are preserved externally as failed_staging_build.json and failed_staging.log; the run folder preserves the failing production log. No check is waived. The narrow correction layers only the committed UnitsChecks.csproj reference change, retaining and hashing every other installed production-check source. The same full production suite must pass against the staged atlas before copying any game files. Self-audit: Sol; live verdict remains pending.
+
+## Corrected installation, live QA pending
+
+R70 / 0.1.50 installed from 24c26a2c5f304dff729488dc6c07b1ec30bff188 with 404 staged and 404 installed production checks passed. Protected owned files: 132; external plugin/config files hashed: 4039. Receipt records DLL/atlas/trace/release hashes and rollback. Committed assembly comparison preserves 801 unrelated methods/168 types. No game was launched. Incident remains OPEN until the author verifies the corrected installed version and every in-scope acceptance condition.
+
+Corrected baseline-paired staged suite passed all 404 production checks and the actual installation repeated all 404 successfully. No failed check was waived.

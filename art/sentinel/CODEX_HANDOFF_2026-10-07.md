@@ -136,3 +136,5 @@ The author requested the updated Varangian vertical attack. R69 uses approved Va
 ## R70 requested in-game review supersedes R69 pending-review note
 
 Author approved the shown R69 vertical and requested installation for live review. Current source/coverage/gates: game_ready_r70/README.md and INCIDENT.md. R70 restores all 40 original finger controls (the older helper missed ten weighted terminal bones), preserving approved body motion and protected R69. Full paired export uses 64/88 native phases and 16 guards each way, seven shields/eight facings. Preserve current installed 0.1.49 Garrison and Siphoner audio removal through the scoped committed installer. Live verdict remains pending; check R70 install_receipt.json for actual installed state. Dig/fill stays the authorized stationary placeholder.
+
+R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dense axe pair, seven shields/eight facings; retained walking/85% scale/stats/axe kill cues. Live acceptance pending; actual shared dig transfer remains open. See game_ready_r70/install_receipt.json and INCIDENT.md.
