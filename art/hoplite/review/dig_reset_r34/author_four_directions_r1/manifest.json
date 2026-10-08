@@ -1,0 +1,40 @@
+{
+  "scope": "Author-directed inspection of unchanged v4 only; no corrective edits or animation.",
+  "source_scene": "art\\hoplite\\actions\\dig_reset_r34\\out\\initial_pose_v4.blend",
+  "source_sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+  "raw_root": "art\\hoplite\\actions\\dig_reset_r34\\out\\author_four_directions_r1",
+  "records": {
+    "full_equipped": {
+      "raw_manifest_sha256": "05d3b636ec08392a322ecba330b9453cbe43baa362c9f940155d88a2b465c814",
+      "public_manifest_sha256": "6ae1b1d89a36cfb6d00aa59ee44170d64b4750866b7b6ba38beff90a716aa400",
+      "source_sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+      "views": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ]
+    },
+    "upper_unobstructed": {
+      "raw_manifest_sha256": "7517f6762d8caef0d8c80fddf32ef318d97b852397979122691c51c7f0c28c54",
+      "public_manifest_sha256": "a0c90306f7490104d4d99d116a4059fd2c80f8cb5693cce316f15969722c903c",
+      "source_sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+      "views": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front34"
+      ]
+    }
+  },
+  "boards": {
+    "full_equipped_four_directions.png": "179d454adf73fb69076b4f61415862befcd2bc922325b3a7b31e190efb96890c",
+    "arms_head_four_directions.png": "fd2137b53d72cf9f3b603bc89645bb262a2039b9946cccd44d91baced5e7d9b0"
+  },
+  "render_wrapper_sha256": "a4b1365b98d3797f3ca60da5dce811f6ca8cf07a730216b44bbb88d8e839a594",
+  "assembler_sha256": "fd9d80087dde3d802a058f1c4dc10d41c15e85840626f73ff7549fd80d5457f3",
+  "source_unchanged": true,
+  "author_approved": false,
+  "installed": false
+}

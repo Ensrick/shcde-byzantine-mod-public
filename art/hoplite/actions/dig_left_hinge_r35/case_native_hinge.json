@@ -1,0 +1,24 @@
+{
+  "schema": "hoplite_r35_source_left_hinge_followup/1",
+  "parent_case": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/case.json",
+    "sha256": "79358d1750803d79293d5d2cae5033357510d909dba7c918744050c12b24ff6e",
+    "bytes": 2768
+  },
+  "author_request": "As I suspected, his left arm's elbow is bending in an impossible fashion, and make sure it's really bending the opposite way. The head might actually be fine. The left arm is mangled",
+  "source_only_correction": "Actual original LEFT bent bind-plane replaces16.071degree erroneous world-Z hinge; same physical policy/caps. Initialize on untouched p14; never on trial.",
+  "guard": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/guard_left_bind_hinge.py",
+    "sha256": "2a7f0e9e6ca9cd9f5246f31ce8290cb99e17da99eac91a8c8d95304f1d89eda9",
+    "bytes": 3537
+  },
+  "refusal_proof": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/left_hinge_refusal_proof.json",
+    "sha256": "0eb32b8d6c72393c8c67c903a6e2afb390d86d9bad80345f88cefa429f8d5262",
+    "bytes": 37974
+  },
+  "scope": "ONE initial static pose only. Head/neck locals, original fingers/meshes/rests/lengths/scales, right tool contact, left underhand source-fist contact and original feet protected. Coupled body/arm fitting permitted; no candidate approval or motion.",
+  "current_status": "DIAGNOSTIC_GEOMETRY_REFUSED",
+  "author_approved": false,
+  "installed": false
+}

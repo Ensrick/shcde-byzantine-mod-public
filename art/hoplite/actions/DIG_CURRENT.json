@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-08: undo R33, reset ONE initial pose with stronger wrist/shoulder protection and shovel blade pointed down at near ground spot anatomically right of left foot.",
-  "dig_motion_status": "R34 v4 proposes ONE initial static pose: LH underhand/RH overhand source-derived closed grips, downward blade beside the inside/right of the left foot, and a 9.91 cm minimum sampled working-haft gap. Frozen wrist/native twist/shoulder/clavicle checks and independent source/contact/foot/equipment/shaft/blade/forearm checks pass. Five native images reviewed. Original tucked-LH supination floor remains explicitly RED under the named prospective task correction; physical NativeGuard is unchanged. The forward hunch and visible LH sleeve/coat patch remain author-review concerns. Author verdict pending; full dig/fill and sharing remain open, installed B4 unchanged.",
+  "latest_request": "2026-10-08: left elbow bends in an impossible fashion; make it really bend the opposite way. Head might be fine. Correct LEFT arm in the initial static pose and review from at least four directions.",
+  "dig_motion_status": "R34v4 author-rejected LEFT fold. R35 applied initial direction study lowers elbow13.25cm with true original bind hinge and unchanged caps/fists/head locals; reopened upper-body/contact/feet/containment checks pass their scope. Equipped geometry remains REFUSED:6 new LH arm/cuirass triangle identities,163 garment/arm crossing pairs, visible shoulder opening and sleeve patches. Static pose/author verdict/full dig/fill/sharing remain OPEN; B4 unchanged.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,26 +23,35 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/review/dig_reset_r34/initial_v4/saved_initial_checks.json",
-    "sha256": "628f22d60b278ffef996c5b08e68e3f4f1b51d6cce2dc391302fa55f83e5a267",
-    "bytes": 342338
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/true_rest_reopened.json",
+    "sha256": "f8fe6530a35b272e8e97762d7c3ab41dc80051b1c01cac37d283998d870b57a3",
+    "bytes": 96755
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/review/dig_reset_r34/initial_v4/static_pixel_review.md",
+  "current_review_notes": "art/hoplite/review/dig_left_hinge_r35/README.md",
   "manifest": {
-    "path": "art/hoplite/review/dig_reset_r34/initial_v4/manifest.json",
-    "sha256": "200a931100d03483954a7c0ebb9d42a079123011e0f3a06cf6a25a69ab0801ba"
+    "path": "art/hoplite/review/dig_left_hinge_r35/manifest.json",
+    "sha256": "147a7996822e68b366680c03ae3f384a0738b638672a95331bbadb39db5655f1",
+    "bytes": 2798
   },
   "current_dig_candidate": null,
   "current_shared_dig_candidate": null,
   "preview": {
-    "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_hold_four_views.png",
-    "sha256": "8357b75bf94dc6a1dab527b9e27c70d74eac104c172575368d4fb6910a976b45",
-    "bytes": 557057
+    "path": "art/hoplite/review/dig_left_hinge_r35/full_equipped_four_directions.png",
+    "sha256": "219d826be8d6ddf7f3523a4f17a77fb730efa9ff47bada2a9c3d57a777d165c1",
+    "bytes": 694550
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Review R34 v4 initial stance only before authoring a shove endpoint or motion. Preserve this native pose and its protected source contacts/guard; author approval is pending.",
+  "next_work": "Repair the remaining left shoulder/armpit/sleeve distortion without changing original fists, physical caps or the corrected native elbow direction. Use the actual R35 four-direction pixels and independently reopened guard/geometry evidence. ONE initial stance only; no endpoint or motion until clear and author reviewed.",
+  "current_direction_review": {
+    "path": "art/hoplite/review/dig_left_hinge_r35/manifest.json",
+    "sha256": "147a7996822e68b366680c03ae3f384a0738b638672a95331bbadb39db5655f1",
+    "bytes": 2798,
+    "source_scene_sha256": "8fec8319a34f02e4318af34c74c9a39123ce44f812789967d213ff307606b5a9",
+    "scope": "Applied R35 initial left-elbow direction study: four equipped directions, four shield-hidden close directions plusthree-quarter and matched before/after. Equipped geometry REFUSED, not approved.",
+    "author_approved": false
+  },
   "limitations": [
     "New guard is conservative task protection, not clinical anatomy or visual approval. Historical source-only exception is never used for the candidate.",
     "Each closed-fist turn must exactly match the pinned case octagonal-step whitelist around source wood localZ, independently proven on its actual surface. Each exact source-derived full matrix and all original fingers remain enforced; RH axial station stays fixed and no turn animation is certified.",
@@ -75,7 +84,7 @@
     "on": "R33 initial hold",
     "quote": "Undo all that, and start over, this time with stronger protections to avoid bending the model's wrists, and shoulder from bending in unnatural ways and keeping the end of the shovel pointed down at a spot to the right of his left foot closer to him",
     "scope_confirmation": "We're just focusing on correcting the initial pose",
-    "active_chunk": "R34 v4 ONE initial static stance; author verdict pending",
+    "active_chunk": "R35 LEFT elbow initial direction study, equipped geometry REFUSED; author review pending",
     "scope": "Only the initial pose. No endpoint, interpolation, shared motion or game installation."
   },
   "current_grip_study": {
@@ -2324,52 +2333,53 @@
     "scope_confirmation": "We're just focusing on correcting the initial pose"
   },
   "current_static_initial_pose": {
-    "state": "PROPOSED_INITIAL_AUTHOR_PENDING",
-    "revision": "R34 v4 initial stance ONLY",
+    "state": "DIAGNOSTIC_GEOMETRY_REFUSED",
+    "revision": "R35 LEFT elbow direction initial stance ONLY",
     "candidate": {
-      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
-      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
-      "bytes": 18490656
+      "path": "art/hoplite/actions/dig_left_hinge_r35/out/DIAGNOSTIC_TRUE_REST_LEFT.blend",
+      "sha256": "8fec8319a34f02e4318af34c74c9a39123ce44f812789967d213ff307606b5a9",
+      "bytes": 18493125
     },
     "recipe": {
-      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
-      "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65",
-      "bytes": 241181
+      "path": "art/hoplite/actions/dig_left_hinge_r35/out/DIAGNOSTIC_TRUE_REST_LEFT.json",
+      "sha256": "7eca3b5c6cd2d8cd381103f60bc3f3f1fbbfd82169aa90c2068072da38dbdf99",
+      "bytes": 247303
     },
     "case": {
-      "path": "art/hoplite/actions/dig_reset_r34/case.json",
-      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61",
-      "bytes": 14791
+      "path": "art/hoplite/actions/dig_left_hinge_r35/case_native_hinge.json",
+      "sha256": "e65311526885d701aac9d21c9716e7b2af2deb3d140a6c034a0e1b92882631cf",
+      "bytes": 1437
     },
     "verification": {
-      "path": "art/hoplite/review/dig_reset_r34/initial_v4/saved_initial_checks.json",
-      "sha256": "628f22d60b278ffef996c5b08e68e3f4f1b51d6cce2dc391302fa55f83e5a267",
-      "bytes": 342338
+      "path": "art/hoplite/actions/dig_left_hinge_r35/out/true_rest_reopened.json",
+      "sha256": "f8fe6530a35b272e8e97762d7c3ab41dc80051b1c01cac37d283998d870b57a3",
+      "bytes": 96755
     },
-    "independent_pixel_review": {
-      "path": "art/hoplite/review/dig_reset_r34/initial_v4/static_pixel_review.md",
-      "sha256": "0bdaddc0a086feb75b7fbd7e60d6b01f8d3cbeda8480dd62832be74c132ce1a7",
-      "bytes": 7343
+    "negative_guard_proof": {
+      "path": "art/hoplite/actions/dig_left_hinge_r35/out/left_hinge_refusal_proof.json",
+      "sha256": "0eb32b8d6c72393c8c67c903a6e2afb390d86d9bad80345f88cefa429f8d5262",
+      "bytes": 37974
     },
     "manifest": {
-      "path": "art/hoplite/review/dig_reset_r34/initial_v4/manifest.json",
-      "sha256": "200a931100d03483954a7c0ebb9d42a079123011e0f3a06cf6a25a69ab0801ba"
+      "path": "art/hoplite/review/dig_left_hinge_r35/manifest.json",
+      "sha256": "147a7996822e68b366680c03ae3f384a0738b638672a95331bbadb39db5655f1",
+      "bytes": 2798
     },
     "preview": {
-      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_hold_four_views.png",
-      "sha256": "8357b75bf94dc6a1dab527b9e27c70d74eac104c172575368d4fb6910a976b45",
-      "bytes": 557057
+      "path": "art/hoplite/review/dig_left_hinge_r35/full_equipped_four_directions.png",
+      "sha256": "219d826be8d6ddf7f3523a4f17a77fb730efa9ff47bada2a9c3d57a777d165c1",
+      "bytes": 694550
     },
     "grip_closeup": {
-      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_grips_close.png",
-      "sha256": "e1d2c03760ccf458fad055e78e6361baa3806aa9c2490a15d014d25bd5e5ac00",
-      "bytes": 208494
+      "path": "art/hoplite/review/dig_left_hinge_r35/arms_four_directions.png",
+      "sha256": "8affe005ebbaa24b63795fbfbb8451b6257f5e92dbe87ecbbc07a6a9c6eb5361",
+      "bytes": 1083019
     },
-    "scope": "ONE initial static pose only; no finish, motion, bank approval, export or installation. U-HOP-02 open; B4 unchanged.",
+    "scope": "ONE initial static pose. Native left elbow source-axis correction and lower bend direction. NOT complete dig, animation, export or game install.",
     "action": null,
     "author_approved": false,
     "installed": false,
-    "notes": "art/hoplite/actions/dig_reset_r34/README.md"
+    "notes": "art/hoplite/actions/dig_left_hinge_r35/README.md"
   },
   "previous_author_feedback_r33": {
     "date": "2026-10-07",
@@ -2446,5 +2456,60 @@
     "minimum_working_haft_gap_m": 0.09907736629247665,
     "author_approved": false,
     "scope": "ONE initial static pose only"
+  },
+  "previous_direction_review_r34": {
+    "path": "art/hoplite/review/dig_reset_r34/author_four_directions_r1/manifest.json",
+    "source_scene_sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+    "scope": "Unchanged current pose: four equipped anatomical directions, four closer shield-hidden directions and a three-quarter diagnostic. No fitting or animation.",
+    "author_feedback": "Author identifies LEFT elbow/arm as impossible/mangled and requires the opposite bend; head may actually be fine.",
+    "author_approved": false
+  },
+  "previous_static_initial_r34_v4": {
+    "state": "AUTHOR_REJECTED_LEFT_ELBOW",
+    "revision": "R34 v4 initial stance ONLY",
+    "candidate": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+      "bytes": 18490656
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
+      "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65",
+      "bytes": 241181
+    },
+    "case": {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61",
+      "bytes": 14791
+    },
+    "verification": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/saved_initial_checks.json",
+      "sha256": "628f22d60b278ffef996c5b08e68e3f4f1b51d6cce2dc391302fa55f83e5a267",
+      "bytes": 342338
+    },
+    "independent_pixel_review": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/static_pixel_review.md",
+      "sha256": "0bdaddc0a086feb75b7fbd7e60d6b01f8d3cbeda8480dd62832be74c132ce1a7",
+      "bytes": 7343
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/manifest.json",
+      "sha256": "200a931100d03483954a7c0ebb9d42a079123011e0f3a06cf6a25a69ab0801ba"
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_hold_four_views.png",
+      "sha256": "8357b75bf94dc6a1dab527b9e27c70d74eac104c172575368d4fb6910a976b45",
+      "bytes": 557057
+    },
+    "grip_closeup": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_grips_close.png",
+      "sha256": "e1d2c03760ccf458fad055e78e6361baa3806aa9c2490a15d014d25bd5e5ac00",
+      "bytes": 208494
+    },
+    "scope": "ONE initial static pose only; no finish, motion, bank approval, export or installation. U-HOP-02 open; B4 unchanged.",
+    "action": null,
+    "author_approved": false,
+    "installed": false,
+    "notes": "art/hoplite/actions/dig_reset_r34/README.md"
   }
 }

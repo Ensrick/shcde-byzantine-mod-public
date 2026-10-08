@@ -1,0 +1,17 @@
+{
+  "schema": "hoplite_left_hinge_correction/1",
+  "author_request": "As I suspected, his left arm's elbow is bending in an impossible fashion, and make sure it's really bending the opposite way. The head might actually be fine. The left arm is mangled",
+  "scope": "ONE initial static pose: correct the anatomical left arm's bend direction and visible deformation, then review from the same four directions. No motion or game export.",
+  "source": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+    "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+  },
+  "protected": ["head and neck local pose and original assets", "right full grasp and original fist", "planted feet", "original shovel geometry and downward near-foot orientation", "shield mount relative to spine", "original mesh and finger pose", "original rest lengths and scales", "left underhand grasp role and full source fist shape"],
+  "allowed": ["left whole-chain shoulder/elbow fitting through native rotations", "left clavicle within existing bounds if required", "whole intact left fist may use a proven source wood-octant orbit while retaining underhand role", "left source-shaped fist may slide along the same shaft up to 18 cm toward the upper hand or return 18 cm toward the blade; actual wood/fist surface contact and hand separation must be checked"],
+  "placement_reason": "The exact current S/W/hand frame cannot reach the requested downward elbow branch within the frozen wrist/supination limits. The intact -45-degree underhand contact and 95-degree elbow branch pass physical guards with much less twist, but enter the current coat. Head/body/right-arm WORLD freezing was an agent-inferred restriction, not the author's instruction. Permit bounded coherent native torso accommodation and dependent arm refitting, while retaining the head/neck local pose, planted feet, full original fists/grasp roles and physical caps. No wrist or finger shape is edited.",
+  "coupled_workspace_allowed": "Small native torso rotations; dependent complete-arm refit to actual intact grasps; tool translation up to 8 cm if needed while retaining original rigid orientation and nearby downward blade aim. Head/neck controls unchanged; no separate head fitting. This is still ONE initial static pose.",
+  "first_test": "Calibrate actual native signed hinge and correct pole hemisphere against untouched human-authored rig; demonstrate rejected v4 fails the complaint-specific test before selecting a correction.",
+  "limits": "Do not loosen frozen physical guards or regenerate a calibration on a fitted pose. Preserve failed baseline and diagnostics. Numeric checks are separate from author review.",
+  "author_approved": false,
+  "installed": false
+}

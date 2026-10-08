@@ -1,0 +1,393 @@
+{
+  "schema": "hoplite_elbow_geometry_diagnosis/2",
+  "scope": "Read-only bone/rest/circle and fixed-hand geometry. No clinical acceptance, fit, native mutation or save.",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+    }
+  ],
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/left_hinge_geometry_r2.py",
+    "sha256": "d02991b6b980b6c1443f9de1528bbb53127a7d27635ca804f30a6aa3037b8584"
+  },
+  "superseded_r1_formula": {
+    "receipt": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/left_hinge_geometry_r1.json",
+      "sha256": "cac91359f97097dceabec99355e9585471a8fc15c89edda6059af9f1350161c4"
+    },
+    "issue": "Its signed native swing uses the already-bent native rest forearm as zero. It is not signed geometric elbow flexion and its hemisphere_changed/recipe fields must not be used as a reversal diagnosis."
+  },
+  "source": {
+    "label": "protected_p14",
+    "arms": {
+      "l": {
+        "S_world_m": [
+          0.1269623339176178,
+          -0.22722482681274414,
+          1.1726710796356201
+        ],
+        "E_world_m": [
+          0.05917269363999367,
+          -0.3325192630290985,
+          0.9661048054695129
+        ],
+        "W_world_m": [
+          0.009597455151379108,
+          -0.5074992775917053,
+          0.809123158454895
+        ],
+        "true_geometric_flex_deg": 20.910951993074196,
+        "signed_geometric_flex_about_native_upper_hinge_deg": -20.91095619080315,
+        "rest_geometric_flex_deg": 61.9167098451086,
+        "native_hinge_dot_actual_upper_cross_lower": -1.0000000156578608,
+        "native_hinge_world": [
+          0.9469991326332092,
+          0.019366193562746048,
+          -0.3206518590450287
+        ],
+        "actual_upper_cross_lower_world": [
+          -0.9469989538192749,
+          -0.01936689205467701,
+          0.3206523060798645
+        ],
+        "circle_center_world_m": [
+          0.06811442226171494,
+          -0.3677572011947632,
+          0.990384578704834
+        ],
+        "circle_radius_m": 0.043716977899930995,
+        "circle_pole_world": [
+          -0.20453675091266632,
+          0.8060470223426819,
+          -0.5553854703903198
+        ],
+        "native_projected_axial_basis_deg": {
+          "lowerarm_l": -9.552800293081594,
+          "hand_l": -9.552788485707007
+        },
+        "physical_wrist": {
+          "supination": 82.29460807094297,
+          "extension": 20.474572698012295,
+          "deviation_radial": -20.027810481006245,
+          "palm_up": 0.42732077836990356,
+          "thumb_to_blade": null
+        }
+      },
+      "r": {
+        "S_world_m": [
+          -0.18372458219528198,
+          -0.02820802479982376,
+          1.244199275970459
+        ],
+        "E_world_m": [
+          -0.3512312173843384,
+          0.1062568724155426,
+          1.3173551559448242
+        ],
+        "W_world_m": [
+          -0.31070244312286377,
+          -0.12576785683631897,
+          1.291054129600525
+        ],
+        "true_geometric_flex_deg": 137.91422349441368,
+        "signed_geometric_flex_about_native_upper_hinge_deg": -137.91422090520481,
+        "rest_geometric_flex_deg": 58.127532629449796,
+        "native_hinge_dot_actual_upper_cross_lower": -0.9999999991850927,
+        "native_hinge_world": [
+          -0.37279385328292847,
+          0.0399647131562233,
+          -0.9270531535148621
+        ],
+        "actual_upper_cross_lower_world": [
+          0.37279167771339417,
+          -0.03996848687529564,
+          0.9270538687705994
+        ],
+        "circle_center_world_m": [
+          -0.23654240369796753,
+          -0.06878910213708878,
+          1.2636890411376953
+        ],
+        "circle_radius_m": 0.21604320453967726,
+        "circle_pole_world": [
+          -0.5308605432510376,
+          0.8102359175682068,
+          0.24840453267097473
+        ],
+        "native_projected_axial_basis_deg": {
+          "lowerarm_r": -0.2631236554556976,
+          "hand_r": -0.26421782764110663
+        },
+        "physical_wrist": {
+          "supination": -20.235891806719735,
+          "extension": -11.282076004016869,
+          "deviation_radial": -33.74000422699941,
+          "palm_up": -0.6989144086837769,
+          "thumb_to_blade": null
+        }
+      }
+    }
+  },
+  "v4": {
+    "label": "rejected_v4",
+    "arms": {
+      "l": {
+        "S_world_m": [
+          0.20858947932720184,
+          -0.25027763843536377,
+          0.9457826614379883
+        ],
+        "E_world_m": [
+          -0.030205870047211647,
+          -0.22499939799308777,
+          0.919518232345581
+        ],
+        "W_world_m": [
+          -0.11228137463331223,
+          -0.20732562243938446,
+          0.6944177150726318
+        ],
+        "true_geometric_flex_deg": 63.430238784048406,
+        "signed_geometric_flex_about_native_upper_hinge_deg": -63.43024302425881,
+        "rest_geometric_flex_deg": 61.9167098451086,
+        "native_hinge_dot_actual_upper_cross_lower": -1.0000000593718141,
+        "native_hinge_world": [
+          0.10068215429782867,
+          0.9940595626831055,
+          0.041338056325912476
+        ],
+        "actual_upper_cross_lower_world": [
+          -0.10068181902170181,
+          -0.9940595030784607,
+          -0.04133830964565277
+        ],
+        "circle_center_world_m": [
+          0.047549471259117126,
+          -0.22872069478034973,
+          0.8196265697479248
+        ],
+        "circle_radius_m": 0.12664156327463635,
+        "circle_pole_world": [
+          -0.6139796376228333,
+          0.029384484514594078,
+          0.7887747287750244
+        ],
+        "native_projected_axial_basis_deg": {
+          "lowerarm_l": 39.391653276028165,
+          "hand_l": 39.391697153159036
+        },
+        "physical_wrist": {
+          "supination": -41.44315949302485,
+          "extension": 3.517595418002128,
+          "deviation_radial": -2.3956624034710114,
+          "palm_up": 0.14077475666999817,
+          "thumb_to_blade": null
+        }
+      },
+      "r": {
+        "S_world_m": [
+          0.014411408454179764,
+          -0.011799662373960018,
+          1.157953143119812
+        ],
+        "E_world_m": [
+          -0.17956632375717163,
+          0.007079559378325939,
+          1.2741732597351074
+        ],
+        "W_world_m": [
+          -0.26478707790374756,
+          0.10199946165084839,
+          1.074429988861084
+        ],
+        "true_geometric_flex_deg": 95.21826020017873,
+        "signed_geometric_flex_about_native_upper_hinge_deg": -95.21826219033869,
+        "rest_geometric_flex_deg": 58.127532629449796,
+        "native_hinge_dot_actual_upper_cross_lower": -1.000000037252903,
+        "native_hinge_world": [
+          0.27639245986938477,
+          0.908387303352356,
+          0.3137510120868683
+        ],
+        "actual_upper_cross_lower_world": [
+          -0.276391863822937,
+          -0.9083874225616455,
+          -0.31375136971473694
+        ],
+        "circle_center_world_m": [
+          -0.11851461231708527,
+          0.042379941791296005,
+          1.1181879043579102
+        ],
+        "circle_radius_m": 0.17118662411581717,
+        "circle_pole_world": [
+          -0.3566383421421051,
+          -0.2062099277973175,
+          0.9112006425857544
+        ],
+        "native_projected_axial_basis_deg": {
+          "lowerarm_r": 23.79667735291138,
+          "hand_r": 23.796602020554165
+        },
+        "physical_wrist": {
+          "supination": 49.57520108520329,
+          "extension": 24.382847104238202,
+          "deviation_radial": -2.0824350022872635,
+          "palm_up": -0.4660688042640686,
+          "thumb_to_blade": null
+        }
+      }
+    }
+  },
+  "comparison": {
+    "l": {
+      "same_native_geometric_flex_sign": true,
+      "v4_pole_angle_from_body_carried_source_pole_deg": -91.96492513036182,
+      "v4_pole_angle_from_world_minimal_carried_source_pole_deg": -96.71799657871559,
+      "native_lowerarm_axial_change_deg": 48.94445356910976,
+      "analytic_circle_alternatives": [
+        {
+          "circle_rotation_deg": -90,
+          "E_world_m": [
+            0.03479897230863571,
+            -0.35460996627807617,
+            0.8143914341926575
+          ],
+          "E_delta_world_m": [
+            0.06500484049320221,
+            -0.1296105682849884,
+            -0.10512679815292358
+          ],
+          "fixed_hand_wrist_geometry": {
+            "supination": -121.99176716544753,
+            "extension": -2.3449261820007643,
+            "deviation_radial": 40.89390385223546,
+            "palm_up": 0.14077475666999817,
+            "thumb_to_blade": null
+          },
+          "scope": "Analytic only; not applied or accepted"
+        },
+        {
+          "circle_rotation_deg": 90,
+          "E_world_m": [
+            0.06029997020959854,
+            -0.10283143818378448,
+            0.8248617053031921
+          ],
+          "E_delta_world_m": [
+            0.09050583839416504,
+            0.12216795980930328,
+            -0.09465652704238892
+          ],
+          "fixed_hand_wrist_geometry": {
+            "supination": 38.75989029442985,
+            "extension": 47.16338993879512,
+            "deviation_radial": -3.502758024443421,
+            "palm_up": 0.14077475666999817,
+            "thumb_to_blade": null
+          },
+          "scope": "Analytic only; not applied or accepted"
+        },
+        {
+          "circle_rotation_deg": 180,
+          "E_world_m": [
+            0.12530481815338135,
+            -0.2324419915676117,
+            0.7197349071502686
+          ],
+          "E_delta_world_m": [
+            0.15551069378852844,
+            -0.007442593574523926,
+            -0.1997833251953125
+          ],
+          "fixed_hand_wrist_geometry": {
+            "supination": 162.32081827805348,
+            "extension": 20.044611253189743,
+            "deviation_radial": 56.385696837638015,
+            "palm_up": 0.14077475666999817,
+            "thumb_to_blade": null
+          },
+          "scope": "Analytic only; not applied or accepted"
+        }
+      ]
+    },
+    "r": {
+      "same_native_geometric_flex_sign": true,
+      "v4_pole_angle_from_body_carried_source_pole_deg": -60.174304283243664,
+      "v4_pole_angle_from_world_minimal_carried_source_pole_deg": -94.49273080514419,
+      "native_lowerarm_axial_change_deg": 24.059801008367078,
+      "analytic_circle_alternatives": [
+        {
+          "circle_rotation_deg": -90,
+          "E_world_m": [
+            -0.16582921147346497,
+            -0.1131238341331482,
+            1.0644779205322266
+          ],
+          "E_delta_world_m": [
+            0.013737112283706665,
+            -0.12020339071750641,
+            -0.20969533920288086
+          ],
+          "fixed_hand_wrist_geometry": {
+            "supination": 144.0673738992598,
+            "extension": 7.154508006458488,
+            "deviation_radial": 63.36534378717853,
+            "palm_up": -0.4660688042640686,
+            "thumb_to_blade": null
+          },
+          "scope": "Analytic only; not applied or accepted"
+        },
+        {
+          "circle_rotation_deg": 90,
+          "E_world_m": [
+            -0.07120002061128616,
+            0.1978837251663208,
+            1.1718978881835938
+          ],
+          "E_delta_world_m": [
+            0.10836630314588547,
+            0.19080416858196259,
+            -0.10227537155151367
+          ],
+          "fixed_hand_wrist_geometry": {
+            "supination": -18.022204401392766,
+            "extension": -33.14417179946865,
+            "deviation_radial": -18.117216819609222,
+            "palm_up": -0.4660688042640686,
+            "thumb_to_blade": null
+          },
+          "scope": "Analytic only; not applied or accepted"
+        },
+        {
+          "circle_rotation_deg": 180,
+          "E_world_m": [
+            -0.0574628971517086,
+            0.0776803195476532,
+            0.9622025489807129
+          ],
+          "E_delta_world_m": [
+            0.12210342288017273,
+            0.07060076296329498,
+            -0.31197071075439453
+          ],
+          "fixed_hand_wrist_geometry": {
+            "supination": -147.0612320508177,
+            "extension": -17.51226319653539,
+            "deviation_radial": 64.94517316046499,
+            "palm_up": -0.4660688042640686,
+            "thumb_to_blade": null
+          },
+          "scope": "Analytic only; not applied or accepted"
+        }
+      ]
+    }
+  },
+  "conclusion": "Both native upper hinges have the same negative geometric upper-cross-lower sign in source and v4. No hinge-sign reversal is demonstrated. The solver hinge check is constructed from the chosen plane and cannot independently establish correct anatomical skin bend. V4 changes elbow pole and native forearm axial skin turn substantially. Exact opposite pole is a separate fixed-hand wrist problem.",
+  "recipe": "Keep source-defined native hinge sign. Author the desired elbow pole on the fixed S-W circle and evaluate full hand orientation separately. Establish dorsal/anterior skin markers in the protected native rest mesh, then carry them through the upperarm and lowerarm skin transforms. Do not simply negate the target hinge; that changes upperarm axial orientation by 180 degrees and is not a demonstrated correction. Preserve hand matrix and finger bases while auditioning any forearm-versus-hand axial turn allocation; that is a separate source-rig skin problem requiring strict wrist/native and mesh checks."
+}

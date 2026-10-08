@@ -1,0 +1,53 @@
+{
+  "status": "DIAGNOSTIC_EQUIPPED_POSE_REFUSED_PENDING_SLEEVE_REPAIR_AND_AUTHOR_REVIEW",
+  "scope": "ONE initial static pose. Native left elbow source-axis correction and lower bend direction. NOT complete dig, animation, export or game install.",
+  "source_scene": "art/hoplite/actions/dig_left_hinge_r35/out/DIAGNOSTIC_TRUE_REST_LEFT.blend",
+  "source_sha256": "8fec8319a34f02e4318af34c74c9a39123ce44f812789967d213ff307606b5a9",
+  "independent_reopened_check": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/true_rest_reopened.json",
+    "sha256": "f8fe6530a35b272e8e97762d7c3ab41dc80051b1c01cac37d283998d870b57a3"
+  },
+  "guard_refusal_proof": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/left_hinge_refusal_proof.json",
+    "sha256": "0eb32b8d6c72393c8c67c903a6e2afb390d86d9bad80345f88cefa429f8d5262"
+  },
+  "native_upper_body_passed": true,
+  "equipped_geometry_passed": false,
+  "remaining_failure": "6 new LH arm-mesh/cuirass triangle identities;163 combined LH sleeve+arm/cuirass crossing pairs. All other three arm equipment pairs and both forearm enclosure tests clear. Left shoulder opening and red sleeve patches remain visually actionable.",
+  "head_neck_local_pose_preserved": true,
+  "original_fingers_meshes_lengths_scales_preserved": true,
+  "lower_hand_axial_return_toward_blade_m": 0.06,
+  "whole_lower_hand_wood_contact_orbit_deg": -45,
+  "pose_changes": "Whole native torso/pelvis translation(+.078876,+.053568,-.036472)m; feet replanted unchanged. Complete right source-tool grip preserved; dependent arm refit. Shaft45degree down angle unchanged.",
+  "records": {
+    "full_equipped": {
+      "raw_manifest_sha256": "7c5b670648fa5355f83a91904c37f8a8bb836ed2a3778d21f9073471e40bd738",
+      "public_manifest_sha256": "2937559fb7bb632990ff7858b44fbf6978a90dfe809195f0818040ca839e5a22",
+      "views": [
+        "front",
+        "back",
+        "left",
+        "right"
+      ]
+    },
+    "upper_unobstructed": {
+      "raw_manifest_sha256": "0b65655e076128e4ab84f18255d70404ed2cd69725a10336ed8ffbc84199e966",
+      "public_manifest_sha256": "bbb0f5df8c921fafa4b476525770be97be42215191c96885958ec5c06a5ae612",
+      "views": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "front34"
+      ]
+    }
+  },
+  "boards": {
+    "full_equipped_four_directions.png": "219d826be8d6ddf7f3523a4f17a77fb730efa9ff47bada2a9c3d57a777d165c1",
+    "arms_four_directions.png": "8affe005ebbaa24b63795fbfbb8451b6257f5e92dbe87ecbbc07a6a9c6eb5361",
+    "left_elbow_before_after.png": "e71419ed32a20b2280798bb2d483eb2a5d006d6ec8635df5e740d7e2287bb3f3"
+  },
+  "assembler_sha256": "8f875574e036cd6b346c43cf1cc6464ae0e6b7eaf9ac01a94cc880dd06a1b1e5",
+  "author_approved": false,
+  "installed": false
+}

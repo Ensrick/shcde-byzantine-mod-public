@@ -1,0 +1,27 @@
+{
+  "schema": "r35_diagnostic_scope_wording_correction/1",
+  "scope": "ONE STATIC INITIAL POSE, DIAGNOSTIC_GEOMETRY_FAILED_NOT_ACCEPTANCE",
+  "raw_report": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/blade_return_refined.json",
+    "sha256": "15006e325d4dc99f8c7f3df447f4a8241c3f56fa06b44e6bcd388a84c1f0d384"
+  },
+  "raw_script": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/blade_return_refined.py",
+    "sha256": "568fd6b07b91b6691bbf61ac1463700ae950cc74bb2bcdf868c8fc276e2920ed"
+  },
+  "native": {
+    "path": "art/hoplite/actions/dig_left_hinge_r35/out/blade_return_refined_GEOMETRY_FAILED.blend",
+    "sha256": "2a6e3c8b998b4df36f1abb88eb6a5cdf7d7fd2e6ed073df90a13fc37a261a34b"
+  },
+  "correction": "The raw report inherited the sentence Scene saved only after actual guard/geometry pass. Root subsequently explicitly authorized saving the closest full-guard and planted-feet passing geometry-failed native for pixel debugging. The raw scope sentence is stale. No geometry success or author approval is claimed. Raw script, report and native bytes remain unchanged.",
+  "actual_result": {
+    "winner_count": 0,
+    "native_guard_passed": true,
+    "both_forearm_new_containment_passed": true,
+    "other_three_equipment_pairs_zero": true,
+    "new_lh_skin_triangle_count": 9,
+    "lh_combined_cuirass_crossing_pair_count": 161,
+    "geometry_passed": false
+  },
+  "mutations": "Only this separate descriptive receipt was written. No source, guard, case, pose, tolerance or acceptance changes."
+}

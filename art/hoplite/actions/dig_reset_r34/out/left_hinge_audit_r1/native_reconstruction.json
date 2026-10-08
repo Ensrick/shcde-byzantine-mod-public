@@ -1,0 +1,228 @@
+{
+  "scope": "DIAGNOSTIC_NOT_ACCEPTANCE. Native-rest frame math only; no target fitting, no applied proposed pose, no policy/caps/baseline mutation.",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/left_hinge_audit_r1/audit.json",
+      "sha256": "84dd9df4099380e0fa81d17f34f31d085bb74fb7984410d9365f10801fac4d2f"
+    }
+  ],
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/left_hinge_audit_r1/native_reconstruction.py",
+    "sha256": "b4b6580f8b12c9b5cafe1b5a045f91174fb6d8f23a2b8113b4c78c1e2c118360"
+  },
+  "rest_hinge_world": [
+    0.34549689292907715,
+    -0.524202287197113,
+    0.7783597111701965
+  ],
+  "legacy_projected_world_Z_hinge": [
+    0.07374389469623566,
+    -0.5817515254020691,
+    0.8100166916847229
+  ],
+  "legacy_hinge_error_to_original_rest_plane_deg": 16.071260947216167,
+  "rest_arm_is_already_flexed_deg": 61.91671667529777,
+  "poses": [
+    {
+      "label": "protected_p14_math_comparison",
+      "correct_native_rest_hinge_local_upper": [
+        -0.562113344669342,
+        -3.166496753692627e-07,
+        0.827060341835022
+      ],
+      "correct_native_rest_hinge_local_lower": [
+        -0.7278777360916138,
+        1.4044344425201416e-06,
+        0.6857070326805115
+      ],
+      "signed_rest_flexion_deg": -61.916715589929616,
+      "signed_target_flexion_deg": -20.910956077870114,
+      "native_hinge_only_delta_from_bind_deg": 41.005758406886805,
+      "upper_orientation_difference_from_saved_deg": 16.07121214152442,
+      "existing_saved_lowerarm_axial_deg": -9.552800293081594,
+      "theoretical_total_hand_residual_axial_deg": -32.0035700746571,
+      "theoretical_half_share_deg": -16.00178503732855,
+      "theoretical_upper_world_rotation": [
+        [
+          -0.4030255675315857,
+          -0.28063103556632996,
+          0.871100664138794
+        ],
+        [
+          -0.7550674080848694,
+          -0.43589165806770325,
+          -0.4897667467594147
+        ],
+        [
+          0.5171496272087097,
+          -0.855128288269043,
+          -0.036219775676727295
+        ]
+      ],
+      "theoretical_lower_world_rotation_no_twist": [
+        [
+          -0.5204814076423645,
+          -0.20634958148002625,
+          0.8285642266273499
+        ],
+        [
+          -0.4837736487388611,
+          -0.7283310890197754,
+          -0.485280305147171
+        ],
+        [
+          0.7036064267158508,
+          -0.6534167528152466,
+          0.27925625443458557
+        ]
+      ],
+      "theoretical_lower_world_rotation_with_half_share": [
+        [
+          -0.27190637588500977,
+          -0.20634989440441132,
+          0.9399394989013672
+        ],
+        [
+          -0.5988048315048218,
+          -0.7283309102058411,
+          -0.3331170380115509
+        ],
+        [
+          0.7533255815505981,
+          -0.6534168720245361,
+          0.07447442412376404
+        ]
+      ],
+      "target_heads_held_math_only": {
+        "S": [
+          0.1269623339176178,
+          -0.22722482681274414,
+          1.1726710796356201
+        ],
+        "E": [
+          0.05917269363999367,
+          -0.3325192630290985,
+          0.9661048054695129
+        ],
+        "W": [
+          0.009597455151379108,
+          -0.5074992775917053,
+          0.809123158454895
+        ]
+      },
+      "actual_pose_applied": false,
+      "candidate_guard_or_mesh_pass_claimed": false
+    },
+    {
+      "label": "rejected_v4_math_comparison",
+      "correct_native_rest_hinge_local_upper": [
+        -0.562113344669342,
+        -3.166496753692627e-07,
+        0.827060341835022
+      ],
+      "correct_native_rest_hinge_local_lower": [
+        -0.7278777360916138,
+        1.4044344425201416e-06,
+        0.6857070326805115
+      ],
+      "signed_rest_flexion_deg": -61.916715589929616,
+      "signed_target_flexion_deg": -63.43024094777603,
+      "native_hinge_only_delta_from_bind_deg": -1.5135305176431035,
+      "upper_orientation_difference_from_saved_deg": 16.071240867975284,
+      "existing_saved_lowerarm_axial_deg": 39.391653276028165,
+      "theoretical_total_hand_residual_axial_deg": 71.3666770225915,
+      "theoretical_half_share_deg": 35.68333851129575,
+      "theoretical_upper_world_rotation": [
+        [
+          0.036374472081661224,
+          -0.9885480403900146,
+          0.14645621180534363
+        ],
+        [
+          -0.5340302586555481,
+          0.1046447604894638,
+          0.8389642238616943
+        ],
+        [
+          -0.8446824550628662,
+          -0.10872871428728104,
+          -0.5241081118583679
+        ]
+      ],
+      "theoretical_lower_world_rotation_no_twist": [
+        [
+          0.5674581527709961,
+          -0.3416290879249573,
+          0.7491864562034607
+        ],
+        [
+          -0.7785552144050598,
+          0.0735660046339035,
+          0.6232491731643677
+        ],
+        [
+          -0.2680351138114929,
+          -0.9369509816169739,
+          -0.22423155605793
+        ]
+      ],
+      "theoretical_lower_world_rotation_with_half_share": [
+        [
+          0.02391534112393856,
+          -0.3416283130645752,
+          0.939530611038208
+        ],
+        [
+          -0.9959283471107483,
+          0.07356615364551544,
+          0.05210086703300476
+        ],
+        [
+          -0.08691712468862534,
+          -0.9369512796401978,
+          -0.3384780287742615
+        ]
+      ],
+      "target_heads_held_math_only": {
+        "S": [
+          0.20858947932720184,
+          -0.25027763843536377,
+          0.9457826614379883
+        ],
+        "E": [
+          -0.030205870047211647,
+          -0.22499939799308777,
+          0.919518232345581
+        ],
+        "W": [
+          -0.11228137463331223,
+          -0.20732562243938446,
+          0.6944177150726318
+        ]
+      },
+      "actual_pose_applied": false,
+      "candidate_guard_or_mesh_pass_claimed": false
+    }
+  ],
+  "scene_saved": false
+}
