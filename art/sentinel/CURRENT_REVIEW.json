@@ -2,7 +2,7 @@
   "date": "2026-10-08",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R76 chained shooting approved. R77 exporting over actual installed 0.1.55, preserving unrelated work; R72 accelerated melee staged, calm eight-facing idle export included.",
+  "current_candidate_note": "R76 level chain approved; R77 installed in 0.1.57 with all heights/seven shields/eight directions and eight-second idle, plus approved R72 faster axe swing. Exact-version live acceptance pending.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -1094,7 +1094,7 @@
     "action": "Sentinel_Rear_Foot_Bow_R27",
     "work_commit": "3140c76"
   },
-  "next_review": "R76 source approved; R77 production export and native chaining/directional idle installation in progress. Exact-version live acceptance pending.",
+  "next_review": "Author in-game review of exact 0.1.57/R77: chained level/up/down shots, ready hold/exit, facing and calm idle; both faster axe swings. Dig/fill placeholder remains separately pending.",
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
     "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
@@ -2281,5 +2281,13 @@
     "join_preview": "D:/CodexArtReviews/sentinel_chained_shots_r76/shot_join_40fps.gif",
     "checks": "review/chained_shots_r76/regression.json",
     "approval": "review/chained_shots_r76/approval.json"
+  },
+  "r77_installation": {
+    "state": "installed_for_author_review",
+    "version": "0.1.57",
+    "receipt": "game_ready_r77/install_receipt.json",
+    "source_commit": "d270e0d7ae0574f721da9e444e07f0ef2e12d0b8",
+    "author_game_acceptance": "pending",
+    "game_started": false
   }
 }

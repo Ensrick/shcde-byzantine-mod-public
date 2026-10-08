@@ -139,10 +139,12 @@
         "art/sentinel/review/hip_foot_recovery_r75/README.md",
         "art/sentinel/review/chained_shots_r76/README.md",
         "art/sentinel/review/chained_shots_r76/approval.json",
-        "art/sentinel/game_ready_r77/README.md"
+        "art/sentinel/game_ready_r77/README.md",
+        "art/sentinel/game_ready_r77/install_receipt.json",
+        "art/sentinel/game_ready_r77/source_regression.json"
       ],
-      "current_parts": "R76 level two-shot chain approved 2026-10-08; R77 full export/native ready routing underway over actual 0.1.55. R72 accelerated axe and original calm directional idle included. Live acceptance pending.",
-      "remaining": "Complete approved chaining/idle export and committed scoped installation, then obtain exact-version author game acceptance; dig/fill and other required child work remain.",
+      "current_parts": "R76 approved level chain exported/integrated in R77/0.1.57: all three heights, seven shields/eight facings, calm directional idle and approved R72 accelerated melee installed for author review. Exact-version acceptance pending.",
+      "remaining": "Author review of installed chaining/idle/melee correction and remaining required child work, including approved shared dig/fill transfer; whole-unit acceptance remains open.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -155,9 +157,9 @@
         {
           "id": "U-SEN-02",
           "title": "Native axe playback",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "Author on actual 0.1.53/R70: melee looks okay in game but a little slow. Approved Varangian R4 overhead already present. R71/R72 accelerated horizontal approved/staged with 404 checks; not installed or live accepted.",
+          "evidence": "Approved R72 accelerated horizontal and unchanged approved Varangian R4 overhead installed in 0.1.57/R77; both 64 poses/1.6 seconds, full guards retained. Exact-version author melee acceptance pending.",
           "acceptance": "Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions."
         },
         {
@@ -182,9 +184,9 @@
         {
           "id": "U-SEN-05",
           "title": "Complete current sprites and native routing",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "0.1.53/R70 installed; author reports firing snap to neutral and front-only idle. R73 incident audits actual R66 export and installed routing. Previous complete-bank tests did not cover directional idles or complete firing recovery.",
+          "evidence": "0.1.57/R77 installed from committed scoped delta over actual 0.1.56 predecessor snapshot, all 62,832 Sentinel entries verified. 28,504 chained-shot/idle entries plus staged R72 melee; every R70 legacy row/page preserved, production staged/installed checks pass. Actual predecessor is recorded in build plan. Dig/fill remains authorized placeholder; live acceptance pending.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
@@ -233,9 +235,9 @@
         {
           "id": "U-SEN-10",
           "title": "Shooting stance recovery and directional idle",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "2026-10-08 author approves R76 level two-shot chain: \"Ok good, let's get it in-game\". Frozen source/media approval recorded; R77 full facings/patterns/height derivatives, native combat-ready lifecycle and calm directional idle export/integration underway. Exact-version game acceptance pending.",
+          "evidence": "Author approved R76 level chain on 2026-10-08: \"Ok good, let's get it in-game\". R77/0.1.57 installed with all shot heights/seven patterns/eight facings, native target-gated ready retention and original eight-second directional idle. All 378 shot poses and 130,536 compiled selector calls pass; 407 full installed production checks. These are sampled/offline checks, not Unity execution or author acceptance. Exact-version live review pending.",
           "acceptance": "Chain native-timed level/up/down shots from existing archery stance without per-shot stepping or relaxed-idle reset; retain correct facing, natural retrieval/draw/release, seven shields/eight directions, combat-entry/exit lifecycle fallbacks and exact-version author in-game acceptance. Relaxed/alert idle remain separate non-shooting actions."
         }
       ]

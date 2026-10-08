@@ -44,8 +44,8 @@
       "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
       "review": "review/rear_foot_r27",
       "author_words": "Excellent! what's next?",
-      "sprite_stage": "R76 level chaining approved 2026-10-08; R77 full export/native route underway. Prior R27/R31 action approvals retained; exact installed-version author acceptance pending.",
-      "current_integration_correction": "review/chained_shots_r76/README.md"
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "shoot_up",
@@ -57,8 +57,8 @@
       "candidate_sha256": "0c4e6a2729a5a8f7321d1deaccc6cf5cfd0e5bd2689552f1648c63810b836beb",
       "review": "review/direct_up_r31",
       "author_words": "Good, we can use this. Next",
-      "sprite_stage": "R76 level chaining approved 2026-10-08; R77 full export/native route underway. Prior R27/R31 action approvals retained; exact installed-version author acceptance pending.",
-      "current_integration_correction": "review/chained_shots_r76/README.md"
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "shoot_down",
@@ -70,8 +70,8 @@
       "candidate_sha256": "357fddab2c5cf0f98d299e08531268f61a39f838a8ce9614f255dd78a6a183e0",
       "review": "review/direct_down_r31",
       "author_words": "Good, we can use this. Next",
-      "sprite_stage": "R76 level chaining approved 2026-10-08; R77 full export/native route underway. Prior R27/R31 action approvals retained; exact installed-version author acceptance pending.",
-      "current_integration_correction": "review/chained_shots_r76/README.md"
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "alert_idle",
@@ -83,8 +83,8 @@
       "candidate_sha256": "2f2336300026ad9645c6ff8a5ddc902240e2da676cd720397f4aa8c7561d2e2c",
       "review": "review/alert_side_carry_r38",
       "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go",
-      "sprite_stage": "Original source approvals retained; failed live integration and rejected R73 idle speed/foot sweep remain open. R74 complete level/original-paced directional idle preview pending author, uninstalled; other heights/alert entry remain.",
-      "current_integration_correction": "review/planted_recovery_r74/README.md"
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "relaxed_idle",
@@ -96,8 +96,8 @@
       "candidate_sha256": "17ec090b010eb4b8681a0924b23890b2cd8f7b5ac57fc138d7fd5af1b8083958",
       "review": "review/alert_elbow_open_r39",
       "author_words": "That'll do, Bow up will be alert, this one will be relaxed idle, we need walking and running. They will have the speed of crossbowmen, so only walk will be used in-game unless using my unit stat editor when I make an add-on these troops will use run if set to a higher speed than crossbowmen. Let's go",
-      "sprite_stage": "Original source approvals retained; failed live integration and rejected R73 idle speed/foot sweep remain open. R74 complete level/original-paced directional idle preview pending author, uninstalled; other heights/alert entry remain.",
-      "current_integration_correction": "review/planted_recovery_r74/README.md"
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "melee_swing",
@@ -116,7 +116,7 @@
       "approval": "review/axe_chop_r51/approval.json",
       "alternate_action": "Sentinel_Axe_Sweep_R53",
       "alternate_approval": "review/axe_sweep_r53/approval.json",
-      "sprite_stage": "R72 / 0.1.54 full native banks and committed staged build passed 404 production checks; actual installed runtime remains 0.1.53 with R70 Sentinel sprites until game close.",
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
       "vertical_replacement": {
         "state": "author_approved_vertical_playback",
         "installed": false,
@@ -139,7 +139,8 @@
       "original_primary_approval_status": "author_approved_3d_historical",
       "installed_receipt": "game_ready_r70/install_receipt.json",
       "exported_primary_action": "Sentinel_Varangian_Original_Fingers_R70",
-      "current_correction": "R71 accelerating horizontal preview approved. R72 full seven-shield/eight-facing 64/64 phase export and 160-phase paired native review complete; gated installation/live acceptance pending."
+      "current_correction": "R71 accelerating horizontal preview approved. R72 full seven-shield/eight-facing 64/64 phase export and 160-phase paired native review complete; gated installation/live acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "standing_rest",
@@ -151,8 +152,8 @@
       "note": "Author 2026-10-05: no separate standing rest; the sit/rest block reuses the approved R39 relaxed idle (bow down at his side). Mapping happens at sprite export.",
       "action": "Sentinel_Alert_Idle_R39",
       "author_words": "We already have a rest idle. He just holds it down by his side",
-      "sprite_stage": "Original source approvals retained; failed live integration and rejected R73 idle speed/foot sweep remain open. R74 complete level/original-paced directional idle preview pending author, uninstalled; other heights/alert entry remain.",
-      "current_integration_correction": "review/planted_recovery_r74/README.md"
+      "sprite_stage": "R77 installed for author review in 0.1.57, seven patterns/eight facings. Historical source approvals retained; exact-version in-game acceptance pending.",
+      "current_integration_correction": "game_ready_r77/README.md"
     },
     {
       "id": "celebrate",

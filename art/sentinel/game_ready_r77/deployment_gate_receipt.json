@@ -1,0 +1,100 @@
+{
+  "schema": "sentinel_r77_deployment_gates/1",
+  "source_commit": "d270e0d7ae0574f721da9e444e07f0ef2e12d0b8",
+  "version": "0.1.57",
+  "reviewer": "Sol (ChatGPT Codex), self-audit",
+  "state": "installed; live acceptance pending",
+  "installed_abi_red": {
+    "Targets": 23,
+    "Broken": 1,
+    "Errors": 3,
+    "Warnings": 5
+  },
+  "candidate_abi_green": {
+    "Targets": 23,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "installed_abi_green": {
+    "summary": {
+      "Targets": 23,
+      "Broken": 0,
+      "Errors": 0,
+      "Warnings": 5
+    },
+    "pass_line": "PASS: 23 assemblies link against SE 2.14.0.0; 5 warnings.",
+    "report_sha256": "187bd20a8bc318c82da8456d34824c67ae12ea6e701fce29ab3b6124f8059209",
+    "native_sha256": "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2",
+    "warnings": [
+      {
+        "assembly": "ByzantineCombatAudio 0.2.0.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "RangedHurtRoute.FunctionRva [0x192750,+16) overlaps the SE hook pattern at 0x192750 (+28)",
+            "UsedBy": null
+          }
+        ]
+      },
+      {
+        "assembly": "ByzantineNaval 0.2.1.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "ShipNativeNavigation..ctor:pattern [0xE2610,+16) overlaps the SE hook pattern at 0xE2610 (+14)",
+            "UsedBy": null
+          }
+        ]
+      },
+      {
+        "assembly": "ByzantineUnits 0.1.57.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "FireSiphonerCombat.IgniteRva [0x9C120,+16) overlaps the SE hook pattern at 0x9C120 (+14)",
+            "UsedBy": null
+          },
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "FireSiphonerRange.PlanRva [0x196280,+16) overlaps the SE hook pattern at 0x196280 (+23)",
+            "UsedBy": null
+          }
+        ]
+      },
+      {
+        "assembly": "LandscapeThemes 0.4.2.0",
+        "warnings": [
+          {
+            "Kind": "NATIVE-SITE-SHARED",
+            "Member": "TerrainPlacementObserver.RefreshRva [0xD90D0,+16) overlaps the SE hook pattern at 0xD90D0 (+34)",
+            "UsedBy": null
+          }
+        ]
+      }
+    ]
+  },
+  "production_staged_checks": 407,
+  "production_installed_checks": 407,
+  "compiled_selector_calls": 130536,
+  "dependency_changed_refusal": "First dry run rejected changed BepInEx.dll before staging or game writes; previous plan and candidate preserved.",
+  "obsolete_metadata_red": {
+    "commit": "a4081f5f853cc11aaf073b594f2dae88f1f635d4",
+    "failed_checks": 2,
+    "log_sha256": "62a22d1b1058337fb18e8ec94514c54420b4ff56c9ca41f5a7887ed24bd24ee2"
+  },
+  "test_api_compile_red": {
+    "commit": "7b57282e79564acb473784b2d5d347319eecf6ff",
+    "log_sha256": "6e7d638358946350be4c6fbdfa4cc1a43ebc15340c397b390a05a882816a7552"
+  },
+  "metadata_green": "Exact UInt16 owner at0x92, exact UInt16 projectile word at0x29c, original remaining offsets/0x490 record size, and exhaustive read equivalence remain checked.",
+  "final_production_log_sha256": "303f7eeeea05d2762b3b9551d6d9ef602514b3e9f91960954765d67752cfd43f",
+  "write_phase_shared_lock": true,
+  "journal_recorded": true,
+  "other_plugins_and_config_preserved": true,
+  "existing_native_shared_site_warnings": 5,
+  "native_warning_boundary": "Existing shared native sites are recorded; this art/ABI correction does not resolve the inherited Fire Siphoner coexistence incident.",
+  "game_started": false,
+  "desktop_controlled": false,
+  "author_game_acceptance": "pending"
+}

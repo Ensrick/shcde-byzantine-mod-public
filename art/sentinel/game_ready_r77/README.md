@@ -25,7 +25,7 @@ methods, plugin files and configuration; retain an exact rollback. No game
 launch or desktop control. Installation and in-game author acceptance are
 separate stages; acceptance remains pending.
 
-The current candidate is 0.1.57 over actual installed 0.1.56, rebuilt against the
+Version 0.1.57 was built over actual installed 0.1.56, rebuilt against the
 complete official SE 2.14 bundle. Nine complete owner-word reads, three low-word
 reads and four byte-owner reads retain their native offset/value semantics.
 The compiled comparison separately reports 818 exact preserved methods,
@@ -53,3 +53,12 @@ BepInEx 5.4.23.5 distribution and rechecks every executable bundle member.
 It does not update dependencies. Whole-install ABI/native-site checks run before
 and after the copy; the write phase holds the shared lock and records its journal.
 The earlier BepInEx 5.4.23.4 build remains an uninstalled checkpoint.
+
+Installed for author review on 2026-10-08 from d270e0d7, DLL SHA-256
+887916911C05929675F862448EAD6A949C80DBCEB742CB777193DE4FA6A9E8EC.
+All 407 staged and 407 installed production checks pass. Whole-install AbiCheck
+passes for 23 assemblies with five existing shared-native-site warnings; those
+warnings and the inherited Fire Siphoner incident remain separate live concerns.
+The install journal and rollback are recorded in install_receipt.json. Chained
+shots, idle, movement/exits, both axe swings, loading/performance and the exact
+installed appearance still need the author's game verdict. Dig/fill is a placeholder.

@@ -90,3 +90,8 @@ R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dens
 
 
 2026-10-08 R76 level chain approved, export/install authorized. R77 full production export/native lifecycle is underway; historical action approvals retained and live acceptance pending.
+
+
+2026-10-08 R76 level chain approved, export/install authorized. R77 full production export/native lifecycle is underway; historical action approvals retained and live acceptance pending.
+
+2026-10-08 R77 installed for review in 0.1.57: all three shooting heights/seven shield banks/eight directions, ready inter-shot hold and original eight-second directional idle, plus approved R72 accelerated melee. Exact-version author acceptance pending; shared dig/fill remains placeholder.

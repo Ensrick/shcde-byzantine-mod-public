@@ -141,3 +141,18 @@ the warnings-as-errors build correctly rejected it before staging. That build
 and log are preserved. The correction uses the checker's existing GetFields,
 MetadataReader and SignatureNames provider, requiring decoded UInt16 signatures
 for both words. The candidate's runtime logic is unchanged by this test repair.
+
+Final delivery self-audit (Sol, 2026-10-08): committed input d270e0d7 produces
+the unchanged current-stack candidate DLL 887916911C05. Builds have zero warnings
+and errors, compiled playback/lifecycle checks pass 130,536 calls, and all 833
+protected method comparisons pass under the narrow compatibility contract.
+The corrected full production preflight passes 407 checks; the installed copy
+passes the same 407 checks. The installed whole-plugin/native-site ABI audit
+passes 23 assemblies, zero broken references, with five existing warnings.
+The approved R77 atlas manifest is 3F0AB43A098A, all 28,504 new crop/mask pairs
+round-trip, and the recorded complete first-bank plus all-pattern/color/facing
+inspection is in visual_review.json. The lock was held through all game writes,
+the prior files/receipt were preserved, all other plugin/config files matched,
+and the journal recorded the install. See install_receipt.json and
+deployment_gate_receipt.json. No game launch/input or author verdict occurred;
+whole-unit and failed live integration acceptance remain open.
