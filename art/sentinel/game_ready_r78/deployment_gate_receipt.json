@@ -1,0 +1,200 @@
+{
+  "status": "INSTALLED_LIVE_QA_PENDING",
+  "sourceCommit": "a37dcd6c88a2afe1173866152df20ea5c165bbfb",
+  "version": "0.1.58",
+  "se": "2.14.1",
+  "normalFreshBuild": true,
+  "promotable": true,
+  "currency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-08T21:07:10.4576567+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "installedSequence": {
+    "dll": "C59FF364BA0C1976CB0CBD25B333486BC48637FAC4359B2E215EC652ED55AB82",
+    "checks": 112056,
+    "failures": 0,
+    "patterns": 7,
+    "heights": 3,
+    "facings": 8,
+    "shots": 2,
+    "liveUnity": false
+  },
+  "stats": {
+    "hp": 17000,
+    "lightMelee": 16,
+    "heavyMelee": 14,
+    "gold": 20,
+    "bow": 1,
+    "leather": 1,
+    "movement": "walk at live Crossbowman base"
+  },
+  "productionChecks": 407,
+  "abi": {
+    "Targets": 23,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "sourceScopes": {
+    "ByzantineUnits": {
+      "baseline": "887916911C05929675F862448EAD6A949C80DBCEB742CB777193DE4FA6A9E8EC",
+      "candidate": "C59FF364BA0C1976CB0CBD25B333486BC48637FAC4359B2E215EC652ED55AB82",
+      "unchanged": 833,
+      "allowed": [
+        "System.Boolean ByzantineUnits.GarrisonEquipmentContract::Matches(System.String,System.Collections.Generic.IDictionary`2<SHCDESE.Interop.eGoods,System.Int32>,System.Int32,System.Boolean)",
+        "System.Void ByzantineUnits.GarrisonReceiptBridge::Handle(System.Object)",
+        "ByzantineUnits.SentinelRangedAnimation",
+        "version diagnostic only: System.Void ByzantineUnits.UnitsPlugin::Awake()",
+        "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+        "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+      ],
+      "selfAudit": "Sol",
+      "liveExecution": false
+    },
+    "ByzantineRosterBalance": {
+      "baseline": "06B5FC29896CC4BF35DCAC4B9CB3ED6F5D54036C59BEAD0400412612F96392CC",
+      "candidate": "754C3A81A1CB714D0352E4E3E4703622011139F28D34F03481704CF127519887",
+      "unchanged": 114,
+      "allowed": [
+        "System.Void ByzantineStats.StatProfile::.cctor()"
+      ],
+      "selfAudit": "Sol",
+      "liveExecution": false
+    },
+    "StrongholdStaticPreview": {
+      "baseline": "644DEAFA504D30C2C2DB8DF60FCF07413F61CCCA4475C132558175CD0AF76C54",
+      "candidate": "D06B1FC4CAB16C5A6BF0AFFF858E447BA620A173CC732F91CCE42959FD373396",
+      "unchanged": 260,
+      "allowed": [
+        "System.Void StrongholdStaticPreview.GarrisonRecruitment::.cctor()"
+      ],
+      "selfAudit": "Sol",
+      "liveExecution": false
+    }
+  },
+  "installerFixtures": {
+    "git_source_guard": {
+      "actualGit": true,
+      "lfAccepted": true,
+      "crlfAccepted": true,
+      "materialChangeRejected": true,
+      "gameWritten": false
+    },
+    "cases": [
+      {
+        "name": "success",
+        "passed": true,
+        "expected_failure": false,
+        "error": null,
+        "game_or_receipt_restore_verified": false
+      },
+      {
+        "name": "failure_copy_1",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_2",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_3",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_4",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_5",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_6",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_post_abi",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected post-write ABI failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_journal",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected journal failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "refuse_running_game",
+        "passed": true,
+        "expected_failure": true,
+        "error": "simulated game running",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "refuse_advanced_owner",
+        "passed": true,
+        "expected_failure": true,
+        "error": "Installed companion advanced",
+        "game_or_receipt_restore_verified": true
+      }
+    ],
+    "actual_transaction": true,
+    "actual_game_written": false,
+    "actual_native_execution": false,
+    "source_sha_normalization": "Git LF text",
+    "source_installer_sha256": "cfa3a49b02a6d44686305aa0c102b711798bc20fdeb6632846e48edceec3d6e2"
+  },
+  "stubbedTransactionBoundaries": [
+    "Git metadata",
+    "process presence",
+    "dependency verification",
+    "production/values/sequence CLI",
+    "ABI CLI"
+  ],
+  "gameStarted": false,
+  "liveAcceptance": "pending author",
+  "protectedFiles": 4273,
+  "protectedPreserved": true,
+  "atlasUnchanged": true,
+  "receipts": {
+    "installation": "install_receipt.json",
+    "dependency": "dependency_install_receipt.json"
+  },
+  "fixtureReceiptSha256": "6d2661050c6ccf1ad1f7dbc439ccaa62344e7294f7ccc774fcf1be6c37c35284"
+}

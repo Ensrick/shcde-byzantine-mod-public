@@ -143,10 +143,13 @@
         "art/sentinel/game_ready_r77/install_receipt.json",
         "art/sentinel/game_ready_r77/source_regression.json",
         "art/sentinel/game_ready_r78/INCIDENT.md",
-        "art/sentinel/game_ready_r78/candidate_receipt.json"
+        "art/sentinel/game_ready_r78/candidate_receipt.json",
+        "art/sentinel/game_ready_r78/install_receipt.json",
+        "art/sentinel/game_ready_r78/deployment_gate_receipt.json",
+        "art/sentinel/game_ready_r78/dependency_install_receipt.json"
       ],
-      "current_parts": "R77/0.1.57 installed/FAILED inter-shot live review. R78 candidate passes112056 calls,407 production checks,25-assembly SE2.14.1 candidate ABI,11 SDK contracts and11 installer rollback fixtures. Author approved SE2.14.1 update and R78 deployment; queued behind cdt-economy install lock/live tests. Preserve source approvals/other units.",
-      "remaining": "Install approved SE2.14.1 and fresh committed R78 after other session restores files/releases shared lock and game is closed. Rebase if actual units source advances. Author inter-shot/cost/combat acceptance and shared dig/fill/whole-unit work remain open.",
+      "current_parts": "R78 INSTALLED0.1.58 from a37dcd6c88a2 against officialSE2.14.1; retained-image inter-shot correction and requested20gold/bow/leather/17000HP/16-14 melee.112056 installed routing calls,407 production checks,compiled values andwhole23-assembly ABI PASS;4273 protected files/atlas retained. Source approvals credited; author live QA pending.",
+      "remaining": "Author review of corrected0.1.58 inter-shot/native attack lifecycle, recruitment/payment/equipment and stronger combat stats. Shared dig/fill and whole-unit live acceptance remain open; existing dig/fill stationary placeholders retained.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -204,7 +207,7 @@
           "title": "Combat, speed and equipment cost",
           "status": "open",
           "required": true,
-          "evidence": "Author requests20gold+bow+leather/slightly stronger Sentinel. Actual compiled candidate17000HP (from15000),16/14 light/heavy melee (from14/12),20gold (from60)+bow+leather and receipt rejection cases PASS. Crossbowman WALK and all other profiles/native payment/save/wound logic preserved. Candidate not installed: author approved SE2.14.1/R78 deployment; shared test lock release/update/fresh build pending; author live acceptance OPEN.",
+          "evidence": "INSTALLED R78/0.1.58 againstSE2.14.1:20gold+bow+leather,17000HP(from15000),16/14 light/heavy melee(from14/12), roster0.1.4 andGarrison0.5.5. Actual compiled installed offer/profile/equipment/payment-receipt rejection checks PASS; Crossbowman WALK andother profiles/native payment/save/wound algorithms preserved. Six files,exact rollback receipt andwhole23-assembly ABI PASS. Author native recruitment/combat acceptance OPEN.",
           "acceptance": "Accept the agreed role/matchups, speed and paid gold/equipment; stock carrier stats remain native."
         },
         {
@@ -239,7 +242,7 @@
           "title": "Shooting stance recovery and directional idle",
           "status": "open",
           "required": true,
-          "evidence": "R76 source approval retained. R77/0.1.57 FAILED author inter-shot flash review. Expanded actual baseline RED11424/112056; R78 candidate zero failures, raw/effective AI paint diagnostics, same407 production checks and preserved motion/atlas.25-assembly SE2.14.1 candidate ABI +11 SDK contracts and11 isolated installer/rollback cases PASS. No live installation or Unity execution; exact-version author acceptance OPEN.",
+          "evidence": "R76 source approval retained;R77/0.1.57 FAILED author inter-shot flash review. R78 INSTALLED0.1.58 froma37dcd6c88a2:baseline RED11424/112056,candidate+installed0failures,raw/effective AI diagnostics and407 production checks;same atlas/native timing/walking/audio. Whole23-assembly ABI PASS,11 real filesystem rollback fixtures plusrealGit LF/CRLF/material-source guard. Game/Unity not launched;exact installed author acceptance OPEN.",
           "acceptance": "Chain native-timed level/up/down shots from existing archery stance without per-shot stepping or relaxed-idle reset; retain correct facing, natural retrieval/draw/release, seven shields/eight directions, combat-entry/exit lifecycle fallbacks and exact-version author in-game acceptance. Relaxed/alert idle remain separate non-shooting actions."
         }
       ]

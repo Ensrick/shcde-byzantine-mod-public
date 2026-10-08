@@ -2,7 +2,7 @@
   "date": "2026-10-08",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R77/0.1.57 FAILED inter-shot review. R78 retained-image correction and20gold/bow/leather/17000HP/16-14 melee pass compiled/candidate/rollback gates. Author approved official SE2.14.1 update and R78 installation2026-10-08; queued behind cdt-economy shared lock/live tests. Fresh current build/promotion and author live acceptance remain pending. Existing source approvals retained.",
+  "current_candidate_note": "R78 INSTALLED0.1.58 from a37dcd6c88a2 against officialSE2.14.1: retained native draw/aim/release/wait images,20gold+bow+leather,17000HP and16/14 melee. Actual installed112056 routing calls/407 production/compiled values and23-assembly ABI PASS.4273 protected files/whole atlas preserved. Real Git LF/CRLF/material-change guard and11 transaction rollback fixtures pass. Game not launched; author inter-shot/cost/combat acceptance OPEN. R77 failed review remains historical; source approvals retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -2291,5 +2291,7 @@
     "game_started": false
   },
   "r78_incident": "game_ready_r78/INCIDENT.md",
-  "r78_candidate_receipt": "game_ready_r78/candidate_receipt.json"
+  "r78_candidate_receipt": "game_ready_r78/candidate_receipt.json",
+  "current_runtime_installation": "game_ready_r78/install_receipt.json",
+  "current_runtime_gate": "game_ready_r78/deployment_gate_receipt.json"
 }

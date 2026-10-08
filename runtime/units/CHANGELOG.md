@@ -688,3 +688,10 @@ part of every install from now on.
 ##0.1.58 Sentinel R78
 
 Correct native retained-image draw/aim/release/decision handoffs. Preserve approved animations/native timing/walking/audio/atlas. Sentinel paid contract20gold/bow/leather; companion recipe17000HP and16/14 melee. Author live acceptance pending.
+
+
+##0.1.58 Sentinel R78
+
+Correct native retained-image draw/aim/release/decision handoffs. Preserve approved animations/native timing/walking/audio/atlas. Sentinel paid contract20gold/bow/leather; companion recipe17000HP and16/14 melee. Author live acceptance pending.
+
+Installed2026-10-08:0.1.58 froma37dcd6c88a2 onofficialSE2.14.1;112056 installed routing/407 production/compiled values andwhole23-assembly ABI pass.20gold/bow/leather,17000HP,16/14melee;4273 protected files/atlas preserved. Exact rollback andreceipt recorded;no game launch,liveauthor QA remainsopen.
