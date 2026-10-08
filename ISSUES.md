@@ -523,3 +523,8 @@ Sources for this ledger: [current installed status](CURRENT_STATUS.md), [design]
 | ID | Issue | State and acceptance |
 | --- | --- | --- |
 | L-00 | Landscape companion: Mediterranean terrain and mixed placement palettes | **open —0.4.2 INSTALLED for tree correction2026-10-07, not accepted.** Source6bf5088; companion receipt runtime/out/tree-repair-r5-installed.json. Author partly confirms0.4.1 ground, tree placement FAILED; that evidence frozen. Native-slot mismatch corrected in create/delete/growth; tree production RED11/10 vs GREEN21/0, native3, SE12,14 committed-export suites plus22 native ground cases pass. All2814 installed hashes verified,2812 art/data exact, other plugins unchanged; prior0.4.1 backed up. No game launch. New-tree/mixed/save/growth/deletion/rotation verification and L-18/L-20..L-25 remain open. ../shcde-landscape-themes/docs/engineering/L18_TREE_041_FAILURE_REVIEW.md |
+## Medium goods integration follow-up (2026-10-08)
+
+| ID | Requirement | State | Evidence / next verification |
+| --- | --- | --- | --- |
+| ARM-GOODS-01 / GitHub58 | Medium armor score entries, independent scenario/skirmish goods restrictions and complete new-good surface audit; parent S-ARMOR | OPEN / PROPOSED0.1.0 | `runtime/economy/goods-integration/README.md`, `QA.md`, committed candidate/checks/guarded stage pipeline. Native-style map trade switch, saved rules, direct trade enforcement and actual Medium event/result counters proposed.90 offline assertions; native worker/GUI boundaries simulated. Native aggregate scoring/history, frontend skirmish overrides, starting goods, objectives, AI/auto-trade/multiplayer and author in-game acceptance remain open. [Public issue58](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/58). |
