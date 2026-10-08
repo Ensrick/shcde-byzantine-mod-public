@@ -1,0 +1,933 @@
+{
+ "scene_sha256": "6c2aeae05f96db720bd9d55bde15188c55b7fc7909d8ade36a77700b763fb54d",
+ "action": "IbVictoryR7_Sword_Raises_Banner_Wave",
+ "sample_count": 181,
+ "peaks": [
+  {
+   "sword_frame": 101.0,
+   "standard_frame": 101.0,
+   "offset_frames": 0.0,
+   "standard_tilt_degrees": 13.744132680949138
+  },
+  {
+   "sword_frame": 133.0,
+   "standard_frame": 133.0,
+   "offset_frames": 0.0,
+   "standard_tilt_degrees": 13.744132680949138
+  }
+ ],
+ "checks": {
+  "both_raises_together": true,
+  "standard_more_vigorous": true
+ },
+ "result": "PASS",
+ "criteria": "Each pump has sword/standard maxima within2 frames; at least11deg standard tilt. Style-specific diagnostics, not ROM.",
+ "rows": [
+  {
+   "frame": 85.0,
+   "right_wrist_z": 0.8833613991737366,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 85.5,
+   "right_wrist_z": 0.89635169506073,
+   "standard_tilt_degrees": 0.01978234059262607
+  },
+  {
+   "frame": 86.0,
+   "right_wrist_z": 0.9136132001876831,
+   "standard_tilt_degrees": 0.027976454840372228
+  },
+  {
+   "frame": 86.5,
+   "right_wrist_z": 0.9370257258415222,
+   "standard_tilt_degrees": 0.12354069976706185
+  },
+  {
+   "frame": 87.0,
+   "right_wrist_z": 0.9635192155838013,
+   "standard_tilt_degrees": 0.21579998690911154
+  },
+  {
+   "frame": 87.5,
+   "right_wrist_z": 1.0016313791275024,
+   "standard_tilt_degrees": 0.530080042509847
+  },
+  {
+   "frame": 88.0,
+   "right_wrist_z": 1.0419197082519531,
+   "standard_tilt_degrees": 0.8444147396239425
+  },
+  {
+   "frame": 88.5,
+   "right_wrist_z": 1.0898185968399048,
+   "standard_tilt_degrees": 1.5168480907113144
+  },
+  {
+   "frame": 89.0,
+   "right_wrist_z": 1.1386792659759521,
+   "standard_tilt_degrees": 2.189368900236574
+  },
+  {
+   "frame": 89.5,
+   "right_wrist_z": 1.1869287490844727,
+   "standard_tilt_degrees": 3.1867803575164784
+  },
+  {
+   "frame": 90.0,
+   "right_wrist_z": 1.2363356351852417,
+   "standard_tilt_degrees": 4.184181569512628
+  },
+  {
+   "frame": 90.5,
+   "right_wrist_z": 1.2791094779968262,
+   "standard_tilt_degrees": 5.373047284652809
+  },
+  {
+   "frame": 91.0,
+   "right_wrist_z": 1.3254214525222778,
+   "standard_tilt_degrees": 6.561901473848765
+  },
+  {
+   "frame": 91.5,
+   "right_wrist_z": 1.3569424152374268,
+   "standard_tilt_degrees": 7.61171990541312
+  },
+  {
+   "frame": 92.0,
+   "right_wrist_z": 1.3912837505340576,
+   "standard_tilt_degrees": 8.661521688391373
+  },
+  {
+   "frame": 92.5,
+   "right_wrist_z": 1.4164756536483765,
+   "standard_tilt_degrees": 9.59140584011171
+  },
+  {
+   "frame": 93.0,
+   "right_wrist_z": 1.4432120323181152,
+   "standard_tilt_degrees": 10.521266939943601
+  },
+  {
+   "frame": 93.5,
+   "right_wrist_z": 1.456238865852356,
+   "standard_tilt_degrees": 11.026980122506869
+  },
+  {
+   "frame": 94.0,
+   "right_wrist_z": 1.4695335626602173,
+   "standard_tilt_degrees": 11.532576338080599
+  },
+  {
+   "frame": 94.5,
+   "right_wrist_z": 1.4797507524490356,
+   "standard_tilt_degrees": 11.94294434869872
+  },
+  {
+   "frame": 95.0,
+   "right_wrist_z": 1.4900591373443604,
+   "standard_tilt_degrees": 12.353200514969183
+  },
+  {
+   "frame": 95.5,
+   "right_wrist_z": 1.4977951049804688,
+   "standard_tilt_degrees": 12.671911655793965
+  },
+  {
+   "frame": 96.0,
+   "right_wrist_z": 1.5055383443832397,
+   "standard_tilt_degrees": 12.990569862652677
+  },
+  {
+   "frame": 96.5,
+   "right_wrist_z": 1.5095939636230469,
+   "standard_tilt_degrees": 13.16046740316216
+  },
+  {
+   "frame": 97.0,
+   "right_wrist_z": 1.5136358737945557,
+   "standard_tilt_degrees": 13.330326523857561
+  },
+  {
+   "frame": 97.5,
+   "right_wrist_z": 1.516617774963379,
+   "standard_tilt_degrees": 13.45655866500315
+  },
+  {
+   "frame": 98.0,
+   "right_wrist_z": 1.5195865631103516,
+   "standard_tilt_degrees": 13.582773730675816
+  },
+  {
+   "frame": 98.5,
+   "right_wrist_z": 1.520861268043518,
+   "standard_tilt_degrees": 13.637096786465868
+  },
+  {
+   "frame": 99.0,
+   "right_wrist_z": 1.5221303701400757,
+   "standard_tilt_degrees": 13.691409596972163
+  },
+  {
+   "frame": 99.5,
+   "right_wrist_z": 1.522621750831604,
+   "standard_tilt_degrees": 13.712415843764537
+  },
+  {
+   "frame": 100.0,
+   "right_wrist_z": 1.5231118202209473,
+   "standard_tilt_degrees": 13.733419529235972
+  },
+  {
+   "frame": 100.5,
+   "right_wrist_z": 1.523236870765686,
+   "standard_tilt_degrees": 13.738784642829017
+  },
+  {
+   "frame": 101.0,
+   "right_wrist_z": 1.5233614444732666,
+   "standard_tilt_degrees": 13.744132680949138
+  },
+  {
+   "frame": 101.5,
+   "right_wrist_z": 1.5211563110351562,
+   "standard_tilt_degrees": 13.64985131096722
+  },
+  {
+   "frame": 102.0,
+   "right_wrist_z": 1.5189483165740967,
+   "standard_tilt_degrees": 13.555583601363642
+  },
+  {
+   "frame": 102.5,
+   "right_wrist_z": 1.5148918628692627,
+   "standard_tilt_degrees": 13.38388459846057
+  },
+  {
+   "frame": 103.0,
+   "right_wrist_z": 1.5108323097229004,
+   "standard_tilt_degrees": 13.21219157197302
+  },
+  {
+   "frame": 103.5,
+   "right_wrist_z": 1.503844976425171,
+   "standard_tilt_degrees": 12.921950367156144
+  },
+  {
+   "frame": 104.0,
+   "right_wrist_z": 1.4968701601028442,
+   "standard_tilt_degrees": 12.631698917055514
+  },
+  {
+   "frame": 104.5,
+   "right_wrist_z": 1.4880993366241455,
+   "standard_tilt_degrees": 12.277370047256408
+  },
+  {
+   "frame": 105.0,
+   "right_wrist_z": 1.4793875217437744,
+   "standard_tilt_degrees": 11.923058252930229
+  },
+  {
+   "frame": 105.5,
+   "right_wrist_z": 1.4688278436660767,
+   "standard_tilt_degrees": 11.511221751640555
+  },
+  {
+   "frame": 106.0,
+   "right_wrist_z": 1.4584053754806519,
+   "standard_tilt_degrees": 11.099396349408282
+  },
+  {
+   "frame": 106.5,
+   "right_wrist_z": 1.446404218673706,
+   "standard_tilt_degrees": 10.650576081310282
+  },
+  {
+   "frame": 107.0,
+   "right_wrist_z": 1.4346375465393066,
+   "standard_tilt_degrees": 10.201779718874377
+  },
+  {
+   "frame": 107.5,
+   "right_wrist_z": 1.4216299057006836,
+   "standard_tilt_degrees": 9.737870709126172
+  },
+  {
+   "frame": 108.0,
+   "right_wrist_z": 1.4089487791061401,
+   "standard_tilt_degrees": 9.273960845604321
+  },
+  {
+   "frame": 108.5,
+   "right_wrist_z": 1.3950397968292236,
+   "standard_tilt_degrees": 8.803325807070946
+  },
+  {
+   "frame": 109.0,
+   "right_wrist_z": 1.3815429210662842,
+   "standard_tilt_degrees": 8.332722358162481
+  },
+  {
+   "frame": 109.5,
+   "right_wrist_z": 1.3672137260437012,
+   "standard_tilt_degrees": 7.87462071675608
+  },
+  {
+   "frame": 110.0,
+   "right_wrist_z": 1.3533403873443604,
+   "standard_tilt_degrees": 7.416508830065924
+  },
+  {
+   "frame": 110.5,
+   "right_wrist_z": 1.3388326168060303,
+   "standard_tilt_degrees": 6.9797715934964994
+  },
+  {
+   "frame": 111.0,
+   "right_wrist_z": 1.3247860670089722,
+   "standard_tilt_degrees": 6.543047163531769
+  },
+  {
+   "frame": 111.5,
+   "right_wrist_z": 1.3103238344192505,
+   "standard_tilt_degrees": 6.134434084643518
+  },
+  {
+   "frame": 112.0,
+   "right_wrist_z": 1.2962894439697266,
+   "standard_tilt_degrees": 5.725841496322777
+  },
+  {
+   "frame": 112.5,
+   "right_wrist_z": 1.282600998878479,
+   "standard_tilt_degrees": 5.3632276070604465
+  },
+  {
+   "frame": 113.0,
+   "right_wrist_z": 1.2692493200302124,
+   "standard_tilt_degrees": 5.000651710725373
+  },
+  {
+   "frame": 113.5,
+   "right_wrist_z": 1.2561200857162476,
+   "standard_tilt_degrees": 4.675123614222096
+  },
+  {
+   "frame": 114.0,
+   "right_wrist_z": 1.243247628211975,
+   "standard_tilt_degrees": 4.349606189889397
+  },
+  {
+   "frame": 114.5,
+   "right_wrist_z": 1.231782078742981,
+   "standard_tilt_degrees": 4.083078121210337
+  },
+  {
+   "frame": 115.0,
+   "right_wrist_z": 1.2204716205596924,
+   "standard_tilt_degrees": 3.8165440761157523
+  },
+  {
+   "frame": 115.5,
+   "right_wrist_z": 1.2104328870773315,
+   "standard_tilt_degrees": 3.597007282039556
+  },
+  {
+   "frame": 116.0,
+   "right_wrist_z": 1.2004863023757935,
+   "standard_tilt_degrees": 3.3774800929168807
+  },
+  {
+   "frame": 116.5,
+   "right_wrist_z": 1.1926788091659546,
+   "standard_tilt_degrees": 3.2157066355383055
+  },
+  {
+   "frame": 117.0,
+   "right_wrist_z": 1.1849137544631958,
+   "standard_tilt_degrees": 3.0539630602373493
+  },
+  {
+   "frame": 117.5,
+   "right_wrist_z": 1.1800580024719238,
+   "standard_tilt_degrees": 2.957308412962264
+  },
+  {
+   "frame": 118.0,
+   "right_wrist_z": 1.1752153635025024,
+   "standard_tilt_degrees": 2.8606759638019814
+  },
+  {
+   "frame": 118.5,
+   "right_wrist_z": 1.172702670097351,
+   "standard_tilt_degrees": 2.81188109237141
+  },
+  {
+   "frame": 119.0,
+   "right_wrist_z": 1.1701933145523071,
+   "standard_tilt_degrees": 2.763075548770261
+  },
+  {
+   "frame": 119.5,
+   "right_wrist_z": 1.1728695631027222,
+   "standard_tilt_degrees": 2.815151045436554
+  },
+  {
+   "frame": 120.0,
+   "right_wrist_z": 1.1755505800247192,
+   "standard_tilt_degrees": 2.8672374277168364
+  },
+  {
+   "frame": 120.5,
+   "right_wrist_z": 1.1817115545272827,
+   "standard_tilt_degrees": 2.9909428257563455
+  },
+  {
+   "frame": 121.0,
+   "right_wrist_z": 1.1878952980041504,
+   "standard_tilt_degrees": 3.1146418204935076
+  },
+  {
+   "frame": 121.5,
+   "right_wrist_z": 1.1980557441711426,
+   "standard_tilt_degrees": 3.3302546708915313
+  },
+  {
+   "frame": 122.0,
+   "right_wrist_z": 1.2082955837249756,
+   "standard_tilt_degrees": 3.545857062562389
+  },
+  {
+   "frame": 122.5,
+   "right_wrist_z": 1.2228673696517944,
+   "standard_tilt_degrees": 3.8808554297933
+  },
+  {
+   "frame": 123.0,
+   "right_wrist_z": 1.2376714944839478,
+   "standard_tilt_degrees": 4.215843338297045
+  },
+  {
+   "frame": 123.5,
+   "right_wrist_z": 1.2551298141479492,
+   "standard_tilt_degrees": 4.657870983265467
+  },
+  {
+   "frame": 124.0,
+   "right_wrist_z": 1.273058533668518,
+   "standard_tilt_degrees": 5.099849963136053
+  },
+  {
+   "frame": 124.5,
+   "right_wrist_z": 1.2924199104309082,
+   "standard_tilt_degrees": 5.642502516278043
+  },
+  {
+   "frame": 125.0,
+   "right_wrist_z": 1.3125388622283936,
+   "standard_tilt_degrees": 6.185166595364257
+  },
+  {
+   "frame": 125.5,
+   "right_wrist_z": 1.3328094482421875,
+   "standard_tilt_degrees": 6.8119538455892865
+  },
+  {
+   "frame": 126.0,
+   "right_wrist_z": 1.354044795036316,
+   "standard_tilt_degrees": 7.438725727888683
+  },
+  {
+   "frame": 126.5,
+   "right_wrist_z": 1.3740016222000122,
+   "standard_tilt_degrees": 8.11212773853858
+  },
+  {
+   "frame": 127.0,
+   "right_wrist_z": 1.3949099779129028,
+   "standard_tilt_degrees": 8.785545970887757
+  },
+  {
+   "frame": 127.5,
+   "right_wrist_z": 1.4132561683654785,
+   "standard_tilt_degrees": 9.450950683793215
+  },
+  {
+   "frame": 128.0,
+   "right_wrist_z": 1.432322382926941,
+   "standard_tilt_degrees": 10.11637417971889
+  },
+  {
+   "frame": 128.5,
+   "right_wrist_z": 1.4482808113098145,
+   "standard_tilt_degrees": 10.729227417150272
+  },
+  {
+   "frame": 129.0,
+   "right_wrist_z": 1.464665174484253,
+   "standard_tilt_degrees": 11.342081508355298
+  },
+  {
+   "frame": 129.5,
+   "right_wrist_z": 1.4777038097381592,
+   "standard_tilt_degrees": 11.865197159150112
+  },
+  {
+   "frame": 130.0,
+   "right_wrist_z": 1.4909225702285767,
+   "standard_tilt_degrees": 12.388317932586803
+  },
+  {
+   "frame": 130.5,
+   "right_wrist_z": 1.4998115301132202,
+   "standard_tilt_degrees": 12.756200459020153
+  },
+  {
+   "frame": 131.0,
+   "right_wrist_z": 1.5087321996688843,
+   "standard_tilt_degrees": 13.124059079791406
+  },
+  {
+   "frame": 131.5,
+   "right_wrist_z": 1.5137758255004883,
+   "standard_tilt_degrees": 13.336990227166554
+  },
+  {
+   "frame": 132.0,
+   "right_wrist_z": 1.5188153982162476,
+   "standard_tilt_degrees": 13.549900030200545
+  },
+  {
+   "frame": 132.5,
+   "right_wrist_z": 1.5210896730422974,
+   "standard_tilt_degrees": 13.647029589066358
+  },
+  {
+   "frame": 133.0,
+   "right_wrist_z": 1.5233614444732666,
+   "standard_tilt_degrees": 13.744132680949138
+  },
+  {
+   "frame": 133.5,
+   "right_wrist_z": 1.5229343175888062,
+   "standard_tilt_degrees": 13.725836311709966
+  },
+  {
+   "frame": 134.0,
+   "right_wrist_z": 1.5225071907043457,
+   "standard_tilt_degrees": 13.70753140473433
+  },
+  {
+   "frame": 134.5,
+   "right_wrist_z": 1.5218840837478638,
+   "standard_tilt_degrees": 13.6808441480998
+  },
+  {
+   "frame": 135.0,
+   "right_wrist_z": 1.521260142326355,
+   "standard_tilt_degrees": 13.654163721654436
+  },
+  {
+   "frame": 135.5,
+   "right_wrist_z": 1.5199549198150635,
+   "standard_tilt_degrees": 13.598484019540493
+  },
+  {
+   "frame": 136.0,
+   "right_wrist_z": 1.51864755153656,
+   "standard_tilt_degrees": 13.542784680632685
+  },
+  {
+   "frame": 136.5,
+   "right_wrist_z": 1.5169789791107178,
+   "standard_tilt_degrees": 13.471886463274306
+  },
+  {
+   "frame": 137.0,
+   "right_wrist_z": 1.5153071880340576,
+   "standard_tilt_degrees": 13.401002760067914
+  },
+  {
+   "frame": 137.5,
+   "right_wrist_z": 1.5130962133407593,
+   "standard_tilt_degrees": 13.307630659019255
+  },
+  {
+   "frame": 138.0,
+   "right_wrist_z": 1.5108811855316162,
+   "standard_tilt_degrees": 13.214267949480703
+  },
+  {
+   "frame": 138.5,
+   "right_wrist_z": 1.5081701278686523,
+   "standard_tilt_degrees": 13.100695563961732
+  },
+  {
+   "frame": 139.0,
+   "right_wrist_z": 1.505455732345581,
+   "standard_tilt_degrees": 12.987135985047454
+  },
+  {
+   "frame": 139.5,
+   "right_wrist_z": 1.5023090839385986,
+   "standard_tilt_degrees": 12.856577772836307
+  },
+  {
+   "frame": 140.0,
+   "right_wrist_z": 1.4991607666015625,
+   "standard_tilt_degrees": 12.726035782324438
+  },
+  {
+   "frame": 140.5,
+   "right_wrist_z": 1.495404601097107,
+   "standard_tilt_degrees": 12.571997941067725
+  },
+  {
+   "frame": 141.0,
+   "right_wrist_z": 1.4916502237319946,
+   "standard_tilt_degrees": 12.417970345094767
+  },
+  {
+   "frame": 141.5,
+   "right_wrist_z": 1.4875165224075317,
+   "standard_tilt_degrees": 12.250713526473142
+  },
+  {
+   "frame": 142.0,
+   "right_wrist_z": 1.4833894968032837,
+   "standard_tilt_degrees": 12.083478052192671
+  },
+  {
+   "frame": 142.5,
+   "right_wrist_z": 1.4785627126693726,
+   "standard_tilt_degrees": 11.891245793097248
+  },
+  {
+   "frame": 143.0,
+   "right_wrist_z": 1.4737533330917358,
+   "standard_tilt_degrees": 11.699016949096409
+  },
+  {
+   "frame": 143.5,
+   "right_wrist_z": 1.4685487747192383,
+   "standard_tilt_degrees": 11.495364613708723
+  },
+  {
+   "frame": 144.0,
+   "right_wrist_z": 1.4633721113204956,
+   "standard_tilt_degrees": 11.291717400962916
+  },
+  {
+   "frame": 144.5,
+   "right_wrist_z": 1.4574779272079468,
+   "standard_tilt_degrees": 11.065675705475929
+  },
+  {
+   "frame": 145.0,
+   "right_wrist_z": 1.4516290426254272,
+   "standard_tilt_degrees": 10.839648524140928
+  },
+  {
+   "frame": 145.5,
+   "right_wrist_z": 1.4453186988830566,
+   "standard_tilt_degrees": 10.603001252420205
+  },
+  {
+   "frame": 146.0,
+   "right_wrist_z": 1.439070463180542,
+   "standard_tilt_degrees": 10.366348004283957
+  },
+  {
+   "frame": 146.5,
+   "right_wrist_z": 1.4321497678756714,
+   "standard_tilt_degrees": 10.113165698356278
+  },
+  {
+   "frame": 147.0,
+   "right_wrist_z": 1.4253147840499878,
+   "standard_tilt_degrees": 9.859993637712353
+  },
+  {
+   "frame": 147.5,
+   "right_wrist_z": 1.4178940057754517,
+   "standard_tilt_degrees": 9.595811312126369
+  },
+  {
+   "frame": 148.0,
+   "right_wrist_z": 1.4105817079544067,
+   "standard_tilt_degrees": 9.331634962955908
+  },
+  {
+   "frame": 148.5,
+   "right_wrist_z": 1.402675747871399,
+   "standard_tilt_degrees": 9.058484598989697
+  },
+  {
+   "frame": 149.0,
+   "right_wrist_z": 1.3949031829833984,
+   "standard_tilt_degrees": 8.785322282192439
+  },
+  {
+   "frame": 149.5,
+   "right_wrist_z": 1.386345386505127,
+   "standard_tilt_degrees": 8.499209072955189
+  },
+  {
+   "frame": 150.0,
+   "right_wrist_z": 1.3779523372650146,
+   "standard_tilt_degrees": 8.213101840133463
+  },
+  {
+   "frame": 150.5,
+   "right_wrist_z": 1.3690751791000366,
+   "standard_tilt_degrees": 7.926671027099809
+  },
+  {
+   "frame": 151.0,
+   "right_wrist_z": 1.3603798151016235,
+   "standard_tilt_degrees": 7.640207770667597
+  },
+  {
+   "frame": 151.5,
+   "right_wrist_z": 1.3506041765213013,
+   "standard_tilt_degrees": 7.337005428126976
+  },
+  {
+   "frame": 152.0,
+   "right_wrist_z": 1.3410474061965942,
+   "standard_tilt_degrees": 7.033775337942852
+  },
+  {
+   "frame": 152.5,
+   "right_wrist_z": 1.3311927318572998,
+   "standard_tilt_degrees": 6.740725217829809
+  },
+  {
+   "frame": 153.0,
+   "right_wrist_z": 1.321554183959961,
+   "standard_tilt_degrees": 6.447649057620555
+  },
+  {
+   "frame": 153.5,
+   "right_wrist_z": 1.3104901313781738,
+   "standard_tilt_degrees": 6.133954690741147
+  },
+  {
+   "frame": 154.0,
+   "right_wrist_z": 1.2996820211410522,
+   "standard_tilt_degrees": 5.820259470088095
+  },
+  {
+   "frame": 154.5,
+   "right_wrist_z": 1.2886886596679688,
+   "standard_tilt_degrees": 5.52407087805143
+  },
+  {
+   "frame": 155.0,
+   "right_wrist_z": 1.2779195308685303,
+   "standard_tilt_degrees": 5.227834474690576
+  },
+  {
+   "frame": 155.5,
+   "right_wrist_z": 1.2659238576889038,
+   "standard_tilt_degrees": 4.922587344267182
+  },
+  {
+   "frame": 156.0,
+   "right_wrist_z": 1.2541593313217163,
+   "standard_tilt_degrees": 4.617279595914905
+  },
+  {
+   "frame": 156.5,
+   "right_wrist_z": 1.2421047687530518,
+   "standard_tilt_degrees": 4.32902426859921
+  },
+  {
+   "frame": 157.0,
+   "right_wrist_z": 1.2302316427230835,
+   "standard_tilt_degrees": 4.040699358731347
+  },
+  {
+   "frame": 157.5,
+   "right_wrist_z": 1.2176746129989624,
+   "standard_tilt_degrees": 3.7603606475505202
+  },
+  {
+   "frame": 158.0,
+   "right_wrist_z": 1.2052592039108276,
+   "standard_tilt_degrees": 3.4799218314096705
+  },
+  {
+   "frame": 158.5,
+   "right_wrist_z": 1.192467212677002,
+   "standard_tilt_degrees": 3.215280602488826
+  },
+  {
+   "frame": 159.0,
+   "right_wrist_z": 1.17976975440979,
+   "standard_tilt_degrees": 2.9506816353634706
+  },
+  {
+   "frame": 159.5,
+   "right_wrist_z": 1.1668455600738525,
+   "standard_tilt_degrees": 2.7051563983821993
+  },
+  {
+   "frame": 160.0,
+   "right_wrist_z": 1.1539790630340576,
+   "standard_tilt_degrees": 2.4595722510193365
+  },
+  {
+   "frame": 160.5,
+   "right_wrist_z": 1.1408371925354004,
+   "standard_tilt_degrees": 2.2326554375449414
+  },
+  {
+   "frame": 161.0,
+   "right_wrist_z": 1.127733588218689,
+   "standard_tilt_degrees": 2.0056453492996935
+  },
+  {
+   "frame": 161.5,
+   "right_wrist_z": 1.1146291494369507,
+   "standard_tilt_degrees": 1.8023313217193355
+  },
+  {
+   "frame": 162.0,
+   "right_wrist_z": 1.101560115814209,
+   "standard_tilt_degrees": 1.5989987245621717
+  },
+  {
+   "frame": 162.5,
+   "right_wrist_z": 1.0886203050613403,
+   "standard_tilt_degrees": 1.4209264081115363
+  },
+  {
+   "frame": 163.0,
+   "right_wrist_z": 1.0757296085357666,
+   "standard_tilt_degrees": 1.242853024443843
+  },
+  {
+   "frame": 163.5,
+   "right_wrist_z": 1.0627551078796387,
+   "standard_tilt_degrees": 1.0869654825825263
+  },
+  {
+   "frame": 164.0,
+   "right_wrist_z": 1.049861192703247,
+   "standard_tilt_degrees": 0.9310420822280672
+  },
+  {
+   "frame": 164.5,
+   "right_wrist_z": 1.0377577543258667,
+   "standard_tilt_degrees": 0.8062432135911214
+  },
+  {
+   "frame": 165.0,
+   "right_wrist_z": 1.025769829750061,
+   "standard_tilt_degrees": 0.681275191050512
+  },
+  {
+   "frame": 165.5,
+   "right_wrist_z": 1.0136799812316895,
+   "standard_tilt_degrees": 0.5760728821942732
+  },
+  {
+   "frame": 166.0,
+   "right_wrist_z": 1.0017675161361694,
+   "standard_tilt_degrees": 0.4710537077851555
+  },
+  {
+   "frame": 166.5,
+   "right_wrist_z": 0.9908342957496643,
+   "standard_tilt_degrees": 0.3926690161270611
+  },
+  {
+   "frame": 167.0,
+   "right_wrist_z": 0.9801185727119446,
+   "standard_tilt_degrees": 0.3146577970783489
+  },
+  {
+   "frame": 167.5,
+   "right_wrist_z": 0.9696658849716187,
+   "standard_tilt_degrees": 0.2548778470282817
+  },
+  {
+   "frame": 168.0,
+   "right_wrist_z": 0.9595007300376892,
+   "standard_tilt_degrees": 0.19483356065320703
+  },
+  {
+   "frame": 168.5,
+   "right_wrist_z": 0.9501084685325623,
+   "standard_tilt_degrees": 0.15323339971895844
+  },
+  {
+   "frame": 169.0,
+   "right_wrist_z": 0.9410507678985596,
+   "standard_tilt_degrees": 0.11190583270170214
+  },
+  {
+   "frame": 169.5,
+   "right_wrist_z": 0.9328832030296326,
+   "standard_tilt_degrees": 0.08622923062092014
+  },
+  {
+   "frame": 170.0,
+   "right_wrist_z": 0.925079345703125,
+   "standard_tilt_degrees": 0.05934702678045817
+  },
+  {
+   "frame": 170.5,
+   "right_wrist_z": 0.9176400899887085,
+   "standard_tilt_degrees": 0.03956468118525214
+  },
+  {
+   "frame": 171.0,
+   "right_wrist_z": 0.9106372594833374,
+   "standard_tilt_degrees": 0.027976454840372228
+  },
+  {
+   "frame": 171.5,
+   "right_wrist_z": 0.9053196310997009,
+   "standard_tilt_degrees": 0.01978234059262607
+  },
+  {
+   "frame": 172.0,
+   "right_wrist_z": 0.9003381729125977,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 172.5,
+   "right_wrist_z": 0.8953354358673096,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 173.0,
+   "right_wrist_z": 0.890771210193634,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 173.5,
+   "right_wrist_z": 0.8888775706291199,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 174.0,
+   "right_wrist_z": 0.8870828151702881,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 174.5,
+   "right_wrist_z": 0.8851510286331177,
+   "standard_tilt_degrees": 0.0
+  },
+  {
+   "frame": 175.0,
+   "right_wrist_z": 0.8833613991737366,
+   "standard_tilt_degrees": 0.0
+  }
+ ],
+ "author_review": "pending"
+}

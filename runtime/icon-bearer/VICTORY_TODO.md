@@ -33,3 +33,7 @@ this explicitly missing required action; approval of attacks is preserved.
 ## Victory review, 2026-10-07
 
 The author requested two sword raises with a little banner waving. A complete current-outfit native-cloth R5 candidate is PROPOSED for author 3D review: [review](../../art/icon_bearer/review/victory_r1/README.md), [current](../../art/icon_bearer/review/victory_r1/CURRENT.json). Exact palms/fingers/feet/geometry and approved team treatment are preserved; the small sewn shoulder-edge garment contact is disclosed. No sprite bank, developer playback or installation is added in this round. The absence facts above describe the installed baseline. I-11 remains OPEN.
+
+## Vigorous synchronized victory review, 2026-10-07
+
+More vigorous synchronized sword/banner R7 is PROPOSED for 3D review: [review](../../art/icon_bearer/review/victory_r6/README.md), [current](../../art/icon_bearer/review/victory_r6/CURRENT.json). R5/R6 peak timing fails the saved-action regression; R7 passes. No sprite bank, developer playback or installation added. The absence facts above still describe the installed baseline. I-11 remains OPEN.

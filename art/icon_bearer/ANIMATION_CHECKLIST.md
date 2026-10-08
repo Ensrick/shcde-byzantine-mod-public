@@ -30,3 +30,7 @@ these 3D approvals yet.
 ## Victory review, 2026-10-07
 
 Two sword raises and gentle standard waves are PROPOSED in 3D (R5); [review](review/victory_r1/README.md), [current](review/victory_r1/CURRENT.json). This is not author approval or installed Cheer. The earlier source-approval/export statements above are historical; current installation is recorded in runtime/units/installed.json and runtime/icon-bearer/installed.json. Existing approvals remain unchanged.
+
+## Vigorous synchronized victory review, 2026-10-07
+
+R5 received further direction: more vigor and both hands together. The complete R7 correction is PROPOSED in 3D; [review](review/victory_r6/README.md), [current](review/victory_r6/CURRENT.json). Exact saved sword/standard peaks now coincide, stronger torso and standard movement has fresh cloth. Historical R5 scene/media remain protected. No export/install/author acceptance yet; existing other-action approvals unchanged.

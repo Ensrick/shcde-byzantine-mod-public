@@ -1,0 +1,75 @@
+{
+  "state": "PROPOSED_3D",
+  "author_review": "pending",
+  "export_authorized": false,
+  "installed": false,
+  "candidate_file": "icon_bearer_victory_r7_LOCAL.blend",
+  "candidate_sha256": "06a336f4fa73cf26c52f387c3fefdfa3fc0b92fb3394ab7d4372fe7687f8f972",
+  "action": "IbVictoryR7_Sword_Raises_Banner_Wave",
+  "source_scene": "icon_bearer_cape_r85w_LOCAL.blend",
+  "source_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
+  "local_review_folder": "icon_bearer_victory_r7",
+  "body_action_frames": [
+    85,
+    175
+  ],
+  "complete_review_frames": [
+    85,
+    220
+  ],
+  "review_fps": 30,
+  "native_physics": true,
+  "team_appearance": "Approved R96 .374/full-mask game multiply",
+  "checks": {
+    "contact_frames": 70,
+    "half_frame_motion_samples": 271,
+    "finger_basis_max_error": 1.7881393432617188e-07,
+    "palm_weapon_mount_matrix_max_error": 0,
+    "limb_length_max_error_m": 1.4244813037467274e-07,
+    "foot_plant_matrix_max_error": 0,
+    "bind_rest_max_error": 0.0,
+    "preserved_geometry_count": 32,
+    "worst_half_frame_rotation": {
+      "degrees": 13.359927311124181,
+      "bone": "lowerarm_r",
+      "frame": 90.0
+    },
+    "standard_lowest_vs_start_m": -2.407468855381012e-07,
+    "blade_contacts_max": {
+      "Male_Peasant_Body": 0,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    },
+    "blade_cape_max": 0,
+    "cape_body_max": {
+      "Male_Peasant_Body": 24,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    },
+    "banner_helmet_max": {
+      "IbVictoryR7_IB_Banner": 0,
+      "IbVictoryR7_IB_Standard_Side_Cloth_Left": 0,
+      "IbVictoryR7_IB_Standard_Side_Cloth_Right": 0
+    }
+  },
+  "open_visual_detail": "Small cape/right brown shoulder-padding contact at the sewn neckline boundary: all92 sampled rendered triangle pairs have at least one sewn corner; raw fabric also crosses in four peak-neighborhood poses. Localized seam overlap, not reported as collision-free. Author decision pending.",
+  "next": "Author 3D review, then private eight-facing victory/mask export and exact-unit developer Cheer implementation. No native healer state7."
+}
