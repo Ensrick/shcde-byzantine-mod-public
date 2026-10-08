@@ -9,6 +9,7 @@ using RedBird.X64.Hooks.Context;
 using RedBird.X64.Hooks.Transaction;
 using SHCDESE.API;
 using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
 using System;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -20,18 +21,33 @@ namespace ByzantineUnits
     internal sealed unsafe class FireSiphonerRange : IDisposable
     {
         internal const int SearchSiteRva = 0x18EB2F, RangeRva = 0x19B630;
+        internal const int SearchEntryRva = 0x18E9A0, PlanRva = 0x196280, ReadyRangeRva = 0x171049;
+        internal const string SearchEntrySha256 = "fb64a45579f2f1dc2f269ae907e5aecb4d8ebc9b2b1f28b86fb338161fe1bb89";
+        internal const string PlanSha256 = "b85a549852b138ff6766b08f9ca7bab9b68dfd8c83e8c721864fe0806c52c09d";
+        internal const string ReadySha256 = "70cac045cbec00d3e4ba792cdcb68a69385063e41ad6d4e43859b983b6fdc249";
         internal const string SearchSha256 = "7a5ae86f16bdebfb87417e8d3586f771b2dbe6e83982307eca9e8321e3e815dd";
         internal const string RangeSha256 = "09ca73a0cf65832151f0b031eeaed1ad3ceb2e0ffba8c6ec77b1e6e84a47bf60";
         internal static readonly byte[] SearchBytes = { 0x0F,0xAF,0xC0,0x89,0x44,0x24,0x54,0x42,0x0F,0xB7,0x84,0x06,0xF4,0x09,0x00,0x00 };
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        private delegate byte RangeDelegate(IntPtr manager, int source, int target);
+        private delegate int RangeDelegate(IntPtr manager, int source, int target);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate int SearchDelegate(IntPtr manager, int source);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate int PlanDelegate(IntPtr manager, int source, int x, int y, int flags);
         private readonly UnitPlacement placement;
         private readonly ManualLogSource log;
         private readonly IntPtr manager;
         private readonly HookHandle<X64InlineHook> search = new HookHandle<X64InlineHook>();
         private readonly DetourHandle<RangeDelegate> range = new DetourHandle<RangeDelegate>();
+        private readonly DetourHandle<SearchDelegate> acquire = new DetourHandle<SearchDelegate>();
+        private readonly HookHandle<X64InlineHook> ready = new HookHandle<X64InlineHook>();
         private readonly ContextHookDelegate searchCallback;
         private readonly RangeDelegate rangeCallback;
+        private readonly SearchDelegate acquireCallback;
+        private readonly ContextHookDelegate readyCallback;
+        private readonly PlanDelegate planMove;
+        private readonly System.Collections.Generic.Dictionary<int,long> lastPlan = new System.Collections.Generic.Dictionary<int,long>();
+        private int approachNotes;
         private readonly ScanRegion region;
         private readonly HookTransaction transaction;
         private bool disposed, warned;
@@ -43,9 +59,22 @@ namespace ByzantineUnits
             NativeGuard.RequirePinnedDll(imageBase);
             NativeGuard.RequireImageBytes(image, SearchSiteRva, 16, SearchSha256, "post-SE target-search radius");
             NativeGuard.RequireImageBytes(image, RangeRva, 64, RangeSha256, "ranged target distance test");
+            NativeGuard.RequireImageBytes(image, SearchEntryRva, 64, SearchEntrySha256, "native ordered target search");
+            NativeGuard.RequireImageBytes(image, PlanRva, 64, PlanSha256, "native path request");
+            NativeGuard.RequireImageBytes(image, ReadyRangeRva, 32, ReadySha256, "native attack-ready range comparison");
+            RequireUnchanged(imageBase,image,SearchEntryRva);
+            RequireUnchanged(imageBase,image,ReadyRangeRva);
+            RequireUnchanged(imageBase,image,PlanRva);
+            if (Marshal.SizeOf<GameUnit>() != 0x490 ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AIState)).ToInt32() != 0x2bc ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_LastIssuedTribeCommand)).ToInt32() != 0x398 ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitId)).ToInt32() != 0x39a ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitGlobalId)).ToInt32() != 0x39c)
+                throw new InvalidOperationException("Fire Siphoner native pursuit unit layout differs.");
             var live = new byte[SearchBytes.Length]; Marshal.Copy(IntPtr.Add(imageBase, SearchSiteRva), live, 0, live.Length);
             if (!live.SequenceEqual(SearchBytes)) throw new InvalidOperationException("Fire Siphoner range site already changed; refusing overlapping patch.");
-            searchCallback = OnSearch; rangeCallback = InRange;
+            searchCallback = OnSearch; rangeCallback = InRange; acquireCallback = Acquire; readyCallback = OnReadyRange;
+            planMove = Marshal.GetDelegateForFunctionPointer<PlanDelegate>(IntPtr.Add(imageBase,PlanRva));
             region = ScanRegion.FromModule(imageBase, "CrusaderDE.dll (Fire Siphoner exact range)");
             transaction = new HookTransaction(region, null, new HookTransactionOptions
             {
@@ -57,7 +86,11 @@ namespace ByzantineUnits
                 transaction.AddContextHook(search, HookTarget.FromRva(SearchSiteRva), searchCallback,
                     new ContextHookOptions { Registers = X64SmartCPUContextRegs.Volatile, ErrorMode = CallbackErrorMode.LogAndContinue });
                 transaction.AddDetour(range, HookTarget.FromRva(RangeRva), rangeCallback);
-                if (!transaction.Commit().IsCompleteSuccess || !search.IsInstalled || !range.IsInstalled)
+                transaction.AddDetour(acquire, HookTarget.FromRva(SearchEntryRva), acquireCallback);
+                transaction.AddContextHook(ready,HookTarget.FromRva(ReadyRangeRva),readyCallback,
+                    new ContextHookOptions { Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX | X64SmartCPUContextRegs.R12,
+                        ErrorMode = CallbackErrorMode.LogAndContinue });
+                if (!transaction.Commit().IsCompleteSuccess || !search.IsInstalled || !range.IsInstalled || !acquire.IsInstalled || !ready.IsInstalled)
                     throw new InvalidOperationException("Fire Siphoner range hooks did not install.");
             }
             catch { Dispose(); throw; }
@@ -66,6 +99,12 @@ namespace ByzantineUnits
         private bool ExactSource(int id) => !disposed && placement.IsReady && !GameNetworkAPI.IsMultiplayerGame() &&
             placement.TryReadTag(id, out int global, out UnitVariant variant, out _, out _) &&
             variant.Key == FireSiphonerFlames.Key && placement.IsLiveFireSiphoner(id, global, out _);
+        private static void RequireUnchanged(IntPtr imageBase,ReadOnlySpan<byte> image,int entry)
+        {
+            var bytes = new byte[16]; Marshal.Copy(IntPtr.Add(imageBase,entry),bytes,0,bytes.Length);
+            if (!bytes.SequenceEqual(image.Slice(entry,16).ToArray()))
+                throw new InvalidOperationException("Fire Siphoner approach site already changed at " + entry.ToString("X"));
+        }
 
         private void OnSearch(NativePointer<X64SmartCPUContext> context)
         {
@@ -79,7 +118,52 @@ namespace ByzantineUnits
             }
             catch (Exception ex) { Warn(ex); }
         }
-        private byte InRange(IntPtr manager, int source, int target)
+        private void OnReadyRange(NativePointer<X64SmartCPUContext> context)
+        {
+            try
+            {
+                var registers = context.Pointer;
+                // After lea eax,[r10+11], before the native square/comparison.
+                if (registers != null && registers->R12 == unchecked((ulong)manager.ToInt64()) && ExactSource((int)registers->RBX))
+                    registers->RAX = (uint)(FireStreamRule.RangeTiles + (int)registers->R10);
+            }
+            catch (Exception ex) { Warn(ex); }
+        }
+        private int Acquire(IntPtr manager, int source)
+        {
+            try
+            {
+                if (manager == this.manager && ExactSource(source) &&
+                    GameUnitManagerAPI.Instance.TryGetUnitById(source,out GameUnit* a) && a != null &&
+                    a->r_AI_LastIssuedTribeCommand == 4 && a->r_AI_ContextTargetUnitId > 0 &&
+                    GameUnitManagerAPI.Instance.TryGetUnitById(a->r_AI_ContextTargetUnitId,out GameUnit* b) && b != null &&
+                    FireStreamRule.CanPursue(a->r_AI_LastIssuedTribeCommand,b->r_GlobalId,a->r_AI_ContextTargetUnitGlobalId,
+                        b->r_AliveState == AliveState.IsAlive,a->r_ControllableForPlayerId == b->r_ControllableForPlayerId) &&
+                    FireStreamRule.PursuitPoint(a->r_CurrentWorldPositionX,a->r_CurrentWorldPositionY,
+                        b->r_CurrentWorldPositionX,b->r_CurrentWorldPositionY,out int x,out int y))
+                {
+                    int global = (int)a->r_GlobalId;
+                    long tick = UnitSprites.SimulationTick;
+                    if (lastPlan.TryGetValue(global,out long last) && tick >= last && tick-last < 40) return 0;
+                    if (lastPlan.Count >= 64 && !lastPlan.ContainsKey(global)) lastPlan.Clear();
+                    lastPlan[global] = tick;
+                    int planned = planMove(manager,source,x,y,0);
+                    if (planned > 0) a->r_AIState = 101;
+                    if (approachNotes < 12)
+                    {
+                        approachNotes++;
+                        log.LogInfo("fire_approach source_global=" + global + " target_global=" + b->r_GlobalId +
+                            " destination=" + x + "," + y + " native_plan=" + planned + " command_preserved=" + a->r_AI_LastIssuedTribeCommand);
+                    }
+                    // Existing native callers retain state101 before starting an
+                    // attack. Do not replace the player's order with a Move order.
+                    return planned > 0 ? 1 : 0;
+                }
+            }
+            catch (Exception ex) { Warn(ex); }
+            return acquire.Original(manager,source);
+        }
+        private int InRange(IntPtr manager, int source, int target)
         {
             try
             {
@@ -88,7 +172,7 @@ namespace ByzantineUnits
                 {
                     int dx = a->r_CurrentWorldPositionX - b->r_CurrentWorldPositionX;
                     int dy = a->r_CurrentWorldPositionY - b->r_CurrentWorldPositionY;
-                    return dx * dx + dy * dy <= FireStreamRule.RangeFine * FireStreamRule.RangeFine ? (byte)1 : (byte)0;
+                    return FireStreamRule.InReach(dx,dy) ? 1 : 0;
                 }
             }
             catch (Exception ex) { Warn(ex); }

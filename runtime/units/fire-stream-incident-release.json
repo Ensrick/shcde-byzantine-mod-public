@@ -1,14 +1,15 @@
 {
-  "version": "0.1.54",
-  "baselineVersion": "0.1.53",
-  "baselineSha256": "9FFA80BD6C8EFD843AAC2E9C2F0A4EA22E56E11A63CFA803A494EC7FA1F91DD7",
+  "version": "0.1.55",
+  "baselineVersion": "0.1.54",
+  "baselineSha256": "ED50256E9AF18923BACC5BC64A9B42744B7F679F80C1556B678382260D6DB503",
   "delta": [
     "FireAimRule.cs",
     "FireStreamRule.cs",
     "FireSiphonerCombat.cs",
     "FireSiphonerFlames.cs",
-    "FireDamageHook.cs"
+    "FireDamageHook.cs",
+    "FireSiphonerRange.cs"
   ],
-  "reason": "Author cadence/balance refinement: 834HP per0.1s, roughly1.2s exposure to kill default10000HP Spearman; fixed gun cone/audio withdrawal retained",
+  "reason": "Restore explicit ordered-target pursuit and full eight-facing cone coverage inside seven-tile reach; preserve 834HP/0.1s and withdrawn audio",
   "customAttackAudio": "withdrawn; unchanged"
 }

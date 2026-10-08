@@ -11,7 +11,7 @@ $commit=(& git -C $repo rev-parse $SourceCommit).Trim()
 $run=Join-Path ([IO.Path]::GetTempPath()) ('shcde-fire-incident-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 $source=Join-Path $run 'src'; New-Item -ItemType Directory -Force $source | Out-Null
 $delta=@('runtime/units/fire-stream-incident-release.json','runtime/units/src/FireAimRule.cs',
- 'runtime/units/src/FireStreamRule.cs','runtime/units/src/FireSiphonerCombat.cs',
+ 'runtime/units/src/FireStreamRule.cs','runtime/units/src/FireSiphonerCombat.cs','runtime/units/src/FireSiphonerRange.cs',
  'runtime/units/src/FireSiphonerFlames.cs','runtime/units/src/FireDamageHook.cs',
  'runtime/units/checks/FireStreamChecks.cs','runtime/units/fire-stream-incident-check','runtime/units/fire-stream-scope-check')
 $installedDll=Join-Path $paths.Target 'ByzantineUnits.dll'

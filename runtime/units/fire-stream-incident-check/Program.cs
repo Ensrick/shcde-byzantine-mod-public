@@ -16,6 +16,53 @@ using var module = ModuleDefinition.ReadModule(args[0]);
 int count = 0;
 void Check(bool value, string label) { if (!value) throw new Exception("FAIL " + label); count++; }
 var rule = module.Types.Single(t => t.FullName == "ByzantineUnits.FireStreamRule");
+// Reproduce the installed cone gap using its compiled method, not a rewritten rule.
+AssemblyLoadContext.Default.Resolving += (context, name) =>
+{
+    foreach (string dir in new[] { "BepInEx/core", "BepInEx/plugins/000shcdese", "Stronghold Crusader Definitive Edition_Data/Managed" })
+    {
+        string path = Path.Combine(args[1], dir, name.Name + ".dll");
+        if (File.Exists(path)) return context.LoadFromAssemblyPath(Path.GetFullPath(path));
+    }
+    return null;
+};
+var rangeRuntime = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[0]));
+var rangeHits = rangeRuntime.GetType("ByzantineUnits.FireStreamRule",true).GetMethod("Hits");
+double halfway = Math.PI / 8;
+Check((bool)rangeHits.Invoke(null,new object[]{56*Math.Cos(halfway),56*Math.Sin(halfway),0d,0d,0d,30d,1d,0d,0d,56d,30,int.MaxValue}),
+    "actual production flame covers a target halfway between facings at native acquisition range");
+var reachRule = rangeRuntime.GetType("ByzantineUnits.FireStreamRule",true);
+var reach = reachRule.GetMethod("InReach");
+var pursuit = reachRule.GetMethod("PursuitPoint");
+var canPursue = reachRule.GetMethod("CanPursue");
+var nativeRange = module.Types.Single(t => t.Name == "FireSiphonerRange");
+Check(nativeRange.NestedTypes.Single(t => t.Name == "RangeDelegate").Methods.Single(m => m.Name == "Invoke").ReturnType.FullName == "System.Int32",
+    "actual range callback matches the native caller's full EAX return");
+Check(nativeRange.Methods.Single(m => m.Name == "Acquire").Body.Instructions.Select(i=>i.Operand).OfType<MethodReference>().Any(m=>m.Name=="PursuitPoint"),
+    "native target-search entry invokes ordered-target approach policy");
+Check(nativeRange.Methods.Single(m=>m.Name=="OnReadyRange").Body.Instructions.Select(i=>i.Operand).OfType<MethodReference>().Any(m=>m.Name=="ExactSource"),
+    "hard-coded attack-ready radius changes only for exact live Siphoners");
+var se = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.Combine(args[1],"BepInEx/plugins/000shcdese/SHCDESE.dll"));
+var unitLayout=se.GetType("SHCDESE.Interop.GameUnit",true);
+foreach(var expected in new Dictionary<string,int>{{"r_AIState",0x2bc},{"r_AI_LastIssuedTribeCommand",0x398},{"r_AI_ContextTargetUnitId",0x39a},{"r_AI_ContextTargetUnitGlobalId",0x39c}})
+    Check(System.Runtime.InteropServices.Marshal.OffsetOf(unitLayout,expected.Key).ToInt32()==expected.Value,"actual installed extender matches native pursuit field "+expected.Key);
+for(int degree=0;degree<360;degree++)
+foreach(double distance in new[]{8d,24d,40d,55d,56d})
+{
+    double heading=degree*Math.PI/180, nearest=Math.Round(degree/45d)*Math.PI/4;
+    double x=distance*Math.Cos(heading),y=distance*Math.Sin(heading),dx=Math.Cos(nearest),dy=Math.Sin(nearest);
+    Check((bool)rangeHits.Invoke(null,new object[]{x,y,0d,0d,0d,30d,dx,dy,0d,56d,30,int.MaxValue}),"compiled footprint covers accepted heading "+degree+" distance "+distance);
+    Check(!(bool)rangeHits.Invoke(null,new object[]{x*57/distance,y*57/distance,0d,0d,0d,30d,dx,dy,0d,56d,30,int.MaxValue}),"compiled footprint rejects beyond the acquisition radius");
+    if(distance==56)
+    {
+        object[] point={3200d,3200d,3200+x*3,3200+y*3,0,0};
+        Check((bool)pursuit.Invoke(null,point) && (bool)reach.Invoke(null,new object[]{(double)(int)point[4]*8-(3200+x*3),(double)(int)point[5]*8-(3200+y*3)}),"native path destination includes tile-rounding margin inside firing reach");
+    }
+}
+foreach(var sample in new[]{(4,7u,7u,true,false,true),(0,7u,7u,true,false,false),(5,7u,7u,true,false,false),(4,7u,8u,true,false,false),(4,7u,0u,true,false,false),(4,7u,7u,false,false,false),(4,7u,7u,true,true,false)})
+    Check((bool)canPursue.Invoke(null,new object[]{sample.Item1,sample.Item2,sample.Item3,sample.Item4,sample.Item5})==sample.Item6,"compiled pursuit rejects cancelled orders, recycled/dead targets and same-player units");
+foreach(var p in new[]{new object[]{0d,0d,10d,0d,0,0},new object[]{double.NaN,0d,100d,0d,0,0},new object[]{0d,0d,100000d,100000d,0,0}})
+    Check(!(bool)pursuit.Invoke(null,p),"no path request for in-range/invalid/outside-map destination");
 // A 3/4-range neighbour 1.4 tiles off-centre must enter the requested fan;
 // previously its radius was only seven fine units (< one tile).
 Check(module.Types.Single(t => t.Name == "FireAimRule").Methods.Any(m => m.Name == "ProjectedWidth"),
@@ -66,10 +113,10 @@ for (int facing = 0; facing < 8; facing++)
         !FireStreamRule.Hits(dx * 10 - dy * 11, dy * 10 + dx * 11, 0, 0, 0, 30, dx, dy, 0, 56, 30, int.MaxValue), "fan widens in every facing and map rotation");
     double ax = dx * .125 * 56, ay = dy * .0625 * 56, cx = -dy * .125, cy = dx * .0625;
     double near = FireAimRule.ProjectedWidth(0, ax, ay, cx, cy), far = FireAimRule.ProjectedWidth(56, ax, ay, cx, cy);
-    Check(near > 0 && Math.Abs(far / near - 8) < 1e-9, "projected visual span widens by same eightfold factor as damage radius");
+    Check(near > 0 && far == 0, "projected visual span rounds off at the shared seven-tile range");
 }
-Check(FireAimRule.ProjectedWidth(56, 7, 0, 0, .0625) == 2 &&
-    FireAimRule.ProjectedWidth(56, 0, 3.5, -.125, 0) == 4, "orthogonal facings retain isometric foreshortening");
+Check(FireAimRule.ProjectedWidth(40, 7, 0, 0, .0625) == FireStreamRule.Width(40)*.125 &&
+    FireAimRule.ProjectedWidth(40, 0, 3.5, -.125, 0) == FireStreamRule.Width(40)*.25, "orthogonal facings retain isometric foreshortening");
 Check(FireAimRule.ProjectedWidth(56, 0, 0, .1, .1) == 0 &&
     FireAimRule.ProjectedWidth(double.NaN, 7, 0, 0, .0625) == 0, "invalid visual fan fails closed");
 Check(!FireAimRule.SocketEndpoint(double.NaN, 0, 7, 1, out _, out _), "invalid gun direction fails closed");
@@ -123,12 +170,12 @@ using (var reader = new StreamReader(stream))
 var liveRule = runtime.GetType("ByzantineUnits.FireStreamRule",true);
 var width = liveRule.GetMethod("Width",BindingFlags.Public|BindingFlags.Static);
 Check((double)width.Invoke(null,new object[]{0d}) == 2 &&
-      (double)width.Invoke(null,new object[]{56d}) == 16,
-      "actual production fan: half-tile full width at nozzle and four tiles at maximum range");
+      (double)width.Invoke(null,new object[]{56d}) == 0,
+      "actual production fan: half-tile nozzle and a circular cap at the exact acquisition limit");
 Check(FireStreamRule.Hits(42,11,0,0,0,30,1,0,0,56,30,int.MaxValue) &&
       !FireStreamRule.Hits(10,11,0,0,0,30,1,0,0,56,30,int.MaxValue),
       "distant neighbour inside fan; same lateral neighbour near nozzle outside fan");
-Check(!FireStreamRule.Hits(42,18,0,0,0,30,1,0,0,56,30,int.MaxValue) &&
+Check(!FireStreamRule.Hits(42,24,0,0,0,30,1,0,0,56,30,int.MaxValue) &&
       !FireStreamRule.Hits(42,11,0,0,0,30,1,0,0,32,30,int.MaxValue),
       "outside fan and behind clipped obstruction remain excluded");
 var type = runtime.GetType("ByzantineUnits.FireSiphonerCombat",true);

@@ -16,7 +16,7 @@ internal static class FireStreamChecks
             "Fire stream: 7 tiles / 56 native fine units, separate from the carrier range table");
         report(!Hit(148, 100, 0) && Hit(148, 100) && !Hit(148, 100, 46),
             "Fire stream: flame front travels; its tail clears a victim after emission ends");
-        report(Hit(148, 103) && !Hit(148, 116) && !Hit(99, 100),
+        report(Hit(148, 103) && !Hit(148, 124) && !Hit(99, 100),
             "Fire stream: hits its widening line, rejects beside/behind the source");
         report(!Hit(148, 100, stop: 40) && Hit(132, 100, stop: 40),
             "Fire stream: obstruction stops contacts behind it, keeps contacts before it");
@@ -95,9 +95,9 @@ internal static class FireStreamChecks
             combat.Contains("source->r_AnimationTimer = FireStreamRule.RecoveryCounter;") &&
             combat.Contains("b.GroundWindow != window") && combat.Contains("FireStreamRule.IgnitionWindowEnabled(b.Global, window)"),
             "Fire stream: held channel validates target identity/order, exits into recovery, and gates ignition by time");
-        report(range.Contains("private delegate byte RangeDelegate") && range.Contains("Registers = X64SmartCPUContextRegs.Volatile") &&
+        report(range.Contains("private delegate int RangeDelegate") && range.Contains("Registers = X64SmartCPUContextRegs.Volatile") &&
             range.Contains("registers->RAX = FireStreamRule.RangeTiles;") && range.Contains("return range.Original(manager, source, target);") &&
-            !range.Contains("SetAttackRange"), "Fire stream: one-byte native bool ABI, exact search/distance hooks, vanilla range remains untouched");
+            !range.Contains("SetAttackRange"), "Fire stream: 32-bit native EAX range ABI, exact search/distance hooks, vanilla range remains untouched");
 
         byte[] native = File.ReadAllBytes(Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll"));
         int pe = BitConverter.ToInt32(native, 0x3c), count = BitConverter.ToUInt16(native, pe + 6), optional = BitConverter.ToUInt16(native, pe + 20);
@@ -118,6 +118,8 @@ internal static class FireStreamChecks
         }
         Pin(combat, "HeightSha256", 0x6B990, 64); Pin(combat, "IgniteSha256", 0x9C120, 64);
         Pin(range, "SearchSha256", 0x18EB2F, 16); Pin(range, "RangeSha256", 0x19B630, 64);
+        Pin(range, "SearchEntrySha256", 0x18E9A0, 64); Pin(range, "PlanSha256", 0x196280, 64);
+        Pin(range, "ReadySha256", 0x171049, 32);
         Pin(combat, "FiringSequenceSha256", 0x330820, 33);
         byte[] sequence = native.AsSpan(Offset(0x330820), 33).ToArray();
         var sockets = File.ReadAllLines(Path.Combine(units, "assets", "fire_siphoner_sockets.tsv"))
