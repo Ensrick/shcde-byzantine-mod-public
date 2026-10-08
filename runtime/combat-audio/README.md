@@ -1,5 +1,14 @@
 # Combat audio
 
+## Hurt reduction correction prepared - 2026-10-08
+
+The actual installed melee filter passes 91 native/managed hook checks on SE 2.14.0;
+the observed regression is its 100% setting. A committed config-only 10% correction
+is prepared with a guarded setter, protected-file checks and rollback. Deployment
+is pending current dependencies and the other chat's test/install lock. See
+[incident, RED/GREEN evidence and acceptance](HURT_REDUCTION_INCIDENT_2026-10-08.md).
+No runtime or game configuration has changed in this preparation.
+
 # Current non-dialogue verification reset - 2026-10-08
 
 All non-dialogue changes are **OPEN and treated as not working** at the author's request. Actual config/log confirm pain at100% with melee/projectile filters unhooked. Historical approvals and installations below are not current acceptance. See [all24 dedicated issues and evidence](NON_DIALOGUE_AUDIO_AUDIT_2026-10-08.md). No implementation/install was changed by this audit.

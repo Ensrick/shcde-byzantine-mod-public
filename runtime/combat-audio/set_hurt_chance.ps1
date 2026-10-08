@@ -1,43 +1,35 @@
 [CmdletBinding()]
-param([ValidateRange(0,100)][int]$Percent = 10)
+param(
+    [ValidateRange(0,100)][int]$Percent = 10,
+    [string]$GamePath,
+    [string]$SourceCommit = 'HEAD',
+    [string]$PlanPath,
+    [string]$ApplyPlan,
+    [string]$Session = 'Sol Hoplite audio AUD-01',
+    [switch]$DryRun
+)
+# Committed config-only transaction; no shared plugin rebuild or game launch.
+# Historical receipts remain immutable; each correction has a separate receipt.
 $ErrorActionPreference = 'Stop'
-if (@(Get-CimInstance Win32_Process -Filter "Name = 'Stronghold Crusader Definitive Edition.exe'").Count -gt 0) {
-    throw 'Close the game before adjusting the hurt chance; it takes effect at next start.'
+if (-not $GamePath) {
+    $historical = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'installed.json') -Raw | ConvertFrom-Json
+    if ($historical.schema -notin @('byzantine_combat_audio/1','byzantine_combat_audio/2')) { throw 'Unknown historical receipt schema.' }
+    $GamePath = Split-Path (Split-Path (Split-Path (Split-Path $historical.dll)))
 }
-$receiptPath = Join-Path $PSScriptRoot 'installed.json'
-$receipt = Get-Content -LiteralPath $receiptPath -Raw | ConvertFrom-Json
-if ($receipt.schema -ne 'byzantine_combat_audio/1') { throw 'Unknown receipt.' }
-$config = $receipt.config
-$dllHash = (Get-FileHash -LiteralPath $receipt.dll -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($dllHash -ne $receipt.dllSha256) { throw 'Installed DLL differs from receipt.' }
-$old = [IO.File]::ReadAllText($config)
-$pattern = '(?m)^NonfatalMeleeHurtPercent\s*=\s*(\d+)\s*$'
-$matchesFound = [regex]::Matches($old, $pattern)
-if ($matchesFound.Count -ne 1) { throw 'Expected exactly one hurt chance setting.' }
-$previous = [int]$matchesFound[0].Groups[1].Value
-$new = [regex]::Replace($old, $pattern, ('NonfatalMeleeHurtPercent = ' + $Percent))
-$backup = Join-Path $PSScriptRoot ('backups\' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-chance')
-New-Item -ItemType Directory -Path $backup | Out-Null
-Copy-Item -LiteralPath $config -Destination (Join-Path $backup 'ByzantineCombatAudio.cfg')
-Copy-Item -LiteralPath $receiptPath -Destination (Join-Path $backup 'installed.json')
-$utf8 = New-Object System.Text.UTF8Encoding($false)
-try {
-    [IO.File]::WriteAllText($config, $new, $utf8)
-    if ((Get-FileHash -LiteralPath $receipt.dll -Algorithm SHA256).Hash.ToLowerInvariant() -ne $dllHash) {
-        throw 'DLL changed during config adjustment.'
-    }
-    $receipt.configSha256 = (Get-FileHash -LiteralPath $config -Algorithm SHA256).Hash.ToLowerInvariant()
-    $receipt | Add-Member -NotePropertyName configuredHurtPercent -NotePropertyValue $Percent -Force
-    $receipt | Add-Member -NotePropertyName latestConfigAdjustment -NotePropertyValue ([ordered]@{
-        at = (Get-Date -Format o); previousPercent = $previous; percent = $Percent; backup = $backup
-        activation = 'next game start'; previousTrial = '25% hook activation confirmed in latest log; author reports working but still too frequent'
-    }) -Force
-    $receipt.validation = @($receipt.validation | Where-Object { $_ -ne 'in-game listening and hook activation pending next game start' }) +
-        @('25% native hook activation confirmed in game startup log', 'author observed reduction at 25%; next 10% listening trial pending')
-    [IO.File]::WriteAllText($receiptPath, ($receipt | ConvertTo-Json -Depth 8), $utf8)
-    Write-Output "Hurt vocal chance changed from $previous% to $Percent%; next game start. DLL unchanged; prior config and receipt backed up."
-} catch {
-    Copy-Item -LiteralPath (Join-Path $backup 'ByzantineCombatAudio.cfg') -Destination $config -Force
-    Copy-Item -LiteralPath (Join-Path $backup 'installed.json') -Destination $receiptPath -Force
-    throw
+$pythonCommand = Get-Command python -ErrorAction SilentlyContinue
+$pythonExe = if ($env:BYZANTINE_PYTHON) { $env:BYZANTINE_PYTHON } elseif ($pythonCommand -and $pythonCommand.Source -notlike '*WindowsApps*') { $pythonCommand.Source } else { 'py' }
+$pythonPrefix = if ($pythonExe -eq 'py') { @('-3') } else { @() }
+$tool = Join-Path $PSScriptRoot 'configure_hurt.py'
+if ($ApplyPlan) {
+    if ($DryRun) { throw '-ApplyPlan and -DryRun cannot be combined.' }
+    & $pythonExe @pythonPrefix $tool --game $GamePath --apply $ApplyPlan --session $Session
+    if ($LASTEXITCODE -ne 0) { throw 'Hurt config deployment refused/failed; inspect preserved plan.' }
+    return
+}
+if (-not $PlanPath) { $PlanPath = Join-Path $PSScriptRoot ('out/hurt-config-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')) }
+& $pythonExe @pythonPrefix $tool --game $GamePath --plan $PlanPath --percent $Percent --source-commit $SourceCommit
+if ($LASTEXITCODE -ne 0) { throw 'Hurt chance planning failed; no game config changed.' }
+if (-not $DryRun) {
+    & $pythonExe @pythonPrefix $tool --game $GamePath --apply $PlanPath --session $Session
+    if ($LASTEXITCODE -ne 0) { throw 'Hurt config deployment refused/failed; no accepted installation claimed.' }
 }

@@ -1,5 +1,16 @@
 # Combat audio changelog
 
+## Hurt-config correction preparation (2026-10-08; not a runtime release)
+
+- #34: installed filter passes 91 actual native/hook checks on SE 2.14.0, including
+  deterministic 100%-baseline/10%-candidate, state/wood/silence, detach and conflict.
+  Current 100% setting disables it; the October 4 reset predates the SE update.
+- Repair the schema1-only setter for current receipts. Config-only10% proposal
+  uses committed source, installer lock, currency, installed hook probe, protected
+  hashes, AbiCheck and rollback; 14 isolated transaction regressions pass.
+- PROPOSED, not installed: official SE 2.14.1 is newer and another chat holds the
+  running-game test lock. [Incident and author acceptance gate](HURT_REDUCTION_INCIDENT_2026-10-08.md).
+
 ## Tracking audit (2026-10-08; no runtime release)
 
 - Author reports hurt vocals constant and asks to treat all non-dialogue sound changes as not working. All24 requirements now have OPEN dedicated GitHub issues and current-version acceptance gates.
