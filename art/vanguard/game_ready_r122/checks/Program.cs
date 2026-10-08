@@ -38,7 +38,12 @@ using var before=ModuleDefinition.ReadModule(args[0],new ReaderParameters{Assemb
 using var after=ModuleDefinition.ReadModule(args[1],new ReaderParameters{AssemblyResolver=resolver});
 IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> ts)=>ts.SelectMany(t=>new[]{t}.Concat(Types(t.NestedTypes)));
 bool NewOwned(string n)=>n=="ByzantineUnits.VanguardAnimation";
-string Norm(object v)=>(v?.ToString()??"null").Replace("0.1.55","RELEASE_VERSION").Replace("0.1.56","RELEASE_VERSION");
+// Roslyn synthesizes the static-constructor lambda ordinal after all explicit
+// methods. The appended read-only helper renumbers it; compare the full body,
+// references and signature after normalizing only that generated ordinal.
+string Norm(object v)=>System.Text.RegularExpressions.Regex.Replace(
+    (v?.ToString()??"null").Replace("0.1.55","RELEASE_VERSION").Replace("0.1.56","RELEASE_VERSION"),
+    @"<\.cctor>b__\d+_(\d+)","<.cctor>b__STABLE_$1");
 bool MethodAllowed(MethodDefinition m)=>
     m.DeclaringType.FullName=="ByzantineUnits.UnitVariant"&&m.Name=="get_MaxArtSlot"||
     m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement"&&m.Name=="VanguardMeleeVariant"||
@@ -57,8 +62,8 @@ foreach(var pair in oldTypes)
 {
     if(!newTypes.TryGetValue(pair.Key,out var other)){errors.Add(pair.Key);continue;}
     if(Layout(pair.Value)!=Layout(other))errors.Add("layout: "+pair.Key);
-    var oldMethods=pair.Value.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>m.FullName,Method);
-    var newMethods=other.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>m.FullName,Method);
+    var oldMethods=pair.Value.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>Norm(m.FullName),Method);
+    var newMethods=other.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>Norm(m.FullName),Method);
     if(!oldMethods.Keys.Order().SequenceEqual(newMethods.Keys.Order()))errors.Add("members: "+pair.Key);
     foreach(var method in oldMethods)if(!newMethods.TryGetValue(method.Key,out var body)||body!=method.Value)errors.Add(method.Key);else preserved++;
 }

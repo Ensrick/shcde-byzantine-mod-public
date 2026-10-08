@@ -56,16 +56,25 @@ def main():
     materials={m for o in visible for m in o.data.materials if m}
     # R69's saved library dropped unused neutral images while retaining their
     # R13 names and red sample versions. Recover the exact authored neutral
-    # images from the protected R121 scene, not a new greyscale conversion.
+    # images from the protected R49 scene, not a new greyscale conversion.
     missing={m.get('team_images',{}).get('neutral') for m in materials if m.get('team_colour')}
     missing={name for name in missing if name and name not in bpy.data.images}
     texture_source=None
     if missing:
-        tm=json.loads((REPO/'art/vanguard/animation_review/sword_attentive_r121/manifest.json').read_text())
+        tm=json.loads((REPO/'art/vanguard/animation_review/approved_guard_thrust_r49/manifest.json').read_text())
         assert sha(tm['scene'])==tm['sha256']
+        sample_names={m.get('team_images',{}).get('sample') for m in materials if m.get('team_colour')}
+        names=sorted(missing|sample_names)
+        originals={name:bpy.data.images[name] for name in sample_names}
         with bpy.data.libraries.load(tm['scene'],link=False) as (available,dest):
-            assert missing.issubset(set(available.images)),missing
-            dest.images=sorted(missing)
+            assert set(names).issubset(set(available.images)),names
+            dest.images=names
+        for name,donor in zip(names,dest.images):
+            if name not in originals:continue
+            original=originals[name];assert original.size[:]==donor.size[:]
+            before=np.empty(len(original.pixels),np.float32);after=np.empty(len(donor.pixels),np.float32)
+            original.pixels.foreach_get(before);donor.pixels.foreach_get(after)
+            assert np.array_equal(before,after),(name,'R69/R49 sample texture differs')
         assert all(name in bpy.data.images for name in missing)
         texture_source={'scene':tm['scene'],'sha256':tm['sha256'],'images':sorted(missing)}
     teams=[]
