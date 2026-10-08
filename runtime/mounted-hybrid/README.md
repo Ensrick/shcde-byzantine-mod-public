@@ -77,7 +77,10 @@ does not prove real map movement, native order processing or live combat.
 2. Verify identical repeated commands, map/save lifecycle and interrupted
    automatic engagements through the actual native order processor.
 3. Integrate lance-out pursuit presentation with the approved equipment banks.
-   The current prototype does not claim the walking art displays a lance.
+   Author correction, 2026-10-08: switch equipment instantly; no ranged/melee
+   swap animation. Preserve the approved bow/case and lance states. The current
+   prototype does not claim the walking art displays a lance; a lance-ready
+   idle/riding pose remains needed while pursuing a reachable melee target.
 4. Add Mameluk's saved exact identity adapter/recruitment owner; reuse this
    controller with its separate balance settings.
 5. Obtain the required second technical review for unresolved native behavior,

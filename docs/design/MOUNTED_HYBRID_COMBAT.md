@@ -62,9 +62,11 @@ Three internal states, with no player-facing toggle:
    loss of melee access, stance pursuit limit or a replacement player order
    ends this engagement. Resume the appropriate underlying order.
 
-Weapon draw is a visual transition inside these states, not a fourth gameplay
-mode. It must not add attacks, delay native hits, duplicate arrows or create a
-new gameplay cooldown without a separate author decision.
+Author correction, 2026-10-08: ranged/melee equipment changes are instantaneous.
+No draw, stow, catch, swap or blending animation is required. This supersedes
+the earlier spear-draw request and paused R132 transition draft. Equipment
+changes must not add attacks, delay native hits, duplicate arrows or introduce
+a new gameplay cooldown.
 
 ## Reachability and commitment
 
@@ -113,9 +115,10 @@ orders. Do not label arbitrary custom distances as the game's stock rules.
   melee weapon equipped. The approaching unit must look like a lancer.
 - Ranged-ready riding/idle/shooting: bow-equipped art as appropriate; melee
   weapon slung/stowed. No simultaneous firing and thrusting.
-- Bow-stowing choreography is not requested. A spear-draw review starts with
-  the bow already put away; the spear rolls over the shoulder into the right
-  hand. This art work is paused until the gameplay route is established.
+- Switch directly between the approved bow-in-hand and lance-in-hand equipment
+  states. Keep the empty case visible during bow use and the bow cased during
+  lance use. A lance-ready idle/riding pose is still needed for melee pursuit;
+  this is an equipment state, not a draw animation.
 - Preserve existing source approvals. R132 remains unapproved diagnostic
   history, not a final equipment transition. R130 attacks and R131 equipment
   states are not approval of new routing or transitions.
@@ -168,7 +171,7 @@ hook conflicts must leave stock behavior intact and report the limitation.
 | Save/load, pause and speed changes | Coherent commands/state; no wall-clock progression or attack replay. |
 | Border Rider beside Mameluk and stock carriers | Same hybrid rules with independent balance; stock units unchanged. |
 
-Deliver this small gameplay prototype with existing approved art before more
-transition animation work. Native/offline tests support engineering checks;
+Deliver this small gameplay prototype with approved equipment states and
+instantaneous swaps. Native/offline tests support engineering checks;
 the author must verify the installed behavior in game. Tracking: U-BOR-05 and
 X-MAMELUKE-02 remain open.
