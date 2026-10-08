@@ -1,0 +1,913 @@
+{
+  "schema": "hoplite_r34_portable_historical_forearm_receipt/1",
+  "historical_raw_sha256": "75bc2e698fe52535e196366b73a922f3a4bcf6531a2b4620c72f05edb30efd7f",
+  "historical_raw_path": "art/hoplite/actions/dig_reset_r34/out/left_forearm_nesting_independent.json",
+  "normalization": "Only four repository-root pin-path dictionary keys; every value, numerical measurement and verdict retained.",
+  "changed_input_key_count": 4,
+  "numeric_or_verdict_changes": 0,
+  "payload": {
+    "schema": "hoplite_r34_readonly_left_forearm_nesting_diagnostic/1",
+    "scope": "Read-only source/candidate actual evaluated geometry; no fitting, scene saves, new renders, new acceptance rule, motion or author approval",
+    "pins": {
+      "art/hoplite/actions/dig_r20/out/key/p14.blend": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+      "art/hoplite/actions/dig_reset_r34/out/initial_pose_v2.blend": "fa2ab42b22be3c8ebf6f04907327508f40ed1b0d31408b8b9f24f9b85ffb59aa",
+      "art/hoplite/actions/dig_reset_r34/reference/inspect_initial.py": "045ec965d43199d61dfab9ff8bd23600fad3157ed7403d2a080e726d74559811",
+      "art/hoplite/actions/dig_reset_r34/case.json": "6c4c130a071d6a8cbe0fae4931b9cc05a0105f230d2c80b3b10708453e5f52c3"
+    },
+    "source": {
+      "label": "protected_p14",
+      "native_frame": 16,
+      "S": [
+        0.1269623339176178,
+        -0.22722482681274414,
+        1.1726710796356201
+      ],
+      "E": [
+        0.05917269363999367,
+        -0.3325192630290985,
+        0.9661048054695129
+      ],
+      "W": [
+        0.009597455151379108,
+        -0.5074992775917053,
+        0.809123158454895
+      ],
+      "cuirass_original_evaluated_topology": {
+        "edges": 2256,
+        "boundary_edges": 480,
+        "nonmanifold_edges": 480,
+        "closed_original_selected_surface": false
+      },
+      "cuirass_conservative_hull_closure": {
+        "vertices": 329,
+        "triangles": 654,
+        "signed_volume_m3": 0.030526315057116497,
+        "closed_two_faces_per_edge": true
+      },
+      "forearm_centerline": [
+        {
+          "fraction_elbow_to_wrist": 0.0,
+          "world_m": [
+            0.05917269363999367,
+            -0.3325192630290985,
+            0.9661048054695129
+          ],
+          "max_outward_closed_hull_plane_m": 0.0834033852443099
+        },
+        {
+          "fraction_elbow_to_wrist": 0.03125,
+          "world_m": [
+            0.05762346833944321,
+            -0.33798739314079285,
+            0.9611991047859192
+          ],
+          "max_outward_closed_hull_plane_m": 0.08992066793143749
+        },
+        {
+          "fraction_elbow_to_wrist": 0.0625,
+          "world_m": [
+            0.05607423931360245,
+            -0.3434555232524872,
+            0.9562934637069702
+          ],
+          "max_outward_closed_hull_plane_m": 0.09669583849608898
+        },
+        {
+          "fraction_elbow_to_wrist": 0.09375,
+          "world_m": [
+            0.05452501401305199,
+            -0.34892362356185913,
+            0.9513877630233765
+          ],
+          "max_outward_closed_hull_plane_m": 0.10361055424436927
+        },
+        {
+          "fraction_elbow_to_wrist": 0.125,
+          "world_m": [
+            0.052975788712501526,
+            -0.35439175367355347,
+            0.9464821219444275
+          ],
+          "max_outward_closed_hull_plane_m": 0.11052527162246406
+        },
+        {
+          "fraction_elbow_to_wrist": 0.15625,
+          "world_m": [
+            0.051426563411951065,
+            -0.3598598837852478,
+            0.9415764212608337
+          ],
+          "max_outward_closed_hull_plane_m": 0.11744001810438931
+        },
+        {
+          "fraction_elbow_to_wrist": 0.1875,
+          "world_m": [
+            0.049877338111400604,
+            -0.36532801389694214,
+            0.93667072057724
+          ],
+          "max_outward_closed_hull_plane_m": 0.12436581775546074
+        },
+        {
+          "fraction_elbow_to_wrist": 0.21875,
+          "world_m": [
+            0.048328109085559845,
+            -0.3707961440086365,
+            0.931765079498291
+          ],
+          "max_outward_closed_hull_plane_m": 0.13129744422622025
+        },
+        {
+          "fraction_elbow_to_wrist": 0.25,
+          "world_m": [
+            0.046778883785009384,
+            -0.3762642741203308,
+            0.9268593788146973
+          ],
+          "max_outward_closed_hull_plane_m": 0.1382290916517377
+        },
+        {
+          "fraction_elbow_to_wrist": 0.28125,
+          "world_m": [
+            0.04522965848445892,
+            -0.38173240423202515,
+            0.9219537377357483
+          ],
+          "max_outward_closed_hull_plane_m": 0.14516071835532784
+        },
+        {
+          "fraction_elbow_to_wrist": 0.3125,
+          "world_m": [
+            0.043680429458618164,
+            -0.3872005343437195,
+            0.9170480370521545
+          ],
+          "max_outward_closed_hull_plane_m": 0.15209236345253885
+        },
+        {
+          "fraction_elbow_to_wrist": 0.34375,
+          "world_m": [
+            0.0421312041580677,
+            -0.39266863465309143,
+            0.9121423959732056
+          ],
+          "max_outward_closed_hull_plane_m": 0.15902396058663726
+        },
+        {
+          "fraction_elbow_to_wrist": 0.375,
+          "world_m": [
+            0.04058197885751724,
+            -0.39813676476478577,
+            0.9072366952896118
+          ],
+          "max_outward_closed_hull_plane_m": 0.16595561360009015
+        },
+        {
+          "fraction_elbow_to_wrist": 0.40625,
+          "world_m": [
+            0.03903275355696678,
+            -0.4036048948764801,
+            0.9023309946060181
+          ],
+          "max_outward_closed_hull_plane_m": 0.1728872627718374
+        },
+        {
+          "fraction_elbow_to_wrist": 0.4375,
+          "world_m": [
+            0.03748352825641632,
+            -0.40907302498817444,
+            0.8974253535270691
+          ],
+          "max_outward_closed_hull_plane_m": 0.1798188971588388
+        },
+        {
+          "fraction_elbow_to_wrist": 0.46875,
+          "world_m": [
+            0.03593429923057556,
+            -0.4145411550998688,
+            0.8925196528434753
+          ],
+          "max_outward_closed_hull_plane_m": 0.1867505422560498
+        },
+        {
+          "fraction_elbow_to_wrist": 0.5,
+          "world_m": [
+            0.0343850739300251,
+            -0.4200092554092407,
+            0.8876140117645264
+          ],
+          "max_outward_closed_hull_plane_m": 0.19368213188135996
+        },
+        {
+          "fraction_elbow_to_wrist": 0.53125,
+          "world_m": [
+            0.03283584862947464,
+            -0.42547738552093506,
+            0.8827083110809326
+          ],
+          "max_outward_closed_hull_plane_m": 0.2007168933923822
+        },
+        {
+          "fraction_elbow_to_wrist": 0.5625,
+          "world_m": [
+            0.03128661960363388,
+            -0.4309455156326294,
+            0.8778026103973389
+          ],
+          "max_outward_closed_hull_plane_m": 0.20790195085282903
+        },
+        {
+          "fraction_elbow_to_wrist": 0.59375,
+          "world_m": [
+            0.02973739430308342,
+            -0.43641364574432373,
+            0.8728969693183899
+          ],
+          "max_outward_closed_hull_plane_m": 0.21508697479293915
+        },
+        {
+          "fraction_elbow_to_wrist": 0.625,
+          "world_m": [
+            0.02818816900253296,
+            -0.44188177585601807,
+            0.8679912686347961
+          ],
+          "max_outward_closed_hull_plane_m": 0.2222720285426476
+        },
+        {
+          "fraction_elbow_to_wrist": 0.65625,
+          "world_m": [
+            0.026638943701982498,
+            -0.4473499059677124,
+            0.8630856275558472
+          ],
+          "max_outward_closed_hull_plane_m": 0.22945705249003367
+        },
+        {
+          "fraction_elbow_to_wrist": 0.6875,
+          "world_m": [
+            0.02508971467614174,
+            -0.45281803607940674,
+            0.8581799268722534
+          ],
+          "max_outward_closed_hull_plane_m": 0.2366421099359286
+        },
+        {
+          "fraction_elbow_to_wrist": 0.71875,
+          "world_m": [
+            0.023540489375591278,
+            -0.4582861661911011,
+            0.8532742261886597
+          ],
+          "max_outward_closed_hull_plane_m": 0.24382716368563706
+        },
+        {
+          "fraction_elbow_to_wrist": 0.75,
+          "world_m": [
+            0.021991264075040817,
+            -0.463754266500473,
+            0.8483685851097107
+          ],
+          "max_outward_closed_hull_plane_m": 0.2510121578343387
+        },
+        {
+          "fraction_elbow_to_wrist": 0.78125,
+          "world_m": [
+            0.020442038774490356,
+            -0.46922239661216736,
+            0.8434628844261169
+          ],
+          "max_outward_closed_hull_plane_m": 0.2581972115840472
+        },
+        {
+          "fraction_elbow_to_wrist": 0.8125,
+          "world_m": [
+            0.018892813473939896,
+            -0.4746905267238617,
+            0.838557243347168
+          ],
+          "max_outward_closed_hull_plane_m": 0.26538223553143325
+        },
+        {
+          "fraction_elbow_to_wrist": 0.84375,
+          "world_m": [
+            0.017343584448099136,
+            -0.48015865683555603,
+            0.8336515426635742
+          ],
+          "max_outward_closed_hull_plane_m": 0.2725672967026185
+        },
+        {
+          "fraction_elbow_to_wrist": 0.875,
+          "world_m": [
+            0.015794359147548676,
+            -0.485626757144928,
+            0.8287458419799805
+          ],
+          "max_outward_closed_hull_plane_m": 0.27975232065000455
+        },
+        {
+          "fraction_elbow_to_wrist": 0.90625,
+          "world_m": [
+            0.014245133846998215,
+            -0.4910948872566223,
+            0.8238402009010315
+          ],
+          "max_outward_closed_hull_plane_m": 0.28693734459784537
+        },
+        {
+          "fraction_elbow_to_wrist": 0.9375,
+          "world_m": [
+            0.012695904821157455,
+            -0.49656301736831665,
+            0.8189345002174377
+          ],
+          "max_outward_closed_hull_plane_m": 0.29412239831981424
+        },
+        {
+          "fraction_elbow_to_wrist": 0.96875,
+          "world_m": [
+            0.011146679520606995,
+            -0.502031147480011,
+            0.8140288591384888
+          ],
+          "max_outward_closed_hull_plane_m": 0.3013074222672003
+        },
+        {
+          "fraction_elbow_to_wrist": 1.0,
+          "world_m": [
+            0.009597454220056534,
+            -0.5074992775917053,
+            0.809123158454895
+          ],
+          "max_outward_closed_hull_plane_m": 0.30849247601872776
+        }
+      ],
+      "centerline_inside_count": 0,
+      "forearm_surface_regions": {
+        "Male_Peasant_Arms": {
+          "selection": "Evaluated vertices with native lowerarm_l weight >0.5; no proximal upperarm or whole hand proxy substituted",
+          "selected_vertices": 294,
+          "inside_closed_convex_cuirass_hull_vertices": 0,
+          "deepest_inside_examples": [],
+          "minimum_max_outward_closed_hull_plane_m": 0.031825332378502935
+        },
+        "Byzantine_Padded_Sleeve_L": {
+          "selection": "Evaluated vertices with native lowerarm_l weight >0.5; no proximal upperarm or whole hand proxy substituted",
+          "selected_vertices": 864,
+          "inside_closed_convex_cuirass_hull_vertices": 0,
+          "deepest_inside_examples": [],
+          "minimum_max_outward_closed_hull_plane_m": 0.08141172219529835
+        }
+      }
+    },
+    "candidate": {
+      "label": "frozen_v2_render_frame",
+      "native_frame": 1,
+      "S": [
+        0.27826276421546936,
+        -0.13642007112503052,
+        0.9598144888877869
+      ],
+      "E": [
+        0.080342136323452,
+        -0.05623159557580948,
+        0.8469023704528809
+      ],
+      "W": [
+        -0.11687956750392914,
+        -0.10617274791002274,
+        0.719119668006897
+      ],
+      "cuirass_original_evaluated_topology": {
+        "edges": 2256,
+        "boundary_edges": 480,
+        "nonmanifold_edges": 480,
+        "closed_original_selected_surface": false
+      },
+      "cuirass_conservative_hull_closure": {
+        "vertices": 330,
+        "triangles": 656,
+        "signed_volume_m3": 0.030464427477651615,
+        "closed_two_faces_per_edge": true
+      },
+      "forearm_centerline": [
+        {
+          "fraction_elbow_to_wrist": 0.0,
+          "world_m": [
+            0.080342136323452,
+            -0.05623159557580948,
+            0.8469023704528809
+          ],
+          "max_outward_closed_hull_plane_m": -0.09400456584990025
+        },
+        {
+          "fraction_elbow_to_wrist": 0.03125,
+          "world_m": [
+            0.07417895644903183,
+            -0.05779225751757622,
+            0.8429091572761536
+          ],
+          "max_outward_closed_hull_plane_m": -0.08864766266196966
+        },
+        {
+          "fraction_elbow_to_wrist": 0.0625,
+          "world_m": [
+            0.06801578402519226,
+            -0.05935291945934296,
+            0.8389159440994263
+          ],
+          "max_outward_closed_hull_plane_m": -0.08329075993970037
+        },
+        {
+          "fraction_elbow_to_wrist": 0.09375,
+          "world_m": [
+            0.061852604150772095,
+            -0.0609135776758194,
+            0.834922730922699
+          ],
+          "max_outward_closed_hull_plane_m": -0.07793385675176978
+        },
+        {
+          "fraction_elbow_to_wrist": 0.125,
+          "world_m": [
+            0.05568942427635193,
+            -0.062474239617586136,
+            0.8309295177459717
+          ],
+          "max_outward_closed_hull_plane_m": -0.07257695333100855
+        },
+        {
+          "fraction_elbow_to_wrist": 0.15625,
+          "world_m": [
+            0.04952624440193176,
+            -0.06403490155935287,
+            0.8269363045692444
+          ],
+          "max_outward_closed_hull_plane_m": -0.0672200508415699
+        },
+        {
+          "fraction_elbow_to_wrist": 0.1875,
+          "world_m": [
+            0.043363068252801895,
+            -0.06559555977582932,
+            0.8229430913925171
+          ],
+          "max_outward_closed_hull_plane_m": -0.06186314392834902
+        },
+        {
+          "fraction_elbow_to_wrist": 0.21875,
+          "world_m": [
+            0.03719989210367203,
+            -0.06715622544288635,
+            0.8189498782157898
+          ],
+          "max_outward_closed_hull_plane_m": -0.05650624167174101
+        },
+        {
+          "fraction_elbow_to_wrist": 0.25,
+          "world_m": [
+            0.03103671222925186,
+            -0.06871688365936279,
+            0.8149566650390625
+          ],
+          "max_outward_closed_hull_plane_m": -0.05114889703691006
+        },
+        {
+          "fraction_elbow_to_wrist": 0.28125,
+          "world_m": [
+            0.024873532354831696,
+            -0.07027754187583923,
+            0.81096351146698
+          ],
+          "max_outward_closed_hull_plane_m": -0.04579142667353153
+        },
+        {
+          "fraction_elbow_to_wrist": 0.3125,
+          "world_m": [
+            0.018710356205701828,
+            -0.07183820754289627,
+            0.8069702982902527
+          ],
+          "max_outward_closed_hull_plane_m": -0.04043390415608883
+        },
+        {
+          "fraction_elbow_to_wrist": 0.34375,
+          "world_m": [
+            0.01254718005657196,
+            -0.07339886575937271,
+            0.8029770851135254
+          ],
+          "max_outward_closed_hull_plane_m": -0.03507637418806553
+        },
+        {
+          "fraction_elbow_to_wrist": 0.375,
+          "world_m": [
+            0.006384000182151794,
+            -0.07495953142642975,
+            0.7989838719367981
+          ],
+          "max_outward_closed_hull_plane_m": -0.029718846082687378
+        },
+        {
+          "fraction_elbow_to_wrist": 0.40625,
+          "world_m": [
+            0.00022082030773162842,
+            -0.07652018964290619,
+            0.7949906587600708
+          ],
+          "max_outward_closed_hull_plane_m": -0.024361319839954376
+        },
+        {
+          "fraction_elbow_to_wrist": 0.4375,
+          "world_m": [
+            -0.005942352116107941,
+            -0.07808084785938263,
+            0.7909974455833435
+          ],
+          "max_outward_closed_hull_plane_m": -0.019003797322511673
+        },
+        {
+          "fraction_elbow_to_wrist": 0.46875,
+          "world_m": [
+            -0.012105531990528107,
+            -0.07964150607585907,
+            0.7870042324066162
+          ],
+          "max_outward_closed_hull_plane_m": -0.013646267354488373
+        },
+        {
+          "fraction_elbow_to_wrist": 0.5,
+          "world_m": [
+            -0.018268711864948273,
+            -0.08120217174291611,
+            0.7830110192298889
+          ],
+          "max_outward_closed_hull_plane_m": -0.008288741111755371
+        },
+        {
+          "fraction_elbow_to_wrist": 0.53125,
+          "world_m": [
+            -0.02443189173936844,
+            -0.08276283740997314,
+            0.7790178060531616
+          ],
+          "max_outward_closed_hull_plane_m": -0.0029312148690223694
+        },
+        {
+          "fraction_elbow_to_wrist": 0.5625,
+          "world_m": [
+            -0.030595071613788605,
+            -0.08432349562644958,
+            0.7750245928764343
+          ],
+          "max_outward_closed_hull_plane_m": 0.002426309511065483
+        },
+        {
+          "fraction_elbow_to_wrist": 0.59375,
+          "world_m": [
+            -0.036758244037628174,
+            -0.08588415384292603,
+            0.771031379699707
+          ],
+          "max_outward_closed_hull_plane_m": 0.007783842273056507
+        },
+        {
+          "fraction_elbow_to_wrist": 0.625,
+          "world_m": [
+            -0.04292142391204834,
+            -0.08744481205940247,
+            0.7670381665229797
+          ],
+          "max_outward_closed_hull_plane_m": 0.013141369447112083
+        },
+        {
+          "fraction_elbow_to_wrist": 0.65625,
+          "world_m": [
+            -0.04908459633588791,
+            -0.0890054777264595,
+            0.7630449533462524
+          ],
+          "max_outward_closed_hull_plane_m": 0.018498894292861223
+        },
+        {
+          "fraction_elbow_to_wrist": 0.6875,
+          "world_m": [
+            -0.055247776210308075,
+            -0.09056613594293594,
+            0.7590517401695251
+          ],
+          "max_outward_closed_hull_plane_m": 0.023856420069932938
+        },
+        {
+          "fraction_elbow_to_wrist": 0.71875,
+          "world_m": [
+            -0.06141095608472824,
+            -0.09212680160999298,
+            0.7550585269927979
+          ],
+          "max_outward_closed_hull_plane_m": 0.029213948040705873
+        },
+        {
+          "fraction_elbow_to_wrist": 0.75,
+          "world_m": [
+            -0.06757413595914841,
+            -0.09368745982646942,
+            0.7510653734207153
+          ],
+          "max_outward_closed_hull_plane_m": 0.03457142412662506
+        },
+        {
+          "fraction_elbow_to_wrist": 0.78125,
+          "world_m": [
+            -0.07373731583356857,
+            -0.09524811804294586,
+            0.7470721006393433
+          ],
+          "max_outward_closed_hull_plane_m": 0.0399290039204061
+        },
+        {
+          "fraction_elbow_to_wrist": 0.8125,
+          "world_m": [
+            -0.07990049570798874,
+            -0.0968087837100029,
+            0.7430789470672607
+          ],
+          "max_outward_closed_hull_plane_m": 0.04528648033738136
+        },
+        {
+          "fraction_elbow_to_wrist": 0.84375,
+          "world_m": [
+            -0.0860636755824089,
+            -0.09836944192647934,
+            0.7390857338905334
+          ],
+          "max_outward_closed_hull_plane_m": 0.05064400378614664
+        },
+        {
+          "fraction_elbow_to_wrist": 0.875,
+          "world_m": [
+            -0.09222684055566788,
+            -0.09993010759353638,
+            0.7350925207138062
+          ],
+          "max_outward_closed_hull_plane_m": 0.05600152537226677
+        },
+        {
+          "fraction_elbow_to_wrist": 0.90625,
+          "world_m": [
+            -0.09839002043008804,
+            -0.10149076581001282,
+            0.7310993075370789
+          ],
+          "max_outward_closed_hull_plane_m": 0.06135904788970947
+        },
+        {
+          "fraction_elbow_to_wrist": 0.9375,
+          "world_m": [
+            -0.10455320030450821,
+            -0.10305142402648926,
+            0.7271060943603516
+          ],
+          "max_outward_closed_hull_plane_m": 0.06671657972037792
+        },
+        {
+          "fraction_elbow_to_wrist": 0.96875,
+          "world_m": [
+            -0.11071638017892838,
+            -0.1046120822429657,
+            0.7231128811836243
+          ],
+          "max_outward_closed_hull_plane_m": 0.07207410410046577
+        },
+        {
+          "fraction_elbow_to_wrist": 1.0,
+          "world_m": [
+            -0.11687956005334854,
+            -0.10617274791002274,
+            0.719119668006897
+          ],
+          "max_outward_closed_hull_plane_m": 0.07743163406848907
+        }
+      ],
+      "centerline_inside_count": 18,
+      "forearm_surface_regions": {
+        "Male_Peasant_Arms": {
+          "selection": "Evaluated vertices with native lowerarm_l weight >0.5; no proximal upperarm or whole hand proxy substituted",
+          "selected_vertices": 294,
+          "inside_closed_convex_cuirass_hull_vertices": 229,
+          "deepest_inside_examples": [
+            {
+              "evaluated_vertex": 126,
+              "forearm_weight": 0.9967116713523865,
+              "world_m": [
+                0.0588875412940979,
+                -0.05201078951358795,
+                0.906129777431488
+              ],
+              "max_outward_closed_hull_plane_m": -0.138152739033103,
+              "nearest_actual_cuirass_surface_distance_m": 0.15241973102092743,
+              "nearest_actual_surface_local_signed_m": -0.15241972915828228
+            },
+            {
+              "evaluated_vertex": 129,
+              "forearm_weight": 0.9843955039978027,
+              "world_m": [
+                0.07478034496307373,
+                -0.037102118134498596,
+                0.9068490266799927
+              ],
+              "max_outward_closed_hull_plane_m": -0.13775722309947014,
+              "nearest_actual_cuirass_surface_distance_m": 0.14843317866325378,
+              "nearest_actual_surface_local_signed_m": -0.14843318169005215
+            },
+            {
+              "evaluated_vertex": 124,
+              "forearm_weight": 0.9580038189888,
+              "world_m": [
+                0.05261148512363434,
+                -0.06744050234556198,
+                0.9007606506347656
+              ],
+              "max_outward_closed_hull_plane_m": -0.13762121461331844,
+              "nearest_actual_cuirass_surface_distance_m": 0.13506193459033966,
+              "nearest_actual_surface_local_signed_m": -0.1350619364529848
+            },
+            {
+              "evaluated_vertex": 102,
+              "forearm_weight": 0.7842947244644165,
+              "world_m": [
+                0.0887642502784729,
+                -0.02689983695745468,
+                0.8961398005485535
+              ],
+              "max_outward_closed_hull_plane_m": -0.13712691701948643,
+              "nearest_actual_cuirass_surface_distance_m": 0.13555996119976044,
+              "nearest_actual_surface_local_signed_m": -0.13555996332434006
+            },
+            {
+              "evaluated_vertex": 135,
+              "forearm_weight": 0.9986519813537598,
+              "world_m": [
+                0.0766737163066864,
+                -0.025561556220054626,
+                0.8997755646705627
+              ],
+              "max_outward_closed_hull_plane_m": -0.13649794459342957,
+              "nearest_actual_cuirass_surface_distance_m": 0.13731858134269714,
+              "nearest_actual_surface_local_signed_m": -0.13731857246966683
+            },
+            {
+              "evaluated_vertex": 71,
+              "forearm_weight": 0.8388311266899109,
+              "world_m": [
+                0.082095205783844,
+                -0.04011970013380051,
+                0.9075251817703247
+              ],
+              "max_outward_closed_hull_plane_m": -0.1341525800526142,
+              "nearest_actual_cuirass_surface_distance_m": 0.14955289661884308,
+              "nearest_actual_surface_local_signed_m": -0.14955290319630876
+            },
+            {
+              "evaluated_vertex": 125,
+              "forearm_weight": 0.9253733158111572,
+              "world_m": [
+                0.06323276460170746,
+                -0.06488008797168732,
+                0.905770480632782
+              ],
+              "max_outward_closed_hull_plane_m": -0.13321428000926971,
+              "nearest_actual_cuirass_surface_distance_m": 0.14142253994941711,
+              "nearest_actual_surface_local_signed_m": -0.14142251946032047
+            },
+            {
+              "evaluated_vertex": 128,
+              "forearm_weight": 1.0,
+              "world_m": [
+                0.05852627754211426,
+                -0.03461502492427826,
+                0.8989200592041016
+              ],
+              "max_outward_closed_hull_plane_m": -0.13170643337070942,
+              "nearest_actual_cuirass_surface_distance_m": 0.14970555901527405,
+              "nearest_actual_surface_local_signed_m": -0.14970555693798815
+            }
+          ],
+          "minimum_max_outward_closed_hull_plane_m": -0.138152739033103
+        },
+        "Byzantine_Padded_Sleeve_L": {
+          "selection": "Evaluated vertices with native lowerarm_l weight >0.5; no proximal upperarm or whole hand proxy substituted",
+          "selected_vertices": 864,
+          "inside_closed_convex_cuirass_hull_vertices": 329,
+          "deepest_inside_examples": [
+            {
+              "evaluated_vertex": 47,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.015281381085515022,
+                -0.0662902370095253,
+                0.8919804096221924
+              ],
+              "max_outward_closed_hull_plane_m": -0.11758021358400583,
+              "nearest_actual_cuirass_surface_distance_m": 0.12325624376535416,
+              "nearest_actual_surface_local_signed_m": -0.12325624469667673
+            },
+            {
+              "evaluated_vertex": 494,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.01715511828660965,
+                -0.08006047457456589,
+                0.8891292810440063
+              ],
+              "max_outward_closed_hull_plane_m": -0.11697272211313248,
+              "nearest_actual_cuirass_surface_distance_m": 0.11050590872764587,
+              "nearest_actual_surface_local_signed_m": -0.11050591059029102
+            },
+            {
+              "evaluated_vertex": 894,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.01857846975326538,
+                -0.07911009341478348,
+                0.886762797832489
+              ],
+              "max_outward_closed_hull_plane_m": -0.11610609944909811,
+              "nearest_actual_cuirass_surface_distance_m": 0.11105228960514069,
+              "nearest_actual_surface_local_signed_m": -0.11105228960514069
+            },
+            {
+              "evaluated_vertex": 255,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.01683501899242401,
+                -0.06588784605264664,
+                0.8895453214645386
+              ],
+              "max_outward_closed_hull_plane_m": -0.11572108417749405,
+              "nearest_actual_cuirass_surface_distance_m": 0.12332579493522644,
+              "nearest_actual_surface_local_signed_m": -0.12332579586654902
+            },
+            {
+              "evaluated_vertex": 495,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.014712361618876457,
+                -0.052242860198020935,
+                0.8923588395118713
+              ],
+              "max_outward_closed_hull_plane_m": -0.11516880989074707,
+              "nearest_actual_cuirass_surface_distance_m": 0.13587704300880432,
+              "nearest_actual_surface_local_signed_m": -0.13587705045938492
+            },
+            {
+              "evaluated_vertex": 895,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.016332488507032394,
+                -0.052408311516046524,
+                0.8899474143981934
+              ],
+              "max_outward_closed_hull_plane_m": -0.1134570324793458,
+              "nearest_actual_cuirass_surface_distance_m": 0.13546152412891388,
+              "nearest_actual_surface_local_signed_m": -0.13546152971684933
+            },
+            {
+              "evaluated_vertex": 32,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.015461022034287453,
+                -0.03845894709229469,
+                0.8902652263641357
+              ],
+              "max_outward_closed_hull_plane_m": -0.11091283522546291,
+              "nearest_actual_cuirass_surface_distance_m": 0.14788469672203064,
+              "nearest_actual_surface_local_signed_m": -0.14788469672203064
+            },
+            {
+              "evaluated_vertex": 240,
+              "forearm_weight": 0.6666666865348816,
+              "world_m": [
+                0.017082255333662033,
+                -0.03918876871466637,
+                0.8879708051681519
+              ],
+              "max_outward_closed_hull_plane_m": -0.10941437259316444,
+              "nearest_actual_cuirass_surface_distance_m": 0.14699679613113403,
+              "nearest_actual_surface_local_signed_m": -0.1469967868179083
+            }
+          ],
+          "minimum_max_outward_closed_hull_plane_m": -0.11758021358400583
+        }
+      }
+    },
+    "render_f1_vs_formal_inspection_f16_selected_bone_matrix_max_error": 0.0,
+    "limitations": [
+      "Closed convex cuirass envelope is conservative and can contain real garment openings/concavities. It is not a watertight anatomical torso certificate.",
+      "Nearest original-surface normal gives a local signed distance only, not a global inside test for layered/open armor.",
+      "Dominant native lowerarm skin/sleeve vertices and centerline are measured separately; surface crossing PASS alone cannot certify a wholly nested arm."
+    ],
+    "scene_saved": false
+  }
+}

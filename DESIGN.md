@@ -1208,3 +1208,8 @@ Border Rider direction (2026-10-08, R134): author approves shown spear/shield ri
 
 
 - Border Rider direction (2026-10-08, R135): the saddle-cased bow must fit visibly against the horse and saddle, with physical strap anchors in front/side/gait views. The approved riding motion, grip, horse, shield and longer lance remain protected. Review the source fit before propagating/exporting; art/border_rider/review/bow_mount_r135/README.md.
+
+
+### Hoplite R34 reset initial digging pose (2026-10-08)
+
+R34 v4 proposes ONE initial static pose: LH underhand/RH overhand source-derived closed grips, downward blade beside the inside/right of the left foot, and a 9.91 cm minimum sampled working-haft gap. Frozen wrist/native twist/shoulder/clavicle checks and independent source/contact/foot/equipment/shaft/blade/forearm checks pass. Five native images reviewed. Original tucked-LH supination floor remains explicitly RED under the named prospective task correction; physical NativeGuard is unchanged. The forward hunch and visible LH sleeve/coat patch remain author-review concerns. Author verdict pending; full dig/fill and sharing remain open, installed B4 unchanged. Native source and review: art/hoplite/review/dig_reset_r34/initial_v4/manifest.json.

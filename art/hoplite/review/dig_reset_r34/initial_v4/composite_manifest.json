@@ -1,0 +1,40 @@
+{
+  "schema": "hoplite_near_body_initial_review_r34/1",
+  "scope": "ONE initial static hold only. Native rendered pixels; no connecting action or author approval.",
+  "native_initial": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+    "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+  },
+  "native_images": [
+    {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial/right/f00001.png",
+      "sha256": "a45b0e98a4cfaf565d9dfa4d08b0eedfb850de4bcff3f28db1c6bac3687b5579"
+    },
+    {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial/front34/f00001.png",
+      "sha256": "a4cc5e5dd2bbebecf2573abdea5a099cbb0120b330ebcd8d28d2048d763bc309"
+    },
+    {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial/left/f00001.png",
+      "sha256": "d0d4932764822181d6c2caa174f0bad6ab30b95bacac33087b1a54d5a26d38e6"
+    },
+    {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial/game/f00001.png",
+      "sha256": "310c2362c463f3d8b924986ada5af2daa1e58e789b11e215220c0c598853b74c"
+    }
+  ],
+  "comparison_included": false,
+  "boards": [
+    {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_hold_four_views.png",
+      "sha256": "8357b75bf94dc6a1dab527b9e27c70d74eac104c172575368d4fb6910a976b45"
+    }
+  ],
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/waist_compensated_review_cpu/render_manifest.json",
+    "sha256": "f4f6434e852a25b122bf8b49321333cc77b14494c17aa985dfbad3396210e56b"
+  },
+  "right_shield_hidden_diagnostic": true,
+  "author_approved": false,
+  "installed": false
+}

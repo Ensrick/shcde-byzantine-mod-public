@@ -1,0 +1,151 @@
+{
+  "schema": "hoplite_initial_reset_r34/1",
+  "status": "INITIAL_POSE_IN_DEVELOPMENT",
+  "author_request": "Undo all that, and start over, this time with stronger protections to avoid bending the model's wrists, and shoulder from bending in unnatural ways and keeping the end of the shovel pointed down at a spot to the right of his left foot closer to him",
+  "scope_confirmation": "We're just focusing on correcting the initial pose",
+  "scope": "ONE initial static digging stance only. Reset the rejected R33 hold to protected source p14, enforce stronger wrist/shoulder protection, point shovel blade downward at a nearby ground spot anatomically right of left foot.",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "rejected_revision": "R33",
+  "rejected_source_commit": "766a4e8fe7bc149eb42435893e196354632cc5e6",
+  "preserved": "Original model/assets/rest skeleton/limb lengths/scales/fingers and complete closed-fist shapes; original RH axial station and both source-derived radial distances and channel-to-shaft angles. Each whole grip may use only its separately declared discrete orbital turn. LH underhand/RH overhand mandatory. Original arm caps and frozen stricter native wrist/shoulder guard unchanged. Source feet and back shield retained.",
+  "superseded_trial_choices": "R33 rolled -60-degree tool, elevated/depressed clavicles, cross-chest pose and forced LH .255m midpoint are discarded. Reset to original p14 contacts before fitting.",
+  "allowed_changes": "Coherent body/shoulder/elbow/head/tool placement within frozen guard. Either closed source grip may remain original or orbit as a whole by -45 or +45 degrees about shovel local Z, retaining the complete source fist/fingers and radial geometry. These discrete static auditions use verified wooden octagon symmetry. No independent finger or wrist deformation, stretched bone, guard widening or recalibration.",
+  "foot_target_interpretation": "Right of HIS left foot means toward anatomical right/inside the planted stance. Blade points down toward a ground spot just ahead and toward the inside of left boot, closer to him. Ground projection, shaft angle, boot clearance and target are measured from source geometry, not inferred from pixels.",
+  "author_approved": false,
+  "installed": false,
+  "installed_state": "B4 unchanged",
+  "foot_target": {
+    "calibration": "Measured protected p14 left distal toe skeletal reference (ball_leaf_l bone tail) and actual human pelvis right/front axes; preferred point is 16cm anatomically right and 4cm forward of this skeletal toe reference. The nearest evaluated boot vertex is reported separately and need not coincide with the bone tail.",
+    "toe_reference_kind": "Protected p14 native ball_leaf_l bone tail, not a boot mesh vertex",
+    "left_ankle_world_m": [
+      0.3,
+      -0.26,
+      0.078
+    ],
+    "left_distal_toe_world_m": [
+      0.342983,
+      -0.556907,
+      0.01384
+    ],
+    "anatomical_right_world": [
+      -0.939693,
+      0.34202,
+      0
+    ],
+    "anatomical_forward_world": [
+      -0.34202,
+      -0.939692,
+      0
+    ],
+    "preferred_ground_world_m": [
+      0.178951,
+      -0.539865,
+      0
+    ],
+    "allowed_right_offset_from_distal_toe_m": [
+      0.1,
+      0.22
+    ],
+    "allowed_forward_offset_from_distal_toe_m": [
+      -0.02,
+      0.1
+    ],
+    "blade_target": "Downward shaft/blade ground projection must lie in the declared nearby rectangle and prefer its center; initial blade may hover above soil, no buried finish.",
+    "initial_tip_height_preference_m": [
+      0.12,
+      0.25
+    ],
+    "actual_boot_blade_clearance": "Required from evaluated geometry; target rectangle is not a clearance certificate."
+  },
+  "tool_orientation_preferences": {
+    "rigid_axial_roll_from_source_max_deg": 20,
+    "initial_downward_pitch_preference_deg": [
+      45,
+      65
+    ],
+    "reason": "Discard extreme R33 broadside tool rotation. Both hands use only explicitly declared source-derived whole-grip orbits. No independent finger deformation or altered wrist calibration."
+  },
+  "station_preference": {
+    "RH_source_full_contact": false,
+    "LH_original_station_preferred": true,
+    "LH_source_relative_axial_offset_search_m": [
+      0,
+      0.18
+    ],
+    "reason": "Discard forced R33 .255m midpoint. Declared LH axial relocation up to .18m and optional -45/+45-degree whole-source-grip orbit on either hand preserve each closed fist, cylinder wrap radius and channel-to-shaft angle. RH axial station remains fixed near the handle end; its palm stays overhand.",
+    "RH_source_axial_station": true,
+    "RH_original_orbital_orientation_preferred": true
+  },
+  "review_targets": {
+    "haft_near_working_torso_surface_max_m": 0.1,
+    "preferred_haft_gap_m": [
+      0.025,
+      0.06
+    ],
+    "reason": "Close-body hold remains desired, but wrist/shoulder guard and downward near-foot blade target take precedence over forcing a 2.5cm gap through abnormal joints."
+  },
+  "upper_body_guard": {
+    "script": {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    },
+    "native_regression": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/guard_audit_v2.json",
+      "sha256": "4b452119d70e5f52c57544fcf8e59b575741c7ac316692513f244179e8e2323c"
+    },
+    "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+    "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+    "requirements": "Initialize on untouched protected p14 before helper mutation. Strict candidate check mandatory; no historical-source exception, policy widening, reinitialization on trial or candidate-specific range changes. Native split twists and torso-relative shoulder/clavicle restrictions supplement neutral wrist ellipse and unchanged original physical caps.",
+    "caps": {
+      "angle_numeric_tolerance_deg": 0.001,
+      "arm_length_error_max_m": 2e-05,
+      "clavicle_elevation_excursion_from_native_rest_abs_deg": 20.0,
+      "clavicle_protraction_excursion_from_native_rest_abs_deg": 30.0,
+      "clavicle_source_relative_rotation_max_deg": 8.0,
+      "elbow_flexion_deg": [
+        3.0,
+        150.0
+      ],
+      "ellipse_numeric_tolerance": 1e-05,
+      "finger_basis_error_max": 2e-06,
+      "forearm_supination_abs_deg": 65.0,
+      "humerus_elevation_from_torso_down_max_deg": 120.0,
+      "humerus_neutral_transported_roll_abs_deg": 75.0,
+      "local_joint_translation_error_max_m": 2e-05,
+      "matrix_orthogonality_error_max": 3e-05,
+      "native_hand_axial_abs_deg": 40.0,
+      "native_hinge_plane_error_max_deg": 2.0,
+      "native_lowerarm_axial_abs_deg": 40.0,
+      "native_split_twist_difference_abs_deg": 3.0,
+      "native_split_twist_sum_abs_deg": 80.0,
+      "rig_world_element_error_max": 2e-05,
+      "scale_error_max": 2e-05,
+      "schema": "hoplite_r34_initial_upper_body_policy/1",
+      "scope": "ONE new initial working hold; conservative task restrictions, not clinical ROM.",
+      "wrist_deviation_abs_deg": 12.0,
+      "wrist_ellipse_max": 1.0,
+      "wrist_extension_abs_deg": 25.0
+    },
+    "scope": "Conservative task-specific static working-hold protections, not a universal anatomical guarantee. Original source wrists are intentionally refused under new candidate policy."
+  },
+  "cylindrical_contact_rule": {
+    "source": "art/AI_ANIMATION_WORKFLOW.md: Separate reach, elbow swivel and cylindrical grip turn (Lord R15 diagnostics)",
+    "allowed_LH_orbital_turn_degrees": [
+      -45,
+      0,
+      45
+    ],
+    "formula": "G_s = Rotation(shovel local Z, declared grip_turn_s_deg) @ G_source_s for each side. Then subtract declared slide_l from LH local translation.z only. RH axial station is unchanged.",
+    "preserved": "All original finger bases and complete closed-fist geometry; RH source axial station; LH source station apart from declared slide; each wrist radial magnitude and palm-channel angle to shaft; source wood contact under independently verified octagonal symmetry.",
+    "roles": "LH palm remains underhand and RH remains overhand; native guard still mandatory.",
+    "verification": "Independently reconstruct both declared complete contact matrices from immutable source. Retain specifically identified legacy original-full-contact matrix differences as expected changes only when the new complete derived contact is exact; never suppress other original checks. Verify signed symmetry and original fist geometry for both sides before fitting.",
+    "scope": "ONE initial static pose only; no grip-turn animation or future motion approval.",
+    "declaration_history": "Both signed closed-grip orbits declared before both-hand fitting. Earlier fixed-RH trials either admitted no paired safe wrist poles or placed the LH forearm inside the coat with a near-body shaft. Those reports remain failures. The previous exact case is archived in out/case_definition_v4.json; all native guards and target coordinates are unchanged.",
+    "allowed_RH_orbital_turn_degrees": [
+      -45,
+      0,
+      45
+    ]
+  }
+}

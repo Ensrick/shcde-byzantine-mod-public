@@ -1,0 +1,1186 @@
+{
+  "schema": "hoplite_r34_original_wood_discrete_grip_orbit_proof/2",
+  "scope": "Original stationary wood and both analytic complete source closed-fist signed orbital transforms only. No candidate fitting, calibration change, animation, final pose approval or game install.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "key": {
+    "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "calibration": {
+    "path": "art/hoplite/actions/dig_grip_r14/surface_calibration.json",
+    "sha256": "62df73c613b0d75684b8b9c26baec5489139927901307b93d759efcb6cfef98a"
+  },
+  "case_declared_before_fit": {
+    "path": "art/hoplite/actions/dig_reset_r34/case.json",
+    "sha256": "94ed8f8ded9513c450284745e5234a8699155e5a24d67a20a8702649b36f2332"
+  },
+  "proof_script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/wood_contact_symmetry.py",
+    "sha256": "cf13854bc394ef27cf95afc3a01b6f67aedded252f52b973a246fcd1ed3005d6"
+  },
+  "guard_policy_receipt": {
+    "policy": {
+      "angle_numeric_tolerance_deg": 0.001,
+      "arm_length_error_max_m": 2e-05,
+      "clavicle_elevation_excursion_from_native_rest_abs_deg": 20.0,
+      "clavicle_protraction_excursion_from_native_rest_abs_deg": 30.0,
+      "clavicle_source_relative_rotation_max_deg": 8.0,
+      "elbow_flexion_deg": [
+        3.0,
+        150.0
+      ],
+      "ellipse_numeric_tolerance": 1e-05,
+      "finger_basis_error_max": 2e-06,
+      "forearm_supination_abs_deg": 65.0,
+      "humerus_elevation_from_torso_down_max_deg": 120.0,
+      "humerus_neutral_transported_roll_abs_deg": 75.0,
+      "local_joint_translation_error_max_m": 2e-05,
+      "matrix_orthogonality_error_max": 3e-05,
+      "native_hand_axial_abs_deg": 40.0,
+      "native_hinge_plane_error_max_deg": 2.0,
+      "native_lowerarm_axial_abs_deg": 40.0,
+      "native_split_twist_difference_abs_deg": 3.0,
+      "native_split_twist_sum_abs_deg": 80.0,
+      "rig_world_element_error_max": 2e-05,
+      "scale_error_max": 2e-05,
+      "schema": "hoplite_r34_initial_upper_body_policy/1",
+      "scope": "ONE new initial working hold; conservative task restrictions, not clinical ROM.",
+      "wrist_deviation_abs_deg": 12.0,
+      "wrist_ellipse_max": 1.0,
+      "wrist_extension_abs_deg": 25.0
+    },
+    "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+    "source_calibration": {
+      "bone_count": 65,
+      "finger_count": 40,
+      "hand_anatomical_axes": {
+        "l": [
+          [
+            0.06482992321252823,
+            0.9963103532791138,
+            0.05623885244131088
+          ],
+          [
+            0.044948745518922806,
+            -0.05921575054526329,
+            0.9972327351570129
+          ],
+          [
+            0.9968835115432739,
+            -0.0621226541697979,
+            -0.048621851950883865
+          ]
+        ],
+        "r": [
+          [
+            -0.06455735862255096,
+            0.9963157176971436,
+            0.05645710974931717
+          ],
+          [
+            -0.03169528394937515,
+            -0.0585937537252903,
+            0.9977787137031555
+          ],
+          [
+            -0.9974106550216675,
+            -0.06262453645467758,
+            -0.03536117076873779
+          ]
+        ]
+      },
+      "helpers": [
+        {
+          "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+          "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+        },
+        {
+          "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+          "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+        }
+      ],
+      "key": {
+        "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+        "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+      },
+      "native_forearm_hand_twist_axes": {
+        "l": {
+          "hand_l": [
+            -0.8556653261184692,
+            -0.40096113085746765,
+            -0.3272109925746918
+          ],
+          "lowerarm_l": [
+            1.2619417475434602e-06,
+            1.0,
+            -3.091990095072106e-07
+          ]
+        },
+        "r": {
+          "hand_r": [
+            0.10044590383768082,
+            0.9745408892631531,
+            -0.20045159757137299
+          ],
+          "lowerarm_r": [
+            -5.215406986280868e-07,
+            1.0,
+            1.8253925304634322e-07
+          ]
+        }
+      },
+      "native_rest_clavicle_angles_in_torso_frame_deg": {
+        "l": {
+          "elevation": -17.462467323614725,
+          "protraction": -29.21451018975969
+        },
+        "r": {
+          "elevation": -18.28763479201474,
+          "protraction": -31.333851064786458
+        }
+      },
+      "native_upper_hinge_local": {
+        "l": [
+          -0.3111875057220459,
+          2.3283060812673284e-08,
+          0.9503484964370728
+        ],
+        "r": [
+          -0.46702948212623596,
+          2.607703493140434e-07,
+          -0.8842418193817139
+        ]
+      },
+      "protected_arm_lengths_m": {
+        "l": [
+          0.2415614760337914,
+          0.24024760832043296
+        ],
+        "r": [
+          0.2269163216825067,
+          0.23700168381687114
+        ]
+      },
+      "rest_anatomical_frame_columns_left_back_up": [
+        [
+          0.9962934255599976,
+          0.08601988852024078,
+          -0.00019762117881327868
+        ],
+        [
+          -0.08478300273418427,
+          0.981574296951294,
+          -0.1712421029806137
+        ],
+        [
+          -0.014536246657371521,
+          0.17062413692474365,
+          0.985228955745697
+        ]
+      ],
+      "rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+      "schema": "hoplite_r34_source_calibration/1",
+      "source": {
+        "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+        "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+      }
+    },
+    "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+    "guard_script": {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    },
+    "definitions": {
+      "wrist": "Existing original-finger anatomical wrist_decomp axes; candidate ellipse/supination caps do not expand from source.",
+      "native_split_twist": "Projected matrix_basis quaternion axial component about protected native forearm longitudinal axis in each bone rest frame. Rig intentionally shares turn half in lowerarm and hand; these are not clinical wrist-twist angles.",
+      "torso_frame": "Protected rest up from pelvis to spine03, left from shoulderline, back=up cross left; follows current spine03 relative to protected rest.",
+      "humeral_roll": "Torso-down arm with torso-forward elbow is neutral. Transport its +left hinge by minimal rotation from down to current upperarm direction; compare actual protected native hinge about humerus.",
+      "clavicle_source_delta": "Shortest quaternion difference of source and candidate clavicle matrix_basis in moving-parent joint frame; fixed quiet-hold restriction <=8 degrees.",
+      "clavicle_excursion": "Actual clavicle direction elevation/protraction in the moving torso frame minus the protected native REST clavicle direction angles. Absolute direction is also reported; arbitrary asymmetric native bind direction is not called pathological movement.",
+      "native_proper_rotation": "Reported raw shortest matrix_basis quaternion angle only. Native hand bind offsets make this angle unsuitable as a clinical wrist cap; physical ellipse, native projected axial twist and shoulder-relative swing/roll are refusal checks.",
+      "historical_source": "Optional exception only for exact complete source basis/world/rest/fingers/constraints, labeled historical. It never changes candidate policy."
+    },
+    "limitations": [
+      "ONE static upper-body guard only; no motion/timing or medical guarantee.",
+      "Equipment triangle crossings, full hand-tool contacts, feet/knees, boot/blade direction and asset meshes require independent inspector.",
+      "Shoulder and wrist restrictions are conservative task-specific geometric checks, not universal human joint ROM."
+    ],
+    "research": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15844264/",
+        "use": "ISB segment-relative joint coordinates; does not supply these caps."
+      },
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3968403/",
+        "use": "Functional wrist movement is task-dependent; not a clinical certification of this guard."
+      }
+    ]
+  },
+  "source_wood_symmetry": {
+    "passed": true,
+    "orbital_angle_deg": 45,
+    "maximum_vertex_bijection_error_m": 4.16500117164066e-09,
+    "numeric_tolerance_m": 2e-06,
+    "vertex_bijection": {
+      "0": 1,
+      "1": 2,
+      "2": 3,
+      "3": 4,
+      "4": 5,
+      "5": 6,
+      "6": 7,
+      "7": 0,
+      "8": 9,
+      "9": 10,
+      "10": 11,
+      "11": 12,
+      "12": 13,
+      "13": 14,
+      "14": 15,
+      "15": 8
+    },
+    "wood_vertex_count": 16,
+    "wood_surface_polygon_count": 10,
+    "wood_materials": [
+      {
+        "index": 0,
+        "name": "B2_Shovel_Wood"
+      }
+    ],
+    "surface_topology_and_material_invariant": true,
+    "wood_axis_station_bounds_m": [
+      0.0,
+      1.0499999523162842
+    ],
+    "vertex_radius_bounds_m": [
+      0.016999997201319905,
+      0.017000000923871994
+    ],
+    "coverage": "Actual entire original extruded wooden octagon, including endcaps. Blade/metal are not rotationally symmetric; each declared whole source grip turns around a stationary tool."
+  },
+  "source_wood_inverse_symmetry": {
+    "passed": true,
+    "orbital_angle_deg": -45,
+    "maximum_vertex_bijection_error_m": 4.16500117164066e-09,
+    "numeric_tolerance_m": 2e-06,
+    "vertex_bijection": {
+      "0": 7,
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 5,
+      "7": 6,
+      "8": 15,
+      "9": 8,
+      "10": 9,
+      "11": 10,
+      "12": 11,
+      "13": 12,
+      "14": 13,
+      "15": 14
+    },
+    "wood_vertex_count": 16,
+    "wood_surface_polygon_count": 10,
+    "wood_materials": [
+      {
+        "index": 0,
+        "name": "B2_Shovel_Wood"
+      }
+    ],
+    "surface_topology_and_material_invariant": true,
+    "wood_axis_station_bounds_m": [
+      0.0,
+      1.0499999523162842
+    ],
+    "vertex_radius_bounds_m": [
+      0.016999997201319905,
+      0.017000000923871994
+    ],
+    "coverage": "Actual entire original extruded wooden octagon, including endcaps. Blade/metal are not rotationally symmetric; each declared whole source grip turns around a stationary tool."
+  },
+  "source_fist_proxy_coverage": {
+    "l": {
+      "full_hand_finger_dominated_vertex_count": 1018,
+      "wood_wrap_proxy_vertex_count": 995,
+      "full_source_fist_axial_bounds_m": [
+        0.7234318852424622,
+        0.8321524858474731
+      ],
+      "source_wrap_proxy_axial_bounds_m": [
+        0.7234318852424622,
+        0.8321524858474731
+      ],
+      "selection": "Evaluated original Male_Peasant_Arms vertices with summed hand/closed-finger deform weights >=.99999. Full rigid fist set untrimmed; wood-wrap subset radius<.065m and within .14m of actual source channel station. Mixed wrist/forearm skin is outside this rigid-source proof."
+    },
+    "r": {
+      "full_hand_finger_dominated_vertex_count": 1018,
+      "wood_wrap_proxy_vertex_count": 997,
+      "full_source_fist_axial_bounds_m": [
+        0.007923074066638947,
+        0.10707300156354904
+      ],
+      "source_wrap_proxy_axial_bounds_m": [
+        0.007923074066638947,
+        0.10707300156354904
+      ],
+      "selection": "Evaluated original Male_Peasant_Arms vertices with summed hand/closed-finger deform weights >=.99999. Full rigid fist set untrimmed; wood-wrap subset radius<.065m and within .14m of actual source channel station. Mixed wrist/forearm skin is outside this rigid-source proof."
+    }
+  },
+  "declared_contact_transform_proofs": [
+    {
+      "hand": "l",
+      "turn_deg": -45,
+      "slide_m": 0,
+      "complete_derived_hand_G": [
+        [
+          -0.11188128590583801,
+          0.9095883369445801,
+          -0.400163859128952,
+          -0.07751733064651489
+        ],
+        [
+          -0.9675328135490417,
+          -0.007869303226470947,
+          0.2526227831840515,
+          0.031029507517814636
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.7366138100624084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.0834971105218072,
+      "derived_wrist_radius_m": 0.08349710705982114,
+      "wrist_radius_error_m": 3.461986058939104e-09,
+      "source_channel_radius_m": 0.008142269343844537,
+      "derived_channel_radius_m": 0.008142272745609415,
+      "channel_radius_error_m": 3.401764878466218e-09,
+      "declared_axial_station_error_m": 0.0,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 995,
+      "maximum_source_fist_point_pair_distance_error_m": 8.78859787722952e-09,
+      "orbital_only_wood_distance_invariance_error_m": 1.4901161193847656e-08,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 1.4901161193847656e-08,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.663214385509491,
+              -0.5068672895431519,
+              0.5506652593612671
+            ],
+            "anatomical_palm_world_z": 0.5506652593612671,
+            "calibrated_surface_palm_normal_world": [
+              0.5589996576309204,
+              -0.6130957007408142,
+              0.558241069316864
+            ],
+            "calibrated_surface_palm_world_z": 0.558241069316864,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true
+    },
+    {
+      "hand": "l",
+      "turn_deg": -45,
+      "slide_m": 0.18,
+      "complete_derived_hand_G": [
+        [
+          -0.11188128590583801,
+          0.9095883369445801,
+          -0.400163859128952,
+          -0.07751733064651489
+        ],
+        [
+          -0.9675328135490417,
+          -0.007869303226470947,
+          0.2526227831840515,
+          0.031029507517814636
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.5566138029098511
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.0834971105218072,
+      "derived_wrist_radius_m": 0.08349710705982114,
+      "wrist_radius_error_m": 3.461986058939104e-09,
+      "source_channel_radius_m": 0.008142269343844537,
+      "derived_channel_radius_m": 0.008142272745609415,
+      "channel_radius_error_m": 3.401764878466218e-09,
+      "declared_axial_station_error_m": 7.152557435219364e-09,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 995,
+      "maximum_source_fist_point_pair_distance_error_m": 8.78859787722952e-09,
+      "orbital_only_wood_distance_invariance_error_m": 1.4901161193847656e-08,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 4.0716793591855094e-05,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.663214385509491,
+              -0.5068672895431519,
+              0.5506652593612671
+            ],
+            "anatomical_palm_world_z": 0.5506652593612671,
+            "calibrated_surface_palm_normal_world": [
+              0.5589996576309204,
+              -0.6130957007408142,
+              0.558241069316864
+            ],
+            "calibrated_surface_palm_world_z": 0.558241069316864,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true
+    },
+    {
+      "hand": "l",
+      "turn_deg": 0,
+      "slide_m": 0,
+      "complete_derived_hand_G": [
+        [
+          0.6050370931625366,
+          0.6487404704093933,
+          -0.46158984303474426,
+          -0.07675420492887497
+        ],
+        [
+          -0.7632609605789185,
+          0.6376116871833801,
+          -0.10432733595371246,
+          -0.03287186473608017
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.7366138100624084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.0834971105218072,
+      "derived_wrist_radius_m": 0.0834971105218072,
+      "wrist_radius_error_m": 0.0,
+      "source_channel_radius_m": 0.008142269343844537,
+      "derived_channel_radius_m": 0.008142269343844537,
+      "channel_radius_error_m": 0.0,
+      "declared_axial_station_error_m": 0.0,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 995,
+      "maximum_source_fist_point_pair_distance_error_m": 0.0,
+      "orbital_only_wood_distance_invariance_error_m": 0,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 0,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.0317632295191288,
+              -0.9035419821739197,
+              0.42732080817222595
+            ],
+            "anatomical_palm_world_z": 0.42732080817222595,
+            "calibrated_surface_palm_normal_world": [
+              -0.09955713152885437,
+              -0.9272303581237793,
+              0.3610154986381531
+            ],
+            "calibrated_surface_palm_world_z": 0.3610154986381531,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true
+    },
+    {
+      "hand": "l",
+      "turn_deg": 0,
+      "slide_m": 0.18,
+      "complete_derived_hand_G": [
+        [
+          0.6050370931625366,
+          0.6487404704093933,
+          -0.46158984303474426,
+          -0.07675420492887497
+        ],
+        [
+          -0.7632609605789185,
+          0.6376116871833801,
+          -0.10432733595371246,
+          -0.03287186473608017
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.5566138029098511
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.0834971105218072,
+      "derived_wrist_radius_m": 0.0834971105218072,
+      "wrist_radius_error_m": 0.0,
+      "source_channel_radius_m": 0.008142269343844537,
+      "derived_channel_radius_m": 0.008142269343844537,
+      "channel_radius_error_m": 0.0,
+      "declared_axial_station_error_m": 7.152557435219364e-09,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 995,
+      "maximum_source_fist_point_pair_distance_error_m": 0.0,
+      "orbital_only_wood_distance_invariance_error_m": 0,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 4.071868534083478e-05,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.0317632295191288,
+              -0.9035419821739197,
+              0.42732080817222595
+            ],
+            "anatomical_palm_world_z": 0.42732080817222595,
+            "calibrated_surface_palm_normal_world": [
+              -0.09955713152885437,
+              -0.9272303581237793,
+              0.3610154986381531
+            ],
+            "calibrated_surface_palm_world_z": 0.3610154986381531,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true
+    },
+    {
+      "hand": "l",
+      "turn_deg": 45,
+      "slide_m": 0,
+      "complete_derived_hand_G": [
+        [
+          0.9675328731536865,
+          0.007869154214859009,
+          -0.25262269377708435,
+          -0.031029490754008293
+        ],
+        [
+          -0.1118810772895813,
+          0.9095883369445801,
+          -0.4001638889312744,
+          -0.07751733809709549
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.7366138100624084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.0834971105218072,
+      "derived_wrist_radius_m": 0.08349710774699025,
+      "wrist_radius_error_m": 2.7748169456609517e-09,
+      "source_channel_radius_m": 0.008142269343844537,
+      "derived_channel_radius_m": 0.008142269102515252,
+      "channel_radius_error_m": 2.413292846809023e-10,
+      "declared_axial_station_error_m": 0.0,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 995,
+      "maximum_source_fist_point_pair_distance_error_m": 1.1741593766712022e-08,
+      "orbital_only_wood_distance_invariance_error_m": 5.727633833885193e-08,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 5.727633833885193e-08,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              -0.5759656429290771,
+              -0.8173583745956421,
+              -0.013737992383539677
+            ],
+            "anatomical_palm_world_z": -0.013737992383539677,
+            "calibrated_surface_palm_normal_world": [
+              -0.657437264919281,
+              -0.7446619868278503,
+              -0.11512914299964905
+            ],
+            "calibrated_surface_palm_world_z": -0.11512914299964905,
+            "required_role": "underhand",
+            "role_sign_passed": false
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": false,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true
+    },
+    {
+      "hand": "l",
+      "turn_deg": 45,
+      "slide_m": 0.18,
+      "complete_derived_hand_G": [
+        [
+          0.9675328731536865,
+          0.007869154214859009,
+          -0.25262269377708435,
+          -0.031029490754008293
+        ],
+        [
+          -0.1118810772895813,
+          0.9095883369445801,
+          -0.4001638889312744,
+          -0.07751733809709549
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.5566138029098511
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.0834971105218072,
+      "derived_wrist_radius_m": 0.08349710774699025,
+      "wrist_radius_error_m": 2.7748169456609517e-09,
+      "source_channel_radius_m": 0.008142269343844537,
+      "derived_channel_radius_m": 0.008142269102515252,
+      "channel_radius_error_m": 2.413292846809023e-10,
+      "declared_axial_station_error_m": 7.152557435219364e-09,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 995,
+      "maximum_source_fist_point_pair_distance_error_m": 1.1741593766712022e-08,
+      "orbital_only_wood_distance_invariance_error_m": 5.727633833885193e-08,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 4.071739749633707e-05,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              -0.5759656429290771,
+              -0.8173583745956421,
+              -0.013737992383539677
+            ],
+            "anatomical_palm_world_z": -0.013737992383539677,
+            "calibrated_surface_palm_normal_world": [
+              -0.657437264919281,
+              -0.7446619868278503,
+              -0.11512914299964905
+            ],
+            "calibrated_surface_palm_world_z": -0.11512914299964905,
+            "required_role": "underhand",
+            "role_sign_passed": false
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": false,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true
+    },
+    {
+      "hand": "r",
+      "turn_deg": -45,
+      "slide_m": 0,
+      "complete_derived_hand_G": [
+        [
+          -0.9327787160873413,
+          0.31847721338272095,
+          -0.16880637407302856,
+          -0.0668601244688034
+        ],
+        [
+          -0.33311864733695984,
+          -0.9405559301376343,
+          0.06622978299856186,
+          0.07068610191345215
+        ],
+        [
+          -0.13767880201339722,
+          0.11801077425479889,
+          0.9834215641021729,
+          0.04460091143846512
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.09729749039772602,
+      "derived_wrist_radius_m": 0.09729748839360051,
+      "wrist_radius_error_m": 2.0041255044400685e-09,
+      "source_channel_radius_m": 0.008489563758142955,
+      "derived_channel_radius_m": 0.008489554562488311,
+      "channel_radius_error_m": 9.195654643995299e-09,
+      "declared_axial_station_error_m": 0.0,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 997,
+      "maximum_source_fist_point_pair_distance_error_m": 6.199028644571225e-09,
+      "orbital_only_wood_distance_invariance_error_m": 1.1175870895385742e-08,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 1.1175870895385742e-08,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.0317632295191288,
+              -0.9035419821739197,
+              0.42732080817222595
+            ],
+            "anatomical_palm_world_z": 0.42732080817222595,
+            "calibrated_surface_palm_normal_world": [
+              -0.09955713152885437,
+              -0.9272303581237793,
+              0.3610154986381531
+            ],
+            "calibrated_surface_palm_world_z": 0.3610154986381531,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.8250756859779358,
+              -0.4552013874053955,
+              -0.33472639322280884
+            ],
+            "anatomical_palm_world_z": -0.33472639322280884,
+            "calibrated_surface_palm_normal_world": [
+              -0.8175140023231506,
+              -0.5352559089660645,
+              -0.2125370353460312
+            ],
+            "calibrated_surface_palm_world_z": -0.2125370353460312,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true,
+      "RH_source_axial_station_fixed": true
+    },
+    {
+      "hand": "r",
+      "turn_deg": 0,
+      "slide_m": 0,
+      "complete_derived_hand_G": [
+        [
+          -0.4240236282348633,
+          0.8902708888053894,
+          -0.16619566082954407,
+          -0.09725987166166306
+        ],
+        [
+          -0.895124614238739,
+          -0.4398760199546814,
+          -0.07253262400627136,
+          0.0027053654193878174
+        ],
+        [
+          -0.13767880201339722,
+          0.11801077425479889,
+          0.9834215641021729,
+          0.04460091143846512
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.09729749039772602,
+      "derived_wrist_radius_m": 0.09729749039772602,
+      "wrist_radius_error_m": 0.0,
+      "source_channel_radius_m": 0.008489563758142955,
+      "derived_channel_radius_m": 0.008489563758142955,
+      "channel_radius_error_m": 0.0,
+      "declared_axial_station_error_m": 0.0,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 997,
+      "maximum_source_fist_point_pair_distance_error_m": 0.0,
+      "orbital_only_wood_distance_invariance_error_m": 0,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 0,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.0317632295191288,
+              -0.9035419821739197,
+              0.42732080817222595
+            ],
+            "anatomical_palm_world_z": 0.42732080817222595,
+            "calibrated_surface_palm_normal_world": [
+              -0.09955713152885437,
+              -0.9272303581237793,
+              0.3610154986381531
+            ],
+            "calibrated_surface_palm_world_z": 0.3610154986381531,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.6867966651916504,
+              0.19957183301448822,
+              -0.6989144086837769
+            ],
+            "anatomical_palm_world_z": -0.6989144086837769,
+            "calibrated_surface_palm_normal_world": [
+              -0.7725227475166321,
+              0.10608477145433426,
+              -0.62606281042099
+            ],
+            "calibrated_surface_palm_world_z": -0.62606281042099,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true,
+      "RH_source_axial_station_fixed": true
+    },
+    {
+      "hand": "r",
+      "turn_deg": 45,
+      "slide_m": 0,
+      "complete_derived_hand_G": [
+        [
+          0.3331187963485718,
+          0.9405558705329895,
+          -0.06622975319623947,
+          -0.07068608701229095
+        ],
+        [
+          -0.9327785968780518,
+          0.3184773027896881,
+          -0.16880640387535095,
+          -0.0668601393699646
+        ],
+        [
+          -0.13767880201339722,
+          0.11801077425479889,
+          0.9834215641021729,
+          0.04460091143846512
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_wrist_radius_m": 0.09729749039772602,
+      "derived_wrist_radius_m": 0.09729748780765235,
+      "wrist_radius_error_m": 2.5900736694284276e-09,
+      "source_channel_radius_m": 0.008489563758142955,
+      "derived_channel_radius_m": 0.008489566080688312,
+      "channel_radius_error_m": 2.322545357424932e-09,
+      "declared_axial_station_error_m": 0.0,
+      "channel_angle_to_shaft_source_deg": 0.0,
+      "channel_angle_to_shaft_derived_deg": 0.0,
+      "channel_angle_error_deg": 0.0,
+      "full_source_fist_vertex_count": 1018,
+      "source_surface_proxy_count": 997,
+      "maximum_source_fist_point_pair_distance_error_m": 6.64784415016495e-09,
+      "orbital_only_wood_distance_invariance_error_m": 1.1175870895385742e-08,
+      "combined_axial_and_orbital_distance_diagnostic_only": {
+        "error_m": 1.1175870895385742e-08,
+        "used_as_signed_rotation_gate": false,
+        "reason": "Signed octagonal symmetry proves stationary source wood at unchanged station. Declared axial relocation and evaluated candidate blended skin/contact remain separate; no axial BVH-distance invariant is asserted."
+      },
+      "original_fingers_basis_error_max": 0.0,
+      "source_tool_orientation_palm_roles": {
+        "hands": {
+          "l": {
+            "anatomical_palm_normal_world": [
+              0.0317632295191288,
+              -0.9035419821739197,
+              0.42732080817222595
+            ],
+            "anatomical_palm_world_z": 0.42732080817222595,
+            "calibrated_surface_palm_normal_world": [
+              -0.09955713152885437,
+              -0.9272303581237793,
+              0.3610154986381531
+            ],
+            "calibrated_surface_palm_world_z": 0.3610154986381531,
+            "required_role": "underhand",
+            "role_sign_passed": true
+          },
+          "r": {
+            "anatomical_palm_normal_world": [
+              -0.12059283256530762,
+              0.7093521952629089,
+              -0.6944615244865417
+            ],
+            "anatomical_palm_world_z": -0.6944615244865417,
+            "calibrated_surface_palm_normal_world": [
+              -0.26165252923965454,
+              0.6706457734107971,
+              -0.6940981149673462
+            ],
+            "calibrated_surface_palm_world_z": -0.6940981149673462,
+            "required_role": "overhand",
+            "role_sign_passed": true
+          }
+        },
+        "passed": true,
+        "scope": "World-up/down palm witnesses on the actual tool/grip orientation. Candidate must recompute; source-role pass is not a pose approval."
+      },
+      "geometric_preservation_passed": true,
+      "RH_source_axial_station_fixed": true
+    }
+  ],
+  "geometric_proof_passed": true,
+  "finger_count": 40,
+  "explicit_coverage": {
+    "l": {
+      "turn_degrees": [
+        -45,
+        0,
+        45
+      ],
+      "slide_samples_m": [
+        0,
+        0.18
+      ],
+      "proof_row_count": 6
+    },
+    "r": {
+      "turn_degrees": [
+        -45,
+        0,
+        45
+      ],
+      "slide_samples_m": [
+        0
+      ],
+      "proof_row_count": 3,
+      "source_station_fixed": true
+    }
+  },
+  "risk_controls": [
+    "Original K, surface calibration, anatomical axes and NativeGuard initialization remain immutable. Never reinitialize from an orbital trial.",
+    "Declared source-derived complete matrices include rotated wrist radial direction and palm orientation; retain expected legacy differences explicitly and preserve all other checks.",
+    "Actual candidate must independently verify declared full matrices, all forty finger bases/rest/scales/assets, frozen upper-body guard, original physical limits, actual equipment/contact meshes and LH underhand/RH overhand signs.",
+    "Source rigid fist invariance is not a certificate for evaluated candidate skin influenced by lower-arm bones, grasp pressure, forces, friction, texture or temporal grip transition.",
+    "Both signed permutations apply to wood only; blade/metal are not symmetric and remain stationary in this contact derivation."
+  ],
+  "scene_saved": false,
+  "accepted": false
+}

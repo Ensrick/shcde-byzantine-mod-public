@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-07: correct the INITIAL dig hold; haft nearly touching body, arms not reaching fully forward.",
-  "dig_motion_status": "R33 ONE proposed near-body INITIAL: actual working haft2.54cm from outfit,21/33 rings within5cm over29cm shaft length, both elbows bent86/92degrees. Full source hand wraps/fingers/LHmidpoint, original physical caps/assets/feet/shield retained. Independent saved-onepose mechanical/geometry/nearbody/style checks PASS and five native images reviewed. Author initial verdict, connecting/full dig/fill remain open; B4 unchanged.",
+  "latest_request": "2026-10-08: undo R33, reset ONE initial pose with stronger wrist/shoulder protection and shovel blade pointed down at near ground spot anatomically right of left foot.",
+  "dig_motion_status": "R34 v4 proposes ONE initial static pose: LH underhand/RH overhand source-derived closed grips, downward blade beside the inside/right of the left foot, and a 9.91 cm minimum sampled working-haft gap. Frozen wrist/native twist/shoulder/clavicle checks and independent source/contact/foot/equipment/shaft/blade/forearm checks pass. Five native images reviewed. Original tucked-LH supination floor remains explicitly RED under the named prospective task correction; physical NativeGuard is unchanged. The forward hunch and visible LH sleeve/coat patch remain author-review concerns. Author verdict pending; full dig/fill and sharing remain open, installed B4 unchanged.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,35 +23,37 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/review/dig_initial_pose_r33/saved_initial_checks.json",
-    "sha256": "70b1044eaba2e88b8f23816863eaae2789a66126291a1536ccacbcc4f8dcc6cd",
-    "bytes": 112613
+    "path": "art/hoplite/review/dig_reset_r34/initial_v4/saved_initial_checks.json",
+    "sha256": "628f22d60b278ffef996c5b08e68e3f4f1b51d6cce2dc391302fa55f83e5a267",
+    "bytes": 342338
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_initial_pose_r33/FAILURE_REVIEW.md",
+  "current_review_notes": "art/hoplite/review/dig_reset_r34/initial_v4/static_pixel_review.md",
   "manifest": {
-    "path": "art/hoplite/review/dig_initial_pose_r33/manifest.json",
-    "sha256": "b94e48cd472830568a69eb912f843b439c277f4bb803332e6b0f1f42d604be52",
-    "bytes": 15215
+    "path": "art/hoplite/review/dig_reset_r34/initial_v4/manifest.json",
+    "sha256": "200a931100d03483954a7c0ebb9d42a079123011e0f3a06cf6a25a69ab0801ba"
   },
   "current_dig_candidate": null,
   "current_shared_dig_candidate": null,
   "preview": {
-    "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_four_views.png",
-    "sha256": "ad75398e90e8f243442d1e02b4b16bcde06eba92048bb6902f98820c0d237ec8",
-    "bytes": 279376
+    "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_hold_four_views.png",
+    "sha256": "8357b75bf94dc6a1dab527b9e27c70d74eac104c172575368d4fb6910a976b45",
+    "bytes": 557057
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Review this ONE near-body initial hold first. Preserve its native grips and original caps when deriving the finish and arm-driven shove. Do not reconnect old extended R31 start or treat a static pass as approval of animation/full dig/fill or installation.",
+  "next_work": "Review R34 v4 initial stance only before authoring a shove endpoint or motion. Preserve this native pose and its protected source contacts/guard; author approval is pending.",
   "limitations": [
-    "Original p14 calibration caps, full RH G and LH .255 source orientation/radial/fingers, source assets/rest/limb lengths/scales/feet/backshield and source-forward knees remain protected.",
-    "Existing distal selector excludes proximal65percent upperarm/intended garment joins. Original left skin identities are inherited only; new skin identities refuse, and other3 skin+sleeve equipment crossings refuse. Original left cloth joins are reported separately.",
-    "Shaft proximity samples actual octagonal wood only between calibrated grasp stations and the explicit torso/hip working band; blade/coif global nearest points are excluded.",
-    "Full wooden-shaft actual cuirass triangle crossings and closed convex cuirass envelope samples guard gross nesting; conservative hull may include true concavities and is not a universal body/outfit penetration proof.",
-    "Comfort60\u2013110degrees/reach.85 are local review preferences, not expanded or replacement physical anatomy limits. Physical pass and style verdict remain separate.",
-    "There are no R31 body, pitch, yaw, roll or tip-height restoration gates; coherent source-body accommodation is allowed.",
-    "No measurement is author approval or proof of safe future motion."
+    "New guard is conservative task protection, not clinical anatomy or visual approval. Historical source-only exception is never used for the candidate.",
+    "Each closed-fist turn must exactly match the pinned case octagonal-step whitelist around source wood localZ, independently proven on its actual surface. Each exact source-derived full matrix and all original fingers remain enforced; RH axial station stays fixed and no turn animation is certified.",
+    "Original R26 tucked-LH task intervals remain separately labeled, including RED when LH supination falls below30. Only that finite precisely matching lower-floor failure can be an expected prospective difference after the source-initialized corrected interval and every frozen physical/contact/structural/mesh/containment refusal passes. No physical guard, old solver or original key is widened or replaced.",
+    "Original distal arm selectors omit proximal65percent upperarm and intended garment joins; inherited left skin identities remain explicitly reported by unchanged R31 checks.",
+    "Dominant>.75left-weight boot/leg selection excludes mixed-weight boundary triangles; counts and original surface boundaries are reported. Convex envelopes are conservative and may reject actual concavities.",
+    "Blade/boot/leg actual triangle intersections and conservative convex envelope intersections plus nesting are separate. Sampled distances do not establish universal collision freedom.",
+    "Shaft geometry is actual wooden octagon with actual surface intersections and conservative cuirass nesting samples; garment concavity/contact forces are not certified.",
+    "Both33sample native forearm chains and nonempty immutable-source lowerarm>.5 skin IDs must have zero NEW enclosure under the stronger conservative cuirass-hull rule. It may reject real garment concavities; source sleeve contacts remain separately reported and full posture still needs pixel review.",
+    "Foot aim uses actual edge midpoint and shaft ray separately. Edge endpoint spread/vertical footprint are reported, not constrained to fit inside the narrow rectangle.",
+    "One reopened saved pose only; no safe motion or future hand-slide path follows from it. Native production pixels and author verdict remain separate."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -69,11 +71,12 @@
   ],
   "quarantine_retained": true,
   "author_feedback": {
-    "date": "2026-10-07",
-    "on": "R31/R32 extended working holds",
-    "quote": "He's stretching his arms all the way out, start with the initial dig position, we need to fix that. The haft of the shovel should be nearly touching his body",
-    "active_chunk": "R33 near-body initial hold only; author verdict pending",
-    "scope": "ONE proposed near-body INITIAL static hold only. No finish, connecting animation, lift/toss/recovery/full dig/fill, shared-bank approval, export or installation. Author pose verdict pending; U-HOP-02 open and B4 unchanged."
+    "date": "2026-10-08",
+    "on": "R33 initial hold",
+    "quote": "Undo all that, and start over, this time with stronger protections to avoid bending the model's wrists, and shoulder from bending in unnatural ways and keeping the end of the shovel pointed down at a spot to the right of his left foot closer to him",
+    "scope_confirmation": "We're just focusing on correcting the initial pose",
+    "active_chunk": "R34 v4 ONE initial static stance; author verdict pending",
+    "scope": "Only the initial pose. No endpoint, interpolation, shared motion or game installation."
   },
   "current_grip_study": {
     "superseded_by": "p14 remains protected historical contact/anatomy source. R33 proposes one near-body initial hold, full source contact matrices/fingers and fixed LH .255 midpoint. Original physical caps retained; no finish, connecting/full dig/fill or shared-bank approval.",
@@ -2269,8 +2272,8 @@
     "sha256": "bcec85b720e57fbdbad6e793932b415d33254f5f04472c58c54af5baefee2fa5",
     "bytes": 2037
   },
-  "current_static_initial_pose": {
-    "state": "PROPOSED_NEAR_BODY_INITIAL_AUTHOR_PENDING",
+  "historical_static_r33": {
+    "state": "AUTHOR_REJECTED",
     "revision": "R33 near-body initial hold ONLY",
     "candidate": {
       "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_pose.blend",
@@ -2316,6 +2319,132 @@
     "action": null,
     "author_approved": false,
     "installed": false,
-    "notes": "art/hoplite/actions/dig_initial_pose_r33/README.md"
+    "notes": "art/hoplite/actions/dig_initial_pose_r33/README.md",
+    "author_report": "Undo all that, and start over, this time with stronger protections to avoid bending the model's wrists, and shoulder from bending in unnatural ways and keeping the end of the shovel pointed down at a spot to the right of his left foot closer to him",
+    "scope_confirmation": "We're just focusing on correcting the initial pose"
+  },
+  "current_static_initial_pose": {
+    "state": "PROPOSED_INITIAL_AUTHOR_PENDING",
+    "revision": "R34 v4 initial stance ONLY",
+    "candidate": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+      "bytes": 18490656
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
+      "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65",
+      "bytes": 241181
+    },
+    "case": {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61",
+      "bytes": 14791
+    },
+    "verification": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/saved_initial_checks.json",
+      "sha256": "628f22d60b278ffef996c5b08e68e3f4f1b51d6cce2dc391302fa55f83e5a267",
+      "bytes": 342338
+    },
+    "independent_pixel_review": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/static_pixel_review.md",
+      "sha256": "0bdaddc0a086feb75b7fbd7e60d6b01f8d3cbeda8480dd62832be74c132ce1a7",
+      "bytes": 7343
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/manifest.json",
+      "sha256": "200a931100d03483954a7c0ebb9d42a079123011e0f3a06cf6a25a69ab0801ba"
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_hold_four_views.png",
+      "sha256": "8357b75bf94dc6a1dab527b9e27c70d74eac104c172575368d4fb6910a976b45",
+      "bytes": 557057
+    },
+    "grip_closeup": {
+      "path": "art/hoplite/review/dig_reset_r34/initial_v4/initial_grips_close.png",
+      "sha256": "e1d2c03760ccf458fad055e78e6361baa3806aa9c2490a15d014d25bd5e5ac00",
+      "bytes": 208494
+    },
+    "scope": "ONE initial static pose only; no finish, motion, bank approval, export or installation. U-HOP-02 open; B4 unchanged.",
+    "action": null,
+    "author_approved": false,
+    "installed": false,
+    "notes": "art/hoplite/actions/dig_reset_r34/README.md"
+  },
+  "previous_author_feedback_r33": {
+    "date": "2026-10-07",
+    "on": "R31/R32 extended working holds",
+    "quote": "He's stretching his arms all the way out, start with the initial dig position, we need to fix that. The haft of the shovel should be nearly touching his body",
+    "active_chunk": "R33 near-body initial hold only; author verdict pending",
+    "scope": "ONE proposed near-body INITIAL static hold only. No finish, connecting animation, lift/toss/recovery/full dig/fill, shared-bank approval, export or installation. Author pose verdict pending; U-HOP-02 open and B4 unchanged."
+  },
+  "r34_case": {
+    "path": "art/hoplite/actions/dig_reset_r34/case.json",
+    "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61"
+  },
+  "r34_reference_metadata_correction": {
+    "original_case_sha256": "2cf7537e1edc4d2efcb22404dfabac557bf57df614e5bf9fed5ae3c52baacb36",
+    "current_case_sha256": "cb954fd3dd078571d2d6c6aee570fca50e43084e023c1633e2c8e229912d2fe3",
+    "changes": "Clarify ball_leaf_l bone tail rather than boot mesh vertex. All numeric aim coordinates/rectangle, source files and strict joint policy unchanged.",
+    "scope": "Reference-label/check correction only; no candidate or motion approval."
+  },
+  "r34_cylindrical_contact_declaration": {
+    "case_sha256": "50b4cd9af25ca2b618db8cb07e2aba6d3d2606c61b776c56ec298805eb47e65f",
+    "before_fitting": true,
+    "scope": "Discrete complete closed source-fist octagonal orbits about the source wood shaft, with independently verified geometry and mandatory LH underhand/RH overhand. All native caps/calibration/source unchanged; no candidate approval."
+  },
+  "r34_reachable_target_declaration": {
+    "case_sha256": "50b4cd9af25ca2b618db8cb07e2aba6d3d2606c61b776c56ec298805eb47e65f",
+    "before_fitting": true,
+    "scope": "Change the agent-selected nearby ground target ahead of the boot while keeping source toe/axes/right-side range, native joint caps, calibration and exact source-derived fist rules unchanged. Author review pending."
+  },
+  "r34_object_orientation_declaration": {
+    "before_fitting": true,
+    "previous_case_sha256": "50b4cd9af25ca2b618db8cb07e2aba6d3d2606c61b776c56ec298805eb47e65f",
+    "new_case_sha256": "6c4c130a071d6a8cbe0fae4931b9cc05a0105f230d2c80b3b10708453e5f52c3",
+    "archive": "art/hoplite/actions/dig_reset_r34/out/case_definition_v7.json",
+    "scope": "Object roll target only; source grips, fingers, stations, foot target and all joint safeguards unchanged. ONE initial static pose, author pending."
+  },
+  "r34_forearm_clearance_declaration": {
+    "before_fitting": true,
+    "previous_case_sha256": "6c4c130a071d6a8cbe0fae4931b9cc05a0105f230d2c80b3b10708453e5f52c3",
+    "new_case_sha256": "9ab57f38e2d39c04674e94d01a53afebb2e9011131e0fa7da4bf68fdf989960a",
+    "archive": "art/hoplite/actions/dig_reset_r34/out/case_definition_v8.json",
+    "scope": "Stronger equipped forearm-containment refusal only; every joint guard, finger, source contact, station and tool/foot target unchanged."
+  },
+  "r34_internally_rejected_static_study": {
+    "revision": "AD v2",
+    "status": "INTERNAL_PIXEL_REJECTED_NESTED_LH_FOREARM",
+    "scene": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v2.blend",
+      "sha256": "fa2ab42b22be3c8ebf6f04907327508f40ed1b0d31408b8b9f24f9b85ffb59aa"
+    },
+    "params": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v2.json",
+      "sha256": "2d5d310e6f09768cb9855fef0bc19eb5199d160fd9366d1773ed9100e7669daa"
+    },
+    "evidence": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/left_forearm_nesting_independent.json",
+      "sha256": "75bc2e698fe52535e196366b73a922f3a4bcf6531a2b4620c72f05edb30efd7f"
+    },
+    "reason": "Prior mechanical checks missed an enclosed forearm because the garment is open. Pixels and independent actual-geometry diagnostic show substantial LH nesting. Not a corrected or author-approved initial pose."
+  },
+  "r34_working_task_floor_correction": {
+    "before_fitting": true,
+    "previous_case_sha256": "9ab57f38e2d39c04674e94d01a53afebb2e9011131e0fa7da4bf68fdf989960a",
+    "new_case_sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61",
+    "archive": "art/hoplite/actions/dig_reset_r34/out/case_definition_v9.json",
+    "scope": "Correct only old R20 tucked-LH source-plane supination minimum30\u2192\u221265 for a new working hold. Full immutable stricter physical NativeGuard\u00b165/ellipse/native shoulder/twist policy and every original other task interval/contact/foot/bodyclearance check retained. Original old-floor failures explicitly reported; no candidate or author approval."
+  },
+  "r34_waist_compensation": {
+    "candidate": {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+      "bytes": 18490656
+    },
+    "method": "Fixed-length spine01/spine02 compensation with exact v3 spine03 world matrix, upper-body grips/head/tool retained; source feet replanted and source shield-to-spine02 mount enforced.",
+    "minimum_working_haft_gap_m": 0.09907736629247665,
+    "author_approved": false,
+    "scope": "ONE initial static pose only"
   }
 }

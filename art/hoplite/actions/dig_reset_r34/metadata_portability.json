@@ -1,0 +1,19 @@
+{
+  "schema": "hoplite_r34_metadata_portability/1",
+  "scope": "Historical receipt metadata only; no case, pose, physical guard, calibration, contact or geometry rule change.",
+  "historical_inspector": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/inspect_initial_before_metadata_portability.py",
+    "sha256": "b31276cb00f988398f819d196540d9f71c511ee62ae15512e1a4f6fcaa28634d"
+  },
+  "historical_raw_receipt": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/left_forearm_nesting_independent.json",
+    "sha256": "75bc2e698fe52535e196366b73a922f3a4bcf6531a2b4620c72f05edb30efd7f"
+  },
+  "committed_portable_alias": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/left_forearm_nesting_independent_portable.json",
+    "sha256": "9f49a376b95bfd09b0da4078f8292916f0ac63da1c453d068e5e9176b19402ab"
+  },
+  "normalization_verified_against_exact_local_raw": true,
+  "changed_input_key_count": 4,
+  "numeric_or_verdict_changes": 0
+}

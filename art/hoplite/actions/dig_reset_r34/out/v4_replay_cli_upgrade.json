@@ -1,0 +1,39 @@
+{
+  "schema": "hoplite_r34_v4_replay_cli_supplement/1",
+  "scope": "Reproducibility-only output-path extension. The selected v4 native scene and params remain immutable; no pose/source/guard/contact change. Prior tested helper/report preserved.",
+  "new_replay_helper": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/replay_initial_v4_basis_cli.py",
+    "sha256": "6d19fb64bfe8110c9ccaa2c31e8d75f8a443a50905593e9400270c58e5144406"
+  },
+  "new_replay_check": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/v4_basis_replay_cli_check.json",
+    "sha256": "ead67fe820175aaff22b4ef8483a40741219b4935f25af110831df1862939556"
+  },
+  "old_replay_helper": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/replay_initial_v4_basis.py",
+    "sha256": "cb42cbac4be4ea086f47580f897c97ef33197107d7fcac18ccec84eecde56f73"
+  },
+  "old_replay_check": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/v4_basis_replay_check.json",
+    "sha256": "18696b1e3c61e2cf1bb3de1a136f1be7f7c6bc71043cefb8ef83ab99f229625f"
+  },
+  "selected_v4_scene": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+    "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+  },
+  "selected_v4_params": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
+    "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65"
+  },
+  "command": "blender -b art/hoplite/actions/dig_r20/out/key/p14.blend --python art/hoplite/actions/dig_reset_r34/out/replay_initial_v4_basis_cli.py -- --out art/hoplite/actions/dig_reset_r34/out/REPLACE_WITH_FRESH_RECEIPT.json",
+  "cli": "--out is required, restricted to fresh R34/out JSON; existing evidence is refused rather than removed.",
+  "exact_replay_bones": 65,
+  "world_bone_error": 0.0,
+  "world_prop_errors": {
+    "B3_Shovel": 0.0,
+    "Byzantine_Left_Forearm_Shield": 0.0
+  },
+  "guard_pass": true,
+  "scene_saved": false,
+  "author_approved": false
+}

@@ -1,0 +1,2057 @@
+{
+  "schema": "hoplite_r34_neutral_chest_yaw_geometry/1",
+  "scope": "READ_ONLY_DIAGNOSTIC_NOT_ACCEPTANCE. Fixed outside neutral LH0/RH0 orRH45 tool45/yaw-20/roll27.5/hover.12. Source unbanked and failedAD shoulder lines rotated analytically about their native spine02 heads. No pose fit/native cap bypass/source mutation/save.",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "9ab57f38e2d39c04674e94d01a53afebb2e9011131e0fa7da4bf68fdf989960a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v2.blend",
+      "sha256": "fa2ab42b22be3c8ebf6f04907327508f40ed1b0d31408b8b9f24f9b85ffb59aa"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/neutral_forearm_geometry.json",
+      "sha256": "fc06ba7fcb4217eae31792a4cd75341b3e2f94e40772fbfe85704885eea341f5"
+    }
+  ],
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/neutral_chest_yaw_geometry.py",
+    "sha256": "f59fe8b54f1fe100a6424e9383ff2b81fda489b60d96905005e72f45b3027452"
+  },
+  "rows": [
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": -20,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.22673089802265167,
+            -0.2195352017879486,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            -0.05153186619281769,
+            -0.08311513066291809,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.24710816948942071,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.0055466934556293035,
+          "shoulder_wrist_reach_fraction": 0.891426874612477,
+          "circle_radius_m_if_reachable": 0.10916889238762477,
+          "flex_deg_if_original_lengths_on_circle": 53.894019521252694,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -49.19028618453306,
+            "extension": -6.403302346886968e-06,
+            "deviation_radial": -2.134434115628985e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 9.724121197109877e-14,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.013148616999387741,
+            0.030778273940086365,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            0.019613903015851974,
+            0.014024220407009125,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.2423413282899632,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.015425006607456493,
+          "shoulder_wrist_reach_fraction": 0.5729588709507519,
+          "circle_radius_m_if_reachable": 0.18997302136682434,
+          "flex_deg_if_original_lengths_on_circle": 110.12512591967533,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -59.89666554620523,
+            "extension": -7.683962816264368e-06,
+            "deviation_radial": 7.257075993138568e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 4.601994773139688e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.005584739148616791,
+          0.014714665710926056,
+          -0.005113489925861359
+        ],
+        "translation_length_m": 0.01654866984140401
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": -10,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.25613266229629517,
+            -0.18023186922073364,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            -0.022130101919174194,
+            -0.043811798095703125,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.2798017543509575,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.03824027831716609,
+          "shoulder_wrist_reach_fraction": 0.9401993480794663,
+          "circle_radius_m_if_reachable": 0.08205769212556129,
+          "flex_deg_if_original_lengths_on_circle": 39.83003175369086,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -58.11887084183898,
+            "extension": -4.695755054383772e-06,
+            "deviation_radial": -2.5613209387547825e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 8.083827478884208e-14,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.023569049313664436,
+            0.024624161422252655,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            0.00919347070157528,
+            0.007870107889175415,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.24857694908805947,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.021660627405552774,
+          "shoulder_wrist_reach_fraction": 0.562460064041308,
+          "circle_radius_m_if_reachable": 0.19164606643316823,
+          "flex_deg_if_original_lengths_on_circle": 111.58763220203167,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -60.3451385674539,
+            "extension": -5.12264187750957e-06,
+            "deviation_radial": 7.257075993138568e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 4.07716557703539e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.043149739503860474,
+          0.025044426321983337,
+          -0.016467899084091187
+        ],
+        "translation_length_m": 0.052538699685939265
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": 0,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.27826276421546936,
+            -0.13642007112503052,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.31113180518361433,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.06957032914982292,
+          "shoulder_wrist_reach_fraction": 0.985952975597332,
+          "circle_radius_m_if_reachable": 0.040236479620282206,
+          "flex_deg_if_original_lengths_on_circle": 19.22963839167995,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -66.04334947779245,
+            "extension": -7.683962816264368e-06,
+            "deviation_radial": -1.7075472925031882e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 1.1471729527193298e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.032762520015239716,
+            0.01675405353307724,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.256787137340106,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.029870815657599303,
+          "shoulder_wrist_reach_fraction": 0.5569559742868019,
+          "circle_radius_m_if_reachable": 0.1925048842080289,
+          "flex_deg_if_original_lengths_on_circle": 112.34931795012514,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -60.57668304839696,
+            "extension": -4.268868231257973e-06,
+            "deviation_radial": 6.830189170012768e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 3.531258171319032e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.1056423932313919,
+          0.061017751693725586,
+          -0.04290318489074707
+        ],
+        "translation_length_m": 0.12932194032121594
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": 10,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.29244881868362427,
+            -0.08943101763725281,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            0.014186054468154907,
+            0.04698905348777771,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.3406491450952061,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.0990876690614147,
+          "shoulder_wrist_reach_fraction": 1.0277887125587213,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -73.2670290116822,
+            "extension": -9.818396931893378e-06,
+            "deviation_radial": -3.4150945850063776e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 2.352336291921794e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.04044968634843826,
+            0.00740707665681839,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            -0.007687166333198547,
+            -0.00934697687625885,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.2665533115578472,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.03963698987534048,
+          "shoulder_wrist_reach_fraction": 0.5567630069750639,
+          "circle_radius_m_if_reachable": 0.19253476806053246,
+          "flex_deg_if_original_lengths_on_circle": 112.37596027654175,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -60.588543628458865,
+            "extension": -8.537736462515971e-06,
+            "deviation_radial": 7.257075993138568e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 4.82358932260595e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": false
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": 20,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.29825979471206665,
+            -0.040692463517189026,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            0.01999703049659729,
+            0.09572760760784149,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.36799591307396884,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.12643443704017743,
+          "shoulder_wrist_reach_fraction": 1.0649666954330381,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -79.98094211280333,
+            "extension": -3.4150945850063776e-06,
+            "deviation_radial": -1.280660469377391e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 3.0050116124166025e-14,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.04639698565006256,
+            -0.003132754936814308,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            -0.013634465634822845,
+            -0.019886808469891548,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.27743156039502587,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.05051523871251917,
+          "shoulder_wrist_reach_fraction": 0.5618923022815098,
+          "circle_radius_m_if_reachable": 0.19173523264556283,
+          "flex_deg_if_original_lengths_on_circle": 111.66636017198275,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -60.39447119160522,
+            "extension": -8.537736462515971e-06,
+            "deviation_radial": 7.683962816264368e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 5.266515197018818e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": false
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": -20,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.05837664380669594,
+            -0.27253466844558716,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            -0.06858569383621216,
+            -0.04530984163284302,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.2750796957961111,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.03351821976231967,
+          "shoulder_wrist_reach_fraction": 1.0670812610105505,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 108.10098185256702,
+            "extension": 5.9764155237622405e-05,
+            "deviation_radial": -1.7075472925031882e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 5.735054841999767e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.1655058115720749,
+            0.02074112743139267,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            0.018218770623207092,
+            0.04894915223121643,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.33151070236928915,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.10459438068678245,
+          "shoulder_wrist_reach_fraction": 0.5495656587797878,
+          "circle_radius_m_if_reachable": 0.1936385898410849,
+          "flex_deg_if_original_lengths_on_circle": 113.36674959349735,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -92.71014703870821,
+            "extension": -8.537736462515971e-06,
+            "deviation_radial": 8.537736462515971e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 6.228297095743907e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          0.046852145344018936,
+          0.07641376554965973,
+          -0.05404148995876312
+        ],
+        "translation_length_m": 0.10466455899468426
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": -10,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.09465153515338898,
+            -0.2528799772262573,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            -0.03231079876422882,
+            -0.025655150413513184,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.2844918647523278,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.04293038871853638,
+          "shoulder_wrist_reach_fraction": 1.0890869236293836,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -122.84797645254304,
+            "extension": -0.000888778365783553,
+            "deviation_radial": -1.280660469377391e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 1.2638945630982977e-09,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.17675644159317017,
+            -0.0029364824295043945,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            0.006968140602111816,
+            0.025271542370319366,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.3544176748481206,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.1275013531656139,
+          "shoulder_wrist_reach_fraction": 0.5746584345101915,
+          "circle_radius_m_if_reachable": 0.18969781892222157,
+          "flex_deg_if_original_lengths_on_circle": 109.88715501269502,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -90.38487932570692,
+            "extension": -6.830189170012768e-06,
+            "deviation_radial": 7.257075993138568e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 4.4037259657225084e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          0.04237005487084389,
+          0.09321953356266022,
+          -0.08614388853311539
+        ],
+        "translation_length_m": 0.13381282567515113
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": 0,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.1269623339176178,
+            -0.22722482681274414,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.29735535690480597,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.055793880871014556,
+          "shoulder_wrist_reach_fraction": 1.1129612921349459,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -87.72636212606689,
+            "extension": -4.0554248196954097e-05,
+            "deviation_radial": -4.2688682312579694e-07,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 2.63270077741057e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.18372458219528198,
+            -0.02820802479982376,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.377011356402003,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.1500950347194963,
+          "shoulder_wrist_reach_fraction": 0.6074156750083605,
+          "circle_radius_m_if_reachable": 0.1841465044785993,
+          "flex_deg_if_original_lengths_on_circle": 105.22968692058383,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -87.68032573117495,
+            "extension": -1.19528310475224e-05,
+            "deviation_radial": 7.683962816264368e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 6.386150815374668e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          0.029460124671459198,
+          0.11831975728273392,
+          -0.13899298012256622
+        ],
+        "translation_length_m": 0.18489594817018076
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": 10,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.15432728826999664,
+            -0.19634872674942017,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            0.027364954352378845,
+            0.030876100063323975,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.31288207676607005,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.07132060073227864,
+          "shoulder_wrist_reach_fraction": 1.137885144938804,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -91.18328548105285,
+            "extension": -4.9945758305724566e-05,
+            "deviation_radial": -2.134434115628985e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 4.0229635988322295e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.18619850277900696,
+            -0.05430564284324646,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            -0.0024739205837249756,
+            -0.0260976180434227,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.3987157541923833,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.17179943250987662,
+          "shoulder_wrist_reach_fraction": 0.6457634305914003,
+          "circle_radius_m_if_reachable": 0.1770090193595105,
+          "flex_deg_if_original_lengths_on_circle": 99.58615554889565,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -84.77931250073283,
+            "extension": -5.976415523761168e-06,
+            "deviation_radial": 6.830189170012768e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 3.8111670759079905e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": false
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 0,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": 20,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.1759149134159088,
+            -0.16118985414505005,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            0.048952579498291016,
+            0.06603497266769409,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.3302615004795531,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.0887000244457617,
+          "shoulder_wrist_reach_fraction": 1.163058445416459,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -95.47377990920245,
+            "extension": -2.347877527191949e-05,
+            "deviation_radial": -4.268868231257973e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 1.008554871063124e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.18410302698612213,
+            -0.08043637126684189,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            -0.0003784447908401489,
+            -0.05222834646701813,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.011545926332473755,
+            0.264875590801239,
+            1.0811223983764648
+          ],
+          "W_world_m": [
+            -0.21970635652542114,
+            0.16019156575202942,
+            1.0377601385116577
+          ],
+          "upperarm_needed_m": 0.4190589221663647,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": 0.192142600483858,
+          "shoulder_wrist_reach_fraction": 0.6877077290188726,
+          "circle_radius_m_if_reachable": 0.16831521197399996,
+          "flex_deg_if_original_lengths_on_circle": 93.13074248349038,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -81.83750985936598,
+            "extension": -8.537736462515971e-06,
+            "deviation_radial": 7.683962816264368e-06,
+            "palm_up": -0.7679542303085327,
+            "thumb_to_blade": 0.9786861166357994
+          },
+          "wrist_ellipse": 5.266515197018818e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": false
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": -20,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.22673089802265167,
+            -0.2195352017879486,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            -0.05153186619281769,
+            -0.08311513066291809,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.24710816948942071,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.0055466934556293035,
+          "shoulder_wrist_reach_fraction": 0.891426874612477,
+          "circle_radius_m_if_reachable": 0.10916889238762477,
+          "flex_deg_if_original_lengths_on_circle": 53.894019521252694,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -49.19028618453306,
+            "extension": -6.403302346886968e-06,
+            "deviation_radial": -2.134434115628985e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 9.724121197109877e-14,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.013148616999387741,
+            0.030778273940086365,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            0.019613903015851974,
+            0.014024220407009125,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.11829977478473372,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.10861654689777298,
+          "shoulder_wrist_reach_fraction": 0.5732364830311869,
+          "circle_radius_m_if_reachable": 0.18992815282513884,
+          "flex_deg_if_original_lengths_on_circle": 110.08627855367241,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 26.58469882814569,
+            "extension": -4.268868231257973e-06,
+            "deviation_radial": 2.9882077618805802e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 9.116679997915072e-14,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.013883709907531738,
+          -0.05353802442550659,
+          -0.11178790032863617
+        ],
+        "translation_length_m": 0.12472214005152372
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": -10,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.25613266229629517,
+            -0.18023186922073364,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            -0.022130101919174194,
+            -0.043811798095703125,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.2798017543509575,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.03824027831716609,
+          "shoulder_wrist_reach_fraction": 0.9401993480794663,
+          "circle_radius_m_if_reachable": 0.08205769212556129,
+          "flex_deg_if_original_lengths_on_circle": 39.83003175369086,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -58.11887084183898,
+            "extension": -4.695755054383772e-06,
+            "deviation_radial": -2.5613209387547825e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 8.083827478884208e-14,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.023569049313664436,
+            0.024624161422252655,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            0.00919347070157528,
+            0.007870107889175415,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.11521414502422324,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.11170217665828346,
+          "shoulder_wrist_reach_fraction": 0.5567038258447056,
+          "circle_radius_m_if_reachable": 0.19254393009191603,
+          "flex_deg_if_original_lengths_on_circle": 112.38413038115591,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 21.987413570616148,
+            "extension": -4.268868231257973e-06,
+            "deviation_radial": 2.9882077618805802e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 9.116679997915072e-14,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.03816624730825424,
+          -0.07070684432983398,
+          -0.10510596632957458
+        ],
+        "translation_length_m": 0.1323003584650772
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": 0,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.27826276421546936,
+            -0.13642007112503052,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.31113180518361433,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.06957032914982292,
+          "shoulder_wrist_reach_fraction": 0.985952975597332,
+          "circle_radius_m_if_reachable": 0.040236479620282206,
+          "flex_deg_if_original_lengths_on_circle": 19.22963839167995,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -66.04334947779245,
+            "extension": -7.683962816264368e-06,
+            "deviation_radial": -1.7075472925031882e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 1.1471729527193298e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.032762520015239716,
+            0.01675405353307724,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.11475256739272087,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.11216375428978582,
+          "shoulder_wrist_reach_fraction": 0.5445913077855234,
+          "circle_radius_m_if_reachable": 0.1943893100115419,
+          "flex_deg_if_original_lengths_on_circle": 114.04824985893978,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 16.704185017447035,
+            "extension": -6.403302346886968e-06,
+            "deviation_radial": 2.9882077618805802e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 1.2761327193083804e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.05618321895599365,
+          -0.0834614560008049,
+          -0.09106181561946869
+        ],
+        "translation_length_m": 0.13570048957614417
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": 10,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.29244881868362427,
+            -0.08943101763725281,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            0.014186054468154907,
+            0.04698905348777771,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.3406491450952061,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.0990876690614147,
+          "shoulder_wrist_reach_fraction": 1.0277887125587213,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -73.2670290116822,
+            "extension": -9.818396931893378e-06,
+            "deviation_radial": -3.4150945850063776e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 2.352336291921794e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.04044968634843826,
+            0.00740707665681839,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            -0.007687166333198547,
+            -0.00934697687625885,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.11695991510417426,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.10995640657833243,
+          "shoulder_wrist_reach_fraction": 0.5375752038385727,
+          "circle_radius_m_if_reachable": 0.19543149820716746,
+          "flex_deg_if_original_lengths_on_circle": 115.00505233138009,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 11.172870981369696,
+            "extension": -4.268868231257973e-06,
+            "deviation_radial": 4.268868231257973e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 1.5570742739359675e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.07214010506868362,
+          -0.09127756208181381,
+          -0.07272268086671829
+        ],
+        "translation_length_m": 0.1372019539433271
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "saved_AD_banked",
+      "world_Z_chest_yaw_deg": 20,
+      "pivot_world_m": [
+        0.016812102869153023,
+        -0.03185182064771652,
+        0.8230900168418884
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.29825979471206665,
+            -0.040692463517189026,
+            0.9598144888877869
+          ],
+          "shoulder_delta_world_m": [
+            0.01999703049659729,
+            0.09572760760784149,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.36799591307396884,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.12643443704017743,
+          "shoulder_wrist_reach_fraction": 1.0649666954330381,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -79.98094211280333,
+            "extension": -3.4150945850063776e-06,
+            "deviation_radial": -1.280660469377391e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 3.0050116124166025e-14,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.04639698565006256,
+            -0.003132754936814308,
+            1.1437737941741943
+          ],
+          "shoulder_delta_world_m": [
+            -0.013634465634822845,
+            -0.019886808469891548,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.12162715627897648,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.10528916540353021,
+          "shoulder_wrist_reach_fraction": 0.5360708602326446,
+          "circle_radius_m_if_reachable": 0.1956524421486678,
+          "flex_deg_if_original_lengths_on_circle": 115.20954173184747,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 5.875688627615621,
+            "extension": -5.12264187750957e-06,
+            "deviation_radial": 2.9882077618805802e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 1.0399595810614465e-13,
+          "working_wrist_limits_safe_geometry_only": true,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.09040042757987976,
+          -0.09422728419303894,
+          -0.0501873642206192
+        ],
+        "translation_length_m": 0.1398920663354909
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": -20,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.05837664380669594,
+            -0.27253466844558716,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            -0.06858569383621216,
+            -0.04530984163284302,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.2750796957961111,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.03351821976231967,
+          "shoulder_wrist_reach_fraction": 1.0670812610105505,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": 108.10098185256702,
+            "extension": 5.9764155237622405e-05,
+            "deviation_radial": -1.7075472925031882e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 5.735054841999767e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.1655058115720749,
+            0.02074112743139267,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            0.018218770623207092,
+            0.04894915223121643,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.10184649718150905,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.12506982450099763,
+          "shoulder_wrist_reach_fraction": 0.45894311001430965,
+          "circle_radius_m_if_reachable": 0.2058562686987443,
+          "flex_deg_if_original_lengths_on_circle": 125.41460414092788,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -87.76980890257376,
+            "extension": -2.134434115628985e-06,
+            "deviation_radial": 6.403302346886968e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 2.9202735651289405e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.11333074420690536,
+          -0.05307462066411972,
+          -0.04411105811595917
+        ],
+        "translation_length_m": 0.13268970675302214
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": -10,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.09465153515338898,
+            -0.2528799772262573,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            -0.03231079876422882,
+            -0.025655150413513184,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.2844918647523278,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.04293038871853638,
+          "shoulder_wrist_reach_fraction": 1.0890869236293836,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -122.84797645254304,
+            "extension": -0.000888778365783553,
+            "deviation_radial": -1.280660469377391e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 1.2638945630982977e-09,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.17675644159317017,
+            -0.0029364824295043945,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            0.006968140602111816,
+            0.025271542370319366,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.12485819916617698,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.10205812251632972,
+          "shoulder_wrist_reach_fraction": 0.47230213268554927,
+          "circle_radius_m_if_reachable": 0.20424048090025593,
+          "flex_deg_if_original_lengths_on_circle": 123.6828999743427,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -81.25133794195459,
+            "extension": -3.841981408132175e-06,
+            "deviation_radial": 2.9882077618805802e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 8.562693624249428e-14,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.08812278509140015,
+          -0.05329617112874985,
+          -0.033908240497112274
+        ],
+        "translation_length_m": 0.10842451703313465
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": 0,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.1269623339176178,
+            -0.22722482681274414,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.29735535690480597,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.055793880871014556,
+          "shoulder_wrist_reach_fraction": 1.1129612921349459,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -87.72636212606689,
+            "extension": -4.0554248196954097e-05,
+            "deviation_radial": -4.2688682312579694e-07,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 2.63270077741057e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.18372458219528198,
+            -0.02820802479982376,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.14704243603090802,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.07987388565159867,
+          "shoulder_wrist_reach_fraction": 0.49673877061590715,
+          "circle_radius_m_if_reachable": 0.20112435580166252,
+          "flex_deg_if_original_lengths_on_circle": 120.47840049606778,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -75.70014054160059,
+            "extension": -7.257075993138568e-06,
+            "deviation_radial": 3.4150945850063776e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 1.652564030449391e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.06723210215568542,
+          -0.0450778529047966,
+          -0.03600570559501648
+        ],
+        "translation_length_m": 0.08859220735318632
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": 10,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.15432728826999664,
+            -0.19634872674942017,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            0.027364954352378845,
+            0.030876100063323975,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.31288207676607005,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.07132060073227864,
+          "shoulder_wrist_reach_fraction": 1.137885144938804,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -91.18328548105285,
+            "extension": -4.9945758305724566e-05,
+            "deviation_radial": -2.134434115628985e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 4.0229635988322295e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.18619850277900696,
+            -0.05430564284324646,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            -0.0024739205837249756,
+            -0.0260976180434227,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.16818191957075174,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.05873440211175496,
+          "shoulder_wrist_reach_fraction": 0.530046802012652,
+          "circle_radius_m_if_reachable": 0.1965283949629112,
+          "flex_deg_if_original_lengths_on_circle": 116.02611428448739,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -70.792061912445,
+            "extension": -4.695755054383772e-06,
+            "deviation_radial": 3.841981408132175e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 1.377858872133533e-13,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.05266030505299568,
+          -0.029291704297065735,
+          -0.04976668953895569
+        ],
+        "translation_length_m": 0.07815263937253435
+      }
+    },
+    {
+      "neutral_LH_orbit": 0,
+      "neutral_RH_orbit": 45,
+      "base_shoulders": "protected_p14_unbanked",
+      "world_Z_chest_yaw_deg": 20,
+      "pivot_world_m": [
+        -0.03581294044852257,
+        -0.05539534240961075,
+        0.9576738476753235
+      ],
+      "arms": {
+        "l": {
+          "S_world_m": [
+            0.1759149134159088,
+            -0.16118985414505005,
+            1.1726710796356201
+          ],
+          "shoulder_delta_world_m": [
+            0.048952579498291016,
+            0.06603497266769409,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.015535630285739899,
+            -0.2268022745847702,
+            0.9116837978363037
+          ],
+          "W_world_m": [
+            -0.10806218534708023,
+            -0.20225325226783752,
+            0.6913315653800964
+          ],
+          "upperarm_needed_m": 0.3302615004795531,
+          "original_upperarm_m": 0.2415614760337914,
+          "upperarm_residual_m": 0.0887000244457617,
+          "shoulder_wrist_reach_fraction": 1.163058445416459,
+          "circle_radius_m_if_reachable": null,
+          "flex_deg_if_original_lengths_on_circle": null,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -95.47377990920245,
+            "extension": -2.347877527191949e-05,
+            "deviation_radial": -4.268868231257973e-06,
+            "palm_up": 0.1965763419866562,
+            "thumb_to_blade": 0.8640860170125961
+          },
+          "wrist_ellipse": 1.008554871063124e-12,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [
+            "original_LH_R20_task_supination_min30"
+          ],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        },
+        "r": {
+          "S_world_m": [
+            -0.18410302698612213,
+            -0.08043637126684189,
+            1.244199275970459
+          ],
+          "shoulder_delta_world_m": [
+            -0.0003784447908401489,
+            -0.05222834646701813,
+            0.0
+          ],
+          "ideal_E_world_m": [
+            -0.08183175325393677,
+            0.07663534581661224,
+            1.2284767627716064
+          ],
+          "W_world_m": [
+            -0.2579162120819092,
+            0.10667872428894043,
+            1.0727158784866333
+          ],
+          "upperarm_needed_m": 0.18809075527306893,
+          "original_upperarm_m": 0.2269163216825067,
+          "upperarm_residual_m": -0.03882556640943777,
+          "shoulder_wrist_reach_fraction": 0.5697637709932477,
+          "circle_radius_m_if_reachable": 0.19048707494517933,
+          "flex_deg_if_original_lengths_on_circle": 110.57157161105486,
+          "ideal_fixed_E_wrist_decomp": {
+            "supination": -66.33548097002003,
+            "extension": -4.268868231257973e-06,
+            "deviation_radial": 2.9882077618805802e-06,
+            "palm_up": -0.5151046514511108,
+            "thumb_to_blade": 0.9786861911416054
+          },
+          "wrist_ellipse": 9.116679997915072e-14,
+          "working_wrist_limits_safe_geometry_only": false,
+          "legacy_LH_task_lower_floor_rejections": [],
+          "not_native_guard_pass": "No actual length-matched shoulder/upperarm/native split-twist/feet/mesh fitting performed."
+        }
+      },
+      "necessary_common_translation": {
+        "sphere_intersection": true,
+        "necessary_common_shoulder_translation_world_m": [
+          -0.04581928998231888,
+          -0.002888668328523636,
+          -0.07875332236289978
+        ],
+        "translation_length_m": 0.09115831092562696
+      }
+    }
+  ],
+  "limitations": [
+    "Working wrist-safe here means only original wrist_decomp sup and neutral ellipse on a hypothetical shoulder location; full NativeGuard is not evaluated on an unrealized pose.",
+    "Exact E is often not at original upperarm distance. Circle-derived flex/radius describes reach geometry, not an elbow solved at that E.",
+    "Positive savedAD coat gap from the prior diagnostic is not a guarantee against a moved torso/coat."
+  ]
+}
