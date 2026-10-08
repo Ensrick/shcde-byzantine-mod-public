@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
+    <ExtenderDir>$(GameDir)/BepInEx/plugins/000shcdese</ExtenderDir>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="Program.cs" /><Compile Include="Fixture.cs" /><Compile Include="../src/MediumGoodsState.cs" /><Compile Include="../src/ArmorerContract.cs" /><Compile Include="../src/EconomyHooks.cs" /></ItemGroup>
+  <ItemGroup>
+    <Reference Include="SHCDESE"><HintPath>$(ExtenderDir)/SHCDESE.dll</HintPath></Reference>
+    <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(GameDir)/BepInEx/core/MonoMod.RuntimeDetour.dll</HintPath></Reference>
+    <Reference Include="MonoMod.Utils"><HintPath>$(GameDir)/BepInEx/core/MonoMod.Utils.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

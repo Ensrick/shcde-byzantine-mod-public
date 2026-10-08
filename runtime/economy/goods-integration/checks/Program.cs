@@ -1,0 +1,157 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Collections.Generic;
+using ByzantineGoodsIntegration;
+using SHCDESE.EventAPI.Buildings;
+
+internal static class Checks
+{
+    private static int assertions;
+    private static string game;
+    private static void Require(bool condition, string message)
+    { assertions++; if (!condition) throw new Exception("FAILED: " + message); }
+    private static void Reject(Action action, string message)
+    {
+        bool failed = false;
+        try { action(); } catch { failed = true; }
+        Require(failed, message);
+    }
+    private static string Hash(string file)
+    { using (var sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(file))).Replace("-", "").ToLowerInvariant(); }
+    private static int Main(string[] args)
+    {
+        try { Run(args); return 0; }
+        catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+    }
+    private static void Run(string[] args)
+    {
+        game = args[0];
+        AppDomain.CurrentDomain.AssemblyResolve += (sender, e) => {
+            string file = new AssemblyName(e.Name).Name + ".dll";
+            foreach (string dir in new[] { "BepInEx/core", "BepInEx/plugins/000shcdese", "Stronghold Crusader Definitive Edition_Data/Managed" })
+            {
+                string path = Path.Combine(game, dir, file);
+                if (File.Exists(path)) return Assembly.LoadFrom(path);
+            }
+            return null;
+        };
+        StateChecks();
+        HookChecks();
+        ShippedContractChecks();
+        Console.WriteLine("PASS: " + assertions + " policy/persistence/managed-hook assertions. Native worker and GUI calls are simulated; actual shipped private contracts are separately verified. No game launch or writes.");
+    }
+    private static void StateChecks()
+    {
+        var state = new MediumGoodsState();
+        Require(state.TradingAllowed(true), "unrestricted legacy map stays enabled");
+        Require(!state.TradingAllowed(false), "restricted legacy map does not silently gain a new tradable good");
+        state.SetRule(TradeRule.Allowed);
+        Require(state.TradingAllowed(false), "explicit Medium rule independent of restricted native goods");
+        state.SetRule(TradeRule.Disabled);
+        Require(!state.TradingAllowed(true), "Medium disabled independently of unrestricted native goods");
+        state.Credit(1, MediumCounter.Produced, 2); state.Credit(1, MediumCounter.Bought, 5);
+        state.Credit(1, MediumCounter.Sold, 5); state.Credit(1, MediumCounter.Equipped, 1);
+        state.Credit(8, MediumCounter.Produced, 3);
+        var restored = new MediumGoodsState(); restored.Load(state.Save(true), true);
+        for (int owner = 1; owner <= 8; owner++) for (int column = 0; column < 4; column++)
+            Require(restored.Count(owner, (MediumCounter)column) == state.Count(owner, (MediumCounter)column), "gameplay counters roundtrip");
+        Require(!restored.TradingAllowed(true), "save retains disabled policy");
+        restored.Load(state.Save(false), false);
+        Require(restored.Count(1, MediumCounter.Produced) == 0 && !restored.TradingAllowed(true), "map saves retain rule but never seed gameplay statistics");
+        restored.Load(state.Save(true), false);
+        Require(restored.Count(1, MediumCounter.Produced) == 0, "loading a map strips statistics even from wrong-context payload");
+        restored.Load(state.Save(true), true); restored.Load(state.Save(true), true);
+        Require(restored.Count(1, MediumCounter.Bought) == 5, "duplicate save-load notification does not add statistics");
+        restored.Reset(); Require(restored.Rule == TradeRule.Legacy && restored.Count(8, MediumCounter.Produced) == 0, "unload resets policy and all owners");
+        Reject(() => state.Credit(0, MediumCounter.Bought, 5), "invalid owner rejected");
+        Reject(() => state.Credit(1, MediumCounter.Bought, -5), "negative quantity rejected");
+        Reject(() => state.Credit(1, (MediumCounter)4, 5), "unknown counter rejected");
+        Reject(() => state.SetRule((TradeRule)3), "unknown rule rejected");
+        foreach (var payload in new[] { new byte[0], state.Save(true).Concat(new byte[] {0}).ToArray(), state.Save(true).Take(20).ToArray() })
+        {
+            Reject(() => restored.Load(payload, true), "invalid length rejected");
+            Require(restored.Corrupt && !restored.TradingAllowed(true), "corrupt payload fails closed");
+            Reject(() => restored.Save(true), "corrupt payload not replaced during save");
+        }
+        var wrongSchema = state.Save(true); wrongSchema[4] = 2;
+        Reject(() => restored.Load(wrongSchema, true), "future schema rejected");
+        var negative = state.Save(true); for (int n = 9; n < 17; n++) negative[n] = 255;
+        Reject(() => restored.Load(negative, true), "negative saved statistic rejected");
+        restored.Load(state.Save(true), true); Require(!restored.Corrupt, "valid load recovers corruption state");
+        long[,] snapshot = state.Snapshot(); state.Reset(); Require(snapshot[1, 0] == 2, "result snapshot survives unload without shared mutation");
+        var session = new MediumGoodsSession(); session.State.Credit(1, MediumCounter.Produced, 3);
+        session.Unload(); session.Unload();
+        Require(session.Results()[1, 0] == 3, "Pre/Post unload retains final results once");
+        Require(session.State.Count(1, MediumCounter.Produced) == 0 && session.State.Rule == TradeRule.Legacy, "unload clears active gameplay state");
+        session.BeginLoad(); Require(session.Results()[1, 0] == 0, "new map with no custom payload never inherits old result counters");
+        session.Load(restored.Save(true), true); session.Unload(); session.BeginLoad(); session.Load(restored.Save(true), true);
+        Require(session.Results()[1, 0] == 2, "duplicate load plus unload/load sequence retains save counters");
+    }
+    private static void HookChecks()
+    {
+        var boundary = new ByzantineArmorerUI.MediumEconomy();
+        var state = new MediumGoodsState(); state.SetRule(TradeRule.Disabled);
+        // The old path has no custom policy/counters. Record concrete RED
+        // behavior before installing the production candidate hooks.
+        Require(boundary.IsTradeAvailable(out _, out _), "baseline exposes policy bypass");
+        boundary.Finish = true; boundary.WorkerStep();
+        Require(state.Count(1, MediumCounter.Produced) == 0, "baseline misses completed Medium production statistics");
+        Console.WriteLine("BASELINE RED: disabled Medium still available; completed batch absent from custom statistics.");
+        boundary = new ByzantineArmorerUI.MediumEconomy();
+        var ownAssembly = Assembly.GetExecutingAssembly();
+        var contract = new ArmorerContract(ownAssembly, typeof(AddGoodToGoodsyardEventArgs), Hash(ownAssembly.Location));
+        var errors = new List<Exception>(); object gate = new object();
+        using (var hooks = new EconomyHooks(contract, state, gate, () => state.TradingAllowed(true), () => 1, errors.Add))
+        {
+            Require(!boundary.IsTradeAvailable(out int owner, out string reason) && owner == 1 && reason.Contains("scenario"), "registered availability route enforces policy");
+            Require(!boundary.Trade(true, 5, out _) && boundary.TradeCalls == 0, "direct trade cannot bypass rule");
+            Require(state.Count(1, MediumCounter.Bought) == 0, "blocked buy not credited");
+            state.SetRule(TradeRule.Allowed); boundary.NativeAvailable = false;
+            Require(!boundary.IsTradeAvailable(out _, out reason) && reason == "Native unavailable", "native prerequisite/reason preserved");
+            boundary.NativeAvailable = true; boundary.RejectTrade = true;
+            Require(!boundary.Trade(true, 5, out _) && boundary.TradeCalls == 1, "failed native trade forwards once");
+            Require(state.Count(1, MediumCounter.Bought) == 0, "failed buy not credited");
+            boundary.RejectTrade = false;
+            Require(boundary.Trade(true, 5, out _) && state.Count(1, MediumCounter.Bought) == 5, "successful five-unit buy credited once");
+            Require(boundary.Trade(false, 5, out _) && state.Count(1, MediumCounter.Sold) == 5, "successful sale credited once");
+            Require(boundary.Trade(true, 25, out _) && state.Count(1, MediumCounter.Bought) == 30, "Shift lot preserved");
+            state.SetRule(TradeRule.Disabled);
+            Require(boundary.ConsumeReserved(1, "byzantine:icon_bearer", 42) && state.Count(1, MediumCounter.Equipped) == 1, "trade restriction does not prohibit equipped stock");
+            Require(!boundary.ConsumeReserved(1, "byzantine:icon_bearer", 0) && state.Count(1, MediumCounter.Equipped) == 1, "failed recruitment not credited");
+            boundary.Finish = true; boundary.WorkerStep();
+            Require(boundary.WorkerCalls == 1 && boundary.AddCalls == 1 && state.Count(1, MediumCounter.Produced) == 2, "registered worker and add hooks credit real transition");
+            boundary.WorkerStep(); Require(state.Count(1, MediumCounter.Produced) == 2, "ready batch not credited twice");
+            boundary.Finish = false; boundary.Pick = true; boundary.WorkerStep();
+            Require(state.Count(1, MediumCounter.Produced) == 3, "native productivity bonus credited once at pickup");
+            boundary.WorkerStep(); Require(state.Count(1, MediumCounter.Produced) == 3, "carried batch not credited twice");
+            var failedOutput = new ByzantineArmorerUI.MediumEconomy { Finish = true, FailOutput = true };
+            failedOutput.WorkerStep(); Require(state.Count(1, MediumCounter.Produced) == 3, "aborted output does not count as production");
+            var throws = new ByzantineArmorerUI.MediumEconomy { Finish = true, ThrowWorker = true };
+            Reject(throws.WorkerStep, "native exception propagation preserved");
+            Require(throws.WorkerCalls == 1 && state.Count(1, MediumCounter.Produced) == 3, "failed worker forwarded once and no credit");
+            var fresh = new ByzantineArmorerUI.MediumEconomy { Finish = true };
+            fresh.WorkerStep(); Require(state.Count(1, MediumCounter.Produced) == 5, "observation scope restored after native exception");
+            var inner = new ByzantineArmorerUI.MediumEconomy { Finish = true };
+            var outer = new ByzantineArmorerUI.MediumEconomy { Finish = true, Nested = inner.WorkerStep };
+            outer.WorkerStep(); Require(state.Count(1, MediumCounter.Produced) == 9, "nested worker scopes preserve both identities");
+            int before = boundary.AddCalls; boundary.UnrelatedAdd();
+            Require(boundary.AddCalls == before + 1 && errors.Count == 0, "unrelated native add forwarded without observer errors");
+        }
+        Require(boundary.IsTradeAvailable(out _, out _), "disposing detours restores native availability");
+        long count = state.Count(1, MediumCounter.Bought); boundary.Trade(true, 5, out _);
+        Require(state.Count(1, MediumCounter.Bought) == count, "disposing detours stops custom statistics");
+    }
+    private static void ShippedContractChecks()
+    {
+        string armorerPath = Path.Combine(game, "BepInEx/plugins/ByzantineArmorerUI/ByzantineArmorerUI.dll");
+        var armorer = Assembly.LoadFrom(armorerPath);
+        var contract = new ArmorerContract(armorer, typeof(AddGoodToGoodsyardEventArgs));
+        Require(contract.Economy.FullName == "ByzantineArmorerUI.MediumEconomy", "actual installed Armorer private hooks and fields match pinned contract");
+        ArmorerContract.RequireHash(Path.Combine(game, "Stronghold Crusader Definitive Edition_Data/Managed/Assembly-CSharp.dll"), ArmorerContract.ManagedHash);
+        Require(true, "actual managed native UI hash matches");
+        Reject(() => ArmorerContract.RequireHash(armorerPath, new string('0', 64)), "changed dependency fails before attaching any hook");
+    }
+}
