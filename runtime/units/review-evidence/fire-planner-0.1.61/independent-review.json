@@ -1,0 +1,25 @@
+{
+  "schema": "fire-independent-review/1",
+  "independent": true,
+  "approved": true,
+  "reviewer": "claude-independent-fire-0.1.61 (separate Claude Code subagent, fresh context, read-only)",
+  "candidateVersion": "0.1.61",
+  "candidateSha256": "77B5EEBB0B85B1CB85FF4409877D7BEC0C04CF32C7DE06C9AB12DFA095DE45A4",
+  "sourceCommit": "23e72f29faa127d6bbf4e50fb6a19485a36e4b47",
+  "scriptExtenderSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+  "baselineVersion": "0.1.60",
+  "baselineSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+  "unresolvedBlockingFindings": [],
+  "summary": "No blocking defect. Compiled changes limited to FireSiphonerRange (.ctor, Acquire), new FireSiphonerPlanner, removed PlanDelegate and the version literal (independent IL diff vs installed 0.1.60). Planner uses SE 2.14.1 public BulkUnitDetours.c_game_unit_issueorder_movehere_hook_impl (Int64, Pre/Original/Post), whose pattern resolves to 0x196280. State 101 write gated on unchanged, non-skipped, non-nested request with source/target/order/owner revalidated. Native planner disassembly matches the 0xe8/0xea/0xf2/0xf8 gate. Startup fixture re-run: candidate 118/118 PASS; installed 0.1.60 copy FAIL at 196280.",
+  "nonBlockingFindings": [
+    "New live guard at RangeRva 0x19B630 and the SearchSite check have never run in game under SE 2.14.x (all builds since .57 threw at PlanRva first); static analysis shows no SE 2.14.1 or plugin overlap.",
+    "Startup fixture does not install SE's adjacent inline hooks at 0x18EB20 and 0x19B64E; coexistence there rests on static instruction-boundary analysis.",
+    "Native 'already at requested tile' branch returns 1 with flags 0xf2 cleared, so Acquire refuses; possible approach stall near 7 tiles if PursuitPoint rounds to the planning-start tile. Functional only; cover in live QA.",
+    "A third-party Post subscriber forcing a positive return after a native failure could authorize a stale path to the same tile; documented; no installed subscriber does this.",
+    "Owner compare uses (byte) casts while native reads a 16-bit word; equivalent for player IDs < 256.",
+    "FireSiphonerPlanner.cs:53 Post-args checks are redundant (always true); redirect detection relies on the retained Pre object.",
+    "fire_approach log field command_preserved prints 4/0 by acceptance, not the live field.",
+    "Per-call R3 observer subscribe/dispose; negligible under the 40-tick throttle."
+  ],
+  "limits": "Offline only: no game launch, no full Unity/SE startup, no live pathfinding/traversal, contact damage, grenade suppression, save/load or author acceptance. Coexistence of live-guarded sites with SE 2.14.1 established statically plus the installed SE log. Synthetic fixture planner/map/units. Multiplayer excluded by design."
+}
