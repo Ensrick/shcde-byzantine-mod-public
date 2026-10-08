@@ -97,11 +97,26 @@ def main():
     # selector source so their real SentinelSlots MaxSlot dependency compiles.
     p=units/'checks/UnitsChecks.csproj';text=p.read_text();needle='    <Compile Include="..\\src\\SentinelSlots.cs" Link="SentinelSlots.cs" />'
     p.write_text(once(text,needle,needle+'\n    <Compile Include="..\\src\\SentinelRangedAnimation.cs" Link="SentinelRangedAnimation.cs" />'),encoding='utf-8')
+    # SE2.14 names the owner as the existing little-endian UInt16 at0x92
+    # and splits the former UInt32 at0x29c into two UInt16 fields. These
+    # sites only read the owner/low word. No offset or native write changes.
+    import re
+    compatibility={}
+    for name in ('FireSiphonerCombat.cs','IconBearerAura.cs','UnitPlacement.cs','VanguardPitchScoop.cs'):
+        p=src/name;text=p.read_text()
+        owner=r'(\w+)(->|\.)r_ControllableForPlayerId \| \(\1\2N00000569 << 8\)'
+        text,n=re.subn(owner,r'\1\2r_ControllableForPlayerId',text)
+        low=text.count('N0000019A')
+        # References and explanatory comments now use the named low word.
+        text=text.replace('N0000019A','r_IsKilledByProjectile')
+        assert 'N00000569' not in text,name
+        compatibility[name]={'owner_reads':n,'low_word_references':low}
+        p.write_text(text,encoding='utf-8')
     protected=[]
-    changed={'UnitSprites.cs','UnitPlacement.cs','SentinelSlots.cs','SentinelMeleeAnimation.cs','UnitsPlugin.cs'}
+    changed={'UnitSprites.cs','UnitPlacement.cs','SentinelSlots.cs','SentinelMeleeAnimation.cs','UnitsPlugin.cs',*compatibility}
     for p in (a.baseline/'runtime/units/src').glob('*.cs'):
         if p.name not in changed:assert sha(p)==sha(src/p.name),p.name;protected.append(p.name)
     (a.out/'Directory.Build.props').write_text('<Project><PropertyGroup><PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols></PropertyGroup></Project>')
-    (a.out.parent/'integration_receipt.json').write_text(json.dumps({'baseline':str(a.baseline),'version':a.version,'changed_existing_files':sorted(changed),'protected_source_files':protected,'new_native_writes':False,'live_acceptance':'pending author'},indent=2)+'\n')
+    (a.out.parent/'integration_receipt.json').write_text(json.dumps({'baseline':str(a.baseline),'version':a.version,'changed_existing_files':sorted(changed),'se214_read_compatibility':compatibility,'protected_source_files':protected,'new_native_writes':False,'live_acceptance':'pending author'},indent=2)+'\n')
     print('Prepared actual-baseline scoped candidate',a.version)
 if __name__=='__main__':main()

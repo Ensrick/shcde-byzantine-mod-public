@@ -39,7 +39,9 @@ def main():
         output=run(['dotnet','build',project,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={game}'],build/(name+'_build.log'))
         assert '0 Warning(s)' in output and '0 Error(s)' in output,name
     dll=units/'bin/Release/net481/ByzantineUnits.dll';checker=owned/'checks/bin/Release/net9.0/Checks.dll'
-    run(['dotnet',checker,plugin/'ByzantineUnits.dll',dll,game,old,version,build/'checks'],build/'compiled_checks.log')
+    oldse=REPO/'_work/dependencies/se-2.12.0-rollback-20261008-r1/BepInEx/plugins/000shcdese/SHCDESE.dll'
+    assert sha(oldse).upper()=='D7013CE2C112F0189458DA8D6D2A739D1F05BB05271B6FCA3C10F084AD5A12B0'
+    run(['dotnet',checker,plugin/'ByzantineUnits.dll',dll,game,old,version,build/'checks',oldse],build/'compiled_checks.log')
     plan={'schema':'sentinel_r77_build/1','source_commit':commit,'baseline_version':old,'version':version,'baseline_receipt_sha256':snapshot['receipt_sha256'],'baseline_dll_sha256':sha(plugin/'ByzantineUnits.dll'),'baseline_atlas_sha256':sha(plugin/'units/Sentinel/body_archer/manifest.json'),'build_folder':str(source),'units':str(units),'dll':str(dll),'dll_sha256':sha(dll),'info':str(units/'info.json'),'info_sha256':sha(units/'info.json'),'production_checks':str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),'compiled_checks':read(build/'checks/checks.json'),'built_from':'Committed R77 Sentinel cosmetic delta and approved R72 melee over exact installed '+old+' source snapshot; unrelated Fire Siphoner/Garrison/gameplay/audio preserved','game_started':False,'author_game_acceptance':'pending','created_epoch':time.time()}
     assert sha(game/dependency['installedRelativePath']).upper()==dependency['installedSha256'],'Dependency changed during build'
     plan['dependency_currency']=dependency

@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Mono.Cecil;
 
-if(args.Length!=6)throw new Exception("baseline DLL, candidate DLL, game, old version, new version, report directory");
+if(args.Length!=7)throw new Exception("baseline DLL, candidate DLL, game, old version, new version, report directory, captured old SE");
 string Sha(string p)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
 void Require(bool b,string message){if(!b)throw new Exception(message);}
 string oldVersion=args[3],newVersion=args[4];string root=args[5];Directory.CreateDirectory(root);
@@ -11,6 +11,34 @@ var resolver=new DefaultAssemblyResolver();
 foreach(string dir in new[]{"BepInEx/core","BepInEx/plugins/000shcdese","Stronghold Crusader Definitive Edition_Data/Managed"})resolver.AddSearchDirectory(Path.Combine(args[2],dir));
 using var before=ModuleDefinition.ReadModule(args[0],new ReaderParameters{AssemblyResolver=resolver});
 using var after=ModuleDefinition.ReadModule(args[1],new ReaderParameters{AssemblyResolver=resolver});
+using var oldSE=ModuleDefinition.ReadModule(args[6]);
+using var newSE=ModuleDefinition.ReadModule(Path.Combine(args[2],"BepInEx/plugins/000shcdese/SHCDESE.dll"));
+int Size(TypeReference t)=>t.IsPointer?8:t.MetadataType switch {
+ MetadataType.Byte or MetadataType.SByte=>1,MetadataType.UInt16 or MetadataType.Int16=>2,
+ MetadataType.UInt32 or MetadataType.Int32 or MetadataType.Single=>4,
+ MetadataType.UInt64 or MetadataType.Int64 or MetadataType.Double=>8,
+ _=>t.Resolve().IsEnum?Size(t.Resolve().Fields.Single(f=>f.Name=="value__").FieldType):
+ t.Resolve().ClassSize>0?t.Resolve().ClassSize:throw new Exception("Unknown native size "+t)};
+Dictionary<string,(int offset,int size,string type)> NativeFields(ModuleDefinition module){
+ var t=module.Types.Single(t=>t.FullName=="SHCDESE.Interop.GameUnit");
+ Require(t.IsSequentialLayout&&t.PackingSize==1&&t.ClassSize==1168,"Unknown GameUnit layout");
+ int offset=0;var fields=new Dictionary<string,(int,int,string)>();
+ foreach(var f in t.Fields.Where(f=>!f.IsStatic)){int size=Size(f.FieldType);fields.Add(f.Name,(offset,size,f.FieldType.FullName));offset+=size;}
+ Require(offset==1168,"Native total size changed");return fields;
+}
+var oldFields=NativeFields(oldSE);var newFields=NativeFields(newSE);
+Require(oldFields["r_ControllableForPlayerId"]==(146,1,"System.Byte")&&oldFields["N00000569"]==(147,1,"System.Byte")&&newFields["r_ControllableForPlayerId"]==(146,2,"System.UInt16"),"Owner word layout changed");
+Require(oldFields["N0000019A"]==(668,4,"System.UInt32")&&newFields["r_IsKilledByProjectile"]==(668,2,"System.UInt16"),"Low word layout changed");
+var usedFields=before.GetMemberReferences().OfType<FieldReference>().Where(f=>f.DeclaringType.FullName=="SHCDESE.Interop.GameUnit").ToArray();
+foreach(var f in usedFields.Where(f=>!new[]{"r_ControllableForPlayerId","N00000569","N0000019A"}.Contains(f.Name)))
+ Require(newFields.ContainsKey(f.Name)&&oldFields[f.Name]==newFields[f.Name],"Unrelated native field changed "+f.Name);
+foreach(var f in after.GetMemberReferences().OfType<FieldReference>().Where(f=>f.DeclaringType.FullName=="SHCDESE.Interop.GameUnit"))
+ Require(newFields.ContainsKey(f.Name)&&f.FieldType.FullName==newFields[f.Name].type,"Invalid deployed native reference "+f);
+for(int value=0;value<=ushort.MaxValue;value++){
+ Require(((byte)value|((byte)(value>>8)<<8))==(ushort)value,"Owner little-endian equivalence");
+ foreach(uint high in new uint[]{0,1,32768,65535})Require((ushort)((high<<16)|(uint)value)==(ushort)value,"Low-word equivalence");
+}
+int ownerCollapses=0,lowCollapses=0;
 var oldStaticData=before.Types.Single(t=>t.Name=="<PrivateImplementationDetails>").Fields.Select(f=>f.Name).ToHashSet();
 var selectorInitializer=after.Types.Single(t=>t.FullName=="ByzantineUnits.SentinelRangedAnimation").Methods.Single(m=>m.Name==".cctor");
 var newSelectorData=selectorInitializer.Body.Instructions.Select(i=>i.Operand).OfType<FieldReference>()
@@ -29,9 +57,27 @@ bool MethodAllowed(MethodDefinition m)=>(m.DeclaringType.FullName=="ByzantineUni
     (m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement"&&m.Name=="SentinelAimBand");
 bool EpochCall(MethodDefinition m,Mono.Cecil.Cil.Instruction i)=>m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement" &&
     i.OpCode.Code==Mono.Cecil.Cil.Code.Call && i.Operand?.ToString().Contains("SentinelRangedAnimation::ResetSession")==true;
-string Method(MethodDefinition m)=>m.Attributes+"|"+m.ImplAttributes+"|"+(!m.HasBody?"no-body":m.Body.InitLocals+"|"+
- string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+string.Join("\n",m.Body.Instructions.Where(i=>!EpochCall(m,i)).Select(i=>i.OpCode.Code+":"+Norm(i.Operand)))+"|"+
- string.Join("\n",m.Body.ExceptionHandlers.Select(e=>e.HandlerType+":"+e.CatchType+":"+e.TryStart?.Offset+":"+e.TryEnd?.Offset+":"+e.HandlerStart?.Offset+":"+e.HandlerEnd?.Offset+":"+e.FilterStart?.Offset)));
+string Method(MethodDefinition m){
+ if(!m.HasBody)return m.Attributes+"|"+m.ImplAttributes+"|no-body";
+ var raw=m.Body.Instructions.ToArray();var kept=new List<Mono.Cecil.Cil.Instruction>();var overrides=new Dictionary<Mono.Cecil.Cil.Instruction,string>();
+ for(int n=0;n<raw.Length;n++){
+  var i=raw[n];if(EpochCall(m,i))continue;
+  if(i.OpCode.Code==Mono.Cecil.Cil.Code.Ldfld&&i.Operand is FieldReference f&&f.DeclaringType.FullName=="SHCDESE.Interop.GameUnit"){
+   if(f.Name=="r_ControllableForPlayerId"&&f.FieldType.MetadataType==MetadataType.Byte){
+    Require(n>=1&&n+5<raw.Length&&raw[n-1].OpCode==raw[n+1].OpCode&&Norm(raw[n-1].Operand)==Norm(raw[n+1].Operand)&&raw[n+2].Operand is FieldReference h&&h.Name=="N00000569"&&raw[n+2].OpCode.Code==Mono.Cecil.Cil.Code.Ldfld&&raw[n+3].OpCode.Code==Mono.Cecil.Cil.Code.Ldc_I4_8&&raw[n+4].OpCode.Code==Mono.Cecil.Cil.Code.Shl&&raw[n+5].OpCode.Code==Mono.Cecil.Cil.Code.Or,"Unrecognized owner read "+m);
+    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n+=5;ownerCollapses++;
+   }else if(f.Name=="N0000019A"){
+    Require(n+1<raw.Length&&raw[n+1].OpCode.Code==Mono.Cecil.Cil.Code.Conv_U2,"Only proven low-word read may migrate "+m);
+    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_IsKilledByProjectile";n++;lowCollapses++;
+   }
+  }
+  kept.Add(i);
+ }
+ string Position(Mono.Cecil.Cil.Instruction i){if(i==null)return "end";int index=kept.IndexOf(i);Require(index>=0,"Branch targets removed compatibility instruction "+m);return index.ToString();}
+ string Operand(Mono.Cecil.Cil.Instruction i)=>overrides.TryGetValue(i,out var v)?v:i.Operand is Mono.Cecil.Cil.Instruction target?"@"+Position(target):i.Operand is Mono.Cecil.Cil.Instruction[] targets?string.Join(",",targets.Select(Position)):Norm(i.Operand);
+ string Code(Mono.Cecil.Cil.Instruction i)=>i.OpCode.FlowControl is Mono.Cecil.Cil.FlowControl.Branch or Mono.Cecil.Cil.FlowControl.Cond_Branch?i.OpCode.Code.ToString().Replace("_S",""):i.OpCode.Code.ToString();
+ return m.Attributes+"|"+m.ImplAttributes+"|"+m.Body.InitLocals+"|"+string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+string.Join("\n",kept.Select(i=>Code(i)+":"+Operand(i)))+"|"+string.Join("\n",m.Body.ExceptionHandlers.Select(e=>e.HandlerType+":"+e.CatchType+":"+Position(e.TryStart)+":"+Position(e.TryEnd)+":"+Position(e.HandlerStart)+":"+Position(e.HandlerEnd)+":"+Position(e.FilterStart)));
+}
 string Attr(CustomAttribute a)=>a.AttributeType.FullName+":"+string.Join(",",a.ConstructorArguments.Select(v=>Norm(v.Value)));
 string Layout(TypeDefinition t)=>t.Attributes+"|"+t.BaseType+"|"+t.PackingSize+"|"+t.ClassSize+"|"+string.Join(",",t.Interfaces.Select(i=>i.InterfaceType.FullName))+"|"+
  string.Join("\n",t.Fields.Where(f=>!FieldAllowed(f)).Select(f=>f.FullName+":"+f.Attributes+":"+f.Offset+":"+Norm(f.Constant)+":"+Convert.ToHexString(f.InitialValue)))+"|"+
@@ -47,7 +93,10 @@ foreach(var pair in bt){
     Require(bm.Keys.Order().SequenceEqual(am.Keys.Order()),"Unrelated members "+pair.Key+" removed: "+string.Join(";",bm.Keys.Except(am.Keys))+" added: "+string.Join(";",am.Keys.Except(bm.Keys)));
     foreach(var p in bm){Require(p.Value==am[p.Key],"Unrelated method "+p.Key);preserved++;}
 }
-Require(before.AssemblyReferences.Select(r=>r.FullName).Order().SequenceEqual(after.AssemblyReferences.Select(r=>r.FullName).Order()),"Assembly references changed");
+string AssemblyRef(AssemblyNameReference r)=>r.Name=="SHCDESE"?r.Name+", current supported bundle":r.FullName;
+Require(before.AssemblyReferences.Select(AssemblyRef).Order().SequenceEqual(after.AssemblyReferences.Select(AssemblyRef).Order()),"Unrelated assembly references changed");
+Require(after.AssemblyReferences.Single(r=>r.Name=="SHCDESE").Version==newSE.Assembly.Name.Version,"Candidate not bound to actual updated SE");
+Require(ownerCollapses==9&&lowCollapses==3,"Compatibility read count changed");
 Require(after.Assembly.Name.Version==Version.Parse(newVersion+".0"),"Wrong version");
 var sprites=at["ByzantineUnits.UnitSprites"];
 var epochs=at["ByzantineUnits.UnitPlacement"].Methods.Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>EpochCall(m,i))).ToArray();
