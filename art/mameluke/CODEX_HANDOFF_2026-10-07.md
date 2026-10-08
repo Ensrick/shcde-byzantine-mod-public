@@ -1,5 +1,15 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current direction: wait on death donor — 2026-10-08
+
+Author: "Ok, the Cataphract death is undergoing some work. due to the shield,
+perhaps we better wait for that". Hold Mameluke ordinary and arrow death work
+until the Cataphract shield/death correction is ready and reviewed. Older donor
+approval and R67 source assessment remain historical; do not infer current
+readiness or start adapting that scene. Recheck the corrected donor's actual
+scene, approval, hashes and shield contacts when work resumes. R69 saber
+approval remains intact. No Mameluke death animation has been authored.
+
 ## R69 author approval — 2026-10-08
 
 Author: "Ok, I think that's good, what's next?" Both shown shortened native

@@ -1,5 +1,11 @@
 # Next after attacks: mounted death set
 
+**Author hold, 2026-10-08:** Cataphract death is undergoing shield corrections.
+Wait for that corrected donor and its review before Mameluke death adaptation.
+The assessment below describes earlier sources, not current donor readiness.
+Reverify the actual corrected source/approval hashes and shield contacts when
+resuming. No Mameluke death candidate has been implemented.
+
 Current attacks and shooting have distinct native guarded75-bone and simplified
 65-bone recipient rigs; cross-copying an action is unsafe. Keep their original
 source files and choose an explicit current-kit recipient before death work.
