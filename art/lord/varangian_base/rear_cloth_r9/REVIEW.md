@@ -224,3 +224,60 @@ the author's complaint. The collar/shoulder construction and moving contact
 problem remain unresolved; repeating these coefficient/pin trials is not a
 demonstrated solution. Preserve every failed artifact rather than replacing
 the approved source or smoothing the raw solver samples to hide the failures.
+
+## Why the hem climbs — causal investigation
+
+Author asks why the cloak races up the back and appears caught. A read-only
+rigid fit of all46 native hard attachment samples separates body movement from
+free fabric movement. `trace_hem_rise.py` verifies the attachment remains rigid
+within1micrometer at every181 review sample. In the rejected regional candidate,
+the hem rises a mean0.503m relative to that attachment; one edge point rises0.831m.
+Thus this is not a rear anchor being animated upward. Intersections and severe
+upper-fabric stretching occur earlier in the lift. That is a measured sequence,
+not a direct force/energy attribution or proof of which contact traps the fabric.
+
+`rerun_windoff_cause.py` / `windoff_cause_profile.json` control just native field
+strength2→0 on the identical frozen regional-fabric setup. Includes settling
+without wind; pins/rest geometry/body/action/contacts/coefficients/clock remain
+unchanged. No correction or source promotion. Complete raw solve, rise trace,
+strain/contact comparison and phase views are required before attributing the
+late lift to wind or collision recovery. Do not state the current hypothesis
+(collision/stretch recoil amplified by wind, gathering at the fixed collar)
+as a proven force-level explanation.
+
+### Completed zero-wind control
+
+The control completes all300 native steps; protected body/weapon error0 at181
+review frames. Source input SHA256
+`6dfd41467f1175c4d15d7e3b5a5396925f55eb8e860646bdb1c82e88ae86086b`;
+candidate SHA256
+`ef37ed331b8b8eeab52a75313eded6cbc801e1995f8dcf9886abe6230afc28ad`.
+Only field strength2→0 changes, including the settling phase. All original
+collision/self-collision settings and body trajectory remain active.
+
+| Diagnostic | Wind2 | Wind0 |
+|---|---:|---:|
+| Peak mean hem rise relative to hard attachment |0.5030m|0.3042m|
+| Peak individual hem rise |0.8311m|0.6937m|
+| Peak shoulder edge strain, rest edges over5mm |20.951x|18.739x|
+| Raw surface intersection pairs at170 |154|254|
+| Largest per-frame cloth displacement |0.1472m|0.1845m|
+
+The no-wind candidate is also faulty. Wind is **not required** for the climb or
+large cloth steps; in this comparison it increases peak mean lift. Do not call
+the difference a linear share of force/energy: the coupled solve is nonlinear
+and its wind-free settling shape differs. Hard attachment points follow the
+same rigid torso motion within1micrometer throughout both actions.
+
+Five diagnostic views rendered at120/160/170/180/300; rear300 and quarter170
+inspected. Rear collar folds persist with no wind. Raw contacts are absent at
+300, so a literal final-frame snag on an armor surface is **not demonstrated**.
+The pinned neckline and folded free fabric can produce the caught appearance.
+Collision recovery/elastic recoil remains the leading mechanism hypothesis,
+supported by penetration/stretch preceding lift. The initiating collider or
+constraint has not yet been isolated; no direct solver force/energy trace.
+This answers the wind/anchor questions but does not solve the garment.
+
+`windoff_cause/hem_rise_audit.json`, `native_fabric_audit.json`, `report.json`
+and diagnostic views retain the measurement coverage. No complete5view movie
+or reopened361-sample audit for this causal control; no promotion/export/install.
