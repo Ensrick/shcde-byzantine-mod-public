@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "medium": {
+      "video": "art/border_rider/review/attack_timing_r129/medium_one_second_r129.mp4",
+      "sha256": "6608672fd7b6db1c29137f8037897be8b157d3a17789175dcce7e1cc541eadb6",
+      "frames_per_attack": 75,
+      "video_fps": 75,
+      "loop_seconds": 1.0,
+      "repeats": 6,
+      "decoded_frames": 450,
+      "full_decode": true,
+      "all_native_frames_retained": true
+    },
+    "high": {
+      "video": "art/border_rider/review/attack_timing_r129/high_one_second_r129.mp4",
+      "sha256": "bb772a45a6203e4a1e167c4bf36e70b5386de7c928ea98f6ec8bf985cc330bd5",
+      "frames_per_attack": 90,
+      "video_fps": 90,
+      "loop_seconds": 1.0,
+      "repeats": 6,
+      "decoded_frames": 540,
+      "full_decode": true,
+      "all_native_frames_retained": true
+    },
+    "low": {
+      "video": "art/border_rider/review/attack_timing_r129/low_one_second_r129.mp4",
+      "sha256": "c439cdb14f5a059b79169f828cfd110ba4b5dd32c0d69d661db4adf79dd20ae2",
+      "frames_per_attack": 90,
+      "video_fps": 90,
+      "loop_seconds": 1.0,
+      "repeats": 6,
+      "decoded_frames": 540,
+      "full_decode": true,
+      "all_native_frames_retained": true
+    }
+  },
+  "timing_receipt_sha256": "5487e1011b0ac9ba8983767ae2be7012f784bd21af26f180d930dd8f83f25b4a",
+  "composer_sha256": "b67304e0b499100cb4b51cdcd6dbb80c922e385ce568158ed26a2391d32f304a",
+  "geometry_changes": false,
+  "asset_repainting": false,
+  "author_review": "pending",
+  "installed": false
+}

@@ -1124,7 +1124,7 @@
   },
   "height_draw_r128": {
     "review": "art/border_rider/review/height_draw_r128/README.md",
-    "state": "PROPOSED complete high/low equipped reviews; native/equipment audits and static multi-angle self-review passed; author verdict pending",
+    "state": "Source high/low poses retained; original3second timing superseded by author one-second request in R129. High/low author verdict remains pending.",
     "active": false,
     "source_medium": "art/border_rider/review/shoulder_draw_r127/approval.json",
     "loop_seconds": 3.0,
@@ -1142,6 +1142,35 @@
         "video": "art/border_rider/review/height_low_r128/low_complete_thrust_r128.mp4",
         "native_audit": "art/border_rider/review/height_draw_r128/low_saved_motion_audit.json",
         "equipped_receipt": "art/border_rider/review/height_low_r128/low_r128_receipt.json"
+      }
+    }
+  },
+  "attack_timing_r129": {
+    "review": "art/border_rider/review/attack_timing_r129/README.md",
+    "state": "PROPOSED complete1second medium/high/low timing; pose preservation and media decode pass, author review pending",
+    "active": false,
+    "loop_seconds": 1.0,
+    "scope": "Whole-scene clock only; full windup/thrust/recovery and original fists/geometry/materials retained. Existing fitted cape cache retimed; no new fast physics or DPS changes.",
+    "installed": false,
+    "manifest": "art/border_rider/review/attack_timing_r129/review_manifest.json",
+    "actions": {
+      "medium": {
+        "video": "art/border_rider/review/attack_timing_r129/medium_one_second_r129.mp4",
+        "fps": 75,
+        "candidate": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Medium_One_Second_R129.blend",
+        "candidate_sha256": "96d1f8df54275a865615a59d0534bf22501b486f2251fb97af188fa9f96d82ba"
+      },
+      "high": {
+        "video": "art/border_rider/review/attack_timing_r129/high_one_second_r129.mp4",
+        "fps": 90,
+        "candidate": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_High_One_Second_R129.blend",
+        "candidate_sha256": "7a5fd8c0ed7d99ba3b87d05fe24dea1b69208e9228e01a1d5ce33d995a6ddc36"
+      },
+      "low": {
+        "video": "art/border_rider/review/attack_timing_r129/low_one_second_r129.mp4",
+        "fps": 90,
+        "candidate": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Low_One_Second_R129.blend",
+        "candidate_sha256": "aa167cdd0bed53f4b9ab5b08ecf53df24d74ed3be2470bf7b1d754063a100ad5"
       }
     }
   }

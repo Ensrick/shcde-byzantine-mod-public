@@ -220,3 +220,8 @@ are unchanged. See review/height_draw_r128/README.md and review_manifest.json.
 
 U-BOR-02 stays open: high/low author verdict, required transitions/facings/variants,
 sprite export, installation and live acceptance are pending. No runtime changes.
+
+
+## R129 one-second attack timing (2026-10-07)
+
+Author: "Make them faster, this should take closer 1 second or less for an attack". Medium/high/low complete cycles now1.00second, with all preparation/recovery retained. Exact source poses/curves/model/materials are preserved after save/reopen; independent19phase evaluated bone and visible-mesh checks pass. Complete three-camera videos retain every native frame and fully decode. Existing cape cache is retimed, not fresh fast physics; original armor residuals and old700deg/s diagnostic exceeded by authorized timing are explicitly disclosed. See review/attack_timing_r129/README.md. R127 medium pose approval remains valid. R128 slow timing is superseded; new timing and high/low verdict, transitions/facings/variants, export, installation and live acceptance remain pending. U-BOR-02 stays open.

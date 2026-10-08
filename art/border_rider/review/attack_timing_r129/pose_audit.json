@@ -1,0 +1,33 @@
+{
+  "actions": {
+    "medium": {
+      "phases": 19,
+      "bone_matrix_comparisons": 2261,
+      "visible_mesh_comparisons": 437,
+      "max_bone_matrix_error": 0.0,
+      "max_mesh_vertex_error_m": 0.0,
+      "loop_seconds": 1.0
+    },
+    "high": {
+      "phases": 19,
+      "bone_matrix_comparisons": 2261,
+      "visible_mesh_comparisons": 437,
+      "max_bone_matrix_error": 0.0,
+      "max_mesh_vertex_error_m": 0.0,
+      "loop_seconds": 1.0
+    },
+    "low": {
+      "phases": 19,
+      "bone_matrix_comparisons": 2261,
+      "visible_mesh_comparisons": 437,
+      "max_bone_matrix_error": 0.0,
+      "max_mesh_vertex_error_m": 0.0,
+      "loop_seconds": 1.0
+    }
+  },
+  "recipe_sha256": "e59553bc5f2bee094c27dee059781e605a9b3786ab2ef6d2a3c159d8173633c3",
+  "timing_receipt_sha256": "5487e1011b0ac9ba8983767ae2be7012f784bd21af26f180d930dd8f83f25b4a",
+  "coverage": "19 equal frame phases, all evaluated armature pose matrices and visible local mesh vertices; source/candidate hashes verified. Not a new velocity or fast-cloth simulation pass.",
+  "author_review": "pending",
+  "installed": false
+}

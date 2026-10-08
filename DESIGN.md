@@ -1132,3 +1132,8 @@ recovery as working features, without assuming separate author approval. Refit
 the complete throwing arm and inspect its actual bend plane; lateral elbow
 gain alone did not answer the request. R111 remains a 3D proposal, with complete
 multi-angle review before native sprite export/install. U-VAN-02 remains open.
+
+
+## Border Rider attack timing R129 (2026-10-07)
+
+Author requested1second or less for an attack. Complete medium/high/low cycles are now1.00second, preserving full preparation, thrust and recovery and every source pose/frame. Separate equipped scenes retain all curves, meshes/shaders, fists/grips and bow case;19phase evaluated bone/mesh comparison is exact. Existing fitted cape cache is uniformly retimed, not freshly simulated; old residuals and speed-diagnostic boundary disclosed in review/attack_timing_r129/INCIDENT.md. Complete three-view videos and hashes saved; author review pending, no export/install or DPS change.
