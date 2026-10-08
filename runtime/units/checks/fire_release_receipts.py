@@ -61,7 +61,9 @@ def validate_raw(name, raw_path, candidate, extender, requested_scenarios=None):
                 return result
             all_names = names("scenarios")
             startup_names, planner_names = names("startupScenarios"), names("plannerScenarios")
-            require(all_names == startup_names + planner_names, "scenario partition differs from executed scenarios")
+            partition_names = startup_names + planner_names
+            require(len(all_names) == len(partition_names) and set(all_names) == set(partition_names),
+                    "scenario partition differs from executed scenarios")
             require(requested_scenarios == (startup_names if name == "startup" else planner_names),
                     "requested scenario names differ from the actual executed partition")
         elif name == "scope":

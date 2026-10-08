@@ -52,6 +52,9 @@ class ReceiptChecks(unittest.TestCase):
                 "--producer", opts["producer"], "--command-json", opts["command"], "--exit-code", opts["exit"]]
 
     def test_valid_receipt_binds_raw_producer_and_actual_argv(self):
+        # Actual execution interleaves startup/lifecycle and planner cases;
+        # named partitions represent the same complete set, not execution order.
+        self.write_raw({**self.valid, "scenarios": list(reversed(self.valid["scenarios"]))})
         argv = self.command()
         argv += ["--command-json", json.dumps(["dotnet", str(self.producer), "--second"])]
         run = subprocess.run(argv, capture_output=True, text=True)
