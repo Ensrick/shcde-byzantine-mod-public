@@ -1,0 +1,57 @@
+"""Build a plugin reproducibly from a commit (never from the working tree) and stage it as new files.
+
+    py -3 tools/abi/build_plugin_from_commit.py --commit <sha> --project <repo-relative .csproj> --out <dir>
+                                                [--plugin-folder <name under BepInEx/plugins>] [--game <game dir>]
+
+Exports the project's folder at <commit> with git archive into a fresh temporary folder, builds Release
+with the commit stamped into AssemblyInformationalVersion and every source path mapped to /_/, so two
+builds of the same commit are byte-identical anywhere. Copies <AssemblyName>.dll and info.json (when the
+project folder has one) to <out> and writes new-files.json for tools/abi/install_abi_migration.py.
+"""
+import argparse, hashlib, io, json, re, shutil, subprocess, tarfile, tempfile
+from pathlib import Path, PurePosixPath
+
+REPO = Path(__file__).resolve().parents[2]
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--commit', required=True)
+    ap.add_argument('--project', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--plugin-folder')
+    ap.add_argument('--game')
+    a = ap.parse_args()
+    commit = subprocess.run(['git', '-C', str(REPO), 'rev-parse', a.commit], capture_output=True, text=True, check=True).stdout.strip()
+    project = PurePosixPath(a.project.replace('\\', '/'))
+    folder = str(project.parent)
+    out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='plugin-build-') as tmp:
+        data = subprocess.run(['git', '-C', str(REPO), 'archive', commit, folder], capture_output=True, check=True).stdout
+        tarfile.open(fileobj=io.BytesIO(data)).extractall(tmp, filter='data')
+        proj = Path(tmp) / project
+        assembly = re.search(r'<AssemblyName>([^<]+)</AssemblyName>', proj.read_text(encoding='utf-8')).group(1)
+        cmd = ['dotnet', 'build', str(proj), '-c', 'Release', '-nologo', '-v', 'q', '--no-incremental',
+               f'-p:SourceRevisionId={commit}', '-p:ContinuousIntegrationBuild=true', f'-p:PathMap={tmp}=/_/']
+        if a.game:
+            cmd.append(f'-p:GameDir={a.game}')
+        b = subprocess.run(cmd, capture_output=True, text=True)
+        if b.returncode != 0:
+            raise SystemExit('build failed:\n' + b.stdout[-4000:])
+        dll = next(proj.parent.glob(f'bin/Release/*/{assembly}.dll'))
+        shutil.copy2(dll, out / f'{assembly}.dll')
+        files = [f'{assembly}.dll']
+        if (proj.parent / 'info.json').exists():
+            shutil.copy2(proj.parent / 'info.json', out / 'info.json')
+            files.append('info.json')
+    plugin_folder = a.plugin_folder or assembly
+    version = json.loads((out / 'info.json').read_text(encoding='utf-8'))['Version'] if 'info.json' in files else None
+    rows = [{'target': f'BepInEx/plugins/{plugin_folder}/{f}', 'source': f, 'sha256': sha(out / f), 'sourceCommit': commit, 'version': version}
+            for f in files]
+    (out / 'new-files.json').write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
+    print(f'BUILT {assembly} {version} from {commit[:12]}: {rows[0]["sha256"]}')
+
+
+if __name__ == '__main__':
+    main()
