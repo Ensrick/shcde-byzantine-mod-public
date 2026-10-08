@@ -11,7 +11,7 @@ Status column is truth. Detail lives in each round's README and `DESIGN_BRIEF.md
 | Lance pennons (swallow-tail, streamer) with cloth physics | Approved | R46-R47 |
 | Lance tassel, fanned strands | Awaiting review | R48 |
 | Bow: Border Rider forward shot on the Mameluke | Shown, good | R49 |
-| Shield and conditional lance on the back while shooting | R61 ready for author review: lance close underneath shield for lance variants only; sabre variants hide it. 208 loadout/mount samples, full standing/riding loops in two views. Actual lamellar/string/barding intersections disclosed; minor clipping permitted, no contact-free claim. R59 blanket hide superseded; Border Rider unchanged | R50–R61 |
+| Shield and conditional lance on the back while shooting | R61 rejected. R62 native correction ready for author review: 45-degree diagonal under shield close to armor, lance loadouts only; 208 finite checks, 160 native motion frames, 91 source hashes unchanged. Saved R61 RED, R62 GREEN; actual geometry guard rejects deliberate drift. Horse/armor contacts recorded, no continuous clearance claim. Border Rider unchanged; no deployment | R50–R62 |
 | Gallop barding: Cataphract cloth physics, horse-following top, hanging curtains | Restored working baseline by author direction after R55 review; natural haunch movement accepted. Source 89.9 mm seam still open; no deployment | R51j + R52 trim |
 | Rump crown: flatten or suppress natural haunch rise | Closed: author accepts the horse's natural movement and restores the original. R53-R55 alterations shelved | R55 review |
 | Fresh hanging rear panels after rigid-top reset | Cancelled by restoration request. Keep the existing R51j cloth bake; do not continue R55 rebuild trials | R51j |

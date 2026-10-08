@@ -1,6 +1,25 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Latest: R61 conditional close lance carry; R60 approved
+## Latest: R61 rejected; R62 diagonal correction
+
+Author: "That's a bad spot for the lance, diagonally, on the back under the shield".
+R61 upright placement is rejected in native 3D, not in game; nothing installed.
+Do not use its mount for export. R60 bow case and R58 motion approvals stand.
+
+R62 changes only the rigid lance mount to 45 degrees across the **actual shield
+plane**, underneath and close to armor. Keep conditional lance/sabre visibility,
+R60 case shift and all original appearance/motion/horse caches. Border Rider stays
+unchanged. R62 native review is ready: 208 finite checks, 160 native frames,
+complete forward standing/riding loops in side/rear views, all 91 source hashes
+unchanged. All eight aims sampled numerically. Contact observations include
+horse/barding intersections; severity outside the rendered forward loops is not
+visually certified. See the receipt/README; minor clipping allowed by author.
+See `design_r62/FAILURE_REVIEW.md`, `first_receipt.json`, `mount.py` and `README.md`.
+The actual R61 mount fails the new angle/plane guard; R62 passes it. Numerical
+guards do not replace the author's verdict on the new complete multi-angle motion.
+No sprites, runtime, game or installation.
+
+## Historical: R61 conditional close lance carry; R60 approved
 
 Author changes his mind: lance-equipped variants carry it underneath the back
 shield, close to armor. Minor clipping is acceptable; an outward/floating lance

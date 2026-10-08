@@ -2,6 +2,8 @@
 
 ## Current author direction
 
+**2026-10-07, R62 correction:** "That's a bad spot for the lance, diagonally, on the back under the shield". R61 upright placement is rejected. Fit a clear diagonal across the actual shield plane, underneath and close to the body; preserve R60 case, loadout visibility and all original motion/appearance. Border Rider unchanged.
+
 **2026-10-07, R61:** Author restores visible back lance for lance variants only, underneath shield close to body; minor clipping is acceptable, floating outward carry is not. Leave Border Rider unchanged. R60 bow-case placement approved: "Also the bow sheath distance is looking pretty good". Preserve approved bow motion, case placement and original body/horse; R59 blanket hide direction is superseded.
 
 **2026-10-07, after R59:** "Ok, that's good. I think we need the bow sheath to not have such a large gap between itself and the horses flank." R59 shooting/lance visibility is approved. Bring bow case closer to the flank; preserve approved angle, model, motion, team materials and complete shooting hide policy. R60 is a separate native fitting review, no game deployment.
