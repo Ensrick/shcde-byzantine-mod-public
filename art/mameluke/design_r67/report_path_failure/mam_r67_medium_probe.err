@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r67\melee.py", line 43, in <module>
+    check_all()
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r66\melee.py", line 117, in check_all
+    recipe_sha256=sha(Path(__file__)),donor_samples_sha256=sha(H/'donor_samples.npz'),
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r66\melee.py", line 14, in <lambda>
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r67\\medium\\donor_samples.npz'
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r67/melee.py', exiting.

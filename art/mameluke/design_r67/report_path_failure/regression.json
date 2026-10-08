@@ -1,0 +1,19 @@
+{
+  "baseline": "Preserved actual FileNotFoundError before report creation",
+  "candidate_files": [
+    {
+      "stroke": "medium",
+      "expected": "717f49a4db3b85318ded1a07dbd8900e4cfbb9c39024f1ae6e6197bdfe0bc5bf",
+      "actual": "717f49a4db3b85318ded1a07dbd8900e4cfbb9c39024f1ae6e6197bdfe0bc5bf",
+      "corrupted_sample_rejected": true
+    },
+    {
+      "stroke": "downward",
+      "expected": "1f8205e18ee17fd8d619ff2101c6a163a9c507ec33f49be22215ac6fa00aaf58",
+      "actual": "1f8205e18ee17fd8d619ff2101c6a163a9c507ec33f49be22215ac6fa00aaf58",
+      "corrupted_sample_rejected": true
+    }
+  ],
+  "correction": "Frozen selected donor SHA checked before complete action loop",
+  "geometry_gates_changed": false
+}

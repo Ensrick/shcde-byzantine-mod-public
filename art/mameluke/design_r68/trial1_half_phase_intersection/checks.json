@@ -1,0 +1,1353 @@
+{
+  "action": "single_saber_upswing",
+  "recipe_sha256": "3c47945dabb390fe3355cf5c032fb66abfb68ea92842d14631398ee867b5b497",
+  "fps": 40,
+  "frames": 54,
+  "source_approval": {
+    "date": "2026-10-08",
+    "author_words": "The upswing, perfect for the mameluk. The down swing will have to follow through more like the upswing does.",
+    "source_commit": "12cc27ee",
+    "approved_scope": "Shown R63b Mameluke saber upswing/uppercut only; source-body motion during upswing, original grip/weapon roll, materials and appearance. Does not approve the accompanying downswing, complete unit, export or installation.",
+    "upswing_native_samples": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r63b\\Mameluke_R63b_Sabre_uppercut_Playable.blend",
+    "scene_sha256": "1a8cc6ad464ac1fd099c8dc2ec9d1ade40d72841c7a3afcd6a6f3fec8fbde5b7",
+    "gif": "D:\\CodexArt\\shcde-mameluke-design\\design_r63b\\sabre_uppercut_views.gif",
+    "gif_sha256": "f79a08a98d5edda90534d3d49eb77f807e1d0c8c15b68d1836e6f84102ddef0c",
+    "downswing_status": "Author correction required; follow-through insufficient.",
+    "installed": false
+  },
+  "checks": [
+    {
+      "frame": 0.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 0.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 1.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 1.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 2.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024027400458748784,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 2.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 3.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 3.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 4.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 4.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 5.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 5.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 8.429369702178807e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 6.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 6.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 7.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 7.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024755668231600747,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 8.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 8.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00010745380149674383,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 9.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 8.429369702178807e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 9.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 10.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 10.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 11.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 11.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 12.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013328003749250113,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 12.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 13.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 13.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 14.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 14.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 15.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 15.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 16.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 16.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 17.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 17.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013328003749250113,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 18.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 18.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013328003749250113,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 19.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 19.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 20.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 20.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 21.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 21.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 8.429369702178807e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 22.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 22.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 23.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001264405455326821,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 23.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 24.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 24.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 34
+      },
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 25.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 25.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 26.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 26.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 27.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 27.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 28.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 28.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.725290298461914e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 29.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 7.450580596923828e-06,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 29.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 7.028863677424641e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 30.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 30.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 31.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00012065570608304177,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 31.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011944189326376765,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 32.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.725290298461914e-06,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 32.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.1175870895385742e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 33.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 33.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 34.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 7.450580596923828e-06,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 34.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 35.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 7.450580596923828e-06,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 35.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00012377834115800374,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 36.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 36.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 37.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 37.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001228781230931777,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 38.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 38.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 39.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 39.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 40.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 40.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 41.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 8.429369702178807e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 41.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 42.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 42.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013657139822709083,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 43.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 43.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 44.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 44.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 45.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013657139822709083,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 45.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 46.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 46.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 47.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 47.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 48.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 48.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 49.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024620758953479384,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 49.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 50.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 50.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 51.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 51.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 52.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 52.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 53.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 53.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 54.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    }
+  ],
+  "failed_samples": [
+    {
+      "frame": 24.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 34
+      },
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    }
+  ],
+  "unchanged_upswing_samples": [
+    {
+      "frame": 24.0,
+      "source_phase": 42.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 24.5,
+      "source_phase": 42.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 25.0,
+      "source_phase": 43.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 25.5,
+      "source_phase": 43.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 26.0,
+      "source_phase": 44.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 26.5,
+      "source_phase": 44.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 27.0,
+      "source_phase": 45.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 27.5,
+      "source_phase": 45.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 28.0,
+      "source_phase": 46.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 28.5,
+      "source_phase": 46.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 29.0,
+      "source_phase": 47.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 29.5,
+      "source_phase": 47.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 30.0,
+      "source_phase": 48.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 30.5,
+      "source_phase": 48.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 31.0,
+      "source_phase": 49.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 31.5,
+      "source_phase": 49.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 32.0,
+      "source_phase": 50.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 32.5,
+      "source_phase": 50.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 33.0,
+      "source_phase": 51.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 33.5,
+      "source_phase": 51.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 34.0,
+      "source_phase": 52.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 34.5,
+      "source_phase": 52.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 35.0,
+      "source_phase": 53.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 35.5,
+      "source_phase": 53.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 36.0,
+      "source_phase": 54.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 36.5,
+      "source_phase": 54.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 37.0,
+      "source_phase": 55.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 37.5,
+      "source_phase": 55.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 38.0,
+      "source_phase": 56.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 38.5,
+      "source_phase": 56.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 39.0,
+      "source_phase": 57.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 39.5,
+      "source_phase": 57.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 40.0,
+      "source_phase": 58.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 40.5,
+      "source_phase": 58.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 41.0,
+      "source_phase": 59.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 41.5,
+      "source_phase": 59.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 42.0,
+      "source_phase": 60.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 42.5,
+      "source_phase": 60.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 43.0,
+      "source_phase": 61.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 43.5,
+      "source_phase": 61.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 44.0,
+      "source_phase": 62.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 44.5,
+      "source_phase": 62.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 45.0,
+      "source_phase": 63.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 45.5,
+      "source_phase": 63.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 46.0,
+      "source_phase": 64.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 46.5,
+      "source_phase": 64.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 47.0,
+      "source_phase": 65.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 47.5,
+      "source_phase": 65.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 48.0,
+      "source_phase": 66.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 48.5,
+      "source_phase": 66.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 49.0,
+      "source_phase": 67.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 49.5,
+      "source_phase": 67.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 50.0,
+      "source_phase": 68.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 50.5,
+      "source_phase": 68.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 51.0,
+      "source_phase": 69.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 51.5,
+      "source_phase": 69.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 52.0,
+      "source_phase": 70.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 52.5,
+      "source_phase": 70.5,
+      "max_error": 0.0
+    },
+    {
+      "frame": 53.0,
+      "source_phase": 71.0,
+      "max_error": 0.0
+    },
+    {
+      "frame": 53.5,
+      "source_phase": 71.5,
+      "max_error": 0.0
+    }
+  ],
+  "preparation": "Complete bounded pose blend from source ready stance to source42; same coordinated horse-clock phase",
+  "author_review": "pending new complete-action preparation; existing strike separately approved",
+  "installed": false
+}

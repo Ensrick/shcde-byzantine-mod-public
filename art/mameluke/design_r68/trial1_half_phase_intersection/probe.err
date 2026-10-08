@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r68\melee.py", line 75, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r68\melee.py", line 46, in main
+    assert not failed,failed
+           ^^^^^^^^^^
+AssertionError: [{'frame': 24.5, 'native_arm_guard_failures': [], 'sabre_surface_intersections': {'Mameluke_Dark_Metal_Lamellar_R8': 34}, 'grip_drift_mm': 0.00011920928955078125, 'finger_basis_error': 5.960464477539063e-08, 'left_control_basis_error': 5.960464477539063e-08, 'finite': True}]
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r68/melee.py', exiting.

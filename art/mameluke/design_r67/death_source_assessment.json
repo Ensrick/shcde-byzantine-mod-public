@@ -1,0 +1,42 @@
+{
+  "assessment_only": true,
+  "implemented": false,
+  "installed": false,
+  "ordinary_fall": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\death_spear_settle_r56\\_work\\Border_Rider_Ordinary_Death_Settled_Spear_R56_DRAFT.blend",
+    "sha256": "4d01c084d9d64767308b1d8f45147905637e8e8a3788845b363292d34a2973db",
+    "horse_motion": "Quaternius human-authored Death clip",
+    "rider_motion": "Existing local Bullet adaptation; not mocap",
+    "recorded_rigs": {
+      "Shared_Humanoid_CC0_Rig": {
+        "bones": 69,
+        "action": "Border_Rider_Shared_Horse_Ragdoll_Death_R54_DRAFT"
+      },
+      "AnimalArmature": {
+        "bones": 50,
+        "action": "BR_R54_Horse_Death"
+      }
+    }
+  },
+  "revised_cataphract_pole": {
+    "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\lance_drop_r69\\Cataphract_Ordinary_Death_R69_Preview.blend",
+    "sha256": "d0dfa8ef738ebc46c66719fb95874aca81cdb3eaa1bbb6a24dd48f7615cac7be",
+    "author_review": "3D-APPROVED",
+    "approval_scope": "Shown ordinary death, steel/darkerBlack/smallroundwhitefloral/lance assembly only",
+    "author_quote": "Excellent! For the arrow death the same animation, and have the horse be pierced by an arrow like the Border Rider",
+    "lesson": "Collision proxy at shaft midpoint, not visible butt origin. Mameluke3.2m pole requires its own1.6m proxy and independent solve."
+  },
+  "evidence_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\border_death_r68\\source_inventory.json": "dca4dbdd65a65d84137df43701509dffe9b0d57d7a2071c7d6a11dbbd06020d4",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\lance_drop_r69\\scene_receipt.json": "73db04af5d6bde6483e2f613cee5244fc5d95553e7dc2e62b9b92e7cb7673834",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\lance_drop_r69\\author_approval.json": "7476d02183782fc097cfd7dc6081e827d20d474745cc2143b4a69de5b9d0a28b"
+  },
+  "next_steps": [
+    "Choose a current Mameluke recipient; guarded75-bone melee and65-bone shooting setups are distinct.",
+    "Audit complete full-body donor and fixed original fists; adapt only within native bounds.",
+    "Move mesh and rig together during root floor travel; rebind shield to falling forearm.",
+    "Solve actual Mameluke equipment contacts and garment settling separately for saber/lance loadouts.",
+    "Render complete fall, release, settling and visible corpse hold from front and both sides.",
+    "Ordinary death first; arrow death remains separate coverage."
+  ]
+}

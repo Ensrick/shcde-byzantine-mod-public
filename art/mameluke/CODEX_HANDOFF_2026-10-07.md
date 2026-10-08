@@ -1,5 +1,52 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current review batch: R67 lance / R68 independent saber —2026-10-08
+
+User requests both up/down melee previews and additional useful preparation.
+R65 provisional downward saber scene/complete GIF and original R63b upswing
+scene remain byte-identical. R68 is a separate complete upswing with600ms new
+bounded whole-pose preparation, unchanged source44–72 accepted strike/return,
+and total1.30s. All105 procedural and actual saved/reopened matrix/geometry
+samples pass;69 finer preparation samples and56 exact source strike samples
+are recorded. The rejected source42.5 half-phase contact and recipe/log remain
+in design_r68/trial1_half_phase_intersection. No guard/gate expansion.
+
+R67 medium/downward are complete2.5s lance actions. Medium preserves R66 motion;
+downward replays the actual sealed CataphractR67 source. Only32 leather-sleeve
+vertices move683.333mm to the existing1.333333m palm channel; all other lance
+coordinates/materials/fists/left controls remain fixed. Each passes201 procedural
+and201 actual saved/reopened matrix/geometry samples. All150 native frames per
+lance and52 native upswing frames inspected in full timestamp sheets plus
+earlier original-size probes. Self-review, not realtime playback or author verdict.
+
+Review: D:/CodexArt/shcde-mameluke-design/design_r68/two_angles.gif;
+unchanged design_r65/sabre_single_downward_cut_full.gif;
+design_r67/medium/two_angles.gif and design_r67/downward/two_angles.gif.
+Each new action has its own native playable scene and receipts. A verified
+Downloads archive is produced by design_r67/package.py; consult its receipt.
+Recipes still require this repository and local protected dependencies.
+
+Important: medium's bake entry was extended after its process parsed the old
+source; its on-disk recipe hash is not a compiled-execution hash. Preserve the
+receipt and archived pre-edit recipe. execution_metadata.json/EXECUTION_NOTES.md
+explain the actual completed scalar geometry path. Subsequent downward/upswing
+bulk extraction is admitted by exact triangle/check parity and bounded native
+coordinates; all phases remain checked. Do not silently rewrite history.
+
+Current shown ruddy/gold/plain-lance outfit only. Other finishes/shields/coats,
+pennons/tassels and native sprite timing still need separate review. The private
+native-bow artwork substitution is not embedded in saved scenes. Keep the
+guarded75-bone melee rig separate from the65-bone shooting recipient.
+
+Next: ordinary mounted death, then arrow death. Actual sources/hash evidence
+in design_r67/death_source_assessment.json and NEXT_ACTION.md; CataphractR69
+has a new author_approval.json superseding its historical pending receipt.
+Do not reuse the rejected butt-pivot pole simulation. Mameluke3.2m lance needs
+its own centered1.6m proxy/contacts; shield, cases, saber and barding need native
+fall/settle/hold review. No Mameluke death candidate is implemented here.
+No sprites, runtime, installation, game launch or desktop control this round.
+All new candidates still require author review; full unit remains open.
+
 ## Current candidate: R66 medium lance thrust — 2026-10-08
 
 Author requests proceeding with the next lance melee action. `design_r66/` now

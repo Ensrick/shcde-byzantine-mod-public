@@ -1,0 +1,13 @@
+{
+  "action": "medium_lance_thrust",
+  "scene_sha256": "906c5aa88916b5576f6ac016d45a37687a3ab1a06ea5a97ddcc79d1a0c2e4a5e",
+  "original_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r67\\performance_baseline\\bake_before_bulk.py.txt",
+  "original_recipe_sha256": "276cb675b3ec0e5188490cad7e76abdac5928ca59c5b8d0f29c458012d36645d",
+  "on_disk_recipe_sha256": "9610934ec69243e014b0515050414dab1d4a5eb3b7757709debb939bb703deae",
+  "evidence": "Completed all201 saved geometry samples without the bulk-backend branch marker. Entry was launched before the source addition; preserved pre-addition recipe matches this executed branch.",
+  "receipt_hash_scope": "bake_receipt.bake_sha256 is the on-disk source hash at report time, not an execution snapshot. Receipt is preserved unchanged.",
+  "geometry_backend": "original scalar evaluated mesh extraction",
+  "animation_mesh_and_check_gates_changed": false,
+  "exact_compiled_bytecode_hash_captured": false,
+  "installed": false
+}
