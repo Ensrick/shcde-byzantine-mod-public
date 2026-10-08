@@ -1,5 +1,16 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R69 author approval — 2026-10-08
+
+Author: "Ok, I think that's good, what's next?" Both shown shortened native
+3D saber actions are approved. Exact scenes/GIF hashes and c4704dcf source are
+recorded in design_r69/AUTHOR_APPROVAL_2026-10-08.json. Earlier pending receipts
+remain historical; this verdict supersedes their review status for the shown
+pair. No sprites, installation, in-game or full-unit acceptance inferred.
+Next ordinary mounted death, followed by arrow death, each requiring complete
+fall/settle/corpse native review. Source assessment remains R67/NEXT_ACTION.md;
+no Mameluke death action has yet been implemented.
+
 ## Current timing review: R69 saber pair — 2026-10-08
 
 Author requests less extra ending on the downward strike, less preparation on
