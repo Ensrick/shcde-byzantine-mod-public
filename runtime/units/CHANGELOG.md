@@ -1,5 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.53 installed (2026-10-07)
+
+- FAILED0.1.52 review: restore eight-facing gun-aligned flames and matching discrete damage cone, remove continuous target steering. Keep widening AoE and seven-tile range.
+- Direct damage3000HP per six ticks: observed6000HP Slave dies in two contacts,0.9s from maximum-range release under unobstructed sustained contact. Keep90% resistance/ignition policy and withdrawn attack sounds.
+- 558 relevant regressions,404 offline/404 installed checks,15 native cases pass;739 unrelated methods/158 layouts preserved. Author live acceptance pending. Later releases must preserve/rebase on0.1.53.
+- Evidence: runtime/units/FIRE_FIXED_FACING_2026-10-07.md.
+
 ## 0.1.52 installed (2026-10-07)
 
 - Distance-dependent flame fan: visible width and hit footprint share the same radius, growing from 0.5 tile full width at the nozzle to 4 tiles at seven-tile maximum range. Per-victim damage, resistance and ignition policy unchanged; no custom attack audio.

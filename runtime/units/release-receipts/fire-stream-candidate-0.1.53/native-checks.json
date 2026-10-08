@@ -1,0 +1,82 @@
+{
+  "native_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "tests": [
+    {
+      "name": "zero table + exact stream removes 75 HP",
+      "before": 1000,
+      "after": 925
+    },
+    {
+      "name": "nonzero table + exact stream still removes 75 HP",
+      "before": 1000,
+      "after": 925
+    },
+    {
+      "name": "unscoped native zero remains harmless",
+      "before": 1000,
+      "after": 1000
+    },
+    {
+      "name": "identity mismatch does not override zero",
+      "before": 1000,
+      "after": 1000
+    },
+    {
+      "name": "ordinary native 100 burn remains unchanged",
+      "before": 1000,
+      "after": 900
+    },
+    {
+      "name": "exact Siphoner retains 90 percent fire resistance",
+      "before": 1000,
+      "after": 992
+    },
+    {
+      "name": "Icon Bearer aura composes after resistance",
+      "before": 1000,
+      "after": 994
+    },
+    {
+      "name": "lethal stream clamps health and selects native fire death",
+      "before": 50,
+      "after": 0
+    },
+    {
+      "name": "native protected record is never bypassed",
+      "before": 1000,
+      "after": 1000
+    },
+    {
+      "name": "observed Slave 6000 HP: first new pulse halves health",
+      "before": 6000,
+      "after": 3000
+    },
+    {
+      "name": "observed Slave: second new pulse triggers native fire death",
+      "before": 3000,
+      "after": 0
+    },
+    {
+      "name": "new damage retains 90 percent Siphoner resistance",
+      "before": 16000,
+      "after": 15700
+    },
+    {
+      "name": "new damage composes with Icon aura",
+      "before": 16000,
+      "after": 15790
+    },
+    {
+      "name": "cadence duration 2",
+      "ticks": 96,
+      "all_phases_retained": true
+    },
+    {
+      "name": "cadence duration 1",
+      "ticks": 64,
+      "all_phases_retained": true
+    }
+  ],
+  "scope": "Actual native burn routine with simulated managed context hooks; scalar native cadence rule",
+  "live_game_acceptance": "pending author"
+}

@@ -760,10 +760,11 @@
         "runtime/units/FIRE_SIPHONER_FLAME_TEST.md",
         "runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md",
         "runtime/units/FIRE_STREAM_INCIDENT_2026-10-07.md",
-        "runtime/units/FIRE_STREAM_FAN_2026-10-07.md"
+        "runtime/units/FIRE_STREAM_FAN_2026-10-07.md",
+        "runtime/units/FIRE_FIXED_FACING_2026-10-07.md"
       ],
-      "current_parts": "Approved assembly installed; 0.1.49 direct flame/aim failed live review. 0.1.52 seven-tile exact-aim/HP diagnostic/widening fan installed over Sentinel R70; offline and installed checks pass, author live QA pending. Extra attack SFX remain withdrawn.",
-      "remaining": "Author QA for F-04 exact aim, F-05 direct damage and the new distance-dependent fan; retain audio withdrawal and other outstanding art/appearance work.",
+      "current_parts": "Approved assembly installed; 0.1.52 aim/damage FAILED live review. 0.1.53 gun-aligned eight-facing widening AoE and 3000-HP pulses installed over exact 0.1.52; source/native/installed checks pass, author corrected live QA pending. Extra attack SFX withdrawn.",
+      "remaining": "Author QA for F-04 gun alignment/no target steering, F-05 sub-second Slave direct lethality and multi-enemy AoE; retain audio withdrawal and other outstanding unit work.",
       "items": [
         {
           "id": "U-FIR-01",
@@ -778,7 +779,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "FAILED 0.1.49 live review retained. 0.1.52 installed: exact target projection, seven-tile range, same visual/damage fan widening from 0.5 to 4 tiles, bounded target/HP/resistance diagnostics. 10,535 regressions; 404 offline and 404 installed production checks; 739 unrelated methods/158 layouts preserved against installed Sentinel R70. Custom attack sounds remain absent. Author corrected live verdict pending; see runtime/units/FIRE_STREAM_FAN_2026-10-07.md.",
+          "evidence": "FAILED 0.1.52 live review: target-steering flame disagrees with eight-facing gun, 75HP pulses too weak; log confirms 6000HP Slaves. 0.1.53 INSTALLED: fixed socket direction and quantized facing/pitch damage fan; 3000HP per six ticks, widening AoE retained. 558 current regressions (obsolete target-steering tests removed), 404 offline/404 installed checks, 15 native cases; 739 unrelated methods/158 layouts preserved. No attack audio. Author corrected verdict pending; see runtime/units/FIRE_FIXED_FACING_2026-10-07.md.",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {
