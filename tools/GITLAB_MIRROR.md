@@ -7,11 +7,14 @@ repository remains the home for tester releases and the
 Creating this private source backup does not publish a tester release or make
 the model sources public.
 
-The [initial verification receipt](GITLAB_MIRROR_RECEIPT_2026-10-07.json)
-records the captured native/converted heads, all published refs, seven exact
-remote file comparisons, 70 fresh LFS downloads (992,435,332 bytes), and
-successful standalone recovery of 32,373 original Git objects. It is a dated
-snapshot, not a promise that later uncommitted work is already backed up.
+The [corrected verification receipt](GITLAB_MIRROR_VERIFICATION_2026-10-07.json)
+records all 13 captured native source refs, seven exact remote file comparisons,
+70 fresh LFS downloads (992,435,332 bytes), and standalone recovery of 29,200
+native objects/1,668 main commits, including all seven annotated tag objects.
+The [initial receipt](GITLAB_MIRROR_RECEIPT_2026-10-07.json) is retained as
+historical evidence; its inferred native-tag coverage and mixed object count
+are superseded. See the [preparation incident](GITLAB_MIRROR_PREPARE_INCIDENT_2026-10-07.md).
+Receipts describe dated committed snapshots.
 
 ## Why the mirror uses an isolated repository
 

@@ -82,11 +82,13 @@ def prepare(work, adopt=False):
         work.mkdir(parents=True, exist_ok=True)
         source_refs = refs(ROOT)
         save(state_file, source_refs)
-        git(ROOT, 'init', '--bare', str(mirror), stdout=subprocess.DEVNULL)
+        git(ROOT, 'init', '--bare', str(mirror))
         common = Path(git(ROOT, 'rev-parse', '--git-common-dir').decode().strip())
         if not common.is_absolute():
             common = ROOT / common
-        (mirror / 'objects/info/alternates').write_text(str((common / 'objects').resolve()).replace('\\', '/') + '\n', encoding='utf-8')
+        # Git treats CR as part of an alternate object-directory path on Windows.
+        (mirror / 'objects/info/alternates').write_bytes(
+            (str((common / 'objects').resolve()).replace('\\', '/') + '\n').encode('utf-8'))
         for ref, oid in source_refs.items():
             git(mirror, 'update-ref', ref, oid)
         git(mirror, 'symbolic-ref', 'HEAD', 'refs/heads/main')
@@ -97,9 +99,8 @@ def prepare(work, adopt=False):
     mapping = dict(line.split(',') for line in map_file.read_text().splitlines())
     converted_refs = refs(mirror)
     if adopt and not state_file.exists():
-        inverse = {new: old for old, new in mapping.items()}
-        source_refs = {ref: inverse.get(oid, oid) for ref, oid in converted_refs.items()}
-        save(state_file, source_refs)
+        raise RuntimeError('Adoption requires source-refs.json captured before migration; '
+                           'native annotated tags cannot be inferred from peeled converted refs.')
     source_refs = json.loads(state_file.read_text())
     for ref, old in source_refs.items():
         if git(mirror, 'cat-file', '-t', old).strip() == b'commit':
