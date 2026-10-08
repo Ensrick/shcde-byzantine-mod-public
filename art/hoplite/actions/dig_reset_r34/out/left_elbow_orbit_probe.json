@@ -1,0 +1,85 @@
+{
+  "schema": "hoplite_r34_left_elbow_axial_comparison_probe/1",
+  "scope": "Separate ONE initial-pose comparison proposal only; not current or author-approved. Exact v4 body/tool/RH/feet/shield retained. Only the whole source-closed LH fist turned by one declared octagonal symmetry step with unchanged axial station/radius/channel/finger poses and positive underhand palm direction, then native LH circle refit. No scene save/case/cap/common-file edits.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
+      "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    }
+  ],
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/left_elbow_orbit_probe.py",
+    "sha256": "7a06370eb75d48590c6d0a8ffe1709617bb9c62738b78f1ee05e8fc05874b448"
+  },
+  "source_initialized_task_bounds": {
+    "l": {
+      "supination": [
+        -65.0,
+        95.0
+      ],
+      "extension": [
+        0.0,
+        55.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    },
+    "r": {
+      "supination": [
+        -80.0,
+        95.0
+      ],
+      "extension": [
+        -55.0,
+        65.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    }
+  },
+  "elapsed_s": 1.514999999999418,
+  "native_trials": 0,
+  "actual_geometry_trials": 0,
+  "counts": {
+    "underhand_role_refusal": 1,
+    "native_task_refusal": 31
+  },
+  "best_geometry_safe_comparisons": [],
+  "closest_geometry_refusals": [],
+  "limitations": [
+    "A comparison needs complete final blade/shaft/head/contact/source checks and native pixel review before acceptance.",
+    "Future grip slide motion is not certified. The unchanged hand rotation/fingers/radius/channel preserve underhand role. LH cloth is separately reported; not universal zero."
+  ]
+}

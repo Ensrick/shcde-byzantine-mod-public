@@ -1,0 +1,2410 @@
+{
+  "schema": "hoplite_r34_left_elbow_axial_comparison_probe/1",
+  "scope": "Separate ONE initial-pose comparison proposal only; not current or author-approved. Exact v4 body/tool/RH/feet/shield retained. Only unchanged source-closed LH fist translated1..6cm toward blade within declared axial station domain, then native LH circle refit. No scene save/case/cap/common-file edits.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
+      "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    }
+  ],
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/left_elbow_axial_probe.py",
+    "sha256": "91f7e190dce11c5d7693fabdc3e0c52beba3d1445da3bf5c4c9eb90b3bfc666b"
+  },
+  "source_initialized_task_bounds": {
+    "l": {
+      "supination": [
+        -65.0,
+        95.0
+      ],
+      "extension": [
+        0.0,
+        55.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    },
+    "r": {
+      "supination": [
+        -80.0,
+        95.0
+      ],
+      "extension": [
+        -55.0,
+        65.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    }
+  },
+  "elapsed_s": 14.218000000008033,
+  "native_trials": 130,
+  "actual_geometry_trials": 18,
+  "counts": {
+    "frozen_guard_refusal": 112,
+    "native_task_refusal": 40,
+    "actual_geometry_refusal": 18,
+    "under_one_cm_world_lowering": 16
+  },
+  "best_geometry_safe_comparisons": [],
+  "closest_geometry_refusals": [
+    {
+      "comparison_only": true,
+      "shift_LH_toward_blade_m": 0.02,
+      "new_slide_l_m": 0.16,
+      "left_circle_pole_delta_deg": 4,
+      "left_elbow_world_m": [
+        -0.027474582195281982,
+        -0.21680404245853424,
+        0.9069851636886597
+      ],
+      "left_elbow_world_delta_m": [
+        0.0027312878519296646,
+        0.008195355534553528,
+        -0.012533068656921387
+      ],
+      "left_elbow_lowering_m": 0.012533068656921387,
+      "new_left_skin_face_count": 9,
+      "new_left_skin_faces": [
+        [
+          51,
+          52,
+          203
+        ],
+        [
+          51,
+          203,
+          187
+        ],
+        [
+          52,
+          228,
+          232
+        ],
+        [
+          52,
+          232,
+          203
+        ],
+        [
+          187,
+          29,
+          30
+        ],
+        [
+          187,
+          203,
+          29
+        ],
+        [
+          203,
+          223,
+          29
+        ],
+        [
+          203,
+          232,
+          223
+        ],
+        [
+          243,
+          187,
+          30
+        ]
+      ],
+      "forearm_new_inside": {
+        "l": {
+          "centreline": 0,
+          "skin": 0
+        },
+        "r": {
+          "centreline": 0,
+          "skin": 0
+        }
+      },
+      "four_actual_combined_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 140,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "full_guard": {
+        "schema": "hoplite_r34_one_pose_upper_body_check/1",
+        "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+        "passed": true,
+        "strict_candidate_passed": true,
+        "historical_exact_source_exception": false,
+        "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+        "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+        "arms": {
+          "l": {
+            "S_world_m": [
+              0.2085893750190735,
+              -0.2502776086330414,
+              0.9457826614379883
+            ],
+            "E_world_m": [
+              -0.02747472934424877,
+              -0.21680404245853424,
+              0.9069852232933044
+            ],
+            "W_world_m": [
+              -0.10690193623304367,
+              -0.22040468454360962,
+              0.6802754998207092
+            ],
+            "wrist": {
+              "supination": -36.92963346629257,
+              "extension": 6.466449786605247,
+              "deviation_radial": -6.580218326983129,
+              "palm_up": 0.1407747119665146,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.3675933539841649,
+            "elbow_flexion_deg": 61.7990548276988,
+            "native_lowerarm_axial_deg": 39.69843843996013,
+            "native_hand_axial_deg": 39.698446306016926,
+            "native_split_twist_sum_deg": 79.39688474597705,
+            "native_split_twist_difference_deg": -7.86605679081731e-06,
+            "humerus_direction_in_torso_frame": [
+              -0.7161719799041748,
+              -0.679377555847168,
+              0.159824401140213
+            ],
+            "humerus_elevation_from_torso_down_deg": 99.1967019577386,
+            "humerus_neutral_transported_roll_deg": -70.21323377903683,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              0.9618050456047058,
+              0.2256794273853302,
+              -0.15491889417171478
+            ],
+            "clavicle_outward_component": 0.9618050456047058,
+            "clavicle_elevation_deg": -8.912092412858406,
+            "clavicle_protraction_deg": -13.205086840958908,
+            "clavicle_elevation_excursion_from_native_rest_deg": 8.550374910756318,
+            "clavicle_protraction_excursion_from_native_rest_deg": 16.009423348800794,
+            "clavicle_source_relative_rotation_deg": 7.500015944749634,
+            "native_proper_rotation_deg": {
+              "upperarm_l": 156.1908300011309,
+              "lowerarm_l": 42.05253466741219,
+              "hand_l": 130.12399221388242
+            },
+            "actual_arm_head_lengths_m": [
+              0.24156155446761646,
+              0.2402476701666804
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 0.3015615600398718,
+              "native_hand_axial_deg": 0.30155369398307386,
+              "native_split_twist_sum_deg": 0.6031152540229527,
+              "native_split_twist_difference_deg": 2.999992133943209,
+              "humerus_elevation_from_torso_down_deg": 20.803298042261403,
+              "humerus_neutral_transported_roll_deg": 4.786766220963173,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 11.449625089243682,
+              "clavicle_protraction_excursion_from_native_rest_deg": 13.990576651199206,
+              "clavicle_source_relative_rotation_deg": 0.4999840552503656,
+              "physical_forearm_supination": 28.07036653370743
+            }
+          },
+          "r": {
+            "S_world_m": [
+              0.014411402866244316,
+              -0.011799654923379421,
+              1.157953143119812
+            ],
+            "E_world_m": [
+              -0.17956633865833282,
+              0.007079583592712879,
+              1.2741732597351074
+            ],
+            "W_world_m": [
+              -0.26478707790374756,
+              0.10199950635433197,
+              1.074429988861084
+            ],
+            "wrist": {
+              "supination": 49.575202406815684,
+              "extension": 24.38284757292881,
+              "deviation_radial": -2.0824264589086106,
+              "palm_up": -0.4660688042640686,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.9813517922565625,
+            "elbow_flexion_deg": 95.21826202141158,
+            "native_lowerarm_axial_deg": 23.796679483109685,
+            "native_hand_axial_deg": 23.796599816035407,
+            "native_split_twist_sum_deg": 47.593279299145095,
+            "native_split_twist_difference_deg": 7.966707428863629e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.8732226490974426,
+              -0.09245026111602783,
+              0.4784718155860901
+            ],
+            "humerus_elevation_from_torso_down_deg": 118.58563508673467,
+            "humerus_neutral_transported_roll_deg": -44.97380605684532,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              -0.5919255614280701,
+              0.7572754621505737,
+              -0.2759672999382019
+            ],
+            "clavicle_outward_component": 0.5919255614280701,
+            "clavicle_elevation_deg": -16.019667210785535,
+            "clavicle_protraction_deg": -51.98698225912756,
+            "clavicle_elevation_excursion_from_native_rest_deg": 2.267967581229204,
+            "clavicle_protraction_excursion_from_native_rest_deg": -20.653131194341086,
+            "clavicle_source_relative_rotation_deg": 7.99999549255042,
+            "native_proper_rotation_deg": {
+              "upperarm_r": 98.89110951280146,
+              "lowerarm_r": 79.73724028772476,
+              "hand_r": 44.04036397555918
+            },
+            "actual_arm_head_lengths_m": [
+              0.22691607863349264,
+              0.23700156298154199
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 16.203320516890315,
+              "native_hand_axial_deg": 16.203400183964593,
+              "native_split_twist_sum_deg": 32.406720700854905,
+              "native_split_twist_difference_deg": 2.9999203329257114,
+              "humerus_elevation_from_torso_down_deg": 1.4143649132653309,
+              "humerus_neutral_transported_roll_deg": 30.02619394315468,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 17.732032418770796,
+              "clavicle_protraction_excursion_from_native_rest_deg": 9.346868805658914,
+              "clavicle_source_relative_rotation_deg": 4.5074495798047565e-06,
+              "physical_forearm_supination": 15.424797593184316
+            }
+          }
+        },
+        "moving_torso_frame_columns_left_back_up": [
+          [
+            0.7212125062942505,
+            0.5945312976837158,
+            -0.3555067181587219
+          ],
+          [
+            -0.5579341053962708,
+            0.19438226521015167,
+            -0.8067994117736816
+          ],
+          [
+            -0.4105634093284607,
+            0.7802231907844543,
+            0.47190019488334656
+          ]
+        ],
+        "structural_maxima": {
+          "scale_error": 7.748603820800781e-07,
+          "finger_basis_error": 3.5762786865234375e-07,
+          "joint_location_error_m": 2.980232238769531e-07,
+          "native_orthogonality_error": 1.9371509552001953e-07
+        },
+        "strict_candidate_failures": [],
+        "failures": [],
+        "protected_finger_count": 40,
+        "scene_saved": false
+      },
+      "LH_full_hand_world": [
+        [
+          -0.704533040523529,
+          -0.31583333015441895,
+          0.6355175375938416,
+          -0.10690192878246307
+        ],
+        [
+          -0.7066827416419983,
+          0.2301294207572937,
+          -0.6690585017204285,
+          -0.22040466964244843
+        ],
+        [
+          0.06505934149026871,
+          -0.9204826951026917,
+          -0.38532754778862,
+          0.680275559425354
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "RH_full_hand_world": [
+        [
+          -0.5969114899635315,
+          -0.7518043518066406,
+          0.28015488386154175,
+          -0.26478707790374756
+        ],
+        [
+          -0.604889452457428,
+          0.19230955839157104,
+          -0.772738516330719,
+          0.10199946165084839
+        ],
+        [
+          0.5270719528198242,
+          -0.6307194828987122,
+          -0.569550633430481,
+          1.074429988861084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "full_hand_errors": {
+        "l": [
+          6.188917057900187e-08,
+          1.7745352001653036e-05,
+          2.980232238769531e-07
+        ],
+        "r": [
+          4.470348358154297e-08,
+          1.231330044339613e-05,
+          1.7881393432617188e-07
+        ]
+      },
+      "source_full_feet_errors": {
+        "l": [
+          7.920075813483186e-08,
+          3.291507935578324e-06,
+          2.682209014892578e-07
+        ],
+        "r": [
+          6.537857940340133e-08,
+          1.967851022020405e-06,
+          2.086162567138672e-07
+        ]
+      },
+      "scope_geometry_passed": false,
+      "fixed_palm_normal_z": {
+        "l": 0.14077475666999817,
+        "r": -0.4660688042640686
+      }
+    },
+    {
+      "comparison_only": true,
+      "shift_LH_toward_blade_m": 0.02,
+      "new_slide_l_m": 0.16,
+      "left_circle_pole_delta_deg": 8,
+      "left_elbow_world_m": [
+        -0.025981217622756958,
+        -0.20833903551101685,
+        0.9061630964279175
+      ],
+      "left_elbow_world_delta_m": [
+        0.004224652424454689,
+        0.016660362482070923,
+        -0.013355135917663574
+      ],
+      "left_elbow_lowering_m": 0.013355135917663574,
+      "new_left_skin_face_count": 12,
+      "new_left_skin_faces": [
+        [
+          30,
+          29,
+          74
+        ],
+        [
+          30,
+          74,
+          73
+        ],
+        [
+          52,
+          228,
+          232
+        ],
+        [
+          52,
+          232,
+          203
+        ],
+        [
+          187,
+          29,
+          30
+        ],
+        [
+          187,
+          203,
+          29
+        ],
+        [
+          203,
+          223,
+          29
+        ],
+        [
+          203,
+          232,
+          223
+        ],
+        [
+          228,
+          121,
+          195
+        ],
+        [
+          228,
+          195,
+          232
+        ],
+        [
+          236,
+          30,
+          73
+        ],
+        [
+          236,
+          73,
+          237
+        ]
+      ],
+      "forearm_new_inside": {
+        "l": {
+          "centreline": 0,
+          "skin": 0
+        },
+        "r": {
+          "centreline": 0,
+          "skin": 0
+        }
+      },
+      "four_actual_combined_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 181,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "full_guard": {
+        "schema": "hoplite_r34_one_pose_upper_body_check/1",
+        "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+        "passed": true,
+        "strict_candidate_passed": true,
+        "historical_exact_source_exception": false,
+        "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+        "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+        "arms": {
+          "l": {
+            "S_world_m": [
+              0.20858938992023468,
+              -0.250277578830719,
+              0.9457826614379883
+            ],
+            "E_world_m": [
+              -0.025981411337852478,
+              -0.20833899080753326,
+              0.9061629176139832
+            ],
+            "W_world_m": [
+              -0.10690202564001083,
+              -0.22040459513664246,
+              0.6802754402160645
+            ],
+            "wrist": {
+              "supination": -33.65383235735293,
+              "extension": 8.114631258281591,
+              "deviation_radial": -7.779829673817503,
+              "palm_up": 0.1407749354839325,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.5256732913549101,
+            "elbow_flexion_deg": 61.79897286542875,
+            "native_lowerarm_axial_deg": 38.51354248237484,
+            "native_hand_axial_deg": 38.51355245344847,
+            "native_split_twist_sum_deg": 77.0270949358233,
+            "native_split_twist_difference_deg": -9.971073637871086e-06,
+            "humerus_direction_in_torso_frame": [
+              -0.7298672199249268,
+              -0.671546220779419,
+              0.12774764001369476
+            ],
+            "humerus_elevation_from_torso_down_deg": 97.33945740919624,
+            "humerus_neutral_transported_roll_deg": -65.77896042449906,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              0.961804986000061,
+              0.22567951679229736,
+              -0.15491902828216553
+            ],
+            "clavicle_outward_component": 0.961804986000061,
+            "clavicle_elevation_deg": -8.91210019072196,
+            "clavicle_protraction_deg": -13.205092678764991,
+            "clavicle_elevation_excursion_from_native_rest_deg": 8.550367132892765,
+            "clavicle_protraction_excursion_from_native_rest_deg": 16.009417510994695,
+            "clavicle_source_relative_rotation_deg": 7.500015944749634,
+            "native_proper_rotation_deg": {
+              "upperarm_l": 160.0840485029732,
+              "lowerarm_l": 40.9416907613687,
+              "hand_l": 131.78498353419667
+            },
+            "actual_arm_head_lengths_m": [
+              0.2415616501303425,
+              0.24024753233474191
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 1.486457517625162,
+              "native_hand_axial_deg": 1.4864475465515312,
+              "native_split_twist_sum_deg": 2.9729050641767003,
+              "native_split_twist_difference_deg": 2.999990028926362,
+              "humerus_elevation_from_torso_down_deg": 22.660542590803757,
+              "humerus_neutral_transported_roll_deg": 9.221039575500939,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 11.449632867107235,
+              "clavicle_protraction_excursion_from_native_rest_deg": 13.990582489005305,
+              "clavicle_source_relative_rotation_deg": 0.4999840552503656,
+              "physical_forearm_supination": 31.346167642647067
+            }
+          },
+          "r": {
+            "S_world_m": [
+              0.014411402866244316,
+              -0.011799654923379421,
+              1.157953143119812
+            ],
+            "E_world_m": [
+              -0.17956633865833282,
+              0.007079583592712879,
+              1.2741732597351074
+            ],
+            "W_world_m": [
+              -0.26478707790374756,
+              0.10199950635433197,
+              1.074429988861084
+            ],
+            "wrist": {
+              "supination": 49.575202406815684,
+              "extension": 24.38284757292881,
+              "deviation_radial": -2.0824264589086106,
+              "palm_up": -0.4660688042640686,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.9813517922565625,
+            "elbow_flexion_deg": 95.21826202141158,
+            "native_lowerarm_axial_deg": 23.796679483109685,
+            "native_hand_axial_deg": 23.796599816035407,
+            "native_split_twist_sum_deg": 47.593279299145095,
+            "native_split_twist_difference_deg": 7.966707428863629e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.8732226490974426,
+              -0.09245026111602783,
+              0.4784718155860901
+            ],
+            "humerus_elevation_from_torso_down_deg": 118.58563508673467,
+            "humerus_neutral_transported_roll_deg": -44.97380605684532,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              -0.5919255614280701,
+              0.7572754621505737,
+              -0.2759672999382019
+            ],
+            "clavicle_outward_component": 0.5919255614280701,
+            "clavicle_elevation_deg": -16.019667210785535,
+            "clavicle_protraction_deg": -51.98698225912756,
+            "clavicle_elevation_excursion_from_native_rest_deg": 2.267967581229204,
+            "clavicle_protraction_excursion_from_native_rest_deg": -20.653131194341086,
+            "clavicle_source_relative_rotation_deg": 7.99999549255042,
+            "native_proper_rotation_deg": {
+              "upperarm_r": 98.89110951280146,
+              "lowerarm_r": 79.73724028772476,
+              "hand_r": 44.04036397555918
+            },
+            "actual_arm_head_lengths_m": [
+              0.22691607863349264,
+              0.23700156298154199
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 16.203320516890315,
+              "native_hand_axial_deg": 16.203400183964593,
+              "native_split_twist_sum_deg": 32.406720700854905,
+              "native_split_twist_difference_deg": 2.9999203329257114,
+              "humerus_elevation_from_torso_down_deg": 1.4143649132653309,
+              "humerus_neutral_transported_roll_deg": 30.02619394315468,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 17.732032418770796,
+              "clavicle_protraction_excursion_from_native_rest_deg": 9.346868805658914,
+              "clavicle_source_relative_rotation_deg": 4.5074495798047565e-06,
+              "physical_forearm_supination": 15.424797593184316
+            }
+          }
+        },
+        "moving_torso_frame_columns_left_back_up": [
+          [
+            0.7212125062942505,
+            0.5945312976837158,
+            -0.3555067181587219
+          ],
+          [
+            -0.5579341053962708,
+            0.19438226521015167,
+            -0.8067994117736816
+          ],
+          [
+            -0.4105634093284607,
+            0.7802231907844543,
+            0.47190019488334656
+          ]
+        ],
+        "structural_maxima": {
+          "scale_error": 7.748603820800781e-07,
+          "finger_basis_error": 3.5762786865234375e-07,
+          "joint_location_error_m": 2.980232238769531e-07,
+          "native_orthogonality_error": 9.685754776000977e-08
+        },
+        "strict_candidate_failures": [],
+        "failures": [],
+        "protected_finger_count": 40,
+        "scene_saved": false
+      },
+      "LH_full_hand_world": [
+        [
+          -0.704533040523529,
+          -0.31583333015441895,
+          0.6355175375938416,
+          -0.10690192878246307
+        ],
+        [
+          -0.7066827416419983,
+          0.2301294207572937,
+          -0.6690585017204285,
+          -0.22040466964244843
+        ],
+        [
+          0.06505934149026871,
+          -0.9204826951026917,
+          -0.38532754778862,
+          0.680275559425354
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "RH_full_hand_world": [
+        [
+          -0.5969114899635315,
+          -0.7518043518066406,
+          0.28015488386154175,
+          -0.26478707790374756
+        ],
+        [
+          -0.604889452457428,
+          0.19230955839157104,
+          -0.772738516330719,
+          0.10199946165084839
+        ],
+        [
+          0.5270719528198242,
+          -0.6307194828987122,
+          -0.569550633430481,
+          1.074429988861084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "full_hand_errors": {
+        "l": [
+          1.7071424778386353e-07,
+          2.0490565067371894e-05,
+          3.2782554626464844e-07
+        ],
+        "r": [
+          4.470348358154297e-08,
+          1.231330044339613e-05,
+          1.7881393432617188e-07
+        ]
+      },
+      "source_full_feet_errors": {
+        "l": [
+          7.920075813483186e-08,
+          3.291507935578324e-06,
+          2.682209014892578e-07
+        ],
+        "r": [
+          6.537857940340133e-08,
+          1.967851022020405e-06,
+          2.086162567138672e-07
+        ]
+      },
+      "scope_geometry_passed": false,
+      "fixed_palm_normal_z": {
+        "l": 0.14077475666999817,
+        "r": -0.4660688042640686
+      }
+    },
+    {
+      "comparison_only": true,
+      "shift_LH_toward_blade_m": 0.04,
+      "new_slide_l_m": 0.13999999999999999,
+      "left_circle_pole_delta_deg": 8,
+      "left_elbow_world_m": [
+        -0.023617736995220184,
+        -0.21069888770580292,
+        0.8922542333602905
+      ],
+      "left_elbow_world_delta_m": [
+        0.006588133051991463,
+        0.014300510287284851,
+        -0.027263998985290527
+      ],
+      "left_elbow_lowering_m": 0.027263998985290527,
+      "new_left_skin_face_count": 13,
+      "new_left_skin_faces": [
+        [
+          12,
+          236,
+          237
+        ],
+        [
+          30,
+          29,
+          74
+        ],
+        [
+          30,
+          74,
+          73
+        ],
+        [
+          51,
+          52,
+          203
+        ],
+        [
+          51,
+          203,
+          187
+        ],
+        [
+          52,
+          228,
+          232
+        ],
+        [
+          52,
+          232,
+          203
+        ],
+        [
+          187,
+          29,
+          30
+        ],
+        [
+          187,
+          203,
+          29
+        ],
+        [
+          236,
+          30,
+          73
+        ],
+        [
+          236,
+          73,
+          237
+        ],
+        [
+          243,
+          30,
+          236
+        ],
+        [
+          243,
+          187,
+          30
+        ]
+      ],
+      "forearm_new_inside": {
+        "l": {
+          "centreline": 0,
+          "skin": 0
+        },
+        "r": {
+          "centreline": 0,
+          "skin": 0
+        }
+      },
+      "four_actual_combined_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 192,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "full_guard": {
+        "schema": "hoplite_r34_one_pose_upper_body_check/1",
+        "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+        "passed": true,
+        "strict_candidate_passed": true,
+        "historical_exact_source_exception": false,
+        "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+        "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+        "arms": {
+          "l": {
+            "S_world_m": [
+              0.20858941972255707,
+              -0.2502776086330414,
+              0.9457826018333435
+            ],
+            "E_world_m": [
+              -0.023617904633283615,
+              -0.2106989473104477,
+              0.892254114151001
+            ],
+            "W_world_m": [
+              -0.10152261704206467,
+              -0.23348385095596313,
+              0.6661332249641418
+            ],
+            "wrist": {
+              "supination": -32.66141360456911,
+              "extension": 9.289378899311064,
+              "deviation_radial": -10.15299603630987,
+              "palm_up": 0.14077480137348175,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.853924544545139,
+            "elbow_flexion_deg": 59.68617678909037,
+            "native_lowerarm_axial_deg": 39.85996919162271,
+            "native_hand_axial_deg": 39.86003066925983,
+            "native_split_twist_sum_deg": 79.71999986088254,
+            "native_split_twist_difference_deg": -6.147763713215681e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.6937206983566284,
+              -0.7125523686408997,
+              0.10498008877038956
+            ],
+            "humerus_elevation_from_torso_down_deg": 96.02601886199196,
+            "humerus_neutral_transported_roll_deg": -66.60170406698693,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              0.961804986000061,
+              0.22567924857139587,
+              -0.1549190729856491
+            ],
+            "clavicle_outward_component": 0.961804986000061,
+            "clavicle_elevation_deg": -8.912102783343181,
+            "clavicle_protraction_deg": -13.205077534351801,
+            "clavicle_elevation_excursion_from_native_rest_deg": 8.550364540271543,
+            "clavicle_protraction_excursion_from_native_rest_deg": 16.009432655407892,
+            "clavicle_source_relative_rotation_deg": 7.500015944749634,
+            "native_proper_rotation_deg": {
+              "upperarm_l": 161.7339758246148,
+              "lowerarm_l": 42.214389296436806,
+              "hand_l": 133.8320043287615
+            },
+            "actual_arm_head_lengths_m": [
+              0.24156161181706381,
+              0.2402476903328617
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 0.14003080837728987,
+              "native_hand_axial_deg": 0.13996933074017193,
+              "native_split_twist_sum_deg": 0.2800001391174618,
+              "native_split_twist_difference_deg": 2.999938522362868,
+              "humerus_elevation_from_torso_down_deg": 23.973981138008043,
+              "humerus_neutral_transported_roll_deg": 8.398295933013074,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 11.449635459728457,
+              "clavicle_protraction_excursion_from_native_rest_deg": 13.990567344592108,
+              "clavicle_source_relative_rotation_deg": 0.4999840552503656,
+              "physical_forearm_supination": 32.33858639543089
+            }
+          },
+          "r": {
+            "S_world_m": [
+              0.014411402866244316,
+              -0.011799654923379421,
+              1.157953143119812
+            ],
+            "E_world_m": [
+              -0.17956633865833282,
+              0.007079583592712879,
+              1.2741732597351074
+            ],
+            "W_world_m": [
+              -0.26478707790374756,
+              0.10199950635433197,
+              1.074429988861084
+            ],
+            "wrist": {
+              "supination": 49.575202406815684,
+              "extension": 24.38284757292881,
+              "deviation_radial": -2.0824264589086106,
+              "palm_up": -0.4660688042640686,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.9813517922565625,
+            "elbow_flexion_deg": 95.21826202141158,
+            "native_lowerarm_axial_deg": 23.796679483109685,
+            "native_hand_axial_deg": 23.796599816035407,
+            "native_split_twist_sum_deg": 47.593279299145095,
+            "native_split_twist_difference_deg": 7.966707428863629e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.8732226490974426,
+              -0.09245026111602783,
+              0.4784718155860901
+            ],
+            "humerus_elevation_from_torso_down_deg": 118.58563508673467,
+            "humerus_neutral_transported_roll_deg": -44.97380605684532,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              -0.5919255614280701,
+              0.7572754621505737,
+              -0.2759672999382019
+            ],
+            "clavicle_outward_component": 0.5919255614280701,
+            "clavicle_elevation_deg": -16.019667210785535,
+            "clavicle_protraction_deg": -51.98698225912756,
+            "clavicle_elevation_excursion_from_native_rest_deg": 2.267967581229204,
+            "clavicle_protraction_excursion_from_native_rest_deg": -20.653131194341086,
+            "clavicle_source_relative_rotation_deg": 7.99999549255042,
+            "native_proper_rotation_deg": {
+              "upperarm_r": 98.89110951280146,
+              "lowerarm_r": 79.73724028772476,
+              "hand_r": 44.04036397555918
+            },
+            "actual_arm_head_lengths_m": [
+              0.22691607863349264,
+              0.23700156298154199
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 16.203320516890315,
+              "native_hand_axial_deg": 16.203400183964593,
+              "native_split_twist_sum_deg": 32.406720700854905,
+              "native_split_twist_difference_deg": 2.9999203329257114,
+              "humerus_elevation_from_torso_down_deg": 1.4143649132653309,
+              "humerus_neutral_transported_roll_deg": 30.02619394315468,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 17.732032418770796,
+              "clavicle_protraction_excursion_from_native_rest_deg": 9.346868805658914,
+              "clavicle_source_relative_rotation_deg": 4.5074495798047565e-06,
+              "physical_forearm_supination": 15.424797593184316
+            }
+          }
+        },
+        "moving_torso_frame_columns_left_back_up": [
+          [
+            0.7212125062942505,
+            0.5945312976837158,
+            -0.3555067181587219
+          ],
+          [
+            -0.5579341053962708,
+            0.19438226521015167,
+            -0.8067994117736816
+          ],
+          [
+            -0.4105634093284607,
+            0.7802231907844543,
+            0.47190019488334656
+          ]
+        ],
+        "structural_maxima": {
+          "scale_error": 8.344650268554688e-07,
+          "finger_basis_error": 3.5762786865234375e-07,
+          "joint_location_error_m": 2.980232238769531e-07,
+          "native_orthogonality_error": 9.033828973770142e-08
+        },
+        "strict_candidate_failures": [],
+        "failures": [],
+        "protected_finger_count": 40,
+        "scene_saved": false
+      },
+      "LH_full_hand_world": [
+        [
+          -0.704533040523529,
+          -0.31583333015441895,
+          0.6355175375938416,
+          -0.10152249038219452
+        ],
+        [
+          -0.7066827416419983,
+          0.2301294207572937,
+          -0.6690585017204285,
+          -0.23348373174667358
+        ],
+        [
+          0.06505934149026871,
+          -0.9204826951026917,
+          -0.38532754778862,
+          0.666133463382721
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "RH_full_hand_world": [
+        [
+          -0.5969114899635315,
+          -0.7518043518066406,
+          0.28015488386154175,
+          -0.26478707790374756
+        ],
+        [
+          -0.604889452457428,
+          0.19230955839157104,
+          -0.772738516330719,
+          0.10199946165084839
+        ],
+        [
+          0.5270719528198242,
+          -0.6307194828987122,
+          -0.569550633430481,
+          1.074429988861084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "full_hand_errors": {
+        "l": [
+          2.951220023682469e-07,
+          1.3766686389569968e-05,
+          2.384185791015625e-07
+        ],
+        "r": [
+          4.470348358154297e-08,
+          1.231330044339613e-05,
+          1.7881393432617188e-07
+        ]
+      },
+      "source_full_feet_errors": {
+        "l": [
+          7.920075813483186e-08,
+          3.291507935578324e-06,
+          2.682209014892578e-07
+        ],
+        "r": [
+          6.537857940340133e-08,
+          1.967851022020405e-06,
+          2.086162567138672e-07
+        ]
+      },
+      "scope_geometry_passed": false,
+      "fixed_palm_normal_z": {
+        "l": 0.14077475666999817,
+        "r": -0.4660688042640686
+      }
+    },
+    {
+      "comparison_only": true,
+      "shift_LH_toward_blade_m": 0.03,
+      "new_slide_l_m": 0.15,
+      "left_circle_pole_delta_deg": 6,
+      "left_elbow_world_m": [
+        -0.025693267583847046,
+        -0.21347318589687347,
+        0.8998589515686035
+      ],
+      "left_elbow_world_delta_m": [
+        0.004512602463364601,
+        0.011526212096214294,
+        -0.01965928077697754
+      ],
+      "left_elbow_lowering_m": 0.01965928077697754,
+      "new_left_skin_face_count": 14,
+      "new_left_skin_faces": [
+        [
+          30,
+          29,
+          74
+        ],
+        [
+          30,
+          74,
+          73
+        ],
+        [
+          51,
+          52,
+          203
+        ],
+        [
+          51,
+          203,
+          187
+        ],
+        [
+          52,
+          228,
+          232
+        ],
+        [
+          52,
+          232,
+          203
+        ],
+        [
+          187,
+          29,
+          30
+        ],
+        [
+          187,
+          203,
+          29
+        ],
+        [
+          203,
+          223,
+          29
+        ],
+        [
+          203,
+          232,
+          223
+        ],
+        [
+          236,
+          30,
+          73
+        ],
+        [
+          236,
+          73,
+          237
+        ],
+        [
+          243,
+          30,
+          236
+        ],
+        [
+          243,
+          187,
+          30
+        ]
+      ],
+      "forearm_new_inside": {
+        "l": {
+          "centreline": 0,
+          "skin": 0
+        },
+        "r": {
+          "centreline": 0,
+          "skin": 0
+        }
+      },
+      "four_actual_combined_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 155,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "full_guard": {
+        "schema": "hoplite_r34_one_pose_upper_body_check/1",
+        "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+        "passed": true,
+        "strict_candidate_passed": true,
+        "historical_exact_source_exception": false,
+        "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+        "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+        "arms": {
+          "l": {
+            "S_world_m": [
+              0.20858944952487946,
+              -0.25027766823768616,
+              0.9457827210426331
+            ],
+            "E_world_m": [
+              -0.025693414732813835,
+              -0.21347330510616302,
+              0.8998589515686035
+            ],
+            "W_world_m": [
+              -0.10421230643987656,
+              -0.2269441783428192,
+              0.6732044816017151
+            ],
+            "wrist": {
+              "supination": -34.77263974084433,
+              "extension": 7.896876852705337,
+              "deviation_radial": -8.443068900748639,
+              "palm_up": 0.14077481627464294,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.594814648990014,
+            "elbow_flexion_deg": 60.804606605301615,
+            "native_lowerarm_axial_deg": 39.804526701152824,
+            "native_hand_axial_deg": 39.804534294904116,
+            "native_split_twist_sum_deg": 79.60906099605694,
+            "native_split_twist_difference_deg": -7.593751291778972e-06,
+            "humerus_direction_in_torso_frame": [
+              -0.7064347863197327,
+              -0.6953305602073669,
+              0.13215672969818115
+            ],
+            "humerus_elevation_from_torso_down_deg": 97.59423712561606,
+            "humerus_neutral_transported_roll_deg": -68.27729907428879,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              0.9618049263954163,
+              0.22567978501319885,
+              -0.15491856634616852
+            ],
+            "clavicle_outward_component": 0.9618049263954163,
+            "clavicle_elevation_deg": -8.912073400303752,
+            "clavicle_protraction_deg": -13.205108612846077,
+            "clavicle_elevation_excursion_from_native_rest_deg": 8.550393923310972,
+            "clavicle_protraction_excursion_from_native_rest_deg": 16.009401576913604,
+            "clavicle_source_relative_rotation_deg": 7.500015944749634,
+            "native_proper_rotation_deg": {
+              "upperarm_l": 159.01647527240894,
+              "lowerarm_l": 42.144547469151505,
+              "hand_l": 132.02179153881897
+            },
+            "actual_arm_head_lengths_m": [
+              0.24156161639538046,
+              0.24024764163419984
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 0.19547329884717612,
+              "native_hand_axial_deg": 0.19546570509588435,
+              "native_split_twist_sum_deg": 0.39093900394306047,
+              "native_split_twist_difference_deg": 2.999992406248708,
+              "humerus_elevation_from_torso_down_deg": 22.40576287438394,
+              "humerus_neutral_transported_roll_deg": 6.722700925711209,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 11.449606076689028,
+              "clavicle_protraction_excursion_from_native_rest_deg": 13.990598423086396,
+              "clavicle_source_relative_rotation_deg": 0.4999840552503656,
+              "physical_forearm_supination": 30.227360259155667
+            }
+          },
+          "r": {
+            "S_world_m": [
+              0.014411402866244316,
+              -0.011799654923379421,
+              1.157953143119812
+            ],
+            "E_world_m": [
+              -0.17956633865833282,
+              0.007079583592712879,
+              1.2741732597351074
+            ],
+            "W_world_m": [
+              -0.26478707790374756,
+              0.10199950635433197,
+              1.074429988861084
+            ],
+            "wrist": {
+              "supination": 49.575202406815684,
+              "extension": 24.38284757292881,
+              "deviation_radial": -2.0824264589086106,
+              "palm_up": -0.4660688042640686,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.9813517922565625,
+            "elbow_flexion_deg": 95.21826202141158,
+            "native_lowerarm_axial_deg": 23.796679483109685,
+            "native_hand_axial_deg": 23.796599816035407,
+            "native_split_twist_sum_deg": 47.593279299145095,
+            "native_split_twist_difference_deg": 7.966707428863629e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.8732226490974426,
+              -0.09245026111602783,
+              0.4784718155860901
+            ],
+            "humerus_elevation_from_torso_down_deg": 118.58563508673467,
+            "humerus_neutral_transported_roll_deg": -44.97380605684532,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              -0.5919255614280701,
+              0.7572754621505737,
+              -0.2759672999382019
+            ],
+            "clavicle_outward_component": 0.5919255614280701,
+            "clavicle_elevation_deg": -16.019667210785535,
+            "clavicle_protraction_deg": -51.98698225912756,
+            "clavicle_elevation_excursion_from_native_rest_deg": 2.267967581229204,
+            "clavicle_protraction_excursion_from_native_rest_deg": -20.653131194341086,
+            "clavicle_source_relative_rotation_deg": 7.99999549255042,
+            "native_proper_rotation_deg": {
+              "upperarm_r": 98.89110951280146,
+              "lowerarm_r": 79.73724028772476,
+              "hand_r": 44.04036397555918
+            },
+            "actual_arm_head_lengths_m": [
+              0.22691607863349264,
+              0.23700156298154199
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 16.203320516890315,
+              "native_hand_axial_deg": 16.203400183964593,
+              "native_split_twist_sum_deg": 32.406720700854905,
+              "native_split_twist_difference_deg": 2.9999203329257114,
+              "humerus_elevation_from_torso_down_deg": 1.4143649132653309,
+              "humerus_neutral_transported_roll_deg": 30.02619394315468,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 17.732032418770796,
+              "clavicle_protraction_excursion_from_native_rest_deg": 9.346868805658914,
+              "clavicle_source_relative_rotation_deg": 4.5074495798047565e-06,
+              "physical_forearm_supination": 15.424797593184316
+            }
+          }
+        },
+        "moving_torso_frame_columns_left_back_up": [
+          [
+            0.7212125062942505,
+            0.5945312976837158,
+            -0.3555067181587219
+          ],
+          [
+            -0.5579341053962708,
+            0.19438226521015167,
+            -0.8067994117736816
+          ],
+          [
+            -0.4105634093284607,
+            0.7802231907844543,
+            0.47190019488334656
+          ]
+        ],
+        "structural_maxima": {
+          "scale_error": 7.748603820800781e-07,
+          "finger_basis_error": 3.5762786865234375e-07,
+          "joint_location_error_m": 2.980232238769531e-07,
+          "native_orthogonality_error": 2.7567148208618164e-07
+        },
+        "strict_candidate_failures": [],
+        "failures": [],
+        "protected_finger_count": 40,
+        "scene_saved": false
+      },
+      "LH_full_hand_world": [
+        [
+          -0.704533040523529,
+          -0.31583333015441895,
+          0.6355175375938416,
+          -0.1042122095823288
+        ],
+        [
+          -0.7066827416419983,
+          0.2301294207572937,
+          -0.6690585017204285,
+          -0.2269442081451416
+        ],
+        [
+          0.06505934149026871,
+          -0.9204826951026917,
+          -0.38532754778862,
+          0.6732045412063599
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "RH_full_hand_world": [
+        [
+          -0.5969114899635315,
+          -0.7518043518066406,
+          0.28015488386154175,
+          -0.26478707790374756
+        ],
+        [
+          -0.604889452457428,
+          0.19230955839157104,
+          -0.772738516330719,
+          0.10199946165084839
+        ],
+        [
+          0.5270719528198242,
+          -0.6307194828987122,
+          -0.569550633430481,
+          1.074429988861084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "full_hand_errors": {
+        "l": [
+          1.1756817875846847e-07,
+          9.659346157805843e-06,
+          2.384185791015625e-07
+        ],
+        "r": [
+          4.470348358154297e-08,
+          1.231330044339613e-05,
+          1.7881393432617188e-07
+        ]
+      },
+      "source_full_feet_errors": {
+        "l": [
+          7.920075813483186e-08,
+          3.291507935578324e-06,
+          2.682209014892578e-07
+        ],
+        "r": [
+          6.537857940340133e-08,
+          1.967851022020405e-06,
+          2.086162567138672e-07
+        ]
+      },
+      "scope_geometry_passed": false,
+      "fixed_palm_normal_z": {
+        "l": 0.14077475666999817,
+        "r": -0.4660688042640686
+      }
+    },
+    {
+      "comparison_only": true,
+      "shift_LH_toward_blade_m": 0.03,
+      "new_slide_l_m": 0.15,
+      "left_circle_pole_delta_deg": 8,
+      "left_elbow_world_m": [
+        -0.02489364892244339,
+        -0.20933173596858978,
+        0.8992958664894104
+      ],
+      "left_elbow_world_delta_m": [
+        0.005312221124768257,
+        0.015667662024497986,
+        -0.020222365856170654
+      ],
+      "left_elbow_lowering_m": 0.020222365856170654,
+      "new_left_skin_face_count": 15,
+      "new_left_skin_faces": [
+        [
+          12,
+          236,
+          237
+        ],
+        [
+          30,
+          29,
+          74
+        ],
+        [
+          30,
+          74,
+          73
+        ],
+        [
+          51,
+          52,
+          203
+        ],
+        [
+          51,
+          203,
+          187
+        ],
+        [
+          52,
+          228,
+          232
+        ],
+        [
+          52,
+          232,
+          203
+        ],
+        [
+          187,
+          29,
+          30
+        ],
+        [
+          187,
+          203,
+          29
+        ],
+        [
+          203,
+          223,
+          29
+        ],
+        [
+          203,
+          232,
+          223
+        ],
+        [
+          236,
+          30,
+          73
+        ],
+        [
+          236,
+          73,
+          237
+        ],
+        [
+          243,
+          30,
+          236
+        ],
+        [
+          243,
+          187,
+          30
+        ]
+      ],
+      "forearm_new_inside": {
+        "l": {
+          "centreline": 0,
+          "skin": 0
+        },
+        "r": {
+          "centreline": 0,
+          "skin": 0
+        }
+      },
+      "four_actual_combined_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 198,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "full_guard": {
+        "schema": "hoplite_r34_one_pose_upper_body_check/1",
+        "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+        "passed": true,
+        "strict_candidate_passed": true,
+        "historical_exact_source_exception": false,
+        "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+        "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+        "arms": {
+          "l": {
+            "S_world_m": [
+              0.20858938992023468,
+              -0.25027763843536377,
+              0.9457826614379883
+            ],
+            "E_world_m": [
+              -0.024893758818507195,
+              -0.20933185517787933,
+              0.8992958068847656
+            ],
+            "W_world_m": [
+              -0.10421223938465118,
+              -0.22694434225559235,
+              0.673204243183136
+            ],
+            "wrist": {
+              "supination": -33.13297516331457,
+              "extension": 8.71590056506568,
+              "deviation_radial": -9.016059703276412,
+              "palm_up": 0.1407749056816101,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.6860563302356569,
+            "elbow_flexion_deg": 60.8046339260583,
+            "native_lowerarm_axial_deg": 39.20027637286633,
+            "native_hand_axial_deg": 39.20026575528859,
+            "native_split_twist_sum_deg": 78.40054212815491,
+            "native_split_twist_difference_deg": 1.0617577743232687e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.712655782699585,
+              -0.6918486952781677,
+              0.11604773998260498
+            ],
+            "humerus_elevation_from_torso_down_deg": 96.6640609833087,
+            "humerus_neutral_transported_roll_deg": -66.10675023279107,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              0.9618050456047058,
+              0.225679412484169,
+              -0.15491876006126404
+            ],
+            "clavicle_outward_component": 0.9618050456047058,
+            "clavicle_elevation_deg": -8.912084634995018,
+            "clavicle_protraction_deg": -13.20508599960268,
+            "clavicle_elevation_excursion_from_native_rest_deg": 8.550382688619706,
+            "clavicle_protraction_excursion_from_native_rest_deg": 16.009424190157006,
+            "clavicle_source_relative_rotation_deg": 7.500015944749634,
+            "native_proper_rotation_deg": {
+              "upperarm_l": 160.9608829501498,
+              "lowerarm_l": 41.57728904877733,
+              "hand_l": 132.84158530405224
+            },
+            "actual_arm_head_lengths_m": [
+              0.24156151760010738,
+              0.2402478198930595
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 0.7997236271336732,
+              "native_hand_axial_deg": 0.7997342447114093,
+              "native_split_twist_sum_deg": 1.5994578718450896,
+              "native_split_twist_difference_deg": 2.9999893824222568,
+              "humerus_elevation_from_torso_down_deg": 23.3359390166913,
+              "humerus_neutral_transported_roll_deg": 8.893249767208928,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 11.449617311380294,
+              "clavicle_protraction_excursion_from_native_rest_deg": 13.990575809842994,
+              "clavicle_source_relative_rotation_deg": 0.4999840552503656,
+              "physical_forearm_supination": 31.86702483668543
+            }
+          },
+          "r": {
+            "S_world_m": [
+              0.014411402866244316,
+              -0.011799654923379421,
+              1.157953143119812
+            ],
+            "E_world_m": [
+              -0.17956633865833282,
+              0.007079583592712879,
+              1.2741732597351074
+            ],
+            "W_world_m": [
+              -0.26478707790374756,
+              0.10199950635433197,
+              1.074429988861084
+            ],
+            "wrist": {
+              "supination": 49.575202406815684,
+              "extension": 24.38284757292881,
+              "deviation_radial": -2.0824264589086106,
+              "palm_up": -0.4660688042640686,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.9813517922565625,
+            "elbow_flexion_deg": 95.21826202141158,
+            "native_lowerarm_axial_deg": 23.796679483109685,
+            "native_hand_axial_deg": 23.796599816035407,
+            "native_split_twist_sum_deg": 47.593279299145095,
+            "native_split_twist_difference_deg": 7.966707428863629e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.8732226490974426,
+              -0.09245026111602783,
+              0.4784718155860901
+            ],
+            "humerus_elevation_from_torso_down_deg": 118.58563508673467,
+            "humerus_neutral_transported_roll_deg": -44.97380605684532,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              -0.5919255614280701,
+              0.7572754621505737,
+              -0.2759672999382019
+            ],
+            "clavicle_outward_component": 0.5919255614280701,
+            "clavicle_elevation_deg": -16.019667210785535,
+            "clavicle_protraction_deg": -51.98698225912756,
+            "clavicle_elevation_excursion_from_native_rest_deg": 2.267967581229204,
+            "clavicle_protraction_excursion_from_native_rest_deg": -20.653131194341086,
+            "clavicle_source_relative_rotation_deg": 7.99999549255042,
+            "native_proper_rotation_deg": {
+              "upperarm_r": 98.89110951280146,
+              "lowerarm_r": 79.73724028772476,
+              "hand_r": 44.04036397555918
+            },
+            "actual_arm_head_lengths_m": [
+              0.22691607863349264,
+              0.23700156298154199
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 16.203320516890315,
+              "native_hand_axial_deg": 16.203400183964593,
+              "native_split_twist_sum_deg": 32.406720700854905,
+              "native_split_twist_difference_deg": 2.9999203329257114,
+              "humerus_elevation_from_torso_down_deg": 1.4143649132653309,
+              "humerus_neutral_transported_roll_deg": 30.02619394315468,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 17.732032418770796,
+              "clavicle_protraction_excursion_from_native_rest_deg": 9.346868805658914,
+              "clavicle_source_relative_rotation_deg": 4.5074495798047565e-06,
+              "physical_forearm_supination": 15.424797593184316
+            }
+          }
+        },
+        "moving_torso_frame_columns_left_back_up": [
+          [
+            0.7212125062942505,
+            0.5945312976837158,
+            -0.3555067181587219
+          ],
+          [
+            -0.5579341053962708,
+            0.19438226521015167,
+            -0.8067994117736816
+          ],
+          [
+            -0.4105634093284607,
+            0.7802231907844543,
+            0.47190019488334656
+          ]
+        ],
+        "structural_maxima": {
+          "scale_error": 1.0132789611816406e-06,
+          "finger_basis_error": 3.5762786865234375e-07,
+          "joint_location_error_m": 2.980232238769531e-07,
+          "native_orthogonality_error": 9.033828973770142e-08
+        },
+        "strict_candidate_failures": [],
+        "failures": [],
+        "protected_finger_count": 40,
+        "scene_saved": false
+      },
+      "LH_full_hand_world": [
+        [
+          -0.704533040523529,
+          -0.31583333015441895,
+          0.6355175375938416,
+          -0.1042122095823288
+        ],
+        [
+          -0.7066827416419983,
+          0.2301294207572937,
+          -0.6690585017204285,
+          -0.2269442081451416
+        ],
+        [
+          0.06505934149026871,
+          -0.9204826951026917,
+          -0.38532754778862,
+          0.6732045412063599
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "RH_full_hand_world": [
+        [
+          -0.5969114899635315,
+          -0.7518043518066406,
+          0.28015488386154175,
+          -0.26478707790374756
+        ],
+        [
+          -0.604889452457428,
+          0.19230955839157104,
+          -0.772738516330719,
+          0.10199946165084839
+        ],
+        [
+          0.5270719528198242,
+          -0.6307194828987122,
+          -0.569550633430481,
+          1.074429988861084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "full_hand_errors": {
+        "l": [
+          3.2816403427042423e-07,
+          9.659346157805843e-06,
+          2.980232238769531e-07
+        ],
+        "r": [
+          4.470348358154297e-08,
+          1.231330044339613e-05,
+          1.7881393432617188e-07
+        ]
+      },
+      "source_full_feet_errors": {
+        "l": [
+          7.920075813483186e-08,
+          3.291507935578324e-06,
+          2.682209014892578e-07
+        ],
+        "r": [
+          6.537857940340133e-08,
+          1.967851022020405e-06,
+          2.086162567138672e-07
+        ]
+      },
+      "scope_geometry_passed": false,
+      "fixed_palm_normal_z": {
+        "l": 0.14077475666999817,
+        "r": -0.4660688042640686
+      }
+    },
+    {
+      "comparison_only": true,
+      "shift_LH_toward_blade_m": 0.02,
+      "new_slide_l_m": 0.16,
+      "left_circle_pole_delta_deg": 10,
+      "left_elbow_world_m": [
+        -0.025094717741012573,
+        -0.20415320992469788,
+        0.9055806398391724
+      ],
+      "left_elbow_world_delta_m": [
+        0.005111152306199074,
+        0.020846188068389893,
+        -0.013937592506408691
+      ],
+      "left_elbow_lowering_m": 0.013937592506408691,
+      "new_left_skin_face_count": 15,
+      "new_left_skin_faces": [
+        [
+          30,
+          29,
+          74
+        ],
+        [
+          30,
+          74,
+          73
+        ],
+        [
+          52,
+          228,
+          232
+        ],
+        [
+          52,
+          232,
+          203
+        ],
+        [
+          67,
+          238,
+          9
+        ],
+        [
+          116,
+          9,
+          110
+        ],
+        [
+          116,
+          67,
+          9
+        ],
+        [
+          187,
+          29,
+          30
+        ],
+        [
+          187,
+          203,
+          29
+        ],
+        [
+          203,
+          223,
+          29
+        ],
+        [
+          203,
+          232,
+          223
+        ],
+        [
+          228,
+          121,
+          195
+        ],
+        [
+          228,
+          195,
+          232
+        ],
+        [
+          236,
+          30,
+          73
+        ],
+        [
+          236,
+          73,
+          237
+        ]
+      ],
+      "forearm_new_inside": {
+        "l": {
+          "centreline": 0,
+          "skin": 0
+        },
+        "r": {
+          "centreline": 0,
+          "skin": 0
+        }
+      },
+      "four_actual_combined_mesh_pairs": {
+        "l_cuirass": {
+          "crossing": 219,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "r_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "full_guard": {
+        "schema": "hoplite_r34_one_pose_upper_body_check/1",
+        "scope": "ONE static native upper body only; not equipped mesh/contact, foot, blade, animation or author approval.",
+        "passed": true,
+        "strict_candidate_passed": true,
+        "historical_exact_source_exception": false,
+        "policy_sha256": "280e04bdc83c9469c6e0483e8db3da8043357dcbc88d7726f71b43d0bf7ec4f2",
+        "source_calibration_sha256": "0b034c5939d5c51ea075a467566d3ee14d1f622a982767f64bd921dd4ebad46f",
+        "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+        "arms": {
+          "l": {
+            "S_world_m": [
+              0.20858938992023468,
+              -0.2502776086330414,
+              0.9457826018333435
+            ],
+            "E_world_m": [
+              -0.025095008313655853,
+              -0.20415322482585907,
+              0.905580461025238
+            ],
+            "W_world_m": [
+              -0.10690205544233322,
+              -0.2204047292470932,
+              0.6802752614021301
+            ],
+            "wrist": {
+              "supination": -32.02403439149291,
+              "extension": 8.959105713758568,
+              "deviation_radial": -8.344691268421723,
+              "palm_up": 0.1407748907804489,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.6119934783966611,
+            "elbow_flexion_deg": 61.79901384656378,
+            "native_lowerarm_axial_deg": 37.88820124987534,
+            "native_hand_axial_deg": 37.88825018871321,
+            "native_split_twist_sum_deg": 75.77645143858854,
+            "native_split_twist_difference_deg": -4.893883786394326e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.7358986735343933,
+              -0.6678772568702698,
+              0.11132509261369705
+            ],
+            "humerus_elevation_from_torso_down_deg": 96.39170719015443,
+            "humerus_neutral_transported_roll_deg": -63.62325397529552,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              0.9618050456047058,
+              0.2256791889667511,
+              -0.15491902828216553
+            ],
+            "clavicle_outward_component": 0.9618050456047058,
+            "clavicle_elevation_deg": -8.91210019072196,
+            "clavicle_protraction_deg": -13.205073379258577,
+            "clavicle_elevation_excursion_from_native_rest_deg": 8.550367132892765,
+            "clavicle_protraction_excursion_from_native_rest_deg": 16.009436810501114,
+            "clavicle_source_relative_rotation_deg": 7.500015944749634,
+            "native_proper_rotation_deg": {
+              "upperarm_l": 162.03112896457057,
+              "lowerarm_l": 40.35706496760987,
+              "hand_l": 132.6284242383123
+            },
+            "actual_arm_head_lengths_m": [
+              0.24156171952796388,
+              0.24024765907849777
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 2.111798750124663,
+              "native_hand_axial_deg": 2.111749811286792,
+              "native_split_twist_sum_deg": 4.223548561411462,
+              "native_split_twist_difference_deg": 2.999951061162136,
+              "humerus_elevation_from_torso_down_deg": 23.608292809845565,
+              "humerus_neutral_transported_roll_deg": 11.376746024704481,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 11.449632867107235,
+              "clavicle_protraction_excursion_from_native_rest_deg": 13.990563189498886,
+              "clavicle_source_relative_rotation_deg": 0.4999840552503656,
+              "physical_forearm_supination": 32.97596560850709
+            }
+          },
+          "r": {
+            "S_world_m": [
+              0.014411402866244316,
+              -0.011799654923379421,
+              1.157953143119812
+            ],
+            "E_world_m": [
+              -0.17956633865833282,
+              0.007079583592712879,
+              1.2741732597351074
+            ],
+            "W_world_m": [
+              -0.26478707790374756,
+              0.10199950635433197,
+              1.074429988861084
+            ],
+            "wrist": {
+              "supination": 49.575202406815684,
+              "extension": 24.38284757292881,
+              "deviation_radial": -2.0824264589086106,
+              "palm_up": -0.4660688042640686,
+              "thumb_to_blade": null
+            },
+            "wrist_ellipse": 0.9813517922565625,
+            "elbow_flexion_deg": 95.21826202141158,
+            "native_lowerarm_axial_deg": 23.796679483109685,
+            "native_hand_axial_deg": 23.796599816035407,
+            "native_split_twist_sum_deg": 47.593279299145095,
+            "native_split_twist_difference_deg": 7.966707428863629e-05,
+            "humerus_direction_in_torso_frame": [
+              -0.8732226490974426,
+              -0.09245026111602783,
+              0.4784718155860901
+            ],
+            "humerus_elevation_from_torso_down_deg": 118.58563508673467,
+            "humerus_neutral_transported_roll_deg": -44.97380605684532,
+            "native_hinge_plane_error_deg": 0.0,
+            "clavicle_direction_in_torso_frame": [
+              -0.5919255614280701,
+              0.7572754621505737,
+              -0.2759672999382019
+            ],
+            "clavicle_outward_component": 0.5919255614280701,
+            "clavicle_elevation_deg": -16.019667210785535,
+            "clavicle_protraction_deg": -51.98698225912756,
+            "clavicle_elevation_excursion_from_native_rest_deg": 2.267967581229204,
+            "clavicle_protraction_excursion_from_native_rest_deg": -20.653131194341086,
+            "clavicle_source_relative_rotation_deg": 7.99999549255042,
+            "native_proper_rotation_deg": {
+              "upperarm_r": 98.89110951280146,
+              "lowerarm_r": 79.73724028772476,
+              "hand_r": 44.04036397555918
+            },
+            "actual_arm_head_lengths_m": [
+              0.22691607863349264,
+              0.23700156298154199
+            ],
+            "minimum_margin_deg": {
+              "native_lowerarm_axial_deg": 16.203320516890315,
+              "native_hand_axial_deg": 16.203400183964593,
+              "native_split_twist_sum_deg": 32.406720700854905,
+              "native_split_twist_difference_deg": 2.9999203329257114,
+              "humerus_elevation_from_torso_down_deg": 1.4143649132653309,
+              "humerus_neutral_transported_roll_deg": 30.02619394315468,
+              "native_hinge_plane_error_deg": 2.0,
+              "clavicle_elevation_excursion_from_native_rest_deg": 17.732032418770796,
+              "clavicle_protraction_excursion_from_native_rest_deg": 9.346868805658914,
+              "clavicle_source_relative_rotation_deg": 4.5074495798047565e-06,
+              "physical_forearm_supination": 15.424797593184316
+            }
+          }
+        },
+        "moving_torso_frame_columns_left_back_up": [
+          [
+            0.7212125062942505,
+            0.5945312976837158,
+            -0.3555067181587219
+          ],
+          [
+            -0.5579341053962708,
+            0.19438226521015167,
+            -0.8067994117736816
+          ],
+          [
+            -0.4105634093284607,
+            0.7802231907844543,
+            0.47190019488334656
+          ]
+        ],
+        "structural_maxima": {
+          "scale_error": 7.748603820800781e-07,
+          "finger_basis_error": 3.5762786865234375e-07,
+          "joint_location_error_m": 2.980232238769531e-07,
+          "native_orthogonality_error": 9.033828973770142e-08
+        },
+        "strict_candidate_failures": [],
+        "failures": [],
+        "protected_finger_count": 40,
+        "scene_saved": false
+      },
+      "LH_full_hand_world": [
+        [
+          -0.704533040523529,
+          -0.31583333015441895,
+          0.6355175375938416,
+          -0.10690192878246307
+        ],
+        [
+          -0.7066827416419983,
+          0.2301294207572937,
+          -0.6690585017204285,
+          -0.22040466964244843
+        ],
+        [
+          0.06505934149026871,
+          -0.9204826951026917,
+          -0.38532754778862,
+          0.680275559425354
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "RH_full_hand_world": [
+        [
+          -0.5969114899635315,
+          -0.7518043518066406,
+          0.28015488386154175,
+          -0.26478707790374756
+        ],
+        [
+          -0.604889452457428,
+          0.19230955839157104,
+          -0.772738516330719,
+          0.10199946165084839
+        ],
+        [
+          0.5270719528198242,
+          -0.6307194828987122,
+          -0.569550633430481,
+          1.074429988861084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "full_hand_errors": {
+        "l": [
+          3.2926171711063913e-07,
+          6.1566493183999436e-06,
+          2.980232238769531e-07
+        ],
+        "r": [
+          4.470348358154297e-08,
+          1.231330044339613e-05,
+          1.7881393432617188e-07
+        ]
+      },
+      "source_full_feet_errors": {
+        "l": [
+          7.920075813483186e-08,
+          3.291507935578324e-06,
+          2.682209014892578e-07
+        ],
+        "r": [
+          6.537857940340133e-08,
+          1.967851022020405e-06,
+          2.086162567138672e-07
+        ]
+      },
+      "scope_geometry_passed": false,
+      "fixed_palm_normal_z": {
+        "l": 0.14077475666999817,
+        "r": -0.4660688042640686
+      }
+    }
+  ],
+  "limitations": [
+    "A comparison needs complete final blade/shaft/head/contact/source checks and native pixel review before acceptance.",
+    "Future grip slide motion is not certified. The unchanged hand rotation/fingers/radius/channel preserve underhand role. LH cloth is separately reported; not universal zero."
+  ]
+}

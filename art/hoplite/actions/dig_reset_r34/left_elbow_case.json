@@ -1,0 +1,34 @@
+{
+  "schema": "hoplite_r34_left_elbow_correction/1",
+  "date": "2026-10-08",
+  "author_report": "The left elbow is unnaturally bent up too high, but so far that looks better",
+  "scope": "ONE initial static pose. Correct only the left arm's high elbow; preserve the improved body stance and shovel aim.",
+  "baseline": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+    "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e",
+    "source_commit": "dc8beb967673105f5bf2c4dac28b7f0dc0ead1b7",
+    "author_approved": false
+  },
+  "physical_case": {
+    "path": "art/hoplite/actions/dig_reset_r34/case.json",
+    "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61"
+  },
+  "preserve": [
+    "Untouched p14 initialization and frozen NativeGuard policy/calibration",
+    "Original rests, limb lengths, scales, weights, fingers and full closed fist shapes",
+    "Both full hand world targets, shovel world transform and downward blade aim",
+    "V4 pelvis, lower spine/waist, planted feet and back-shield mount"
+  ],
+  "allowed_changes": "Left elbow swivel through native fixed-length two-link arm; if required, small left clavicle rotation within the unchanged source-relative eight-degree guard. The completed fixed-chest probe found no clear useful correction; a bounded chest turn of at most six degrees at the existing spine03 head is therefore permitted, with both arm chains fitted to their unchanged full hand targets. Preserve the improved lower-body stance, all contacts and frozen safeguards. No guard widening, trial calibration, hand flip, independent wrist/finger deformation or bone stretching.",
+  "fixed_chest_failure_evidence": "out/left_clavicle_elbow_probe_v2.json: 178 bounded trials, 87 NativeGuard passes, 32 actual geometry trials, zero useful clear candidates. Numeric elbow lowering alone is not a visual fix.",
+  "visual_acceptance": "Elbow crook must read lower and less raised from the existing front/oblique and side cameras; torso-frame measurements alone do not establish that result. Preserve the improved body silhouette and underhand grip. Author verdict remains required.",
+  "coverage": "Actual native geometry and frozen joint checks, unchanged other-bone/prop matrices, all source finger bases, front/side/oblique/game pixels; no motion or installation.",
+  "rejected_fixed_hand_trial": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v5.blend",
+    "sha256": "836c020543af4d1b116b83fe608f9411e09ccbdc7e25dd821977f1e399f8588e",
+    "check": "art/hoplite/actions/dig_reset_r34/out/inspect_initial_v5_independent.json",
+    "reason": "NativeGuard passes but 52 added LH skin faces and 18 new enclosed forearm skin vertices refuse it. The elbow reads further tucked into the chest. Preserve as diagnostic; do not promote."
+  },
+  "author_approved": false,
+  "installed": false
+}

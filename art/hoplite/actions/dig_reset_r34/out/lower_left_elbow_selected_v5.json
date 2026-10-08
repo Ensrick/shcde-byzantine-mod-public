@@ -1,0 +1,61 @@
+{
+  "scope": "ONE static left elbow pole correction; no new motion or grip fit.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "seed": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+    "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/lower_left_elbow.py",
+    "sha256": "28a9a8b7684d0bd82780542caf3d3280b6963a485a82433712c2d2c19be7384e"
+  },
+  "baseline_elbow_world": [
+    -0.030205870047211647,
+    -0.22499939799308777,
+    0.919518232345581
+  ],
+  "shoulder_world": [
+    0.20858947932720184,
+    -0.25027763843536377,
+    0.9457826614379883
+  ],
+  "wrist_world": [
+    -0.11228137463331223,
+    -0.20732562243938446,
+    0.6944177150726318
+  ],
+  "circle": {
+    "center": [
+      0.047549471259117126,
+      -0.22872069478034973,
+      0.8196265697479248
+    ],
+    "radius_m": 0.12664125020750083,
+    "axis": [
+      -0.782874345779419,
+      0.1047961488366127,
+      -0.6132908463478088
+    ]
+  },
+  "rows": [
+    {
+      "swivel_deg": 26.0,
+      "elbow_world": [
+        -0.01674695312976837,
+        -0.17018994688987732,
+        0.9117032885551453
+      ],
+      "elbow_lowered_m": 0.007814943790435791,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 3.5762786865234375e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    }
+  ],
+  "scene_saved": true
+}

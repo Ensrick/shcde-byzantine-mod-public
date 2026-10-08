@@ -1,0 +1,1293 @@
+{
+  "scope": "DIAGNOSTIC_NOT_ACCEPTANCE. ONE INITIAL POSE, fixed full hands/tool/body/LH/feet/shield. Only original-length RH elbow circle. Immutable p14-initialized original solver and frozen stricter guard. No scene save or authority edits; requires author elbow clarification and pixels.",
+  "inputs": [
+    {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/guard_upper_body.py",
+      "sha256": "2b20cd282bf7a82f8a4ee6b061f11cc349599fa50c9cd89e77518f14e1abeb59"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/reference/inspect_initial.py",
+      "sha256": "0a8087ee1847b17c845914affe4f1a7a4dd76332a7f773c6b8724d8887d494ca"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+      "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.json",
+      "sha256": "3817ffed664cfd420cffb6c91d0bfeaf8b5047e66a465141248ec4766f688d65"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/case.json",
+      "sha256": "012f90637656a687fc0cf2eadfdac867fd4e0ce31fdbe974e166c2dfd2985d61"
+    },
+    {
+      "path": "art/hoplite/actions/dig_reset_r34/out/waist_compensated_review_cpu/render_manifest.json",
+      "sha256": "f4f6434e852a25b122bf8b49321333cc77b14494c17aa985dfbad3396210e56b"
+    }
+  ],
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/right_high_elbow_probe.py",
+    "sha256": "7e75982735cb6314376495dd80e30397c45d905b6ecd4850571ac60db8e71d94"
+  },
+  "attempts": 40,
+  "guardpasses": 5,
+  "actualmesh_trials": 0,
+  "elapsed_s": 3.4060000000026776,
+  "v4_shoulder_world": [
+    0.014411408454179764,
+    -0.011799662373960018,
+    1.157953143119812
+  ],
+  "v4_elbow_world": [
+    -0.17956632375717163,
+    0.007079559378325939,
+    1.2741732597351074
+  ],
+  "v4_torso_elbow_up_m": 0.10857297480106354,
+  "winners": [],
+  "rows": [
+    {
+      "circle_offset_from_v4_deg": -2,
+      "E_world": [
+        -0.18118058145046234,
+        0.0016740262508392334,
+        1.272204041481018
+      ],
+      "world_elbow_down_m": 0.0019692182540893555,
+      "torso_elbow_up_m": 0.11257876455783844,
+      "torso_lowering_from_v4_m": -0.004005789756774902,
+      "front34_projected_elbow_down_pixels": 0.7537551901557228,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.0304589093640841,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 51.47509849378108,
+        "extension": 25.31550941969277,
+        "deviation_radial": -0.8535098069087446,
+        "palm_up": -0.4660685658454895,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.0304589093640841,
+      "RH_humerus_roll": -47.93366528192332
+    },
+    {
+      "circle_offset_from_v4_deg": 2,
+      "E_world": [
+        -0.17787806689739227,
+        0.01252804882824421,
+        1.275952935218811
+      ],
+      "world_elbow_down_m": -0.0017796754837036133,
+      "torso_elbow_up_m": 0.10441678017377853,
+      "torso_lowering_from_v4_m": 0.004156194627285004,
+      "front34_projected_elbow_down_pixels": -0.719197574918243,
+      "full_NativeGuard_pass": true,
+      "guard_failures": [],
+      "RH_wrist": {
+        "supination": 47.71092317407211,
+        "extension": 23.405109429715665,
+        "deviation_radial": -3.2686718639208068,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 0.9506745786031687,
+      "RH_humerus_roll": -42.11435207363963
+    },
+    {
+      "circle_offset_from_v4_deg": -4,
+      "E_world": [
+        -0.18271830677986145,
+        -0.0036818869411945343,
+        1.2700469493865967
+      ],
+      "world_elbow_down_m": 0.004126310348510742,
+      "torso_elbow_up_m": 0.11642865091562271,
+      "torso_lowering_from_v4_m": -0.007855676114559174,
+      "front34_projected_elbow_down_pixels": 1.5412770042365247,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.099375635894364,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 120.86990989237539,
+          "limit": 120.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 53.41091439542242,
+        "extension": 26.198309389507962,
+        "deviation_radial": 0.4180018936720576,
+        "palm_up": -0.4660688042640686,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.099375635894364,
+      "RH_humerus_roll": -50.99689488530914
+    },
+    {
+      "circle_offset_from_v4_deg": 4,
+      "E_world": [
+        -0.17611730098724365,
+        0.018012933433055878,
+        1.2775402069091797
+      ],
+      "world_elbow_down_m": -0.0033669471740722656,
+      "torso_elbow_up_m": 0.10011464357376099,
+      "torso_lowering_from_v4_m": 0.008458331227302551,
+      "front34_projected_elbow_down_pixels": -1.4028417073528874,
+      "full_NativeGuard_pass": true,
+      "guard_failures": [],
+      "RH_wrist": {
+        "supination": 45.88172906308126,
+        "extension": 22.38639539481259,
+        "deviation_radial": -4.412140833177466,
+        "palm_up": -0.4660688042640686,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 0.9370285258962845,
+      "RH_humerus_roll": -39.351761234803014
+    },
+    {
+      "circle_offset_from_v4_deg": -6,
+      "E_world": [
+        -0.18417780101299286,
+        -0.008981678634881973,
+        1.267704725265503
+      ],
+      "world_elbow_down_m": 0.006468534469604492,
+      "torso_elbow_up_m": 0.12011808156967163,
+      "torso_lowering_from_v4_m": -0.011545106768608093,
+      "front34_projected_elbow_down_pixels": 2.3615900681100106,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.189534542669928,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 121.96149706514848,
+          "limit": 120.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 55.382835200689485,
+        "extension": 27.0266963806665,
+        "deviation_radial": 1.7317806585824473,
+        "palm_up": -0.4660688042640686,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.189534542669928,
+      "RH_humerus_roll": -54.16652939118861
+    },
+    {
+      "circle_offset_from_v4_deg": 6,
+      "E_world": [
+        -0.17428633570671082,
+        0.02352750673890114,
+        1.2789332866668701
+      ],
+      "world_elbow_down_m": -0.004760026931762695,
+      "torso_elbow_up_m": 0.09567195922136307,
+      "torso_lowering_from_v4_m": 0.01290101557970047,
+      "front34_projected_elbow_down_pixels": -2.05012248321013,
+      "full_NativeGuard_pass": true,
+      "guard_failures": [],
+      "RH_wrist": {
+        "supination": 44.087078528443485,
+        "extension": 21.330761241221904,
+        "deviation_radial": -5.513107369017916,
+        "palm_up": -0.46606889367103577,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 0.9390740950852432,
+      "RH_humerus_roll": -36.68298412480631
+    },
+    {
+      "circle_offset_from_v4_deg": -8,
+      "E_world": [
+        -0.1855572909116745,
+        -0.014218896627426147,
+        1.2651804685592651
+      ],
+      "world_elbow_down_m": 0.008992791175842285,
+      "torso_elbow_up_m": 0.1236426904797554,
+      "torso_lowering_from_v4_m": -0.015069715678691864,
+      "front34_projected_elbow_down_pixels": 3.213644002310254,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.3023708457416647,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 123.01661102775371,
+          "limit": 120.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 57.39077756519612,
+        "extension": 27.79591197290079,
+        "deviation_radial": 3.087301498822272,
+        "palm_up": -0.4660691022872925,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.3023708457416647,
+      "RH_humerus_roll": -57.44498879762955
+    },
+    {
+      "circle_offset_from_v4_deg": 8,
+      "E_world": [
+        -0.17238743603229523,
+        0.029065050184726715,
+        1.2801305055618286
+      ],
+      "world_elbow_down_m": -0.005957245826721191,
+      "torso_elbow_up_m": 0.09109417349100113,
+      "torso_lowering_from_v4_m": 0.01747880131006241,
+      "front34_projected_elbow_down_pixels": -2.660256023095412,
+      "full_NativeGuard_pass": true,
+      "guard_failures": [],
+      "RH_wrist": {
+        "supination": 42.325932952105795,
+        "extension": 20.24199656264736,
+        "deviation_radial": -6.5717727283427765,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 0.9554995130322157,
+      "RH_humerus_roll": -34.10415114202966
+    },
+    {
+      "circle_offset_from_v4_deg": -10,
+      "E_world": [
+        -0.18685510754585266,
+        -0.01938716322183609,
+        1.2624770402908325
+      ],
+      "world_elbow_down_m": 0.011696219444274902,
+      "torso_elbow_up_m": 0.12699806690216064,
+      "torso_lowering_from_v4_m": -0.018425092101097107,
+      "front34_projected_elbow_down_pixels": 4.096445957706733,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.439304161267204,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 124.0328748743599,
+          "limit": 120.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 59.43434217152271,
+        "extension": 28.50095902504343,
+        "deviation_radial": 4.483838124473439,
+        "palm_up": -0.4660688638687134,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.439304161267204,
+      "RH_humerus_roll": -60.83447731673349
+    },
+    {
+      "circle_offset_from_v4_deg": 10,
+      "E_world": [
+        -0.17042289674282074,
+        0.034618813544511795,
+        1.2811304330825806
+      ],
+      "world_elbow_down_m": -0.0069571733474731445,
+      "torso_elbow_up_m": 0.08638685941696167,
+      "torso_lowering_from_v4_m": 0.022186115384101868,
+      "front34_projected_elbow_down_pixels": -3.232505367222157,
+      "full_NativeGuard_pass": true,
+      "guard_failures": [],
+      "RH_wrist": {
+        "supination": 40.597623124386104,
+        "extension": 19.12364709517953,
+        "deviation_radial": -7.588617449907439,
+        "palm_up": -0.46606871485710144,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 0.9850527246052139,
+      "RH_humerus_roll": -31.612262636084957
+    },
+    {
+      "circle_offset_from_v4_deg": -12,
+      "E_world": [
+        -0.1880696564912796,
+        -0.024480171501636505,
+        1.259597897529602
+      ],
+      "world_elbow_down_m": 0.014575362205505371,
+      "torso_elbow_up_m": 0.130180224776268,
+      "torso_lowering_from_v4_m": -0.021607249975204468,
+      "front34_projected_elbow_down_pixels": 5.00888553532687,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.6017559638697538,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 125.00813026518935,
+          "limit": 120.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 61.51301305767302,
+        "extension": 29.13707939557219,
+        "deviation_radial": 5.920330229562467,
+        "palm_up": -0.4660688042640686,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.6017559638697538,
+      "RH_humerus_roll": -64.33660225442836
+    },
+    {
+      "circle_offset_from_v4_deg": 12,
+      "E_world": [
+        -0.16839511692523956,
+        0.04018202796578407,
+        1.2819318771362305
+      ],
+      "world_elbow_down_m": -0.007758617401123047,
+      "torso_elbow_up_m": 0.08155576884746552,
+      "torso_lowering_from_v4_m": 0.027017205953598022,
+      "front34_projected_elbow_down_pixels": -3.766178449785167,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.0265066526504227,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 38.90089056048823,
+        "extension": 17.978785723357838,
+        "deviation_radial": -8.564065272249548,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.0265066526504227,
+      "RH_humerus_roll": -29.203318777110034
+    },
+    {
+      "circle_offset_from_v4_deg": -14,
+      "E_world": [
+        -0.18919947743415833,
+        -0.029491715133190155,
+        1.2565463781356812
+      ],
+      "world_elbow_down_m": 0.01762688159942627,
+      "torso_elbow_up_m": 0.13318517804145813,
+      "torso_lowering_from_v4_m": -0.024612203240394592,
+      "front34_projected_elbow_down_pixels": 5.949886778200214,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.7911153140553955,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 125.93982270949245,
+          "limit": 120.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 63.62586456593487,
+        "extension": 29.699485065089668,
+        "deviation_radial": 7.395547068235247,
+        "palm_up": -0.4660688638687134,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.7911153140553955,
+      "RH_humerus_roll": -67.95251198286157
+    },
+    {
+      "circle_offset_from_v4_deg": 14,
+      "E_world": [
+        -0.16630657017230988,
+        0.04574792832136154,
+        1.2825337648391724
+      ],
+      "world_elbow_down_m": -0.008360505104064941,
+      "torso_elbow_up_m": 0.07660673558712006,
+      "torso_lowering_from_v4_m": 0.03196623921394348,
+      "front34_projected_elbow_down_pixels": -4.260605658319863,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.0786964291328238,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 37.234770415011475,
+        "extension": 16.8104878085244,
+        "deviation_radial": -9.498577457285721,
+        "palm_up": -0.4660688042640686,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.0786964291328238,
+      "RH_humerus_roll": -26.87418975601923
+    },
+    {
+      "circle_offset_from_v4_deg": -16,
+      "E_world": [
+        -0.19024315476417542,
+        -0.034415699541568756,
+        1.253326416015625
+      ],
+      "world_elbow_down_m": 0.020846843719482422,
+      "torso_elbow_up_m": 0.13600938022136688,
+      "torso_lowering_from_v4_m": -0.027436405420303345,
+      "front34_projected_elbow_down_pixels": 6.918257728896357,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.008736888458483,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 126.82557530143805,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 65.7717590019719,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 65.7717590019719,
+        "extension": 30.183716457975592,
+        "deviation_radial": 8.907897575902973,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.008736888458483,
+      "RH_humerus_roll": -71.6826068763458
+    },
+    {
+      "circle_offset_from_v4_deg": 16,
+      "E_world": [
+        -0.16415978968143463,
+        0.051309723407030106,
+        1.282935380935669
+      ],
+      "world_elbow_down_m": -0.008762121200561523,
+      "torso_elbow_up_m": 0.07154582440853119,
+      "torso_lowering_from_v4_m": 0.03702715039253235,
+      "front34_projected_elbow_down_pixels": -4.715187864547426,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.1405186350745669,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 35.59800144381599,
+        "extension": 15.621367851718569,
+        "deviation_radial": -10.392825981359048,
+        "palm_up": -0.46606868505477905,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.1405186350745669,
+      "RH_humerus_roll": -24.621379430356953
+    },
+    {
+      "circle_offset_from_v4_deg": -18,
+      "E_world": [
+        -0.19119946658611298,
+        -0.03924611955881119,
+        1.2499417066574097
+      ],
+      "world_elbow_down_m": 0.024231553077697754,
+      "torso_elbow_up_m": 0.13864929974079132,
+      "torso_lowering_from_v4_m": -0.030076324939727783,
+      "front34_projected_elbow_down_pixels": 7.9128670082850885,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.2559225323642926,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 127.6628881917899,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -75.52655338571269,
+          "limit": 75.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 67.94922991005393,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 67.94922991005393,
+        "extension": 30.58557914293159,
+        "deviation_radial": 10.455562813779675,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.2559225323642926,
+      "RH_humerus_roll": -75.52655338571269
+    },
+    {
+      "circle_offset_from_v4_deg": 18,
+      "E_world": [
+        -0.16195739805698395,
+        0.05686064064502716,
+        1.2831363677978516
+      ],
+      "world_elbow_down_m": -0.00896310806274414,
+      "torso_elbow_up_m": 0.06637921929359436,
+      "torso_lowering_from_v4_m": 0.04219375550746918,
+      "front34_projected_elbow_down_pixels": -5.129398761147802,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.2109154090086733,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 33.989304225017975,
+        "extension": 14.413895152049566,
+        "deviation_radial": -11.247392091208669,
+        "palm_up": -0.46606871485710144,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.2109154090086733,
+      "RH_humerus_roll": -22.4415022999292
+    },
+    {
+      "circle_offset_from_v4_deg": -20,
+      "E_world": [
+        -0.1920672059059143,
+        -0.04397709667682648,
+        1.2463964223861694
+      ],
+      "world_elbow_down_m": 0.02777683734893799,
+      "torso_elbow_up_m": 0.14110170304775238,
+      "torso_lowering_from_v4_m": -0.03252872824668884,
+      "front34_projected_elbow_down_pixels": 8.932492153888399,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.5339349757088376,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 128.4493571539602,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -79.48301929841436,
+          "limit": 75.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 70.15666011065541,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 70.15666011065541,
+        "extension": 30.901567093562516,
+        "deviation_radial": 12.036448750765729,
+        "palm_up": -0.4660688638687134,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.5339349757088376,
+      "RH_humerus_roll": -79.48301929841436
+    },
+    {
+      "circle_offset_from_v4_deg": 20,
+      "E_world": [
+        -0.15970207750797272,
+        0.0623939111828804,
+        1.2831363677978516
+      ],
+      "world_elbow_down_m": -0.00896310806274414,
+      "torso_elbow_up_m": 0.06111319735646248,
+      "torso_lowering_from_v4_m": 0.04745977744460106,
+      "front34_projected_elbow_down_pixels": -5.502709983424706,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.2888863386281566,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 32.40738665958341,
+        "extension": 13.190208257390935,
+        "deviation_radial": -12.062929724326347,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.2888863386281566,
+      "RH_humerus_roll": -20.331359566686018
+    },
+    {
+      "circle_offset_from_v4_deg": -22,
+      "E_world": [
+        -0.19284534454345703,
+        -0.04860284924507141,
+        1.2426950931549072
+      ],
+      "world_elbow_down_m": 0.031478166580200195,
+      "torso_elbow_up_m": 0.14336374402046204,
+      "torso_lowering_from_v4_m": -0.0347907692193985,
+      "front34_projected_elbow_down_pixels": 9.975846670567988,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.84392588256572,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 129.18234573492927,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -83.54933341177698,
+          "limit": 75.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 72.39172153048025,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 72.39172153048025,
+        "extension": 31.12852955975244,
+        "deviation_radial": 13.64811715444277,
+        "palm_up": -0.46606895327568054,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.84392588256572,
+      "RH_humerus_roll": -83.54933341177698
+    },
+    {
+      "circle_offset_from_v4_deg": 22,
+      "E_world": [
+        -0.1573965847492218,
+        0.06790279597043991,
+        1.282935380935669
+      ],
+      "world_elbow_down_m": -0.008762121200561523,
+      "torso_elbow_up_m": 0.0557541660964489,
+      "torso_lowering_from_v4_m": 0.05281880870461464,
+      "front34_projected_elbow_down_pixels": -5.834666724232109,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.3734711678255704,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 30.85096496059249,
+        "extension": 11.952319784037275,
+        "deviation_radial": -12.839991312186303,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.3734711678255704,
+      "RH_humerus_roll": -18.287505220517282
+    },
+    {
+      "circle_offset_from_v4_deg": -24,
+      "E_world": [
+        -0.19353291392326355,
+        -0.05311775952577591,
+        1.2388420104980469
+      ],
+      "world_elbow_down_m": 0.03533124923706055,
+      "torso_elbow_up_m": 0.14543253183364868,
+      "torso_lowering_from_v4_m": -0.036859557032585144,
+      "front34_projected_elbow_down_pixels": 11.04170512408018,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 3.1869365759538337,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 129.85951801000104,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -87.7225129742234,
+          "limit": 75.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 74.65216931231068,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 74.65216931231068,
+        "extension": 31.26417788577028,
+        "deviation_radial": 15.28772903570026,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 3.1869365759538337,
+      "RH_humerus_roll": -87.7225129742234
+    },
+    {
+      "circle_offset_from_v4_deg": 24,
+      "E_world": [
+        -0.15504370629787445,
+        0.07338059693574905,
+        1.2825337648391724
+      ],
+      "world_elbow_down_m": -0.008360505104064941,
+      "torso_elbow_up_m": 0.05030869320034981,
+      "torso_lowering_from_v4_m": 0.05826428160071373,
+      "front34_projected_elbow_down_pixels": -6.124889410354874,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.463797995834983,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 29.318583591786698,
+        "extension": 10.702060001255955,
+        "deviation_radial": -13.579331996188852,
+        "palm_up": -0.46606868505477905,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.463797995834983,
+      "RH_humerus_roll": -16.30747962265512
+    },
+    {
+      "circle_offset_from_v4_deg": -26,
+      "E_world": [
+        -0.194129079580307,
+        -0.057516321539878845,
+        1.2348418235778809
+      ],
+      "world_elbow_down_m": 0.03933143615722656,
+      "torso_elbow_up_m": 0.14730554819107056,
+      "torso_lowering_from_v4_m": -0.03873257339000702,
+      "front34_projected_elbow_down_pixels": 12.128777971321885,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 3.5639106197207293,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 130.47846975258759,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -91.99778558174009,
+          "limit": 75.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 76.9353919139391,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 76.9353919139391,
+        "extension": 31.30706991705463,
+        "deviation_radial": 16.952302853213148,
+        "palm_up": -0.4660687744617462,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 3.5639106197207293,
+      "RH_humerus_roll": -91.99778558174009
+    },
+    {
+      "circle_offset_from_v4_deg": 26,
+      "E_world": [
+        -0.15264633297920227,
+        0.0788206160068512,
+        1.281931757926941
+      ],
+      "world_elbow_down_m": -0.007758498191833496,
+      "torso_elbow_up_m": 0.044783320277929306,
+      "torso_lowering_from_v4_m": 0.06378965452313423,
+      "front34_projected_elbow_down_pixels": -6.372969766909425,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.5590054682223449,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 27.80883387467889,
+        "extension": 9.440908481956393,
+        "deviation_radial": -14.281493687319832,
+        "palm_up": -0.46606874465942383,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.5590054682223449,
+      "RH_humerus_roll": -14.387697649403783
+    },
+    {
+      "circle_offset_from_v4_deg": -28,
+      "E_world": [
+        -0.1946331262588501,
+        -0.06179317086935043,
+        1.2306996583938599
+      ],
+      "world_elbow_down_m": 0.04347360134124756,
+      "torso_elbow_up_m": 0.14898060262203217,
+      "torso_lowering_from_v4_m": -0.04040762782096863,
+      "front34_projected_elbow_down_pixels": 13.23568910698999,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 3.975674741388195,
+          "limit": 1.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_elevation_from_torso_down_deg",
+          "value": 131.03681039647944,
+          "limit": 120.0,
+          "side": "r"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -96.3695022755654,
+          "limit": 75.0,
+          "side": "r"
+        },
+        {
+          "check": "physical_forearm_supination",
+          "value": 79.23851045698358,
+          "limit": 65.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 79.23851045698358,
+        "extension": 31.256631863103564,
+        "deviation_radial": 18.638713845055033,
+        "palm_up": -0.46606868505477905,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 3.975674741388195,
+      "RH_humerus_roll": -96.3695022755654
+    },
+    {
+      "circle_offset_from_v4_deg": 28,
+      "E_world": [
+        -0.15020737051963806,
+        0.08421624451875687,
+        1.2811304330825806
+      ],
+      "world_elbow_down_m": -0.0069571733474731445,
+      "torso_elbow_up_m": 0.03918491303920746,
+      "torso_lowering_from_v4_m": 0.06938806176185608,
+      "front34_projected_elbow_down_pixels": -6.578678028150038,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.6583130376163444,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 26.320310600828595,
+        "extension": 8.17027382758064,
+        "deviation_radial": -14.947143538179033,
+        "palm_up": -0.46606865525245667,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.6583130376163444,
+      "RH_humerus_roll": -12.526110936651435
+    },
+    {
+      "circle_offset_from_v4_deg": -30,
+      "E_world": [
+        -0.19504445791244507,
+        -0.06594309955835342,
+        1.226420283317566
+      ],
+      "world_elbow_down_m": 0.047752976417541504,
+      "torso_elbow_up_m": 0.1504555642604828,
+      "torso_lowering_from_v4_m": -0.04188258945941925,
+      "front34_projected_elbow_down_pixels": 14.361147921193728,
+      "rejected": "native_source_task_apply",
+      "failure": "r deviation_radial cannot be applied: 20.343326 outside [-35.000000, 20.000000]"
+    },
+    {
+      "circle_offset_from_v4_deg": 30,
+      "E_world": [
+        -0.1477297991514206,
+        0.08956089615821838,
+        1.2801305055618286
+      ],
+      "world_elbow_down_m": -0.005957245826721191,
+      "torso_elbow_up_m": 0.03352019190788269,
+      "torso_lowering_from_v4_m": 0.07505278289318085,
+      "front34_projected_elbow_down_pixels": -6.7417082800106565,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.7609689007198095,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 24.85153117941506,
+        "extension": 6.891451414070105,
+        "deviation_radial": -15.576820640501165,
+        "palm_up": -0.4660686254501343,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.7609689007198095,
+      "RH_humerus_roll": -10.719101987533666
+    },
+    {
+      "circle_offset_from_v4_deg": -32,
+      "E_world": [
+        -0.19536253809928894,
+        -0.0699610710144043,
+        1.2220091819763184
+      ],
+      "world_elbow_down_m": 0.05216407775878906,
+      "torso_elbow_up_m": 0.15172873437404633,
+      "torso_lowering_from_v4_m": -0.04315575957298279,
+      "front34_projected_elbow_down_pixels": 15.503727255219761,
+      "rejected": "native_source_task_apply",
+      "failure": "r deviation_radial cannot be applied: 22.062403 outside [-35.000000, 20.000000]"
+    },
+    {
+      "circle_offset_from_v4_deg": 32,
+      "E_world": [
+        -0.14521662890911102,
+        0.09484806656837463,
+        1.2789332866668701
+      ],
+      "world_elbow_down_m": -0.004760026931762695,
+      "torso_elbow_up_m": 0.02779608592391014,
+      "torso_lowering_from_v4_m": 0.0807768888771534,
+      "front34_projected_elbow_down_pixels": -6.8618820133534335,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.866273735551276,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 23.401083610920292,
+        "extension": 5.605435863536085,
+        "deviation_radial": -16.171086542785115,
+        "palm_up": -0.4660686254501343,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.866273735551276,
+      "RH_humerus_roll": -8.964822390964837
+    },
+    {
+      "circle_offset_from_v4_deg": -34,
+      "E_world": [
+        -0.19558696448802948,
+        -0.07384214550256729,
+        1.2174714803695679
+      ],
+      "world_elbow_down_m": 0.05670177936553955,
+      "torso_elbow_up_m": 0.15279842913150787,
+      "torso_lowering_from_v4_m": -0.044225454330444336,
+      "front34_projected_elbow_down_pixels": 16.662083108994093,
+      "rejected": "native_source_task_apply",
+      "failure": "r deviation_radial cannot be applied: 23.792101 outside [-35.000000, 20.000000]"
+    },
+    {
+      "circle_offset_from_v4_deg": 34,
+      "E_world": [
+        -0.14267092943191528,
+        0.10007131099700928,
+        1.2775402069091797
+      ],
+      "world_elbow_down_m": -0.0033669471740722656,
+      "torso_elbow_up_m": 0.02201956883072853,
+      "torso_lowering_from_v4_m": 0.086553405970335,
+      "front34_projected_elbow_down_pixels": -6.9390463219447565,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.9735673913342788,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 21.967405291783106,
+        "extension": 4.313245121518041,
+        "deviation_radial": -16.73043106195223,
+        "palm_up": -0.4660685360431671,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 1.9735673913342788,
+      "RH_humerus_roll": -7.260423704741225
+    },
+    {
+      "circle_offset_from_v4_deg": -36,
+      "E_world": [
+        -0.19571751356124878,
+        -0.07758163660764694,
+        1.212812900543213
+      ],
+      "world_elbow_down_m": 0.06136035919189453,
+      "torso_elbow_up_m": 0.15366347134113312,
+      "torso_lowering_from_v4_m": -0.04509049654006958,
+      "front34_projected_elbow_down_pixels": 17.83476902002638,
+      "rejected": "native_source_task_apply",
+      "failure": "r deviation_radial cannot be applied: 25.528373 outside [-35.000000, 20.000000]"
+    },
+    {
+      "circle_offset_from_v4_deg": 36,
+      "E_world": [
+        -0.1400958001613617,
+        0.10522428154945374,
+        1.275952935218811
+      ],
+      "world_elbow_down_m": -0.0017796754837036133,
+      "torso_elbow_up_m": 0.01619764417409897,
+      "torso_lowering_from_v4_m": 0.09237533062696457,
+      "front34_projected_elbow_down_pixels": -6.97310214692896,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.082248220278526,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 20.549130787536768,
+        "extension": 3.015745581836023,
+        "deviation_radial": -17.255385243634475,
+        "palm_up": -0.46606865525245667,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.082248220278526,
+      "RH_humerus_roll": -5.603529999732189
+    },
+    {
+      "circle_offset_from_v4_deg": -38,
+      "E_world": [
+        -0.19575399160385132,
+        -0.08117497712373734,
+        1.2080389261245728
+      ],
+      "world_elbow_down_m": 0.06613433361053467,
+      "torso_elbow_up_m": 0.15432271361351013,
+      "torso_lowering_from_v4_m": -0.045749738812446594,
+      "front34_projected_elbow_down_pixels": 19.020392779599536,
+      "rejected": "native_source_task_apply",
+      "failure": "r deviation_radial cannot be applied: 27.267155 outside [-35.000000, 20.000000]"
+    },
+    {
+      "circle_offset_from_v4_deg": 38,
+      "E_world": [
+        -0.13749438524246216,
+        0.11030068248510361,
+        1.2741734981536865
+      ],
+      "world_elbow_down_m": -2.384185791015625e-07,
+      "torso_elbow_up_m": 0.0103374682366848,
+      "torso_lowering_from_v4_m": 0.09823550656437874,
+      "front34_projected_elbow_down_pixels": -6.964026570137155,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.1917131458970736,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 19.144733759959248,
+        "extension": 1.713607556735459,
+        "deviation_radial": -17.74627100918331,
+        "palm_up": -0.4660686254501343,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.1917131458970736,
+      "RH_humerus_roll": -3.991972095884566
+    },
+    {
+      "circle_offset_from_v4_deg": -40,
+      "E_world": [
+        -0.1956963837146759,
+        -0.08461778610944748,
+        1.2031556367874146
+      ],
+      "world_elbow_down_m": 0.07101762294769287,
+      "torso_elbow_up_m": 0.154775470495224,
+      "torso_lowering_from_v4_m": -0.04620249569416046,
+      "front34_projected_elbow_down_pixels": 20.21745798940008,
+      "rejected": "native_source_task_apply",
+      "failure": "r deviation_radial cannot be applied: 29.004265 outside [-35.000000, 20.000000]"
+    },
+    {
+      "circle_offset_from_v4_deg": 40,
+      "E_world": [
+        -0.13486982882022858,
+        0.11529432237148285,
+        1.272204041481018
+      ],
+      "world_elbow_down_m": 0.0019692182540893555,
+      "torso_elbow_up_m": 0.004446167498826981,
+      "torso_lowering_from_v4_m": 0.10412680730223656,
+      "front34_projected_elbow_down_pixels": -6.911826091395183,
+      "full_NativeGuard_pass": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.3014221122680167,
+          "limit": 1.0,
+          "side": "r"
+        }
+      ],
+      "RH_wrist": {
+        "supination": 17.75258478459964,
+        "extension": 0.4074596500397668,
+        "deviation_radial": -18.203475832460498,
+        "palm_up": -0.4660685658454895,
+        "thumb_to_blade": null
+      },
+      "RH_ellipse": 2.3014221122680167,
+      "RH_humerus_roll": -2.423574566690087
+    }
+  ],
+  "scene_saved": false
+}

@@ -1,0 +1,1058 @@
+{
+  "scope": "ONE static left elbow pole correction; no new motion or grip fit.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "seed": {
+    "path": "art/hoplite/actions/dig_reset_r34/out/initial_pose_v4.blend",
+    "sha256": "0bcf7641edf896d322979ee51e22fd09832b3d34effb694ab7e87169c8acff8e"
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_reset_r34/lower_left_elbow.py",
+    "sha256": "28a9a8b7684d0bd82780542caf3d3280b6963a485a82433712c2d2c19be7384e"
+  },
+  "baseline_elbow_world": [
+    -0.030205870047211647,
+    -0.22499939799308777,
+    0.919518232345581
+  ],
+  "shoulder_world": [
+    0.20858947932720184,
+    -0.25027763843536377,
+    0.9457826614379883
+  ],
+  "wrist_world": [
+    -0.11228137463331223,
+    -0.20732562243938446,
+    0.6944177150726318
+  ],
+  "circle": {
+    "center": [
+      0.047549471259117126,
+      -0.22872069478034973,
+      0.8196265697479248
+    ],
+    "radius_m": 0.12664125020750083,
+    "axis": [
+      -0.782874345779419,
+      0.1047961488366127,
+      -0.6132908463478088
+    ]
+  },
+  "rows": [
+    {
+      "swivel_deg": -60.0,
+      "elbow_world": [
+        -0.0023703277111053467,
+        -0.33588308095932007,
+        0.8650385141372681
+      ],
+      "elbow_lowered_m": 0.05447971820831299,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -94.869773 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -58.0,
+      "elbow_world": [
+        -0.004467487335205078,
+        -0.33350858092308044,
+        0.868121325969696
+      ],
+      "elbow_lowered_m": 0.05139690637588501,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -93.019978 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -56.0,
+      "elbow_world": [
+        -0.006501268595457077,
+        -0.3310064375400543,
+        0.8711450099945068
+      ],
+      "elbow_lowered_m": 0.04837322235107422,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -91.168904 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -54.0,
+      "elbow_world": [
+        -0.008469197899103165,
+        -0.32837966084480286,
+        0.8741059303283691
+      ],
+      "elbow_lowered_m": 0.045412302017211914,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -89.317323 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -52.0,
+      "elbow_world": [
+        -0.010368883609771729,
+        -0.3256314992904663,
+        0.8770005106925964
+      ],
+      "elbow_lowered_m": 0.04251772165298462,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -87.466031 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -50.0,
+      "elbow_world": [
+        -0.01219799742102623,
+        -0.3227652311325073,
+        0.8798251748085022
+      ],
+      "elbow_lowered_m": 0.03969305753707886,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -85.615829 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -48.0,
+      "elbow_world": [
+        -0.013954319059848785,
+        -0.31978437304496765,
+        0.8825765252113342
+      ],
+      "elbow_lowered_m": 0.036941707134246826,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -83.767492 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -46.0,
+      "elbow_world": [
+        -0.01563570648431778,
+        -0.316692590713501,
+        0.8852511644363403
+      ],
+      "elbow_lowered_m": 0.03426706790924072,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -81.921818 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -44.0,
+      "elbow_world": [
+        -0.017240114510059357,
+        -0.31349363923072815,
+        0.8878458142280579
+      ],
+      "elbow_lowered_m": 0.03167241811752319,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -80.079568 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -42.0,
+      "elbow_world": [
+        -0.018765591084957123,
+        -0.31019139289855957,
+        0.8903573751449585
+      ],
+      "elbow_lowered_m": 0.02916085720062256,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -78.241447 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -40.0,
+      "elbow_world": [
+        -0.020210273563861847,
+        -0.3067898750305176,
+        0.8927827477455139
+      ],
+      "elbow_lowered_m": 0.02673548460006714,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -76.408170 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -38.0,
+      "elbow_world": [
+        -0.021572396159172058,
+        -0.30329325795173645,
+        0.8951190114021301
+      ],
+      "elbow_lowered_m": 0.024399220943450928,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -74.580408 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -36.0,
+      "elbow_world": [
+        -0.022850297391414642,
+        -0.29970577359199524,
+        0.8973633050918579
+      ],
+      "elbow_lowered_m": 0.022154927253723145,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -72.758780 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -34.0,
+      "elbow_world": [
+        -0.02404242753982544,
+        -0.29603180289268494,
+        0.8995128273963928
+      ],
+      "elbow_lowered_m": 0.020005404949188232,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -70.943901 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -32.0,
+      "elbow_world": [
+        -0.025147341191768646,
+        -0.2922758460044861,
+        0.9015650749206543
+      ],
+      "elbow_lowered_m": 0.017953157424926758,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -69.136296 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -30.0,
+      "elbow_world": [
+        -0.02616368979215622,
+        -0.2884424328804016,
+        0.903517484664917
+      ],
+      "elbow_lowered_m": 0.016000747680664062,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -67.336455 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -28.0,
+      "elbow_world": [
+        -0.027090229094028473,
+        -0.2845362722873688,
+        0.9053677320480347
+      ],
+      "elbow_lowered_m": 0.014150500297546387,
+      "guard_passed": false,
+      "refusal": "l supination cannot be applied: -65.544831 outside [-65.000000, 95.000000]"
+    },
+    {
+      "swivel_deg": -26.0,
+      "elbow_world": [
+        -0.027925826609134674,
+        -0.2805621027946472,
+        0.9071134328842163
+      ],
+      "elbow_lowered_m": 0.012404799461364746,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -4.724426 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -24.0,
+      "elbow_world": [
+        -0.02866946905851364,
+        -0.27652478218078613,
+        0.9087525606155396
+      ],
+      "elbow_lowered_m": 0.010765671730041504,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -4.258735 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -22.0,
+      "elbow_world": [
+        -0.029320254921913147,
+        -0.2724291980266571,
+        0.9102831482887268
+      ],
+      "elbow_lowered_m": 0.009235084056854248,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -3.761154 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -20.0,
+      "elbow_world": [
+        -0.02987738698720932,
+        -0.26828038692474365,
+        0.9117032885551453
+      ],
+      "elbow_lowered_m": 0.007814943790435791,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -3.232636 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -18.0,
+      "elbow_world": [
+        -0.030340179800987244,
+        -0.2640833556652069,
+        0.9130111932754517
+      ],
+      "elbow_lowered_m": 0.0065070390701293945,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -2.674186 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -16.0,
+      "elbow_world": [
+        -0.030708082020282745,
+        -0.25984326004981995,
+        0.9142053723335266
+      ],
+      "elbow_lowered_m": 0.005312860012054443,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -2.086875 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -14.0,
+      "elbow_world": [
+        -0.030980631709098816,
+        -0.25556522607803345,
+        0.915284276008606
+      ],
+      "elbow_lowered_m": 0.004233956336975098,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -1.471771 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -12.0,
+      "elbow_world": [
+        -0.031157515943050385,
+        -0.25125449895858765,
+        0.9162466526031494
+      ],
+      "elbow_lowered_m": 0.0032715797424316406,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -0.830002 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -10.0,
+      "elbow_world": [
+        -0.031238488852977753,
+        -0.24691632390022278,
+        0.9170913100242615
+      ],
+      "elbow_lowered_m": 0.00242692232131958,
+      "guard_passed": false,
+      "refusal": "l extension cannot be applied: -0.162680 outside [0.000000, 55.000000]"
+    },
+    {
+      "swivel_deg": -8.0,
+      "elbow_world": [
+        -0.031223483383655548,
+        -0.24255597591400146,
+        0.917817234992981
+      ],
+      "elbow_lowered_m": 0.0017009973526000977,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "native_lowerarm_axial_deg",
+          "value": 41.41008353600267,
+          "limit": 40.0,
+          "side": "l"
+        },
+        {
+          "check": "native_hand_axial_deg",
+          "value": 41.410064164726975,
+          "limit": 40.0,
+          "side": "l"
+        },
+        {
+          "check": "native_split_twist_sum_deg",
+          "value": 82.82014770072965,
+          "limit": 80.0,
+          "side": "l"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -85.01309163590466,
+          "limit": 75.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.5762786865234375e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": -6.0,
+      "elbow_world": [
+        -0.031112506985664368,
+        -0.2381787747144699,
+        0.9184235334396362
+      ],
+      "elbow_lowered_m": 0.0010946989059448242,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "native_lowerarm_axial_deg",
+          "value": 40.92760661375357,
+          "limit": 40.0,
+          "side": "l"
+        },
+        {
+          "check": "native_hand_axial_deg",
+          "value": 40.92757913844931,
+          "limit": 40.0,
+          "side": "l"
+        },
+        {
+          "check": "native_split_twist_sum_deg",
+          "value": 81.85518575220289,
+          "limit": 80.0,
+          "side": "l"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -82.43299424506095,
+          "limit": 75.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 4.172325134277344e-07,
+      "other_world_error": 5.364418029785156e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": -4.0,
+      "elbow_world": [
+        -0.030905701220035553,
+        -0.23379004001617432,
+        0.91890949010849
+      ],
+      "elbow_lowered_m": 0.0006087422370910645,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "native_lowerarm_axial_deg",
+          "value": 40.430975307651075,
+          "limit": 40.0,
+          "side": "l"
+        },
+        {
+          "check": "native_hand_axial_deg",
+          "value": 40.430953504814084,
+          "limit": 40.0,
+          "side": "l"
+        },
+        {
+          "check": "native_split_twist_sum_deg",
+          "value": 80.86192881246515,
+          "limit": 80.0,
+          "side": "l"
+        },
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -79.90040941845464,
+          "limit": 75.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 2.980232238769531e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": -2.0,
+      "elbow_world": [
+        -0.03060329705476761,
+        -0.22939513623714447,
+        0.9192744493484497
+      ],
+      "elbow_lowered_m": 0.00024378299713134766,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "humerus_neutral_transported_roll_deg",
+          "value": -77.41506875368206,
+          "limit": 75.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.2782554626464844e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 0.0,
+      "elbow_world": [
+        -0.030205674469470978,
+        -0.22499941289424896,
+        0.919517993927002
+      ],
+      "elbow_lowered_m": 2.384185791015625e-07,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 3.2782554626464844e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 2.0,
+      "elbow_world": [
+        -0.02971331775188446,
+        -0.22060821950435638,
+        0.9196398258209229
+      ],
+      "elbow_lowered_m": -0.00012159347534179688,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 4.470348358154297e-07,
+      "other_world_error": 4.76837158203125e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 4.0,
+      "elbow_world": [
+        -0.029126837849617004,
+        -0.21622690558433533,
+        0.9196398258209229
+      ],
+      "elbow_lowered_m": -0.00012159347534179688,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 3.5762786865234375e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 6.0,
+      "elbow_world": [
+        -0.028446942567825317,
+        -0.21186082065105438,
+        0.919517993927002
+      ],
+      "elbow_lowered_m": 2.384185791015625e-07,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 1.7881393432617188e-07,
+      "other_world_error": 2.384185791015625e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 8.0,
+      "elbow_world": [
+        -0.027674436569213867,
+        -0.20751526951789856,
+        0.9192744493484497
+      ],
+      "elbow_lowered_m": 0.00024378299713134766,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 3.2782554626464844e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 10.0,
+      "elbow_world": [
+        -0.02681029587984085,
+        -0.20319555699825287,
+        0.91890949010849
+      ],
+      "elbow_lowered_m": 0.0006087422370910645,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 2.682209014892578e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 12.0,
+      "elbow_world": [
+        -0.025855571031570435,
+        -0.19890694320201874,
+        0.918423593044281
+      ],
+      "elbow_lowered_m": 0.0010946393013000488,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 3.501772880554199e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 14.0,
+      "elbow_world": [
+        -0.02481139451265335,
+        -0.1946546584367752,
+        0.9178172945976257
+      ],
+      "elbow_lowered_m": 0.0017009377479553223,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 2.682209014892578e-07,
+      "other_world_error": 2.980232238769531e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 16.0,
+      "elbow_world": [
+        -0.023679062724113464,
+        -0.19044387340545654,
+        0.9170913696289062
+      ],
+      "elbow_lowered_m": 0.0024268627166748047,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 2.8312206268310547e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 18.0,
+      "elbow_world": [
+        -0.022459961473941803,
+        -0.18627971410751343,
+        0.9162467122077942
+      ],
+      "elbow_lowered_m": 0.0032715201377868652,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 1.7881393432617188e-07,
+      "other_world_error": 2.980232238769531e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 20.0,
+      "elbow_world": [
+        -0.021155551075935364,
+        -0.18216727674007416,
+        0.9152843356132507
+      ],
+      "elbow_lowered_m": 0.004233896732330322,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 2.980232238769531e-07,
+      "other_world_error": 3.2782554626464844e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 22.0,
+      "elbow_world": [
+        -0.019767440855503082,
+        -0.17811155319213867,
+        0.9142053723335266
+      ],
+      "elbow_lowered_m": 0.005312860012054443,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 2.980232238769531e-07,
+      "other_world_error": 2.980232238769531e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 24.0,
+      "elbow_world": [
+        -0.018297307193279266,
+        -0.17411749064922333,
+        0.9130112528800964
+      ],
+      "elbow_lowered_m": 0.006506979465484619,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 4.172325134277344e-07,
+      "other_world_error": 5.364418029785156e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 26.0,
+      "elbow_world": [
+        -0.01674695312976837,
+        -0.17018994688987732,
+        0.9117032885551453
+      ],
+      "elbow_lowered_m": 0.007814943790435791,
+      "guard_passed": true,
+      "guard_failures": [],
+      "hand_world_error": 3.5762786865234375e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 28.0,
+      "elbow_world": [
+        -0.01511826366186142,
+        -0.16633372008800507,
+        0.9102832078933716
+      ],
+      "elbow_lowered_m": 0.009235024452209473,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.0810144215779427,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.8743019104003906e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 30.0,
+      "elbow_world": [
+        -0.01341322436928749,
+        -0.16255348920822144,
+        0.9087526202201843
+      ],
+      "elbow_lowered_m": 0.010765612125396729,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.1793114247915943,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 4.76837158203125e-07,
+      "other_world_error": 6.556510925292969e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 32.0,
+      "elbow_world": [
+        -0.011633910238742828,
+        -0.15885388851165771,
+        0.9071134924888611
+      ],
+      "elbow_lowered_m": 0.01240473985671997,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.278574168904282,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.8743019104003906e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 34.0,
+      "elbow_world": [
+        -0.009782489389181137,
+        -0.15523940324783325,
+        0.9053677320480347
+      ],
+      "elbow_lowered_m": 0.014150500297546387,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.3784060611972775,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 4.76837158203125e-07,
+      "other_world_error": 5.960464477539062e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 36.0,
+      "elbow_world": [
+        -0.007861223071813583,
+        -0.15171444416046143,
+        0.9035175442695618
+      ],
+      "elbow_lowered_m": 0.016000688076019287,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.4784235414304907,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 4.470348358154297e-07,
+      "other_world_error": 6.556510925292969e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 38.0,
+      "elbow_world": [
+        -0.005872450768947601,
+        -0.14828330278396606,
+        0.9015651345252991
+      ],
+      "elbow_lowered_m": 0.017953097820281982,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.5782604946442333,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 1.9371509552001953e-07,
+      "other_world_error": 2.384185791015625e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 40.0,
+      "elbow_world": [
+        -0.0038185827434062958,
+        -0.14495018124580383,
+        0.8995128870010376
+      ],
+      "elbow_lowered_m": 0.020005345344543457,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.6775654232577537,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 2.384185791015625e-07,
+      "other_world_error": 2.384185791015625e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 42.0,
+      "elbow_world": [
+        -0.001702137291431427,
+        -0.14171910285949707,
+        0.8973633646965027
+      ],
+      "elbow_lowered_m": 0.02215486764907837,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.7760090969063886,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.8743019104003906e-07,
+      "other_world_error": 4.76837158203125e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 44.0,
+      "elbow_world": [
+        0.00047431886196136475,
+        -0.13859401643276215,
+        0.8951190710067749
+      ],
+      "elbow_lowered_m": 0.024399161338806152,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.8732897479565045,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 2.905726432800293e-07,
+      "other_world_error": 3.5762786865234375e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 46.0,
+      "elbow_world": [
+        0.0027081258594989777,
+        -0.13557875156402588,
+        0.8927828073501587
+      ],
+      "elbow_lowered_m": 0.026735424995422363,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 1.9691154906067956,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 2.1606683731079102e-07,
+      "other_world_error": 2.384185791015625e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 48.0,
+      "elbow_world": [
+        0.0049965642392635345,
+        -0.13267695903778076,
+        0.8903574347496033
+      ],
+      "elbow_lowered_m": 0.029160797595977783,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.063224844613603,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 4.76837158203125e-07,
+      "other_world_error": 7.152557373046875e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 50.0,
+      "elbow_world": [
+        0.007336854934692383,
+        -0.12989217042922974,
+        0.8878458738327026
+      ],
+      "elbow_lowered_m": 0.03167235851287842,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.1553939382212577,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 5.960464477539062e-07,
+      "other_world_error": 7.748603820800781e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 52.0,
+      "elbow_world": [
+        0.009726129472255707,
+        -0.1272277981042862,
+        0.8852512240409851
+      ],
+      "elbow_lowered_m": 0.03426700830459595,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.2454162771175024,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.5762786865234375e-07,
+      "other_world_error": 4.76837158203125e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 54.0,
+      "elbow_world": [
+        0.012161485850811005,
+        -0.1246870830655098,
+        0.882576584815979
+      ],
+      "elbow_lowered_m": 0.03694164752960205,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.3331206860784954,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 3.427267074584961e-07,
+      "other_world_error": 4.76837158203125e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 56.0,
+      "elbow_world": [
+        0.0146399587392807,
+        -0.12227312475442886,
+        0.879825234413147
+      ],
+      "elbow_lowered_m": 0.03969299793243408,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.4183773216635664,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 5.364418029785156e-07,
+      "other_world_error": 7.152557373046875e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 58.0,
+      "elbow_world": [
+        0.01715853065252304,
+        -0.1199888363480568,
+        0.877000629901886
+      ],
+      "elbow_lowered_m": 0.04251760244369507,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.501116122245758,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 2.8312206268310547e-07,
+      "other_world_error": 4.172325134277344e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    },
+    {
+      "swivel_deg": 60.0,
+      "elbow_world": [
+        0.019714126363396645,
+        -0.11783703416585922,
+        0.8741060495376587
+      ],
+      "elbow_lowered_m": 0.04541218280792236,
+      "guard_passed": false,
+      "guard_failures": [
+        {
+          "check": "wrist_ellipse",
+          "value": 2.58127083562936,
+          "limit": 1.0,
+          "side": "l"
+        }
+      ],
+      "hand_world_error": 2.0116567611694336e-07,
+      "other_world_error": 2.682209014892578e-07,
+      "prop_world_error": 0.0,
+      "left_guard": {}
+    }
+  ],
+  "scene_saved": false
+}
