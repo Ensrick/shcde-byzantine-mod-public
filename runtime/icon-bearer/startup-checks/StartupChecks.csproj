@@ -8,6 +8,7 @@
     <Compile Include="Program.cs"/><Compile Include="TestEnvironment.cs"/>
     <Compile Include="../src/IdentityAdapter.cs"/><Compile Include="../src/IconBearerRule.cs"/>
     <Compile Include="../src/Plugin.cs"/><Compile Include="../src/Diagnostics.cs"/>
+    <Compile Include="../src/SpriteScale.cs"/>
     <Compile Include="../src/AttackArt.cs"/><Compile Include="../src/AttackManifest.cs"/><Compile Include="../src/AtlasJson.cs"/>
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net481'">

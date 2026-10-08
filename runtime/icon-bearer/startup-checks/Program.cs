@@ -20,6 +20,7 @@ internal static class Program {
  private static void Reset(bool register=true) {
   var flags=BindingFlags.Static|BindingFlags.NonPublic;
   (typeof(Plugin).GetField("attacks",flags).GetValue(null) as IDisposable)?.Dispose();
+  (typeof(Plugin).GetField("scaledSprites",flags)?.GetValue(null) as IDisposable)?.Dispose();
   (typeof(Plugin).GetField("diagnostics",flags).GetValue(null) as IDisposable)?.Dispose();
   foreach(var field in typeof(Plugin).GetFields(flags))field.SetValue(null,field.FieldType.IsValueType?Activator.CreateInstance(field.FieldType):null);
   GameObject.Hosts.Clear();Camera.Reset();Time.realtimeSinceStartup=0;
@@ -38,16 +39,30 @@ internal static class Program {
   IconBearerController.Motions[global]=new IconBearerController.Motion{Global=(uint)global,State=101,Speed=speed,Facing=facing,LastBeat=40};return r;
  }
  private static void Paint()=>Call(Driver(),"LateUpdate");
+ private static bool SameScaled(Sprite actual,Sprite original) =>
+  !ReferenceEquals(actual,original)&&ReferenceEquals(actual.texture,original.texture)&&
+  actual.rect.x==original.rect.x&&actual.rect.y==original.rect.y&&actual.rect.width==original.rect.width&&actual.rect.height==original.rect.height&&
+  Math.Abs(actual.pivot.x-original.pivot.x)<0.0001&&Math.Abs(actual.pivot.y-original.pivot.y)<0.0001&&
+  Math.Abs(original.pixelsPerUnit/actual.pixelsPerUnit-0.85)<0.00001;
  private static void RejectLoader(string atlas,string message) {
   bool rejected=false;try{using(var art=new AttackArt(atlas)) {}}
   catch(InvalidDataException){rejected=true;}
   Check(rejected,message);Check(UnityEngine.Object.Assets.Count==0,message+" cleanup");
  }
- public static void Main(string[] args) {
-  if(args.Length!=1)throw new ArgumentException("Supply the verified private attack atlas directory.");
+ public static int Main(string[] args) {
+  if(args.Length<1||args.Length>2)throw new ArgumentException("Supply the verified private attack atlas directory, optional --presentation-regression.");
   string atlas=Path.Combine(AppContext.BaseDirectory,"attacks");Directory.CreateDirectory(atlas);
   foreach(string file in new[]{"manifest.json","frames.tsv","page0.png","page0_m.png"})
    File.Copy(Path.Combine(args[0],file),Path.Combine(atlas,file),true);
+  if(args.Length==2) {
+   if(args[1]!="--presentation-regression")throw new ArgumentException("Unknown fixture mode");
+   Reset();Start();var renderer=Bind(facing:3);Paint();
+   bool size=SameScaled(renderer.sprite,UnitSprites.artByVariant[0].Normal[3].Sprite);
+   bool timing=IconBearerRule.CutUpdates==144&&IconBearerRule.ThrustUpdates==73;
+   Console.WriteLine(size?"PRESENTATION_SIZE_PASS":"EXPECTED_PREVIOUS_SIZE: production Paint retains original full-size sprite.");
+   Console.WriteLine(timing?"PRESENTATION_TIMING_PASS":"EXPECTED_PREVIOUS_TIMING: production attack clocks remain 195/98 updates.");
+   return size&&timing?0:17;
+  }
   Reset();var owner=Chainloader.PluginInfos["ByzantineUnits"].Instance;
   Check(owner==null&&!ReferenceEquals(owner,null),"Destroyed Unity shell fixture");
   var adapter=new IdentityAdapter();Check(adapter.Initialize(),"Production adapter must survive owner Unity destruction");
@@ -80,17 +95,33 @@ internal static class Program {
   Check(UnityEngine.Object.Assets.OfType<Material>().Count()==7&&UnityEngine.Object.Assets.OfType<Material>().All(m=>m.Textures.ContainsKey("_TeamMask")),"Production team mask and seven chop materials");
   for(int facing=0;facing<8;facing++) {
    var r=Bind(id:7+facing,global:30+facing,nativeSlot:1472+8*5+facing,facing:facing);Paint();
-   Check(ReferenceEquals(r.sprite,UnitSprites.artByVariant[0].Normal[8*5+facing].Sprite),"Default walk actual sprite facing "+facing);
+   Check(SameScaled(r.sprite,UnitSprites.artByVariant[0].Normal[8*5+facing].Sprite),"Default walk scales both axes 15%, preserves UV/pivot/texture, facing "+facing);
    Check(ReferenceEquals(r.sharedMaterial,UnitSprites.artByVariant[0].Normal[8*5+facing].ChopMaterials[0]),"Walk actual material facing "+facing);
   }
   Camera.Observe();Check(plugin.Logger.Messages.Any(m=>m.Contains("finalMatches=true")),"Camera verifies selected sprite survives to observation");
-  var fast=Bind(id:20,global:50,speed:1,facing:3);Paint();Check(ReferenceEquals(fast.sprite,UnitSprites.artByVariant[0].Normal[1475].Sprite),"Faster override actual sprint frame");
-  var slow=Bind(id:21,global:51,speed:3,facing:4);Paint();Check(ReferenceEquals(slow.sprite,UnitSprites.artByVariant[0].Normal[4].Sprite),"Slower override remains walk");
+  var fast=Bind(id:20,global:50,speed:1,facing:3);Paint();Check(SameScaled(fast.sprite,UnitSprites.artByVariant[0].Normal[1475].Sprite),"Faster override actual sprint frame scaled once");
+  var slow=Bind(id:21,global:51,speed:3,facing:4);Paint();Check(SameScaled(slow.sprite,UnitSprites.artByVariant[0].Normal[4].Sprite),"Slower override remains walk at matching scale");
+  var cached=slow.sprite;Paint();Check(ReferenceEquals(cached,slow.sprite),"Repeated assignment reuses geometry, never compounds scale");
+  var idle=Bind(id:25,global:55,facing:6);IconBearerController.Motions[55].State=1;Paint();
+  Check(SameScaled(idle.sprite,UnitSprites.artByVariant[0].Normal[640+8*8+6].Sprite),"Idle has identical world scale and foot pivot");
+  for(int variant=0;variant<2;variant++)for(int facing=0;facing<8;facing++) {
+   var fighting=Bind(id:40+variant*8+facing,global:70+variant*8+facing,facing:facing);
+   var motion=IconBearerController.Motions[70+variant*8+facing];motion.State=106;motion.Variant=variant;
+   motion.Started=0;motion.LastBeat=(uint)(variant==0?144:73);Paint();
+   var art=(AttackArt)typeof(Plugin).GetField("attacks",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
+   art.Frame(63,facing,variant==1,out Sprite last,out Material[] material);
+   Check(SameScaled(fighting.sprite,last)&&ReferenceEquals(fighting.sharedMaterial,material[0]),"Complete scaled attack bank/recovery with original texture/pivot/team material, variant/facing "+variant+"/"+facing);
+  }
+  Check(IconBearerRule.CombatPhase(141,106,0)<63&&IconBearerRule.CombatPhase(144,106,0)==63&&
+   IconBearerRule.CombatPhase(72,106,1)==63&&IconBearerRule.CombatPhase(73,106,1)==63,"Both 64-phase clocks finish at 1.35x requested playback, within one native beat");
   var normal=Bind(id:22,global:52);Paint();normal.sprite=new Sprite("later-plugin-overwrite");Camera.Observe();
   Check(plugin.Logger.Messages.Any(m=>m.Contains("global=52")&&m.Contains("finalMatches=false")),"Later renderer overwrite detected");
   var stock=Bind(id:23,global:53,key:"stock:healer");Paint();Check(stock.sprite.name=="native-run","Ordinary Healer renderer unchanged");
   var mp=Bind(id:24,global:54);GameNetworkAPI.Multiplayer=true;Paint();Check(mp.sprite.name=="native-run"&&Reason("multiplayer-disabled"),"Multiplayer untouched");GameNetworkAPI.Multiplayer=false;
-  UnitSprites.bindings[normal].CheerDrawn=true;normal.sprite=new Sprite("cheer");Paint();Check(normal.sprite.name=="cheer","Cheer override retained");
+  UnitSprites.bindings[normal].CheerDrawn=true;var cheer=new Sprite("cheer");normal.sprite=cheer;Paint();Check(SameScaled(normal.sprite,cheer),"Cheer override retained with matching body scale");
+  var corpse=Bind(id:26,global:56);IconBearerController.Motions.Remove(56);var death=new Sprite("native-death");corpse.sprite=death;Paint();
+  Check(SameScaled(corpse.sprite,death),"Death without living snapshot keeps native pose/material and same scale");
+  var deathScaled=corpse.sprite;Paint();Check(ReferenceEquals(corpse.sprite,deathScaled),"Death fallback cannot shrink repeatedly");
   UnitsPlugin.placement=new Placement();normal.sprite=new Sprite("owner-replaced");Paint();Check(normal.sprite.name=="owner-replaced"&&Reason("identity-not-ready"),"Owner replacement suspends stale adapter");
   Reset();string manifestPath=Path.Combine(atlas,"manifest.json"),manifest=File.ReadAllText(manifestPath);
   string maskPath=Path.Combine(atlas,"page0_m.png");byte[] mask=File.ReadAllBytes(maskPath);
@@ -107,5 +138,6 @@ internal static class Program {
    Check(logger.Messages.Count==Diagnostics.MaxRecords+1,"Trace cap emits one warning, no unbounded output");
   }
   Console.WriteLine("ALL ICON BEARER STARTUP CHECKS PASSED: "+assertions+" assertions; real entry point, adapter, entire atlas loader and renderer assignment. Native hook and Unity hosting are doubles.");
+  return 0;
  }
 }

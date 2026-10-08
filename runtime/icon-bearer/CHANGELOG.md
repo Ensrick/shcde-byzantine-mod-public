@@ -1,5 +1,20 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.3 (2026-10-07)
+
+- PROPOSED from the working controller 0.1.2, after the author's verdict:
+  "Better, they look to big in-game and the attacks are too slow."
+- Reduce the exact Icon Bearer's world sprites 15% on both axes through cached
+  geometry clones. Keep original texture pixels, team materials, UV rectangles,
+  foot pivots and native renderer position. Apply consistently to walk, idle,
+  attacks and native death/cheer poses; stock troops and UI buttons unchanged.
+- Play both complete attacks at 1.35x speed: 144/73 simulation beats instead of
+  195/98, distributed over native cut/thrust sequences. Keep recovery, facing,
+  cycle resets, default walking speed and contact damage intact.
+- Add previous-version production entry/paint RED/candidate GREEN regression;
+  expand startup/actual native cadence checks. Record missing proper melee
+  sounds as OPEN I-09; no attack audio producer added.
+
 ## 0.1.2 (2026-10-07)
 
 - INSTALLED at 18:48 Chicago from 2bd8453bd8. Both previous live versions

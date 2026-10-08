@@ -126,7 +126,8 @@ namespace ByzantineIconBearer
                     fighter(); // Reuse the native whole fighter FSM; keep carrier ID and all shared tables intact.
                     EnsureSpeed(u);
                     int state = u->r_AIState, variant = *(ushort*)((byte*)u + 0x37C);
-                    if (IconBearerRule.Fighting(state)) *(int*)((byte*)u + 0x40) = IconBearerRule.Delay(state, variant);
+                    if (IconBearerRule.Fighting(state))
+                        *(int*)((byte*)u + 0x40) = IconBearerRule.Delay(state, variant, u->r_AnimationTimer);
                     uint beat = *(uint*)((byte*)u + 0x3C);
                     if (!motion.TryGetValue(u->r_GlobalId, out Motion m) || m.State != state ||
                         (IconBearerRule.Fighting(state) && (m.Variant != variant || u->r_AnimationTimer < m.Counter)) || beat < m.LastBeat)

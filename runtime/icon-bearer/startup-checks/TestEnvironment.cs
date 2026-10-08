@@ -16,8 +16,10 @@ namespace UnityEngine {
   public override int GetHashCode()=>System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this);
  }
  public class Sprite : Object {
-  public string name; public Sprite(string n){name=n;}
-  public static Sprite Create(Texture2D texture,Rect rect,Vector2 pivot,float ppu,uint extrude,SpriteMeshType type)=>new Sprite("loaded");
+  public string name;public Texture2D texture;public Rect rect;public Vector2 pivot;public float pixelsPerUnit;
+  public Sprite(string n){name=n;texture=new Texture2D(64,128,TextureFormat.RGBA32,false);rect=new Rect(0,0,64,128);pivot=new Vector2(32,0);pixelsPerUnit=100;}
+  public static Sprite Create(Texture2D texture,Rect rect,Vector2 pivot,float ppu,uint extrude,SpriteMeshType type)=>new Sprite("loaded") {
+   texture=texture,rect=rect,pivot=new Vector2(pivot.x*rect.width,pivot.y*rect.height),pixelsPerUnit=ppu };
  }
  public class Material : Object {
   public string name;public readonly Dictionary<string,Object> Textures=new Dictionary<string,Object>();
@@ -35,8 +37,8 @@ namespace UnityEngine {
   }
  }
  public enum TextureFormat { RGBA32 }public enum FilterMode {Point}public enum TextureWrapMode {Clamp}public enum SpriteMeshType {FullRect}
- public struct Rect { public Rect(int x,int y,int w,int h){} }
- public struct Vector2 { public Vector2(float x,float y){} }
+ public struct Rect { public float x,y,width,height;public Rect(float x,float y,float w,float h){this.x=x;this.y=y;width=w;height=h;} }
+ public struct Vector2 { public float x,y;public Vector2(float x,float y){this.x=x;this.y=y;} }
  public static class SystemInfo { public static int maxTextureSize=8192; }
  public class SpriteRenderer : Object { public Sprite sprite; public Material sharedMaterial; }
  public class MonoBehaviour : Object {}

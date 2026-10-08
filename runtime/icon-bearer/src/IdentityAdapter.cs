@@ -81,10 +81,10 @@ namespace ByzantineIconBearer
             foreach (DictionaryEntry e in bindings)
             {
                 var renderer = e.Key as SpriteRenderer; object b = e.Value;
-                if (renderer == null || (int)file.GetValue(b) != IconBearerRule.Gm || (bool)cheer.GetValue(b)) continue;
+                if (renderer == null || (int)file.GetValue(b) != IconBearerRule.Gm) continue;
                 int id = (int)unitId.GetValue(b);
                 if (!Exact(id, out int global)) continue;
-                yield return new Paint(renderer, id, global, (int)image.GetValue(b) - 1, (int)chop.GetValue(b), (bool)alt.GetValue(b));
+                yield return new Paint(renderer, id, global, (int)image.GetValue(b) - 1, (int)chop.GetValue(b), (bool)alt.GetValue(b), (bool)cheer.GetValue(b));
             }
         }
         internal bool ExistingFrame(int slot, bool isAlternate, out Sprite s, out Material[] m)
@@ -112,9 +112,9 @@ namespace ByzantineIconBearer
         {
             internal readonly SpriteRenderer Renderer;
             internal readonly int Unit, Global, Slot, Chop;
-            internal readonly bool Alternate;
-            internal Paint(SpriteRenderer r, int u, int g, int s, int c, bool a)
-            { Renderer = r; Unit = u; Global = g; Slot = s; Chop = c; Alternate = a; }
+            internal readonly bool Alternate, Cheer;
+            internal Paint(SpriteRenderer r, int u, int g, int s, int c, bool a, bool cheer)
+            { Renderer = r; Unit = u; Global = g; Slot = s; Chop = c; Alternate = a; Cheer = cheer; }
         }
     }
 }

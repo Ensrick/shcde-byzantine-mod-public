@@ -73,7 +73,7 @@ internal static unsafe class Program {
      "melee targeting is enabled only on exact Icon Bearer, without changing ordinary Healer");
     stock->r_AIState=7;Call(2);Need(scans==1,"untagged stock Healer still scans patients through actual original trampoline");
     u->r_AIState=106;u->r_AnimationTimer=0;Marshal.WriteInt16((IntPtr)u,0x37C,0);Call(1);
-    Need(u->r_AnimationFrame==225&&Marshal.ReadInt32((IntPtr)u,0x40)==12,"native horizontal sword attack executes with approved cut cadence");
+    Need(u->r_AnimationFrame==225&&Marshal.ReadInt32((IntPtr)u,0x40)==8,"native horizontal sword attack executes with accelerated cut cadence");
     Need(u->r_UnitChimp==eChimps.CHIMP_TYPE_BEDOUIN_HEALER&&u->r_GlobalId==101,"fighter dispatch preserves carrier and exact save identity");
     // Actual common melee acquisition: minimal same-tile enemy fixture. Only map querying,
     // facing/bookkeeping and final damage dispatch are stubbed; acquisition/state entry are real.
@@ -99,7 +99,16 @@ internal static unsafe class Program {
     }
     for(short f=0;f<8;f++) {u->r_Direction=f;Call(1);Need(u->r_AnimationFrame==(uint)(225+f),"native attack faces direction "+f);}
     Marshal.WriteInt16((IntPtr)u,0x37C,1);Call(1);
-    Need(u->r_AnimationFrame==320+1+7&&Marshal.ReadInt32((IntPtr)u,0x40)==6,"native thrust executes with approved thrust cadence");
+    Need(u->r_AnimationFrame==320+1+7&&Marshal.ReadInt32((IntPtr)u,0x40)==4,"native thrust executes with accelerated thrust cadence");
+    foreach(var spec in new[]{(106,0,15,144),(106,1,14,73),(107,0,15,144)}) {
+     int total=0;
+     for(uint phase=0;phase<spec.Item3;phase++) {
+      u->r_AIState=(ushort)spec.Item1;Marshal.WriteInt16((IntPtr)u,0x37C,(short)spec.Item2);u->r_AnimationTimer=phase;Call(1);
+      total+=Marshal.ReadInt32((IntPtr)u,0x40)+1;
+     }
+     Need(total==spec.Item4,"actual native troop/building sequence total interval " + spec.Item1+"/"+spec.Item2+" = "+total);
+    }
+    u->r_AIState=106;Marshal.WriteInt16((IntPtr)u,0x37C,1);
     // Native sequence's terminator toggles attacks and resets its counter. The real code owns that transition.
     int terminal=0;while(Marshal.ReadByte(module+0x32F050+terminal)!=0&&terminal<30)terminal++;
     Need(terminal>1&&terminal<30,"audited thrust sequence has bounded terminator");

@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.2")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.3")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -18,6 +18,7 @@ namespace ByzantineIconBearer
         private static IdentityAdapter identity;
         private static IconBearerController controller;
         private static AttackArt attacks;
+        private static SpriteScale scaledSprites;
         private static int retries;
         private static bool warned;
         private static IntPtr module;
@@ -31,7 +32,7 @@ namespace ByzantineIconBearer
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
             diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));
-            diagnostics.Event("awake", "version=0.1.2 movementTracing=" + tracing);
+            diagnostics.Event("awake", "version=0.1.3 movementTracing=" + tracing);
             if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value)
             { diagnostics.Event("disabled", "reason=config"); return; }
             diagnostics.Event("library-subscribed");
@@ -70,6 +71,8 @@ namespace ByzantineIconBearer
             {
                 controller = new IconBearerController(log, identity);
                 controller.Install(module, image); image = null;
+                scaledSprites = new SpriteScale();
+                diagnostics.Event("presentation", "scale=0.85 attackRate=1.35 cutUpdates=144 thrustUpdates=73 audio=unresolved");
                 diagnostics.Event("controller-ready", "nativeHook=true");
             }
             catch { controller?.Dispose(); controller = null; attacks.Dispose(); attacks = null; throw; }
@@ -85,7 +88,13 @@ namespace ByzantineIconBearer
             foreach (var p in identity.Paints())
             {
                 bindings++;
-                if (!controller.Snapshot(p.Unit, p.Global, out var motion)) continue;
+                if (p.Cheer || !controller.Snapshot(p.Unit, p.Global, out var motion))
+                {
+                    // Native cheer, deaths and other unmapped actions retain their
+                    // selected art/materials; apply the same exact-unit size only.
+                    p.Renderer.sprite = scaledSprites.Frame(p.Renderer.sprite);
+                    continue;
+                }
                 snapshots++;
                 Sprite s = null; Material[] material = null;
                 int selected = -1; string bank = "unmapped";
@@ -109,9 +118,12 @@ namespace ByzantineIconBearer
                     identity.ExistingFrame(selected, false, out s, out material);
                 }
                 if (s == null || material == null || material.Length == 0)
-                { diagnostics.Route("frame-unavailable-bank-" + bank + "-slot-" + selected); continue; }
+                {
+                    p.Renderer.sprite = scaledSprites.Frame(p.Renderer.sprite);
+                    diagnostics.Route("frame-unavailable-bank-" + bank + "-slot-" + selected); continue;
+                }
                 // Keep native renderer position, player tint, sorting, fading and property block.
-                p.Renderer.sprite = s;
+                p.Renderer.sprite = scaledSprites.Frame(s);
                 p.Renderer.sharedMaterial = material[Math.Min(material.Length - 1, p.Chop > 0 ? Math.Min(6, p.Chop / 4) : 0)];
                 painted++;
                 diagnostics.Paint(p.Unit, p.Global, motion.State, motion.LastBeat, motion.Speed, carrier, crossbow,

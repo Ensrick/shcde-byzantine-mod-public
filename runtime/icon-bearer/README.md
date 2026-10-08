@@ -15,6 +15,14 @@ loader and startup now run in the game's embedded Mono in an isolated offline
 fixture; the current [receipt](installed.json) controls deployment state.
 That test does not establish in-game acceptance.
 
+Author's next live verdict on 0.1.2: "Better"; he now requests a 15% smaller
+unit and 35% faster attack animations, and reports missing proper melee sounds.
+Version 0.1.3 implements only that presentation tuning. I-07/I-08 track the new
+size/timing review; I-09 keeps melee audio open. See
+[the tuning review](TUNING_2026-10-07.md). Earlier activation failures remain in
+the historical incident; the latest verdict is partial progress, not a claim
+that every unit requirement passed.
+
 This separate add-on preserves the installed `ByzantineUnits` DLL, saves, voices,
 armor/support aura and existing art. It reads exact identities from that owner's
 `UnitPlacement.TryReadTag` and reads its loaded sprites. Only the key
@@ -62,10 +70,19 @@ eight frozen-mesh facings each. It preserves the R96 material albedo and full
 strength team mask; no painted sprite recoloring or new AI art.
 
 Private atlas `IconBearerAttacks/body_bedouin_healer`: thrust slots 0–511,
-cut slots 512–1023. Native cut delay 12 and thrust delay 6 approximately match
-the approved 4.8 s and 2.4 s actions. Native variant change/counter wrap resets
-the visual clock. Native renderer tint, positioning, sorting, fading and
-chopped-feet material selection remain intact.
+cut slots 512-1023. In 0.1.3, playback is 1.35x the 0.1.2 rate: cut 195 to 144
+native beats, thrust 98 to 73 (40 Hz; rounding within one beat). Fractional
+intervals are distributed over the audited 15-entry cut and 14-entry thrust
+sequences. Both troop and building action clocks include recovery; native
+variant change/counter wrap resets the visual clock. This visual timing change
+does not increase the separately processed contact damage.
+
+Exact-tagged world renderers use cached clones of the selected sprite at
+85% width and height, including native death/cheer/fallback poses. Clones change
+only pixels-per-world-unit; the texture bytes, atlas rectangle, foot pivot,
+materials, team masks, native renderer transforms and position remain intact.
+Original owner sprites and attack atlas pixels stay read-only; this is neither
+a rerender nor sprite recoloring. Recruitment/editor buttons are unchanged.
 
 Use headless Blender with the repository runner, setting
 `ICON_BEARER_ATTACK=thrust` or `cut`, one process per bank:

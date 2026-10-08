@@ -7,13 +7,23 @@ namespace ByzantineIconBearer
     {
         internal const int Carrier = 79, Gm = 209, NativeCarrierSpeed = 1;
         internal const int CutFrames = 64, ThrustFrames = 64;
-        internal const int CutUpdates = 195, ThrustUpdates = 98;
+        // 1.35x playback, rounded to the native 40-Hz simulation clock.
+        // Cut has 15 nonzero native sequence entries; thrust has 14.
+        internal const int CutUpdates = 144, ThrustUpdates = 73;
         internal static int DefaultSpeed(int liveCarrier, int liveCrossbow) =>
             Math.Max(0, Math.Min(6, liveCarrier + liveCrossbow - NativeCarrierSpeed));
         internal static bool Runs(int speed, int liveCrossbow) => speed < liveCrossbow;
         internal static bool Moves(int state) => state == 101 || state == 105 || state == 122 || state == 124 || state == 125;
         internal static bool Fighting(int state) => state == 106 || state == 107;
-        internal static int Delay(int state, int variant) => state == 107 || variant == 0 ? 12 : 6;
+        internal static int Delay(int state, int variant, uint counter)
+        {
+            bool cut = state == 107 || variant == 0;
+            int count = cut ? 15 : 14, updates = cut ? CutUpdates : ThrustUpdates;
+            int phase = (int)Math.Min(counter, (uint)(count - 1));
+            // Countdown zero also consumes a beat. Distribute fractional intervals
+            // across the whole sequence instead of speeding each attack differently.
+            return (phase + 1) * updates / count - phase * updates / count - 1;
+        }
         internal static int CombatPhase(long elapsed, int state, int variant) =>
             (int)Math.Min(63, Math.Max(0, elapsed) * 64 / (state == 107 || variant == 0 ? CutUpdates : ThrustUpdates));
         internal static int TravelSlot(int nativeSlot, int speed, int crossbow, int facing)
