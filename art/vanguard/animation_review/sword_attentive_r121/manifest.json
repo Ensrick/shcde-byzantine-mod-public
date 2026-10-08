@@ -1,0 +1,512 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\vanguard_sword_attentive_r121.blend",
+  "sha256": "97dc8e88dfc331579bfc055e2a94ce2164922ad3a3e3a9ac6cdc8cd1b45afc5f",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R121_Sword_Shield_Attentive_Idle",
+  "frames": [
+    1,
+    157
+  ],
+  "source_fps": 24,
+  "preview_fps": 12,
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-r108\\vanguard_attentive_javelin3_r108.blend",
+  "source_sha256": "7021fcdb70b58d880fc1a9786cd9dda29f774b7c75f6aa7ca753b87c7fa37fa2",
+  "source_action": "Vanguard_R108_Attentive_Javelin_Idle",
+  "carry_source": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-walk-r90\\vanguard_walk_r90.blend",
+  "carry_source_sha256": "2cac4251c9b721ff5b3c0b2d2e6630defc28c939473f43550f6fe5eead5c600d",
+  "carry_action": "Vanguard_R90_Approved_Elbow_Down_Walk",
+  "carry_frame": 1,
+  "allowed_pose_bones": [
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "VANGUARD_R55_ARM_R_Twist"
+  ],
+  "allowed_changed_paths": [
+    "pose.bones[\"VANGUARD_R55_ARM_R_Twist\"].location",
+    "pose.bones[\"VANGUARD_R55_ARM_R_Twist\"].rotation_quaternion",
+    "pose.bones[\"VANGUARD_R55_ARM_R_Twist\"].scale",
+    "pose.bones[\"clavicle_r\"].location",
+    "pose.bones[\"clavicle_r\"].rotation_quaternion",
+    "pose.bones[\"clavicle_r\"].scale",
+    "pose.bones[\"hand_r\"].location",
+    "pose.bones[\"hand_r\"].rotation_quaternion",
+    "pose.bones[\"hand_r\"].scale",
+    "pose.bones[\"lowerarm_r\"].location",
+    "pose.bones[\"lowerarm_r\"].rotation_quaternion",
+    "pose.bones[\"lowerarm_r\"].scale",
+    "pose.bones[\"upperarm_r\"].location",
+    "pose.bones[\"upperarm_r\"].rotation_quaternion",
+    "pose.bones[\"upperarm_r\"].scale"
+  ],
+  "carry_local_bases": {
+    "clavicle_r": [
+      [
+        0.9871246814727783,
+        0.07400694489479065,
+        0.14180196821689606,
+        8.940696716308594e-08
+      ],
+      [
+        -0.08225901424884796,
+        0.9951880574226379,
+        0.053236737847328186,
+        2.2351741790771484e-08
+      ],
+      [
+        -0.13717974722385406,
+        -0.06421578675508499,
+        0.9884624481201172,
+        1.1920928955078125e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "upperarm_r": [
+      [
+        0.9546077251434326,
+        0.19583460688591003,
+        -0.22443942725658417,
+        3.5762786865234375e-07
+      ],
+      [
+        -0.18300780653953552,
+        0.9801066517829895,
+        0.07680536061525345,
+        -8.344650268554688e-07
+      ],
+      [
+        0.23501582443714142,
+        -0.03224483132362366,
+        0.9714561700820923,
+        -8.940696716308594e-08
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "lowerarm_r": [
+      [
+        0.973967432975769,
+        -0.0929495096206665,
+        0.20675553381443024,
+        0.0
+      ],
+      [
+        -0.034809138625860214,
+        0.8399296998977661,
+        0.5415773987770081,
+        -1.1920928955078125e-07
+      ],
+      [
+        -0.2239995002746582,
+        -0.5346754193305969,
+        0.8148291110992432,
+        -1.7881393432617188e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "hand_r": [
+      [
+        0.9944190382957458,
+        0.10281527787446976,
+        0.02366536855697632,
+        -5.960464477539063e-08
+      ],
+      [
+        -0.07266507297754288,
+        0.5048233270645142,
+        0.8601590991020203,
+        1.1920928955078125e-07
+      ],
+      [
+        0.07649063318967819,
+        -0.8570781350135803,
+        0.5094769597053528,
+        1.1920928955078125e-07
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "VANGUARD_R55_ARM_R_Twist": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "fingers": {
+    "index_01_l": [
+      1.0,
+      0.0,
+      -2.2351740014414645e-08,
+      2.2351736461700966e-08
+    ],
+    "index_02_l": [
+      1.0,
+      -4.4703494239684005e-08,
+      2.980232949312267e-08,
+      -2.2351745343485163e-08
+    ],
+    "index_03_l": [
+      1.0,
+      3.7252920748187535e-09,
+      -7.450581485102248e-09,
+      2.9802318834981634e-08
+    ],
+    "index_04_leaf_l": [
+      1.0,
+      -3.7252894102834944e-09,
+      0.0,
+      1.4901159417490817e-08
+    ],
+    "middle_01_l": [
+      1.0,
+      -7.450581485102248e-09,
+      -1.4901161193847656e-08,
+      1.4901160305669237e-08
+    ],
+    "middle_02_l": [
+      1.0,
+      -1.4901161193847656e-08,
+      0.0,
+      8.881784197001252e-16
+    ],
+    "middle_03_l": [
+      1.0,
+      -2.2351741790771484e-08,
+      -1.4901161193847656e-08,
+      -1.4901161193847656e-08
+    ],
+    "middle_04_leaf_l": [
+      1.0,
+      0.0,
+      7.450582373280668e-09,
+      2.9802322387695312e-08
+    ],
+    "pinky_01_l": [
+      1.0,
+      -1.862645149230957e-08,
+      -2.9802322387695312e-08,
+      1.862645149230957e-08
+    ],
+    "pinky_02_l": [
+      1.0,
+      7.4505797087454084e-09,
+      2.2351736461700966e-08,
+      -5.215405352032576e-08
+    ],
+    "pinky_03_l": [
+      1.0,
+      -1.1175872671742582e-08,
+      1.4901164746561335e-08,
+      -1.4901164746561335e-08
+    ],
+    "pinky_04_leaf_l": [
+      1.0,
+      0.0,
+      1.4901160305669237e-08,
+      1.4901161193847656e-08
+    ],
+    "ring_01_l": [
+      1.0,
+      0.0,
+      -7.450580596923828e-09,
+      2.9802322387695312e-08
+    ],
+    "ring_02_l": [
+      1.0,
+      -7.450580596923828e-09,
+      -1.4901158529312397e-08,
+      7.450580596923828e-09
+    ],
+    "ring_03_l": [
+      1.0,
+      -1.1175871783564162e-08,
+      0.0,
+      4.470348713425665e-08
+    ],
+    "ring_04_leaf_l": [
+      1.0,
+      -7.450580596923828e-09,
+      0.0,
+      0.0
+    ],
+    "thumb_01_l": [
+      1.0,
+      -3.725290298461914e-08,
+      -2.60770320892334e-08,
+      -1.862645149230957e-08
+    ],
+    "thumb_02_l": [
+      1.0,
+      2.980232594040899e-08,
+      9.313225746154785e-09,
+      -3.725290298461914e-09
+    ],
+    "thumb_03_l": [
+      1.0,
+      3.552713678800501e-15,
+      -7.450578820566989e-09,
+      3.7252896323280993e-09
+    ],
+    "thumb_04_leaf_l": [
+      1.0,
+      -3.725290298461914e-09,
+      -7.450580596923828e-09,
+      -2.2351741790771484e-08
+    ],
+    "index_01_r": [
+      1.0,
+      2.2351743567128324e-08,
+      -1.1920930376163597e-07,
+      -1.4901162970204496e-08
+    ],
+    "index_02_r": [
+      1.0,
+      -8.881784197001252e-16,
+      7.4505797087454084e-09,
+      2.2351741790771484e-08
+    ],
+    "index_03_r": [
+      1.0,
+      1.4901162970204496e-08,
+      -1.4901159417490817e-08,
+      -1.4901161193847656e-08
+    ],
+    "index_04_leaf_r": [
+      1.0,
+      7.450580596923828e-09,
+      -3.725293851175593e-09,
+      -1.4901161193847656e-08
+    ],
+    "middle_01_r": [
+      1.0,
+      -7.450580596923828e-09,
+      -7.4505820180093e-08,
+      -2.6077035641947077e-08
+    ],
+    "middle_02_r": [
+      1.0,
+      7.4505797087454084e-09,
+      7.4505797087454084e-09,
+      -7.450580596923828e-09
+    ],
+    "middle_03_r": [
+      1.0,
+      2.2351740014414645e-08,
+      -4.470348358154297e-08,
+      -1.7763568394002505e-15
+    ],
+    "middle_04_leaf_r": [
+      1.0,
+      -7.450580596923828e-09,
+      2.607702853651972e-08,
+      1.4901161193847656e-08
+    ],
+    "pinky_01_r": [
+      1.0,
+      2.2351743567128324e-08,
+      -1.1175872316471214e-07,
+      -1.4901164746561335e-08
+    ],
+    "pinky_02_r": [
+      1.0,
+      -7.450582373280668e-09,
+      -1.862644971595273e-08,
+      -7.4505734914964705e-09
+    ],
+    "pinky_03_r": [
+      1.0,
+      2.2351738238057806e-08,
+      -1.8626458597736928e-08,
+      -7.450583261459087e-09
+    ],
+    "pinky_04_leaf_r": [
+      1.0,
+      1.4901164746561335e-08,
+      -7.450577044210149e-09,
+      1.4901162970204496e-08
+    ],
+    "ring_01_r": [
+      1.0,
+      -8.881784197001252e-16,
+      -8.940698137394065e-08,
+      -2.980232949312267e-08
+    ],
+    "ring_02_r": [
+      1.0,
+      2.2351740014414645e-08,
+      0.0,
+      -7.450580596923828e-09
+    ],
+    "ring_03_r": [
+      1.0,
+      -7.450580596923828e-09,
+      0.0,
+      7.450578820566989e-09
+    ],
+    "ring_04_leaf_r": [
+      1.0,
+      7.450580596923828e-09,
+      -3.7252867457482353e-09,
+      -1.4901161193847656e-08
+    ],
+    "thumb_01_r": [
+      1.0,
+      -8.568169107547874e-08,
+      -7.078052988163108e-08,
+      -2.980232594040899e-08
+    ],
+    "thumb_02_r": [
+      1.0,
+      -1.4901161193847656e-08,
+      -3.7252894102834944e-09,
+      1.4901157641133977e-08
+    ],
+    "thumb_03_r": [
+      1.0,
+      7.450581485102248e-09,
+      -2.2351745343485163e-08,
+      -3.725290298461914e-09
+    ],
+    "thumb_04_leaf_r": [
+      1.0,
+      -3.725290742551124e-09,
+      2.0489096641540527e-08,
+      0.0
+    ]
+  },
+  "sword_mount": {
+    "parent_bone": "hand_r",
+    "basis": [
+      [
+        -0.2009314000606537,
+        0.978151261806488,
+        -0.05334994196891785,
+        -0.024495244026184082
+      ],
+      [
+        -0.9330629706382751,
+        -0.17451369762420654,
+        0.314543753862381,
+        0.04106391966342926
+      ],
+      [
+        0.2983610928058624,
+        0.11298060417175293,
+        0.9477423429489136,
+        0.0007626786828041077
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "parent_inverse": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "visibility_changes": [
+    {
+      "object": "Vanguard_Sword",
+      "before": true,
+      "after": false
+    },
+    {
+      "object": "Vanguard_Javelin_Throw",
+      "before": false,
+      "after": true
+    },
+    {
+      "object": "Vanguard_Javelin_Left_B",
+      "before": false,
+      "after": true
+    },
+    {
+      "object": "Vanguard_Javelin_Left_C",
+      "before": false,
+      "after": true
+    },
+    {
+      "object": "Vanguard_Sword_Sheathed",
+      "before": false,
+      "after": true
+    }
+  ],
+  "status": "PROPOSED complete current sword/shield attentive idle; saved preservation/grip/contact/loop and complete three-view material review passed",
+  "author_review": "pending",
+  "installed_in_game": false,
+  "native_export_migration_done": false,
+  "scope": "R108 slow complete full-body idle and shield arm preserved. R90 frame1 approved full right carry chain and sword mount; sword-kit visibility replaces javelins. No original fingers, anatomy, mesh/weights, materials, cloth or left-arm changes. Current no-javelin selected/attentive role; not combat guard.",
+  "checks": "saved_checks.json",
+  "media_review": "media_review.json",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\review\\vanguard_sword_attentive_idle_front_quarter_r121.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\review\\vanguard_sword_attentive_idle_sword_side_r121.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\review\\vanguard_sword_attentive_idle_rear_quarter_r121.gif"
+  ]
+}

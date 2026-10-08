@@ -78,3 +78,7 @@ These approvals concern displayed motion on the revised armor/helmet, not the le
 | Victory (R118) | PROPOSED - rejected shield | animation_review/victory_shield_r119/r118_verdict.json | Author: "No good, his shield is upside down, the right arm is fine" (2026-10-08) | Right arm/sword motion separately 3D-approved. Failed scene/media frozen; whole action rejected. |
 
 | Victory shield correction (R119) | 3D-APPROVED | animation_review/victory_facings_r120/r119_approval.json; exact scene hash, review commit0bb8bc0a | Author: "Ok, good, next?" (2026-10-08) | Corrected full celebration on sword/shield kit approved. Native migration, idle transition, eight-facing export and game Cheer routing/QA remain open. |
+
+| Celebration native-camera facing check (R120) | RENDERED | animation_review/sword_attentive_r121/r120_approval.json; review commit 81995c0b | Author: "Good, next?" (2026-10-08) | Complete offline eight-facing sprite-size preview approved; exact R119 motion retained. Native migration, masks/atlas, idle transition and game Cheer routing/QA remain open. |
+
+| Attentive sword/shield idle (R121) | PROPOSED | animation_review/sword_attentive_r121/manifest.json | Author verdict pending | Complete R108 slow body/head/left-arm motion plus approved R90 whole right carry chain and sword grip. Original fists/assets exact; 313 half-frame checks and complete three-view material review. No export/install. |

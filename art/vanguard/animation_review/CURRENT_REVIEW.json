@@ -3904,7 +3904,7 @@
     "sha256": "faced2e90051e5d6a8a334a9639962fa38fb158820732a7bf6fbe852fa68795d",
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R118_Actual_Hoplite_Celebration",
-    "status": "PROPOSED complete eight-facing sprite-size diagnostic; R119 source3D-approved",
+    "status": "RENDERED; author-approved complete offline eight-facing celebration preview; native/export/game gaps open",
     "preview": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-facings-r120\\review\\vanguard_celebration_all_eight_r120.gif",
     "frames": [
       1,
@@ -3918,7 +3918,31 @@
     "media_review": "victory_facings_r120/media_review.json",
     "installed_in_game": false,
     "native_export_migration_done": false,
-    "author_review": "pending facing diagnostic; source approved",
-    "manifest": "victory_facings_r120/manifest.json"
+    "author_review": "Good, next?",
+    "manifest": "victory_facings_r120/manifest.json",
+    "approval": "sword_attentive_r121/r120_approval.json"
+  },
+  "sword_attentive_r121": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\vanguard_sword_attentive_r121.blend",
+    "sha256": "97dc8e88dfc331579bfc055e2a94ce2164922ad3a3e3a9ac6cdc8cd1b45afc5f",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R121_Sword_Shield_Attentive_Idle",
+    "frames": [
+      1,
+      157
+    ],
+    "status": "PROPOSED complete current sword/shield attentive idle; saved preservation/grip/contact/loop and complete three-view material review passed",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\review\\vanguard_sword_attentive_idle_front_quarter_r121.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\review\\vanguard_sword_attentive_idle_sword_side_r121.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-sword-attentive-r121\\review\\vanguard_sword_attentive_idle_rear_quarter_r121.gif"
+    ],
+    "manifest": "sword_attentive_r121/manifest.json",
+    "checks": "sword_attentive_r121/saved_checks.json",
+    "media_review": "sword_attentive_r121/media_review.json",
+    "role": "Selected/attentive idle with no javelins; combat guard remains separate."
   }
 }
