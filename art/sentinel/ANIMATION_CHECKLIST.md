@@ -78,3 +78,6 @@ R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dens
 
 
 2026-10-07 R73: author live firing snap/front-only idle reported on actual 0.1.53/R70. Previous R27/R31/R38/R39 source approvals retained. Complete current-look level recovery and all-eight-direction idle bank preview await author verdict; no new installation. See review/shooting_recovery_r73/README.md.
+
+
+2026-10-07 R74: R73 preview rejected for idle speed and sweeping return. R74 complete relaxed-entry level shot and eight-direction idle at original eight-second source pace pending author verdict. Historical R27/R31/R38/R39 approvals retained; no corrected integration installed.

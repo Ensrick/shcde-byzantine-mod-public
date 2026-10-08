@@ -1165,3 +1165,6 @@ Sentinel correction, author 2026-10-07: smooth step into/out of the shooting sta
 ### Hoplite R31 lower working hold (2026-10-07)
 
 Author corrected R30 high LH grip, excessive axial slide and high tool start/extra lean. R31 proposes separate lower start and buried finish, with LH at the measured wooden-shaft midpoint and only0.268micrometres endpoint difference. Start blade is19.46cm lower, both retain source torso inclination28.91degrees; hip support12cm then22cm and preloaded knees are explicit tradeoffs. Original source palms/radial/full RH grasp/fingers/assets/rest/lengths/feet/shield and original arm/knee caps pass independent saved-pair checks; all four scoped distal equipment pairs clear in both poses. Eight actual production-look views inspected. Starting RH is farther forward and LH wrist margin only0.0504degrees; author static verdict and all interpolation/arm-dominant motion/full dig/fill remain open. Historical p14 approval unchanged, U-HOP-02 open, B4 unchanged. Packet: art/hoplite/review/dig_pose_r31/manifest.json.
+
+
+Sentinel author correction 2026-10-07: idle should not hyperventilate; step back into idle naturally without sweeping the legs. R73 preview rejected, prior approvals remain separate.

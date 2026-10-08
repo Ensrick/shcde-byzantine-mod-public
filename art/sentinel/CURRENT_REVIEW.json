@@ -1094,7 +1094,7 @@
     "action": "Sentinel_Rear_Foot_Bow_R27",
     "work_commit": "3140c76"
   },
-  "next_review": "R73 complete level firing entry/recovery and eight-facing idle bank; source verdict before complete export.",
+  "next_review": "R74 original-paced idle and lifting/planted shooting return; previous R73 rejected. Author verdict pending.",
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
     "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
@@ -1620,7 +1620,7 @@
     ],
     "scope": "One axe-swing family; two unit-specific deaths, melee and arrow. Fire death is shared. No stab or ladder fall in this unit review queue. Bloodless disease-death attribution unconfirmed."
   },
-  "active_candidate_preview": "D:/CodexArtReviews/sentinel_shooting_recovery_r73/shot_complete_40fps.gif",
+  "active_candidate_preview": "D:/CodexArtReviews/sentinel_planted_recovery_r74/shot_complete_40fps.gif",
   "author_work_state": {
     "date": "2026-10-05",
     "status": "resumed_by_claude_r51_proposed",
@@ -2220,7 +2220,7 @@
     "staging_receipt": "game_ready_r72/staging_receipt.json"
   },
   "shooting_recovery_r73": {
-    "state": "complete_level_preview_pending_author",
+    "state": "author_rejected_idle_speed_and_foot_sweep",
     "incident": "art/sentinel/review/shooting_recovery_r73/INCIDENT.md",
     "installed_version": "0.1.53",
     "installed_sentinel": "R70",
@@ -2235,7 +2235,7 @@
     "idle_preview": "D:/CodexArtReviews/sentinel_shooting_recovery_r73/relaxed_eight_directions.gif",
     "source_review": {
       "agent_review": "complete decoded phase sheets and before/after proof inspected",
-      "author_review": "pending",
+      "author_review": "rejected: idle sped up and return legs sweep",
       "installed": false,
       "source_level_hz": 40,
       "idle_bank_preview_hz": 10,
@@ -2252,5 +2252,14 @@
       "dll_sha256": "ed50256e9af18923bacc5bc64a9b42744b7f679f80c1556b678382260d6db503",
       "scope_check_baseline": "Preserved failed 0.1.53; future integration must rebase latest runtime"
     }
+  },
+  "planted_recovery_r74": {
+    "state": "complete_source_preview_pending_author",
+    "incident": "review/planted_recovery_r74/incident.json",
+    "installed": false,
+    "author_review": "pending",
+    "preview": "D:/CodexArtReviews/sentinel_planted_recovery_r74/shot_complete_40fps.gif",
+    "idle_preview": "D:/CodexArtReviews/sentinel_planted_recovery_r74/relaxed_eight_directions_8seconds.gif",
+    "checks": "review/planted_recovery_r74/regression.json"
   }
 }

@@ -1,0 +1,32 @@
+{
+  "baseline_red": {
+    "idle_preview_s": 1.6,
+    "protected_source_s": 8,
+    "compression_ratio": 5,
+    "feet": {
+      "right_rise_m": 0.04519779235124588,
+      "right_landing_phase": 68,
+      "left_drift_before_right_landing_m": 0.03382042241862904
+    },
+    "step_guard": false
+  },
+  "candidate": {
+    "idle_s": 8,
+    "phase_count": 64,
+    "feet": {
+      "right_rise_m": 0.08467110991477966,
+      "right_landing_phase": 65,
+      "left_drift_before_right_landing_m": 3.821472441522297e-06
+    },
+    "step_guard": true,
+    "post_release_boot_samples": 24,
+    "minimum_boot_sole_z_m": 0.00013649137690663338,
+    "one_foot_planted_every_sample": true,
+    "equipped_arm_body_samples": 69,
+    "sampled_arm_body_crossings": 0,
+    "protected_r73_unchanged": true,
+    "unrequested_local_joint_error": 6.392947398126125e-07,
+    "arrow_absent_after_native_event": true
+  },
+  "limitations": "Action-specific foot-lift/support/cadence guard using actual sampled data, not dynamic balance or naturalness certification; author source verdict pending. No runtime clock or Unity hooks exercised."
+}

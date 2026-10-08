@@ -267,3 +267,6 @@ A digit helper that selects only three named finger joints can omit weighted ter
 
 
 Sentinel R73 integration lesson (2026-10-07): native Archer idle slots do not encode facing; a complete native-slot atlas can still contain only front-facing idles. Check eight output directions and repaint on held images. A source recovery endpoint must match the actually installed idle, not merely its own first pose. Follow native repeated/held firing table entries, retain the native projectile event, and inspect every dense recovery sample with current equipment. In this scoped candidate, two left-arm/body triangles were caught only in the full lowering audit and corrected before source review. These checks do not establish corrected live acceptance.
+
+
+Sentinel R74 preview lesson (2026-10-07): an eight-direction bank displayed sequentially at arbitrary phase duration can speed up the source despite correct direction coverage. Compare encoded duration against the approved source, not merely the requested phase count. Endpoint/arm-contact checks also missed a return that interpolated both ground contacts at once. Record support order and actual weighted boot soles through the complete return, with visible knee lift/landing; those checks remain separate from author naturalness approval.
