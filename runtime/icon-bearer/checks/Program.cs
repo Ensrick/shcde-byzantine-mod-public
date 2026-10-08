@@ -169,8 +169,8 @@ internal static unsafe class Program {
      if(step.State!=106)throw new Exception("Unrelated idle in continuous combat at tick "+tick);
      if(step.Variant!=lastVariant) {Need(tick-cycleStart==(lastVariant==0?IconBearerRule.CutUpdates:IconBearerRule.ThrustUpdates),"complete action chains at native cycle boundary "+tick);cycles++;cycleStart=tick;}
      if(step.Variant!=lastVariant)Console.WriteLine("CYCLE tick="+tick+" variant="+step.Variant+" timer="+u->r_AnimationTimer+" phase="+phase+" start="+step.Started);
-     int terminal=IconBearerRule.CombatPhase(10000,step.State,step.Variant);
-     hold=phase==terminal&&lastPhase==phase&&step.Variant==lastVariant?hold+1:0;
+     int activeTerminal=IconBearerRule.CombatPhase(10000,step.State,step.Variant);
+     hold=phase==activeTerminal&&lastPhase==phase&&step.Variant==lastVariant?hold+1:0;
      maxHold=Math.Max(maxHold,hold);lastPhase=phase;lastVariant=step.Variant;
     }
     Need(cycles>=6&&maxHold<=3,"at least six complete attacks alternate with no unrelated idle or prolonged terminal hold");

@@ -130,6 +130,12 @@ The installer backs up that owned folder and receipt, verifies every new owned
 hash plus protected-file fingerprints, and refuses a running game. Missing
 melee sound I-09/U-ICO-09 remains **OPEN**. No issue is closed on build results.
 
+The first committed-export installation attempt from `ffe27305c4` refused a
+CS0136 local-name collision in the strengthened terminal-hold **test fixture**,
+before any game files were changed. Rename that local to `activeTerminal` and
+rerun the complete installer gates; the production controller is unchanged by
+this fixture repair. The rejected install log remains ignored/local.
+
 Author's checks on the corrected installation:
 
 1. Select an Icon Bearer and right-click an enemy. Verify attack cursor, approach
