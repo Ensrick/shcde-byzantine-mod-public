@@ -1,0 +1,39 @@
+{
+  "sha256": "c03646049764549b2445d56b8b59a5442d59693e5e7b2c222e2e26c9f3c33dfb",
+  "state": "PROPOSED",
+  "author_review": "pending",
+  "views": {
+    "front_quarter": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count1-r113\\review\\vanguard_javelin1_throw_front_quarter_r113.gif",
+        "sha256": "221db0b0f7f74eb618208004d64b51f64dc3f018c0414ef57805222e3e1804c8"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count1-r113\\review\\all_phases_front_quarter_1.jpg",
+        "sha256": "d05d2097ab5d6a2e84ee2cda6b131e953f9cc63694449736bc8ffd45bd46c8fb"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count1-r113\\review\\all_phases_front_quarter_2.jpg",
+        "sha256": "4c2d6a4d41c2b897e0ce16a7f18d99825ad8b330dbafbeaab5c43d141061b5df"
+      }
+    ],
+    "sword_side": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count1-r113\\review\\vanguard_javelin1_throw_sword_side_r113.gif",
+        "sha256": "4e33a145d3e3f65a9b5df26abaad461224198a81ea0fa37419d3e4db72bedbca"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count1-r113\\review\\all_phases_sword_side_1.jpg",
+        "sha256": "4c05bc088a2739b4b8460e528c4b3864058da9d79fb0fb7c0bd0c929825671a4"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count1-r113\\review\\all_phases_sword_side_2.jpg",
+        "sha256": "6c3a77d26430bc089ece6ea803a05f62c161e0101babb03457412b04a9f4bd54"
+      }
+    ]
+  },
+  "renderer": "Cycles CPU, production sprite lighting,512px/6samples",
+  "timing": "50 independently decoded frames at50ms each;2500ms per full clip",
+  "inspected": "Sol self-review: all100 material phases across front-quarter and throwing-arm side. One right-hand javelin before release; both spares hidden throughout; no remaining javelin after release. Shield grip, full body/arm path, appearance and recovery preserved from the approved R112/R111. No new joint, grasp or material edit.",
+  "limits": "Active body/equipment curves and source model/materials compared; original inactive action-name inventory retained, not all inactive curve values rehashed. Spare B uses an isolated action copy with only hide_render keys changed.801 exact bone/mesh matrices and actual visibility states. No new contact surfaces; inherits R111 sampled contact/grip limits. Not native ammo handoff, reload animation, gameplay or author approval."
+}
