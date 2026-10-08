@@ -43,7 +43,7 @@ internal static class Program {
   !ReferenceEquals(actual,original)&&ReferenceEquals(actual.texture,original.texture)&&
   actual.rect.x==original.rect.x&&actual.rect.y==original.rect.y&&actual.rect.width==original.rect.width&&actual.rect.height==original.rect.height&&
   Math.Abs(actual.pivot.x-original.pivot.x)<0.0001&&Math.Abs(actual.pivot.y-original.pivot.y)<0.0001&&
-  Math.Abs(original.pixelsPerUnit/actual.pixelsPerUnit-0.85)<0.00001;
+  Math.Abs(original.pixelsPerUnit/actual.pixelsPerUnit-0.95)<0.00001;
  private static void RejectLoader(string atlas,string message) {
   bool rejected=false;try{using(var art=new AttackArt(atlas)) {}}
   catch(InvalidDataException){rejected=true;}
@@ -58,7 +58,7 @@ internal static class Program {
    if(args[1]!="--presentation-regression")throw new ArgumentException("Unknown fixture mode");
    Reset();Start();var renderer=Bind(facing:3);Paint();
    bool size=SameScaled(renderer.sprite,UnitSprites.artByVariant[0].Normal[3].Sprite);
-   bool timing=IconBearerRule.CutUpdates==144&&IconBearerRule.ThrustUpdates==73;
+   bool timing=IconBearerRule.CutUpdates==108&&IconBearerRule.ThrustUpdates==64;
    Console.WriteLine(size?"PRESENTATION_SIZE_PASS":"EXPECTED_PREVIOUS_SIZE: production Paint retains original full-size sprite.");
    Console.WriteLine(timing?"PRESENTATION_TIMING_PASS":"EXPECTED_PREVIOUS_TIMING: production attack clocks remain 195/98 updates.");
    return size&&timing?0:17;
@@ -95,7 +95,7 @@ internal static class Program {
   Check(UnityEngine.Object.Assets.OfType<Material>().Count()==7&&UnityEngine.Object.Assets.OfType<Material>().All(m=>m.Textures.ContainsKey("_TeamMask")),"Production team mask and seven chop materials");
   for(int facing=0;facing<8;facing++) {
    var r=Bind(id:7+facing,global:30+facing,nativeSlot:1472+8*5+facing,facing:facing);Paint();
-   Check(SameScaled(r.sprite,UnitSprites.artByVariant[0].Normal[8*5+facing].Sprite),"Default walk scales both axes 15%, preserves UV/pivot/texture, facing "+facing);
+   Check(SameScaled(r.sprite,UnitSprites.artByVariant[0].Normal[8*5+facing].Sprite),"Default walk scales both axes 5%, preserves UV/pivot/texture, facing "+facing);
    Check(ReferenceEquals(r.sharedMaterial,UnitSprites.artByVariant[0].Normal[8*5+facing].ChopMaterials[0]),"Walk actual material facing "+facing);
   }
   Camera.Observe();Check(plugin.Logger.Messages.Any(m=>m.Contains("finalMatches=true")),"Camera verifies selected sprite survives to observation");
@@ -107,13 +107,13 @@ internal static class Program {
   for(int variant=0;variant<2;variant++)for(int facing=0;facing<8;facing++) {
    var fighting=Bind(id:40+variant*8+facing,global:70+variant*8+facing,facing:facing);
    var motion=IconBearerController.Motions[70+variant*8+facing];motion.State=106;motion.Variant=variant;
-   motion.Started=0;motion.LastBeat=(uint)(variant==0?144:73);Paint();
+   motion.Started=0;motion.LastBeat=(uint)(variant==0?108:64);Paint();
    var art=(AttackArt)typeof(Plugin).GetField("attacks",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
-   art.Frame(63,facing,variant==1,out Sprite last,out Material[] material);
+   art.Frame(variant==0?47:55,facing,variant==1,out Sprite last,out Material[] material);
    Check(SameScaled(fighting.sprite,last)&&ReferenceEquals(fighting.sharedMaterial,material[0]),"Complete scaled attack bank/recovery with original texture/pivot/team material, variant/facing "+variant+"/"+facing);
   }
-  Check(IconBearerRule.CombatPhase(141,106,0)<63&&IconBearerRule.CombatPhase(144,106,0)==63&&
-   IconBearerRule.CombatPhase(72,106,1)==63&&IconBearerRule.CombatPhase(73,106,1)==63,"Both 64-phase clocks finish at 1.35x requested playback, within one native beat");
+  Check(IconBearerRule.CombatPhase(100,106,0)==44&&IconBearerRule.CombatPhase(108,106,0)==47&&
+   IconBearerRule.CombatPhase(50,106,1)==43&&IconBearerRule.CombatPhase(64,106,1)==55,"Original accepted playback rate preserved, complete recovery ends before settled tail");
   var normal=Bind(id:22,global:52);Paint();normal.sprite=new Sprite("later-plugin-overwrite");Camera.Observe();
   Check(plugin.Logger.Messages.Any(m=>m.Contains("global=52")&&m.Contains("finalMatches=false")),"Later renderer overwrite detected");
   var stock=Bind(id:23,global:53,key:"stock:healer");Paint();Check(stock.sprite.name=="native-run","Ordinary Healer renderer unchanged");

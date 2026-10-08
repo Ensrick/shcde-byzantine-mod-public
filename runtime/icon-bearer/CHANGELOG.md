@@ -1,5 +1,24 @@
 # Byzantine Icon Bearer controller
 
+## 0.1.4 (2026-10-07)
+
+- Candidate following 0.1.3 FAILED live attack-order/chaining review. Author
+  approves attack speed and revises size to 5% smaller than original. Receipt
+  determines installation; current live acceptance remains pending.
+- Set exact-tagged world geometry to 95% of original, superseding 85%.
+- Preserve approved 1.35x active playback, remove only settled-pose tails and
+  chain complete cut/thrust actions in 108/64 native beats. Document continuous
+  combat as a requirement: no added idle interval while a valid enemy remains.
+- Forward the pinned Healer-only selection query and exempt only a selected
+  living local controllable exact Icon Bearer. Native enemy cursor/right-click
+  AttackUnit command construction now passes the isolated production harness;
+  stock Healers, recycled/dead/foreign/MP/not-ready identities stay native.
+- Gate install on committed 0.1.3 RED/candidate GREEN, actual native orders,
+  sustained 700-beat full FSM/end cycles, conflict/hash refusal and detach,
+  existing startup/Mono/art/dependency regressions. Add bounded target/counter/
+  variant/delay diagnostics and formal self-audit. Preserve original art, shared
+  owner DLL, aura, default pace, voices and damage. Melee sounds I-09 stay OPEN.
+
 ## 0.1.3 (2026-10-07)
 
 - INSTALLED at 19:10 Chicago from 2d8f133257801baf8f6e7cbe0b2f3dd24606c24d,

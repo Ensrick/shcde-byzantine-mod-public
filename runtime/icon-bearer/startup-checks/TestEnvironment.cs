@@ -86,7 +86,7 @@ namespace BepInEx.Bootstrap {
 namespace SHCDESE.API.LowLevel {
  public sealed class Context {
   public IntPtr ModuleHandle=(IntPtr)1234;
-  public ReadOnlyMemory<byte> Memory=new byte[0x175000];
+  public ReadOnlyMemory<byte> Memory=new byte[0x197000];
  }
  public sealed class CrusaderLibrary {
   public static CrusaderLibrary Instance=new CrusaderLibrary();
@@ -111,11 +111,11 @@ namespace ByzantineIconBearer {
  // Native hook is a double; ControllerChecks exercises the actual native route.
  // Startup/identity/paint AND the complete production attack loader are real.
  internal sealed class IconBearerController : IDisposable {
-  internal const int HealerUpdate=0x174100;
+  internal const int HealerUpdate=0x174100,ImageLength=0x1969E3;
   internal static bool FailInstall=false;internal static int Installs=0,Disposals=0;
   internal static readonly Dictionary<int,Motion> Motions=new Dictionary<int,Motion>();
   private readonly IdentityAdapter identity;
-  internal sealed class Motion { internal uint Global=0,Started=0,LastBeat=0;internal int State=0,Variant=0,Speed=0,Facing=0; }
+  internal sealed class Motion { internal uint Global=0,Started=0,LastBeat=0;internal int State=0,Variant=0,Speed=0,Facing=0,Target=0,Delay=0;internal uint Counter=0; }
   internal IconBearerController(BepInEx.Logging.ManualLogSource log,IdentityAdapter adapter){identity=adapter;}
   internal void Install(IntPtr module,byte[] image){if(FailInstall)throw new InvalidOperationException("hook fixture failure");Installs++;}
   internal bool Snapshot(int id,int global,out Motion motion) {

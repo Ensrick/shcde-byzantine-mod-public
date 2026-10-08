@@ -7,7 +7,7 @@
     <ExtenderDir>$(GameDir)/BepInEx/plugins/000shcdese</ExtenderDir>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs"/><Compile Include="TestEnvironment.cs"/>
+    <Compile Include="Program.cs"/><Compile Include="NativeOrderChecks.cs"/><Compile Include="TestEnvironment.cs"/>
     <Compile Include="../src/IconBearerController.cs"/><Compile Include="../src/IconBearerRule.cs"/>
     <Compile Include="../../units/src/NativeGuard.cs"/>
     <Reference Include="PolyHook2.NET"><HintPath>$(ExtenderDir)/PolyHook2.NET.dll</HintPath></Reference>

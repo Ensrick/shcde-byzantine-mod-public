@@ -35,6 +35,7 @@ if ($built.ExitCode -ne 0) { throw $built.Output };Write-Host $built.Output
 & (Join-Path $project 'checks\check_game_dependencies.ps1') -GamePath $paths.Game -AssemblyPath (Join-Path $project 'bin\Release\net481\ByzantineIconBearerController.dll')
 $atlas=Join-Path $repo 'runtime\preview\out\identity_units\IconBearerAttacks\body_bedouin_healer'
 & (Join-Path $project 'checks\reproduce_serialization_failure.ps1') -GamePath $paths.Game -AtlasPath $atlas -RepoPath $repo
+& (Join-Path $project 'checks\reproduce_chaining.ps1') -GamePath $paths.Game -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_presentation.ps1') -AtlasPath $atlas -RepoPath $repo
 # The regression exports its failed baseline from Git; the archive has no .git.
 # Run from the actual repository using the committed candidate fixture copies.
@@ -116,26 +117,27 @@ try {
   if ((Get-Sha $target) -cne $item.Sha) { throw "Install checksum failed: $($item.Name)" }
  }
  if ((Compare-Fingerprint $before (Get-OthersFingerprint $paths)).Count -or (Get-Sha $owner) -cne $ownerSha) { throw 'Other installed files changed during install.' }
- $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.3';state='INSTALLED';
+ $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.4';state='INSTALLED';
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
   ownerDllSha256=$ownerSha;approvedSceneSha256=$sceneHashes;
   files=@($plan | ForEach-Object {[ordered]@{name=$_.Name.Replace('\','/');sha256=$_.Sha}});
-  nativeChecks='passed; actual native acquisition, FSM, ordinary-Healer passthrough and detach';
+  nativeChecks='passed; actual native enemy cursor/right-click AttackUnit command construction, exact selection gate, acquisition/FSM, 700-beat repeated combat with real native end routine (timer arithmetic simulated), ordinary-Healer passthrough, conflict/hash refusal and detach';
+  chainingRegression='committed 0.1.3 RED: native cursor rejects carrier and settled pose tail; same fixture candidate GREEN';
   startupChecks='passed; production Awake, dependency replay, destroyed Unity owner, identity adapter, persistent driver, complete production AttackArt manifest/hash/texture/material/sprite loader, actual renderer assignment, delayed and failed startup';
   dependencyChecks='passed; compiled controller direct references resolve with matching identity from active installed game/core/extender directories, no SDK/GAC fallback or System.Runtime.Serialization';
   installedMonoChecks='passed; complete production managed startup and art loader run in isolated process using game embedded Mono and installed managed profile; Unity hosting and native hook are controlled doubles';
   baselineRegression='failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds';
   serializationRegression='failed 0.1.1 actual loader RED (exact FileNotFoundException/exit17) in installed Mono; candidate same atlas GREEN';
-  presentationRegression='previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate 85% geometry and 144/73 clocks GREEN';
-  presentation=[ordered]@{worldScale=0.85;attackPlaybackRate=1.35;cutUpdates=144;thrustUpdates=73;meleeAudio='OPEN I-09; no audio implementation changed'};
+  presentationRegression='previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate 95% geometry and 108/64 active-cycle clocks GREEN (accepted playback rate retained)';
+  presentation=[ordered]@{worldScale=0.95;attackPlaybackRate=1.35;cutUpdates=108;thrustUpdates=64;cutPlayablePhases=48;thrustPlayablePhases=56;meleeAudio='OPEN I-09; no audio implementation changed'};
   auditChecks='passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence';
-  review='runtime/icon-bearer/TUNING_2026-10-07.md; formal self-audit; current size/timing requires author review';
+  review='runtime/icon-bearer/CHAINING_REVIEW_2026-10-07.md; formal self-audit; prior attack speed accepted, current size/chaining/orders require author review';
   diagnostics='IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true';
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
  Write-Json $RecordPath $record
- Write-Host "INSTALLED 0.1.3 from $commit. World size 85%, attacks 1.35x; missing melee audio remains OPEN I-09. Rollback: runtime/icon-bearer/rollback.ps1. Author review of this tuning required."
+ Write-Host "INSTALLED 0.1.4 from $commit. World size 95%, accepted strike speed retained with continuous active cycles and native enemy-order eligibility; missing melee audio remains OPEN I-09. Rollback: runtime/icon-bearer/rollback.ps1. Author review of this tuning required."
 } catch {
  if (Test-Path -LiteralPath $paths.Target) { Move-Item -LiteralPath $paths.Target -Destination (Join-Path $backup 'failed') }
  if ($hadPrevious) { Move-Item -LiteralPath (Join-Path $backup 'previous') -Destination $paths.Target }

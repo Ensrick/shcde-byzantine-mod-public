@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.3")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.4")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -32,7 +32,7 @@ namespace ByzantineIconBearer
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
             diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));
-            diagnostics.Event("awake", "version=0.1.3 movementTracing=" + tracing);
+            diagnostics.Event("awake", "version=0.1.4 movementTracing=" + tracing);
             if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value)
             { diagnostics.Event("disabled", "reason=config"); return; }
             diagnostics.Event("library-subscribed");
@@ -41,7 +41,7 @@ namespace ByzantineIconBearer
                 if (driverCreated) return;
                 try
                 {
-                    module = c.ModuleHandle; image = c.Memory.Slice(0, IconBearerController.HealerUpdate + 0xE8B).ToArray();
+                    module = c.ModuleHandle; image = c.Memory.Slice(0, IconBearerController.ImageLength).ToArray();
                     diagnostics.Event("library-captured", "bytes=" + image.Length);
                     var host = new GameObject("Byzantine.IconBearer.Controller") { hideFlags = HideFlags.HideAndDontSave };
                     DontDestroyOnLoad(host); host.AddComponent<Driver>(); driverCreated = true;
@@ -72,7 +72,7 @@ namespace ByzantineIconBearer
                 controller = new IconBearerController(log, identity);
                 controller.Install(module, image); image = null;
                 scaledSprites = new SpriteScale();
-                diagnostics.Event("presentation", "scale=0.85 attackRate=1.35 cutUpdates=144 thrustUpdates=73 audio=unresolved");
+                diagnostics.Event("presentation", "scale=0.95 attackRate=1.35 cutUpdates=108 thrustUpdates=64 audio=unresolved");
                 diagnostics.Event("controller-ready", "nativeHook=true");
             }
             catch { controller?.Dispose(); controller = null; attacks.Dispose(); attacks = null; throw; }
@@ -127,7 +127,7 @@ namespace ByzantineIconBearer
                 p.Renderer.sharedMaterial = material[Math.Min(material.Length - 1, p.Chop > 0 ? Math.Min(6, p.Chop / 4) : 0)];
                 painted++;
                 diagnostics.Paint(p.Unit, p.Global, motion.State, motion.LastBeat, motion.Speed, carrier, crossbow,
-                    motion.Facing, p.Slot, selected, bank, p.Renderer);
+                    motion.Facing, p.Slot, selected, bank, p.Renderer, motion.Variant, motion.Counter, motion.Target, motion.Delay, motion.Started);
             }
             diagnostics.Route(bindings == 0 ? "no-exact-bindings" : snapshots == 0 ? "no-native-snapshot" : painted > 0 ? "painting" : "no-mapped-frame");
         }

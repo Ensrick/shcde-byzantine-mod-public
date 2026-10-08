@@ -660,10 +660,11 @@
         "art/icon_bearer/APPROVALS.md",
         "runtime/icon-bearer/README.md",
         "runtime/icon-bearer/INCIDENT_2026-10-07.md",
-        "runtime/icon-bearer/TUNING_2026-10-07.md"
+        "runtime/icon-bearer/TUNING_2026-10-07.md",
+        "runtime/icon-bearer/CHAINING_REVIEW_2026-10-07.md"
       ],
       "current_parts": "Current two attacks/gait/idle/deaths approved in 3D; art/aura have installation evidence.",
-      "remaining": "Author review of installed 0.1.3 size/timing, missing melee audio, native playback and aura/pace/role acceptance.",
+      "remaining": "Author review of corrected native enemy attack orders, continuous joins and 95% size; missing melee audio, aura/pace/role and other required current-unit acceptance. Active attack speed accepted on 0.1.3.",
       "items": [
         {
           "id": "U-ICO-01",
@@ -678,7 +679,7 @@
           "title": "Activate melee and default walking",
           "status": "open",
           "required": true,
-          "evidence": "0.1.0/0.1.1 FAILED live; 0.1.2 activates and paints actual attacks, with WALK_ROUTE_OBSERVED in the read-only session audit. Author: Better; requested smaller body and faster attacks. 0.1.3 INSTALLED 2026-10-07 19:10 from 2d8f1332 preserves activation/default walking, with 82 managed production checks in installed Mono and native sequence/isolation gates. Full author walking/attack/stock-Healer verdict still required.",
+          "evidence": "Earlier activation failures retained; 0.1.2/0.1.3 activate and WALK_ROUTE_OBSERVED. 0.1.3 native enemy attack orders FAILED live; 0.1.4 PROPOSED; 0.1.3 remains installed. Actual pinned enemy cursor/right-click AttackUnit construction passes offline baseline RED/candidate GREEN via exact selected local living unit query. Default walking unchanged. Actual execution/stock-Healer author review remains pending.",
           "acceptance": "Resolve earliest activation failure; demonstrate attacking without healing and Crossbowman-speed default walk, then live acceptance."
         },
         {
@@ -694,7 +695,7 @@
           "title": "Complete current sprites and native routing",
           "status": "open",
           "required": true,
-          "evidence": "Current 3D approvals and previous atlas installs retained. Author requests 15% smaller and 35% faster after live review; 0.1.3 INSTALLED 2026-10-07 19:10 from 2d8f1332 uses 85% sprite geometry and 1.35x complete cut/thrust playback. Original pixels/pivots/team materials preserved; I-07/I-08 await corrected in-game review.",
+          "evidence": "Current 3D approvals and atlas pixels retained. Author accepts 0.1.3 attack playback speed, revises size to 95% original and rejects standing gaps. 0.1.4 PROPOSED; 0.1.3 remains installed uses .95 geometry and same 1.35x active playback; complete cut 0-47/thrust 0-55 phases chain without baked settled tail. I-07/I-10 corrected live review pending.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
@@ -736,7 +737,8 @@
             "U-ICO-05",
             "U-ICO-06",
             "U-ICO-07",
-            "U-ICO-09"
+            "U-ICO-09",
+            "U-ICO-10"
           ]
         },
         {
@@ -746,6 +748,14 @@
           "required": true,
           "evidence": "Author reports missing proper melee sounds in-game on 2026-10-07. I-09 OPEN; no audio implementation added by the size/timing patch.",
           "acceptance": "Exact Icon Bearer plays appropriate sword impact/clash and melee-kill effects at native audible cadence without sound spam or stock-unit changes. Author accepts in-game audio."
+        },
+        {
+          "id": "U-ICO-10",
+          "title": "Continuous complete attack cycles",
+          "status": "open",
+          "required": true,
+          "evidence": "I-10: 0.1.3 FAILED live gaps; 0.1.4 PROPOSED; 0.1.3 remains installed. Real native fighter FSM/end routine runs 700 sustained beats with exact alternating active-cycle boundaries and no unrelated idle; shared timer arithmetic simulated. All eight facing endpoints visually inspected; live target/cloth joins need author review.",
+          "acceptance": "While a valid enemy remains, complete windup/contact/recovery chains directly into the next action at approved active playback speed without unrelated standing gaps. Stop/target loss remain native. Author accepts corrected joins in game."
         }
       ]
     },

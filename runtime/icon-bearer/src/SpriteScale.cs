@@ -8,7 +8,7 @@ namespace ByzantineIconBearer
     // team-mask material and renderer transform. Never mutate shared owner art.
     internal sealed class SpriteScale : IDisposable
     {
-        internal const float Factor = 0.85f;
+        internal const float Factor = 0.95f;
         private readonly Dictionary<Sprite, Sprite> cache = new Dictionary<Sprite, Sprite>();
         private readonly HashSet<Sprite> owned = new HashSet<Sprite>();
         internal Sprite Frame(Sprite original)
@@ -21,7 +21,7 @@ namespace ByzantineIconBearer
             scaled = Sprite.Create(original.texture, rect,
                 new Vector2(original.pivot.x / rect.width, original.pivot.y / rect.height),
                 original.pixelsPerUnit / Factor, 0, SpriteMeshType.FullRect);
-            scaled.name = original.name + "-icon-85pct";
+            scaled.name = original.name + "-icon-95pct";
             scaled.hideFlags = HideFlags.HideAndDontSave;
             cache.Add(original, scaled); owned.Add(scaled);
             return scaled;

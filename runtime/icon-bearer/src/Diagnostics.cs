@@ -22,7 +22,7 @@ namespace ByzantineIconBearer
         private string route;
         private sealed class Sample
         {
-            internal int State, Speed, Crossbow, Facing, Slot;
+            internal int State, Speed, Crossbow, Facing, Slot, Variant, Target;
             internal long Beat;
             internal SpriteRenderer Renderer;
             internal Sprite Expected;
@@ -65,7 +65,7 @@ namespace ByzantineIconBearer
             route = reason; lastRoute = Time.realtimeSinceStartup; Event("paint-status", "reason=" + reason);
         }
         internal void Paint(int id, int global, int state, long beat, int speed, int carrier, int crossbow,
-            int facing, int sourceSlot, int selectedSlot, string bank, SpriteRenderer renderer)
+            int facing, int sourceSlot, int selectedSlot, string bank, SpriteRenderer renderer, int variant=0, uint counter=0, int target=0, int delay=0, uint started=0)
         {
             if (!movement) return;
             if (!units.TryGetValue(global, out Sample p))
@@ -74,15 +74,15 @@ namespace ByzantineIconBearer
                 { if (!unitCapped) { unitCapped = true; Event("unit-trace-cap", "units=" + MaxUnits); } return; }
                 p = new Sample(); units.Add(global, p);
             }
-            bool changed = p.Renderer == null || p.State != state || p.Speed != speed || p.Crossbow != crossbow || p.Facing != facing;
+            bool changed = p.Renderer == null || p.State != state || p.Speed != speed || p.Crossbow != crossbow || p.Facing != facing || p.Variant != variant || p.Target != target;
             if (changed || beat < p.Beat || beat - p.Beat >= 40)
             {
                 Event("paint", "unit=" + id + " global=" + global + " state=" + state + " beat=" + beat +
                     " speed=" + speed + " carrier=" + carrier + " crossbow=" + crossbow + " facing=" + facing +
-                    " sourceSlot=" + sourceSlot + " selectedSlot=" + selectedSlot + " bank=" + bank);
+                    " sourceSlot=" + sourceSlot + " selectedSlot=" + selectedSlot + " bank=" + bank + " variant=" + variant + " counter=" + counter + " target=" + target + " delay=" + delay + " cycleStarted=" + started);
                 p.Beat = beat; p.FinalObserved = false;
             }
-            p.State = state; p.Speed = speed; p.Crossbow = crossbow; p.Facing = facing; p.Slot = selectedSlot;
+            p.Variant = variant; p.Target = target; p.State = state; p.Speed = speed; p.Crossbow = crossbow; p.Facing = facing; p.Slot = selectedSlot;
             p.Renderer = renderer; p.Expected = renderer.sprite; p.Material = renderer.sharedMaterial;
         }
         internal void ObserveFinal()

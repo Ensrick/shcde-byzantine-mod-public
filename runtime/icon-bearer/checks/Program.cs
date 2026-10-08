@@ -40,7 +40,7 @@ internal static unsafe class Program {
     Need(true,"all read-only renderer and frame adapter members exist in installed owner");
    }
    IntPtr module=NativeLibrary.Load(Path.Combine(game,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll"));
-   byte[] image=new byte[IconBearerController.HealerUpdate+0xE8B];Marshal.Copy(module,image,0,image.Length);
+   byte[] image=new byte[0x1969E3];Marshal.Copy(module,image,0,image.Length);
    Need(Marshal.ReadInt16(module+0x32B960+79*4)==0&&Marshal.ReadInt16(module+0x32B960+27*4)==1,
     "pinned native Healer/Swordsman melee flags match audited spawn defaults");
    Need(Marshal.ReadInt16(module+0x3230C0+23*4)==2,"native Crossbowman default speed is tier2");
@@ -56,11 +56,12 @@ internal static unsafe class Program {
    int scans=0,ends=0;
    Bookkeeping bk=_=>{};
    NativeQuery patient=(_,id)=>{scans++;return 0;};
-   NativeQuery end=(_,id)=>{ends++;return 0;};
+   X64ManagedFunctionDetour<NativeQuery> endHook=null;
+   NativeQuery end=(context,id)=>{ends++;if(Marshal.ReadInt16((IntPtr)u,0x33A)!=0)endHook.Trampoline(context,id);return 0;};
    Building building=(_,id,x,y)=>{};
    using var bookHook=new X64ManagedFunctionDetour<Bookkeeping>((ulong)(module+0x118660).ToInt64(),bk,true);
    using var patientHook=new X64ManagedFunctionDetour<NativeQuery>((ulong)(module+0x18DE10).ToInt64(),patient,true);
-   using var endHook=new X64ManagedFunctionDetour<NativeQuery>((ulong)(module+0x1853F0).ToInt64(),end,true);
+   using var endLifetime=endHook=new X64ManagedFunctionDetour<NativeQuery>((ulong)(module+0x1853F0).ToInt64(),end,true);
    using var buildingHook=new X64ManagedFunctionDetour<Building>((ulong)(module+0x197CF0).ToInt64(),building,true);
    using(var c=new IconBearerController(log,identity)) {
     c.Install(module,image);
@@ -73,7 +74,7 @@ internal static unsafe class Program {
      "melee targeting is enabled only on exact Icon Bearer, without changing ordinary Healer");
     stock->r_AIState=7;Call(2);Need(scans==1,"untagged stock Healer still scans patients through actual original trampoline");
     u->r_AIState=106;u->r_AnimationTimer=0;Marshal.WriteInt16((IntPtr)u,0x37C,0);Call(1);
-    Need(u->r_AnimationFrame==225&&Marshal.ReadInt32((IntPtr)u,0x40)==8,"native horizontal sword attack executes with accelerated cut cadence");
+    Need(u->r_AnimationFrame==225&&Marshal.ReadInt32((IntPtr)u,0x40)==IconBearerRule.Delay(106,0,0),"native horizontal sword attack executes with accelerated cut cadence");
     Need(u->r_UnitChimp==eChimps.CHIMP_TYPE_BEDOUIN_HEALER&&u->r_GlobalId==101,"fighter dispatch preserves carrier and exact save identity");
     // Actual common melee acquisition: minimal same-tile enemy fixture. Only map querying,
     // facing/bookkeeping and final damage dispatch are stubbed; acquisition/state entry are real.
@@ -87,7 +88,7 @@ internal static unsafe class Program {
     using(var td=new X64ManagedFunctionDetour<TargetDirection>((ulong)(module+0x197B20).ToInt64(),turn,true))
     using(var cp=new X64ManagedFunctionDetour<NativeQuery>((ulong)(module+0x193B80).ToInt64(),clearPath,true))
     using(var dh=new X64ManagedFunctionDetour<Damage>((ulong)(module+0x199110).ToInt64(),damage,true)) {
-     Marshal.WriteInt16((IntPtr)u,0x92,1);Marshal.WriteInt16((IntPtr)stock,0x92,2);
+     Marshal.WriteInt16((IntPtr)u,0x92,1);Marshal.WriteInt16((IntPtr)u,0x29C,0);Marshal.WriteInt16((IntPtr)stock,0x92,2);
      Marshal.WriteInt32(module+0x37EDF3C+4,1);Marshal.WriteInt32(module+0x37EDF3C+8,2);
      Marshal.WriteInt32((IntPtr)u,0xD0,1);Marshal.WriteInt16((IntPtr)u,0xF4,8);
      Marshal.WriteInt16(module+0x4C559B0+2,2);u->r_AIState=1;
@@ -99,8 +100,8 @@ internal static unsafe class Program {
     }
     for(short f=0;f<8;f++) {u->r_Direction=f;Call(1);Need(u->r_AnimationFrame==(uint)(225+f),"native attack faces direction "+f);}
     Marshal.WriteInt16((IntPtr)u,0x37C,1);Call(1);
-    Need(u->r_AnimationFrame==320+1+7&&Marshal.ReadInt32((IntPtr)u,0x40)==4,"native thrust executes with accelerated thrust cadence");
-    foreach(var spec in new[]{(106,0,15,144),(106,1,14,73),(107,0,15,144)}) {
+    Need(u->r_AnimationFrame==320+1+7&&Marshal.ReadInt32((IntPtr)u,0x40)==IconBearerRule.Delay(106,1,0),"native thrust executes with accelerated thrust cadence");
+    foreach(var spec in new[]{(106,0,15,IconBearerRule.CutUpdates),(106,1,14,IconBearerRule.ThrustUpdates),(107,0,15,IconBearerRule.CutUpdates)}) {
      int total=0;
      for(uint phase=0;phase<spec.Item3;phase++) {
       u->r_AIState=(ushort)spec.Item1;Marshal.WriteInt16((IntPtr)u,0x37C,(short)spec.Item2);u->r_AnimationTimer=phase;Call(1);
@@ -118,6 +119,63 @@ internal static unsafe class Program {
     u->r_AnimationTimer=0;Marshal.WriteInt32((IntPtr)u,0x3C,210);Call(1);
     Need(c.Snapshot(1,101,out var after)&&after.Started==210,"repeated building swing resets clock at native counter wrap");
     u->r_AIState=111;Need(!c.Snapshot(1,101,out _),"death cannot reuse stale attack overlay even before alive flag changes");
+    // The production cursor rejects Healer-only selections via native 1969B0.
+    u->r_AIState=106;
+    var selection=Marshal.GetDelegateForFunctionPointer<NativeQuery>(module+0x1969B0);
+    var manager=GameUnitManagerAPI.Instance.Manager;
+    Marshal.WriteInt32(manager,3);Marshal.WriteInt32(manager+0x5D4,1);
+    Marshal.WriteInt32(module+0x88E3D70,1);Marshal.WriteInt16((IntPtr)u,0x30,1);Marshal.WriteInt16((IntPtr)u,0x92,1);
+    if(args.Length>1&&args[1]=="--chaining-regression") {
+     bool nativeOrder=NativeOrderChecks.EnemyCursor(module,manager);
+     bool orders=selection(manager,0)==0&&nativeOrder;
+     bool tail=IconBearerRule.CombatPhase(IconBearerRule.CutUpdates-1,106,0)<=47&&
+               IconBearerRule.CombatPhase(IconBearerRule.ThrustUpdates-1,106,1)<=55;
+     Console.WriteLine(orders?"ATTACK_ORDER_PASS":"EXPECTED_HEALER_ONLY_ORDER_REJECTION");
+     Console.WriteLine(tail?"CHAIN_TAIL_PASS":"EXPECTED_SETTLED_POSE_GAP");
+     return orders&&tail?0:17;
+    }
+    Need(selection(manager,0)==0,"actual native Healer-only selection gate accepts exact selected Icon Bearer");
+    Marshal.WriteInt16((IntPtr)u,0x30,0);Marshal.WriteInt16((IntPtr)stock,0x30,1);
+    Need(selection(manager,0)==1,"stock-only Healer selection remains unable to attack");
+    Marshal.WriteInt16((IntPtr)u,0x30,1);
+    Need(selection(manager,0)==0,"mixed Icon Bearer and stock Healer selection can issue fighter orders");
+    foreach(string mode in new[]{"recycled","dead","multiplayer","not-ready","foreign","uncontrollable"}) {
+     if(mode=="recycled")u->r_GlobalId=999;if(mode=="dead")u->r_AliveState=AliveState.None;
+     if(mode=="multiplayer")GameNetworkAPI.Multiplayer=true;if(mode=="not-ready")identity.Ready=false;
+     if(mode=="foreign")Marshal.WriteInt16((IntPtr)u,0x92,2);
+     if(mode=="uncontrollable")Marshal.WriteInt16((IntPtr)u,0x29C,1);
+     Need(selection(manager,0)==1,mode+" selection gate fails closed");
+     u->r_GlobalId=101;u->r_AliveState=AliveState.IsAlive;GameNetworkAPI.Multiplayer=false;identity.Ready=true;
+     Marshal.WriteInt16((IntPtr)u,0x92,1);Marshal.WriteInt16((IntPtr)u,0x29C,0);
+    }
+    Need(NativeOrderChecks.EnemyCursor(module,manager),"actual native context cursor permits enemy attack with Healer carrier intact");
+    Marshal.WriteInt16((IntPtr)u,0x30,0);Marshal.WriteInt16((IntPtr)stock,0x30,0);Marshal.WriteInt16((IntPtr)u,0x92,0);
+    // Native fighter hurt/kill audio cannot run against a console's absent audio engine.
+    NativeQuery hurt=(_,id)=>0;Building impactSound=(p,id,x,y)=>{};
+    using var hurtHook=new X64ManagedFunctionDetour<NativeQuery>((ulong)(module+0x196D30).ToInt64(),hurt,true);
+    using var impactHook=new X64ManagedFunctionDetour<Building>((ulong)(module+0x002960).ToInt64(),impactSound,true);
+    Marshal.WriteInt16((IntPtr)u,0x33A,2); // Valid enemy: real end routine runs, not the empty-target stub.
+    // Simulate only the audited shared timer arithmetic (182B00); actual sword FSM is invoked every beat.
+    u->r_AIState=106;u->r_AnimationTimer=0;Marshal.WriteInt16((IntPtr)u,0x37C,0);
+    Marshal.WriteInt32((IntPtr)u,0x38,0);Marshal.WriteInt32((IntPtr)u,0x3C,0);Marshal.WriteInt32((IntPtr)u,0x40,0);
+    Call(1);int lastVariant=0,lastPhase=0,hold=0,maxHold=0,cycles=0,cycleStart=0;
+    for(int tick=1;tick<=700;tick++) {
+     int previous=Marshal.ReadInt32((IntPtr)u,0x38),wait=Marshal.ReadInt32((IntPtr)u,0x40);
+     Marshal.WriteInt32((IntPtr)u,0x3C,tick);
+     if(previous+wait<tick) {Marshal.WriteInt32((IntPtr)u,0x38,tick);u->r_AnimationTimer++;Marshal.WriteInt32((IntPtr)u,0x4C,1);}
+     else Marshal.WriteInt32((IntPtr)u,0x4C,0);
+     Call(1);c.Snapshot(1,101,out var step);
+     int phase=IconBearerRule.CombatPhase(step.LastBeat-step.Started,step.State,step.Variant);
+     if(step.State!=106)throw new Exception("Unrelated idle in continuous combat at tick "+tick);
+     if(step.Variant!=lastVariant) {Need(tick-cycleStart==(lastVariant==0?IconBearerRule.CutUpdates:IconBearerRule.ThrustUpdates),"complete action chains at native cycle boundary "+tick);cycles++;cycleStart=tick;}
+     if(step.Variant!=lastVariant)Console.WriteLine("CYCLE tick="+tick+" variant="+step.Variant+" timer="+u->r_AnimationTimer+" phase="+phase+" start="+step.Started);
+     int terminal=IconBearerRule.CombatPhase(10000,step.State,step.Variant);
+     hold=phase==terminal&&lastPhase==phase&&step.Variant==lastVariant?hold+1:0;
+     maxHold=Math.Max(maxHold,hold);lastPhase=phase;lastVariant=step.Variant;
+    }
+    Need(cycles>=6&&maxHold<=3,"at least six complete attacks alternate with no unrelated idle or prolonged terminal hold");
+    Marshal.WriteInt16((IntPtr)u,0x33A,0);
+    Console.WriteLine("TERMINAL_POSE_HOLD="+maxHold);
     foreach(string mode in new[]{"recycled","dead","multiplayer","not-ready"}) {
      u->r_AIState=106;u->r_AnimationFrame=0;
      if(mode=="recycled")u->r_GlobalId=999;
@@ -131,6 +189,18 @@ internal static unsafe class Program {
    }
    Need(Marshal.ReadByte(module+IconBearerController.HealerUpdate)==image[IconBearerController.HealerUpdate],"detour disposal restores native entry");
    Need(Marshal.ReadInt16((IntPtr)u,0x2CC)==0,"disposal restores per-unit melee capability");
+   Need(Marshal.ReadByte(module+0x1969B0)==image[0x1969B0],"disposal restores original attack-order query entry");
+   NativeQuery conflict=(_,id)=>1;
+   using(var conflictHook=new X64ManagedFunctionDetour<NativeQuery>((ulong)(module+0x1969B0).ToInt64(),conflict,true))
+   using(var c=new IconBearerController(log,identity)) {
+    bool refused=false;try{c.Install(module,image);}catch(InvalidOperationException ex){refused=ex.Message.Contains("already detoured");}
+    Need(refused&&Marshal.ReadByte(module+IconBearerController.HealerUpdate)==image[IconBearerController.HealerUpdate],"foreign attack-order hook refused before altering Healer controller");
+   }
+   var changed=(byte[])image.Clone();changed[0x1969B0]^=1;
+   using(var c=new IconBearerController(log,identity)) {
+    bool refused=false;try{c.Install(module,changed);}catch(InvalidOperationException ex){refused=ex.Message.Contains("Unknown");}
+    Need(refused,"unknown attack-order code fails pinned hash guard");
+   }
    for(int f=0;f<8;f++)for(int phase=0;phase<16;phase++) {
     if(IconBearerRule.TravelSlot(1472+phase*8+f,2,2,f)!=phase*8+f)throw new Exception("default walk loses phase/facing");
     if(IconBearerRule.TravelSlot(phase*8+f,1,2,f)!=1472+phase*8+f)throw new Exception("edited sprint loses phase/facing");

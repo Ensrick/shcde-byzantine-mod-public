@@ -32,4 +32,4 @@ if($built.ExitCode -ne 0){throw $built.Output}
 $green=Invoke-Native dotnet @('run','--no-build','--project',(Join-Path $run 'Presentation.csproj'),'-c','Release','--',$AtlasPath,'--presentation-regression')
 [IO.File]::WriteAllText((Join-Path $run 'candidate-green.log'),$green.Output,$Utf8NoBom)
 if($green.ExitCode -ne 0 -or $green.Output -notmatch 'PRESENTATION_SIZE_PASS' -or $green.Output -notmatch 'PRESENTATION_TIMING_PASS'){throw $green.Output}
-Write-Output 'GREEN: same production Paint uses 85% geometry and 1.35x attack clocks, unchanged source pixels/pivot.'
+Write-Output 'GREEN: same production Paint uses 95% geometry and 1.35x active phases without settled tail, unchanged source pixels/pivot.'

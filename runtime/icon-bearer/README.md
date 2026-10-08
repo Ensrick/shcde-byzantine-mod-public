@@ -23,6 +23,15 @@ size/timing review; I-09 keeps melee audio open. See
 the historical incident; the latest verdict is partial progress, not a claim
 that every unit requirement passed.
 
+Next live verdict on 0.1.3: attack speed is good; size is too small, enemy
+attack orders still fail, and attacks have standing gaps. Version 0.1.4 changes
+world scale to 95% of original, fixes the exact native Healer-only selection
+gate and chains active attack cycles without their settled-pose tail. The
+approved 1.35x strike playback rate is retained. See
+[the formal chaining/order review](CHAINING_REVIEW_2026-10-07.md). I-05/I-10
+remain open pending corrected live review; I-07 needs the new size verdict.
+I-08 records the author's speed approval, and I-09 melee audio stays open.
+
 This separate add-on preserves the installed `ByzantineUnits` DLL, saves, voices,
 armor/support aura and existing art. It reads exact identities from that owner's
 `UnitPlacement.TryReadTag` and reads its loaded sprites. Only the key
@@ -37,6 +46,13 @@ Pinned CrusaderDE.dll SHA-256:
 `FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2`.
 The load-time code hashes and every used named unit-field offset are checked.
 An existing inline detour at the Healer entry makes this add-on refuse to attach.
+
+- Healer-only selection query `1969B0` runs native first. When it returns 1,
+  exempt only a selected, living, controllable local exact Icon Bearer. Native
+  enemy-cursor routine `08C5F0` can then construct an AttackUnit right-click order.
+  Carrier IDs and selection counters are unchanged; stock-only Healers keep
+  their original eligibility. Pinned query hash, conflicting-hook refusal and
+  detach restoration are required.
 
 - Healer update `174100` dispatches to Swordsman update `1483F0` for qualifying
   units. Native engine active-unit global is `9302C4`; no carrier-ID spoofing.
@@ -74,11 +90,16 @@ cut slots 512-1023. In 0.1.3, playback is 1.35x the 0.1.2 rate: cut 195 to 144
 native beats, thrust 98 to 73 (40 Hz; rounding within one beat). Fractional
 intervals are distributed over the audited 15-entry cut and 14-entry thrust
 sequences. Both troop and building action clocks include recovery; native
-variant change/counter wrap resets the visual clock. This visual timing change
-does not increase the separately processed contact damage.
+variant change/counter wrap resets the visual clock. In 0.1.4, complete active
+windup/contact/recovery phases 0–47 (cut) and 0–55 (thrust) play at that same
+rate. Their 108/64-beat cycles exclude the baked settled-pose tail. While a
+valid enemy remains, recovery must chain directly into the next attack without
+an added standing-idle gap; cancellation/target loss still follows native logic.
+This visual timing change does not increase separately processed contact damage.
 
 Exact-tagged world renderers use cached clones of the selected sprite at
-85% width and height, including native death/cheer/fallback poses. Clones change
+95% width and height, including native death/cheer/fallback poses. This is 5%
+smaller than original 0.1.2, superseding the 15% reduction. Clones change
 only pixels-per-world-unit; the texture bytes, atlas rectangle, foot pivot,
 materials, team masks, native renderer transforms and position remain intact.
 Original owner sprites and attack atlas pixels stay read-only; this is neither
@@ -115,8 +136,12 @@ The isolated console harness loads the actual native DLL in a separate process.
 It uses test doubles for Unity/API/identity hosting and stubs map queries,
 facing/bookkeeping and final damage during the acquisition fixture. Native
 target acquisition, attack-state entry, both fighter sequences, Healer
-trampoline, fingerprints and inline detour removal execute real code. It does
-not assert live mouse orders, damage balance or Unity rendering.
+trampoline, fingerprints and inline detour removal execute real code. The new
+enemy cursor/right-click fixture executes real native eligibility and command
+construction; map path reachability, drawing, speech and chore execution are
+controlled boundaries. Sustained combat runs the real FSM/end routine over 700
+beats with the shared timer arithmetic simulated. It does not assert live mouse
+input, complete order execution, damage balance, audio or Unity rendering.
 
 The separate startup harness links the real `Plugin`, `IdentityAdapter`, rules,
 diagnostics, `AttackArt` and portable manifest parser. It exercises `Awake`, a persistent driver's callbacks, late
@@ -135,6 +160,9 @@ requires the corrected actual loader to load the same atlas there.
 `checks/check_game_dependencies.ps1` checks every direct reference of the
 compiled controller against active installed files with exact assembly
 identity, without SDK/GAC or archived-plugin fallback. Both gate installation.
+`checks/reproduce_chaining.ps1` requires committed 0.1.3's native attack-order
+rejection and settled-tail regression to fail first, then requires the candidate
+to pass the same checks and actual native right-click command construction.
 The embedded-runtime runner never opens a game/Blender window or attaches to
 the user's game process.
 
@@ -149,6 +177,9 @@ startup record is emitted. Exceptions are terminal and identify the stage.
 
 Movement samples report exact unit/global IDs, state, effective speed tier,
 live carrier/Crossbowman tiers, facing, source/selected slots and selected bank.
+Attack samples also include variant, native animation counter, target, delay
+and cycle-start beat. At most 16 exact-selection eligibility records show when
+the native Healer-only attack-order rejection is exempted.
 Tier 2 versus Crossbowman tier 2 must select `walk`; a smaller tier selects
 `run`. They also sample idle and attack routing. A camera pre-cull observer
 compares sprite/material references after assignment; `finalMatches=false`
@@ -180,9 +211,14 @@ Author's live checks:
 
 1. Place/recruit an Icon Bearer next to a Crossbowman. Move both over level
    ground: comparable pace, Icon Bearer walks; check several directions.
-2. Attack an enemy troop and building. Verify thrust/cut, facing, recovery and
-   actual damage. He should no longer approach friends to perform healing.
+2. Select an Icon Bearer and right-click an enemy troop, then test a building.
+   Verify attack cursor, actual order, thrust/cut, facing, recovery and damage.
+   Keep a surviving enemy engaged: attacks must chain continuously without an
+   added standing pause. Stop/target loss still ends combat normally. He should
+   no longer approach friends to perform healing.
 3. Optional: set a faster speed through the editor and check the sprint; return
    to Crossbowman tier and check walking. Stock Bedouin Healer must still heal.
 4. Check idle/deaths, aura and save/load remain as before. Report acceptance
    against I-05 and I-06; do not infer it from compilation or the offline tests.
+5. Compare the corrected 95% size. Approved active strike speed should remain;
+   I-07/I-10 await this corrected review. Missing melee sounds remain I-09.
