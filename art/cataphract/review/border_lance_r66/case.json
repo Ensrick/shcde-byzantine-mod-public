@@ -1,0 +1,23 @@
+{
+  "user_report": "He's holding the spear to close to the bottom. Can we use the Border rider spear attacks?",
+  "baseline": "lance_thrust_r65",
+  "baseline_grip_fraction": 0.16666666666666669,
+  "requested_source": "art\\border_rider\\review\\shoulder_draw_r127\\_work\\Border_Rider_Shoulder_Draw_R127.blend",
+  "source_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+  "source_approval": "art/border_rider/review/shoulder_draw_r127/approval.json",
+  "source_grip_fraction": 0.4166665844811515,
+  "source_period_seconds": 2.5,
+  "status": "PROPOSED: complete medium thrust review and saved-scene checks ready; author verdict pending; no export/install",
+  "approved_equipped_scene_sha256": "2d1629ff22904bc1f7d432b5b2f166a863d487b1eb8aba35dd681da92ea51535",
+  "native_frames": [
+    1,
+    61
+  ],
+  "native_fps": 24,
+  "sampling_regression": "Native 1..61 motion samples must travel >0.5 m; equipped scene 466..541 is a cloth display range, not the rig action range",
+  "infrastructure_sources": {
+    "art/cataphract/review/mace_swing_r55/melee.py": "3ffa36af4150a0d5f500021fd5e5f2b8114fc7a5ac20134afc6a324cb0c39476",
+    "art/cataphract/review/mace_swing_r55/cape_pbd.py": "362ead8e34001398c93974610abb7442b30090d63f3e2af4b33ba5fe4cce2bf0",
+    "art/cataphract/review/soft_melee_cape_r58/solve.py": "8ead5d46a91f0cbef4223341bc1d75dc1182eb96b34c6c7eb436d0bfc6b78538"
+  }
+}

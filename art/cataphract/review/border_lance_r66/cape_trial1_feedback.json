@@ -1,0 +1,10 @@
+{
+  "status": "REJECTED cape trial",
+  "source": "soft1/cape_metrics.json",
+  "issues": [
+    "Global +Y rear-height response includes reaching arms and cannot follow the cloth that wraps around a turning shoulder. Max edge stretch 1.539 and raw seam drift 150.6 mm fail unchanged 1.25 / 50 mm gates."
+  ],
+  "next": "Closed actual torso-core hull and arm capsules, with collision projections interleaved into distance solve. Uses a geometric outward contact normal rather than world +Y. Earlier R65 hull trial used the old final-projection ordering; this combination is distinct.",
+  "model_motion_changed": false,
+  "finger_or_joint_bounds_changed": false
+}

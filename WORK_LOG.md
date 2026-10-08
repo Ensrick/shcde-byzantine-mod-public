@@ -1,5 +1,8 @@
 # Work log: who is editing what right now
 
+| 2026-10-07 | Sol (ChatGPT Codex, Cataphract chat) | ~~Canter armor review R64~~ | art/cataphract/review/canter_armor_review_r64/, own CURRENT_RIDER_REVIEW/U-CAT-01 evidence | PROPOSED review ready; R54 native canter armor/cloth preserved, bounded head fitting with clear stated head/cape checks, 200 renders and three complete timelines inspected; native rear fractional contacts and fitting flags retained explicitly. Author review pending; R63 approved walk recorded at6e1ac8ab. No game/export/install |
+| 2026-10-07 | Sol (ChatGPT Codex, Cataphract chat) | ~~R64 approval and lance thrust R65~~ | art/cataphract/review/lance_thrust_r65/, own CURRENT/APPROVALS/U-CAT evidence | R64 canter approval recorded at ceb8e7f7. R65 PROPOSED complete lance action: three full GIFs, 108 renders, 72 source and 145 reopened joint/grip/lance/cape samples; protected fists/outfit/native limits. Fresh soft cape, inherited approved plume contacts recorded. Author review/carrier/export/install pending; no game or desktop control. |
+| 2026-10-07 | Sol (ChatGPT Codex, Cataphract chat) | ~~Border Rider lance adaptation R66~~ | art/cataphract/review/border_lance_r66/, own CURRENT/APPROVALS/U-CAT evidence | PROPOSED: complete 2.5-second medium thrust; grip 41.67% from butt; 150 renders / 201 saved-phase checks; original fists/bounds/appearance preserved; author review pending, no export/install |
 Every session appends one line before its first edit to a unit, plugin or shared ledger, and
 strikes the line (prefix `~~`) in the commit that finishes the work. Keep it short; this file is
 the only place a session can see another session's uncommitted claims. Rules in

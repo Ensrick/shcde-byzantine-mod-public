@@ -1,0 +1,8 @@
+from pathlib import Path
+H=Path(__file__).resolve().parent;R=H.parents[3]
+W=Path('D:/CodexScratch/shcde-byzantine-mod/cataphract/border_lance_r66');W.mkdir(parents=True,exist_ok=True)
+driver=R/'art/cataphract/review/mace_swing_r55/melee.py'
+code=driver.read_text(encoding='utf-8').split("if MODE == 'axes':")[0]
+code=code.replace("H = Path(__file__).resolve().parent; R = H.parents[3]",'H=NEW_H;R=NEW_R').replace("W = Path('D:/CodexScratch/shcde-byzantine-mod/cataphract/mace_swing_r55'); W.mkdir(parents=True, exist_ok=True)",'W=NEW_W')
+ns={'__file__':str(driver),'NEW_H':H,'NEW_R':R,'NEW_W':W};exec(compile(code,str(driver),'exec'),ns)
+globals().update({k:v for k,v in ns.items() if k not in ['__file__','H','R','W','code','ns']})

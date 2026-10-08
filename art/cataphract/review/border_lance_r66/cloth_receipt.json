@@ -1,0 +1,91 @@
+{
+  "status": "PROPOSED fresh cape physics with bounded explicit final-recovery smoothstep drift closure; approved physical plume rigidly retargeted; not an exact physical periodic orbit",
+  "correction_max_mm": {
+    "cape": 44.63954039091935,
+    "plume": 0.0
+  },
+  "fitted_stretch": {
+    "p95": 1.0175851132380194,
+    "max": 1.1276319937841446
+  },
+  "fitted_root_error_m": 0.0,
+  "cape_metrics": {
+    "config": {
+      "tag": "soft7",
+      "wind_speed": 1.5,
+      "drag": 5.0,
+      "pressure": 1.0,
+      "gust": 0.0,
+      "yaw_deg": 0.0,
+      "flutter_deg": 0.0,
+      "flutter_period": 50,
+      "stretch": 1.0,
+      "shear": 0.5,
+      "bend": 0.001,
+      "iters": 32,
+      "substeps": 10,
+      "damp": 0.16,
+      "margin": 0.055,
+      "back_margin": 0.01,
+      "cycles": 4,
+      "top_window": 0.06,
+      "friction": 0.2,
+      "goal": 0.0003,
+      "goal_frame": -1,
+      "goal_rows": 0,
+      "bend_compress": 0.1,
+      "inputs": "D:/CodexScratch/shcde-byzantine-mod/cataphract/border_lance_r66",
+      "warm_file": "D:/CodexScratch/shcde-byzantine-mod/cataphract/border_lance_r66/soft6/cape_pbd.npz",
+      "velocity_drag": 24.0
+    },
+    "seam_mm": 44.63954039091935,
+    "root_error_m": 0.0,
+    "extent_m": {
+      "rest": 1.11134788788977,
+      "min": 1.0169329904799822,
+      "max": 1.182996410433714
+    },
+    "hem_angle_from_vertical_deg": {
+      "rest": 39.078383464385034,
+      "mean": 43.89548534578014,
+      "min": 39.09260911238479,
+      "max": 47.75781172893779
+    },
+    "hem_lateral_deg": {
+      "min": -10.5184013054103,
+      "max": 6.378564262290968
+    },
+    "step_rms_mm": 11.110205595339286,
+    "second_difference_rms_mm": 3.2336060124199912,
+    "edge_stretch": {
+      "p95": 1.0171412574275505,
+      "max": 1.1276319937841446
+    },
+    "height_above_lamellar_field_mm": {
+      "min": 54.479845967535525,
+      "vertex_frames_below_0": 0
+    },
+    "contacts_substep_vertices": {
+      "top": 1414061,
+      "back": 13812,
+      "side": 357736
+    },
+    "cycle": 3,
+    "passes": true,
+    "scope": "Selected earliest full unblended physical period that meets unchanged root/stretch/raw seam gates; not the final simulated cycle; rendered contacts pending",
+    "all_cycles_cache_sha256": "8681f8990aa37217aee8bc4f97efd945ddd13376ab5302afbb34eec198401c20"
+  },
+  "plume_metrics": {
+    "status": "PROPOSED rigid retarget of approved physical plume; not a fresh simulation",
+    "source_cache": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\soft_clear_04\\cloth_loop.npz",
+    "source_cache_sha256": "539250d435af351726cda35e20099ed4ab0ba1eaedadfedbfa5c9b37d3f253d1",
+    "source_approval": "art/cataphract/review/soft_melee_cape_r58/author_approval.json",
+    "helmet_rigid_equivalence_max_m": 4.1478414479246154e-07,
+    "source_fractional_anchor_fit_max_m": 9.458226856113123e-07,
+    "anchor_ring_fit_max_m": 0.0,
+    "plume_root_error_max_m": 9.458226856113123e-07,
+    "motion": "Approved physical plume sampled at 100 phases over 2.5 s, rigidly retargeted in the rigid helmet frame; no anchor patch; no amplitude gain, stiffness or new mesh",
+    "caveat": "R58 has inherited plume/dome contacts. Integer phase contact-pair identity must be verified; fractional checks remain independent."
+  },
+  "cache_sha256": "3384d245e1368b19c607dcbcdbe407544e3f0c14d982a9c2b47f146638b8f75d"
+}

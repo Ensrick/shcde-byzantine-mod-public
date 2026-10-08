@@ -1,0 +1,72 @@
+{
+  "config": {
+    "tag": "soft2",
+    "wind_speed": 1.5,
+    "drag": 5.0,
+    "pressure": 1.0,
+    "gust": 0.15,
+    "yaw_deg": 3.0,
+    "flutter_deg": 5.0,
+    "flutter_period": 50,
+    "stretch": 1.0,
+    "shear": 0.5,
+    "bend": 0.001,
+    "iters": 32,
+    "substeps": 10,
+    "damp": 0.1,
+    "margin": 0.055,
+    "back_margin": 0.01,
+    "cycles": 4,
+    "top_window": 0.06,
+    "friction": 0.2,
+    "goal": 0.0003,
+    "goal_frame": -1,
+    "goal_rows": 0,
+    "bend_compress": 0.1,
+    "inputs": "D:/CodexScratch/shcde-byzantine-mod/cataphract/border_lance_r66"
+  },
+  "seam_mm": 96.78914840026741,
+  "root_error_m": 0.0,
+  "extent_m": {
+    "rest": 1.11134788788977,
+    "min": 0.9915394968841452,
+    "max": 1.174551844831421
+  },
+  "hem_angle_from_vertical_deg": {
+    "rest": 39.078383464385034,
+    "mean": 44.30405732555533,
+    "min": 38.37201853259012,
+    "max": 49.99690298880264
+  },
+  "hem_lateral_deg": {
+    "min": -20.335317980273576,
+    "max": 7.8326633992027235
+  },
+  "step_rms_mm": 15.069596114324751,
+  "second_difference_rms_mm": 5.754185877874976,
+  "edge_stretch": {
+    "min": 0.9214241536107608,
+    "p95": 1.0137614213141362,
+    "max": 1.1190141367109805,
+    "worst_edge_rows": [
+      1,
+      5,
+      6,
+      10,
+      11,
+      13,
+      14
+    ],
+    "horizontal_max": 1.0727535400509982,
+    "vertical_max": 1.1190141367109805
+  },
+  "height_above_lamellar_field_mm": {
+    "min": 54.999999999999936,
+    "vertex_frames_below_0": 0
+  },
+  "contacts_substep_vertices": {
+    "top": 1470842,
+    "back": 15215,
+    "side": 339061
+  }
+}
