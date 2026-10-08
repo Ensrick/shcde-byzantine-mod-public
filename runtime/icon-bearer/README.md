@@ -32,6 +32,11 @@ approved 1.35x strike playback rate is retained. See
 remain open pending corrected live review; I-07 needs the new size verdict.
 I-08 records the author's speed approval, and I-09 melee audio stays open.
 
+Victory is explicitly missing: the native Healer never celebrates and the
+current approved Icon Bearer checklist has no victory clip. The developer
+audition consequently skips him. I-11/U-ICO-11 track a dedicated authored clip
+and exact-unit playback; see [the missing-action record](VICTORY_TODO.md).
+
 This separate add-on preserves the installed `ByzantineUnits` DLL, saves, voices,
 armor/support aura and existing art. It reads exact identities from that owner's
 `UnitPlacement.TryReadTag` and reads its loaded sprites. Only the key
@@ -98,7 +103,7 @@ an added standing-idle gap; cancellation/target loss still follows native logic.
 This visual timing change does not increase separately processed contact damage.
 
 Exact-tagged world renderers use cached clones of the selected sprite at
-95% width and height, including native death/cheer/fallback poses. This is 5%
+95% width and height, including native deaths and fallback poses. This is 5%
 smaller than original 0.1.2, superseding the 15% reduction. Clones change
 only pixels-per-world-unit; the texture bytes, atlas rectangle, foot pivot,
 materials, team masks, native renderer transforms and position remain intact.
