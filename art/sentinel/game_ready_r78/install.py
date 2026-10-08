@@ -92,7 +92,9 @@ def install(plan,dry,lock):
         write(ROOT/'failure.json',dict(error=str(e),rolledBack=changed));raise
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
-    plan=read(ROOT/'build_plan.json');assert sha(Path(plan['lock_api']))==plan['tool_hashes']['lock_api'];lock=load(Path(plan['lock_api']))
+    plan=read(ROOT/'build_plan.json')
+    assert plan.get('promotable') is True,'Offline candidate is unpromotable; fresh current dependency rebuild required; no game files changed'
+    assert sha(Path(plan['lock_api']))==plan['tool_hashes']['lock_api'];lock=load(Path(plan['lock_api']))
     if args.dry_run:install(plan,True,lock);return
     token=lock.acquire(plan['game'],'Sol Sentinel R78','Sentinel archery handoffs and authorized recruitment/combat change',minutes=30)
     if token is None:raise SystemExit(3)

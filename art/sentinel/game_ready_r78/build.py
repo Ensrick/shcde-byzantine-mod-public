@@ -15,7 +15,7 @@ def run(cmd,log,cwd=REPO,red=False):
 def load(path):
     spec=importlib.util.spec_from_file_location(path.stem,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--commit',required=True);ap.add_argument('--offline-candidate',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--commit',required=True);ap.add_argument('--offline-candidate',action='store_true');ap.add_argument('--dependency-receipt',type=Path);args=ap.parse_args()
     commit=subprocess.check_output(['git','rev-parse',args.commit],cwd=REPO,text=True).strip()
     receipt=read(BASE/'3_installed.json');assert receipt['version']=='0.1.57'
     assert sha(REPO/'runtime/units/installed.json')==sha(BASE/'3_installed.json'),'Baseline receipt advanced'
@@ -42,7 +42,10 @@ def main():
     else:
         run(['pwsh','-NoProfile','-File',delta/'tools/dependencies/check_script_extender.ps1','-GamePath',GAME,'-OutputPath',currency],build/'currency.log')
         run(['pwsh','-NoProfile','-File',delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1','-GamePath',GAME,'-OutputPath',stack],build/'stack.log')
-    deps=load(owned/'dependencies.py');inventory=deps.inventory(GAME,units,REPO/'runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json',stack)
+    package_receipt=args.dependency_receipt or REPO/'runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json'
+    if not args.offline_candidate:
+        assert read(package_receipt)['version']+'.0'==read(currency)['installedVersion'],'Need the exact current official bundle receipt'
+    deps=load(owned/'dependencies.py');inventory=deps.inventory(GAME,units,package_receipt,stack)
     for name,proj in [('units',units/'ByzantineUnits.csproj'),('production',units/'checks/UnitsChecks.csproj'),('checks',owned/'checks/Checks.csproj'),('abi',delta/'tools/abi/AbiCheck/AbiCheck.csproj')]:
         output=run(['dotnet','build',proj,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={GAME}'],build/(name+'_build.log'))
         assert '0 Warning(s)' in output and '0 Error(s)' in output

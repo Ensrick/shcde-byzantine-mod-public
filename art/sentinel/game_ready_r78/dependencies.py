@@ -5,7 +5,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest().upper()
 
 def inventory(game,units,receipt,stack_receipt):
     package=json.loads(receipt.read_text())
-    assert package['version']=='2.14.0' and package['completeBundle']
+    assert package['version'] in ('2.14.0','2.14.1') and package['completeBundle']
     bundle=[]
     for row in package['bundleFiles']:
         if row['path'].startswith('BepInEx/config/'):continue
