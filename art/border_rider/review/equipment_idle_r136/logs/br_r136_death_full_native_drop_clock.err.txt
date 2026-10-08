@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\propagate.py", line 150, in <module>
+    run(row,ref,data,lib,approval)
+  File "<repository>\art\border_rider\review\equipment_idle_r136\propagate.py", line 94, in run
+    assert key.frame==i*10 if death else key.frame==keys.key_blocks[i].frame
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/propagate.py', exiting.

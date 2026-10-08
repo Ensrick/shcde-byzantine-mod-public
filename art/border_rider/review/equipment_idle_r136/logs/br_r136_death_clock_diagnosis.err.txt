@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\death_clock_probe.py", line 7, in <module>
+    sc.frame_set(int(f),subframe=f-int(f));rows.append(dict(frame=f,case_clock=case.data.shape_keys.eval_time,tack_clock=tack.data.shape_keys.eval_time))
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'eval_time'
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/death_clock_probe.py', exiting.

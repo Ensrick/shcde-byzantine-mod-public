@@ -1,0 +1,36 @@
+{
+  "results": [
+    {
+      "id": "spear_relaxed",
+      "candidate_sha256": "c2e6252a38c1d02095b6856d408af775c7d9a442642a43996bd3a3a84547c6c8",
+      "samples": 641,
+      "maximum": {
+        "fingers": 3.552713678800501e-15,
+        "grip": 3.5762786865234375e-07,
+        "limb_m": 6.601731265265531e-07,
+        "strap_endpoint_m": 4.217688456265023e-07
+      },
+      "loop_seam_m": 0.0,
+      "original_mesh_material_records_exact": true,
+      "original_constraints_exact": true,
+      "anatomy_scope": "Original fixed lengths and fists plus reused full clip/ready arm; no universal human-motion proof"
+    },
+    {
+      "id": "spear_attentive",
+      "candidate_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+      "samples": 641,
+      "maximum": {
+        "fingers": 3.552713678800501e-15,
+        "grip": 2.384185791015625e-07,
+        "limb_m": 6.031939708550649e-07,
+        "strap_endpoint_m": 4.217688456265023e-07
+      },
+      "loop_seam_m": 0.0,
+      "original_mesh_material_records_exact": true,
+      "original_constraints_exact": true,
+      "anatomy_scope": "Original fixed lengths and fists plus reused full clip/ready arm; no universal human-motion proof"
+    }
+  ],
+  "author_review": "pending",
+  "installed": false
+}

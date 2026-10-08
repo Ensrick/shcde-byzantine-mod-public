@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\build_idles.py", line 61, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repository>\art\border_rider\review\equipment_idle_r136\build_idles.py", line 37, in main
+    basis=f['basis'][b.name]
+          ~~~~~~~~~~^^^^^^^^
+KeyError: 'ANAT_R44_R_Shoulder'
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/build_idles.py', exiting.

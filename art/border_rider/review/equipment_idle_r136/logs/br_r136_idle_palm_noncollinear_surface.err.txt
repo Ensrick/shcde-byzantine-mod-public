@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\idle_probe.py", line 16, in <module>
+    ref=world(ob)[ids];singular=np.linalg.svd(ref-ref.mean(0),compute_uv=False);assert singular[1]>.001,'Palm points must span a real surface, not a line'
+        ~~~~~~~~~^^^^^
+IndexError: index 2495 is out of bounds for axis 0 with size 2228
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/idle_probe.py', exiting.

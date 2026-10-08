@@ -1,0 +1,56 @@
+{
+  "id": "moving_aim_0",
+  "source": "art/border_rider/review/mantle_round_r92/_work/segmented/riding_loop_fit.blend",
+  "source_sha256": "bab95fcdaac978e3395fdafcdedfa062befe0fcd6a00ca2a397d3c16058caf16",
+  "stowed": false,
+  "native": false,
+  "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_0_Saddle_Fit_R136D.blend",
+  "candidate_sha256": "6cbc94fcff4ad5bdff4075eeaab2d2ffadaacf0450e169de56fede05baefe747",
+  "donor_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "frame_range": [
+    691,
+    811
+  ],
+  "fps": 30,
+  "added_parts": [
+    "R136_Case",
+    "R136_Case_Lip",
+    "R136_Saddle_Strap_1",
+    "R136_Saddle_Strap_2"
+  ],
+  "hidden_old_equipment": [],
+  "original_motion_curves_exact": true,
+  "original_mesh_uv_material_keys_exact": 24,
+  "evaluated_protected_phases": [
+    691.0,
+    706.0,
+    721.0,
+    736.0,
+    751.0,
+    766.0,
+    781.0,
+    796.0,
+    810.5,
+    811.0
+  ],
+  "max_saddle_rigid_fit_error_m": 2.422529992615029e-07,
+  "sampled_case_horse_gap_m": 0.02166391722857952,
+  "max_strap_endpoint_gap_m": 2.4027400513659813e-07,
+  "sampled_equipment_contacts": {},
+  "attachment_checked_phases": [
+    691.0,
+    706.0,
+    721.0,
+    736.0,
+    751.0,
+    766.0,
+    781.0,
+    796.0,
+    810.5,
+    811.0
+  ],
+  "death_release": null,
+  "death_note": null,
+  "author_review": "pending",
+  "installed": false
+}

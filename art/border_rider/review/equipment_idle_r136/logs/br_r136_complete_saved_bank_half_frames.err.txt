@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\audit_bank.py", line 24, in <module>
+    assert peak<.0005,(row['id'],peak)
+           ^^^^^^^^^^
+AssertionError: ('death', 0.03519187495112419)
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/audit_bank.py', exiting.

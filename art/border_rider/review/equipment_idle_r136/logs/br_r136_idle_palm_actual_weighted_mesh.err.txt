@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\idle_probe.py", line 15, in <module>
+    ids=[v.index for v in ob.data.vertices if any(g.group==group and g.weight>.98 for g in v.groups)];assert len(ids)>8
+                                                                                                             ^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/idle_probe.py', exiting.

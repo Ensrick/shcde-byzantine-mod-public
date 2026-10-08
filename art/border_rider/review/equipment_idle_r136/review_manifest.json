@@ -1,0 +1,1003 @@
+{
+  "date": "2026-10-08",
+  "state": "PROPOSED 3D preview",
+  "author_review": "pending",
+  "installed": false,
+  "source_approval": "art/border_rider/review/bow_mount_r135/approval.json",
+  "source_approval_sha256": "57186e98d7393d2f345f6c7424500145c70d01eb2e1bf4d84c109ed6fe7146bc",
+  "actions": [
+    {
+      "id": "riding",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_riding_Longer_Lance_R134.blend",
+      "source_sha256": "84304aec1505777964194374bf6d6bc7a90942aa43b6b199dda3b5b604cec48c",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_riding_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "ad7cbf5d33e04236b01abb1e3d6b0d826ce4f9a864decfd455f7abb389b12d71"
+    },
+    {
+      "id": "riding_native",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_riding_native_Longer_Lance_R134.blend",
+      "source_sha256": "46daf3a48e8774ec9d109ceea46df196d92382076bfbb712abb61e6a412b825a",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_riding_native_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "bc91561f4a0511e9166880a1ecc763898207ce6cbcb81848555570d34da50561"
+    },
+    {
+      "id": "medium",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_medium_Longer_Lance_R134.blend",
+      "source_sha256": "9de5b64092eb34682e40a566d3f3aa549d95d66c2a5d1f2ee5b156ae67d70d47",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_medium_Saddle_Fit_R136D.blend",
+      "candidate_sha256": "78c94989063d5921defff0b73db9af2930de8bfc72be12e912f259b2d76637a2"
+    },
+    {
+      "id": "medium_native",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_medium_native_Longer_Lance_R134.blend",
+      "source_sha256": "44db357bcf7ce2243cf4c447840fc71f7ac8b698a0cc169cd22b315f8b45e033",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_medium_native_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "e604d2335bab956abc283f913ba20a8cbe3db354d7202ecd30f013394b4e2031"
+    },
+    {
+      "id": "high",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_high_Longer_Lance_R134.blend",
+      "source_sha256": "f74200b09f2bbdda6160fb50e413f8a5d57e63d31e5e3f1a0c26b36cf089342a",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_high_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "90487a9a7bc60991ad1b01264769477e191edc1bcbcaff66b0ce92c310a9d784"
+    },
+    {
+      "id": "high_native",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_high_native_Longer_Lance_R134.blend",
+      "source_sha256": "99843bd3253f5de89ac117cf85987e9369812b4d99e510276676f23816389132",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_high_native_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "1ac2453b947136e444ab082757dd6674159ced7cf8692e4c5f64977b73f6dc6c"
+    },
+    {
+      "id": "low",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_low_Longer_Lance_R134.blend",
+      "source_sha256": "c867122fca40cbdfd8edabc1d316c844c2718b2c331a93216db8814c9a8ca025",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_low_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "f45a1afb0a6bc5ff12ae384f25a597ea98015cc927c960812af77956bba31d28"
+    },
+    {
+      "id": "low_native",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_low_native_Longer_Lance_R134.blend",
+      "source_sha256": "65c8f73a9c0fb3724de6156443a3a1ad24330dc91108fd207531f6ba736b4005",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_low_native_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "e276a3b360020cf8094d30966d16963131187959ab3368639ff80c4878629e05"
+    },
+    {
+      "id": "standing_shot",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_standing_shot_Longer_Lance_R134.blend",
+      "source_sha256": "957b89d823bbe562e6369c816ff6dc57351dd4f9e9e11a18802cbedf7c2c2944",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_shot_Saddle_Fit_R136D.blend",
+      "candidate_sha256": "096783ec2fce0e8942b5f1380e971fa6823055c1e3c4d53baabceb909b16b38a"
+    },
+    {
+      "id": "bow_riding",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_bow_riding_Longer_Lance_R134.blend",
+      "source_sha256": "90a1832cc416d295426cc0c5f48689ebe76318c3a0c69ac78b027b94c71c5a47",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_bow_riding_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "bf10a8891528f5cf20e04110c075772269f7b1c123b8e1db919c04bab387bdd1"
+    },
+    {
+      "id": "relaxed",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_relaxed_Longer_Lance_R134.blend",
+      "source_sha256": "0db682983387adc2068f288e26546c6a391d4496c9bbb55050f9a4ba0f7433a5",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_relaxed_Saddle_Fit_R136D.blend",
+      "candidate_sha256": "294b71ec94810bf401289448568aaad2b8415b55b6921fe9d63347ee7284b7b1"
+    },
+    {
+      "id": "selected",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_selected_Longer_Lance_R134.blend",
+      "source_sha256": "e0bdd3aa414bccd30b992ed90cc1f49c9c1914e98b0881488ac5d47fbabd73ac",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_selected_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "3e556bafc759c2bc4129ab11ce59597c60c1387162361c048193cd5ed01ce3eb"
+    },
+    {
+      "id": "cheer",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_cheer_Longer_Lance_R134.blend",
+      "source_sha256": "a95dad1a9c7ef08d5174b70636fec5548539301110437cc7eac5d59b86097eb8",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_cheer_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "1717d4985280174ffc6e3fe22d85b5602a3128d4f43b84344026e3acb0fe0e56"
+    },
+    {
+      "id": "death",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_death_Longer_Lance_R134.blend",
+      "source_sha256": "c7774a78b1cf6637caad1a8ee5af474eda6d7521b8b7f3735f37df13699fb762",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_death_Saddle_Fit_R136H.blend",
+      "candidate_sha256": "8050a1b53e058500f941388645061f6952041dce616726aff87f51771f8eaa4a"
+    },
+    {
+      "id": "arrow_death",
+      "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_arrow_death_Longer_Lance_R134.blend",
+      "source_sha256": "3e80f0e8083d12104d497faaf5796c31fbf17ee70238fa832445481c3747202d",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_arrow_death_Saddle_Fit_R136H.blend",
+      "candidate_sha256": "86af554cfed7d36cd3ca78e9f8336bd87a872b0201d988124227050b99b9c0b1"
+    },
+    {
+      "id": "standing_aim_1",
+      "source": "art/border_rider/review/stand_front_right_r102/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "87302e47b3232ba75b9b329a125f502666ac82628ab56f0dacaf6323947e1543",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_1_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "78225c9c3eb33c065bc4c91c093167000b7393c5d9cc366206d10ed6843803e4"
+    },
+    {
+      "id": "standing_aim_2",
+      "source": "art/border_rider/review/stand_right_r103/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "a0d4a84278f7ca8b46db56db182c87c2f85e05c96a7982c1cbe1ef004d38aed3",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_2_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "0b0d7d90d227843de1c7c9f445f01e452809d443653da59e35d1592d0b40c3e8"
+    },
+    {
+      "id": "standing_aim_3",
+      "source": "art/border_rider/review/stand_rear_right_r104/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "2d90026caf73e2211d38dee285775edc90a0adca0258f64e80f82160394811be",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_3_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "fbc165fe64909b440771bae1ae24591c69e410a824652aa094eeee315c0f37a8"
+    },
+    {
+      "id": "standing_aim_4",
+      "source": "art/border_rider/review/stand_rear_r105/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "026a9d8c689ec16924aa0942a9e4a448a2cf7dc383e6f59877409c30a84803a1",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_4_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "e34467e5e1e34be9c6348cd4e4c78892c0c6f6f5b6e5e061b8b1b7e37082689d"
+    },
+    {
+      "id": "standing_aim_5",
+      "source": "art/border_rider/review/stand_rear_left_r106/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "c95cdf51baa1fd3052e6f665783a20e4d3cf169ef1a78e2d8dd4980d827342e6",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_5_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "25a74f367ba389fd653c07ba1f182fce0882be719584b82778b456778bd8c699"
+    },
+    {
+      "id": "standing_aim_6",
+      "source": "art/border_rider/review/stand_left_r107/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "c9e122cffa666308a06b0d5d4b18958dc89750e37710bc29b001dc634a3199b1",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_6_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "182276c356ccda2acc260b48569b14ce74afa906aae20e62867843c86239c705"
+    },
+    {
+      "id": "standing_aim_7",
+      "source": "art/border_rider/review/stand_front_left_r108/_work/segmented/stationary_loop_fit.blend",
+      "source_sha256": "ec8cef2e7a80df151870d131331deab5f93ae3828843b8b4faa424fdffd5ba96",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_standing_aim_7_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "fbc46f5917578a76a7d0957621049d28254b70c64393bf1f6964aac5a2806b15"
+    },
+    {
+      "id": "moving_aim_0",
+      "source": "art/border_rider/review/mantle_round_r92/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "bab95fcdaac978e3395fdafcdedfa062befe0fcd6a00ca2a397d3c16058caf16",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_0_Saddle_Fit_R136D.blend",
+      "candidate_sha256": "6cbc94fcff4ad5bdff4075eeaab2d2ffadaacf0450e169de56fede05baefe747"
+    },
+    {
+      "id": "moving_aim_1",
+      "source": "art/border_rider/review/cape_front_right_r95/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "248b401fd53cb115d0a3cbadec784583170e7ed01934b169ec0661878803139f",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_1_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "433d770b3a731154c49073c7c31e728f202d5052c975210036aed1aca2261083"
+    },
+    {
+      "id": "moving_aim_2",
+      "source": "art/border_rider/review/cape_right_r96/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "e614c69eff5a3cca810d9798b8f33b5685baae1e31a74a38d0f2a51eb8a9f872",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_2_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "e1271fe5112b1aa3be363f41366d87cefb51202dcf3244a5e4b08b6a5d511fac"
+    },
+    {
+      "id": "moving_aim_3",
+      "source": "art/border_rider/review/cape_rear_right_r97/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "ccc8822fdfb6310c10999ab4aae66e4ecbcd1d104850a4068f2d998615d3c3bd",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_3_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "52df3296a586123e8e4fe70d9f74d0d176c07bc739e12f257aafe198a5475bb8"
+    },
+    {
+      "id": "moving_aim_4",
+      "source": "art/border_rider/review/cape_rear_r98/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "88e528166520bde4ff263f4822a62d989bc21500380f2a86cb77056aefc778cd",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_4_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "d9aea402d18a9ec70aa372b9f6713f4cf5bd407696fd939918fee4621d8c03ce"
+    },
+    {
+      "id": "moving_aim_5",
+      "source": "art/border_rider/review/cape_rear_left_r99/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "0ce851b580ecd004950e25b7a1aaafa8fd244b037e17bcb6476e0308430f66c3",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_5_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "ba9291d00db14a1f91c7f76528802958d5b682220693eea23612b7c42e6d2317"
+    },
+    {
+      "id": "moving_aim_6",
+      "source": "art/border_rider/review/cape_left_r100/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "0d8e02cc8dcda27f69be0542be9af955faf15c9082ce19b8623b05caefa55e90",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_6_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "d06f872fad7e59f2175985be94fc5b82d869187c6237eb27766468a4507e9c21"
+    },
+    {
+      "id": "moving_aim_7",
+      "source": "art/border_rider/review/cape_front_left_r101/_work/segmented/riding_loop_fit.blend",
+      "source_sha256": "930d1b5bda0c4c4a20241d8604bf8cb1b4fb0fce4b25dd4bf041f333d69ae8d8",
+      "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_moving_aim_7_Saddle_Fit_R136E.blend",
+      "candidate_sha256": "4e19eda96d6159f2e1c684e38098b88cd91a54c484cde764ff1bf3f0f4b58b11"
+    },
+    {
+      "id": "spear_relaxed",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_relaxed_R136_Native.blend",
+      "source_sha256": "c2e6252a38c1d02095b6856d408af775c7d9a442642a43996bd3a3a84547c6c8",
+      "candidate": "art/border_rider/review/equipment_relaxed_cape_r136/_work/segmented/idle_loop_fit.blend",
+      "candidate_sha256": "a610c81f9275aa09266cd2ea47799dd2ea949169cf6ca48012f6283d92c62c33"
+    },
+    {
+      "id": "spear_attentive",
+      "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend",
+      "source_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+      "candidate": "art/border_rider/review/equipment_attentive_cape_r136/_work/segmented/idle_loop_fit.blend",
+      "candidate_sha256": "42a929600f168ec8e5ca815a963b0765b77ae72d9d475fa049489e324caac99f"
+    }
+  ],
+  "proof_and_media": {
+    ".gitattributes": "8ea8709f4f9cd6f23d11c9cca0edc1199964df0339032f0448bde1a640631c13",
+    ".gitignore": "c757d41aae922b4787586229ea75422c5870179eb8f0222bbfb4f2cf0ad02710",
+    "action_diagnostic.json": "a674df78421ae84d9802c67ea983bd478a594923b8385f914eb564e6b40cc70d",
+    "action_diagnostic.py": "c16d255feedecd7461c7681b3a9d260db745934f93c5b710690e03fe391c1cbb",
+    "arrow_death_failed_constant_clock_receipt.json": "e5d90fac08d86361b40236a83471c6da9d8b45c99837bc4c7b7b4e2401c1d409",
+    "arrow_death_failed_pre_release_receipt.json": "e2bb14563bbe2eacfa22cd8c41f345026fffc16be0088e4e4a3b87033e0b36be",
+    "arrow_death_failed_short_clock_receipt.json": "09ebc0f24c0e20c8987681cd432aa6bdaf5171f511c023b27d4ed27c48723427",
+    "arrow_death_receipt.json": "74af5b09b67ec5959502098c489d243ec44081379c7a416a6d5dc64e8452c67a",
+    "attentive_failed_raw_cape_fit.json": "f6d5d1b6ee712e1b747d74912ffbb4b6d79310f8c846697cda86bde3379360fe",
+    "attentive_idle_loop_receipt.json": "cbca5bbd9bebb55a5ea3bf745a2466177ef14cec1ab0dcc53f7eb133f4f86b7d",
+    "attentive_idle_shot_capture_receipt.json": "004959c3a4d0a3e90f92673b2fc4757b4aebfc7e75eb3b57daa6c9d7121aa496",
+    "attentive_idle_shot_receipt.json": "f9ff92b0168bf2317f098abc4474a266ee7b067b1ee3e9302cf8e423a38754df",
+    "attentive_saved_segmented_input_fit.json": "61eb3e7b89d5f46dc50ecd007863cba4899fc9774d2c6195b13b1e65ac83e8f0",
+    "audit_bank.py": "39bafd11495119bdcbef61c80ab645d6dee45c0639ca20ac8f94589574a1fe36",
+    "audit_saved_cloth.py": "5d220ae0674936ae37dd28653cb33bb208bcbd7031c970fa73d9defc133f9968",
+    "bank_attachment_audit.json": "84507c8bc9664ce06c6cf69c979d74fa01ff137d43a00489283b5f0ed89b978f",
+    "bank_frames.json": "b61102453a9ddc7cec0e15c8bf623dc7b9bf9f6d308e71bf58048e81a3ba93c0",
+    "bow_riding_receipt.json": "0f6e2d115acdbb49842a69defe4e3086aa5f3b1005be3a04135d8eeb7f2a8247",
+    "build_idles.py": "ab15f6b4c29ca3d55dacb0f882ce14fd991d12297a774ec981363c5f56969596",
+    "cape_stage.py": "c795a1039033091cc4c6a8f15d97184c6e633fe932f66361452b5b3e6030b1e6",
+    "cheer_receipt.json": "376569db050005916de17a61443d4879be1786fc5c82302a9e0457c30aae9d95",
+    "compose.py": "632dde315e33e0f89ff2ca1bbb9cc4b5d144cb65d5459ec75b157939f0cd593c",
+    "death_clock_probe.json": "d1ad9198bd0750626c0a259e729759670174123df1333ddf65fe94851bebfb6d",
+    "death_clock_probe.py": "dd4b2f098bd3dbb7375e85ba6981c79ce238030f394cd1a384e4c94e7c33fba4",
+    "death_endpoint_probe.json": "4471908968803d0b9143d36d97998ce9bb5af99f20d3061ae71c0f9c0a34d689",
+    "death_endpoint_probe.py": "c55227c27b1e1130d2f81c5e9e3de6319121586a6639d82cc91db45ca461f806",
+    "death_equipment_r136.jpg": "7b7b888f7705597ed819ba72d2957f8d6ae171990fe4f1765cf691d6af03b1fc",
+    "death_failed_constant_clock_receipt.json": "dcb2c6bb9cfac2465cd1a779a73496bebfb340d45c3f31e72cdf93518da7e8ba",
+    "death_failed_pre_release_receipt.json": "067573b032096f450c99d04fa75db5bacb759521cbb89ebc2c2993817e410514",
+    "death_failed_short_clock_receipt.json": "3382aba1be195bbb2f90f2d385547dba027c292f1b488cf3213072ab0e0c3f6d",
+    "death_receipt.json": "4baec8cac86702eb55499981516884d86b985e4490295b07b64f1789f4bdc60c",
+    "equipment_states_r136.jpg": "84e694b9eb0793a2dd431c8c155bca668c7eae37ea37add7ddbbb58a302765f4",
+    "finalize_idles.py": "d34f424dca825b74de15ed7c9ea5bdb5f5904e890d238d7620abfbc667dacd26",
+    "high_native_receipt.json": "ae95d5239c9fc8996fcaa4ffd6548e0c3f2c8ccc9b897efd83aa56ae8edf4fcb",
+    "high_receipt.json": "bc07a2eca72b3f3080a2b93add31ab4cae8f49dc8a76cd63eec0dd98e2221685",
+    "idle_frames.json": "35df6b7e63fe2fe6230a4e6f8a4097802d0a6ff9da87289023f860d35b727c8d",
+    "idle_palm_probe.json": "580cc3c6a8f1f1428a09c19e5af245861728f09bed1b64a46e51e8a7d5f24b3f",
+    "idle_probe.py": "7f7a60915fcab80a89a91d37f187ac84f540df8bd85207beb7e7b66841e991a5",
+    "INCIDENTS.md": "95465f9066ba786b34ce43f7a7748e887c43ba250f7eaf519c20565791ee129d",
+    "inputs.json": "2506d1f55b32e9df8be6b2d71cc2dee9b4f66e037702e6cc19eb9a06746f9e49",
+    "inventory.json": "9c926b60bf649729ae888f9ca3895c5161bd189ca062deda6f69fbb59bce0e89",
+    "inventory.py": "1d93b8b3d39f55541a76cdb2d95b49a038436685274024fb0824db48bf898792",
+    "key_time_probe.json": "84b2447a43bcf78a0b25123b9305ef570400c18da08a300665be4ec700b8e455",
+    "key_time_probe.py": "a571f6a9190852e64b2767766b9717ba17d21b148ea48e472bef2c662cf40e00",
+    "low_native_receipt.json": "d122e3051a86fc6da3fa989a2369cca76ee09aeadd0c220371ed4e5d64082509",
+    "low_receipt.json": "b58bc1b2424e6aff2cb02a876a355e4f2771f9a866312cb84664d5cdef9dc491",
+    "media_receipt.json": "4ded8e113fa5a9daf7de9c27b2c7cf4d5f455bf40721ca093f090c4fc95f06ff",
+    "medium_native_receipt.json": "0a918efb693d30fed24545a5a4e0af84c2b412150d80b909bee3f863a1befccc",
+    "medium_receipt.json": "1b1a6890e40d0e383e83ec85955a58a3cabfc721c09c768fcfc89765026760f8",
+    "moving_aims_r136.jpg": "b0da97f0d444329b932f942da8c4350d0708a849eefd1e84c746e6f1cf1b269a",
+    "moving_aim_0_receipt.json": "dd209b6999734087d479fa7a6b1b9b01abc1cb009038e15684fc25f672e17bc7",
+    "moving_aim_1_receipt.json": "4abb1967276a3ee0968d00c821cd5f312e97555063d0d6a4ddea6a29962dacfe",
+    "moving_aim_2_receipt.json": "4a9d972ff98fbe5e587f38dd6cddacbda83dea0610d911d2845446c137a6e2ea",
+    "moving_aim_3_receipt.json": "9364ab71a679172e813ee700112319700ce70dd48471aac7751e339356cee9f9",
+    "moving_aim_4_receipt.json": "44f6a8e3f0ce4bc0f2e71a2928de0d9babb5a976a1d19bfa8640a728d2be24a3",
+    "moving_aim_5_receipt.json": "624f1675bc419fe078263fc4c67420569050b330a5b4c953999cf7da0ae38f73",
+    "moving_aim_6_receipt.json": "af5c7d0b3774675be537033fadd4cf1138f7106a3ef03fdb59513da30c3b28bb",
+    "moving_aim_7_receipt.json": "668f57c3823e945832b2fb96d0a5adb6160773c4870b3c907f3f1023645485fd",
+    "native_idle_audit.json": "3542c32e6ac6fc05c107e4fdfb74e8b9f11428a481bee5a5eafe2b2148311279",
+    "probe_frames.json": "33640f8570aecb9b383367edbf163403a8f1d8ecdeb271ef90184b9de6b3ce5e",
+    "propagate.py": "f268d18588169adfdffecf4faddf99a1ae0a9c5c07d56dde9f1b197da4208e40",
+    "README.md": "e71639309b61b104376d7e6949f607bc0e87dd49194a2287fa9613c4075548d9",
+    "record_status.py": "4e0ebb4c78df34142bc452dbbd9cdd0903432d79747ec640a15a9ae90b3d242f",
+    "relaxed_failed_raw_cape_fit.json": "1f3713f69db27f6d13538eba742ce3165094815eef99ac4d08baba643da8a208",
+    "relaxed_idle_loop_receipt.json": "6ea6316e888ba1bd5116aa201e13760b67abc67fc110ee31f1935fb63d06a6b2",
+    "relaxed_idle_shot_capture_receipt.json": "6da36e15c97d821db086cf635ef2b4e7dce3d106dae7128e7ddb656caa11973b",
+    "relaxed_idle_shot_receipt.json": "d60099812a866f3151d06863a6dbe5f01b62077b16ce6c4abbbe549ee98943a0",
+    "relaxed_receipt.json": "ad0dbdf53b7ea578c3f6d2b98dbd7d8ca412a069120d71d0ecb0dd5cfda41b98",
+    "relaxed_saved_segmented_input_fit.json": "61eb3e7b89d5f46dc50ecd007863cba4899fc9774d2c6195b13b1e65ac83e8f0",
+    "render.py": "5152386495863aaccf110b9c0328d9ffd3905c9db5c0a66c33252b5797c1057b",
+    "review_manifest.py": "595efda8a1c38cf984e556359f3f1e4b5320a41557e7e4cfc967cdca6c1ff9d0",
+    "riding_native_receipt.json": "78a80e68336f10b5515aa504289b6e54a1eee229cc11fade3a5edce926348751",
+    "riding_receipt.json": "529ebe78250b544a389baedc0e6e0ed9377c17ce01564f0b8c24251d65b1d3a1",
+    "run_idle_cape.ps1": "ddea1b908692707f976aac8c6b8fc48254619277d8463a864a0566d960f33a4c",
+    "saved_cloth_audit.json": "e21bb32f84432b7810de4f5268b0fed910df06e67b2331acb169e3461d712701",
+    "selected_receipt.json": "09fdc342ce072e623fff57d0b888633e5ba1541cbf114a679997eadd81a6a2af",
+    "spear_attentive_cape_seed.json": "93808c4bc97147cf0974cb72f7c1fca3bf0307d0ac5d86b33e7859ae6306185f",
+    "spear_attentive_native_receipt.json": "b193ec8d0336c9df39103f8dd11238ef5d95efd67cd73cf7c00e4787a92fadf1",
+    "spear_attentive_phases_r136.jpg": "3b876001358915916b02fc520b5fa9ee1a2d8e9818c69af8efa7efc6b51559ad",
+    "spear_attentive_r136.gif": "08df411d56ebc01484a4db010b4c589b63509144568a258a38da2cef9d1b9e3d",
+    "spear_attentive_r136.mp4": "a61ee2adf0deb6341922d88f62cfe8d5eda7be81ba54eca9aee679b64d19b2f0",
+    "spear_attentive_receipt.json": "98f2b28d91205983db5a513591ba6eeea8d18abdcbc6941e081b2dc6370fbcdf",
+    "spear_idle_angles_r136.jpg": "efec1eefca7293102567a3d95a97f25767070bda436b2bf5d92810b81a9b0e7c",
+    "spear_relaxed_cape_seed.json": "4f1d2b2040fb54de017460c646785026638c5ee52b26aa57b7115e40bbd413f5",
+    "spear_relaxed_native_receipt.json": "d0544136e891c3299036b521546f1e6c79ab05d12e17b38c9698341f982954ae",
+    "spear_relaxed_phases_r136.jpg": "dc411b972261825c1ffa342cde2996f6e51ff1037c6c5b2f322df7144f43797f",
+    "spear_relaxed_r136.gif": "8762566a2329d533954efe5aa8bed9475eb4524df7dce5154a70ede7a48f70af",
+    "spear_relaxed_r136.mp4": "30e732c36341ec2e7e8b798ff6c704f587731ca0bad7f094ef0192ba20ab89c3",
+    "spear_relaxed_receipt.json": "949180046425b2c241ee68939e4492b5a8d4927b2055413edc944af151995d58",
+    "standing_aims_r136.jpg": "7a5bceaeba6c7ba4dd9639634609b027d5af3027ce4e6b896e3a8478dc8e0e22",
+    "standing_aim_1_receipt.json": "65cc24afa9b8d5be411bd71006757e051eb7468295ebf75e2b4a4eb37ba79006",
+    "standing_aim_2_receipt.json": "e88b156cdd91c0c588bbaf25c16c9132074815f1d07ea209da97d17fe6787477",
+    "standing_aim_3_receipt.json": "c1e6904e316b95c79c06667d9fa3f668c5904b4b30039c9ab1cb37ee0b047931",
+    "standing_aim_4_receipt.json": "a877b5ef4c987280053d29d22c24787e0591d2fbf5502a09f35a5d8faabb1b1f",
+    "standing_aim_5_receipt.json": "846c78e983ff717c76f5ad392ded71848d3f1920d4d0f11a71714a541a463687",
+    "standing_aim_6_receipt.json": "40306c2d17b3caa055d15cdf6c79cecafde87583a4d0148cfe339e62c171efc8",
+    "standing_aim_7_receipt.json": "3e3796ee2ea2ca9ee7a2e18da08e6b060404cfa06a0e1564ef8d416cd51c4f44",
+    "standing_shot_receipt.json": "57e280bc5c4257364b7589dae1d02ef68c730aac56ab63d5c4b07387d000450f",
+    "verify_idles.py": "4cd51d6f9b869771603d9f857d7bdfb5780a06b186497e5a2b8459e8354cbd4f",
+    "logs/br_r136_absolute_key_time_precision.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_absolute_key_time_precision.log.txt": "efc9bb1ce6fa39bfc39281b64e22af88c273717c013a15809967a41eec9dcb3e",
+    "logs/br_r136_action_diagnostic.err.txt": "80d704cfa407d7d8f0cad886d74d3f9be5aabf2c672de09688b9208aeb88f34e",
+    "logs/br_r136_action_diagnostic.log.txt": "ae4ae5636a0d1ede7bcd6882002d007b3b093373d65913bd2e91b89fccd16d9a",
+    "logs/br_r136_action_diagnostic_retry_startup.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_action_diagnostic_retry_startup.log.txt": "a1c8a0cf456774ec40adcb6b439de7d0a067cac581c74b45cd74a7f9a132e812",
+    "logs/br_r136_action_diagnostic_with_module_path.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_action_diagnostic_with_module_path.log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_attentive_cape_capture.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_attentive_cape_capture.log.txt": "b96c399352e7da199635f052ca5c041028a97a27a7b70f3ca82066cf008b0240",
+    "logs/br_r136_attentive_cape_last_loop.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_attentive_cape_last_loop.log.txt": "85da144bfdd3503f82bbf1a07ed3ce9ddd6d6b278837466a5ebb63228a2959f2",
+    "logs/br_r136_attentive_cape_refit.err.txt": "6e3c98ce25454f9e8e2993a99ba9967d8f36c94d9a4042787c38c24964d811de",
+    "logs/br_r136_attentive_cape_refit.log.txt": "5eddb1db1c68a266b85f0bca7ea9fbb01b19b7c872e758be17d158ba6fdfdb1f",
+    "logs/br_r136_attentive_cape_seedrefit.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_attentive_cape_seedrefit.log.txt": "062fbdbef2f9dd2362284b7cf71b352684c32e9b79d6d4340a971f75aa08102e",
+    "logs/br_r136_bank_preserve_source_actions.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_bank_preserve_source_actions.log.txt": "4cf3f10add19dbf96adadc6343377d784baa96891493e4acc9c6bd33033843f5",
+    "logs/br_r136_complete_equipped_idle_loops_render.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_complete_equipped_idle_loops_render.log.txt": "ef1e3c5b30c8681d58e650cd6bf0193b086572b84d690c41144df80b7b376a8f",
+    "logs/br_r136_complete_saved_bank_half_frames.err.txt": "3519624e9bab799e3f60fc84d1afb68ae5db3a05887d62c2bb1e844d38ffde89",
+    "logs/br_r136_complete_saved_bank_half_frames.log.txt": "07276fb0facc57ada5c59b20ff62b0ffd2322e8f2f7f0709ecd02a76f10c0bef",
+    "logs/br_r136_death_actual_endpoint_diagnosis.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_death_actual_endpoint_diagnosis.log.txt": "d271e854cf1a10fbdb174c05093b832996ca00683f15e0ada30670c6c4a57c57",
+    "logs/br_r136_death_actual_full_drop_key_clock.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_death_actual_full_drop_key_clock.log.txt": "19e709884719fce91094fffe6f86c62b44c7600882e6186f82cad7901c2646f5",
+    "logs/br_r136_death_clock_diagnosis.err.txt": "5e56f9be25a4a3bd8c7ae5a87af3a0813176d13c0cc38cfcdcf300f12706b499",
+    "logs/br_r136_death_clock_diagnosis.log.txt": "b4f8e335f3183fb8f97df6e93137a7ccf156e97965075fc5e9ad4f3221e44740",
+    "logs/br_r136_death_clock_native_object.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_death_clock_native_object.log.txt": "30b81cb9435f9960d8911d2d3fdcca030c96d51ac604d332fc1bfcf338bc0f28",
+    "logs/br_r136_death_clock_regression_complete_bank.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_death_clock_regression_complete_bank.log.txt": "d3728cd6f2e7179e2557d5c4e44c8d46e84f06ecfc7a756d1ccfb931c25bed39",
+    "logs/br_r136_death_explicit_full_drop_key_times.err.txt": "0bb416130f6461b6d625d51ff91dece316bb5c58dd7ed20a23228970d5485500",
+    "logs/br_r136_death_explicit_full_drop_key_times.log.txt": "ff17e9a2c934e1fa0510068c9af7aefbc0f07dd0f0e91f51f69fd0f675408a0b",
+    "logs/br_r136_death_full_native_drop_clock.err.txt": "f034a549d2f8fa35d9e57d3470b04a5eb3b3c4dbf16a290a01e86298fd6106b9",
+    "logs/br_r136_death_full_native_drop_clock.log.txt": "ff17e9a2c934e1fa0510068c9af7aefbc0f07dd0f0e91f51f69fd0f675408a0b",
+    "logs/br_r136_death_saddle_until_release.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_death_saddle_until_release.log.txt": "ae1343a9723cbc83bc242f8f39b41e53942620c6dd0413dae9d1214fb3d47b99",
+    "logs/br_r136_death_visibility_only_constant.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_death_visibility_only_constant.log.txt": "8b4270a45dfdab9a16b363bf0290512840e7cddc8f0f2d8562cde46c4e1c93b2",
+    "logs/br_r136_fit_trial.err.txt": "2acd368b3e681aaf4cba13200b2abe92abce998f1ba753a4ec0172c607bfdb93",
+    "logs/br_r136_fit_trial.log.txt": "5dcade05406df34fc14daf64346be49c16acbb9c63fcb9cd72bfde7d157cee66",
+    "logs/br_r136_fit_trial_all_reopened_ids.err.txt": "65a99c0c95abf31e69cf715453c589c6daa59d76f4a3c433c418f812e0090485",
+    "logs/br_r136_fit_trial_all_reopened_ids.log.txt": "651499200b509ce3140c5e7f812d10bb356f49e55477fbd42e82f6b04c083865",
+    "logs/br_r136_fit_trial_copy_names.err.txt": "416327a1478c1eca2b1140bd485ec8f7623b694687ef360e65f8ad4fec4d31c7",
+    "logs/br_r136_fit_trial_copy_names.log.txt": "04fb6295ac87b2a6840e67ea8b6f3ad5c8b4df6b7656868de2c19b7a5a99c045",
+    "logs/br_r136_fit_trial_geometry_types.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_fit_trial_geometry_types.log.txt": "10e85faeb8340aa22197cb9c5ea2f11456db2fa4de861425e82674c51de3139a",
+    "logs/br_r136_fit_trial_reopen_ids.err.txt": "e64e85fe0362cebc5fb8565a491eaadb5ccbd7a8229b208b133f63334fae4186",
+    "logs/br_r136_fit_trial_reopen_ids.log.txt": "5d883883027f74c54b07758c5146d58226d337494987ca490caba4e0c0bab8a1",
+    "logs/br_r136_idle_palm_actual_weighted_mesh.err.txt": "e207ce0885aaa95c7c3def29a898a134a3d40c6632ae41a957ee62a6a34c62fd",
+    "logs/br_r136_idle_palm_actual_weighted_mesh.log.txt": "a8d0795464ec61bb42fdc3adc32ea116ff9c8048dbc3d367e40435972e9edecc",
+    "logs/br_r136_idle_palm_noncollinear_surface.err.txt": "bae6d2a44a6cf11494683d340cfdf3b33dfc8cfc8beee6eae691ed4f85803b1f",
+    "logs/br_r136_idle_palm_noncollinear_surface.log.txt": "a8d0795464ec61bb42fdc3adc32ea116ff9c8048dbc3d367e40435972e9edecc",
+    "logs/br_r136_idle_palm_post_modifier_ids.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_idle_palm_post_modifier_ids.log.txt": "7c37f86807ef87b58db5e712fc6c784d3700ec3f099c057108dbdd0ecf427182",
+    "logs/br_r136_idle_palm_probe.err.txt": "d9eda58394ca14d457bd3f8560c94613e15ebedd2aaa915ca0c287c6006e5dd2",
+    "logs/br_r136_idle_palm_probe.log.txt": "95320e29e54f8291ccb0db209ecbec80d215560752af3bc84794a87d13c80fcb",
+    "logs/br_r136_idle_palm_resolve_mesh.err.txt": "a50d418fd1f8527c5ee58431041fc1b1cb2a4cefdfe0f00da7d8ad464d643478",
+    "logs/br_r136_idle_palm_resolve_mesh.log.txt": "decf721dfc35b32cba3d52c73f604eff81ca9f7369f2c57cecad4cd20e3a4226",
+    "logs/br_r136_inventory.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_inventory.log.txt": "5d515a3f34db1f6003b062a42d109c1ebf58d413e60b04c68c243993efe9ebcf",
+    "logs/br_r136_native_idle_pose_preview.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_native_idle_pose_preview.log.txt": "576ad3ed7236cc1d4e19cd13c96bc39bf34a071827cb2e885fe0be24c2d1edba",
+    "logs/br_r136_relaxed_cape_capture.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_relaxed_cape_capture.log.txt": "123f78452e9679c89ca92cf3dfa2360a8af88b1e5157a866fb1c839ddf77054f",
+    "logs/br_r136_relaxed_cape_last_loop.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_relaxed_cape_last_loop.log.txt": "7873bf79c8ff218cb0c27ca502292e611b0708292b74a7c0ff33df29375f4a85",
+    "logs/br_r136_relaxed_cape_refit.err.txt": "9a5037e0fa7bdccb28722f90cbf714ebb3eade6bec232e3b754a36111ad3efe2",
+    "logs/br_r136_relaxed_cape_refit.log.txt": "1b2042a0f4da90a23d400f2e00c30e2e23aef47b9cf70a0064cef3243dd4888a",
+    "logs/br_r136_relaxed_cape_seedrefit.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_relaxed_cape_seedrefit.log.txt": "b4577ee1560f7297329a869a9e2c925ac722682e516d62e82f5047d685eba5d3",
+    "logs/br_r136_remaining_bank.err.txt": "31e907cc7d496fa4bf5853f4435c49e04c13bb8248f16b40e65f6da79e54c968",
+    "logs/br_r136_remaining_bank.log.txt": "0f88fd366f0686522e16c1f82044806020bf192e41254e6224b4e3ceafb2fce9",
+    "logs/br_r136_render_bank.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_render_bank.log.txt": "537bc5245dad631ed7a7625045b66553bc7c9f3203a06671a4cd7964d0813abd",
+    "logs/br_r136_render_death_corrected.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_render_death_corrected.log.txt": "b0a48c4a7f409bdd496d1c9fa2abe1df591718d2e4d7455d9e8186a10b470a83",
+    "logs/br_r136_render_verified_grounded_deaths.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_render_verified_grounded_deaths.log.txt": "d5ea94f5721f26beb95ad9051ce1cbf844e57540971ee5ca581e19d6bb43da14",
+    "logs/br_r136_saved_bank_half_frames.err.txt": "c421ff60443d7ffed99f837c24bae4cac39d8a47d2b51329a65eb2fea9fa4ee5",
+    "logs/br_r136_saved_bank_half_frames.log.txt": "bbdfb81a1780ba8840dc3ce5f68fe246a4ac58c8d1e227ae0398a403b8a8968d",
+    "logs/br_r136_saved_bank_half_frames_corrected_deaths.err.txt": "94d37dd5cfc953434f2181285e691e81e26b0e3050811f3b990c12dce0db3b8b",
+    "logs/br_r136_saved_bank_half_frames_corrected_deaths.log.txt": "51990d4dfd1ed4e0bc7a1e098e72e15bd1ca43ecdd91ca490aa99df717483bbd",
+    "logs/br_r136_saved_cloth_and_case_half_frames.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_saved_cloth_and_case_half_frames.log.txt": "0f8f366fe414430f71a15fa278234ce2eaee0c07522803af9aeb13c82012a778",
+    "logs/br_r136_saved_idle_half_frame_audit.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_saved_idle_half_frame_audit.log.txt": "bdc6e5673fbb97b56627d6e9e153a914d23daea46d5228f59c07f07d639913c7",
+    "logs/br_r136_spear_idles_native.err.txt": "abde3be6bfe70cbfdbbb02418ab71b6f53752fca6b7a5749ea6c52c9a26dfe0f",
+    "logs/br_r136_spear_idles_native.log.txt": "ae4ae5636a0d1ede7bcd6882002d007b3b093373d65913bd2e91b89fccd16d9a",
+    "logs/br_r136_spear_idles_native_reference.err.txt": "67f3095dad6d147b4a44c6133bf83f503142f6e78fac66dce66cf53b14cef59e",
+    "logs/br_r136_spear_idles_native_reference.log.txt": "4b2334f9e9d8baae1b5a9e56954bf125e3ee12a57e95388e031fea5c5d72e779",
+    "logs/br_r136_spear_idles_preserve_anatomy_helpers.err.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/br_r136_spear_idles_preserve_anatomy_helpers.log.txt": "461eb246a2a301ff8d44a752825b43a934ece4178346d8a6d033ffdeb5bac0e5"
+  },
+  "logs": [
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_absolute_key_time_precision.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_absolute_key_time_precision.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_absolute_key_time_precision.log",
+      "original_sha256": "127f5cc5e51107ae6c5d07c2ec0f7a3dea526ee6342856b78392591b58cf6e7c",
+      "portable_copy": "logs/br_r136_absolute_key_time_precision.log.txt",
+      "portable_sha256": "efc9bb1ce6fa39bfc39281b64e22af88c273717c013a15809967a41eec9dcb3e"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_action_diagnostic.err",
+      "original_sha256": "ba291568e77522a9e803123aef8fca37ea444bf5393a86543fbe394223631faf",
+      "portable_copy": "logs/br_r136_action_diagnostic.err.txt",
+      "portable_sha256": "80d704cfa407d7d8f0cad886d74d3f9be5aabf2c672de09688b9208aeb88f34e"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_action_diagnostic.log",
+      "original_sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+      "portable_copy": "logs/br_r136_action_diagnostic.log.txt",
+      "portable_sha256": "ae4ae5636a0d1ede7bcd6882002d007b3b093373d65913bd2e91b89fccd16d9a"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_action_diagnostic_retry_startup.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_action_diagnostic_retry_startup.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_action_diagnostic_retry_startup.log",
+      "original_sha256": "528b14e3f6f7e865c749de9bfbb7667a0a3a5b137e93a403f0855a5ad3dc737f",
+      "portable_copy": "logs/br_r136_action_diagnostic_retry_startup.log.txt",
+      "portable_sha256": "a1c8a0cf456774ec40adcb6b439de7d0a067cac581c74b45cd74a7f9a132e812"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_action_diagnostic_with_module_path.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_action_diagnostic_with_module_path.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_action_diagnostic_with_module_path.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_action_diagnostic_with_module_path.log.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_capture.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_attentive_cape_capture.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_capture.log",
+      "original_sha256": "f6753c7711ffa71165108f01857af0e9677b94fce98ca8ba5091f05c37a0f8d6",
+      "portable_copy": "logs/br_r136_attentive_cape_capture.log.txt",
+      "portable_sha256": "b96c399352e7da199635f052ca5c041028a97a27a7b70f3ca82066cf008b0240"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_last_loop.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_attentive_cape_last_loop.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_last_loop.log",
+      "original_sha256": "5c369f098a018ddc8f5853b6b931373ab83f665da331c99a6db0bde97f7b5766",
+      "portable_copy": "logs/br_r136_attentive_cape_last_loop.log.txt",
+      "portable_sha256": "85da144bfdd3503f82bbf1a07ed3ce9ddd6d6b278837466a5ebb63228a2959f2"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_refit.err",
+      "original_sha256": "bae1e025ec6da12f6297c416b6a4d82836930226cf4bff06fade5da8a04ce72b",
+      "portable_copy": "logs/br_r136_attentive_cape_refit.err.txt",
+      "portable_sha256": "6e3c98ce25454f9e8e2993a99ba9967d8f36c94d9a4042787c38c24964d811de"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_refit.log",
+      "original_sha256": "2e48a4a25e3aafa8ad8628c8e444b1b86a235fc990cb7f0a1715c674b40c78e1",
+      "portable_copy": "logs/br_r136_attentive_cape_refit.log.txt",
+      "portable_sha256": "5eddb1db1c68a266b85f0bca7ea9fbb01b19b7c872e758be17d158ba6fdfdb1f"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_seedrefit.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_attentive_cape_seedrefit.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_attentive_cape_seedrefit.log",
+      "original_sha256": "d6c40c077dcf0445036742ba0b9388f42d3de923b94fae724a35f58f32ab018f",
+      "portable_copy": "logs/br_r136_attentive_cape_seedrefit.log.txt",
+      "portable_sha256": "062fbdbef2f9dd2362284b7cf71b352684c32e9b79d6d4340a971f75aa08102e"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_bank_preserve_source_actions.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_bank_preserve_source_actions.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_bank_preserve_source_actions.log",
+      "original_sha256": "7fdc64457ae6217778c9ce00e7c6a3e70d2944e7f1cc54f1143bc267d17c90a6",
+      "portable_copy": "logs/br_r136_bank_preserve_source_actions.log.txt",
+      "portable_sha256": "4cf3f10add19dbf96adadc6343377d784baa96891493e4acc9c6bd33033843f5"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_complete_equipped_idle_loops_render.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_complete_equipped_idle_loops_render.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_complete_equipped_idle_loops_render.log",
+      "original_sha256": "83327973bada524a36a79cbac2022118f21225dfe929cd8e9f17d9745d671010",
+      "portable_copy": "logs/br_r136_complete_equipped_idle_loops_render.log.txt",
+      "portable_sha256": "ef1e3c5b30c8681d58e650cd6bf0193b086572b84d690c41144df80b7b376a8f"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_complete_saved_bank_half_frames.err",
+      "original_sha256": "88904354347696685cc2fcbefbb3ef9217f456151bbabf79d17705ec8660e6ea",
+      "portable_copy": "logs/br_r136_complete_saved_bank_half_frames.err.txt",
+      "portable_sha256": "3519624e9bab799e3f60fc84d1afb68ae5db3a05887d62c2bb1e844d38ffde89"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_complete_saved_bank_half_frames.log",
+      "original_sha256": "89c74d7973611a0818d7ed704865252faa0b93de38f86c669de4ad047235b494",
+      "portable_copy": "logs/br_r136_complete_saved_bank_half_frames.log.txt",
+      "portable_sha256": "07276fb0facc57ada5c59b20ff62b0ffd2322e8f2f7f0709ecd02a76f10c0bef"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_actual_endpoint_diagnosis.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_death_actual_endpoint_diagnosis.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_actual_endpoint_diagnosis.log",
+      "original_sha256": "ed8c696510e2324f0fae3fb03887d4d4525d966c2a20f4a626dafa35d3e66371",
+      "portable_copy": "logs/br_r136_death_actual_endpoint_diagnosis.log.txt",
+      "portable_sha256": "d271e854cf1a10fbdb174c05093b832996ca00683f15e0ada30670c6c4a57c57"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_actual_full_drop_key_clock.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_death_actual_full_drop_key_clock.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_actual_full_drop_key_clock.log",
+      "original_sha256": "2f4de6bcaf512656c27a4600f6044d5dd01f633ae9629df1b62ec8db37be0978",
+      "portable_copy": "logs/br_r136_death_actual_full_drop_key_clock.log.txt",
+      "portable_sha256": "19e709884719fce91094fffe6f86c62b44c7600882e6186f82cad7901c2646f5"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_clock_diagnosis.err",
+      "original_sha256": "f61fcf16bb4da09e6203673c4e2dede7d3785255a62a51e0236c13144026350a",
+      "portable_copy": "logs/br_r136_death_clock_diagnosis.err.txt",
+      "portable_sha256": "5e56f9be25a4a3bd8c7ae5a87af3a0813176d13c0cc38cfcdcf300f12706b499"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_clock_diagnosis.log",
+      "original_sha256": "c263c569dbdd347a3f690a52308a4e3e4d13154ea1f9966ac0b82696bc5a6ba1",
+      "portable_copy": "logs/br_r136_death_clock_diagnosis.log.txt",
+      "portable_sha256": "b4f8e335f3183fb8f97df6e93137a7ccf156e97965075fc5e9ad4f3221e44740"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_clock_native_object.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_death_clock_native_object.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_clock_native_object.log",
+      "original_sha256": "f14734a06cf14012d4c04867728b7f789f9fb5c4f7d34a5f4221e1be96908840",
+      "portable_copy": "logs/br_r136_death_clock_native_object.log.txt",
+      "portable_sha256": "30b81cb9435f9960d8911d2d3fdcca030c96d51ac604d332fc1bfcf338bc0f28"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_clock_regression_complete_bank.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_death_clock_regression_complete_bank.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_clock_regression_complete_bank.log",
+      "original_sha256": "913123cd3b9de2915026dbc0d874ee1bc5e01fb7f48da32521d4c04f43d76118",
+      "portable_copy": "logs/br_r136_death_clock_regression_complete_bank.log.txt",
+      "portable_sha256": "d3728cd6f2e7179e2557d5c4e44c8d46e84f06ecfc7a756d1ccfb931c25bed39"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_explicit_full_drop_key_times.err",
+      "original_sha256": "00066c2f9e1d685ccb9b61989e93af73a6b080d195a1d64c7c1eddb7b662d5e7",
+      "portable_copy": "logs/br_r136_death_explicit_full_drop_key_times.err.txt",
+      "portable_sha256": "0bb416130f6461b6d625d51ff91dece316bb5c58dd7ed20a23228970d5485500"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_explicit_full_drop_key_times.log",
+      "original_sha256": "4e5dcc30882d61ed5e3f8a5b0d9e7760a0c423908a63f2561c6a3e8e6e463118",
+      "portable_copy": "logs/br_r136_death_explicit_full_drop_key_times.log.txt",
+      "portable_sha256": "ff17e9a2c934e1fa0510068c9af7aefbc0f07dd0f0e91f51f69fd0f675408a0b"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_full_native_drop_clock.err",
+      "original_sha256": "f684ef4f602d5dec74205f789e32c098552209e6246d5ad7d9f6a66614da6260",
+      "portable_copy": "logs/br_r136_death_full_native_drop_clock.err.txt",
+      "portable_sha256": "f034a549d2f8fa35d9e57d3470b04a5eb3b3c4dbf16a290a01e86298fd6106b9"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_full_native_drop_clock.log",
+      "original_sha256": "4e5dcc30882d61ed5e3f8a5b0d9e7760a0c423908a63f2561c6a3e8e6e463118",
+      "portable_copy": "logs/br_r136_death_full_native_drop_clock.log.txt",
+      "portable_sha256": "ff17e9a2c934e1fa0510068c9af7aefbc0f07dd0f0e91f51f69fd0f675408a0b"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_saddle_until_release.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_death_saddle_until_release.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_saddle_until_release.log",
+      "original_sha256": "a548c66419e054da93efb92c70940c5d60981ed2086b8cd73d72329c2f902fff",
+      "portable_copy": "logs/br_r136_death_saddle_until_release.log.txt",
+      "portable_sha256": "ae1343a9723cbc83bc242f8f39b41e53942620c6dd0413dae9d1214fb3d47b99"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_visibility_only_constant.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_death_visibility_only_constant.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_death_visibility_only_constant.log",
+      "original_sha256": "e46bdddc15b51453b72ee7147b90690d3fc3b294080514910619f17148c7ecb7",
+      "portable_copy": "logs/br_r136_death_visibility_only_constant.log.txt",
+      "portable_sha256": "8b4270a45dfdab9a16b363bf0290512840e7cddc8f0f2d8562cde46c4e1c93b2"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial.err",
+      "original_sha256": "8a5f82cfca70a9d70fdf44095bacff6f80a9664cd0dff45573a336bfa5601fde",
+      "portable_copy": "logs/br_r136_fit_trial.err.txt",
+      "portable_sha256": "2acd368b3e681aaf4cba13200b2abe92abce998f1ba753a4ec0172c607bfdb93"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial.log",
+      "original_sha256": "c9bc132709cb594c1df635e05e8895f25b6e45d7cfb95ba6f4a2d1d0bc3be529",
+      "portable_copy": "logs/br_r136_fit_trial.log.txt",
+      "portable_sha256": "5dcade05406df34fc14daf64346be49c16acbb9c63fcb9cd72bfde7d157cee66"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_all_reopened_ids.err",
+      "original_sha256": "a2d0c83c54e0605a2e72fa4406023bfd3baf68edf07dae16aa7132b836f40aca",
+      "portable_copy": "logs/br_r136_fit_trial_all_reopened_ids.err.txt",
+      "portable_sha256": "65a99c0c95abf31e69cf715453c589c6daa59d76f4a3c433c418f812e0090485"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_all_reopened_ids.log",
+      "original_sha256": "6f33026e71fa92e3e867732c43fcc6bbff1afb2e5b2a5d012f16c9256af6935f",
+      "portable_copy": "logs/br_r136_fit_trial_all_reopened_ids.log.txt",
+      "portable_sha256": "651499200b509ce3140c5e7f812d10bb356f49e55477fbd42e82f6b04c083865"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_copy_names.err",
+      "original_sha256": "62b03f82d89a1072b5090c7505780b15cf50a5be1038371fd7b34b68a0538bb3",
+      "portable_copy": "logs/br_r136_fit_trial_copy_names.err.txt",
+      "portable_sha256": "416327a1478c1eca2b1140bd485ec8f7623b694687ef360e65f8ad4fec4d31c7"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_copy_names.log",
+      "original_sha256": "b0325c03c45a32df3abd7777463b78695cf4fd98d1339a62e3dc81f81d810b03",
+      "portable_copy": "logs/br_r136_fit_trial_copy_names.log.txt",
+      "portable_sha256": "04fb6295ac87b2a6840e67ea8b6f3ad5c8b4df6b7656868de2c19b7a5a99c045"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_geometry_types.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_fit_trial_geometry_types.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_geometry_types.log",
+      "original_sha256": "4007928dc9e47b8b9185b7f3975d9d261dc984ab508d063b551535715866486b",
+      "portable_copy": "logs/br_r136_fit_trial_geometry_types.log.txt",
+      "portable_sha256": "10e85faeb8340aa22197cb9c5ea2f11456db2fa4de861425e82674c51de3139a"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_reopen_ids.err",
+      "original_sha256": "60585da4fadea2bb1927dca81ace53c5ba6936644e97b7eae283111cd935626a",
+      "portable_copy": "logs/br_r136_fit_trial_reopen_ids.err.txt",
+      "portable_sha256": "e64e85fe0362cebc5fb8565a491eaadb5ccbd7a8229b208b133f63334fae4186"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_fit_trial_reopen_ids.log",
+      "original_sha256": "131e2102fd9d0e0d068a737893dd2ccbe7415796bed2d8d516ff0a87fa1f2f4d",
+      "portable_copy": "logs/br_r136_fit_trial_reopen_ids.log.txt",
+      "portable_sha256": "5d883883027f74c54b07758c5146d58226d337494987ca490caba4e0c0bab8a1"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_actual_weighted_mesh.err",
+      "original_sha256": "ce34a4fb1b762c551ed9d15f5784b11468e307681a8538da5e1d9f0586bd1b3a",
+      "portable_copy": "logs/br_r136_idle_palm_actual_weighted_mesh.err.txt",
+      "portable_sha256": "e207ce0885aaa95c7c3def29a898a134a3d40c6632ae41a957ee62a6a34c62fd"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_actual_weighted_mesh.log",
+      "original_sha256": "9c1fdfaded5578366936b41596a9a7dd8724e923b80d16a655580be131b57ed1",
+      "portable_copy": "logs/br_r136_idle_palm_actual_weighted_mesh.log.txt",
+      "portable_sha256": "a8d0795464ec61bb42fdc3adc32ea116ff9c8048dbc3d367e40435972e9edecc"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_noncollinear_surface.err",
+      "original_sha256": "2fe6fcf626bfc842eda320bc1449523a912abcb37ca7cce5301a97d37c18dfec",
+      "portable_copy": "logs/br_r136_idle_palm_noncollinear_surface.err.txt",
+      "portable_sha256": "bae6d2a44a6cf11494683d340cfdf3b33dfc8cfc8beee6eae691ed4f85803b1f"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_noncollinear_surface.log",
+      "original_sha256": "9c1fdfaded5578366936b41596a9a7dd8724e923b80d16a655580be131b57ed1",
+      "portable_copy": "logs/br_r136_idle_palm_noncollinear_surface.log.txt",
+      "portable_sha256": "a8d0795464ec61bb42fdc3adc32ea116ff9c8048dbc3d367e40435972e9edecc"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_post_modifier_ids.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_idle_palm_post_modifier_ids.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_post_modifier_ids.log",
+      "original_sha256": "423b851c694fee42ecb5aba49672b9ec8b0fbb91f9513d130c98bf8cd027aa7f",
+      "portable_copy": "logs/br_r136_idle_palm_post_modifier_ids.log.txt",
+      "portable_sha256": "7c37f86807ef87b58db5e712fc6c784d3700ec3f099c057108dbdd0ecf427182"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_probe.err",
+      "original_sha256": "369e021bec8363e3ad256222c4d9fecde40763e991e39e4708caf3ef3ebaa4bc",
+      "portable_copy": "logs/br_r136_idle_palm_probe.err.txt",
+      "portable_sha256": "d9eda58394ca14d457bd3f8560c94613e15ebedd2aaa915ca0c287c6006e5dd2"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_probe.log",
+      "original_sha256": "d20a8cc8e2e5943e48bb635084f26289c24e8abd4b76e615bdc503e8c08fa092",
+      "portable_copy": "logs/br_r136_idle_palm_probe.log.txt",
+      "portable_sha256": "95320e29e54f8291ccb0db209ecbec80d215560752af3bc84794a87d13c80fcb"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_resolve_mesh.err",
+      "original_sha256": "4c96e0a68e868c4b67ac72e16fc5057454fc9f87dbad27ebc437e5165ad0a23c",
+      "portable_copy": "logs/br_r136_idle_palm_resolve_mesh.err.txt",
+      "portable_sha256": "a50d418fd1f8527c5ee58431041fc1b1cb2a4cefdfe0f00da7d8ad464d643478"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_idle_palm_resolve_mesh.log",
+      "original_sha256": "855ce5bbbb0941aaecf49dd936a29553206ae0857d30f2e4924052aea80dfeab",
+      "portable_copy": "logs/br_r136_idle_palm_resolve_mesh.log.txt",
+      "portable_sha256": "decf721dfc35b32cba3d52c73f604eff81ca9f7369f2c57cecad4cd20e3a4226"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_inventory.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_inventory.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_inventory.log",
+      "original_sha256": "65f10f36fe8e27a08d2aee3285ef3c061d78968056cd9d7ac8e3b71ee985520d",
+      "portable_copy": "logs/br_r136_inventory.log.txt",
+      "portable_sha256": "5d515a3f34db1f6003b062a42d109c1ebf58d413e60b04c68c243993efe9ebcf"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_native_idle_pose_preview.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_native_idle_pose_preview.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_native_idle_pose_preview.log",
+      "original_sha256": "eddbda3e38eb2fcee595d24f04f42be4ecde588ac3ade7a262082855793686e7",
+      "portable_copy": "logs/br_r136_native_idle_pose_preview.log.txt",
+      "portable_sha256": "576ad3ed7236cc1d4e19cd13c96bc39bf34a071827cb2e885fe0be24c2d1edba"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_capture.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_relaxed_cape_capture.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_capture.log",
+      "original_sha256": "bda3f322d4ce9c497eea19cc30e6b5ca71d619b3233cb6897342e16155c04034",
+      "portable_copy": "logs/br_r136_relaxed_cape_capture.log.txt",
+      "portable_sha256": "123f78452e9679c89ca92cf3dfa2360a8af88b1e5157a866fb1c839ddf77054f"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_last_loop.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_relaxed_cape_last_loop.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_last_loop.log",
+      "original_sha256": "938fb21b1da815e1ec5171a17adee9ed34625c7682023b5d1dcb223cd7823b4a",
+      "portable_copy": "logs/br_r136_relaxed_cape_last_loop.log.txt",
+      "portable_sha256": "7873bf79c8ff218cb0c27ca502292e611b0708292b74a7c0ff33df29375f4a85"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_refit.err",
+      "original_sha256": "b60fadc87c5339997ef7e0707b4c194590110c80074f778c3ae9134af27fd70c",
+      "portable_copy": "logs/br_r136_relaxed_cape_refit.err.txt",
+      "portable_sha256": "9a5037e0fa7bdccb28722f90cbf714ebb3eade6bec232e3b754a36111ad3efe2"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_refit.log",
+      "original_sha256": "92e76ecae9c4029f98acf1238103096a4ed270ff8c1d5f1d34e70995ec4899ea",
+      "portable_copy": "logs/br_r136_relaxed_cape_refit.log.txt",
+      "portable_sha256": "1b2042a0f4da90a23d400f2e00c30e2e23aef47b9cf70a0064cef3243dd4888a"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_seedrefit.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_relaxed_cape_seedrefit.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_relaxed_cape_seedrefit.log",
+      "original_sha256": "39906859b2b7db012aca68b238bef111efb4ca4f5bd6063e486d0e9513d28469",
+      "portable_copy": "logs/br_r136_relaxed_cape_seedrefit.log.txt",
+      "portable_sha256": "b4577ee1560f7297329a869a9e2c925ac722682e516d62e82f5047d685eba5d3"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_remaining_bank.err",
+      "original_sha256": "3f2e6e46b7d56bdddf0b710aeab1e7abc7fbdddb469edc235c80275c57629d1d",
+      "portable_copy": "logs/br_r136_remaining_bank.err.txt",
+      "portable_sha256": "31e907cc7d496fa4bf5853f4435c49e04c13bb8248f16b40e65f6da79e54c968"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_remaining_bank.log",
+      "original_sha256": "91951afadb09085ec597e9a7a96ec763f7db867918dfc8f1640a2d20b1b76a2c",
+      "portable_copy": "logs/br_r136_remaining_bank.log.txt",
+      "portable_sha256": "0f88fd366f0686522e16c1f82044806020bf192e41254e6224b4e3ceafb2fce9"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_render_bank.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_render_bank.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_render_bank.log",
+      "original_sha256": "7beebc9181f9c9bc0ae68ddc42ce0feb6c0dc550199be5a12c5cbcdd87a33dc7",
+      "portable_copy": "logs/br_r136_render_bank.log.txt",
+      "portable_sha256": "537bc5245dad631ed7a7625045b66553bc7c9f3203a06671a4cd7964d0813abd"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_render_death_corrected.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_render_death_corrected.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_render_death_corrected.log",
+      "original_sha256": "78292355fdee4d9f91b111cc10206b31afaff68aa0cb31089dae7389b92abc60",
+      "portable_copy": "logs/br_r136_render_death_corrected.log.txt",
+      "portable_sha256": "b0a48c4a7f409bdd496d1c9fa2abe1df591718d2e4d7455d9e8186a10b470a83"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_render_verified_grounded_deaths.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_render_verified_grounded_deaths.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_render_verified_grounded_deaths.log",
+      "original_sha256": "721bc8c28b195cf4e1aeb0cc8d851dca7d00355d3b49536e6973824f6465a520",
+      "portable_copy": "logs/br_r136_render_verified_grounded_deaths.log.txt",
+      "portable_sha256": "d5ea94f5721f26beb95ad9051ce1cbf844e57540971ee5ca581e19d6bb43da14"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_bank_half_frames.err",
+      "original_sha256": "a840e53286c8ad5b003178d8b651c1ca1ecf4f93c9871b5074329303f2dc9ffb",
+      "portable_copy": "logs/br_r136_saved_bank_half_frames.err.txt",
+      "portable_sha256": "c421ff60443d7ffed99f837c24bae4cac39d8a47d2b51329a65eb2fea9fa4ee5"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_bank_half_frames.log",
+      "original_sha256": "7c52495ed5fd2bf7d0b95f7a6d009435ce21a54ae8604e7b5972388856a87e56",
+      "portable_copy": "logs/br_r136_saved_bank_half_frames.log.txt",
+      "portable_sha256": "bbdfb81a1780ba8840dc3ce5f68fe246a4ac58c8d1e227ae0398a403b8a8968d"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_bank_half_frames_corrected_deaths.err",
+      "original_sha256": "d2329df08732a18b6acd25160e9343bb5c720670c7be8495a9246debd11c432e",
+      "portable_copy": "logs/br_r136_saved_bank_half_frames_corrected_deaths.err.txt",
+      "portable_sha256": "94d37dd5cfc953434f2181285e691e81e26b0e3050811f3b990c12dce0db3b8b"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_bank_half_frames_corrected_deaths.log",
+      "original_sha256": "1b695b3359ba012aa637544c5673e6d9bd909d19bdf0a8b654ab0c0e63d4adf4",
+      "portable_copy": "logs/br_r136_saved_bank_half_frames_corrected_deaths.log.txt",
+      "portable_sha256": "51990d4dfd1ed4e0bc7a1e098e72e15bd1ca43ecdd91ca490aa99df717483bbd"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_cloth_and_case_half_frames.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_saved_cloth_and_case_half_frames.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_cloth_and_case_half_frames.log",
+      "original_sha256": "c4553bd5e5f6c74d89314e70b4748864e660be661e75dd4c68054d3956ae4b2f",
+      "portable_copy": "logs/br_r136_saved_cloth_and_case_half_frames.log.txt",
+      "portable_sha256": "0f8f366fe414430f71a15fa278234ce2eaee0c07522803af9aeb13c82012a778"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_idle_half_frame_audit.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_saved_idle_half_frame_audit.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_saved_idle_half_frame_audit.log",
+      "original_sha256": "37be5945a6255826c893e09b47d9fdff3f7f11baed96165882f6d7ab87d707b4",
+      "portable_copy": "logs/br_r136_saved_idle_half_frame_audit.log.txt",
+      "portable_sha256": "bdc6e5673fbb97b56627d6e9e153a914d23daea46d5228f59c07f07d639913c7"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_spear_idles_native.err",
+      "original_sha256": "368609571d1f8919f0d21f89c7ee4b1c86c604ec79c0ba34ca409d7a6c86bd0b",
+      "portable_copy": "logs/br_r136_spear_idles_native.err.txt",
+      "portable_sha256": "abde3be6bfe70cbfdbbb02418ab71b6f53752fca6b7a5749ea6c52c9a26dfe0f"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_spear_idles_native.log",
+      "original_sha256": "59c6d11777a15980e28818abe1e3c69e49a2a7533ebce14d9e7a68c8c9d20be7",
+      "portable_copy": "logs/br_r136_spear_idles_native.log.txt",
+      "portable_sha256": "ae4ae5636a0d1ede7bcd6882002d007b3b093373d65913bd2e91b89fccd16d9a"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_spear_idles_native_reference.err",
+      "original_sha256": "96dff56ec3b2dd9302aaedce7ba619aa2e4374a6eaf49f4f5c2153a75610aa90",
+      "portable_copy": "logs/br_r136_spear_idles_native_reference.err.txt",
+      "portable_sha256": "67f3095dad6d147b4a44c6133bf83f503142f6e78fac66dce66cf53b14cef59e"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_spear_idles_native_reference.log",
+      "original_sha256": "7648ab087b3bf82243c405f5abcf4bb584ff87e10a2857a80b7ae441a68a3ab3",
+      "portable_copy": "logs/br_r136_spear_idles_native_reference.log.txt",
+      "portable_sha256": "4b2334f9e9d8baae1b5a9e56954bf125e3ee12a57e95388e031fea5c5d72e779"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_spear_idles_preserve_anatomy_helpers.err",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_copy": "logs/br_r136_spear_idles_preserve_anatomy_helpers.err.txt",
+      "portable_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_log": "art/varangian/_scratch/logs/br_r136_spear_idles_preserve_anatomy_helpers.log",
+      "original_sha256": "7270cab4e9c5eea4095001b56733a20cc9d5a28d85eb147e2326a0e9ec6dcf27",
+      "portable_copy": "logs/br_r136_spear_idles_preserve_anatomy_helpers.log.txt",
+      "portable_sha256": "461eb246a2a301ff8d44a752825b43a934ece4178346d8a6d033ffdeb5bac0e5"
+    }
+  ],
+  "bank_half_frame_attachment_samples": 6234,
+  "visual_self_review": [
+    "equipment overview, standing and moving aim sheets",
+    "death release/final sheet",
+    "both idle angle and four-phase sheets; actual native frames"
+  ],
+  "reviewer": "Sol, self-audit; not independent",
+  "limits": "One horse coat/shield pattern; finite collision coverage in receipts; full sprite facings/variants, assignment and game acceptance remain open"
+}

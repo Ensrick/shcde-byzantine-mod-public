@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\cape_stage.py", line 23, in <module>
+    sys.argv=['blender','--','round'];refit.main()
+                                      ^^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\refit_saved_mantle_r89.py", line 184, in main
+    assert fit['maximum_pattern_fit_m']<FIT_LIMIT_M and fit['maximum_neckline_fit_m']<.05,fit
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'penetrating_vertices': 178, 'maximum_pattern_fit_m': 0.12434741109609604, 'maximum_neckline_fit_m': 0.04499485343694687, 'inside_test': 'all outward convex half-spaces; fit along radial rays to outermost union surface', 'input': 'R60 native cut with widened front opening below the sewn neckline; unfurled back hem', 'limit_m': 0.09}
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/cape_stage.py', exiting.

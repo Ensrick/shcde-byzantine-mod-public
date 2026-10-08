@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\propagate.py", line 131, in <module>
+    run(row,ref,data,lib,approval)
+  File "<repository>\art\border_rider\review\equipment_idle_r136\propagate.py", line 108, in run
+    case=bpy.data.objects['R136_Case'];ct=tree(case);tt=tree(bpy.data.objects[tack.name]);horse=bpy.data.objects['Kenchoo_Body_CC0_Gaits_PROOF' if row['native'] else 'BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF'];ht=tree(horse)
+                                                                              ^^^^^^^^^
+ReferenceError: StructRNA of type Object has been removed
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/propagate.py', exiting.

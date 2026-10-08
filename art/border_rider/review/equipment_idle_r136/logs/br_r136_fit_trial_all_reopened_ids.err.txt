@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\propagate.py", line 133, in <module>
+    run(row,ref,data,lib,approval)
+  File "<repository>\art\border_rider\review\equipment_idle_r136\propagate.py", line 118, in run
+    hits=len(bt.overlap(tree(bpy.data.objects[target])))
+                             ~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: bpy_prop_collection[key]: invalid key, must be a string or an int, not Object
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/propagate.py', exiting.

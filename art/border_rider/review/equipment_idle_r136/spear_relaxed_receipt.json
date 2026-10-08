@@ -1,0 +1,31 @@
+{
+  "id": "spear_relaxed",
+  "candidate": "art/border_rider/review/equipment_relaxed_cape_r136/_work/segmented/idle_loop_fit.blend",
+  "candidate_sha256": "a610c81f9275aa09266cd2ea47799dd2ea949169cf6ca48012f6283d92c62c33",
+  "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_relaxed_R136_Native.blend",
+  "source_sha256": "c2e6252a38c1d02095b6856d408af775c7d9a442642a43996bd3a3a84547c6c8",
+  "frame_range": [
+    1691,
+    2011
+  ],
+  "fps": 30,
+  "cycle_seconds": 10.666666666666666,
+  "cape": {
+    "native_physics": true,
+    "cycles": 6,
+    "wind": 0,
+    "turbulence": 0,
+    "loop_fit_m": 0.0549984872341156,
+    "max_contacts": {
+      "armor": 0,
+      "arms": 0,
+      "horse": 0,
+      "spear": 0,
+      "quiver": 0,
+      "shield": 0
+    },
+    "armor_residual_pending": false
+  },
+  "author_review": "pending",
+  "installed": false
+}

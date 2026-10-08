@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\audit_bank.py", line 27, in <module>
+    old=fit.world(original);delta=float(np.linalg.norm(final-old,axis=1).max());assert delta<5e-6,(row['id'],delta)
+                                                                                       ^^^^^^^^^^
+AssertionError: ('death', 0.00030962628603234404)
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/audit_bank.py', exiting.

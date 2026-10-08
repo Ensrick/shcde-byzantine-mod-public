@@ -1,0 +1,31 @@
+{
+  "id": "spear_attentive",
+  "candidate": "art/border_rider/review/equipment_attentive_cape_r136/_work/segmented/idle_loop_fit.blend",
+  "candidate_sha256": "42a929600f168ec8e5ca815a963b0765b77ae72d9d475fa049489e324caac99f",
+  "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend",
+  "source_sha256": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2",
+  "frame_range": [
+    1691,
+    2011
+  ],
+  "fps": 30,
+  "cycle_seconds": 10.666666666666666,
+  "cape": {
+    "native_physics": true,
+    "cycles": 6,
+    "wind": 0,
+    "turbulence": 0,
+    "loop_fit_m": 0.036696869879961014,
+    "max_contacts": {
+      "armor": 0,
+      "arms": 0,
+      "horse": 0,
+      "spear": 0,
+      "quiver": 0,
+      "shield": 0
+    },
+    "armor_residual_pending": false
+  },
+  "author_review": "pending",
+  "installed": false
+}

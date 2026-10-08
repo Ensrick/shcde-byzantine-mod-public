@@ -1,0 +1,56 @@
+{
+  "id": "relaxed",
+  "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_relaxed_Longer_Lance_R134.blend",
+  "source_sha256": "0db682983387adc2068f288e26546c6a391d4496c9bbb55050f9a4ba0f7433a5",
+  "stowed": false,
+  "native": false,
+  "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_relaxed_Saddle_Fit_R136D.blend",
+  "candidate_sha256": "294b71ec94810bf401289448568aaad2b8415b55b6921fe9d63347ee7284b7b1",
+  "donor_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "frame_range": [
+    1691,
+    2011
+  ],
+  "fps": 30,
+  "added_parts": [
+    "R136_Case",
+    "R136_Case_Lip",
+    "R136_Saddle_Strap_1",
+    "R136_Saddle_Strap_2"
+  ],
+  "hidden_old_equipment": [],
+  "original_motion_curves_exact": true,
+  "original_mesh_uv_material_keys_exact": 24,
+  "evaluated_protected_phases": [
+    1691.0,
+    1731.0,
+    1771.0,
+    1811.0,
+    1851.0,
+    1891.0,
+    1931.0,
+    1971.0,
+    2010.5,
+    2011.0
+  ],
+  "max_saddle_rigid_fit_error_m": 1.7563092212105986e-07,
+  "sampled_case_horse_gap_m": 0.010098655708134174,
+  "max_strap_endpoint_gap_m": 1.4901161193847656e-07,
+  "sampled_equipment_contacts": {},
+  "attachment_checked_phases": [
+    1691.0,
+    1731.0,
+    1771.0,
+    1811.0,
+    1851.0,
+    1891.0,
+    1931.0,
+    1971.0,
+    2010.5,
+    2011.0
+  ],
+  "death_release": null,
+  "death_note": null,
+  "author_review": "pending",
+  "installed": false
+}

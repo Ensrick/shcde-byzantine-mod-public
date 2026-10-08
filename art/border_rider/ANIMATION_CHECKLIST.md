@@ -333,3 +333,8 @@ Author: "Excellent! What do we need next?" Shown R135 bow/case saddle fit is
 Next uncompleted source task: spear-ready stationary rest and attentive states,
 shield carried and bow cased. Other actions/variants, export and live QA pending.
 No game launch or install.
+
+
+## R136 complete saddle fitting and spear idles
+
+Thirty current source copies now use the R135 approved case fit, with an empty case for all16 relative bow aims. Original model/motion/masks remain protected. Both deaths retain their full native drop and original grounded case surface; whole/half endpoint checks include the release boundary. Two new spear-ready stationary idles reuse the complete seated source clip and approved lance arm, with original fists, fixed limb lengths and fresh six-cycle capes. Saved native and equipped audits each cover641 phases per idle; complete three-camera media and action sheets are in review/equipment_idle_r136/README.md. Internal failures and corrected regressions are retained in INCIDENTS.md. All related issues remain open for author verdict, coat/shield/facing export, runtime assignment and live acceptance. No game launch or install.

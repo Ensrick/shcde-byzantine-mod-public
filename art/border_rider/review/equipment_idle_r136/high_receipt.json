@@ -1,0 +1,65 @@
+{
+  "id": "high",
+  "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_high_Longer_Lance_R134.blend",
+  "source_sha256": "f74200b09f2bbdda6160fb50e413f8a5d57e63d31e5e3f1a0c26b36cf089342a",
+  "stowed": true,
+  "native": false,
+  "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_high_Saddle_Fit_R136E.blend",
+  "candidate_sha256": "90487a9a7bc60991ad1b01264769477e191edc1bcbcaff66b0ce92c310a9d784",
+  "donor_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "frame_range": [
+    541,
+    631
+  ],
+  "fps": 90,
+  "added_parts": [
+    "R136_Case",
+    "R136_Cased_Bow",
+    "R136_Case_Lip",
+    "R136_Case_String",
+    "R136_Saddle_Strap_1",
+    "R136_Saddle_Strap_2"
+  ],
+  "hidden_old_equipment": [
+    "BR_R122_BR_Braced_Bowstring",
+    "BR_R122_Bow_Case_Rolled_Lip",
+    "BR_R122_Cased_Cavalry_Bow",
+    "BR_R122_Curved_Leather_Bow_Case",
+    "BR_R122_Saddle_Suspension_1",
+    "BR_R122_Saddle_Suspension_2"
+  ],
+  "original_motion_curves_exact": true,
+  "original_mesh_uv_material_keys_exact": 21,
+  "evaluated_protected_phases": [
+    541.0,
+    552.25,
+    563.5,
+    574.75,
+    586.0,
+    597.25,
+    608.5,
+    619.75,
+    630.5,
+    631.0
+  ],
+  "max_saddle_rigid_fit_error_m": 1.355844733965804e-07,
+  "sampled_case_horse_gap_m": 0.00995528232306242,
+  "max_strap_endpoint_gap_m": 5.960464477539063e-08,
+  "sampled_equipment_contacts": {},
+  "attachment_checked_phases": [
+    541.0,
+    552.25,
+    563.5,
+    574.75,
+    586.0,
+    597.25,
+    608.5,
+    619.75,
+    630.5,
+    631.0
+  ],
+  "death_release": null,
+  "death_note": null,
+  "author_review": "pending",
+  "installed": false
+}

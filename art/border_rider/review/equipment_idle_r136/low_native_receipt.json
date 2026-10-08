@@ -1,0 +1,61 @@
+{
+  "id": "low_native",
+  "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_low_native_Longer_Lance_R134.blend",
+  "source_sha256": "65c8f73a9c0fb3724de6156443a3a1ad24330dc91108fd207531f6ba736b4005",
+  "stowed": true,
+  "native": true,
+  "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_low_native_Saddle_Fit_R136E.blend",
+  "candidate_sha256": "e276a3b360020cf8094d30966d16963131187959ab3368639ff80c4878629e05",
+  "donor_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "frame_range": [
+    1,
+    61
+  ],
+  "fps": 60,
+  "added_parts": [
+    "R136_Case",
+    "R136_Cased_Bow",
+    "R136_Case_Lip",
+    "R136_Case_String",
+    "R136_Saddle_Strap_1",
+    "R136_Saddle_Strap_2"
+  ],
+  "hidden_old_equipment": [
+    "BR_Bow",
+    "Warrior_Bow_String"
+  ],
+  "original_motion_curves_exact": true,
+  "original_mesh_uv_material_keys_exact": 17,
+  "evaluated_protected_phases": [
+    1.0,
+    8.5,
+    16.0,
+    23.5,
+    31.0,
+    38.5,
+    46.0,
+    53.5,
+    60.5,
+    61.0
+  ],
+  "max_saddle_rigid_fit_error_m": 1.3229480604621107e-07,
+  "sampled_case_horse_gap_m": 0.00995528232306242,
+  "max_strap_endpoint_gap_m": 1.1734664440155029e-07,
+  "sampled_equipment_contacts": {},
+  "attachment_checked_phases": [
+    1.0,
+    8.5,
+    16.0,
+    23.5,
+    31.0,
+    38.5,
+    46.0,
+    53.5,
+    60.5,
+    61.0
+  ],
+  "death_release": null,
+  "death_note": null,
+  "author_review": "pending",
+  "installed": false
+}

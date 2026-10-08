@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\build_idles.py", line 61, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<repository>\art\border_rider\review\equipment_idle_r136\build_idles.py", line 14, in main
+    s=idle.setup();sequence=[]
+      ^^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\riding_shot_r80.py", line 24, in setup
+    s=source.setup();rows=json.loads((c.OUT/'fit_probe.json').read_text())
+      ^^^^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\bow_elbow_r67.py", line 61, in setup
+    s=old.setup();s['arm_weights']=selections()
+      ^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\draw_arm_r66.py", line 22, in setup
+    s=old.setup();s['diagnosis']=json.loads((OUT/'diagnosis.json').read_text())
+      ^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\bow_unroll_r65.py", line 57, in setup
+    s=c.old.setup();s['mount']=Matrix.Translation((0,-.055,0))@s['mount']
+      ^^^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\shoot_shield_r57.py", line 29, in setup
+    reference=prior.source.reference_snapshot()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\art\border_rider\candidates\shared_mount\source_fist_r19.py", line 65, in reference_snapshot
+    assert Path(bpy.data.filepath).resolve()==REFERENCE.resolve()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/build_idles.py', exiting.

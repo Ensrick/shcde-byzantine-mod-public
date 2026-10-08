@@ -1,0 +1,56 @@
+{
+  "id": "death",
+  "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_death_Longer_Lance_R134.blend",
+  "source_sha256": "c7774a78b1cf6637caad1a8ee5af474eda6d7521b8b7f3735f37df13699fb762",
+  "stowed": true,
+  "native": false,
+  "candidate": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_death_Saddle_Fit_R136H.blend",
+  "candidate_sha256": "8050a1b53e058500f941388645061f6952041dce616726aff87f51771f8eaa4a",
+  "donor_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "frame_range": [
+    91,
+    236
+  ],
+  "fps": 30,
+  "added_parts": [
+    "R136_Case",
+    "R136_Cased_Bow",
+    "R136_Case_Lip",
+    "R136_Case_String",
+    "R136_Saddle_Strap_1",
+    "R136_Saddle_Strap_2"
+  ],
+  "hidden_old_equipment": [
+    "BR_R122_BR_Braced_Bowstring",
+    "BR_R122_Bow_Case_Rolled_Lip",
+    "BR_R122_Cased_Cavalry_Bow",
+    "BR_R122_Curved_Leather_Bow_Case",
+    "BR_R122_Saddle_Suspension_1",
+    "BR_R122_Saddle_Suspension_2"
+  ],
+  "original_motion_curves_exact": true,
+  "original_mesh_uv_material_keys_exact": 22,
+  "evaluated_protected_phases": [
+    91.0,
+    109.125,
+    127.25,
+    145.375,
+    163.5,
+    181.625,
+    199.75,
+    217.875,
+    235.5,
+    236.0
+  ],
+  "max_saddle_rigid_fit_error_m": 2.706817105759041e-07,
+  "sampled_case_horse_gap_m": 0.009955333545804024,
+  "max_strap_endpoint_gap_m": 4.470348358154297e-08,
+  "sampled_equipment_contacts": {},
+  "attachment_checked_phases": [
+    91.0
+  ],
+  "death_release": 101,
+  "death_note": "Original Bullet drop retained; fitted offset fades over12 release frames; original grounded suspension/end retained.",
+  "author_review": "pending",
+  "installed": false
+}

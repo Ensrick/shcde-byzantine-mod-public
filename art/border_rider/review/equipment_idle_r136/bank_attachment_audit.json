@@ -1,0 +1,228 @@
+{
+  "actions": [
+    {
+      "id": "riding",
+      "candidate_sha256": "ad7cbf5d33e04236b01abb1e3d6b0d826ce4f9a864decfd455f7abb389b12d71",
+      "half_frame_attachment_samples": 49,
+      "max_endpoint_gap_m": 2.6656007889869215e-07,
+      "death_final": null
+    },
+    {
+      "id": "riding_native",
+      "candidate_sha256": "bc91561f4a0511e9166880a1ecc763898207ce6cbcb81848555570d34da50561",
+      "half_frame_attachment_samples": 49,
+      "max_endpoint_gap_m": 3.013573461885244e-07,
+      "death_final": null
+    },
+    {
+      "id": "medium",
+      "candidate_sha256": "78c94989063d5921defff0b73db9af2930de8bfc72be12e912f259b2d76637a2",
+      "half_frame_attachment_samples": 151,
+      "max_endpoint_gap_m": 4.470348358154297e-08,
+      "death_final": null
+    },
+    {
+      "id": "medium_native",
+      "candidate_sha256": "e604d2335bab956abc283f913ba20a8cbe3db354d7202ecd30f013394b4e2031",
+      "half_frame_attachment_samples": 121,
+      "max_endpoint_gap_m": 1.1734664440155029e-07,
+      "death_final": null
+    },
+    {
+      "id": "high",
+      "candidate_sha256": "90487a9a7bc60991ad1b01264769477e191edc1bcbcaff66b0ce92c310a9d784",
+      "half_frame_attachment_samples": 181,
+      "max_endpoint_gap_m": 4.470348358154297e-08,
+      "death_final": null
+    },
+    {
+      "id": "high_native",
+      "candidate_sha256": "1ac2453b947136e444ab082757dd6674159ced7cf8692e4c5f64977b73f6dc6c",
+      "half_frame_attachment_samples": 121,
+      "max_endpoint_gap_m": 1.1734664440155029e-07,
+      "death_final": null
+    },
+    {
+      "id": "low",
+      "candidate_sha256": "f45a1afb0a6bc5ff12ae384f25a597ea98015cc927c960812af77956bba31d28",
+      "half_frame_attachment_samples": 181,
+      "max_endpoint_gap_m": 4.470348358154297e-08,
+      "death_final": null
+    },
+    {
+      "id": "low_native",
+      "candidate_sha256": "e276a3b360020cf8094d30966d16963131187959ab3368639ff80c4878629e05",
+      "half_frame_attachment_samples": 121,
+      "max_endpoint_gap_m": 1.1734664440155029e-07,
+      "death_final": null
+    },
+    {
+      "id": "standing_shot",
+      "candidate_sha256": "096783ec2fce0e8942b5f1380e971fa6823055c1e3c4d53baabceb909b16b38a",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "bow_riding",
+      "candidate_sha256": "bf10a8891528f5cf20e04110c075772269f7b1c123b8e1db919c04bab387bdd1",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "relaxed",
+      "candidate_sha256": "294b71ec94810bf401289448568aaad2b8415b55b6921fe9d63347ee7284b7b1",
+      "half_frame_attachment_samples": 641,
+      "max_endpoint_gap_m": 3.279102145370416e-07,
+      "death_final": null
+    },
+    {
+      "id": "selected",
+      "candidate_sha256": "3e556bafc759c2bc4129ab11ce59597c60c1387162361c048193cd5ed01ce3eb",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "cheer",
+      "candidate_sha256": "1717d4985280174ffc6e3fe22d85b5602a3128d4f43b84344026e3acb0fe0e56",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 4.470348358154297e-08,
+      "death_final": null
+    },
+    {
+      "id": "death",
+      "candidate_sha256": "8050a1b53e058500f941388645061f6952041dce616726aff87f51771f8eaa4a",
+      "half_frame_attachment_samples": 20,
+      "max_endpoint_gap_m": 3.0429032449319493e-07,
+      "death_final": {
+        "original_final_case_vertex_error_m": 1.2949672352597997e-07,
+        "case_min_z_m": 0.0035477629862725735,
+        "bow_min_z_m": 0.001993448007851839,
+        "original_drop_preserved": true
+      }
+    },
+    {
+      "id": "arrow_death",
+      "candidate_sha256": "86af554cfed7d36cd3ca78e9f8336bd87a872b0201d988124227050b99b9c0b1",
+      "half_frame_attachment_samples": 20,
+      "max_endpoint_gap_m": 3.0429032449319493e-07,
+      "death_final": {
+        "original_final_case_vertex_error_m": 1.2949672352597997e-07,
+        "case_min_z_m": 0.0035477629862725735,
+        "bow_min_z_m": 0.001993448007851839,
+        "original_drop_preserved": true
+      }
+    },
+    {
+      "id": "standing_aim_1",
+      "candidate_sha256": "78225c9c3eb33c065bc4c91c093167000b7393c5d9cc366206d10ed6843803e4",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "standing_aim_2",
+      "candidate_sha256": "0b0d7d90d227843de1c7c9f445f01e452809d443653da59e35d1592d0b40c3e8",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "standing_aim_3",
+      "candidate_sha256": "fbc165fe64909b440771bae1ae24591c69e410a824652aa094eeee315c0f37a8",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "standing_aim_4",
+      "candidate_sha256": "e34467e5e1e34be9c6348cd4e4c78892c0c6f6f5b6e5e061b8b1b7e37082689d",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "standing_aim_5",
+      "candidate_sha256": "25a74f367ba389fd653c07ba1f182fce0882be719584b82778b456778bd8c699",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "standing_aim_6",
+      "candidate_sha256": "182276c356ccda2acc260b48569b14ce74afa906aae20e62867843c86239c705",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "standing_aim_7",
+      "candidate_sha256": "fbc46f5917578a76a7d0957621049d28254b70c64393bf1f6964aac5a2806b15",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 3.725290298461914e-08,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_0",
+      "candidate_sha256": "6cbc94fcff4ad5bdff4075eeaab2d2ffadaacf0450e169de56fede05baefe747",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_1",
+      "candidate_sha256": "433d770b3a731154c49073c7c31e728f202d5052c975210036aed1aca2261083",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_2",
+      "candidate_sha256": "e1271fe5112b1aa3be363f41366d87cefb51202dcf3244a5e4b08b6a5d511fac",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_3",
+      "candidate_sha256": "52df3296a586123e8e4fe70d9f74d0d176c07bc739e12f257aafe198a5475bb8",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_4",
+      "candidate_sha256": "d9aea402d18a9ec70aa372b9f6713f4cf5bd407696fd939918fee4621d8c03ce",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_5",
+      "candidate_sha256": "ba9291d00db14a1f91c7f76528802958d5b682220693eea23612b7c42e6d2317",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_6",
+      "candidate_sha256": "d06f872fad7e59f2175985be94fc5b82d869187c6237eb27766468a4507e9c21",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    },
+    {
+      "id": "moving_aim_7",
+      "candidate_sha256": "4e19eda96d6159f2e1c684e38098b88cd91a54c484cde764ff1bf3f0f4b58b11",
+      "half_frame_attachment_samples": 241,
+      "max_endpoint_gap_m": 2.867263901862316e-07,
+      "death_final": null
+    }
+  ],
+  "contact_coverage": "Existing propagation receipts: 10 selected whole/fractional phases per action; not every half-frame",
+  "attachment_coverage": "Every whole and half frame before release; death final compared vertex-for-vertex with original",
+  "author_review": "pending",
+  "installed": false
+}

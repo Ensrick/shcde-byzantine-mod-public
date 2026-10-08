@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\equipment_idle_r136\idle_probe.py", line 8, in <module>
+    ob=bpy.data.objects['Warrior_Part_Upper'];group=ob.vertex_groups['hand_r'].index
+                                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "hand_r" not found'
+
+Error: script failed, file: 'art/border_rider/review/equipment_idle_r136/idle_probe.py', exiting.
