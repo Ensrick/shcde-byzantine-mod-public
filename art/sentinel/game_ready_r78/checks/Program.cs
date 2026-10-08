@@ -58,6 +58,13 @@ if(args[0]=="scope") {
  string assembly=a.Assembly.Name.Name;
  foreach(var (name,t) in bt) {
    var n=at[name];Check(t.Fields.Select(f=>f.FullName).SequenceEqual(n.Fields.Select(f=>f.FullName)),"Fields changed "+name);
+   foreach(var field in t.Fields) {
+     var other=n.Fields.Single(f=>f.FullName==field.FullName);
+     Check(field.InitialValue.SequenceEqual(other.InitialValue),"Static data changed "+field.FullName);
+     if(name=="ByzantineUnits.UnitsPlugin" && field.Name=="Version")
+       Check((string)field.Constant=="0.1.57" && (string)other.Constant=="0.1.58","Wrong version constant");
+     else Check(Equals(field.Constant,other.Constant),"Constant changed "+field.FullName);
+   }
    var oldMethods=t.Methods.ToDictionary(m=>m.FullName);var newMethods=n.Methods.ToDictionary(m=>m.FullName);
    bool helper=name.StartsWith("ByzantineUnits.SentinelRangedAnimation");
    if(!helper)Check(oldMethods.Keys.Order().SequenceEqual(newMethods.Keys.Order()),"Methods changed "+name);
@@ -83,6 +90,18 @@ if(args[0]=="scope") {
    }
  }
  Check(b.Resources.Select(r=>r.Name).SequenceEqual(a.Resources.Select(r=>r.Name)),"Resources changed");
+ foreach(var resource in b.Resources.OfType<EmbeddedResource>())
+   Check(resource.GetResourceData().SequenceEqual(a.Resources.OfType<EmbeddedResource>().Single(r=>r.Name==resource.Name).GetResourceData()),"Resource bytes changed");
+ if(assembly=="ByzantineUnits") {
+   var sprites=at["ByzantineUnits.UnitSprites"];
+   foreach(string name in new[]{"RemapChanged","SetBodySpriteHook"}) {
+     var m=sprites.Methods.Single(m=>m.Name==name);
+     var call=m.Body.Instructions.Select(i=>i.Operand).OfType<MethodReference>().Single(m=>m.DeclaringType.FullName=="ByzantineUnits.SentinelRangedAnimation" && m.Name=="ArtSlot");
+     Check(call.Parameters.Count==11 && call.Parameters[^1].ParameterType.FullName=="System.Int32","Raw native state missing at production route "+name);
+   }
+   foreach(var m in at["ByzantineUnits.SentinelRangedAnimation"].Methods.Where(m=>m.HasBody))
+     Check(!m.Body.Instructions.Select(i=>i.Operand).OfType<FieldReference>().Any(f=>f.DeclaringType.FullName.StartsWith("SHCDESE.Interop")),"Selector touches native memory");
+ }
  File.WriteAllText(args[4],JsonSerializer.Serialize(new{baseline=Sha(args[2]),candidate=Sha(args[3]),unchanged,allowed,selfAudit="Sol",liveExecution=false},new JsonSerializerOptions{WriteIndented=true}));
  Console.WriteLine($"PASS scope: {unchanged} unchanged methods, {allowed.Count} allowed owners");return;
 }

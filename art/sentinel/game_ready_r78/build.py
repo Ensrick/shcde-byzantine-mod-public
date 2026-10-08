@@ -59,6 +59,8 @@ def main():
     for name,new,old,version,info in replacements:
         run(['dotnet',check,'scope',GAME,old,new,build/(name+'_scope.json')],build/(name+'_scope.log'))
     run(['dotnet',check,'values',GAME,dll,companion/'ByzantineRosterBalance.dll',companion/'StrongholdStaticPreview.dll'],build/'values.log')
+    production=run(['dotnet',units/'checks/bin/Release/net9.0/UnitsChecks.dll',GAME,units,GAME/'BepInEx/plugins/ByzantineUnits/units','installed'],build/'production_offline.log')
+    assert 'ALL CHECKS PASSED' in production
     # Whole current installation plus all three candidate DLLs in one resolution environment.
     abi=delta/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll';report=build/'abi_candidate.json'
     run(['dotnet',abi,'--game',GAME,'--native','--quiet','--json',build/'abi_before.json'],build/'abi_before.log')

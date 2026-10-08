@@ -1,0 +1,45 @@
+# Sentinel R78
+
+R77/0.1.57 failed the author's inter-shot review. The native Archer changes AI
+before replacing its displayed image; the old managed selector rejected these
+handoffs and briefly drew legacy art. See [incident](INCIDENT.md).
+
+R78 preserves the approved archery stance through retained draw/aim/release
+images and native decision waits. Completed release holds its last dense pose.
+Real exits, cancellation, recycled identities, session resets and missing art
+keep their fallbacks. The two actual sprite routes pass raw native AI in addition
+to the generic effective state. Up to eleven one-time diagnostics report final
+paint assignment, including unexpected legacy archery fallback. No per-pose I/O.
+
+The exact Sentinel profile becomes17,000 HP (previously15,000), with light/heavy
+melee16/14 (previously14/12). Recruitment becomes20 gold, one bow and one leather
+armour (previously60 gold and one bow). Crossbowman walking,85% scale, ranged
+damage, native timing, other unit profiles and the entire atlas stay unchanged.
+
+Companion recipe uses guarded static-table edits over the exact deployed roster
+and ABI-migrated Garrison DLLs. This avoids rebuilding other sessions' dirty
+companion source. Only three profile constants, two recruitment constants and
+version metadata change. Actual compiled offers, consumer equipment rejection,
+profile/melee values and unrelated method bodies are checked. Payment, UI,
+save/wound migration and native hook algorithms remain unchanged. Future owner
+rebuilds must carry these same table edits and the updated paid consumer contract.
+
+`build.py --commit <commit>` produces a normal deployment plan only when fresh
+official dependency currency/full-stack checks pass. `--offline-candidate`
+records the outdated dependency explicitly and creates an unpromotable diagnostic
+plan. `install.py` refuses such a plan. Installation otherwise requires a committed
+recipe, exact baseline pins, game closed, install lock, six-file rollback,
+protected plugin/config fingerprints, staged/current production checks and
+whole-install ABI. Historical receipts are immutable.
+
+The actual compiled old selector reproduces9744 failures in109368 handoff calls.
+The corrected selector passes the same sequence, seven shield patterns, three
+heights and eight facings, plus cancellation/exit/reset/identity/missing-art and
+calm idle tests. This is offline evidence; it does not execute Unity or the native
+recruitment routine. Source approvals remain credited. In-game acceptance stays
+OPEN until the author reviews the corrected installed version.
+
+Current gate: official2.14.1 release appeared during this work; at09:44 CDT its
+runtime package was still unpublished. Current shared game remains0.1.57 with
+SE2.14.0. No R78 bytes have been installed. This pending dependency cannot be
+bypassed by the diagnostic build.

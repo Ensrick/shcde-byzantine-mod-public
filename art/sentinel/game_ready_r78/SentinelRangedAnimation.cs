@@ -38,9 +38,12 @@ namespace ByzantineUnits
                 has(first+464) && has(first+1015);
         }
 
-        /// <summary>Seven fixed one-time paint diagnostics; no per-pose keys.</summary>
+        /// <summary>Eleven fixed one-time paint diagnostics; no per-pose keys.</summary>
         public static string DiagnosticKey(int artSlot, int owner, bool ready, int nativeSlot = -1)
         {
+            if (artSlot<First && (owner==4 || owner==5 || owner==6 ||
+                owner==0 && (IsAim(nativeSlot) || IsRelease(nativeSlot))))
+                return "sentinel-r78:legacy-archery-fallback";
             if (artSlot < SentinelMeleeAnimation.First) return null;
             if (artSlot < First) return "sentinel-r77:melee";
             if (ready && owner==0) return "sentinel-r78:decision-wait";
