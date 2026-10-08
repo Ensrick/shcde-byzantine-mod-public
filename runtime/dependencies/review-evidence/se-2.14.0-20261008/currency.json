@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "checkedAtUtc": "2026-10-08T11:45:03.3690219+00:00",
+  "policy": "exact latest official published stable assembly version; fail closed when unknown",
+  "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+  "latestTag": "v2.14.0",
+  "latestVersion": "2.14.0.0",
+  "latestReleasedAtUtc": "2026-10-08T10:18:20.2320000+00:00",
+  "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.0",
+  "officialCommit": "5049b5d051d0face848cc2eb098db1fedf5451a7",
+  "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+  "installedVersion": "2.14.0.0",
+  "installedSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+  "state": "CURRENT",
+  "passed": true,
+  "current": true,
+  "reason": "Installed assembly version equals the latest official published stable release.",
+  "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+}

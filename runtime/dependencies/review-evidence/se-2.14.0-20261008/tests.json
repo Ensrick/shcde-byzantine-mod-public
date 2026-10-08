@@ -1,0 +1,17 @@
+{
+  "schema": "dependency_maintenance_checks/1",
+  "policyCases": 15,
+  "policyResult": "PASS",
+  "updaterScenarios": [
+    "simulated running-game refusal",
+    "complete official replacement with preserved config/plugins",
+    "post-mutation receipt failure restores core/preloader/root files"
+  ],
+  "updaterResult": "PASS",
+  "processBoundary": "Get-Process explicitly stubbed only inside isolated harness",
+  "transport": "real official release and package registry queries",
+  "actualGameStarted": false,
+  "actualGameplayCorrectionIncluded": false,
+  "runtimeActivation": "pending author launch",
+  "installerCommit": "1219079baa946c3aeebe16d7196af2babcdd9d40"
+}

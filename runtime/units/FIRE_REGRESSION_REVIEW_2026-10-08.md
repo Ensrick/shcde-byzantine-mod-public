@@ -216,7 +216,41 @@ planner compatibility) and `release_test_review` (export/install gates, coverage
 boundaries and fresh false-green reproduction), October8. Their findings are
 included above; neither reviewer deployed a change.
 
-The installed .55 gameplay is still failed. The next implementation must repair
+The audited .55 gameplay is still failed. The next implementation must repair
 dependency-compatible startup and its activation tests before pursuing further
 flame tuning. A last-good rollback is preserved, but not applied during this
 evidence review. No additional live test is requested for this same failed build.
+
+## Dependency maintenance addendum (author requirement, October8)
+
+The author requires maintained dependencies and an up-to-date SE before work,
+build and deployment. The official stable2.14.0 release was published at
+2026-10-08T10:18:20.232Z (05:18 Chicago), before the .55 build/install; installed
+2.12.0 was therefore outdated. This is an additional process failure. It does
+not replace the proven hook-ownership cause or establish that a dependency
+upgrade fixes Fire Siphoner activation.
+
+See [official2.14.0 release](https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.0)
+and [the mandatory maintenance guide](../../DEPENDENCY_MAINTENANCE.md).
+Committed tools now check fresh official stable releases, bind build/install to
+the actual SE hash, and refuse unknown/outdated dependencies or stale plans.
+Fifteen policy cases and three isolated bundle-update scenarios passed. The
+integration fixture explicitly stubs only process inspection; real package
+authority/checksums and replacement/rollback are exercised on fake directories.
+
+The complete official2.14.0 bundle was installed while the game was closed,
+after independent review and package-checksum verification. All package members
+were checked; configuration and other plugin contents were preserved. Rollback
+and a separate dependency receipt remain available. No game was launched.
+The current-version receipt and update evidence are in
+`../dependencies/review-evidence/se-2.14.0-20261008/`.
+Runtime activation, signature validation by the new preloader, and corrected
+stream coexistence remain unverified until the author's launch and a corrected
+candidate. Other required dependencies have mandatory maintenance procedure;
+their automated inventory/currency checks are not claimed complete.
+
+A separate chat installed Vanguard0.1.56 during this review. Its historical
+build receipt remains unchanged, including its then-current2.12.0 dependency.
+That release is not a Fire Siphoner correction. Subsequent candidates must use
+the actual updated dependency stack; source receipts are historical records,
+not substitutes for current installed-file checks.
