@@ -1,5 +1,42 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current timing review: R69 saber pair — 2026-10-08
+
+Author requests less extra ending on the downward strike, less preparation on
+the upward strike, and correction of their shared unnatural saber delay. R69
+retimes the entire rider/horse/prop/coverage action together using monotone
+cubic clocks. No independent saber lag was found: the saber is recomputed from
+the evaluated original grip. The shared low backswing setup was prolonged in
+both prior clips. Its pose path remains; its exposure is shortened.
+
+Downward: 1.80 to1.50 seconds, initial source0–28 unchanged in time, low draw
+300ms and recovery350ms. Upward:1.30 to1.00 seconds, preparation400ms, shared
+low setup200ms, remaining cut/return400ms. No source pose range is skipped.
+Original R65, R68, R63b scenes/media and approval evidence are byte-preserved.
+These separate candidates supersede timing for this review, not historical
+approval receipts. Original joints/fists, left shield controls, grip, kit,
+materials and geometry guard bounds remain intact.
+
+Down145/up97 procedural poses pass. Actual baked saved/reopened matrices and
+equipped geometry pass121/81 samples respectively;18 source-equivalent probes
+verify native time mapping. All100 rendered native frames across two views
+inspected in complete timestamp sheets, plus two full-size probes. Numeric
+gates and static self-review are not author approval, real-time observation or
+continuous-clearance certification. See design_r69/SELF_AUDIT.md and receipts.
+
+Native scenes and full paired GIFs:
+- D:/CodexArt/shcde-mameluke-design/design_r69/downward/Mameluke_R69_Sabre_retimed_downward_Playable.blend
+- D:/CodexArt/shcde-mameluke-design/design_r69/downward/two_angles.gif
+- D:/CodexArt/shcde-mameluke-design/design_r69/upward/Mameluke_R69_Sabre_retimed_upward_Playable.blend
+- D:/CodexArt/shcde-mameluke-design/design_r69/upward/two_angles.gif
+
+Verified Downloads backup is produced by design_r69/package.py; read its
+package_receipt.json. Reproduction still needs this repository/local protected
+dependencies. Existing native bow substitution is review-only and not embedded
+in saved scenes. Author verdict on the new timing and remaining naturalness is
+pending. Mounted death sources are assessed in R67 but no death adaptation has
+been started. Full unit remains open. No sprites/runtime/install/game/desktop.
+
 ## Current review batch: R67 lance / R68 independent saber —2026-10-08
 
 User requests both up/down melee previews and additional useful preparation.

@@ -1,0 +1,40 @@
+{
+  "author_request": "Shorten downward ending and upward beginning; remove shared unnatural saber hesitation.",
+  "source_commit": "7bfbd68e",
+  "sources": [
+    {
+      "stroke": "downward",
+      "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r65\\Mameluke_R65_Sabre_descending_cut_Playable.blend",
+      "sha256": "24b2050951f2b022ef505e58ecfde0d31db41486b3d03ee86669df3bbfc694cb",
+      "receipt": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r65\\bake_receipt.json",
+      "receipt_sha256": "cdfa7cdcc22262b4bdb816298d7c686a8c8462ddda75e8b384b03271901dce6e",
+      "period_seconds": 1.8
+    },
+    {
+      "stroke": "upward",
+      "scene": "D:\\CodexArt\\shcde-mameluke-design\\design_r68\\Mameluke_R68_Sabre_single_upswing_Playable.blend",
+      "sha256": "598b054de695c2cdaea578527f473ddb655f3925b9cad7cb19a20c308d93854c",
+      "receipt": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r68\\bake_receipt.json",
+      "receipt_sha256": "c9a402e4b82c6ed103ee090f351962c0b252dc026a23a20bb2be4b9e6eda7ca1",
+      "period_seconds": 1.3
+    }
+  ],
+  "dependency_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r63\\melee.py": "14b2de1bb903443367076d02d01b7ec175a49840e12eddf9bca68c31757de5bf",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r63\\clearance.py": "4e0371b269d26d0938fe27019cce68e9b6e6ba7ae70fdf68a729c7390f1f8b1b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r64\\melee.py": "2262b41e2466e426d5096453b914fa9b028136440e3498e52ec32e61c5fc214a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r65\\melee.py": "b03e339fd32361a87b1ae45a65284ea64ef9f0781912e47bfd31dafcdb40fc5b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r68\\melee.py": "7b38ad40125a3ead2e35eea6280e3b69f9483e96e844228774b2444c384d9284",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r68\\bake.py": "53c34919b6b8639d65baaf1859e609cdf7cd44c369f2e83a40de8c2cf71e976b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r67\\bulk_surface.py": "0b44280541c1d9804f68d0fdea25ede65efb077ab1d5e623b8a7ab8a134d3500",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r65\\AUTHOR_APPROVAL_2026-10-08.json": "2e19adce46efd9c87fc99aa8cadac3e2da24b10062e6ef08a360ec7a231815ea",
+    "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r68\\source_provenance.json": "09a308434ba697e28fe117a8891f27fbca81e48d6851b9dc22eef876b55e932b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\mace_uppercut_r56\\melee.py": "7dd304d2e96f792ac120bee093aed76b5897b5db006961f5f9d4955be4bd8c15",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\mace_uppercut_r56\\keys.json": "6f9af0398428f259666979ada31e830a83576e9e958d1b722e6425afb03a6689",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\candidates\\right_arm_guard_r1\\guard.py": "88387552faa3ea1ec93829920f558964af1cd9c608465879a089bfa203aed1ba",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
+  },
+  "allowed": "Only synchronized complete-action time mapping; all original poses/grip/fingers/materials/meshes/native limits remain.",
+  "author_review": "pending",
+  "installed": false
+}

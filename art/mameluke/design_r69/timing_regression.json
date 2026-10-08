@@ -1,0 +1,56 @@
+{
+  "scope": "Actual recipe clock windows, not a perceptual or anatomy guarantee",
+  "sections": [
+    {
+      "stroke": "downward",
+      "section": "low_draw_through",
+      "source_interval": [
+        34,
+        52
+      ],
+      "baseline_seconds": 0.45,
+      "candidate_seconds": 0.3,
+      "baseline_passes_shortened_section_gate": false,
+      "candidate_passes": true
+    },
+    {
+      "stroke": "downward",
+      "section": "recovery",
+      "source_interval": [
+        52,
+        72
+      ],
+      "baseline_seconds": 0.5,
+      "candidate_seconds": 0.35,
+      "baseline_passes_shortened_section_gate": false,
+      "candidate_passes": true
+    },
+    {
+      "stroke": "upward",
+      "section": "preparation",
+      "source_interval": [
+        0,
+        24
+      ],
+      "baseline_seconds": 0.6,
+      "candidate_seconds": 0.4,
+      "baseline_passes_shortened_section_gate": false,
+      "candidate_passes": true
+    },
+    {
+      "stroke": "upward",
+      "section": "shared_low_setup",
+      "source_interval": [
+        24,
+        37
+      ],
+      "baseline_seconds": 0.325,
+      "candidate_seconds": 0.2,
+      "baseline_passes_shortened_section_gate": false,
+      "candidate_passes": true
+    }
+  ],
+  "all_clock_joins_continuous": true,
+  "source_path_replaced": false,
+  "author_review": "pending"
+}

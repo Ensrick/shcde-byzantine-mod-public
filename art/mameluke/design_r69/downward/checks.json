@@ -1,0 +1,2757 @@
+{
+  "action": "downward_saber_timing",
+  "frames": 60,
+  "fps": 40,
+  "period_seconds": 1.5,
+  "recipe_sha256": "c8223e3c9cd94081638a0044331fde55f7ea31574c5cad8a398d9ee2b35d2aff",
+  "timing_sha256": "1d12f712e49354c6015b2ddd7a3e542afb0e5b86a21893e396c4521f5f677baa",
+  "source_recipe": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r65\\melee.py",
+  "source_recipe_sha256": "b03e339fd32361a87b1ae45a65284ea64ef9f0781912e47bfd31dafcdb40fc5b",
+  "clock": {
+    "frames": 60,
+    "old_frames": 72,
+    "nodes": [
+      [
+        0,
+        0
+      ],
+      [
+        28,
+        28
+      ],
+      [
+        34,
+        34
+      ],
+      [
+        46,
+        52
+      ],
+      [
+        60,
+        72
+      ]
+    ],
+    "slopes": [
+      1,
+      1,
+      1.2,
+      1.4634146341463414,
+      1
+    ]
+  },
+  "checks": [
+    {
+      "frame": 0.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 0.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 1.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 1.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 2.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 2.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 3.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002388837865275353,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 3.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 4.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00023934808975769594,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 4.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 5.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 5.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002388837865275353,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 6.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00023853496601554934,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 6.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.725290298461914e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 7.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024027400458748784,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 7.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002394640249012142,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 8.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.2351741790771484e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 8.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00023934808975769594,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 9.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.666000468656264e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 9.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 10.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 7.450580596923828e-06,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 10.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.000238999946897409,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 11.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 11.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.000238999946897409,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 12.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 12.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 13.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 13.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.1073424255447017e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 14.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 14.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.1073424255447017e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 15.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002388837865275353,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 15.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024027400458748784,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 16.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 16.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 17.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 17.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024073562653964027,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 18.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 18.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 19.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 19.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 20.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 20.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 21.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 21.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 22.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 22.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 23.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00024755668231600747,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 23.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 24.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 24.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 25.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 25.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 26.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 26.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 26.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 26.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 27.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 27.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 27.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 27.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.470348358154297e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 28.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.470348358154297e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 28.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 28.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013328003749250113,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 28.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 29.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 29.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 29.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 29.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 30.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 30.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 8.429369702178807e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 31.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001228781230931777,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 31.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 32.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001228781230931777,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 32.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 32.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 32.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 33.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 33.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 33.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 33.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 34.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 6.664001874625056e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 34.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 34.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 34.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00012377834115800374,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 35.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 35.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 35.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 35.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 36.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001228781230931777,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 36.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00012013700229374392,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 37.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 37.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00012013700229374392,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 38.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 38.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.1175870895385742e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 39.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.003425057343598e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 39.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.182889426245365e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 40.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 40.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.003425057343598e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 41.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.0719530773294425e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 41.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013514129182113003,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 42.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 42.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 3.332000937312528e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 43.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 43.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 1.4901161193847656e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 44.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 44.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 44.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 44.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 45.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 45.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 45.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013657139822709083,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 45.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 46.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 9.424321830774485e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 46.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001228781230931777,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 46.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 46.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0001228781230931777,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 47.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 47.25,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 47.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 47.75,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 48.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 48.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 49.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 49.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 50.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 50.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 51.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00011920928955078125,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 51.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 52.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 52.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 53.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 53.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.00013328003749250113,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 54.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 54.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 55.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 5.9604644775390625e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 55.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 56.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 56.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 57.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 57.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 2.9802322387695312e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 58.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 4.214684851089403e-05,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 58.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 59.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0002384185791015625,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 59.5,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    },
+    {
+      "frame": 60.0,
+      "native_arm_guard_failures": [],
+      "sabre_surface_intersections": {},
+      "grip_drift_mm": 0.0,
+      "finger_basis_error": 5.960464477539063e-08,
+      "left_control_basis_error": 5.960464477539063e-08,
+      "finite": true
+    }
+  ],
+  "motion": [
+    {
+      "frame": 0.0,
+      "source_phase": 0.0,
+      "blade_tip": [
+        0.36576148867607117,
+        0.3331795334815979,
+        2.1589529514312744
+      ]
+    },
+    {
+      "frame": 0.5,
+      "source_phase": 0.5,
+      "blade_tip": [
+        0.36355918645858765,
+        0.3404638171195984,
+        2.1155734062194824
+      ]
+    },
+    {
+      "frame": 1.0,
+      "source_phase": 1.0,
+      "blade_tip": [
+        0.3550781011581421,
+        0.35106199979782104,
+        2.0714454650878906
+      ]
+    },
+    {
+      "frame": 1.5,
+      "source_phase": 1.5,
+      "blade_tip": [
+        0.34055978059768677,
+        0.36427605152130127,
+        2.0271244049072266
+      ]
+    },
+    {
+      "frame": 2.0,
+      "source_phase": 2.0,
+      "blade_tip": [
+        0.3202793300151825,
+        0.37937453389167786,
+        1.9832111597061157
+      ]
+    },
+    {
+      "frame": 2.5,
+      "source_phase": 2.5,
+      "blade_tip": [
+        0.29457491636276245,
+        0.39562976360321045,
+        1.94033682346344
+      ]
+    },
+    {
+      "frame": 3.0,
+      "source_phase": 2.9999999999999996,
+      "blade_tip": [
+        0.26387590169906616,
+        0.4123528301715851,
+        1.8991440534591675
+      ]
+    },
+    {
+      "frame": 3.5,
+      "source_phase": 3.5,
+      "blade_tip": [
+        0.22871506214141846,
+        0.4289190173149109,
+        1.860267162322998
+      ]
+    },
+    {
+      "frame": 4.0,
+      "source_phase": 3.9999999999999996,
+      "blade_tip": [
+        0.18973873555660248,
+        0.444796085357666,
+        1.8243064880371094
+      ]
+    },
+    {
+      "frame": 4.5,
+      "source_phase": 4.5,
+      "blade_tip": [
+        0.14769822359085083,
+        0.4595611095428467,
+        1.7917932271957397
+      ]
+    },
+    {
+      "frame": 5.0,
+      "source_phase": 5.0,
+      "blade_tip": [
+        0.10343721508979797,
+        0.4729132056236267,
+        1.7631891965866089
+      ]
+    },
+    {
+      "frame": 5.5,
+      "source_phase": 5.5,
+      "blade_tip": [
+        0.05787007138133049,
+        0.48467737436294556,
+        1.7388383150100708
+      ]
+    },
+    {
+      "frame": 6.0,
+      "source_phase": 6.0,
+      "blade_tip": [
+        0.011953674256801605,
+        0.49480289220809937,
+        1.7189583778381348
+      ]
+    },
+    {
+      "frame": 6.5,
+      "source_phase": 6.5,
+      "blade_tip": [
+        -0.03333940729498863,
+        0.5033556222915649,
+        1.703651785850525
+      ]
+    },
+    {
+      "frame": 7.0,
+      "source_phase": 7.0,
+      "blade_tip": [
+        -0.07705280184745789,
+        0.5105010271072388,
+        1.6928898096084595
+      ]
+    },
+    {
+      "frame": 7.5,
+      "source_phase": 7.5,
+      "blade_tip": [
+        -0.11826784163713455,
+        0.5164862871170044,
+        1.6865357160568237
+      ]
+    },
+    {
+      "frame": 8.0,
+      "source_phase": 7.999999999999998,
+      "blade_tip": [
+        -0.1561245322227478,
+        0.5216169357299805,
+        1.6843594312667847
+      ]
+    },
+    {
+      "frame": 8.5,
+      "source_phase": 8.499999999999998,
+      "blade_tip": [
+        -0.18983441591262817,
+        0.5262293219566345,
+        1.686069369316101
+      ]
+    },
+    {
+      "frame": 9.0,
+      "source_phase": 9.000000000000002,
+      "blade_tip": [
+        -0.21868084371089935,
+        0.5306689739227295,
+        1.691340446472168
+      ]
+    },
+    {
+      "frame": 9.5,
+      "source_phase": 9.499999999999996,
+      "blade_tip": [
+        -0.24201686680316925,
+        0.5352615714073181,
+        1.699867606163025
+      ]
+    },
+    {
+      "frame": 10.0,
+      "source_phase": 9.999999999999998,
+      "blade_tip": [
+        -0.25925692915916443,
+        0.5402845144271851,
+        1.7114039659500122
+      ]
+    },
+    {
+      "frame": 10.5,
+      "source_phase": 10.5,
+      "blade_tip": [
+        -0.27267199754714966,
+        0.547258198261261,
+        1.7288750410079956
+      ]
+    },
+    {
+      "frame": 11.0,
+      "source_phase": 11.000000000000002,
+      "blade_tip": [
+        -0.2821407616138458,
+        0.5560502409934998,
+        1.7520900964736938
+      ]
+    },
+    {
+      "frame": 11.5,
+      "source_phase": 11.499999999999998,
+      "blade_tip": [
+        -0.28822726011276245,
+        0.5660876035690308,
+        1.7806042432785034
+      ]
+    },
+    {
+      "frame": 12.0,
+      "source_phase": 12.0,
+      "blade_tip": [
+        -0.29152607917785645,
+        0.576721727848053,
+        1.8140755891799927
+      ]
+    },
+    {
+      "frame": 12.5,
+      "source_phase": 12.500000000000004,
+      "blade_tip": [
+        -0.29264047741889954,
+        0.5872636437416077,
+        1.852142095565796
+      ]
+    },
+    {
+      "frame": 13.0,
+      "source_phase": 12.999999999999996,
+      "blade_tip": [
+        -0.2921718955039978,
+        0.5970166921615601,
+        1.894458532333374
+      ]
+    },
+    {
+      "frame": 13.5,
+      "source_phase": 13.499999999999996,
+      "blade_tip": [
+        -0.2906956672668457,
+        0.6053024530410767,
+        1.9406137466430664
+      ]
+    },
+    {
+      "frame": 14.0,
+      "source_phase": 14.0,
+      "blade_tip": [
+        -0.2887492775917053,
+        0.611491858959198,
+        1.9901435375213623
+      ]
+    },
+    {
+      "frame": 14.5,
+      "source_phase": 14.500000000000007,
+      "blade_tip": [
+        -0.2868107259273529,
+        0.6150278449058533,
+        2.0424916744232178
+      ]
+    },
+    {
+      "frame": 15.0,
+      "source_phase": 15.000000000000002,
+      "blade_tip": [
+        -0.2852863073348999,
+        0.6154485940933228,
+        2.097031831741333
+      ]
+    },
+    {
+      "frame": 15.5,
+      "source_phase": 15.5,
+      "blade_tip": [
+        -0.2844919264316559,
+        0.6124103665351868,
+        2.1530520915985107
+      ]
+    },
+    {
+      "frame": 16.0,
+      "source_phase": 15.999999999999996,
+      "blade_tip": [
+        -0.2846468687057495,
+        0.6056979894638062,
+        2.2097866535186768
+      ]
+    },
+    {
+      "frame": 16.5,
+      "source_phase": 16.5,
+      "blade_tip": [
+        -0.28586557507514954,
+        0.5952368974685669,
+        2.2664215564727783
+      ]
+    },
+    {
+      "frame": 17.0,
+      "source_phase": 16.999999999999993,
+      "blade_tip": [
+        -0.2881549596786499,
+        0.5811047554016113,
+        2.322113037109375
+      ]
+    },
+    {
+      "frame": 17.5,
+      "source_phase": 17.5,
+      "blade_tip": [
+        -0.2914190888404846,
+        0.5635261535644531,
+        2.376035451889038
+      ]
+    },
+    {
+      "frame": 18.0,
+      "source_phase": 18.000000000000007,
+      "blade_tip": [
+        -0.29546260833740234,
+        0.5428738594055176,
+        2.4273617267608643
+      ]
+    },
+    {
+      "frame": 18.5,
+      "source_phase": 18.500000000000004,
+      "blade_tip": [
+        -0.30000144243240356,
+        0.5196599960327148,
+        2.4753098487854004
+      ]
+    },
+    {
+      "frame": 19.0,
+      "source_phase": 18.999999999999993,
+      "blade_tip": [
+        -0.3046756982803345,
+        0.4945228695869446,
+        2.5191354751586914
+      ]
+    },
+    {
+      "frame": 19.5,
+      "source_phase": 19.5,
+      "blade_tip": [
+        -0.3083571791648865,
+        0.4440798759460449,
+        2.5901594161987305
+      ]
+    },
+    {
+      "frame": 20.0,
+      "source_phase": 20.0,
+      "blade_tip": [
+        -0.30340927839279175,
+        0.38633930683135986,
+        2.654155731201172
+      ]
+    },
+    {
+      "frame": 20.5,
+      "source_phase": 20.499999999999993,
+      "blade_tip": [
+        -0.2911165654659271,
+        0.32133564352989197,
+        2.7117395401000977
+      ]
+    },
+    {
+      "frame": 21.0,
+      "source_phase": 21.0,
+      "blade_tip": [
+        -0.27340832352638245,
+        0.24881768226623535,
+        2.763151168823242
+      ]
+    },
+    {
+      "frame": 21.5,
+      "source_phase": 21.500000000000007,
+      "blade_tip": [
+        -0.2529163956642151,
+        0.16840282082557678,
+        2.808407783508301
+      ]
+    },
+    {
+      "frame": 22.0,
+      "source_phase": 22.000000000000004,
+      "blade_tip": [
+        -0.232941135764122,
+        0.07967980951070786,
+        2.847471237182617
+      ]
+    },
+    {
+      "frame": 22.5,
+      "source_phase": 22.499999999999996,
+      "blade_tip": [
+        -0.21733509004116058,
+        -0.017782486975193024,
+        2.880295991897583
+      ]
+    },
+    {
+      "frame": 23.0,
+      "source_phase": 23.000000000000004,
+      "blade_tip": [
+        -0.21033470332622528,
+        -0.1245119571685791,
+        2.906735420227051
+      ]
+    },
+    {
+      "frame": 23.5,
+      "source_phase": 23.499999999999996,
+      "blade_tip": [
+        -0.21639062464237213,
+        -0.24128693342208862,
+        2.926135778427124
+      ]
+    },
+    {
+      "frame": 24.0,
+      "source_phase": 24.0,
+      "blade_tip": [
+        -0.2399931252002716,
+        -0.369205117225647,
+        2.9366703033447266
+      ]
+    },
+    {
+      "frame": 24.5,
+      "source_phase": 24.5,
+      "blade_tip": [
+        -0.29872453212738037,
+        -0.5581279993057251,
+        2.927405595779419
+      ]
+    },
+    {
+      "frame": 25.0,
+      "source_phase": 25.000000000000004,
+      "blade_tip": [
+        -0.3796904385089874,
+        -0.7777488827705383,
+        2.8695480823516846
+      ]
+    },
+    {
+      "frame": 25.5,
+      "source_phase": 25.500000000000004,
+      "blade_tip": [
+        -0.4640878140926361,
+        -1.0028170347213745,
+        2.7454802989959717
+      ]
+    },
+    {
+      "frame": 26.0,
+      "source_phase": 25.999999999999996,
+      "blade_tip": [
+        -0.533481776714325,
+        -1.203209638595581,
+        2.5556464195251465
+      ]
+    },
+    {
+      "frame": 26.25,
+      "source_phase": 26.25,
+      "blade_tip": [
+        -0.5585023760795593,
+        -1.2856587171554565,
+        2.4418179988861084
+      ]
+    },
+    {
+      "frame": 26.5,
+      "source_phase": 26.500000000000007,
+      "blade_tip": [
+        -0.5762231349945068,
+        -1.3532044887542725,
+        2.320547580718994
+      ]
+    },
+    {
+      "frame": 26.75,
+      "source_phase": 26.750000000000007,
+      "blade_tip": [
+        -0.5869312286376953,
+        -1.4048680067062378,
+        2.19645619392395
+      ]
+    },
+    {
+      "frame": 27.0,
+      "source_phase": 26.999999999999993,
+      "blade_tip": [
+        -0.5915875434875488,
+        -1.4408576488494873,
+        2.0743227005004883
+      ]
+    },
+    {
+      "frame": 27.25,
+      "source_phase": 27.250000000000007,
+      "blade_tip": [
+        -0.5916911363601685,
+        -1.462493658065796,
+        1.9587202072143555
+      ]
+    },
+    {
+      "frame": 27.5,
+      "source_phase": 27.499999999999996,
+      "blade_tip": [
+        -0.5891035795211792,
+        -1.4720327854156494,
+        1.8537646532058716
+      ]
+    },
+    {
+      "frame": 27.75,
+      "source_phase": 27.750000000000004,
+      "blade_tip": [
+        -0.5858602523803711,
+        -1.4723821878433228,
+        1.7629636526107788
+      ]
+    },
+    {
+      "frame": 28.0,
+      "source_phase": 28.0,
+      "blade_tip": [
+        -0.5839996933937073,
+        -1.4667582511901855,
+        1.6892114877700806
+      ]
+    },
+    {
+      "frame": 28.25,
+      "source_phase": 28.24800347222222,
+      "blade_tip": [
+        -0.5928628444671631,
+        -1.4552017450332642,
+        1.6376858949661255
+      ]
+    },
+    {
+      "frame": 28.5,
+      "source_phase": 28.49236111111111,
+      "blade_tip": [
+        -0.6198021769523621,
+        -1.4364086389541626,
+        1.594037413597107
+      ]
+    },
+    {
+      "frame": 28.75,
+      "source_phase": 28.73359375,
+      "blade_tip": [
+        -0.6608062982559204,
+        -1.4113411903381348,
+        1.557511568069458
+      ]
+    },
+    {
+      "frame": 29.0,
+      "source_phase": 28.97222222222222,
+      "blade_tip": [
+        -0.7118099927902222,
+        -1.3805134296417236,
+        1.5270315408706665
+      ]
+    },
+    {
+      "frame": 29.25,
+      "source_phase": 29.208767361111114,
+      "blade_tip": [
+        -0.7689712047576904,
+        -1.3443353176116943,
+        1.5012946128845215
+      ]
+    },
+    {
+      "frame": 29.5,
+      "source_phase": 29.44375,
+      "blade_tip": [
+        -0.8288626074790955,
+        -1.303301453590393,
+        1.478888750076294
+      ]
+    },
+    {
+      "frame": 29.75,
+      "source_phase": 29.677690972222223,
+      "blade_tip": [
+        -0.8885868191719055,
+        -1.25807523727417,
+        1.4583563804626465
+      ]
+    },
+    {
+      "frame": 30.0,
+      "source_phase": 29.911111111111108,
+      "blade_tip": [
+        -0.9458309412002563,
+        -1.2094647884368896,
+        1.43827486038208
+      ]
+    },
+    {
+      "frame": 30.5,
+      "source_phase": 30.378472222222218,
+      "blade_tip": [
+        -1.0465348958969116,
+        -1.1056077480316162,
+        1.3945528268814087
+      ]
+    },
+    {
+      "frame": 31.0,
+      "source_phase": 30.85,
+      "blade_tip": [
+        -1.1249504089355469,
+        -1.0046048164367676,
+        1.3565651178359985
+      ]
+    },
+    {
+      "frame": 31.5,
+      "source_phase": 31.32986111111111,
+      "blade_tip": [
+        -1.1817333698272705,
+        -0.907888650894165,
+        1.3145461082458496
+      ]
+    },
+    {
+      "frame": 32.0,
+      "source_phase": 31.82222222222222,
+      "blade_tip": [
+        -1.2252590656280518,
+        -0.814231812953949,
+        1.2745790481567383
+      ]
+    },
+    {
+      "frame": 32.25,
+      "source_phase": 32.07439236111111,
+      "blade_tip": [
+        -1.242424726486206,
+        -0.7654348015785217,
+        1.2502495050430298
+      ]
+    },
+    {
+      "frame": 32.5,
+      "source_phase": 32.33125,
+      "blade_tip": [
+        -1.2562075853347778,
+        -0.7146822810173035,
+        1.222040057182312
+      ]
+    },
+    {
+      "frame": 32.75,
+      "source_phase": 32.59331597222223,
+      "blade_tip": [
+        -1.2662981748580933,
+        -0.6625863909721375,
+        1.190704107284546
+      ]
+    },
+    {
+      "frame": 33.0,
+      "source_phase": 32.86111111111111,
+      "blade_tip": [
+        -1.2725661993026733,
+        -0.6108872890472412,
+        1.1581087112426758
+      ]
+    },
+    {
+      "frame": 33.25,
+      "source_phase": 33.13515625,
+      "blade_tip": [
+        -1.2753134965896606,
+        -0.5625905990600586,
+        1.1270177364349365
+      ]
+    },
+    {
+      "frame": 33.5,
+      "source_phase": 33.415972222222216,
+      "blade_tip": [
+        -1.2754530906677246,
+        -0.5219130516052246,
+        1.1007308959960938
+      ]
+    },
+    {
+      "frame": 33.75,
+      "source_phase": 33.70407986111111,
+      "blade_tip": [
+        -1.2744489908218384,
+        -0.49389761686325073,
+        1.0827131271362305
+      ]
+    },
+    {
+      "frame": 34.0,
+      "source_phase": 34.0,
+      "blade_tip": [
+        -1.2738595008850098,
+        -0.48359930515289307,
+        1.0761182308197021
+      ]
+    },
+    {
+      "frame": 34.25,
+      "source_phase": 34.3032790269309,
+      "blade_tip": [
+        -1.2748377323150635,
+        -0.4801926910877228,
+        1.0760096311569214
+      ]
+    },
+    {
+      "frame": 34.5,
+      "source_phase": 34.6129700203252,
+      "blade_tip": [
+        -1.2777739763259888,
+        -0.46981942653656006,
+        1.0757460594177246
+      ]
+    },
+    {
+      "frame": 34.75,
+      "source_phase": 34.928853849085364,
+      "blade_tip": [
+        -1.2825968265533447,
+        -0.4522233009338379,
+        1.075443983078003
+      ]
+    },
+    {
+      "frame": 35.0,
+      "source_phase": 35.25071138211382,
+      "blade_tip": [
+        -1.2891249656677246,
+        -0.4271388351917267,
+        1.0753165483474731
+      ]
+    },
+    {
+      "frame": 35.25,
+      "source_phase": 35.57832348831301,
+      "blade_tip": [
+        -1.2970458269119263,
+        -0.3943096101284027,
+        1.0756521224975586
+      ]
+    },
+    {
+      "frame": 35.5,
+      "source_phase": 35.91147103658536,
+      "blade_tip": [
+        -1.3058935403823853,
+        -0.3535301983356476,
+        1.0768189430236816
+      ]
+    },
+    {
+      "frame": 35.75,
+      "source_phase": 36.249934895833334,
+      "blade_tip": [
+        -1.3155330419540405,
+        -0.3055495321750641,
+        1.0802853107452393
+      ]
+    },
+    {
+      "frame": 36.0,
+      "source_phase": 36.59349593495935,
+      "blade_tip": [
+        -1.3246634006500244,
+        -0.2495316118001938,
+        1.0854036808013916
+      ]
+    },
+    {
+      "frame": 36.5,
+      "source_phase": 37.29503302845529,
+      "blade_tip": [
+        -1.3372950553894043,
+        -0.11458142846822739,
+        1.1025946140289307
+      ]
+    },
+    {
+      "frame": 37.0,
+      "source_phase": 38.014329268292684,
+      "blade_tip": [
+        -1.3330055475234985,
+        0.046086590737104416,
+        1.1278592348098755
+      ]
+    },
+    {
+      "frame": 37.5,
+      "source_phase": 38.74963160569106,
+      "blade_tip": [
+        -1.3014289140701294,
+        0.22066329419612885,
+        1.1577200889587402
+      ]
+    },
+    {
+      "frame": 38.0,
+      "source_phase": 39.49918699186992,
+      "blade_tip": [
+        -1.2370775938034058,
+        0.3915296792984009,
+        1.1838829517364502
+      ]
+    },
+    {
+      "frame": 38.5,
+      "source_phase": 40.26124237804878,
+      "blade_tip": [
+        -1.144164800643921,
+        0.5392806529998779,
+        1.195975661277771
+      ]
+    },
+    {
+      "frame": 39.0,
+      "source_phase": 41.03404471544715,
+      "blade_tip": [
+        -1.037503719329834,
+        0.6491830945014954,
+        1.1876006126403809
+      ]
+    },
+    {
+      "frame": 39.5,
+      "source_phase": 41.81584095528456,
+      "blade_tip": [
+        -0.93854820728302,
+        0.7162653207778931,
+        1.1621811389923096
+      ]
+    },
+    {
+      "frame": 40.0,
+      "source_phase": 42.604878048780485,
+      "blade_tip": [
+        -0.8688660860061646,
+        0.7435639500617981,
+        1.1273430585861206
+      ]
+    },
+    {
+      "frame": 40.5,
+      "source_phase": 43.39940294715447,
+      "blade_tip": [
+        -0.8646770715713501,
+        0.72407066822052,
+        1.090615153312683
+      ]
+    },
+    {
+      "frame": 41.0,
+      "source_phase": 44.197662601626014,
+      "blade_tip": [
+        -0.8677653670310974,
+        0.686842679977417,
+        1.0412771701812744
+      ]
+    },
+    {
+      "frame": 41.5,
+      "source_phase": 44.997903963414636,
+      "blade_tip": [
+        -0.872094452381134,
+        0.6389042735099792,
+        0.9867645502090454
+      ]
+    },
+    {
+      "frame": 42.0,
+      "source_phase": 45.798373983739836,
+      "blade_tip": [
+        -0.8741607069969177,
+        0.5883124470710754,
+        0.9349765181541443
+      ]
+    },
+    {
+      "frame": 42.5,
+      "source_phase": 46.597319613821135,
+      "blade_tip": [
+        -0.8737877011299133,
+        0.5420407652854919,
+        0.8918650150299072
+      ]
+    },
+    {
+      "frame": 43.0,
+      "source_phase": 47.39298780487805,
+      "blade_tip": [
+        -0.8728173971176147,
+        0.5041335225105286,
+        0.860121488571167
+      ]
+    },
+    {
+      "frame": 43.5,
+      "source_phase": 48.18362550813009,
+      "blade_tip": [
+        -0.8732181191444397,
+        0.475473016500473,
+        0.8394861817359924
+      ]
+    },
+    {
+      "frame": 44.0,
+      "source_phase": 48.96747967479675,
+      "blade_tip": [
+        -0.8860976099967957,
+        0.42943575978279114,
+        0.8151611685752869
+      ]
+    },
+    {
+      "frame": 44.25,
+      "source_phase": 49.35631510416666,
+      "blade_tip": [
+        -0.8932511806488037,
+        0.4069158136844635,
+        0.804864764213562
+      ]
+    },
+    {
+      "frame": 44.5,
+      "source_phase": 49.74279725609756,
+      "blade_tip": [
+        -0.9000221490859985,
+        0.3866814970970154,
+        0.7964763045310974
+      ]
+    },
+    {
+      "frame": 44.75,
+      "source_phase": 50.12670699949187,
+      "blade_tip": [
+        -0.9062364101409912,
+        0.36902862787246704,
+        0.7898565530776978
+      ]
+    },
+    {
+      "frame": 45.0,
+      "source_phase": 50.50782520325203,
+      "blade_tip": [
+        -0.9116971492767334,
+        0.3542112708091736,
+        0.7848186492919922
+      ]
+    },
+    {
+      "frame": 45.25,
+      "source_phase": 50.88593273628049,
+      "blade_tip": [
+        -0.9162043929100037,
+        0.34244370460510254,
+        0.7811793684959412
+      ]
+    },
+    {
+      "frame": 45.5,
+      "source_phase": 51.26081046747967,
+      "blade_tip": [
+        -0.9195715188980103,
+        0.3338993191719055,
+        0.7787630558013916
+      ]
+    },
+    {
+      "frame": 45.75,
+      "source_phase": 51.632239265752034,
+      "blade_tip": [
+        -0.9216477870941162,
+        0.3287123143672943,
+        0.7774203419685364
+      ]
+    },
+    {
+      "frame": 46.0,
+      "source_phase": 52.0,
+      "blade_tip": [
+        -0.9223289489746094,
+        0.3269772231578827,
+        0.7770784497261047
+      ]
+    },
+    {
+      "frame": 46.25,
+      "source_phase": 52.36742443602006,
+      "blade_tip": [
+        -0.9254436492919922,
+        0.32537978887557983,
+        0.7785974144935608
+      ]
+    },
+    {
+      "frame": 46.5,
+      "source_phase": 52.73786487591552,
+      "blade_tip": [
+        -0.9347807168960571,
+        0.3205934166908264,
+        0.7829416394233704
+      ]
+    },
+    {
+      "frame": 46.75,
+      "source_phase": 53.11113299304914,
+      "blade_tip": [
+        -0.9501609206199646,
+        0.31264400482177734,
+        0.7902756929397583
+      ]
+    },
+    {
+      "frame": 47.0,
+      "source_phase": 53.48704046078361,
+      "blade_tip": [
+        -0.9713156819343567,
+        0.30154862999916077,
+        0.8008630275726318
+      ]
+    },
+    {
+      "frame": 47.25,
+      "source_phase": 53.865398952481684,
+      "blade_tip": [
+        -0.9978856444358826,
+        0.28731808066368103,
+        0.8150596022605896
+      ]
+    },
+    {
+      "frame": 47.5,
+      "source_phase": 54.24602014150607,
+      "blade_tip": [
+        -1.0294150114059448,
+        0.2699684798717499,
+        0.8332964181900024
+      ]
+    },
+    {
+      "frame": 47.75,
+      "source_phase": 54.62871570121951,
+      "blade_tip": [
+        -1.065344214439392,
+        0.24953234195709229,
+        0.8560608625411987
+      ]
+    },
+    {
+      "frame": 48.0,
+      "source_phase": 55.01329730498471,
+      "blade_tip": [
+        -1.105011224746704,
+        0.2260684221982956,
+        0.8838818073272705
+      ]
+    },
+    {
+      "frame": 48.5,
+      "source_phase": 55.78736533812131,
+      "blade_tip": [
+        -1.1923487186431885,
+        0.17050069570541382,
+        0.9568062424659729
+      ]
+    },
+    {
+      "frame": 49.0,
+      "source_phase": 56.56671762781768,
+      "blade_tip": [
+        -1.2839604616165161,
+        0.10472841560840607,
+        1.0559720993041992
+      ]
+    },
+    {
+      "frame": 49.5,
+      "source_phase": 57.34984756097561,
+      "blade_tip": [
+        -1.3708950281143188,
+        0.03131604939699173,
+        1.184025526046753
+      ]
+    },
+    {
+      "frame": 50.0,
+      "source_phase": 58.13524852449691,
+      "blade_tip": [
+        -1.4432913064956665,
+        -0.045942582190036774,
+        1.341392159461975
+      ]
+    },
+    {
+      "frame": 50.5,
+      "source_phase": 58.921413905283366,
+      "blade_tip": [
+        -1.4913203716278076,
+        -0.12214237451553345,
+        1.5255106687545776
+      ]
+    },
+    {
+      "frame": 51.0,
+      "source_phase": 59.70683709023679,
+      "blade_tip": [
+        -1.5063822269439697,
+        -0.19166675209999084,
+        1.7304699420928955
+      ]
+    },
+    {
+      "frame": 51.5,
+      "source_phase": 60.49001146625898,
+      "blade_tip": [
+        -1.4823641777038574,
+        -0.24882791936397552,
+        1.94723641872406
+      ]
+    },
+    {
+      "frame": 52.0,
+      "source_phase": 61.26943042025172,
+      "blade_tip": [
+        -1.4166678190231323,
+        -0.2886449992656708,
+        2.1644647121429443
+      ]
+    },
+    {
+      "frame": 52.5,
+      "source_phase": 62.043587339116826,
+      "blade_tip": [
+        -1.3107444047927856,
+        -0.3075886070728302,
+        2.3698742389678955
+      ]
+    },
+    {
+      "frame": 53.0,
+      "source_phase": 62.8109756097561,
+      "blade_tip": [
+        -1.1699657440185547,
+        -0.30412471294403076,
+        2.551799774169922
+      ]
+    },
+    {
+      "frame": 53.5,
+      "source_phase": 63.57008861907132,
+      "blade_tip": [
+        -1.0028574466705322,
+        -0.2789236307144165,
+        2.7007288932800293
+      ]
+    },
+    {
+      "frame": 54.0,
+      "source_phase": 64.31941975396431,
+      "blade_tip": [
+        -0.8198336362838745,
+        -0.23470793664455414,
+        2.8103675842285156
+      ]
+    },
+    {
+      "frame": 54.5,
+      "source_phase": 65.05746240133684,
+      "blade_tip": [
+        -0.6317509412765503,
+        -0.17576153576374054,
+        2.878166437149048
+      ]
+    },
+    {
+      "frame": 55.0,
+      "source_phase": 65.78270994809074,
+      "blade_tip": [
+        -0.4485671818256378,
+        -0.10725769400596619,
+        2.905151128768921
+      ]
+    },
+    {
+      "frame": 55.5,
+      "source_phase": 66.49365578112777,
+      "blade_tip": [
+        -0.2783524692058563,
+        -0.034533143043518066,
+        2.8953006267547607
+      ]
+    },
+    {
+      "frame": 56.0,
+      "source_phase": 67.18879328734978,
+      "blade_tip": [
+        -0.12677454948425293,
+        0.037535395473241806,
+        2.8545825481414795
+      ]
+    },
+    {
+      "frame": 56.5,
+      "source_phase": 67.86661585365854,
+      "blade_tip": [
+        0.0029699280858039856,
+        0.10496345162391663,
+        2.789957284927368
+      ]
+    },
+    {
+      "frame": 57.0,
+      "source_phase": 68.52561686695584,
+      "blade_tip": [
+        0.10987259447574615,
+        0.1648925244808197,
+        2.708488702774048
+      ]
+    },
+    {
+      "frame": 57.5,
+      "source_phase": 69.16428971414351,
+      "blade_tip": [
+        0.19462323188781738,
+        0.21561555564403534,
+        2.616682767868042
+      ]
+    },
+    {
+      "frame": 58.0,
+      "source_phase": 69.78112778212329,
+      "blade_tip": [
+        0.25906646251678467,
+        0.2564724087715149,
+        2.520101308822632
+      ]
+    },
+    {
+      "frame": 58.5,
+      "source_phase": 70.37462445779705,
+      "blade_tip": [
+        0.3056950569152832,
+        0.28765103220939636,
+        2.423185110092163
+      ]
+    },
+    {
+      "frame": 59.0,
+      "source_phase": 70.94327312806655,
+      "blade_tip": [
+        0.33724743127822876,
+        0.30997249484062195,
+        2.32926607131958
+      ]
+    },
+    {
+      "frame": 59.5,
+      "source_phase": 71.4855671798336,
+      "blade_tip": [
+        0.3564331531524658,
+        0.32466697692871094,
+        2.2406868934631348
+      ]
+    },
+    {
+      "frame": 60.0,
+      "source_phase": 72.0,
+      "blade_tip": [
+        0.36576148867607117,
+        0.3331795334815979,
+        2.1589529514312744
+      ]
+    }
+  ],
+  "failed_samples": [],
+  "source_equivalent_probes": [
+    {
+      "frame": 0.0,
+      "error": 0.0
+    },
+    {
+      "frame": 7.5,
+      "error": 0.0
+    },
+    {
+      "frame": 15.0,
+      "error": 0.0
+    },
+    {
+      "frame": 22.5,
+      "error": 0.0
+    },
+    {
+      "frame": 30.0,
+      "error": 0.0
+    },
+    {
+      "frame": 37.5,
+      "error": 0.0
+    },
+    {
+      "frame": 45.0,
+      "error": 0.0
+    },
+    {
+      "frame": 52.5,
+      "error": 0.0
+    },
+    {
+      "frame": 60.0,
+      "error": 0.0
+    }
+  ],
+  "geometry_backend_parity": [
+    {
+      "object": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "vertices": 7422,
+      "triangles": 13443,
+      "max_world_difference_m": 0.0,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 4154,
+      "triangles": 8112,
+      "max_world_difference_m": 0.0,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 16060,
+      "triangles": 31664,
+      "max_world_difference_m": 0.0,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Mameluke_Dark_Metal_Lamellar_R8",
+      "vertices": 3381,
+      "triangles": 5713,
+      "max_world_difference_m": 7.275957614183426e-12,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Mameluke_Lower_Helmet_R14",
+      "vertices": 138451,
+      "triangles": 276490,
+      "max_world_difference_m": 2.384185791015625e-07,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Mameluke_Seljuk_Eagle_Shield_R28",
+      "vertices": 77068,
+      "triangles": 153568,
+      "max_world_difference_m": 1.1920928955078125e-07,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Mameluke_R56_Saddle_Rear_Coverage_Underlap",
+      "vertices": 4018,
+      "triangles": 8032,
+      "max_world_difference_m": 0.0,
+      "triangle_indices_exact": true
+    },
+    {
+      "object": "Mameluke_Sabre_Roll_Corrected_R10",
+      "vertices": 1520,
+      "triangles": 2989,
+      "max_world_difference_m": 2.384185791015625e-07,
+      "triangle_indices_exact": true
+    }
+  ],
+  "native_check_row_exact": true,
+  "author_review": "pending timing correction",
+  "installed": false
+}
