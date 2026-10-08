@@ -89,11 +89,23 @@ def install(plan,dry,lock):
             shutil.copy2(backup/'installed.json',record)
             run(['dotnet',plan['abi'],'--game',game,'--native','--quiet'],runroot/'abi_rollback.log')
             lock.journal(str(game),dict(session='Sol Sentinel R78',action='rollback',summary='Restored six baseline files and receipt after failed R78 install',receipt=str(runroot)))
-        write(ROOT/'failure.json',dict(error=str(e),rolledBack=changed));raise
+        failure=dict(status='ROLLED_BACK' if changed else 'REFUSED',error=str(e),rolledBack=changed,backup=str(backup),gameStarted=False,liveAcceptance='OPEN')
+        write(ROOT/'failure.json',failure)
+        # A metadata/journal failure after post-write checks must not leave a
+        # misleading current success receipt beside the restored game bytes.
+        if changed:
+            for p in [ROOT/'install_receipt.json',HERE/'install_receipt.json',REPO/'runtime/roster-balance/sentinel-r78-installed.json']:
+                if p.exists():write(p,failure)
+        raise
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');args=ap.parse_args()
     plan=read(ROOT/'build_plan.json')
     assert plan.get('promotable') is True,'Offline candidate is unpromotable; fresh current dependency rebuild required; no game files changed'
+    fixtures=Path(plan['installer_fixtures']);assert sha(fixtures)==plan['installer_fixtures_sha256']
+    evidence=read(fixtures)
+    assert evidence['source_installer_sha256']==sha(HERE/'install.py') and evidence['actual_transaction']
+    expected={'success','failure_post_abi','failure_journal','refuse_running_game','refuse_advanced_owner'}|{'failure_copy_'+str(i) for i in range(1,7)}
+    assert {c['name'] for c in evidence['cases']}==expected and all(c['passed'] for c in evidence['cases'])
     assert sha(Path(plan['lock_api']))==plan['tool_hashes']['lock_api'];lock=load(Path(plan['lock_api']))
     if args.dry_run:install(plan,True,lock);return
     token=lock.acquire(plan['game'],'Sol Sentinel R78','Sentinel archery handoffs and authorized recruitment/combat change',minutes=30)

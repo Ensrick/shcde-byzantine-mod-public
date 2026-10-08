@@ -1,0 +1,35 @@
+{
+  "roster": {
+    "exact_key": "byzantine:sentinel",
+    "old": {
+      "hp": 15000,
+      "light": 14,
+      "heavy": 12
+    },
+    "new": {
+      "hp": 17000,
+      "light": 16,
+      "heavy": 14
+    },
+    "version": "0.1.4"
+  },
+  "garrison": {
+    "exact_key": "byzantine:sentinel",
+    "old": {
+      "gold": 60,
+      "goods": [
+        "STORED_BOWS"
+      ]
+    },
+    "new": {
+      "gold": 20,
+      "goods": [
+        "STORED_BOWS",
+        "STORED_LEATHER_ARMOUR"
+      ]
+    },
+    "version": "0.5.5"
+  },
+  "consumer": "R78 GarrisonEquipmentContract.cs plus GarrisonReceiptBridge.cs exact20gold guard",
+  "reproduction": "checks/Program.cs patch-roster and patch-garrison from pinned actual baseline; all other instructions preserved"
+}

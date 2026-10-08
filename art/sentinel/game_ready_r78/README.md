@@ -43,3 +43,5 @@ Current gate: official2.14.1 release appeared during this work; at09:44 CDT its
 runtime package was still unpublished. Current shared game remains0.1.57 with
 SE2.14.0. No R78 bytes have been installed. This pending dependency cannot be
 bypassed by the diagnostic build.
+
+Final candidate c303a1bcf990: expanded real baseline RED11424/112056; candidate0 failures; actual compiled values/receipts PASS;407 production checks PASS; whole candidate ABI25 assemblies/0broken/5 existing warnings. Offline promotion refusal verified with nine current file/receipt hashes unchanged. Source/method/resource scope preserved. Full officialSE2.14.1 package is now staged/compatibility-approved by Fire Siphoner owner (23 assemblies,11 SDK contracts, no new native collisions); version-specific author go/update/fresh rebuild still pending. No R78 installation or native/Unity execution.

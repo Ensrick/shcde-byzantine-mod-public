@@ -83,5 +83,10 @@ def main():
     plan['promotable']=not args.offline_candidate
     plan['currency']=read(currency)
     plan['tool_hashes']={k:sha(Path(plan[k])) for k in ['checker','production','abi','dependency_checker','stack_checker','lock_api']}
+    (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n')
+    fixtures=build/'installer_fixtures'
+    run([sys.executable,owned/'test_install.py',fixtures],build/'installer_fixtures.log')
+    fixture_receipt=fixtures/'receipt.json';assert all(c['passed'] for c in read(fixture_receipt)['cases'])
+    plan['installer_fixtures']=str(fixture_receipt);plan['installer_fixtures_sha256']=sha(fixture_receipt)
     (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n');print('PASS build '+commit)
 if __name__=='__main__':main()

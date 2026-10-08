@@ -1,0 +1,92 @@
+{
+  "source_commit": "c303a1bcf99078213eeb484ecefa283949eb741d",
+  "candidate_version": "0.1.58",
+  "status": "PROPOSED_NOT_INSTALLED",
+  "old_sequence": {
+    "dll": "887916911C05929675F862448EAD6A949C80DBCEB742CB777193DE4FA6A9E8EC",
+    "checks": 112056,
+    "failures": 11424,
+    "patterns": 7,
+    "heights": 3,
+    "facings": 8,
+    "shots": 2,
+    "liveUnity": false
+  },
+  "new_sequence": {
+    "dll": "B80B8A5A82066C4AB704000C1FB09689B2A28F8B47754B40924FD636CDEB2CF9",
+    "checks": 112056,
+    "failures": 0,
+    "patterns": 7,
+    "heights": 3,
+    "facings": 8,
+    "shots": 2,
+    "liveUnity": false
+  },
+  "compiled_scope": {
+    "ByzantineUnits": {
+      "baseline": "887916911C05929675F862448EAD6A949C80DBCEB742CB777193DE4FA6A9E8EC",
+      "candidate": "B80B8A5A82066C4AB704000C1FB09689B2A28F8B47754B40924FD636CDEB2CF9",
+      "unchanged": 833,
+      "allowed": [
+        "System.Boolean ByzantineUnits.GarrisonEquipmentContract::Matches(System.String,System.Collections.Generic.IDictionary`2<SHCDESE.Interop.eGoods,System.Int32>,System.Int32,System.Boolean)",
+        "System.Void ByzantineUnits.GarrisonReceiptBridge::Handle(System.Object)",
+        "ByzantineUnits.SentinelRangedAnimation",
+        "version diagnostic only: System.Void ByzantineUnits.UnitsPlugin::Awake()",
+        "System.Boolean ByzantineUnits.UnitSprites::RemapChanged(ByzantineUnits.UnitSprites/Binding)",
+        "System.Void ByzantineUnits.UnitSprites::SetBodySpriteHook(UnityEngine.SpriteRenderer,System.Int32,System.Int32,System.Int32,System.Boolean,System.Int32,System.Int32)"
+      ],
+      "selfAudit": "Sol",
+      "liveExecution": false
+    },
+    "ByzantineRosterBalance": {
+      "baseline": "06B5FC29896CC4BF35DCAC4B9CB3ED6F5D54036C59BEAD0400412612F96392CC",
+      "candidate": "754C3A81A1CB714D0352E4E3E4703622011139F28D34F03481704CF127519887",
+      "unchanged": 114,
+      "allowed": [
+        "System.Void ByzantineStats.StatProfile::.cctor()"
+      ],
+      "selfAudit": "Sol",
+      "liveExecution": false
+    },
+    "StrongholdStaticPreview": {
+      "baseline": "644DEAFA504D30C2C2DB8DF60FCF07413F61CCCA4475C132558175CD0AF76C54",
+      "candidate": "D06B1FC4CAB16C5A6BF0AFFF858E447BA620A173CC732F91CCE42959FD373396",
+      "unchanged": 260,
+      "allowed": [
+        "System.Void StrongholdStaticPreview.GarrisonRecruitment::.cctor()"
+      ],
+      "selfAudit": "Sol",
+      "liveExecution": false
+    }
+  },
+  "actual_values": "PASS actual compiled stats/melee/offer/equipment values and rejection cases; native engine not executed",
+  "production_passes": 407,
+  "production_result": "ALL CHECKS PASSED",
+  "abi": {
+    "Targets": 25,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "promotion_refused": true,
+  "failed_promotion_preserved_files": 9,
+  "atlas_unchanged": true,
+  "native_arrow_timing_unchanged": true,
+  "stats": {
+    "hp_before": 15000,
+    "hp_after": 17000,
+    "light_before": 14,
+    "light_after": 16,
+    "heavy_before": 12,
+    "heavy_after": 14,
+    "gold_before": 60,
+    "gold_after": 20,
+    "bow": 1,
+    "leather": 1,
+    "walking": "live Crossbowman base unchanged"
+  },
+  "dependency_gate": "SE2.14.1 complete official package staged by Fire Siphoner dependency owner; mandatory version go/current install/rebuild pending",
+  "author_live_acceptance": "OPEN",
+  "game_started": false,
+  "checked": "2026-10-08T09:57:24.488308-05:00"
+}
