@@ -1,0 +1,23 @@
+{
+  "scene": "Cataphract_Ordinary_Death_R68_Preview.blend",
+  "sha256": "ee834e259a5c35bcc580743a365230e88413aa097fb54ce266935c4bdbe46444",
+  "status": "PROPOSED / author review pending",
+  "fps": 40,
+  "frames": [
+    1,
+    193
+  ],
+  "fall_end": 73,
+  "physics": "fresh actual native one-shot armor/cape/plume and Bullet lance; no loop fitting",
+  "donor": {
+    "path": "art\\border_rider\\review\\death_spear_settle_r56\\_work\\Border_Rider_Ordinary_Death_Settled_Spear_R56_DRAFT.blend",
+    "sha256": "4d01c084d9d64767308b1d8f45147905637e8e8a3788845b363292d34a2973db",
+    "author_approved_cloth_review": "art/border_rider/review/cape_death_r114/README.md"
+  },
+  "cache_sha256": {
+    "armor_native_raw.npz": "d74ff0bd2da2979cf6d8699824aca1467347bd41f9799d292b6de3fd15daa90d",
+    "cloth_native_raw.npz": "afe9046cfd58abf59c3c3c623745483013c3ba819a18735671b855b67143eba2",
+    "dropped_lance.npz": "1db7c43edaf4dd929b8fd0a091aa099a3b4b9339391bd51ff863765d32ef08af"
+  },
+  "installation": false
+}

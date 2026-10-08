@@ -1,0 +1,27 @@
+{
+  "solver": "Blender 4.4 native CLOTH; no wind/no noise; actual horse plus floor collisions",
+  "warm_frames": 90,
+  "fps": 40,
+  "fall_end": 73,
+  "last_frame": 193,
+  "armor": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "vertices": 4274,
+      "fixed": 1522,
+      "hanging": 2752,
+      "reference_threshold_z": 1.24,
+      "mass_kg": 7.5,
+      "bending": 80,
+      "goal_weight": 0.35
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "vertices": 4257,
+      "fixed": 1845,
+      "hanging": 2412,
+      "reference_threshold_z": 1.16,
+      "mass_kg": 7.5,
+      "bending": 80,
+      "goal_weight": 0.35
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status": "PROPOSED / author verdict pending",
+  "reviewer": "Sol single-agent self-review, not independent review",
+  "scene_sha256": "0940aaf8fdefb047819e7fb81f5e742272af387a62ac6bc18eb82d3bd52cd1b2",
+  "media": {
+    "game": {
+      "gif": "ordinary_death_game_r68.gif",
+      "sha256": "545a433dddabce71d6c1b4dc55a07885113571605c17b6c72056d6cd3cfc67e7",
+      "frames": 97,
+      "duration_ms": 4850,
+      "bytes": 5296553,
+      "gif_pixels": [
+        360,
+        360
+      ],
+      "native_render_pixels": [
+        540,
+        540
+      ]
+    },
+    "opposite": {
+      "gif": "ordinary_death_opposite_r68.gif",
+      "sha256": "bb401ad807b094658455f0c340fd660b667f905e32666f8f3749ddcaea9bbe59",
+      "frames": 97,
+      "duration_ms": 4850,
+      "bytes": 4801034,
+      "gif_pixels": [
+        360,
+        360
+      ],
+      "native_render_pixels": [
+        540,
+        540
+      ]
+    },
+    "right": {
+      "gif": "ordinary_death_right_r68.gif",
+      "sha256": "30602901680d975679bf6b963bc775b9a69c6c8ea2387c7434af9c916aba5fae",
+      "frames": 97,
+      "duration_ms": 4850,
+      "bytes": 4624008,
+      "gif_pixels": [
+        360,
+        360
+      ],
+      "native_render_pixels": [
+        540,
+        540
+      ]
+    }
+  },
+  "actual_review": "All97 decoded frames in each of3 full-angle timelines,18 close phases,9 unobstructed arm-chain phases and matching-camera before/after final cape. Complete fall, release/landing, corpse hold and visibility examined. Final cloak folds against body instead of raised sheet. Original wrist/fist/gear appearance retained in shown assembly.",
+  "numeric_coverage": "193 integer +192 half phases: actual visible evaluated geometry floor, original fist bases/native right-arm bounds, pre-release grip and dead body hold. No general skin-self collision or continuous-contact certification.",
+  "final_hold_all_visible_surface_max_drift_m": 1.8961727619171143e-06,
+  "native_route": "render_complete.py:6 sample wide/12 sample close Cycles, original lighting/materials, saved native scene;153..193 confirmed held surfaces with duplicated held image between rendered endpoints. No earlier raised-cape render reused.",
+  "render_recipe_sha256": "3fb6056e88150974b494a54ee52e406d263682bf7139f95268c5067602d9d484",
+  "review_only_hidden": "Only unobstructed diagnostics hide shield/cape; regular full and close views retain equipped assembly. Gray ground is temporary review-only; native scene unchanged.",
+  "deferred": [
+    "author verdict",
+    "arrow-hit death",
+    "mace/gold/shield/coat combinations",
+    "cheer",
+    "native carrier cadence and sprite export",
+    "installation and in-game acceptance"
+  ],
+  "installation": false
+}

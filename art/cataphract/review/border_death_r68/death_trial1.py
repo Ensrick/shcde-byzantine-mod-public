@@ -1,0 +1,113 @@
+"""Separate whole-action Border Rider death transfer, keeping native arm guards."""
+from pathlib import Path
+import bpy,sys,json,math,hashlib,numpy as np
+from mathutils import Matrix,Vector,Quaternion
+H=Path(__file__).resolve().parent;R=H.parents[3]
+W=Path('D:/CodexScratch/shcde-byzantine-mod/cataphract/border_death_r68');W.mkdir(parents=True,exist_ok=True)
+sys.path[:0]=[str(R/'art/tools'),str(R/'art/hoplite/sprites'),str(R/'art/cataphract/candidates/rear_trim_r7'),str(R/'art/cataphract/candidates/right_arm_guard_r1'),str(R/'art/border_rider')]
+import common as c,gear_kit as gk,render_sprites as rs,controls
+args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [];MODE=args[0] if args else 'fit'
+data=json.loads((H/'source_inventory.json').read_text(encoding='utf-8'));donor=data['donor'];recipient=data['recipient']
+assert c.sha(R/donor['path'])==donor['sha256'];assert c.sha(R/recipient['path'])==recipient['sha256']
+bpy.ops.wm.open_mainfile(filepath=str(R/recipient['path']));scene=bpy.context.scene;scene.frame_set(0)
+rig=bpy.data.objects['Shared_Humanoid_CC0_Rig'];horse=bpy.data.objects['AnimalArmature']
+setup=json.loads(rig['cataphract_arm_guard_setup']);ctl=setup['controls'];controls.validate(rig,setup)
+BASE={b.name:b.matrix_basis.copy() for b in rig.pose.bones};HBASE={b.name:b.matrix_basis.copy() for b in horse.pose.bones}
+FINGERS=[n for n in BASE if any(t in n.lower() for t in ['thumb','index','middle','ring','pinky'])]
+PROTECTED_MESH={o.name:c.mesh_hash(o) for o in scene.objects if o.type=='MESH'};MATERIALS={m.name:c.material_hash(m) for m in bpy.data.materials}
+RREST={b.name:b.matrix_local.copy() for b in rig.data.bones};HREST={b.name:b.matrix_local.copy() for b in horse.data.bones}
+rig.animation_data_clear();horse.animation_data_clear()
+for o in [horse.parent,rig.parent]:
+ if o and o.animation_data:o.animation_data_clear()
+for o in scene.objects:
+ for m in o.modifiers:
+  if m.type=='CLOTH':m.show_viewport=m.show_render=False
+cloth=bpy.data.objects['Cataphract_Native_Cloth_Cloak_R1'];plume=bpy.data.objects['Cataphract_Plume'];brooch=bpy.data.objects['Cataphract_Cloak_Brooch']
+SP0=rig.matrix_world@rig.pose.bones['spine_03'].matrix;HD0=rig.matrix_world@rig.pose.bones['Head'].matrix
+PROP0={o.name:o.matrix_world.copy() for o in [cloth,plume,brooch]}
+SOURCE=donor['rigs']['Shared_Humanoid_CC0_Rig'];FIRST=donor['samples'][0]
+IGNORED=set(ctl.values())|set(setup['originals'])|set(FINGERS)
+BODY=[n for n in BASE if n in FIRST['rider_bones'] and n not in IGNORED]
+map_axis={n:RREST[n].to_quaternion().inverted()@Matrix(SOURCE['bones'][n]['rest']).to_quaternion() for n in BODY}
+first_q={n:Matrix(FIRST['rider_bones'][n]).to_quaternion() for n in BODY}
+start_pelvis=Vector([r[3] for r in SOURCE['bones']['pelvis']['posed'][:3]])
+dest_pelvis0=(rig.matrix_world@rig.pose.bones['pelvis'].matrix).translation.copy()
+HWM0=horse.matrix_world.copy();DS_HWM0=Matrix(FIRST['horse_world'])
+mace=bpy.data.objects['Cataphract_Mace'];lance=bpy.data.objects['Cataphract_Lance'];socket=mace.parent
+mount=json.loads((R/'art/cataphract/review/border_lance_r66/preservation.json').read_text(encoding='utf-8'))['lance_fixed_mount']
+lance.parent=socket;lance.matrix_parent_inverse=Matrix.Identity(4);lance.matrix_basis=Matrix(mount);mace.hide_render=True;mace.hide_set(True);lance.hide_render=False;lance.hide_set(False)
+LO=np.array([-110,-75,-100,5,-50,-25,-15.]);HI=np.array([110,75,100,130,50,25,15.])
+def set_arm(v):
+ v=np.clip(v,LO,HI);controls.set_pose(rig,setup,proximal=v[:3],flex=v[3],twist=v[4],end=(v[5],0,v[6]));return v
+def current_controls():
+ p=lambda k:[math.degrees(x) for x in rig.pose.bones[ctl[k]].rotation_euler]
+ return np.array(p('Proximal')+[p('Hinge')[0]+setup['rest_flex_deg'],p('Twist')[1],p('End')[0],p('End')[2]])
+def source_pose(f):
+ t=max(0,min(112,float(f)-1));i=int(t);j=min(112,i+1);a=t-i
+ def mm(key,n=None):
+  ms=[Matrix(donor['samples'][k][key][n] if n else donor['samples'][k][key]) for k in [i,j]]
+  lq=[m.decompose() for m in ms];return Matrix.LocRotScale(lq[0][0].lerp(lq[1][0],a),lq[0][1].slerp(lq[1][1],a),lq[0][2].lerp(lq[1][2],a))
+ return mm
+def body(f):
+ mm=source_pose(f);horse.matrix_world=mm('horse_world')@DS_HWM0.inverted()@HWM0
+ for n in HBASE:
+  horse.pose.bones[n].matrix_basis=mm('horse_bones',n)
+ for n in BODY:
+  loc,q,sc=BASE[n].decompose();delta=first_q[n].inverted()@mm('rider_bones',n).to_quaternion();axis=map_axis[n]
+  rig.pose.bones[n].matrix_basis=Matrix.LocRotScale(loc,q@(axis@delta@axis.inverted()),sc)
+ bpy.context.view_layer.update()
+ # Rigid-body root travel is a root translation, not separated limb joints.
+ pb=rig.pose.bones['pelvis'];goal=dest_pelvis0+(mm('pelvis_world').translation-Matrix(FIRST['pelvis_world']).translation)
+ pm=pb.parent.matrix@pb.parent.bone.matrix_local.inverted()@pb.bone.matrix_local
+ pb.location=pm.to_3x3().inverted()@(rig.matrix_world.inverted()@goal-pm.translation)
+ bpy.context.view_layer.update()
+ for o,anchor,first in [(cloth,'spine_03',SP0),(brooch,'spine_03',SP0),(plume,'Head',HD0)]:
+  o.matrix_world=(rig.matrix_world@rig.pose.bones[anchor].matrix)@first.inverted()@PROP0[o.name]
+ return mm
+def desired_arm(mm):
+ # Original source bind is shared. Observe full coupled bone matrices in its
+ # hierarchy; never transfer a wrist target without the shoulder and elbow.
+ pose={};bones=SOURCE['bones']
+ for name in bones:
+  b=bones[name];rest=Matrix(b['rest']);basis=mm('rider_bones',name)
+  pose[name]=(pose[b['parent']]@Matrix(bones[b['parent']]['rest']).inverted()@rest@basis) if b['parent'] else rest@basis
+ chest_now=rig.pose.bones['clavicle_r'].matrix;chest_src=pose['clavicle_r']
+ return {n:chest_now@chest_src.inverted()@pose[n] for n in ['upperarm_r','lowerarm_r','hand_r']}
+def arm_residual(v,targets,previous):
+ v=set_arm(v);err=[]
+ for n,w in [('upperarm_r',1),('lowerarm_r',1),('hand_r',.35)]:
+  now=rig.pose.bones[n].matrix;goal=targets[n];q=now.to_quaternion().inverted()@goal.to_quaternion()
+  if q.w<0:q.negate()
+  axis,angle=q.to_axis_angle();err.extend(float(x)*angle*w for x in axis)
+ return np.array(err+list((v-previous)*.00025))
+def fit_arm(f,previous):
+ mm=body(f);targets=desired_arm(mm);v=previous.copy();lam=.01
+ # Bounded damped whole-chain least squares; original constraints stay live.
+ for it in range(75):
+  e=arm_residual(v,targets,previous);J=np.column_stack([(arm_residual(v+np.eye(7)[k]*.15,targets,previous)-e)/.15 for k in range(7)])
+  step=np.linalg.solve(J.T@J+np.eye(7)*lam,J.T@e)
+  trial=np.clip(v-step,LO,HI);et=arm_residual(trial,targets,previous)
+  if et@et<e@e:v=trial;lam=max(1e-6,lam*.6)
+  else:lam=min(100,lam*4)
+  if np.linalg.norm(step)<.002:break
+ set_arm(v);errors={n:math.degrees(rig.pose.bones[n].matrix.to_quaternion().rotation_difference(t.to_quaternion()).angle) for n,t in targets.items()}
+ return v,errors
+if MODE=='fit':
+ rows=[];v=current_controls()
+ for f in sorted(set(range(1,114,4))|{14,73,113}):
+  v,err=fit_arm(f,v);controls.validate(rig,setup);rows.append({'frame':f,'controls':v.tolist(),'orientation_error_deg':err});print('## arm',f,err,flush=True)
+ (H/'native_arm_keys.json').write_text(json.dumps(rows,indent=2),encoding='utf-8');sys.exit(0)
+keys=json.loads((H/'native_arm_keys.json').read_text(encoding='utf-8'))
+def pose(f):
+ body(f);i=max(0,min(len(keys)-2,next((i-1 for i,k in enumerate(keys) if k['frame']>f),len(keys)-2)))
+ a,b=keys[i],keys[i+1];t=np.clip((f-a['frame'])/(b['frame']-a['frame']),0,1)
+ set_arm(np.array(a['controls'])*(1-t)+np.array(b['controls'])*t)
+ assert max(abs(x-y) for n in FINGERS for a,b in zip(BASE[n],rig.pose.bones[n].matrix_basis) for x,y in zip(a,b))<1e-6
+cfg=json.loads((R/'art/hoplite/sprites/sprite_config.json').read_text(encoding='utf-8'));rs.setup_render(cfg,12);rs.setup_lights(cfg,cfg['lighting']['preset']);scene.render.threads=2
+cam=gk.ensure_camera('Cataphract_R68_Death');views={'front':(0,1,-.30),'side':(1,0,-.35),'quarter':(.65,.7,-.45)}
+if MODE=='probe':
+ for f in [1,25,49,73,113]:
+  pose(f)
+  for name,direction in views.items():
+   gk.aim_camera(cam,(.9,-.25,1.15),direction,6.0);gk.render_png(cam,W/'probe'/f'{name}_{f:03d}.png',(600,600))
+ print('## R68 whole-action fitting probe rendered; cloth and ground fitting pending',flush=True)

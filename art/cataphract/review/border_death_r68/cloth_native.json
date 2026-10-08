@@ -1,0 +1,88 @@
+{
+  "solver": "Blender 4.4 native CLOTH, one-shot gravity, no wind/no noise",
+  "warm_frames": 90,
+  "fps": 40,
+  "colliders": [
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Cataphract_Varangian_Torso_R1",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Cataphract_Varangian_Gloved_Hands_R2",
+    "Cataphract_Helmet",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_Round_flower_border_board_R40",
+    "Cataphract_Round_flower_border_rim_R40",
+    "Cataphract_Round_flower_border_grip_R40",
+    "R68_Cape_Ground"
+  ],
+  "rebound_edges": [
+    {
+      "mesh": "Cataphract_R10_Hind_Leather_Hem",
+      "target": "Cataphract_R7_Hind_Quarter_Armor",
+      "vertices": 486,
+      "bind_distance_max_m": 0.025460401580872215,
+      "first_pose_preservation_error_m": 6.938893903907228e-18
+    },
+    {
+      "mesh": "Cataphract_R15_Split_Front_Leather_Hem",
+      "target": "Cataphract_R6_Front_Quarter_Armor",
+      "vertices": 162,
+      "bind_distance_max_m": 0.02426235365735864,
+      "first_pose_preservation_error_m": 1.734723475976807e-18
+    }
+  ],
+  "garments": {
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "vertices": 285,
+      "pins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "free_vertex_goal": 0,
+      "mass_kg": 1.5,
+      "bending": 0.15000000596046448,
+      "wind": 0,
+      "collision_gap_m": 0.012000000104308128,
+      "lowest_z": 0.26438188552856445,
+      "pinned_target_error_m": 1.1920928955078125e-07,
+      "final_hold_step_m": 0.1338261346720807
+    },
+    "Cataphract_Plume": {
+      "vertices": 52,
+      "pins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "free_vertex_goal": 0.04,
+      "mass_kg": 0.1,
+      "bending": 0.05000000074505806,
+      "wind": 0,
+      "collision_gap_m": 0.006000000052154064,
+      "lowest_z": 0.01143217645585537,
+      "pinned_target_error_m": 1.4901161193847656e-07,
+      "final_hold_step_m": 0.056633013054872866
+    }
+  }
+}

@@ -37,5 +37,7 @@ actions, variant combinations or deployment.
 
 | Border Rider downward thrust adapted, steel/Black/floral-round/lance assembly | 3D-APPROVED R67 shown action, 2026-10-08; author: Good, next? | 37563d96; review/downward_lance_r67; author_approval.json; review_receipt.json | Approved R118 complete downward action retimed to 2.5 s; original 1.375 m palm station/fists/native bounds/current materials protected. Fresh action-specific cape, local approved plume; 150 renders, 100 equipped phases and 201 reopened samples pass listed checks | Shown action approved; inherited plume flags/recovery fitting retained; other loadouts, carrier timing, deaths/cheer, sprite export/install pending |
 
+| Ordinary mounted death, steel/Black/floral-round/lance assembly | PROPOSED R68, 2026-10-08; author review pending | review/border_death_r68; scene_receipt.json; visual_review.json | Complete R56/R114 ordinary donor fall; original fists/native right-arm bounds/current appearance protected. Fresh Bullet lance and native armor/cape/plume; explicit filtered/floor-constrained corpse display and stopped pole hold. 291 full review frames +18 close phases,385 reopened samples clear listed checks | One shown assembly only; arrow death/cheer, other loadouts, carrier/export/install remain open |
+
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).

@@ -1,0 +1,48 @@
+{
+  "status": "PROPOSED explicit display filtering and settled corpse; not raw physics",
+  "filter": "Five (1,2,1)/4 passes in moving anchor coordinates; exact sewn vertices retained; mean final native hold blended over frames113..153 then held through193",
+  "cloth": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "vertices": 591,
+      "pins": 61,
+      "raw_hold_max_step_m": 0.049416680853065616,
+      "processed_hold_max_step_m": 0.0,
+      "display_change_max_m": 0.05588555357472452,
+      "pins_error_m": 0.0,
+      "floor_projection_max_m": 0.0,
+      "floor_projected_samples": 0
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "vertices": 2162,
+      "pins": 616,
+      "raw_hold_max_step_m": 0.04575735468505737,
+      "processed_hold_max_step_m": 0.0,
+      "display_change_max_m": 0.055050314697117166,
+      "pins_error_m": 0.0,
+      "floor_projection_max_m": 0.03624303935711672,
+      "floor_projected_samples": 4696
+    },
+    "Cataphract_Native_Cloth_Cloak_R1": {
+      "vertices": 285,
+      "pins": 15,
+      "raw_hold_max_step_m": 0.1338261346720807,
+      "processed_hold_max_step_m": 0.0,
+      "display_change_max_m": 0.28245263289153216,
+      "pins_error_m": 0.0,
+      "floor_projection_max_m": 0.0,
+      "floor_projected_samples": 0
+    },
+    "Cataphract_Plume": {
+      "vertices": 52,
+      "pins": 11,
+      "raw_hold_max_step_m": 0.056633013054872866,
+      "processed_hold_max_step_m": 0.0,
+      "display_change_max_m": 0.07908986955628604,
+      "pins_error_m": 0.0,
+      "floor_projection_max_m": 0.0,
+      "floor_projected_samples": 0
+    }
+  },
+  "armor_processed.npz_sha256": "c85744c1b3b55c3343583ba14237c7de0882324c3e605d33eb5b9f132694df78",
+  "cloth_processed.npz_sha256": "aefbcffdc3f5ac17eb18954a29fb3d941e0bd47a5fe786ec4cf4bdedbede999d"
+}
