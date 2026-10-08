@@ -1,6 +1,6 @@
 {
-  "state": "PROPOSED",
-  "author_review": "pending",
+  "state": "3D-APPROVED",
+  "author_review": "approved",
   "source": "art/varangian/composite_review/gold_trim_candidate/helmet_bright_r2/varangian_gold_trim_helmet_r2_rest_still.blend",
   "source_sha256": "f601c05eb9771b3084c712abb931a94a7984714fc44b391e792dc90e16944b8e",
   "donor": "Icon Bearer review/free_cape_r85 approved W scene (supply --donor)",
@@ -1257,7 +1257,7 @@
   "allowed_changes": "Committed right passing step, pelvis weight transfer and distributed hip/spine yaw; preserve original arm/wrist/finger local motion, current timing and rigid mounts; fresh cloth.",
   "source_r2": "art/varangian/review/sword_edge_r2/Varangian_Sword_Overhead_Edge_R2.blend",
   "source_r2_sha256": "b45026c2ff248c6f6dcd4a51ae94eab66695dbcc38dda9448f7f661904ab30ec",
-  "approved_candidate_commit": null,
+  "approved_candidate_commit": "d61722fe",
   "source_overhead_r4": "art/varangian/review/sword_backswing_r4/Varangian_Sword_Backswing_R4.blend",
   "source_overhead_r4_sha256": "707b84f5308e1f185429ed7f2dfbbb414fd630c16aba7a010019fb3c0739a045",
   "source_phases": [
@@ -1380,5 +1380,8 @@
     "spine_03": 0.25
   },
   "body_candidate": "Varangian_Sword_Horizontal_Drive_R7_body.blend",
-  "body_candidate_sha256": "7bf91516c9bc5af71e849107341d95d682ecf7658faa89a45d592b632495ddb9"
+  "body_candidate_sha256": "7bf91516c9bc5af71e849107341d95d682ecf7658faa89a45d592b632495ddb9",
+  "author_review_evidence": "Excellent! Next?",
+  "author_review_date": "2026-10-07",
+  "author_review_scope": "Complete displayed horizontal sword motion in quarter, side and game MP4s; source approval only. Sprite export, installation and live acceptance remain separate."
 }

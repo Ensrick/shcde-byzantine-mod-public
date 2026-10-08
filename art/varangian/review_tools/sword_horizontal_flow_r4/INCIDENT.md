@@ -1,6 +1,6 @@
 # Horizontal sword timing discontinuity, 2026-10-07
 
-OPEN, corrected source review pending. Author report on R3: "It's not smooth, and there's a weird slowdown, and then speed up. It's discontinuous". Failed proposal commit `e51f6cfd`, complete scene SHA-256 `14d20a73dd4526ac5c03fc3a7711973d5ebd3a17269124ea25718fe449fb4855`. This is a 3D review failure; R3 was never exported or installed. Its scene, native cloak and three complete previews remain preserved in their existing round.
+RESOLVED at complete-motion 3D source review, 2026-10-07. "Excellent! Next?" accepts R7 proposal `d61722fe`, scene SHA-256 `f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520`. No sprite export, installation or live acceptance is claimed. Historical failure evidence follows. Author report on R3: "It's not smooth, and there's a weird slowdown, and then speed up. It's discontinuous". Failed proposal commit `e51f6cfd`, complete scene SHA-256 `14d20a73dd4526ac5c03fc3a7711973d5ebd3a17269124ea25718fe449fb4855`. This is a 3D review failure; R3 was never exported or installed. Its scene, native cloak and three complete previews remain preserved in their existing round.
 
 | Requirement | Correction / acceptance evidence |
 |---|---|
@@ -31,3 +31,7 @@ The separate [R6 speed correction](../sword_horizontal_speed_r6/README.md) propo
 R6 `210bbf5c`, complete scene SHA-256 `b60baf19ab51eba5f27b52ec604b4435d69744dad53607012a62e2e33824dcf0`, received "Seems a bit odd. Can you have him step into it more and use his shoulders". This is FAILED complete-motion 3D review; the earlier speed change is not full approval. Its scene and complete previews remain preserved, with no exported or installed version. Native source inspection shows roughly39cm right-foot travel and the foot mostly arriving during preparation. The earlier fidelity tests deliberately preserved this body path; they could not establish the requested committed step/shoulder contribution.
 
 The [R7 whole-body candidate](../sword_body_drive_r7/README.md) retains R6 timing but extends the passing step, transfers weight forward and distributes stronger yaw through pelvis/spine. It reconstructs reachable fixed-length legs with the source knee plane, keeps the lead footprint stable and preserves native arm/wrist/finger local motion and rigid equipment. Actual reopened foot/sole/stride/shoulder measurements, full equipped checks, accelerating aligned blade trajectory, fresh native cloth and complete multi-angle action review are required. Measured effect is separate from naturalness and author acceptance. This incident and U-VAR-01 remain OPEN.
+
+## Complete source acceptance, 2026-10-07
+
+The author accepted all three complete native R7 MP4s: "Excellent! Next?". This resolves the source-motion timing, pace and whole-body drive corrections described above. Saved checks, actual equipment samples, fresh native cloth and full-frame visual review are in the R7 receipt. Earlier rejected rounds remain preserved. The overhead approval remains separate and unchanged; U-VAR-01 stays open for the remaining action set.
