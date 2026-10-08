@@ -1,5 +1,9 @@
 # A-03: varied combat contact sounds and fewer hurt vocals
 
+## Current failure report - 2026-10-08
+
+**OPEN / FAILED live review:** the author reports constant ow noises and lost reduction. Installed config is100%; the captured startup explicitly leaves both hurt filters unhooked. The old active-trial wording below is historical. Dedicated [melee#34](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/34) and [projectile#35](https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/35) are OPEN, along with all material-feedback requirements. [Full24-issue audit/evidence](NON_DIALOGUE_AUDIO_AUDIT_2026-10-08.md). No game/config/implementation change in this audit.
+
 Opened 2026-10-01 at the author's request. **Open.** The frequency trial is active;
 the broader contact sound design remains open. Tracked in the project's
 [issue ledger](../../ISSUES.md), alongside existing audio-family work A-02.

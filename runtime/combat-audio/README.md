@@ -1,5 +1,9 @@
 # Combat audio
 
+# Current non-dialogue verification reset - 2026-10-08
+
+All non-dialogue changes are **OPEN and treated as not working** at the author's request. Actual config/log confirm pain at100% with melee/projectile filters unhooked. Historical approvals and installations below are not current acceptance. See [all24 dedicated issues and evidence](NON_DIALOGUE_AUDIO_AUDIT_2026-10-08.md). No implementation/install was changed by this audit.
+
 **0.2.0, swap-only (2026-10-04).** One hook on `MyAudioManager.playSFX`. When the game
 itself plays a bow release or a sword impact, that one request may use a custom recording
 instead of the vanilla clip. Every request is forwarded exactly once with the game's own

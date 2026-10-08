@@ -1,12 +1,12 @@
 {
   "schema": "byzantine_github_publication/1",
   "repo": "Ensrick/shcde-byzantine-mod-builds",
-  "verified_at_utc": "2026-10-07T23:57:34+00:00",
+  "verified_at_utc": "2026-10-08T14:39:10+00:00",
   "source_reviewed": "2026-10-07",
-  "source_base_commit": "ddbdddcce919eafd18ae5d5842c5d94d248f12b9",
-  "source_sha256": "4ab706bb4c29e932137443b4d0ef0f516403bdad057b8d076b519bb89ddbf156",
+  "source_base_commit": "bf0e4341d9bb597c65183d150721cc89b65b3539",
+  "source_sha256": "7591d90cff6f810f577f085808fd362227cb99487e132aed7b9b46296ae6f783",
   "parent_count": 27,
-  "child_count": 134,
+  "child_count": 162,
   "publication_incident_url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/4",
   "issues": [
     {
@@ -15,7 +15,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/5",
       "title": "[Project] Byzantine expansion scope and completion",
       "state": "OPEN",
-      "managed_sha256": "0c034eea8d99fbfbf8a337b5eb9f9400bee3cc571cd3c533f5a93cff9318a7a4"
+      "managed_sha256": "49a5ee080553591a9d92d8e9f47a0ff3213801f7a0eb3df3af292ed9edd287e8"
     },
     {
       "id": "E-03",
@@ -31,7 +31,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/7",
       "title": "[U-HOP] Hoplite",
       "state": "OPEN",
-      "managed_sha256": "aac8c2ff01a456f450d60bf4d82e5630213537c7ea77468d6eeabe33ec9400db"
+      "managed_sha256": "a3131f334b200135554203748452da45f244f88cf91f123209171802afa98d41"
     },
     {
       "id": "U-SEN",
@@ -39,7 +39,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/8",
       "title": "[U-SEN] Sentinel",
       "state": "OPEN",
-      "managed_sha256": "0b694de442fbaa3f8c394b7cd8a30a3d294b99b75e3dfa4122d6dae2aa93046b"
+      "managed_sha256": "43cef7f9ad4eb32e0dff7b1a780f00cd9fa608ce27a98a22b0f299579a079fda"
     },
     {
       "id": "U-VAN",
@@ -47,7 +47,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/9",
       "title": "[U-VAN] Vanguard",
       "state": "OPEN",
-      "managed_sha256": "b626dada22df92e0b135cf75bf7cd08544feaa47dfe895c798f94d7c888ca956"
+      "managed_sha256": "25dbffedf87538cab765b703ec5125f21317c9b4bbb78ff817b7a8f1164ca791"
     },
     {
       "id": "U-BOR",
@@ -55,7 +55,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/10",
       "title": "[U-BOR] Border Rider",
       "state": "OPEN",
-      "managed_sha256": "d22b340e06c23fc0268c5bfc74ecf74393bf4394e43deeb9ed187c835b582f30"
+      "managed_sha256": "968a2b69cde8ef726ad34604a753900bb56f397524355d662c8e7061e4cac191"
     },
     {
       "id": "U-CAT",
@@ -63,7 +63,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/11",
       "title": "[U-CAT] Cataphract",
       "state": "OPEN",
-      "managed_sha256": "34d3fba5a54158174ad93f2d2004d5708b7d78c74f4e526ec66edc37f8512fa9"
+      "managed_sha256": "aa218bf016f986d64ce8c35d72c2aab5d027bf7db58c950f633f46565c350813"
     },
     {
       "id": "U-VAR",
@@ -71,7 +71,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/12",
       "title": "[U-VAR] Varangian - three loadouts",
       "state": "OPEN",
-      "managed_sha256": "43388a4a4dcd4257e9630b292b36876b8ee014d773927247616caa5482cdc538"
+      "managed_sha256": "b02f84204cf3c1b8b5070121dafaddc94b045428999a19936357537f5962c90c"
     },
     {
       "id": "U-ICO",
@@ -79,7 +79,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/13",
       "title": "[U-ICO] Icon Bearer",
       "state": "OPEN",
-      "managed_sha256": "9ca95419646f4d8856d2db6d080ec1a3d55120d77ab5ce4171a590ed22db35cc"
+      "managed_sha256": "5f18d2d83358dc9bb86e3fd692c43ef46f70f2e4c519fa53b6c41d273a37ee0d"
     },
     {
       "id": "U-FIR",
@@ -87,7 +87,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/14",
       "title": "[U-FIR] Fire Siphoner",
       "state": "OPEN",
-      "managed_sha256": "f206ef54c8dbcedc91da1647bb958ec41d10110a4642445feffe6592dbb06bd9"
+      "managed_sha256": "4f9567e41113c565913277fdd9eb53a59b1ebe95232d5927b9bdb4d2040dd924"
     },
     {
       "id": "U-LORD",
@@ -95,7 +95,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/15",
       "title": "[U-LORD] Custom Byzantine Lord",
       "state": "OPEN",
-      "managed_sha256": "e76a93afab66d125fe99c13d15fe4b3fe2674591b249f4c4caf603ccd967719d"
+      "managed_sha256": "f95f01fe18dfc95801c91db7d39758d0ec7aea84200ae837ace8c4eaa1c796e9"
     },
     {
       "id": "S-GARRISON",
@@ -151,7 +151,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/22",
       "title": "[S-AUDIO] Complete voices and controlled combat audio",
       "state": "OPEN",
-      "managed_sha256": "a0d4744af006d7787a679f36633c7d83bba53156c949ac6cec7adcbd8ab5a507"
+      "managed_sha256": "48be255a0a31f4cfc0e9edb7fd4c0f2fa52f33f1e7a9302a694f7f4b22fa86dc"
     },
     {
       "id": "S-RELEASE",
@@ -167,7 +167,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/24",
       "title": "[C-LAND] Landscape companion",
       "state": "OPEN",
-      "managed_sha256": "a1d69df90c967db044d56e7643e826699ad6213bc9c0cc38c7a780c1f1ceffc7"
+      "managed_sha256": "fc62f1f903a8c5036dc6592559f6d5834b8d31e23e8080729da7f42d2f12b30a"
     },
     {
       "id": "C-NAVAL",
@@ -223,7 +223,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/31",
       "title": "[X-ORDERS] Hospitaller/military-orders workstream",
       "state": "OPEN",
-      "managed_sha256": "8c94664ba0e9c72356a777a3b9879b087f0c9a0cae0c67432e70baad67ed1306"
+      "managed_sha256": "b5dc288d35274f6508101d345ac45c157189f7df076285e4a737b8d32e84c912"
     },
     {
       "id": "X-MAMELUKE",
@@ -231,7 +231,7 @@
       "url": "https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/32",
       "title": "[X-MAMELUKE] Mameluke mounted archer",
       "state": "OPEN",
-      "managed_sha256": "be0af3a5a2264c752a1d96a36f902de769430c7568ef1375f9c7d0581257756d"
+      "managed_sha256": "e69bee54a1b52dda78fe7b35dabfa292dd090954c72ea62610c09f31f98c9569"
     },
     {
       "id": "X-EXPANSION",
@@ -241,5 +241,6 @@
       "state": "OPEN",
       "managed_sha256": "6bb13a2f251841cea8b31e1bfc72572f8acd002f3249482136450645d6972aea"
     }
-  ]
+  ],
+  "snapshot_policy": "Latest verified public board snapshot plus owned S-AUDIO and U-FIR-04 changes. Other owners newer unpublished draft work is excluded, not rewritten."
 }

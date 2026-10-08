@@ -1,5 +1,11 @@
 # Combat audio changelog
 
+## Tracking audit (2026-10-08; no runtime release)
+
+- Author reports hurt vocals constant and asks to treat all non-dialogue sound changes as not working. All24 requirements now have OPEN dedicated GitHub issues and current-version acceptance gates.
+- Installed config and captured startup confirm100% pain and unhooked melee/projectile filters. Previous25% approval/10% trial do not apply to the current installation.
+- [Complete inventory, source history and preserved evidence](NON_DIALOGUE_AUDIO_AUDIT_2026-10-08.md). Historical release entries/receipts below remain unchanged; no game/config/audio changes.
+
 ## 0.2.0 (2026-10-04)
 
 - New model, swap-only: one hook on `MyAudioManager.playSFX`. When the game itself plays a

@@ -844,9 +844,9 @@
         {
           "id": "U-FIR-04",
           "title": "Retain withdrawn attack-SFX removal",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "F-03 records spam failure/removal; no replacement authorized.",
+          "evidence": "F-03 records spam/removal. Author2026-10-08 requires every non-dialogue effect OPEN pending current verification; AUD-24 tracks producer absence. No replacement authorized.",
           "acceptance": "Confirm extra attack producer absent and native cues/Greek speech preserved; no substitute cooldown/random gate."
         },
         {
@@ -1287,10 +1287,11 @@
       "sources": [
         "art/voices/VOICE_SLOT_AUDIT_2026-10-07.md",
         "runtime/combat-audio/CONTACT_SOUND_ISSUE.md",
-        "runtime/combat-audio/README.md"
+        "runtime/combat-audio/README.md",
+        "runtime/combat-audio/NON_DIALOGUE_AUDIO_AUDIT_2026-10-08.md"
       ],
-      "current_parts": "Recordings deployed in parts; semantic slot audit and swap-only combat implementation exist.",
-      "remaining": "Actual slot gaps/replacements, current inventory and pain/material listening acceptance.",
+      "current_parts": "Historical recordings/implementations retained. Author2026-10-08 invalidates all non-dialogue sound acceptance; current hurt filters observed inactive at100%.",
+      "remaining": "Actual dialogue slot gaps plus24 separately published OPEN non-dialogue sound requirements; exact current-version author verification required for each.",
       "items": [
         {
           "id": "S-AUDIO-01",
@@ -1311,18 +1312,210 @@
         {
           "id": "S-AUDIO-03",
           "title": "Pain frequency and material feedback",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "0.2.0 swap-only; inspected config has pain playback at 100% after reset.",
+          "evidence": "Author2026-10-08: injured ow noises constant; assume every non-dialogue change does not work. Config/log confirm100% pain and unhooked filters. See AUD-01..AUD-24 and dated sound audit.",
           "acceptance": "Author accepts chosen nonfatal vocal rate/material mix in duels/crowds; preserve deaths and avoid doubled/per-damage audio."
         },
         {
           "id": "S-AUDIO-04",
           "title": "Variant cues and sound ownership",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "Spear/bow/sword/shield/equipment cues have separate producers.",
+          "evidence": "Author2026-10-08: injured ow noises constant; assume every non-dialogue change does not work. Config/log confirm100% pain and unhooked filters. See AUD-01..AUD-24 and dated sound audit.",
           "acceptance": "One appropriate native-request cue, correct weapon/loadout routing and stock behavior; withdrawn Fire Siphoner attack SFX stay absent."
+        },
+        {
+          "id": "AUD-01",
+          "title": "Restore reduced nonfatal melee hurt vocals",
+          "status": "open",
+          "required": true,
+          "evidence": "Installed config is 100%; the captured log explicitly leaves both hurt filters unhooked. October 4 v0.2.0 default reset is documented. Local A-03 was already open; its installed-trial wording was stale. No dedicated public hurt issue existed before this audit. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/34",
+          "acceptance": "Check native and Byzantine troops in solo/crowded melee, nonfatal versus fatal branches, male/female pain, repeated attacks and next-start config activation. Protect deaths, speech, damage, RNG and existing impacts. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-02",
+          "title": "Restore reduced nonfatal projectile hurt vocals",
+          "status": "open",
+          "required": true,
+          "evidence": "Recorded 0.1.2 extension is currently unhooked along with melee at 100%. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/35",
+          "acceptance": "Verify arrows, bolts, sling and other supported projectiles against native/mod targets; preserve zero-health, special-hit and native silent/wood branches. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-03",
+          "title": "Verify custom spear impacts, variety and reduced cadence",
+          "status": "open",
+          "required": true,
+          "evidence": "Spear revision 4 and its DAT have installation records; submitted counts do not prove audible variety, timing or crowd mix. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/36",
+          "acceptance": "Review all sixteen samples, first/alternate contacts, duplicate callbacks, overhead/native contact overlap, visibility/mute/full-channel behavior, map resets and duels/crowds. Reconcile documented native-unit scope explicitly before any future change. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-04",
+          "title": "Verify Hoplite two-thirds spear and one-third chop kill sounds",
+          "status": "open",
+          "required": true,
+          "evidence": "Spear revision 4 documents replacement banks 240/241 to118/153 and186/242 to187; historical listening is not current acceptance. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/37",
+          "acceptance": "Verify eligible kill-bank branches and audible ratio over enough kills, no extra nonfatal thud on fatal hits, ordinary Pikemen and other attackers unchanged, female/siege/death reactions preserved. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-05",
+          "title": "Verify varied custom and vanilla bow releases",
+          "status": "open",
+          "required": true,
+          "evidence": "0.1.3/0.2.0 record the restored vanilla mix after repetitive playback feedback. Counters show dispatch, not current audible acceptance. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/38",
+          "acceptance": "Listen to all eight choices in stationary/moving ranged combat and crowds; verify vanilla/custom balance, no doubled releases, crossbow/impact separation and muted/full-channel fallback. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-06",
+          "title": "Verify custom sword and wooden-shield contacts without sound spam",
+          "status": "open",
+          "required": true,
+          "evidence": "Retired per-HP-loss implementation saturated twenty channels and displaced native combat cues. Current swap lacks victim context and is not shield-aware; that limitation remains unresolved for material-specific feedback. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/39",
+          "acceptance": "Verify seven audible variants, blend with steel impacts, actual shield/unshielded context, one forwarded request, native timing/pan, channel capacity and duels/crowds. Never restore the rejected per-damage producer. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-07",
+          "title": "Restore or reconcile axe-on-shield contact coverage",
+          "status": "open",
+          "required": true,
+          "evidence": "0.1.4 recorded axe coverage; v0.2.0 explicitly leaves axe impacts vanilla. The requirement is open; the withdrawn per-damage implementation is not an acceptable restoration. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/40",
+          "acceptance": "Verify exact axe/loadout identity, shield context, stock fallbacks, no sword/mace/spear confusion or rapid damage-tick sound production. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-08",
+          "title": "Provide blade-on-polearm wooden-haft feedback",
+          "status": "open",
+          "required": true,
+          "evidence": "Author's original matchup sound idea is preserved in CONTACT_SOUND_ISSUE; no complete material-aware implementation is accepted. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/41",
+          "acceptance": "Prove weapon/defender context and actual native audible event ownership; do not equate HP-loss callbacks with audible strikes or double existing spear contacts. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-09",
+          "title": "Provide metal, leather and cloth contact feedback",
+          "status": "open",
+          "required": true,
+          "evidence": "Broader A-03 material families remain unimplemented; shield-only sounds do not complete this requirement. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/42",
+          "acceptance": "Verify each material family and exact loadout, attacker/defender context, recording variety/levels and a single owner for each audible contact. Preserve combat rules, death reactions and crowd capacity. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-10",
+          "title": "Reconcile supplied sword and blade effect inventory and routing",
+          "status": "open",
+          "required": true,
+          "evidence": "The SFX inventory records thirteen sword/blade clang files with the original six spear and four bow recordings. Spear-only candidate did not route them; not every supplied blade master is accounted for by an accepted runtime route. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/43",
+          "acceptance": "Map every supplied master to its intended family, active or pending route and reason. Verify selected isolated strikes and final playback without assuming every downloaded file must be used or duplicating the shield issue. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-11",
+          "title": "Verify Vanguard armor order rustle and clank",
+          "status": "open",
+          "required": true,
+          "evidence": "Five supplied WAVs form ArmorOrders.dat. Recorded group-aware playback is not current author acceptance. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/44",
+          "acceptance": "Check every order path with one/two/many units and mixed selections, local ownership, native group reselection, pan/volume, offscreen/missing-pack fallback and no duplicate accents. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-12",
+          "title": "Verify Varangian armor replacements on every order path",
+          "status": "open",
+          "required": true,
+          "evidence": "R-01 records the author still hearing stock Swordsman clank; selector/queue repairs were installed but not accepted across every path. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/45",
+          "acceptance": "Verify all three loadouts and solo/two/many selections on every order path, group reselection and mixed groups; confirm replacement audible and no leaked or doubled Swordsman clank. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-13",
+          "title": "Verify Cataphract armor sound requirement",
+          "status": "open",
+          "required": true,
+          "evidence": "C-01 includes armor sound, but current ArmorOrderAudioRuntime explicitly covers Vanguard/Varangian only. That implementation does not establish Cataphract coverage. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/46",
+          "acceptance": "Recover the precise cue inventory for mounted orders/movement, identify active owners and missing coverage, then verify native/exact-unit separation, group behavior and loadouts in-game. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-14",
+          "title": "Verify horse sound routing for Byzantine mounted units",
+          "status": "open",
+          "required": true,
+          "evidence": "A-02 explicitly lists horse audio, without a completed per-event replacement inventory or accepted route. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/47",
+          "acceptance": "Catalogue required horse cues and whether inherited or custom, then verify mounted movement/combat/death and loadout changes, exact unit routing and stock Horse Archer/Knight behavior. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-15",
+          "title": "Implement or verify Cataphract spear and mace combat/kill sounds",
+          "status": "open",
+          "required": true,
+          "evidence": "Balance candidate explicitly says variant-specific attack/kill sounds require an exact-ID audio route. Art/variant installation is not evidence of this route. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/48",
+          "acceptance": "Verify both saved weapon variants in melee/fatal/special-victim branches, save/load and recycled slots; preserve Knight carriers, shared balance and audible cadence. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-16",
+          "title": "Verify Varangian sword and axe combat/kill cue ownership",
+          "status": "open",
+          "required": true,
+          "evidence": "The required loadout-cue work item remains open; a Swordsman carrier or accepted voice pack does not establish correct axe sounds. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/49",
+          "acceptance": "Inventory every native and custom cue by saved loadout, verify correct melee/kill family and timing for each, retain ordinary Swordsmen and avoid per-damage producers. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-17",
+          "title": "Route supplied Sentinel axe strike effects",
+          "status": "open",
+          "required": true,
+          "evidence": "R67 handoff/receipt explicitly identify four 1-second axe recordings for review and state custom nonfatal strikes are not installed. Fatal native axe replacement is a separate item. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/50",
+          "acceptance": "Review/crop the masters as needed, prove exact Sentinel sound ownership and real audible triggers, verify variants/levels, shield-material interaction, stock Archers and no doubled spear/axe contacts. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-18",
+          "title": "Verify Sentinel axe kill sounds replace spear cues",
+          "status": "open",
+          "required": true,
+          "evidence": "Units0.1.48/R67 documents the exact fatal replacement; later art releases preserve it. Current in-game sound acceptance is required anew. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/51",
+          "acceptance": "Verify all eligible fatal/special branches, exact identity/victim/record association, no spear leak, no added requests, unchanged stock Archers and death voices. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-19",
+          "title": "Fix missing Icon Bearer sword melee and kill effects",
+          "status": "open",
+          "required": true,
+          "evidence": "Author reported missing proper melee sounds on October7. Size/timing repairs did not implement them; I-09 was already open. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/52",
+          "acceptance": "Trace acquisition/attack/native bank/final cue for nonfatal and fatal contacts; verify melee works without healing, no rapid HP-loss audio, no aura/balance/speech changes or stock-unit leakage. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-20",
+          "title": "Verify Imperial Garrison recruitment success tick",
+          "status": "open",
+          "required": true,
+          "evidence": "Author reported no tick when hiring Byzantines. Garrison0.5.5 and native recruitment SDK route document FX_BUILD_UNIT dispatch, awaiting current acceptance. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/53",
+          "acceptance": "Recruit each of eight units, single/batch, paid/rejected/missing-resource/horse/peasant cases, skirmish and save/load; verify exactly one tick for the accepted batch and no duplicate speech/SFX. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-21",
+          "title": "Verify Byzantine troop-tab native page sound",
+          "status": "open",
+          "required": true,
+          "evidence": "Editor menu guide and c6ccf45 changelog entry record the native page-sound addition. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/54",
+          "acceptance": "Verify all stock/custom tab transitions, repeated click on active tab, HUD reattach/load, exactly one native transition sound and normal stock-tab restoration. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-22",
+          "title": "Verify Byzantine ruins-page native swish sound",
+          "status": "open",
+          "required": true,
+          "evidence": "Static preview QA notes record missing StartScrollSwish audio in0.4.1 and require native sound on page transitions. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/55",
+          "acceptance": "Verify forward/back transitions into/out of the Byzantine ruins page and repeated active-page requests; no silent transition or extra swish on a non-transition. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-23",
+          "title": "Verify Vanguard pitch-scooping dig effect",
+          "status": "open",
+          "required": true,
+          "evidence": "VanguardPitchScoop explicitly emits the positional dig cue at SoundCounter5; this is mod-produced non-dialogue audio even though the sample is native. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/56",
+          "acceptance": "Verify one cue per actual scoop pass, interruption/resumption and multiple Vanguards; native moat work/Demolishers, allies/own/burning pitch and ordinary Skirmishers retain behavior. Exact current-version author in-game acceptance required before closure."
+        },
+        {
+          "id": "AUD-24",
+          "title": "Verify withdrawn Fire Siphoner attack sound producer stays absent",
+          "status": "open",
+          "required": true,
+          "evidence": "0.1.49 removal receipt and compiled audit exist; author current-version listening is still required. Opening this tracking issue does not authorize re-enabling the withdrawn effect. OPEN issue: https://github.com/Ensrick/shcde-byzantine-mod-builds/issues/57",
+          "acceptance": "Verify compiled producer absence and no custom damage-pulse attack sound during melee/flame combat or crowded fights; preserve native cues, other units and Greek speech. Optional future sound design remains deferred. Exact current-version author in-game acceptance required before closure."
         }
       ]
     },
