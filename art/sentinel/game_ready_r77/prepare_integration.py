@@ -100,10 +100,11 @@ def main():
     p=units/'checks/Program.cs';text=p.read_text()
     text=once(text,'"r_ControllableForPlayerId", "N00000569", "r_AliveState"','"r_ControllableForPlayerId", "r_IsKilledByProjectile", "r_AliveState"')
     text=once(text,'.All(n => se.HasField(unitType, n, false)),\n            "SHCDESE: GameUnit fine position, owner bytes and alive state"',
-        '.All(n => se.HasField(unitType, n, false)) &&\n            unitType.Fields.Single(f => f.Name == "r_ControllableForPlayerId").FieldType.FullName == "System.UInt16" &&\n            unitType.Fields.Single(f => f.Name == "r_IsKilledByProjectile").FieldType.FullName == "System.UInt16",\n            "SHCDESE: GameUnit fine position, exact UInt16 owner/projectile words and alive state"')
+        '.All(n => se.HasField(unitType, n, false)) &&\n            unitType.GetFields().Select(h => se.Reader.GetFieldDefinition(h)).Single(f => se.Reader.GetString(f.Name) == "r_ControllableForPlayerId").DecodeSignature(new SignatureNames(se), null) == "UInt16" &&\n            unitType.GetFields().Select(h => se.Reader.GetFieldDefinition(h)).Single(f => se.Reader.GetString(f.Name) == "r_IsKilledByProjectile").DecodeSignature(new SignatureNames(se), null) == "UInt16",\n            "SHCDESE: GameUnit fine position, exact UInt16 owner/projectile words and alive state"')
     text=once(text,'["r_ControllableForPlayerId"] = 0x92, ["N00000569"] = 0x93,','["r_ControllableForPlayerId"] = 0x92,')
     text=once(text,'["N0000019A"] = 0x29C,','["r_IsKilledByProjectile"] = 0x29C,')
     p.write_text(text,encoding='utf-8')
+    p=units/'CHANGELOG.md';p.write_bytes(p.read_bytes()+b'\n'+(HERE/'CHANGELOG.md').read_bytes())
     # SE2.14 names the owner as the existing little-endian UInt16 at0x92
     # and splits the former UInt32 at0x29c into two UInt16 fields. These
     # sites only read the owner/low word. No offset or native write changes.

@@ -134,3 +134,10 @@ native offsets/record size. Other production assertions remain unchanged. This
 is an updated metadata contract, not removal of the offset/type checks or a
 Fire gameplay correction. The existing exhaustive old/new read regression and
 compiled-method/native-field audits remain required.
+
+The first metadata-assertion adaptation (7b57282e) used Mono.Cecil's Fields
+property against the production checker's System.Reflection.Metadata types;
+the warnings-as-errors build correctly rejected it before staging. That build
+and log are preserved. The correction uses the checker's existing GetFields,
+MetadataReader and SignatureNames provider, requiring decoded UInt16 signatures
+for both words. The candidate's runtime logic is unchanged by this test repair.
