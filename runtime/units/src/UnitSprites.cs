@@ -64,7 +64,7 @@ namespace ByzantineUnits
             cheerStarted = Time.realtimeSinceStartup;
             lastCheerStep = -1;
             cheerActive = true;
-            log?.LogInfo("Developer Cheer preview started for idle Archers, Spearmen, Macemen, Swordsmen and Knights, stock and Byzantine, plus tagged Fire Siphoners.");
+            log?.LogInfo("Developer Cheer preview started for idle Archers, Spearmen, Macemen, Swordsmen and Knights, stock and Byzantine, plus tagged Fire Siphoners and Vanguards.");
         }
 
         internal static void StopCheer()
@@ -246,6 +246,7 @@ namespace ByzantineUnits
             RefreshCheer(force: false);
             RefreshFireAnimations();
             RefreshSentinelMeleeAnimations();
+            RefreshVanguardAnimations();
             int revision = route.Revision;
             if (revision == lastRefreshRevision) return;
             staleBindings.Clear();
@@ -308,6 +309,8 @@ namespace ByzantineUnits
                     binding.Image - 1, update, binding.Chimp.rotation8TargetFacing & 7, out _);
                 eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:fire_siphoner" &&
                     FireSiphonerAnimation.CanCheer(binding.Image - 1, binding.LastState);
+                eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:vanguard" &&
+                    VanguardAnimation.CanCheer(binding.Image - 1, binding.LastState);
                 if (eligible || binding.CheerDrawn)
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
             }
@@ -320,6 +323,26 @@ namespace ByzantineUnits
             }
             pendingRefresh.Clear();
             staleBindings.Clear();
+        }
+
+        private static void RefreshVanguardAnimations()
+        {
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (pair.Key == null || !binding.Drawn || binding.CheerDrawn ||
+                    binding.DrawnVariant?.Key != "byzantine:vanguard") continue;
+                try { if (RemapChanged(binding)) pendingRefresh.Add(new RefreshRequest(pair.Key, binding)); }
+                catch (Exception ex) { LogFailure("Vanguard visual refresh", ex); }
+            }
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("Vanguard visual paint", ex); }
+            }
+            pendingRefresh.Clear();
         }
 
         private static void RefreshSentinelMeleeAnimations()
@@ -456,6 +479,9 @@ namespace ByzantineUnits
                     Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
                     facing, speed, aimBand, -1, art.HasFrameAt);
             }
+            if (live.Key == "byzantine:vanguard")
+                artSlot = VanguardAnimation.ArtSlot(binding.Image - 1, artSlot, owner, facing,
+                    route.VanguardMeleeVariant(binding.UnitId, global), -1, art.HasFrameAt);
             if (live.Key == "byzantine:cataphract")
                 artSlot = CataphractWeaponSlots.ArtSlot(artSlot, drawnAppearance.Weapon, art.HasFrameAt);
             if (art.IdleClipLengths != null)
@@ -564,7 +590,17 @@ namespace ByzantineUnits
                     cheer = fireCheer >= 0 && artSlot >= FireSiphonerAnimation.CheerFirst &&
                         artSlot < FireSiphonerAnimation.CheerFirst + FireSiphonerAnimation.CheerPhases * 8;
                 }
-                int[] clipLengths = ghost || cheer || binding == null ? null : art.IdleClipLengths;
+                if (!ghost && binding != null && variant.Key == "byzantine:vanguard")
+                {
+                    int vanguardCheer = cheerActive && VanguardAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
+                    artSlot = VanguardAnimation.ArtSlot(slot, artSlot, aiState, facing,
+                        route.VanguardMeleeVariant(binding.UnitId, global), vanguardCheer, art.HasFrameAt);
+                    cheer = vanguardCheer >= 0 && artSlot >= VanguardAnimation.CheerFirst &&
+                        artSlot <= VanguardAnimation.MaxSlot;
+                }
+                int[] clipLengths = ghost || cheer || binding == null ||
+                    (variant.Key == "byzantine:vanguard" && artSlot >= VanguardAnimation.PassingFirst)
+                    ? null : art.IdleClipLengths;
                 if (clipLengths != null)
                 {
                     // Occasional relaxed-idle clips (RelaxedIdle, IDLE_CLIPS.md), gated on the state

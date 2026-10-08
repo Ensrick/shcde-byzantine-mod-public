@@ -110,6 +110,22 @@ namespace ByzantineUnits
             }
         }
 
+        /// <summary>Read the stock A/B/B melee counter only for a live exact-tagged Vanguard.</summary>
+        internal unsafe int VanguardMeleeVariant(int unitId, int global)
+        {
+            if (System.Runtime.InteropServices.Marshal.OffsetOf(typeof(GameUnit),
+                nameof(GameUnit.r_TicksSinceRestPulse)).ToInt32() != 0x37C) return -1;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
+                    !identities.TryGet(global, out UnitVariant variant) || variant.Key != "byzantine:vanguard" ||
+                    (int)unit->r_UnitChimp != variant.Chimp || (int)unit->r_AIState != 106) return -1;
+                int value = *(ushort*)((byte*)unit + 0x37C);
+                return value <= 2 ? value : -1;
+            }
+        }
+
         /// <summary>Read only the exact Sentinel's live ranged target height for its approved draw.</summary>
         internal unsafe int SentinelAimBand(int unitId, int global)
         {

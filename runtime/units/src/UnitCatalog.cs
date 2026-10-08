@@ -89,6 +89,7 @@ namespace ByzantineUnits
         /// <summary>Highest slot this variant's atlas may use: the carrier's last, or the last clip slot.</summary>
         public int MaxArtSlot => Key == "byzantine:sentinel" ? SentinelSlots.MaxSlot :
             Key == "byzantine:fire_siphoner" ? FireSiphonerAnimation.MaxSlot :
+            Key == "byzantine:vanguard" ? VanguardAnimation.MaxSlot :
             IdleClips == null || IdleClips.Length == 0 ? File.MaxSlot : IdleClips[IdleClips.Length - 1].Last;
 
         /// <summary>Human-readable name for logs: "Varangian (danish_axe)".</summary>
