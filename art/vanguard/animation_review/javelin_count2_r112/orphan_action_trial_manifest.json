@@ -1,0 +1,27 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count2-r112\\corrected\\vanguard_javelin2_throw_r112.blend",
+  "sha256": "45a805d599dcbb800669e7cd53a70227359efc14a67ee42b4a5ca0dbd5c43235",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\vanguard_javelin_throw_r111.blend",
+  "source_sha256": "cd4b140b7d0323e71bb561d434259a933f77036cf98c43b221f113be9a22a250",
+  "source_approval": "../javelin_arm_plane_r111/approval.json",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R111_Cocked_Arm_Extended_Throw",
+  "kit": "javelin2",
+  "frames": [
+    1,
+    101
+  ],
+  "source_fps": 40,
+  "preview_fps": 20,
+  "release_frame": 58,
+  "projectile_hide_frame": 62,
+  "hidden_spare": "Vanguard_Javelin_Left_C",
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count2-r112\\corrected",
+  "source_spare_action": "R110_Vanguard_Javelin_Left_C",
+  "hidden_spare_action": "Vanguard_R112_Hidden_Spare_C",
+  "allowed_visibility_change": "Isolated copy of spare C action; only hide_render keys set to True. Preserve every transform curve and original action.",
+  "status": "PROPOSED ammunition-count derivative; complete checks/review pending",
+  "author_review": "pending",
+  "installed_in_game": false,
+  "native_export_migration_done": false
+}

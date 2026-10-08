@@ -3450,8 +3450,8 @@
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R90_Approved_Elbow_Down_Walk",
     "manifest": "javelin_carry_r106/manifest_walk.json",
-    "status": "RECHECKED follow-up from approved gait and R105 spare grip; author review of combined scene and native export/install pending.",
-    "author_review": "not_separately_reviewed",
+    "status": "3D-APPROVED corrected-grip equipped walk; no export/install",
+    "author_review": "Good next?",
     "checks": "javelin_carry_r106/saved_checks_walk.json",
     "media_review": "javelin_carry_r106/media_review_walk.json",
     "preview_gifs": [
@@ -3461,7 +3461,8 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\walk\\review\\vanguard_javelin3_walk_rear_quarter_r106.gif"
     ],
     "installed_in_game": false,
-    "native_export_migration_done": false
+    "native_export_migration_done": false,
+    "approval": "javelin_carry_r106/approval_walk.json"
   },
   "javelin_sprint_grip_r106": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\vanguard_sprint_javelin3_r106.blend",
@@ -3469,8 +3470,8 @@
     "rig": "Vanguard_R73_Original_Motion_Review_Rig",
     "action": "Vanguard_R92_Upright_Guarded_Sprint",
     "manifest": "javelin_carry_r106/manifest_sprint.json",
-    "status": "RECHECKED follow-up from approved gait and R105 spare grip; author review of combined scene and native export/install pending.",
-    "author_review": "not_separately_reviewed",
+    "status": "3D-APPROVED corrected-grip equipped sprint; no export/install",
+    "author_review": "Good! Next?",
     "checks": "javelin_carry_r106/saved_checks_sprint.json",
     "media_review": "javelin_carry_r106/media_review_sprint.json",
     "preview_gifs": [
@@ -3480,7 +3481,8 @@
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-carry-r106\\sprint\\review\\vanguard_javelin3_sprint_rear_quarter_r106.gif"
     ],
     "installed_in_game": false,
-    "native_export_migration_done": false
+    "native_export_migration_done": false,
+    "approval": "javelin_carry_r106/approval_sprint.json"
   },
   "javelin_alert_idle_r107": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-alert-r107\\ready_hold\\vanguard_alert_javelin3_r107.blend",
@@ -3604,8 +3606,8 @@
       101
     ],
     "release_frame": 58,
-    "status": "PROPOSED complete arm-plane/palm-path correction; saved gates and full material review complete, author verdict pending; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED complete R111 javelin throw; no export/install",
+    "author_review": "Excellent! What's next?",
     "installed_in_game": false,
     "preview_gifs": [
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\review\\vanguard_throw_front_quarter_r111.gif",
@@ -3616,6 +3618,30 @@
     "manifest": "javelin_arm_plane_r111/manifest.json",
     "checks": "javelin_arm_plane_r111/saved_checks.json",
     "media_review": "javelin_arm_plane_r111/media_review.json",
-    "native_export_migration_done": false
+    "native_export_migration_done": false,
+    "approval": "javelin_arm_plane_r111/approval.json"
+  },
+  "javelin_count2_throw_r112": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count2-r112\\final\\vanguard_javelin2_throw_r112.blend",
+    "sha256": "13aec4c893c4d39b3aea46bb51fc4257dc8e548972c06508265f7ea2a42a4709",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R111_Cocked_Arm_Extended_Throw",
+    "kit": "javelin2",
+    "frames": [
+      1,
+      101
+    ],
+    "release_frame": 58,
+    "status": "PROPOSED visibility-only two-javelin throw; saved preservation gates and complete two-view material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count2-r112\\final\\review\\vanguard_javelin2_throw_front_quarter_r112.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-count2-r112\\final\\review\\vanguard_javelin2_throw_sword_side_r112.gif"
+    ],
+    "manifest": "javelin_count2_r112/manifest.json",
+    "checks": "javelin_count2_r112/saved_checks.json",
+    "media_review": "javelin_count2_r112/media_review.json"
   }
 }
