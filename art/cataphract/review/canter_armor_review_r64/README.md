@@ -14,7 +14,7 @@ The additional fractional-frame diagnostic exposes an existing rear interpolatio
 
 The 20 fps GIFs span the complete 128-frame / 3.2-second cloth period, with the 32-frame / 0.8-second canter repeated four times. Fixed quarter, side and rear cameras show the whole horse. Timestamped sheets contain every displayed frame. Record what was actually inspected; a static sheet is not real-time playback evidence.
 
-New 3D author review pending. R63 walking approval and previous R54 cape/plume approval remain valid within their scopes. No other loadouts/actions, sprite export, installation or game testing are performed.
+Shown canter 3D-APPROVED 2026-10-07: author “Excellent! Next?”. See `author_approval.json` for the exact scene and media hashes. Approval covers the shown original-sample assembly; existing fractional rear contacts and fitting flags remain unresolved. R63 walking approval and previous R54 cape/plume approval remain valid within their scopes. No other loadouts/actions, sprite export, installation or game testing are performed.
 
 ## Reproduce offline
 

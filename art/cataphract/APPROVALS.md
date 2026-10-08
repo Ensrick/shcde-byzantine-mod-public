@@ -29,5 +29,7 @@ actions, variant combinations or deployment.
 
 | Earlier rear hanging armor restored on the current walk | 3D-APPROVED R63, 2026-10-07; author: Excellent. What do we have next | review/rear_attachment_rollback_r63; author_approval.json | Exact earlier R50/R52 R7 loop and trim; R59 front armor/cape and original plume/gait/rider retained. 33 armor,128 cape,129 protection/guard samples plus32 leg/128 cape half samples clear listed contact checks. Existing rear fit heuristic flag remains recorded | Shown steel/mace/small-round floral/Black only; canter, lance/other actions/loadouts, sprites and deployment pending |
 
+| Current original-sample canter with fitted head armor | 3D-APPROVED R64, 2026-10-07; author: Excellent! Next? | e16de13e; review/canter_armor_review_r64; author_approval.json | Shown steel/mace/small-round floral/Black; original rider/gait/panels/cape/plume preserved, local R9 head rest offset only; exact scene and shown media sealed | Native fractional rear contacts and independent fit-distance flags remain; other loadouts, lance, interpolated export and deployment pending |
+
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).
