@@ -21,7 +21,7 @@ foreach($file in Get-ChildItem -LiteralPath $baselineSource -Recurse -File){
 }
 $delta=@('runtime/units/src/UnitSprites.cs','runtime/units/src/SentinelSlots.cs','runtime/units/src/SentinelMeleeAnimation.cs',
  'runtime/units/src/UnitsPlugin.cs','runtime/units/ByzantineUnits.csproj','runtime/units/info.json',
- 'runtime/units/checks','runtime/units/sentinel-melee-checks','runtime/units/sentinel-r70-release-check')
+ 'runtime/units/checks/UnitsChecks.csproj','runtime/units/sentinel-melee-checks','runtime/units/sentinel-r70-release-check')
 if($WorkingCandidate){
  foreach($relative in $delta){
   $from=Join-Path $repo $relative;$dest=Join-Path $source $relative
@@ -42,6 +42,14 @@ if($WorkingCandidate){
 $units=Join-Path $source 'runtime/units'
 foreach($name in 'GarrisonReceiptBridge.cs','GarrisonEquipmentContract.cs','FireSiphonerMelee.cs'){
  if((Get-Sha (Join-Path $units "src/$name")) -cne (Get-Sha (Join-Path $baselineSource "runtime/units/src/$name"))){throw "Protected installed source changed: $name"}
+}
+# Keep the production suite paired with the installed baseline. The committed
+# project-file delta adds the Sentinel selector reference only; unrelated checks
+# from newer work must not be layered over older preserved runtime sources.
+foreach($file in Get-ChildItem -LiteralPath (Join-Path $baselineSource 'runtime/units/checks') -Recurse -File){
+ if($file.FullName -match '[\\/](bin|obj)[\\/]' -or $file.Name -eq 'UnitsChecks.csproj'){continue}
+ $relative=$file.FullName.Substring($baselineSource.TrimEnd('\').Length+1)
+ if((Get-Sha (Join-Path $source $relative)) -cne (Get-Sha $file.FullName)){throw "Protected baseline check changed: $relative"}
 }
 foreach($project in 'ByzantineUnits.csproj','checks/UnitsChecks.csproj'){
  $build=Invoke-Native 'dotnet' @('build',(Join-Path $units $project),'-c','Release','--nologo','--no-incremental',"-p:GameDir=$($paths.Game)")
