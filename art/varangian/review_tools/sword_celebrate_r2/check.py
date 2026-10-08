@@ -34,7 +34,7 @@ if True:
         if actual!=expected:bad.append(n)
     fingers=0.;grip=0.;contacts=[];motion=[];previous=None
     for i in range(SAMPLES):
-        
+
         if i%20==0:print('EQUIPMENT_SAMPLE',i,SAMPLES,flush=True)
         t=25+i*.5;sc.frame_set(int(t),subframe=t%1);bpy.context.view_layer.update()
         for n,m in r['original_finger_pose'].items():fingers=max(fingers,max(abs(x-y) for a,b in zip(Matrix(m),rig.pose.bones[n].matrix_basis) for x,y in zip(a,b)))
