@@ -1137,3 +1137,8 @@ multi-angle review before native sprite export/install. U-VAN-02 remains open.
 ## Border Rider attack timing R129 (2026-10-07)
 
 Author requested1second or less for an attack. Complete medium/high/low cycles are now1.00second, preserving full preparation, thrust and recovery and every source pose/frame. Separate equipped scenes retain all curves, meshes/shaders, fists/grips and bow case;19phase evaluated bone/mesh comparison is exact. Existing fitted cape cache is uniformly retimed, not freshly simulated; old residuals and speed-diagnostic boundary disclosed in review/attack_timing_r129/INCIDENT.md. Complete three-view videos and hashes saved; author review pending, no export/install or DPS change.
+
+
+### Hoplite R29 buried static finish (2026-10-07)
+
+Author requested both backswing and shove finish, identifying the missing ground entry. R28 nominal tip ended at the surface; only the cambered edge penetrated. R29 proposes8cm tip burial with11.31cm shaft-directed advance from that contact position, preserving original C arm/grasp geometry through a common upper-body/tool translation and source-foot replant. Total hip drop13cm is visible; source-to-finish approach retains transverse relocation and is not an axial-only full stroke. Saved original arm/contact/assets/rest/lengths/source-foot/shield and guarded forward knees pass independent checks, four matched camera pairs inspected. Hip/ankle cones and connected motion are not certified. Source p14 remains approved only as the backswing; R29 destination author verdict pending, U-HOP-02 open, B4 unchanged, no animation/export/install. See art/hoplite/review/dig_end_pose_r29/manifest.json.

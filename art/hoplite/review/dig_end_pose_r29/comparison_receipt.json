@@ -1,0 +1,51 @@
+{
+  "scope": "Two static poses from four matched cameras. No animation/interpolation or pose retouching.",
+  "assembler_sha256": "6fa36b2444f571347cc448fd119fdcc83874ae9c533d5fbc057abf1919c6cb08",
+  "comparisons": [
+    {
+      "output": "art/hoplite/review/dig_end_pose_r29/backswing_and_shove_side_oblique.png",
+      "output_sha256": "b699f788ff96c07cef9ddf4e7e48e87296889e55ba446ffa42c0302a35bd58b9",
+      "native_inputs": [
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/start_review_cpu/right/f00001.png",
+          "sha256": "81e1c9556e336e5fc0e57a6ee7536539218c3494a72950143043750d686586f9"
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/end_review_cpu/right/f00001.png",
+          "sha256": "964f765d7a93b0c915bf303b7c56a2aec086e7fe67885972ee737458aafe1851"
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/start_review_cpu/front34/f00001.png",
+          "sha256": "796de1b848a4a8cf6a275d236278f003c1eebd531bc471d42c97cd2babaeb367"
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/end_review_cpu/front34/f00001.png",
+          "sha256": "4ee1ffa9b5e8a13e640d97219dc9468b5caca3627563c5e81d206476a4ca5ebf"
+        }
+      ]
+    },
+    {
+      "output": "art/hoplite/review/dig_end_pose_r29/backswing_and_shove_front_left.png",
+      "output_sha256": "bb93a7e6c18dc7e484a40a028a7d07086e15b5117747a6c09b60071e9557ef70",
+      "native_inputs": [
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/start_review_cpu/front/f00001.png",
+          "sha256": "bd07178ea69d043315112f4b6a83cdcbd50d9ea10f764f6e96c7c7a83396ceb5"
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/end_review_cpu/front/f00001.png",
+          "sha256": "95651fd24ee26834450d75b5d8ff3d72a23ca50f9ed97961341b8307527e6157"
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/start_review_cpu/left/f00001.png",
+          "sha256": "b6ad6236614bbc83fa2fb2aa15cff103d024d4a7c99351ce4ef52c3718bc8630"
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r29/out/end_review_cpu/left/f00001.png",
+          "sha256": "06241cfc23bcef2a238b13172af56d73bb2945a9e91df7bcaf8a2ba44f446a34"
+        }
+      ]
+    }
+  ],
+  "author_approved": false
+}

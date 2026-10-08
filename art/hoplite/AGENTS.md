@@ -137,3 +137,19 @@ crossings remain failed evidence, while C's four scoped pairs are clear. Those
 checks exclude proximal upper arms/intentional joins and do not approve a motion
 or the author's destination verdict. Keep R27 history, installed B4 and U-HOP-02
 unchanged/open; no animation, interpolation, recovery, bank, export or install.
+
+2026-10-07, R29 buried static finish: the author requested both backswing and
+shove finish, actual ground entry and multiple angles. Read actions/dig_end_pose_r29/README.md,
+review/dig_end_pose_r29/FAILURE_REVIEW.md and actions/DIG_CURRENT.json. Exact approved
+p14 backswing is unchanged; the PROPOSED_AUTHOR_PENDING finish places the nominal
+tip 8 cm below ground and actual blade bottom 9.6 cm down, with right flexion about
+25 degrees and the retained down-facing bend. Full RH grip, LH source orientation
+and 34.61 cm conditional axial station, fingers/assets/rests/lengths/source feet
+and back-shield mount remain protected. Common upper-body/tool translation makes
+a 13 cm hip drop with 10 degree lean; this more crouched static finish is not proof
+that arms supplied a shove. Body workspace preference expanded; original hard arm
+and 4-135 degree forward-knee bounds remain unchanged. Hip/ankle cones and roll are
+not certified. Four scoped mesh pairs are clear; C contact-to-burial is axial,
+but the overall backswing chord and animation are unproven. Review eight CPU images
+and pinned native/pixel receipts; keep author verdict pending, U-HOP-02 open and
+B4 unchanged. No interpolation, recovery, approved bank, export or installation.

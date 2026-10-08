@@ -1,0 +1,273 @@
+{
+  "scope": "R29 static only, original p14 fingers/rest/full RH grasp; LH axial travel only with unchanged local orientation. Original wrist/elbow caps. Combined skin+sleeves versus cuirass/shield must be clear. A static pair cannot establish a motion path. Source-axis chord is tested separately from C-axis extension.",
+  "seconds": 0.5470000000059372,
+  "pass": false,
+  "target": null,
+  "trials": [
+    {
+      "mode": "source_axis",
+      "params": {
+        "lean": 10,
+        "drop": 0.05,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 16,
+        "shoulder_drop_r": 15,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.5783073902130127,
+          -1.0705311298370361,
+          -0.08000001311302185
+        ]
+      },
+      "right_span_m": 0.5346990863680636,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.40082915973579386,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "source_axis",
+      "params": {
+        "lean": 10,
+        "drop": 0.05,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 16,
+        "shoulder_drop_r": 15,
+        "pitch": 45,
+        "yaw": 0,
+        "roll": 0,
+        "tip": [
+          0.5017980337142944,
+          -1.1612522602081299,
+          -0.08000001311302185
+        ]
+      },
+      "right_span_m": 0.5206160763769169,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.38665307907040836,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "source_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": 15,
+        "pitch": 47.01016102494233,
+        "yaw": 0,
+        "roll": 0,
+        "tip": [
+          0.48102638125419617,
+          -1.1384704113006592,
+          -0.07999998331069946
+        ]
+      },
+      "right_span_m": 0.4728822719429273,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.3302187808374092,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "source_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": 15,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.5783073902130127,
+          -1.0705311298370361,
+          -0.08000001311302185
+        ]
+      },
+      "right_span_m": 0.4888062248975852,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.35976359402000185,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "source_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": 15,
+        "pitch": 45,
+        "yaw": 0,
+        "roll": 0,
+        "tip": [
+          0.5017980337142944,
+          -1.1612522602081299,
+          -0.08000001311302185
+        ]
+      },
+      "right_span_m": 0.4897946517163234,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.35265013368715925,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 10,
+        "drop": 0.05,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": 10,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4547236944119137,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.4563141689569966,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": 10,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.42049820019020573,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.380244145877665,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": 15,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4141907049253745,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.40118681930897365,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": 15,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.35075289011001587,
+          -1.0067180395126343,
+          -0.10000000149011612
+        ]
+      },
+      "right_span_m": 0.42151077332459064,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.40852843654501003,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": 15,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.3293434679508209,
+          -0.9930037260055542,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4107781628232967,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.3591320317202698,
+      "gate": "right_reach_or_original_wrist_or_down_pole"
+    }
+  ],
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r29/out/probe_insertion_initial.json",
+    "raw_sha256": "1e94b2d0a0bb577fe33d7ba906e1ebd32c4cd38edef7cc3e4831166bda4fe4b0",
+    "normalization": "Repository paths only; original measured failures retained."
+  }
+}

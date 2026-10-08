@@ -1,0 +1,39 @@
+{
+  "schema": "hoplite_static_end_pose_params_r29/1",
+  "scope": "One buried shove finish only; no interpolation or motion approval. Source p14 preserved.",
+  "params": {
+    "lean": 10,
+    "drop": 0.12999999821186065,
+    "forward": -0.04315168038010597,
+    "shift": 0.0673641785979271,
+    "turn": 0,
+    "shoulder_l": 30,
+    "shoulder_drop_l": 25,
+    "shoulder_r": 16,
+    "shoulder_drop_r": -15,
+    "pitch": 45,
+    "yaw": 15,
+    "roll": 10,
+    "tip": [
+      0.33391186594963074,
+      -0.9959301352500916,
+      -0.07999999821186066
+    ],
+    "slide_l": 0.3460828417641214
+  },
+  "elbow_guides_world": {
+    "l": [
+      -0.005557948723435402,
+      -0.49230363965034485,
+      0.755434513092041
+    ],
+    "r": [
+      -0.292820006608963,
+      -0.2682563364505768,
+      0.9678171873092651
+    ]
+  },
+  "feasibility_source": "art/hoplite/actions/dig_end_pose_r29/out/probe_insertion_fallback.json",
+  "feasibility_source_sha256": "f67bd80c0f69b480a85965a1dc0b4474f9e58dd23a455533d165170ae033ee80",
+  "author_approved": false
+}

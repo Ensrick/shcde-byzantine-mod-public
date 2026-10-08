@@ -1,0 +1,54 @@
+{
+  "scene": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.blend",
+  "scene_sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf",
+  "inspection_script_sha256": "a0b9055766a46d03fe539c011cc49863cde4f5cfebdc5cd0645380d02663cea9",
+  "ground_plane_z_m": 0.0,
+  "nominal_tip_world_m": [
+    0.26654767990112305,
+    -0.9527784585952759,
+    -2.384185791015625e-07
+  ],
+  "nominal_tip_depth_m": 2.384185791015625e-07,
+  "actual_blade_min_z_m": -0.016237765550613403,
+  "actual_blade_max_z_m": 0.2142818123102188,
+  "selected_blade_vertices": 28,
+  "blade_vertices_below_ground": 3,
+  "protected_start_tip_world_m": [
+    0.19550541043281555,
+    -0.8253185153007507,
+    0.37460601329803467
+  ],
+  "start_to_finish_delta_m": [
+    0.0710422694683075,
+    -0.12745994329452515,
+    -0.37460625171661377
+  ],
+  "chord_along_final_shaft_m": 0.3558012545108795,
+  "chord_transverse_to_final_shaft_m": 0.18715862377190634,
+  "chord_to_final_shaft_angle_deg": 27.7452751350821,
+  "native_contact_reference_sha256": "049428ad6fee7dc78438bd61db11df8da1eca23244c8a4041cda1f74c6de0ce2",
+  "contact_tip_world_m": [
+    0.26654767990112305,
+    -0.9527784585952759,
+    -2.384185791015625e-07
+  ],
+  "contact_to_finish_delta_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "contact_to_finish_along_shaft_m": 0.0,
+  "contact_to_finish_transverse_m": 0.0,
+  "contact_to_finish_tool_rotation_deg": 0.0,
+  "shaft_directed_entry_geometry_passed": false,
+  "penetration_gate_passed": false,
+  "scope": "One static finish. Native blade crosses z=0 soil plane; the chord is measured, not an authored or certified motion path.",
+  "scene_saved": false,
+  "author_approved": false,
+  "static_insertion_contract_passed": false,
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r29/out/insertion_r28_red_final.json",
+    "raw_sha256": "8e917695a663b393d6fa9386023a6311e12a6f5644396b243a1b4c94de98685c",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

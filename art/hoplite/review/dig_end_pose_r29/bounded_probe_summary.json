@@ -1,0 +1,26 @@
+{
+  "scope": "Static R29 diagnostic handoff only; no animation or approval",
+  "final_fallback_receipt": "out/probe_insertion_fallback.json",
+  "final_fallback_scene": "art/hoplite/actions/dig_end_pose_r29/out/probe_insertion_fallback.blend",
+  "final_fallback_sha256": "f0a92aea119b8b608104fad369e514b0b45d6f6dc24d076b3e30b90ee775df52",
+  "arm_contact_combined_skin_sleeve_pass": true,
+  "body_support": "lean10deg/drop13cm/shift+6.736cm/forward-4.315cm; original feet require final independent inspection",
+  "nominal_tip_depth_m": 0.07999999821186066,
+  "C_contact_to_burial_axis_m": 0.11313708499073982,
+  "source_to_finish_transverse_final_axis_m": 0.187158489280725,
+  "original_wrist_bounds_unchanged": true,
+  "source_axis_fit_achieved": false,
+  "failure_receipts": [
+    "out/probe_insertion_initial.json",
+    "out/probe_insertion_direct_wrist_gate.json",
+    "out/probe_insertion_c_axis_wrist_gate.json",
+    "out/probe_insertion_results.json"
+  ],
+  "reference_script_sha256": "b367a363c7b685afdce266dde98566ad93fbd0f1faa0e5b2220fe4122267fdc3",
+  "fallback_script_sha256": "9d33797ed90add4c5c8a7ded41dc9717b4b300a990932c9ae6fe43dd76d10a4d",
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r29/out/probe_insertion_summary.json",
+    "raw_sha256": "c23bddc4a5e315480570b63f9ac58afb3bce043f294c537f41953af26d91c189",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "schema": "hoplite_static_leg_geometry_r29/1",
+  "scope": "ONE saved pose only; original planted-foot/fixed-length/forward-knee guards and source-relative diagnostic measurements.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_end_pose_r29/out/hoplite_end_pose_r29.blend",
+    "sha256": "837db2acd124a0f1cb2ab0648ef0174a403ead97f3e91f1cd173271c7c8a2611"
+  },
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "key": {
+    "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_end_pose_r29/reference/leg_pose_check.py",
+    "sha256": "25abe38a99ec8c5525391566be14532ae1a5a6a8e31517df94e5606d1dec53c0"
+  },
+  "helpers": [
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r29/reference/inspect_static.py",
+      "sha256": "fe65ffbbed3fe5200d7d6196c03c18106fe2186b8eea5f522a261b339ef4bf40"
+    }
+  ],
+  "original_native_knee_guard": {
+    "flexion_deg_open_interval": [
+      4,
+      135
+    ],
+    "source_forward_plane_alignment_must_be_positive": true
+  },
+  "legs": {
+    "l": {
+      "H_world_m": [
+        0.14773216843605042,
+        -0.044239189475774765,
+        0.6594794988632202
+      ],
+      "K_world_m": [
+        0.22580930590629578,
+        -0.3709225058555603,
+        0.469408243894577
+      ],
+      "F_world_m": [
+        0.29999998211860657,
+        -0.25999999046325684,
+        0.07799999415874481
+      ],
+      "source_knee_flexion_deg": 17.47342023664433,
+      "knee_flexion_deg": 74.01460045022364,
+      "signed_source_plane_knee_flexion_deg": 74.01460045022364,
+      "source_knee_plane_alignment": 0.9619125723838806,
+      "knee_plane_change_vs_p14_deg": 15.8641422908247,
+      "lengths": {
+        "thigh_m": 0.38593407759230075,
+        "calf_m": 0.4135317318968717,
+        "source_thigh_m": 0.385933946678082,
+        "source_calf_m": 0.4135316665854223,
+        "thigh_error_m": 1.3091421874333875e-07,
+        "calf_error_m": 6.531144941535061e-08
+      },
+      "planted_foot_error": {
+        "position_m": 3.16890631886374e-07,
+        "rotation_deg": 3.9033643251184015e-06,
+        "matrix_max_element": 2.905726432800293e-07
+      },
+      "hip_joint_world_delta_vs_p14_m": [
+        0.06666926294565201,
+        -0.04506098851561546,
+        -0.13158118724822998
+      ],
+      "knee_joint_world_delta_vs_p14_m": [
+        0.02186201512813568,
+        -0.19326315820217133,
+        -0.0022954046726226807
+      ],
+      "femur_direction_world_change_deg": 30.297431667518016,
+      "femur_direction_pelvis_relative_change_deg": 36.39679401143399,
+      "femur_direction_cone_angle_from_rest_deg": 78.83551189095873,
+      "thigh_longitudinal_roll_vs_parallel_transported_p14_deg": 13.905840828427694,
+      "calf_longitudinal_roll_vs_parallel_transported_p14_deg": 15.863984837164923,
+      "ankle_relative_orientation_change_vs_p14_deg": 31.41658889887587,
+      "knee_relative_rotation_change_vs_p14_deg": 56.54118704376848,
+      "knee_rotation_delta_axis_alignment_to_source_hinge": 0.9999998828809727,
+      "native_pose_metadata": {
+        "thigh_l": {
+          "active_constraint_types": [],
+          "use_ik_limits": {
+            "x": false,
+            "y": false,
+            "z": false
+          },
+          "pose_scale": [
+            1.0,
+            1.0000003576278687,
+            0.9999997019767761
+          ]
+        },
+        "calf_l": {
+          "active_constraint_types": [],
+          "use_ik_limits": {
+            "x": false,
+            "y": false,
+            "z": false
+          },
+          "pose_scale": [
+            1.0,
+            1.000000238418579,
+            0.9999998807907104
+          ]
+        },
+        "foot_l": {
+          "active_constraint_types": [],
+          "use_ik_limits": {
+            "x": false,
+            "y": false,
+            "z": false
+          },
+          "pose_scale": [
+            1.0000001192092896,
+            0.9999998807907104,
+            0.9999998211860657
+          ]
+        }
+      }
+    },
+    "r": {
+      "H_world_m": [
+        -0.02254011668264866,
+        0.01773490197956562,
+        0.6594793796539307
+      ],
+      "K_world_m": [
+        -0.32572299242019653,
+        -0.05377697944641113,
+        0.4316388666629791
+      ],
+      "F_world_m": [
+        -0.309999942779541,
+        0.16000016033649445,
+        0.07799968868494034
+      ],
+      "source_knee_flexion_deg": 39.38619364132473,
+      "knee_flexion_deg": 67.71587512971875,
+      "signed_source_plane_knee_flexion_deg": 67.71587512971875,
+      "source_knee_plane_alignment": 0.8624213933944702,
+      "knee_plane_change_vs_p14_deg": 30.410454222808802,
+      "lengths": {
+        "thigh_m": 0.3859340637166022,
+        "calf_m": 0.4135318093838258,
+        "source_thigh_m": 0.38593403053558206,
+        "source_calf_m": 0.41353161872788813,
+        "thigh_error_m": 3.3181020153705276e-08,
+        "calf_error_m": 1.9065593764855393e-07
+      },
+      "planted_foot_error": {
+        "position_m": 1.8189185285171422e-07,
+        "rotation_deg": 3.4433258496377017e-06,
+        "matrix_max_element": 2.980232238769531e-07
+      },
+      "hip_joint_world_delta_vs_p14_m": [
+        0.0666692852973938,
+        -0.04506099224090576,
+        -0.13158106803894043
+      ],
+      "knee_joint_world_delta_vs_p14_m": [
+        -0.07537996768951416,
+        -0.04052390530705452,
+        -0.017080247402191162
+      ],
+      "femur_direction_world_change_deg": 27.354122154146516,
+      "femur_direction_pelvis_relative_change_deg": 30.803914100136556,
+      "femur_direction_cone_angle_from_rest_deg": 66.77484581682025,
+      "thigh_longitudinal_roll_vs_parallel_transported_p14_deg": 21.017167847748475,
+      "calf_longitudinal_roll_vs_parallel_transported_p14_deg": 30.410350204781242,
+      "ankle_relative_orientation_change_vs_p14_deg": 32.681416989757174,
+      "knee_relative_rotation_change_vs_p14_deg": 28.32966612046839,
+      "knee_rotation_delta_axis_alignment_to_source_hinge": 0.9999998815086935,
+      "native_pose_metadata": {
+        "thigh_r": {
+          "active_constraint_types": [],
+          "use_ik_limits": {
+            "x": false,
+            "y": false,
+            "z": false
+          },
+          "pose_scale": [
+            1.0,
+            1.0000003576278687,
+            1.0
+          ]
+        },
+        "calf_r": {
+          "active_constraint_types": [],
+          "use_ik_limits": {
+            "x": false,
+            "y": false,
+            "z": false
+          },
+          "pose_scale": [
+            1.0,
+            1.0000003576278687,
+            0.9999998211860657
+          ]
+        },
+        "foot_r": {
+          "active_constraint_types": [],
+          "use_ik_limits": {
+            "x": false,
+            "y": false,
+            "z": false
+          },
+          "pose_scale": [
+            0.9999999403953552,
+            0.9999997615814209,
+            0.9999993443489075
+          ]
+        }
+      }
+    }
+  },
+  "failures": [],
+  "original_leg_geometry_guards_passed": true,
+  "limits_not_available": {
+    "hip_cone_cap": "No authored hip-cone cap in source anatomy_map/authoring guide or reused plant_leg helper; measured angle is not pass/fail.",
+    "ankle_orientation_cap": "No authored ankle dorsiflexion/inversion/axial limits; source foot transform is fixed, relative ankle change is measured only.",
+    "longitudinal_roll_cap": "No authored calf/femur twist cap; parallel-transport roll is a diagnostic, not certified anatomy."
+  },
+  "coverage_limit": "No joint-limit expansion or new anatomy cap. No complete anatomy, balance, lower-body garment collision, visual quality or connected-motion certification.",
+  "scene_saved": false,
+  "author_approved": false,
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r29/out/leg_final_independent.json",
+    "raw_sha256": "6e042abebde99066957f1984fd978a1dab39fe3f9e03fc5b9ebfa66ae3eadab6",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

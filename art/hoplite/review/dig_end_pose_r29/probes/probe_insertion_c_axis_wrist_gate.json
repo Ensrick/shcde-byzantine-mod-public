@@ -1,0 +1,656 @@
+{
+  "scope": "R29 static only, original p14 fingers/rest/full RH grasp; LH axial travel only with unchanged local orientation. Original wrist/elbow caps. Combined skin+sleeves versus cuirass/shield must be clear. A static pair cannot establish a motion path. Source-axis chord is tested separately from C-axis extension.",
+  "seconds": 1.6719999999986612,
+  "pass": false,
+  "target": null,
+  "trials": [
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 16,
+        "shoulder_drop_r": 0,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.45513761524471796,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.380244145877665,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -2.875301498430325,
+        "best_down_angles": {
+          "supination": -82.33408391707474,
+          "extension": 20.09051196970773,
+          "deviation_radial": -37.875301498430325,
+          "palm_up": -0.7557797431945801,
+          "thumb_to_blade": 0.9786861389875412,
+          "elbow_flexion": 22.33547855817241
+        },
+        "best_down_elbow": [
+          -0.33567655086517334,
+          -0.2665535509586334,
+          0.9767010807991028
+        ],
+        "best_down_projection_m": 0.020386286079883575
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 16,
+        "shoulder_drop_r": 0,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 20,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4512072462608428,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.37567511796340003,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 13,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": 0.14564779717116494,
+        "best_down_angles": {
+          "supination": -79.46799358930528,
+          "extension": 11.897119038596411,
+          "deviation_radial": -34.854352202828835,
+          "palm_up": -0.7707517147064209,
+          "thumb_to_blade": 0.97868612408638,
+          "elbow_flexion": 26.892676395053286
+        },
+        "best_down_elbow": [
+          -0.335323303937912,
+          -0.26456838846206665,
+          0.9752918481826782
+        ],
+        "best_down_projection_m": 0.030147341080009937
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 16,
+        "shoulder_drop_r": 0,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4617183887815918,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.39141295581698365,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -7.649780706680389,
+        "best_down_angles": {
+          "supination": -87.64978070668039,
+          "extension": 27.931488090437213,
+          "deviation_radial": -42.60179446042787,
+          "palm_up": -0.7198882699012756,
+          "thumb_to_blade": 0.9786861687898636,
+          "elbow_flexion": 11.165933604667146
+        },
+        "best_down_elbow": [
+          -0.3248613476753235,
+          -0.27705278992652893,
+          0.9791305661201477
+        ],
+        "best_down_projection_m": 0.008083307417109609
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 20,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4573051872667772,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.380244145877665,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -3.990330869500461,
+        "best_down_angles": {
+          "supination": -83.22119484478583,
+          "extension": 21.557715930521567,
+          "deviation_radial": -38.99033086950046,
+          "palm_up": -0.7557797431945801,
+          "thumb_to_blade": 0.9786861389875412,
+          "elbow_flexion": 19.37587562853585
+        },
+        "best_down_elbow": [
+          -0.3320004940032959,
+          -0.273761123418808,
+          0.9838613867759705
+        ],
+        "best_down_projection_m": 0.01771279936656356
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 20,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 20,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4530012304941811,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.37567511796340003,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 10,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -0.7350537277725095,
+        "best_down_angles": {
+          "supination": -80.08267575577048,
+          "extension": 13.464024901903045,
+          "deviation_radial": -35.73505372777251,
+          "palm_up": -0.7707517147064209,
+          "thumb_to_blade": 0.97868612408638,
+          "elbow_flexion": 24.914585309525904
+        },
+        "best_down_elbow": [
+          -0.33328813314437866,
+          -0.270461767911911,
+          0.9823803305625916
+        ],
+        "best_down_projection_m": 0.027966393623501062
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 20,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.46419981524808374,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.39141295581698365,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "gate": "native_reach"
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": -10,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.45826790466347683,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.380244145877665,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -5.194537660290159,
+        "best_down_angles": {
+          "supination": -85.14121387446814,
+          "extension": 22.381154436510034,
+          "deviation_radial": -40.19453766029016,
+          "palm_up": -0.7557797431945801,
+          "thumb_to_blade": 0.9786861389875412,
+          "elbow_flexion": 17.906893183362854
+        },
+        "best_down_elbow": [
+          -0.33047962188720703,
+          -0.279644250869751,
+          0.9894042611122131
+        ],
+        "best_down_projection_m": 0.0169399231672287
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": -10,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 20,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4535812463114527,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.37567511796340003,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 5,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -1.6811299769661332,
+        "best_down_angles": {
+          "supination": -81.68112997696613,
+          "extension": 14.475683835839506,
+          "deviation_radial": -36.64053365748145,
+          "palm_up": -0.7707517147064209,
+          "thumb_to_blade": 0.97868612408638,
+          "elbow_flexion": 24.24115597811931
+        },
+        "best_down_elbow": [
+          -0.3327687680721283,
+          -0.2751370668411255,
+          0.9876952171325684
+        ],
+        "best_down_projection_m": 0.02792217256501317
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": -10,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.46548143092012534,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.39141295581698365,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "gate": "native_reach"
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4490430503857751,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.380244145877665,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -5.970715151982127,
+        "best_down_angles": {
+          "supination": -85.31453003383339,
+          "extension": 17.459252321566197,
+          "deviation_radial": -40.97071515198213,
+          "palm_up": -0.7557797431945801,
+          "thumb_to_blade": 0.9786861389875412,
+          "elbow_flexion": 29.10360862938643
+        },
+        "best_down_elbow": [
+          -0.35089802742004395,
+          -0.2665403187274933,
+          0.9776322841644287
+        ],
+        "best_down_projection_m": 0.028241358697414398
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 20,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.4446291820467457,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.37567511796340003,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 3,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -2.6926137275427777,
+        "best_down_angles": {
+          "supination": -81.85287095651927,
+          "extension": 10.093903317200489,
+          "deviation_radial": -37.69261372754278,
+          "palm_up": -0.7707517147064209,
+          "thumb_to_blade": 0.97868612408638,
+          "elbow_flexion": 33.16821322332598
+        },
+        "best_down_elbow": [
+          -0.3488289415836334,
+          -0.26472124457359314,
+          0.9758021831512451
+        ],
+        "best_down_projection_m": 0.03889588080346584
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 25,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.45599822730239536,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.39141295581698365,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -11.221427999034233,
+        "best_down_angles": {
+          "supination": -90.42883802253579,
+          "extension": 23.424506420525518,
+          "deviation_radial": -46.22142799903423,
+          "palm_up": -0.7198882699012756,
+          "thumb_to_blade": 0.9786861687898636,
+          "elbow_flexion": 21.20933062819904
+        },
+        "best_down_elbow": [
+          -0.34655454754829407,
+          -0.273995578289032,
+          0.9797129034996033
+        ],
+        "best_down_projection_m": 0.015983399469405413
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.44074107895934617,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.380244145877665,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -7.530291599407121,
+        "best_down_angles": {
+          "supination": -87.28306713414425,
+          "extension": 14.543413843395921,
+          "deviation_radial": -42.53029159940712,
+          "palm_up": -0.7557797431945801,
+          "thumb_to_blade": 0.9786861389875412,
+          "elbow_flexion": 36.38363405813621
+        },
+        "best_down_elbow": [
+          -0.3652040362358093,
+          -0.26258039474487305,
+          0.9727403521537781
+        ],
+        "best_down_projection_m": 0.0372791551053524
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 20,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.43617683396466167,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.37567511796340003,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -4.299196153772115,
+        "best_down_angles": {
+          "supination": -83.5753504769302,
+          "extension": 7.572100716808697,
+          "deviation_radial": -39.299196153772115,
+          "palm_up": -0.7707517147064209,
+          "thumb_to_blade": 0.97868612408638,
+          "elbow_flexion": 39.83865792903049
+        },
+        "best_down_elbow": [
+          -0.3612561821937561,
+          -0.26123854517936707,
+          0.9704165458679199
+        ],
+        "best_down_projection_m": 0.04862980358302593
+      }
+    },
+    {
+      "mode": "c_axis",
+      "params": {
+        "lean": 12,
+        "drop": 0.06,
+        "forward": -0.02,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 30,
+        "shoulder_drop_r": -5,
+        "pitch": 45,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.33391186594963074,
+          -0.9959301352500916,
+          -0.07999999821186066
+        ]
+      },
+      "right_span_m": 0.44779375807900185,
+      "right_max_native_span_m": 0.46391800549937784,
+      "left_geometric_slide_min_m": 0.39141295581698365,
+      "gate": "right_reach_or_original_wrist_or_down_pole",
+      "right_circle": {
+        "wrist_safe_circle_count": 0,
+        "downward_wrist_safe_count": 0,
+        "best_down_margin_deg": -12.588996943563714,
+        "best_down_angles": {
+          "supination": -92.54020743594437,
+          "extension": 19.998144005208967,
+          "deviation_radial": -47.588996943563714,
+          "palm_up": -0.7198882699012756,
+          "thumb_to_blade": 0.9786861687898636,
+          "elbow_flexion": 30.30803052724812
+        },
+        "best_down_elbow": [
+          -0.36470308899879456,
+          -0.2682422399520874,
+          0.9749957919120789
+        ],
+        "best_down_projection_m": 0.02465138863772154
+      }
+    }
+  ],
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r29/out/probe_insertion_c_axis_wrist_gate.json",
+    "raw_sha256": "6513720308e240cfd2e88b584b8948cc8e3d0a8e581d0392bc700572ae562c48",
+    "normalization": "Repository paths only; original measured failures retained."
+  }
+}

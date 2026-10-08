@@ -1,0 +1,675 @@
+{
+  "schema": "hoplite_static_thrust_geometry_audit_r29/1",
+  "scope": "TWO saved native static poses only. Straight chord and decompositions do not establish an animation path, speed, interpolation, natural pixels or author approval.",
+  "ground_plane_z_m": 0.0,
+  "ground_plane_assumption": "Same posed model baseline and visible ground used by source/final inspector; game terrain integration is outside this audit.",
+  "source": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+      "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+    },
+    "shovel_world": [
+      [
+        -0.738956093788147,
+        -0.4928340017795563,
+        0.45941194891929626,
+        -0.40173009037971497
+      ],
+      [
+        -0.6737542152404785,
+        0.5405271053314209,
+        -0.5038709044456482,
+        -0.1702863574028015
+      ],
+      [
+        1.1309346348298277e-08,
+        -0.6818690299987793,
+        -0.7314748167991638,
+        1.3255232572555542
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "shaft_down_axis_world": [
+      0.45941177010536194,
+      -0.5038707256317139,
+      -0.7314745783805847
+    ],
+    "shaft_pitch_deg": 47.010156016507885,
+    "nominal_axis_tip_world_m": [
+      0.19550541043281555,
+      -0.8253185153007507,
+      0.37460601329803467
+    ],
+    "actual_cutting_edge_center_world_m": [
+      0.19172044098377228,
+      -0.8211672306060791,
+      0.3693692684173584
+    ],
+    "blade_world_vertices": [
+      {
+        "source_vertex": 32,
+        "xyz_m": [
+          0.14618392288684845,
+          -0.6079596281051636,
+          0.5766915082931519
+        ]
+      },
+      {
+        "source_vertex": 33,
+        "xyz_m": [
+          -0.01638641394674778,
+          -0.7561855316162109,
+          0.5766915082931519
+        ]
+      },
+      {
+        "source_vertex": 34,
+        "xyz_m": [
+          0.08927834779024124,
+          -0.8720758557319641,
+          0.40845224261283875
+        ]
+      },
+      {
+        "source_vertex": 35,
+        "xyz_m": [
+          0.14097800850868225,
+          -0.8634729385375977,
+          0.3666417896747589
+        ]
+      },
+      {
+        "source_vertex": 36,
+        "xyz_m": [
+          0.23852020502090454,
+          -0.7745373845100403,
+          0.3666417896747589
+        ]
+      },
+      {
+        "source_vertex": 37,
+        "xyz_m": [
+          0.2518486976623535,
+          -0.7238499522209167,
+          0.40845224261283875
+        ]
+      },
+      {
+        "source_vertex": 38,
+        "xyz_m": [
+          0.1501266062259674,
+          -0.6122838258743286,
+          0.582146406173706
+        ]
+      },
+      {
+        "source_vertex": 39,
+        "xyz_m": [
+          -0.012443741783499718,
+          -0.760509729385376,
+          0.582146406173706
+        ]
+      },
+      {
+        "source_vertex": 40,
+        "xyz_m": [
+          0.093221016228199,
+          -0.8764000535011292,
+          0.4139072000980377
+        ]
+      },
+      {
+        "source_vertex": 41,
+        "xyz_m": [
+          0.14492067694664001,
+          -0.8677971363067627,
+          0.3720967471599579
+        ]
+      },
+      {
+        "source_vertex": 42,
+        "xyz_m": [
+          0.2424628883600235,
+          -0.7788615822792053,
+          0.3720967471599579
+        ]
+      },
+      {
+        "source_vertex": 43,
+        "xyz_m": [
+          0.2557913661003113,
+          -0.7281741499900818,
+          0.4139072000980377
+        ]
+      }
+    ],
+    "blade_world_bounds_m": {
+      "min": [
+        -0.01638641394674778,
+        -0.8764000535011292,
+        0.3666417896747589
+      ],
+      "max": [
+        0.2557913661003113,
+        -0.6079596281051636,
+        0.582146406173706
+      ]
+    },
+    "blade_surface_below_z0_m2": 0.0,
+    "blade_surface_total_m2": 0.12665010843507266,
+    "blade_surface_fraction_below_z0": 0.0,
+    "blade_ground_intersection_xy_hull_m": [],
+    "full_blade_xy_footprint_hull_m": [
+      [
+        -0.016386414,
+        -0.756185532
+      ],
+      [
+        0.089278348,
+        -0.872075856
+      ],
+      [
+        0.093221016,
+        -0.876400054
+      ],
+      [
+        0.144920677,
+        -0.867797136
+      ],
+      [
+        0.242462888,
+        -0.778861582
+      ],
+      [
+        0.255791366,
+        -0.72817415
+      ],
+      [
+        0.150126606,
+        -0.612283826
+      ],
+      [
+        0.146183923,
+        -0.607959628
+      ]
+    ],
+    "arms": {
+      "l": {
+        "upperarm": [
+          0.1269623339176178,
+          -0.22722482681274414,
+          1.1726710796356201
+        ],
+        "lowerarm": [
+          0.05917269363999367,
+          -0.3325192630290985,
+          0.9661048054695129
+        ],
+        "hand": [
+          0.009597455151379108,
+          -0.5074992775917053,
+          0.809123158454895
+        ]
+      },
+      "r": {
+        "upperarm": [
+          -0.18372458219528198,
+          -0.02820802479982376,
+          1.244199275970459
+        ],
+        "lowerarm": [
+          -0.3512312173843384,
+          0.1062568724155426,
+          1.3173551559448242
+        ],
+        "hand": [
+          -0.31070244312286377,
+          -0.12576785683631897,
+          1.291054129600525
+        ]
+      }
+    }
+  },
+  "R28_C": {
+    "scene": {
+      "path": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.blend",
+      "sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf"
+    },
+    "shovel_world": [
+      [
+        -0.6345951557159424,
+        -0.4927099645137787,
+        0.5954208374023438,
+        -0.5074993968009949
+      ],
+      [
+        -0.7630283236503601,
+        0.5218368172645569,
+        -0.3814105987548828,
+        -0.4569447338581085
+      ],
+      [
+        -0.12278775125741959,
+        -0.6963642239570618,
+        -0.7071069478988647,
+        0.9192387461662292
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "shaft_down_axis_world": [
+      0.595420777797699,
+      -0.38141053915023804,
+      -0.70710688829422
+    ],
+    "shaft_pitch_deg": 45.000008678771316,
+    "nominal_axis_tip_world_m": [
+      0.26654767990112305,
+      -0.9527784585952759,
+      -2.384185791015625e-07
+    ],
+    "actual_cutting_edge_center_world_m": [
+      0.2627636790275574,
+      -0.9487707614898682,
+      -0.005348315928131342
+    ],
+    "blade_world_vertices": [
+      {
+        "source_vertex": 32,
+        "xyz_m": [
+          0.16766448318958282,
+          -0.7599630951881409,
+          0.20871089398860931
+        ]
+      },
+      {
+        "source_vertex": 33,
+        "xyz_m": [
+          0.02805354632437229,
+          -0.9278293251991272,
+          0.18169759213924408
+        ]
+      },
+      {
+        "source_vertex": 34,
+        "xyz_m": [
+          0.16500034928321838,
+          -1.0155537128448486,
+          0.019062921404838562
+        ]
+      },
+      {
+        "source_vertex": 35,
+        "xyz_m": [
+          0.21890954673290253,
+          -0.9970433115959167,
+          -0.016237765550613403
+        ]
+      },
+      {
+        "source_vertex": 36,
+        "xyz_m": [
+          0.30267611145973206,
+          -0.896323561668396,
+          -2.9780901968479156e-05
+        ]
+      },
+      {
+        "source_vertex": 37,
+        "xyz_m": [
+          0.3046112656593323,
+          -0.8476875424385071,
+          0.046076226979494095
+        ]
+      },
+      {
+        "source_vertex": 38,
+        "xyz_m": [
+          0.1716061532497406,
+          -0.7641377449035645,
+          0.2142818123102188
+        ]
+      },
+      {
+        "source_vertex": 39,
+        "xyz_m": [
+          0.031995225697755814,
+          -0.9320039749145508,
+          0.18726851046085358
+        ]
+      },
+      {
+        "source_vertex": 40,
+        "xyz_m": [
+          0.16894201934337616,
+          -1.019728422164917,
+          0.02463383600115776
+        ]
+      },
+      {
+        "source_vertex": 41,
+        "xyz_m": [
+          0.2228512316942215,
+          -1.0012179613113403,
+          -0.010666850954294205
+        ]
+      },
+      {
+        "source_vertex": 42,
+        "xyz_m": [
+          0.306617796421051,
+          -0.9004982709884644,
+          0.005541132763028145
+        ]
+      },
+      {
+        "source_vertex": 43,
+        "xyz_m": [
+          0.30855295062065125,
+          -0.8518621921539307,
+          0.05164714157581329
+        ]
+      }
+    ],
+    "blade_world_bounds_m": {
+      "min": [
+        0.02805354632437229,
+        -1.019728422164917,
+        -0.016237765550613403
+      ],
+      "max": [
+        0.30855295062065125,
+        -0.7599630951881409,
+        0.2142818123102188
+      ]
+    },
+    "blade_surface_below_z0_m2": 0.003359732330421735,
+    "blade_surface_total_m2": 0.12665004898399304,
+    "blade_surface_fraction_below_z0": 0.02652768283450378,
+    "blade_ground_intersection_xy_hull_m": [
+      [
+        0.194112152,
+        -1.005557775
+      ],
+      [
+        0.206561416,
+        -1.006811261
+      ],
+      [
+        0.27797997,
+        -0.934931993
+      ],
+      [
+        0.302697182,
+        -0.896345854
+      ],
+      [
+        0.302679509,
+        -0.896297932
+      ],
+      [
+        0.302677363,
+        -0.89629215
+      ],
+      [
+        0.203252539,
+        -0.991365314
+      ]
+    ],
+    "full_blade_xy_footprint_hull_m": [
+      [
+        0.028053546,
+        -0.927829325
+      ],
+      [
+        0.031995226,
+        -0.932003975
+      ],
+      [
+        0.168942019,
+        -1.019728422
+      ],
+      [
+        0.222851232,
+        -1.001217961
+      ],
+      [
+        0.306617796,
+        -0.900498271
+      ],
+      [
+        0.308552951,
+        -0.851862192
+      ],
+      [
+        0.304611266,
+        -0.847687542
+      ],
+      [
+        0.167664483,
+        -0.759963095
+      ]
+    ],
+    "arms": {
+      "l": {
+        "upperarm": [
+          0.06784223765134811,
+          -0.3616882562637329,
+          1.0111829042434692
+        ],
+        "lowerarm": [
+          -0.07292203605175018,
+          -0.449151873588562,
+          0.8354343771934509
+        ],
+        "hand": [
+          -0.21006515622138977,
+          -0.5644855499267578,
+          0.6754066944122314
+        ]
+      },
+      "r": {
+        "upperarm": [
+          -0.22647830843925476,
+          -0.12116117030382156,
+          1.1988449096679688
+        ],
+        "lowerarm": [
+          -0.3601844012737274,
+          -0.22510483860969543,
+          1.0478169918060303
+        ],
+        "hand": [
+          -0.4205555319786072,
+          -0.39833253622055054,
+          0.8977593779563904
+        ]
+      }
+    }
+  },
+  "native_shovel_vertices_equal": true,
+  "blade_local_dimensions_m": {
+    "maximum_width_x": 0.2199999988079071,
+    "length_along_shaft_z": 0.2799999713897705,
+    "maximum_y_thickness_and_curvature": 0.01568000065162778
+  },
+  "static_delta": {
+    "nominal_axis_tip_world_m": [
+      0.0710422694683075,
+      -0.12745994329452515,
+      -0.37460625171661377
+    ],
+    "nominal_axis_tip_distance_m": 0.40202348135530197,
+    "actual_cutting_edge_center_world_m": [
+      0.0710432380437851,
+      -0.12760353088378906,
+      -0.3747175931930542
+    ],
+    "rigid_tool_rotation_change_deg": 10.62543073988088,
+    "shaft_axis_direction_change_deg": 10.593679751750429,
+    "decomposition_relative_source_downshaft": {
+      "along_axis_m": 0.37087593972682953,
+      "perpendicular_vector_m": [
+        -0.09934251010417938,
+        0.059413596987724304,
+        -0.10331991314888
+      ],
+      "perpendicular_distance_m": 0.15515770962985131,
+      "angle_of_tip_delta_to_down_axis_deg": 22.70222886706528
+    },
+    "decomposition_relative_final_downshaft": {
+      "along_axis_m": 0.3558012545108795,
+      "perpendicular_vector_m": [
+        -0.14080919325351715,
+        0.00824640691280365,
+        -0.12301674485206604
+      ],
+      "perpendicular_distance_m": 0.18715862377190634,
+      "angle_of_tip_delta_to_down_axis_deg": 27.7452751350821
+    },
+    "decomposition_relative_average_downshaft": {
+      "along_axis_m": 0.36489681154489517,
+      "perpendicular_vector_m": [
+        -0.12223559617996216,
+        0.03475089371204376,
+        -0.11101377010345459
+      ],
+      "perpendicular_distance_m": 0.1687401037934842,
+      "angle_of_tip_delta_to_down_axis_deg": 24.817350622816054
+    }
+  },
+  "narrow_geometric_burial_targets": [
+    {
+      "nominal_tip_depth_m": 0.08,
+      "additional_axial_insert_m": 0.1131370678526226,
+      "rigid_world_delta_m": [
+        0.0673641636967659,
+        -0.04315166920423508,
+        -0.07999999821186066
+      ],
+      "nominal_tip_world_m": [
+        0.33391183614730835,
+        -0.9959301352500916,
+        -0.08000023663043976
+      ],
+      "actual_cutting_edge_center_world_m": [
+        0.3301278352737427,
+        -0.9919224381446838,
+        -0.08534831553697586
+      ],
+      "blade_world_z_bounds_m": [
+        -0.09623776376247406,
+        0.13428181409835815
+      ],
+      "blade_surface_fraction_below_z0": 0.3901349275919551,
+      "RH_target_wrist_world_m": [
+        -0.3531913757324219,
+        -0.4414842128753662,
+        0.8177593946456909
+      ],
+      "RH_distance_with_current_shoulder_m": 0.5137014924420343,
+      "RH_segment_length_sum_m": 0.46391805114011553,
+      "RH_current_nearlock_distance_m": 0.4529266010933391,
+      "RH_unreachable_even_if_completely_straight_with_current_shoulder": true,
+      "RH_minimum_shoulder_shift_to_preserve25deg_flex_m": [
+        -0.01499114278703928,
+        -0.03789671137928963,
+        -0.04508538916707039
+      ],
+      "RH_minimum_shoulder_shift_magnitude_m": 0.060774891507412276,
+      "reason": "Preserves current rigid rotation and both tool-relative grip matrices; reach/caps/body/cloth feasibility remains untested."
+    },
+    {
+      "nominal_tip_depth_m": 0.1,
+      "additional_axial_insert_m": 0.14142133481577826,
+      "rigid_world_delta_m": [
+        0.08420520275831223,
+        -0.053939588367938995,
+        -0.10000000149011612
+      ],
+      "nominal_tip_world_m": [
+        0.35075289011001587,
+        -1.0067180395126343,
+        -0.10000023990869522
+      ],
+      "actual_cutting_edge_center_world_m": [
+        0.3469688892364502,
+        -1.0027103424072266,
+        -0.10534831881523132
+      ],
+      "blade_world_z_bounds_m": [
+        -0.11623776704072952,
+        0.11428181082010269
+      ],
+      "blade_surface_fraction_below_z0": 0.4904665077445107,
+      "RH_target_wrist_world_m": [
+        -0.33635032176971436,
+        -0.45227211713790894,
+        0.7977593541145325
+      ],
+      "RH_distance_with_current_shoulder_m": 0.5315787371140821,
+      "RH_segment_length_sum_m": 0.46391805114011553,
+      "RH_current_nearlock_distance_m": 0.4529266010933391,
+      "RH_unreachable_even_if_completely_straight_with_current_shoulder": true,
+      "RH_minimum_shoulder_shift_to_preserve25deg_flex_m": [
+        -0.016256611794233322,
+        -0.048991020768880844,
+        -0.05934442579746246
+      ],
+      "RH_minimum_shoulder_shift_magnitude_m": 0.07865213517254203,
+      "reason": "Preserves current rigid rotation and both tool-relative grip matrices; reach/caps/body/cloth feasibility remains untested."
+    },
+    {
+      "nominal_tip_depth_m": 0.12,
+      "additional_axial_insert_m": 0.1697056017789339,
+      "rigid_world_delta_m": [
+        0.10104624181985855,
+        -0.06472750753164291,
+        -0.11999999731779099
+      ],
+      "nominal_tip_world_m": [
+        0.367593914270401,
+        -1.0175060033798218,
+        -0.12000023573637009
+      ],
+      "actual_cutting_edge_center_world_m": [
+        0.3638099133968353,
+        -1.013498306274414,
+        -0.1253483146429062
+      ],
+      "blade_world_z_bounds_m": [
+        -0.13623777031898499,
+        0.09428181499242783
+      ],
+      "blade_surface_fraction_below_z0": 0.5910859464261545,
+      "RH_target_wrist_world_m": [
+        -0.3195092976093292,
+        -0.46306005120277405,
+        0.7777593731880188
+      ],
+      "RH_distance_with_current_shoulder_m": 0.5503295769484264,
+      "RH_segment_length_sum_m": 0.46391805114011553,
+      "RH_current_nearlock_distance_m": 0.4529266010933391,
+      "RH_unreachable_even_if_completely_straight_with_current_shoulder": true,
+      "RH_minimum_shoulder_shift_to_preserve25deg_flex_m": [
+        -0.016465578228235245,
+        -0.06051277369260788,
+        -0.0745280385017395
+      ],
+      "RH_minimum_shoulder_shift_magnitude_m": 0.09740297404933042,
+      "reason": "Preserves current rigid rotation and both tool-relative grip matrices; reach/caps/body/cloth feasibility remains untested."
+    }
+  ],
+  "coverage": "Full12 original native blade vertices and original blade triangles, ground clipping only; arm constraints and other mesh contacts belong to independent pose inspector, not certified for translated targets.",
+  "scene_saved": false,
+  "author_approved": false
+}

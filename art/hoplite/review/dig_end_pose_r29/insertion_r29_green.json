@@ -1,0 +1,54 @@
+{
+  "scene": "art/hoplite/actions/dig_end_pose_r29/out/hoplite_end_pose_r29.blend",
+  "scene_sha256": "837db2acd124a0f1cb2ab0648ef0174a403ead97f3e91f1cd173271c7c8a2611",
+  "inspection_script_sha256": "a0b9055766a46d03fe539c011cc49863cde4f5cfebdc5cd0645380d02663cea9",
+  "ground_plane_z_m": 0.0,
+  "nominal_tip_world_m": [
+    0.33391186594963074,
+    -0.9959301948547363,
+    -0.08000022172927856
+  ],
+  "nominal_tip_depth_m": 0.08000022172927856,
+  "actual_blade_min_z_m": -0.09623774886131287,
+  "actual_blade_max_z_m": 0.13428182899951935,
+  "selected_blade_vertices": 28,
+  "blade_vertices_below_ground": 8,
+  "protected_start_tip_world_m": [
+    0.19550541043281555,
+    -0.8253185153007507,
+    0.37460601329803467
+  ],
+  "start_to_finish_delta_m": [
+    0.13840645551681519,
+    -0.1706116795539856,
+    -0.45460623502731323
+  ],
+  "chord_along_final_shaft_m": 0.4689383879303932,
+  "chord_transverse_to_final_shaft_m": 0.1871585994161612,
+  "chord_to_final_shaft_angle_deg": 21.757495884089334,
+  "native_contact_reference_sha256": "049428ad6fee7dc78438bd61db11df8da1eca23244c8a4041cda1f74c6de0ce2",
+  "contact_tip_world_m": [
+    0.26654767990112305,
+    -0.9527784585952759,
+    -2.384185791015625e-07
+  ],
+  "contact_to_finish_delta_m": [
+    0.06736418604850769,
+    -0.04315173625946045,
+    -0.07999998331069946
+  ],
+  "contact_to_finish_along_shaft_m": 0.11313710361719131,
+  "contact_to_finish_transverse_m": 6.909384202581423e-08,
+  "contact_to_finish_tool_rotation_deg": 0.0,
+  "shaft_directed_entry_geometry_passed": true,
+  "penetration_gate_passed": true,
+  "scope": "One static finish. Native blade crosses z=0 soil plane; the chord is measured, not an authored or certified motion path.",
+  "scene_saved": false,
+  "author_approved": false,
+  "static_insertion_contract_passed": true,
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r29/out/insertion_final_green.json",
+    "raw_sha256": "3091a714897beb972f7cb5b198b9200b8e0ce182f3df15a9354f9da2349d45c3",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

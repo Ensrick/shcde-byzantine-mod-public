@@ -1,0 +1,70 @@
+{
+  "schema": "hoplite_static_end_pose_case_r29/1",
+  "status": "PROPOSED_STATIC_DESTINATION",
+  "scope": "Static end-of-shove destination only. No animation, interpolation, keys, recovery, export or installation.",
+  "author_request": "Let me see both stances the back swing the shove finish here. It seems like the shovel handle is getting moved around without actually doing any digging. It never enters the ground. It should follow a thrusting path into the ground. If that's not right fix it. If the static poses are right, show me from multiple angles",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "approved_source_scope": "Primed stance only; source approval does not approve the destination or any motion.",
+  "failed_candidate": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.blend",
+  "failed_candidate_sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf",
+  "failed_source_commit": "e5b6a07aa9ae7c2d223ab2d2abb0f0825cc19fd5",
+  "reference": {
+    "creator": "Kay Lousberg",
+    "asset": "KayKit Tools 1.1 Dig/Digging",
+    "license": "CC0",
+    "source": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+    "source_sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+    "opened_image": "art/reference_workflow/dig_reference_kaykit/prop_fit_review/camera_b_contact_sheet.png",
+    "use": "Human-authored blade/handle/support relationship viewed; reference stylization does not certify Hoplite anatomy."
+  },
+  "constraints": {
+    "maximum_pitch_deg": 47.0099,
+    "preferred_pitch_deg": [
+      35,
+      40
+    ],
+    "tip_at_or_below_ground": true,
+    "native_fingers_and_contact_orientations": "exact p14",
+    "right_contact": "full p14 matrix",
+    "left_contact": "prior conditional axial-only translation, no palm/radial/finger change",
+    "body": "Original C upper-body/arm relationship translated along shaft; source feet replanted, native knees and fixed lengths checked. Body support is visibly reviewed; original arm hard caps unchanged.",
+    "source_assets_rest_lengths_scales": "unchanged",
+    "feet": "source planted world transforms",
+    "shield": "source back mount",
+    "right_elbow": "Near soft lockout8\u201325deg flexion (0straight), downward bend pole; native original hard caps unchanged.",
+    "minimum_blade_tip_depth_m": 0.075
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_end_pose_r29/out/hoplite_end_pose_r29.blend",
+    "sha256": "837db2acd124a0f1cb2ab0648ef0174a403ead97f3e91f1cd173271c7c8a2611"
+  },
+  "author_approved": false,
+  "installed": false,
+  "installed_game_state": "B4 unchanged; no game launch or desktop control",
+  "selected_target": {
+    "right_elbow_flexion_deg": 25.000058296799438,
+    "shaft_pitch_deg": 45,
+    "left_axial_slide_m": 0.3460828417641214,
+    "body_lean_support_deg": 10,
+    "hip_support_drop_m": 0.12999999821186065,
+    "hip_support_shift_x_m": 0.0673641785979271,
+    "hip_support_forward_y_m": -0.04315168038010597,
+    "blade_tip_depth_m": 0.07999999821186066
+  },
+  "thrust_contract": {
+    "contact_tip_world_m": [
+      0.26654767990112305,
+      -0.9527784585952759,
+      0.0
+    ],
+    "buried_tip_world_m": [
+      0.33391186594963074,
+      -0.9959301352500916,
+      -0.07999999821186066
+    ],
+    "entry_segment": "R28 C contact to R29 finish is a rigid shaft-directed11.31cm advance, tip8cm below soil. Same original C arm relationship, extra8cm body support.",
+    "full_source_to_finish": "Backswing approach includes transverse relocation; it is not an axial-only stroke. Static pair does not prove the interpolation or a digging animation.",
+    "motion_authoring_status": "Deferred until pose review; future entry must follow the blade shaft into soil, not orbit the handle."
+  }
+}
