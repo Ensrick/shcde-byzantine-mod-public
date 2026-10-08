@@ -131,10 +131,12 @@
         "art/sentinel/game_ready_r68/README.md",
         "art/sentinel/game_ready_r70/README.md",
         "art/sentinel/review/axe_acceleration_r71/README.md",
-        "art/sentinel/review/axe_acceleration_r71/approval.json"
+        "art/sentinel/review/axe_acceleration_r71/approval.json",
+        "art/sentinel/game_ready_r72/README.md",
+        "art/sentinel/game_ready_r72/staging_receipt.json"
       ],
-      "current_parts": "R71 horizontal 1.6 s preview approved; R72 complete seven-bank export and installation requested. Previous source/look approvals and installed R70 remain preserved.",
-      "remaining": "R72 gated installation and exact-version in-game acceptance; actual shared dig/fill transfer and other required child acceptance remain.",
+      "current_parts": "R71 horizontal preview approved; R72 complete native banks and committed 0.1.54 staging verified with 404 production checks. Actual 0.1.53 / R70 Sentinel installation preserved while game is open.",
+      "remaining": "Close running game to permit authorized R72 installation, then exact-version author in-game acceptance; actual shared dig/fill transfer and other required child acceptance remain.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -149,7 +151,7 @@
           "title": "Native axe playback",
           "status": "open",
           "required": true,
-          "evidence": "R71 horizontal preview approved. R72 complete seven-shield/eight-facing native export, full 160-phase equipped compiled pair review and 224 colour/facing variant spots complete; installation/live acceptance pending.",
+          "evidence": "R71 horizontal preview approved. R72 all seven shields/eight facings and complete compiled cycle inspected; committed 7d0896b2 staging passed 404 production checks and preserves 818 unrelated methods. Actual installation waits for running game to close; no new live verdict inferred.",
           "acceptance": "Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions."
         },
         {

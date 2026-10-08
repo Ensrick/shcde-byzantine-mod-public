@@ -2,7 +2,7 @@
   "date": "2026-10-07",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R70 / 0.1.50 is installed for explicit author-requested review. Approved R69 Varangian body motion with all original Sentinel fingers and R53 horizontal have complete 40 Hz seven-shield/eight-facing banks. Size/walking/stats/axe kill cues preserved. R67 sparse playback is historical/rejected; current paired/live acceptance remains pending. Shared dig/fill placeholder retained.",
+  "current_candidate_note": "Approved R71 horizontal / R72 0.1.54 is fully exported and committed staging passed 404 production checks. Actual installed runtime remains 0.1.53 with the unchanged R70 Sentinel atlas while the game is open. Installation is authorized and waiting for game close; live acceptance and shared dig/fill remain pending.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -2212,7 +2212,7 @@
     "approval": "review/axe_acceleration_r71/approval.json"
   },
   "staged_export_r72": {
-    "state": "complete_native_export_and_pixel_review_ready_for_gated_install",
+    "state": "committed_staging_verified_waiting_for_game_close",
     "installed": false,
     "live_acceptance": "pending",
     "horizontal_source": "review/axe_acceleration_r71/approval.json",
@@ -2222,6 +2222,9 @@
     "sweep_phases": 64,
     "guards_each": 16,
     "pose_hz": 40,
-    "paired_cycle_s": 4.0
+    "paired_cycle_s": 4.0,
+    "source_commit": "7d0896b257dcb2732712cdcff0e264d9aff8aa68",
+    "staged_checks": 404,
+    "staging_receipt": "game_ready_r72/staging_receipt.json"
   }
 }

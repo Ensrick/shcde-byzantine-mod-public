@@ -98,7 +98,7 @@
       "id": "melee_swing",
       "label": "Hand-axe swing (primary / alternate carrier blocks)",
       "slots": "792-839, 864-887",
-      "status": "sources_approved_r70_installed_live_acceptance_pending",
+      "status": "sources_approved_r72_staged_waiting_game_close",
       "historical_action": "Sentinel_Melee",
       "historical_evidence": "art/sentinel/melee_b3_report.json",
       "note": "Original R51 overhead and R53 horizontal 3D approvals are retained as historical evidence. Current author direction selects Varangian R4 overhead transferred in R69; this Sentinel transfer is pending review. R53 horizontal is unchanged.",
@@ -111,7 +111,7 @@
       "approval": "review/axe_chop_r51/approval.json",
       "alternate_action": "Sentinel_Axe_Sweep_R53",
       "alternate_approval": "review/axe_sweep_r53/approval.json",
-      "sprite_stage": "R70 / 0.1.50 complete dense 40 Hz playback installed for requested author game review; no corrected live verdict yet.",
+      "sprite_stage": "R72 / 0.1.54 full native banks and committed staged build passed 404 production checks; actual installed runtime remains 0.1.53 with R70 Sentinel sprites until game close.",
       "vertical_replacement": {
         "state": "author_approved_vertical_playback",
         "installed": false,
@@ -313,7 +313,7 @@
     "finding": "Pikeman clean backward collapse is bloodless and also selected by some melee/siege writers. Notes do not prove disease as its cause. Do not add a disease motion merely from this hypothesis."
   },
   "work_state": {
-    "status": "R70 / 0.1.50 installed: full dense vertical/horizontal/guards across seven shields/eight facings. R69 shown vertical approved; actual paired/live verdict pending. Crossbowman walking/85% scale/stats/native axe kill cues preserved. Shared dig/fill stays the authorized visible stationary placeholder.",
+    "status": "R72 approved accelerating horizontal and unchanged overhead/guards are fully exported and staging verified. Waiting for game close to install 0.1.54. Actual R70 Sentinel atlas remains installed; author live acceptance and actual shared dig/fill transfer remain open.",
     "handoff": "CODEX_HANDOFF_2026-10-07.md",
     "previous_handoff": "HANDOFF_TO_CLAUDE_2026-10-05.md",
     "export_receipt": "game_ready_r66/export_receipt.json",
