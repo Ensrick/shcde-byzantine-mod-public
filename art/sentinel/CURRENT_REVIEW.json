@@ -2,7 +2,7 @@
   "date": "2026-10-08",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R77/0.1.57 live review FAILED normal-stance flash. R78 actual native retained-image correction and requested recruitment/stats candidate pass compiled/offline tests; NOT installed due SE2.14.1 dependency gate. Prior source approvals retained.",
+  "current_candidate_note": "R77/0.1.57 FAILED inter-shot author review. R78 retained-image fix,20gold/bow/leather/17000HP/16-14 melee prepared:112056 compiled calls,407 production checks,25-assembly SE2.14.1 link+11 SDK contracts and11 isolated rollback scenarios pass. NOT installed; dependency approval/update/fresh build pending. Prior source approvals retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -2290,5 +2290,6 @@
     "author_game_acceptance": "pending",
     "game_started": false
   },
-  "r78_incident": "game_ready_r78/INCIDENT.md"
+  "r78_incident": "game_ready_r78/INCIDENT.md",
+  "r78_candidate_receipt": "game_ready_r78/candidate_receipt.json"
 }

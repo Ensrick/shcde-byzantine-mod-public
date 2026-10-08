@@ -1,5 +1,5 @@
 {
-  "source_commit": "c303a1bcf99078213eeb484ecefa283949eb741d",
+  "source_commit": "931d13f3c12694f6d7c464e5170c262ff2af2571",
   "candidate_version": "0.1.58",
   "status": "PROPOSED_NOT_INSTALLED",
   "old_sequence": {
@@ -88,5 +88,106 @@
   "dependency_gate": "SE2.14.1 complete official package staged by Fire Siphoner dependency owner; mandatory version go/current install/rebuild pending",
   "author_live_acceptance": "OPEN",
   "game_started": false,
-  "checked": "2026-10-08T09:57:24.488308-05:00"
+  "checked": "2026-10-08T09:57:24.488308-05:00",
+  "se2141_candidate_abi": {
+    "Targets": 25,
+    "Broken": 0,
+    "Errors": 0,
+    "Warnings": 5
+  },
+  "se2141_sdk_contracts": 11,
+  "installer_recipe_commit": "698980e5b20cdc2bae5d73746069f8f0ed4cb159",
+  "installer_fixtures": {
+    "actual_transaction": true,
+    "actual_game_written": false,
+    "actual_native_execution": false,
+    "stubbed_boundaries": [
+      "Git metadata",
+      "process presence",
+      "dependency verification",
+      "production/values/sequence CLI",
+      "ABI CLI"
+    ],
+    "source_installer_sha256": "a3d5ad0dd596806394c1494321d03fca8384977159e906c38b5abe6b24976d4c",
+    "cases": [
+      {
+        "name": "success",
+        "passed": true,
+        "expected_failure": false,
+        "error": null,
+        "game_or_receipt_restore_verified": false
+      },
+      {
+        "name": "failure_copy_1",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_2",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_3",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_4",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_5",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_copy_6",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected owned copy failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_post_abi",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected post-write ABI failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "failure_journal",
+        "passed": true,
+        "expected_failure": true,
+        "error": "injected journal failure",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "refuse_running_game",
+        "passed": true,
+        "expected_failure": true,
+        "error": "simulated game running",
+        "game_or_receipt_restore_verified": true
+      },
+      {
+        "name": "refuse_advanced_owner",
+        "passed": true,
+        "expected_failure": true,
+        "error": "Installed companion advanced",
+        "game_or_receipt_restore_verified": true
+      }
+    ]
+  },
+  "deployment": "NOT_INSTALLED; dependency version-specific author go/update/fresh build pending; rebase on latest source if another unit ships first"
 }

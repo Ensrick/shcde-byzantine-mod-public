@@ -4,7 +4,7 @@ Only native/CLI currency, production, ABI, process and Git boundaries are stubbe
 Actual stage/copy/hash/protection/receipt/rollback code and real captured/candidate
 bytes run. This does not establish native engine/Unity behavior.
 """
-import hashlib,importlib.util,json,shutil,subprocess,sys,tempfile,types
+import contextlib,hashlib,importlib.util,io,json,shutil,subprocess,sys,types
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=Path('D:/CodexArtReviews/sentinel_game_ready_r78')
@@ -73,9 +73,12 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
     lock=types.SimpleNamespace(journal=journal)
     if advance:Path(rows[0]['target']).write_bytes(b'advanced owner bytes')
     original={str(p):sha(p) for p in game.rglob('*') if p.is_file()};old_record=record.read_bytes();old_roster_record=roster_record.read_bytes();error=None
-    try:module.install(plan,False,lock)
+    captured=io.StringIO()
+    try:
+        with contextlib.redirect_stdout(captured):module.install(plan,False,lock)
     except (OSError,AssertionError) as e:error=str(e)
     finally:module.subprocess.check_output=original_command;module.shutil.copy2=original_copy
+    (root/'isolated_transaction.log').write_text('ISOLATED FIXTURE ONLY; NO LIVE GAME WRITE\n'+captured.getvalue())
     expects_error=bool(after_copy or fail_abi or fail_journal or running or advance)
     assert (error is not None)==expects_error,(name,error)
     if expects_error:
