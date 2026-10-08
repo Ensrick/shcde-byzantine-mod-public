@@ -1,0 +1,44 @@
+{
+  "config": {
+    "tag": "plume",
+    "wind_speed": 1.5,
+    "drag_rate": 4.5,
+    "gust": 0.15,
+    "yaw_deg": 3.0,
+    "tilt_deg": 0.0,
+    "flutter_deg": 4.0,
+    "flutter_period": 36,
+    "bend_root": 0.05,
+    "bend_tip": 0.005,
+    "margin": 0.006,
+    "substeps": 12,
+    "cycles": 12,
+    "collide": 1,
+    "inputs": "D:/CodexScratch/shcde-byzantine-mod/cataphract/lance_thrust_r65",
+    "damp": 0.08
+  },
+  "seam_mm": 11.82423690937038,
+  "root_error_m": 3.313739296295637e-07,
+  "pitch_deg": {
+    "mean": -26.628368527455258,
+    "min": -29.900867322141174,
+    "max": -23.06564204602574
+  },
+  "lateral_deg": {
+    "mean": -3.969284152303793,
+    "min": -10.694989072369998,
+    "max": 10.533441986497383
+  },
+  "points_back_all_frames": true,
+  "rest_pitch_deg": -31.677395599051106,
+  "spine_length_m": {
+    "rest": 0.31999993765518614,
+    "min": 0.3196910434764163,
+    "max": 0.325140621780684
+  },
+  "tip_range_mm": 114.10224406962227,
+  "second_difference_rms_mm": 14.52422137239318,
+  "rigid_plume_second_difference_rms_mm": 2.4271913568914067,
+  "helmet_contact_substeps": 6758,
+  "helmet_contact_frames_in_loop": 68
+}

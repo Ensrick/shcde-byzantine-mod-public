@@ -1,0 +1,17 @@
+{
+  "state": "PROPOSED physical secondary-motion transfer; not a newly solved lance trajectory",
+  "cape_source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\soft_melee_cape_r58\\soft_clear_04\\cloth_loop.npz",
+  "cape_source_sha256": "539250d435af351726cda35e20099ed4ab0ba1eaedadfedbfa5c9b37d3f253d1",
+  "approved_source_scene_sha256": "ec351369d7d66754461a02df4f4ba2e8f58864b2bb8c91f2e365f0322f70322b",
+  "source_approval": "art/cataphract/review/soft_melee_cape_r58/author_approval.json",
+  "method": "Rigid per-frame Kabsch chest mapping, exact sewn roots, no motion amplitude gain/filter",
+  "mapping_error_max_m": 4.4095942186572756e-07,
+  "fitted_stretch": {
+    "p95": 1.0176266206421476,
+    "max": 1.1376631064888059
+  },
+  "plume": "Fresh current-body plume5; bounded explicit endpoint drift closure",
+  "plume_correction_max_mm": 17.440897823386823,
+  "cache_sha256": "44c131d7f8127ffbd1cf1ea9a3a8c86b32c681869fa501d78d6562d644f4f905",
+  "coverage": "Numerical length/root/binding preservation only; new equipped contacts and author review pending"
+}

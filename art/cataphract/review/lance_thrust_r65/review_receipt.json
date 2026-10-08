@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-07",
+  "status": "PROPOSED complete 3D action; author review pending",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\lance_thrust_r65\\Cataphract_Lance_R65_Preview.blend",
+  "scene_sha256": "4303a073884da68f0ed7eaa9d055da9ade8aa5118969d2faf0df8674c5fcc653",
+  "source_appearance_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+  "period_frames": 72,
+  "fps": 40,
+  "duration_seconds": 1.8,
+  "media": {
+    "arm": {
+      "gif": "art\\cataphract\\review\\lance_thrust_r65\\lance_arm_r65.gif",
+      "sha256": "017324ff9ca511786f990c4c6a0a12934a4151d43f89b8f7e92df9c2e62f7907",
+      "frames": 36,
+      "duration_ms": 1800
+    },
+    "front_right": {
+      "gif": "art\\cataphract\\review\\lance_thrust_r65\\lance_front_right_r65.gif",
+      "sha256": "0510350d1421ac78c3c7025f7789c6ddd01a2902b7bf741b96d7da8ef2090f83",
+      "frames": 36,
+      "duration_ms": 1800
+    },
+    "right": {
+      "gif": "art\\cataphract\\review\\lance_thrust_r65\\lance_right_r65.gif",
+      "sha256": "e0cb77a86b66ed54d91985c8f686ef9cf6eaf3b8c5787fa47db8da96ddbb145a",
+      "frames": 36,
+      "duration_ms": 1800
+    }
+  },
+  "numerical_coverage": {
+    "source_integer_samples": 72,
+    "saved_integer_samples": 73,
+    "saved_half_samples": 72,
+    "lance_and_cape_checked_fault_frames": [],
+    "protected_other_meshes": 91,
+    "other_mesh_changes": [],
+    "saved_pose_matrix_max_error": 0.0,
+    "cape_key_max_error_m": 1.1919773124091648e-07,
+    "fists": "Original finger local matrices retained, rigid original palm socket and fixed lance binding; native arm limits/rest bones/material graphs preserved"
+  },
+  "flags": {
+    "plume": "Identical inherited approved-source dome contacts retained at every original integer phase; not a clearance pass. Half-phase contacts recorded independently; exact source equivalence does not cover fractions.",
+    "physical_loop": "Fresh soft cape simulation; raw drift 47.082 mm explicitly closed only in final 0.45 s of recovery, no claim of an exact physical periodic orbit.",
+    "carrier": "Single complete thrust; Knight two-hit timing, all export facings, other loadouts and game acceptance pending.",
+    "legacy_metadata": "Saved helper scene properties describe cape-only/fresh secondary motion generically. This review receipt identifies the complete lance candidate and the approved plume transfer explicitly."
+  },
+  "visual_review": {
+    "observed": "All 36 decoded frames in each of three fixed-view timestamped timelines; full-size grip/windup/contact images inspected",
+    "scope": "Complete windup, supported forward drive and recovery; saddle support, original hand shape, clearance and readable motion checked. No real-time playback claim; author motion/style verdict pending."
+  },
+  "checks": {
+    "preflight_checks.json": "e8fe1427b30877afea8e7260b12b06096a5728502b1cdd2ab8c26c580f08c81d",
+    "full_checks.json": "1b76d57c13627391164c093ddb8b0c2e51995d83e0307d21afc950d2e046483f",
+    "reopened_checks.json": "ef369c42ef9511bff54216b7e0d9ba2bc73cb3781763d5f8594b0dae6954dbfb",
+    "preservation.json": "31746c3db53130a539d924ae7c45dae7728fb97875392be91782b94b76a87a2a",
+    "plume_render_baseline.json": "f689ca0012215b9603fb61805afda7673bd4cf1ca536ce17d6db6ffe0d8dc7fc",
+    "cloth_receipt.json": "3a97dde43a38b3f843450048a46163a862612f0d7f1e84a0e0d56ea080246dbc"
+  },
+  "consumed_caches": {
+    "capture.npz": "b51d9abdd1b8871d4ceb4f1c22587afc8c914c41aab394a2f037f9122d310505",
+    "cloth_loop.npz": "1e0139fdb2b6c7ef8f2d28c13c926a253f4c6f82e2b4b8d0e2bd713a809ad06b",
+    "plume_render_baseline.npz": "544963f91da0c2dcf4cd5d42e910a0978ff80c0a4027bb6b56f09ab56598465e"
+  },
+  "deployed": false
+}

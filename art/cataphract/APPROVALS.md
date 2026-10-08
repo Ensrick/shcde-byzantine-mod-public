@@ -31,5 +31,7 @@ actions, variant combinations or deployment.
 
 | Current original-sample canter with fitted head armor | 3D-APPROVED R64, 2026-10-07; author: Excellent! Next? | e16de13e; review/canter_armor_review_r64; author_approval.json | Shown steel/mace/small-round floral/Black; original rider/gait/panels/cape/plume preserved, local R9 head rest offset only; exact scene and shown media sealed | Native fractional rear contacts and independent fit-distance flags remain; other loadouts, lance, interpolated export and deployment pending |
 
+| Mounted lance thrust, steel/Black/floral-round assembly | PROPOSED R65, 2026-10-07 | review/lance_thrust_r65; review_receipt.json | Full KayKit CC0 stab adapted to saddle support; complete windup/drive/recovery, original fists/native limits, fresh soft cape; 108 renders, 72 source phases and 145 reopened joint/grip/lance/cape samples checked | Author verdict pending; inherited approved plume/dome contacts explicitly retained; single-thrust carrier timing, other loadouts, all sprite facings/export/install pending |
+
 In-game ACCEPTED verdicts: none recorded here yet. The author asked to check the legs outside the
 barding, the gold helmets, the cloak and the shield (2026-09-28).

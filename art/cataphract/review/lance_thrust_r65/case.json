@@ -1,0 +1,30 @@
+{
+  "unit": "Cataphract",
+  "action": "mounted lance thrust",
+  "round": "R65",
+  "status": "PROPOSED complete 3D action; author review pending",
+  "source_appearance_sha256": "3e7e9516573a9a2dc0a9c1569a51b884023a48c9d92492bc54d37cfd7593e0db",
+  "donor": "KayKit Knight.glb / 1H_Melee_Attack_Stab / CC0-1.0",
+  "allowed_changes": [
+    "lance visibility and fixed palm binding",
+    "supported mounted torso/head and guarded right-arm motion",
+    "new secondary-motion solve on unchanged cape/plume meshes"
+  ],
+  "protected": [
+    "original fists/fingers",
+    "native joint limits",
+    "rest bones",
+    "outfit and horse geometry/materials/UVs",
+    "approved mace/walk/canter source files"
+  ],
+  "required": [
+    "complete windup, thrust, recovery",
+    "seat support and horse synchronization",
+    "no bone stretching or grip drift",
+    "per-frame actual geometry contacts",
+    "fresh cape solve and verified approved physical plume retarget",
+    "complete fixed multi-angle review",
+    "author approval before export"
+  ],
+  "review_receipt": "review_receipt.json"
+}
