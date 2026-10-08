@@ -65,6 +65,15 @@ asset plus other plugins/config. Never launch or close the game. The final
 export and installation evidence belong in
 `release-receipts/fire-stream-candidate-0.1.52/checks.json`.
 
+Committed export `305e661291` rebuilt with the same 10,535/404 passes and
+preservation audit, then **installed 0.1.52 at 19:11 America/Chicago** without
+starting the game. All 404 checks passed again against installed assets. The
+installed DLL equals committed candidate
+`C2600B80C907E767D90247E2298C6AA96E6C81987CDC572D1DA202683C81DC28`.
+Backup/rollback: `backups/20261007-191109-fire-stream-incident`. Other assets,
+plugins and configuration passed the installer's unchanged-hash checks.
+State: **INSTALLED / AUTHOR LIVE QA PENDING**, not accepted.
+
 Author review: fire at a distant ordinary enemy with neighbours beside it, then
 repeat closer to the nozzle. The far fan should hit more lateral neighbours.
 Check all headings, elevated/walled targets, moving targets and stopping orders.

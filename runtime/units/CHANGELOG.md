@@ -1,5 +1,11 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.52 installed (2026-10-07)
+
+- Distance-dependent flame fan: visible width and hit footprint share the same radius, growing from 0.5 tile full width at the nozzle to 4 tiles at seven-tile maximum range. Per-victim damage, resistance and ignition policy unchanged; no custom attack audio.
+- Includes previous exact-target aim/HP diagnostics; preserves installed Sentinel R70/Garrison and other units. 10,535 regressions, 404 offline and 404 installed checks pass. Author live QA pending; F-04/F-05 remain open.
+- Evidence: runtime/units/FIRE_STREAM_FAN_2026-10-07.md and release-receipts/fire-stream-candidate-0.1.52/checks.json.
+
 ## 0.1.51 candidate (2026-10-07)
 
 - F-04/F-05: seven-tile range and separate 2D flame projected through the actual target; bounded target/HP/resistance/stop/draw diagnostics. Raw damage and resistance unchanged; no custom attack SFX.

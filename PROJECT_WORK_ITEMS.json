@@ -748,10 +748,11 @@
         "art/fire_siphoner/game_r1/IN_GAME_QA.md",
         "runtime/units/FIRE_SIPHONER_FLAME_TEST.md",
         "runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md",
-        "runtime/units/FIRE_STREAM_INCIDENT_2026-10-07.md"
+        "runtime/units/FIRE_STREAM_INCIDENT_2026-10-07.md",
+        "runtime/units/FIRE_STREAM_FAN_2026-10-07.md"
       ],
-      "current_parts": "Approved assembly installed; 0.1.49 direct flame/aim failed live review. Scoped 0.1.51 seven-tile/aim/HP diagnostic candidate passes offline checks; not installed. Extra attack SFX remain withdrawn.",
-      "remaining": "F-04 target aim and F-05 direct damage: rebase candidate on concurrent Sentinel release, install and obtain corrected live verdict; retain audio withdrawal and other outstanding art/appearance work.",
+      "current_parts": "Approved assembly installed; 0.1.49 direct flame/aim failed live review. 0.1.52 seven-tile exact-aim/HP diagnostic/widening fan installed over Sentinel R70; offline and installed checks pass, author live QA pending. Extra attack SFX remain withdrawn.",
+      "remaining": "Author QA for F-04 exact aim, F-05 direct damage and the new distance-dependent fan; retain audio withdrawal and other outstanding art/appearance work.",
       "items": [
         {
           "id": "U-FIR-01",
@@ -766,7 +767,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "FAILED 0.1.49 author live review: eight-way flame misses targets and direct damage not discernible. Preserved samples hit resistant Siphoners (6/8 HP). F-04/F-05 scoped candidate has exact target projection, seven-tile range and bounded target/HP/resistance diagnostics; 10,463 regressions, 404 production checks and 11 native cases pass. Not installed; see runtime/units/FIRE_STREAM_INCIDENT_2026-10-07.md.",
+          "evidence": "FAILED 0.1.49 live review retained. 0.1.52 installed: exact target projection, seven-tile range, same visual/damage fan widening from 0.5 to 4 tiles, bounded target/HP/resistance diagnostics. 10,535 regressions; 404 offline and 404 installed production checks; 739 unrelated methods/158 layouts preserved against installed Sentinel R70. Custom attack sounds remain absent. Author corrected live verdict pending; see runtime/units/FIRE_STREAM_FAN_2026-10-07.md.",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {
