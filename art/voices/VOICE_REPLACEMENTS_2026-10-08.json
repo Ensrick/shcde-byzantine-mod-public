@@ -1,0 +1,225 @@
+{
+  "method": "faster-whisper small, CPU int8, Greek language fixed; no text prompt",
+  "package_version": "1.2.1",
+  "author_listening_verified": false,
+  "recordings": [
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_33_58_Theos - Narrational, Assertive and Warm_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "d9b392f3706df17365df8fd3ac621280e240c94e50b21e2cc988d3a26327874e",
+      "bytes": 53717,
+      "download_modified_chicago": "2026-10-08T17:35:00.809636-05:00",
+      "decoded_duration_seconds": 2.24,
+      "sample_peak_dbfs": -1.2518012196848425,
+      "clipped_samples": 0,
+      "transcript": "Δεν μπορώ να φτάσω εκεί, στρατηγέ!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "text": " Δεν μπορώ να φτάσω εκεί, στρατηγέ!",
+          "avg_logprob": -0.2637401648930141,
+          "no_speech_prob": 0.0039374507032334805
+        }
+      ],
+      "unit": "Sentinel",
+      "slot": "m4",
+      "target_mp3": "Sentinel_m4.mp3",
+      "expected_greek": "Δεν μπορώ να φτάσω εκεί, στρατηγέ!",
+      "text_identification": "ASR exact text match",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_35_17_Theos - Narrational, Assertive and Warm_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "2c49dc7994d61abc9fe9f517b7e18bf3e874d4ae15dfe7c513d9db4a2ac06aaa",
+      "bytes": 52463,
+      "download_modified_chicago": "2026-10-08T17:35:27.101239-05:00",
+      "decoded_duration_seconds": 2.16,
+      "sample_peak_dbfs": -1.479134076920658,
+      "clipped_samples": 0,
+      "transcript": "Δεν μπορώ να χτυπήσω τον στόχο!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "text": " Δεν μπορώ να χτυπήσω τον στόχο!",
+          "avg_logprob": -0.18185190558433534,
+          "no_speech_prob": 0.007454777602106333
+        }
+      ],
+      "unit": "Sentinel",
+      "slot": "ATKNT",
+      "target_mp3": "Sentinel_ATKNT.mp3",
+      "expected_greek": "Δεν μπορώ να χτυπήσω τον στόχο!",
+      "text_identification": "ASR exact text match",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_39_43_Nikos - Deep and resonant_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "3b5959829fa34ebc6f21c6b948dfb157562ea98610179124475ab36dec90852c",
+      "bytes": 48701,
+      "download_modified_chicago": "2026-10-08T17:39:52.886923-05:00",
+      "decoded_duration_seconds": 1.92,
+      "sample_peak_dbfs": -2.1818935014544207,
+      "clipped_samples": 0,
+      "transcript": "Δεν μπορώ να περάσω!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "text": " Δεν μπορώ να περάσω!",
+          "avg_logprob": -0.2726207623879115,
+          "no_speech_prob": 0.02088978886604309
+        }
+      ],
+      "unit": "Fire Siphoner",
+      "slot": "M4",
+      "target_mp3": "FireSiphoner_M4.mp3",
+      "expected_greek": "Δεν μπορώ να περάσω!",
+      "text_identification": "ASR exact text match",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_40_28_Atlas - Expressive, Narrational and Warm_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "e47b28a9727234bd69dab4bb05fb91cc4d615a79aadc5ddbd28687abd40ced6e",
+      "bytes": 64166,
+      "download_modified_chicago": "2026-10-08T17:40:40.056094-05:00",
+      "decoded_duration_seconds": 2.88,
+      "sample_peak_dbfs": -3.105678326962567,
+      "clipped_samples": 0,
+      "transcript": "Δεν βλέπω πέρασμα, αρχοντά μου!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.66,
+          "text": " Δεν βλέπω πέρασμα, αρχοντά μου!",
+          "avg_logprob": -0.24582720938183011,
+          "no_speech_prob": 0.005717872176319361
+        }
+      ],
+      "unit": "Cataphract",
+      "slot": "m4",
+      "target_mp3": "Cataphract_m4.mp3",
+      "expected_greek": "Δεν βλέπω πέρασμα, άρχοντά μου!",
+      "text_identification": "ASR matches words; accent differs",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_41_08_Eugene - Expressove, Calm and Brisk_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "66f976d541c147d21bade9284a54fa612d81bc6e362ee76c5b685cd6b4eb6958",
+      "bytes": 46194,
+      "download_modified_chicago": "2026-10-08T17:41:16.559757-05:00",
+      "decoded_duration_seconds": 1.76,
+      "sample_peak_dbfs": -5.560932193307165,
+      "clipped_samples": 0,
+      "transcript": "Το Άλογο Βεμπέρνα!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.56,
+          "text": " Το Άλογο Βεμπέρνα!",
+          "avg_logprob": -0.5654308944940567,
+          "no_speech_prob": 0.06914029270410538
+        }
+      ],
+      "unit": "Border Rider",
+      "slot": "M4",
+      "target_mp3": "BorderRider_M4.mp3",
+      "expected_greek": "Το άλογο δεν περνά!",
+      "text_identification": "Filename/profile candidate; ASR wording unresolved, do not reject the take from ASR alone",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_41_40_Elias - Professional, confident & warm_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "05bfae30692d8a107e76f03e491e79623a8e0ac240bac7d0dbecc651134cec9e",
+      "bytes": 52463,
+      "download_modified_chicago": "2026-10-08T17:42:08.918653-05:00",
+      "decoded_duration_seconds": 2.16,
+      "sample_peak_dbfs": -2.493083754778378,
+      "clipped_samples": 0,
+      "transcript": "Δεν υπάρχει πέρας μα κύριε!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "text": " Δεν υπάρχει πέρας μα κύριε!",
+          "avg_logprob": -0.21448114984913877,
+          "no_speech_prob": 0.0025407220236957073
+        }
+      ],
+      "unit": "Hoplite",
+      "slot": "M4",
+      "target_mp3": "Hoplite_M4.mp3",
+      "expected_greek": "Δεν υπάρχει πέρασμα, κύριε!",
+      "text_identification": "ASR matches after joining the split word perasma; listening not verified",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_42_43_Yiannis - Friendly and warm_pvc_sp100_s50_sb75_v4.mp3",
+      "sha256": "9897757e386591e8a5aebfaf273d5f6fa6d221d17f91069abd9b31eecd11e596",
+      "bytes": 48701,
+      "download_modified_chicago": "2026-10-08T17:42:51.703440-05:00",
+      "decoded_duration_seconds": 1.92,
+      "sample_peak_dbfs": -1.8032847424155605,
+      "clipped_samples": 0,
+      "transcript": "δεν περνάμε από εκεί!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "text": " δεν περνάμε από εκεί!",
+          "avg_logprob": -0.3297500335253202,
+          "no_speech_prob": 0.1183454692363739
+        }
+      ],
+      "unit": "Vanguard",
+      "slot": "M4",
+      "target_mp3": "Vanguard_M4.mp3",
+      "expected_greek": "Δεν περνάμε από εκεί!",
+      "text_identification": "ASR matches words; capitalization differs",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    },
+    {
+      "source_basename": "ElevenLabs_2026-10-08T22_44_22_Olaf - Clear and Natural_pvc_sp107_s50_sb75_v4.mp3",
+      "sha256": "6cc9eca68abc3c5ef2b166e98b81a8f0abc3db6ab53918c3f59d77b8d29c0fa9",
+      "bytes": 53717,
+      "download_modified_chicago": "2026-10-08T17:44:31.819477-05:00",
+      "decoded_duration_seconds": 2.24,
+      "sample_peak_dbfs": -5.063917671077807,
+      "clipped_samples": 0,
+      "transcript": "Δεν υπάρχει δρόμος, στρατηγέ.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "text": " Δεν υπάρχει δρόμος, στρατηγέ.",
+          "avg_logprob": -0.23892184098561606,
+          "no_speech_prob": 0.01681402698159218
+        }
+      ],
+      "unit": "Varangian",
+      "slot": "m4",
+      "target_mp3": "Varangian_m4.mp3",
+      "expected_greek": "Δεν υπάρχει δρόμος, στρατηγέ!",
+      "text_identification": "ASR matches words; punctuation differs",
+      "source_voice_evidence": "Author direction and generated filename; no generation-history receipt"
+    }
+  ],
+  "date": "2026-10-08",
+  "timezone": "America/Chicago",
+  "required_replacements": 9,
+  "observed_downloads": 8,
+  "missing": [
+    {
+      "unit": "Icon Bearer",
+      "slot": "M4",
+      "voice": "Theos",
+      "prompt": "[loud, disappointed, steady] Δεν υπάρχει πέρασμα!"
+    }
+  ],
+  "installed": false,
+  "originals_replaced": false,
+  "scope": "Intake only. Eight sources decode without clipped samples; machine transcription identifies the two Theos files as Sentinel. Original masters and installed banks unchanged.",
+  "transcription_limit": "Machine transcription is slot-identification evidence, not author listening acceptance, pronunciation/performance approval, or in-game trigger verification.",
+  "reproduction": "Ignored offline helper used faster-whisper 1.2.1 / small multilingual model, CPU int8, fixed Greek, beam 5, temperature 0, no prompt, no previous-text conditioning or VAD; existing FFmpeg 7.1 decoded float32 mono PCM. Sources were not uploaded or played.",
+  "decoder_note": "PyAV 19.0.1 rejected metadata_errors from faster-whisper 1.2.1 on first attempt. Used existing FFmpeg decoding and supplied PCM arrays to inference; no package or game runtime change outside the ignored intake environment."
+}
