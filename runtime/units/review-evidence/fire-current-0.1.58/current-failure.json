@@ -1,0 +1,145 @@
+{
+  "schema": "fire_current_failure/1",
+  "collectedAtLocal": "2026-10-08T17:23:36-05:00",
+  "state": "FAILED_CURRENT_INSTALL; REPAIR_COMMITTED_OFFLINE_TESTED_NOT_INSTALLED",
+  "report": "Author reports still functionally identical to Fire Throwers.",
+  "installed": {
+    "version": "0.1.58",
+    "sourceCommit": "a37dcd6c88a2afe1173866152df20ea5c165bbfb",
+    "installedAt": "2026-10-08T16:10:05.020827-05:00",
+    "scriptExtender": "2.14.1",
+    "builtFrom": "Committed R78 retained-image handoff delta over exact0.1.57; exact deployed companion-table patch recipe; atlas and unrelated logic unchanged"
+  },
+  "captured": [
+    {
+      "filename": "LogOutput.log",
+      "length": 438201,
+      "modified": "2026-10-08T17:20:01.8527716-05:00",
+      "sha256": "54167EC4E0DBBD029FFD3E8C60B2A34F7E8EDE587BE57FF282CC85E137CDB5C1",
+      "beforeAfterCopyStable": true
+    },
+    {
+      "filename": "installed.json",
+      "length": 431868,
+      "modified": "2026-10-08T16:10:05.0371027-05:00",
+      "sha256": "403E4EA87305D76CB0BF44CA8C6BDD9A649314031A107820A7F03081224B3CDD",
+      "beforeAfterCopyStable": true
+    },
+    {
+      "filename": "ByzantineUnits.dll",
+      "length": 334336,
+      "modified": "2026-10-08T16:07:18.0000000-05:00",
+      "sha256": "C59FF364BA0C1976CB0CBD25B333486BC48637FAC4359B2E215EC652ED55AB82",
+      "beforeAfterCopyStable": true
+    },
+    {
+      "filename": "SHCDESE.dll",
+      "length": 1583104,
+      "modified": "2026-10-08T16:37:40.0000000-05:00",
+      "sha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+      "beforeAfterCopyStable": true
+    }
+  ],
+  "sessionBoundary": "Single current .58 loaded session identified in copied log; collection did not launch, send input or correlate a particular on-screen soldier. Existing Fire Siphoner releases appear later in the same log.",
+  "gate": {
+    "gatePassed": false,
+    "required": "startup",
+    "capabilities": {
+      "startup": false,
+      "release": false,
+      "contact": false,
+      "approach": false
+    },
+    "sessionVersions": [
+      "0.1.58",
+      "0.1.58"
+    ],
+    "pluginMatches": true,
+    "failures": [
+      "Terminal/degraded Fire Siphoner runtime reason in session",
+      "Required capability not observed: startup"
+    ],
+    "runtimeErrors": 1,
+    "visualWithoutCombat": true,
+    "limits": "Read-only evidence gate; startup/release/contact/path-request observations do not establish live gameplay acceptance or completed map traversal.",
+    "schema": "fire_session_capability_gate/1",
+    "logSha256": "54167EC4E0DBBD029FFD3E8C60B2A34F7E8EDE587BE57FF282CC85E137CDB5C1",
+    "pluginSha256": "C59FF364BA0C1976CB0CBD25B333486BC48637FAC4359B2E215EC652ED55AB82",
+    "expectedVersion": "0.1.58"
+  },
+  "gateExitCode": 1,
+  "gateReceiptSha256": "AB884A896991AD31331B542CEEC56B2372616175DE9CDFC7B6419C77C4F6A687",
+  "gateProducerSha256": "4DC4DABD764A05E902E89C2F80BB4B7812C05B58D499F6207AE816351E614DF7",
+  "logEvidence": [
+    {
+      "line": 467,
+      "fact": "SE prepares c_game_unit_issueorder_movehere at planner RVA0x196280."
+    },
+    {
+      "line": 798,
+      "fact": "SE hook transaction commits211/211, zero failures."
+    },
+    {
+      "line": 889,
+      "fact": "Loads Byzantine units0.1.58."
+    },
+    {
+      "line": 913,
+      "message": "Fire Siphoner stream combat unavailable; carrier grenade retained. System.InvalidOperationException: Fire Siphoner approach site already changed at 196280"
+    },
+    {
+      "lines": [
+        914,
+        915,
+        916,
+        917
+      ],
+      "fact": "RequireUnchanged -> Range -> Combat -> UnitsPlugin.Start."
+    },
+    {
+      "lines": [
+        1595,
+        1598
+      ],
+      "fact": "Native Post-release captured and cosmetic flame drawn; not custom attack activation."
+    }
+  ],
+  "retainedSource": [
+    {
+      "filename": "FireSiphonerCombat.cs",
+      "sha256": "010364180301DCF918201C13433BE481C31F41815DA19F4BFDAF7D4BE97C9F4E"
+    },
+    {
+      "filename": "FireSiphonerFlames.cs",
+      "sha256": "7DB99E95203F8107BA1AD0772560405B2EFD26C334EC690AD3E02A0E959EA9BD"
+    },
+    {
+      "filename": "FireSiphonerRange.cs",
+      "sha256": "9E3062977C1710A48E4BC7AB3EE3E4D94D8D7114C21F6C1839C22AC3D3961791"
+    },
+    {
+      "filename": "UnitsPlugin.cs",
+      "sha256": "8B5A1AC23ED33DE3C3DD3F0DBECE168656DC2A5038322EFDC22FC58BCF5BAE18"
+    }
+  ],
+  "installedIlReview": {
+    "reviewer": "Independent subagent current_install_explanation",
+    "localEvidence": "_work/fire-siphoner/current-handoff-audit/readback.json",
+    "range": "Pristine live planner guard and raw Int32 delegate remain; FireSiphonerPlanner type absent.",
+    "combat": "Range construction precedes projectile interception and tick registration; exception prevents them.",
+    "visual": "Flames separately subscribe to native Post-release; drawing works with null Combat.",
+    "readbackSha256": "ED78223B3BBD28F3BAB49274C40AA81A26964062808398B144086782C79A3966"
+  },
+  "causeConfidence": "High for current startup failure and retained-grenade backend; staged correction has no live gameplay verification.",
+  "staged": {
+    "version": "0.1.59",
+    "sourceCommit": "d2d7c7ca7dd54fceedb923e7cb6b59e599c4a90d",
+    "dllSha256": "9266DB2B0CE0952CE3447949AFFDA2A57893125FA2664249C89AC71CEF187136",
+    "baselineVersion": "0.1.57",
+    "promotable": false,
+    "installed": false
+  },
+  "noGameWrites": true,
+  "noGameLaunchOrDesktopInput": true,
+  "handoff": "runtime/units/CLAUDE_FIRE_SIPHONER_HANDOFF_2026-10-08.md"
+}

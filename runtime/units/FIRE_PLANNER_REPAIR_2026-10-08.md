@@ -1,7 +1,12 @@
 # F-07 production startup repair
 
-State: committed and offline-tested, NOT INSTALLED. The failed 0.1.57 installation
-remains historical evidence; this document does not assert in-game acceptance.
+State: committed and offline-tested, NOT INSTALLED. Current readback at17:23 CDT
+on October8 is installed0.1.58 with SE2.14.1. It retains the old .57 Fire code and
+fails at the same planner196280 guard. The .59 diagnostic's .57 baseline is now
+obsolete. See [current failure and Claude hand-off](CLAUDE_FIRE_SIPHONER_HANDOFF_2026-10-08.md).
+The earlier .57 capture and tests below remain historical evidence; none asserts
+in-game acceptance. The earlier pending SE update approval is superseded by the
+Sentinel chat's verified official2.14.1 installation.
 
 Read the [post-ABI failure audit](../../docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md).
 Follow [FIRE_RELEASE_QA.md](FIRE_RELEASE_QA.md) before promotion or author testing.
@@ -95,15 +100,16 @@ install, and their compiled voice code is unchanged. The sanitized committed
 review record is [committed-checks.json](review-evidence/fire-planner-0.1.59/committed-checks.json).
 
 The real-install export correctly rejected settings/log changes while the author
-tested. The frozen plan is explicitly unpromotable. After the version-specific
-SE update approval and with the game closed, rebuild against the then-current
-shared installation, reconcile Sentinel's reserved release, obtain an exact
-candidate review and run the guarded installer. No game/dependency/config bytes
-were changed during this repair. Keep the author acceptance issues open.
+tested. The frozen plan is explicitly unpromotable. The SE update has since been
+installed by Sentinel along with units0.1.58. Rebase the correction on the
+then-current shared installed source, preserve that release, and rebuild with
+the game closed. Obtain a fresh exact-candidate review and run the guarded
+installer. No game/dependency/config bytes were changed by this repair chat.
+Keep the author acceptance issues open.
 
 ## Next live review
 
-After an approved dependency update and guarded versioned install, the author
+After a fresh current-stack build and guarded versioned install, the author
 tests a Fire Siphoner against a nearby stock Spearman, an enemy between two
 facings, and a target outside seven-tile reach. Confirm stream rather than
 grenade, direct contact damage, approach into effective range and cancellation.
