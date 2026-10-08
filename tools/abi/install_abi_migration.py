@@ -43,15 +43,14 @@ def game_closed():
 
 
 def no_other_installer():
-    me = os.getpid()
-    rows = pwsh("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '(?i)(install|rollback)[^\\\\/]*\\.(py|ps1)' } | "
-                "ForEach-Object { \"$($_.ProcessId)|$($_.ParentProcessId)|$($_.CommandLine)\" }")
-    others = []
-    for row in filter(None, rows.splitlines()):
-        pid, ppid, cmd = row.split('|', 2)
-        if int(pid) in (me, os.getppid()) or 'install_abi_migration' in cmd or 'Get-CimInstance' in cmd:
-            continue
-        others.append(cmd.strip()[:200])
+    me = {os.getpid(), os.getppid()}
+    raw = pwsh(r"@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '(?i)(install|rollback)[^\/]*\.(py|ps1)' } | "
+               r"ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId; Cmd = $_.CommandLine } }) | ConvertTo-Json -Compress -Depth 2")
+    rows = json.loads(raw) if raw else []
+    if isinstance(rows, dict):
+        rows = [rows]
+    others = [' '.join(r['Cmd'].split())[:200] for r in rows
+              if int(r['Id']) not in me and 'install_abi_migration' not in r['Cmd'] and 'Get-CimInstance' not in r['Cmd']]
     if others:
         raise SystemExit('REFUSED: another installer appears to be running:\n  ' + '\n  '.join(others))
 
