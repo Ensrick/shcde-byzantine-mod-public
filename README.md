@@ -27,6 +27,7 @@ This page is the entry point for people and for every AI session. Read it, then
 | Tester releases | [tools/release/README.md](tools/release/README.md), published at https://github.com/Ensrick/shcde-byzantine-mod-builds/releases |
 | Private source backup and original-history recovery | [tools/GITLAB_MIRROR.md](tools/GITLAB_MIRROR.md), https://gitlab.com/ensrick7/shcde-byzantine-mod |
 | The audit of 2026-10-03 and its plan | [AUDIT_2026-10-03.md](AUDIT_2026-10-03.md) |
+| The deep audit of 2026-10-08 (after the SE 2.14 incident) and its recommendations | [AUDIT_2026-10-08.md](AUDIT_2026-10-08.md) |
 | Incidents and their postmortems | [docs/incidents/](docs/incidents/) (2026-10-08: SE 2.14 broke seven plugins) |
 | Is every installed plugin compatible with the installed Script Extender | `dotnet tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll --game <game> --native` ([tools/abi/README.md](tools/abi/README.md)) |
 
