@@ -84,8 +84,8 @@ namespace ByzantineUnits
                     int chosen=first+facing;
                     if (nativeState==5 && releaseImage && state.Initialized && state.Owner==6)
                     {
-                        int elapsed=(int)Math.Min(ReleaseUpdates-1,Math.Max(0,tick-state.Started));
-                        chosen=first+464+elapsed*8+facing;
+                        int handoffElapsed=(int)Math.Min(ReleaseUpdates-1,Math.Max(0,tick-state.Started));
+                        chosen=first+464+handoffElapsed*8+facing;
                     }
                     else if (nativeState==5 && drawImage) chosen=first+(DrawUpdates-1)*8+facing;
                     else if (nativeState==6 && aimImage) chosen=first+456+facing;
