@@ -43,6 +43,7 @@ moved to `SeCompat.cs`, which computes the cost tables exactly as SE does (modul
 | Native fingerprints the APIs check at startup, recomputed from the installed CrusaderDE.dll (FBCB9319...) | 7/7 match, no base relocation inside any window |
 | Hook map: every SE 2.14 byte pattern located in CrusaderDE.dll and checked against the SDK's patch and pristine-entry sites | 377/378 patterns located, no overlap; SE's transition hook inside the purchase routine is the one the API requires |
 | `ManagedNativeArray.GetBaseAddress` (RedBird.Core) | returns the constructor pointer, so SeCompat's addresses equal SE's |
+| `tools/abi/SdkSmoke` on .NET Framework x64 against the installed SE 2.14 assemblies | all 6 startup contracts resolve at run time; a mapper event raised through SE's internal `R3EventHook.Raise` (SeCompat) reaches an R3 subscriber; a placement observer's `SkipOriginal` round-trips (8/8) |
 
 ## Contracts
 
