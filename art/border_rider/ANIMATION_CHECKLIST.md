@@ -230,3 +230,16 @@ Author: "Make them faster, this should take closer 1 second or less for an attac
 ## R130 target-facing head correction (2026-10-07)
 
 Author: "He's headbanging, can you keep his head looking at the target while he does it. The speed is looking better". R129 timing is favored but its head motion needs correction. R130 keeps all three complete attacks at one second and adds only native neck/head target tracking, transferred into the actual equipped head-skin captures. 121 reopened native phases reproduce the old roughly 49–58 degree gaze deviation and reduce it below 0.8 degrees. Non-head bones/curves, actual palms/fingers, geometry/materials and all other equipped visible vertices are preserved. Complete side/quarter/head-close videos decode; six-phase whole-cycle sheets inspected. Cape cache retained, not re-simulated; inherited armor residuals remain. Source medium body-pose approval persists, corrected head/timing/high-low author verdict remains pending. U-BOR-02 open; no sprite export or install. See review/head_target_r130/README.md and review_manifest.json.
+
+
+## R130 author approval and next gate (2026-10-07)
+
+Author: "Good! Next?" Approves the shown complete R130 low/medium/high one-second
+attacks and target-facing head. See review/head_target_r130/approval.json for
+exact native/equipped scene and video hashes. Preserve this set; do not repeat
+its windup/speed/head corrections without new direction. Remaining before export:
+empty saddle bow case on bow-in-hand actions, weapon changeover/transitions,
+final melee pairing/native clocks and eight-facing/layer/variant coverage.
+R108 front-left standing cape review has no separate verdict; original eight-aim
+body motion approvals remain valid. U-BOR-02 remains open for final assembly
+and game acceptance; no art export or installation is implied.

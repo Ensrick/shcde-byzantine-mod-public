@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-07",
+  "source_commit": "b920bf8f",
+  "verdict": "Good! Next?",
+  "status": "3D-APPROVED",
+  "scope": "Shown R130 medium, high and low complete one-second spear attacks with target-facing head, current round shield, cased bow and cape. No approval of other horse facings/variants, transitions, native game timing or installation inferred.",
+  "manifest": "art/border_rider/review/head_target_r130/review_manifest.json",
+  "manifest_sha256": "6e9fdebd863934d6b8995b59c139a87a38c8fc5844f603187272011587a0c664",
+  "actions": {
+    "medium": {
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Target_Gaze_R130.blend",
+      "candidate_sha256": "414e32803cff7fd8873c64d64102c83cc6da54835840a78b05721420cdbc379e",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "7c9b9b66e0e37be521773886475220747cc3f79a70fa56b4b852ec1defcd3d8b",
+      "video": "art/border_rider/review/head_target_r130/medium_steady_gaze_r130.mp4",
+      "video_sha256": "9be89aa0d9ed56db4781bacc0672ca307b6a18fd26a9eeb5dbc18ec8435596b6"
+    },
+    "high": {
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Target_Gaze_R130.blend",
+      "candidate_sha256": "3d867d02ceb1aeb2b51421d2da76b47e2158816ae7f7752d359b3d61871bac70",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "ed3a8f5238510b54d75de6358277872531af75dbec53a086c1771b39013daabe",
+      "video": "art/border_rider/review/head_target_r130/high_steady_gaze_r130.mp4",
+      "video_sha256": "1a906af36204ed689edc086a4d10f4cd5f29f3abccb3937a6734101178ba98bb"
+    },
+    "low": {
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Target_Gaze_R130.blend",
+      "candidate_sha256": "ca88d626845cfe6446ef549e1dfa49f0392ad1bff8fffadeb17e6483f94c3612",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "27b32056c80bf48aff9ea6864fbcbc319050328ebe0184a5ae1aa2dfadda6fe2",
+      "video": "art/border_rider/review/head_target_r130/low_steady_gaze_r130.mp4",
+      "video_sha256": "9c82f394d8888da7d7d45bc7465765f3a1ca636abc1d9ebc32a7f66e22583001"
+    }
+  },
+  "installed": false
+}

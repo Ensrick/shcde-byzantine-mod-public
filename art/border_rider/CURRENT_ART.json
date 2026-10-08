@@ -1176,7 +1176,7 @@
   },
   "head_target_r130": {
     "review": "art/border_rider/review/head_target_r130/README.md",
-    "state": "PROPOSED complete target-facing medium/high/low attacks; source defect reproduced, saved audits and static complete-cycle review pass, author verdict pending",
+    "state": "3D-APPROVED shown complete low/medium/high one-second attacks and target-facing head: Good! Next?; transitions/facings/export/install remain pending.",
     "active": false,
     "loop_seconds": 1.0,
     "installed": false,
@@ -1213,6 +1213,7 @@
         "start": 541,
         "sample_count": 90
       }
-    }
+    },
+    "author_approval": "art/border_rider/review/head_target_r130/approval.json"
   }
 }

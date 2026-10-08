@@ -319,3 +319,5 @@ Receipt: art/sentinel/game_ready_r67/install_receipt.json. No game launched.
 | 2026-10-07 | Sol (Codex, Vanguard chat) | Vanguard two-javelin throw R112 and R111/R106 author approvals | art/vanguard/animation_review/javelin_count2_r112/, own approval/checklist rows and U-VAN-02 evidence | R111 throw and corrected R106 walk/sprint 3D-APPROVED by author. R112 two-javelin derivative PROPOSED: complete preservation checks and multi-angle material review; no native migration/export/install |
 
 | 2026-10-07 | Sol (ChatGPT Codex) | Sentinel R72 approved R71 horizontal export/install | ACTIVE: append seven complete private banks over exact installed 0.1.52; preserve other owners; live acceptance pending |
+
+| Sol 2026-10-07 | Border Rider R130 approval | own approval.json/README, CURRENT/checklist/U-BOR-02 evidence | Author: Good! Next? Shown low/medium/high one-second target-facing attacks are 3D-APPROVED; exact source/video hashes retained. Empty-case shooting, weapon transitions, final native/facing export and game QA remain; no deployment. |

@@ -1147,3 +1147,8 @@ Author requested both backswing and shove finish, identifying the missing ground
 ## Border Rider target gaze R130 (2026-10-07)
 
 Author rejected headbanging while favoring the faster speed. All three complete attacks retain one-second timing and unchanged body/arm/spear movement, with a target-facing neck/head overlay. The actual equipped render driver is a frozen mesh capture; native measured skin deltas update only its two rider head/neck surfaces after exact source/capture correspondence checks. Reopened full-cycle gaze, non-head bones, palm/finger skin and equipped protected-vertex audits pass; static side/quarter/head sheets and complete videos are ready. Existing fitted cape retained, author verdict pending; no export/install. Reusable render-driver and owning-armature safeguards are documented in review/head_target_r130/README.md and INCIDENT.md.
+
+
+## Border Rider R130 approval (2026-10-07)
+
+Author accepted the shown complete low/medium/high one-second target-facing attacks: "Good! Next?" Exact scenes/videos are bound in art/border_rider/review/head_target_r130/approval.json. Next equipment gate is the empty horse-mounted bow case during bow-in-hand actions, then weapon changeover and final native/facing export coverage. Source approval is separate from game installation/acceptance.

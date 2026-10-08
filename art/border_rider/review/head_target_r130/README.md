@@ -65,3 +65,12 @@ phases. Select a head by its exact owning armature: both horse and rider have a
 `Head` bone. Bone-name matching alone is insufficient. Target tracking rotates
 the joint hierarchy; it must not translate the skull or alter the hands to hide
 a fitting problem. Test the visible production path as well as the rig.
+
+
+## Later author approval
+
+Author 2026-10-07: “Good! Next?” The shown complete medium/high/low R130 attacks
+are 3D-APPROVED, including the one-second timing and target-facing head correction.
+`approval.json` binds the exact candidate scenes, manifest and three videos.
+Generation-time receipts remain unchanged. Transitions, other facings/variants,
+final native export and game installation remain pending.
