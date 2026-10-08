@@ -41,6 +41,20 @@ def main():
                     artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
                         sentinelAimBand, global, ghost, art.HasFrameAt);''')
     text=once(text,'internal SentinelMeleeAnimation.State SentinelMelee;','internal SentinelMeleeAnimation.State SentinelMelee;\n            internal SentinelRangedAnimation.State SentinelRanged;')
+    # The inherited general remap logger keys every distinct slot delta.
+    # Dense frames would create thousands of first-use lines. Sentinel uses
+    # seven fixed action keys only, after sprite/material assignment succeeds.
+    needle='!idleClip && variant.Key != "byzantine:fire_siphoner" &&'
+    text=once(text,needle,needle+' variant.Key != "byzantine:sentinel" &&')
+    needle='''                if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))'''
+    diagnostic='''                if (!ghost && !cheer && binding != null && variant.Key == "byzantine:sentinel")
+                {
+                    string diagnosticKey = SentinelRangedAnimation.DiagnosticKey(artSlot, aiState, binding.SentinelRanged.Ready);
+                    if (diagnosticKey != null && loggedOnce.Add(diagnosticKey))
+                        log.LogInfo($"{diagnosticKey}: first managed frame assigned (native {slot}, art {artSlot}, direction {facing}); native cadence unchanged. Author game acceptance pending.");
+                }
+'''
+    text=once(text,needle,diagnostic+needle)
     p.write_text(text,encoding='utf-8')
     p=src/'SentinelSlots.cs';p.write_text(once(p.read_text(),'MaxSlot = SentinelMeleeAnimation.MaxSlot','MaxSlot = SentinelRangedAnimation.MaxSlot'),encoding='utf-8')
     p=src/'UnitPlacement.cs';text=p.read_text();needle='        internal unsafe int SentinelAimBand(int unitId, int global)'

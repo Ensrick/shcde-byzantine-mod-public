@@ -63,6 +63,13 @@ File.WriteAllText(Path.Combine(root,"baseline_red.json"),JsonSerializer.Serializ
 // Invoke the real compiled plugin helper, never a copied selector implementation.
 var assembly=Assembly.LoadFrom(Path.GetFullPath(args[1]));var type=assembly.GetType("ByzantineUnits.SentinelRangedAnimation",true);
 var stateType=type.GetNestedType("State");var method=type.GetMethod("ArtSlot");var slots=assembly.GetType("ByzantineUnits.SentinelSlots",true);var pattern=slots.GetMethod("Pattern");
+var diagnostic=type.GetMethod("DiagnosticKey");var diagnosticKeys=new HashSet<string>();
+foreach(int slot in new[]{0,1895,28672,43008,49152,99327})foreach(int owner in new[]{4,5,6,8,11,106})foreach(bool ready in new[]{false,true}){
+    string key=(string)diagnostic.Invoke(null,new object[]{slot,owner,ready});
+    if(slot<28672)Require(key==null,"Legacy diagnostics should not create pose keys");
+    else diagnosticKeys.Add(key);
+}
+Require(diagnosticKeys.Count==7,"Diagnostic keys are not bounded to seven actions");
 int Pattern(int g)=>(int)pattern.Invoke(null,new object[]{g});
 int checks=0;var trace=new List<object>();
 int Call(ref object state,long tick,int global,int owner,int slot,int facing,int height,bool targetAlive=true,Func<int,bool> has=null){

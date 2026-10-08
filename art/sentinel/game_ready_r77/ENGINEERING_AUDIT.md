@@ -25,6 +25,11 @@ uses 64 poses over 320 completed simulation ticks, retaining live facing.
 Firing follows the protected native draw/release phase starts and leaves the
 projectile event at release update 45. Repeated renders and paused ticks cannot
 advance its pose.
+The inherited generic remap logger keyed each slot delta; dense banks would
+therefore create thousands of first-use lines. Sentinel now uses seven fixed
+action diagnostics, after successful sprite/material assignment. Their finite
+key set is checked against the actual compiled helper. Other unit logging and
+existing bounded missing-frame/conflict/error diagnostics remain unchanged.
 
 Candidate 1/2 compiled comparisons rejected changed generated save/static
 callback names caused by adding a method to UnitPlacement. Those assemblies and

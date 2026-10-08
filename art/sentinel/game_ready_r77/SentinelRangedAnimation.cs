@@ -29,6 +29,16 @@ namespace ByzantineUnits
                 has(first+464) && has(first+1015);
         }
 
+        /// <summary>Seven fixed one-time paint diagnostics; no per-pose keys.</summary>
+        public static string DiagnosticKey(int artSlot, int owner, bool ready)
+        {
+            if (artSlot < SentinelMeleeAnimation.First) return null;
+            if (artSlot < First) return "sentinel-r77:melee";
+            return owner==4 ? "sentinel-r77:draw" : owner==5 ? "sentinel-r77:aim" :
+                owner==6 ? "sentinel-r77:release" : ready ? "sentinel-r77:ready" :
+                owner==8 ? "sentinel-r77:alert-idle" : "sentinel-r77:relaxed-idle";
+        }
+
         public static int ArtSlot(ref State state, long tick, int global, int owner,
             int nativeSlot, int facing, int aimBand, bool hasLivingRangedTarget,
             int fallback, Func<int,bool> hasFrame)
