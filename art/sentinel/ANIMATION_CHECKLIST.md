@@ -84,3 +84,6 @@ R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dens
 
 
 2026-10-07 R75: R74 recovery rejected because the left foot lagged the turning hips. R75 complete level shot couples left-foot lift/placement/turn with pelvis after rear landing, pending author and uninstalled. R74 calm eight-second directional idle remains separate; historical source approvals retained.
+
+
+2026-10-08 R76: author requests successive shots from existing archery pose, superseding per-shot relaxed recovery. Complete level two-shot chain in four views pending author, uninstalled. Historical R27/R31 approvals retained; native combat-ready lifecycle/other heights and corrected in-game acceptance remain open.

@@ -273,3 +273,6 @@ Sentinel R74 preview lesson (2026-10-07): an eight-direction bank displayed sequ
 
 
 Sentinel R75 recovery lesson (2026-10-07): lift/support order can pass while a planted foot is left behind by pelvic rotation. Measure actual world hip and supporting-foot rotation/placement progress through the return, including the support transfer. R74 pelvis completed88.8% of its turn before left-foot rotation began. R75 couples front-foot lift/placement/turn and pelvic turn after rear landing; its sampled action guard preserves R74 as RED. Numerical coordination still requires complete multi-angle author motion review.
+
+
+Sentinel R76 chaining contract (2026-10-08): author superseded the per-shot step-back-to-relaxed approach. Keep the existing combat stance during successive shots; test recovery against the next retrieval pose, including all bone and bow/nock seams, planted actual soles, arrow release and a complete two-shot rendered sequence. A seamless source preview does not test native inter-shot waits or exit-to-movement/melee/death lifecycle. Historical source approvals and superseded proposals remain separately recorded.

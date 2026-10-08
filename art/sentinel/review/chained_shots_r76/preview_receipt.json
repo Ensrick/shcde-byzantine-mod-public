@@ -1,0 +1,43 @@
+{
+  "state": "complete_source_preview_pending_author",
+  "installed": false,
+  "author_review": "pending",
+  "two_native_shots_s": 6.45,
+  "ready_pose": "Reused R27 full-draw stance and pre-draw bow-arm hold",
+  "native_shot_s": 3.225,
+  "native_arrow_release_update": 45,
+  "shot_views": 4,
+  "new_draw_and_release": true,
+  "per_shot_relaxed_idle": false,
+  "outputs": [
+    {
+      "file": "two_chained_shots_40fps.gif",
+      "sha256": "f026b51b4397d66b4948e85564a446231411af593e177aed0e771990583a3746",
+      "duration_ms": 7450,
+      "decoded_frames": 252
+    },
+    {
+      "file": "shot_join_40fps.gif",
+      "sha256": "b576f26cb397f0cd173a6e55243a83f8d691190ff4b22307643b9662769e088c",
+      "duration_ms": 1200,
+      "decoded_frames": 48
+    }
+  ],
+  "render_audits": [
+    {
+      "block": "draw_level",
+      "frames": 228,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "evaluated_pose_error": 1.1324882507324219e-06
+    },
+    {
+      "block": "release_level",
+      "frames": 276,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "evaluated_pose_error": 1.1920928955078125e-06
+    }
+  ],
+  "remaining": "Other shooting heights and initial/final combat entry/exit; combat-ready native routing/full export, original-paced idle clock and exact-version live acceptance."
+}

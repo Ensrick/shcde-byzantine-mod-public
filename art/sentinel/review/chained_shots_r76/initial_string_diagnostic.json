@@ -1,0 +1,9 @@
+{
+  "initial_guard_m": 1e-07,
+  "observed_braced_residual_m": 4.470419874280651e-07,
+  "result": "rejected by initial diagnostic",
+  "existing_production_guard_m": 1e-06,
+  "existing_source": "art/sentinel/review/recurve_unwind_r29/bow.py:33 and finish.py:18",
+  "cause": "The protected solver treats braced length errors under1e-6 as beta0; float32 world transport produces sub-micron residuals. Initial probe was stricter than that original gate.",
+  "production_solver_modified": false
+}

@@ -1094,7 +1094,7 @@
     "action": "Sentinel_Rear_Foot_Bow_R27",
     "work_commit": "3140c76"
   },
-  "next_review": "R75 complete level shot: left foot lift/placement/rotation follows pelvic turn after rear landing. Author verdict pending; R74 recovery rejected. Calm idle still pending its own verdict.",
+  "next_review": "R76 two successive shots from existing archery stance, with no per-shot step-out/relaxed reset. Author verdict pending, uninstalled. R75 approach superseded; other heights/native lifecycle still need integration.",
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
     "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
@@ -1620,7 +1620,7 @@
     ],
     "scope": "One axe-swing family; two unit-specific deaths, melee and arrow. Fire death is shared. No stab or ladder fall in this unit review queue. Bloodless disease-death attribution unconfirmed."
   },
-  "active_candidate_preview": "D:/CodexArtReviews/sentinel_hip_foot_recovery_r75/shot_complete_40fps.gif",
+  "active_candidate_preview": "D:/CodexArtReviews/sentinel_chained_shots_r76/two_chained_shots_40fps.gif",
   "author_work_state": {
     "date": "2026-10-05",
     "status": "resumed_by_claude_r51_proposed",
@@ -2264,12 +2264,21 @@
     "author_words": "The lazy left foot twists before setting the foot in the right position, it has to move with the hips"
   },
   "hip_foot_recovery_r75": {
-    "state": "complete_source_preview_pending_author",
+    "state": "superseded_per_shot_relaxed_recovery",
     "installed": false,
-    "author_review": "pending",
+    "author_review": "Superseded by author: chain from existing archery pose; no per-shot step-in/out",
     "incident": "review/hip_foot_recovery_r75/incident.json",
     "preview": "D:/CodexArtReviews/sentinel_hip_foot_recovery_r75/shot_complete_40fps.gif",
     "foot_preview": "D:/CodexArtReviews/sentinel_hip_foot_recovery_r75/return_feet_40fps.gif",
     "checks": "review/hip_foot_recovery_r75/regression.json"
+  },
+  "chained_shots_r76": {
+    "state": "complete_source_preview_pending_author",
+    "installed": false,
+    "author_review": "pending",
+    "review": "review/chained_shots_r76/README.md",
+    "preview": "D:/CodexArtReviews/sentinel_chained_shots_r76/two_chained_shots_40fps.gif",
+    "join_preview": "D:/CodexArtReviews/sentinel_chained_shots_r76/shot_join_40fps.gif",
+    "checks": "review/chained_shots_r76/regression.json"
   }
 }

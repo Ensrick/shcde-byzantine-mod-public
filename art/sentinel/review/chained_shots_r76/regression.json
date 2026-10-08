@@ -1,0 +1,26 @@
+{
+  "baseline_red": {
+    "r75_post_release_foot_travel_m": 0.6333457282952767,
+    "meets_new_no_per_shot_step_contract": false,
+    "note": "Author superseded per-shot relaxed recovery; R75 numerical passes never constituted approval."
+  },
+  "candidate": {
+    "native_poses": 126,
+    "feet_drift_m": 0.0,
+    "minimum_actual_boot_sole_z_m": 0.00015913881361484528,
+    "both_feet_planted_every_sample": true,
+    "arm_body_crossings": 0,
+    "loaded_arrow_samples": 76,
+    "palm_to_shaft_m": 1.3677174049515175e-05,
+    "bow_pass_to_shaft_m": 0.0001417232113016231,
+    "fixed_string_max_length_error_m": 4.470419874280651e-07,
+    "shot_to_reload_bone_seam_error": 2.980232238769531e-07,
+    "shot_to_reload_bow_nock_seam_error": 2.384185791015625e-07,
+    "original_digit_controls": 40,
+    "digit_error": 1.7285346984863281e-06,
+    "original_aim_release_upper_local_error": 5.611218512058258e-07,
+    "native_arrow_release_update": 45,
+    "installed": false
+  },
+  "limits": "Complete combat-ready level chain only, four rendered views, sampled equipped contacts/boot geometry. Not continuous collision, dynamic balance, other shot heights, actual runtime shot-state chaining or author acceptance. Self-audit by Sol."
+}
