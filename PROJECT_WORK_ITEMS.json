@@ -405,7 +405,7 @@
           "title": "Bow/lance/stealth and horse supplies",
           "status": "open",
           "required": true,
-          "evidence": "Mixed combat role retained; Rouncey/cheaper horse rule unsettled.",
+          "evidence": "Mixed combat role retained; Rouncey/cheaper horse rule unsettled. Author 2026-10-07 requests shared mounted hybrid behavior with Mameluk: explicit reachable attacks and nearby automatic acquisition prefer melee; inaccessible targets and ordinary travel use bows. Contract, proposed reachability/stance/order safeguards and prototype acceptance matrix: docs/design/MOUNTED_HYBRID_COMBAT.md. Gameplay implementation unverified; transition art paused.",
           "acceptance": "Accept bow cadence, durable melee/speed/stealth; record chosen supplies without implementing an undecided Stable."
         },
         {
@@ -1609,7 +1609,7 @@
           "title": "Runtime/economy delivery",
           "status": "open",
           "required": true,
-          "evidence": "DESIGN leaves its costs/stats outside current Byzantine roster.",
+          "evidence": "DESIGN leaves its costs/stats outside current Byzantine roster. Author 2026-10-07 explicitly requests the same melee-priority automatic hybrid controller as Border Rider, with independent heavier-melee balance. See docs/design/MOUNTED_HYBRID_COMBAT.md. Design recorded only; native route/prototype/install/live acceptance remain open.",
           "acceptance": "Record selected role/cost/horse rules and deliver native recruit/attack/save/live acceptance when scheduled."
         }
       ]

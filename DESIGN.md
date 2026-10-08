@@ -1168,3 +1168,21 @@ Author corrected R30 high LH grip, excessive axial slide and high tool start/ext
 
 
 Sentinel author correction 2026-10-07: idle should not hyperventilate; step back into idle naturally without sweeping the legs. R73 preview rejected, prior approvals remain separate.
+
+
+## Mounted hybrid cavalry behavior - author, 2026-10-07
+
+Border Rider and Mameluk share melee-priority automatic lance/bow behavior.
+Author: "When given an attack order on something they CAN hit in melee, they
+melee it. If it's an enemy on a wall, they shoot it. If it's a structure like
+a farm, they melee it." Defensive/aggressive acquisition prefers reachable
+melee. While moving, shoot until a reachable enemy enters the melee-engagement
+radius. "They prioritize melee when possible, and shoot just as a passive
+reflex." Author: "We should design this now, and use it for the Mameluk too."
+No manual weapon toggle is required. Border Rider keeps the requested slower
+bow cadence and Camel Lancer-like melee; Mameluk emphasizes heavy melee.
+Bow-stowing animation is not requested; spear draw starts with bow already
+cased and rolls over the shoulder into the right hand. Pause further transition
+art while the gameplay design is established. Confirmed rules and explicitly
+proposed safeguards/implementation gates: docs/design/MOUNTED_HYBRID_COMBAT.md.
+This records requirements, not implementation, installation or game approval.
