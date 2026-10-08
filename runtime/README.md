@@ -1,7 +1,7 @@
 # Runtime: the plugins, how they fit, how to build and install
 
 Every folder under `runtime/` is one BepInEx 5 plugin, a shared library or a prototype. All target
-.NET Framework 4.8.1 against the installed game and Rawra's SHCDE Script Extender 2.12.0; the
+.NET Framework 4.8.1 against the installed game and Rawra's official SHCDE Script Extender (2.14.0 since 2026-10-08); the
 offline checks are .NET 9 console apps whose PASS lines the installers parse. Written 2026-10-04
 from the audit; versions below are what the receipts said on that date. The receipts
 (`<plugin>/installed.json`) are the truth, this table is a summary: when they disagree, fix the
@@ -16,6 +16,7 @@ table.
 | hoplite-balance | ByzantineHopliteBalance: Hoplite HP, melee, arrow resistance, movement | 0.3.0 (uncommitted bump on 2026-10-03) | 2026-10-03 11:14 | live | Codex | Script Extender; binds private members of ByzantineUnits by name | install.ps1, installed.json |
 | roster-balance | ByzantineRosterBalance: roster-wide stats | 0.1.1 | 0.1.1, 2026-10-02 17:03 | live | Codex | Script Extender, shared/ | installed.json (folder untracked on 2026-10-03) |
 | combat-audio | contact sounds | 0.1.1 | 0.1.1, 2026-10-03 21:42 | live | Codex | ByzantineUnits | installed.json |
+| sdk | ByzantineSdk: GameRecruitmentAPI, GameBarracksVariantAPI, GameMapperAPI, GameSimulationAPI, GameBuildingUIAPI on the official SE (formerly inside a private SE fork) | 1.0.0 | 1.0.0, 2026-10-08 07:46 (runtime/abi/receipts/20261008-074651.json) | installed; live acceptance pending | Claude (SE 2.14 incident) | Script Extender 2.14+; used by the Garrison and Naval | build_from_commit.py (reproducible), tools/abi/install_abi_migration.py and rollback_abi_migration.py; PORTING.md, CHANGELOG.md |
 | economy | ByzantineArmorerUI and the lamellar ledger | 0.2.3 in source (0.2.2 was reported live) | no receipt in the folder | verify | Codex | Script Extender | see the folder's README |
 | shared | ExactUnitStatsRuntime and helpers compiled into the balance plugins | n/a | n/a | library | Codex | | |
 | stats, vanguard, fire-siphoner-flame, ai, balance | prototypes and candidates (stats tables, the Vanguard live-slice probe, the flame test, AI, the old Vanguard balance) | none | balance: the loose ByzantineVanguardBalance.dll and ByzantineVanguardLiveSliceProbe.dll (2026-09-27) still sit in the game's plugins root | compile-only or legacy | Codex / Claude | | the legacy DLLs have no receipt and no rollback script (audit item) |
@@ -39,7 +40,7 @@ prototype StrongholdStaticPreview (stronghold-static-preview, not yet in git).
 ## Prerequisites
 
 - Windows 11, Stronghold Crusader: Definitive Edition (Unity 2021.3), BepInEx 5.4.23, SHCDE Script
-  Extender 2.12.0 (the installed copy is a local fork build; see the audit).
+  Extender 2.14.0, the official bundle (until 2026-10-08 a local fork build; see docs/incidents/).
 - .NET SDK 9.0.x (`dotnet build -c Release`), with the game's managed assemblies and BepInEx core
   as reference paths (each .csproj takes the game folder as an MSBuild property).
 - Python 3.13 with Pillow and numpy (run as `py -3`), tar.exe (ships with Windows), PowerShell 7.
@@ -62,3 +63,8 @@ prototype StrongholdStaticPreview (stronghold-static-preview, not yet in git).
 - Several plugins were installed from the working tree, not from a commit, so their receipts cannot
   rebuild the installed DLL.
 - The two legacy Vanguard DLLs in the game's plugins root have no receipt or rollback script.
+- SE 2.14 binary migration (2026-10-08, docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md): the installed
+  ByzantinePreview 0.1.8.1, ArmorerUI 0.2.4.1, HospitallerTest 0.1.3.1, Vanguard probe 0.1.0.1,
+  Garrison 0.5.4.1 and Naval 0.2.1.1 are tools/abi/AbiMigrate rebinds of the previously installed
+  bytes (receipts in runtime/abi/receipts/). Their sources still target the 2.12 fork until each owner
+  ports them (ISSUES.md D-ABI-01). Run AbiCheck after every install (tools/abi/README.md).

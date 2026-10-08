@@ -27,6 +27,34 @@ and prove the candidate activates on it. If the latest supported release breaks
 our integration, fix/review the integration rather than concealing an outdated
 dependency or claiming the update itself repaired gameplay.
 
+## Compatibility gate (mandatory since the 2026-10-08 incident)
+
+On 2026-10-08 the official SE 2.14.0 bundle was installed because it was current;
+seven installed plugins no longer linked against it and the author's units went
+stock in game ([incident record](docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md)).
+From now on:
+
+1. **Never install a dependency the installed plugins do not link against.**
+   `update_script_extender.ps1` runs `tools/abi/check_candidate_se.py` after
+   staging the official bundle and before touching the game: every installed
+   plugin is resolved against the candidate SE (types, fields with their types,
+   methods with their signatures), native sites are checked for new collisions
+   with the candidate's hooks, and the ByzantineSdk contracts are checked. A
+   failure stops the update with no game file changed.
+2. **The update and the plugin fixes it needs are one transaction.** Migrate or
+   rebuild every plugin the gate names (`tools/abi/AbiMigrate` for installed
+   binaries, the owner's source build otherwise), stage them as a bundle and
+   pass `-DependentBundle`; the gate checks them in place of the files they
+   replace and the updater installs them with the SE (a failure restores the
+   previous SE). Do not hand the game back between the two.
+3. **Before telling the author to launch,** run
+   `dotnet tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll --game <game> --native`
+   and record the PASS line; any BROKEN plugin is a blocker, not a note.
+4. **Our own APIs live in our assemblies** (runtime/sdk), never inside a
+   modified Script Extender build: an official release silently deletes them.
+
+See [tools/abi/README.md](tools/abi/README.md) for every tool and command.
+
 ## Implemented Script Extender gate
 
 ```powershell
@@ -66,6 +94,8 @@ next runtime deployment; their existing pipelines are not claimed retrofitted.
    dependency receipt; historical mod-build receipts stay immutable.
 4. Re-run currency, rebuild dependent candidates against these exact inputs,
    and run ABI/identity/startup/coexistence tests. Discard stale staging plans.
+   The compatibility gate above enforces the ABI and native-coexistence part
+   before the swap; the dependent rebuilds go in with the SE (`-DependentBundle`).
 5. On the author's next launch, collect actual startup/capability evidence.
    Installation/current version alone does not establish working features.
 
