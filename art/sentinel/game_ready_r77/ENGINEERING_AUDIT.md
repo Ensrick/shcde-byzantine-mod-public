@@ -1,0 +1,61 @@
+# R77 integration audit (self-audit: Sol)
+
+The author approved R76 and requested installation on 2026-10-08. The earlier
+reported firing reset, fast idle and front-only idle remain an OPEN live issue.
+The preserved R73 incident and baseline evidence identify source/export/routing
+defects; this document does not retrospectively certify the failed installation.
+R75 step-out is superseded. Review/build/export/install/game acceptance are
+separate stages.
+
+Production path: the original SetBodySprite hook is forwarded once, then the
+existing exact live tag is read. SentinelSlots and the approved R72 melee route
+remain; R77 adds only a managed art selector. The existing held-image refresh
+calls the same selector, so unchanged native images do not stop its clock or
+lose facing. Binding state is private to the renderer/live global identity;
+load/disposal clears bindings. Ghosts bypass live state; cheers reset it.
+Unchanged non-Sentinel branches and their compiled methods must compare equal.
+
+The original locked SentinelAimBand target reader now also reports whether its
+native target is alive, checking the exact live unit, global ID and Archer
+carrier. There are no new native writes or detours. A stationary native idle can
+hold ready only after a routed shot with this target flag. Movement, melee,
+death, unrelated owner/slot, global identity change and clock rewind invalidate
+ready. Missing assets return the original complete legacy route. Ordinary idle
+uses 64 poses over 320 completed simulation ticks, retaining live facing.
+Firing follows the protected native draw/release phase starts and leaves the
+projectile event at release update 45. Repeated renders and paused ticks cannot
+advance its pose.
+
+Candidate 1/2 compiled comparisons rejected changed generated save/static
+callback names caused by adding a method to UnitPlacement. Those assemblies and
+failure logs are preserved externally and never installed. The correction reuses
+the existing locked reader with an out flag, preserving all unrelated callback
+identities. New compiler constant blobs are permitted only when referenced by
+the new selector initializer and exactly equal the two documented native phase
+arrays. All original static data bytes remain compared. Candidate 3 passes
+130,200 calls against the actual compiled plugin plus preservation of 829
+unrelated methods. These checks do not execute Unity/native hooks.
+
+Export uses the approved source recipe, original equipment, production 64 Cycles
+samples, every height/pattern/facing and actual body/mask/shadow finishing.
+Geometry reuse omits only a redundant pre-render pose pass for later patterns;
+beauty/mask passes still evaluate and verify the actual protected pose. Shadow
+reuse is content-addressed by every projected vertex/triangle and raster setting.
+Every finished crop/mask/pivot must round-trip through the production atlas.
+All R70 installed and R72 staged legacy pages/rows retain exact bytes/metadata.
+Original fingers, planted soles, arm/body contacts, arrow placement/string length
+and ready-to-next-draw joins are checked at all dense shot poses; self-audits are
+sampled checks, not continuous anatomy or proof of live behavior.
+
+Deployment uses a committed scoped delta over the actual latest installed source
+snapshot. Complete staged and installed production checks, exact manifest/frame
+hashes, other units/plugins/configuration and a rollback backup are mandatory.
+Reject concurrent receipt/DLL/atlas changes or a running game; do not terminate
+or launch the game. Preserve walking at crossbowman speed, 85% scale, axe kills,
+placeholder dig/fill, withdrawn custom attack audio and unrelated unit fixes.
+
+Author checks still required on the exact installed version: successive shots at
+level/high/low targets without a relaxed reset, natural arrow/bow behavior,
+inter-shot ready hold, direction changes, eight-second alert/relaxed idle, exit
+to walking/melee/death, seven shields/eight colors, both faster axe swings and
+save/load/ordinary carrier isolation. Keep whole-unit and issue acceptance OPEN.

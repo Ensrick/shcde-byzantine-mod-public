@@ -6,7 +6,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def once(text,old,new):
     assert text.count(old)==1,(old,text.count(old));return text.replace(old,new)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--baseline',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--old-version',required=True);ap.add_argument('--version',required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--baseline',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--old-version',required=True);ap.add_argument('--version',required=True);ap.add_argument('--repo',type=Path,default=REPO);a=ap.parse_args()
     assert not a.out.exists(),'Use a fresh isolated build'
     shutil.copytree(a.baseline,a.out,ignore=shutil.ignore_patterns('bin','obj'))
     src=a.out/'runtime/units/src';p=src/'UnitSprites.cs';text=p.read_text(encoding='utf-8')
@@ -16,8 +16,12 @@ def main():
     text=once(text,needle,needle+'''
                 artSlot = SentinelRangedAnimation.ArtSlot(ref binding.SentinelRanged,
                     Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
-                    facing, route.SentinelAimBand(binding.UnitId, global),
-                    route.HasSentinelRangedTarget(binding.UnitId, global), artSlot, art.HasFrameAt);''')
+                    facing, sentinelAimBand, sentinelHasTarget, artSlot, art.HasFrameAt);''')
+    needle='''                artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
+                    route.SentinelAimBand(binding.UnitId, global), global, false, art.HasFrameAt);'''
+    text=once(text,needle,'''                int sentinelAimBand = route.SentinelAimBand(binding.UnitId, global, out bool sentinelHasTarget);
+                artSlot = SentinelSlots.ArtSlot(binding.Image - 1, artSlot, owner,
+                    sentinelAimBand, global, false, art.HasFrameAt);''')
     needle='''                        artSlot = SentinelMeleeAnimation.ArtSlot(ref binding.SentinelMelee,
                             Interlocked.Read(ref simulationTick), global, aiState, slot,
                             facing, artSlot, art.HasFrameAt);'''
@@ -26,33 +30,35 @@ def main():
                         if (cheer) binding.SentinelRanged = default;
                         else artSlot = SentinelRangedAnimation.ArtSlot(ref binding.SentinelRanged,
                             Interlocked.Read(ref simulationTick), global, aiState, slot,
-                            facing, route.SentinelAimBand(binding.UnitId, global),
-                            route.HasSentinelRangedTarget(binding.UnitId, global), artSlot, art.HasFrameAt);
+                            facing, sentinelAimBand, sentinelHasTarget, artSlot, art.HasFrameAt);
                     }''')
+    needle='''                    artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
+                        ghost || binding == null ? 0 : route.SentinelAimBand(binding.UnitId, global),
+                        global, ghost, art.HasFrameAt);'''
+    text=once(text,needle,'''                    bool sentinelHasTarget = false;
+                    int sentinelAimBand = ghost || binding == null ? 0 :
+                        route.SentinelAimBand(binding.UnitId, global, out sentinelHasTarget);
+                    artSlot = SentinelSlots.ArtSlot(slot, artSlot, aiState,
+                        sentinelAimBand, global, ghost, art.HasFrameAt);''')
     text=once(text,'internal SentinelMeleeAnimation.State SentinelMelee;','internal SentinelMeleeAnimation.State SentinelMelee;\n            internal SentinelRangedAnimation.State SentinelRanged;')
     p.write_text(text,encoding='utf-8')
     p=src/'SentinelSlots.cs';p.write_text(once(p.read_text(),'MaxSlot = SentinelMeleeAnimation.MaxSlot','MaxSlot = SentinelRangedAnimation.MaxSlot'),encoding='utf-8')
     p=src/'UnitPlacement.cs';text=p.read_text();needle='        internal unsafe int SentinelAimBand(int unitId, int global)'
-    method='''        internal unsafe bool HasSentinelRangedTarget(int unitId, int global)
-        {
-            lock (engineLock)
-            {
-                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
-                    unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||
-                    !identities.TryGet(global, out UnitVariant variant) || variant.Key != "byzantine:sentinel" ||
-                    (int)unit->r_UnitChimp != variant.Chimp) return false;
-                int targetId = unit->r_RangedAttackTargetUnitId;
-                return targetId > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(targetId, out GameUnit* target) &&
-                    target != null && target->r_AliveState == AliveState.IsAlive;
-            }
-        }
-
-'''
-    text=once(text,needle,method+needle);p.write_text(text,encoding='utf-8')
+    start=text.index(needle);end=text.index('        /// <summary>Read only the exact Fire Siphoner',start)
+    reader=text[start:end]
+    reader=once(reader,needle,needle[:-1]+', out bool livingTarget)')
+    reader=once(reader,'            lock (engineLock)','            livingTarget = false;\n            lock (engineLock)')
+    reader=once(reader,'unit->r_GlobalId != (uint)global ||','unit->r_GlobalId != (uint)global || unit->r_AliveState != AliveState.IsAlive ||')
+    reader=once(reader,'                    int difference =','                    livingTarget = true;\n                    int difference =')
+    # Reuse the existing locked target read with an out flag. Adding a method
+    # changed compiler-generated static/save callback names in earlier candidates;
+    # this leaves all unrelated method identities and bodies byte-equivalent.
+    text=text[:start]+reader+text[end:]
+    p.write_text(text,encoding='utf-8')
     shutil.copy2(HERE/'SentinelRangedAnimation.cs',src/'SentinelRangedAnimation.cs')
     # Approved R72 private melee source, not any concurrent shared working edit.
     import subprocess
-    data=subprocess.check_output(['git','show','7d0896b257dcb2732712cdcff0e264d9aff8aa68:runtime/units/src/SentinelMeleeAnimation.cs'],cwd=REPO)
+    data=subprocess.check_output(['git','show','7d0896b257dcb2732712cdcff0e264d9aff8aa68:runtime/units/src/SentinelMeleeAnimation.cs'],cwd=a.repo)
     (src/'SentinelMeleeAnimation.cs').write_bytes(data)
     units=a.out/'runtime/units'
     for rel in ('src/UnitsPlugin.cs','ByzantineUnits.csproj','info.json'):

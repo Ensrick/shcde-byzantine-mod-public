@@ -9,6 +9,9 @@ scope={'__file__':str(source),'__name__':'r77_recipe'}
 exec(compile(source.read_text(),str(source),'exec'),scope)
 code=scope['code']
 code=code.replace(";cfg['render']['samples']=16", ";cfg['render']['samples']=64")
+old='        approved.pose(p,alt);s.tt.rotation_euler.z=math.radians((3-facing)*45)\n        bpy.context.view_layer.update()\n        if reuse:'
+new='        if not reuse:\n            approved.pose(p,alt);s.tt.rotation_euler.z=math.radians((3-facing)*45)\n            bpy.context.view_layer.update()\n        if reuse:'
+code=code.replace("exec(compile(code,str(base),'exec'),m.__dict__)",f"assert code.count({old!r})==1\ncode=code.replace({old!r},{new!r})\nexec(compile(code,str(base),'exec'),m.__dict__)")
 code=code.replace("if not self.shot:return super().pose(p,alt)",'''if not self.shot:
             if (p,alt) not in self.cache:
                 saved=self.cache;self.cache={};self.shown_key=None

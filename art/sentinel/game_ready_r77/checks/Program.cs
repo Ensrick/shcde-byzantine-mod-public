@@ -11,20 +11,28 @@ var resolver=new DefaultAssemblyResolver();
 foreach(string dir in new[]{"BepInEx/core","BepInEx/plugins/000shcdese","Stronghold Crusader Definitive Edition_Data/Managed"})resolver.AddSearchDirectory(Path.Combine(args[2],dir));
 using var before=ModuleDefinition.ReadModule(args[0],new ReaderParameters{AssemblyResolver=resolver});
 using var after=ModuleDefinition.ReadModule(args[1],new ReaderParameters{AssemblyResolver=resolver});
+var oldStaticData=before.Types.Single(t=>t.Name=="<PrivateImplementationDetails>").Fields.Select(f=>f.Name).ToHashSet();
+var selectorInitializer=after.Types.Single(t=>t.FullName=="ByzantineUnits.SentinelRangedAnimation").Methods.Single(m=>m.Name==".cctor");
+var newSelectorData=selectorInitializer.Body.Instructions.Select(i=>i.Operand).OfType<FieldReference>()
+    .Where(f=>f.DeclaringType.Name=="<PrivateImplementationDetails>"&&!oldStaticData.Contains(f.Name)).Select(f=>f.Name).ToHashSet();
+var expectedData=new[]{new[]{0,12,21,27,33,39,45,51},new[]{0,3,9,18,30,45,48,51}}.Select(a=>Convert.ToHexString(a.SelectMany(BitConverter.GetBytes).ToArray())).ToHashSet();
+foreach(var f in after.Types.Single(t=>t.Name=="<PrivateImplementationDetails>").Fields.Where(f=>newSelectorData.Contains(f.Name)))
+    Require(expectedData.Contains(Convert.ToHexString(f.InitialValue)),"Unexpected selector static data");
 IEnumerable<TypeDefinition> Types(IEnumerable<TypeDefinition> ts)=>ts.SelectMany(t=>new[]{t}.Concat(Types(t.NestedTypes)));
 bool Owned(string n)=>n.StartsWith("ByzantineUnits.SentinelRangedAnimation",StringComparison.Ordinal)||n.StartsWith("ByzantineUnits.SentinelMeleeAnimation",StringComparison.Ordinal);
 string Norm(object v)=>(v?.ToString()??"null").Replace(oldVersion,"RELEASE_VERSION").Replace(newVersion,"RELEASE_VERSION");
 bool FieldAllowed(FieldDefinition f)=>(f.DeclaringType.FullName=="ByzantineUnits.SentinelSlots"&&f.Name=="MaxSlot")||
-    (f.DeclaringType.FullName=="ByzantineUnits.UnitSprites/Binding"&&f.Name=="SentinelRanged");
+    (f.DeclaringType.FullName=="ByzantineUnits.UnitSprites/Binding"&&f.Name=="SentinelRanged")||
+    (f.DeclaringType.Name=="<PrivateImplementationDetails>"&&newSelectorData.Contains(f.Name));
 bool MethodAllowed(MethodDefinition m)=>(m.DeclaringType.FullName=="ByzantineUnits.UnitVariant"&&m.Name=="get_MaxArtSlot")||
     (m.DeclaringType.FullName=="ByzantineUnits.UnitSprites"&&(m.Name=="RemapChanged"||m.Name=="SetBodySpriteHook"))||
-    (m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement"&&m.Name=="HasSentinelRangedTarget");
+    (m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement"&&m.Name=="SentinelAimBand");
 string Method(MethodDefinition m)=>m.Attributes+"|"+m.ImplAttributes+"|"+(!m.HasBody?"no-body":m.Body.InitLocals+"|"+
  string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+string.Join("\n",m.Body.Instructions.Select(i=>i.OpCode.Code+":"+Norm(i.Operand)))+"|"+
  string.Join("\n",m.Body.ExceptionHandlers.Select(e=>e.HandlerType+":"+e.CatchType+":"+e.TryStart?.Offset+":"+e.TryEnd?.Offset+":"+e.HandlerStart?.Offset+":"+e.HandlerEnd?.Offset+":"+e.FilterStart?.Offset)));
 string Attr(CustomAttribute a)=>a.AttributeType.FullName+":"+string.Join(",",a.ConstructorArguments.Select(v=>Norm(v.Value)));
 string Layout(TypeDefinition t)=>t.Attributes+"|"+t.BaseType+"|"+t.PackingSize+"|"+t.ClassSize+"|"+string.Join(",",t.Interfaces.Select(i=>i.InterfaceType.FullName))+"|"+
- string.Join("\n",t.Fields.Where(f=>!FieldAllowed(f)).Select(f=>f.FullName+":"+f.Attributes+":"+f.Offset+":"+Norm(f.Constant)))+"|"+
+ string.Join("\n",t.Fields.Where(f=>!FieldAllowed(f)).Select(f=>f.FullName+":"+f.Attributes+":"+f.Offset+":"+Norm(f.Constant)+":"+Convert.ToHexString(f.InitialValue)))+"|"+
  string.Join("\n",t.CustomAttributes.Select(Attr))+"|"+string.Join("\n",t.Properties.Select(p=>p.FullName+":"+p.Attributes+":"+p.GetMethod+":"+p.SetMethod))+"|"+
  string.Join("\n",t.Events.Select(e=>e.FullName+":"+e.Attributes+":"+e.AddMethod+":"+e.RemoveMethod));
 var bt=Types(before.Types).Where(t=>!Owned(t.FullName)).ToDictionary(t=>t.FullName);
@@ -34,7 +42,7 @@ foreach(var pair in bt){
     var other=at[pair.Key];Require(Layout(pair.Value)==Layout(other),"Unrelated layout "+pair.Key);
     var bm=pair.Value.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>m.FullName,Method);
     var am=other.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>m.FullName,Method);
-    Require(bm.Keys.Order().SequenceEqual(am.Keys.Order()),"Unrelated members "+pair.Key);
+    Require(bm.Keys.Order().SequenceEqual(am.Keys.Order()),"Unrelated members "+pair.Key+" removed: "+string.Join(";",bm.Keys.Except(am.Keys))+" added: "+string.Join(";",am.Keys.Except(bm.Keys)));
     foreach(var p in bm){Require(p.Value==am[p.Key],"Unrelated method "+p.Key);preserved++;}
 }
 Require(before.AssemblyReferences.Select(r=>r.FullName).Order().SequenceEqual(after.AssemblyReferences.Select(r=>r.FullName).Order()),"Assembly references changed");
@@ -43,9 +51,9 @@ var sprites=at["ByzantineUnits.UnitSprites"];
 foreach(var name in new[]{"RemapChanged","SetBodySpriteHook"}){
     var m=sprites.Methods.Single(m=>m.Name==name);
     Require(m.Body.Instructions.Count(i=>i.Operand?.ToString().Contains("SentinelRangedAnimation::ArtSlot")==true)==1,"Production route absent "+name);
-    Require(m.Body.Instructions.Count(i=>i.Operand?.ToString().Contains("UnitPlacement::HasSentinelRangedTarget")==true)==1,"Target guard absent "+name);
+    Require(m.Body.Instructions.Count(i=>i.Operand?.ToString().Contains("UnitPlacement::SentinelAimBand")==true)==1,"Single locked target read absent "+name);
 }
-var target=at["ByzantineUnits.UnitPlacement"].Methods.Single(m=>m.Name=="HasSentinelRangedTarget");
+var target=at["ByzantineUnits.UnitPlacement"].Methods.Single(m=>m.Name=="SentinelAimBand");
 Require(!target.Body.Instructions.Any(i=>new[]{"Stfld","Stsfld","Stobj","Cpobj","Stind_I","Stind_I4","Stind_I8"}.Contains(i.OpCode.Code.ToString())),"Native write in target reader");
 Require(target.Body.Instructions.Any(i=>i.Operand?.ToString().Contains("r_RangedAttackTargetUnitId")==true),"Native target not read");
 Require(target.Body.Instructions.Any(i=>i.Operand?.ToString().Contains("byzantine:sentinel")==true),"Exact identity guard absent");

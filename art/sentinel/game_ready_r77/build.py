@@ -1,0 +1,37 @@
+"""Build a committed narrow delta over the exact installed source snapshot."""
+import argparse,hashlib,json,subprocess,sys,tarfile,time
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;REPO=HERE.parents[2]
+ROOT=Path('D:/CodexArtReviews/sentinel_game_ready_r77')
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def run(cmd,log,cwd=REPO):
+    with log.open('w') as out:p=subprocess.run([str(x) for x in cmd],cwd=cwd,stdout=out,stderr=subprocess.STDOUT)
+    assert p.returncode==0,(log.name,log.read_text(errors='replace')[-3500:])
+    return log.read_text(errors='replace')
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--commit',required=True);args=ap.parse_args()
+    commit=subprocess.check_output(['git','rev-parse',args.commit],cwd=REPO,text=True).strip()
+    before=read(REPO/'runtime/units/installed.json');snapshot=read(ROOT/'installed_preserved/receipt.json')
+    assert sha(REPO/'runtime/units/installed.json')==snapshot['receipt_sha256'],'Installed source changed; collect/re-audit latest baseline'
+    game=Path(before['game']);plugin=game/'BepInEx/plugins/ByzantineUnits'
+    for r in snapshot['files']:assert sha(plugin/r['path'])==r['sha256'],r['path']
+    old=before['version'];v=[int(n) for n in old.split('.')];v[-1]+=1;version='.'.join(str(n) for n in v)
+    build=ROOT/('build_final_'+commit[:10]);assert not build.exists(),'Preserve previous build';build.mkdir()
+    archive=build/'delta.tar'
+    run(['git','archive','--format=tar','-o',archive,commit,'--','art/sentinel/game_ready_r77'],build/'archive.log')
+    delta=build/'delta';delta.mkdir()
+    with tarfile.open(archive) as tar:
+        for member in tar.getmembers():assert (delta/member.name).resolve().is_relative_to(delta.resolve())
+        tar.extractall(delta,filter='data')
+    owned=delta/'art/sentinel/game_ready_r77';source=build/'src';baseline=Path(before['buildFolder'])
+    run([sys.executable,owned/'prepare_integration.py','--baseline',baseline,'--out',source,'--old-version',old,'--version',version,'--repo',REPO],build/'prepare.log')
+    units=source/'runtime/units'
+    for name,project in [('runtime',units/'ByzantineUnits.csproj'),('production_checks',units/'checks/UnitsChecks.csproj'),('compiled_checks',owned/'checks/Checks.csproj')]:
+        output=run(['dotnet','build',project,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={game}'],build/(name+'_build.log'))
+        assert '0 Warning(s)' in output and '0 Error(s)' in output,name
+    dll=units/'bin/Release/net481/ByzantineUnits.dll';checker=owned/'checks/bin/Release/net9.0/Checks.dll'
+    run(['dotnet',checker,plugin/'ByzantineUnits.dll',dll,game,old,version,build/'checks'],build/'compiled_checks.log')
+    plan={'schema':'sentinel_r77_build/1','source_commit':commit,'baseline_version':old,'version':version,'baseline_receipt_sha256':snapshot['receipt_sha256'],'baseline_dll_sha256':sha(plugin/'ByzantineUnits.dll'),'baseline_atlas_sha256':sha(plugin/'units/Sentinel/body_archer/manifest.json'),'build_folder':str(source),'units':str(units),'dll':str(dll),'dll_sha256':sha(dll),'info':str(units/'info.json'),'info_sha256':sha(units/'info.json'),'production_checks':str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),'compiled_checks':read(build/'checks/checks.json'),'built_from':'Committed R77 Sentinel cosmetic delta and approved R72 melee over exact installed '+old+' source snapshot; unrelated Fire Siphoner/Garrison/gameplay/audio preserved','game_started':False,'author_game_acceptance':'pending','created_epoch':time.time()}
+    (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n');print(json.dumps({k:plan[k] for k in ('source_commit','baseline_version','version','dll_sha256')}))
+if __name__=='__main__':main()
