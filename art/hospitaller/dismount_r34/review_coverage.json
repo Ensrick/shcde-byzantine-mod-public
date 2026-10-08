@@ -1,0 +1,76 @@
+{
+  "state": "PROPOSED; separate dismount author verdict pending",
+  "candidate_sha256": "0a5c1e9e0c346ddacf88301e36a9276651da711fb753ef36934eaddd84d64c26",
+  "approved_mount_sha256": "a156275612588e9cbfc9fae68f7bca513c897df565ec240e9acce44cc89b2fcf",
+  "inspection": "Agent opened all 32 decoded pages from the actual final GIFs; not an independent or author review",
+  "frames_per_view": 144,
+  "fps": 24,
+  "views": [
+    "front_left",
+    "left",
+    "back_left",
+    "right"
+  ],
+  "inspected_panels": 576,
+  "opened_pages": [
+    "Crusader_Dismount_R34_page_01.png",
+    "Crusader_Dismount_R34_page_02.png",
+    "Crusader_Dismount_R34_page_03.png",
+    "Crusader_Dismount_R34_page_04.png",
+    "Crusader_Dismount_R34_page_05.png",
+    "Crusader_Dismount_R34_page_06.png",
+    "Crusader_Dismount_R34_page_07.png",
+    "Crusader_Dismount_R34_page_08.png",
+    "Crusader_Dismount_R34_page_09.png",
+    "Crusader_Dismount_R34_page_10.png",
+    "Crusader_Dismount_R34_page_11.png",
+    "Crusader_Dismount_R34_page_12.png",
+    "Crusader_Dismount_R34_page_13.png",
+    "Crusader_Dismount_R34_page_14.png",
+    "Crusader_Dismount_R34_page_15.png",
+    "Crusader_Dismount_R34_page_16.png",
+    "Crusader_Dismount_R34_Rear_Right_page_01.png",
+    "Crusader_Dismount_R34_Rear_Right_page_02.png",
+    "Crusader_Dismount_R34_Rear_Right_page_03.png",
+    "Crusader_Dismount_R34_Rear_Right_page_04.png",
+    "Crusader_Dismount_R34_Rear_Right_page_05.png",
+    "Crusader_Dismount_R34_Rear_Right_page_06.png",
+    "Crusader_Dismount_R34_Rear_Right_page_07.png",
+    "Crusader_Dismount_R34_Rear_Right_page_08.png",
+    "Crusader_Dismount_R34_Rear_Right_page_09.png",
+    "Crusader_Dismount_R34_Rear_Right_page_10.png",
+    "Crusader_Dismount_R34_Rear_Right_page_11.png",
+    "Crusader_Dismount_R34_Rear_Right_page_12.png",
+    "Crusader_Dismount_R34_Rear_Right_page_13.png",
+    "Crusader_Dismount_R34_Rear_Right_page_14.png",
+    "Crusader_Dismount_R34_Rear_Right_page_15.png",
+    "Crusader_Dismount_R34_Rear_Right_page_16.png"
+  ],
+  "observations": [
+    "Frames1-36: mounted start matches approved endpoint; lance lowered and stowed to horse right.",
+    "Frames37-63: shield returned to horse left flank, forearm releases it; hands move to saddle.",
+    "Frames64-99: rider leans onto saddle and passes leg over; cape flares with supported step-down.",
+    "Frames100-135: rider descends using left stirrup/saddle; sheathed sword remains belt-relative.",
+    "Frames136-144: rider stands beside horse; cape hangs without native A's gathered collapse.",
+    "Broad cloak flare and angular folds remain visible during leg-over/descent; no claim of physically exact fabric."
+  ],
+  "limits": [
+    "Guided native bake: soft0.25 goal springs follow reversed approved cape samples; not unassisted cloth.",
+    "Strict native self-crossings remain at76/144 phases, peak16; seam rows0-3 at peak136.",
+    "Displayed contacts sampled at14 phases only, including12 body pairs at84 plus mantle/sewn-layer pairs.",
+    "Page inspection is sequential still-frame coverage, not a measured temporal perceptual-quality test.",
+    "Only shown cosmetics/shield/horse setup checked; native gameplay timing, other variants and game installation untested."
+  ],
+  "files": {
+    "Crusader_Dismount_R34.gif": {
+      "sha256": "9ecb2fd0253a881014f4d665e7486a49d2c723354c403dff448f884ea413673b",
+      "bytes": 3446060
+    },
+    "Crusader_Dismount_R34_Rear_Right.gif": {
+      "sha256": "d156460ab58619f346ed08a3d632e4cd09fecc8701156abe09eab51ff69cc596",
+      "bytes": 3213926
+    }
+  },
+  "downloads_copy": "Both new filenames copied and SHA256-readback verified; approved R33 media unchanged",
+  "game_export_install": "NOT performed"
+}

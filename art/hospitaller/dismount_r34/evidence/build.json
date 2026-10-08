@@ -1,0 +1,2264 @@
+{
+  "state": "PROPOSED",
+  "source_sha256": "a156275612588e9cbfc9fae68f7bca513c897df565ec240e9acce44cc89b2fcf",
+  "candidate_sha256": "0a5c1e9e0c346ddacf88301e36a9276651da711fb753ef36934eaddd84d64c26",
+  "approved_samples_sha256": "52b91e6c714edada5ddd4db05bd54c877e2cc5f0aa57b3b69d3b1c90f0b4881b",
+  "detail_samples_sha256": "a5af85f9ad37b9b9035d374f9455191544aee3bbaf783bbb1c7f4db46c0b8e1b",
+  "candidate": "dismount_r34_frozen.blend",
+  "garment": "R33 frozen dismount_r34 back cape",
+  "bone_names": [
+    [
+      "Templar",
+      "mixamorig:Hips"
+    ],
+    [
+      "Templar",
+      "mixamorig:Spine"
+    ],
+    [
+      "Templar",
+      "mixamorig:Spine1"
+    ],
+    [
+      "Templar",
+      "mixamorig:Spine2"
+    ],
+    [
+      "Templar",
+      "mixamorig:Neck"
+    ],
+    [
+      "Templar",
+      "mixamorig:Head"
+    ],
+    [
+      "Templar",
+      "mixamorig:HeadTop_End"
+    ],
+    [
+      "Templar",
+      "mixamorig:HeadTop_End_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftShoulder"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftArm"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftForeArm"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHand"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandThumb1"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandThumb2"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandThumb3"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandThumb4"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandThumb4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandIndex1"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandIndex2"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandIndex3"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandIndex4"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandIndex4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandMiddle1"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandMiddle2"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandMiddle3"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandMiddle4"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandMiddle4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandRing1"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandRing2"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandRing3"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandRing4"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandRing4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandPinky1"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandPinky2"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandPinky3"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandPinky4"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftHandPinky4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightShoulder"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightArm"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightForeArm"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHand"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandThumb1"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandThumb2"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandThumb3"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandThumb4"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandThumb4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandIndex1"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandIndex2"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandIndex3"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandIndex4"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandIndex4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandMiddle1"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandMiddle2"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandMiddle3"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandMiddle4"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandMiddle4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandRing1"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandRing2"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandRing3"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandRing4"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandRing4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandPinky1"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandPinky2"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandPinky3"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandPinky4"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightHandPinky4_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftUpLeg"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftLeg"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftFoot"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftToeBase"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftToe_End"
+    ],
+    [
+      "Templar",
+      "mixamorig:LeftToe_End_end"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightUpLeg"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightLeg"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightFoot"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightToeBase"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightToe_End"
+    ],
+    [
+      "Templar",
+      "mixamorig:RightToe_End_end"
+    ],
+    [
+      "Armature",
+      "root"
+    ],
+    [
+      "Armature",
+      "pelvis"
+    ],
+    [
+      "Armature",
+      "spine_01"
+    ],
+    [
+      "Armature",
+      "spine_02"
+    ],
+    [
+      "Armature",
+      "spine_03"
+    ],
+    [
+      "Armature",
+      "neck_01"
+    ],
+    [
+      "Armature",
+      "Head"
+    ],
+    [
+      "Armature",
+      "clavicle_l"
+    ],
+    [
+      "Armature",
+      "upperarm_l"
+    ],
+    [
+      "Armature",
+      "lowerarm_l"
+    ],
+    [
+      "Armature",
+      "hand_l"
+    ],
+    [
+      "Armature",
+      "index_01_l"
+    ],
+    [
+      "Armature",
+      "index_02_l"
+    ],
+    [
+      "Armature",
+      "index_03_l"
+    ],
+    [
+      "Armature",
+      "index_04_leaf_l"
+    ],
+    [
+      "Armature",
+      "middle_01_l"
+    ],
+    [
+      "Armature",
+      "middle_02_l"
+    ],
+    [
+      "Armature",
+      "middle_03_l"
+    ],
+    [
+      "Armature",
+      "middle_04_leaf_l"
+    ],
+    [
+      "Armature",
+      "pinky_01_l"
+    ],
+    [
+      "Armature",
+      "pinky_02_l"
+    ],
+    [
+      "Armature",
+      "pinky_03_l"
+    ],
+    [
+      "Armature",
+      "pinky_04_leaf_l"
+    ],
+    [
+      "Armature",
+      "ring_01_l"
+    ],
+    [
+      "Armature",
+      "ring_02_l"
+    ],
+    [
+      "Armature",
+      "ring_03_l"
+    ],
+    [
+      "Armature",
+      "ring_04_leaf_l"
+    ],
+    [
+      "Armature",
+      "thumb_01_l"
+    ],
+    [
+      "Armature",
+      "thumb_02_l"
+    ],
+    [
+      "Armature",
+      "thumb_03_l"
+    ],
+    [
+      "Armature",
+      "thumb_04_leaf_l"
+    ],
+    [
+      "Armature",
+      "clavicle_r"
+    ],
+    [
+      "Armature",
+      "upperarm_r"
+    ],
+    [
+      "Armature",
+      "lowerarm_r"
+    ],
+    [
+      "Armature",
+      "hand_r"
+    ],
+    [
+      "Armature",
+      "index_01_r"
+    ],
+    [
+      "Armature",
+      "index_02_r"
+    ],
+    [
+      "Armature",
+      "index_03_r"
+    ],
+    [
+      "Armature",
+      "index_04_leaf_r"
+    ],
+    [
+      "Armature",
+      "middle_01_r"
+    ],
+    [
+      "Armature",
+      "middle_02_r"
+    ],
+    [
+      "Armature",
+      "middle_03_r"
+    ],
+    [
+      "Armature",
+      "middle_04_leaf_r"
+    ],
+    [
+      "Armature",
+      "pinky_01_r"
+    ],
+    [
+      "Armature",
+      "pinky_02_r"
+    ],
+    [
+      "Armature",
+      "pinky_03_r"
+    ],
+    [
+      "Armature",
+      "pinky_04_leaf_r"
+    ],
+    [
+      "Armature",
+      "ring_01_r"
+    ],
+    [
+      "Armature",
+      "ring_02_r"
+    ],
+    [
+      "Armature",
+      "ring_03_r"
+    ],
+    [
+      "Armature",
+      "ring_04_leaf_r"
+    ],
+    [
+      "Armature",
+      "thumb_01_r"
+    ],
+    [
+      "Armature",
+      "thumb_02_r"
+    ],
+    [
+      "Armature",
+      "thumb_03_r"
+    ],
+    [
+      "Armature",
+      "thumb_04_leaf_r"
+    ],
+    [
+      "Armature",
+      "thigh_l"
+    ],
+    [
+      "Armature",
+      "calf_l"
+    ],
+    [
+      "Armature",
+      "foot_l"
+    ],
+    [
+      "Armature",
+      "ball_l"
+    ],
+    [
+      "Armature",
+      "ball_leaf_l"
+    ],
+    [
+      "Armature",
+      "thigh_r"
+    ],
+    [
+      "Armature",
+      "calf_r"
+    ],
+    [
+      "Armature",
+      "foot_r"
+    ],
+    [
+      "Armature",
+      "ball_r"
+    ],
+    [
+      "Armature",
+      "ball_leaf_r"
+    ],
+    [
+      "AnimalArmature",
+      "Body"
+    ],
+    [
+      "AnimalArmature",
+      "Back"
+    ],
+    [
+      "AnimalArmature",
+      "Torso"
+    ],
+    [
+      "AnimalArmature",
+      "Torso2"
+    ],
+    [
+      "AnimalArmature",
+      "Torso3"
+    ],
+    [
+      "AnimalArmature",
+      "Neck1"
+    ],
+    [
+      "AnimalArmature",
+      "Neck2"
+    ],
+    [
+      "AnimalArmature",
+      "Neck3"
+    ],
+    [
+      "AnimalArmature",
+      "Head"
+    ],
+    [
+      "AnimalArmature",
+      "Ear1.L"
+    ],
+    [
+      "AnimalArmature",
+      "Ear2.L"
+    ],
+    [
+      "AnimalArmature",
+      "Ear3.L"
+    ],
+    [
+      "AnimalArmature",
+      "Ear4.L"
+    ],
+    [
+      "AnimalArmature",
+      "Ear1.R"
+    ],
+    [
+      "AnimalArmature",
+      "Ear2.R"
+    ],
+    [
+      "AnimalArmature",
+      "Ear3.R"
+    ],
+    [
+      "AnimalArmature",
+      "Ear4.R"
+    ],
+    [
+      "AnimalArmature",
+      "FrontShoulder.L"
+    ],
+    [
+      "AnimalArmature",
+      "FrontUpperLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "FrontLowerLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "FrontShoulder.R"
+    ],
+    [
+      "AnimalArmature",
+      "FrontUpperLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "FrontLowerLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "BackShoulder.L"
+    ],
+    [
+      "AnimalArmature",
+      "BackLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "BackUpperLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "BackLowerLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "BackShoulder.R"
+    ],
+    [
+      "AnimalArmature",
+      "BackLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "BackUpperLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "BackLowerLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "Tail1"
+    ],
+    [
+      "AnimalArmature",
+      "Tail2"
+    ],
+    [
+      "AnimalArmature",
+      "Tail3"
+    ],
+    [
+      "AnimalArmature",
+      "Tail4"
+    ],
+    [
+      "AnimalArmature",
+      "Tail5"
+    ],
+    [
+      "AnimalArmature",
+      "Tail6"
+    ],
+    [
+      "AnimalArmature",
+      "Tail7"
+    ],
+    [
+      "AnimalArmature",
+      "PoleTargetBack.L"
+    ],
+    [
+      "AnimalArmature",
+      "PoleTarget.L"
+    ],
+    [
+      "AnimalArmature",
+      "PoleTargetBack.R"
+    ],
+    [
+      "AnimalArmature",
+      "PoleTarget.R"
+    ],
+    [
+      "AnimalArmature",
+      "IKBackLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "FFB.L"
+    ],
+    [
+      "AnimalArmature",
+      "IKFrontLeg.L"
+    ],
+    [
+      "AnimalArmature",
+      "FF.L"
+    ],
+    [
+      "AnimalArmature",
+      "IKBackLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "FFB.R"
+    ],
+    [
+      "AnimalArmature",
+      "IKFrontLeg.R"
+    ],
+    [
+      "AnimalArmature",
+      "FF.R"
+    ]
+  ],
+  "root_names": [
+    "Templar",
+    "Belt_Buckle",
+    "Body",
+    "Helmet",
+    "Sword",
+    "Shield",
+    "Scabbard",
+    "Hospitaller shoulder mantle",
+    "Hospitaller back cape",
+    "Scabbard smooth cloth collider",
+    "Light breeze toward cape",
+    "Trial camera",
+    "Key",
+    "Fill",
+    "Studio ground",
+    "SwordPommel_low",
+    "SwordGuard_low",
+    "SwordGrip_low",
+    "SwordBlade_low",
+    "Right sword grip target",
+    "Left sword grip target",
+    "Left planted foot target",
+    "Right planted foot target",
+    "Combat recovery rigid sword",
+    "Armature",
+    "Mannequin",
+    "Cloth review ground collider",
+    "Hospitaller shoulder mantle | baked display",
+    "Hospitaller back cape | baked display",
+    "Read-only team proof common root",
+    "Team proof key",
+    "Team proof fill",
+    "Team proof camera",
+    "Mounted rider fitting root",
+    "AnimalArmature",
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Kenchoo_Sphere",
+    "Kenchoo_Sphere.001",
+    "Naminoff_Gear_01",
+    "Naminoff_Gear_02",
+    "Naminoff_Gear_03",
+    "Naminoff_Gear_04",
+    "Naminoff_Gear_05",
+    "Naminoff_Gear_06",
+    "Naminoff_Gear_07",
+    "Mounted lance shaft",
+    "Mounted lance steel leaf",
+    "Mounted front cloth caparison",
+    "Mounted rear cloth caparison",
+    "Mounted front mail trapper",
+    "Mounted rear mail trapper",
+    "Mounted lance swallowtail pennon",
+    "Mounted sprite key",
+    "Mounted sprite fill",
+    "Mounted production camera",
+    "Crusader R3 | poll brow cheek cloth hood",
+    "Crusader R3 | full neck cloth drape",
+    "Crusader R3 | cloth-cleared bridle 02",
+    "Crusader R3 | cloth-cleared bridle 03",
+    "Crusader R3 | cloth-cleared bridle 04",
+    "Crusader R3 | cloth-cleared bridle 05",
+    "Crusader R3 | cloth-cleared bridle 06",
+    "Crusader R4 | sewn neck and split forepart",
+    "Crusader R4 | split implied mail hem",
+    "Crusader R4 | forepart-cleared straps",
+    "Crusader R5 | close forepart and clasped neck",
+    "Crusader R5 | close split mail hem",
+    "Crusader R5 | plain head cloth hood",
+    "Crusader R5 | neck seam turned lips",
+    "Crusader R5 | five ventral neck clasps",
+    "Crusader R5 | retained neck and breast tack",
+    "Crusader R6 | saddle-tucked forepart and clasped neck",
+    "Crusader R6 | saddle-tucked front split mail hem",
+    "Crusader R6 | rump-fitted rear cloth",
+    "Crusader R6 | rump-fitted rear mail",
+    "Crusader R6 | layered saddle underside",
+    "Crusader R7 | wrapped tail-parted rear cloth",
+    "Crusader R7 | wrapped rear mail hem",
+    "Crusader R8 | bridle reins girth and stirrups only",
+    "Crusader R9 | quarter-turned stirrup irons",
+    "Crusader R9 | front cloth with refitted flank prints",
+    "Crusader R9 | rear cloth with refitted flank prints",
+    "Crusader R10 | front cloth equal larger print",
+    "Crusader R10 | rear cloth equal larger print",
+    "Hospitaller R11 | rider body",
+    "Hospitaller R11 | shoulder mantle",
+    "Hospitaller R11 | back cape",
+    "Hospitaller R11 | heater shield",
+    "Mounted lance R11 | swallowtail pennon",
+    "Crusader R11 | plain head cloth",
+    "Crusader R11 | turned neck seam",
+    "Crusader R11 | front dark cloth equal print",
+    "Crusader R11 | rear dark cloth equal print",
+    "R12 | rider body",
+    "R12 | shoulder mantle",
+    "R12 | back cape",
+    "R12 | heater shield",
+    "R12 | swallowtail pennon",
+    "R12 | plain head cloth",
+    "R12 | turned neck seam",
+    "R12 | front dark cloth equal print",
+    "R12 | rear dark cloth equal print",
+    "R12 shield | heater",
+    "R12 shield | Cataphract kite no boss",
+    "R12 helmet | optional face cross finish",
+    "R12 | neck clasps",
+    "R12 optional bridle neck strap ornaments",
+    "R13 helmet | full stem and eye rims",
+    "R13 optional round bridle junction fittings",
+    "R14 | 40 mm round bridle junction fittings",
+    "R14 | rider body with seated skirt fit",
+    "R14 | fitted shoulder mantle",
+    "R14 | fitted back cape",
+    "R14 | enlarged forearm-supported heater",
+    "R14 | heater forearm enarme 0.3",
+    "R14 | heater palm grip",
+    "R14 | heater grip return 0",
+    "R14 | heater grip return 1",
+    "R15 | close seated tabard and mail",
+    "R18 | clean mounted kite",
+    "R18 | kite forearm enarme",
+    "R18 | kite fixed palm grip",
+    "R18 | kite grip return 0",
+    "R18 | kite grip return 1",
+    "R18 | clean mounted heater",
+    "R18 | heater forearm enarme",
+    "R18 | heater fixed palm grip",
+    "R18 | heater grip return 0",
+    "R18 | heater grip return 1",
+    "R18 | clean mounted cataphract_kite_no_boss",
+    "R18 checkpoint | triangular board without edge metal",
+    "R18 | cataphract_kite_no_boss forearm enarme",
+    "R18 | cataphract_kite_no_boss fixed palm grip",
+    "R18 | cataphract_kite_no_boss grip return 0",
+    "R18 | cataphract_kite_no_boss grip return 1",
+    "R18 | longer swallowtail with physical cross UV",
+    "R20 | enlarged mounted kite",
+    "R20 | R18 | kite forearm enarme",
+    "R20 | R18 | kite fixed palm grip",
+    "R20 | R18 | kite grip return 0",
+    "R20 | R18 | kite grip return 1",
+    "R20 | enlarged mounted cataphract_kite_no_boss",
+    "R20 | R18 | cataphract_kite_no_boss forearm enarme",
+    "R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+    "R20 | R18 | cataphract_kite_no_boss grip return 0",
+    "R20 | R18 | cataphract_kite_no_boss grip return 1",
+    "R21 | sheathed longsword carrier",
+    "R21 | sheathed SwordBlade_low",
+    "R21 | sheathed SwordGrip_low",
+    "R21 | sheathed SwordGuard_low",
+    "R21 | sheathed SwordPommel_low",
+    "R21 transfer | R20 | enlarged mounted kite",
+    "R21 transfer | R20 | R18 | kite forearm enarme",
+    "R21 transfer | R20 | R18 | kite fixed palm grip",
+    "R21 transfer | R20 | R18 | kite grip return 0",
+    "R21 transfer | R20 | R18 | kite grip return 1",
+    "R21 transfer | R18 | clean mounted heater",
+    "R21 transfer | R18 | heater forearm enarme",
+    "R21 transfer | R18 | heater fixed palm grip",
+    "R21 transfer | R18 | heater grip return 0",
+    "R21 transfer | R18 | heater grip return 1",
+    "R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+    "R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+    "R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+    "R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0",
+    "R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1",
+    "R21 transfer | Mounted lance shaft",
+    "R21 transfer | Mounted lance steel leaf",
+    "R21 transfer | R18 | longer swallowtail with physical cross UV",
+    "R21 | transfer body and dependent drape",
+    "R22 gentle forward headwind, no noise",
+    "R22 native shoulder mantle control",
+    "R22 frozen shoulder mantle",
+    "R22 native back cape control",
+    "R22 frozen back cape",
+    "R23 gentle forward headwind, no noise",
+    "R23 native shoulder mantle control",
+    "R23 frozen shoulder mantle",
+    "R23 native back cape control",
+    "R23 frozen back cape",
+    "R23 transported shoulder mantle",
+    "R23 transported back cape",
+    "R24 chest-carried shoulder mantle",
+    "R24 chest-carried back cape",
+    "R29 steady headwind, no noise",
+    "R29 native detailed shoulder mantle",
+    "R29 frozen native shoulder mantle",
+    "R29 native detailed back cape",
+    "R29 frozen fitted native shoulder mantle",
+    "R29 native source-grid back cape",
+    "R29 frozen fitted native back cape",
+    "R29 guided native shoulder mantle",
+    "R29 guided frozen shoulder mantle",
+    "R29 guided native back cape",
+    "R29 guided frozen back cape",
+    "R30 free native back cape",
+    "R30 frozen free back cape",
+    "R31 native material cape",
+    "R31 frozen material back cape",
+    "R32 native standing back cape",
+    "R32 frozen standing-pattern back cape",
+    "R33 isolated mantle_bound",
+    "R33 frozen mantle_bound back cape",
+    "Icosphere",
+    "Hospitaller sheath | one-handed short",
+    "Hospitaller sheath collider | one-handed short",
+    "Standing R6 | low smooth breeze",
+    "R23 actual surface collision | Belt_Buckle",
+    "R23 actual surface collision | Kenchoo_Body_CC0_Gaits_PROOF",
+    "R23 actual surface collision | Kenchoo_Sphere",
+    "R23 actual surface collision | Kenchoo_Sphere.001",
+    "R23 actual surface collision | Naminoff_Gear_01",
+    "R23 actual surface collision | Crusader R3 | cloth-cleared bridle 03",
+    "R23 actual surface collision | Crusader R3 | cloth-cleared bridle 04",
+    "R23 actual surface collision | Crusader R3 | cloth-cleared bridle 05",
+    "R23 actual surface collision | Crusader R3 | cloth-cleared bridle 06",
+    "R23 actual surface collision | Crusader R6 | saddle-tucked front split mail hem",
+    "R23 actual surface collision | Crusader R6 | layered saddle underside",
+    "R23 actual surface collision | Crusader R7 | wrapped rear mail hem",
+    "R23 actual surface collision | Crusader R9 | quarter-turned stirrup irons",
+    "R23 actual surface collision | R12 | plain head cloth",
+    "R23 actual surface collision | R12 | turned neck seam",
+    "R23 actual surface collision | R12 | front dark cloth equal print",
+    "R23 actual surface collision | R12 | rear dark cloth equal print",
+    "R23 actual surface collision | R12 | neck clasps",
+    "R23 actual surface collision | R13 helmet | full stem and eye rims",
+    "R23 actual surface collision | R14 | 40 mm round bridle junction fittings",
+    "R23 actual surface collision | R21 | sheathed longsword carrier",
+    "R23 actual surface collision | R21 | sheathed SwordBlade_low",
+    "R23 actual surface collision | R21 | sheathed SwordGrip_low",
+    "R23 actual surface collision | R21 | sheathed SwordGuard_low",
+    "R23 actual surface collision | R21 | sheathed SwordPommel_low",
+    "R23 actual surface collision | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+    "R23 actual surface collision | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+    "R23 actual surface collision | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+    "R23 actual surface collision | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0",
+    "R23 actual surface collision | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1",
+    "R23 actual surface collision | R21 | transfer body and dependent drape",
+    "R29 collider | Belt_Buckle",
+    "R29 collider | Kenchoo_Body_CC0_Gaits_PROOF",
+    "R29 collider | Kenchoo_Sphere",
+    "R29 collider | Kenchoo_Sphere.001",
+    "R29 collider | Naminoff_Gear_01",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 03",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 04",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 05",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 06",
+    "R29 collider | Crusader R6 | saddle-tucked front split mail hem",
+    "R29 collider | Crusader R6 | layered saddle underside",
+    "R29 collider | Crusader R7 | wrapped rear mail hem",
+    "R29 collider | Crusader R9 | quarter-turned stirrup irons",
+    "R29 collider | R12 | plain head cloth",
+    "R29 collider | R12 | turned neck seam",
+    "R29 collider | R12 | front dark cloth equal print",
+    "R29 collider | R12 | rear dark cloth equal print",
+    "R29 collider | R12 | neck clasps",
+    "R29 collider | R13 helmet | full stem and eye rims",
+    "R29 collider | R14 | 40 mm round bridle junction fittings",
+    "R29 collider | R21 | sheathed longsword carrier",
+    "R29 collider | R21 | sheathed SwordBlade_low",
+    "R29 collider | R21 | sheathed SwordGrip_low",
+    "R29 collider | R21 | sheathed SwordGuard_low",
+    "R29 collider | R21 | sheathed SwordPommel_low",
+    "R29 collider | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1",
+    "R29 collider | R21 transfer | Mounted lance shaft",
+    "R29 collider | R21 transfer | Mounted lance steel leaf",
+    "R29 collider | R21 transfer | R18 | longer swallowtail with physical cross UV",
+    "R29 collider | R21 | transfer body and dependent drape",
+    "R30 constant +Y headwind",
+    "R29 collider | Belt_Buckle.001",
+    "R29 collider | Kenchoo_Body_CC0_Gaits_PROOF.001",
+    "R29 collider | Kenchoo_Sphere.002",
+    "R29 collider | Kenchoo_Sphere.003",
+    "R29 collider | Naminoff_Gear_01.001",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 03.001",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 04.001",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 05.001",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 06.001",
+    "R29 collider | Crusader R6 | saddle-tucked front split mail hem.001",
+    "R29 collider | Crusader R6 | layered saddle underside.001",
+    "R29 collider | Crusader R7 | wrapped rear mail hem.001",
+    "R29 collider | Crusader R9 | quarter-turned stirrup irons.001",
+    "R29 collider | R12 | plain head cloth.001",
+    "R29 collider | R12 | turned neck seam.001",
+    "R29 collider | R12 | front dark cloth equal print.001",
+    "R29 collider | R12 | rear dark cloth equal print.001",
+    "R29 collider | R12 | neck clasps.001",
+    "R29 collider | R13 helmet | full stem and eye rims.001",
+    "R29 collider | R14 | 40 mm round bridle junction fittings.001",
+    "R29 collider | R21 | sheathed longsword carrier.001",
+    "R29 collider | R21 | sheathed SwordBlade_low.001",
+    "R29 collider | R21 | sheathed SwordGrip_low.001",
+    "R29 collider | R21 | sheathed SwordGuard_low.001",
+    "R29 collider | R21 | sheathed SwordPommel_low.001",
+    "R29 collider | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss.001",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme.001",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip.001",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0.001",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1.001",
+    "R29 collider | R21 transfer | Mounted lance shaft.001",
+    "R29 collider | R21 transfer | Mounted lance steel leaf.001",
+    "R29 collider | R21 transfer | R18 | longer swallowtail with physical cross UV.001",
+    "R29 collider | R21 | transfer body and dependent drape.001",
+    "R29 guided frozen shoulder mantle.001",
+    "R29 collider | Belt_Buckle.002",
+    "R29 collider | Kenchoo_Body_CC0_Gaits_PROOF.002",
+    "R29 collider | Kenchoo_Sphere.004",
+    "R29 collider | Kenchoo_Sphere.005",
+    "R29 collider | Naminoff_Gear_01.002",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 03.002",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 04.002",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 05.002",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 06.002",
+    "R29 collider | Crusader R6 | saddle-tucked front split mail hem.002",
+    "R29 collider | Crusader R6 | layered saddle underside.002",
+    "R29 collider | Crusader R7 | wrapped rear mail hem.002",
+    "R29 collider | Crusader R9 | quarter-turned stirrup irons.002",
+    "R29 collider | R12 | plain head cloth.002",
+    "R29 collider | R12 | turned neck seam.002",
+    "R29 collider | R12 | front dark cloth equal print.002",
+    "R29 collider | R12 | rear dark cloth equal print.002",
+    "R29 collider | R12 | neck clasps.002",
+    "R29 collider | R13 helmet | full stem and eye rims.002",
+    "R29 collider | R14 | 40 mm round bridle junction fittings.002",
+    "R29 collider | R21 | sheathed longsword carrier.002",
+    "R29 collider | R21 | sheathed SwordBlade_low.002",
+    "R29 collider | R21 | sheathed SwordGrip_low.002",
+    "R29 collider | R21 | sheathed SwordGuard_low.002",
+    "R29 collider | R21 | sheathed SwordPommel_low.002",
+    "R29 collider | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss.002",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme.002",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip.002",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0.002",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1.002",
+    "R29 collider | R21 transfer | Mounted lance shaft.002",
+    "R29 collider | R21 transfer | Mounted lance steel leaf.002",
+    "R29 collider | R21 transfer | R18 | longer swallowtail with physical cross UV.002",
+    "R29 collider | R21 | transfer body and dependent drape.002",
+    "R32 actual unchanged mantle contact",
+    "R29 collider | Belt_Buckle.003",
+    "R29 collider | Kenchoo_Body_CC0_Gaits_PROOF.003",
+    "R29 collider | Kenchoo_Sphere.006",
+    "R29 collider | Kenchoo_Sphere.007",
+    "R29 collider | Naminoff_Gear_01.003",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 03.003",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 04.003",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 05.003",
+    "R29 collider | Crusader R3 | cloth-cleared bridle 06.003",
+    "R29 collider | Crusader R6 | saddle-tucked front split mail hem.003",
+    "R29 collider | Crusader R6 | layered saddle underside.003",
+    "R29 collider | Crusader R7 | wrapped rear mail hem.003",
+    "R29 collider | Crusader R9 | quarter-turned stirrup irons.003",
+    "R29 collider | R12 | plain head cloth.003",
+    "R29 collider | R12 | turned neck seam.003",
+    "R29 collider | R12 | front dark cloth equal print.003",
+    "R29 collider | R12 | rear dark cloth equal print.003",
+    "R29 collider | R12 | neck clasps.003",
+    "R29 collider | R13 helmet | full stem and eye rims.003",
+    "R29 collider | R14 | 40 mm round bridle junction fittings.003",
+    "R29 collider | R21 | sheathed longsword carrier.003",
+    "R29 collider | R21 | sheathed SwordBlade_low.003",
+    "R29 collider | R21 | sheathed SwordGrip_low.003",
+    "R29 collider | R21 | sheathed SwordGuard_low.003",
+    "R29 collider | R21 | sheathed SwordPommel_low.003",
+    "R29 collider | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss.003",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme.003",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip.003",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0.003",
+    "R29 collider | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1.003",
+    "R29 collider | R21 transfer | Mounted lance shaft.003",
+    "R29 collider | R21 transfer | Mounted lance steel leaf.003",
+    "R29 collider | R21 transfer | R18 | longer swallowtail with physical cross UV.003",
+    "R29 collider | R21 | transfer body and dependent drape.003",
+    "R32 actual unchanged mantle contact.001"
+  ],
+  "reversed_actions": {
+    "R21 | Mount | R21 transfer | Mounted lance shaft": "R34 reverse | R21 | Mount | R21 transfer | Mounted lance shaft",
+    "R21 | Mount | R21 transfer | Mounted lance steel leaf": "R34 reverse | R21 | Mount | R21 transfer | Mounted lance steel leaf",
+    "R28 | Stored shield fitting | R21 transfer | R18 | clean mounted heater": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R18 | clean mounted heater",
+    "R28 | Stored shield fitting | R21 transfer | R18 | heater fixed palm grip": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R18 | heater fixed palm grip",
+    "R28 | Stored shield fitting | R21 transfer | R18 | heater forearm enarme": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R18 | heater forearm enarme",
+    "R28 | Stored shield fitting | R21 transfer | R18 | heater grip return 0": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R18 | heater grip return 0",
+    "R28 | Stored shield fitting | R21 transfer | R18 | heater grip return 1": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R18 | heater grip return 1",
+    "R21 | Mount | R21 transfer | R18 | longer swallowtail with physical cross UV": "R34 reverse | R21 | Mount | R21 transfer | R18 | longer swallowtail with physical cross UV",
+    "R28 | Stored shield fitting | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+    "R28 | Stored shield fitting | R21 transfer | R20 | enlarged mounted kite": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | enlarged mounted kite",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite fixed palm grip": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite fixed palm grip",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite forearm enarme": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite forearm enarme",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite grip return 0": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite grip return 0",
+    "R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite grip return 1": "R34 reverse | R28 | Stored shield fitting | R21 transfer | R20 | R18 | kite grip return 1",
+    "R21 | sheathed longsword carrierAction": "R34 reverse | R21 | sheathed longsword carrierAction",
+    "R28 | Mount | Supported shield pickup": "R34 reverse | R28 | Mount | Supported shield pickup",
+    "R21 | Mount | dependent skirt drape": "R34 reverse | R21 | Mount | dependent skirt drape",
+    "R22 | mount | frozen shoulder mantle": "R34 reverse | R22 | mount | frozen shoulder mantle",
+    "R22 | mount | frozen back cape": "R34 reverse | R22 | mount | frozen back cape",
+    "Circle.001Action": "R34 reverse | Circle.001Action",
+    "Circle.001_Circle.004Action": "R34 reverse | Circle.001_Circle.004Action",
+    "Cube.003Action": "R34 reverse | Cube.003Action",
+    "Mesh.008Action": "R34 reverse | Mesh.008Action",
+    "Mesh.009Action": "R34 reverse | Mesh.009Action",
+    "Mesh.010Action": "R34 reverse | Mesh.010Action",
+    "Mesh.011Action": "R34 reverse | Mesh.011Action",
+    "Cataphract_Gear_sheffrator_shield.006Action": "R34 reverse | Cataphract_Gear_sheffrator_shield.006Action",
+    "R18 | cataphract_kite_no_boss forearm enarme.003Action": "R34 reverse | R18 | cataphract_kite_no_boss forearm enarme.003Action",
+    "R18 | cataphract_kite_no_boss fixed palm grip.003Action": "R34 reverse | R18 | cataphract_kite_no_boss fixed palm grip.003Action",
+    "R18 | cataphract_kite_no_boss grip return 0.003Action": "R34 reverse | R18 | cataphract_kite_no_boss grip return 0.003Action",
+    "R18 | cataphract_kite_no_boss grip return 1.003Action": "R34 reverse | R18 | cataphract_kite_no_boss grip return 1.003Action",
+    "Cylinder.007Action": "R34 reverse | Cylinder.007Action",
+    "R23 | mount | frozen shoulder mantle": "R34 reverse | R23 | mount | frozen shoulder mantle",
+    "R23 | mount | frozen back cape": "R34 reverse | R23 | mount | frozen back cape",
+    "R23 | mount | transported detail shoulder mantle": "R34 reverse | R23 | mount | transported detail shoulder mantle",
+    "R23 | mount | transported detail back cape": "R34 reverse | R23 | mount | transported detail back cape",
+    "R24 | Mount | chest-carried shoulder mantle": "R34 reverse | R24 | Mount | chest-carried shoulder mantle",
+    "R24 | Mount | chest-carried back cape": "R34 reverse | R24 | Mount | chest-carried back cape",
+    "R29 | exact collider Belt_Buckle": "R34 reverse | R29 | exact collider Belt_Buckle",
+    "R29 | exact collider R13 helmet | full stem and eye rims": "R34 reverse | R29 | exact collider R13 helmet | full stem and eye rims",
+    "R29 | exact collider R21 | sheathed longsword carrier": "R34 reverse | R29 | exact collider R21 | sheathed longsword carrier",
+    "R29 | exact collider R21 | sheathed SwordBlade_low": "R34 reverse | R29 | exact collider R21 | sheathed SwordBlade_low",
+    "R29 | exact collider R21 | sheathed SwordGrip_low": "R34 reverse | R29 | exact collider R21 | sheathed SwordGrip_low",
+    "R29 | exact collider R21 | sheathed SwordGuard_low": "R34 reverse | R29 | exact collider R21 | sheathed SwordGuard_low",
+    "R29 | exact collider R21 | sheathed SwordPommel_low": "R34 reverse | R29 | exact collider R21 | sheathed SwordPommel_low",
+    "R29 | exact collider R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": "R34 reverse | R29 | exact collider R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss",
+    "R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme": "R34 reverse | R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss forearm enarme",
+    "R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip": "R34 reverse | R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss fixed palm grip",
+    "R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0": "R34 reverse | R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 0",
+    "R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1": "R34 reverse | R29 | exact collider R21 transfer | R20 | R18 | cataphract_kite_no_boss grip return 1",
+    "R29 | exact collider R21 transfer | Mounted lance shaft": "R34 reverse | R29 | exact collider R21 transfer | Mounted lance shaft",
+    "R29 | exact collider R21 transfer | Mounted lance steel leaf": "R34 reverse | R29 | exact collider R21 transfer | Mounted lance steel leaf",
+    "R29 | exact collider R21 transfer | R18 | longer swallowtail with physical cross UV": "R34 reverse | R29 | exact collider R21 transfer | R18 | longer swallowtail with physical cross UV",
+    "R29 | exact collider R21 | transfer body and dependent drape": "R34 reverse | R29 | exact collider R21 | transfer body and dependent drape",
+    "R29 | original cloth anchors shoulder mantle": "R34 reverse | R29 | original cloth anchors shoulder mantle",
+    "R29 | frozen native shoulder mantle": "R34 reverse | R29 | frozen native shoulder mantle",
+    "R29 | original cloth anchors back cape": "R34 reverse | R29 | original cloth anchors back cape",
+    "R29 | frozen fitted native shoulder mantle": "R34 reverse | R29 | frozen fitted native shoulder mantle",
+    "R29 | cape source-grid anchors": "R34 reverse | R29 | cape source-grid anchors",
+    "R29 | frozen fitted native back cape": "R34 reverse | R29 | frozen fitted native back cape",
+    "R29 guided frozen shoulder mantle": "R34 reverse | R29 guided frozen shoulder mantle",
+    "R29 guided frozen back cape": "R34 reverse | R29 guided frozen back cape",
+    "R30 frozen free back cape": "R34 reverse | R30 frozen free back cape",
+    "R31 frozen material back cape": "R34 reverse | R31 frozen material back cape",
+    "R32 sewn standing-frame tracks back cape": "R34 reverse | R32 sewn standing-frame tracks back cape",
+    "R32 frozen standing-pattern back cape": "R34 reverse | R32 frozen standing-pattern back cape",
+    "R33 frozen mantle_bound back cape": "R34 reverse | R33 frozen mantle_bound back cape"
+  },
+  "half_frame_pose_samples": 287,
+  "maximum_reverse_pose_error": 5.960464477539063e-08,
+  "maximum_reverse_root_error": 3.5762786865234375e-07,
+  "object_collision": true,
+  "self_collision": true,
+  "actual_contacts": 35,
+  "fixed_material_binding": true,
+  "first_display_join_error_m": 0.0,
+  "free_region_goal_weight": 0.25,
+  "guide": "Approved raw cloth phases reversed as pre-bake soft spring targets",
+  "seconds_bake_analysis_and_freeze": 198.01084600000468,
+  "native_metrics": [
+    {
+      "frame": 1,
+      "maximum_edge_ratio": 2.266042370387013,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8549967408180237,
+      "z_max": 1.9757375717163086
+    },
+    {
+      "frame": 2,
+      "maximum_edge_ratio": 2.2669270309585396,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8564246892929077,
+      "z_max": 1.977332592010498
+    },
+    {
+      "frame": 3,
+      "maximum_edge_ratio": 2.2658791770721285,
+      "bvh_self_pairs": 1,
+      "z_min": 0.8580158352851868,
+      "z_max": 1.9797533750534058
+    },
+    {
+      "frame": 4,
+      "maximum_edge_ratio": 2.2645082733907427,
+      "bvh_self_pairs": 1,
+      "z_min": 0.8530202507972717,
+      "z_max": 1.9787163734436035
+    },
+    {
+      "frame": 5,
+      "maximum_edge_ratio": 2.2612678849637744,
+      "bvh_self_pairs": 1,
+      "z_min": 0.8450741171836853,
+      "z_max": 1.9743547439575195
+    },
+    {
+      "frame": 6,
+      "maximum_edge_ratio": 2.2564536719959047,
+      "bvh_self_pairs": 1,
+      "z_min": 0.8313277959823608,
+      "z_max": 1.9690238237380981
+    },
+    {
+      "frame": 7,
+      "maximum_edge_ratio": 2.250918386172583,
+      "bvh_self_pairs": 1,
+      "z_min": 0.81214439868927,
+      "z_max": 1.97783362865448
+    },
+    {
+      "frame": 8,
+      "maximum_edge_ratio": 2.245399573775485,
+      "bvh_self_pairs": 0,
+      "z_min": 0.7906897068023682,
+      "z_max": 1.9895553588867188
+    },
+    {
+      "frame": 9,
+      "maximum_edge_ratio": 2.2344639585539565,
+      "bvh_self_pairs": 0,
+      "z_min": 0.7690171003341675,
+      "z_max": 2.003140687942505
+    },
+    {
+      "frame": 10,
+      "maximum_edge_ratio": 2.2255701806515193,
+      "bvh_self_pairs": 0,
+      "z_min": 0.7489086985588074,
+      "z_max": 2.018542528152466
+    },
+    {
+      "frame": 11,
+      "maximum_edge_ratio": 2.216356350335875,
+      "bvh_self_pairs": 0,
+      "z_min": 0.7307590246200562,
+      "z_max": 2.0347492694854736
+    },
+    {
+      "frame": 12,
+      "maximum_edge_ratio": 2.2078124017065734,
+      "bvh_self_pairs": 2,
+      "z_min": 0.7126345634460449,
+      "z_max": 2.050358295440674
+    },
+    {
+      "frame": 13,
+      "maximum_edge_ratio": 2.2018766063413464,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6955550312995911,
+      "z_max": 2.0639328956604004
+    },
+    {
+      "frame": 14,
+      "maximum_edge_ratio": 2.1905673688080096,
+      "bvh_self_pairs": 0,
+      "z_min": 0.681210458278656,
+      "z_max": 2.0753653049468994
+    },
+    {
+      "frame": 15,
+      "maximum_edge_ratio": 2.1872082243753335,
+      "bvh_self_pairs": 0,
+      "z_min": 0.6751399040222168,
+      "z_max": 2.085585594177246
+    },
+    {
+      "frame": 16,
+      "maximum_edge_ratio": 2.1846162251964114,
+      "bvh_self_pairs": 0,
+      "z_min": 0.681951642036438,
+      "z_max": 2.0947797298431396
+    },
+    {
+      "frame": 17,
+      "maximum_edge_ratio": 2.179816167705584,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6861653923988342,
+      "z_max": 2.102647542953491
+    },
+    {
+      "frame": 18,
+      "maximum_edge_ratio": 2.1795112315114853,
+      "bvh_self_pairs": 0,
+      "z_min": 0.6899887919425964,
+      "z_max": 2.109402656555176
+    },
+    {
+      "frame": 19,
+      "maximum_edge_ratio": 2.181141933496943,
+      "bvh_self_pairs": 0,
+      "z_min": 0.6931174397468567,
+      "z_max": 2.115016460418701
+    },
+    {
+      "frame": 20,
+      "maximum_edge_ratio": 2.180338429291608,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6930527091026306,
+      "z_max": 2.1190850734710693
+    },
+    {
+      "frame": 21,
+      "maximum_edge_ratio": 2.1792736316975363,
+      "bvh_self_pairs": 2,
+      "z_min": 0.691015899181366,
+      "z_max": 2.122284412384033
+    },
+    {
+      "frame": 22,
+      "maximum_edge_ratio": 2.1774288022473685,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6877249479293823,
+      "z_max": 2.1251907348632812
+    },
+    {
+      "frame": 23,
+      "maximum_edge_ratio": 2.177262288601197,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6859198808670044,
+      "z_max": 2.1279120445251465
+    },
+    {
+      "frame": 24,
+      "maximum_edge_ratio": 2.174400179302228,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6824641823768616,
+      "z_max": 2.130209445953369
+    },
+    {
+      "frame": 25,
+      "maximum_edge_ratio": 2.1713223621378526,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6755772829055786,
+      "z_max": 2.1318376064300537
+    },
+    {
+      "frame": 26,
+      "maximum_edge_ratio": 2.1667206041833666,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6660799980163574,
+      "z_max": 2.133265256881714
+    },
+    {
+      "frame": 27,
+      "maximum_edge_ratio": 2.1599319237686947,
+      "bvh_self_pairs": 2,
+      "z_min": 0.6866532564163208,
+      "z_max": 2.133944511413574
+    },
+    {
+      "frame": 28,
+      "maximum_edge_ratio": 2.1569164707677992,
+      "bvh_self_pairs": 2,
+      "z_min": 0.7344196438789368,
+      "z_max": 2.1346147060394287
+    },
+    {
+      "frame": 29,
+      "maximum_edge_ratio": 2.149281140041789,
+      "bvh_self_pairs": 2,
+      "z_min": 0.7674787640571594,
+      "z_max": 2.1407363414764404
+    },
+    {
+      "frame": 30,
+      "maximum_edge_ratio": 2.1430634344891093,
+      "bvh_self_pairs": 3,
+      "z_min": 0.8087478280067444,
+      "z_max": 2.140554904937744
+    },
+    {
+      "frame": 31,
+      "maximum_edge_ratio": 2.138307298918241,
+      "bvh_self_pairs": 6,
+      "z_min": 0.8760014772415161,
+      "z_max": 2.1372392177581787
+    },
+    {
+      "frame": 32,
+      "maximum_edge_ratio": 2.1417860349258424,
+      "bvh_self_pairs": 6,
+      "z_min": 0.9464367628097534,
+      "z_max": 2.134971857070923
+    },
+    {
+      "frame": 33,
+      "maximum_edge_ratio": 2.164484541267043,
+      "bvh_self_pairs": 7,
+      "z_min": 0.9980835914611816,
+      "z_max": 2.119802236557007
+    },
+    {
+      "frame": 34,
+      "maximum_edge_ratio": 2.1769831265080177,
+      "bvh_self_pairs": 3,
+      "z_min": 1.022986888885498,
+      "z_max": 2.0958058834075928
+    },
+    {
+      "frame": 35,
+      "maximum_edge_ratio": 2.201497545601318,
+      "bvh_self_pairs": 5,
+      "z_min": 0.9774071574211121,
+      "z_max": 2.060368537902832
+    },
+    {
+      "frame": 36,
+      "maximum_edge_ratio": 2.236997048738503,
+      "bvh_self_pairs": 13,
+      "z_min": 0.932533860206604,
+      "z_max": 2.021171808242798
+    },
+    {
+      "frame": 37,
+      "maximum_edge_ratio": 2.267436490812141,
+      "bvh_self_pairs": 1,
+      "z_min": 0.920674741268158,
+      "z_max": 1.9706721305847168
+    },
+    {
+      "frame": 38,
+      "maximum_edge_ratio": 2.3783262070390885,
+      "bvh_self_pairs": 5,
+      "z_min": 0.9312496185302734,
+      "z_max": 1.982967734336853
+    },
+    {
+      "frame": 39,
+      "maximum_edge_ratio": 2.3866605484582313,
+      "bvh_self_pairs": 5,
+      "z_min": 0.9554150104522705,
+      "z_max": 2.0152347087860107
+    },
+    {
+      "frame": 40,
+      "maximum_edge_ratio": 2.425199438540079,
+      "bvh_self_pairs": 0,
+      "z_min": 0.9795733690261841,
+      "z_max": 2.06227707862854
+    },
+    {
+      "frame": 41,
+      "maximum_edge_ratio": 2.4259464180107178,
+      "bvh_self_pairs": 1,
+      "z_min": 0.9879873394966125,
+      "z_max": 2.0935251712799072
+    },
+    {
+      "frame": 42,
+      "maximum_edge_ratio": 2.3940097266990206,
+      "bvh_self_pairs": 1,
+      "z_min": 0.9922158122062683,
+      "z_max": 2.1015701293945312
+    },
+    {
+      "frame": 43,
+      "maximum_edge_ratio": 2.3558493373374527,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0082359313964844,
+      "z_max": 2.0695455074310303
+    },
+    {
+      "frame": 44,
+      "maximum_edge_ratio": 2.331565435029364,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0312590599060059,
+      "z_max": 2.06146240234375
+    },
+    {
+      "frame": 45,
+      "maximum_edge_ratio": 2.325449523596276,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0443012714385986,
+      "z_max": 2.058218240737915
+    },
+    {
+      "frame": 46,
+      "maximum_edge_ratio": 2.3202583061083026,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0461660623550415,
+      "z_max": 2.05747127532959
+    },
+    {
+      "frame": 47,
+      "maximum_edge_ratio": 2.309428009327238,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0378575325012207,
+      "z_max": 2.0575156211853027
+    },
+    {
+      "frame": 48,
+      "maximum_edge_ratio": 2.3158464136212285,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0213919878005981,
+      "z_max": 2.057128429412842
+    },
+    {
+      "frame": 49,
+      "maximum_edge_ratio": 2.3205178710375343,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0045007467269897,
+      "z_max": 2.056424856185913
+    },
+    {
+      "frame": 50,
+      "maximum_edge_ratio": 2.313786605940563,
+      "bvh_self_pairs": 0,
+      "z_min": 0.9838546514511108,
+      "z_max": 2.056328058242798
+    },
+    {
+      "frame": 51,
+      "maximum_edge_ratio": 2.3090517450315455,
+      "bvh_self_pairs": 0,
+      "z_min": 0.9490401744842529,
+      "z_max": 2.06058669090271
+    },
+    {
+      "frame": 52,
+      "maximum_edge_ratio": 2.3337544936236716,
+      "bvh_self_pairs": 0,
+      "z_min": 0.9033179879188538,
+      "z_max": 2.060307264328003
+    },
+    {
+      "frame": 53,
+      "maximum_edge_ratio": 2.3297433865105543,
+      "bvh_self_pairs": 0,
+      "z_min": 0.86496901512146,
+      "z_max": 2.061903476715088
+    },
+    {
+      "frame": 54,
+      "maximum_edge_ratio": 2.312587579261306,
+      "bvh_self_pairs": 0,
+      "z_min": 0.84242182970047,
+      "z_max": 2.055712938308716
+    },
+    {
+      "frame": 55,
+      "maximum_edge_ratio": 2.289336010371335,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8347938060760498,
+      "z_max": 2.0556466579437256
+    },
+    {
+      "frame": 56,
+      "maximum_edge_ratio": 2.268646467369813,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8317766785621643,
+      "z_max": 2.0537643432617188
+    },
+    {
+      "frame": 57,
+      "maximum_edge_ratio": 2.2527816307876973,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8310728073120117,
+      "z_max": 2.041877508163452
+    },
+    {
+      "frame": 58,
+      "maximum_edge_ratio": 2.231220664270112,
+      "bvh_self_pairs": 0,
+      "z_min": 0.831233561038971,
+      "z_max": 2.0184078216552734
+    },
+    {
+      "frame": 59,
+      "maximum_edge_ratio": 2.2153956791498657,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8219505548477173,
+      "z_max": 1.9965999126434326
+    },
+    {
+      "frame": 60,
+      "maximum_edge_ratio": 2.202345239024449,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8180718421936035,
+      "z_max": 1.985703468322754
+    },
+    {
+      "frame": 61,
+      "maximum_edge_ratio": 2.1936221178716453,
+      "bvh_self_pairs": 0,
+      "z_min": 0.828411340713501,
+      "z_max": 1.9810179471969604
+    },
+    {
+      "frame": 62,
+      "maximum_edge_ratio": 2.1907152817770648,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8385364413261414,
+      "z_max": 1.9785734415054321
+    },
+    {
+      "frame": 63,
+      "maximum_edge_ratio": 2.1907170185470592,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8460311889648438,
+      "z_max": 1.9795957803726196
+    },
+    {
+      "frame": 64,
+      "maximum_edge_ratio": 2.1911158015753127,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8647382259368896,
+      "z_max": 1.9853782653808594
+    },
+    {
+      "frame": 65,
+      "maximum_edge_ratio": 2.191991446956067,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8624661564826965,
+      "z_max": 1.9927647113800049
+    },
+    {
+      "frame": 66,
+      "maximum_edge_ratio": 2.1931684391272714,
+      "bvh_self_pairs": 1,
+      "z_min": 0.865618884563446,
+      "z_max": 2.0013318061828613
+    },
+    {
+      "frame": 67,
+      "maximum_edge_ratio": 2.194955862842369,
+      "bvh_self_pairs": 1,
+      "z_min": 0.9070355296134949,
+      "z_max": 2.0107946395874023
+    },
+    {
+      "frame": 68,
+      "maximum_edge_ratio": 2.1970759144827094,
+      "bvh_self_pairs": 1,
+      "z_min": 0.980771005153656,
+      "z_max": 2.0210468769073486
+    },
+    {
+      "frame": 69,
+      "maximum_edge_ratio": 2.19958047077561,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0024992227554321,
+      "z_max": 2.0323238372802734
+    },
+    {
+      "frame": 70,
+      "maximum_edge_ratio": 2.20289711573884,
+      "bvh_self_pairs": 1,
+      "z_min": 1.024505853652954,
+      "z_max": 2.0419387817382812
+    },
+    {
+      "frame": 71,
+      "maximum_edge_ratio": 2.2059464251386234,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0462316274642944,
+      "z_max": 2.0518369674682617
+    },
+    {
+      "frame": 72,
+      "maximum_edge_ratio": 2.2087197164437606,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0647763013839722,
+      "z_max": 2.061002731323242
+    },
+    {
+      "frame": 73,
+      "maximum_edge_ratio": 2.2206167840736493,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0767979621887207,
+      "z_max": 2.0692241191864014
+    },
+    {
+      "frame": 74,
+      "maximum_edge_ratio": 2.2215888225738305,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0895458459854126,
+      "z_max": 2.076647996902466
+    },
+    {
+      "frame": 75,
+      "maximum_edge_ratio": 2.2218512011006717,
+      "bvh_self_pairs": 0,
+      "z_min": 1.107289433479309,
+      "z_max": 2.0832369327545166
+    },
+    {
+      "frame": 76,
+      "maximum_edge_ratio": 2.221676907266408,
+      "bvh_self_pairs": 0,
+      "z_min": 1.1202102899551392,
+      "z_max": 2.0892584323883057
+    },
+    {
+      "frame": 77,
+      "maximum_edge_ratio": 2.2214557906176604,
+      "bvh_self_pairs": 0,
+      "z_min": 1.12655508518219,
+      "z_max": 2.0994670391082764
+    },
+    {
+      "frame": 78,
+      "maximum_edge_ratio": 2.2211015555782505,
+      "bvh_self_pairs": 1,
+      "z_min": 1.120216965675354,
+      "z_max": 2.1408979892730713
+    },
+    {
+      "frame": 79,
+      "maximum_edge_ratio": 2.220670419480553,
+      "bvh_self_pairs": 1,
+      "z_min": 1.1150015592575073,
+      "z_max": 2.161374568939209
+    },
+    {
+      "frame": 80,
+      "maximum_edge_ratio": 2.220331493522298,
+      "bvh_self_pairs": 1,
+      "z_min": 1.111532211303711,
+      "z_max": 2.1709964275360107
+    },
+    {
+      "frame": 81,
+      "maximum_edge_ratio": 2.218207167540576,
+      "bvh_self_pairs": 9,
+      "z_min": 1.1068686246871948,
+      "z_max": 2.1794307231903076
+    },
+    {
+      "frame": 82,
+      "maximum_edge_ratio": 2.894150471635948,
+      "bvh_self_pairs": 14,
+      "z_min": 1.103187084197998,
+      "z_max": 2.235837697982788
+    },
+    {
+      "frame": 83,
+      "maximum_edge_ratio": 2.2236936733169594,
+      "bvh_self_pairs": 7,
+      "z_min": 1.103806734085083,
+      "z_max": 2.170987367630005
+    },
+    {
+      "frame": 84,
+      "maximum_edge_ratio": 2.2203965301295603,
+      "bvh_self_pairs": 9,
+      "z_min": 1.10613214969635,
+      "z_max": 2.180459499359131
+    },
+    {
+      "frame": 85,
+      "maximum_edge_ratio": 2.2224032804459832,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0932261943817139,
+      "z_max": 2.2132420539855957
+    },
+    {
+      "frame": 86,
+      "maximum_edge_ratio": 2.9270002355584603,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0778603553771973,
+      "z_max": 2.1991889476776123
+    },
+    {
+      "frame": 87,
+      "maximum_edge_ratio": 2.22140421992367,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0631451606750488,
+      "z_max": 2.180368661880493
+    },
+    {
+      "frame": 88,
+      "maximum_edge_ratio": 2.21959302981031,
+      "bvh_self_pairs": 0,
+      "z_min": 1.0499050617218018,
+      "z_max": 2.1612250804901123
+    },
+    {
+      "frame": 89,
+      "maximum_edge_ratio": 2.2181896334329285,
+      "bvh_self_pairs": 4,
+      "z_min": 1.037046194076538,
+      "z_max": 2.153055191040039
+    },
+    {
+      "frame": 90,
+      "maximum_edge_ratio": 2.2256159032527005,
+      "bvh_self_pairs": 4,
+      "z_min": 1.0327553749084473,
+      "z_max": 2.1422293186187744
+    },
+    {
+      "frame": 91,
+      "maximum_edge_ratio": 2.2231536676008594,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0272302627563477,
+      "z_max": 2.136929750442505
+    },
+    {
+      "frame": 92,
+      "maximum_edge_ratio": 2.2759315962142734,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0188751220703125,
+      "z_max": 2.134917974472046
+    },
+    {
+      "frame": 93,
+      "maximum_edge_ratio": 2.2386307427241188,
+      "bvh_self_pairs": 4,
+      "z_min": 1.022093415260315,
+      "z_max": 2.1327710151672363
+    },
+    {
+      "frame": 94,
+      "maximum_edge_ratio": 2.215536791023838,
+      "bvh_self_pairs": 0,
+      "z_min": 1.038053274154663,
+      "z_max": 2.130089521408081
+    },
+    {
+      "frame": 95,
+      "maximum_edge_ratio": 2.2614219800459527,
+      "bvh_self_pairs": 4,
+      "z_min": 1.024340271949768,
+      "z_max": 2.127394914627075
+    },
+    {
+      "frame": 96,
+      "maximum_edge_ratio": 2.2641384181572626,
+      "bvh_self_pairs": 1,
+      "z_min": 1.0136322975158691,
+      "z_max": 2.123599052429199
+    },
+    {
+      "frame": 97,
+      "maximum_edge_ratio": 2.2629088223314997,
+      "bvh_self_pairs": 2,
+      "z_min": 1.0002366304397583,
+      "z_max": 2.1194655895233154
+    },
+    {
+      "frame": 98,
+      "maximum_edge_ratio": 2.25873761120213,
+      "bvh_self_pairs": 3,
+      "z_min": 0.9817044138908386,
+      "z_max": 2.109753131866455
+    },
+    {
+      "frame": 99,
+      "maximum_edge_ratio": 2.2723470712250227,
+      "bvh_self_pairs": 3,
+      "z_min": 0.9518305063247681,
+      "z_max": 2.0897555351257324
+    },
+    {
+      "frame": 100,
+      "maximum_edge_ratio": 2.29011922809762,
+      "bvh_self_pairs": 1,
+      "z_min": 0.905636191368103,
+      "z_max": 2.060925245285034
+    },
+    {
+      "frame": 101,
+      "maximum_edge_ratio": 2.3241393055475013,
+      "bvh_self_pairs": 0,
+      "z_min": 0.8496091365814209,
+      "z_max": 2.0242931842803955
+    },
+    {
+      "frame": 102,
+      "maximum_edge_ratio": 2.2993249082791736,
+      "bvh_self_pairs": 0,
+      "z_min": 0.7909444570541382,
+      "z_max": 1.9813635349273682
+    },
+    {
+      "frame": 103,
+      "maximum_edge_ratio": 2.319831966334126,
+      "bvh_self_pairs": 0,
+      "z_min": 0.7385525703430176,
+      "z_max": 1.9332762956619263
+    },
+    {
+      "frame": 104,
+      "maximum_edge_ratio": 2.332143701024606,
+      "bvh_self_pairs": 0,
+      "z_min": 0.6855457425117493,
+      "z_max": 1.8819218873977661
+    },
+    {
+      "frame": 105,
+      "maximum_edge_ratio": 2.3365186956265855,
+      "bvh_self_pairs": 0,
+      "z_min": 0.6278449892997742,
+      "z_max": 1.8288986682891846
+    },
+    {
+      "frame": 106,
+      "maximum_edge_ratio": 2.3257773378548636,
+      "bvh_self_pairs": 0,
+      "z_min": 0.5718125104904175,
+      "z_max": 1.7757494449615479
+    },
+    {
+      "frame": 107,
+      "maximum_edge_ratio": 2.344915033142066,
+      "bvh_self_pairs": 0,
+      "z_min": 0.5285750031471252,
+      "z_max": 1.7248523235321045
+    },
+    {
+      "frame": 108,
+      "maximum_edge_ratio": 2.3620188497565877,
+      "bvh_self_pairs": 0,
+      "z_min": 0.4933805763721466,
+      "z_max": 1.6775963306427002
+    },
+    {
+      "frame": 109,
+      "maximum_edge_ratio": 2.3664095488376384,
+      "bvh_self_pairs": 0,
+      "z_min": 0.46064427495002747,
+      "z_max": 1.635420799255371
+    },
+    {
+      "frame": 110,
+      "maximum_edge_ratio": 2.3913548363643615,
+      "bvh_self_pairs": 0,
+      "z_min": 0.4318929612636566,
+      "z_max": 1.5997576713562012
+    },
+    {
+      "frame": 111,
+      "maximum_edge_ratio": 2.4198698194634147,
+      "bvh_self_pairs": 0,
+      "z_min": 0.4087733328342438,
+      "z_max": 1.5718042850494385
+    },
+    {
+      "frame": 112,
+      "maximum_edge_ratio": 2.430377911093645,
+      "bvh_self_pairs": 0,
+      "z_min": 0.38756829500198364,
+      "z_max": 1.5480228662490845
+    },
+    {
+      "frame": 113,
+      "maximum_edge_ratio": 2.292842985177612,
+      "bvh_self_pairs": 0,
+      "z_min": 0.3621344566345215,
+      "z_max": 1.5250096321105957
+    },
+    {
+      "frame": 114,
+      "maximum_edge_ratio": 2.362257295144116,
+      "bvh_self_pairs": 0,
+      "z_min": 0.3359730541706085,
+      "z_max": 1.497953176498413
+    },
+    {
+      "frame": 115,
+      "maximum_edge_ratio": 2.325603821946672,
+      "bvh_self_pairs": 0,
+      "z_min": 0.3124208152294159,
+      "z_max": 1.4745651483535767
+    },
+    {
+      "frame": 116,
+      "maximum_edge_ratio": 2.336676091455221,
+      "bvh_self_pairs": 0,
+      "z_min": 0.2976261079311371,
+      "z_max": 1.4518901109695435
+    },
+    {
+      "frame": 117,
+      "maximum_edge_ratio": 2.407434782556956,
+      "bvh_self_pairs": 0,
+      "z_min": 0.28844591975212097,
+      "z_max": 1.4301984310150146
+    },
+    {
+      "frame": 118,
+      "maximum_edge_ratio": 2.42128299480743,
+      "bvh_self_pairs": 0,
+      "z_min": 0.2783333659172058,
+      "z_max": 1.4100579023361206
+    },
+    {
+      "frame": 119,
+      "maximum_edge_ratio": 2.407424294334022,
+      "bvh_self_pairs": 0,
+      "z_min": 0.2687941789627075,
+      "z_max": 1.39301335811615
+    },
+    {
+      "frame": 120,
+      "maximum_edge_ratio": 2.431375531529165,
+      "bvh_self_pairs": 0,
+      "z_min": 0.26032882928848267,
+      "z_max": 1.3778071403503418
+    },
+    {
+      "frame": 121,
+      "maximum_edge_ratio": 2.4012248903467053,
+      "bvh_self_pairs": 0,
+      "z_min": 0.2515362501144409,
+      "z_max": 1.3651347160339355
+    },
+    {
+      "frame": 122,
+      "maximum_edge_ratio": 2.3633586683597816,
+      "bvh_self_pairs": 0,
+      "z_min": 0.23681563138961792,
+      "z_max": 1.3614412546157837
+    },
+    {
+      "frame": 123,
+      "maximum_edge_ratio": 2.400148883091001,
+      "bvh_self_pairs": 0,
+      "z_min": 0.2221970558166504,
+      "z_max": 1.347090721130371
+    },
+    {
+      "frame": 124,
+      "maximum_edge_ratio": 2.3833976210186534,
+      "bvh_self_pairs": 1,
+      "z_min": 0.21508203446865082,
+      "z_max": 1.3389549255371094
+    },
+    {
+      "frame": 125,
+      "maximum_edge_ratio": 2.3628218379115333,
+      "bvh_self_pairs": 1,
+      "z_min": 0.21599836647510529,
+      "z_max": 1.3325423002243042
+    },
+    {
+      "frame": 126,
+      "maximum_edge_ratio": 2.3881296899320623,
+      "bvh_self_pairs": 1,
+      "z_min": 0.20621468126773834,
+      "z_max": 1.336753487586975
+    },
+    {
+      "frame": 127,
+      "maximum_edge_ratio": 2.4112218860733665,
+      "bvh_self_pairs": 1,
+      "z_min": 0.1924198418855667,
+      "z_max": 1.3252509832382202
+    },
+    {
+      "frame": 128,
+      "maximum_edge_ratio": 2.3554075847471405,
+      "bvh_self_pairs": 0,
+      "z_min": 0.16971415281295776,
+      "z_max": 1.3166552782058716
+    },
+    {
+      "frame": 129,
+      "maximum_edge_ratio": 2.3861640135846276,
+      "bvh_self_pairs": 1,
+      "z_min": 0.15482963621616364,
+      "z_max": 1.3020001649856567
+    },
+    {
+      "frame": 130,
+      "maximum_edge_ratio": 2.3753378647847354,
+      "bvh_self_pairs": 0,
+      "z_min": 0.1475929319858551,
+      "z_max": 1.3005878925323486
+    },
+    {
+      "frame": 131,
+      "maximum_edge_ratio": 2.31801580078075,
+      "bvh_self_pairs": 0,
+      "z_min": 0.14842870831489563,
+      "z_max": 1.2953816652297974
+    },
+    {
+      "frame": 132,
+      "maximum_edge_ratio": 2.2850866477227085,
+      "bvh_self_pairs": 1,
+      "z_min": 0.15284831821918488,
+      "z_max": 1.2889796495437622
+    },
+    {
+      "frame": 133,
+      "maximum_edge_ratio": 1.9707955326861841,
+      "bvh_self_pairs": 1,
+      "z_min": 0.15798529982566833,
+      "z_max": 1.285108208656311
+    },
+    {
+      "frame": 134,
+      "maximum_edge_ratio": 1.9672615976388599,
+      "bvh_self_pairs": 8,
+      "z_min": 0.16340774297714233,
+      "z_max": 1.283182978630066
+    },
+    {
+      "frame": 135,
+      "maximum_edge_ratio": 1.8608455352876447,
+      "bvh_self_pairs": 14,
+      "z_min": 0.16987937688827515,
+      "z_max": 1.2826968431472778
+    },
+    {
+      "frame": 136,
+      "maximum_edge_ratio": 2.176988240771248,
+      "bvh_self_pairs": 16,
+      "z_min": 0.18724150955677032,
+      "z_max": 1.2938607931137085
+    },
+    {
+      "frame": 137,
+      "maximum_edge_ratio": 1.9904927563691317,
+      "bvh_self_pairs": 15,
+      "z_min": 0.2147422879934311,
+      "z_max": 1.2895958423614502
+    },
+    {
+      "frame": 138,
+      "maximum_edge_ratio": 1.9758983703833073,
+      "bvh_self_pairs": 15,
+      "z_min": 0.23748674988746643,
+      "z_max": 1.2926214933395386
+    },
+    {
+      "frame": 139,
+      "maximum_edge_ratio": 1.8378159534775715,
+      "bvh_self_pairs": 2,
+      "z_min": 0.2237563133239746,
+      "z_max": 1.2947531938552856
+    },
+    {
+      "frame": 140,
+      "maximum_edge_ratio": 1.8230404123204864,
+      "bvh_self_pairs": 1,
+      "z_min": 0.21777385473251343,
+      "z_max": 1.3063615560531616
+    },
+    {
+      "frame": 141,
+      "maximum_edge_ratio": 1.8354139948506403,
+      "bvh_self_pairs": 12,
+      "z_min": 0.21358802914619446,
+      "z_max": 1.3120625019073486
+    },
+    {
+      "frame": 142,
+      "maximum_edge_ratio": 1.87793753580596,
+      "bvh_self_pairs": 15,
+      "z_min": 0.2154540866613388,
+      "z_max": 1.3124181032180786
+    },
+    {
+      "frame": 143,
+      "maximum_edge_ratio": 1.7883536016933779,
+      "bvh_self_pairs": 15,
+      "z_min": 0.2203645408153534,
+      "z_max": 1.3163797855377197
+    },
+    {
+      "frame": 144,
+      "maximum_edge_ratio": 1.7652284010318502,
+      "bvh_self_pairs": 12,
+      "z_min": 0.2270912379026413,
+      "z_max": 1.3252675533294678
+    }
+  ],
+  "post_bake_projection": false,
+  "enabled_final_physics": [],
+  "limitations": [
+    "Self-audit, no continuous-clearance or author verdict",
+    "Rest/cloth parameters inherited, not physically calibrated",
+    "Native simulation starts at rest velocity from approved mounted geometry"
+  ]
+}

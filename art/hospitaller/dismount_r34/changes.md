@@ -1,0 +1,5 @@
+- Reverse the approved R33 body/equipment into a complete 144-frame dismount.
+- Fresh forward-time guided cape bake; all 35 contacts and self collision retained.
+- Preserve approved mounted join, sword/sheath, shield/lance handoffs and original assets.
+- Render all 144 frames at 24 fps/four views; open all 32 final decoded pages and verify Downloads copies.
+- PROPOSED author review; residual folds/contacts disclosed, no other actions/variants/game changes.

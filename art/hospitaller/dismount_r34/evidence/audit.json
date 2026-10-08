@@ -1,0 +1,114 @@
+{
+  "source_sha256": "a156275612588e9cbfc9fae68f7bca513c897df565ec240e9acce44cc89b2fcf",
+  "candidate_sha256": "0a5c1e9e0c346ddacf88301e36a9276651da711fb753ef36934eaddd84d64c26",
+  "samples_sha256": "b1bcb7e7bc4fc1b85f9050386284ec924b4a448884a84ee446c3a750d0388886",
+  "mesh_count": 353,
+  "action_count": 110,
+  "rig_count": 3,
+  "material_count": 209,
+  "image_count": 47,
+  "mesh_errors": [],
+  "action_errors": [],
+  "rest_errors": [],
+  "material_errors": [],
+  "image_errors": [],
+  "half_frame_pose_samples": 287,
+  "maximum_reverse_pose_error": 5.960464477539063e-08,
+  "maximum_reverse_root_error": 3.5762786865234375e-07,
+  "native_playback_all_144_frames_maximum_m": 8.724499593881774e-07,
+  "sewn_pin_error_m": 7.00829983729413e-07,
+  "material_uv_topology_original_coordinate_attribute_preserved": true,
+  "enabled_physics": [],
+  "contacts": [
+    {
+      "frame": 1,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 62
+      }
+    },
+    {
+      "frame": 8,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 76
+      }
+    },
+    {
+      "frame": 19,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 90
+      }
+    },
+    {
+      "frame": 37,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 60
+      }
+    },
+    {
+      "frame": 49,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 46
+      }
+    },
+    {
+      "frame": 61,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 82
+      }
+    },
+    {
+      "frame": 67,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 80
+      }
+    },
+    {
+      "frame": 79,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 74
+      }
+    },
+    {
+      "frame": 84,
+      "crossings": {
+        "R21 | transfer body and dependent drape": 12,
+        "R29 guided frozen shoulder mantle": 72
+      }
+    },
+    {
+      "frame": 95,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 92
+      }
+    },
+    {
+      "frame": 103,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 114
+      }
+    },
+    {
+      "frame": 111,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 100
+      }
+    },
+    {
+      "frame": 126,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 60
+      }
+    },
+    {
+      "frame": 144,
+      "crossings": {
+        "R29 guided frozen shoulder mantle": 218
+      }
+    }
+  ],
+  "limitations": [
+    "Sampled strict surface crossings including unclassified sewn-layer contacts, not containment/continuous clearance",
+    "Guided native cloth, inherited uncalibrated fabric settings",
+    "Single-agent self-audit; author/game review pending"
+  ]
+}

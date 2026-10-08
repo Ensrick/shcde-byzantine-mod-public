@@ -169,3 +169,17 @@ approval does not manufacture a collision-free measurement. R34 derives
 dismount body/equipment from this actual current source with fresh forward-time
 cloth and a full-rate review. Dismount/other variants/actions/export/runtime/game
 acceptance remain open. No accepted input overwritten or installation performed.
+
+## Dismount R34 Proposal, 2026-10-08
+
+State: PROPOSED separate complete dismount, author verdict pending. Exact reverse
+of approved R33 body/equipment (287 half-frame pose/root comparisons), with a fresh
+forward-time softly guided cape bake. All 35 contacts/self collision retained.
+353 original meshes/110 actions/three rigs/209 materials/47 images preserved;
+144 frozen playback samples match within 0.9 micrometers, mounted join exact.
+All 144 frames at 24 fps/four views opened on 32 decoded pages. New GIF copies
+verified in Downloads. Guided cloth and remaining folds/self/sewn-layer/body
+contacts are disclosed, not collision-free or physically calibrated. Native A
+failed catch and its scene/cache/recipe retained. See dismount_r34/evidence/
+manifest.json, review_coverage.json and FAILURE_REVIEW.md. R33 3D approval stays
+scoped and immutable; X-ORDERS-01 open, no other actions/variants/export/install.
