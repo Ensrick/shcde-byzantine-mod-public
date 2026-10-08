@@ -1,13 +1,18 @@
 # Combat audio
 
-## Hurt reduction correction prepared - 2026-10-08
+## Hurt reduction installed - 2026-10-08 17:06 CDT
 
-The actual installed melee filter passes 91 native/managed hook checks on SE 2.14.0;
-the observed regression is its 100% setting. A committed config-only 10% correction
-is prepared with a guarded setter, protected-file checks and rollback. Deployment
-is pending current dependencies and the other chat's test/install lock. See
-[incident, RED/GREEN evidence and acceptance](HURT_REDUCTION_INCIDENT_2026-10-08.md).
-No runtime or game configuration has changed in this preparation.
+The hurt setting is **10%**, installed through the committed guarded config-only
+transaction on current official SE2.14.1. Actual installed melee/native probe:
+91 checks PASS. Post-install whole ABI:23 assemblies PASS, five existing warnings.
+Plugins, sound banks, other configs and native bytes are preserved. Separate
+[installation and rollback receipt](HURT_REDUCTION_INSTALL_2026-10-08.json) records
+the exact inputs; historical receipts remain unchanged.
+
+It activates on the author's next game start. Startup/log capture and listening
+acceptance are pending; #34 remains OPEN. The same setting controls the existing
+projectile filter, whose #35 acceptance remains separate. The earlier
+[proposal and incident](HURT_REDUCTION_INCIDENT_2026-10-08.md) remain historical evidence.
 
 # Current non-dialogue verification reset - 2026-10-08
 

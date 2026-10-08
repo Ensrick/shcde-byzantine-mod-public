@@ -1,5 +1,16 @@
 # Combat audio changelog
 
+## Hurt configuration installed (2026-10-08 17:06 CDT; no DLL release)
+
+- Author authorized installation. Current official SE2.14.1, game closed and
+  shared lock acquired; committed a9017d0386 exact config100% to10% applied.
+- Actual installed/native melee filter91 checks PASS; before/after whole ABI
+  PASS23 assemblies/5 existing warnings. All protected plugins/banks/configs
+  and native bytes unchanged. Backup, separate receipt and journal retained.
+- Next-start activation/log capture and author listening acceptance pending.
+  #34 stays OPEN; shared projectile setting also10%, #35 acceptance separate.
+  [Current receipt](HURT_REDUCTION_INSTALL_2026-10-08.json).
+
 ## Hurt-config correction preparation (2026-10-08; not a runtime release)
 
 - #34: installed filter passes 91 actual native/hook checks on SE 2.14.0, including

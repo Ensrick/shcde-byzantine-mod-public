@@ -115,3 +115,15 @@ Self-audit: Sol (ChatGPT Codex), 2026-10-08. Not an independent review. No new
 runtime detour implementation or native memory writes into the game are
 proposed; private probe boundaries, installed bytes, failed contract and
 remaining live verification are explicit.
+## Later installation - 2026-10-08 17:06 CDT
+
+After the author asked to install, the game was closed and the lock free.
+Sentinel had installed the authorized official SE2.14.1 update through its gate.
+A fresh committed-source plan passed dependency currency,91 actual installed
+melee/native checks on2.14.1 and whole-install ABI. The guarded transaction
+applied only100% to10%, with backup/receipt/journal and post-write ABI PASS23
+assemblies/5 existing warnings. Protected plugins/banks/configs/native unchanged.
+See [installed receipt](HURT_REDUCTION_INSTALL_2026-10-08.json). Earlier blocker
+and diagnostic observations above remain historical; no game launch or input
+was used. Next-start activation/log capture and author listening remain pending.
+#34 and separate #35 are OPEN.
