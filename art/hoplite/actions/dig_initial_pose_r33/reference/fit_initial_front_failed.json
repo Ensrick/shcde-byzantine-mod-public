@@ -1,0 +1,260 @@
+{
+  "pass": false,
+  "elapsed_s": 57.07799999999406,
+  "counts": {
+    "arm_comfort_target": 206,
+    "both_original_wrist": 28,
+    "left_equipment": 94,
+    "original_wrist:l": 1
+  },
+  "actual_side_mesh_tests": 94,
+  "scope": "One R33 near-body initial static hold. Original p14 caps/lengths/fingers/feet/shield preserved; RH complete grasp and LH midpoint constant. Comfort60..110flex/.85reach andworkinghaft15..50mm approximategap are style selections. Actual4skin+sleeve equipmentpairs andwoodhaft/armor/shieldmustzero. No endpose, animation, sourcegripchange or authoracceptance.",
+  "result": null,
+  "closest_mesh_rejections": [
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.010161,
+        "yaw": 60,
+        "roll": -20,
+        "tip": [
+          0.5500086545944214,
+          -0.12714020907878876,
+          0.2521395683288574
+        ],
+        "slide_l": 0.255,
+        "haft_anchor_station_m": 0.3
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 184,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        0.11294011771678925,
+        -0.3705618977546692,
+        0.8679139018058777
+      ],
+      "haft_gap": {
+        "station_m": 0.252785025,
+        "center_world_m": [
+          -0.14751054346561432,
+          -0.2799570560455322,
+          1.0181506872177124
+        ],
+        "outfit_point_m": [
+          -0.13351188600063324,
+          -0.24369202554225922,
+          1.0338889360427856
+        ],
+        "center_to_cuirass_m": 0.041938137263059616,
+        "radius17mm_gap_approx_m": 0.024938137263059615
+      }
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.010161,
+        "yaw": 60,
+        "roll": -20,
+        "tip": [
+          0.5500086545944214,
+          -0.12714020907878876,
+          0.2521395683288574
+        ],
+        "slide_l": 0.255,
+        "haft_anchor_station_m": 0.3
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 185,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        0.10134932398796082,
+        -0.3769724667072296,
+        0.8686979413032532
+      ],
+      "haft_gap": {
+        "station_m": 0.252785025,
+        "center_world_m": [
+          -0.14751054346561432,
+          -0.2799570560455322,
+          1.0181506872177124
+        ],
+        "outfit_point_m": [
+          -0.13351188600063324,
+          -0.24369202554225922,
+          1.0338889360427856
+        ],
+        "center_to_cuirass_m": 0.041938137263059616,
+        "radius17mm_gap_approx_m": 0.024938137263059615
+      }
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.010161,
+        "yaw": 60,
+        "roll": -20,
+        "tip": [
+          0.5500086545944214,
+          -0.12714020907878876,
+          0.2521395683288574
+        ],
+        "slide_l": 0.255,
+        "haft_anchor_station_m": 0.3
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 190,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        0.12961268424987793,
+        -0.3597031235694885,
+        0.8677175641059875
+      ],
+      "haft_gap": {
+        "station_m": 0.252785025,
+        "center_world_m": [
+          -0.14751054346561432,
+          -0.2799570560455322,
+          1.0181506872177124
+        ],
+        "outfit_point_m": [
+          -0.13351188600063324,
+          -0.24369202554225922,
+          1.0338889360427856
+        ],
+        "center_to_cuirass_m": 0.041938137263059616,
+        "radius17mm_gap_approx_m": 0.024938137263059615
+      }
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 30,
+        "shoulder_drop_l": 25,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 45,
+        "yaw": 60,
+        "roll": -20,
+        "tip": [
+          0.5746620893478394,
+          -0.12173901498317719,
+          0.2765074372291565
+        ],
+        "slide_l": 0.255,
+        "haft_anchor_station_m": 0.3
+      },
+      "side": "l",
+      "mesh": {
+        "l_cuirass": {
+          "crossing": 196,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "l_shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "elbow": [
+        0.05677690729498863,
+        -0.3948708772659302,
+        0.8761694431304932
+      ],
+      "haft_gap": {
+        "station_m": 0.3107470125,
+        "center_world_m": [
+          -0.10863879323005676,
+          -0.2714408040046692,
+          0.9760148525238037
+        ],
+        "outfit_point_m": [
+          -0.09695595502853394,
+          -0.23660103976726532,
+          0.996630847454071
+        ],
+        "center_to_cuirass_m": 0.04213451221585274,
+        "radius17mm_gap_approx_m": 0.025134512215852736
+      }
+    }
+  ],
+  "limitations": [
+    "17mm radius centerline gap is approximate; independent actual-surface proximity remains required.",
+    "Triangle edge narrowphase does not detect complete nesting or certify balance/hip/ankle cones.",
+    "Original distal selection excludes proximal65percent upperarm/intended shoulder joins."
+  ]
+}

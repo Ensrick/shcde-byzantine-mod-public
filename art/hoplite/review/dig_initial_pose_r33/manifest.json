@@ -1,0 +1,342 @@
+{
+  "schema": "hoplite_near_body_initial_packet_r33/1",
+  "status": "PROPOSED_NEAR_BODY_INITIAL_AUTHOR_PENDING",
+  "scope": "ONE proposed near-body INITIAL static hold only. No finish, connecting animation, lift/toss/recovery/full dig/fill, shared-bank approval, export or installation. Author pose verdict pending; U-HOP-02 open and B4 unchanged.",
+  "author_approved": false,
+  "installed": false,
+  "installed_state": "B4 unchanged",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+    "bytes": 18491498
+  },
+  "rejected_initial_reference": {
+    "path": "art/hoplite/actions/dig_pose_r31/out/start_probe.blend",
+    "sha256": "c107797e35e94d50a381d8f0b09d8fdcae14129a38c1ae29f37b37171c0cff4f",
+    "bytes": 18491102
+  },
+  "candidate": {
+    "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_pose.blend",
+    "sha256": "e3194cb2bb30b8a9c236e3cb65798406533683e6f580eaaade517c04b220bf4c",
+    "bytes": 18490352
+  },
+  "params": {
+    "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_pose.json",
+    "sha256": "30ba182459843a0041edfccfc4df9825cb040a0149a27e889b3625edf6ab467d",
+    "bytes": 37622
+  },
+  "case": {
+    "path": "art/hoplite/actions/dig_initial_pose_r33/case.json",
+    "sha256": "bcec85b720e57fbdbad6e793932b415d33254f5f04472c58c54af5baefee2fa5",
+    "bytes": 2037
+  },
+  "checks": {
+    "path": "art/hoplite/review/dig_initial_pose_r33/saved_initial_checks.json",
+    "sha256": "70b1044eaba2e88b8f23816863eaae2789a66126291a1536ccacbcc4f8dcc6cd",
+    "bytes": 112613
+  },
+  "preview": {
+    "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_four_views.png",
+    "sha256": "ad75398e90e8f243442d1e02b4b16bcde06eba92048bb6902f98820c0d237ec8",
+    "bytes": 279376
+  },
+  "comparison_preview": {
+    "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_before_after.png",
+    "sha256": "8abf9076002c55e7818cb0d6945ab76169249fbc90ae10a59d9e29db0c012547",
+    "bytes": 226272
+  },
+  "grip_closeup": {
+    "path": "art/hoplite/review/dig_initial_pose_r33/initial_grips_close.png",
+    "sha256": "2cef769f028fd257550d7d1ce25e4f4faa5ababa9cde49723db4b01670dbb9ae",
+    "bytes": 260948
+  },
+  "pixel_review": {
+    "path": "art/hoplite/review/dig_initial_pose_r33/static_pixel_review.md",
+    "sha256": "98acb37f7c972d511cb7c8f61ad403dea6f2b0b1499e9825cd0bea5593e84a9d",
+    "bytes": 4211
+  },
+  "failure_review": {
+    "path": "art/hoplite/actions/dig_initial_pose_r33/FAILURE_REVIEW.md",
+    "sha256": "d8ed51bbfa25c0d6a70e7ecf1b9c361df7f34d6936df1f2540670e2b4ce13c20",
+    "bytes": 3283
+  },
+  "composite_manifest": {
+    "path": "art/hoplite/review/dig_initial_pose_r33/composite_manifest.json",
+    "sha256": "f30d65ba1025dde8aecb87b7338640ee0153b8475a5643423cb3f3ef0e293d29",
+    "bytes": 1962
+  },
+  "native_poses": 1,
+  "rendered_native_images": 5,
+  "original_mechanical_and_geometry_checks_passed": true,
+  "near_body_initial_checks_passed": true,
+  "all_style_preferences_met": true,
+  "rejected_R31_haft_gap_and_reach_RED_confirmed": true,
+  "shaft_gap": {
+    "minimum_m": 0.02539852447807789,
+    "maximum_m": 0.11477857828140259,
+    "rings_within_5cm": 21,
+    "working_rings": 33,
+    "near_axial_span_m": 0.2898097690194845,
+    "scope": "Actual octagonal working wood between measured grasps and torso/hip band. Lower haft angles outward; entire grip span is not uniformly 2.54cm away."
+  },
+  "arm_comfort": {
+    "arms": {
+      "l": {
+        "reach_fraction": 0.7291134212548167,
+        "elbow_flexion_deg": 86.37615866910153,
+        "preferred_flexion_met": true,
+        "preferred_reach_met": true
+      },
+      "r": {
+        "reach_fraction": 0.6945559230760694,
+        "elbow_flexion_deg": 92.04438239713338,
+        "preferred_flexion_met": true,
+        "preferred_reach_met": true
+      }
+    },
+    "preferred_flexion_deg": [
+      60.0,
+      110.0
+    ],
+    "preferred_reach_fraction_max": 0.85,
+    "all_arm_comfort_preferences_met": true,
+    "scope": "Authoring/review preferences only, not source physical anatomy caps."
+  },
+  "grips": {
+    "LH_actual_grasp_station_m": 0.5232742428779602,
+    "LH_source_axial_offset_m": 0.255,
+    "RH_complete_source_contact_preserved": true,
+    "source_fingers_unchanged": 40,
+    "world_palm_z": {
+      "l": 0.5284221768379211,
+      "r": -0.16514191031455994
+    }
+  },
+  "body_and_tool": "Original p14 torso and planted stance; shoulder girdle accommodates bent arms. Entire rigid tool rotates coherently to pitch45/yaw60/roll-60. Full source contact orientations/radial offsets/fingers preserved; no independent hand roll or further LH slide.",
+  "collision_scope": "Four selected evaluated distal skin+sleeve equipment pairs and whole wooden shaft/cuirass triangle pairs have zero crossing/coplanar/touching; 561 whole-wood samples lie outside closed convex cuirass hull. Proximal65percent upper-arm joins and universal body/outfit clearance are not certified.",
+  "preview_scope": "Four native whole-body views plus one lower frontal grip close-up. Right whole-body view hides back shield diagnostically; other views equipped. R31 comparison has old preview soil, new initial has none; camera/materials/size matched. One pose, no motion proof.",
+  "human_reference": {
+    "source": "Kay Lousberg CC0 KayKit Tools Dig/Digging",
+    "source_file": {
+      "path": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+      "sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+      "bytes": 1461204
+    },
+    "scope": "Previously inspected human-authored coordination reference; no new animation transfer or anatomy certificate."
+  },
+  "dependencies": [
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/reference/inspect_static_pair.py",
+      "sha256": "1dda5cec6edccd1cedc2865e27ad894a8a2ca90a7dc70516653977659e8d2f42"
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/initial_workspace_audit.py",
+      "sha256": "a4f99c83f898a6f6f83a4f85232487702d0cb602fa5b15a1d995605ec60ad494"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+      "sha256": "c097c0c11ec054e72058fbb0aabf235061f1b08bb044bd6f481ef77b04634c02"
+    },
+    {
+      "path": "art/hoplite/actions/dig_thrust_r30/reference/inspect_motion.py",
+      "sha256": "61206be14806cf07e62e41bcd7bb4ea0cdd316bfd27555af373d60577db91852"
+    },
+    {
+      "path": "art/hoplite/actions/dig_grip_r14/surface_calibration.json",
+      "sha256": "62df73c613b0d75684b8b9c26baec5489139927901307b93d759efcb6cfef98a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/inspect_initial_pose.py",
+      "sha256": "34aaf5c9196a5d0bcac3f9ec313230aa869bbc533a541aee29e11c077b887f60"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/build_cycle.py",
+      "sha256": "b4a51c0291f0ef15f4a6e655c4ced177f6143c6e3fb0f1476d4361613502408f",
+      "bytes": 18257
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/cycle.json",
+      "sha256": "d59bb8d8cbf87eccae612cad5e2b5631f9d02d55b4338c1419fc79e834472def",
+      "bytes": 3829
+    },
+    {
+      "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+      "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6",
+      "bytes": 13778
+    }
+  ],
+  "limitations": [
+    "Original p14 calibration caps, full RH G and LH .255 source orientation/radial/fingers, source assets/rest/limb lengths/scales/feet/backshield and source-forward knees remain protected.",
+    "Existing distal selector excludes proximal65percent upperarm/intended garment joins. Original left skin identities are inherited only; new skin identities refuse, and other3 skin+sleeve equipment crossings refuse. Original left cloth joins are reported separately.",
+    "Shaft proximity samples actual octagonal wood only between calibrated grasp stations and the explicit torso/hip working band; blade/coif global nearest points are excluded.",
+    "Full wooden-shaft actual cuirass triangle crossings and closed convex cuirass envelope samples guard gross nesting; conservative hull may include true concavities and is not a universal body/outfit penetration proof.",
+    "Comfort60\u2013110degrees/reach.85 are local review preferences, not expanded or replacement physical anatomy limits. Physical pass and style verdict remain separate.",
+    "There are no R31 body, pitch, yaw, roll or tip-height restoration gates; coherent source-body accommodation is allowed.",
+    "No measurement is author approval or proof of safe future motion."
+  ],
+  "files": [
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "bytes": 8
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/assemble_initial_review.py",
+      "sha256": "ab6058ad335add6ac3403c4edbcbcc8a89b689f0f595a810af99ec602a6d8fb4",
+      "bytes": 3199
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/case.json",
+      "sha256": "bcec85b720e57fbdbad6e793932b415d33254f5f04472c58c54af5baefee2fa5",
+      "bytes": 2037
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/FAILURE_REVIEW.md",
+      "sha256": "d8ed51bbfa25c0d6a70e7ecf1b9c361df7f34d6936df1f2540670e2b4ce13c20",
+      "bytes": 3283
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_pose.blend",
+      "sha256": "e3194cb2bb30b8a9c236e3cb65798406533683e6f580eaaade517c04b220bf4c",
+      "bytes": 18490352
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_pose.json",
+      "sha256": "30ba182459843a0041edfccfc4df9825cb040a0149a27e889b3625edf6ab467d",
+      "bytes": 37622
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/README.md",
+      "sha256": "690ca697c999a120d84344156e90b394e4a89227b2d6ce1260a5c962b331f330",
+      "bytes": 4185
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/fit_initial_front_failed.json",
+      "sha256": "953f4c1b3a9c6dfb93277fc1c9ab87dfe8f10ffa0a4b1aa3baa1162319af06f5",
+      "bytes": 6891
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/fit_initial_front_failed.py",
+      "sha256": "4c0f57559c85469a2035f2e132e05f85e50e0c8bdd41589f1a679f5ff6685342",
+      "bytes": 10432
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/fit_initial_pose.py",
+      "sha256": "d474bb6769308967acc31f711b53540d86f33907f4213154fb3a02070045092e",
+      "bytes": 15117
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/initial_workspace_audit.py",
+      "sha256": "a4f99c83f898a6f6f83a4f85232487702d0cb602fa5b15a1d995605ec60ad494",
+      "bytes": 12661
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/inspect_initial_pose.py",
+      "sha256": "34aaf5c9196a5d0bcac3f9ec313230aa869bbc533a541aee29e11c077b887f60",
+      "bytes": 14582
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/reference/render_grips_import_failed.py",
+      "sha256": "93582e3160735481b8d60983a50b059f5253530f262fd4f73974de481c41e515",
+      "bytes": 313
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/render_grips.py",
+      "sha256": "5ec0b718d83bff0d03c2cf5f021971ba74896e14bf7311d0128636db433e9721",
+      "bytes": 407
+    },
+    {
+      "path": "art/hoplite/actions/dig_initial_pose_r33/render_static.py",
+      "sha256": "1f80b70955ebb28d7631ff33358593681ca5b5da5ea715cac79ec60f95527b20",
+      "bytes": 12909
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "bytes": 8
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/composite_manifest.json",
+      "sha256": "f30d65ba1025dde8aecb87b7338640ee0153b8475a5643423cb3f3ef0e293d29",
+      "bytes": 1962
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/grip_render_manifest.json",
+      "sha256": "d97cc93ebc08926e8ea48775925bf495f70069311c45d9fcc13717e1c70c8592",
+      "bytes": 3848
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/front34/f00001.png",
+      "sha256": "c036471f3488eb47eb4ba2e7f55a13cb7b12dcfa91fec45685ce2f89cb62ff0a",
+      "bytes": 78969
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/game/f00001.png",
+      "sha256": "9529f5ecfdf6494195d47367fcf375ebccd8434f4bc4933dbafefb6905b11486",
+      "bytes": 68024
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/left/f00001.png",
+      "sha256": "60107c29921f868125d05849fcf446623ff4985176f2090d1e5ba297d357d1f2",
+      "bytes": 74767
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/render_manifest.json",
+      "sha256": "75688af2d9a737023006608f2f4cc431b54ec0376b98bbfb14c08ef63b20054e",
+      "bytes": 7792
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/right/f00001.png",
+      "sha256": "9b79388e34fd1c68d0cb8d8b817afc607001536346d119bae2f0baefedd5c086",
+      "bytes": 67027
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_fit_receipt.json",
+      "sha256": "1bf277f2b9eb9ef9c69c979b04f9c56516935c16775153800a6b8324aebb0b34",
+      "bytes": 35634
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_fit_summary.json",
+      "sha256": "8e7d1ca066b8e1009108221712ab1be56040fab5eeb66edfa9ce026a096ca149",
+      "bytes": 107038
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_grips_close.png",
+      "sha256": "2cef769f028fd257550d7d1ce25e4f4faa5ababa9cde49723db4b01670dbb9ae",
+      "bytes": 260948
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_before_after.png",
+      "sha256": "8abf9076002c55e7818cb0d6945ab76169249fbc90ae10a59d9e29db0c012547",
+      "bytes": 226272
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_four_views.png",
+      "sha256": "ad75398e90e8f243442d1e02b4b16bcde06eba92048bb6902f98820c0d237ec8",
+      "bytes": 279376
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_workspace_audit.json",
+      "sha256": "383b91d1ad743968f0c0af002a5a88f13d66083998dd672cf0af22842bab76b0",
+      "bytes": 73469
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/saved_initial_checks.json",
+      "sha256": "70b1044eaba2e88b8f23816863eaae2789a66126291a1536ccacbcc4f8dcc6cd",
+      "bytes": 112613
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/static_pixel_review.md",
+      "sha256": "98acb37f7c972d511cb7c8f61ad403dea6f2b0b1499e9825cd0bea5593e84a9d",
+      "bytes": 4211
+    }
+  ]
+}

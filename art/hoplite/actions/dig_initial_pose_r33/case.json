@@ -1,0 +1,22 @@
+{
+  "schema": "hoplite_near_body_initial_dig_r33/1",
+  "status": "INITIAL_POSE_IN_DEVELOPMENT",
+  "author_request": "He's stretching his arms all the way out, start with the initial dig position, we need to fix that. The haft of the shovel should be nearly touching his body",
+  "scope": "ONE initial digging hold only, with the actual working haft nearly against the torso/hip side and comfortably bent arms. No finish or connecting animation in this review.",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "source_reason": "Return to the historically approved initial/primed pose as contact and anatomy reference; R31 extended start and R32 nearer finish did not satisfy the author's near-body initial-hold requirement.",
+  "preserved": "Source fingers and full palm/radial contact rotations, full RH grasp/station, original physical wrist/elbow/knee bounds, asset/rest/limb lengths/scales, source planted feet and back-shield mount. Prefer the prior LH midpoint station at offset .255m with no new slide.",
+  "allowed_changes": "Coherent body/shoulder/head/arm positioning and rigid shovel orientation/placement to create a close initial hold. Old translation-only, frozen R31 body, pitch/yaw and tip-height restrictions were local trial choices and are superseded by this explicit initial-pose correction.",
+  "review_targets": {
+    "shaft_surface_gap_to_working_torso_max_m": 0.05,
+    "preferred_shaft_surface_gap_m": 0.025,
+    "preferred_elbow_flexion_deg": [60, 110],
+    "preferred_hand_reach_fraction_max": 0.85,
+    "LH_axial_offset_m": 0.255
+  },
+  "target_scope": "Near-body geometry and arm-comfort style targets, not expanded anatomy caps. Proximity must refer to the working haft between grip stations near the torso/hip, not an accidental blade/coif contact. Numerical proximity is not a penetration or anatomy certificate.",
+  "author_approved": false,
+  "installed": false,
+  "installed_state": "B4 unchanged"
+}

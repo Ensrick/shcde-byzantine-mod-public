@@ -1194,3 +1194,8 @@ Author requests a nearer digging spot by the hips. R32 proposes ONE buried finis
 
 
 Sentinel author correction 2026-10-07: "The lazy left foot twists before setting the foot in the right position, it has to move with the hips". R74 recovery rejected; prior animation approvals remain.
+
+
+### Hoplite R33 near-body initial dig hold (2026-10-07)
+
+Author corrects the starting hold: arms must stay bent and the haft nearly touch the body. R33 returns to protected p14 calibration and proposes ONE initial hold with coherent rigid tool rotation (pitch45/yaw60/roll-60), original full palm/radial/finger wraps and constant LH .255m midpoint. Actual wood/outfit gap is2.54cm;29cm of working shaft lies within5cm, while the lower haft angles outward. Elbows86/92degrees and reaches73/69percent meet local comfort preferences; original physical caps, torso stance/assets/feet/backshield retained. Independent saved-native checks pass, all four selected distal arm/equipment and shaft/cuirass pairs clear; five native views reviewed with remaining hand occlusion disclosed. Author initial verdict and finish/connecting/full dig/fill/shared-bank approval remain open; no export/install, B4 unchanged. Packet: art/hoplite/review/dig_initial_pose_r33/manifest.json.

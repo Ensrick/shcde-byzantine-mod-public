@@ -1,0 +1,47 @@
+{
+  "schema": "hoplite_near_body_initial_review_r33/1",
+  "scope": "ONE initial static hold only. Native rendered pixels; no connecting action or author approval.",
+  "native_initial": {
+    "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_pose.blend",
+    "sha256": "e3194cb2bb30b8a9c236e3cb65798406533683e6f580eaaade517c04b220bf4c"
+  },
+  "native_images": [
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/right/f00001.png",
+      "sha256": "9b79388e34fd1c68d0cb8d8b817afc607001536346d119bae2f0baefedd5c086"
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/front34/f00001.png",
+      "sha256": "c036471f3488eb47eb4ba2e7f55a13cb7b12dcfa91fec45685ce2f89cb62ff0a"
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/left/f00001.png",
+      "sha256": "60107c29921f868125d05849fcf446623ff4985176f2090d1e5ba297d357d1f2"
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial/game/f00001.png",
+      "sha256": "9529f5ecfdf6494195d47367fcf375ebccd8434f4bc4933dbafefb6905b11486"
+    }
+  ],
+  "rejected_previous_image": {
+    "path": "art/hoplite/review/dig_pose_r31/start/front34/f00001.png",
+    "sha256": "94d5b86e306d92ee20a5a28f0927c8c6fb3f58d0b0901911030257e899c41215"
+  },
+  "boards": [
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_four_views.png",
+      "sha256": "ad75398e90e8f243442d1e02b4b16bcde06eba92048bb6902f98820c0d237ec8"
+    },
+    {
+      "path": "art/hoplite/review/dig_initial_pose_r33/initial_hold_before_after.png",
+      "sha256": "8abf9076002c55e7818cb0d6945ab76169249fbc90ae10a59d9e29db0c012547"
+    }
+  ],
+  "render_manifest": {
+    "path": "art/hoplite/actions/dig_initial_pose_r33/out/initial_review_cpu/render_manifest.json",
+    "sha256": "69cc032ce89e84346c5385068dad947aa07b11ae8b1edf697920423acd3f7c75"
+  },
+  "right_shield_hidden_diagnostic": true,
+  "author_approved": false,
+  "installed": false
+}
