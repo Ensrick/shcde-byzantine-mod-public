@@ -129,10 +129,11 @@
         "art/sentinel/ANIMATION_CHECKLIST.json",
         "art/sentinel/APPROVALS.md",
         "art/sentinel/game_ready_r68/README.md",
-        "art/sentinel/game_ready_r70/README.md"
+        "art/sentinel/game_ready_r70/README.md",
+        "art/sentinel/review/axe_acceleration_r71/README.md"
       ],
       "current_parts": "Existing source/look approvals retained; shown R69 vertical approved. R70 / 0.1.50 complete dense axe playback installed across seven shields/eight facings with original Sentinel grips and protected gameplay/audio.",
-      "remaining": "Author review of corrected installed melee/pace/role, actual shared dig/fill transfer, and other required child acceptance; installation does not close the unit.",
+      "remaining": "Author review of R71 horizontal accelerating 1.6 s pace preview, subsequent release/install and corrected in-game melee/pace/role acceptance; actual shared dig/fill transfer and other required child acceptance remain.",
       "items": [
         {
           "id": "U-SEN-01",
@@ -145,9 +146,9 @@
         {
           "id": "U-SEN-02",
           "title": "Native axe playback",
-          "status": "QA",
+          "status": "open",
           "required": true,
-          "evidence": "R70 / 0.1.50 installed from 24c26a2c for explicit requested in-game review; dense complete R69/R53 pair and guards, complete equipped pixel review and release checks passed. Corrected author live verdict pending.",
+          "evidence": "Author clarified timing rejection concerns previews. R71 complete current-look horizontal preview ready: 1.6 s full action, acceleration and shortened settle, 64 native phases/eight facings, 650 channels/6083 pose-equivalence samples, 40 original fingers, original semantic keys and protected 106 inputs pass. Author preview approval pending; Sentinel R70 atlas unchanged by this task; concurrent shared runtime is now 0.1.52.",
           "acceptance": "Review full native attacks and guard transitions, then obtain exact-version live acceptance; preserve approved source motions."
         },
         {

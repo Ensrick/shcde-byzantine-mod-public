@@ -1,0 +1,46 @@
+{
+  "baseline_red_candidate_green": true,
+  "results": [
+    {
+      "label": "baseline",
+      "duration_s": 2.2,
+      "cut_interval_mean_blade_speeds_m_s": [
+        4.0035302202574785,
+        6.794686995649168,
+        9.659682141739701,
+        12.786133660488261
+      ],
+      "peak_blade_speed_m_s": 14.519800875583194,
+      "settle_duration_s": 0.4,
+      "checks": {
+        "overhead_duration_match": false,
+        "accelerating_delivery": true,
+        "settle_not_long": false
+      },
+      "passed": false
+    },
+    {
+      "label": "candidate",
+      "duration_s": 1.6,
+      "cut_interval_mean_blade_speeds_m_s": [
+        5.068300109927288,
+        7.239874185310436,
+        11.793592479114741,
+        19.807884939577736
+      ],
+      "peak_blade_speed_m_s": 25.988034100900087,
+      "settle_duration_s": 0.13999999999999999,
+      "checks": {
+        "overhead_duration_match": true,
+        "accelerating_delivery": true,
+        "settle_not_long": true
+      },
+      "passed": true
+    }
+  ],
+  "all_650_channels_reopened": true,
+  "semantic_key_time_max_error_frames": 1.7811188115501864e-06,
+  "original_finger_controls": 40,
+  "original_finger_max_matrix_error": 1.1324882507324219e-06,
+  "coverage": "Actual saved rig and fitted blade centroid; sampled timing/pose preservation, not physical impact or continuous anatomical certification."
+}

@@ -41,3 +41,7 @@ In-game ACCEPTED verdicts: none recorded here yet.
 | Approved selected actions, seven shield banks and R65 team fields R66 | INSTALLED 2026-10-07; author game acceptance pending | 0.1.47 / b69042fe | game_ready_r66/export_receipt.json and install_receipt.json; 154 groups, 15,064 slots, 401 offline checks, 780 unrelated compiled methods preserved | Final shared dig/fill; placeholder installed. Native timing, shot joins and ladder fit await author game test. This supersedes earlier sprite/install deferrals above. |
 
 | R69 Varangian R4 overhead on Sentinel | Shown vertical playback APPROVED 2026-10-07 | R69 / 966b71a7 | review/axe_varangian_r69/approval.json; author: "Much better, next?" | R70 full paired export/installation for requested in-game review; live acceptance pending |
+
+### 2026-10-07 - R71 horizontal preview pace correction pending
+
+Author rejects the side attack pace and clarifies: "I'm talking about from the previews". Historical R53 path/look approval is preserved; its 2.2-second timing is superseded by the requested overhead-equivalent pace. Complete R71 accelerating 1.6-second horizontal preview is ready, with native overhead comparison and full recovery. Author preview approval pending; no new live rejection inferred and R70 installation receipt unchanged. See review/axe_acceleration_r71/preview_receipt.json and INCIDENT.md.

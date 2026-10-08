@@ -2187,5 +2187,27 @@
     "source_commit": "24c26a2c5f304dff729488dc6c07b1ec30bff188",
     "receipt": "game_ready_r70/install_receipt.json",
     "live_acceptance": "pending author test"
+  },
+  "horizontal_retime_r71": {
+    "state": "complete_native_preview_pending_author_review",
+    "installed": false,
+    "review": "review/axe_acceleration_r71",
+    "author_words": "The side attack appears to decelerate and is slow. It needs to accellerate and be as quick as overhead",
+    "clarification": "I'm talking about from the previews",
+    "scope": "Horizontal preview pace; no new in-game failure report. R70 installation and prior approvals remain historical facts.",
+    "duration_s": 1.6,
+    "pose_hz": 40,
+    "author_review": "pending",
+    "candidate_sha256": "68159ae5d115eeb727cfe6106c5d8448192c2a27e5449feda320dcd781964f09",
+    "preview": "D:\\CodexArtReviews\\sentinel_axe_acceleration_r71\\overhead_horizontal_comparison_40fps.gif",
+    "receipt": "review/axe_acceleration_r71/preview_receipt.json",
+    "facings_rendered": 8,
+    "original_finger_controls": 40,
+    "concurrent_runtime_observation": {
+      "version": "0.1.52",
+      "source_commit": "305e66129107937bed6d900668c8ed02d2aeceea",
+      "sentinel_atlas_manifest_sha256": "e61a66c89745783daba726cf88cea2db8ce521b6604dd3b3abfa4674bd87650a",
+      "scope": "Concurrent shared runtime release observed during this preview task; Sentinel R70 atlas preserved. This task did not install or change any runtime files."
+    }
   }
 }
