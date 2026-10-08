@@ -3679,8 +3679,8 @@
       1,
       157
     ],
-    "status": "PROPOSED visibility-only reduced-count relaxed idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count relaxed idle; no export/install",
+    "author_review": "Good next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3689,7 +3689,8 @@
     ],
     "manifest": "javelin_idle_counts_r114/manifest2.json",
     "checks": "javelin_idle_counts_r114/saved_checks2.json",
-    "media_review": "javelin_idle_counts_r114/media_review.json"
+    "media_review": "javelin_idle_counts_r114/media_review.json",
+    "approval": "javelin_idle_counts_r114/approval.json"
   },
   "javelin_count1_relaxed_idle_r114": {
     "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\count1\\vanguard_relaxed_javelin1_r114.blend",
@@ -3701,8 +3702,8 @@
       1,
       157
     ],
-    "status": "PROPOSED visibility-only reduced-count relaxed idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED reduced-count relaxed idle; no export/install",
+    "author_review": "Good next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3711,6 +3712,51 @@
     ],
     "manifest": "javelin_idle_counts_r114/manifest1.json",
     "checks": "javelin_idle_counts_r114/saved_checks1.json",
-    "media_review": "javelin_idle_counts_r114/media_review.json"
+    "media_review": "javelin_idle_counts_r114/media_review.json",
+    "approval": "javelin_idle_counts_r114/approval.json"
+  },
+  "javelin_count2_attentive_idle_r115": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\count2\\vanguard_attentive_javelin2_r115.blend",
+    "sha256": "24867f823b41b688a215ddaab55d27988e33561e545cc51f7919a10dfd81d787",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R108_Attentive_Javelin_Idle",
+    "kit": "javelin2",
+    "frames": [
+      1,
+      157
+    ],
+    "status": "PROPOSED visibility-only reduced-count attentive idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\review\\vanguard_attentive_counts_front_quarter_r115.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\review\\vanguard_attentive_counts_sword_side_r115.gif"
+    ],
+    "manifest": "javelin_attentive_counts_r115/manifest2.json",
+    "checks": "javelin_attentive_counts_r115/saved_checks2.json",
+    "media_review": "javelin_attentive_counts_r115/media_review.json"
+  },
+  "javelin_count1_attentive_idle_r115": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\count1\\vanguard_attentive_javelin1_r115.blend",
+    "sha256": "5befdf949895a5c95d0690a505ff9a0b4d6b39e1b339d91fde3d5b983c5e61f9",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R108_Attentive_Javelin_Idle",
+    "kit": "javelin1",
+    "frames": [
+      1,
+      157
+    ],
+    "status": "PROPOSED visibility-only reduced-count attentive idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\review\\vanguard_attentive_counts_front_quarter_r115.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-attentive-counts-r115\\review\\vanguard_attentive_counts_sword_side_r115.gif"
+    ],
+    "manifest": "javelin_attentive_counts_r115/manifest1.json",
+    "checks": "javelin_attentive_counts_r115/saved_checks1.json",
+    "media_review": "javelin_attentive_counts_r115/media_review.json"
   }
 }
