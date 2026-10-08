@@ -138,3 +138,21 @@ the later climb; G/H bounded initial fits also stop. No action is selected.
 The delivered four-view PNG is explicitly a frame1 diagnostic only. See
 mount_cloth_r32/manifest.json and FAILURE_REVIEW.md. Failed native/source/media
 preserved, current preview/installation unchanged; X-ORDERS-01 still open.
+
+## Mounting Cape R33 Proposal, 2026-10-08
+
+State: PROPOSED complete mounting candidate C, not installed/author-approved.
+Fresh144-frame native bake attaches cape to actual moving mantle hem with fixed
+material correspondence; normal hanging entry and complete climb/seating/pickup
+reviewed without failed F collapse. C scene SHA256
+`a156275612588e9cbfc9fae68f7bca513c897df565ec240e9acce44cc89b2fcf`.
+All35 actual contacts/self collision retained; no post-bake projection. Original
+316 meshes/109 actions/three rigs/209 materials/47 images and287 half-frame
+body/equipment poses preserved;144 reopened samples replay within1.1 micrometers.
+All54 encoded phases/four views opened on12 pages; fresh verified GIFs in Downloads.
+NOT collision-free:30 native self-contact frames, peak14 pairs; brief seam/leg
+folds/stretch and sampled entry sheathed/frame61 body/mantle contacts remain.
+See mount_cloth_r33/manifest.json, evidence and review_coverage.json. Failed F,
+all rejected trials and R32 GIFs retained. R28/R26 approvals remain scoped;
+X-ORDERS-01 open, author verdict pending. No accepted pointer/dismount/game/export/
+install progression. Self-audit, not independent review.

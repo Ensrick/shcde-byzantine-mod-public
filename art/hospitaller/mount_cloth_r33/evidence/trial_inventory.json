@@ -1,0 +1,350 @@
+[
+  {
+    "directory": "closed-body-c",
+    "receipt_sha256": "4e28951d23beb20742a7731707a754a9eaba4e6cf3aef36ae5dcb78b5df88ed5",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "closed_body",
+        "frames": 24,
+        "maximum_edge_ratio": 16.80577200019708,
+        "maximum_bvh_self_pairs": 282,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 56,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "closed_body_fit",
+        "frames": 24,
+        "maximum_edge_ratio": 13.486069313938023,
+        "maximum_bvh_self_pairs": 230,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 56,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "contact-isolation-a",
+    "receipt_sha256": "aaba74dd034396d3bcb9f741cb42a93cbcba599e856eea42b300f4c9ff0a70da",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "body_only",
+        "frames": 12,
+        "maximum_edge_ratio": 9.102540385991876,
+        "maximum_bvh_self_pairs": 381,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 1,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "weapon_only",
+        "frames": 12,
+        "maximum_edge_ratio": 1.8589886628656436,
+        "maximum_bvh_self_pairs": 0,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 5,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "mantle_only",
+        "frames": 12,
+        "maximum_edge_ratio": 1.1972608920722614,
+        "maximum_bvh_self_pairs": 0,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 1,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "explicit-rest-a",
+    "receipt_sha256": "8e3b9e973994dfce78d56dd9a86f9eb6f25fdfee0c07fb8fe0c614ad8b3b26e1",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "valid_rest",
+        "frames": 24,
+        "maximum_edge_ratio": 10.757505086282835,
+        "maximum_bvh_self_pairs": 939,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "shoulder_valid_rest",
+        "frames": 24,
+        "maximum_edge_ratio": 3.2899601981338487,
+        "maximum_bvh_self_pairs": 12,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "isolation-a",
+    "receipt_sha256": "ef9b387a04a29d882b8424ee46b50d9d3b6cf01054e6f9bb6e141ddeb6af1599",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "baseline",
+        "frames": 12,
+        "maximum_edge_ratio": 7.772953337969513,
+        "maximum_bvh_self_pairs": 381,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "no_object",
+        "frames": 12,
+        "maximum_edge_ratio": 1.1972608920722614,
+        "maximum_bvh_self_pairs": 0,
+        "object_collision": false,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "no_object_no_wind",
+        "frames": 12,
+        "maximum_edge_ratio": 1.1972608920722614,
+        "maximum_bvh_self_pairs": 0,
+        "object_collision": false,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "no_wind",
+        "frames": 12,
+        "maximum_edge_ratio": 7.925469179297923,
+        "maximum_bvh_self_pairs": 283,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "static_contacts",
+        "frames": 12,
+        "maximum_edge_ratio": 4.675406050349357,
+        "maximum_bvh_self_pairs": 13,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "normal_response",
+        "frames": 12,
+        "maximum_edge_ratio": 10.268555798252551,
+        "maximum_bvh_self_pairs": 235,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "mantle-bound-full-c",
+    "receipt_sha256": "4368c80058439a62d4aabd430724b6c8845436382e59a5fccf67bdb02507e2b5",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "mantle_bound",
+        "frames": 144,
+        "maximum_edge_ratio": 2.7395083580052706,
+        "maximum_bvh_self_pairs": 14,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "mantle-sewn-a",
+    "receipt_sha256": "237e8b2549e01093a50c0569c64ebe8d98bb0ed8871475b2acff7e6d68c3d90e",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "mantle_sewn",
+        "frames": 24,
+        "maximum_edge_ratio": 1.89654032546176,
+        "maximum_bvh_self_pairs": 0,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "mantle-sewn-full-a",
+    "receipt_sha256": "05359eaa72e4942c4ade730a547df1d5054f4907f655a28cf1de70266c81b9f8",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "mantle_sewn",
+        "frames": 144,
+        "maximum_edge_ratio": 5.198632732105563,
+        "maximum_bvh_self_pairs": 13,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "mantle-sewn-strip-full-b",
+    "receipt_sha256": "058dac63f61d52784d040d5f8e114e383ddae08d00a872c46d4409f79b06a703",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "mantle_sewn_strip",
+        "frames": 144,
+        "maximum_edge_ratio": 6.0313420034569445,
+        "maximum_bvh_self_pairs": 43,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "mass-a",
+    "receipt_sha256": "6d18c87f3b8a6b24b05a824fcaeab4c77b6162fb3416a0996159a6d44d80a794",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "scaled_mass",
+        "frames": 24,
+        "maximum_edge_ratio": 8.217254627529343,
+        "maximum_bvh_self_pairs": 1267,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "physical-scale-a",
+    "receipt_sha256": "644c8e6945e46152b876a28271f86db2da6c3e83a8229df081a8560818b62d51",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "physical_scale",
+        "frames": 24,
+        "maximum_edge_ratio": 3.7029940851883056,
+        "maximum_bvh_self_pairs": 56,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "prefit-b",
+    "receipt_sha256": "7eec812060face3ffa258f26bcfcb9cd5e6a32457e78384040063621015c2a46",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "prefit",
+        "frames": 24,
+        "maximum_edge_ratio": 12.570117180338553,
+        "maximum_bvh_self_pairs": 515,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "prefit_clamped",
+        "frames": 24,
+        "maximum_edge_ratio": 10.509869587623133,
+        "maximum_bvh_self_pairs": 1034,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": null,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "shoulder-fit-b",
+    "receipt_sha256": "d43ec0a31c8a4ff8455e079a7dc161544e1eae2a6f71309cd9dc330979fbc6fd",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "shoulder_fit",
+        "frames": 24,
+        "maximum_edge_ratio": 4.183418621755055,
+        "maximum_bvh_self_pairs": 12,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "shoulder-rest-full-a",
+    "receipt_sha256": "323aec1b6158b36b290e764d96a79b8e1fe822ba0c529ee563165c028c5ad614",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "shoulder_rest",
+        "frames": 144,
+        "maximum_edge_ratio": 12.498075703687485,
+        "maximum_bvh_self_pairs": 1766,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  },
+  {
+    "directory": "solid-response-a",
+    "receipt_sha256": "86f34d706490caa6e059f4f84648a35eda21286ff6bf5aa0807e75a5806e4d5c",
+    "source_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+    "rows": [
+      {
+        "mode": "body_single_sided",
+        "frames": 24,
+        "maximum_edge_ratio": 13.117003299869054,
+        "maximum_bvh_self_pairs": 325,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 1,
+        "historical_receipt_diagnostic_only": true
+      },
+      {
+        "mode": "single_sided",
+        "frames": 24,
+        "maximum_edge_ratio": 12.875858740573422,
+        "maximum_bvh_self_pairs": 351,
+        "object_collision": true,
+        "self_collision": true,
+        "collider_count": 35,
+        "historical_receipt_diagnostic_only": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE encoded mounting self-review; author verdict pending",
+  "reviewer": "Sol (Codex, Hospitaller chat)",
+  "candidate_sha256": "a156275612588e9cbfc9fae68f7bca513c897df565ec240e9acce44cc89b2fcf",
+  "production": "Inherited Cycles neutral/team-mask path, Standard/None, exposure0, GPU,8 samples",
+  "native_team_rgb": [0.8, 0.109, 0.219],
+  "palette_sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+  "frames_per_gif": 54,
+  "views": ["front_left", "left", "back_left", "right"],
+  "raw_pngs": 432,
+  "encoded_panels_opened": 216,
+  "pages_opened": [
+    "Crusader_Mount_R33_page_01.png", "Crusader_Mount_R33_page_02.png",
+    "Crusader_Mount_R33_page_03.png", "Crusader_Mount_R33_page_04.png",
+    "Crusader_Mount_R33_page_05.png", "Crusader_Mount_R33_page_06.png",
+    "Crusader_Mount_R33_Rear_Right_page_01.png", "Crusader_Mount_R33_Rear_Right_page_02.png",
+    "Crusader_Mount_R33_Rear_Right_page_03.png", "Crusader_Mount_R33_Rear_Right_page_04.png",
+    "Crusader_Mount_R33_Rear_Right_page_05.png", "Crusader_Mount_R33_Rear_Right_page_06.png"
+  ],
+  "phase_coverage": ["Standing entry", "Approach/stirrup", "Saddle palm support/climb", "Leg crossing", "Seat", "Shield/lance pickup", "Final mounted hold"],
+  "observation": "Normal hanging entry; cape moves throughout climb without failed F collapse/retraction; seam secured to mantle; final garment hangs behind rider",
+  "residuals": "Brief folds/angular edges and local stretch near leg crossing, later small free-sheet self crossings; sampled dense seam/sheathed/body contacts remain, not a collision-free certificate",
+  "timing": "Source24fps; complete5.96s action plus1s final still; encoded durations verified; game timing untested",
+  "downloads_verified": true,
+  "files": {
+    "Crusader_Mount_R33.gif": {"sha256": "b7ff066f6f559a6f4a9b000813fb35152797ecba872aad8fb73088275adb8587", "bytes": 2945265},
+    "Crusader_Mount_R33_Rear_Right.gif": {"sha256": "0cdab377d37b87e309707ac636d63b6896ba4c61f50878dd71240fb34e4957eb", "bytes": 2936405}
+  },
+  "limitations": ["Single-agent visual/numeric review", "Not continuous clearance", "Not an in-game render/install or author approval", "No dismount or other action/variant coverage"]
+}
