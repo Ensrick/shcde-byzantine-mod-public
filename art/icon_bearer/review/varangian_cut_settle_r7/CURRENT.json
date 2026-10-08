@@ -1,0 +1,216 @@
+{
+  "state": "PROPOSED_3D",
+  "author_words": "That's good, that's fine. The cloak doesn't return to rest before the animation completes you might have to slow it down and then speed it up in-game so the animation is fast",
+  "author_body_motion_review": "accepted R6 motion only",
+  "author_new_cloth_review": "pending",
+  "exported": false,
+  "installed": false,
+  "promotion_allowed": false,
+  "candidate_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_settle_r11\\icon_bearer_varangian_cut_settle_r11_LOCAL.blend",
+  "candidate_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+  "action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+  "body_checkpoint_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_settle_r11\\icon_bearer_varangian_cut_settle_r11_BODY_ONLY.blend",
+  "body_checkpoint_sha256": "ce416cec3315ebb0b91d9e479947f09cb83d055c08a4036242ae5e15452a0b12",
+  "original_body_checkpoint_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+  "original_complete_motion_sha256": "53f4c403ce2132994870515b8b3a88d2834b3b54abc39d72de5fef5e08b15780",
+  "retiming": {
+    "source_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_r4\\icon_bearer_varangian_cut_r4_BODY_ONLY.blend",
+    "source_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+    "source_first": 85,
+    "source_last": 130,
+    "factor": 9,
+    "first": 325,
+    "last": 952,
+    "original_duration_seconds": 1.5,
+    "native_duration_seconds": 20.9,
+    "intended_playback_rate": "Inverse piecewise source clock, exactly once",
+    "original_body_motion_preserved": true,
+    "additional_rest_preroll_frames": 240,
+    "independent_actions": [
+      {
+        "object": "Shared_Humanoid_CC0_Rig",
+        "source_action": "IB_Varangian_Cut_R4_Horizontal_Drive",
+        "candidate_action": "IB_Cut_Settle_R10_Shared_Humanoid_CC0_Rig",
+        "curves": 650
+      },
+      {
+        "object": "IB_Mantle_Clasp",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Clasp",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Clasp",
+        "curves": 10
+      },
+      {
+        "object": "IB_Mantle_Fastening_-1",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_-1",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_-1",
+        "curves": 10
+      },
+      {
+        "object": "IB_Mantle_Fastening_1",
+        "source_action": "IB_Varangian_Cut_R4_IB_Mantle_Fastening_1",
+        "candidate_action": "IB_Cut_Settle_R10_IB_Mantle_Fastening_1",
+        "curves": 10
+      }
+    ],
+    "mapped_samples": 181,
+    "max_equipped_matrix_errors": {
+      "native_bone_matrix": 0.0,
+      "independent_clasp_world_matrix": 0.0,
+      "sword_world_matrix": 0.0,
+      "standard_world_matrix": 0.0
+    },
+    "limits": "Exact curve retiming and saved-body audit do not certify native cloth settling or in-game attack timing.",
+    "knots": [
+      [
+        1,
+        1
+      ],
+      [
+        84,
+        84
+      ],
+      [
+        85,
+        325
+      ],
+      [
+        115,
+        595
+      ],
+      [
+        121.75,
+        919
+      ],
+      [
+        130,
+        952
+      ],
+      [
+        190,
+        1192
+      ]
+    ],
+    "active_source_end": 121.75,
+    "active_end": 919.0,
+    "recovered_native_pose_error": 7.152557373046875e-07,
+    "recovered_independent_prop_error": 1.1920928955078125e-07,
+    "active_runtime_seconds": 1.225,
+    "late_recovery_factor": 48,
+    "held_diagnostic_factor": 4
+  },
+  "native_cloth_receipt": "receipt.json",
+  "native_inputs_audit": "native_inputs_audit.json",
+  "equipped_audit": "audit.json",
+  "settling_audit": "settle_audit.json",
+  "settling_gate": {
+    "passed": false,
+    "state": "RED; return-shape improvement is not a verified settling fix",
+    "actual_active_boundary": {
+      "boundary": "body_recovered",
+      "native_frame": 919.0,
+      "previous_native_frame": 871.0,
+      "runtime_seconds": 1.225,
+      "cape_rms_difference_mm": 31.243898835756614,
+      "cape_max_difference_mm": 128.14797327366054,
+      "cape_runtime_velocity_rms_mm_s": 501.24307973396185,
+      "cape_runtime_velocity_max_mm_s": 1837.7042788348688
+    },
+    "thresholds": {
+      "rms_difference_mm": 25,
+      "max_difference_mm": 100,
+      "runtime_velocity_rms_mm_s": 100
+    },
+    "limits": "Final-frame average velocity includes the accepted body recovery; it does not isolate all residual flutter. Local shape/velocity guards are conservative diagnostics and not author visual acceptance. No thresholds widened."
+  },
+  "audit_summary": {
+    "actual_contact_frames": 658,
+    "quarter_frame_motion_samples": 2629,
+    "finger_basis_max_error": 1.1920928955078125e-07,
+    "palm_mount_max_error": 6.402842700481415e-07,
+    "limb_length_max_error_m": 2.568187220108875e-07,
+    "bind_rest_max_error": 0.0,
+    "protected_geometry_count": 32,
+    "max_quarter_frame_rotation": {
+      "degrees": 2.0876048595203356,
+      "bone": "middle_02_r",
+      "frame": 511.25
+    },
+    "entry_recovery_basis_error": 4.172325134277344e-07,
+    "blade_contacts_max": {
+      "Male_Peasant_Body": 0,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    },
+    "standard_min_z_m": 0.02966955304145813,
+    "blade_cloth_max": {
+      "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Left": 0,
+      "IB_Cut_Settle_R11_Cape_Display": 0,
+      "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Right": 0,
+      "IB_Cut_Settle_R10_IB_Banner": 0
+    },
+    "cloth_helmet_max": {
+      "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Left": 0,
+      "IB_Cut_Settle_R11_Cape_Display": 0,
+      "IB_Cut_Settle_R10_IB_Standard_Side_Cloth_Right": 0,
+      "IB_Cut_Settle_R10_IB_Banner": 0
+    },
+    "cape_body_max": {
+      "Male_Peasant_Body": 0,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    }
+  },
+  "input_summary": {
+    "candidate_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+    "effective_preserved_settings": {
+      "mass": 0.30000001192092896,
+      "quality": 12,
+      "air_damping": 10.0,
+      "tension_stiffness": 15.0,
+      "compression_stiffness": 15.0,
+      "shear_stiffness": 15.0,
+      "bending_stiffness": 0.5,
+      "tension_damping": 5.0,
+      "compression_damping": 5.0,
+      "shear_damping": 5.0,
+      "bending_damping": 0.5,
+      "vertex_group_mass": "R85 original sewn neckline only"
+    },
+    "source_wind_only_changed": true,
+    "sewn_target_shape_sha256": "48231dd5355ef803b0541c2bfe2530a44f7eaa59d7058f45c13ec7fc2b482183",
+    "native_equipped_and_pendant_matrix_max_error": 0.0,
+    "preserved_pose_samples": 38,
+    "pins": 195,
+    "actual_pin_sample_count": 38,
+    "actual_pin_max_error_mm": 0.0008434318251654059,
+    "copied_banner_cache_files_verified": 2991,
+    "limits": "38 actual rendered source phases; does not certify continuous pin contact or all garment clearance. Cache header/mass/collision/preservation checks accompany saved-scene equipped audit."
+  },
+  "review_media": "media/media_receipt.json",
+  "preservation": "Entire accepted body/grasp path and independent clasp actions match original mapped poses; R11 saved bone/grip/pendant matrices compare exactly with R10 at all38 shown phases. 32 original mesh positions and native rest/fingers protected. Three independent banners reuse2991 byte-identical caches; new cape frozen verbatim from native simulation. Installed runtime/atlas and all other actions untouched.",
+  "open_items": [
+    "Cloth endpoint still fails local position/velocity guard; evaluate terminal/body-relative motion before another force/damping guess.",
+    "Author multi-angle review of the new cloth at intended speed; no new approval presumed.",
+    "Sampled surfaces show no crossings; continuous contact/containment and repeated native/runtime joins not certified.",
+    "No source freeze, sprite export, native timing/cadence/joins, installation or in-game acceptance for this cut."
+  ],
+  "agent_review": "Self-review: inspected all38 phases in quarter, side, rear and game sheets, plus exact first/last pair. Body and grips remain consistent, cape follows the torso and reaches a much closer drape at recovery; rear folds retain a small mismatch. Full native endpoint guard remains RED. Encoded timing/frame counts verified; no claim of continuous-player, in-game or author acceptance."
+}

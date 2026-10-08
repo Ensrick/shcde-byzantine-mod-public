@@ -1,0 +1,79 @@
+{
+  "author_report": "The cloak doesn't return to rest before the animation completes",
+  "baseline": {
+    "scene_sha256": "53f4c403ce2132994870515b8b3a88d2834b3b54abc39d72de5fef5e08b15780",
+    "cape_object": "IB_Varangian_Cut_R4_Cape_Display",
+    "actual_vertices": 7930,
+    "first": 85,
+    "active_end": 121.66666666666666,
+    "full_source_end": 130,
+    "playback_factor": 1,
+    "thresholds": {
+      "rms_difference_mm": 25,
+      "max_difference_mm": 100,
+      "runtime_velocity_rms_mm_s": 100
+    },
+    "rows": [
+      {
+        "boundary": "body_recovered",
+        "native_frame": 121.66666666666666,
+        "runtime_seconds": 1.2222222222222219,
+        "cape_rms_difference_mm": 363.07339123128406,
+        "cape_max_difference_mm": 1076.8166634939066,
+        "cape_runtime_velocity_rms_mm_s": 984.9094608139493,
+        "cape_runtime_velocity_max_mm_s": 2156.3846059063735
+      },
+      {
+        "boundary": "full_source_end",
+        "native_frame": 130,
+        "runtime_seconds": 1.5,
+        "cape_rms_difference_mm": 342.4472892966261,
+        "cape_max_difference_mm": 926.6783573106534,
+        "cape_runtime_velocity_rms_mm_s": 372.0836720369055,
+        "cape_runtime_velocity_max_mm_s": 1038.3569923810915
+      }
+    ],
+    "settled_at_actual_body_recovery": false
+  },
+  "limits": [
+    "Actual evaluated cape triangle vertices at same recovered body pose; does not certify continuous garment clearance or every join.",
+    "Local review thresholds are numeric guards; visual author review is still required.",
+    "Steady wind may leave a small natural residual; no force-return/blend/filter is applied."
+  ],
+  "candidate": {
+    "scene_sha256": "319c6bb34c8dd20e08ea4e9ca16cfc647d6f27df45ff4049c443561580e15f73",
+    "cape_object": "IB_Cut_Settle_R9_Cape_Display",
+    "actual_vertices": 7930,
+    "first": 205,
+    "active_end": 535.0,
+    "full_source_end": 610,
+    "playback_factor": 9,
+    "thresholds": {
+      "rms_difference_mm": 25,
+      "max_difference_mm": 100,
+      "runtime_velocity_rms_mm_s": 100
+    },
+    "rows": [
+      {
+        "boundary": "body_recovered",
+        "native_frame": 535.0,
+        "runtime_seconds": 1.222222222222222,
+        "cape_rms_difference_mm": 46.210405073499054,
+        "cape_max_difference_mm": 202.23242226951345,
+        "cape_runtime_velocity_rms_mm_s": 568.0247784105816,
+        "cape_runtime_velocity_max_mm_s": 1686.5346813935962
+      },
+      {
+        "boundary": "full_source_end",
+        "native_frame": 610,
+        "runtime_seconds": 1.5,
+        "cape_rms_difference_mm": 26.100558686193967,
+        "cape_max_difference_mm": 94.57872450166724,
+        "cape_runtime_velocity_rms_mm_s": 93.50887944670099,
+        "cape_runtime_velocity_max_mm_s": 440.9283760200714
+      }
+    ],
+    "settled_at_actual_body_recovery": false
+  },
+  "candidate_sha256": "319c6bb34c8dd20e08ea4e9ca16cfc647d6f27df45ff4049c443561580e15f73"
+}

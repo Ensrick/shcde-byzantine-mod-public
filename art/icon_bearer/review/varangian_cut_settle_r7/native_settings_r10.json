@@ -1,0 +1,61 @@
+{
+  "solver": "IB_Cut_Settle_R10_Cape",
+  "mesh_vertices": 3965,
+  "rows": [
+    {
+      "frame": 1,
+      "mass": 0.30000001192092896,
+      "quality": 12,
+      "air_damping": 10.0,
+      "wind_weight": 1.0,
+      "pins_group": "R85 original sewn neckline only",
+      "collision_quality": 8
+    },
+    {
+      "frame": 325,
+      "mass": 0.30000001192092896,
+      "quality": 12,
+      "air_damping": 10.0,
+      "wind_weight": 1.0,
+      "pins_group": "R85 original sewn neckline only",
+      "collision_quality": 8
+    },
+    {
+      "frame": 595,
+      "mass": 0.30000001192092896,
+      "quality": 12,
+      "air_damping": 10.0,
+      "wind_weight": 1.0,
+      "pins_group": "R85 original sewn neckline only",
+      "collision_quality": 8
+    },
+    {
+      "frame": 919,
+      "mass": 0.30000001192092896,
+      "quality": 12,
+      "air_damping": 10.0,
+      "wind_weight": 1.0,
+      "pins_group": "R85 original sewn neckline only",
+      "collision_quality": 8
+    }
+  ],
+  "modifier_stack": [
+    [
+      "R85 native free wool at sewn neckline",
+      "CLOTH"
+    ],
+    [
+      "Wool thickness 2 mm",
+      "SOLIDIFY"
+    ]
+  ],
+  "air_rna_max": 10.0,
+  "effectors": [
+    [
+      "IB_R85_Cape_Only_Gentle_Wind",
+      "WIND",
+      5.0,
+      0.0
+    ]
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "candidate_sha256": "54f4ddfd6061cd4c763017af6a93b5299cf755d5a4358d06602df0d7cec8f1c0",
+  "effective_preserved_settings": {
+    "mass": 0.30000001192092896,
+    "quality": 12,
+    "air_damping": 10.0,
+    "tension_stiffness": 15.0,
+    "compression_stiffness": 15.0,
+    "shear_stiffness": 15.0,
+    "bending_stiffness": 0.5,
+    "tension_damping": 5.0,
+    "compression_damping": 5.0,
+    "shear_damping": 5.0,
+    "bending_damping": 0.5,
+    "vertex_group_mass": "R85 original sewn neckline only"
+  },
+  "source_wind_only_changed": true,
+  "sewn_target_shape_sha256": "48231dd5355ef803b0541c2bfe2530a44f7eaa59d7058f45c13ec7fc2b482183",
+  "native_equipped_and_pendant_matrix_max_error": 0.0,
+  "preserved_pose_samples": 38,
+  "pins": 195,
+  "actual_pin_sample_count": 38,
+  "actual_pin_max_error_mm": 0.0008434318251654059,
+  "copied_banner_cache_files_verified": 2991,
+  "rows": [
+    {
+      "source_frame": 85,
+      "native_frame": 325.0,
+      "pin_error_max_mm": 0.0002368194660730939,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 86,
+      "native_frame": 334.0,
+      "pin_error_max_mm": 0.00022372239844320625,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.010606452822685242
+    },
+    {
+      "source_frame": 87,
+      "native_frame": 343.0,
+      "pin_error_max_mm": 0.00016868535152711172,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.04063655063509941
+    },
+    {
+      "source_frame": 88,
+      "native_frame": 352.0,
+      "pin_error_max_mm": 0.00016710173575027812,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.08740640431642532
+    },
+    {
+      "source_frame": 89,
+      "native_frame": 361.0,
+      "pin_error_max_mm": 0.00016797673184052917,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.1482321172952652
+    },
+    {
+      "source_frame": 90,
+      "native_frame": 370.0,
+      "pin_error_max_mm": 0.00017966435290105008,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.22042979300022125
+    },
+    {
+      "source_frame": 91,
+      "native_frame": 379.0,
+      "pin_error_max_mm": 0.00018207291863903325,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.301315575838089
+    },
+    {
+      "source_frame": 92,
+      "native_frame": 388.0,
+      "pin_error_max_mm": 0.00015002407577597231,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.38820552825927734
+    },
+    {
+      "source_frame": 93,
+      "native_frame": 397.0,
+      "pin_error_max_mm": 0.00015444452279273545,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.4784157872200012
+    },
+    {
+      "source_frame": 94,
+      "native_frame": 406.0,
+      "pin_error_max_mm": 0.00016812354233033199,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.5692624449729919
+    },
+    {
+      "source_frame": 95,
+      "native_frame": 415.0,
+      "pin_error_max_mm": 0.00038310345077121775,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.6580616235733032
+    },
+    {
+      "source_frame": 96,
+      "native_frame": 424.0,
+      "pin_error_max_mm": 0.00015311294255398937,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.7421294450759888
+    },
+    {
+      "source_frame": 97,
+      "native_frame": 433.0,
+      "pin_error_max_mm": 0.00016260060635447484,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.8187819719314575
+    },
+    {
+      "source_frame": 98,
+      "native_frame": 442.0,
+      "pin_error_max_mm": 0.00016012070681493309,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.8853353261947632
+    },
+    {
+      "source_frame": 99,
+      "native_frame": 451.0,
+      "pin_error_max_mm": 0.00021827282333407563,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.9391056895256042
+    },
+    {
+      "source_frame": 100,
+      "native_frame": 460.0,
+      "pin_error_max_mm": 0.0008434318251654059,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.9774090647697449
+    },
+    {
+      "source_frame": 101,
+      "native_frame": 469.0,
+      "pin_error_max_mm": 0.00017530195189317308,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.9975616335868835
+    },
+    {
+      "source_frame": 102,
+      "native_frame": 478.0,
+      "pin_error_max_mm": 0.00018217168018350624,
+      "actual_air": 10.0,
+      "actual_wind_weight": 1.0
+    },
+    {
+      "source_frame": 103,
+      "native_frame": 487.0,
+      "pin_error_max_mm": 0.0001641321595761374,
+      "actual_air": 10.0,
+      "actual_wind_weight": 1.0
+    },
+    {
+      "source_frame": 104,
+      "native_frame": 496.0,
+      "pin_error_max_mm": 0.00018052925853932633,
+      "actual_air": 10.0,
+      "actual_wind_weight": 1.0
+    },
+    {
+      "source_frame": 105,
+      "native_frame": 505.0,
+      "pin_error_max_mm": 0.00016280716668599395,
+      "actual_air": 10.0,
+      "actual_wind_weight": 1.0
+    },
+    {
+      "source_frame": 106,
+      "native_frame": 514.0,
+      "pin_error_max_mm": 0.0004154256345687786,
+      "actual_air": 10.0,
+      "actual_wind_weight": 1.0
+    },
+    {
+      "source_frame": 107,
+      "native_frame": 523.0,
+      "pin_error_max_mm": 0.00014665056989608455,
+      "actual_air": 10.0,
+      "actual_wind_weight": 1.0
+    },
+    {
+      "source_frame": 108,
+      "native_frame": 532.0,
+      "pin_error_max_mm": 0.0001640262283179946,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.9648874998092651
+    },
+    {
+      "source_frame": 109,
+      "native_frame": 541.0,
+      "pin_error_max_mm": 0.0001634818129795548,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.8556423783302307
+    },
+    {
+      "source_frame": 110,
+      "native_frame": 550.0,
+      "pin_error_max_mm": 0.000151346808198741,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.6961026191711426
+    },
+    {
+      "source_frame": 111,
+      "native_frame": 559.0,
+      "pin_error_max_mm": 0.0003265854030949554,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.5107258558273315
+    },
+    {
+      "source_frame": 112,
+      "native_frame": 568.0,
+      "pin_error_max_mm": 0.00017459654907141288,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.32396966218948364
+    },
+    {
+      "source_frame": 113,
+      "native_frame": 577.0,
+      "pin_error_max_mm": 0.00015295105422569386,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.16029156744480133
+    },
+    {
+      "source_frame": 114,
+      "native_frame": 586.0,
+      "pin_error_max_mm": 0.00016750423210997944,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.04414915293455124
+    },
+    {
+      "source_frame": 115,
+      "native_frame": 595.0,
+      "pin_error_max_mm": 0.00015576380910378157,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 116,
+      "native_frame": 643.0,
+      "pin_error_max_mm": 0.00016623238344803926,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 117,
+      "native_frame": 691.0,
+      "pin_error_max_mm": 0.0001606688790555075,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 118,
+      "native_frame": 739.0,
+      "pin_error_max_mm": 0.0001566451927752131,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 119,
+      "native_frame": 787.0,
+      "pin_error_max_mm": 0.00017322013218134332,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 120,
+      "native_frame": 835.0,
+      "pin_error_max_mm": 0.00015660538645597444,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 121,
+      "native_frame": 883.0,
+      "pin_error_max_mm": 0.000160370303254693,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    },
+    {
+      "source_frame": 121.75,
+      "native_frame": 919.0,
+      "pin_error_max_mm": 0.00023116452688934719,
+      "actual_air": 10.0,
+      "actual_wind_weight": 0.0
+    }
+  ],
+  "limits": "38 actual rendered source phases; does not certify continuous pin contact or all garment clearance. Cache header/mass/collision/preservation checks accompany saved-scene equipped audit."
+}
