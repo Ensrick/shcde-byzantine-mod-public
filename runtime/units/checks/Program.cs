@@ -433,7 +433,7 @@ internal static class Program
         IdleClip[] clips = vanguard.IdleClips;
         bool layout = clips != null && clips.Length == 3 && vanguard.File.MaxSlot == 2427 && clips[0].First == 2428 &&
             clips[0].Kit == IdleKit.Javelin && clips[1].Kit == IdleKit.Sword && clips[2].Kit == IdleKit.Sword &&
-            vanguard.MaxArtSlot == 3195;
+            clips[2].Last == 3195 && vanguard.MaxArtSlot == VanguardAnimation.MaxSlot;
         for (int i = 0; layout && i < clips.Length; i++)
             layout &= clips[i].Last - clips[i].First + 1 == 256 && (i == 0 || clips[i].First == clips[i - 1].Last + 1) &&
                 clips[i].Slot(1, 0) == clips[i].First && clips[i].Slot(32, 7) == clips[i].Last;

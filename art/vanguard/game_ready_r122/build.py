@@ -19,6 +19,10 @@ for rel in ['src/UnitsPlugin.cs','ByzantineUnits.csproj','info.json']:
     p=units/rel;s=p.read_text(encoding='utf-8-sig');assert '0.1.55' in s;p.write_text(s.replace('0.1.55','0.1.56'),encoding='utf-8')
 p=units/'checks/UnitsChecks.csproj';s=p.read_text(encoding='utf-8-sig');assert 'VanguardAnimation.cs' not in s
 p.write_text(s.replace('</Project>','<ItemGroup><Compile Include="../src/VanguardAnimation.cs" Link="VanguardAnimation.cs" /></ItemGroup></Project>'),encoding='utf-8')
+p=units/'checks/Program.cs';s=p.read_text(encoding='utf-8-sig')
+old='vanguard.MaxArtSlot == 3195;'
+assert s.count(old)==1
+p.write_text(s.replace(old,'clips[2].Last == 3195 && vanguard.MaxArtSlot == VanguardAnimation.MaxSlot;'),encoding='utf-8')
 (source/'Directory.Build.props').write_text('<Project><PropertyGroup><PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols></PropertyGroup></Project>')
 for rel in ['art/vanguard/game_ready_r122/checks/Checks.csproj','art/vanguard/game_ready_r122/checks/Program.cs']:
     p=source/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(committed(rel))

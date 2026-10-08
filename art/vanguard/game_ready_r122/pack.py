@@ -56,6 +56,8 @@ with (out/'frames.tsv').open('w',newline='\n',encoding='utf-8') as f:
     writer=csv.DictWriter(f,fieldnames=['slot','alt','page','x','y','w','h','pivot_x','pivot_y','ppu'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
 manifest['pages'].append(dict(name=f'page{offset}.png',mask=f'page{offset}_m.png',width=size,height=height,sha256=sha(out/f'page{offset}.png'),maskSha256=sha(out/f'page{offset}_m.png')))
 manifest.update(frames=len(rows),normal=sum(r['alt']=='0' for r in rows),alternate=sum(r['alt']=='1' for r in rows),framesSha256=sha(out/'frames.tsv'),teamColour='Legacy pages preserved; approved R122 pages use model-derived mask strength 0.94',r122Sources=sources,r122Scope=plan['scope'])
+manifest['pageTeamMaskStrengths']=[manifest.pop('teamMaskStrength',.76)]*offset+[.94]
+manifest['teamMaskRedPixels']=sum(int(np.count_nonzero(np.asarray(Image.open(out/p['mask']))[:,:,0])) for p in manifest['pages'])
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 unchanged=sum(1 for r in rows if int(r['page'])<offset)
 audit=dict(schema='vanguard_scoped_atlas_audit/1',baseline=baseline,replaced_native_slots=[512,767],appended_slots=[3200,3551],new_frames=len(new),untouched_rows=unchanged,frames=len(rows),all_new_crops_roundtrip=True,all_new_frames_have_team_shadow=True,old_rows_pivots_ppu_identical=True,installed_dig_rows_preserved=len(dig_keys),source_hashes_unchanged=all(sha(g['scene']).lower()==g['sha256'] for g in plan['groups']),live_acceptance='pending author')
