@@ -7,6 +7,12 @@ repository remains the home for tester releases and the
 Creating this private source backup does not publish a tester release or make
 the model sources public.
 
+The [initial verification receipt](GITLAB_MIRROR_RECEIPT_2026-10-07.json)
+records the captured native/converted heads, all published refs, seven exact
+remote file comparisons, 70 fresh LFS downloads (992,435,332 bytes), and
+successful standalone recovery of 32,373 original Git objects. It is a dated
+snapshot, not a promise that later uncommitted work is already backed up.
+
 ## Why the mirror uses an isolated repository
 
 The native history contains model versions above GitLab Free's
@@ -74,7 +80,10 @@ Fetch its LFS objects and export `.gitlab-mirror` from `mirror-provenance` to a
 metadata directory. The branch includes its own copy of the restoration tool.
 
 ```powershell
-python tools/restore_gitlab_history.py --repository separate-clone --metadata metadata/.gitlab-mirror --fetch-lfs
+git clone --no-checkout https://gitlab.com/ensrick7/shcde-byzantine-mod.git _work/source-recovery
+git -C _work/source-recovery archive --format=tar --output=../gitlab-metadata.tar origin/mirror-provenance
+tar -xf _work/gitlab-metadata.tar -C _work/source-recovery
+python tools/restore_gitlab_history.py --repository _work/source-recovery --metadata _work/source-recovery/.gitlab-mirror --fetch-lfs
 ```
 
 The default remote in that clone is `origin`. The tool checks the recovery pack

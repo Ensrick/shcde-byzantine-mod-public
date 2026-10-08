@@ -1,0 +1,388 @@
+{
+  "schema": "byzantine_gitlab_publication_receipt/1",
+  "author_date": "2026-10-07",
+  "authorization": "Well fix that gap",
+  "state": "PUBLISHED_VERIFIED",
+  "scope": "Dated captured committed source heads/tags; later backups append.",
+  "remote_verification": {
+    "schema": "byzantine_gitlab_verification/1",
+    "verified_at_utc": "2026-10-08T00:58:39+00:00",
+    "project": "ensrick7/shcde-byzantine-mod",
+    "project_id": 87364604,
+    "visibility": "private",
+    "default_branch": "main",
+    "native_source_head": "f1ef27167f410d2dd819a6045f5328132fe083a1",
+    "converted_head": "fb978be0278ada1f735f88dfee81d08ea90b06dd",
+    "source_refs": {
+      "refs/heads/art/mameluke-design": "64d2af40f33c98ec5ea2e1d3cea0431357569e82",
+      "refs/heads/main": "f1ef27167f410d2dd819a6045f5328132fe083a1",
+      "refs/heads/varangian-rerender": "221d44f583fda12df20532b51a82dcc0c27b5c1e",
+      "refs/tags/byzantine-base-before-equipment-2026-09-25": "8daca3872599df27adb50db32d149ce5a25b41a3",
+      "refs/tags/byzantine-spearman-idle-2026-09-25": "e243d1b9bf75dca4763a1138616b7bb3fa70980d",
+      "refs/tags/byzantine-spearman-mail-2026-09-25": "21b36e9d3a9f299e16f827e7f954394a98f14226",
+      "refs/tags/byzantine-spearman-motion-reviews-2026-09-25": "7f2378244dc2148b5ec195022ae41a7ea1acdfb0",
+      "refs/tags/byzantine-spearman-overnight-2026-09-25": "2d86045455b9e3babffe98871152d7887a2b6630",
+      "refs/tags/byzantine-spearman-preview-2026-09-25": "22e900b9eb054d8c538d749244cf0c8bbc04dee5",
+      "refs/tags/byzantine-spearman-thrust-2026-09-25": "dc865d6319950419349822b61cbbed030b687151",
+      "refs/tags/byzantine-spearman-walk-2026-09-25": "dc79de2c7676deca4b8a01639d1fd74ae36800eb",
+      "refs/tags/hoplite-dig-primed-v14": "0682769fa2b0795e97a22cf95942a715b41ee1bb",
+      "refs/tags/shared-base-before-tunic-2026-09-25": "bc30bc1ff4fd625f01f074b2e7c44df24dc8300b"
+    },
+    "converted_refs": {
+      "refs/heads/art/mameluke-design": "2ec0e582a7eef994d4b86398f4a57e60cfe5a5a3",
+      "refs/heads/main": "fb978be0278ada1f735f88dfee81d08ea90b06dd",
+      "refs/heads/varangian-rerender": "ace0f6b606cd3a227f12d64509d752ea6820fb1f",
+      "refs/tags/byzantine-base-before-equipment-2026-09-25": "8daca3872599df27adb50db32d149ce5a25b41a3",
+      "refs/tags/byzantine-spearman-idle-2026-09-25": "e243d1b9bf75dca4763a1138616b7bb3fa70980d",
+      "refs/tags/byzantine-spearman-mail-2026-09-25": "21b36e9d3a9f299e16f827e7f954394a98f14226",
+      "refs/tags/byzantine-spearman-motion-reviews-2026-09-25": "7f2378244dc2148b5ec195022ae41a7ea1acdfb0",
+      "refs/tags/byzantine-spearman-overnight-2026-09-25": "2d86045455b9e3babffe98871152d7887a2b6630",
+      "refs/tags/byzantine-spearman-preview-2026-09-25": "22e900b9eb054d8c538d749244cf0c8bbc04dee5",
+      "refs/tags/byzantine-spearman-thrust-2026-09-25": "dc865d6319950419349822b61cbbed030b687151",
+      "refs/tags/byzantine-spearman-walk-2026-09-25": "dc79de2c7676deca4b8a01639d1fd74ae36800eb",
+      "refs/tags/hoplite-dig-primed-v14": "0682769fa2b0795e97a22cf95942a715b41ee1bb",
+      "refs/tags/shared-base-before-tunic-2026-09-25": "bc30bc1ff4fd625f01f074b2e7c44df24dc8300b"
+    },
+    "provenance_commit": "956fa79fd8fc5bb8a07d0aad9c22de249836bc41",
+    "source_main_commits": 1648,
+    "original_object_count": 32373,
+    "remote_file_checks": [
+      {
+        "path": "README.md",
+        "ref": "fb978be0278ada1f735f88dfee81d08ea90b06dd",
+        "sha256": "cb7effcc63e0fd9947f78a20f4282c6f946012aa4844a1edde0c28e76287f071"
+      },
+      {
+        "path": "PROJECT_WORK_ITEMS.json",
+        "ref": "fb978be0278ada1f735f88dfee81d08ea90b06dd",
+        "sha256": "e77f093938587b33ff171bae91e22ae83954a3533015fc6bec2ce7114f1459d1"
+      },
+      {
+        "path": ".gitlab-mirror/commit-map.csv",
+        "ref": "956fa79fd8fc5bb8a07d0aad9c22de249836bc41",
+        "sha256": "fc08f33c7923e468bcb5f896138cb7c331d737e15f66f050208f9fbe0fb8c19c"
+      },
+      {
+        "path": ".gitlab-mirror/manifest.json",
+        "ref": "956fa79fd8fc5bb8a07d0aad9c22de249836bc41",
+        "sha256": "1ab81ce4ebf1ec510bc904c37900f3be033df329b7235afebdd17083b5138c4d"
+      },
+      {
+        "path": ".gitlab-mirror/original-object-ids.txt",
+        "ref": "956fa79fd8fc5bb8a07d0aad9c22de249836bc41",
+        "sha256": "25f568a0320258248cab00e2909643b614aceca1ab46aefca67ed9b9237e8cbd"
+      },
+      {
+        "path": ".gitlab-mirror/original-objects.pack",
+        "ref": "956fa79fd8fc5bb8a07d0aad9c22de249836bc41",
+        "sha256": "0f0c7883a6392f5d715ae28d108730ab5495167d05bd1b2cd9b0aac395feb282"
+      },
+      {
+        "path": ".gitlab-mirror/restore_gitlab_history.py",
+        "ref": "956fa79fd8fc5bb8a07d0aad9c22de249836bc41",
+        "sha256": "8c3fae1c4b635ef9a6a8ba2d15945a4ca8b5d4e28f996d5c518c8b900d57b379"
+      }
+    ],
+    "remote_lfs_objects": [
+      {
+        "oid": "00a4bb1afc7a6f87ca16ac94fe1cbdd7cedf23ef4ded66e1300ae08fd3458802",
+        "size": 423906
+      },
+      {
+        "oid": "03608d447e1071c02c437cc3913f7f95ef1418828a1199329ca32712c9999c0d",
+        "size": 586984
+      },
+      {
+        "oid": "038539d6eaafcfec6f7b3da1c9a4114e80ced5ac3b4d0d34a9de2a163f71eed8",
+        "size": 2635216
+      },
+      {
+        "oid": "0688bd607b7381e267a9dfd4c380302877f01b3c9b4edaad26848c24ce239a4c",
+        "size": 73705
+      },
+      {
+        "oid": "0731bf3f930b706d7c33685d806dae8b5e6806a203742affd224c93e0842828e",
+        "size": 773106
+      },
+      {
+        "oid": "07e6ce43212d9dea0bcdcc5674aebb6c875a6e4f373170f7458629b35d53ec84",
+        "size": 297594
+      },
+      {
+        "oid": "0a3f5f15f992eaabe0060ea11ccbca1f54afea3127ca466dd3db7fffaf4ad896",
+        "size": 586456
+      },
+      {
+        "oid": "0ffeb909781816d54fc84d0874187a074775a4460bb8e897f62097a2434e318d",
+        "size": 407386
+      },
+      {
+        "oid": "114aa825d1f29c47ef6f6712b7276b8b9d51ee23210a9eaf20548fcf9a9620d2",
+        "size": 2514558
+      },
+      {
+        "oid": "139f116e920814f655319eebcb1cb259d6697426b8847836a224246750afb29b",
+        "size": 441967
+      },
+      {
+        "oid": "1468878316166eb42039a9b9f1837beafe719f9870a7558fa5dd6415678ecdf2",
+        "size": 2508758
+      },
+      {
+        "oid": "160410634e75e1f19129a21cb4f12a8285841d18b1c861da1a4cd66839ea9e7b",
+        "size": 2635153
+      },
+      {
+        "oid": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+        "size": 111778422
+      },
+      {
+        "oid": "18ec661fee61894c6b8e64c7d8c32715789655bdba822a1c183898ae1f3dd015",
+        "size": 1172663
+      },
+      {
+        "oid": "1a28a82d30ecff7d6d51d0281af9b59a302fd0b502ad6a4d9984bd6c6094b3c7",
+        "size": 586426
+      },
+      {
+        "oid": "1e3dc6287f3d4d69a39f2d21f8cb3a5fc79d6abd6dcf777ae7031bb8e62d5dcb",
+        "size": 337138
+      },
+      {
+        "oid": "20b8f3023d3b0cc0b8e70dd1ba3dad5ad05522b20efb942af5265e4cce57c4ec",
+        "size": 2515219
+      },
+      {
+        "oid": "2c0239c14e87b1f32bc0c8aae269a7a37197469e500c3c9cdc0bf6c6cefd3c48",
+        "size": 2508136
+      },
+      {
+        "oid": "3206bc114e59c200a4693b853f7dd32efa0cab4ab5c787ac2d9c93993074da63",
+        "size": 586515
+      },
+      {
+        "oid": "32935ab130754fd5f8cf38cf342320d492baedd1d42e65cc28f6e3492dce9623",
+        "size": 2641596
+      },
+      {
+        "oid": "364f28f954c6e9448633af188dbbbcb6990d96f2701ca48af2a9de3e59474cf1",
+        "size": 2633829
+      },
+      {
+        "oid": "39408332a0b68c31f14294d2aa429c552b5f0229cc9db5b15e799c3f8598b5bc",
+        "size": 886206
+      },
+      {
+        "oid": "3befda81be796258dd6282232f25984b27e560605982d30bd05c9d04b79d8bf9",
+        "size": 2180467
+      },
+      {
+        "oid": "3dc31f202220fa37fa82219c0d00500e91f7a6d660d1dcab652283e819d36b2b",
+        "size": 886224
+      },
+      {
+        "oid": "40cfd3d410b98bdf5de975c99cb75f5c7e450e5bca1e4ef3e807377b6214ef2d",
+        "size": 455750
+      },
+      {
+        "oid": "484ff9bc5080ddda186687f3873780408aa4530740fffb8565aa0cd174a7eb88",
+        "size": 5279478
+      },
+      {
+        "oid": "4d90934ed63db1148d6a9e4d480e61c5aadf0f91c278a96e9a04c5643ff1c70a",
+        "size": 425750
+      },
+      {
+        "oid": "52273458040245d9a60f66adc3d20598bea72f4824282b3fc5e993366bdc3013",
+        "size": 298151
+      },
+      {
+        "oid": "540fb1e7ee2c879685a3096cca014834f08c10a8293c0924dc580e0fea042a7b",
+        "size": 2635199
+      },
+      {
+        "oid": "5d1637e8b6c535d2c78fb068373f1440cc5d8fa5407a6786a1fa3adb6495ffcf",
+        "size": 872019
+      },
+      {
+        "oid": "5da07092696cc358718c886af7cd2df9478ec1b49e5d68637610574abfa8b9b4",
+        "size": 297690
+      },
+      {
+        "oid": "5e35451635666a09f38b6683c10bc7c6f1991aad23f26143875a5ee1fd6e63e4",
+        "size": 111741093
+      },
+      {
+        "oid": "5f2c76c4b4e0abe3da64ed29e84861d422b5e54913eb89b73a5e2ee727696cec",
+        "size": 1172558
+      },
+      {
+        "oid": "62ec3d184dd91a0e8bc0e1846e31aecdd338bd81efbd9fe1e78cf6c369bf51c1",
+        "size": 717830
+      },
+      {
+        "oid": "66bbd6b6d80aa39bc02ae2671594fd5ebd007f41eb8371872353d06ced97d6a6",
+        "size": 116596335
+      },
+      {
+        "oid": "679c4c3745476fcb3cc7ce80a0cc3d8c65131a6cf54dd1ed85b3d9a45dd72dd5",
+        "size": 1172546
+      },
+      {
+        "oid": "738c37d0989a0bd10a6897fdff7e0a36c82dbf08010f7333c7368a09f84e53ec",
+        "size": 587123
+      },
+      {
+        "oid": "7cd07d97269c2180e4d7a58915683b28af4a730605a82447c2dc6d27a77f4a8b",
+        "size": 116541087
+      },
+      {
+        "oid": "82ac06be587db068f22b0cd848a04d1891535a6ff94f808b601d356fcbec986d",
+        "size": 5236985
+      },
+      {
+        "oid": "88304ee616c4918c82d4e5b6e450f290e379b686849c3c6d493eae4833815017",
+        "size": 422926
+      },
+      {
+        "oid": "89d617350ae44f727e25e2073e0ac713623c0b2266aa9bdf6ddc94140a1da9ef",
+        "size": 111575563
+      },
+      {
+        "oid": "8c6af397f996f073544917ed8efdd436598845d54d3d15beb6f9411dde1c9f3e",
+        "size": 114714019
+      },
+      {
+        "oid": "a179f4c146b148ee361f2e4a739e12049a866822efccc205e00bfe09a640145b",
+        "size": 586830
+      },
+      {
+        "oid": "a2255b91512ab40760ac60050056df755056afcb62c46e4067cfe6b32844d2f9",
+        "size": 442710
+      },
+      {
+        "oid": "a3878019902369c5b9d09d030e36f803c7e14ace33fccd43536dc0dcf6b9f8ed",
+        "size": 297882
+      },
+      {
+        "oid": "a57017f9e6355f06703420c98b4adfceff95a08dfca3ca26c24aad108fde9dca",
+        "size": 297786
+      },
+      {
+        "oid": "a60fe7e5697604b74055d02f7fd60caea9b5774008f0eee578e90f843f85e8cc",
+        "size": 456043
+      },
+      {
+        "oid": "a94f18e0300e73e4b7c6caec4a41f81ff1c8f1a63eb32da1d8a3fd07a183f054",
+        "size": 2631291
+      },
+      {
+        "oid": "ad18fc24513cb9a968412605e9830171a0b5796e5a06f4079158aea1ed7bf014",
+        "size": 116539274
+      },
+      {
+        "oid": "b0d9cb059a216bf102b9e1b4153c42d7981afed4352540cd8b41c3082bdd329d",
+        "size": 586248
+      },
+      {
+        "oid": "b1cf34ecaf129c337de3e1dfa7dcc72536f2f53b98ac0882b740f41ad08129e1",
+        "size": 298242
+      },
+      {
+        "oid": "b2143ae7fbbf3256a39f0b5511b800d1fde70d76daf287f26857db8e0ad70997",
+        "size": 5286149
+      },
+      {
+        "oid": "b2594db0915c73b935b223d906a666772bb220e11608a81d6bff5e678fed5991",
+        "size": 297255
+      },
+      {
+        "oid": "b32abb745f756dc34a405c4373197e104671c438a60fc87a2a159b3f09739085",
+        "size": 441195
+      },
+      {
+        "oid": "b4c4f5c3cc262f34a92ce93f3aba6b142975b63ff649c47de900fe89cfdc9bdd",
+        "size": 297255
+      },
+      {
+        "oid": "b82a2b6db8ff62dfb91f91cc9e0545b70906f91f422ac153faaa4ae597c96cee",
+        "size": 297442
+      },
+      {
+        "oid": "c38c3b0450173493c380a7b297db2e403262ec68cd21c6c47b95d595cdfb65ca",
+        "size": 337203
+      },
+      {
+        "oid": "c56d07cfedf1b6969ccb4792fe322265006501fedcf9b4a7bb2219da10b58201",
+        "size": 771732
+      },
+      {
+        "oid": "c603b248ce261eee2e28519c38f42f40fef4ad5df74873423a5b622a8f8efef0",
+        "size": 421975
+      },
+      {
+        "oid": "d82741f5af97a625dec00ce04db7a657681c024be97efb3225620312be6eaf39",
+        "size": 2634117
+      },
+      {
+        "oid": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+        "size": 116707934
+      },
+      {
+        "oid": "ea0e06e005056a4a918187d9f0e7b5a2a214b45bbc2bc7cc7efe48820822b5d0",
+        "size": 1262944
+      },
+      {
+        "oid": "ed7203d87988ebcff3bb474340dd7f6f50cc31d265316d2fc320b2d80f2af9bc",
+        "size": 2631366
+      },
+      {
+        "oid": "ef390133ac662d2b329048e172675717048e0a51739e9b58df9fe29ab4b570a2",
+        "size": 297963
+      },
+      {
+        "oid": "f203a26b0310a8fe4e4202e3edddd4eebe35dc458a73746518be2d8a9a6d1eb2",
+        "size": 441960
+      },
+      {
+        "oid": "f28bcb370d840983f19ac87967e1b6d9d8931315ec1c7fd1f828c27fdfda2be1",
+        "size": 775937
+      },
+      {
+        "oid": "f7ce1be18535aa39ad1645c3b95b0bdc924ef6e9671a61cc2abdf75c1be66238",
+        "size": 586743
+      },
+      {
+        "oid": "f9547274dc34fa0a178154a19713fa34c24700a70c35bf139cdf5730baaf34bb",
+        "size": 2621121
+      },
+      {
+        "oid": "fb068db7d3c478bfd2c25765329094842a8e80f21cce68fa54a96432bfa002dd",
+        "size": 298057
+      },
+      {
+        "oid": "ff2c9e7c8c28152b5afa32aeda2957d1997d2c84bba580a2a098c61c5d76acb7",
+        "size": 550946
+      }
+    ],
+    "remote_lfs_bytes": 992435332,
+    "remote_lfs_fresh_cache_sha256_check": "PASS"
+  },
+  "original_history_recovery": {
+    "baseline_missing": 4386,
+    "recovery": "PASS",
+    "native_objects": 32373,
+    "source_main_commits": 1648,
+    "converted_refs_preserved": true,
+    "standalone_clone_without_alternates": true,
+    "native_source_head": "f1ef27167f410d2dd819a6045f5328132fe083a1",
+    "restore_script_sha256": "8c3fae1c4b635ef9a6a8ba2d15945a4ca8b5d4e28f996d5c518c8b900d57b379"
+  },
+  "negative_integrity_check": {
+    "corrupt_pack_refused": true,
+    "prepared_refs_preserved": true
+  },
+  "review": "Self-audit by Sol (ChatGPT Codex); actual publication, fresh remote downloads and standalone recovery.",
+  "shared_source_history_rewritten": false,
+  "source_main_upstream_to_converted_branch_set": false
+}

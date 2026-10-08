@@ -234,12 +234,12 @@ def publish(work):
         if raw_bytes >= 4 * 1024**3:
             raise RuntimeError('One source commit exceeds safe push chunk size.')
         log('push starts', milestone=destination, incremental_raw_bytes=raw_bytes)
-        subprocess.run(['git', '-C', str(mirror), 'push', 'gitlab', destination + ':refs/heads/main'], env=ENV, check=True)
+        subprocess.run(['git', '-C', str(mirror), 'push', '--progress', 'gitlab', destination + ':refs/heads/main'], env=ENV, check=True)
         previous, index = destination, best + 1
         log('push milestone verified', head=previous)
     other = [f'{oid}:{ref}' for ref, oid in document['converted_refs'].items() if ref != 'refs/heads/main']
     other.append(document['provenance_commit'] + ':refs/heads/mirror-provenance')
-    subprocess.run(['git', '-C', str(mirror), 'push', 'gitlab', *other], env=ENV, check=True)
+    subprocess.run(['git', '-C', str(mirror), 'push', '--progress', 'gitlab', *other], env=ENV, check=True)
     verify(work)
 
 
