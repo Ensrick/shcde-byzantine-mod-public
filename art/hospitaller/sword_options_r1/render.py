@@ -49,7 +49,7 @@ def reset(material, metallic=0, color=(0.5882, 0.5882, 0.5882, 1)):
     return bsdf
 
 
-def repair_materials(letter, root):
+def repair_materials(letter, root, grip_color=None):
     t = root / "textures"
     notes = []
     materials = [m for m in bpy.data.materials if m.users]
@@ -67,6 +67,11 @@ def repair_materials(letter, root):
         if letter == "A":
             reset(m, 0 if m.name == "grip" else 1)
             if m.name == "grip":
+                if grip_color:
+                    bsdf = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+                    rgb = [int(grip_color[i:i+2], 16) / 255 for i in (0, 2, 4)]
+                    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
+                    bsdf.inputs['Base Color'].default_value = (*linear, 1)
                 tex(m, t / "TexturesCom_Leather_Plain03_01x01_512_norm.jpg", "Normal")
                 tex(m, t / "TexturesCom_Leather_Plain03_01x01_512_roug.jpg", "Roughness")
             else:
@@ -75,6 +80,8 @@ def repair_materials(letter, root):
             notes = ["OBJ references missing type_xiv.mtl; supplied renamed MTL has no maps.",
                      "Metal/leather supplied maps reconnected by material name; grip base retains MTL Kd gray.",
                      "Metallic=1 for blade/hilt, 0 for leather; these are preview shader reconstruction, not source geometry edits."]
+            if grip_color:
+                notes.append('Selected grip base color sRGB #' + grip_color + '; supplied leather detail/roughness retained.')
         elif letter == "C":
             reset(m)
             for suffix, socket in [("Albedo", "Base Color"), ("Metalness", "Metallic"),
@@ -154,6 +161,7 @@ def main():
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--letters", default="ABCD")
+    p.add_argument("--grip-color", help="Optional selected Type XIV grip color as six-digit sRGB hex")
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
     args.out.mkdir(parents=True, exist_ok=False)
     atlas = atlas_module()
@@ -165,7 +173,7 @@ def main():
     for letter in args.letters:
         load(args.root / letter)
         meshes = [o for o in bpy.data.objects if o.type == "MESH"]
-        notes = repair_materials(letter, args.root / letter)
+        notes = repair_materials(letter, args.root / letter, args.grip_color)
         info = normalize(meshes)
         atlas.setup_render(cfg, 64)
         lights = atlas.setup_lights(cfg, cfg['lighting']['preset'])

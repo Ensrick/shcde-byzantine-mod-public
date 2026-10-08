@@ -1,0 +1,773 @@
+{
+  "status": "PROPOSED EQUIPMENT FIT; author review and complete motion/fresh cloth pending",
+  "private_trial": "hospitaller-foot-equipment-r2/d",
+  "fit": {
+    "status": "PROPOSED EQUIPMENT FIT; inherited frozen cloth and full-action visual review pending",
+    "baseline_sha256": "86c9876f022bf9a3a7439f0bbf0fd574d286c5f743a67ed5ec3c4a591e978fb3",
+    "candidate_sha256": "a53628e87c4a8087726e0638833edc05fc14c8978f600893e6dab39bf2d9eb66",
+    "sword_source_sha256": "9e6e919ca19a43ed24afa72ae2a1c32dc187d09bd80423f1b1675ef1029f1d52",
+    "original_grip_component_vertices": 80,
+    "original_blade_component_vertices": 49,
+    "original_grip_anchor_in_hand": [
+      -0.03130108863115311,
+      0.25294044613838196,
+      0.04532112926244736
+    ],
+    "source_grip_anchor": [
+      0.0,
+      1.6344711184501648e-07,
+      -0.38375410437583923
+    ],
+    "grip_anchor_in_object": [
+      0.0,
+      14.018952369689941,
+      -285.2848205566406
+    ],
+    "uniform_sword_scale": 2.6924980338662863,
+    "forearm_roll_degrees": 45.0,
+    "imported_display_extent": 1.0,
+    "geometry_changes": 0,
+    "original_finger_local_changes": 0,
+    "sword_objects": [
+      "Foot R2 | Type XIV | blade015",
+      "Foot R2 | Type XIV | Box056",
+      "Foot R2 | Type XIV | leather grip",
+      "Foot R2 | Type XIV | Cylinder018",
+      "Foot R2 | Type XIV | Cylinder019"
+    ],
+    "frames": [
+      270,
+      345
+    ],
+    "half_frame_samples": 151,
+    "gear": [
+      {
+        "object": "Foot R1 | clean mounted heater",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.1416783630847931,
+            0.05615928769111633,
+            -0.7649661302566528,
+            -0.311687707901001
+          ],
+          [
+            -0.7668944001197815,
+            0.024723641574382782,
+            -0.14022038877010345,
+            -0.308724045753479
+          ],
+          [
+            0.014151356182992458,
+            0.7775827050209045,
+            0.059706494212150574,
+            -0.15485027432441711
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R1 | heater forearm enarme",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.18351683020591736,
+            0.4840177595615387,
+            -2.445822238922119,
+            4.872755527496338
+          ],
+          [
+            0.33885225653648376,
+            -2.434525966644287,
+            -0.4563572406768799,
+            -0.3579695224761963
+          ],
+          [
+            -2.470121383666992,
+            -0.29800930619239807,
+            -0.2443147897720337,
+            1.400915503501892
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R1 | heater fixed palm grip",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.18351668119430542,
+            0.48401787877082825,
+            -2.4458224773406982,
+            4.87275505065918
+          ],
+          [
+            0.3388523459434509,
+            -2.4345264434814453,
+            -0.4563572108745575,
+            -0.3579695224761963
+          ],
+          [
+            -2.4701216220855713,
+            -0.29800945520401,
+            -0.24431470036506653,
+            1.400916337966919
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R1 | heater grip return 0",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.18351683020591736,
+            0.4840177595615387,
+            -2.445822238922119,
+            4.872755527496338
+          ],
+          [
+            0.33885225653648376,
+            -2.434525966644287,
+            -0.4563572406768799,
+            -0.3579695224761963
+          ],
+          [
+            -2.470121383666992,
+            -0.29800930619239807,
+            -0.2443147897720337,
+            1.400915503501892
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R1 | heater grip return 1",
+        "bone": "LeftHand",
+        "mount": [
+          [
+            0.18351683020591736,
+            0.4840177595615387,
+            -2.445822238922119,
+            4.872755527496338
+          ],
+          [
+            0.33885225653648376,
+            -2.434525966644287,
+            -0.4563572406768799,
+            -0.3579695224761963
+          ],
+          [
+            -2.470121383666992,
+            -0.29800930619239807,
+            -0.2443147897720337,
+            1.400915503501892
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R2 | Type XIV | blade015",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R2 | Type XIV | Box056",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R2 | Type XIV | leather grip",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R2 | Type XIV | Cylinder018",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "object": "Foot R2 | Type XIV | Cylinder019",
+        "bone": "RightHand",
+        "mount": [
+          [
+            -0.0003828406915999949,
+            -0.0002311359712621197,
+            0.0027480421122163534,
+            0.7559139728546143
+          ],
+          [
+            0.002755936002358794,
+            6.842023867648095e-05,
+            0.0003896951675415039,
+            0.36315539479255676
+          ],
+          [
+            -9.98832838376984e-05,
+            0.0027737377677112818,
+            0.00021938206919003278,
+            0.06902261078357697
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      }
+    ],
+    "brown_grip_srgb": "4a2816",
+    "limitations": [
+      "Inherited R1 frozen garments were not rebaked for changed forearm.",
+      "Existing cloth loop/contacts still OPEN.",
+      "Not a new attack or certified joint-limit solver.",
+      "No export or game installation."
+    ]
+  },
+  "audit": {
+    "candidate_sha256": "a53628e87c4a8087726e0638833edc05fc14c8978f600893e6dab39bf2d9eb66",
+    "half_frame_samples": 151,
+    "contact_samples": 16,
+    "baseline_contacts": [
+      {
+        "frame": 270.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 8
+      },
+      {
+        "frame": 275.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 280.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 285.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 290.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 295.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 300.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 9
+      },
+      {
+        "frame": 305.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 9
+      },
+      {
+        "frame": 310.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 9
+      },
+      {
+        "frame": 315.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 9
+      },
+      {
+        "frame": 320.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 325.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 330.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 10
+      },
+      {
+        "frame": 335.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 9
+      },
+      {
+        "frame": 340.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 9
+      },
+      {
+        "frame": 345.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_torso_crossings": 8
+      }
+    ],
+    "candidate_contacts": [
+      {
+        "frame": 270.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 275.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 280.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 285.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 290.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 295.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 300.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 305.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 310.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 315.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 320.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 325.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 330.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 335.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 340.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      },
+      {
+        "frame": 345.0,
+        "torso_vertices": 246,
+        "torso_faces": 379,
+        "shield_faces": 116,
+        "shield_torso_crossings": 0,
+        "sword_nonhand_crossings": {
+          "Foot R2 | Type XIV | blade015": 0,
+          "Foot R2 | Type XIV | Box056": 0,
+          "Foot R2 | Type XIV | leather grip": 0,
+          "Foot R2 | Type XIV | Cylinder018": 0,
+          "Foot R2 | Type XIV | Cylinder019": 0
+        }
+      }
+    ],
+    "baseline_max_shield_torso": 10,
+    "candidate_max_shield_torso": 0,
+    "candidate_max_sword_nonhand": 0,
+    "original_mesh_changes": [],
+    "original_actions_lost": [],
+    "original_rest_error": 0.0,
+    "unchanged_local_q_dot_error": 3.5762786865234375e-07,
+    "original_loc_scale_error": 0.0,
+    "raw_local_quaternion_error": 0.0,
+    "source_unnormalized_q_norm_error": 0.0018872618675231934,
+    "protected_head_tail_error": 2.7314279645418166e-07,
+    "joint_socket_error": 0.0,
+    "physical_hand_mount_error": 1.043081283569336e-06,
+    "actual_grip_anchor_error": 5.127385417844431e-07,
+    "limits": [
+      "Nonempty weighted torso selector, native BVH segment/triangle crossings only.",
+      "Coplanar and contained-volume contacts are not certified.",
+      "Rigid mounts retain the grasp frame, not proof of skin-to-leather contact.",
+      "Inherited cloth was not rebaked; contacts/loop remain OPEN.",
+      "Static fitted views do not establish full-action visual acceptance."
+    ],
+    "bounded_equipment_gate": "PASS"
+  },
+  "media": {
+    "status": "PROPOSED FIT; AUTHOR REVIEW PENDING",
+    "candidate_sha256": "a53628e87c4a8087726e0638833edc05fc14c8978f600893e6dab39bf2d9eb66",
+    "native_team_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "palette_sha256": "b75f8ed4d0b9e99d7efbf002212c967abe9511d6e365487d647ff78fb7c55321",
+    "checks": [
+      {
+        "view": "front_left",
+        "alpha_pixels": 54807,
+        "margin": 16
+      },
+      {
+        "view": "right",
+        "alpha_pixels": 49450,
+        "margin": 22
+      },
+      {
+        "view": "back_left",
+        "alpha_pixels": 49674,
+        "margin": 87
+      },
+      {
+        "view": "left",
+        "alpha_pixels": 50726,
+        "margin": 22
+      }
+    ],
+    "preview_phase": 270,
+    "complete_motion_visual_review": false,
+    "inherited_frozen_garments": true,
+    "source_sword_scene_sha256": "9e6e919ca19a43ed24afa72ae2a1c32dc187d09bd80423f1b1675ef1029f1d52",
+    "files": {
+      "Crusader_Type_XIV_Shield_Fit_R2_Review.png": {
+        "sha256": "127eb037ee9beca07c97db0ecf341c726455d25fc56172e5923d0b6643bd21fe",
+        "bytes": 238071
+      },
+      "Crusader_Type_XIV_Dark_Brown_Grip.png": {
+        "sha256": "ec29001c9133b7cce8cfb4cc731a090746eeb9789bb8ed9621198dfca8c4fb4a",
+        "bytes": 81657
+      }
+    }
+  },
+  "review": {
+    "full_body_views": [
+      "front_left",
+      "right",
+      "back_left",
+      "left"
+    ],
+    "grip_views": [
+      "sword_right",
+      "sword_front",
+      "shield_back",
+      "shield_right"
+    ],
+    "phase": 270,
+    "opened_full_body": true,
+    "opened_grips": true,
+    "opened_composites": true,
+    "shield_back_closeup_occluded": true,
+    "complete_action_pixel_review": false,
+    "independent_review": false
+  },
+  "work_item": "X-ORDERS-03",
+  "installed": false
+}
