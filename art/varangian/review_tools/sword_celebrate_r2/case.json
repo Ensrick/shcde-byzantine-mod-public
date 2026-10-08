@@ -1,0 +1,37 @@
+{
+  "state": "PROPOSED",
+  "request": "Have him raise both the weapon and shield, and shake them. A little more vim and vigor, natural use of the brachiation of the limbs.",
+  "appearance_authority": "R7 scene f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520; complete source approved, not a new geometry change.",
+  "human_reference": "Original CC0 Kay Lousberg Cheer, 18 complete source samples in multiple views inspected. Reference for raise/hold/lower gesture only; its stylized actor is never appended or displayed in the Varangian preview. Not an exact equipment or anatomy transfer.",
+  "motion_checkpoint": "R1 native body, source commit 107ba0d0, is preserved as previous proposal; neither salute is approved.",
+  "allowed_changes": "Complete coordinated shoulder/elbow raise and shakes of both arms, chest response, timed recovery and fresh cloth; preserve original geometry/materials/fingers/rig rest and fitted prop mounts.",
+  "evidence": [
+    {
+      "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "path": "art/varangian/review/danish_cheer_r1/human_decoded_00.jpg",
+      "sha256": "7ffa0c0769b48066c12f08af1313a75bc8b13e6dd9667a6ecebdecf2e0e5672c"
+    },
+    {
+      "path": "art/varangian/review/danish_cheer_r1/human_decoded_01.jpg",
+      "sha256": "0751a36ab034c881ae6a06efb7daf18f2169ecee3ff19dc4628d130b693556c2"
+    },
+    {
+      "path": "art/varangian/varangian_celebrate.py",
+      "sha256": "198e9e535ef23b69338d4e5414c05a2b36f65abd30b28e9ec28ab4f98a11567b"
+    },
+    {
+      "path": "art/varangian/b3/data/sword_shield.json",
+      "sha256": "ac26fd9ee98d50da7c69d75c06810e9f758ff0c8a6860177cfb8fd3aff939ee9"
+    }
+  ],
+  "baseline_source_commit": "107ba0d0",
+  "original_body_scene": "art/varangian/review/sword_celebrate_r1/Varangian_Sword_Celebration_R1_body.blend",
+  "original_body_sha256": "9eed000c414771152c54e2860e7b9cef9ea34b701ba200805c2c3e84a433750a",
+  "human_reference_reinspection": "18 original frames in both archived native source sheets, all original phases and recovery; comparison covers raise/lower mechanics, no exact shield-shake transfer claim.",
+  "candidate_sha256": "b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d",
+  "candidate": "art/varangian/review/sword_celebrate_r2/Varangian_Sword_Celebration_R2.blend",
+  "author_review": "pending"
+}

@@ -1,0 +1,74 @@
+{
+  "candidate_sha256": "b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d",
+  "reviewer": "Sol (ChatGPT Codex), self-review; not independent review",
+  "views": {
+    "quarter": {
+      "native_frames_inspected": 131,
+      "sheet_banks": [
+        "quarter_phases_01.jpg",
+        "quarter_phases_02.jpg",
+        "quarter_phases_03.jpg",
+        "quarter_phases_04.jpg",
+        "quarter_phases_05.jpg",
+        "quarter_phases_06.jpg"
+      ],
+      "phases": "Complete raise, three pulses, return and native settling; includes largest half-frame movement neighborhood."
+    },
+    "side": {
+      "native_frames_inspected": 131,
+      "sheet_banks": [
+        "side_phases_01.jpg",
+        "side_phases_02.jpg",
+        "side_phases_03.jpg",
+        "side_phases_04.jpg",
+        "side_phases_05.jpg",
+        "side_phases_06.jpg"
+      ],
+      "phases": "Complete raise, three pulses, return and native settling."
+    },
+    "game": {
+      "native_frames_inspected": 131,
+      "sheet_banks": [
+        "game_phases_01.jpg",
+        "game_phases_02.jpg",
+        "game_phases_03.jpg",
+        "game_phases_04.jpg",
+        "game_phases_05.jpg",
+        "game_phases_06.jpg"
+      ],
+      "phases": "Complete raise, three pulses, return and native settling."
+    }
+  },
+  "observations": [
+    "Both props are raised; elbow bending and shoulder transport are preserved through pulse phases.",
+    "Foot stance remains planted and armor silhouette unchanged.",
+    "Fresh cloak follows sewn collar and hangs through full raise/shake/recovery; no obvious neckline detachment in inspected quarter frames.",
+    "Full side frames show mantle hanging behind the raised shoulders and attached collar through recovery; no obvious arm reversal or prop/head intrusion.",
+    "Full game-angle frames retain both raised props, their three shake pulses and return; no obvious neckline detachment or pop in the inspected rendered sequence."
+  ],
+  "limitations": [
+    "Reviewed rendered integer samples, not real-time playback or continuous collision certification.",
+    "Author complete-motion verdict pending; no sprite export, installation or runtime timing certification."
+  ],
+  "final_frontal_phase_review": {
+    "candidate_sha256": "b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d",
+    "views": [
+      "front",
+      "arms_clear"
+    ],
+    "frames": [
+      25,
+      41,
+      57,
+      69,
+      77,
+      85,
+      93,
+      105,
+      125,
+      145
+    ],
+    "rendered_phase_count": 20,
+    "observations": "Both raised arms keep bent elbows, the original grips and an attached collar; uncovered front phases show no obvious elbow reversal."
+  }
+}
