@@ -112,6 +112,18 @@ def main():
         assert 'N00000569' not in text,name
         compatibility[name]={'owner_reads':n,'low_word_references':low}
         p.write_text(text,encoding='utf-8')
+    for name,reads in {
+        'FireSiphonerRange.cs':('a->r_ControllableForPlayerId','b->r_ControllableForPlayerId'),
+        'UnitPlacement.cs':('unit->r_ControllableForPlayerId != ownerPlayerId','(int)unit->r_ControllableForPlayerId')
+    }.items():
+        p=src/name;text=p.read_text()
+        for old in reads:
+            new=old.replace('r_ControllableForPlayerId','r_ControllableForPlayerId')
+            if old.startswith('(int)'):new=old.replace('(int)','(byte)')
+            elif ' != ' in old:new='(byte)'+old
+            else:new='(byte)'+old
+            text=once(text,old,new)
+        p.write_text(text,encoding='utf-8');compatibility.setdefault(name,{})['preserved_low_owner_reads']=len(reads)
     protected=[]
     changed={'UnitSprites.cs','UnitPlacement.cs','SentinelSlots.cs','SentinelMeleeAnimation.cs','UnitsPlugin.cs',*compatibility}
     for p in (a.baseline/'runtime/units/src').glob('*.cs'):

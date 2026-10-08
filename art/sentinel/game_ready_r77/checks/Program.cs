@@ -38,7 +38,7 @@ for(int value=0;value<=ushort.MaxValue;value++){
  Require(((byte)value|((byte)(value>>8)<<8))==(ushort)value,"Owner little-endian equivalence");
  foreach(uint high in new uint[]{0,1,32768,65535})Require((ushort)((high<<16)|(uint)value)==(ushort)value,"Low-word equivalence");
 }
-int ownerCollapses=0,lowCollapses=0;
+int ownerCollapses=0,lowCollapses=0,ownerDiagnosticWidening=0,lowOwnerCasts=0;
 var oldStaticData=before.Types.Single(t=>t.Name=="<PrivateImplementationDetails>").Fields.Select(f=>f.Name).ToHashSet();
 var selectorInitializer=after.Types.Single(t=>t.FullName=="ByzantineUnits.SentinelRangedAnimation").Methods.Single(m=>m.Name==".cctor");
 var newSelectorData=selectorInitializer.Body.Instructions.Select(i=>i.Operand).OfType<FieldReference>()
@@ -62,8 +62,18 @@ string Method(MethodDefinition m){
  var raw=m.Body.Instructions.ToArray();var kept=new List<Mono.Cecil.Cil.Instruction>();var overrides=new Dictionary<Mono.Cecil.Cil.Instruction,string>();
  for(int n=0;n<raw.Length;n++){
   var i=raw[n];if(EpochCall(m,i))continue;
+  // A pre-existing bounded Fire diagnostic printed the low owner byte.
+  // The updated named field prints the complete owner word. Restrict this
+  // metadata adaptation to that exact logging argument and ToString call.
+  if(i.OpCode.Code==Mono.Cecil.Cil.Code.Ldflda&&i.Operand is FieldReference diagnosticField&&diagnosticField.FullName=="System.Byte SHCDESE.Interop.GameUnit::r_ControllableForPlayerId"){
+   Require(m.FullName=="System.Void ByzantineUnits.FireSiphonerCombat::OnTick(System.Int32)"&&n+1<raw.Length&&raw[n+1].Operand?.ToString()=="System.String System.Byte::ToString()","Unexpected byte-owner address use");
+   overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";
+   overrides[raw[n+1]]="System.String System.UInt16::ToString()";ownerDiagnosticWidening++;
+  }
   if(i.OpCode.Code==Mono.Cecil.Cil.Code.Ldfld&&i.Operand is FieldReference f&&f.DeclaringType.FullName=="SHCDESE.Interop.GameUnit"){
-   if(f.Name=="r_ControllableForPlayerId"&&f.FieldType.MetadataType==MetadataType.Byte){
+   if(f.Name=="r_ControllableForPlayerId"&&f.FieldType.MetadataType==MetadataType.UInt16&&n+1<raw.Length&&raw[n+1].OpCode.Code==Mono.Cecil.Cil.Code.Conv_U1){
+    overrides[i]="System.Byte SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n++;lowOwnerCasts++;
+   }else if(f.Name=="r_ControllableForPlayerId"&&f.FieldType.MetadataType==MetadataType.Byte&&n+2<raw.Length&&raw[n+2].Operand is FieldReference next&&next.Name=="N00000569"){
     Require(n>=1&&n+5<raw.Length&&raw[n-1].OpCode==raw[n+1].OpCode&&Norm(raw[n-1].Operand)==Norm(raw[n+1].Operand)&&raw[n+2].Operand is FieldReference h&&h.Name=="N00000569"&&raw[n+2].OpCode.Code==Mono.Cecil.Cil.Code.Ldfld&&raw[n+3].OpCode.Code==Mono.Cecil.Cil.Code.Ldc_I4_8&&raw[n+4].OpCode.Code==Mono.Cecil.Cil.Code.Shl&&raw[n+5].OpCode.Code==Mono.Cecil.Cil.Code.Or,"Unrecognized owner read "+m);
     overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n+=5;ownerCollapses++;
    }else if(f.Name=="N0000019A"){
@@ -91,12 +101,14 @@ foreach(var pair in bt){
     var bm=pair.Value.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>m.FullName,Method);
     var am=other.Methods.Where(m=>!MethodAllowed(m)).ToDictionary(m=>m.FullName,Method);
     Require(bm.Keys.Order().SequenceEqual(am.Keys.Order()),"Unrelated members "+pair.Key+" removed: "+string.Join(";",bm.Keys.Except(am.Keys))+" added: "+string.Join(";",am.Keys.Except(bm.Keys)));
-    foreach(var p in bm){Require(p.Value==am[p.Key],"Unrelated method "+p.Key);preserved++;}
+    foreach(var p in bm){if(p.Value!=am[p.Key]){File.WriteAllText(Path.Combine(root,"unexpected_before.txt"),p.Value);File.WriteAllText(Path.Combine(root,"unexpected_after.txt"),am[p.Key]);}Require(p.Value==am[p.Key],"Unrelated method "+p.Key);preserved++;}
 }
 string AssemblyRef(AssemblyNameReference r)=>r.Name=="SHCDESE"?r.Name+", current supported bundle":r.FullName;
 Require(before.AssemblyReferences.Select(AssemblyRef).Order().SequenceEqual(after.AssemblyReferences.Select(AssemblyRef).Order()),"Unrelated assembly references changed");
 Require(after.AssemblyReferences.Single(r=>r.Name=="SHCDESE").Version==newSE.Assembly.Name.Version,"Candidate not bound to actual updated SE");
 Require(ownerCollapses==9&&lowCollapses==3,"Compatibility read count changed");
+Require(ownerDiagnosticWidening==1,"Compatibility diagnostic count changed");
+Require(lowOwnerCasts==4,"Low owner byte read changed");
 Require(after.Assembly.Name.Version==Version.Parse(newVersion+".0"),"Wrong version");
 var sprites=at["ByzantineUnits.UnitSprites"];
 var epochs=at["ByzantineUnits.UnitPlacement"].Methods.Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>EpochCall(m,i))).ToArray();
