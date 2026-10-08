@@ -1,5 +1,26 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current authority: R65 provisional native approval — 2026-10-08
+
+Author: "We'll call that good for now and see how it translates to the game later. What's next?"
+
+The shown R65 descending saber cut is provisionally approved in native 3D.
+Exact source commit, preview and playable scene hashes are recorded in
+`design_r65/AUTHOR_APPROVAL_2026-10-08.json`. Historical receipts below retain
+their original review state; this new approval supersedes their pending verdict
+for this action only. R63b upswing remains separately approved and unchanged.
+In-game translation, sprite export, installation and complete-unit acceptance
+remain pending.
+
+Next: lance melee for the alternate Mameluke loadout, using the approved mounted
+thrust donor. Review complete grip, thrust, follow-through and recovery from
+multiple native angles. Then cover remaining idles, movement and deaths before
+sprite export and author in-game QA. Do not replace the shooting rig with the
+melee scene or treat this component approval as full-unit approval.
+
+## Historical candidate notes
+
+
 ## R65 single continuous descending saber cut — 2026-10-08
 
 Author requests a regular downward cut all the way to the low position used for the upswing, rather than a blunt mace landing. `design_r65/` is an independent single downward action with recovery; the original author-approved R63b upswing scene remains unchanged. R64 was a two-action review and its downward motion is not accepted.
