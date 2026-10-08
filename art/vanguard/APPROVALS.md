@@ -75,4 +75,6 @@ These approvals concern displayed motion on the revised armor/helmet, not the le
 
 | Reduced-count sprint (R117) | 3D-APPROVED | animation_review/victory_r118/sprint_approval.json | Author says shown counts look fine and waives further count-only previews,2026-10-07 | Saved R117 hashes bound to verdict. Native export and game QA open. |
 
-| Victory (R118) | PROPOSED | animation_review/victory_r118/manifest.json | Author verdict pending | Actual B3 full-body key poses on current R90 sword/shield appearance; original fists and mounts preserved. Full saved/contact checks and complete front/side material review. Smoothed timing proposed; relaxed-idle transition/native export/game QA pending. |
+| Victory (R118) | PROPOSED - rejected shield | animation_review/victory_shield_r119/r118_verdict.json | Author: "No good, his shield is upside down, the right arm is fine" (2026-10-08) | Right arm/sword motion separately 3D-approved. Failed scene/media frozen; whole action rejected. |
+
+| Victory shield correction (R119) | PROPOSED | animation_review/victory_shield_r119/manifest.json | Author verdict pending | Kite turned180 degrees within its face plane;169 source RED/candidate GREEN samples, every66-bone pose/sword world matrix and protected data exact. Full three-view inspection; no export/install. |

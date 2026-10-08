@@ -1,0 +1,514 @@
+{
+  "sha256": "faced2e90051e5d6a8a334a9639962fa38fb158820732a7bf6fbe852fa68795d",
+  "view": "front_quarter",
+  "camera": [
+    -2.470719575881958,
+    -5.29847526550293,
+    2.499706268310547
+  ],
+  "focus": [
+    0.0,
+    0.0,
+    1.149999976158142
+  ],
+  "elevation_deg": 13,
+  "azimuth_deg": -25.0,
+  "ortho_scale": 3.9,
+  "frames": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83
+  ],
+  "preview_fps": 12,
+  "render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-victory-shield-r119\\frames\\front_quarter",
+  "resolution": [
+    512,
+    512
+  ],
+  "samples": 6,
+  "production_lighting": {
+    "preset": "hoplite-b",
+    "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
+    "target_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+    "presets": {
+      "native-v7": {
+        "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+        "key": {
+          "offset_m": [
+            -3.3,
+            -2.6,
+            5.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 80.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.22
+        }
+      },
+      "hoplite-a": {
+        "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-b": {
+        "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 380.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 220.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.4
+        }
+      },
+      "hoplite-c": {
+        "source": "calibration candidate: key lower and further left than hoplite-a",
+        "key": {
+          "offset_m": [
+            -5.4,
+            -2.2,
+            3.8
+          ],
+          "energy_w": 460.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 150.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.32
+        }
+      },
+      "hoplite-d": {
+        "source": "calibration candidate: as hoplite-b, flatter still",
+        "key": {
+          "offset_m": [
+            -4.6,
+            -2.6,
+            4.8
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.5
+        }
+      },
+      "hoplite-e": {
+        "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+        "key": {
+          "offset_m": [
+            -4.2,
+            -2.6,
+            5.0
+          ],
+          "energy_w": 320.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            -0.4,
+            -5.0,
+            1.4
+          ],
+          "energy_w": 300.0,
+          "size_m": 4.0,
+          "aim": true
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.55
+        }
+      },
+      "balanced-v6": {
+        "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+        "key": {
+          "offset_m": [
+            -1.95,
+            -2.8,
+            4.95
+          ],
+          "energy_w": 325.0,
+          "size_m": 1.6,
+          "aim": true
+        },
+        "fill": {
+          "offset_m": [
+            2.6,
+            -0.8,
+            1.8
+          ],
+          "energy_w": 70.0,
+          "size_m": 4.0,
+          "aim": false,
+          "rotation_euler": [
+            1.18084574,
+            0.0,
+            1.405648
+          ]
+        },
+        "world": {
+          "color": [
+            0.3,
+            0.3,
+            0.3
+          ],
+          "strength": 0.18
+        }
+      }
+    }
+  },
+  "bounds": [
+    {
+      "frame": 1,
+      "min_xy": 0.18623843789100647,
+      "max_xy": 0.7571721076965332
+    },
+    {
+      "frame": 3,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.770016610622406
+    },
+    {
+      "frame": 5,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.7808476686477661
+    },
+    {
+      "frame": 7,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.8045551776885986
+    },
+    {
+      "frame": 9,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.822601854801178
+    },
+    {
+      "frame": 11,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.8226019144058228
+    },
+    {
+      "frame": 13,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8045551776885986
+    },
+    {
+      "frame": 15,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.7808475494384766
+    },
+    {
+      "frame": 17,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.770016610622406
+    },
+    {
+      "frame": 19,
+      "min_xy": 0.18623846769332886,
+      "max_xy": 0.7571721076965332
+    },
+    {
+      "frame": 21,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.7700166702270508
+    },
+    {
+      "frame": 23,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.7808476686477661
+    },
+    {
+      "frame": 25,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.8045552372932434
+    },
+    {
+      "frame": 27,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.822601854801178
+    },
+    {
+      "frame": 29,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.822601854801178
+    },
+    {
+      "frame": 31,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.8045551776885986
+    },
+    {
+      "frame": 33,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.7808476686477661
+    },
+    {
+      "frame": 35,
+      "min_xy": 0.18623849749565125,
+      "max_xy": 0.7920359373092651
+    },
+    {
+      "frame": 37,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8279598951339722
+    },
+    {
+      "frame": 39,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8279598951339722
+    },
+    {
+      "frame": 41,
+      "min_xy": 0.18620936572551727,
+      "max_xy": 0.8232032060623169
+    },
+    {
+      "frame": 43,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094154596328735
+    },
+    {
+      "frame": 45,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094155192375183
+    },
+    {
+      "frame": 47,
+      "min_xy": 0.18616685271263123,
+      "max_xy": 0.8035367727279663
+    },
+    {
+      "frame": 49,
+      "min_xy": 0.18623855710029602,
+      "max_xy": 0.7889806032180786
+    },
+    {
+      "frame": 51,
+      "min_xy": 0.1862385869026184,
+      "max_xy": 0.7889806032180786
+    },
+    {
+      "frame": 53,
+      "min_xy": 0.1861671507358551,
+      "max_xy": 0.7966980338096619
+    },
+    {
+      "frame": 55,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094155192375183
+    },
+    {
+      "frame": 57,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094155788421631
+    },
+    {
+      "frame": 59,
+      "min_xy": 0.18620939552783966,
+      "max_xy": 0.8169180750846863
+    },
+    {
+      "frame": 61,
+      "min_xy": 0.18623855710029602,
+      "max_xy": 0.8279598951339722
+    },
+    {
+      "frame": 63,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8279599547386169
+    },
+    {
+      "frame": 65,
+      "min_xy": 0.18620933592319489,
+      "max_xy": 0.8232032656669617
+    },
+    {
+      "frame": 67,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094154596328735
+    },
+    {
+      "frame": 69,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094154596328735
+    },
+    {
+      "frame": 71,
+      "min_xy": 0.18616685271263123,
+      "max_xy": 0.8035368323326111
+    },
+    {
+      "frame": 73,
+      "min_xy": 0.18623855710029602,
+      "max_xy": 0.7889806628227234
+    },
+    {
+      "frame": 75,
+      "min_xy": 0.1862385869026184,
+      "max_xy": 0.7889806032180786
+    },
+    {
+      "frame": 77,
+      "min_xy": 0.1861671507358551,
+      "max_xy": 0.7966980338096619
+    },
+    {
+      "frame": 79,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094156384468079
+    },
+    {
+      "frame": 81,
+      "min_xy": 0.18623852729797363,
+      "max_xy": 0.8094156384468079
+    },
+    {
+      "frame": 83,
+      "min_xy": 0.18620939552783966,
+      "max_xy": 0.7840986251831055
+    }
+  ]
+}
