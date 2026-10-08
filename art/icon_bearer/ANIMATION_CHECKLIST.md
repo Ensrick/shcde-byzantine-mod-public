@@ -34,3 +34,7 @@ Two sword raises and gentle standard waves are PROPOSED in 3D (R5); [review](rev
 ## Vigorous synchronized victory review, 2026-10-07
 
 R5 received further direction: more vigor and both hands together. The complete R7 correction is PROPOSED in 3D; [review](review/victory_r6/README.md), [current](review/victory_r6/CURRENT.json). Exact saved sword/standard peaks now coincide, stronger torso and standard movement has fresh cloth. Historical R5 scene/media remain protected. No export/install/author acceptance yet; existing other-action approvals unchanged.
+
+## Natural banner victory review, 2026-10-08
+
+R7 banner physics received author changes requested; the first free-cloth R8 trial also failed self-review. The complete R11 correction is PROPOSED in 3D; [review](review/victory_r8/README.md), [current](review/victory_r8/CURRENT.json). Exact sword/standard peaks coincide; more effortful torso/standard movement has fresh cloth with original constraints/forces and a single conforming print. R7/R8 scenes and failure evidence remain protected. No export/install/author acceptance yet; existing other-action approvals unchanged.

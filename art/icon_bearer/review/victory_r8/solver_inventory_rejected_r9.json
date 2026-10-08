@@ -1,0 +1,182 @@
+{
+  "scene_use_gravity": true,
+  "scene_gravity": [
+    0.0,
+    0.0,
+    -9.8100004196167
+  ],
+  "rows": [
+    {
+      "object": "IbVictoryR9_IB_Banner",
+      "settings": {
+        "mass": 0.0020000000949949026,
+        "quality": 20,
+        "use_pressure": false,
+        "uniform_pressure_force": 0.0,
+        "pressure_factor": 1.0,
+        "use_internal_springs": false,
+        "use_sewing_springs": false,
+        "use_dynamic_mesh": false,
+        "vertex_group_mass": "Only actual crossbar sewn edge",
+        "vertex_group_structural_stiffness": "Gold cage mass and cuff",
+        "vertex_group_shrink": "",
+        "shrink_min": 0.0,
+        "shrink_max": 0.0,
+        "time_scale": 1.0
+      },
+      "material_properties": {
+        "air_damping": 6.0,
+        "pin_stiffness": 1.0,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "tension_stiffness": 35.0,
+        "tension_stiffness_max": 250.0,
+        "compression_stiffness": 35.0,
+        "compression_stiffness_max": 250.0,
+        "shear_stiffness": 15.0,
+        "shear_stiffness_max": 250.0,
+        "vertex_group_structural_stiffness": "Gold cage mass and cuff",
+        "vertex_group_shear_stiffness": "Gold cage mass and cuff",
+        "bending_stiffness": 0.00800000037997961,
+        "bending_stiffness_max": 0.5,
+        "bending_damping": 4.0,
+        "internal_tension_stiffness": 15.0,
+        "internal_tension_stiffness_max": 15.0,
+        "internal_compression_stiffness": 15.0,
+        "internal_compression_stiffness_max": 15.0
+      },
+      "rest_key": "Basis",
+      "modifiers": [
+        [
+          "Current weighted native banner plus headwind",
+          "CLOTH",
+          true,
+          true
+        ],
+        [
+          "Woven cloth thickness after simulation",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ],
+      "animation_curves": []
+    },
+    {
+      "object": "IbVictoryR9_IB_Standard_Side_Cloth_Left",
+      "settings": {
+        "mass": 0.0020000000949949026,
+        "quality": 20,
+        "use_pressure": false,
+        "uniform_pressure_force": 0.0,
+        "pressure_factor": 1.0,
+        "use_internal_springs": false,
+        "use_sewing_springs": false,
+        "use_dynamic_mesh": false,
+        "vertex_group_mass": "Only actual crossbar sewn edge",
+        "vertex_group_structural_stiffness": "Gold cage mass and cuff",
+        "vertex_group_shrink": "",
+        "shrink_min": 0.0,
+        "shrink_max": 0.0,
+        "time_scale": 1.0
+      },
+      "material_properties": {
+        "air_damping": 6.0,
+        "pin_stiffness": 1.0,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "tension_stiffness": 35.0,
+        "tension_stiffness_max": 250.0,
+        "compression_stiffness": 35.0,
+        "compression_stiffness_max": 250.0,
+        "shear_stiffness": 15.0,
+        "shear_stiffness_max": 250.0,
+        "vertex_group_structural_stiffness": "Gold cage mass and cuff",
+        "vertex_group_shear_stiffness": "Gold cage mass and cuff",
+        "bending_stiffness": 0.00800000037997961,
+        "bending_stiffness_max": 0.5,
+        "bending_damping": 4.0,
+        "internal_tension_stiffness": 15.0,
+        "internal_tension_stiffness_max": 15.0,
+        "internal_compression_stiffness": 15.0,
+        "internal_compression_stiffness_max": 15.0
+      },
+      "rest_key": "Basis",
+      "modifiers": [
+        [
+          "Current weighted native banner plus headwind",
+          "CLOTH",
+          true,
+          true
+        ],
+        [
+          "Woven cloth thickness after simulation",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ],
+      "animation_curves": []
+    },
+    {
+      "object": "IbVictoryR9_IB_Standard_Side_Cloth_Right",
+      "settings": {
+        "mass": 0.0020000000949949026,
+        "quality": 20,
+        "use_pressure": false,
+        "uniform_pressure_force": 0.0,
+        "pressure_factor": 1.0,
+        "use_internal_springs": false,
+        "use_sewing_springs": false,
+        "use_dynamic_mesh": false,
+        "vertex_group_mass": "Only actual crossbar sewn edge",
+        "vertex_group_structural_stiffness": "Gold cage mass and cuff",
+        "vertex_group_shrink": "",
+        "shrink_min": 0.0,
+        "shrink_max": 0.0,
+        "time_scale": 1.0
+      },
+      "material_properties": {
+        "air_damping": 6.0,
+        "pin_stiffness": 1.0,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "tension_stiffness": 35.0,
+        "tension_stiffness_max": 250.0,
+        "compression_stiffness": 35.0,
+        "compression_stiffness_max": 250.0,
+        "shear_stiffness": 15.0,
+        "shear_stiffness_max": 250.0,
+        "vertex_group_structural_stiffness": "Gold cage mass and cuff",
+        "vertex_group_shear_stiffness": "Gold cage mass and cuff",
+        "bending_stiffness": 0.00800000037997961,
+        "bending_stiffness_max": 0.5,
+        "bending_damping": 4.0,
+        "internal_tension_stiffness": 15.0,
+        "internal_tension_stiffness_max": 15.0,
+        "internal_compression_stiffness": 15.0,
+        "internal_compression_stiffness_max": 15.0
+      },
+      "rest_key": "Basis",
+      "modifiers": [
+        [
+          "Current weighted native banner plus headwind",
+          "CLOTH",
+          true,
+          true
+        ],
+        [
+          "Woven cloth thickness after simulation",
+          "SOLIDIFY",
+          true,
+          true
+        ]
+      ],
+      "animation_curves": []
+    }
+  ],
+  "scene_sha256": "cdecf3909fa32dfe246d0fa085a9de746659803c0d74914f79fda05e74f9e3ea"
+}

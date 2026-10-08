@@ -1,0 +1,130 @@
+{
+  "state": "PROPOSED_3D",
+  "author_review": "pending",
+  "export_authorized": false,
+  "installed": false,
+  "candidate_file": "icon_bearer_victory_r11_LOCAL.blend",
+  "candidate_sha256": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067",
+  "action": "IbVictoryR11_Sword_Raises_Banner_Wave",
+  "source_scene": "icon_bearer_cape_r85w_LOCAL.blend",
+  "source_sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53",
+  "local_review_folder": "icon_bearer_victory_r11",
+  "body_action_frames": [
+    85,
+    175
+  ],
+  "complete_review_frames": [
+    85,
+    220
+  ],
+  "review_fps": 30,
+  "native_physics": true,
+  "team_appearance": "Approved R96 .374/full-mask game multiply",
+  "changes": {
+    "chest_donor_strength": [
+      0.55,
+      0.78
+    ],
+    "head_donor_strength": [
+      0.42,
+      0.48
+    ],
+    "spine_effort_degrees": [
+      2.5,
+      3.5
+    ],
+    "standard_outward_degrees": [
+      13,
+      15.5
+    ],
+    "standard_foreaft_degrees": [
+      4.5,
+      5
+    ],
+    "banner": "Stable original .20 soft support/material/forces preserved; obsolete binding master hidden; new native-conforming print only."
+  },
+  "checks": {
+    "contact_frames": 70,
+    "half_frame_motion_samples": 271,
+    "finger_basis_max_error": 1.7881393432617188e-07,
+    "palm_weapon_mount_matrix_max_error": 0,
+    "limb_length_max_error_m": 1.6479775860611667e-07,
+    "foot_plant_matrix_max_error": 0,
+    "bind_rest_max_error": 0.0,
+    "preserved_geometry_count": 32,
+    "worst_half_frame_rotation": {
+      "degrees": 13.39341307669766,
+      "bone": "pinky_04_leaf_r",
+      "frame": 90.0
+    },
+    "standard_lowest_vs_start_m": 0.0,
+    "blade_contacts_max": {
+      "Male_Peasant_Body": 0,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    },
+    "blade_banner_max": {
+      "IbVictoryR11_IB_Banner": 0,
+      "IbVictoryR11_IB_Standard_Side_Cloth_Left": 0,
+      "IbVictoryR11_IB_Standard_Side_Cloth_Right": 0
+    },
+    "blade_cape_max": 0,
+    "cape_body_max": {
+      "Male_Peasant_Body": 12,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    },
+    "banner_helmet_max": {
+      "IbVictoryR11_IB_Banner": 0,
+      "IbVictoryR11_IB_Standard_Side_Cloth_Left": 0,
+      "IbVictoryR11_IB_Standard_Side_Cloth_Right": 0
+    }
+  },
+  "banner_display_checks": {
+    "one_conforming_print_drawn": true,
+    "weighted_banners_hang_in_recovery": true
+  },
+  "banner_configuration_checks": {
+    "IbVictoryR11_IB_Banner": {
+      "original_soft_support_preserved": true,
+      "original_sewn_top_preserved": true,
+      "original_noise_free_wind": true,
+      "original_material_preserved": true,
+      "full_gravity": true
+    },
+    "IbVictoryR11_IB_Standard_Side_Cloth_Left": {
+      "original_soft_support_preserved": true,
+      "original_sewn_top_preserved": true,
+      "original_noise_free_wind": true,
+      "original_material_preserved": true,
+      "full_gravity": true
+    },
+    "IbVictoryR11_IB_Standard_Side_Cloth_Right": {
+      "original_soft_support_preserved": true,
+      "original_sewn_top_preserved": true,
+      "original_noise_free_wind": true,
+      "original_material_preserved": true,
+      "full_gravity": true
+    }
+  },
+  "open_visual_detail": "Small sewn right-shoulder cape/brown-sleeve seam overlap at98/100/134/136, maximum12 sampled triangle pairs; all28 located pairs include a sewn corner. Banner retains original .20 soft support and has little unrestricted flutter. Not a continuous collision/clinical ROM certificate; no sprites/game installation.",
+  "next": "Author 3D review, then private eight-facing victory/mask export and exact-unit developer Cheer implementation. No native healer state7."
+}

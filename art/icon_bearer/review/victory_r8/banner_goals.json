@@ -1,0 +1,66 @@
+{
+  "scene_sha256": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067",
+  "result": "PASS",
+  "rows": [
+    {
+      "object": "IbVictoryR11_IB_Banner",
+      "soft_goal_vertices": 1463,
+      "soft_weight_range": [
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "sewn_vertices": 70,
+      "checks": {
+        "original_soft_support_preserved": true,
+        "original_sewn_top_preserved": true,
+        "original_noise_free_wind": true,
+        "original_material_preserved": true,
+        "full_gravity": true
+      }
+    },
+    {
+      "object": "IbVictoryR11_IB_Standard_Side_Cloth_Left",
+      "soft_goal_vertices": 329,
+      "soft_weight_range": [
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "sewn_vertices": 14,
+      "checks": {
+        "original_soft_support_preserved": true,
+        "original_sewn_top_preserved": true,
+        "original_noise_free_wind": true,
+        "original_material_preserved": true,
+        "full_gravity": true
+      }
+    },
+    {
+      "object": "IbVictoryR11_IB_Standard_Side_Cloth_Right",
+      "soft_goal_vertices": 329,
+      "soft_weight_range": [
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "sewn_vertices": 14,
+      "checks": {
+        "original_soft_support_preserved": true,
+        "original_sewn_top_preserved": true,
+        "original_noise_free_wind": true,
+        "original_material_preserved": true,
+        "full_gravity": true
+      }
+    }
+  ],
+  "original_fields": {
+    "IB_R84_Steady_Headwind": {
+      "strength": 65.0,
+      "flow": 1.0
+    },
+    "IB_R85_Cape_Only_Gentle_Wind": {
+      "strength": 5.0,
+      "flow": 0.0
+    }
+  },
+  "protected_fields_preserved": true,
+  "limits": "Actual constraints/forces regression only; native deformation, equipped contacts and complete visual/author review still required."
+}

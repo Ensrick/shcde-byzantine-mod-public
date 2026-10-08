@@ -1,0 +1,300 @@
+{
+  "source_sha256": "06a336f4fa73cf26c52f387c3fefdfa3fc0b92fb3394ab7d4372fe7687f8f972",
+  "native_cloths": [
+    {
+      "object": "IbVictoryR7_Cape",
+      "settings": {
+        "quality": 12,
+        "mass": 0.30000001192092896,
+        "air_damping": 10.0,
+        "tension_stiffness": 15.0,
+        "compression_stiffness": 15.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.5,
+        "tension_damping": 5.0,
+        "compression_damping": 5.0,
+        "shear_damping": 5.0,
+        "bending_damping": 0.5,
+        "pin_stiffness": 1.0,
+        "vertex_group_mass": "R85 original sewn neckline only",
+        "vertex_group_intern": "",
+        "use_dynamic_mesh": false
+      },
+      "pin_weights": {
+        "1.0": 195,
+        "0": 3770
+      },
+      "collision": {
+        "use_collision": true,
+        "collision_quality": 8,
+        "distance_min": 0.004999999888241291,
+        "use_self_collision": true,
+        "self_distance_min": 0.001500000013038516
+      },
+      "force_weights": {
+        "all": 1.0,
+        "wind": 1.0,
+        "gravity": 1.0,
+        "collection": "IB_R85_Cape_Only_Headwind"
+      },
+      "fields": [
+        {
+          "name": "IB_R85_Cape_Only_Gentle_Wind",
+          "parent": null,
+          "type": "WIND",
+          "strength": 5.0,
+          "flow": 0.0,
+          "noise": 0.0,
+          "matrix_world": [
+            [
+              -1.0,
+              1.5099580252808664e-07,
+              -1.1399865765455465e-14,
+              0.0
+            ],
+            [
+              0.0,
+              7.549790126404332e-08,
+              1.0,
+              -3.0
+            ],
+            [
+              1.5099580252808664e-07,
+              1.0,
+              -7.549790126404332e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "object": "IbVictoryR7_IB_Banner",
+      "settings": {
+        "quality": 14,
+        "mass": 0.0020000000949949026,
+        "air_damping": 4.0,
+        "tension_stiffness": 35.0,
+        "compression_stiffness": 35.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.00800000037997961,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "bending_damping": 2.0,
+        "pin_stiffness": 1.0,
+        "vertex_group_mass": "Only actual crossbar sewn edge",
+        "vertex_group_intern": "",
+        "use_dynamic_mesh": false
+      },
+      "pin_weights": {
+        "1.0": 70,
+        "0.2": 1463,
+        "0": 24
+      },
+      "collision": {
+        "use_collision": true,
+        "collision_quality": 4,
+        "distance_min": 0.004000000189989805,
+        "use_self_collision": true,
+        "self_distance_min": 0.001500000013038516
+      },
+      "force_weights": {
+        "all": 1.0,
+        "wind": 1.0,
+        "gravity": 1.0,
+        "collection": "IB_R84_Only_Steady_Headwind"
+      },
+      "fields": [
+        {
+          "name": "IB_R84_Steady_Headwind",
+          "parent": null,
+          "type": "WIND",
+          "strength": 65.0,
+          "flow": 1.0,
+          "noise": 0.0,
+          "matrix_world": [
+            [
+              -1.0,
+              1.5099580252808664e-07,
+              -1.1399865765455465e-14,
+              0.0
+            ],
+            [
+              0.0,
+              7.549790126404332e-08,
+              1.0,
+              -3.0
+            ],
+            [
+              1.5099580252808664e-07,
+              1.0,
+              -7.549790126404332e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "object": "IbVictoryR7_IB_Standard_Side_Cloth_Left",
+      "settings": {
+        "quality": 14,
+        "mass": 0.0020000000949949026,
+        "air_damping": 4.0,
+        "tension_stiffness": 35.0,
+        "compression_stiffness": 35.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.00800000037997961,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "bending_damping": 2.0,
+        "pin_stiffness": 1.0,
+        "vertex_group_mass": "Only actual crossbar sewn edge",
+        "vertex_group_intern": "",
+        "use_dynamic_mesh": false
+      },
+      "pin_weights": {
+        "1.0": 14,
+        "0.2": 329,
+        "0": 8
+      },
+      "collision": {
+        "use_collision": true,
+        "collision_quality": 4,
+        "distance_min": 0.004000000189989805,
+        "use_self_collision": true,
+        "self_distance_min": 0.001500000013038516
+      },
+      "force_weights": {
+        "all": 1.0,
+        "wind": 1.0,
+        "gravity": 1.0,
+        "collection": "IB_R84_Only_Steady_Headwind"
+      },
+      "fields": [
+        {
+          "name": "IB_R84_Steady_Headwind",
+          "parent": null,
+          "type": "WIND",
+          "strength": 65.0,
+          "flow": 1.0,
+          "noise": 0.0,
+          "matrix_world": [
+            [
+              -1.0,
+              1.5099580252808664e-07,
+              -1.1399865765455465e-14,
+              0.0
+            ],
+            [
+              0.0,
+              7.549790126404332e-08,
+              1.0,
+              -3.0
+            ],
+            [
+              1.5099580252808664e-07,
+              1.0,
+              -7.549790126404332e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "object": "IbVictoryR7_IB_Standard_Side_Cloth_Right",
+      "settings": {
+        "quality": 14,
+        "mass": 0.0020000000949949026,
+        "air_damping": 4.0,
+        "tension_stiffness": 35.0,
+        "compression_stiffness": 35.0,
+        "shear_stiffness": 15.0,
+        "bending_stiffness": 0.00800000037997961,
+        "tension_damping": 8.0,
+        "compression_damping": 8.0,
+        "shear_damping": 8.0,
+        "bending_damping": 2.0,
+        "pin_stiffness": 1.0,
+        "vertex_group_mass": "Only actual crossbar sewn edge",
+        "vertex_group_intern": "",
+        "use_dynamic_mesh": false
+      },
+      "pin_weights": {
+        "1.0": 14,
+        "0.2": 329,
+        "0": 8
+      },
+      "collision": {
+        "use_collision": true,
+        "collision_quality": 4,
+        "distance_min": 0.004000000189989805,
+        "use_self_collision": true,
+        "self_distance_min": 0.001500000013038516
+      },
+      "force_weights": {
+        "all": 1.0,
+        "wind": 1.0,
+        "gravity": 1.0,
+        "collection": "IB_R84_Only_Steady_Headwind"
+      },
+      "fields": [
+        {
+          "name": "IB_R84_Steady_Headwind",
+          "parent": null,
+          "type": "WIND",
+          "strength": 65.0,
+          "flow": 1.0,
+          "noise": 0.0,
+          "matrix_world": [
+            [
+              -1.0,
+              1.5099580252808664e-07,
+              -1.1399865765455465e-14,
+              0.0
+            ],
+            [
+              0.0,
+              7.549790126404332e-08,
+              1.0,
+              -3.0
+            ],
+            [
+              1.5099580252808664e-07,
+              1.0,
+              -7.549790126404332e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

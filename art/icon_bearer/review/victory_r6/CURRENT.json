@@ -1,6 +1,6 @@
 {
   "state": "PROPOSED_3D",
-  "author_review": "pending",
+  "author_review": "changes_requested",
   "export_authorized": false,
   "installed": false,
   "candidate_file": "icon_bearer_victory_r7_LOCAL.blend",
@@ -71,5 +71,13 @@
     }
   },
   "open_visual_detail": "Small cape/right brown shoulder-padding contact at the sewn neckline boundary: all92 sampled rendered triangle pairs have at least one sewn corner; raw fabric also crosses in four peak-neighborhood poses. Localized seam overlap, not reported as collision-free. Author decision pending.",
-  "next": "Author 3D review, then private eight-facing victory/mask export and exact-unit developer Cheer implementation. No native healer state7."
+  "next": "Author 3D review, then private eight-facing victory/mask export and exact-unit developer Cheer implementation. No native healer state7.",
+  "author_feedback": {
+    "date": "2026-10-08",
+    "words": [
+      "The banner has some strange physics thing, try again, with more natural movement",
+      "A little bit more effortful movement"
+    ],
+    "next_review": "art/icon_bearer/review/victory_r8"
+  }
 }

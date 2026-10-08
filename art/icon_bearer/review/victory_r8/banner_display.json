@@ -1,0 +1,260 @@
+{
+  "scene_sha256": "f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067",
+  "result": "PASS",
+  "checks": {
+    "one_conforming_print_drawn": true,
+    "weighted_banners_hang_in_recovery": true
+  },
+  "visible_prints": [
+    "IbVictoryR11_Conforming_Eagle_Print"
+  ],
+  "cloths": [
+    {
+      "object": "IbVictoryR11_IB_Banner",
+      "rest_drop_m": 0.7188622704574039,
+      "minimum_recovery_drop_ratio": 1.0000257309710412,
+      "samples": [
+        {
+          "frame": 191,
+          "drop_m": 0.7188818573951721,
+          "ratio_of_original_drop": 1.0000272471356102
+        },
+        {
+          "frame": 193,
+          "drop_m": 0.7188807674816677,
+          "ratio_of_original_drop": 1.0000257309710412
+        },
+        {
+          "frame": 195,
+          "drop_m": 0.7188816087586538,
+          "ratio_of_original_drop": 1.0000269012605678
+        },
+        {
+          "frame": 197,
+          "drop_m": 0.718884469781603,
+          "ratio_of_original_drop": 1.0000308811925613
+        },
+        {
+          "frame": 199,
+          "drop_m": 0.7188855222293309,
+          "ratio_of_original_drop": 1.0000323452389734
+        },
+        {
+          "frame": 201,
+          "drop_m": 0.7188933185168676,
+          "ratio_of_original_drop": 1.0000431905536562
+        },
+        {
+          "frame": 203,
+          "drop_m": 0.7188949840409415,
+          "ratio_of_original_drop": 1.0000455074426382
+        },
+        {
+          "frame": 205,
+          "drop_m": 0.7188918641635349,
+          "ratio_of_original_drop": 1.0000411674215592
+        },
+        {
+          "frame": 207,
+          "drop_m": 0.7188993777547563,
+          "ratio_of_original_drop": 1.000051619481057
+        },
+        {
+          "frame": 209,
+          "drop_m": 0.7188814895493643,
+          "ratio_of_original_drop": 1.000026735430068
+        },
+        {
+          "frame": 211,
+          "drop_m": 0.7188905698912484,
+          "ratio_of_original_drop": 1.0000393669761338
+        },
+        {
+          "frame": 213,
+          "drop_m": 0.718894486767905,
+          "ratio_of_original_drop": 1.0000448156925534
+        },
+        {
+          "frame": 215,
+          "drop_m": 0.718892572607313,
+          "ratio_of_original_drop": 1.0000421529285295
+        },
+        {
+          "frame": 217,
+          "drop_m": 0.7188895957810537,
+          "ratio_of_original_drop": 1.00003801190405
+        },
+        {
+          "frame": 219,
+          "drop_m": 0.7189040166991099,
+          "ratio_of_original_drop": 1.000058072656504
+        }
+      ]
+    },
+    {
+      "object": "IbVictoryR11_IB_Standard_Side_Cloth_Left",
+      "rest_drop_m": 0.5952414189066206,
+      "minimum_recovery_drop_ratio": 1.0003236728714895,
+      "samples": [
+        {
+          "frame": 191,
+          "drop_m": 0.5957133557115282,
+          "ratio_of_original_drop": 1.0007928494051614
+        },
+        {
+          "frame": 193,
+          "drop_m": 0.5957212064947401,
+          "ratio_of_original_drop": 1.0008060386473119
+        },
+        {
+          "frame": 195,
+          "drop_m": 0.5956980458327703,
+          "ratio_of_original_drop": 1.0007671289524651
+        },
+        {
+          "frame": 197,
+          "drop_m": 0.5956494765622276,
+          "ratio_of_original_drop": 1.0006855330335656
+        },
+        {
+          "frame": 199,
+          "drop_m": 0.5955922220434462,
+          "ratio_of_original_drop": 1.0005893459790987
+        },
+        {
+          "frame": 201,
+          "drop_m": 0.5955301650932856,
+          "ratio_of_original_drop": 1.0004850908849645
+        },
+        {
+          "frame": 203,
+          "drop_m": 0.595466217824391,
+          "ratio_of_original_drop": 1.0003776600730898
+        },
+        {
+          "frame": 205,
+          "drop_m": 0.5954340824059077,
+          "ratio_of_original_drop": 1.0003236728714895
+        },
+        {
+          "frame": 207,
+          "drop_m": 0.5955035814217158,
+          "ratio_of_original_drop": 1.0004404305660999
+        },
+        {
+          "frame": 209,
+          "drop_m": 0.595641131911959,
+          "ratio_of_original_drop": 1.0006715140993927
+        },
+        {
+          "frame": 211,
+          "drop_m": 0.5957249190126146,
+          "ratio_of_original_drop": 1.000812275642515
+        },
+        {
+          "frame": 213,
+          "drop_m": 0.5957839276109422,
+          "ratio_of_original_drop": 1.0009114095341654
+        },
+        {
+          "frame": 215,
+          "drop_m": 0.5958267067159926,
+          "ratio_of_original_drop": 1.0009832780293533
+        },
+        {
+          "frame": 217,
+          "drop_m": 0.5958774898733412,
+          "ratio_of_original_drop": 1.001068593257319
+        },
+        {
+          "frame": 219,
+          "drop_m": 0.5959119413580214,
+          "ratio_of_original_drop": 1.0011264714284036
+        }
+      ]
+    },
+    {
+      "object": "IbVictoryR11_IB_Standard_Side_Cloth_Right",
+      "rest_drop_m": 0.5988676633153642,
+      "minimum_recovery_drop_ratio": 1.0002322364892173,
+      "samples": [
+        {
+          "frame": 191,
+          "drop_m": 0.5990067422389984,
+          "ratio_of_original_drop": 1.0002322364892173
+        },
+        {
+          "frame": 193,
+          "drop_m": 0.5990082238401686,
+          "ratio_of_original_drop": 1.0002347104935108
+        },
+        {
+          "frame": 195,
+          "drop_m": 0.5990143716335297,
+          "ratio_of_original_drop": 1.000244976189486
+        },
+        {
+          "frame": 197,
+          "drop_m": 0.599011595760073,
+          "ratio_of_original_drop": 1.00024034098604
+        },
+        {
+          "frame": 199,
+          "drop_m": 0.599013043301446,
+          "ratio_of_original_drop": 1.0002427581166713
+        },
+        {
+          "frame": 201,
+          "drop_m": 0.5990121577467238,
+          "ratio_of_original_drop": 1.000241279401462
+        },
+        {
+          "frame": 203,
+          "drop_m": 0.5990139969757624,
+          "ratio_of_original_drop": 1.000244350579205
+        },
+        {
+          "frame": 205,
+          "drop_m": 0.5990175902843475,
+          "ratio_of_original_drop": 1.000250350750537
+        },
+        {
+          "frame": 207,
+          "drop_m": 0.5990182203905923,
+          "ratio_of_original_drop": 1.0002514029132823
+        },
+        {
+          "frame": 209,
+          "drop_m": 0.5990200085299355,
+          "ratio_of_original_drop": 1.0002543887805329
+        },
+        {
+          "frame": 211,
+          "drop_m": 0.5990269226687295,
+          "ratio_of_original_drop": 1.0002659341339013
+        },
+        {
+          "frame": 213,
+          "drop_m": 0.59903284907341,
+          "ratio_of_original_drop": 1.0002758301510744
+        },
+        {
+          "frame": 215,
+          "drop_m": 0.5990342284951891,
+          "ratio_of_original_drop": 1.0002781335343818
+        },
+        {
+          "frame": 217,
+          "drop_m": 0.5990393204348428,
+          "ratio_of_original_drop": 1.0002866361468379
+        },
+        {
+          "frame": 219,
+          "drop_m": 0.5990391501358576,
+          "ratio_of_original_drop": 1.0002863517785283
+        }
+      ]
+    }
+  ],
+  "limits": "Late recovery at2-frame intervals; deliberately permissive65% of original drop rejects upward bunching, not ordinary folds. Not continuous collision, print-to-triangle binding accuracy or animation quality."
+}

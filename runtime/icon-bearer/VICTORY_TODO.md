@@ -37,3 +37,7 @@ The author requested two sword raises with a little banner waving. A complete cu
 ## Vigorous synchronized victory review, 2026-10-07
 
 More vigorous synchronized sword/banner R7 is PROPOSED for 3D review: [review](../../art/icon_bearer/review/victory_r6/README.md), [current](../../art/icon_bearer/review/victory_r6/CURRENT.json). R5/R6 peak timing fails the saved-action regression; R7 passes. No sprite bank, developer playback or installation added. The absence facts above still describe the installed baseline. I-11 remains OPEN.
+
+## Natural banner victory review, 2026-10-08
+
+More effortful synchronous sword/banner R11 is PROPOSED for 3D review: [review](../../art/icon_bearer/review/victory_r8/README.md), [current](../../art/icon_bearer/review/victory_r8/CURRENT.json). R7 hanging geometry passes, but its duplicate print fails display. R8/R9 passed the former zero-goal check but failed native hanging/display checks; R11 preserves original stable native material/constraints/forces and hides the obsolete duplicate print. Both arms remain synchronous. No sprite bank, developer playback or installation added. The absence facts above still describe the installed baseline. I-11 remains OPEN.
