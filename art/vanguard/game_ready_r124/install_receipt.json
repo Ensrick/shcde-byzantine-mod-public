@@ -1,0 +1,70 @@
+{
+  "version": "0.1.60",
+  "sourceCommit": "73fb9bb9c89911738f57e718f01337deb743555e",
+  "installerCommit": "73fb9bb9c89911738f57e718f01337deb743555e",
+  "at": "2026-10-08T17:28:56.747740-05:00",
+  "assemblySha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+  "atlasManifestSha256": "E43689D0BA0CFD397C56BE8CDCB61A4BC56E95CFBAE095058E16C29AE05B7295",
+  "backup": "runtime/units/backups/vanguard-r124-20261008-172830",
+  "scope": "Approved current-model walking, sprinting and alert/rest idles in both native kits. Preserve R122 attacks/Cheer and other unit art. Dig/climb/throw/deaths remain separately open.",
+  "newRenderedFrames": 2048,
+  "facings": 8,
+  "idleSeconds": 6.5,
+  "stagedChecks": 407,
+  "installedChecks": 407,
+  "compiledScope": {
+    "baselineSha256": "C59FF364BA0C1976CB0CBD25B333486BC48637FAC4359B2E215EC652ED55AB82",
+    "candidateSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+    "version": "0.1.60",
+    "selectorCases": 135122,
+    "preservedMethods": 840,
+    "preservedTypes": 175,
+    "scope": "Vanguard current-model idle clock and appearance only; native hooks/damage/identity/other units preserved",
+    "live_Unity_execution": false,
+    "author_acceptance": "pending",
+    "self_review": true
+  },
+  "unrelatedOwnedFilesPreserved": 185,
+  "externalFilesHashVerified": 4084,
+  "abiBefore": {
+    "summary": {
+      "Targets": 23,
+      "Broken": 0,
+      "Errors": 0,
+      "Warnings": 5
+    },
+    "pass_line": "PASS: 23 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "report_sha256": "B60BA30930BDEAE6D65CF1ACF5227EEE182AB85B4A128614C7F9D1CC24394CC5"
+  },
+  "abiAfter": {
+    "summary": {
+      "Targets": 23,
+      "Broken": 0,
+      "Errors": 0,
+      "Warnings": 5
+    },
+    "pass_line": "PASS: 23 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "report_sha256": "53A40E68F0BA1D57C19B65EF132EF44ADEE61AFBC1604D1E2BBA7A410AE9C201"
+  },
+  "dependencyCurrency": {
+    "schema": 1,
+    "checkedAtUtc": "2026-10-08T22:27:46.2347439+00:00",
+    "policy": "exact latest official published stable assembly version; fail closed when unknown",
+    "officialApi": "https://gitlab.com/api/v4/projects/74440776/releases",
+    "latestTag": "v2.14.1",
+    "latestVersion": "2.14.1.0",
+    "latestReleasedAtUtc": "2026-10-08T14:31:34.2620000+00:00",
+    "officialReleaseUrl": "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v2.14.1",
+    "officialCommit": "5908e1f12437deb7ef5f5b1dc2d64e301178fba3",
+    "installedRelativePath": "BepInEx/plugins/000shcdese/SHCDESE.dll",
+    "installedVersion": "2.14.1.0",
+    "installedSha256": "B170F163E69F7E8F64BDA5874D282F4EB5AE5D9D1852E985ED6BEF194C80D780",
+    "state": "CURRENT",
+    "passed": true,
+    "current": true,
+    "reason": "Installed assembly version equals the latest official published stable release.",
+    "verifies": "release currency only; package authenticity, native coexistence and author QA are separate gates"
+  },
+  "gameStarted": false,
+  "liveAcceptance": "pending author in-game review; preceding R122 visibility review FAILED"
+}

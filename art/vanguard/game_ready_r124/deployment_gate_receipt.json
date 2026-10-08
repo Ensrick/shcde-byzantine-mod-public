@@ -1,0 +1,56 @@
+{
+  "state": "INSTALLED; author QA pending",
+  "version": "0.1.60",
+  "sourceCommit": "73fb9bb9c89911738f57e718f01337deb743555e",
+  "installedAt": "2026-10-08T17:28:56.747740-05:00",
+  "atlas": {
+    "new_rendered_frames": 2048,
+    "replaced_keys": 1536,
+    "new_idle_keys": 1024,
+    "unchanged_rows": 2360,
+    "all_new_crops_masks_roundtrip": true,
+    "r122_attacks_cheer_preserved": true,
+    "blocked_dig_preserved": true,
+    "frames": 4920,
+    "max_slot": 4575,
+    "manifest_sha256": "E43689D0BA0CFD397C56BE8CDCB61A4BC56E95CFBAE095058E16C29AE05B7295",
+    "author_acceptance": "pending"
+  },
+  "compiledScope": {
+    "baselineSha256": "C59FF364BA0C1976CB0CBD25B333486BC48637FAC4359B2E215EC652ED55AB82",
+    "candidateSha256": "9919B7D9E0AF517E3999D670D17EBE068F49B9655B43BE8168B8FEE55C8A2F9A",
+    "version": "0.1.60",
+    "selectorCases": 135122,
+    "preservedMethods": 840,
+    "preservedTypes": 175,
+    "scope": "Vanguard current-model idle clock and appearance only; native hooks/damage/identity/other units preserved",
+    "live_Unity_execution": false,
+    "author_acceptance": "pending",
+    "self_review": true
+  },
+  "sourceGuard": {
+    "actualGit": true,
+    "lfAccepted": true,
+    "crlfAccepted": true,
+    "materialChangeRejected": true,
+    "gameWritten": false
+  },
+  "productionBefore": 407,
+  "productionAfter": 407,
+  "dependencyStackMembers": 276,
+  "officialSE": "2.14.1.0",
+  "abiAfter": {
+    "summary": {
+      "Targets": 23,
+      "Broken": 0,
+      "Errors": 0,
+      "Warnings": 5
+    },
+    "pass_line": "PASS: 23 assemblies link against SE 2.14.1.0; 5 warnings.",
+    "report_sha256": "53A40E68F0BA1D57C19B65EF132EF44ADEE61AFBC1604D1E2BBA7A410AE9C201"
+  },
+  "otherOwnedFilesVerified": 185,
+  "externalPluginConfigFilesVerified": 4084,
+  "rollback": "runtime/units/backups/vanguard-r124-20261008-172830",
+  "limits": "No agent launch or live acceptance. R122 melee/Cheer preserved; current dig/climb/throw/death export remains open."
+}
