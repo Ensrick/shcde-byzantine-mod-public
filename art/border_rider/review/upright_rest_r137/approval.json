@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-08",
+  "author_verbatim": "Excellent! I like it. What's next?",
+  "status": "3D-APPROVED",
+  "scope": "The shown R137 complete upright relaxed spear idle and 1.5-second lift. This approves visible source poses and motion only; it does not certify every contact, other actions/variants, sprite export or in-game behavior.",
+  "source_review_commit": "443c6cda93861f968e2021b285bdc5d7acb8c7b6",
+  "scenes": {
+    "art/border_rider/review/upright_rest_r137/_work/Border_Rider_lift_Upright_R137_Native.blend": "ff1072c1ea51e543efe3f1e3764d56ccfb8788d00015bc10e68ae53653f8ad7a",
+    "art/border_rider/review/upright_rest_r137/_work/Border_Rider_relaxed_Upright_R137_Native.blend": "2dd8512d7c4e1f245982ba0d13001683d3f2d870f1363424c3c242dfffaa8ece",
+    "art/border_rider/review/upright_lift_cape_r137/_work/segmented/idle_full_cycles6.blend": "b2f5ce02664da4061b4a9a7f632c7cf16d50458759077f612b7a1f197015052d",
+    "art/border_rider/review/upright_relaxed_cape_r137/_work/segmented/idle_loop_fit.blend": "ed2dd6841af89bd61cb87a744b489a04164df290748f57feddfeb3e79d7e10c3"
+  },
+  "review_manifest_sha256": "bf7e78713b0fddacb118811bcb190d77b2a0687eeaef58ca3505eee8a099d8c8",
+  "shown_media": {
+    "lift_equipped_r137.gif": "20b35296cfa664633a903138ca1221793aa449b55c6bbf93e5ab4c2346936e1b",
+    "relaxed_equipped_r137.gif": "409c1778b87003d95b8688478265fe5fc15980b0a034cd2fe040beaf0d7129c8"
+  },
+  "remaining": "Minor lift cape/armor contact and cross-action cloth joining; attentive spear idle review; complete coat/shield/facing sprite bank, native routing and author in-game QA.",
+  "installed": false,
+  "next": "Review existing R136 attentive spear idle with upright rider and level ready lance; retain approved R137 rest/lift."
+}

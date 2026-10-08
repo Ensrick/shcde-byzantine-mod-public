@@ -349,3 +349,13 @@ three-camera native previews are in `review/upright_rest_r137/README.md`.
 Body/horse joins are exact; continuous cross-action cape joining, author verdict,
 all variants/facings, sprite export and game routing remain pending.
 No game launch or install.
+
+
+## R137 upright rest and lift: author source approval
+
+Author: "Excellent! I like it. What's next?" The shown upright relaxed idle
+and complete lift are 3D-APPROVED. Exact source/media hashes are in
+`review/upright_rest_r137/approval.json`; the original review manifest is frozen.
+Next: review R136 attentive spear idle. Residual lift cape contact, cross-action
+cloth joins, variants/facings, sprite export, native routing and game QA remain
+open. No game launch or install.
