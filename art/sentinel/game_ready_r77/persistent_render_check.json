@@ -1,0 +1,51 @@
+{
+  "production_samples": 64,
+  "persistent_render_data": true,
+  "all_tested_colour_and_mask_pixels_identical": true,
+  "poses": "first, middle and final dense level draw, different facings",
+  "files": [
+    {
+      "file": "draw_level_p01_f0.png",
+      "sha256": "aaca24c141d01dd1e3880b72380a7e0fe43d9c6ccfc44b67ce6f1f71b44bb592",
+      "baseline_sha256": "6bde64ad2497573ef52c797a134fbb383dd59e68efc964d54daaad635dd9ecf3",
+      "pixels_identical": true,
+      "encoded_bytes_identical": false
+    },
+    {
+      "file": "draw_level_p01_f0_raw_m.png",
+      "sha256": "d3dccef77d33f395484c1d928945215d3de191cb508b7191e64c65e751a674e4",
+      "baseline_sha256": "c26088432ae73966e992b9d4b9ea4c458375781de71be04d3fd28240a8ac2835",
+      "pixels_identical": true,
+      "encoded_bytes_identical": false
+    },
+    {
+      "file": "draw_level_p29_f4.png",
+      "sha256": "1b7591721df1c85e2cb0c6227456b96f210aa9e432ec1269e8dd6be3154444d5",
+      "baseline_sha256": "1df4998d416154754c10e3e3353bdea6b633f31697f2f9e7d096a7cb684baf1d",
+      "pixels_identical": true,
+      "encoded_bytes_identical": false
+    },
+    {
+      "file": "draw_level_p29_f4_raw_m.png",
+      "sha256": "f434f769e0dbe876260d9de7a339ff52eb903ca3f89c0a5e87db6c981c498bb0",
+      "baseline_sha256": "20ea5783f05d211dec5d5b12ee5c26c26b6e40b87d55591eba379e385b61618f",
+      "pixels_identical": true,
+      "encoded_bytes_identical": false
+    },
+    {
+      "file": "draw_level_p57_f7.png",
+      "sha256": "e9be9d6dd3a74ada17260a907ec582f60c77f49da6517300ab74159d87d474fe",
+      "baseline_sha256": "d7ad8e943364509d7b124622a8309b0bf8ca38a31d70e81254c0f9776f49b92f",
+      "pixels_identical": true,
+      "encoded_bytes_identical": false
+    },
+    {
+      "file": "draw_level_p57_f7_raw_m.png",
+      "sha256": "1652081d1fe5eaabee992cfd771126a49e691d3f0f5ba65785053e386a82298c",
+      "baseline_sha256": "7cdb2da8b548ac4c14909a12e8803a986d9bba9a9dc8afbad2cff0be00930c14",
+      "pixels_identical": true,
+      "encoded_bytes_identical": false
+    }
+  ],
+  "scope": "Rendering cache only; no source, material, camera, sampling or output changes. PNG metadata differs. Does not establish every subsequent live/rendered pose."
+}

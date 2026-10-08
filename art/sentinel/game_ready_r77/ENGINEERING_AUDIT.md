@@ -41,6 +41,11 @@ samples, every height/pattern/facing and actual body/mask/shadow finishing.
 Geometry reuse omits only a redundant pre-render pose pass for later patterns;
 beauty/mask passes still evaluate and verify the actual protected pose. Shadow
 reuse is content-addressed by every projected vertex/triangle and raster setting.
+Later export jobs retain Cycles render data between frames. A production-64-sample
+first/middle/final draw probe in different directions confirms all six colour/mask
+pixel arrays equal the original renders exactly; PNG metadata differs. This is
+a rendering cache option, not a motion, material, sample or camera change. The
+initial jobs retain the uncached setting; their outputs stay preserved.
 Every finished crop/mask/pivot must round-trip through the production atlas.
 All R70 installed and R72 staged legacy pages/rows retain exact bytes/metadata.
 Original fingers, planted soles, arm/body contacts, arrow placement/string length

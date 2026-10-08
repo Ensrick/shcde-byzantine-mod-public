@@ -24,7 +24,12 @@ def main():
     with tarfile.open(archive) as tar:
         for member in tar.getmembers():assert (delta/member.name).resolve().is_relative_to(delta.resolve())
         tar.extractall(delta,filter='data')
-    owned=delta/'art/sentinel/game_ready_r77';source=build/'src';baseline=Path(before['buildFolder'])
+    owned=delta/'art/sentinel/game_ready_r77';source=build/'src'
+    source_inventory=read(ROOT/'installed_preserved/source_inventory.json');baseline=Path(source_inventory['preserved_folder'])
+    assert source_inventory['installed_version']==old and source_inventory['source_commit']==before['sourceCommit']
+    expected={r['path']:r['sha256'] for r in source_inventory['files']}
+    actual={p.relative_to(baseline).as_posix():sha(p) for p in baseline.rglob('*') if p.is_file()}
+    assert actual==expected,'Preserved installed source snapshot changed'
     run([sys.executable,owned/'prepare_integration.py','--baseline',baseline,'--out',source,'--old-version',old,'--version',version,'--repo',REPO],build/'prepare.log')
     units=source/'runtime/units'
     for name,project in [('runtime',units/'ByzantineUnits.csproj'),('production_checks',units/'checks/UnitsChecks.csproj'),('compiled_checks',owned/'checks/Checks.csproj')]:
