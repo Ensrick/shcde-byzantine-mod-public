@@ -576,7 +576,7 @@
         "art/varangian/CHECKLIST_ONE_HAND_AXE.md",
         "art/varangian/CHECKLIST_DANISH_AXE.md"
       ],
-      "current_parts": "Danish motion/death parts and static feet approved; sword overhead, horizontal and celebration R2 approved; disease death R3 source preview proposed, author verdict pending; voice/install baselines retained.",
+      "current_parts": "Danish motion/death parts and static feet approved; sword overhead, horizontal and celebration R2 approved; disease R3 rejected, R4 body-first correction in progress; voice/install baselines retained.",
       "remaining": "Finish each loadout, shield spacing/horizontal cut, axe climb/stance transfers, variants and full export.",
       "items": [
         {
@@ -584,7 +584,7 @@
           "title": "Sword/shield complete action set",
           "status": "open",
           "required": true,
-          "evidence": "Overhead R4, horizontal R7 and celebration R2 remain 3D-approved. Disease deaths R1/R2 REJECTED and frozen. R3 PROPOSED2026-10-08, exact scene 515067a736463926b46cffb0b0fff8191759a4887f13cb30ac6d959e6c04860d: anthropometric segment mass/COM, coupled native Bullet body/sword and strapped shield, fresh native Cloth. Released325 rig/anchor/length/grip and163 actual equipped surface/ground samples, 163 arm/body floor samples, saved cloth-scene15 equipment probes and complete original asset/decoded texture checks pass. All489 native render frames inspected across21 banks; three full163-frame30fps MP4s verified. Shield rest37.05deg versus R2 79.24deg; nominal45deg soft strap peak48.78deg with declared5deg solver allowance. Self-review only; author verdict pending. See art/varangian/review_tools/sword_disease_r3/README.md and evidence_inventory.json. Other sword actions and full export/install/live acceptance remain pending; no installation claimed.",
+          "evidence": "Overhead R4, horizontal R7 and celebration R2 remain 3D-approved. Disease R1/R2/R3 REJECTED and frozen. R3 author report: shield flung the body around. R4 in progress: declared segment masses, no shield feedback into body solve, passive shield follow and controlled settle. See art/varangian/review_tools/sword_disease_r4/README.md and rejected_r3_inventory.json. Self-review does not establish author acceptance; other sword actions and full export/install/live acceptance pending. No installation claimed.",
           "acceptance": "Close every current sword checklist row while preserving approved overhead motion."
         },
         {

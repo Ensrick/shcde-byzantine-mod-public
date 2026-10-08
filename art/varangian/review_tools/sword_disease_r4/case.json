@@ -1,0 +1,11 @@
+{
+  "state": "IN_PROGRESS",
+  "date": "2026-10-08",
+  "rejected_baseline_commit": "92b5b6e30d",
+  "rejected_baseline_sha256": "515067a736463926b46cffb0b0fff8191759a4887f13cb30ac6d959e6c04860d",
+  "author_report": "The shield flung the body around; realistic weights and a semi-realistic controlled fall requested.",
+  "diagnosis": "R3 already had 80kg body and 5kg shield. Head rises from .3966m at30 to .7065m at110; visible shield-supported body rocking is rejected regardless of contact/statistical passes.",
+  "allowed_changes": "Fresh disease death only, native original65-bone lengths and40 finger poses, equipment follow and cloth. Body-first solve, no shield solver feedback; guided/damped approximation allowed. Preserve other approved actions and appearance.",
+  "reference": "UAL1 original human Death01, CC0, SHA69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997; backward fall benchmark, not a mechanically equipped actor.",
+  "limits": "Source preview only. No game, desktop, installation, sprite export or author approval."
+}
