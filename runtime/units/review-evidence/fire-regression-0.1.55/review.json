@@ -1,0 +1,49 @@
+{
+  "schema": "fire_regression_review/1",
+  "failedVersion": "0.1.55",
+  "failedSource": "634985346ea5935e435f32f9b9bc70440ff44a0b",
+  "authorReport": "He's back to fire thrower attacks.",
+  "state": "INSTALLED / FAILED author review",
+  "rootCause": "Exclusive-entry guard rejects expected SHCDESE movement detour at RVA0x196280; combat activation aborts before projectile replacement registration.",
+  "confidence": "high",
+  "dependency": {
+    "version": "2.12.0",
+    "sha256": "D7013CE2C112F0189458DA8D6D2A739D1F05BB05271B6FCA3C10F084AD5A12B0",
+    "hook": "c_game_unit_issueorder_movehere_hook",
+    "rva": "0x196280"
+  },
+  "sessionEvidenceLines": {
+    "nativeBase": 147,
+    "seMovementHook": 438,
+    "seTransaction": 735,
+    "combatFailure": [
+      833,
+      837
+    ],
+    "visualNativeRelease": [
+      1183,
+      1193
+    ]
+  },
+  "regression": {
+    "actualProductionGuardCases": 5,
+    "parserFailureInjectionTests": 11,
+    "capturedStartupGate": "FAIL as expected",
+    "correctedCandidateTested": false
+  },
+  "independentReviews": [
+    "range_native_review",
+    "release_test_review"
+  ],
+  "falseGreen": {
+    "witness": "release_test_review independent read-only audit",
+    "compiledAssertions": 4539,
+    "compiledResult": "PASS on captured failed DLL",
+    "productionChecksResult": "ALL CHECKS PASSED",
+    "coverage": "Excludes production startup and patched dependency composition"
+  },
+  "gameStarted": false,
+  "gameInput": false,
+  "gameplayFilesChanged": false,
+  "liveCorrectionAccepted": false
+}

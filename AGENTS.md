@@ -78,6 +78,15 @@ of the current in-game version. An installed or 3D-approved part is credited at
 that stage; failed game integration remains open. Later/separate scope does not
 become part of the current eight-unit roster without the author's direction.
 
+Fire Siphoner regression gate (2026-10-08): before runtime changes or another
+author test request, read `runtime/units/FIRE_RELEASE_QA.md` and the current
+F-07/U-FIR incident evidence. Required Script Extender hooks are part of the
+startup environment; pristine disk-byte checks do not establish coexistence.
+Use the read-only capability session gate after the author's launch. A visual
+"armed" or general "ready" message cannot establish grenade suppression or
+contact damage. Missing production-initialization/coexistence coverage blocks
+promotion of a correction; record it as PROPOSED until those gates exist/pass.
+
 GitHub work-item publication: see `tools/GITHUB_WORK_ITEMS.md`. The connected
 integration's 403 does not establish that the account cannot publish. In this
 local workspace, start authorized GitHub work with the installed, authenticated

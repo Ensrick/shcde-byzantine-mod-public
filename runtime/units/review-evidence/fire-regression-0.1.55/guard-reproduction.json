@@ -1,0 +1,12 @@
+{
+  "schema": "fire_startup_guard_reproduction/1",
+  "failedVersion": "0.1.55.0",
+  "pluginSha256": "B94B1B68C882DC04BDF9395888B731DE457AC9B526DEF7B83C6FC3F68CA2D08E",
+  "tests": 5,
+  "actualProductionGuardExecuted": true,
+  "changedPlannerRejected": true,
+  "reason": "Fire Siphoner approach site already changed at 196280",
+  "fixture": "mapped disk image plus representative synthetic detour opcode",
+  "limits": "No game process, real hook constructor, dependency detour callback or path traversal executed.",
+  "correctedCandidateTested": false
+}

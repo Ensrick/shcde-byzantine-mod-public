@@ -1,0 +1,26 @@
+{
+  "gatePassed": false,
+  "required": "startup",
+  "capabilities": {
+    "startup": false,
+    "release": false,
+    "contact": false,
+    "approach": false
+  },
+  "sessionVersions": [
+    "0.1.55",
+    "0.1.55"
+  ],
+  "pluginMatches": true,
+  "failures": [
+    "Terminal/degraded Fire Siphoner runtime reason in session",
+    "Required capability not observed: startup"
+  ],
+  "runtimeErrors": 1,
+  "visualWithoutCombat": true,
+  "limits": "Read-only evidence gate; startup/release/contact/path-request observations do not establish live gameplay acceptance or completed map traversal.",
+  "schema": "fire_session_capability_gate/1",
+  "logSha256": "2688D1DCBB894AB4C6C74C9E8F5912D12FBDE6836ABC83E7390157B65A5EFEE9",
+  "pluginSha256": "B94B1B68C882DC04BDF9395888B731DE457AC9B526DEF7B83C6FC3F68CA2D08E",
+  "expectedVersion": "0.1.55"
+}
