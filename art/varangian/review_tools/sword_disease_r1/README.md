@@ -1,6 +1,6 @@
 # Varangian sword/shield disease death R1
 
-PROPOSED, 2026-10-08. Next sword checklist row after the author approved celebration R2 (approval c99889e6, "Excellent, Next?"). Disease uses the forward melee fall without blood. Current sword/shield look comes from frozen approved horizontal R7. No sprite export or installation.
+REJECTED, 2026-10-08: author found the opening before the knees unnatural and requested more natural ragdoll physics. Exact source/media/receipts below remain frozen from the proposal; their historical PROPOSED labels are not current acceptance. See ../sword_disease_r2/INCIDENT.md for the correction. Celebration R2 remains approved (c99889e6, "Excellent, Next?"). Disease uses the forward melee fall without blood, with the frozen horizontal R7 appearance. No sprite export or installation.
 
 Frozen scene SHA-256 `c6bacde58e677233b082be1828bb835680e09d218a12be9f34f8d4a134f8e674`. All163 native frames in each of quarter, side and game views were self-reviewed in21 readable banks, including impact, the adjusted shield arm and final corpse hold. Native30fps MP4s contain163 samples and last5.433333seconds; source verdict remains pending. See self_review.json, video_checks.json and evidence_inventory.json for exact coverage, limitations and hashes. Generated native scene, frames and media are retained through review/sword_disease_r1 at D:/CodexArtifacts/shcde-byzantine-mod/varangian/sword_disease_r1.
 

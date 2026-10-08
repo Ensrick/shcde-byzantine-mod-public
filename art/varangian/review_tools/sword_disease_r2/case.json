@@ -1,0 +1,14 @@
+{
+  "state": "PROPOSED",
+  "request": "Whatever is going on for the first two seconds before he drops to his knees is weird. Make it seem more natural ragdoll physics",
+  "date": "2026-10-08",
+  "failed_baseline": "c1152b45; R1 blend c6bacde58e677233b082be1828bb835680e09d218a12be9f34f8d4a134f8e674, frozen without alteration",
+  "source": "art/varangian/review/sword_body_drive_r7/Varangian_Sword_Horizontal_Drive_R7.blend",
+  "source_sha256": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+  "allowed_changes": "Death motion, fresh actual Bullet body collapse from sword guard, sword release/drop and fresh native Cloth. Explicit fitting to original bone lengths and actual surface floor allowed. Preserve original65 rests/hierarchy/modes,40 fingers, all original geometry/materials/textures and exact shield/clasp mounts. No hit-reaction donor blend, blood/arrow, sprite/export/install/runtime/desktop work.",
+  "reference": "Previously inspected full original Quaternius CC0 UAL1 Death01 multi-angle phases, source69591853: human-authored loss-of-support comparison only, backward/unequipped source not an exact equipped forward simulation.",
+  "author_review": "pending",
+  "candidate_sha256": "aa61553c2b0c4bd109b6ae26856844e552423350ef18b54c079c869b153f7fe8",
+  "self_review": "Complete163 frames/three views; author verdict pending",
+  "coverage": "325 native half-frame preservation/grip/length samples;163 actual equipped body/head/weighted-leg triangle contacts and floor samples, plus163 whole-skinned arm/torso/BG floor samples. Final cloth scene15 equipment phases, full original asset semantics and decoded textures. All489 native integer rendered frames in21 banks inspected; MP4 samples/timing verified."
+}
