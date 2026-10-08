@@ -6,7 +6,10 @@ param(
  [Parameter(Mandatory=$true)][string]$ExpectedPackageSha256,
  [Parameter(Mandatory=$true)][string]$ExpectedBaselineSha256,
  [Parameter(Mandatory=$true)][string]$BackupPath,
- [Parameter(Mandatory=$true)][string]$OutputPath
+ [Parameter(Mandatory=$true)][string]$OutputPath,
+ # Plugins rebuilt or migrated for the new SE (tools/abi/install_abi_migration.py bundle). Checked by the
+ # compatibility gate in place of the files they replace and installed in the same transaction.
+ [string]$DependentBundle
 )
 # Official complete bundle only. No launches, process input or recursive deletes.
 $ErrorActionPreference='Stop'
@@ -68,6 +71,16 @@ if($newInfo.Version -cne $ExpectedVersion){throw 'Official bundle metadata versi
 if(@(Compare-Object @($oldInfo.SupportedGameVersions) @($newInfo.SupportedGameVersions)).Count){throw 'Supported game build set changed; audit actual game version before updating.'}
 $newDll=Join-Path $stage 'BepInEx/plugins/000shcdese/SHCDESE.dll'
 if([Reflection.AssemblyName]::GetAssemblyName($newDll).Version -ne [version]($ExpectedVersion+'.0')){throw 'Official assembly version mismatch.'}
+# Compatibility gate (incident 2026-10-08, docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md): currency is
+# not compatibility. Every installed plugin (with the dependent bundle applied) must link against the
+# staged candidate and no plugin native site may collide with a hook the candidate adds. Mandatory:
+# a failure stops here, before any game file changes.
+$gateReport=$output+'.compat.json'
+$gateArgs=@('-3',(Join-Path $PSScriptRoot '..\abi\check_candidate_se.py'),'--game',$game,'--candidate-se',(Join-Path $stage 'BepInEx\plugins\000shcdese'),'--json',$gateReport)
+if($DependentBundle){$gateArgs+=@('--bundle',[IO.Path]::GetFullPath($DependentBundle))}
+$gateOutput=& py @gateArgs 2>&1
+$gateOutput | ForEach-Object {Write-Host $_}
+if($LASTEXITCODE -ne 0){throw "Compatibility gate FAILED for SE ${ExpectedVersion}: installed plugins would break (report $gateReport). No game files changed. Migrate or rebuild the listed plugins and pass them with -DependentBundle."}
 $owned=@('BepInEx/plugins/000shcdese','BepInEx/patchers/SHCDESE.KillSwitch')
 function Protected-SEFingerprint {
  $lines=@(Get-ChildItem -LiteralPath (Join-Path $game 'BepInEx/plugins'),(Join-Path $game 'BepInEx/config'),(Join-Path $game 'BepInEx/patchers') -Recurse -File | Where-Object {
@@ -111,12 +124,21 @@ try{
  }
  if((Protected-SEFingerprint) -cne $protected -or (SEHash $troopDll) -cne $troopHash){throw 'Protected plugins/config changed during update.'}
  foreach($cfg in $configs){if((SEHash (Join-Path $game ('BepInEx/config/'+$cfg.path))) -cne $cfg.sha256){throw 'User config changed.'}}
+ $dependentReceipt=$null
+ if($DependentBundle){
+  Assert-SEGameClosed
+  $dep=& py -3 (Join-Path $PSScriptRoot '..\abi\install_abi_migration.py') --game $game --bundle ([IO.Path]::GetFullPath($DependentBundle)) 2>&1
+  $dep | ForEach-Object {Write-Host $_}
+  if($LASTEXITCODE -ne 0){throw 'Dependent plugin bundle failed to install; restoring the previous SE.'}
+  $dependentReceipt=(@($dep | Where-Object {"$_" -like 'Receipt: *'})[0] -replace '^Receipt: ','')
+ }
  Assert-SEGameClosed
  $result=[ordered]@{schema='official_se_dependency_update/1';installedAtUtc=[DateTimeOffset]::UtcNow.ToString('o');version=$ExpectedVersion;
   releaseUrl=$prior.officialReleaseUrl;officialCommit=$prior.officialCommit;packageSha256=$ExpectedPackageSha256.ToUpperInvariant();officialPackageId=$officialPackage[0].id;officialPackageFileId=$officialArchive[0].id;
   oldVersion=$prior.installedVersion;oldSha256=$prior.installedSha256;installedSha256=SEHash (Join-Path $game 'BepInEx/plugins/000shcdese/SHCDESE.dll');
   completeBundle=$true;bundleFiles=$entries.ToArray();existingConfigPreserved=$true;otherPluginsPreserved=$true;byzantineUnitsSha256=$troopHash;
-  rollback=([IO.Path]::GetRelativePath((Get-Location).Path,$backup));gameStarted=$false;runtimeActivation='pending author launch';fireSiphonerCorrection='not included'}
+  rollback=([IO.Path]::GetRelativePath((Get-Location).Path,$backup));gameStarted=$false;runtimeActivation='pending author launch';fireSiphonerCorrection='not included';
+  compatibilityGate=[ordered]@{passed=$true;report=$gateReport};dependentBundleReceipt=$dependentReceipt}
  [IO.Directory]::CreateDirectory((Split-Path $output)) | Out-Null
  [IO.File]::WriteAllText($output,($result | ConvertTo-Json -Depth 6)+"`n",[Text.UTF8Encoding]::new($false))
  Copy-Item -LiteralPath $output -Destination (Join-Path $backup 'receipt.json')

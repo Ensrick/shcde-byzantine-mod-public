@@ -120,6 +120,39 @@ foreach (var path in targets)
     module.Dispose();
 }
 
+// ---- native hook coexistence (--native): our plugins' native sites versus the SE's own hooks ----
+var nativeDll = Path.Combine(opt.Game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
+if (opt.Native && !File.Exists(nativeDll))
+    Console.WriteLine("NATIVE CHECK SKIPPED: no CrusaderDE.dll at " + nativeDll + " (not a game installation).");
+else if (opt.Native)
+{
+    var dll = nativeDll;
+    var image = NativeImage.Load(dll);
+    report.NativeDll = Env.Rel(opt.Game, dll); report.NativeSha256 = Env.Sha(dll);
+    var current = SeHookMap.Build(Path.Combine(env.SeDir, "SHCDESE.dll"), image);
+    var baseline = opt.BaselineSeDir != null ? SeHookMap.Build(Path.Combine(opt.BaselineSeDir, "SHCDESE.dll"), image) : null;
+    report.SeHookPatterns = current.PatternCount; report.SeHookMatches = current.Matches.Count;
+    foreach (var pr in report.Plugins.Where(p => p.Status is not ("SKIPPED-NATIVE" or "ERROR")))
+    {
+        var path = Path.IsPathRooted(pr.Path) ? pr.Path : Path.Combine(opt.Game, pr.Path);
+        var sites = NativeSites.Extract(path, image);
+        pr.NativeSites = sites.Count;
+        foreach (var site in sites)
+        {
+            var now = current.Overlaps(site.Rva, site.Length);
+            if (now.Count == 0) continue;
+            bool isNew = baseline != null && baseline.Overlaps(site.Rva, site.Length).Count == 0;
+            var msg = $"{site.Name} [0x{site.Rva:X},+{site.Length}) overlaps the SE hook pattern at 0x{now[0].Rva:X} (+{now[0].Length})" +
+                      (baseline == null ? "" : isNew ? ": NEW with this SE" : ": present with the baseline SE too");
+            if (isNew) pr.Errors.Add(new Problem("NATIVE-SITE-NEW-CONFLICT", msg, null));
+            else pr.Warnings.Add(new Problem("NATIVE-SITE-SHARED", msg, null));
+        }
+        pr.Status = pr.Errors.Count > 0 ? "BROKEN" : pr.Warnings.Count > 0 ? "OK-WITH-WARNINGS" : "OK";
+    }
+    Console.WriteLine($"Native: {report.SeHookPatterns} SE byte patterns, {report.SeHookMatches} located in CrusaderDE.dll ({report.NativeSha256[..12]}); " +
+                      $"{report.Plugins.Sum(p => p.NativeSites)} plugin native sites checked" + (baseline != null ? $" against SE {report.SeVersion} and baseline {report.BaselineSeVersion}." : "."));
+}
+
 report.Summary = new Summary
 {
     Targets = report.Plugins.Count(p => p.Status != "SKIPPED-NATIVE"),
@@ -198,6 +231,7 @@ static void LayoutDrift(FieldReference used, FieldDefinition now, ModuleDefiniti
 sealed class Options
 {
     public string Game, SeDir, BaselineSeDir, Json;
+    public bool Native;
     public List<string> Plugins = new(), Only = new(), Env = new();
     public bool Quiet;
 
@@ -217,6 +251,7 @@ sealed class Options
                 case "--env": o.Env.Add(Path.GetFullPath(Next())); break;
                 case "--json": o.Json = Next(); break;
                 case "--quiet": o.Quiet = true; break;
+                case "--native": o.Native = true; break;
                 default: Usage("unknown argument " + a[i]); return null;
             }
         }
@@ -465,6 +500,10 @@ sealed class Report
     public string SeSha256 { get; set; }
     public string BaselineSeDir { get; set; }
     public string BaselineSeVersion { get; set; }
+    public string NativeDll { get; set; }
+    public string NativeSha256 { get; set; }
+    public int SeHookPatterns { get; set; }
+    public int SeHookMatches { get; set; }
     public Summary Summary { get; set; }
     public List<PluginReport> Plugins { get; set; } = new();
 }
@@ -483,6 +522,7 @@ sealed class PluginReport
     public string Sha256 { get; set; }
     public string Assembly { get; set; }
     public string Status { get; set; }
+    public int NativeSites { get; set; }
     public List<AsmRef> References { get; set; } = new();
     public List<Problem> Errors { get; set; } = new();
     public List<Problem> Warnings { get; set; } = new();
@@ -504,4 +544,122 @@ sealed class Problem
     public string Kind { get; set; }
     public string Member { get; set; }
     public List<string> UsedBy { get; set; }
+}
+
+// PE image of CrusaderDE.dll mapped by RVA (sections copied to their virtual addresses).
+sealed class NativeImage
+{
+    public byte[] Bytes;
+    public List<(int Va, int Size)> Code = new();
+    public static NativeImage Load(string path)
+    {
+        var b = File.ReadAllBytes(path);
+        int pe = BitConverter.ToInt32(b, 0x3C), sections = BitConverter.ToUInt16(b, pe + 6), optSize = BitConverter.ToUInt16(b, pe + 20), opt = pe + 24;
+        var img = new NativeImage { Bytes = new byte[BitConverter.ToInt32(b, opt + 56)] };
+        for (int i = 0; i < sections; i++)
+        {
+            int o = opt + optSize + i * 40;
+            int vsz = BitConverter.ToInt32(b, o + 8), va = BitConverter.ToInt32(b, o + 12), rsz = BitConverter.ToInt32(b, o + 16), raw = BitConverter.ToInt32(b, o + 20);
+            uint flags = BitConverter.ToUInt32(b, o + 36);
+            int n = Math.Min(rsz, vsz == 0 ? rsz : vsz);
+            Array.Copy(b, raw, img.Bytes, va, n);
+            if ((flags & 0x20000000) != 0) img.Code.Add((va, Math.Max(vsz, rsz)));
+        }
+        return img;
+    }
+    public bool IsCode(long rva) => Code.Any(c => rva >= c.Va && rva < c.Va + c.Size);
+
+    // Byte pattern "48 8B ?? 05" (? or ?? = any byte) -> every match in executable sections.
+    public List<int> Find(string pattern)
+    {
+        var tokens = pattern.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var bytes = new int[tokens.Length];
+        for (int i = 0; i < tokens.Length; i++) bytes[i] = tokens[i].Contains('?') ? -1 : Convert.ToInt32(tokens[i], 16);
+        var hits = new List<int>();
+        int first = Array.FindIndex(bytes, x => x >= 0);
+        if (first < 0) return hits;
+        foreach (var (va, size) in Code)
+        {
+            int end = Math.Min(Bytes.Length, va + size) - bytes.Length;
+            for (int i = va; i <= end; i++)
+            {
+                if (Bytes[i + first] != bytes[first]) continue;
+                bool ok = true;
+                for (int k = 0; k < bytes.Length && ok; k++) ok = bytes[k] < 0 || Bytes[i + k] == bytes[k];
+                if (ok) hits.Add(i);
+            }
+        }
+        return hits;
+    }
+}
+
+// Every hex byte pattern string inside an assembly, located in CrusaderDE.dll.
+sealed class SeHookMap
+{
+    public int PatternCount;
+    public List<(int Rva, int Length, string Pattern)> Matches = new();
+    static readonly System.Text.RegularExpressions.Regex Hex = new(@"^(?:[0-9A-Fa-f]{2}|\?\??)(?: (?:[0-9A-Fa-f]{2}|\?\??)){3,}$");
+    public static bool IsPattern(string s) => s != null && Hex.IsMatch(s);
+    public static IEnumerable<string> Patterns(ModuleDefinition m) =>
+        m.GetTypes().SelectMany(t => t.Methods).Where(x => x.HasBody).SelectMany(x => x.Body.Instructions)
+         .Where(i => i.OpCode.Code == Code.Ldstr && IsPattern(i.Operand as string)).Select(i => (string)i.Operand)
+         .Concat(m.GetTypes().SelectMany(t => t.Fields).Where(f => f.HasConstant && IsPattern(f.Constant as string)).Select(f => (string)f.Constant))
+         .Distinct();
+    public static SeHookMap Build(string seDll, NativeImage image)
+    {
+        using var m = ModuleDefinition.ReadModule(seDll, new ReaderParameters { InMemory = true });
+        var map = new SeHookMap();
+        foreach (var p in Patterns(m))
+        {
+            map.PatternCount++;
+            int len = p.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+            foreach (var rva in image.Find(p)) map.Matches.Add((rva, Math.Max(len, 14), p));
+        }
+        return map;
+    }
+    public List<(int Rva, int Length, string Pattern)> Overlaps(long rva, int length) =>
+        Matches.Where(x => x.Rva < rva + length && x.Rva + x.Length > rva).ToList();
+}
+
+// Native code sites a plugin hooks or requires untouched: constants named *Rva*, arguments of
+// HookTarget.FromRva(...), and byte patterns it scans for, kept only when they point into code.
+static class NativeSites
+{
+    public sealed record Site(string Name, long Rva, int Length);
+    public static List<Site> Extract(string path, NativeImage image)
+    {
+        var sites = new List<Site>();
+        using var m = ModuleDefinition.ReadModule(path, new ReaderParameters { InMemory = true });
+        foreach (var t in m.GetTypes())
+        {
+            foreach (var f in t.Fields.Where(f => f.HasConstant && f.Name.Contains("Rva", StringComparison.OrdinalIgnoreCase)))
+            {
+                long v = f.Constant switch { int i => i, uint u => u, long l => l, ulong ul => (long)ul, _ => -1 };
+                if (v > 0 && image.IsCode(v)) sites.Add(new Site(t.Name + "." + f.Name, v, 16));
+            }
+            foreach (var md in t.Methods.Where(x => x.HasBody))
+            {
+                var ins = md.Body.Instructions;
+                for (int i = 0; i < ins.Count; i++)
+                {
+                    if (i + 1 < ins.Count && ins[i + 1].Operand is MethodReference call && call.Name == "FromRva")
+                    {
+                        long v = ins[i].Operand switch { int x => x, long x => x, sbyte x => x, _ => -1 };
+                        if (v > 0 && image.IsCode(v)) sites.Add(new Site(t.Name + "." + md.Name + ":FromRva", v, 16));
+                    }
+                    if (ins[i].OpCode.Code == Code.Ldstr && SeHookMap.IsPattern(ins[i].Operand as string))
+                    {
+                        var s = (string)ins[i].Operand;
+                        foreach (var rva in image.Find(s)) sites.Add(new Site(t.Name + "." + md.Name + ":pattern", rva, s.Split(' ').Length));
+                    }
+                }
+            }
+            foreach (var f in t.Fields.Where(f => f.HasConstant && SeHookMap.IsPattern(f.Constant as string)))
+            {
+                var s = (string)f.Constant;
+                foreach (var rva in image.Find(s)) sites.Add(new Site(t.Name + "." + f.Name + ":pattern", rva, s.Split(' ').Length));
+            }
+        }
+        return sites.DistinctBy(x => (x.Rva, x.Length)).ToList();
+    }
 }

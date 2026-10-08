@@ -88,6 +88,8 @@ def main():
     ap.add_argument('--game', required=True)
     ap.add_argument('--bundle', required=True)
     ap.add_argument('--dry-run', action='store_true')
+    # Tests (tools/abi/test_compat_gate.ps1) redirect receipts away from the repository.
+    ap.add_argument('--receipt-dir', default=os.environ.get('ABI_RECEIPT_DIR'))
     a = ap.parse_args()
     game, bundle = Path(a.game).resolve(), Path(a.bundle).resolve()
     plugins = game / 'BepInEx' / 'plugins'
@@ -214,7 +216,7 @@ def main():
         'gameStarted': False,
         'liveAcceptance': 'pending: the author launches the game; nothing here is in-game verification',
     }
-    out = REPO / 'runtime' / 'abi' / 'receipts' / (stamp + '.json')
+    out = (Path(a.receipt_dir) if a.receipt_dir else REPO / 'runtime' / 'abi' / 'receipts') / (stamp + '.json')
     out.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(receipt, indent=2) + '\n'
     out.write_text(text, encoding='utf-8')
@@ -223,8 +225,9 @@ def main():
         shutil.copy2(i['receiptFile'], backup / i['receiptFile'].name)
     print('INSTALLED ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan))
     print('AbiCheck over the whole plugin set: ' + receipt['abicheckAfter'])
-    print('Receipt: ' + out.relative_to(REPO).as_posix())
-    print('Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt ' + out.relative_to(REPO).as_posix())
+    shown = out.relative_to(REPO).as_posix() if out.is_relative_to(REPO) else str(out)
+    print('Receipt: ' + shown)
+    print('Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt ' + shown)
 
 
 if __name__ == '__main__':
