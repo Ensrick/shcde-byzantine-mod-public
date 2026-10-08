@@ -9,7 +9,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def run(cmd,log,cwd=REPO,red=False):
     result=subprocess.run([str(x) for x in cmd],cwd=cwd,capture_output=True,text=True)
     log.write_text(result.stdout+result.stderr,encoding='utf-8')
-    if red:assert result.returncode!=0 and '9744 failures' in result.stdout,log
+    if red:assert result.returncode!=0 and '11424 failures' in result.stdout,log
     else:assert result.returncode==0,log.read_text(errors='replace')[-2500:]
     return result.stdout
 def load(path):

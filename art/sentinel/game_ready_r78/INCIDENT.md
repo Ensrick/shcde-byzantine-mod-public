@@ -21,3 +21,5 @@ Narrow correction: pass raw native AI alongside effective owner; continue dense 
 Companions: actual Garrison is ABI-migrated; Garrison/roster source is not completely committed/reproducible and shared stats source has unrelated changes. Committed hash-pinned Cecil recipe changes ONLY deployed Sentinel recruitment/static-profile constants and version metadata. Payment/provider/UI/wound/save/native hook algorithms remain identical. R78 recipe must accompany future owner rebuilds; historical receipts remain immutable.
 
 Reviewer: Sol self-audit; no independent review claimed. Native-engine/Unity execution and live author acceptance remain unavailable.
+
+Final native audit extension: state0 writes8/11 or4 without replacing the preceding image. R78 now also gates retained shot images in8/11 and retained idle in4 on an existing ready chain and live target. The regression includes these real waiting/new-shot handoffs and cancelled-target negatives. Original9744/109368 result remains historical; expanded suite recorded separately.

@@ -49,7 +49,8 @@ namespace ByzantineUnits
             if (ready && owner==0) return "sentinel-r78:decision-wait";
             if (ready && owner==5 && IsRelease(nativeSlot)) return "sentinel-r78:release-handoff";
             if (ready && ((owner==5 && nativeSlot>=256 && nativeSlot<=319) ||
-                (owner==6 && IsAim(nativeSlot)) || (owner==4 && IsRelease(nativeSlot))))
+                (owner==6 && IsAim(nativeSlot)) || (owner==4 && (IsRelease(nativeSlot) || nativeSlot>=688 && nativeSlot<=718)) ||
+                (owner==8 || owner==11) && (IsAim(nativeSlot) || IsRelease(nativeSlot) || nativeSlot>=256 && nativeSlot<=319)))
                 return "sentinel-r78:retained-image";
             return owner==4 ? "sentinel-r77:draw" : owner==5 ? "sentinel-r77:aim" :
                 owner==6 ? "sentinel-r77:release" : ready ? "sentinel-r77:ready" :
@@ -78,7 +79,8 @@ namespace ByzantineUnits
             bool waitImage=nativeSlot>=688 && nativeSlot<=718;
             bool retained=nativeState==0 && (drawImage || releaseImage || aimImage || waitImage) ||
                 nativeState==5 && (drawImage || releaseImage) ||
-                nativeState==6 && aimImage || nativeState==4 && (releaseImage || aimImage);
+                nativeState==6 && aimImage || nativeState==4 && (releaseImage || aimImage || waitImage) ||
+                (nativeState==8 || nativeState==11) && (drawImage || releaseImage || aimImage);
             if (retained && state.Ready && hasLivingRangedTarget)
             {
                 int first=First+bank+state.Height*HeightStride;

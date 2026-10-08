@@ -178,6 +178,11 @@ if(args[0]=="sequence" || args[0]=="values") {
      Equal(Call(ref state,tick++,id,5,release+40+facing,facing,band),first+464+68*8+facing,"post-release hold");
      Equal(Call(ref state,tick++,id,5,release+40+facing,facing,band),first+464+68*8+facing,"repaint hold");
      Equal(Call(ref state,tick++,id,5,release+40+facing,facing,band,true,0),first+facing,"decision0");
+     Equal(Call(ref state,tick++,id,8,release+40+facing,facing,band),first+facing,"0→8 retained release");
+     Equal(Call(ref state,tick++,id,8,688,facing,band),first+facing,"alert wait");
+     Equal(Call(ref state,tick++,id,11,release+40+facing,facing,band),first+facing,"0→11 retained release");
+     Equal(Call(ref state,tick++,id,11,688,facing,band),first+facing,"relaxed wait");
+     Equal(Call(ref state,tick++,id,4,688,facing,band),first+facing,"0→4 retained idle");
      Equal(Call(ref state,tick++,id,4,release+40+facing,facing,band),first+facing,"0→4 retained release");
    }
    // Cancelling, real exits, stale identities and missing art cannot retain archery.
@@ -188,6 +193,10 @@ if(args[0]=="sequence" || args[0]=="values") {
    }
    state=New();Call(ref state,200,id,4,256+facing,facing,band);
    Equal(Call(ref state,201,id,5,release+40+facing,facing,band,false),-42,"cancelled target");
+   foreach(int owner in new[]{8,11,4}) {
+     state=New();Call(ref state,200,id,4,256+facing,facing,band);
+     Equal(Call(ref state,201,id,owner,owner==4?688:release+40+facing,facing,band,false),-42,"cancelled retained idle "+owner);
+   }
    state=New();Call(ref state,200,id,4,256+facing,facing,band);
    Equal(Call(ref state,201,id+10000,5,release+40+facing,facing,band),-42,"recycled identity");
    state=New();Call(ref state,200,id,4,256+facing,facing,band);
