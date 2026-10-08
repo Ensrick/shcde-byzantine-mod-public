@@ -16,6 +16,7 @@ for p in manifest['pages']:
         assert sha(base/p[key])==p[hkey]
         shutil.copy2(base/p[key],out/p[key]);baseline['pages'][p[key]]=p[hkey]
 with (base/'frames.tsv').open(newline='') as f:rows=list(csv.DictReader(f,delimiter='\t'))
+old_rows={(r['slot'],r['alt']):dict(r) for r in rows}
 new=[];sources=[];replaced=set()
 for g in plan['groups']:
     d=root/'frames'/g['name'];m=json.loads((d/'frames.json').read_text());sources.append(m['source'])
@@ -47,13 +48,17 @@ for f,x,y in placements:
 rows.sort(key=lambda r:(int(r['slot']),int(r['alt'])))
 assert len({(r['slot'],r['alt']) for r in rows})==len(rows)
 assert max(int(r['slot']) for r in rows)==plan['max_slot']
+preserved={(r['slot'],r['alt']):r for r in rows if int(r['page'])<offset}
+assert all(preserved[key]==value for key,value in old_rows.items() if key not in replaced)
+dig_keys=[key for key in old_rows if 768<=int(key[0])<=887]
+assert len(dig_keys)==120 and all(preserved[key]==old_rows[key] for key in dig_keys)
 with (out/'frames.tsv').open('w',newline='\n',encoding='utf-8') as f:
     writer=csv.DictWriter(f,fieldnames=['slot','alt','page','x','y','w','h','pivot_x','pivot_y','ppu'],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
 manifest['pages'].append(dict(name=f'page{offset}.png',mask=f'page{offset}_m.png',width=size,height=height,sha256=sha(out/f'page{offset}.png'),maskSha256=sha(out/f'page{offset}_m.png')))
 manifest.update(frames=len(rows),normal=sum(r['alt']=='0' for r in rows),alternate=sum(r['alt']=='1' for r in rows),framesSha256=sha(out/'frames.tsv'),teamColour='Legacy pages preserved; approved R122 pages use model-derived mask strength 0.94',r122Sources=sources,r122Scope=plan['scope'])
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 unchanged=sum(1 for r in rows if int(r['page'])<offset)
-audit=dict(schema='vanguard_scoped_atlas_audit/1',baseline=baseline,replaced_native_slots=[512,767],appended_slots=[3200,3551],new_frames=len(new),untouched_rows=unchanged,frames=len(rows),all_new_crops_roundtrip=True,all_new_frames_have_team_shadow=True,installed_dig_rows_preserved=120,source_hashes_unchanged=all(sha(g['scene']).lower()==g['sha256'] for g in plan['groups']),live_acceptance='pending author')
+audit=dict(schema='vanguard_scoped_atlas_audit/1',baseline=baseline,replaced_native_slots=[512,767],appended_slots=[3200,3551],new_frames=len(new),untouched_rows=unchanged,frames=len(rows),all_new_crops_roundtrip=True,all_new_frames_have_team_shadow=True,old_rows_pivots_ppu_identical=True,installed_dig_rows_preserved=len(dig_keys),source_hashes_unchanged=all(sha(g['scene']).lower()==g['sha256'] for g in plan['groups']),live_acceptance='pending author')
 assert audit['source_hashes_unchanged'];(root/'atlas_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
 # Diagnostic uses the game's multiply-by-mask tint equation. Palette approximations labelled.
 colours={'Red':(230,45,35),'Blue':(45,85,220),'Green':(60,170,60),'Yellow':(235,200,40)}

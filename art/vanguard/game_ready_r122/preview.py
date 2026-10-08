@@ -25,12 +25,12 @@ for group in ['thrust','overhead','passing_cut','cheer']:
     if not (d/'frames.json').exists():continue
     m=json.loads((d/'frames.json').read_text());frames=[]
     for phase in sorted({f['phase'] for f in m['frames']}):
-        sheet=Image.new('RGB',(720,304),(122,104,74));draw=ImageDraw.Draw(sheet)
+        sheet=Image.new('RGB',(864,304),(122,104,74));draw=ImageDraw.Draw(sheet)
         for i,facing in enumerate([2,3,5]):
             f=next(f for f in m['frames'] if f['phase']==phase and f['facing']==facing)
             im=tint(d,f,colours['Red']).crop((124,116,268,260)).resize((288,288),Image.Resampling.NEAREST)
             # Side-by-side 2x panels cropped only from empty canvas.
-            sheet.paste(im,(i*240,16));draw.text((i*240+4,2),group+' facing '+str(facing),fill='white')
+            sheet.paste(im,(i*288,16));draw.text((i*288+4,2),group+' facing '+str(facing),fill='white')
         frames.append(sheet)
     frames[0].save(root/(group+'_game.gif'),save_all=True,append_images=frames[1:],duration=125 if group=='cheer' else 100,loop=0,disposal=2)
 print('Preview ready',root/'team_colour_preview.png')
