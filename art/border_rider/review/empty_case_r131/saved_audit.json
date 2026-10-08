@@ -1,0 +1,19 @@
+{
+  "candidate_sha256": "c45d164a148e0ca5d74da44fa04defe20cf1fda360197d3fa8b2bc2ca46350eb",
+  "source_sha256": "d3f8632d2aaa58858b0fc3f07f4bd25722b739d8b8bbe84e91e422d792822463",
+  "phases": 241,
+  "step_native_frames": 0.5,
+  "protected_meshes": 144,
+  "protected_geometry_comparisons": 5779,
+  "original_evaluated_surfaces_exact": true,
+  "original_visibility_events_exact": true,
+  "original_topology_material_slots_uv_exact": true,
+  "empty_case_has_no_duplicate_bow_or_string": true,
+  "contact_case_mesh_vertices": 672,
+  "contact_target_meshes": 144,
+  "maximum_surface_crossing_triangle_pairs": {},
+  "limitations": "Case mesh against all original visible meshes; rolled lip and suspension curves not certified by this mesh check. Triangle crossings are not containment. Native human joint motion unchanged; this is not a new anatomical certification or draw/stow transition.",
+  "recipe_sha256": "7811f9ebbd62b545a899f93716722a60e6dbcfaa52443742772c20f615eed2ba",
+  "author_review": "pending",
+  "installed": false
+}

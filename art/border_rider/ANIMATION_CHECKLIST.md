@@ -243,3 +243,17 @@ final melee pairing/native clocks and eight-facing/layer/variant coverage.
 R108 front-left standing cape review has no separate verdict; original eight-aim
 body motion approvals remain valid. U-BOR-02 remains open for final assembly
 and game acceptance; no art export or installation is implied.
+
+
+## R131 empty shooting bow case (2026-10-07)
+
+PROPOSED equipment state for author review. Same approved case and saddle
+straps added, empty, to the exact R94 forward standing shot. Compare against
+the unchanged approved R130 medium thrust with bow stowed. This is NOT an
+animated draw/stow transition; do not mark that requirement complete.
+Fresh 241 whole/half phases cover 144 distinct visible meshes including changing
+bowstrings: original geometry/topology/UV/material slots/visibility preserved;
+case-body against every active visible mesh has zero sampled triangle crossings.
+Rolled-lip/strap contacts, other bow aims/gaits/idles/facings/variants and final
+native/export/install scope stay open. Source approvals are retained.
+See review/empty_case_r131/README.md and review_manifest.json. Not installed.

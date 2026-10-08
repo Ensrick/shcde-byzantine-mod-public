@@ -1,0 +1,36 @@
+{
+  "source_reason": "Approved R94 forward standing shot/cape, approved R130 target-facing medium one-second spear attack and approved R122 bow-case assembly. Empty case must stay on the horse during bow-in-hand actions.",
+  "allowed": "Add only same empty case shell/lip/saddle straps to a separate shooting-scene copy. Preserve all original motion/visibility, fist geometry, equipment, materials, UVs and cape.",
+  "sources": {
+    "art/border_rider/review/standing_cape_r94/_work/segmented/stationary_loop_fit.blend": "d3f8632d2aaa58858b0fc3f07f4bd25722b739d8b8bbe84e91e422d792822463",
+    "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Target_Gaze_R130.blend": "414e32803cff7fd8873c64d64102c83cc6da54835840a78b05721420cdbc379e"
+  },
+  "candidate": {
+    "art/border_rider/review/empty_case_r131/_work/Border_Rider_Standing_Shot_Empty_Case_R131.blend": "c45d164a148e0ca5d74da44fa04defe20cf1fda360197d3fa8b2bc2ca46350eb"
+  },
+  "recipes": {
+    "art/border_rider/candidates/shared_mount/inspect_case_r131.py": "d93b38a31a9d6925a744f9c09a4ff1ef2be648f0ceb75073aea53dde4cb8311f",
+    "art/border_rider/candidates/shared_mount/empty_case_r131.py": "4b7c6d2329ea65950973a9accaea1c742c036d53774d7feebd8dd535bb0a6d32",
+    "art/border_rider/candidates/shared_mount/verify_empty_case_r131.py": "7811f9ebbd62b545a899f93716722a60e6dbcfaa52443742772c20f615eed2ba",
+    "art/border_rider/candidates/shared_mount/render_empty_case_r131.py": "c4eea9e9826b4847c18acc57c968ec42ab2686357ebab6199c6378e241140e9c",
+    "art/border_rider/candidates/shared_mount/compose_empty_case_r131.py": "a1bc0a690571ba1cbb73b8349e49052ce2e3c31960c18bab5fb4623b8f280861"
+  },
+  "receipts": {
+    "art/border_rider/review/empty_case_r131/build_receipt.json": "933ff41e6d9fedf4f3c446ace8aec7672a15350639b6ee937f0056bd790cb796",
+    "art/border_rider/review/empty_case_r131/saved_audit.json": "c38c335863150319249baac96e7ab4f5cec4d7211bfd22b39be42e738114c6f1",
+    "art/border_rider/review/empty_case_r131/native_frames.json": "6a02724af6268708eaea7b874df4d3cec8e8e5a4893f6e32238ada1152a4c5c4",
+    "art/border_rider/review/empty_case_r131/media_receipt.json": "b0c0ad33507065bdd3250c70dd8451f72e5ad36aa108a63b761fd1ad13215f30",
+    "art/border_rider/review/empty_case_r131/visual_review.json": "30b86127d0f0eb1558bb8508a8e1fa5d6d5e8ea2a9a69a88f50fa8b872e7f946"
+  },
+  "public_media": {
+    "art/border_rider/review/empty_case_r131/bow_in_hand_and_stowed_r131.mp4": "339c20d87b80d827895ba1783100d28b2802302b25d53a3ec0baf28e0a3c98ab",
+    "art/border_rider/review/empty_case_r131/flank_equipment_states.jpg": "fe386dd5f3205772402c08cb5ea73c738d09af7248bb4d379b7df8f1d717e2eb",
+    "art/border_rider/review/empty_case_r131/quarter_equipment_states.jpg": "2bbf8586a1c062d80e628130fcf4020de4c011fdb71296862a57d36ae329c6a9",
+    "art/border_rider/review/empty_case_r131/game_equipment_states.jpg": "a0b5f3b03a957f9c276e70c9612bee992b990c278496636870cc0ca4ab9d82e0",
+    "art/border_rider/review/empty_case_r131/whole_cycle_quarter.jpg": "56549f860ed90eb58665b96952d3c5a2ee094986f1dd1a430e728d3cc1b15d26"
+  },
+  "continuous_transition": false,
+  "author_review": "pending",
+  "exported": false,
+  "installed": false
+}
