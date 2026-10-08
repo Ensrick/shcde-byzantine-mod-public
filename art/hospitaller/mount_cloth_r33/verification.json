@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-08",
+  "source_checkpoint": "515bd553",
+  "state": "PROPOSED; author approval and contact cleanup remain pending",
+  "python_compile": "PASS all owned Python sources",
+  "personal_path_check": "PASS staged text",
+  "scoped_git_whitespace": "PASS",
+  "work_item_validator": "PASS27 parents/138 children,0/17 core accepted; unrelated states preserved",
+  "preservation_and_playback": "PASS fresh Blender source/candidate reopen; see evidence/audit.json",
+  "full_native_self_contacts": "MEASURED, not PASS:30 affected phases,peak14 strict pairs; see evidence/self_contacts_with_rows.json",
+  "decoded_visual_review": "COMPLETE54 phases/four views,216 panels on12 opened pages; see review_coverage.json",
+  "readback": "PASS candidate hashes,144 native phases,432 render image receipts,12 opened pages,zero protected motion drift,native RGB and both actual Downloads GIF hashes",
+  "initial_readback_failure": "Test looked for render.files instead of actual render.images; corrected actual schema, no artifact replacement",
+  "foreign_staged_ledger_blobs": "UNCHANGED by scoped515bd553 commit",
+  "game_export_install": "NOT performed"
+}

@@ -121,3 +121,11 @@ packager initially assumed collider_count existed in all old isolation receipts;
 it stopped on a missing field after writing partial reports. Preserve that partial
 output locally; represent unavailable historical counts as null, not zero. Current
 C retains the strict35-contact prerequisite. Historical receipts stay unchanged.
+
+Final ad-hoc package readback initially checked a nonexistent renderer `files`
+field instead of its actual `images` array. It stopped on coverage mismatch;
+the renderer receipt and432 image files were intact. Corrected schema readback
+passes candidate hash/144 native phases/432 renders/12 opened pages/protected
+motion/native RGB/Downloads GIF hashes. Source checkpoint515bd553 is PROPOSED,
+not an acceptance verdict. Do not continue a grouped command sequence past a
+failed gate; inspect its actual schema before recording a pass.
