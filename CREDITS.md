@@ -230,3 +230,30 @@ Our changes to Jagobo's Animated Oak Trees:
   states for isometric sprites. Original generic oak leaf silhouettes retained.
 - Primary Sketchfab API licence verified2026-10-07. Source and archive hashes:
   companion docs/assets/animated_oak_intake_2026-10-07.json and landscape_assets.json.
+## Hospitaller downloaded sword evaluation - 2026-10-08
+
+| Source | Creator | Licence | Use |
+|---|---|---|---|
+| "Medieval Sword Oakeshott Type XIV" | leeeck | CC BY 4.0 | https://sketchfab.com/3d-models/medieval-sword-oakeshott-type-xiv-93250a47802d49b8893d3fca4e7edcb2; Local sword comparison; A selected for fitting |
+| "Soldier's Sword - One Handed Sword" | vegu | CC BY-NC 4.0 | https://sketchfab.com/3d-models/soldiers-sword-one-handed-sword-382d19ef125d4df8b158a0cfe59ab068; Private evaluation only; not selected for distribution |
+| "Arming Sword" | FlukierJupiter | CC BY 4.0 | https://sketchfab.com/3d-models/arming-sword-9cb2f6bc2f544997bf15d30f55a6b289; Local sword comparison; A selected for fitting |
+| "Arming Sword 241012" | leeeck | CC BY 4.0 | https://sketchfab.com/3d-models/arming-sword-241012-662316616b8045ba8157146acfc217cb; Local sword comparison; A selected for fitting |
+
+Our changes to leeeck's Medieval Sword Oakeshott Type XIV:
+- Original geometry preserved; uniform length normalization for comparison only.
+- Supplied texture links restored where missing; shader reconstruction recorded in manifest.json.
+
+Our changes to vegu's Soldier's Sword - One Handed Sword:
+- Original geometry preserved; uniform length normalization for comparison only.
+- Supplied texture links restored where missing; shader reconstruction recorded in manifest.json.
+
+Our changes to FlukierJupiter's Arming Sword:
+- Original geometry preserved; uniform length normalization for comparison only.
+- Supplied texture links restored where missing; shader reconstruction recorded in manifest.json.
+
+Our changes to leeeck's Arming Sword 241012:
+- Original geometry preserved; uniform length normalization for comparison only.
+- Supplied texture links restored where missing; shader reconstruction recorded in manifest.json.
+
+Primary Sketchfab API licences and matching download archive UIDs verified 2026-10-08.
+No source model/texture binaries are committed. Type XIV dark brown grip is the selected next fitting edit.
