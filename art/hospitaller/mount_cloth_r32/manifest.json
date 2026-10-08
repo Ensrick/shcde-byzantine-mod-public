@@ -1,0 +1,173 @@
+{
+  "state": "OPEN investigation; no corrected mounting action selected",
+  "failed_baseline_commit": "53d8feb6",
+  "author_review": "R31 REJECTED; R32 diagnostic only, no approval",
+  "source_approvals": "R28 shield resting fit and R26 sword angle remain scoped",
+  "standing_reference_sha256": "0225670a38d15b4764506618b2eeccde210908f0ec43acee6f32ca2d5e6ec0c0",
+  "trials": {
+    "native-standing-c": {
+      "state": "FAILED later native motion; NOT_SELECTED",
+      "source_sha256": "736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2",
+      "candidate_sha256": "0b3f0cb8b57a2ee47a46c6e2ef30fb941cf7ff45d7c7b9a2891b3a6bad209de3",
+      "native_samples_sha256": "253857bf72684d1b4adafe2e27289982291c9f2b8eb2bb30e9a9112884a6b212",
+      "recipe_sha256": "3074a0ad559bc312f158d4c0f3072cc27b75563a368980682451e1f0595f576a",
+      "metrics": {
+        "shoulder mantle": {
+          "frames_with_self_pairs": 73,
+          "maximum_self_pairs": 66,
+          "maximum_edge_ratio": 5.595190525054932,
+          "pinned_error_m": 1.2610864814632805e-06
+        },
+        "back cape": {
+          "frames_with_self_pairs": 129,
+          "maximum_self_pairs": 1370,
+          "maximum_edge_ratio": 11.979711532592773,
+          "pinned_error_m": 9.767935580384801e-07
+        }
+      },
+      "evidence_sha256": {
+        "build.json": "4d1b94a4d11190ad042fa03e750882e2e7e16d2be2bcf3681c8c43dd9a4d45e7",
+        "probe.json": "e4bbabd69f0ea23ea3c6833ad4a5758902e6173989ff7848c4b4bb0f7e34103a"
+      }
+    },
+    "original-rest-d": {
+      "state": "FAILED later native motion; NOT_SELECTED",
+      "source_sha256": "736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2",
+      "candidate_sha256": "7be935bd642423939f22d246dd0e8f8b1c3a7793d3b6eb379cfcf7b58e8d51e3",
+      "native_samples_sha256": "439803ebee9225d795d7802e0c03ac02d15ac67232e74b9ff207e34600e8fa8f",
+      "recipe_sha256": "7df375eafc1ef4d58c3e3056a248be875caba7ff365938448d47fc10fed54995",
+      "metrics": {
+        "shoulder mantle": {
+          "frames_with_self_pairs": 78,
+          "maximum_self_pairs": 55,
+          "maximum_edge_ratio": 5.58795690536499,
+          "maximum_actual_rest_edge_ratio": 4.977453327114496,
+          "pinned_error_m": 1.2596123042385443e-06
+        },
+        "back cape": {
+          "frames_with_self_pairs": 128,
+          "maximum_self_pairs": 2960,
+          "maximum_edge_ratio": 13.669203758239746,
+          "maximum_actual_rest_edge_ratio": 13.720827982584824,
+          "pinned_error_m": 9.681168648967287e-07
+        }
+      },
+      "evidence_sha256": {
+        "build.json": "7218d8b2384f4abea8607d698958f0b85606a43675c269165721ae782f1c2ead",
+        "probe.json": "3ce3835e7c67bcf6e3cc72500d396745219e054124dd2ebd301545a4d5064d7d"
+      }
+    },
+    "seam-only-f": {
+      "state": "FAILED later native motion; NOT_SELECTED",
+      "source_sha256": "736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2",
+      "candidate_sha256": "542c3d6013c2379154b9580740211d9eb171da2a924e4a3f66f3f611ec4010db",
+      "native_samples_sha256": "a5af85f9ad37b9b9035d374f9455191544aee3bbaf783bbb1c7f4db46c0b8e1b",
+      "recipe_sha256": "0682dbcb1339a3dd05ca8f5995fd558a66c01b3b834d2c3e016a076c2ec8dcaa",
+      "metrics": {
+        "back cape": {
+          "frames_with_self_pairs": 140,
+          "maximum_self_pairs": 4534,
+          "maximum_edge_ratio": 17.625988006591797,
+          "maximum_actual_rest_edge_ratio": 17.30347867703484,
+          "pinned_error_m": 9.681168648967287e-07
+        }
+      },
+      "evidence_sha256": {
+        "build.json": "c2db2c1eb0cb030742d5866af17e63e66d14939a0b5f4b3d1cb8dbfcc2f7561a",
+        "probe.json": "29dddbc6ea755aa9b096b8b62c53334c6ba33fbe1bf1e616b424733822371282"
+      }
+    }
+  },
+  "source_preservation_c": {
+    "mesh_count": 279,
+    "action_count": 107,
+    "bone_count": 78,
+    "mesh_errors": [],
+    "action_errors": [],
+    "rest_equal": true,
+    "enabled_physics": [],
+    "half_frame_pose_samples": 287,
+    "maximum_pose_basis_difference": 0.0,
+    "maximum_prop_matrix_difference": 0.0,
+    "native_display_playback_max_m": 2.3362531464954372e-06,
+    "collar_error_max_m": 1.2610864814632805e-06,
+    "actual_collider_max_error_m": 0.0,
+    "contact_frames_with_crossings": 61
+  },
+  "topology": {
+    "back cape": {
+      "vertices": 10530,
+      "standing_polygons": 10528,
+      "mount_polygons": 21056,
+      "uv_pointwise_maximum": 1.3328003749250113e-07,
+      "vertices_over_1e5": 0
+    },
+    "shoulder mantle": {
+      "vertices": 2850,
+      "standing_polygons": 2848,
+      "mount_polygons": 5696,
+      "uv_pointwise_maximum": 9.424321830774485e-08,
+      "vertices_over_1e5": 0
+    }
+  },
+  "first_frame_regression": {
+    "state": "RED/GREEN/RED",
+    "tolerance_m": 1e-05,
+    "results": {
+      "back cape": {
+        "baseline": {
+          "maximum_midpoint_error_m": 0.7624461054801941,
+          "rms_point_error_m": 0.33712249994277954,
+          "hem_z_min": 0.42921799421310425,
+          "passed": false
+        },
+        "candidate": {
+          "maximum_midpoint_error_m": 2.682209014892578e-07,
+          "rms_point_error_m": 7.181173344861236e-08,
+          "hem_z_min": 0.20499177277088165,
+          "passed": true
+        },
+        "injected_raised_hem": {
+          "maximum_midpoint_error_m": 0.05000004172325134,
+          "rms_point_error_m": 0.004412278067320585,
+          "hem_z_min": 0.20499177277088165,
+          "passed": false
+        }
+      },
+      "shoulder mantle": {
+        "state": "UNCHANGED rejected-source mantle, not standing restoration",
+        "playback_error_m": 0.0
+      }
+    },
+    "limitations": [
+      "Exact supplied starting shape only, not complete native drape or continuous contact clearance",
+      "Midpoints preserve the original mounting shell thickness separately"
+    ]
+  },
+  "media": {
+    "name": "Crusader_Mount_R32_Standing_Start_Diagnostic.png",
+    "sha256": "255d5951729cc7a0c932ff4d7d9bad9b56c00843c5a23c1fcece9142350060e3",
+    "bytes": 362703,
+    "coverage": "F frame1 only, four matched production views with native palette and failure banner",
+    "full_motion": false
+  },
+  "visual_review": {
+    "reviewer": "Sol, self-review",
+    "opened": [
+      "four-view starting comparison",
+      "C front-left frame67",
+      "D back-left frames67/144",
+      "F back-left frames67/144"
+    ],
+    "limitations": [
+      "C full392 production/mask images retained, not all opened",
+      "D/F nine-phase two-view renders retained, not complete visual action acceptance",
+      "C fresh full source preservation passed; D/F no complete preservation audit was claimed"
+    ]
+  },
+  "remaining": [
+    "Actual initial collar/mantle/body/scabbard contacts unresolved",
+    "Complete native climb/pickup/finish must pass visual review before proposing an action",
+    "No game/export/install/browser or authority pointer changed"
+  ]
+}

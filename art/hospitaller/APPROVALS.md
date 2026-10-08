@@ -120,3 +120,21 @@ Residual folds/angular edges/native-detail intersections and unchanged R29
 mantle contacts remain disclosed; not a finished or collision-free result.
 Author verdict pending, X-ORDERS-01 open. R28 resting shield/R26 sword approvals
 remain scoped; no dismount/game/export/install progression.
+
+## Mounting Cape R31 Entry Rejection, 2026-10-07
+
+State: 3D-REJECTED, not installed. Author: "From the get go the cloak is doing
+something strange, it's caught, bunched up around the mantle. It's not like
+that when he's normally standing". Failed candidate commit53d8feb6, scene SHA256
+`736fccd430a4316f89f9279d0946f4064371464e36e54816cf23fb5d33a858f2`.
+R31 native samples/media/manifest remain unchanged. The prior comparison against
+another rejected mounting cape did not test the accepted standing drape.
+R32 investigates entry/rest geometry first; X-ORDERS-01 remains open. No earlier
+scoped shield/sword approval is revoked or expanded by this garment rejection.
+
+R32 investigation remains OPEN, not a corrected action or approval. The actual
+standing shape reproduces a normal hanging start, but C/D/F native bakes fail
+the later climb; G/H bounded initial fits also stop. No action is selected.
+The delivered four-view PNG is explicitly a frame1 diagnostic only. See
+mount_cloth_r32/manifest.json and FAILURE_REVIEW.md. Failed native/source/media
+preserved, current preview/installation unchanged; X-ORDERS-01 still open.
