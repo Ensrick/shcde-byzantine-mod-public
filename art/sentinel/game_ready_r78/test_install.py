@@ -4,7 +4,7 @@ Only native/CLI currency, production, ABI, process and Git boundaries are stubbe
 Actual stage/copy/hash/protection/receipt/rollback code and real captured/candidate
 bytes run. This does not establish native engine/Unity behavior.
 """
-import contextlib,hashlib,importlib.util,io,json,shutil,subprocess,sys,types
+import contextlib,hashlib,importlib.util,io,json,shutil,subprocess,sys,tempfile,types
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ROOT=Path('D:/CodexArtReviews/sentinel_game_ready_r78')
@@ -95,11 +95,38 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
         assert json.loads(roster_record.read_text())['hp']['sentinel']==17000
         assert json.loads((out/'install_receipt.json').read_text())['status']=='INSTALLED'
     return dict(name=name,passed=True,expected_failure=expects_error,error=error,game_or_receipt_restore_verified=expects_error)
+def actual_git_source_guard(parent):
+    # D: has no ownership records; retain this small real-Git fixture on NTFS
+    # without changing any global Git trust settings.
+    repo=Path(tempfile.mkdtemp(prefix='sentinel-r78-git-guard-'))
+    assert repo.resolve().is_relative_to(Path(tempfile.gettempdir()).resolve())
+    recipe=repo/'art/sentinel/game_ready_r78';recipe.mkdir(parents=True)
+    for name in ['install.py','dependencies.py']:
+        (recipe/name).write_bytes((HERE/name).read_bytes().replace(b'\r\n',b'\n'))
+    def git(*args):
+        return subprocess.check_output(['git','-c','commit.gpgsign=false','-c','core.autocrlf=false','-c','core.hooksPath='+str(repo/'no_hooks'),*args],cwd=repo,stderr=subprocess.STDOUT)
+    git('init','--quiet');git('add','art')
+    git('-c','user.name=Sentinel installer fixture','-c','user.email=fixture@example.invalid','commit','--quiet','-m','isolated actual Git source guard')
+    commit=git('rev-parse','HEAD').decode().strip()
+    spec=importlib.util.spec_from_file_location('actual_git_recipe',recipe/'install.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    module.assert_committed_recipe(repo,recipe,commit)
+    for name in ['install.py','dependencies.py']:
+        p=recipe/name;p.write_bytes(p.read_bytes().replace(b'\n',b'\r\n'))
+    module.assert_committed_recipe(repo,recipe,commit)
+    p=recipe/'install.py';p.write_bytes(p.read_bytes()+b'\r\n# uncommitted material change\r\n')
+    refused=False
+    try:module.assert_committed_recipe(repo,recipe,commit)
+    except AssertionError:refused=True
+    assert refused,'Real Git source guard accepted an uncommitted material change'
+    (parent/'actual_git_guard_evidence.json').write_text(json.dumps(dict(repo=str(repo),source=commit,retained=True,globalGitConfigChanged=False),indent=2))
+    return dict(actualGit=True,lfAccepted=True,crlfAccepted=True,materialChangeRejected=True,gameWritten=False)
+
 def main():
     output=Path(sys.argv[1]);output.mkdir(parents=True,exist_ok=False)
+    git_guard=actual_git_source_guard(output)
     cases=[case(output,'success')]
     for i in range(1,7):cases.append(case(output,'failure_copy_'+str(i),after_copy=i))
     cases.extend([case(output,'failure_post_abi',fail_abi=True),case(output,'failure_journal',fail_journal=True),case(output,'refuse_running_game',running=True),case(output,'refuse_advanced_owner',advance=True)])
-    result=dict(cases=cases,actual_transaction=True,actual_game_written=False,actual_native_execution=False,stubbed_boundaries=['Git metadata','process presence','dependency verification','production/values/sequence CLI','ABI CLI'],source_installer_sha256=sha(HERE/'install.py'))
-    (output/'receipt.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS11 actual installer filesystem scenarios; native/Git/process CLI boundaries explicitly stubbed')
+    result=dict(git_source_guard=git_guard,cases=cases,actual_transaction=True,actual_game_written=False,actual_native_execution=False,stubbed_boundaries=['Git metadata','process presence','dependency verification','production/values/sequence CLI','ABI CLI'],source_sha_normalization='Git LF text',source_installer_sha256=hashlib.sha256((HERE/'install.py').read_bytes().replace(b'\r\n',b'\n')).hexdigest())
+    (output/'receipt.json').write_text(json.dumps(result,indent=2)+'\n');print('PASS real Git LF/CRLF/material-change guard plus11 actual installer filesystem scenarios; transaction native/Git/process CLI boundaries explicitly stubbed')
 if __name__=='__main__':main()

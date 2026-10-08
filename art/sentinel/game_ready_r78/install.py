@@ -4,6 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;REPO=HERE.parents[2]
 ROOT=Path('D:/CodexArtReviews/sentinel_game_ready_r78')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+source_sha=lambda p:hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
 def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n',encoding='utf-8')
 def load(p):
@@ -14,14 +15,21 @@ def run(cmd,log):
 def closed():
     p=subprocess.run(['pwsh','-NoProfile','-Command',"@(Get-Process | Where-Object { $_.ProcessName -match '(?i)^(SHCDE|Stronghold.*Crusader)' } | Select-Object -ExpandProperty ProcessName) | ConvertTo-Json -Compress"],capture_output=True,text=True)
     assert p.returncode==0 and not p.stdout.strip(),'Game running; installation refuses without terminating it'
+def assert_committed_recipe(repo,here,commit):
+    for name in ['install.py','dependencies.py']:
+        committed=subprocess.check_output(['git','show',commit+':art/sentinel/game_ready_r78/'+name],cwd=repo)
+        checkout=(here/name).read_bytes()
+        # Git's text checkout may convert LF to CRLF on Windows. Only this
+        # conversion is accepted; every other byte remains a committed-source pin.
+        assert committed.replace(b'\r\n',b'\n')==checkout.replace(b'\r\n',b'\n'),'Installer not committed: '+name
+
 def install(plan,dry,lock):
     assert plan.get('promotable') is True,'Offline candidate is unpromotable; supported dependency update and fresh rebuild required'
     game=Path(plan['game']);build=Path(plan['build']);rows=plan['rows'];record=REPO/'runtime/units/installed.json'
     roster_record=REPO/'runtime/roster-balance/installed.json'
     deps=load(HERE/'dependencies.py')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
-    for name in ['install.py','dependencies.py']:
-        assert subprocess.check_output(['git','show',commit+':art/sentinel/game_ready_r78/'+name],cwd=REPO)==(HERE/name).read_bytes(),'Installer not committed'
+    assert_committed_recipe(REPO,HERE,commit)
     for k,v in plan['tool_hashes'].items():assert sha(Path(plan[k]))==v,'Build tool changed'
     def pins():
         assert sha(record)==plan['baseline_receipt_sha256'],'Installed units source advanced'
@@ -119,7 +127,9 @@ def main():
     assert plan.get('promotable') is True,'Offline candidate is unpromotable; fresh current dependency rebuild required; no game files changed'
     fixtures=Path(plan['installer_fixtures']);assert sha(fixtures)==plan['installer_fixtures_sha256']
     evidence=read(fixtures)
-    assert evidence['source_installer_sha256']==sha(HERE/'install.py') and evidence['actual_transaction']
+    assert evidence['source_installer_sha256']==source_sha(HERE/'install.py') and evidence['actual_transaction']
+    assert evidence.get('source_sha_normalization')=='Git LF text'
+    assert evidence.get('git_source_guard')==dict(actualGit=True,lfAccepted=True,crlfAccepted=True,materialChangeRejected=True,gameWritten=False),'Real Git committed-source guard not verified'
     expected={'success','failure_post_abi','failure_journal','refuse_running_game','refuse_advanced_owner'}|{'failure_copy_'+str(i) for i in range(1,7)}
     assert {c['name'] for c in evidence['cases']}==expected and all(c['passed'] for c in evidence['cases'])
     assert sha(Path(plan['lock_api']))==plan['tool_hashes']['lock_api'];lock=load(Path(plan['lock_api']))
