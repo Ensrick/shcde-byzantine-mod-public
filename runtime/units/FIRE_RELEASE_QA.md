@@ -3,6 +3,11 @@
 Read the latest F-04/F-05/F-06/F-07 and U-FIR records, installation receipt and
 linked incident before a runtime change. The October8 failed-startup review is
 `FIRE_REGRESSION_REVIEW_2026-10-08.md`.
+The current0.1.57 post-ABI-repair failure is reproduced in
+`../../docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md`.
+Read `../../AUDIT_2026-10-08.md` and follow the shared-install lock, journal and
+assembled-stack compatibility rules. An ABI PASS with the existing196280 shared
+site warning is not a Fire Siphoner activation pass.
 Read `../../DEPENDENCY_MAINTENANCE.md`; fresh official dependency currency and
 exact build/deployment hashes are prerequisites, alongside startup/coexistence.
 

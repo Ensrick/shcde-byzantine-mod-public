@@ -808,13 +808,13 @@
         "runtime/units/FIRE_FIXED_FACING_2026-10-07.md",
         "runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md",
         "runtime/units/FIRE_ATTACK_REACH_2026-10-08.md",
-        "runtime/units/FIRE_REGRESSION_REVIEW_2026-10-08.md",
+        "docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md",
         "runtime/units/FIRE_RELEASE_QA.md",
         "DEPENDENCY_MAINTENANCE.md",
         "runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json"
       ],
-      "current_parts": "Approved art/assembly retained. Author-rejected0.1.55 Fire Siphoner startup was audited: expected SE planner hook rejected before stream subscriptions. A separate Vanguard0.1.56 install landed concurrently, not a Fire Siphoner correction. Official complete SE2.14.0 bundle now INSTALLED/current with config/other plugins preserved; runtime activation and corrected stream remain unverified.",
-      "remaining": "F-07 remains open: implement and verify dependency-compatible production startup on maintained SE2.14.0, with mandatory composition/interception/failure gates. Then author-test F-04 cone, F-05 direct damage and F-06 ordered approach on corrected bytes. Read FIRE_RELEASE_QA.md and DEPENDENCY_MAINTENANCE.md. Experimental tuning remains changeable; other required unit work stays open.",
+      "current_parts": "Current ByzantineUnits0.1.57 and SE2.14 bind after Claude ABI repair (23 assemblies,5 shared-site warnings). Fresh actual session858 still rejects SE-owned planner196280; core stream subscriptions/tick driver never register. Exact global24809 gets custom body/cosmetic flame while native grenades remain. Current failure reproduced from installed887916911C; two independent reviews agree. Gameplay correction unimplemented.",
+      "remaining": "F-07 remains open: implement named typed SE planner adapter with Int64 return and verified hook/forwarding contract, then complete production-startup/registered-interception/direct-contact tests. Retain exclusive-site guards; no blanket collision waiver. Only then deploy a scoped candidate under install lock/ABI gates and verify F-04/F-05/F-06 in game. See docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md.",
       "items": [
         {
           "id": "U-FIR-01",
@@ -829,7 +829,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "FAILED author0.1.55 review: \"He's back to fire thrower attacks.\" Stable captured DLL/log/config; session833 rejects expected SHCDESE planner hook196280, aborting stream combat before subscriptions. Independent native/dependency and release audits; actual production guard five-case failure reproducer; eleven parser failure-injection tests; new capability gate correctly rejects captured session. Existing4539 assertions and production checks still pass against failed backend, demonstrating coverage gap. Audit tools/process committed; no gameplay correction deployed. See runtime/units/FIRE_REGRESSION_REVIEW_2026-10-08.md. Dependency addendum: full officialSE2.14.0 update installed from committed guarded updater1219079b; fresh official currency PASS. Fifteen policy tests and three isolated swap/refusal/rollback cases PASS. This does not repair or certify stream activation. Separate dependency receipts preserve historical failed inputs.",
+          "evidence": "CURRENT0.1.57 FAILED startup after ABI repair: log858–862 rejects expected SE planner hook196280; ABI guard798 confirms all23 assemblies link. Installed887916911C matches receipt/frozen source; art/config/identity succeed, but projectile/tick subscriptions never register and native grenade releases2165/2170 remain. Five actual guard fixture cases reproduce cause; current session gate correctly FAILS. Prior F-07 was left unfixed; no gameplay change/deployment in this audit. Named public SE planner wrapper identified; complete activation/forwarding/suppression tests and implementation still required. docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {
