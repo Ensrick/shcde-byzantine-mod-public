@@ -1,5 +1,11 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.59 Fire planner repair candidate (2026-10-08)
+
+- Committed and offline-tested; not installed. The named SE Int64 planner restores the startup route while retaining exclusive patch guards and callback identity/order/path rechecks. Combat, other units, art, voices, balance and withdrawn attack audio are preserved.
+- 118 production composition scenarios, 39 installer fixtures and exact committed frozen SE2.14.1 technical review pass. The shared install awaits dependency approval, a closed game and fresh promotion gates; author gameplay acceptance remains pending. See FIRE_PLANNER_REPAIR_2026-10-08.md.
+
+
 ## 0.1.56 Vanguard R122 installed (2026-10-08)
 
 - Exact-tagged Vanguard melee uses approved R49 thrust, R53 overhead and R69 passing cut. Read the stock A/B/B variant counter; no damage, attack-rate, AI or native memory writes. Keep the native1.6-second attack cadence; remove the thrust's long holds. R69's2.2-second clip is compressed into that cadence for in-game review.

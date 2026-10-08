@@ -1,11 +1,11 @@
 # F-07 production startup repair
 
-State: PROPOSED. The failed 0.1.57 installation remains historical evidence;
-this document does not assert in-game acceptance or a new installation.
+State: committed and offline-tested, NOT INSTALLED. The failed 0.1.57 installation
+remains historical evidence; this document does not assert in-game acceptance.
 
 Read the [post-ABI failure audit](../../docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md).
 Follow [FIRE_RELEASE_QA.md](FIRE_RELEASE_QA.md) before promotion or author testing.
-Its reproduced cause is a pristine-live-byte check at 196280, where the required
+The audit reproduces a pristine-live-byte check failure at 196280, where the required
 Script Extender move-order hook was already installed. Combat construction
 aborted before projectile/tick subscriptions, leaving native grenades active
 behind a custom body and cosmetic flame. ABI compatibility did not activate it.
@@ -77,6 +77,29 @@ The final installer has 39 isolated failure/rollback fixtures, including stale
 producer files, malformed evidence, dependency/environment races and a game
 launch during replacement. These use fake installations with controlled
 process/currency/ABI boundaries; they do not establish live-game acceptance.
+
+## Current staged result
+
+The exact committed export passes 118 actual production composition cases,
+4,542 geometry assertions and 23 native instruction cases. Scope validation
+preserves 821 unrelated methods, 172 type layouts and 19 other references. It
+permits only the pinned SE 2.14.0 to 2.14.1 reference transition; 26 metadata
+validation cases and a separate independent review cover that exception.
+
+These final checks use a physical read-only snapshot with the verified official
+SE 2.14.1 bundle, existing configurations and no game executable or junctions.
+395 production checks pass there. The earlier actual-install run passed 407;
+the difference is 12 optional stock EnglishSpeech/Troops filename-mapping checks
+whose source files were not copied into the fixture. All 12 passed on the actual
+install, and their compiled voice code is unchanged. The sanitized committed
+review record is [committed-checks.json](review-evidence/fire-planner-0.1.59/committed-checks.json).
+
+The real-install export correctly rejected settings/log changes while the author
+tested. The frozen plan is explicitly unpromotable. After the version-specific
+SE update approval and with the game closed, rebuild against the then-current
+shared installation, reconcile Sentinel's reserved release, obtain an exact
+candidate review and run the guarded installer. No game/dependency/config bytes
+were changed during this repair. Keep the author acceptance issues open.
 
 ## Next live review
 
