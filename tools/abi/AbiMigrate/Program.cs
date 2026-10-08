@@ -25,7 +25,7 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 using Mono.Cecil.Rocks;
 
-string inPath = null, outPath = null, seDir = null, sdkPath = null, pluginVersion = null, receiptPath = null;
+string inPath = null, outPath = null, seDir = null, sdkPath = null, pluginVersion = null, receiptPath = null, gameDir = null;
 for (int i = 0; i < args.Length; i++)
 {
     string Next() => i + 1 < args.Length ? args[++i] : throw new ArgumentException("missing value for " + args[i]);
@@ -37,11 +37,18 @@ for (int i = 0; i < args.Length; i++)
         case "--sdk": sdkPath = Path.GetFullPath(Next()); break;
         case "--plugin-version": pluginVersion = Next(); break;
         case "--receipt": receiptPath = Next(); break;
+        case "--game": gameDir = Path.GetFullPath(Next()); break;
         default: return Fail("unknown argument " + args[i]);
     }
 }
-if (inPath == null || outPath == null || seDir == null || pluginVersion == null)
-    return Fail("usage: AbiMigrate --in <installed.dll> --out <migrated.dll> --se-dir <target SE plugin folder> --plugin-version <a.b.c.d> [--sdk <ByzantineSdk.dll>] [--receipt <json>]");
+if (inPath == null || outPath == null || seDir == null || pluginVersion == null || gameDir == null)
+    return Fail("usage: AbiMigrate --in <installed.dll> --out <migrated.dll> --game <game folder> --se-dir <target SE plugin folder> --plugin-version <a.b.c.d> [--sdk <ByzantineSdk.dll>] [--receipt <json>]");
+// Writing a module re-encodes constants whose type is an SE enum, so Cecil must resolve the TARGET SE.
+var resolver = new DefaultAssemblyResolver();
+resolver.AddSearchDirectory(seDir);
+foreach (var d in new[] { "Stronghold Crusader Definitive Edition_Data/Managed", "BepInEx/core" }) resolver.AddSearchDirectory(Path.Combine(gameDir, d));
+if (sdkPath != null) resolver.AddSearchDirectory(Path.GetDirectoryName(sdkPath));
+resolver.AddSearchDirectory(Path.GetDirectoryName(inPath));
 if (string.Equals(inPath, outPath, StringComparison.OrdinalIgnoreCase)) return Fail("--out must differ from --in");
 if (!Version.TryParse(pluginVersion, out _)) return Fail("--plugin-version must parse as a System.Version");
 
@@ -66,7 +73,7 @@ if (sdkPath != null)
 }
 var seTypes = targetSe.Types.Select(t => t.FullName).ToHashSet();
 
-var module = ModuleDefinition.ReadModule(inPath, new ReaderParameters { InMemory = true, ReadSymbols = false });
+var module = ModuleDefinition.ReadModule(inPath, new ReaderParameters { InMemory = true, ReadSymbols = false, AssemblyResolver = resolver });
 var seRef = module.AssemblyReferences.SingleOrDefault(r => r.Name == "SHCDESE") ?? throw new Exception("input does not reference SHCDESE");
 var receipt = new Dictionary<string, object>
 {
@@ -177,7 +184,10 @@ receipt["ruleCounts"] = counts;
 receipt["sites"] = sites;
 
 Directory.CreateDirectory(Path.GetDirectoryName(outPath));
-module.Write(outPath);
+// Write to a temporary name first so a failed write never leaves a partial DLL under the output name.
+var partial = outPath + ".partial";
+module.Write(partial);
+File.Move(partial, outPath, true);
 receipt["output"] = new { path = outPath, sha256 = Sha(outPath) };
 if (receiptPath != null) File.WriteAllText(receiptPath, JsonSerializer.Serialize(receipt, new JsonSerializerOptions { WriteIndented = true }));
 Console.WriteLine($"MIGRATED {Path.GetFileName(inPath)} {oldVersion} -> {pluginVersion}: " +

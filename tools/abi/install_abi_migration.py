@@ -5,7 +5,9 @@ Incident 2026-10-08 (docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md). Usage:
     py -3 tools/abi/install_abi_migration.py --game <game dir> --bundle <dir> [--dry-run]
 
 <bundle> holds, per plugin, <Name>.dll (the AbiMigrate output) and <Name>.receipt.json (its
-receipt). Before anything is written the installer requires: the game closed; no other installer
+receipt), and optionally new-files.json listing whole new files to add (for example the ByzantineSdk
+plugin the retargeted plugins bind to): [{"target": "BepInEx/plugins/...", "source": "<file in bundle>",
+"sha256": "...", "sourceCommit": "..."}]. A new file's target must not exist yet. Before anything is written the installer requires: the game closed; no other installer
 running; tools/abi committed with no local edits; each installed DLL still byte-identical to the
 receipt's input; each migrated DLL identical to the receipt's output; a fresh AbiMigrateVerify PASS
 and AbiCheck PASS for every migrated DLL. It then copies each current DLL to
@@ -94,6 +96,20 @@ def main():
     game_closed(); no_other_installer()
     abicheck, verifier = built('AbiCheck'), built('AbiMigrateVerify')
 
+    new_files = []
+    nf = bundle / 'new-files.json'
+    if nf.exists():
+        for row in json.loads(nf.read_text(encoding='utf-8')):
+            src_file, target = bundle / row['source'], game / row['target']
+            if not target.resolve().is_relative_to(plugins):
+                raise SystemExit('REFUSED: new file outside BepInEx/plugins: ' + row['target'])
+            if sha(src_file) != row['sha256'].upper():
+                raise SystemExit('REFUSED: ' + row['source'] + ' does not match new-files.json')
+            if target.exists():
+                raise SystemExit('REFUSED: new file already exists in the game: ' + row['target'])
+            new_files.append({'source': src_file, 'target': target, 'row': row})
+    env = [x for f in new_files if f['target'].suffix.lower() == '.dll' for x in ('--env', str(f['source']))]
+
     items = []
     for rec_path in sorted(bundle.glob('*.receipt.json')):
         rec = json.loads(rec_path.read_text(encoding='utf-8'))
@@ -107,33 +123,49 @@ def main():
             raise SystemExit(f'REFUSED: {target} changed since it was migrated (now {sha(target)[:16]}); re-run AbiMigrate.')
         if sha(migrated) != rec['output']['sha256'].upper():
             raise SystemExit(f'REFUSED: {migrated} does not match its receipt output hash.')
-        v = run(['dotnet', str(verifier), str(target), str(migrated), str(game)])
+        v = run(['dotnet', str(verifier), str(target), str(migrated), str(game)] + [str(f['source'].parent) for f in new_files[:1]])
         if v.returncode != 0:
             raise SystemExit(f'REFUSED: AbiMigrateVerify failed for {migrated.name}:\n{v.stdout[-3000:]}')
-        c = run(['dotnet', str(abicheck), '--game', str(game), '--plugin', str(migrated), '--quiet'] +
-                (['--se-dir', str(plugins / '000shcdese')]))
+        c = run(['dotnet', str(abicheck), '--game', str(game), '--plugin', str(migrated), '--quiet',
+                 '--se-dir', str(plugins / '000shcdese')] + env)
         if c.returncode != 0:
             raise SystemExit(f'REFUSED: AbiCheck failed for {migrated.name}:\n{c.stdout[-3000:]}')
         items.append({'target': target, 'migrated': migrated, 'receipt': rec, 'receiptFile': rec_path,
                       'verifier': v.stdout.strip().splitlines()[-1], 'abicheck': c.stdout.strip().splitlines()[-1]})
-    if not items:
-        raise SystemExit('REFUSED: no *.receipt.json in ' + str(bundle))
+    for f in new_files:
+        if f['target'].suffix.lower() == '.dll':
+            c = run(['dotnet', str(abicheck), '--game', str(game), '--plugin', str(f['source']), '--quiet'] + env)
+            if c.returncode != 0:
+                raise SystemExit('REFUSED: AbiCheck failed for new file ' + f['source'].name + ':\n' + c.stdout[-3000:])
+            f['abicheck'] = c.stdout.strip().splitlines()[-1]
+    if not items and not new_files:
+        raise SystemExit('REFUSED: no *.receipt.json or new-files.json in ' + str(bundle))
 
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
     backup = game / 'BepInEx' / 'plugins_archive' / ('abi-migration-' + stamp)
     plan = [{'target': i['target'].relative_to(game).as_posix(), 'from': i['receipt']['input']['sha256'],
              'to': i['receipt']['output']['sha256'], 'version': i['receipt']['pluginVersion']} for i in items]
+    plan += [{'target': f['target'].relative_to(game).as_posix(), 'from': None, 'to': f['row']['sha256'],
+              'version': {'before': None, 'after': f['row'].get('version')}} for f in new_files]
     print(json.dumps({'backup': str(backup), 'toolsCommit': commit, 'plan': plan}, indent=2))
     if a.dry_run:
         print('DRY RUN: every precondition passed; nothing was written.')
         return
 
-    skip = {i['target'].relative_to(game).as_posix() for i in items}
+    skip = {i['target'].relative_to(game).as_posix() for i in items} | {f['target'].relative_to(game).as_posix() for f in new_files}
     before = inventory(game, skip)
     game_closed(); no_other_installer()
     backup.mkdir(parents=True, exist_ok=False)
-    done = []
+    done, added = [], []
     try:
+        for f in new_files:
+            f['target'].parent.mkdir(parents=True, exist_ok=True)
+            tmp = f['target'].with_name(f['target'].name + '.abi-new')
+            shutil.copy2(f['source'], tmp)
+            os.replace(tmp, f['target'])
+            added.append(f)
+            if sha(f['target']) != f['row']['sha256'].upper():
+                raise RuntimeError('installed hash mismatch for new file ' + f['row']['target'])
         for i in items:
             rel = i['target'].relative_to(game)
             dest = backup / rel
@@ -154,7 +186,11 @@ def main():
     except Exception as e:
         for i in reversed(done):
             shutil.copy2(backup / i['target'].relative_to(game), i['target'])
-        raise SystemExit(f'FAILED and restored the {len(done)} file(s) already replaced: {e}')
+        for f in reversed(added):
+            dest = backup / 'failed-new-files' / f['target'].relative_to(game)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(f['target']), str(dest))
+        raise SystemExit(f'FAILED and restored {len(done)} replaced file(s), moved {len(added)} new file(s) aside: {e}')
 
     full = run(['dotnet', str(abicheck), '--game', str(game), '--quiet', '--json', str(backup / 'abicheck-after.json')])
     receipt = {
@@ -162,14 +198,17 @@ def main():
         'installedAt': datetime.datetime.now().astimezone().isoformat(),
         'toolsCommit': commit,
         'game': str(game),
-        'seVersion': items[0]['receipt']['targetSe']['version'],
-        'seSha256': items[0]['receipt']['targetSe']['sha256'],
+        'seVersion': items[0]['receipt']['targetSe']['version'] if items else None,
+        'seSha256': items[0]['receipt']['targetSe']['sha256'] if items else sha(plugins / '000shcdese' / 'SHCDESE.dll'),
         'backup': backup.relative_to(game).as_posix(),
         'items': [{'target': i['target'].relative_to(game).as_posix(), 'pluginGuid': i['receipt']['pluginGuid'],
                    'version': i['receipt']['pluginVersion'], 'inputSha256': i['receipt']['input']['sha256'],
                    'installedSha256': i['receipt']['output']['sha256'], 'ruleCounts': i['receipt']['ruleCounts'],
                    'retargetedTypes': i['receipt'].get('retargetedTypes', []), 'addedDependency': i['receipt'].get('addedDependency'),
                    'verifier': i['verifier'], 'abicheck': i['abicheck']} for i in items],
+        'newFiles': [{'target': f['target'].relative_to(game).as_posix(), 'sha256': f['row']['sha256'].upper(),
+                      'sourceCommit': f['row'].get('sourceCommit'), 'version': f['row'].get('version'),
+                      'abicheck': f.get('abicheck')} for f in new_files],
         'otherFilesPreserved': len(before),
         'abicheckAfterExit': full.returncode,
         'abicheckAfter': full.stdout.strip().splitlines()[-1] if full.stdout.strip() else '',

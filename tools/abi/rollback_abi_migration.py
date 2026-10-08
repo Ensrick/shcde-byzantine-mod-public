@@ -37,9 +37,17 @@ def main():
             raise SystemExit(f"REFUSED: {item['target']} changed after this install (now {sha(target)[:16]}); not overwriting someone else's work.")
         if sha(backup / item['target']) != item['inputSha256'].upper():
             raise SystemExit(f"REFUSED: backup copy of {item['target']} does not match the recorded original.")
+    for nf in rec.get('newFiles', []):
+        if sha(game / nf['target']) != nf['sha256'].upper():
+            raise SystemExit(f"REFUSED: new file {nf['target']} changed after this install; not moving someone else's work.")
     if a.dry_run:
-        print('DRY RUN: rollback preconditions pass for ' + ', '.join(i['target'] for i in rec['items']))
+        print('DRY RUN: rollback preconditions pass for ' + ', '.join([i['target'] for i in rec['items']] + [n['target'] for n in rec.get('newFiles', [])]))
         return
+    for nf in rec.get('newFiles', []):
+        dest = backup / 'removed-new-files' / nf['target']
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(game / nf['target']), str(dest))
+        print('moved out ' + nf['target'])
     for item in rec['items']:
         target = game / item['target']
         shutil.copy2(target, backup / (item['target'].replace('/', '__') + '.rolled-back'))

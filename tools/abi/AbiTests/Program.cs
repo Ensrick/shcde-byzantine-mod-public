@@ -8,6 +8,14 @@
 //   mutation  --original <dll> --migrated <dll> --game <dir> --verifier <AbiMigrateVerify.dll>
 //       The unmodified migrated DLL must PASS AbiMigrateVerify; ten deliberately corrupted copies
 //       (one per class of defect) must each FAIL. Proves the verifier is sensitive, not vacuous.
+//   sdk-surface --fork-se <SE 2.12 fork SHCDESE.dll> --sdk <ByzantineSdk.dll>
+//       Every public type the fork added to SHCDESE.API and every public or protected member of it
+//       (fields, methods, properties, events, nested types, constructors) must exist in ByzantineSdk
+//       with the identical signature after the namespace move. This is what the retargeted plugins
+//       bind to; a missing or changed member would be a MissingMethod/MissingField at run time.
+//   sdk-contracts --se-dir <candidate SE plugin folder> --game <dir>
+//       The reflection and RVA contracts runtime/sdk/src/Contracts.cs checks at startup, asserted
+//       offline against a candidate SE before it is installed (AbiCheck cannot see reflection).
 //   control   --game <dir> --old-se <dir> --abicheck <AbiCheck.dll> --plugin <dll>
 //       AbiCheck must report the given pre-migration plugin as linking against the old SE (exit 0)
 //       and as broken against the installed SE (exit 2): the RED/GREEN pair of the incident.
@@ -35,6 +43,8 @@ switch (mode)
     case "semantic": Semantic(opt["--old-se"], opt["--new-se"]); break;
     case "mutation": Mutation(opt["--original"], opt["--migrated"], opt["--game"], opt["--verifier"]); break;
     case "control": Control(opt["--game"], opt["--old-se"], opt["--abicheck"], opt["--plugin"]); break;
+    case "sdk-surface": SdkSurface(opt["--fork-se"], opt["--sdk"]); break;
+    case "sdk-contracts": SdkContracts(opt["--se-dir"], opt["--game"]); break;
     default: Console.Error.WriteLine("usage: AbiTests semantic|mutation|control ..."); return 1;
 }
 Console.WriteLine(failures == 0 ? $"ALL {passes} CHECKS PASSED ({mode})" : $"{failures} FAILED, {passes} passed ({mode})");
@@ -213,6 +223,68 @@ void Control(string game, string oldSe, string abicheck, string plugin)
     int red = Run("--game", game, "--plugin", plugin, "--quiet");
     if (green == 0) Pass("AbiCheck GREEN against the old SE for " + Path.GetFileName(plugin)); else Fail($"AbiCheck exit {green} against the old SE");
     if (red == 2) Pass("AbiCheck RED against the installed SE for " + Path.GetFileName(plugin)); else Fail($"AbiCheck exit {red} against the installed SE (expected 2)");
+}
+
+void SdkSurface(string forkSe, string sdkPath)
+{
+    using var fork = ModuleDefinition.ReadModule(forkSe, new ReaderParameters { InMemory = true });
+    using var sdk = ModuleDefinition.ReadModule(sdkPath, new ReaderParameters { InMemory = true });
+    string[] names = { "GameMapperAPI", "MapperStartedEventArgs", "MapperPlacementEventArgs", "GameSimulationAPI", "GameRecruitmentAPI",
+        "RecruitmentOffer", "RecruitmentReservation", "GameBarracksVariantAPI", "GameBuildingUIAPI", "BuildingUIContext" };
+    static bool Visible(IMemberDefinition m) => m switch
+    {
+        MethodDefinition md => md.IsPublic || md.IsFamily || md.IsFamilyOrAssembly,
+        FieldDefinition fd => fd.IsPublic || fd.IsFamily || fd.IsFamilyOrAssembly,
+        TypeDefinition td => td.IsPublic || td.IsNestedPublic || td.IsNestedFamily,
+        _ => false,
+    };
+    static string Map(string s) => s.Replace("ByzantineSdk.", "SHCDESE.API.");
+    IEnumerable<string> Surface(TypeDefinition t)
+    {
+        yield return "type " + Map(t.FullName) + " : " + Map(t.BaseType?.FullName ?? "") + " attrs=" + (t.Attributes & ~(Mono.Cecil.TypeAttributes.BeforeFieldInit));
+        foreach (var f in t.Fields.Where(Visible)) yield return "field " + Map(f.FullName) + " " + f.Attributes;
+        foreach (var m in t.Methods.Where(Visible)) yield return "method " + Map(m.FullName) + " " + (m.Attributes & ~Mono.Cecil.MethodAttributes.HideBySig);
+        foreach (var p in t.Properties) yield return "property " + Map(p.FullName);
+        foreach (var e in t.Events) yield return "event " + Map(e.FullName);
+        foreach (var n in t.NestedTypes.Where(Visible)) foreach (var x in Surface(n)) yield return x;
+    }
+    foreach (var n in names)
+    {
+        var a = fork.GetType("SHCDESE.API." + n); var b = sdk.GetType("ByzantineSdk." + n);
+        if (a == null) { Fail("fork has no SHCDESE.API." + n); continue; }
+        if (b == null) { Fail("SDK has no ByzantineSdk." + n); continue; }
+        var sa = Surface(a).ToList(); var sb = Surface(b).ToHashSet();
+        var missing = sa.Where(x => !sb.Contains(x)).ToList();
+        var extra = sb.Where(x => !sa.Contains(x)).ToList();
+        if (missing.Count == 0) Pass($"{n}: all {sa.Count} public/protected members present with identical signatures" + (extra.Count > 0 ? $" ({extra.Count} extra)" : ""));
+        else foreach (var x in missing) Fail($"{n}: missing or changed: {x}");
+        foreach (var x in extra) Console.WriteLine("INFO extra in SDK: " + x);
+    }
+}
+
+void SdkContracts(string seDir, string game)
+{
+    using var se = ModuleDefinition.ReadModule(Path.Combine(seDir, "SHCDESE.dll"), new ReaderParameters { InMemory = true });
+    using var gameAsm = ModuleDefinition.ReadModule(Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Managed", "Assembly-CSharp.dll"), new ReaderParameters { InMemory = true });
+    void Has(string what, bool ok) { if (ok) Pass("contract present: " + what); else Fail("contract MISSING: " + what); }
+    var hook = se.GetType("SHCDESE.EventAPI.R3EventHook`1");
+    Has("SHCDESE.EventAPI.R3EventHook`1.Raise(T) instance, one parameter", hook != null && hook.Methods.Any(m => m.Name == "Raise" && !m.IsStatic && m.Parameters.Count == 1 && m.Parameters[0].ParameterType.IsGenericParameter));
+    Has("R3EventHook`1 public parameterless constructor", hook != null && hook.Methods.Any(m => m.IsConstructor && !m.IsStatic && m.IsPublic && m.Parameters.Count == 0));
+    var unit = se.GetType("SHCDESE.Detours.BulkUnitDetours");
+    Has("public static BulkUnitDetours.c_game_unit_transition_hook2_c_game_player_buy_eu_mercenary", unit?.Fields.Any(f => f.Name == "c_game_unit_transition_hook2_c_game_player_buy_eu_mercenary" && f.IsStatic && f.IsPublic) == true);
+    var globals = se.GetType("SHCDESE.GameGlobals.GameGlobalsManager");
+    foreach (var f in new[] { "UnitEUGoldCostTableRVA", "UnitEUGoodTypeCostsTableRVA" })
+        Has("public GameGlobalsManager." + f + " (UInt64)", globals?.Fields.Any(x => x.Name == f && x.IsPublic && x.FieldType.FullName == "System.UInt64") == true);
+    var ctx = se.GetType("SHCDESE.API.LowLevel.CrusaderLibraryLoadContext");
+    Has("CrusaderLibraryLoadContext.ModuleHandle and Memory", ctx?.Properties.Any(p => p.Name == "ModuleHandle") == true && ctx.Properties.Any(p => p.Name == "Memory"));
+    Has("SHCDESE.ManagedHooks.ManagedDetour`1 public (Hook, Trampoline)", se.GetType("SHCDESE.ManagedHooks.ManagedDetour`1") is { IsPublic: true } md && md.Properties.Any(p => p.Name == "Trampoline"));
+    var engine = gameAsm.GetType("EngineInterface");
+    Has("EngineInterface.threadLock (static, Assembly-CSharp)", engine?.Fields.Any(f => f.Name == "threadLock" && f.IsStatic) == true);
+    Has("EngineInterface.StartMapperItem / PlaceMapperItem", engine?.Methods.Any(m => m.Name == "StartMapperItem") == true && engine.Methods.Any(m => m.Name == "PlaceMapperItem"));
+    var vm = gameAsm.GetType("CrusaderDE.MainViewModel");
+    Has("CrusaderDE.MainViewModel.instance (static) and setUpInbuilding", vm?.Fields.Any(f => f.Name == "instance" && f.IsStatic) == true && vm.Methods.Any(m => m.Name == "setUpInbuilding"));
+    var fat = gameAsm.GetType("CrusaderDE.FatControler") ?? gameAsm.GetType("FatControler");
+    Has("FatControler.NoesisGUIUpdateChecksInGame", fat?.Methods.Any(m => m.Name == "NoesisGUIUpdateChecksInGame") == true);
 }
 
 sealed class SeContext : AssemblyLoadContext

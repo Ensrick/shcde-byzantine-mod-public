@@ -198,7 +198,7 @@ static void LayoutDrift(FieldReference used, FieldDefinition now, ModuleDefiniti
 sealed class Options
 {
     public string Game, SeDir, BaselineSeDir, Json;
-    public List<string> Plugins = new(), Only = new();
+    public List<string> Plugins = new(), Only = new(), Env = new();
     public bool Quiet;
 
     public static Options Parse(string[] a)
@@ -214,6 +214,7 @@ sealed class Options
                 case "--baseline-se-dir": o.BaselineSeDir = Path.GetFullPath(Next()); break;
                 case "--plugin": o.Plugins.Add(Path.GetFullPath(Next())); break;
                 case "--only": o.Only.Add(Next()); break;
+                case "--env": o.Env.Add(Path.GetFullPath(Next())); break;
                 case "--json": o.Json = Next(); break;
                 case "--quiet": o.Quiet = true; break;
                 default: Usage("unknown argument " + a[i]); return null;
@@ -227,7 +228,8 @@ sealed class Options
     {
         Console.Error.WriteLine("AbiCheck: " + why);
         Console.Error.WriteLine("usage: AbiCheck --game <dir> [--se-dir <candidate SE plugin folder>] [--baseline-se-dir <old SE plugin folder>]");
-        Console.Error.WriteLine("                [--plugin <dll or folder>]... [--only <substring>]... [--json <report.json>] [--quiet]");
+        Console.Error.WriteLine("                [--plugin <dll or folder>]... [--only <substring>]... [--env <dll or folder>]... [--json <report.json>] [--quiet]");
+        Console.Error.WriteLine("--env adds assemblies that will be installed alongside (for example a new SDK plugin) to the binding set.");
         Console.Error.WriteLine("Default targets: every managed DLL under BepInEx/plugins except the SE folder.");
     }
 }
@@ -255,6 +257,7 @@ sealed class Env
         Add(managedDir, false);
         Add(Path.Combine(o.Game, "BepInEx", "core"), false);
         Add(SeDir, true);
+        foreach (var e in o.Env) { if (File.Exists(e)) AddFile(e); else Add(e, true); }
         foreach (var dir in Directory.GetDirectories(pluginsDir))
             if (!SameDir(dir, installedSeDir)) Add(dir, true);
         foreach (var f in Directory.GetFiles(pluginsDir, "*.dll")) AddFile(f);

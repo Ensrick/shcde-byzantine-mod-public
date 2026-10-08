@@ -1,0 +1,91 @@
+using CrusaderDE;
+using SHCDESE.EventAPI;
+using SHCDESE.ManagedHooks;
+using System;
+using System.Reflection;
+
+namespace ByzantineSdk;
+
+/// <summary>
+/// The managed detours the fork added to the Script Extender's ManagedHookManager, ported 1:1
+/// (EngineInterface_Hooks.cs, MainViewModel_Hooks.cs, FatControler_Hooks.cs and the registration
+/// lines in ManagedHookManager.Apply). They chain with the Script Extender's own detours on the
+/// same methods through MonoMod, exactly as other plugins' detours already do.
+/// </summary>
+internal static class ManagedHooks
+{
+    private static ManagedDetour<StartMapperDelegate>? startMapper;
+    private static ManagedDetour<PlaceMapperDelegate>? placeMapper;
+    private static ManagedDetour<SetUpInBuildingDelegate>? setUpInBuilding;
+    private static ManagedDetour<GuiUpdateDelegate>? guiUpdate;
+
+    internal delegate int StartMapperDelegate(int mapper);
+    internal delegate void PlaceMapperDelegate(int mapper, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState);
+    internal delegate void SetUpInBuildingDelegate(MainViewModel instance, int overridePanel, int overrideType);
+    internal delegate void GuiUpdateDelegate(FatControler instance);
+
+    internal static void Install()
+    {
+        try
+        {
+            startMapper = new ManagedDetour<StartMapperDelegate>(Method(typeof(EngineInterface), nameof(EngineInterface.StartMapperItem), BindingFlags.Public | BindingFlags.Static), (StartMapperDelegate)StartMapperHook);
+            placeMapper = new ManagedDetour<PlaceMapperDelegate>(Method(typeof(EngineInterface), nameof(EngineInterface.PlaceMapperItem), BindingFlags.Public | BindingFlags.Static), (PlaceMapperDelegate)PlaceMapperHook);
+            GameMapperAPI.SetAvailable(startMapper.Hook.IsApplied && placeMapper.Hook.IsApplied);
+        }
+        catch (Exception ex) { GameMapperAPI.SetAvailable(false); LogHelper.Error(ex, "Mapper lifecycle hooks unavailable"); }
+        try
+        {
+            setUpInBuilding = new ManagedDetour<SetUpInBuildingDelegate>(Method(typeof(MainViewModel), nameof(MainViewModel.setUpInbuilding), BindingFlags.Public | BindingFlags.Instance), (SetUpInBuildingDelegate)SetUpInBuildingHook);
+            guiUpdate = new ManagedDetour<GuiUpdateDelegate>(Method(typeof(FatControler), nameof(FatControler.NoesisGUIUpdateChecksInGame), BindingFlags.Public | BindingFlags.Instance), (GuiUpdateDelegate)GuiUpdateHook);
+            GameBuildingUIAPI.SetAvailable(setUpInBuilding.Hook.IsApplied && guiUpdate.Hook.IsApplied);
+        }
+        catch (Exception ex) { GameBuildingUIAPI.SetAvailable(false); LogHelper.Error(ex, "Building UI lifecycle hooks unavailable"); }
+        LogHelper.Information($"Managed hooks: mapper lifecycle {(GameMapperAPI.IsAvailable ? "ready" : "UNAVAILABLE")}, building UI lifecycle {(GameBuildingUIAPI.IsAvailable ? "ready" : "UNAVAILABLE")}.");
+    }
+
+    internal static void Uninstall()
+    {
+        GameMapperAPI.SetAvailable(false);
+        GameBuildingUIAPI.SetAvailable(false);
+        setUpInBuilding?.Hook?.Undo(); guiUpdate?.Hook?.Undo(); startMapper?.Hook?.Undo(); placeMapper?.Hook?.Undo();
+    }
+
+    private static MethodInfo Method(Type type, string name, BindingFlags flags) =>
+        type.GetMethod(name, flags) ?? throw new MissingMethodException(type.FullName, name);
+
+    private static int StartMapperHook(int mapper)
+    {
+        int result = startMapper!.Trampoline(mapper);
+        try { SeCompat.Raise(GameMapperAPI.OnStarted, new MapperStartedEventArgs(mapper, result)); }
+        catch (Exception ex) { LogHelper.Error(ex, "Mapper start observer failed"); }
+        return result;
+    }
+
+    private static void PlaceMapperHook(int mapper, int x, int y, int size, int player, bool inGame, bool constructingOnly, int mouseState)
+    {
+        var args = new MapperPlacementEventArgs(EventHookPhase.Pre, mapper, x, y, size, player, inGame, constructingOnly, mouseState);
+        try { SeCompat.Raise(GameMapperAPI.OnPlacement, args); }
+        catch (Exception ex) { LogHelper.Error(ex, "Mapper placement observer failed"); }
+        try
+        {
+            if (!args.SkipOriginal) placeMapper!.Trampoline(mapper, x, y, size, player, inGame, constructingOnly, mouseState);
+        }
+        finally
+        {
+            try { SeCompat.Raise(GameMapperAPI.OnPlacement, new MapperPlacementEventArgs(EventHookPhase.Post, mapper, x, y, size, player, inGame, constructingOnly, mouseState) { SkipOriginal = args.SkipOriginal }); }
+            catch (Exception ex) { LogHelper.Error(ex, "Mapper placement completion observer failed"); }
+        }
+    }
+
+    private static void SetUpInBuildingHook(MainViewModel instance, int overridePanel, int overrideType)
+    {
+        setUpInBuilding!.Trampoline(instance, overridePanel, overrideType);
+        GameBuildingUIAPI.Refresh(instance);
+    }
+
+    private static void GuiUpdateHook(FatControler instance)
+    {
+        guiUpdate!.Trampoline(instance);
+        GameBuildingUIAPI.Refresh();
+    }
+}
