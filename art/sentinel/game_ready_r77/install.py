@@ -45,6 +45,8 @@ def main():
     assert dep_run.returncode==0,dep_run.stdout+dep_run.stderr
     dependency=read(currency)
     assert dependency['passed'] and dependency['installedSha256']==plan['dependency_currency']['installedSha256'],'Dependency changed; rebuild required'
+    from dependencies import pinned as dependency_pinned
+    dependency_pinned(game,plan['dependency_inventory'])
     if not args.dry_run:game_closed()
     run=Path(plan['build_folder']).parent
     stage=run/('staged-plugin-'+str(time.time_ns()));assert not stage.exists();shutil.copytree(plugin,stage)
@@ -69,6 +71,7 @@ def main():
     try:
         pinned();game_closed()
         assert sha(game/dependency['installedRelativePath']).upper()==dependency['installedSha256'],'Dependency changed during staging'
+        dependency_pinned(game,plan['dependency_inventory'])
         old=backup/'body_archer';within(backup,old);target.rename(old);moved=True
         shutil.copytree(stage_atlas,target);shutil.copy2(plan['dll'],plugin/'ByzantineUnits.dll');shutil.copy2(plan['info'],plugin/'info.json')
         assert inventory(target)==inventory(stage_atlas),'Installed atlas copy mismatch'
@@ -83,6 +86,7 @@ def main():
         before.update(version=plan['version'],sourceCommit=plan['source_commit'],installedAt=event['at'],buildFolder=plan['build_folder'],builtFrom=plan['built_from'])
         before.setdefault('sentinelAnimationUpdates',[]).append(event)
         event['dependencyCurrency']=dependency
+        event['dependencyInventory']=plan['dependency_inventory']
         before['scriptExtender']=dependency['latestTag'].lstrip('v')
         write(RECORD,before);write(ROOT/'install_receipt.json',event);write(HERE/'install_receipt.json',event)
         print('INSTALLED Sentinel R77 / '+plan['version']+'; author game acceptance pending. Backup: '+str(backup),flush=True)

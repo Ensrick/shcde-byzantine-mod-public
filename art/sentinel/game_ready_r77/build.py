@@ -35,6 +35,9 @@ def main():
     assert actual==expected,'Preserved installed source snapshot changed'
     run([sys.executable,owned/'prepare_integration.py','--baseline',baseline,'--out',source,'--old-version',old,'--version',version,'--repo',REPO],build/'prepare.log')
     units=source/'runtime/units'
+    import importlib.util
+    dep_spec=importlib.util.spec_from_file_location('dependencies',owned/'dependencies.py');deps=importlib.util.module_from_spec(dep_spec);dep_spec.loader.exec_module(deps)
+    dependency_inventory=deps.inventory(game,units,REPO/'runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json')
     for name,project in [('runtime',units/'ByzantineUnits.csproj'),('production_checks',units/'checks/UnitsChecks.csproj'),('compiled_checks',owned/'checks/Checks.csproj')]:
         output=run(['dotnet','build',project,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={game}'],build/(name+'_build.log'))
         assert '0 Warning(s)' in output and '0 Error(s)' in output,name
@@ -45,6 +48,7 @@ def main():
     plan={'schema':'sentinel_r77_build/1','source_commit':commit,'baseline_version':old,'version':version,'baseline_receipt_sha256':snapshot['receipt_sha256'],'baseline_dll_sha256':sha(plugin/'ByzantineUnits.dll'),'baseline_atlas_sha256':sha(plugin/'units/Sentinel/body_archer/manifest.json'),'build_folder':str(source),'units':str(units),'dll':str(dll),'dll_sha256':sha(dll),'info':str(units/'info.json'),'info_sha256':sha(units/'info.json'),'production_checks':str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),'compiled_checks':read(build/'checks/checks.json'),'built_from':'Committed R77 Sentinel cosmetic delta and approved R72 melee over exact installed '+old+' source snapshot; unrelated Fire Siphoner/Garrison/gameplay/audio preserved','game_started':False,'author_game_acceptance':'pending','created_epoch':time.time()}
     assert sha(game/dependency['installedRelativePath']).upper()==dependency['installedSha256'],'Dependency changed during build'
     plan['dependency_currency']=dependency
+    deps.pinned(game,dependency_inventory);plan['dependency_inventory']=dependency_inventory
     plan['dependency_checker']=str(delta/'tools/dependencies/check_script_extender.ps1')
     plan['dependency_checker_sha256']=sha(Path(plan['dependency_checker']))
     (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n');print(json.dumps({k:plan[k] for k in ('source_commit','baseline_version','version','dll_sha256')}))
