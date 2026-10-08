@@ -1,0 +1,16 @@
+{
+  "body_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+  "approved_donor_sha256": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+  "actual_native_samples": 181,
+  "copied_bones": 21,
+  "max_local_rotation_difference_deg": 0.03956468205889273,
+  "max_local_translation_difference_m": 0.0,
+  "worst_rotation": {
+    "bone": "spine_02",
+    "candidate_frame": 90.5,
+    "donor_frame": 30.5
+  },
+  "excluded": "Original Icon fingers and occupied left-arm fit; these receive separate preservation/equipped audit.",
+  "scale_policy": "Restore fixed native scales; original donor .0253% numeric scale-key drift measured separately.",
+  "limits": "Original source local pose fidelity, not clinical joint/impact force validation or game acceptance."
+}

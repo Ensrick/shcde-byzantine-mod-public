@@ -1,0 +1,134 @@
+{
+  "state": "PROPOSED_3D",
+  "author_request": "I want to see if you can use the Varangian's sword swing",
+  "author_review": "pending",
+  "exported": false,
+  "installed": false,
+  "candidate_file": "D:\\CodexArtReviews\\icon_bearer_varangian_cut_r6\\icon_bearer_varangian_cut_r6_LOCAL.blend",
+  "candidate_sha256": "53f4c403ce2132994870515b8b3a88d2834b3b54abc39d72de5fef5e08b15780",
+  "action": "IB_Varangian_Cut_R4_Horizontal_Drive",
+  "appearance_source": {
+    "file": "icon_bearer_cape_r85w_LOCAL.blend",
+    "sha256": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53"
+  },
+  "donor": {
+    "body_file": "art/varangian/review/sword_body_drive_r7/Varangian_Sword_Horizontal_Drive_R7_body.blend",
+    "body_sha256": "7bf91516c9bc5af71e849107341d95d682ecf7658faa89a45d592b632495ddb9",
+    "approved_complete_file": "art/varangian/review/sword_body_drive_r7/Varangian_Sword_Horizontal_Drive_R7.blend",
+    "approved_complete_sha256": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+    "action": "Varangian_Horizontal_Body_Drive_R7",
+    "author_words": "Excellent! Next?",
+    "native_frames": [
+      25,
+      70
+    ]
+  },
+  "body_checkpoint": {
+    "file": "D:/CodexArtReviews/icon_bearer_varangian_cut_r4/icon_bearer_varangian_cut_r4_BODY_ONLY.blend",
+    "sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de"
+  },
+  "frames": {
+    "fps": 30,
+    "body": [
+      85,
+      130
+    ],
+    "body_active_end": 121.66666666666666,
+    "cloth_simulation": [
+      1,
+      190
+    ],
+    "review": [
+      85,
+      160
+    ],
+    "phases": {
+      "preparation": [
+        85,
+        101.47424265979264
+      ],
+      "delivery": [
+        101.47424265979264,
+        105.74708892950251
+      ],
+      "follow_through": [
+        105.74708892950251,
+        107.11280387118028
+      ],
+      "recovery": [
+        107.11280387118028,
+        121.66666666666666
+      ]
+    }
+  },
+  "native_cloth_receipt": "receipt.json",
+  "equipped_audit": "audit.json",
+  "exact_donor_fidelity": "fidelity.json",
+  "blade_orientation_measurement": "blade_checks.json",
+  "render_receipt": "render_receipt.json",
+  "review_media": "media/media_receipt.json",
+  "preservation": "Original rest rig, 32 mesh positions, native fingers and palm mounts checked. Complete donor body/right-arm replay; native segment scales normalized; occupied left carrying arm adapted as a coupled native chain. Prior approved Icon actions and installed cheer/runtime untouched.",
+  "open_items": [
+    "Author review of the adapted complete action.",
+    "Residual sampled cape/body/sleeve/scabbard triangle contacts; do not claim all garment clearance.",
+    "Own blade grip is retained: mean/max blade-plane delivery deviation 12.88/17.01 degrees, not identical donor weapon fitting.",
+    "Native cloth is not certified for repeated runtime joins; choose/export final active timing only after approval.",
+    "No new sprite export, native attack cadence/joins, installation or live acceptance."
+  ],
+  "audit_summary": {
+    "actual_contact_frames": 76,
+    "quarter_frame_motion_samples": 301,
+    "finger_basis_max_error": 1.1920928955078125e-07,
+    "palm_mount_max_error": 5.206093192100525e-07,
+    "limb_length_max_error_m": 2.340442426529421e-07,
+    "bind_rest_max_error": 0.0,
+    "protected_geometry_count": 32,
+    "max_quarter_frame_rotation": {
+      "degrees": 18.707489729787692,
+      "bone": "index_01_r",
+      "frame": 105.75
+    },
+    "entry_recovery_basis_error": 2.384185791015625e-07,
+    "blade_contacts_max": {
+      "Male_Peasant_Body": 0,
+      "IB_Varangian_Lamellar_Torso": 0,
+      "Male_Peasant_Arms": 0,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 0,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    },
+    "standard_min_z_m": 0.03484136611223221,
+    "blade_cloth_max": {
+      "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+      "IB_Varangian_Cut_R4_Cape_Display": 0,
+      "IB_Varangian_Cut_R4_IB_Banner": 0,
+      "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+    },
+    "cloth_helmet_max": {
+      "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+      "IB_Varangian_Cut_R4_Cape_Display": 0,
+      "IB_Varangian_Cut_R4_IB_Banner": 0,
+      "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+    },
+    "cape_body_max": {
+      "Male_Peasant_Body": 84,
+      "IB_Varangian_Lamellar_Torso": 182,
+      "Male_Peasant_Arms": 29,
+      "Byzantine_Padded_Sleeve_L": 0,
+      "Byzantine_Padded_Sleeve_R": 30,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "IB_Scabbard": 42,
+      "IB_Scabbard_Belt_Hanger": 0,
+      "IB_Helmet10_shell": 0,
+      "IB_Helmet10_plume": 0,
+      "IB_Icon_Standard": 0
+    }
+  }
+}

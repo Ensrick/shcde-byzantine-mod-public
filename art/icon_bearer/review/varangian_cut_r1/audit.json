@@ -1,0 +1,3410 @@
+{
+ "scene_sha256": "53f4c403ce2132994870515b8b3a88d2834b3b54abc39d72de5fef5e08b15780",
+ "body_sha256": "3d1a3636d7c65a558505535a50d8b300a2e535f23f12b64dc7d2f39bb69b54de",
+ "summary": {
+  "actual_contact_frames": 76,
+  "quarter_frame_motion_samples": 301,
+  "finger_basis_max_error": 1.1920928955078125e-07,
+  "palm_mount_max_error": 5.206093192100525e-07,
+  "limb_length_max_error_m": 2.340442426529421e-07,
+  "bind_rest_max_error": 0.0,
+  "protected_geometry_count": 32,
+  "max_quarter_frame_rotation": {
+   "degrees": 18.707489729787692,
+   "bone": "index_01_r",
+   "frame": 105.75
+  },
+  "entry_recovery_basis_error": 2.384185791015625e-07,
+  "blade_contacts_max": {
+   "Male_Peasant_Body": 0,
+   "IB_Varangian_Lamellar_Torso": 0,
+   "Male_Peasant_Arms": 0,
+   "Byzantine_Padded_Sleeve_L": 0,
+   "Byzantine_Padded_Sleeve_R": 0,
+   "Male_Peasant_Legs": 0,
+   "Male_Peasant_Feet": 0,
+   "IB_Scabbard": 0,
+   "IB_Scabbard_Belt_Hanger": 0,
+   "IB_Helmet10_shell": 0,
+   "IB_Helmet10_plume": 0,
+   "IB_Icon_Standard": 0
+  },
+  "standard_min_z_m": 0.03484136611223221,
+  "blade_cloth_max": {
+   "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+   "IB_Varangian_Cut_R4_Cape_Display": 0,
+   "IB_Varangian_Cut_R4_IB_Banner": 0,
+   "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+  },
+  "cloth_helmet_max": {
+   "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+   "IB_Varangian_Cut_R4_Cape_Display": 0,
+   "IB_Varangian_Cut_R4_IB_Banner": 0,
+   "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+  },
+  "cape_body_max": {
+   "Male_Peasant_Body": 84,
+   "IB_Varangian_Lamellar_Torso": 182,
+   "Male_Peasant_Arms": 29,
+   "Byzantine_Padded_Sleeve_L": 0,
+   "Byzantine_Padded_Sleeve_R": 30,
+   "Male_Peasant_Legs": 0,
+   "Male_Peasant_Feet": 0,
+   "IB_Scabbard": 42,
+   "IB_Scabbard_Belt_Hanger": 0,
+   "IB_Helmet10_shell": 0,
+   "IB_Helmet10_plume": 0,
+   "IB_Icon_Standard": 0
+  }
+ },
+ "rows": [
+  {
+   "frame": 85.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032268524169922,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 86.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.16450203955173492,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 87.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.1957128643989563,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 88.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.1953413039445877,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 89.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.19543349742889404,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 90.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.20014125108718872,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 91.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.21925973892211914,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 92.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.2618494927883148,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 93.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.32177844643592834,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 94.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.37478628754615784,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 95.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.40531983971595764,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 96.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.4223920702934265,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 97.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.4267977178096771,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 98.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.40129339694976807,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 99.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.3035493493080139,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 100.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.11243230849504471,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 22,
+    "IB_Varangian_Lamellar_Torso": 182,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 30,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 101.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.03484136611223221,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 23,
+    "IB_Varangian_Lamellar_Torso": 178,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 102.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.04326532781124115,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 6,
+    "IB_Varangian_Lamellar_Torso": 155,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 103.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.10703757405281067,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 118,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 104.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.18794284760951996,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 105,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 105.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.24351413547992706,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 105,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 106.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.25684604048728943,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 120,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 107.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.240916445851326,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 32,
+    "IB_Varangian_Lamellar_Torso": 112,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 108.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.21705223619937897,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 20,
+    "IB_Varangian_Lamellar_Torso": 70,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 109.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.17661158740520477,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 76,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 110.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14745570719242096,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 76,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 111.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14245344698429108,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 76,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 112.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.15580978989601135,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 100,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 113.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.16640625894069672,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 89,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 114.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.1709485948085785,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 87,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 115.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.18047718703746796,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 74,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 116.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.1861082911491394,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 63,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 117.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.18937118351459503,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 65,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 118.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.19224236905574799,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 62,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 119.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.19432900846004486,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 66,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 120.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.17776809632778168,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 20,
+    "IB_Varangian_Lamellar_Torso": 72,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 121.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14659464359283447,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 40,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 2,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 42,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 122.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032196998596191,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 44,
+    "IB_Varangian_Lamellar_Torso": 76,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 123.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032208919525146,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 62,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 16,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 124.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032208919525146,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 66,
+    "IB_Varangian_Lamellar_Torso": 62,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 125.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032231271266937,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 84,
+    "IB_Varangian_Lamellar_Torso": 65,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 126.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 52,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 127.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 62,
+    "IB_Varangian_Lamellar_Torso": 62,
+    "Male_Peasant_Arms": 4,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 128.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 71,
+    "IB_Varangian_Lamellar_Torso": 58,
+    "Male_Peasant_Arms": 10,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 129.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 82,
+    "IB_Varangian_Lamellar_Torso": 64,
+    "Male_Peasant_Arms": 17,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 130.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 80,
+    "IB_Varangian_Lamellar_Torso": 65,
+    "Male_Peasant_Arms": 18,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 131.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 77,
+    "IB_Varangian_Lamellar_Torso": 54,
+    "Male_Peasant_Arms": 23,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 132.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 73,
+    "IB_Varangian_Lamellar_Torso": 62,
+    "Male_Peasant_Arms": 22,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 133.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 73,
+    "IB_Varangian_Lamellar_Torso": 62,
+    "Male_Peasant_Arms": 22,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 134.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 62,
+    "IB_Varangian_Lamellar_Torso": 64,
+    "Male_Peasant_Arms": 29,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 135.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 68,
+    "IB_Varangian_Lamellar_Torso": 64,
+    "Male_Peasant_Arms": 28,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 136.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 64,
+    "IB_Varangian_Lamellar_Torso": 73,
+    "Male_Peasant_Arms": 25,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 137.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 57,
+    "IB_Varangian_Lamellar_Torso": 74,
+    "Male_Peasant_Arms": 27,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 138.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 62,
+    "IB_Varangian_Lamellar_Torso": 75,
+    "Male_Peasant_Arms": 26,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 139.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 62,
+    "IB_Varangian_Lamellar_Torso": 69,
+    "Male_Peasant_Arms": 28,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 140.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 58,
+    "IB_Varangian_Lamellar_Torso": 63,
+    "Male_Peasant_Arms": 24,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 141.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 60,
+    "IB_Varangian_Lamellar_Torso": 67,
+    "Male_Peasant_Arms": 24,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 142.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 52,
+    "IB_Varangian_Lamellar_Torso": 66,
+    "Male_Peasant_Arms": 20,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 143.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 54,
+    "IB_Varangian_Lamellar_Torso": 75,
+    "Male_Peasant_Arms": 18,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 144.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 56,
+    "IB_Varangian_Lamellar_Torso": 63,
+    "Male_Peasant_Arms": 24,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 145.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032195508480072,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 56,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 22,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 146.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032195508480072,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 57,
+    "IB_Varangian_Lamellar_Torso": 71,
+    "Male_Peasant_Arms": 24,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 147.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032195508480072,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 56,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 24,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 148.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 58,
+    "IB_Varangian_Lamellar_Torso": 64,
+    "Male_Peasant_Arms": 26,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 149.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 56,
+    "IB_Varangian_Lamellar_Torso": 61,
+    "Male_Peasant_Arms": 24,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 150.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 55,
+    "IB_Varangian_Lamellar_Torso": 60,
+    "Male_Peasant_Arms": 23,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 151.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 54,
+    "IB_Varangian_Lamellar_Torso": 69,
+    "Male_Peasant_Arms": 22,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 152.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 58,
+    "IB_Varangian_Lamellar_Torso": 71,
+    "Male_Peasant_Arms": 21,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 153.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 58,
+    "IB_Varangian_Lamellar_Torso": 62,
+    "Male_Peasant_Arms": 22,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 154.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032207429409027,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 52,
+    "IB_Varangian_Lamellar_Torso": 87,
+    "Male_Peasant_Arms": 20,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 155.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032219350337982,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 52,
+    "IB_Varangian_Lamellar_Torso": 79,
+    "Male_Peasant_Arms": 20,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 156.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032231271266937,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 69,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 25,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 157.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032231271266937,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 57,
+    "IB_Varangian_Lamellar_Torso": 68,
+    "Male_Peasant_Arms": 20,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 158.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032231271266937,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 71,
+    "IB_Varangian_Lamellar_Torso": 71,
+    "Male_Peasant_Arms": 18,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 159.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032231271266937,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 55,
+    "IB_Varangian_Lamellar_Torso": 71,
+    "Male_Peasant_Arms": 19,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  },
+  {
+   "frame": 160.0,
+   "blade": {
+    "Male_Peasant_Body": 0,
+    "IB_Varangian_Lamellar_Torso": 0,
+    "Male_Peasant_Arms": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   },
+   "standard_min_z_m": 0.14032231271266937,
+   "blade_cloth": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cloth_head": {
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Right": 0,
+    "IB_Varangian_Cut_R4_Cape_Display": 0,
+    "IB_Varangian_Cut_R4_IB_Banner": 0,
+    "IB_Varangian_Cut_R4_IB_Standard_Side_Cloth_Left": 0
+   },
+   "cape_body": {
+    "Male_Peasant_Body": 54,
+    "IB_Varangian_Lamellar_Torso": 66,
+    "Male_Peasant_Arms": 20,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Male_Peasant_Legs": 0,
+    "Male_Peasant_Feet": 0,
+    "IB_Scabbard": 0,
+    "IB_Scabbard_Belt_Hanger": 0,
+    "IB_Helmet10_shell": 0,
+    "IB_Helmet10_plume": 0,
+    "IB_Icon_Standard": 0
+   }
+  }
+ ],
+ "limits": [
+  "Integer equipped surface samples, quarter-frame native bases; not continuous collision, containment or clinical human limits.",
+  "No sprite/runtime/live test; author verdict pending."
+ ]
+}
