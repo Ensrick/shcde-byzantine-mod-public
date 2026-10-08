@@ -27,8 +27,10 @@ bool FieldAllowed(FieldDefinition f)=>(f.DeclaringType.FullName=="ByzantineUnits
 bool MethodAllowed(MethodDefinition m)=>(m.DeclaringType.FullName=="ByzantineUnits.UnitVariant"&&m.Name=="get_MaxArtSlot")||
     (m.DeclaringType.FullName=="ByzantineUnits.UnitSprites"&&(m.Name=="RemapChanged"||m.Name=="SetBodySpriteHook"))||
     (m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement"&&m.Name=="SentinelAimBand");
+bool EpochCall(MethodDefinition m,Mono.Cecil.Cil.Instruction i)=>m.DeclaringType.FullName=="ByzantineUnits.UnitPlacement" &&
+    i.OpCode.Code==Mono.Cecil.Cil.Code.Call && i.Operand?.ToString().Contains("SentinelRangedAnimation::ResetSession")==true;
 string Method(MethodDefinition m)=>m.Attributes+"|"+m.ImplAttributes+"|"+(!m.HasBody?"no-body":m.Body.InitLocals+"|"+
- string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+string.Join("\n",m.Body.Instructions.Select(i=>i.OpCode.Code+":"+Norm(i.Operand)))+"|"+
+ string.Join(",",m.Body.Variables.Select(v=>v.VariableType.FullName))+"|"+string.Join("\n",m.Body.Instructions.Where(i=>!EpochCall(m,i)).Select(i=>i.OpCode.Code+":"+Norm(i.Operand)))+"|"+
  string.Join("\n",m.Body.ExceptionHandlers.Select(e=>e.HandlerType+":"+e.CatchType+":"+e.TryStart?.Offset+":"+e.TryEnd?.Offset+":"+e.HandlerStart?.Offset+":"+e.HandlerEnd?.Offset+":"+e.FilterStart?.Offset)));
 string Attr(CustomAttribute a)=>a.AttributeType.FullName+":"+string.Join(",",a.ConstructorArguments.Select(v=>Norm(v.Value)));
 string Layout(TypeDefinition t)=>t.Attributes+"|"+t.BaseType+"|"+t.PackingSize+"|"+t.ClassSize+"|"+string.Join(",",t.Interfaces.Select(i=>i.InterfaceType.FullName))+"|"+
@@ -48,6 +50,9 @@ foreach(var pair in bt){
 Require(before.AssemblyReferences.Select(r=>r.FullName).Order().SequenceEqual(after.AssemblyReferences.Select(r=>r.FullName).Order()),"Assembly references changed");
 Require(after.Assembly.Name.Version==Version.Parse(newVersion+".0"),"Wrong version");
 var sprites=at["ByzantineUnits.UnitSprites"];
+var epochs=at["ByzantineUnits.UnitPlacement"].Methods.Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>EpochCall(m,i))).ToArray();
+Require(epochs.Length==3&&epochs.All(m=>m.Body.Instructions.Count(i=>EpochCall(m,i))==1),"Load/unload/disposal epoch reset count");
+Require(epochs.Any(m=>m.Name=="Dispose")&&epochs.Any(m=>m.Body.Instructions.Any(i=>i.Operand?.ToString().Contains("UnitIdentities::Load")==true))&&epochs.Any(m=>m.Body.Instructions.Any(i=>i.Operand?.ToString().Contains("UnitIdentities::Clear")==true)),"Native persistence lifecycle reset absent");
 foreach(var name in new[]{"RemapChanged","SetBodySpriteHook"}){
     var m=sprites.Methods.Single(m=>m.Name==name);
     Require(m.Body.Instructions.Count(i=>i.Operand?.ToString().Contains("SentinelRangedAnimation::ArtSlot")==true)==1,"Production route absent "+name);
@@ -63,6 +68,7 @@ File.WriteAllText(Path.Combine(root,"baseline_red.json"),JsonSerializer.Serializ
 // Invoke the real compiled plugin helper, never a copied selector implementation.
 var assembly=Assembly.LoadFrom(Path.GetFullPath(args[1]));var type=assembly.GetType("ByzantineUnits.SentinelRangedAnimation",true);
 var stateType=type.GetNestedType("State");var method=type.GetMethod("ArtSlot");var slots=assembly.GetType("ByzantineUnits.SentinelSlots",true);var pattern=slots.GetMethod("Pattern");
+var resetSession=type.GetMethod("ResetSession");
 var diagnostic=type.GetMethod("DiagnosticKey");var diagnosticKeys=new HashSet<string>();
 foreach(int slot in new[]{0,1895,28672,43008,49152,99327})foreach(int owner in new[]{4,5,6,8,11,106})foreach(bool ready in new[]{false,true}){
     string key=(string)diagnostic.Invoke(null,new object[]{slot,owner,ready});
@@ -106,6 +112,9 @@ for(int bank=0;bank<7;bank++)for(int height=0;height<3;height++)for(int facing=0
         Require(result==49664+bank*8192+(p%320/5)*8+facing,"Original eight-second idle pacing/facing");
     }
     state=New();Call(ref state,200,global,4,256+facing,facing,band);
+    resetSession.Invoke(null,null);
+    Require(Call(ref state,201,global,11,688,facing,band)==49664+bank*8192+facing,"Same-ID monotonic-tick load kept ready");
+    state=New();Call(ref state,200,global,4,256+facing,facing,band);
     Require(Call(ref state,201,global,3,0,facing,band)==-42,"Walking swallowed");
     Require(Call(ref state,202,global,11,688,facing,band)==49664+bank*8192+facing,"Ready leaked after movement");
     foreach(var exit in new[]{(106,792),(21,640),(7,688),(4,999)}){
@@ -122,5 +131,5 @@ for(int bank=0;bank<7;bank++)for(int height=0;height<3;height++)for(int facing=0
 }
 var options=new JsonSerializerOptions{WriteIndented=true};
 File.WriteAllText(Path.Combine(root,"playback_trace.json"),JsonSerializer.Serialize(trace,options));
-File.WriteAllText(Path.Combine(root,"checks.json"),JsonSerializer.Serialize(new{baselineSha256=Sha(args[0]),candidateSha256=Sha(args[1]),version=newVersion,compiled_preserved_methods=preserved,compiled_preserved_types=bt.Count,selector_calls=checks,patterns=7,heights=3,facings=8,shots_each=2,release_event_update=45,idle_loop_updates=320,production_entrypoints_checked=true,exact_target_reader_no_native_writes=true,live_Unity_execution=false,self_audit="Sol",author_acceptance="pending"},options));
+File.WriteAllText(Path.Combine(root,"checks.json"),JsonSerializer.Serialize(new{baselineSha256=Sha(args[0]),candidateSha256=Sha(args[1]),version=newVersion,compiled_preserved_methods=preserved,unchanged_methods=preserved-3,managed_epoch_resets=3,compiled_preserved_types=bt.Count,selector_calls=checks,diagnostic_keys=7,patterns=7,heights=3,facings=8,shots_each=2,release_event_update=45,idle_loop_updates=320,production_entrypoints_checked=true,exact_target_reader_no_native_writes=true,live_Unity_execution=false,self_audit="Sol",author_acceptance="pending"},options));
 Console.WriteLine($"PASS R77 actual compiled selector: {checks} calls, all banks/heights/facings, two shots and lifecycle; {preserved} unrelated methods preserved.");

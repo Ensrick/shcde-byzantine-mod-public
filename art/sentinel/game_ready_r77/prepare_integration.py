@@ -68,6 +68,18 @@ def main():
     # changed compiler-generated static/save callback names in earlier candidates;
     # this leaves all unrelated method identities and bodies byte-equivalent.
     text=text[:start]+reader+text[end:]
+    # No Unity object access from the native unload callback. A managed atomic
+    # epoch invalidates only Sentinel cosmetic state on its next paint, even
+    # when a pooled renderer/global ID survives or is restored unchanged.
+    needle='''                    Interlocked.Increment(ref revision);
+                },
+                () =>'''
+    text=once(text,needle,'''                    Interlocked.Increment(ref revision);
+                    SentinelRangedAnimation.ResetSession();
+                },
+                () =>''')
+    text=once(text,'                    armed = null;','                    armed = null;\n                    SentinelRangedAnimation.ResetSession();')
+    text=once(text,'            UnitSprites.ReleaseGhost();','            UnitSprites.ReleaseGhost();\n            SentinelRangedAnimation.ResetSession();')
     p.write_text(text,encoding='utf-8')
     shutil.copy2(HERE/'SentinelRangedAnimation.cs',src/'SentinelRangedAnimation.cs')
     # Approved R72 private melee source, not any concurrent shared working edit.

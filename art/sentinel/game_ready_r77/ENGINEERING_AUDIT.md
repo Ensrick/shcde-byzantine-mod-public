@@ -11,8 +11,13 @@ Production path: the original SetBodySprite hook is forwarded once, then the
 existing exact live tag is read. SentinelSlots and the approved R72 melee route
 remain; R77 adds only a managed art selector. The existing held-image refresh
 calls the same selector, so unchanged native images do not stop its clock or
-lose facing. Binding state is private to the renderer/live global identity;
-load/disposal clears bindings. Ghosts bypass live state; cheers reset it.
+lose facing. Binding state is private to the renderer/live global identity.
+The native identity load/unload callbacks and placement disposal advance a new
+managed atomic Sentinel epoch; the next paint resets cosmetic state even if
+the renderer, global ID and monotonic tick survive unchanged. This does not
+touch Unity objects off-thread or change save bytes. The compiled comparison
+permits only those three appended ResetSession calls and compares each callback's
+original instructions/locals/handlers unchanged. Ghosts bypass live state; cheers reset it.
 Unchanged non-Sentinel branches and their compiled methods must compare equal.
 
 The original locked SentinelAimBand target reader now also reports whether its

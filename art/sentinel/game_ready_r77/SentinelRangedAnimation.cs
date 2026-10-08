@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 
 namespace ByzantineUnits
 {
@@ -13,12 +14,14 @@ namespace ByzantineUnits
         public const int MaxSlot = RelaxedIdleFirst + IdlePhases * 8 - 1 + 6 * PatternStride;
         private static readonly int[] DrawStarts = {0,12,21,27,33,39,45,51};
         private static readonly int[] ReleaseStarts = {0,3,9,18,30,45,48,51};
+        private static long sessionEpoch;
+        public static void ResetSession() { Interlocked.Increment(ref sessionEpoch); }
 
         public struct State
         {
             internal bool Initialized, Ready, Idling;
             internal int Global, Owner, Phase, IdleOwner, Height;
-            internal long Started, LastTick, IdleStarted;
+            internal long Started, LastTick, IdleStarted, SessionEpoch;
         }
 
         private static bool Complete(int first, Func<int,bool> has)
@@ -46,8 +49,9 @@ namespace ByzantineUnits
             if (hasFrame == null) throw new ArgumentNullException(nameof(hasFrame));
             if (global <= 0 || tick < 0 || facing < 0 || facing > 7)
             { state=default; return fallback; }
-            if (state.Global != global || tick < state.LastTick)
-                state=new State {Global=global};
+            long epoch=Interlocked.Read(ref sessionEpoch);
+            if (state.Global != global || tick < state.LastTick || state.SessionEpoch!=epoch)
+                state=new State {Global=global,SessionEpoch=epoch};
             state.LastTick=tick;
             int bank=SentinelSlots.Pattern(global)*PatternStride;
             if ((owner==8 || owner==11) && nativeSlot>=688 && nativeSlot<=718)
