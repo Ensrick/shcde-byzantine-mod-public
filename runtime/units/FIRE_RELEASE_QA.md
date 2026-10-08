@@ -32,10 +32,13 @@ from an unintended regression.
   startup/behavior checks. Until the missing composition gates are implemented,
   record the correction as PROPOSED, not ready for another author test.
 
-These are mandatory review gates, not a claim that the existing build script or
-installer has already implemented all of them. That remaining pipeline work is
-tracked in U-FIR-02/F-07. The current .55 guard reproducer is a failure reproducer,
-not a corrected startup pass.
+The F-07 planner correction implements these pipeline gates in the scoped
+candidate build and guarded installer; see
+[FIRE_PLANNER_REPAIR_2026-10-08.md](FIRE_PLANNER_REPAIR_2026-10-08.md) for the actual
+production fixture and its synthetic boundaries. Require a fresh exact-candidate
+receipt, independent review and current dependency inputs on every promotion.
+The historical .55/.57 guard reproducers remain failure evidence. Passing offline
+checks does not establish corrected gameplay or close U-FIR-02/F-07.
 
 ## After installation and the author's launch
 

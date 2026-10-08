@@ -32,8 +32,6 @@ namespace ByzantineUnits
         private delegate int RangeDelegate(IntPtr manager, int source, int target);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         private delegate int SearchDelegate(IntPtr manager, int source);
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        private delegate int PlanDelegate(IntPtr manager, int source, int x, int y, int flags);
         private readonly UnitPlacement placement;
         private readonly ManualLogSource log;
         private readonly IntPtr manager;
@@ -45,7 +43,7 @@ namespace ByzantineUnits
         private readonly RangeDelegate rangeCallback;
         private readonly SearchDelegate acquireCallback;
         private readonly ContextHookDelegate readyCallback;
-        private readonly PlanDelegate planMove;
+        private readonly FireSiphonerPlanner planner;
         private readonly System.Collections.Generic.Dictionary<int,long> lastPlan = new System.Collections.Generic.Dictionary<int,long>();
         private int approachNotes;
         private readonly ScanRegion region;
@@ -62,19 +60,26 @@ namespace ByzantineUnits
             NativeGuard.RequireImageBytes(image, SearchEntryRva, 64, SearchEntrySha256, "native ordered target search");
             NativeGuard.RequireImageBytes(image, PlanRva, 64, PlanSha256, "native path request");
             NativeGuard.RequireImageBytes(image, ReadyRangeRva, 32, ReadySha256, "native attack-ready range comparison");
+            RequireUnchanged(imageBase,image,RangeRva);
             RequireUnchanged(imageBase,image,SearchEntryRva);
             RequireUnchanged(imageBase,image,ReadyRangeRva);
-            RequireUnchanged(imageBase,image,PlanRva);
+            // The planner is callable through the SE's named wrapper. It is
+            // not our patch site: requiring pristine live bytes here rejects
+            // the SE's own required move-order detour before combat can start.
+            planner = new FireSiphonerPlanner(log, manager);
             if (Marshal.SizeOf<GameUnit>() != 0x490 ||
                 Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AIState)).ToInt32() != 0x2bc ||
                 Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_LastIssuedTribeCommand)).ToInt32() != 0x398 ||
                 Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitId)).ToInt32() != 0x39a ||
-                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitGlobalId)).ToInt32() != 0x39c)
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_AI_ContextTargetUnitGlobalId)).ToInt32() != 0x39c ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_TargetTilePositionX2)).ToInt32() != 0xe8 ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_TargetTilePositionY2)).ToInt32() != 0xea ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_PathPlanStateBitFlags)).ToInt32() != 0xf2 ||
+                Marshal.OffsetOf<GameUnit>(nameof(GameUnit.r_PathPlanLength)).ToInt32() != 0xf8)
                 throw new InvalidOperationException("Fire Siphoner native pursuit unit layout differs.");
             var live = new byte[SearchBytes.Length]; Marshal.Copy(IntPtr.Add(imageBase, SearchSiteRva), live, 0, live.Length);
             if (!live.SequenceEqual(SearchBytes)) throw new InvalidOperationException("Fire Siphoner range site already changed; refusing overlapping patch.");
             searchCallback = OnSearch; rangeCallback = InRange; acquireCallback = Acquire; readyCallback = OnReadyRange;
-            planMove = Marshal.GetDelegateForFunctionPointer<PlanDelegate>(IntPtr.Add(imageBase,PlanRva));
             region = ScanRegion.FromModule(imageBase, "CrusaderDE.dll (Fire Siphoner exact range)");
             transaction = new HookTransaction(region, null, new HookTransactionOptions
             {
@@ -138,7 +143,7 @@ namespace ByzantineUnits
                     a->r_AI_LastIssuedTribeCommand == 4 && a->r_AI_ContextTargetUnitId > 0 &&
                     GameUnitManagerAPI.Instance.TryGetUnitById(a->r_AI_ContextTargetUnitId,out GameUnit* b) && b != null &&
                     FireStreamRule.CanPursue(a->r_AI_LastIssuedTribeCommand,b->r_GlobalId,a->r_AI_ContextTargetUnitGlobalId,
-                        b->r_AliveState == AliveState.IsAlive,a->r_ControllableForPlayerId == b->r_ControllableForPlayerId) &&
+                        b->r_AliveState == AliveState.IsAlive,(byte)a->r_ControllableForPlayerId == (byte)b->r_ControllableForPlayerId) &&
                     FireStreamRule.PursuitPoint(a->r_CurrentWorldPositionX,a->r_CurrentWorldPositionY,
                         b->r_CurrentWorldPositionX,b->r_CurrentWorldPositionY,out int x,out int y))
                 {
@@ -147,17 +152,42 @@ namespace ByzantineUnits
                     if (lastPlan.TryGetValue(global,out long last) && tick >= last && tick-last < 40) return 0;
                     if (lastPlan.Count >= 64 && !lastPlan.ContainsKey(global)) lastPlan.Clear();
                     lastPlan[global] = tick;
-                    int planned = planMove(manager,source,x,y,0);
-                    if (planned > 0) a->r_AIState = 101;
+                    int targetId = a->r_AI_ContextTargetUnitId, originalState = (int)a->r_AIState;
+                    uint targetGlobal = b->r_GlobalId;
+                    byte owner = (byte)a->r_ControllableForPlayerId, targetOwner = (byte)b->r_ControllableForPlayerId;
+                    long planned;
+                    bool requestedRoute;
+                    try { planned = planner.Plan(source,x,y,0,out requestedRoute); }
+                    catch (Exception ex) { Warn(ex); return 0; }
+                    // SE callbacks may redirect a path, cancel the order, or
+                    // recycle either ID. Reread both units after the wrapper;
+                    // never force the original record into moving from an
+                    // unrelated request or a subscriber's positive result.
+                    GameUnit* live = null, target = null;
+                    bool accepted = planned > 0 && requestedRoute && ExactSource(source) &&
+                        placement.IsLiveFireSiphoner(source,global,out _) &&
+                        GameUnitManagerAPI.Instance.TryGetUnitById(source,out live) && live != null &&
+                        live->r_GlobalId == (uint)global && (byte)live->r_ControllableForPlayerId == owner &&
+                        ((int)live->r_AIState == originalState || live->r_AIState == 101) &&
+                        live->r_AI_LastIssuedTribeCommand == 4 && live->r_AI_ContextTargetUnitId == targetId &&
+                        live->r_AI_ContextTargetUnitGlobalId == targetGlobal &&
+                        GameUnitManagerAPI.Instance.TryGetUnitById(targetId,out target) && target != null &&
+                        target->r_GlobalId == targetGlobal && target->r_AliveState == AliveState.IsAlive &&
+                        (byte)target->r_ControllableForPlayerId == targetOwner && targetOwner != owner &&
+                        live->r_TargetTilePositionX2 == x && live->r_TargetTilePositionY2 == y &&
+                        (live->r_PathPlanStateBitFlags & 2) != 0 && live->r_PathPlanLength > 0;
+                    if (accepted) live->r_AIState = 101;
                     if (approachNotes < 12)
                     {
                         approachNotes++;
-                        log.LogInfo("fire_approach source_global=" + global + " target_global=" + b->r_GlobalId +
-                            " destination=" + x + "," + y + " native_plan=" + planned + " command_preserved=" + a->r_AI_LastIssuedTribeCommand);
+                        log.LogInfo((accepted ? "fire_approach" : "fire_approach_refused") +
+                            " source_global=" + global + " target_global=" + targetGlobal +
+                            " destination=" + x + "," + y + " native_plan=" + planned +
+                            " requested_route=" + (requestedRoute ? 1 : 0) + " command_preserved=" + (accepted ? 4 : 0));
                     }
                     // Existing native callers retain state101 before starting an
                     // attack. Do not replace the player's order with a Move order.
-                    return planned > 0 ? 1 : 0;
+                    return accepted ? 1 : 0;
                 }
             }
             catch (Exception ex) { Warn(ex); }

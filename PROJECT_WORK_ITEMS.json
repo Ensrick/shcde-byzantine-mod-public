@@ -811,12 +811,12 @@
         "runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md",
         "runtime/units/FIRE_ATTACK_REACH_2026-10-08.md",
         "docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md",
-        "runtime/units/FIRE_RELEASE_QA.md",
+        "runtime/units/FIRE_PLANNER_REPAIR_2026-10-08.md",
         "DEPENDENCY_MAINTENANCE.md",
         "runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json"
       ],
-      "current_parts": "Current ByzantineUnits0.1.57 and SE2.14 bind after Claude ABI repair (23 assemblies,5 shared-site warnings). Fresh actual session858 still rejects SE-owned planner196280; core stream subscriptions/tick driver never register. Exact global24809 gets custom body/cosmetic flame while native grenades remain. Current failure reproduced from installed887916911C; two independent reviews agree. Gameplay correction unimplemented.",
-      "remaining": "F-07 remains open: implement named typed SE planner adapter with Int64 return and verified hook/forwarding contract, then complete production-startup/registered-interception/direct-contact tests. Retain exclusive-site guards; no blanket collision waiver. Only then deploy a scoped candidate under install lock/ABI gates and verify F-04/F-05/F-06 in game. See docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md.",
+      "current_parts": "F-07 correction implemented as scoped0.1.59 candidate, NOT INSTALLED. Actual .57 constructor RED; corrected real constructors/SE registered projectile/planner/ignition routes pass118 named offline cases on2.14.0 and staged2.14.1. Independent review corrected callback redirection/identity/capability hazards. Full diagnostic pipeline preserves821 methods/172 layouts,407 production checks,4542 geometry assertions and23 native cases. Installed .57 remains failed; no game writes.",
+      "remaining": "Finish committed export and exact-byte independent validation, obtain required author go for verified official SE2.14.1, reconcile Sentinel shared baseline, then guarded scoped install with lock/journal/ABI. Verify actual startup, stream suppression/contact/approach/cancellation and F-04/F-05/F-06/F-07 in game; all remain open. See runtime/units/FIRE_PLANNER_REPAIR_2026-10-08.md.",
       "items": [
         {
           "id": "U-FIR-01",
@@ -831,7 +831,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "CURRENT0.1.57 FAILED startup after ABI repair: log858\u2013862 rejects expected SE planner hook196280; ABI guard798 confirms all23 assemblies link. Installed887916911C matches receipt/frozen source; art/config/identity succeed, but projectile/tick subscriptions never register and native grenade releases2165/2170 remain. Five actual guard fixture cases reproduce cause; current session gate correctly FAILS. Prior F-07 was left unfixed; no gameplay change/deployment in this audit. Named public SE planner wrapper identified; complete activation/forwarding/suppression tests and implementation still required. docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md",
+          "evidence": "PROPOSED0.1.59 repair: typed SE Int64 planner, final event/request/identity/order/path/capability revalidation, exclusive-site guards retained. Actual .57 startup RED and candidate118 production composition cases GREEN;39 guarded installer fixtures pass. Only Range/Planner production delta; Combat/other units/Claude ABI fixes/audio/art preserved by compiled scope. Installed .57 is unchanged and fails startup; deployment/current-dependency approval and live contact/approach remain pending. runtime/units/FIRE_PLANNER_REPAIR_2026-10-08.md",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {

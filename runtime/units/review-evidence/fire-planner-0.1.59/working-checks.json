@@ -1,0 +1,555 @@
+{
+  "schema": "fire_planner_repair_working_review/1",
+  "state": "PROPOSED_NOT_INSTALLED",
+  "candidateVersion": "0.1.59",
+  "candidateSha256": "30706C14E1D8C352EDC951DCEA3B6CB5882A3B2A538EF18DA48612912DD057AE",
+  "workingCandidate": true,
+  "promotable": false,
+  "installedVersion": "0.1.57",
+  "installedSha256": "887916911C05929675F862448EAD6A949C80DBCEB742CB777193DE4FA6A9E8EC",
+  "scriptExtenderVersion": "2.14.0.0",
+  "scriptExtenderSha256": "EF943914B24CF1EEC313FF427E9F34F7CBE8711D1437BC106AB853E4638DEA9B",
+  "requiredChecks": [
+    {
+      "name": "scope",
+      "sha256": "5D14E23B46397FD13134BC95572B3EE19B9691F9D95FE75879EF8DFECF9676CC"
+    },
+    {
+      "name": "incident",
+      "sha256": "BDC3763D0B1B02B003F8DA0644708E2509A4AC835CAF5532C297032242B46105"
+    },
+    {
+      "name": "production",
+      "sha256": "ADD26C1448F154775FAE0D4304EBD0D0CE4BEF5E924B3986BBA711A5C8B8D5D1"
+    },
+    {
+      "name": "native-range",
+      "sha256": "F3265024A0FC4A668C9604F5337954D515443DB8CFAA61B4D646DECA00133AE0"
+    },
+    {
+      "name": "native-burn",
+      "sha256": "44713B6C8A0963E1C9125EEC26E30DDDB3A6FB7714EB7B183F76EFD5FFCEC718"
+    },
+    {
+      "name": "startup",
+      "sha256": "F8DD2C9AC0CE492452BCF1EDE06B2E2957D534775133526BD405751D3F80A143"
+    },
+    {
+      "name": "planner",
+      "sha256": "794251D4E9B2C77D164D50D0CBC8C51CCE48EAC8A979934ECE04E24834B4F22B"
+    },
+    {
+      "name": "candidate-abi",
+      "sha256": "362D33C4AA2F98ECC8271FF2DF0ECC9D45645EAA6170059C9CE37616978DFFC6"
+    }
+  ],
+  "startup": {
+    "passed": true,
+    "scenarios": [
+      {
+        "name": "startup/production_constructor_registers_tick_after_expected_se_planner_hook",
+        "passed": true
+      },
+      {
+        "name": "startup/production_constructor_registers_all_se_routes",
+        "passed": true
+      },
+      {
+        "name": "startup/registered_release_22_suppresses_and_creates_stream_and_visual_request",
+        "passed": true
+      },
+      {
+        "name": "startup/registered_release_24_suppresses_and_creates_stream_and_visual_request",
+        "passed": true
+      },
+      {
+        "name": "startup/duplicate_release_suppresses_without_extra_stream_or_visual",
+        "passed": true
+      },
+      {
+        "name": "startup/paused_SE_frame_does_not_emit_damage_or_advance_burst",
+        "passed": true
+      },
+      {
+        "name": "startup/post_phase_never_suppresses_native_route",
+        "passed": true
+      },
+      {
+        "name": "startup/unrelated_projectile_unchanged",
+        "passed": true
+      },
+      {
+        "name": "startup/untagged_stock_fire_thrower_unchanged",
+        "passed": true
+      },
+      {
+        "name": "startup/tagged_wrong_native_carrier_unchanged",
+        "passed": true
+      },
+      {
+        "name": "startup/dead_tagged_identity_unchanged",
+        "passed": true
+      },
+      {
+        "name": "startup/recycled_slot_does_not_inherit_tag",
+        "passed": true
+      },
+      {
+        "name": "startup/multiplayer_remains_native",
+        "passed": true
+      },
+      {
+        "name": "startup/inactive_identity_provider_remains_native",
+        "passed": true
+      },
+      {
+        "name": "startup/failed_visual_capture_never_suppresses_carrier",
+        "passed": true
+      },
+      {
+        "name": "startup/full_visual_queue_never_suppresses_new_stream",
+        "passed": true
+      },
+      {
+        "name": "startup/registered_release_fills_exact_bounded_stream_capacity",
+        "passed": true
+      },
+      {
+        "name": "startup/stream_capacity_preserves_new_carrier_attack",
+        "passed": true
+      },
+      {
+        "name": "startup/existing_stream_keeps_suppression_at_capacity",
+        "passed": true
+      },
+      {
+        "name": "startup/OnUnloadMap_blocks_release_and_clears_visual_queue",
+        "passed": true
+      },
+      {
+        "name": "startup/OnUnloadMap_tick_clears_streams_without_losing_driver",
+        "passed": true
+      },
+      {
+        "name": "startup/OnUnloadMap_resumes_registered_release_after_clear",
+        "passed": true
+      },
+      {
+        "name": "startup/OnLoadMap_blocks_release_and_clears_visual_queue",
+        "passed": true
+      },
+      {
+        "name": "startup/OnLoadMap_tick_clears_streams_without_losing_driver",
+        "passed": true
+      },
+      {
+        "name": "startup/OnLoadMap_resumes_registered_release_after_clear",
+        "passed": true
+      },
+      {
+        "name": "startup/OnLoadSave_blocks_release_and_clears_visual_queue",
+        "passed": true
+      },
+      {
+        "name": "startup/OnLoadSave_tick_clears_streams_without_losing_driver",
+        "passed": true
+      },
+      {
+        "name": "startup/OnLoadSave_resumes_registered_release_after_clear",
+        "passed": true
+      },
+      {
+        "name": "startup/OnStartMap_blocks_release_and_clears_visual_queue",
+        "passed": true
+      },
+      {
+        "name": "startup/OnStartMap_tick_clears_streams_without_losing_driver",
+        "passed": true
+      },
+      {
+        "name": "startup/OnStartMap_resumes_registered_release_after_clear",
+        "passed": true
+      },
+      {
+        "name": "startup/cancelled_source_state_removes_stream",
+        "passed": true
+      },
+      {
+        "name": "startup/actual_range_acquire_accepts_positive_int64_plan",
+        "passed": true
+      },
+      {
+        "name": "startup/actual_range_acquire_preserves_attack_order_and_target",
+        "passed": true
+      },
+      {
+        "name": "startup/actual_range_acquire_rejects_negative_int64_plan",
+        "passed": true
+      },
+      {
+        "name": "planner/missing named hook rejects initialization",
+        "passed": true
+      },
+      {
+        "name": "planner/detached named hook rejects initialization",
+        "passed": true
+      },
+      {
+        "name": "planner/zero expected manager rejected",
+        "passed": true
+      },
+      {
+        "name": "planner/different manager rejected",
+        "passed": true
+      },
+      {
+        "name": "planner/Int64 result preserves high bits",
+        "passed": true
+      },
+      {
+        "name": "planner/unchanged observed route authorizes identity recheck",
+        "passed": true
+      },
+      {
+        "name": "planner/actual adapter invokes SE Pre/Original/Post exactly once",
+        "passed": true
+      },
+      {
+        "name": "planner/native Original receives exact arguments",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre mutation preserves native result",
+        "passed": true
+      },
+      {
+        "name": "planner/redirected route does not authorize original-source state write",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre-mutated inputs reach native Original",
+        "passed": true
+      },
+      {
+        "name": "planner/SE Post event preserves its documented original-call inputs",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre skip preserves full signed Int64 result 1099511627783",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre skip never authorizes original-source state write 1099511627783",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre skip bypasses native Original and Post 1099511627783",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre skip preserves full signed Int64 result -9223372036854775808",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre skip never authorizes original-source state write -9223372036854775808",
+        "passed": true
+      },
+      {
+        "name": "planner/Pre skip bypasses native Original and Post -9223372036854775808",
+        "passed": true
+      },
+      {
+        "name": "planner/nested native requests still forward once per request",
+        "passed": true
+      },
+      {
+        "name": "planner/nested event ownership ambiguity never authorizes original-source state write",
+        "passed": true
+      },
+      {
+        "name": "planner/scoped observation disposes after nested request and later calls work",
+        "passed": true
+      },
+      {
+        "name": "planner/Post subscriber result returned without truncation",
+        "passed": true
+      },
+      {
+        "name": "planner/Post mutation does not duplicate native Original",
+        "passed": true
+      },
+      {
+        "name": "planner/hook withdrawal rejects later native call",
+        "passed": true
+      },
+      {
+        "name": "planner/hook withdrawal never calls native Original",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_redirected_unit_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_redirected_tile_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_changed_flags_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_positive_skip_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_cancelled_order_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_changed_target_order_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_changed_target_context_global_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_recycled_source_global_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_dead_source_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_changed_source_owner_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_recycled_target_global_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_dead_target_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_target_now_allied_owner_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_identity_provider_withdrawn_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Pre_multiplayer_activated_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_cancelled_order_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_changed_target_order_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_changed_target_context_global_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_recycled_source_global_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_dead_source_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_changed_source_owner_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_recycled_target_global_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_dead_target_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_target_now_allied_owner_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_identity_provider_withdrawn_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_multiplayer_activated_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_changed_native_path_destination_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_missing_native_planned_bit_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_missing_native_path_length_cannot_authorize_original_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/positive_return_without_native_path_cannot_authorize_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/Post_positive_after_native_zero_without_path_cannot_authorize_source",
+        "passed": true
+      },
+      {
+        "name": "acquire/unchanged_exact_call_still_authorizes_preserved_attack_order",
+        "passed": true
+      },
+      {
+        "name": "ignition/production_callable_chains_SE_Pre_Original_Post_once",
+        "passed": true
+      },
+      {
+        "name": "ignition/six_int_arguments_reach_original",
+        "passed": true
+      },
+      {
+        "name": "ignition/Post_return_mutation_preserved",
+        "passed": true
+      },
+      {
+        "name": "ignition/Pre_mutation_forwarded_to_original",
+        "passed": true
+      },
+      {
+        "name": "ignition/Pre_skip_prevents_original_and_Post",
+        "passed": true
+      },
+      {
+        "name": "projectile/actual_SE_wrapper_suppresses_native_grenade_22",
+        "passed": true
+      },
+      {
+        "name": "projectile/actual_SE_wrapper_suppresses_native_grenade_24",
+        "passed": true
+      },
+      {
+        "name": "projectile/stock_carrier_retains_original_once_and_Post",
+        "passed": true
+      },
+      {
+        "name": "startup/production_disposal_unregisters_tick_driver",
+        "passed": true
+      },
+      {
+        "name": "startup/production_disposal_releases_all_event_subscriptions",
+        "passed": true
+      },
+      {
+        "name": "startup/disposed_combat_no_longer_intercepts_registered_projectile_route",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_exclusive_patch_rejected_18E9A0",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_patch_failure_leaves_no_partial_combat_18E9A0",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_exclusive_patch_rejected_171049",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_patch_failure_leaves_no_partial_combat_171049",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_exclusive_patch_rejected_19B630",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_patch_failure_leaves_no_partial_combat_19B630",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_exclusive_patch_rejected_18EB2F",
+        "passed": true
+      },
+      {
+        "name": "startup/unknown_patch_failure_leaves_no_partial_combat_18EB2F",
+        "passed": true
+      },
+      {
+        "name": "startup/missing_visual_assets_rejected_before_combat_creation",
+        "passed": true
+      },
+      {
+        "name": "startup/actual_subscription_failure_propagates",
+        "passed": true
+      },
+      {
+        "name": "startup/partial_subscription_failure_disposes_earlier_projectile_subscription",
+        "passed": true
+      },
+      {
+        "name": "startup/partial_subscription_failure_restores_native_site_18E9A0",
+        "passed": true
+      },
+      {
+        "name": "startup/partial_subscription_failure_restores_native_site_171049",
+        "passed": true
+      },
+      {
+        "name": "startup/partial_subscription_failure_restores_native_site_19B630",
+        "passed": true
+      },
+      {
+        "name": "startup/partial_subscription_failure_restores_native_site_18EB2F",
+        "passed": true
+      }
+    ],
+    "receiptSha256": "6CD9673874FEAFF9498513426CB96FF7824E26158D23D0C94940686096164AE7"
+  },
+  "preservedMethods": 821,
+  "preservedTypeLayouts": 172,
+  "geometryAssertions": 4542,
+  "productionChecks": 407,
+  "nativeRangeCases": 6,
+  "nativeBurnCases": 17,
+  "installerFixtures": {
+    "passed": true,
+    "cases": 39,
+    "sourceCommit": "f5986a885765e60ee790dc24cba3efe718aacdc7",
+    "receiptSha256": "D485BFF2DF9244E4549CCEEC12E9AB98A1808F866A52014B9B97749C7686B452"
+  },
+  "independentCoreReview": {
+    "approvedForCommittedValidation": true,
+    "reviewer": "range_native_review",
+    "workingCandidateSha256": "F607AC838EE24B0E56E41448721EA46E8BD90FFC5C2B641767FF912B5B308413"
+  },
+  "stagedSE2141": {
+    "archiveSha256": "9C3EDD3B9DC101B080B4467ED4BB44A373ED0639F6A5717A3593B418C39895C6",
+    "assembliesLink": 23,
+    "sdkContracts": 11,
+    "newDetectedNativeConflicts": 0,
+    "productionCompositionScenariosPassed": 118,
+    "installed": false,
+    "authorGo": "pending"
+  },
+  "gameFilesChanged": false,
+  "gameLaunched": false,
+  "gameInput": false,
+  "remaining": "Committed export/independent exact-byte validation; approved current dependency update; shared baseline reconciliation and guarded install; actual startup/release/contact/approach and author gameplay acceptance.",
+  "limits": "Private mapped native DLL; synthetic map/unit/tick state and native leaf callees. Pinned native hash independently checked then hash cache populated because allocation has no loader filename. Full production constructors, hooks and subscribed callbacks execute. No game launch, path traversal, Unity visual playback or live native damage acceptance."
+}

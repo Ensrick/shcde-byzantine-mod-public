@@ -1,0 +1,92 @@
+# F-07 production startup repair
+
+State: PROPOSED. The failed 0.1.57 installation remains historical evidence;
+this document does not assert in-game acceptance or a new installation.
+
+Read the [post-ABI failure audit](../../docs/incidents/2026-10-08_FIRE_POST_ABI_REPAIR_FAILURE.md).
+Follow [FIRE_RELEASE_QA.md](FIRE_RELEASE_QA.md) before promotion or author testing.
+Its reproduced cause is a pristine-live-byte check at 196280, where the required
+Script Extender move-order hook was already installed. Combat construction
+aborted before projectile/tick subscriptions, leaving native grenades active
+behind a custom body and cosmetic flame. ABI compatibility did not activate it.
+
+## Correction and protected scope
+
+`FireSiphonerPlanner` calls the public, typed SE move-order wrapper and keeps its
+signed 64-bit return. It validates the named hook and pinned manager, preserves
+Pre/Original/Post processing, and never bypasses that event chain via Original.
+`FireSiphonerRange` stops treating this dependency-owned callable route as our
+exclusive patch. All native disk/hash/layout pins remain; live guards protect
+our four exclusive patch sites, including the range entry 19B630.
+
+Independent review also reproduced an identity/order defect after SE callbacks:
+a listener could redirect the planner, cancel the order or recycle the source,
+yet a positive result still forced the original source into walking state101.
+The correction must authorize this state write only for the actual unchanged
+requested path and a freshly validated source/target/order after callbacks.
+Event forwarding alone is not evidence that our unit received its intended path.
+The legacy `native_plan` diagnostic reports the final effective SE result,
+including Post observers. It does not expose the raw Original return or prove
+a newly generated path. An unchanged, already valid path to the requested tile
+may be resumed; actual traversal remains a separate live check.
+
+The release overlays only Range and Planner on the exact installed source
+snapshot. Compiled scope checks require Combat, damage, aim, flames, other units,
+Garrison integration, metadata-normalized unrelated methods and dependencies to
+remain identical. Art, configuration, voices, balances and withdrawn custom
+attack sounds are preserved.
+
+## Executable regression and release gates
+
+`fire-startup-check` maps the pinned game DLL into its own process, installs the
+real SE planner/projectile/ignition hooks, then executes actual compiled Range,
+Flames and Combat constructors and registered SE/R3 event dispatch. The failed
+installed 0.1.57 constructor reproduces 196280; the candidate must pass the same
+fixture before the release can proceed.
+
+It covers both grenade types, exact/recycled/dead/stock identities, disabled
+identity provider, multiplayer, missing visuals, queue/burst limits, map reset,
+cancellation, disposal and partial-subscription cleanup. Planner tests exercise
+the actual SE wrapper's full return, mutated/skip events, native forwarding and
+dependency withdrawal. Native-range and burn suites separately execute pinned
+instructions in Unicorn, with external callees/managed boundaries disclosed.
+
+These are offline fixtures. Map/unit/tick state and selected native callees are
+synthetic, the native hash cache is populated only after independently checking
+the pinned file, and Unity rendering and actual map/path traversal are not
+executed. The production plugin wiring is preserved by compiled scope checks;
+the entire Unity/SE startup sequence still requires evidence from the author's
+launch. No test launches or controls the game.
+
+The committed descriptor names required scenario IDs. The installer checks
+hashed receipts for startup, planner, incident, native-range, native-burn, scope,
+candidate ABI and production checks, plus an independent review of the exact
+candidate/source/SE. Every check receipt binds its raw output, producer file
+hashes, actual command arguments and checked zero exit status. Python optimization
+cannot disable raw-result validation. It rejects diagnostic builds, stale environment/dependency
+inputs, missing scenarios and helper/installer bytes differing from the source
+commit. An assertion total alone no longer authorizes installation.
+
+Only one writer holds the shared install lock. Candidate and whole-install ABI
+gates run before replacement, after writes and after any closed-game rollback.
+The transaction is journaled and retains previous bytes and evidence. An author
+launch during replacement forbids further writes, including unsafe rollback;
+recovery remains pending until the game closes.
+
+The final installer has 39 isolated failure/rollback fixtures, including stale
+producer files, malformed evidence, dependency/environment races and a game
+launch during replacement. These use fake installations with controlled
+process/currency/ABI boundaries; they do not establish live-game acceptance.
+
+## Next live review
+
+After an approved dependency update and guarded versioned install, the author
+tests a Fire Siphoner against a nearby stock Spearman, an enemy between two
+facings, and a target outside seven-tile reach. Confirm stream rather than
+grenade, direct contact damage, approach into effective range and cancellation.
+Compare a stock Fire Thrower and leave attack audio withdrawn.
+
+Collect that session without game input. Require `fire_session_gate.py` startup,
+release, contact and approach results for the exercised scenarios. Record the
+actual installed version/hash and author's verdict separately from offline
+passes. F-04/F-05/F-06/F-07 remain open until their applicable live checks pass.
