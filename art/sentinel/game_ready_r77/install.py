@@ -39,6 +39,12 @@ def main():
         assert sha(plugin/'ByzantineUnits.dll')==plan['baseline_dll_sha256']
         assert sha(target/'manifest.json')==plan['baseline_atlas_sha256']
     pinned()
+    checker=Path(plan['dependency_checker']);assert sha(checker)==plan['dependency_checker_sha256']
+    currency=ROOT/('dependency_install_'+str(time.time_ns())+'.json')
+    dep_run=subprocess.run(['pwsh','-NoProfile','-File',str(checker),'-GamePath',str(game),'-OutputPath',str(currency)],capture_output=True,text=True)
+    assert dep_run.returncode==0,dep_run.stdout+dep_run.stderr
+    dependency=read(currency)
+    assert dependency['passed'] and dependency['installedSha256']==plan['dependency_currency']['installedSha256'],'Dependency changed; rebuild required'
     if not args.dry_run:game_closed()
     run=Path(plan['build_folder']).parent
     stage=run/('staged-plugin-'+str(time.time_ns()));assert not stage.exists();shutil.copytree(plugin,stage)
@@ -62,6 +68,7 @@ def main():
     moved=False
     try:
         pinned();game_closed()
+        assert sha(game/dependency['installedRelativePath']).upper()==dependency['installedSha256'],'Dependency changed during staging'
         old=backup/'body_archer';within(backup,old);target.rename(old);moved=True
         shutil.copytree(stage_atlas,target);shutil.copy2(plan['dll'],plugin/'ByzantineUnits.dll');shutil.copy2(plan['info'],plugin/'info.json')
         assert inventory(target)==inventory(stage_atlas),'Installed atlas copy mismatch'
@@ -75,6 +82,8 @@ def main():
         before['files']=[r for r in before['files'] if not owned(r['path'].replace('\\','/'))]+entries
         before.update(version=plan['version'],sourceCommit=plan['source_commit'],installedAt=event['at'],buildFolder=plan['build_folder'],builtFrom=plan['built_from'])
         before.setdefault('sentinelAnimationUpdates',[]).append(event)
+        event['dependencyCurrency']=dependency
+        before['scriptExtender']=dependency['latestTag'].lstrip('v')
         write(RECORD,before);write(ROOT/'install_receipt.json',event);write(HERE/'install_receipt.json',event)
         print('INSTALLED Sentinel R77 / '+plan['version']+'; author game acceptance pending. Backup: '+str(backup),flush=True)
     except BaseException as exc:

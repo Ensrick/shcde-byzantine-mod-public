@@ -74,11 +74,15 @@ def main():
     needle='''                    Interlocked.Increment(ref revision);
                 },
                 () =>'''
-    text=once(text,needle,'''                    Interlocked.Increment(ref revision);
+    start=text.index('            if (!ModSaveDataAPI.Instance.RegisterModDataHandler(UnitCatalog.SaveKey,')
+    end=text.index('            saveRegistered = true;',start)
+    session=text[start:end]
+    session=once(session,needle,'''                    Interlocked.Increment(ref revision);
                     SentinelRangedAnimation.ResetSession();
                 },
                 () =>''')
-    text=once(text,'                    armed = null;','                    armed = null;\n                    SentinelRangedAnimation.ResetSession();')
+    session=once(session,'                    armed = null;','                    armed = null;\n                    SentinelRangedAnimation.ResetSession();')
+    text=text[:start]+session+text[end:]
     text=once(text,'            UnitSprites.ReleaseGhost();','            UnitSprites.ReleaseGhost();\n            SentinelRangedAnimation.ResetSession();')
     p.write_text(text,encoding='utf-8')
     shutil.copy2(HERE/'SentinelRangedAnimation.cs',src/'SentinelRangedAnimation.cs')

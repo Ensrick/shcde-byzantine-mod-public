@@ -17,14 +17,17 @@ def main():
     game=Path(before['game']);plugin=game/'BepInEx/plugins/ByzantineUnits'
     for r in snapshot['files']:assert sha(plugin/r['path'])==r['sha256'],r['path']
     old=before['version'];v=[int(n) for n in old.split('.')];v[-1]+=1;version='.'.join(str(n) for n in v)
-    build=ROOT/('build_final_'+commit[:10]);assert not build.exists(),'Preserve previous build';build.mkdir()
+    build=ROOT/('build_final_'+commit[:10]+'_from_'+snapshot['files'][0]['sha256'][:10]);assert not build.exists(),'Preserve previous build';build.mkdir()
     archive=build/'delta.tar'
-    run(['git','archive','--format=tar','-o',archive,commit,'--','art/sentinel/game_ready_r77'],build/'archive.log')
+    run(['git','archive','--format=tar','-o',archive,commit,'--','art/sentinel/game_ready_r77','tools/dependencies/check_script_extender.ps1'],build/'archive.log')
     delta=build/'delta';delta.mkdir()
     with tarfile.open(archive) as tar:
         for member in tar.getmembers():assert (delta/member.name).resolve().is_relative_to(delta.resolve())
         tar.extractall(delta,filter='data')
     owned=delta/'art/sentinel/game_ready_r77';source=build/'src'
+    dependency_receipt=build/'dependency_currency.json'
+    run(['pwsh','-NoProfile','-File',delta/'tools/dependencies/check_script_extender.ps1','-GamePath',game,'-OutputPath',dependency_receipt],build/'dependency_currency.log')
+    dependency=read(dependency_receipt);assert dependency['passed']
     source_inventory=read(ROOT/'installed_preserved/source_inventory.json');baseline=Path(source_inventory['preserved_folder'])
     assert source_inventory['installed_version']==old and source_inventory['source_commit']==before['sourceCommit']
     expected={r['path']:r['sha256'] for r in source_inventory['files']}
@@ -38,5 +41,9 @@ def main():
     dll=units/'bin/Release/net481/ByzantineUnits.dll';checker=owned/'checks/bin/Release/net9.0/Checks.dll'
     run(['dotnet',checker,plugin/'ByzantineUnits.dll',dll,game,old,version,build/'checks'],build/'compiled_checks.log')
     plan={'schema':'sentinel_r77_build/1','source_commit':commit,'baseline_version':old,'version':version,'baseline_receipt_sha256':snapshot['receipt_sha256'],'baseline_dll_sha256':sha(plugin/'ByzantineUnits.dll'),'baseline_atlas_sha256':sha(plugin/'units/Sentinel/body_archer/manifest.json'),'build_folder':str(source),'units':str(units),'dll':str(dll),'dll_sha256':sha(dll),'info':str(units/'info.json'),'info_sha256':sha(units/'info.json'),'production_checks':str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),'compiled_checks':read(build/'checks/checks.json'),'built_from':'Committed R77 Sentinel cosmetic delta and approved R72 melee over exact installed '+old+' source snapshot; unrelated Fire Siphoner/Garrison/gameplay/audio preserved','game_started':False,'author_game_acceptance':'pending','created_epoch':time.time()}
+    assert sha(game/dependency['installedRelativePath']).upper()==dependency['installedSha256'],'Dependency changed during build'
+    plan['dependency_currency']=dependency
+    plan['dependency_checker']=str(delta/'tools/dependencies/check_script_extender.ps1')
+    plan['dependency_checker_sha256']=sha(Path(plan['dependency_checker']))
     (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n');print(json.dumps({k:plan[k] for k in ('source_commit','baseline_version','version','dll_sha256')}))
 if __name__=='__main__':main()
