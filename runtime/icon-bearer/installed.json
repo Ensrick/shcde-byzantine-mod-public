@@ -1,13 +1,13 @@
 {
   "schema": "byzantine-icon-bearer-controller/1",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "state": "INSTALLED",
-  "sourceCommit": "2bd8453bd8172e1b0c19ac7cad793e598c842a38",
-  "installed": "2026-10-07T18:48:27.3949777-05:00",
+  "sourceCommit": "2d8f133257801baf8f6e7cbe0b2f3dd24606c24d",
+  "installed": "2026-10-07T19:10:26.9466190-05:00",
   "target": "BepInEx/plugins/ByzantineIconBearerController",
-  "backup": "runtime/icon-bearer/backups/20261007-184826-controller",
+  "backup": "runtime/icon-bearer/backups/20261007-191026-controller",
   "hadPrevious": true,
-  "ownerDllSha256": "A4289025483D1566E725F9FB2E9A06058FC707AC172A5E4558EF78F8D55B140D",
+  "ownerDllSha256": "506F3F6BF45186C5476E18A096BC29CA71305301F99C32EB16C7318EEB575665",
   "approvedSceneSha256": {
     "thrust": "8cfbf0e32351778d72e4ae1a85a76e1b3f7ec502fbba7d2f924d071d66bda560",
     "cut": "8bd16e62ba120ec6c61fb2118fc8d3b14308f9ba34b4b79208588dc383032d53"
@@ -15,11 +15,11 @@
   "files": [
     {
       "name": "ByzantineIconBearerController.dll",
-      "sha256": "99C8833D5EEE9B13858F77D2A890E28C572CA943F8E14DE3A7A1485092A38EF8"
+      "sha256": "7A7B8653A75E1BB3E7B345F69F49E340166CF8D5FCBC368883BDE1A2ADA1633B"
     },
     {
       "name": "info.json",
-      "sha256": "51A09AEFA97E553D143B6F44B76351C0A1E0D129A6B12957F571808147A30B8A"
+      "sha256": "1F5759395EF37F756180F3FF3166CECFEEA5970230F6095582A3D9C4256508DC"
     },
     {
       "name": "attacks/sources.json",
@@ -48,12 +48,20 @@
   "installedMonoChecks": "passed; complete production managed startup and art loader run in isolated process using game embedded Mono and installed managed profile; Unity hosting and native hook are controlled doubles",
   "baselineRegression": "failed commit actual adapter RED (exit17); same fixture candidate GREEN; forced clean builds",
   "serializationRegression": "failed 0.1.1 actual loader RED (exact FileNotFoundException/exit17) in installed Mono; candidate same atlas GREEN",
+  "presentationRegression": "previous 0.1.2 production Paint/full-size sprite and 195/98 attack clocks RED; candidate 85% geometry and 144/73 clocks GREEN",
+  "presentation": {
+    "worldScale": 0.85,
+    "attackPlaybackRate": 1.35,
+    "cutUpdates": 144,
+    "thrustUpdates": 73,
+    "meleeAudio": "OPEN I-09; no audio implementation changed"
+  },
   "auditChecks": "passed; 10 session/file/config regressions; loaded versus activated, walk versus run, overwrite and stale-version evidence",
-  "review": "runtime/icon-bearer/INCIDENT_2026-10-07.md; formal self-audit; live verification pending",
+  "review": "runtime/icon-bearer/TUNING_2026-10-07.md; formal self-audit; current size/timing requires author review",
   "diagnostics": "IBDIAG in BepInEx log and owned diagnostics/session-*.log; 3000-record and 32-unit caps; TraceMovement defaults true",
   "atlasChecks": "1024 frames; all facings, hashes, page bounds, pivots and mask strength verified",
   "others": {
-    "count": 4184,
+    "count": 4195,
     "unchanged": true
   },
   "liveAcceptance": "pending"

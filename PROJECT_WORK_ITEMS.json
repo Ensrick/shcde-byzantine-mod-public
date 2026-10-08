@@ -658,10 +658,11 @@
         "art/icon_bearer/ANIMATION_CHECKLIST.json",
         "art/icon_bearer/APPROVALS.md",
         "runtime/icon-bearer/README.md",
-        "runtime/icon-bearer/INCIDENT_2026-10-07.md"
+        "runtime/icon-bearer/INCIDENT_2026-10-07.md",
+        "runtime/icon-bearer/TUNING_2026-10-07.md"
       ],
       "current_parts": "Current two attacks/gait/idle/deaths approved in 3D; art/aura have installation evidence.",
-      "remaining": "Review installed 0.1.2 activation correction in-game; native playback and aura/pace/role acceptance remain open after failed 0.1.0/0.1.1 results.",
+      "remaining": "Author review of installed 0.1.3 size/timing, missing melee audio, native playback and aura/pace/role acceptance.",
       "items": [
         {
           "id": "U-ICO-01",
@@ -676,7 +677,7 @@
           "title": "Activate melee and default walking",
           "status": "open",
           "required": true,
-          "evidence": "0.1.0 and 0.1.1 FAILED live review. The 0.1.1 log confirms owner-ready followed by missing System.Runtime.Serialization in the production attack-art loader, aborting activation. 0.1.2 installed 2026-10-07 18:48 from 2bd8453b removes that dependency; exact baseline RED/candidate GREEN and 61 production startup/art assertions pass in installed game Mono. Seven owned installed files verified; 4184 other files unchanged. Author review of the corrected walking/attack behavior remains required; item stays open.",
+          "evidence": "0.1.0/0.1.1 FAILED live; 0.1.2 activates and paints actual attacks, with WALK_ROUTE_OBSERVED in the read-only session audit. Author: Better; requested smaller body and faster attacks. 0.1.3 INSTALLED 2026-10-07 19:10 from 2d8f1332 preserves activation/default walking, with 82 managed production checks in installed Mono and native sequence/isolation gates. Full author walking/attack/stock-Healer verdict still required.",
           "acceptance": "Resolve earliest activation failure; demonstrate attacking without healing and Crossbowman-speed default walk, then live acceptance."
         },
         {
@@ -692,7 +693,7 @@
           "title": "Complete current sprites and native routing",
           "status": "open",
           "required": true,
-          "evidence": "Older installations do not certify every current source action.",
+          "evidence": "Current 3D approvals and previous atlas installs retained. Author requests 15% smaller and 35% faster after live review; 0.1.3 INSTALLED 2026-10-07 19:10 from 2d8f1332 uses 85% sprite geometry and 1.35x complete cut/thrust playback. Original pixels/pivots/team materials preserved; I-07/I-08 await corrected in-game review.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
@@ -733,8 +734,17 @@
             "U-ICO-04",
             "U-ICO-05",
             "U-ICO-06",
-            "U-ICO-07"
+            "U-ICO-07",
+            "U-ICO-09"
           ]
+        },
+        {
+          "id": "U-ICO-09",
+          "title": "Proper melee sound effects",
+          "status": "open",
+          "required": true,
+          "evidence": "Author reports missing proper melee sounds in-game on 2026-10-07. I-09 OPEN; no audio implementation added by the size/timing patch.",
+          "acceptance": "Exact Icon Bearer plays appropriate sword impact/clash and melee-kill effects at native audible cadence without sound spam or stock-unit changes. Author accepts in-game audio."
         }
       ]
     },
