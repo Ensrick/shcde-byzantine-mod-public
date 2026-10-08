@@ -23,7 +23,9 @@ Check(module.Types.Single(t => t.Name == "FireAimRule").Methods.Any(m => m.Name 
 var visual = module.Types.Single(t => t.FullName == "ByzantineUnits.FireSiphonerFlames");
 var drawCalls = visual.Methods.Single(m => m.Name == "Draw").Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().ToArray();
 Check(!drawCalls.Any(m => m.DeclaringType.Name == "FireAimRule" && m.Name == "Endpoint"), "actual Draw must not converge on a moving target independently of gun direction");
-Check((int)rule.Fields.Single(f => f.Name == "DamagePerPulse").Constant >= 3000, "actual production direct damage kills observed 6000-HP Slave in two pulses");
+Check((int)rule.Fields.Single(f => f.Name == "PulseTicks").Constant == 4 &&
+      (int)rule.Fields.Single(f => f.Name == "DamagePerPulse").Constant == 834,
+      "actual production pulse: 0.1 second, twelve contacts kill 10000-HP Spearman");
 Check(drawCalls.Any(m => m.Name == "SocketEndpoint"), "actual Draw preserves displayed gun direction");
 Check(drawCalls.Any(m => m.DeclaringType.Name == "FireAimRule" && m.Name == "ProjectedWidth"), "actual renderer uses shared fan projection");
 Check(rule.Methods.Single(m => m.Name == "Hits").Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Any(m => m.Name == "Width"), "actual hit checks use shared fan radius");

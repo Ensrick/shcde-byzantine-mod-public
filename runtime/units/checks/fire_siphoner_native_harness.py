@@ -45,7 +45,7 @@ def run(dll, output):
 
     def burn(label, hp=1000, native=0, scoped=True, matched=True,
              resistant=False, aura=False, protected=False, expected=925,
-             contact_amount=75, unit_type=0x2E, max_health=1000):
+             contact_amount=75, unit_type=0x2E, max_health=1000, pulses=1):
         emu = Uc(UC_ARCH_X86, UC_MODE_64)
         emu.mem_map(BASE + 0x192000, 0x1000)
         emu.mem_write(BASE + 0x192000, bytes_at(0x192000, 0x1000))
@@ -89,13 +89,25 @@ def run(dll, output):
             machine.reg_write(UC_X86_REG_RCX, damage)
 
         emu.hook_add(UC_HOOK_CODE, context)
-        emu.emu_start(ENTRY, END, count=1000)
+        health_history = []
+        for pulse in range(pulses):
+            # Re-enter the real routine on the SAME native victim record.
+            emu.reg_write(UC_X86_REG_RCX, MANAGER)
+            emu.reg_write(UC_X86_REG_RDX, 1)
+            emu.reg_write(UC_X86_REG_R8, 2)
+            emu.reg_write(UC_X86_REG_R9, 0)
+            emu.reg_write(UC_X86_REG_RSP, STACK + 0x8008)
+            emu.mem_write(STACK + 0x8008, struct.pack("<Q", END))
+            emu.emu_start(ENTRY, END, count=1000)
+            health_history.append(read(0xA20, "<I"))
+        if pulses > 1:
+            assert health_history == [max(0, hp-(i+1)*contact_amount) for i in range(pulses)]
         after = read(0xA20, "<I")
         assert after == expected, (label, after, expected)
         if protected:
             assert not contacted
         else:
-            assert len(contacted) == 1
+            assert len(contacted) == pulses
             assert read(0x92C, "<H") == after * 100 // max_health
             assert read(0x690, "<H") == (after * 100 // max_health) // 10
             assert read(0xA58, "<H") == 2  # native attacker attribution
@@ -108,9 +120,10 @@ def run(dll, output):
                 destination = struct.unpack("<I", bytes_at(0x1926E4 + 4 * index, 4))[0]
                 if unit_type == 71:
                     assert destination == 0x192635
-                expected_bank = 2 if destination == 0x192635 else 0x10045
+                expected_bank = {0x192635: 2, 0x192614: 0x10044, 0x192629: 0x10045}[destination]
                 assert read(0x922, "<I") == expected_bank, (label, hex(read(0x922, "<I")))
-        results.append({"name": label, "before": hp, "after": after})
+        results.append({"name": label, "before": hp, "after": after,
+                        "contacts": pulses, "health_history": health_history})
 
     burn("zero table + exact stream removes 75 HP")
     burn("nonzero table + exact stream still removes 75 HP", native=100)
@@ -129,6 +142,10 @@ def run(dll, output):
          contact_amount=3000, max_health=16000, resistant=True, expected=15700)
     burn("new damage composes with Icon aura", hp=16000,
          contact_amount=3000, max_health=16000, resistant=True, aura=True, expected=15790)
+    burn("10000HP Spearman: twelve rapid834HP contacts on same record", hp=10000,
+         contact_amount=834, unit_type=24, max_health=10000, pulses=12, expected=0)
+    burn("rapid pulse preserves90percent Siphoner resistance", hp=16000,
+         contact_amount=834, max_health=16000, resistant=True, expected=15917)
 
     # Same native elapsed > duration rule; keep all 32 phases, do not skip the
     # phase-four hurt-cue or either action's recovery while increasing loop rate.

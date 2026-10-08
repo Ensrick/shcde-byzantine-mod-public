@@ -67,7 +67,7 @@ namespace ByzantineUnits
             }
             catch { Dispose(); throw; }
             log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 7-tile flame strip, native burning deaths, " +
-                "eight-facing gun-aligned AoE, 3000 damage per 6-tick contact pulse (20000/s), half the original ground-fire windows, 90% fire resistance. Singleplayer.");
+                "eight-facing gun-aligned AoE, 834 damage per 4-tick contact pulse (0.1s; 8340/s), half the original ground-fire windows, 90% fire resistance. Singleplayer.");
         }
 
         private bool Enabled => !disposed && placement.IsReady && !GameNetworkAPI.IsMultiplayerGame();

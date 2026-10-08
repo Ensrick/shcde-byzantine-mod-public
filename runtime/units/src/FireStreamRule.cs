@@ -8,10 +8,10 @@ namespace ByzantineUnits
         // Short-range candidate: same bound for acquisition, contact and visuals.
         public const int RangeTiles = 7, RangeFine = 56;
         public const float SpriteScale = 0.9f;
-        public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 6;
-        // Author target: fry an observed 6,000-HP Slave in less than one second.
-        // Two 3,000-HP pulses, six ticks apart; independent of visual emission.
-        public const int DamagePerPulse = 3000, DamageTakenPercent = 10;
+        public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 4;
+        // 40 simulation updates/s: four ticks = 0.1s. Twelve contacts kill a
+        // default 10,000-HP Spearman (ceil(10000 / 12)), roughly 1.2s exposure.
+        public const int DamagePerPulse = 834, DamageTakenPercent = 10;
         public const int IgnitionPercent = 20, MaxIgnitions = 2;
         public const int IgnitionWindowTicks = 143, IgnitionTimePercent = 50;
         public const int HoldCounter = 2, RecoveryCounter = 6;

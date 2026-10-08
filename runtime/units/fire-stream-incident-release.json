@@ -1,7 +1,7 @@
 {
-  "version": "0.1.53",
-  "baselineVersion": "0.1.52",
-  "baselineSha256": "C2600B80C907E767D90247E2298C6AA96E6C81987CDC572D1DA202683C81DC28",
+  "version": "0.1.54",
+  "baselineVersion": "0.1.53",
+  "baselineSha256": "9FFA80BD6C8EFD843AAC2E9C2F0A4EA22E56E11A63CFA803A494EC7FA1F91DD7",
   "delta": [
     "FireAimRule.cs",
     "FireStreamRule.cs",
@@ -9,6 +9,6 @@
     "FireSiphonerFlames.cs",
     "FireDamageHook.cs"
   ],
-  "reason": "FAILED 0.1.52: restore gun-aligned eight-facing widening AoE, remove target steering; direct Slave lethality 3000 HP per pulse",
+  "reason": "Author cadence/balance refinement: 834HP per0.1s, roughly1.2s exposure to kill default10000HP Spearman; fixed gun cone/audio withdrawal retained",
   "customAttackAudio": "withdrawn; unchanged"
 }
