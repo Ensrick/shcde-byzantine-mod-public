@@ -1,0 +1,21 @@
+# R137 exploratory feasibility
+
+The first bounded target probe attempted an upright spear at the current low palm height. It was infeasible: resulting palm error214–348mm, with hinge-guide residual36 degrees. The native guard and source are unchanged; probe_receipt.json and original renders retain the result. This was not keyed or adopted as a candidate. A reachable chest-height upright target is investigated with the existing native constraints. The optimizer workspace includes the protected source wrist angle, which the older salute-specific tighter workspace excluded; native wrist bounds are unchanged. No fingers, mesh or skin weights are edited.
+
+The first keyed lift was stopped by the half-frame spear/quiver triangle guard at frame29.5 (40 pairs); armor/horse/shield clear. Failed builder and exact log retained. Linear interpolation of the endpoint arm controls swept the spear butt backward through the quiver. Investigate a forward/outward whole-arm middle pose, preserving the quiver and native constraints; same full half-phase guard remains active.
+
+The forward middle-pose path still returned toward the hip too early:20 spear/quiver pairs at frame35. Keep the hand forward through a later, nearly-upright key before settling inward. Original guards and equipment remain fixed.
+
+The near-upright late key itself places the lower shaft within the quiver envelope:30 pairs at frame31. The grip must remain farther forward until the shaft is nearly vertical. Preserve failed late build and probe; investigate a reachable farther-forward late key.
+
+The revised late endpoint still failed at an intermediate frame25.5 (104 quiver pairs). Joint-control interpolation does not preserve intended Cartesian clearance. Replace that assumption with a whole-chain fit at every native lift sample, following explicit palm/shaft paths; a slight inward tip arc moves the butt outward past the quiver. Same native constraints and complete half-phase collision regression retained.
+
+Root geometry probe: actual quiver bounds X[-.53391,-.27522], Y[-.54488,-.21896], Z[1.08365,1.52658]m. The low-forward endpoint at Y-.5228 places the upright shaft inside this volume. Earlier joint-path adjustments could not fix an intersecting endpoint. Move the final palm forward to Y-.66 and retain an inward tip/outward butt arc until nearly upright; preserve actual quiver and hand socket. Bounds log and failed contact scene retained.
+
+The low middle Cartesian palm target exceeded the unchanged50mm workspace residual gate at sample20 (50.80mm). Actual palm was(-.453,-.645,1.847). Retarget the middle palm to that reachable neighborhood, preserving native limits and residual guard. Failed target/control metrics retained in the log.
+
+The old settled lance cape is not a valid starting shape for the new raised forearm:372.7mm radial refit demanded, rejected by the unchanged90mm guard. Preserve failed seed/fit receipt. Use the actual successfully simulated lift-ending cape735-point shape instead, whose body endpoint is identical to the new idle start. Gravity/noise, fit and collision guards unchanged.
+
+The saved-source FK audit found7.45e-6 cumulative horse matrix difference at idle half-frame119.5 while original bone-basis differences stayed2.25e-7. R137 rebakes source basis matrices through native channel decomposition, so raw source FK is not bit-identical. Preserve original raw-FK audit and RED log. The revised audit independently measures source identity Matrix/native-channel roundtrip, guards original horse basis separately, and compares saved FK to that canonical source with the same5e-6 threshold. Native joint/limb/contact guards are unchanged; raw source quantization remains disclosed.
+
+Review metadata append encountered a pre-existing non-UTF8 byte in the shared CURRENT_ART file. Preserve its unrelated raw bytes and append only this round's ASCII JSON entry; current_entry.json stores the owned property. No whole-file transcoding or rewriting of other sessions' entries. Two early dependent renderer/audit probes started before native receipts existed; their missing-input failures are retained, and final runs execute only against completed hash-linked inputs.

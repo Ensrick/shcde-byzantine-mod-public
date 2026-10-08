@@ -1218,3 +1218,6 @@ R34 v4 proposes ONE initial static pose: LH underhand/RH overhand source-derived
 
 
 - Border Rider direction (2026-10-08, R136): propagate the approved saddle-mounted case across current actions, empty during drawn-bow states; retain released death endings. Prepare stationary relaxed and attentive spear-ready idles with bow stowed, source fists and native cloth preserved. Source previews require author review before sprite export/install.
+
+
+Border Rider direction (2026-10-08, R137): relaxed spear points upright; provide a visible whole-arm lift from the existing level carry. Preserve the R136 saddle bow, original grip/fists, seated motion and all unrelated actions. `art/border_rider/review/upright_rest_r137/README.md` holds the proposed review; author verdict/export/native assignment/game acceptance pending.

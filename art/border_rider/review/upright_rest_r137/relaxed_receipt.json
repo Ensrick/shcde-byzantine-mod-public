@@ -1,0 +1,32 @@
+{
+  "id": "relaxed",
+  "candidate": "art/border_rider/review/upright_relaxed_cape_r137/_work/segmented/idle_loop_fit.blend",
+  "candidate_sha256": "ed2dd6841af89bd61cb87a744b489a04164df290748f57feddfeb3e79d7e10c3",
+  "source": "art/border_rider/review/upright_rest_r137/_work/Border_Rider_relaxed_Upright_R137_Native.blend",
+  "source_sha256": "2dd8512d7c4e1f245982ba0d13001683d3f2d870f1363424c3c242dfffaa8ece",
+  "frame_range": [
+    1691,
+    2011
+  ],
+  "fps": 30,
+  "lift_seconds": null,
+  "cycle_seconds": 10.666666666666666,
+  "cloth": {
+    "native_physics": true,
+    "wind": 0,
+    "turbulence": 0,
+    "cycles": 6,
+    "loop_fit_m": 0.04772620275616646,
+    "max_contacts": {
+      "armor": 0,
+      "arms": 0,
+      "horse": 0,
+      "spear": 0,
+      "quiver": 0,
+      "shield": 0
+    },
+    "armor_residual_pending": false
+  },
+  "installed": false,
+  "author_review": "pending"
+}

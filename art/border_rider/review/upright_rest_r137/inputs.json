@@ -1,0 +1,24 @@
+{
+  "request": "When relaxed, point spear up; include transition where he lifts it",
+  "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_relaxed_R136_Native.blend",
+  "source_sha256": "c2e6252a38c1d02095b6856d408af775c7d9a442642a43996bd3a3a84547c6c8",
+  "allowed_changes": [
+    "Guarded complete right-arm lift and upright hold",
+    "Existing full seated idle phase rotation for exact body/horse join",
+    "Fresh native cape simulation for the changed arm"
+  ],
+  "protected": [
+    "All original fingers, skin, mesh, textures, equipment/socket and materials",
+    "R136 saddle-fitted bow and original spear length/grip",
+    "Original source scenes and actions",
+    "Existing attentive, riding, bow, attack and death actions"
+  ],
+  "clip_reference": {
+    "author": "Quaternius",
+    "license": "CC0",
+    "source": "Existing full seated R111/R28 native idle on shared Quaternius rig",
+    "adaptation": "Local whole-chain arm correction on complete mounted idle. No library mounted spear-lift motion is claimed."
+  },
+  "author_review": "pending",
+  "installed": false
+}

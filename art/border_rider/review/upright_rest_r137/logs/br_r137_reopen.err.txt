@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\upright_rest_r137\verify.py", line 9, in <module>
+    records=[json.loads((O/(k+'_native_receipt.json')).read_text()) for k in ('lift','relaxed')]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repository>\art\border_rider\review\upright_rest_r137\verify.py", line 9, in <listcomp>
+    records=[json.loads((O/(k+'_native_receipt.json')).read_text()) for k in ('lift','relaxed')]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repository>\\art\\border_rider\\review\\upright_rest_r137\\lift_native_receipt.json'
+
+Error: script failed, file: 'art/border_rider/review/upright_rest_r137/verify.py', exiting.

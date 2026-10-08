@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\upright_rest_r137\build.py", line 74, in <module>
+    assert not any(contacts.values()),(kind,f,contacts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('lift', 31.0, {'Warrior_Part_Upper_R44_Live': 0, 'Kenchoo_Body_CC0_Gaits_PROOF': 0, 'R133_VikingShieldWood': 0, 'BR_Quiver': 30})
+
+Error: script failed, file: 'art/border_rider/review/upright_rest_r137/build.py', exiting.

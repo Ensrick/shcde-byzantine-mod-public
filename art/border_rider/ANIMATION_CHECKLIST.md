@@ -338,3 +338,14 @@ No game launch or install.
 ## R136 complete saddle fitting and spear idles
 
 Thirty current source copies now use the R135 approved case fit, with an empty case for all16 relative bow aims. Original model/motion/masks remain protected. Both deaths retain their full native drop and original grounded case surface; whole/half endpoint checks include the release boundary. Two new spear-ready stationary idles reuse the complete seated source clip and approved lance arm, with original fists, fixed limb lengths and fresh six-cycle capes. Saved native and equipped audits each cover641 phases per idle; complete three-camera media and action sheets are in review/equipment_idle_r136/README.md. Internal failures and corrected regressions are retained in INCIDENTS.md. All related issues remain open for author verdict, coat/shield/facing export, runtime assignment and live acceptance. No game launch or install.
+
+
+## R137 upright rest and lift
+
+PROPOSED: author requests upright relaxed spear plus visible lift. The complete
+1.5-second lift and10.667-second rest use guarded native whole-arm targets,
+unchanged fists and full seated source motion. Fresh cape simulations and
+three-camera native previews are in `review/upright_rest_r137/README.md`.
+Body/horse joins are exact; continuous cross-action cape joining, author verdict,
+all variants/facings, sprite export and game routing remain pending.
+No game launch or install.

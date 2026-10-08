@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\upright_rest_r137\cape_stage.py", line 45, in <module>
+    sys.argv=['blender','--','round'];refit.main()
+                                      ^^^^^^^^^^^^
+  File "<repository>\art\border_rider\review\lance_riding_r133\refit_r133.py", line 186, in main
+    assert fit['maximum_pattern_fit_m']<FIT_LIMIT_M and fit['maximum_neckline_fit_m']<.05,fit
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'penetrating_vertices': 0, 'maximum_pattern_fit_m': 0.3727034032344818, 'maximum_neckline_fit_m': 0.0, 'inside_test': 'all outward convex half-spaces; fit along radial rays to outermost union surface', 'input': 'R60 native cut with widened front opening below the sewn neckline; unfurled back hem', 'limit_m': 0.09}
+
+Error: script failed, file: 'art/border_rider/review/upright_rest_r137/cape_stage.py', exiting.

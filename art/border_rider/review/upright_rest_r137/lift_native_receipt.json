@@ -1,0 +1,2237 @@
+{
+  "id": "lift",
+  "candidate": "art/border_rider/review/upright_rest_r137/_work/Border_Rider_lift_Upright_R137_Native.blend",
+  "candidate_sha256": "ff1072c1ea51e543efe3f1e3764d56ccfb8788d00015bc10e68ae53653f8ad7a",
+  "source": "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_relaxed_R136_Native.blend",
+  "source_sha256": "c2e6252a38c1d02095b6856d408af775c7d9a442642a43996bd3a3a84547c6c8",
+  "frame_range": [
+    1,
+    46
+  ],
+  "fps": 30,
+  "duration_s": 1.5,
+  "endpoint": {
+    "target_error_m": 0.004249573181946765,
+    "shaft_angle_deg": 0.027976454840372228,
+    "grip": [
+      -0.4279809594154358,
+      -0.6569199562072754,
+      2.022120237350464
+    ],
+    "shaft": [
+      -0.00026248020003549755,
+      -0.040402572602033615,
+      0.9991834759712219
+    ],
+    "elbow_outward_m": 0.10879553854465485,
+    "hinge_guide_deg": 18.179359560952875,
+    "controls": [
+      51.454004552584784,
+      17.30152300711134,
+      2.127112530198349,
+      57.944662334912955,
+      -5.146226718966929,
+      -26.0,
+      -12.0
+    ],
+    "score": 0.2036945408838309
+  },
+  "source_phase_offset": 0,
+  "original_controls": [
+    -32.86172373856175,
+    -10.091320192069638,
+    -27.187130859128875,
+    78.92568234083394,
+    -16.56845944520537,
+    -25.213617707892684,
+    4.652453789480001
+  ],
+  "final_controls": [
+    51.454004552584784,
+    17.30152300711134,
+    2.127112530198349,
+    57.944662334912955,
+    -5.146226718966929,
+    -26.0,
+    -12.0
+  ],
+  "all_key_samples": [
+    {
+      "frame": 1,
+      "source_phase": 1,
+      "controls": [
+        -32.86172373856175,
+        -10.091320192069638,
+        -27.187130859128875,
+        78.92568234083394,
+        -16.56845944520537,
+        -25.213617707892684,
+        4.652453789480001
+      ]
+    },
+    {
+      "frame": 2,
+      "source_phase": 2,
+      "controls": [
+        -32.66248019704441,
+        -9.933800671314398,
+        -27.275396495610583,
+        79.18103778105072,
+        -16.614969133759708,
+        -25.11806632594656,
+        4.732742467666804
+      ]
+    },
+    {
+      "frame": 3,
+      "source_phase": 3,
+      "controls": [
+        -32.06947699675502,
+        -9.470613105328358,
+        -27.517654926592876,
+        79.87765499993198,
+        -16.758112404595202,
+        -24.852337522110503,
+        4.948446075656028
+      ]
+    },
+    {
+      "frame": 4,
+      "source_phase": 4,
+      "controls": [
+        -31.06235942465966,
+        -8.716853496521217,
+        -27.870836759394876,
+        80.87114662673632,
+        -16.993174638485893,
+        -24.454780112456444,
+        5.247010543716703
+      ]
+    },
+    {
+      "frame": 5,
+      "source_phase": 5,
+      "controls": [
+        -29.599706478995696,
+        -7.679274792745648,
+        -28.2774937825379,
+        81.98401826064624,
+        -17.320140747912294,
+        -23.96930350004182,
+        5.56307886462338
+      ]
+    },
+    {
+      "frame": 6,
+      "source_phase": 6,
+      "controls": [
+        -27.634822444029414,
+        -6.371719188672974,
+        -28.67124086879323,
+        83.02847017439665,
+        -17.72842086490045,
+        -23.440333237137544,
+        5.82902019154075
+      ]
+    },
+    {
+      "frame": 7,
+      "source_phase": 7,
+      "controls": [
+        -25.128781998315166,
+        -4.823537119011183,
+        -28.98270722926346,
+        83.8241064700958,
+        -18.192287246468464,
+        -22.909643750920292,
+        5.982357196419624
+      ]
+    },
+    {
+      "frame": 8,
+      "source_phase": 8,
+      "controls": [
+        -22.06057780964197,
+        -3.0878131811370984,
+        -29.14965172950304,
+        84.21168476764286,
+        -18.666018279871665,
+        -22.414397880784282,
+        5.971502370962077
+      ]
+    },
+    {
+      "frame": 9,
+      "source_phase": 9,
+      "controls": [
+        -18.435268777196345,
+        -1.243967856114352,
+        -29.129698076236366,
+        84.06370766495327,
+        -19.0840181059249,
+        -21.98611588674318,
+        5.759358732086453
+      ]
+    },
+    {
+      "frame": 10,
+      "source_phase": 10,
+      "controls": [
+        -14.290105368628154,
+        0.6079383897927141,
+        -28.91225071037099,
+        83.29190706586041,
+        -19.36767312654699,
+        -21.650089431568368,
+        5.324353096281207
+      ]
+    },
+    {
+      "frame": 11,
+      "source_phase": 11,
+      "controls": [
+        -9.697884330970082,
+        2.3625697351082704,
+        -28.523834018304072,
+        81.85173821565289,
+        -19.44088021662908,
+        -21.424914971147608,
+        4.658322003320077
+      ]
+    },
+    {
+      "frame": 12,
+      "source_phase": 12,
+      "controls": [
+        -4.7657503181935565,
+        3.931169061972287,
+        -28.02165052758249,
+        79.7446801351537,
+        -19.252687383154964,
+        -21.321796909273324,
+        3.7623123931749283
+      ]
+    },
+    {
+      "frame": 13,
+      "source_phase": 13,
+      "controls": [
+        0.37167380461035293,
+        5.25881271204,
+        -27.477062148310416,
+        77.01854960451183,
+        -18.79511763557102,
+        -21.343750033387625,
+        2.6434429003344597
+      ]
+    },
+    {
+      "frame": 14,
+      "source_phase": 14,
+      "controls": [
+        5.562564815458467,
+        6.333385124905418,
+        -26.952318215524322,
+        73.7681196386452,
+        -18.114381195621124,
+        -21.4849155216441,
+        1.3159761860524837
+      ]
+    },
+    {
+      "frame": 15,
+      "source_phase": 15,
+      "controls": [
+        10.646733587405741,
+        7.180077118378664,
+        -26.48273879719751,
+        70.13730885172923,
+        -17.304308068134446,
+        -21.730474495709352,
+        -0.1911923635292037
+      ]
+    },
+    {
+      "frame": 16,
+      "source_phase": 16,
+      "controls": [
+        15.458137032007073,
+        7.845795071186553,
+        -26.072242539125867,
+        66.3238594769418,
+        -16.483550159922352,
+        -22.057292452327456,
+        -1.822725833851713
+      ]
+    },
+    {
+      "frame": 17,
+      "source_phase": 17,
+      "controls": [
+        19.81979696435207,
+        8.382201433902782,
+        -25.701657249853454,
+        62.586176945996755,
+        -15.76664021894223,
+        -22.434834734613368,
+        -3.4856767955629984
+      ]
+    },
+    {
+      "frame": 18,
+      "source_phase": 18,
+      "controls": [
+        23.53471191611947,
+        8.833713118790355,
+        -25.34313714182402,
+        59.24856133888896,
+        -15.240405708214862,
+        -22.825791418436285,
+        -5.043957976479883
+      ]
+    },
+    {
+      "frame": 19,
+      "source_phase": 19,
+      "controls": [
+        26.40543215003134,
+        9.337767125374683,
+        -24.793223436399263,
+        56.69850055974079,
+        -15.1975967750719,
+        -23.188993258311847,
+        -6.341610747565604
+      ]
+    },
+    {
+      "frame": 20,
+      "source_phase": 20,
+      "controls": [
+        28.773282710230163,
+        9.858891460525195,
+        -24.214625545995432,
+        54.839367550049516,
+        -15.199244122280545,
+        -23.53043008976883,
+        -7.478972783402003
+      ]
+    },
+    {
+      "frame": 21,
+      "source_phase": 21,
+      "controls": [
+        31.249998898687025,
+        10.674307359570951,
+        -23.15174533514249,
+        53.24110935043124,
+        -15.623961112417119,
+        -23.898563300896452,
+        -8.759389960509397
+      ]
+    },
+    {
+      "frame": 22,
+      "source_phase": 22,
+      "controls": [
+        33.870819960223926,
+        11.670106246218014,
+        -21.674806765215056,
+        51.78864474918204,
+        -16.341526644902455,
+        -24.301603731351808,
+        -10.19545889863387
+      ]
+    },
+    {
+      "frame": 23,
+      "source_phase": 23,
+      "controls": [
+        36.66368556378384,
+        12.74125017694778,
+        -19.855256256573217,
+        50.37255331417155,
+        -17.240932647828018,
+        -24.745989333691625,
+        -11.797270290132104
+      ]
+    },
+    {
+      "frame": 24,
+      "source_phase": 24,
+      "controls": [
+        37.635451726320284,
+        10.559906408365814,
+        -25.12582551029098,
+        50.14080151168122,
+        -10.218568966199317,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 25,
+      "source_phase": 25,
+      "controls": [
+        39.08669502502315,
+        11.056141012488933,
+        -24.75424975470446,
+        51.50445112010336,
+        -8.891551770266222,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 26,
+      "source_phase": 26,
+      "controls": [
+        40.72013394714691,
+        11.841230505987085,
+        -23.46473787819109,
+        52.90742328154024,
+        -8.527322257242371,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 27,
+      "source_phase": 27,
+      "controls": [
+        42.42201711897584,
+        12.58511633489476,
+        -21.958504968157364,
+        54.233082275687806,
+        -8.332444610214345,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 28,
+      "source_phase": 28,
+      "controls": [
+        44.13594994796793,
+        13.227229382467437,
+        -20.37865593121347,
+        55.4174834713783,
+        -8.203502075181575,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 29,
+      "source_phase": 29,
+      "controls": [
+        45.79607237365187,
+        13.74824379923046,
+        -18.811529563951368,
+        56.418220459772,
+        -8.111354661641824,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 30,
+      "source_phase": 30,
+      "controls": [
+        47.32715367288868,
+        14.148280880000243,
+        -17.327766241992997,
+        57.2101543195193,
+        -8.044624349141753,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 31,
+      "source_phase": 31,
+      "controls": [
+        48.64981831790736,
+        14.439659951997289,
+        -15.98854843443176,
+        57.780657269052426,
+        -7.997427281855193,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 32,
+      "source_phase": 32,
+      "controls": [
+        49.686445443327635,
+        14.641717847613934,
+        -14.846026561133147,
+        58.12281132784505,
+        -7.9668232043939895,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 33,
+      "source_phase": 33,
+      "controls": [
+        50.39730426180331,
+        14.788801318788442,
+        -13.870603442302885,
+        58.2534226454081,
+        -7.949699317558,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 34,
+      "source_phase": 34,
+      "controls": [
+        50.939302861409075,
+        14.967574356634243,
+        -12.65861927383522,
+        58.32292849243204,
+        -7.937606043415305,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 35,
+      "source_phase": 35,
+      "controls": [
+        51.36049678258359,
+        15.180649897075236,
+        -11.189322072864401,
+        58.36203313696918,
+        -7.927924205092401,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 36,
+      "source_phase": 36,
+      "controls": [
+        51.67948311094059,
+        15.418922183238571,
+        -9.517911054701697,
+        58.37451937019121,
+        -7.919733494564914,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 37,
+      "source_phase": 37,
+      "controls": [
+        51.913103968676666,
+        15.67493386088494,
+        -7.7018666182664965,
+        58.363660893886205,
+        -7.912169112733255,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 38,
+      "source_phase": 38,
+      "controls": [
+        52.076005771544736,
+        15.941868769963882,
+        -5.801960154362108,
+        58.33328764445296,
+        -7.904212380825446,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 39,
+      "source_phase": 39,
+      "controls": [
+        52.18082290619588,
+        16.21289401399211,
+        -3.8825317464194646,
+        58.28796249785841,
+        -7.89441312920427,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 40,
+      "source_phase": 40,
+      "controls": [
+        52.23808806187654,
+        16.480587354457004,
+        -2.011357780777058,
+        58.23311093654726,
+        -7.8802695442054125,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 41,
+      "source_phase": 41,
+      "controls": [
+        52.25667651760723,
+        16.736538137558796,
+        -0.25942031116071407,
+        58.1743570073004,
+        -7.857236709929114,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 42,
+      "source_phase": 42,
+      "controls": [
+        52.243513343959314,
+        16.97086663298121,
+        1.2971879269353557,
+        58.11683598569165,
+        -7.815318177875163,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 43,
+      "source_phase": 43,
+      "controls": [
+        52.20090990950087,
+        17.17132967073837,
+        2.5675426152460084,
+        58.06456614053255,
+        -7.727515945168355,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 44,
+      "source_phase": 44,
+      "controls": [
+        52.11520431888065,
+        17.320313680583578,
+        3.404156657049233,
+        58.0188705579851,
+        -7.504385813789625,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 45,
+      "source_phase": 45,
+      "controls": [
+        51.88401116215424,
+        17.37569797093703,
+        3.3473093495608293,
+        57.973770693872076,
+        -6.718684929691126,
+        -26.0,
+        -12.0
+      ]
+    },
+    {
+      "frame": 46,
+      "source_phase": 46,
+      "controls": [
+        51.454004552584784,
+        17.30152300711134,
+        2.127112530198349,
+        57.944662334912955,
+        -5.146226718966929,
+        -26.0,
+        -12.0
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "frame": 1.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.59148953265964e-07,
+      "spear_axis": [
+        -2.682208730675484e-07,
+        -0.9993908405303955,
+        -0.034899767488241196
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 1.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 1.2967700388499814e-07,
+      "spear_axis": [
+        0.0009520946769043803,
+        -0.9994770288467407,
+        -0.03232107684016228
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 2.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.2574739666204593e-07,
+      "spear_axis": [
+        0.0019082429353147745,
+        -0.9995557069778442,
+        -0.029744837433099747
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 2.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.0939760480832561e-07,
+      "spear_axis": [
+        0.004641207400709391,
+        -0.9997405409812927,
+        -0.02230040356516838
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 3.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 1.0361447028151005e-07,
+      "spear_axis": [
+        0.007405400276184082,
+        -0.9998618960380554,
+        -0.01487705111503601
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 3.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.0361447028151005e-07,
+      "spear_axis": [
+        0.011759075336158276,
+        -0.9999265670776367,
+        -0.0029485232662409544
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 4.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 5.960464477539063e-08,
+      "limb_m": 2.2202279234551092e-07,
+      "spear_axis": [
+        0.016189904883503914,
+        -0.9998291730880737,
+        0.008923024870455265
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 4.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.2017164965905103e-07,
+      "spear_axis": [
+        0.022018879652023315,
+        -0.9994453191757202,
+        0.024983897805213928
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 5.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.61318595318194e-07,
+      "spear_axis": [
+        0.02797865867614746,
+        -0.9987701177597046,
+        0.04093150794506073
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 5.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 1.4146574150997182e-07,
+      "spear_axis": [
+        0.03513077273964882,
+        -0.9975348711013794,
+        0.06074538081884384
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 6.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.4924544491923264e-07,
+      "spear_axis": [
+        0.04246440529823303,
+        -0.99586021900177,
+        0.08036969602108002
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 6.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 8.940696716308594e-08,
+      "limb_m": 2.1223868001962742e-07,
+      "spear_axis": [
+        0.05076334625482559,
+        -0.9933357238769531,
+        0.10347636044025421
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 7.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.074699490539622e-07,
+      "spear_axis": [
+        0.05928109586238861,
+        -0.9902195930480957,
+        0.1262967884540558
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 7.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.0457838059706468e-07,
+      "spear_axis": [
+        0.0685112327337265,
+        -0.9859857559204102,
+        0.1521129310131073
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 8.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 2.1530128047064778e-07,
+      "spear_axis": [
+        0.07797426730394363,
+        -0.9810208082199097,
+        0.17753349244594574
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 8.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.053217777187033e-07,
+      "spear_axis": [
+        0.08787291496992111,
+        -0.9747392535209656,
+        0.20533333718776703
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 9.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 7.182449504594679e-08,
+      "spear_axis": [
+        0.09799268841743469,
+        -0.9676158428192139,
+        0.2326306402683258
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 9.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 7.466248519438778e-08,
+      "spear_axis": [
+        0.10825636237859726,
+        -0.9590958952903748,
+        0.2615640163421631
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 10.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 9.747609491794762e-08,
+      "spear_axis": [
+        0.11870445311069489,
+        -0.9496642351150513,
+        0.28990861773490906
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 10.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.3041373350675123e-07,
+      "spear_axis": [
+        0.12900592386722565,
+        -0.9389161467552185,
+        0.3190515339374542
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 11.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.0880400472544913e-07,
+      "spear_axis": [
+        0.13943731784820557,
+        -0.9272322058677673,
+        0.3475596606731415
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 11.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 2.0931703645366007e-07,
+      "spear_axis": [
+        0.1494559347629547,
+        -0.9144877791404724,
+        0.3759988248348236
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 12.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.769960360775702e-07,
+      "spear_axis": [
+        0.15953584015369415,
+        -0.9008271098136902,
+        0.4038054943084717
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 12.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.0084338503135726e-07,
+      "spear_axis": [
+        0.1689886599779129,
+        -0.8865196704864502,
+        0.4307270348072052
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 13.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.038554884897792e-07,
+      "spear_axis": [
+        0.17842401564121246,
+        -0.871354341506958,
+        0.45706287026405334
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 13.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.9807235168700643e-07,
+      "spear_axis": [
+        0.1870846450328827,
+        -0.8560649156570435,
+        0.48182180523872375
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 14.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.7735011698105652e-07,
+      "spear_axis": [
+        0.19564832746982574,
+        -0.8400071859359741,
+        0.5060728788375854
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 14.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.5003114234302117e-07,
+      "spear_axis": [
+        0.20335718989372253,
+        -0.8243927955627441,
+        0.528225839138031
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 15.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 3.863129092451789e-07,
+      "spear_axis": [
+        0.21090039610862732,
+        -0.8081214427947998,
+        0.5499642491340637
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 15.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.0144579487558758e-07,
+      "spear_axis": [
+        0.21755772829055786,
+        -0.792847216129303,
+        0.5692644715309143
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 16.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.038554884897792e-07,
+      "spear_axis": [
+        0.22400876879692078,
+        -0.777039647102356,
+        0.5882426500320435
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 16.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.9734945960747652e-07,
+      "spear_axis": [
+        0.2295648455619812,
+        -0.7627295255661011,
+        0.6046020984649658
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 17.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.4615304752839684e-07,
+      "spear_axis": [
+        0.23491236567497253,
+        -0.7480124831199646,
+        0.6207202672958374
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 17.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.7597010895653575e-07,
+      "spear_axis": [
+        0.23935183882713318,
+        -0.7352258563041687,
+        0.6341559290885925
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 18.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.1144951178598816e-07,
+      "spear_axis": [
+        0.24361932277679443,
+        -0.7221531867980957,
+        0.6474136710166931
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 18.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.5651594937059485e-07,
+      "spear_axis": [
+        0.2469443678855896,
+        -0.7113790512084961,
+        0.6579957008361816
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 19.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.5903992275911882e-07,
+      "spear_axis": [
+        0.25016525387763977,
+        -0.7004404664039612,
+        0.6684313416481018
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 19.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 5.745959785752319e-08,
+      "spear_axis": [
+        0.2533889412879944,
+        -0.6892125010490417,
+        0.6788079142570496
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 20.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.1444735354148037e-07,
+      "spear_axis": [
+        0.25652503967285156,
+        -0.6778302788734436,
+        0.6890144944190979
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 20.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.0144579487558758e-07,
+      "spear_axis": [
+        0.2604733407497406,
+        -0.6634228825569153,
+        0.7014440894126892
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 21.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.463380652211299e-07,
+      "spear_axis": [
+        0.2642943263053894,
+        -0.6488336324691772,
+        0.7135570049285889
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 21.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.975904236339865e-07,
+      "spear_axis": [
+        0.26870203018188477,
+        -0.6313726305961609,
+        0.7274392247200012
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 22.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.074699490539622e-07,
+      "spear_axis": [
+        0.2729238271713257,
+        -0.6137164831161499,
+        0.7408540844917297
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 22.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.540910777864113e-07,
+      "spear_axis": [
+        0.2775081694126129,
+        -0.5934157371520996,
+        0.7555441856384277
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 23.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 6.925930007284364e-08,
+      "spear_axis": [
+        0.2818441092967987,
+        -0.5729141235351562,
+        0.7696318626403809
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 23.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.4901161193847656e-07,
+      "limb_m": 1.2928407472356795e-07,
+      "spear_axis": [
+        0.28680500388145447,
+        -0.5495412945747375,
+        0.7846956849098206
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 24.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.5816655263289903e-07,
+      "spear_axis": [
+        0.2903001010417938,
+        -0.5273663997650146,
+        0.7985051274299622
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 24.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.257340507572092e-07,
+      "spear_axis": [
+        0.2940630316734314,
+        -0.5029823780059814,
+        0.8127334713935852
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 25.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 2.224097199743369e-07,
+      "spear_axis": [
+        0.2977083921432495,
+        -0.478240430355072,
+        0.8262298703193665
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 25.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 2.224097199743369e-07,
+      "spear_axis": [
+        0.3008362054824829,
+        -0.45266199111938477,
+        0.8394014239311218
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 26.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 3.386009919115196e-07,
+      "spear_axis": [
+        0.30376917123794556,
+        -0.4267942011356354,
+        0.8518045544624329
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 26.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.2144580219253243e-07,
+      "spear_axis": [
+        0.3060535490512848,
+        -0.4009092152118683,
+        0.8634830117225647
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 27.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.240481554976025e-07,
+      "spear_axis": [
+        0.30812302231788635,
+        -0.3747951090335846,
+        0.8744077682495117
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 27.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 8.940696716308594e-08,
+      "limb_m": 2.9345422217219586e-07,
+      "spear_axis": [
+        0.3094381093978882,
+        -0.3495810627937317,
+        0.8843308687210083
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 28.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.8272670776475763e-07,
+      "spear_axis": [
+        0.31054583191871643,
+        -0.3241974413394928,
+        0.8935643434524536
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 28.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.0433736208348421e-07,
+      "spear_axis": [
+        0.31084051728248596,
+        -0.30065324902534485,
+        0.9016572833061218
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 29.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.893499699563318e-07,
+      "spear_axis": [
+        0.3109521269798279,
+        -0.27699193358421326,
+        0.9091668128967285
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 29.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 1.1286705345336934e-07,
+      "spear_axis": [
+        0.31023290753364563,
+        -0.2560725808143616,
+        0.9155229926109314
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 30.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.4901161193847656e-07,
+      "limb_m": 2.872978437928886e-07,
+      "spear_axis": [
+        0.3093677759170532,
+        -0.2350808084011078,
+        0.9214275479316711
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 30.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 4.312745525147932e-07,
+      "spear_axis": [
+        0.3076774477958679,
+        -0.2176613062620163,
+        0.9262604117393494
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 31.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.038554884897792e-07,
+      "spear_axis": [
+        0.30588409304618835,
+        -0.2002033144235611,
+        0.9307812452316284
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 31.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 3.5366419545712624e-07,
+      "spear_axis": [
+        0.3032742440700531,
+        -0.18707473576068878,
+        0.934359610080719
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 32.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.4901161193847656e-07,
+      "limb_m": 2.0867458902507074e-07,
+      "spear_axis": [
+        0.30060261487960815,
+        -0.17392896115779877,
+        0.9377562403678894
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 32.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 3.5762786865234375e-07,
+      "limb_m": 2.47565250827142e-07,
+      "spear_axis": [
+        0.29677480459213257,
+        -0.1652032881975174,
+        0.9405490159988403
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 33.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.5390960442229762e-07,
+      "spear_axis": [
+        0.29291409254074097,
+        -0.15647248923778534,
+        0.9432485103607178
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 33.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 2.9961060041272525e-07,
+      "spear_axis": [
+        0.286089688539505,
+        -0.14884285628795624,
+        0.9465720653533936
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 34.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 3.8018959871988223e-07,
+      "spear_axis": [
+        0.2792271673679352,
+        -0.1412128061056137,
+        0.9497847557067871
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 34.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 1.9734945960747652e-07,
+      "spear_axis": [
+        0.26957136392593384,
+        -0.13404740393161774,
+        0.953605055809021
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 35.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 2.224097199743369e-07,
+      "spear_axis": [
+        0.2598649859428406,
+        -0.12688389420509338,
+        0.9572725296020508
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 35.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.1228922988947296e-07,
+      "spear_axis": [
+        0.2478841096162796,
+        -0.12016119062900543,
+        0.9613089561462402
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 36.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 3.7143500061787016e-07,
+      "spear_axis": [
+        0.23584309220314026,
+        -0.11344179511070251,
+        0.9651471972465515
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 36.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.613188834488245e-07,
+      "spear_axis": [
+        0.22206006944179535,
+        -0.10716100037097931,
+        0.9691263437271118
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 37.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 3.693828752038275e-07,
+      "spear_axis": [
+        0.20821243524551392,
+        -0.10088644176721573,
+        0.9728666543960571
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 37.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.689729592080358e-07,
+      "spear_axis": [
+        0.1931862086057663,
+        -0.09506639838218689,
+        0.9765456914901733
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 38.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.0826916199978562e-07,
+      "spear_axis": [
+        0.1780966967344284,
+        -0.08925517648458481,
+        0.9799566268920898
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 38.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 3.8510161301519297e-07,
+      "spear_axis": [
+        0.16242702305316925,
+        -0.0839313492178917,
+        0.9831444025039673
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 39.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.1108440967365638e-07,
+      "spear_axis": [
+        0.14670097827911377,
+        -0.07861839979887009,
+        0.9860517978668213
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 39.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.1084338846778508e-07,
+      "spear_axis": [
+        0.13102228939533234,
+        -0.07383584976196289,
+        0.9886260628700256
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 40.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.8665616891011538e-07,
+      "spear_axis": [
+        0.11529785394668579,
+        -0.06906615197658539,
+        0.99092698097229
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 40.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 3.2026303234400366e-07,
+      "spear_axis": [
+        0.10026715695858002,
+        -0.06487927585840225,
+        0.9928430318832397
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 41.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.415968398921219e-07,
+      "spear_axis": [
+        0.08520262688398361,
+        -0.06070470064878464,
+        0.9945126175880432
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 41.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.4901161193847656e-07,
+      "limb_m": 1.764830042938481e-07,
+      "spear_axis": [
+        0.07148148864507675,
+        -0.05716734379529953,
+        0.9958022832870483
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 42.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 2.384185791015625e-07,
+      "limb_m": 1.7290256149049554e-07,
+      "spear_axis": [
+        0.057739004492759705,
+        -0.05364136025309563,
+        0.996889591217041
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 42.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.6281321724154196e-07,
+      "spear_axis": [
+        0.04597953334450722,
+        -0.05080757290124893,
+        0.9976495504379272
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 43.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 3.8117200157339326e-07,
+      "spear_axis": [
+        0.03420845419168472,
+        -0.04798145219683647,
+        0.9982622861862183
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 43.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 2.050603086778402e-07,
+      "spear_axis": [
+        0.025045430287718773,
+        -0.04590172693133354,
+        0.9986319541931152
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 44.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 3.1602427330579275e-07,
+      "spear_axis": [
+        0.015877606347203255,
+        -0.043825093656778336,
+        0.998913049697876
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 44.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.1638555921789084e-07,
+      "spear_axis": [
+        0.009934577159583569,
+        -0.042541902512311935,
+        0.9990453720092773
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 45.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 1.498054485460365e-07,
+      "spear_axis": [
+        0.0039809937588870525,
+        -0.04126739129424095,
+        0.9991402626037598
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 45.5,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.1920928955078125e-07,
+      "limb_m": 2.175257522718521e-07,
+      "spear_axis": [
+        0.0018805267754942179,
+        -0.04080492630600929,
+        0.999165415763855
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    },
+    {
+      "frame": 46.0,
+      "finger": 3.552713678800501e-15,
+      "mount_matrix_error": 1.7881393432617188e-07,
+      "limb_m": 2.1023377980156077e-07,
+      "spear_axis": [
+        -0.00026264789630658925,
+        -0.040402743965387344,
+        0.9991834163665771
+      ],
+      "spear_contacts": {
+        "Warrior_Part_Upper_R44_Live": 0,
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "R133_VikingShieldWood": 0,
+        "BR_Quiver": 0
+      }
+    }
+  ],
+  "protected_actions": 13,
+  "source_socket_hand_local": [
+    [
+      -0.9714235663414001,
+      0.23127911984920502,
+      -0.05334986001253128,
+      0.02189527079463005
+    ],
+    [
+      -0.17986375093460083,
+      -0.5706380605697632,
+      0.8012623190879822,
+      -0.7098734378814697
+    ],
+    [
+      0.15487173199653625,
+      0.7879607677459717,
+      0.5959299206733704,
+      -0.5975692272186279
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "cloth": "Fresh cape pending",
+  "installed": false,
+  "author_review": "pending"
+}

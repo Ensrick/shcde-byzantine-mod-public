@@ -1,0 +1,32 @@
+{
+  "id": "lift",
+  "candidate": "art/border_rider/review/upright_lift_cape_r137/_work/segmented/idle_full_cycles6.blend",
+  "candidate_sha256": "b2f5ce02664da4061b4a9a7f632c7cf16d50458759077f612b7a1f197015052d",
+  "source": "art/border_rider/review/upright_rest_r137/_work/Border_Rider_lift_Upright_R137_Native.blend",
+  "source_sha256": "ff1072c1ea51e543efe3f1e3764d56ccfb8788d00015bc10e68ae53653f8ad7a",
+  "frame_range": [
+    91,
+    167
+  ],
+  "fps": 30,
+  "lift_seconds": 1.5,
+  "cycle_seconds": null,
+  "cloth": {
+    "native_physics": true,
+    "wind": 0,
+    "turbulence": 0,
+    "cycles": 1,
+    "loop_fit_m": null,
+    "max_contacts": {
+      "armor": 8,
+      "arms": 0,
+      "horse": 0,
+      "quiver": 0,
+      "spear": 0,
+      "shield": 0
+    },
+    "armor_residual_pending": true
+  },
+  "installed": false,
+  "author_review": "pending"
+}

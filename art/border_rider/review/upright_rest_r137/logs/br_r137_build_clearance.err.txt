@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\upright_rest_r137\build.py", line 71, in <module>
+    assert rep['target_error_m']<.05 and rep['shaft_angle_deg']<2,(i,rep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (20, {'target_error_m': 0.05079675286493077, 'shaft_angle_deg': 0.33337841177842825, 'grip': [-0.4529612362384796, -0.6446381211280823, 1.8471176624298096], 'shaft': [0.2606712281703949, -0.6527828574180603, 0.7112840414047241], 'elbow_outward_m': 0.15310804545879364, 'hinge_guide_deg': 3.170458980164498, 'controls': [28.063534618145514, 6.114110513393965, -29.62017831803503, 51.13677352809755, -8.167292049850873, -26.0, -12.0], 'score': 5.3978836812702005})
+
+Error: script failed, file: 'art/border_rider/review/upright_rest_r137/build.py', exiting.

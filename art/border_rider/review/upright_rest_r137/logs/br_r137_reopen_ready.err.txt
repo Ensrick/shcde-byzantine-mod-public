@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\upright_rest_r137\verify.py", line 33, in <module>
+    assert protected<5e-6 and horse_error<5e-6 and fingers_error<5e-6,(rec['id'],f,protected,horse_error,fingers_error)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('relaxed', 119.5, 2.253800630569458e-07, 7.450580596923828e-06, 3.552713678800501e-15)
+
+Error: script failed, file: 'art/border_rider/review/upright_rest_r137/verify.py', exiting.

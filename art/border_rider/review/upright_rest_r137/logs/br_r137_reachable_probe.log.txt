@@ -1,0 +1,220 @@
+## ACTUAL socket [[-0.9714235663414001, 0.23127911984920502, -0.05334986001253128, 0.02189527079463005], [-0.17986375093460083, -0.5706380605697632, 0.8012623190879822, -0.7098734378814697], [0.15487173199653625, 0.7879607677459717, 0.5959299206733704, -0.5975692272186279], [0.0, 0.0, 0.0, 1.0]] old [[-0.9714235067367554, 0.2312791347503662, -0.053349871188402176, -0.03145443648099899], [-0.17986378073692322, -0.5706380605697632, 0.8012622594833374, 0.09138881415128708], [0.15487179160118103, 0.7879607081413269, 0.5959300398826599, -0.0016392050310969353], [0.0, 0.0, 0.0, 1.0]]
+## source controls [-32.86172373856175, -10.091320192069638, -27.187130859128875, 78.92568234083394, -16.56845944520537, -25.213617707892684, 4.652453789480001] grip [-0.41514861583709717, -0.3529624938964844, 1.6203194856643677] shaft [4.284084198502569e-08, -0.9993909001350403, -0.0348995067179203] palm [0.5000342726707458, 0.010981167666614056, -0.8659359812736511]
+## actual native hand versus FK 5.960464477539062e-07
+## target upright {"target_error_m": 0.021104738758507786, "shaft_angle_deg": 0.027976454840372228, "grip": [-0.38354790210723877, -0.49965715408325195, 1.9758315086364746], "shaft": [-0.00012332573533058167, -0.039508163928985596, 0.9992192387580872], "elbow_outward_m": 0.1506364792585373, "hinge_guide_deg": 35.14905505385606, "controls": [-1.590548743635022, 12.240553737010545, -37.42979443641029, 107.6301686526964, 39.23134321126965, -26.0, -12.0], "score": 1.0263445848134498, "actual_grip": [-0.38354793190956116, -0.4996569752693176, 1.975831151008606], "actual_shaft": [-0.0001230239577125758, -0.03950824216008186, 0.9992192387580872]}
+Blender 4.4.0 (hash 05377985c527 built 2025-03-18 03:22:03)
+Read blend: "<repository>\art\border_rider\review\equipment_idle_r136\_work\Border_Rider_Spear_relaxed_R136_Native.blend"
+Fra:1 Mem:127.09M (Peak 127.09M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:127.10M (Peak 127.10M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R136_Saddle_Strap_2
+Fra:1 Mem:129.12M (Peak 129.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R136_Saddle_Strap_1
+Fra:1 Mem:129.12M (Peak 129.12M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R136_Case_String
+Fra:1 Mem:129.41M (Peak 129.41M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R136_Case_Lip
+Fra:1 Mem:129.63M (Peak 129.63M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R136_Cased_Bow
+Fra:1 Mem:131.22M (Peak 131.22M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R136_Case
+Fra:1 Mem:131.32M (Peak 131.32M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R133_VikingShielRIm
+Fra:1 Mem:131.38M (Peak 131.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:131.38M (Peak 131.38M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R133_VikingShieldWood
+Fra:1 Mem:131.40M (Peak 131.40M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Kenchoo_Body_CC0_Gaits_PROOF
+Fra:1 Mem:131.46M (Peak 131.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | R133_VikingShieldHandle
+Fra:1 Mem:131.72M (Peak 131.72M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Leg_R_R44_Live
+Fra:1 Mem:132.14M (Peak 132.14M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Leg_L_R44_Live
+Fra:1 Mem:133.19M (Peak 133.19M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Skirt_R_R44_Live
+Fra:1 Mem:133.62M (Peak 133.62M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Skirt_L_R44_Live
+Fra:1 Mem:134.64M (Peak 134.64M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Upper_R44_Live
+Fra:1 Mem:137.17M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Kenchoo_Sphere
+Fra:1 Mem:137.31M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Kenchoo_Sphere.001
+Fra:1 Mem:137.44M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BR_Quiver
+Fra:1 Mem:137.79M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BR_Tack
+Fra:1 Mem:138.25M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BR_Spear
+Fra:1 Mem:137.00M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BR_R31_Rear_Saddle_Connections
+Fra:1 Mem:137.02M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BR_R30_Fitted_Harness
+Fra:1 Mem:137.04M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | BR_R30_Reins
+Fra:1 Mem:137.82M (Peak 138.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:137.81M (Peak 138.71M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading T_Peasant_BaseColor
+Fra:1 Mem:137.81M (Peak 138.71M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Images | Loading Original_Hoplite_Chi_Rho
+Fra:1 Mem:157.09M (Peak 161.08M) | Time:00:00.07 | Mem:4.00M, Peak:4.00M | Scene, ViewLayer | Updating Images | Loading T_Peasant_ORM
+Fra:1 Mem:161.10M (Peak 176.36M) | Time:00:00.08 | Mem:8.00M, Peak:8.00M | Scene, ViewLayer | Updating Images | Loading T_Peasant_Normal
+Fra:1 Mem:161.08M (Peak 176.36M) | Time:00:00.10 | Mem:23.26M, Peak:23.26M | Scene, ViewLayer | Updating Images | Loading Viking_Shield_1_NormalOpenGL.png
+Fra:1 Mem:181.09M (Peak 185.10M) | Time:00:00.12 | Mem:27.26M, Peak:27.26M | Scene, ViewLayer | Updating Images | Loading T_Regular_Male_Dark_BaseColor
+Fra:1 Mem:185.09M (Peak 189.10M) | Time:00:00.13 | Mem:31.26M, Peak:31.26M | Scene, ViewLayer | Updating Images | Loading T_Regular_Male_Roughness
+Fra:1 Mem:189.09M (Peak 193.10M) | Time:00:00.15 | Mem:35.26M, Peak:35.26M | Scene, ViewLayer | Updating Images | Loading T_Regular_Male_Normal
+Fra:1 Mem:193.09M (Peak 197.10M) | Time:00:00.17 | Mem:39.26M, Peak:39.26M | Scene, ViewLayer | Updating Images | Loading horse
+Fra:1 Mem:213.10M (Peak 217.11M) | Time:00:00.18 | Mem:43.26M, Peak:43.26M | Scene, ViewLayer | Updating Images | Loading Image_1
+Fra:1 Mem:201.09M (Peak 217.11M) | Time:00:00.19 | Mem:59.26M, Peak:59.26M | Scene, ViewLayer | Updating Images | Loading Viking_Shield_1_Roughness.png
+Fra:1 Mem:217.09M (Peak 221.10M) | Time:00:00.20 | Mem:63.26M, Peak:63.26M | Scene, ViewLayer | Updating Images | Loading Image
+Fra:1 Mem:221.09M (Peak 225.10M) | Time:00:00.21 | Mem:67.26M, Peak:67.26M | Scene, ViewLayer | Updating Images | Loading Viking_Shield_1_BaseColor.png
+Fra:1 Mem:237.09M (Peak 253.10M) | Time:00:00.24 | Mem:83.26M, Peak:83.26M | Scene, ViewLayer | Updating Images | Loading Viking_Shield_1_Metallic.png
+Fra:1 Mem:253.09M (Peak 269.10M) | Time:00:00.30 | Mem:115.26M, Peak:115.26M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:253.09M (Peak 269.10M) | Time:00:00.30 | Mem:115.26M, Peak:115.26M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:253.09M (Peak 269.10M) | Time:00:00.30 | Mem:115.26M, Peak:115.26M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:253.09M (Peak 269.10M) | Time:00:00.30 | Mem:115.26M, Peak:115.26M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:253.21M (Peak 269.10M) | Time:00:00.31 | Mem:115.30M, Peak:115.30M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:253.21M (Peak 269.10M) | Time:00:00.31 | Mem:115.30M, Peak:115.30M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:253.21M (Peak 269.10M) | Time:00:00.31 | Mem:115.30M, Peak:115.30M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:253.21M (Peak 269.10M) | Time:00:00.31 | Mem:115.30M, Peak:115.30M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:253.21M (Peak 269.10M) | Time:00:00.31 | Mem:115.30M, Peak:115.30M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:253.21M (Peak 269.10M) | Time:00:00.31 | Mem:115.30M, Peak:115.30M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:253.22M (Peak 269.10M) | Time:00:00.31 | Mem:115.31M, Peak:115.31M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:253.22M (Peak 269.10M) | Time:00:00.31 | Mem:115.31M, Peak:115.31M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:253.22M (Peak 269.10M) | Time:00:00.31 | Mem:115.31M, Peak:115.31M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:253.22M (Peak 269.10M) | Time:00:00.31 | Mem:115.31M, Peak:115.31M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:254.34M (Peak 269.10M) | Time:00:00.31 | Mem:115.31M, Peak:115.31M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:257.47M (Peak 269.10M) | Time:00:00.31 | Mem:115.31M, Peak:115.31M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:257.46M (Peak 269.10M) | Time:00:00.31 | Mem:118.42M, Peak:118.42M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:257.46M (Peak 269.10M) | Time:00:00.31 | Mem:118.42M, Peak:118.42M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:257.46M (Peak 269.10M) | Time:00:00.31 | Mem:120.68M, Peak:120.68M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:257.46M (Peak 269.10M) | Time:00:00.33 | Mem:123.13M, Peak:125.38M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:257.46M (Peak 269.10M) | Time:00:00.33 | Mem:123.13M, Peak:125.38M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:260.13M (Peak 269.10M) | Time:00:00.33 | Mem:123.13M, Peak:125.38M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:260.13M (Peak 269.10M) | Time:00:00.33 | Mem:125.80M, Peak:125.80M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:260.13M (Peak 269.10M) | Time:00:00.33 | Mem:125.80M, Peak:125.80M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:260.13M (Peak 269.10M) | Time:00:00.33 | Mem:125.80M, Peak:125.80M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:260.13M (Peak 269.10M) | Time:00:00.33 | Mem:125.80M, Peak:125.80M | Scene, ViewLayer | Updating Images | Loading WarriorNORMAL.png
+Fra:1 Mem:260.13M (Peak 269.10M) | Time:00:00.33 | Mem:125.80M, Peak:125.80M | Scene, ViewLayer | Updating Images | Loading WarriorbaseColor.png
+Fra:1 Mem:516.13M (Peak 516.13M) | Time:00:01.14 | Mem:253.80M, Peak:253.80M | Scene, ViewLayer | Updating Images | Loading WarriorbaseRMAO.png
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.80M, Peak:509.80M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.80M, Peak:509.80M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.80M, Peak:509.88M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:644.13M (Peak 644.13M) | Time:00:01.86 | Mem:509.88M, Peak:509.88M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:648.94M (Peak 648.94M) | Time:00:01.94 | Remaining:00:00.60 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:653.72M (Peak 663.29M) | Time:00:02.54 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:653.72M (Peak 663.29M) | Time:00:02.54 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Finished
+Saved: '<repository>\art\border_rider\review\upright_rest_r137\_work\probe\upright_quarter.png'
+Time: 00:02.59 (Saving: 00:00.04)
+
+Fra:1 Mem:648.68M (Peak 648.86M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:648.68M (Peak 648.86M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Saddle_Strap_2
+Fra:1 Mem:648.89M (Peak 648.89M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Saddle_Strap_1
+Fra:1 Mem:649.16M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Case_String
+Fra:1 Mem:649.15M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Case_Lip
+Fra:1 Mem:649.14M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Cased_Bow
+Fra:1 Mem:648.88M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Case
+Fra:1 Mem:648.86M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R133_VikingShielRIm
+Fra:1 Mem:648.85M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R133_VikingShieldWood
+Fra:1 Mem:648.85M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R133_VikingShieldHandle
+Fra:1 Mem:648.84M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Leg_R_R44_Live
+Fra:1 Mem:648.41M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:648.41M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Kenchoo_Body_CC0_Gaits_PROOF
+Fra:1 Mem:648.40M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Leg_L_R44_Live
+Fra:1 Mem:649.45M (Peak 649.52M) | Time:00:00.01 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Skirt_R_R44_Live
+Fra:1 Mem:649.71M (Peak 649.71M) | Time:00:00.01 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Skirt_L_R44_Live
+Fra:1 Mem:650.12M (Peak 650.12M) | Time:00:00.01 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Upper_R44_Live
+Fra:1 Mem:650.98M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Kenchoo_Sphere
+Fra:1 Mem:651.02M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Kenchoo_Sphere.001
+Fra:1 Mem:651.06M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_Quiver
+Fra:1 Mem:650.99M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_Tack
+Fra:1 Mem:650.90M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_Spear
+Fra:1 Mem:650.83M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_R30_Fitted_Harness
+Fra:1 Mem:648.12M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_R31_Rear_Saddle_Connections
+Fra:1 Mem:648.16M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_R30_Reins
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Initializing
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:643.15M (Peak 653.81M) | Time:00:00.03 | Mem:504.19M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:646.28M (Peak 653.81M) | Time:00:00.03 | Mem:504.19M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.03 | Mem:507.31M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.03 | Mem:507.31M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.04 | Mem:509.56M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.05 | Mem:512.02M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.05 | Mem:512.02M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:512.02M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.13 | Remaining:00:00.52 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:653.72M (Peak 663.29M) | Time:00:00.69 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:653.72M (Peak 663.29M) | Time:00:00.69 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Finished
+Saved: '<repository>\art\border_rider\review\upright_rest_r137\_work\probe\upright_front.png'
+Time: 00:00.74 (Saving: 00:00.04)
+
+Fra:1 Mem:648.68M (Peak 648.86M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Male_Peasant_Arms
+Fra:1 Mem:648.68M (Peak 648.86M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Saddle_Strap_2
+Fra:1 Mem:648.89M (Peak 648.89M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Saddle_Strap_1
+Fra:1 Mem:649.16M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Case_String
+Fra:1 Mem:649.15M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Case_Lip
+Fra:1 Mem:649.14M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Cased_Bow
+Fra:1 Mem:648.88M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R136_Case
+Fra:1 Mem:648.86M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R133_VikingShielRIm
+Fra:1 Mem:648.85M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R133_VikingShieldWood
+Fra:1 Mem:648.85M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | R133_VikingShieldHandle
+Fra:1 Mem:648.31M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Shared_Humanoid_Rectangular_Buckle
+Fra:1 Mem:648.31M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Leg_R_R44_Live
+Fra:1 Mem:648.31M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Kenchoo_Body_CC0_Gaits_PROOF
+Fra:1 Mem:648.64M (Peak 649.16M) | Time:00:00.00 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Leg_L_R44_Live
+Fra:1 Mem:649.72M (Peak 649.79M) | Time:00:00.01 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Skirt_R_R44_Live
+Fra:1 Mem:649.95M (Peak 649.95M) | Time:00:00.01 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Skirt_L_R44_Live
+Fra:1 Mem:650.62M (Peak 650.62M) | Time:00:00.01 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Warrior_Part_Upper_R44_Live
+Fra:1 Mem:651.40M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_R31_Rear_Saddle_Connections
+Fra:1 Mem:651.35M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_R30_Reins
+Fra:1 Mem:649.15M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_R30_Fitted_Harness
+Fra:1 Mem:647.84M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Kenchoo_Sphere
+Fra:1 Mem:648.31M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | Kenchoo_Sphere.001
+Fra:1 Mem:647.94M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_Spear
+Fra:1 Mem:648.04M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_Tack
+Fra:1 Mem:647.97M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Synchronizing object | BR_Quiver
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Initializing
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:647.81M (Peak 653.81M) | Time:00:00.03 | Mem:509.97M, Peak:514.68M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:643.15M (Peak 653.81M) | Time:00:00.03 | Mem:504.19M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:646.28M (Peak 653.81M) | Time:00:00.03 | Mem:504.19M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.03 | Mem:507.31M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.03 | Mem:507.31M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.03 | Mem:509.56M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.05 | Mem:512.02M, Peak:514.68M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:646.27M (Peak 653.81M) | Time:00:00.05 | Mem:512.02M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:512.02M, Peak:514.68M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.05 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 0/8
+Fra:1 Mem:648.94M (Peak 653.81M) | Time:00:00.15 | Remaining:00:00.69 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 1/8
+Fra:1 Mem:653.72M (Peak 663.29M) | Time:00:00.84 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Sample 8/8
+Fra:1 Mem:653.72M (Peak 663.29M) | Time:00:00.84 | Mem:514.68M, Peak:514.68M | Scene, ViewLayer | Finished
+Saved: '<repository>\art\border_rider\review\upright_rest_r137\_work\probe\upright_side.png'
+Time: 00:00.89 (Saving: 00:00.04)
+
+
+Blender quit

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<repository>\art\border_rider\review\upright_rest_r137\render.py", line 14, in <module>
+    rec=json.loads((O/(kind+('_native_receipt.json' if mode=='native' else '_receipt.json'))).read_text());p=R/rec['candidate'];assert sha(p)==rec['candidate_sha256']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Blender Foundation\Blender 4.4\4.4\python\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<repository>\\art\\border_rider\\review\\upright_rest_r137\\lift_native_receipt.json'
+
+Error: script failed, file: 'art/border_rider/review/upright_rest_r137/render.py', exiting.

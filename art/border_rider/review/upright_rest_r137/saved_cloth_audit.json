@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "kind": "lift",
+      "candidate_sha256": "b2f5ce02664da4061b4a9a7f632c7cf16d50458759077f612b7a1f197015052d",
+      "protected_display_records": 25,
+      "samples": 153,
+      "max_strap_endpoint_gap_m": 1.3457530201321788e-07,
+      "cape_equipment_triangle_contacts": {},
+      "cape_armor_triangle_pairs": 8,
+      "armor_residual_pending": true
+    },
+    {
+      "kind": "relaxed",
+      "candidate_sha256": "ed2dd6841af89bd61cb87a744b489a04164df290748f57feddfeb3e79d7e10c3",
+      "protected_display_records": 25,
+      "samples": 641,
+      "max_strap_endpoint_gap_m": 3.588674815091508e-07,
+      "cape_equipment_triangle_contacts": {},
+      "cape_armor_triangle_pairs": 0,
+      "armor_residual_pending": false
+    }
+  ],
+  "author_review": "pending",
+  "installed": false
+}
