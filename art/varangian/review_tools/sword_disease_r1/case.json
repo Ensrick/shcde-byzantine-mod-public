@@ -1,0 +1,13 @@
+{
+  "state": "PROPOSED",
+  "request": "Excellent, Next?",
+  "scope": "Next unapproved sword/shield checklist row: disease death, melee forward fall without blood",
+  "appearance": "R7 approved current sword/shield look, scene f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+  "checkpoint": "Approved greataxe forward death R4, fd93c652e259215a6a6a9def345db393f0157458c73f2bb19fc2547835e26c19: existing Bullet simulation body is replayed, not a new full-loadout body simulation",
+  "human_reference": "Quaternius CC0 UAL1 Death01, original full action inspected in archived human_decoded_00/10/20.jpg under danish_death_r1. Human clip falls backward and lacks equipment: comparison for loss of support and secondary limb motion, not exact forward equipped source. Native Bullet approved body checkpoint supplies requested forward direction.",
+  "allowed_changes": "Root/pelvis trajectory and original bone orientations to match approved forward fall, eased transition from current guard; fresh actual sword Bullet drop, fresh native Cloth. Preserve original 65-bone rest/hierarchy/modes and 40 finger bases, geometry, materials, fitted shield and clasp. No blood/arrow, exports or installation. Authored left shoulder fit with original guard elbow/wrist; explicit current-surface floor lifts. These adaptations are excluded from unmodified body replay claims.",
+  "author_review": "pending",
+  "candidate_sha256": "c6bacde58e677233b082be1828bb835680e09d218a12be9f34f8d4a134f8e674",
+  "self_review": "complete all163 frames/three views; author verdict pending",
+  "actual_checks": "325 half-frame body/grip/length samples and 163 integer actual equipped surface samples before cloth; additional163 actual arms/torso/BG floor samples. Final saved cloth scene15 phase equipment checks and full original asset preservation. All489 native rendered integer frames inspected in21 banks."
+}

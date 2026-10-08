@@ -1,0 +1,40 @@
+{
+  "candidate_sha256": "c6bacde58e677233b082be1828bb835680e09d218a12be9f34f8d4a134f8e674",
+  "source_sha256": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+  "difference_count": 0,
+  "differences": [],
+  "source_unsupported": [],
+  "candidate_unsupported": [],
+  "permitted_added_cloth_objects": [
+    "Sword Disease R1 cloak | Back mantle",
+    "Sword Disease R1 cloak | Shoulder wrap"
+  ],
+  "original_mesh_count": 69,
+  "native_bone_count": 65,
+  "original_material_count": 53,
+  "external_image_checks": {
+    "petals_red.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "source": "FILE",
+      "external_file_sha256": "75ef2db621ad52e64739ab2a7fb09525d1bfb9017ee0e69b720617e3b34b1459",
+      "decoded_float_pixel_sha256": "b308831115b355c34cc50fa7a04a6bfadab7eca1fb0622641fc053f33332df60",
+      "decoded_pixel_components": 4194304
+    },
+    "petals_roughness.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "source": "FILE",
+      "external_file_sha256": "3d042fe00351e3ed9a97225b7cf1d6b9eb1a1a3df4654d2a8a8e79ba8d7d632d",
+      "decoded_float_pixel_sha256": "6c1d4a2d26c32579c83a1491b8f66f6637f72d15b605388cc22ac0b203497ee4",
+      "decoded_pixel_components": 4194304
+    }
+  },
+  "input_files_unchanged": true,
+  "all_passed": true,
+  "coverage": "Original mesh topology/coordinates/UVs/weights/material bindings/shape keys, materials/images, object hierarchy and native rig rest/modes. Two unpacked textures additionally compare real file bytes and nonempty decoded pixels. Intentional action/timing/posed transforms and two new frozen cloth layers excluded. No actual deformation/contact/render certification."
+}

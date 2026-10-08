@@ -49,3 +49,5 @@ In-game ACCEPTED verdicts: none recorded here yet.
 | Sword-and-shield horizontal cut R7 | 3D-APPROVED 2026-10-07: "Excellent! Next?" | d61722fe; blend SHA-256 `f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520` | review_tools/sword_body_drive_r7; complete quarter, side and game MP4s | Complete-unit sprite export and runtime timing |
 
 | Sword-and-shield celebration R2 | 3D-APPROVED 2026-10-08: "Excellent, Next?" | 67d84e95; blend SHA-256 `b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d` | review_tools/sword_celebrate_r2; complete quarter, side and game MP4s | Complete-unit sprite export and runtime timing |
+
+| Sword-and-shield disease death R1 (forward fall, no blood) | PROPOSED 2026-10-08; author verdict pending | blend SHA-256 `c6bacde58e677233b082be1828bb835680e09d218a12be9f34f8d4a134f8e674` | review_tools/sword_disease_r1; complete quarter, side and game MP4s; approved body replay, authored shield arm, fresh sword drop and Cloth | Author complete current-loadout verdict; sprite/export/runtime remain pending |

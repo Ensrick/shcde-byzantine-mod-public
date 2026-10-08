@@ -1,0 +1,55 @@
+{
+  "candidate_sha256": "c6bacde58e677233b082be1828bb835680e09d218a12be9f34f8d4a134f8e674",
+  "generated_directory": "D:\\CodexArtifacts\\shcde-byzantine-mod\\varangian\\sword_disease_r1",
+  "helpers": {
+    "arms_floor.py": "1f9f80cd538a6101cb6e65e0bfece579c04333de51d3dcbe829d14b5e03dbdf3",
+    "asset_checks.py": "68f6f91d61a575da3afaa8697137116d3ba4ff1c759fa5de90e6d4a19a71b3f0",
+    "build.py": "e4ff7753fdead17d3c287c0d42233e51423db7ebb0ac96645379a6e47badcc79",
+    "check.py": "116385fdad7fa94e4e0ae8fa35f51349e36d028cbd3ea3891adb613b708726e2",
+    "check_video.py": "19f2b190f6f9fc66d249b6f78cf4b1dd5f96cad4e069244a6ef745e885534d89",
+    "cloth.py": "0f20aedeab127357dde8f694ee24f3f1295a8e09221eb2cdaec96fbe2116b193",
+    "complete_review.py": "3105c9de960298321af30e0850e32d544973c942ca1d15a1d3dad125a379632e",
+    "encode_video.py": "83df7fa9d6a12b6ffc147003d0a7248aa5625367526b1afd909f94c4838ef700",
+    "fit_props.py": "e589374d6791aae3748c8eb8afea750957557914be9f7bf99426745f6399c576",
+    "fit_shield_arm.py": "719df47a8446f7da3e3ebfc7248afef47cfb036ca6ef13724a769ee2c066c67c",
+    "late_shield_fit.py": "68e8ddbd3bc74799dbecb0326de468b5a4ca65ec949d2a39ce51f300d37605ac",
+    "package.py": "f6e6044051f767fad54746d88e1b1c953feeaeee75cb9d33b851907137d86bdd",
+    "pipeline.py": "2e55cd29f04c4133de272bb52e5d6968e38c3c0fb84c8d6947e1a8e3b7841435",
+    "prepare_asset_check.py": "33d826f01b531a69013565c5a8769be82f9dba5ccc9f2c184f328a0d368bbfcd",
+    "render.py": "2ac9a7f5583a7166fc5b3ed25741101bdd284c97c4d84ad8dc21154c40d9d223",
+    "shield_guard_fit.py": "8c62f9b7f22e6cc76dfd908b8f3fda2abd1467524868f248bb053830e3b2c6ce",
+    "sword_physics.py": "ace906a58262b13b183e16b32f17d70588530cbd016079863897d75b39b4a0eb"
+  },
+  "receipts": {
+    "manifest.json": "67ef6e55d6b5f4bee2acec826a1d8b3de10e78f47516e59fa79d9060eaf3eaa4",
+    "released_body_checks.json": "ec781f21af7c247ec6fff8f6802370bf71a328a14c690cd8f3b6b0efcb441886",
+    "final_body_checks.json": "fc0ad9344c4ae644f55d73343bece66f8c2cf552dd3b34220f9b9f68227d68f2",
+    "arms_floor_checks.json": "23dcf3b3e17e89668ef950ed418cc568709c3e7f40988dfa9ba9507638504bc5",
+    "asset_checks.json": "7388e8d12c898f3ccdcf3beeebc368c717a53476170d6d31d10b63b4d0c24956",
+    "cameras.json": "014569893e11ca35848eca8e4f7b07441e5ea1c887fdb04837cab16d8303e5cc",
+    "render_receipt.json": "c7412893f580206b1b8b261f67e7701712e070199cc184b0b585bcb1d1d0789c",
+    "media_receipt.json": "5bcfc3f43d4bc37ae97c06e5285dc7125c5500434994eca0c33ea23415d3f917",
+    "video_receipt.json": "05c509cceb7dec29cf946c22d7d9ad551e45ba78984a572f0b6f50e610274919",
+    "video_checks.json": "5919b66159bc5ef10f51f9660d1cc8dafbe56ace503565e87ce3ba3ca88ccf97",
+    "pipeline_status.json": "67f38b3b6c37bd86abe85c663cc599231b95f5d2ec529fc7e929524fa409d869",
+    "self_review.json": "3b438ae39fe41c414c2c27917d69a2d16690618cedf8c49dc6234b765c054200",
+    "shield_guard_fit.json": "ae47616b04d1217d3179a2b25968c01364b9e642b38d56345a6882dff70e12c9",
+    "late_shield_fit.json": "bf615be37423c1468ad027efd9b1eb19bc2bc7570a2fed610c1930a627c6463d"
+  },
+  "generated_physics_inputs": {
+    "donor_motion.json": "c8546a97502b858a6ec413baf0ce90657bf40cc634b0dd7762274f2249f07a87",
+    "trajectory_fit.json": "56b2869aff977f2306b75e57b6e50e2c50ca64adea5c341fb3f21129757a8ed8",
+    "sword_physics.json": "4721c5f91cfaaa56fea0f94e8287c32461eccec208b915e1d957dee53cafc51d"
+  },
+  "failed_receipts": {
+    "failed_coarse_sword_mount_checks.json": "c6693bf6761398d5ce2735f44f811ff35a7ab26a4f7afae613ef99a8118d4c1a",
+    "failed_equipped_guard_checks.json": "8f7ebbcddffbd88466e3d5f7d4dcb509eab3c3dd7793295aabda75ee757255e3",
+    "failed_ik_shield_checks.json": "b1158ca71eaf4ee72dfde69b883c37f376449e2c21ea36d0b8fbae10a6170122",
+    "failed_interpolated_guard_checks.json": "c6693bf6761398d5ce2735f44f811ff35a7ab26a4f7afae613ef99a8118d4c1a",
+    "failed_interpolated_guard_fit.json": "b5edc4081ca5a0620a6d5015430a339a9cb9c5f9d8821cf18e44294665145e66",
+    "failed_late_guard_ground_checks.json": "757afabe5c095349e63621d97370794d3caca68830ebfe7d88c318f5b92bd0a9",
+    "failed_missing_pelvis_manifest.json": "8ec719716ab38efeea275485bfd62a5d0cbcd693c1ae04497da68340157c0897",
+    "failed_untransferred_prop_checks.json": "e4c4dd2ec07678896c18f9503e0e59194667f2d973d39fd0fb145c35a7c6f6d1",
+    "failed_untransferred_prop_manifest.json": "d62b96937f7b72fad0ebd21f64bf0a7a8102a1c2cd5d6082e556a92bd81b9c23"
+  }
+}

@@ -1,0 +1,10 @@
+# Transfer lessons from disease R1
+
+Implemented and checked here, 2026-10-08; this proposal still needs the author's verdict.
+
+- Inspect evaluated donor motion against the target hierarchy. This donor carries fall travel on pelvis translation, and eight original limb parents differ. Original rest matrices alone do not establish equivalent animation channels. Reconstruct target-local rotations from evaluated donor matrices, report unmodified trajectory error separately from current-surface fitting, and retain native lengths/scales.
+- R7 props and clasps have separate baked object actions. Replacing the rig action leaves those old motions active. Clear only those owned prop actions, replay the exact existing bone-relative mounts, and verify actual relative mounts on the saved output. Preserve attachment parents except the intentional sword release.
+- A safe greataxe arm motion is not a safe forearm-shield motion. Use actual nonempty shield/body/head/leg triangles and floor checks on the equipped output. Coarse safe fitted phases were unsafe between phases; dense impact fitting and early arrival at the safe resting pose were verified with the same full sample gates.
+- Recheck whole skinned arms against the floor after adapting the shield arm. Actual equipment checks alone do not include the full arm skin. Numeric sampled clearance, body-derived Bullet convex hulls and human joint appearance have distinct coverage.
+- Native held-prop transforms need adequate fractional sampling before release. Quarter-frame held keys removed the measured mount drift without changing the actual Bullet drop. Keep the released sword dynamics and native Cloth provenance explicit; neither makes the replayed body a fresh full-equipped ragdoll.
+- Freeze the production camera/renderer/source hashes, inspect every rendered integer phase in readable banks, and verify encoded timing/sample counts. Alpha bounds confirmed the dropped sword remains uncropped; they do not certify contact, motion quality or real-time playback.
