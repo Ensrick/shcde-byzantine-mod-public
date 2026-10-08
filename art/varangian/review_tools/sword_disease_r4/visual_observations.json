@@ -1,0 +1,64 @@
+{
+  "candidate_sha256": "9a8af64c3083e11ccb790bcad027be01be4750153e2a06f6e433456d6f562bb4",
+  "remaining_visual_views": [],
+  "views": {
+    "quarter": {
+      "native_frames_inspected": 163,
+      "banks_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observations": [
+        "Protected guard entry0..1 is maintained. Knees buckle and sword drops while shield turns with the left arm.",
+        "Torso folds toward the ground through30..45, without the rejected secondary head rise or large body roll.",
+        "Shield face rolls during32..38; the board then settles under the guided forearm through48..72. This motion is controlled, not a fully coupled rigid-body result.",
+        "Cloak billows during impact and folds down over the back; complete fall through99 stays within fixed framing. Small shoulder-wrap bunching remains an art characteristic to review.",
+        "All remaining frames100..162 inspected: body and sword stay down, board remains on the angled forearm support near the ground, cloak settles without a detached collar; full hold remains framed."
+      ]
+    },
+    "side": {
+      "native_frames_inspected": 163,
+      "banks_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observations": [
+        "Guard entry0..1 preserved; knees buckle and sword drops away before the body reaches the ground.",
+        "Chest and head descend through impact without the rejected rise or large shield-induced roll. Outward shield arm maintains board clearance.",
+        "Shield rolls with the arm32..38 and rests on a low angle as the body stays down48..72. Board remains attached; controlled follower is visibly an approximation.",
+        "Cloak briefly billows at impact, then folds onto the upper back. Original fittings and shield paint remain visible; no detached collar or gross cloak penetration observed in this view.",
+        "Complete hold100..162 remains framed, with body and sword still and only minor cloth settling."
+      ]
+    },
+    "game": {
+      "native_frames_inspected": 163,
+      "banks_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "observations": [
+        "Game elevation shows all knees/feet, sword release and original guard entry without clipping the fixed camera bounds.",
+        "Body folds forward from kneeling and contacts the ground once; no large rebound or shield-driven flailing is visible.",
+        "Board remains out beside the left arm and lowers to an angled rest, rather than balancing vertically; the guided strap/forearm turn is an art approximation.",
+        "Fresh cloth billows at impact and folds onto the upper back, staying connected at the neck. Shoulder wrap bunching is retained; no detached cloak or gross cloth blowout seen.",
+        "All remaining hold frames100..162 inspected: body and sword remain down, shield and cloak settle, whole silhouette remains visible."
+      ]
+    }
+  },
+  "limits": "Native rendered frame samples inspected; no independent reviewer or real-time MP4 playback claimed."
+}

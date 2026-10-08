@@ -23,7 +23,7 @@ s=s.replace('finite-mass body, strapped shield and ground','finite-mass body and
 p.write_text(s,encoding='utf-8')
 # Read JSON explicitly: Windows legacy encodings must not corrupt prose receipts.
 for p in H.glob('*.py'):
-    s=p.read_text(encoding='utf-8').replace('.read_text(encoding='utf-8')',".read_text(encoding='utf-8')")
+    s=p.read_text(encoding='utf-8').replace('.read_text()',".read_text(encoding='utf-8')")
     p.write_text(s,encoding='utf-8')
 (H/'README.md').write_text('# Varangian sword disease R4\n\nR3 was rejected by the author: the shield levered the body into an implausible secondary rocking/roll. Preserved original bytes and receipts are inventoried in rejected_r3_inventory.json.\n\nR4 is in progress. Body and sword are solved first with declared human segment masses and estimated equipment loads. The shield is a passive follower with no solver feedback into the body. This is an artist approximation, not an engineering simulation. Approval and game integration remain pending.\n',encoding='utf-8')
 print('R4 initialized',len(inventory),'preserved R3 hashes')

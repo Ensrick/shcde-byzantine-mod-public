@@ -1,5 +1,5 @@
 {
-  "state": "IN_PROGRESS",
+  "state": "PROPOSED",
   "date": "2026-10-08",
   "rejected_baseline_commit": "92b5b6e30d",
   "rejected_baseline_sha256": "515067a736463926b46cffb0b0fff8191759a4887f13cb30ac6d959e6c04860d",
@@ -7,5 +7,9 @@
   "diagnosis": "R3 already had 80kg body and 5kg shield. Head rises from .3966m at30 to .7065m at110; visible shield-supported body rocking is rejected regardless of contact/statistical passes.",
   "allowed_changes": "Fresh disease death only, native original65-bone lengths and40 finger poses, equipment follow and cloth. Body-first solve, no shield solver feedback; guided/damped approximation allowed. Preserve other approved actions and appearance.",
   "reference": "UAL1 original human Death01, CC0, SHA69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997; backward fall benchmark, not a mechanically equipped actor.",
-  "limits": "Source preview only. No game, desktop, installation, sprite export or author approval."
+  "limits": "Source preview only. No game, desktop, installation, sprite export or author approval.",
+  "candidate_sha256": "9a8af64c3083e11ccb790bcad027be01be4750153e2a06f6e433456d6f562bb4",
+  "method": "80kg body with declared segment fractions/selected limb COM,14.5kg worn equipment,5kg shield distributed to left arm and1.3kg released sword. Native body-first Bullet with .25/.8 damping. Native-length left-arm guide5..18 with later settling48..72; passive shield follows a shared forearm anchor with75deg local play and less than9cm slide2..20. No shield body/contact/strap joint feeds into body. Fresh native Cloth.",
+  "author_review": "pending",
+  "coverage": "325 half-frame rig/finger/length/strap/mount observations;163 integer equipped surface/floor samples;163 actual arm/body floor samples;15 final cloth-scene equipment probes; complete preserved original assets/decoded textures; all489 render frames inspected in21 banks; three163-sample30fps MP4 timing tables."
 }
