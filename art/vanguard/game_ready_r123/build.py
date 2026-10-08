@@ -18,7 +18,7 @@ def main():
     archive=build/'sources.tar'
     run(['git','archive','--format=tar','-o',archive,commit,'--','art/vanguard/game_ready_r123','art/vanguard/game_ready_r122/render.py',
         'runtime/units/src/EditorCheerSequence.cs','tools/dependencies/check_script_extender.ps1',
-        'runtime/icon-bearer/checks/check_dependency_stack.ps1','art/sentinel/game_ready_r77/dependencies.py','tools/abi/AbiCheck','tools/game_install'],build/'archive.log')
+        'runtime/icon-bearer/checks/check_dependency_stack.ps1','art/sentinel/game_ready_r77/dependencies.py','tools/abi/AbiCheck','tools/abi/install_abi_migration.py','tools/game_install'],build/'archive.log')
     with tarfile.open(archive) as tar:tar.extractall(delta,filter='data')
     own=delta/'art/vanguard/game_ready_r123';inventory=read(own/'baseline_source_inventory.json')
     assert inventory['installed_version']==receipt['version'] and inventory['installed_dll_sha256']==plan['baseline_dll_sha256']
@@ -60,6 +60,7 @@ def main():
         'dependency_checker':str(checker),'dependency_checker_sha256':sha(checker),'dependency_stack_checker':str(stack_checker),
         'dependency_stack_checker_sha256':sha(stack_checker),'abicheck':str(abi),'abicheck_sha256':sha(abi),
         'install_lock_api':str(delta/'tools/game_install/install_lock.py'),'install_lock_sha256':sha(delta/'tools/game_install/install_lock.py'),
+        'install_guard':str(delta/'tools/abi/install_abi_migration.py'),'install_guard_sha256':sha(delta/'tools/abi/install_abi_migration.py'),
         'dependency_currency':read(currency),'gameStarted':False}
     (root/'build.json').write_text(json.dumps(result,indent=2)+'\n');print('BUILD READY',version,sha(dll),flush=True)
 
