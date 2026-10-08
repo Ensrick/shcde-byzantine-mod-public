@@ -1,0 +1,22 @@
+{
+  "source_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "status": "PROTOTYPE, contact review required",
+  "kinematic_frames": [
+    1,
+    14
+  ],
+  "release": 15,
+  "constraint": null,
+  "proxy": "centered actual board/rim hull; straps excluded",
+  "colliders": [
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_Varangian_Torso_R1",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Cataphract_Varangian_Gloved_Hands_R2"
+  ],
+  "mass_kg": 3.5,
+  "raw_frames": 400,
+  "fps": 40
+}

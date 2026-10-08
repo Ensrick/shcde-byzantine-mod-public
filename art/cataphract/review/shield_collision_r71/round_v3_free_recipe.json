@@ -1,0 +1,150 @@
+{
+  "source_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "status": "PROTOTYPE, contact review required",
+  "kinematic_frames": [
+    1,
+    14
+  ],
+  "release": 15,
+  "constraint": null,
+  "proxy": "centered actual board/rim hull; straps excluded",
+  "colliders": [
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_Varangian_Torso_R1",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Cataphract_Varangian_Gloved_Hands_R2"
+  ],
+  "mass_kg": 3.5,
+  "raw_frames": 400,
+  "fps": 40,
+  "closed_anatomical_colliders": [
+    {
+      "object": "R71_V3_Closed_clavicle_r_Cataphract_Varangian_Torso_R1",
+      "bone": "clavicle_r",
+      "vertices": 250
+    },
+    {
+      "object": "R71_V3_Closed_clavicle_l_Cataphract_Varangian_Torso_R1",
+      "bone": "clavicle_l",
+      "vertices": 200
+    },
+    {
+      "object": "R71_V3_Closed_spine_03_Cataphract_Varangian_Torso_R1",
+      "bone": "spine_03",
+      "vertices": 407
+    },
+    {
+      "object": "R71_V3_Closed_spine_02_Cataphract_Varangian_Torso_R1",
+      "bone": "spine_02",
+      "vertices": 285
+    },
+    {
+      "object": "R71_V3_Closed_spine_01_Cataphract_Varangian_Torso_R1",
+      "bone": "spine_01",
+      "vertices": 314
+    },
+    {
+      "object": "R71_V3_Closed_pelvis_Cataphract_Varangian_Torso_R1",
+      "bone": "pelvis",
+      "vertices": 537
+    },
+    {
+      "object": "R71_V3_Closed_thigh_l_Cataphract_Varangian_Torso_R1",
+      "bone": "thigh_l",
+      "vertices": 259
+    },
+    {
+      "object": "R71_V3_Closed_thigh_r_Cataphract_Varangian_Torso_R1",
+      "bone": "thigh_r",
+      "vertices": 266
+    },
+    {
+      "object": "R71_V3_Closed_neck_01_Cataphract_Varangian_Torso_R1",
+      "bone": "neck_01",
+      "vertices": 120
+    },
+    {
+      "object": "R71_V3_Closed_upperarm_r_Cataphract_Varangian_Torso_R1",
+      "bone": "upperarm_r",
+      "vertices": 185
+    },
+    {
+      "object": "R71_V3_Closed_upperarm_l_Cataphract_Varangian_Torso_R1",
+      "bone": "upperarm_l",
+      "vertices": 174
+    },
+    {
+      "object": "R71_V3_Closed_lowerarm_l_Cataphract_Varangian_Torso_R1",
+      "bone": "lowerarm_l",
+      "vertices": 419
+    },
+    {
+      "object": "R71_V3_Closed_lowerarm_r_Cataphract_Varangian_Torso_R1",
+      "bone": "lowerarm_r",
+      "vertices": 217
+    },
+    {
+      "object": "R71_V3_Closed_CAT_R1_ARM_R_Twist_Cataphract_Varangian_Torso_R1",
+      "bone": "CAT_R1_ARM_R_Twist",
+      "vertices": 188
+    },
+    {
+      "object": "R71_V3_Closed_calf_l_Cataphract_Varangian_Torso_R1",
+      "bone": "calf_l",
+      "vertices": 279
+    },
+    {
+      "object": "R71_V3_Closed_calf_r_Cataphract_Varangian_Torso_R1",
+      "bone": "calf_r",
+      "vertices": 204
+    },
+    {
+      "object": "R71_V3_Closed_calf_l_Cataphract_Varangian_Bracers_Greaves_Boots",
+      "bone": "calf_l",
+      "vertices": 1157
+    },
+    {
+      "object": "R71_V3_Closed_foot_l_Cataphract_Varangian_Bracers_Greaves_Boots",
+      "bone": "foot_l",
+      "vertices": 222
+    },
+    {
+      "object": "R71_V3_Closed_ball_l_Cataphract_Varangian_Bracers_Greaves_Boots",
+      "bone": "ball_l",
+      "vertices": 59
+    },
+    {
+      "object": "R71_V3_Closed_calf_r_Cataphract_Varangian_Bracers_Greaves_Boots",
+      "bone": "calf_r",
+      "vertices": 1157
+    },
+    {
+      "object": "R71_V3_Closed_foot_r_Cataphract_Varangian_Bracers_Greaves_Boots",
+      "bone": "foot_r",
+      "vertices": 222
+    },
+    {
+      "object": "R71_V3_Closed_ball_r_Cataphract_Varangian_Bracers_Greaves_Boots",
+      "bone": "ball_r",
+      "vertices": 59
+    },
+    {
+      "object": "R71_V3_Closed_lowerarm_l_Cataphract_Varangian_Bracers_Greaves_B",
+      "bone": "lowerarm_l",
+      "vertices": 1288
+    },
+    {
+      "object": "R71_V3_Closed_CAT_R1_ARM_R_Twist_Cataphract_Varangian_Bracers_G",
+      "bone": "CAT_R1_ARM_R_Twist",
+      "vertices": 620
+    },
+    {
+      "object": "R71_V3_Closed_lowerarm_r_Cataphract_Varangian_Bracers_Greaves_B",
+      "bone": "lowerarm_r",
+      "vertices": 671
+    }
+  ],
+  "warning": "bone hull approximation; actual surfaces must independently pass contact checks"
+}

@@ -1,0 +1,20 @@
+{
+  "source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\arrow_death_r70\\Cataphract_Arrow_Death_R70_Preview.blend",
+  "source_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "author_quote": "The shield I now realize complicates things. He can have many different shields, It can't clip with his body as he falls. It needs some realistic collision and physics",
+  "status": "REVISE shield behavior; prior fall/spear approval remains historical",
+  "scope": [
+    "shield collision/physical attachment during whole death",
+    "current round and teardrop, audit older long-kite status before inclusion"
+  ],
+  "protected": [
+    "whole horse/rider fall except necessary local shield-arm correction",
+    "original fists",
+    "materials",
+    "lance drop",
+    "blood",
+    "arrow",
+    "garment appearance/cache"
+  ],
+  "installation": false
+}

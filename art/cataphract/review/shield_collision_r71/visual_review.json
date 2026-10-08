@@ -1,0 +1,199 @@
+{
+  "status": "PROPOSED; self-review complete; author verdict and attachment choice pending",
+  "reviewer": "Sol (ChatGPT Codex, Cataphract chat)",
+  "method": "Native saved-file full fall, 97 decoded phases in each of three fixed views per candidate; every decoded audit tile inspected. Numerical checks are separate evidence.",
+  "attachment": "Proposed shield release at frame 15; not a strapped-shield result",
+  "observations": [
+    "Mounted entry is retained. Released shields move clear of the original rider, tumble and settle on the ground.",
+    "No obvious shield/body or floor clipping observed in the inspected views; exact sampled actual-surface checks also passed.",
+    "The larger teardrop travels farther than the round shield. Release timing, distance and weight require the author visual verdict.",
+    "Original body and fists, whole fall, cloth, lance, horse arrow, blood and materials are protected by the saved-file comparison.",
+    "Final rendered phases show the actual solver result. Tiny late solver drift is retained rather than hidden by an early hold."
+  ],
+  "evidence": {
+    "round": {
+      "scene_sha256": "6ffd8bf1bafac35810988232be46c2e975bec3bdb1bc3f78f28e7c2a3621cb5d",
+      "saved_checks": "round_saved_checks.json",
+      "media": {
+        "game": {
+          "path": "round_shield_death_game_r71.gif",
+          "sha256": "b13781ae0671fcf44fb806d29fc76e259661e43ba5df3e2c4d6f98335feb9d42",
+          "frames": 97,
+          "duration_ms": 4850,
+          "pixels": 480,
+          "bytes": 12621271
+        },
+        "right": {
+          "path": "round_shield_death_right_r71.gif",
+          "sha256": "772129efc4af396388efa1318223cb8a6bf6efecbfee5b276f8a327bc4858230",
+          "frames": 97,
+          "duration_ms": 4850,
+          "pixels": 480,
+          "bytes": 12233878
+        },
+        "opposite": {
+          "path": "round_shield_death_opposite_r71.gif",
+          "sha256": "02a8d97845c5b4e2d2e2e17847442a209bfeffef71158741ea472b1fd2c7ad80",
+          "frames": 97,
+          "duration_ms": 4850,
+          "pixels": 480,
+          "bytes": 13488072
+        }
+      },
+      "inspected_decoded_audit_sheets": [
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\game_0.jpg",
+          "sha256": "229df8d814c11469adef615f28272ed1890098d4234f89e404aabc719d1d240e"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\game_1.jpg",
+          "sha256": "8982565d61b71e1830bf2dca978323a5d5b4849e4fb6613fd9476ff1b4b10452"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\game_2.jpg",
+          "sha256": "454d9f120bb21acfdb73a8ee20ae9c8aef83475ac01e7252bebdef2d89800026"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\game_3.jpg",
+          "sha256": "ff20261178ac192a6b5cbd0885ea27df8d08d310e6ac1b607a1ce8e821868c6d"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\right_0.jpg",
+          "sha256": "dcdb10abcbac555502f66f9bcea2031046c3b373d4acb4d7ffac83503ef1195f"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\right_1.jpg",
+          "sha256": "2de1dd8289e54b8b6bf65ec58cf41c232d75611e116f4e3ef7a24baa049775ce"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\right_2.jpg",
+          "sha256": "3d9f7f1b47b1ac62043db5dd57b43a356092cfd59500f525ab88ad75b5f0bf94"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\right_3.jpg",
+          "sha256": "d40b203c75469a9c449f4ccb7eef490e2efa328126c26756680d1023d829e12a"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\opposite_0.jpg",
+          "sha256": "d33fc0ac0afcc9077dc4498b30afd9d473a2193891d0e0ab06287f17ea55002f"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\opposite_1.jpg",
+          "sha256": "270e3cfaa16561ef390057e37a9e4b99c0021b684d19ce276ca71b322c4a1e97"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\opposite_2.jpg",
+          "sha256": "b8d099c7802925c005db3c41cb064a00f86929e96222e6fcbe11ab16756d94ad"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\round\\decoded_audit\\opposite_3.jpg",
+          "sha256": "64f7507cc7b0ef46361ae698ac83509bad52d685101726238441ccabc114de3a"
+        }
+      ],
+      "poses_checked": 385,
+      "decoded_frames_reviewed": 291,
+      "minimum_rendered_shield_floor_z_m": 0.0028916184564556358
+    },
+    "teardrop": {
+      "scene_sha256": "27b8c57d02423cb7eacf0c7ff4c99252464ed11696b7dc7addfd8dee620c9cf3",
+      "saved_checks": "teardrop_saved_checks.json",
+      "media": {
+        "game": {
+          "path": "teardrop_shield_death_game_r71.gif",
+          "sha256": "5294f01586af578298b3b79b8975fe3121e67ef83210f6d7fb68b5f641edfc52",
+          "frames": 97,
+          "duration_ms": 4850,
+          "pixels": 480,
+          "bytes": 10017569
+        },
+        "right": {
+          "path": "teardrop_shield_death_right_r71.gif",
+          "sha256": "c78ea99df035cde5838d3078740e9521ed42d617650448a192bb49d8eaec2999",
+          "frames": 97,
+          "duration_ms": 4850,
+          "pixels": 480,
+          "bytes": 10143428
+        },
+        "opposite": {
+          "path": "teardrop_shield_death_opposite_r71.gif",
+          "sha256": "e24282e19c2c0d21b6ca090b1a037fd20f860f63367a665d06bdeed2501d881f",
+          "frames": 97,
+          "duration_ms": 4850,
+          "pixels": 480,
+          "bytes": 9807588
+        }
+      },
+      "inspected_decoded_audit_sheets": [
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\game_0.jpg",
+          "sha256": "c68c56772048ec803bce935f86aee815724d0fd2ee5803d5dc85258fef702e8a"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\game_1.jpg",
+          "sha256": "3c2a22b2090c4cb89494a0e6fbeeed4cad0b41b752cbf1937f11a00e91c0d64b"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\game_2.jpg",
+          "sha256": "aaaa8ec7984d2a502ddda7da7008790c869b614950de6ca4d5e67bd8eac9c160"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\game_3.jpg",
+          "sha256": "16102a62328ba90bb9b49e6374c936519839f07e70f25654212e3796dc866bb9"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\right_0.jpg",
+          "sha256": "6a4a5562d3ea4898bd9ab910176748ae1362a6bef251b5e6c0a6c02f57ae0ddd"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\right_1.jpg",
+          "sha256": "718726b7ced70f03db548c62ccdb7adaa4d09bd482f8a2d6e7cc015cf2e19ab3"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\right_2.jpg",
+          "sha256": "94ba2b04600807253b37c9ed87ab5c7d1580544eded29cce872bd4e4d475fdd6"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\right_3.jpg",
+          "sha256": "cfbdab06a89007add636236e0637abe64ae0dd2afb6b9965c08a64719b6f2bb4"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\opposite_0.jpg",
+          "sha256": "7bf1c9b850b63387e82a27cb59b573e6cdaef3765309cd09d7a571232d7abd30"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\opposite_1.jpg",
+          "sha256": "1a98b01fe0cf099101bfc6f8585097e76b3c8adc8f5dbb95b05fc48a0e55510f"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\opposite_2.jpg",
+          "sha256": "4d556ae030192a89e0096fb2ecc70b8f005ef607fa40b8b79fe6c22cca5b024a"
+        },
+        {
+          "path": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop\\decoded_audit\\opposite_3.jpg",
+          "sha256": "7c184383416d146fac0971fe01c50285def08065758ffdb9f66a5efc1ed37ae6"
+        }
+      ],
+      "poses_checked": 385,
+      "decoded_frames_reviewed": 291,
+      "minimum_rendered_shield_floor_z_m": -0.0005573768258471112
+    }
+  },
+  "review_recipe_sha256": {
+    "art/cataphract/review/shield_collision_r71/render.py": "146958371c13a2a49dbc3faf8b183f37423200ebaa8350da4eb32f4d391db90d",
+    "art/cataphract/review/shield_collision_r71/compose.py": "b1e43be3ba39ac4db00228ad1b804984b67506b334eed1b059f53b4b7aa1c850",
+    "art/cataphract/review/shield_collision_r71/check_candidate.py": "23df0429bf0b6f598cba846d2f8b12b1d543c5afb4acb511d94c255d3dda67f9",
+    "art/cataphract/review/shield_collision_r71/contact_geometry.py": "8d7d91deda5fbea0691e514cf239fc788b52704794ca7338edcd98d68c1b3d47",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
+  },
+  "coverage": "Floral round and white-chevron teardrop. All seven round designs have identical measured physical surfaces; nine teardrop appearances form five geometry groups. Other teardrop groups have not received their own motion review.",
+  "limitations": [
+    "Self-review is not independent or author approval.",
+    "No continuous collision or containment proof; tests sample integer/half-frame actual triangle surfaces.",
+    "A 2 mm floor tolerance is declared; the teardrop lowest referenced surface is about 0.56 mm below the floor.",
+    "A strapped alternative would need coupled arm/attachment changes, not simply a fixed hand tether.",
+    "No sprite export, runtime binding, game installation or in-game acceptance in this change."
+  ],
+  "installed": false
+}

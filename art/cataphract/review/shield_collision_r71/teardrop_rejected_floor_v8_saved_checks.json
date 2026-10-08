@@ -1,0 +1,207 @@
+{
+  "candidate_sha256": "b96006da81dd4713920061af78a22af2b381c3e933d111eccd1fa7ec3bf11625",
+  "samples_per_scene": 385,
+  "source_baseline_cache_sha256": "8186d943af066bfdf4ec6ee79c9bd1bd7a74ca6e4bcb600c74d02bf008c201b3",
+  "original_assets_materials_rig_poses_evaluated_body_preserved": true,
+  "contact_sample_count": 385,
+  "contact_failures": [
+    {
+      "frame": 27.5,
+      "floor_z": -0.016351529830552547,
+      "crossings": {}
+    },
+    {
+      "frame": 28.0,
+      "floor_z": -0.04744629723091687,
+      "crossings": {}
+    },
+    {
+      "frame": 28.5,
+      "floor_z": -0.046732405511126895,
+      "crossings": {}
+    },
+    {
+      "frame": 29.0,
+      "floor_z": -0.04122058075164903,
+      "crossings": {}
+    },
+    {
+      "frame": 29.5,
+      "floor_z": -0.042065765231526164,
+      "crossings": {}
+    },
+    {
+      "frame": 30.0,
+      "floor_z": -0.035753823740107826,
+      "crossings": {}
+    },
+    {
+      "frame": 30.5,
+      "floor_z": -0.0376961722689092,
+      "crossings": {}
+    },
+    {
+      "frame": 31.0,
+      "floor_z": -0.030748033793679852,
+      "crossings": {}
+    },
+    {
+      "frame": 31.5,
+      "floor_z": -0.03224760377060687,
+      "crossings": {}
+    },
+    {
+      "frame": 32.0,
+      "floor_z": -0.023973411624391705,
+      "crossings": {}
+    },
+    {
+      "frame": 32.5,
+      "floor_z": -0.02368429795967697,
+      "crossings": {}
+    },
+    {
+      "frame": 33.0,
+      "floor_z": -0.004062561365792305,
+      "crossings": {}
+    },
+    {
+      "frame": 42.0,
+      "floor_z": -0.005076094496565986,
+      "crossings": {}
+    },
+    {
+      "frame": 42.5,
+      "floor_z": -0.004184972470813175,
+      "crossings": {}
+    },
+    {
+      "frame": 43.0,
+      "floor_z": -0.003822345772840574,
+      "crossings": {}
+    },
+    {
+      "frame": 43.5,
+      "floor_z": -0.0058960483946504105,
+      "crossings": {}
+    },
+    {
+      "frame": 44.0,
+      "floor_z": -0.008340347863514452,
+      "crossings": {}
+    },
+    {
+      "frame": 44.5,
+      "floor_z": -0.009447004316277763,
+      "crossings": {}
+    },
+    {
+      "frame": 45.0,
+      "floor_z": -0.010781146482050197,
+      "crossings": {}
+    },
+    {
+      "frame": 45.5,
+      "floor_z": -0.01092622259527909,
+      "crossings": {}
+    },
+    {
+      "frame": 46.0,
+      "floor_z": -0.011188390493284572,
+      "crossings": {}
+    },
+    {
+      "frame": 46.5,
+      "floor_z": -0.011245025270945508,
+      "crossings": {}
+    },
+    {
+      "frame": 47.0,
+      "floor_z": -0.011337565674631733,
+      "crossings": {}
+    },
+    {
+      "frame": 47.5,
+      "floor_z": -0.011297450894961258,
+      "crossings": {}
+    },
+    {
+      "frame": 48.0,
+      "floor_z": -0.011238212354215626,
+      "crossings": {}
+    },
+    {
+      "frame": 48.5,
+      "floor_z": -0.011091083499985555,
+      "crossings": {}
+    },
+    {
+      "frame": 49.0,
+      "floor_z": -0.010894449109001059,
+      "crossings": {}
+    },
+    {
+      "frame": 49.5,
+      "floor_z": -0.010628321190204737,
+      "crossings": {}
+    },
+    {
+      "frame": 50.0,
+      "floor_z": -0.01030309311945432,
+      "crossings": {}
+    },
+    {
+      "frame": 50.5,
+      "floor_z": -0.009904597129454018,
+      "crossings": {}
+    },
+    {
+      "frame": 51.0,
+      "floor_z": -0.00945552622842527,
+      "crossings": {}
+    },
+    {
+      "frame": 51.5,
+      "floor_z": -0.008911820632980127,
+      "crossings": {}
+    },
+    {
+      "frame": 52.0,
+      "floor_z": -0.008339339723562933,
+      "crossings": {}
+    },
+    {
+      "frame": 52.5,
+      "floor_z": -0.007637520554227617,
+      "crossings": {}
+    },
+    {
+      "frame": 53.0,
+      "floor_z": -0.00693702434890664,
+      "crossings": {}
+    },
+    {
+      "frame": 53.5,
+      "floor_z": -0.006063999688270982,
+      "crossings": {}
+    },
+    {
+      "frame": 54.0,
+      "floor_z": -0.005223268830519157,
+      "crossings": {}
+    },
+    {
+      "frame": 54.5,
+      "floor_z": -0.004180324305161243,
+      "crossings": {}
+    },
+    {
+      "frame": 55.0,
+      "floor_z": -0.0031918488421665003,
+      "crossings": {}
+    }
+  ],
+  "minimum_shield_z_m": -0.04744629723091687,
+  "limitations": "Actual evaluated segment-triangle tests at integer/half frames; not continuous contact/containment or runtime/game acceptance. Full visual review mandatory.",
+  "status": "REVISE: contact failures"
+}

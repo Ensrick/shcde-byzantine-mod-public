@@ -1,0 +1,74 @@
+{
+  "candidate_sha256": "0c73de69e243dba5d6c4e7df2a963d5fd62cae387c538122ebfa28203fbc3d8e",
+  "samples_per_scene": 385,
+  "original_assets_materials_rig_poses_evaluated_body_preserved": true,
+  "contact_sample_count": 385,
+  "contact_failures": [
+    {
+      "frame": 17.0,
+      "floor_z": 1.0673955271379398,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 56
+      }
+    },
+    {
+      "frame": 17.5,
+      "floor_z": 1.052650430833406,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 68
+      }
+    },
+    {
+      "frame": 18.0,
+      "floor_z": 1.0378978529858298,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 100
+      }
+    },
+    {
+      "frame": 18.5,
+      "floor_z": 1.0273849723027273,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 47
+      }
+    },
+    {
+      "frame": 19.0,
+      "floor_z": 1.0169627076629044,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 14
+      }
+    },
+    {
+      "frame": 33.5,
+      "floor_z": 0.1862689172913431,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 22,
+        "Cataphract_Round_flower_border_rim_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 6
+      }
+    },
+    {
+      "frame": 34.0,
+      "floor_z": 0.17520742997597938,
+      "crossings": {
+        "Cataphract_Round_flower_border_board_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 36,
+        "Cataphract_Round_flower_border_rim_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 131
+      }
+    },
+    {
+      "frame": 34.5,
+      "floor_z": 0.17225844512454014,
+      "crossings": {
+        "Cataphract_Round_flower_border_rim_R40 vs Cataphract_Varangian_Gloved_Hands_R2": 47
+      }
+    },
+    {
+      "frame": 42.5,
+      "floor_z": -0.0537025837744588,
+      "crossings": {}
+    }
+  ],
+  "minimum_shield_z_m": -0.0537025837744588,
+  "limitations": "Actual evaluated segment-triangle tests at integer/half frames; not continuous contact/containment or runtime/game acceptance. Full visual review mandatory.",
+  "status": "REVISE: contact failures"
+}

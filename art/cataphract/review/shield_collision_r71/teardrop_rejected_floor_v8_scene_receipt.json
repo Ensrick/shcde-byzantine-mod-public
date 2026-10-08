@@ -1,0 +1,29 @@
+{
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\Cataphract_Teardrop_Shield_Death_R71_Preview_rejected_floor_v8.blend",
+  "sha256": "b96006da81dd4713920061af78a22af2b381c3e933d111eccd1fa7ec3bf11625",
+  "source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\arrow_death_r70\\Cataphract_Arrow_Death_R70_Preview.blend",
+  "source_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "shape": "teardrop",
+  "shield_parts": [
+    "R71_Teardrop_board",
+    "R71_Teardrop_paint"
+  ],
+  "shield_source": {
+    "key": "almond_kite/chevrons_white",
+    "scene": "art\\cataphract\\review\\teardrop_designs_r37\\_work\\chevrons_white.blend",
+    "scene_sha256": "f5df04de77df1b0a1219981b4533e0d78a1ce68958bc6ecaef24b9d0999977b7",
+    "review": "R37 seven-design previews accepted",
+    "shape": "teardrop"
+  },
+  "native_physics_raw": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\shield_collision_r71\\teardrop_candidate_raw.npz",
+  "native_physics_raw_sha256": "c269ec051e88618bcab8554d83f996297ba3a0207cda3903736be536e950f507",
+  "frames": [
+    1,
+    193
+  ],
+  "fps": 40,
+  "attachment": "shield comes loose at frame15; attachment choice and full review pending",
+  "allowed_changes": "Rigid shield carrier trajectory; teardrop appends accepted shield geometry only. Original whole fall/rig poses/fists/garments/lance/arrow/blood/materials protected.",
+  "status": "PROPOSED; saved-file contact and whole-action visual checks required",
+  "installed": false
+}

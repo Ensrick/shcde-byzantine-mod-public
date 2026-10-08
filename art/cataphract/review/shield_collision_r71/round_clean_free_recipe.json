@@ -1,0 +1,32 @@
+{
+  "source_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "shield_objects": [
+    "Cataphract_Round_flower_border_board_R40",
+    "Cataphract_Round_flower_border_rim_R40",
+    "Cataphract_Round_flower_border_grip_R40"
+  ],
+  "collision_proxy": "actual shield assembly convex hull, centered geometry",
+  "mass_kg": 3.5,
+  "constraint": "native POINT at original grip center, driven by original forearm",
+  "constraint_initial": [
+    0.4239963889122009,
+    -0.5762644410133362,
+    1.661428451538086
+  ],
+  "anchor_local_forearm": [
+    -0.12478135526180267,
+    0.23048129677772522,
+    0.024917136877775192
+  ],
+  "colliders": [
+    "Kenchoo_Body_CC0_Gaits_PROOF",
+    "Cataphract_R6_Front_Quarter_Armor",
+    "Cataphract_R7_Hind_Quarter_Armor",
+    "Cataphract_Varangian_Torso_R1",
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2",
+    "Cataphract_Varangian_Gloved_Hands_R2"
+  ],
+  "raw_frames": 400,
+  "fps": 40,
+  "status": "PROTOTYPE: must verify actual contact and attachment, not accepted"
+}
