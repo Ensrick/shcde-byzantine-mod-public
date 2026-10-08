@@ -359,3 +359,14 @@ and complete lift are 3D-APPROVED. Exact source/media hashes are in
 Next: review R136 attentive spear idle. Residual lift cape contact, cross-action
 cloth joins, variants/facings, sprite export, native routing and game QA remain
 open. No game launch or install.
+
+
+## R136 attentive spear idle: author source approval
+
+Author: "Good, next?" The complete shown attentive idle is 3D-APPROVED.
+Exact GIF and native/equipped scene hashes are in
+`review/equipment_idle_r136/attentive_approval.json`. R137 approved upright
+rest/lift remain current; the older R136 relaxed spear pose is superseded.
+Next: cross-action cape continuity/contact cleanup, then final variant/facing
+bank and native export/game QA. Other R136 actions are not approved by this
+verdict. No game launch or install.

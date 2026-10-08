@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-08",
+  "author_verbatim": "Good, next?",
+  "status": "3D-APPROVED",
+  "scope": "The shown R136 attentive spear idle GIF only, including its complete seated rider/horse motion and equipped cape. Other R136 actions and relaxed idle are not approved by this verdict.",
+  "source_review_commit": "97e899cf8875ed36354c39efc952dd7480c6f661",
+  "scenes": {
+    "art/border_rider/review/equipment_attentive_cape_r136/_work/segmented/idle_loop_fit.blend": "42a929600f168ec8e5ca815a963b0765b77ae72d9d475fa049489e324caac99f",
+    "art/border_rider/review/equipment_idle_r136/_work/Border_Rider_Spear_attentive_R136_Native.blend": "c20ce22f6fe280840fcaffa5dd4470546a7a887a1bf4b648bc78ccd42608fcf2"
+  },
+  "review_manifest_sha256": "9c77221f0873a8a802e36819c8c56198d1a06d42710b12a1198c7bbea93ebe8f",
+  "shown_media": {
+    "spear_attentive_r136.gif": "08df411d56ebc01484a4db010b4c589b63509144568a258a38da2cef9d1b9e3d"
+  },
+  "installed": false,
+  "next": "Check cape continuity between the approved upright relaxed/lift and attentive states, then final directional/variant bank and native export/game QA."
+}
