@@ -1,0 +1,717 @@
+{
+  "recorded_at_utc": "2026-10-08T23:16:31.999893+00:00",
+  "status": "PROPOSED",
+  "author_approved": false,
+  "exported": false,
+  "installed": false,
+  "source": "D:\\CodexArtBackups\\lord-varangian\\right_diagonal_r7\\armhole_probe\\Lord_Right_Diagonal_R7_CUIRASS_PROBE.blend",
+  "source_sha256": "d4902b2a11b41b5bc1fcda473db90cfb8d1e6d2863effed2403f798967b59907",
+  "candidate": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\Lord_Right_Diagonal_R7_CUIRASS_PROBE_CLOTH_REVIEW.blend",
+  "candidate_sha256": "f6420041b06fcb0e221ae0dedd7a33a2b93a2f1666f62f3c52a324bc0a295670",
+  "native_parent": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_cycles_v1\\Lord_Right_Diagonal_R7_CUIRASS_PROBE_CLOTH_REVIEW.blend",
+  "native_parent_sha256": "a964f4e807956a2dde6b7bc4d1820cb2f8d366ffca61754d3e8a50145852515a",
+  "raw_sha256": "de76ebb7e15001a958e081a5badd6b478711f68cac7e3a79e6771205898deca3",
+  "display_samples_sha256": "51bfd2e48cdf9e28b2af5192af55b0eeef2e8f5933ca8ec2946e69f964a8ca9f",
+  "construction": "Original fitted/skinned shoulder mantle; separate native hanging cape. Final recovery is explicit derived 3D loop closure, not untouched solver output.",
+  "loop_closure": {
+    "frames": 36,
+    "duration_seconds": 0.6,
+    "method": "Quintic endpoint position and discrete-velocity correction, free cape only, no pins/body/frame-image blending",
+    "maximum_correction_m": 0.03936593488520537,
+    "endpoint_max_m": 1.2013700229374393e-07,
+    "endpoint_velocity_difference_m_per_frame": 8.940696716308594e-08,
+    "unchanged_native_prefix_through": 804
+  },
+  "source_preservation": {
+    "changes": {
+      "meshes": [],
+      "materials": [],
+      "images": [],
+      "original_actions": [],
+      "rest_rig": []
+    },
+    "body_weapon_error_m": 0,
+    "reopened_half_frame_samples": 361,
+    "display_body_crossings_clear": true,
+    "display_replay_error_m": 1.8064872002148788e-07
+  },
+  "native_fabric": {
+    "maximum_edge_stretch": 1.1949545479700143,
+    "worst_frame": 719,
+    "worst_edge": [
+      6,
+      39
+    ],
+    "maximum_native_step_m": 0.048471117870792654,
+    "large_single_frame_reversals": 0,
+    "first_last_maximum_vertex_difference_m": 0.038355076946102684,
+    "rest_key": "Fixed flat fabric rest",
+    "cloth_settings": {
+      "quality": 12,
+      "mass": 0.05000000074505806,
+      "air_damping": 3.0,
+      "tension_stiffness": 15.0,
+      "compression_stiffness": 15.0,
+      "shear_stiffness": 15.0,
+      "bending_stiffness": 0.05000000074505806,
+      "tension_damping": 3.0,
+      "shear_damping": 3.0,
+      "compression_damping": 3.0,
+      "bending_damping": 0.20000000298023224,
+      "use_dynamic_mesh": false
+    },
+    "scope": "Exact native samples against actual flat material rest edges over5mm; world-space temporal diagnostics include approved body motion. First-last delta is not a loop approval. No smoothing or force attribution."
+  },
+  "display_fabric": {
+    "maximum_edge_stretch": 1.2219385667879201,
+    "worst_frame": 824,
+    "worst_edge": [
+      247,
+      248
+    ],
+    "maximum_display_step_m": 0.048471117870792654,
+    "large_single_frame_reversals": 0,
+    "first_last_maximum_vertex_difference_m": 1.2013700229374393e-07,
+    "rest_key": "Fixed flat fabric rest",
+    "cloth_settings": {
+      "quality": 12,
+      "mass": 0.05000000074505806,
+      "air_damping": 3.0,
+      "tension_stiffness": 15.0,
+      "compression_stiffness": 15.0,
+      "shear_stiffness": 15.0,
+      "bending_stiffness": 0.05000000074505806,
+      "tension_damping": 3.0,
+      "shear_damping": 3.0,
+      "compression_damping": 3.0,
+      "bending_damping": 0.20000000298023224,
+      "use_dynamic_mesh": false
+    },
+    "scope": "Declared derived loop samples against actual flat material rest edges over5mm; world-space temporal diagnostics include approved body motion. First-last delta is not a loop approval. Recovery loop closure declared in report; no force attribution or universal self-contact approval."
+  },
+  "video": {
+    "path": "C:\\Users\\danjo\\Downloads\\Lord_Right_R10_Cloak_Review.mp4",
+    "sha256": "ead97c5d6c46aad9d5920d181c17796185e521383ead0c302f5346f24e6ba766",
+    "fps": 60,
+    "frames": 181,
+    "dimensions": [
+      480,
+      348
+    ],
+    "transport": {
+      "movie": "C:\\Users\\danjo\\Downloads\\Lord_Right_R10_Cloak_Review.mp4",
+      "samples": [
+        {
+          "video_frame": 1,
+          "mean_absolute_rgb_error_255": 1.103228767560664
+        },
+        {
+          "video_frame": 91,
+          "mean_absolute_rgb_error_255": 1.0447876756066412
+        },
+        {
+          "video_frame": 181,
+          "mean_absolute_rgb_error_255": 1.3222800925925926
+        }
+      ],
+      "threshold_mean_absolute_rgb_255": 6,
+      "pass_transport": true,
+      "scope": "Decoded first/middle/final frames vs untouched montage images; transport only, not motion approval"
+    }
+  },
+  "visual_self_review": {
+    "reviewer": "Sol, single-agent still-image sequence inspection",
+    "full_cycles_frames": 181,
+    "views": [
+      "game rear30 degrees",
+      "front quarter"
+    ],
+    "opened_pages": [
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_01.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_001.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_002.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_003.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_004.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_005.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_006.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_007.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_008.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_009.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_010.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_011.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_012.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_013.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_014.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_015.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_016.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_017.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_018.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_019.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_020.png"
+        ],
+        "sha256": "7a222a205fae12a6e1524577f30d03bef5655890c2c4d65e395d444deb6775c5"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_02.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_021.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_022.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_023.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_024.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_025.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_026.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_027.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_028.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_029.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_030.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_031.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_032.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_033.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_034.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_035.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_036.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_037.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_038.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_039.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_040.png"
+        ],
+        "sha256": "33e1aeb81099b2c35e1f14b585cfd1bbc0c6f64ae60599ea20fc445f0af80ff1"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_03.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_041.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_042.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_043.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_044.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_045.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_046.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_047.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_048.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_049.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_050.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_051.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_052.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_053.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_054.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_055.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_056.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_057.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_058.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_059.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_060.png"
+        ],
+        "sha256": "fde3160c80e2bbed3cf8820d567d45e44f0d7899cb2df2f81af1e083da221f99"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_04.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_061.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_062.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_063.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_064.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_065.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_066.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_067.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_068.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_069.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_070.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_071.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_072.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_073.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_074.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_075.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_076.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_077.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_078.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_079.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_080.png"
+        ],
+        "sha256": "1364ea4617b72b46419914ada9f0403ae32314e816f03c54d3fdfc45a0af7918"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_05.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_081.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_082.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_083.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_084.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_085.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_086.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_087.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_088.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_089.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_090.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_091.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_092.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_093.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_094.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_095.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_096.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_097.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_098.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_099.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_100.png"
+        ],
+        "sha256": "bba5e28b54bf342da91def76780c9c1f0baf10ec36e6a712a7470f3a352f2dfb"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_06.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_101.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_102.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_103.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_104.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_105.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_106.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_107.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_108.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_109.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_110.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_111.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_112.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_113.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_114.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_115.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_116.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_117.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_118.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_119.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_120.png"
+        ],
+        "sha256": "e3e5a121c70914563ffea5d82a19c08d3501c98f4a35eb6a806cb8ce40451ab5"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_07.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_121.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_122.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_123.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_124.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_125.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_126.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_127.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_128.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_129.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_130.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_131.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_132.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_133.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_134.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_135.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_136.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_137.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_138.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_139.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_140.png"
+        ],
+        "sha256": "ddf94c7986b99ab84f8c57888898947757e12008faf5fd55a633f5a43c7bfd0e"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_08.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_141.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_142.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_143.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_144.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_145.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_146.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_147.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_148.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_149.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_150.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_151.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_152.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_153.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_154.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_155.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_156.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_157.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_158.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_159.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_160.png"
+        ],
+        "sha256": "048725ba1ff2ae3fdcbc84f2b5e78b862ccb5d97ed665900294732b14d662040"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_09.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_161.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_162.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_163.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_164.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_165.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_166.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_167.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_168.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_169.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_170.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_171.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_172.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_173.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_174.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_175.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_176.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_177.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_178.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_179.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_180.png"
+        ],
+        "sha256": "27a7c872f66d9277c4384884077f851388c75806557df1d9094391bc44d84c75"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\review_pages\\page_10.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\clean_review\\cycles_montages\\overview\\frame_181.png"
+        ],
+        "sha256": "0d19820a7256916e40b9e3638209c03b7cf4bd64acb816f238c6943417e4efe3"
+      }
+    ],
+    "recovery_five_view_frames": 185,
+    "opened_recovery_pages": [
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_01.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_804.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_805.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_806.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_807.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_808.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_809.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_810.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_811.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_812.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_813.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_814.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_815.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_816.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_817.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_818.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_819.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_820.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_821.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_822.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_823.png"
+        ],
+        "sha256": "0438008a19d8c0db91fcbf71e8b5c9c15fc25d3af3a0803ec84527f169408bff"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_02.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_824.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_825.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_826.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_827.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_828.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_829.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_830.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_831.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_832.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_833.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_834.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_835.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_836.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_837.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_838.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_839.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\front_840.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_804.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_805.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_806.png"
+        ],
+        "sha256": "f0d7137a7dbf1679ca4afa842842cac9bbd545b119e66034613313b1e345e087"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_03.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_807.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_808.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_809.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_810.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_811.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_812.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_813.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_814.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_815.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_816.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_817.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_818.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_819.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_820.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_821.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_822.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_823.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_824.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_825.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_826.png"
+        ],
+        "sha256": "16fa2203232b8e9aaefd5066cb4d9b89523a4f9bc9b25bf06f897b506f2c4299"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_04.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_827.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_828.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_829.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_830.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_831.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_832.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_833.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_834.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_835.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_836.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_837.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_838.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_839.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\left_840.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_804.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_805.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_806.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_807.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_808.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_809.png"
+        ],
+        "sha256": "a5c78fca4fd18393a17793d1191d0a16815f52c58dd4b72e79d44d6247fc6fe1"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_05.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_810.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_811.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_812.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_813.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_814.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_815.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_816.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_817.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_818.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_819.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_820.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_821.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_822.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_823.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_824.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_825.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_826.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_827.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_828.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_829.png"
+        ],
+        "sha256": "b6669c17c65f5d1262b40da601c40020dbac5cb433db73bb9b09cdb3008bc7c0"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_06.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_830.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_831.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_832.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_833.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_834.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_835.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_836.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_837.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_838.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_839.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\quarter_840.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_804.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_805.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_806.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_807.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_808.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_809.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_810.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_811.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_812.png"
+        ],
+        "sha256": "b7d3c46a9b4fe574f1692be096ef761e121578f9a37fcaf8e7e3e83138a4b0aa"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_07.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_813.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_814.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_815.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_816.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_817.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_818.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_819.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_820.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_821.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_822.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_823.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_824.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_825.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_826.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_827.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_828.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_829.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_830.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_831.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_832.png"
+        ],
+        "sha256": "a9729b863e90b34a041e15b75510db2ed7d56ea005c882f4196d89c0fa988259"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_08.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_833.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_834.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_835.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_836.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_837.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_838.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_839.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\rear_840.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_804.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_805.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_806.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_807.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_808.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_809.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_810.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_811.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_812.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_813.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_814.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_815.png"
+        ],
+        "sha256": "fc7b2954affcf12e3df44421863551709f9234d5b40f3f5bdc97b24fa0bd930b"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_09.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_816.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_817.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_818.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_819.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_820.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_821.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_822.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_823.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_824.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_825.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_826.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_827.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_828.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_829.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_830.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_831.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_832.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_833.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_834.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_835.png"
+        ],
+        "sha256": "36d90329b5cd6000b6d47e19adfbf6084ed5e42909e699f8948dcdd002dd8755"
+      },
+      {
+        "page": "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_pages\\page_10.png",
+        "inputs": [
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_836.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_837.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_838.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_839.png",
+          "D:\\CodexArtBackups\\lord-varangian\\cloth_repair_r10\\reference_r12_air3_loop_v1\\recovery_diagnostic\\right_840.png"
+        ],
+        "sha256": "078f8cf5f9cf6f037f22379cd5cbcf9256bb0371b2b769fd945d12a50719cc6e"
+      }
+    ],
+    "observation": "No cape climbing, collapse, caught collar or abrupt recovery shape change observed at preview scale. Author naturalness verdict pending.",
+    "limitation": "Not real-time playback, independent review, continuous clearance or universal cloth self-contact certification."
+  },
+  "render_receipts": [
+    {
+      "candidate_sha256": "f6420041b06fcb0e221ae0dedd7a33a2b93a2f1666f62f3c52a324bc0a295670",
+      "view": "game_rear",
+      "frames": [
+        660,
+        840
+      ],
+      "fps": 60,
+      "engine": "CYCLES",
+      "samples": 16,
+      "denoiser": "OPENIMAGEDENOISE",
+      "threads": 2,
+      "lighting_preset": "hoplite-b",
+      "team": 1,
+      "camera_location": [
+        0.0,
+        6.0,
+        4.514101505279541
+      ],
+      "camera_target": [
+        0.0,
+        0.0,
+        1.0499999523162842
+      ],
+      "ortho_scale": 3.3,
+      "resolution": [
+        240,
+        320
+      ],
+      "scope": "Complete action, actual atlas Cycles/material/light/tint path; reduced review resolution/samples; no sprite export, geometry changes or scene save"
+    },
+    {
+      "candidate_sha256": "f6420041b06fcb0e221ae0dedd7a33a2b93a2f1666f62f3c52a324bc0a295670",
+      "view": "quarter",
+      "frames": [
+        660,
+        840
+      ],
+      "fps": 60,
+      "engine": "CYCLES",
+      "samples": 16,
+      "denoiser": "OPENIMAGEDENOISE",
+      "threads": 2,
+      "lighting_preset": "hoplite-b",
+      "team": 1,
+      "camera_location": [
+        -4.199999809265137,
+        -4.199999809265137,
+        1.899999976158142
+      ],
+      "camera_target": [
+        0.0,
+        0.0,
+        1.0499999523162842
+      ],
+      "ortho_scale": 3.3,
+      "resolution": [
+        240,
+        320
+      ],
+      "scope": "Complete action, actual atlas Cycles/material/light/tint path; reduced review resolution/samples; no sprite export, geometry changes or scene save"
+    }
+  ],
+  "recipe_hashes": {
+    "audit_rest_surface.py": "7991f4a2c1d63eb2a3df045bc96e66ed448941cf4133abca95dd18c09e4e786c",
+    "build_hybrid_cloak.py": "58c9f000297bf37117308771429ad76229fa13dfd46fec7ffdd62b856a2a03f6",
+    "build_regular_cloak.py": "9cc903127befc9a33a75a975772672c69de1aded63612cecdb3f97a049052d26",
+    "check_transport_pixels.py": "b2e4e38db2e04774b60a00925eab163c3a8ae566400bad5ad6d53bab1fa0f645",
+    "close_attack_loop.py": "f63e37b7c920eddcfa2a4492e98ee9cea56905094a23cc80d81b6751eb4c9656",
+    "encode_action.py": "2195cdefa1d7eccc22be6a5a045e9c864e9e89b05255e69eeb31fe6b20242021",
+    "inspect_effective_physics.py": "42f5f797d4a060dcfc34b65ae89a4aa5663272040805306fe79fc2c63928b94f",
+    "inspect_input.py": "cec8af401c7b35655ed0ee308159d859a631430d39a5c8a6c1cf6e2a96b7e597",
+    "inspect_loop_endpoint.py": "d3377caa74a5c8687533d35c4c48737a2482621041d175e1226c58e4f42efe35",
+    "measure_loop_display.py": "f580b13d296dffd95509d746bbc943da2e1c3a187c809a31b99a5be012220a07",
+    "measure_rebuilt_cloak.py": "563e476a6f8b088918c90a1d84c6f1c35cb0ba9043034f9fa66bb529e6a8553a",
+    "measure_reference_native.py": "b8cfcf8a027cfa65a698171c852c9b3e4de2a3780af6ce6c1c9f34b4860d88c2",
+    "package_action.py": "f7215c1df5b15a10206f3c000a4ec0e0bfae475bf8f1bc55427dbfbb114dfc73",
+    "package_cycles_action.py": "9e151c1882db4e9186a594ce0bb85f181ccc15e0cd04d9d00e9c7c542a6810d7",
+    "prepare_contact_pages.py": "bdc1268cd172f76a2c5e9f8cefc9f85b955cb1e42b242f2b6c00ffa7e1e68c3d",
+    "record_review.py": "155685752d83ea3d73d10e1d2b1c2567a1a3869ba669665455954fcff9721c4a",
+    "reference_recipe_r12.py": "59cd7ead890f51307dfe17a3227b97ce072d56285bba13ad851f60dc3350d7a3",
+    "render_cycles_action.py": "dada3cac46685563066a8c78e12e52c008b6eea6db3b41848c33abcd92266527",
+    "render_cycles_clean.py": "e9fffc1ecdef91c6a17a6c17663d01a25c5e1adcbefaa8ee7303e7f95e19a88c",
+    "render_frozen_sample.py": "9ec25a508e02de8d9bf33cce41e26a40ad3249ccee619b32892f4c0b9ec2f382",
+    "render_loop_recovery.py": "71acf1d64d392c380523a0685727225f0e7ff92dcc247d57de0248066cc4b2c9",
+    "simulate_regular_cloak.py": "9396509f0b790677f561b8130dbb5bb498930443d61bfebba6976fa34ceba8ea",
+    "trace_rebuilt_hem.py": "aa667220a2b94163686c8d92b65519453780fba7e94e8e0bb84cce9a3626383d",
+    "transfer_reference_r12.py": "6e5dff6f0df33de92c30220662edc3ec5b62f43734bf3eccc95fc024a3452bad",
+    "transfer_reference_r12_air3.py": "fcd77c5e8288b586c5213c3d8c9e0b5f79819a109e3a91641ab58742f17e6ba1",
+    "transfer_reference_r12_cycles.py": "cb2f8ed4b27f38c1935fcbbc1dcfae6623828e62632c8dea77fbb9af8115d74a",
+    "verify_action_transport.py": "fc8dd216e7535541d297dd731ecf76a394d71c300c2c1e9044f0cf11c8c276f9"
+  },
+  "reproducibility_note": "Native setup/raw/effective recipe and derived replay retained in external backup; SHA pins reject replaced scene/sample inputs."
+}
