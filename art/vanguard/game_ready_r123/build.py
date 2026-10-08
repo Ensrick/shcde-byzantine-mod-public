@@ -16,7 +16,9 @@ def main():
     commit=subprocess.check_output(['git','rev-parse',a.commit],cwd=REPO,text=True).strip()
     build=root/('build_'+commit[:10]);build.mkdir(exist_ok=False);delta=build/'delta';delta.mkdir()
     archive=build/'sources.tar'
-    run(['git','archive','--format=tar','-o',archive,commit,'--','art/vanguard/game_ready_r123','art/vanguard/game_ready_r122/render.py',
+    # Windows Git's archive conversion otherwise expands LF blobs to CRLF.
+    # Pin the export mode so source-integrity hashes refer to the committed bytes.
+    run(['git','-c','core.autocrlf=false','archive','--format=tar','-o',archive,commit,'--','art/vanguard/game_ready_r123','art/vanguard/game_ready_r122/render.py',
         'runtime/units/src/EditorCheerSequence.cs','tools/dependencies/check_script_extender.ps1',
         'runtime/icon-bearer/checks/check_dependency_stack.ps1','art/sentinel/game_ready_r77/dependencies.py','tools/abi/AbiCheck','tools/abi/install_abi_migration.py','tools/game_install'],build/'archive.log')
     with tarfile.open(archive) as tar:tar.extractall(delta,filter='data')
