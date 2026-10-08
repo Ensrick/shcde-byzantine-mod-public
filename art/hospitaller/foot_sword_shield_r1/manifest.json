@@ -1,0 +1,78 @@
+{
+  "status": "PARTIAL ready-idle study; author review pending",
+  "candidate": {
+    "private_trial": "hospitaller-foot-shield-r1/e",
+    "file": "foot_shield_frozen.blend",
+    "sha256": "86c9876f022bf9a3a7439f0bbf0fd574d286c5f743a67ed5ec3c4a591e978fb3"
+  },
+  "sources": {
+    "standing_sha256": "0225670a38d15b4764506618b2eeccde210908f0ec43acee6f32ca2d5e6ec0c0",
+    "cosmetics_sha256": "e7a82193ef3f1b672d7eb912bbe6211fdd5f874dfb33cee06212c5700e830f9e",
+    "original_grip_sha256": "33a90ffdae59c865b3dfb8d6999162fa5a8af2b285bde30756c778b8def84b93",
+    "donor_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+    "donor_action": "Idle_Shield_Loop",
+    "donor": "CC0 Quaternius UAL2, art/shared_humanoid/assets/UAL2_Standard.glb"
+  },
+  "frames": [
+    270,
+    345
+  ],
+  "fps": 30,
+  "appearance": "hospitaller/white_on_team, heater, original steel helmet",
+  "simulation": {
+    "Foot R1 | mantle": {
+      "vertices": 377,
+      "native_frames": 345,
+      "maximum_local_step": 0.4254787266254425,
+      "loop_endpoint_local_delta": 0.33768194913864136,
+      "live_collision": true,
+      "native_solver": true,
+      "postfilter": false
+    },
+    "Foot R1 | cloak": {
+      "vertices": 1353,
+      "native_frames": 345,
+      "maximum_local_step": 0.3182484209537506,
+      "loop_endpoint_local_delta": 0.1467195749282837,
+      "live_collision": true,
+      "native_solver": true,
+      "postfilter": false
+    }
+  },
+  "wind": {
+    "direction": [
+      0,
+      1,
+      0.06
+    ],
+    "strength": 50,
+    "noise": 0,
+    "isolated": true
+  },
+  "media": {
+    "Crusader_Foot_Sword_Shield_R1.png": {
+      "sha256": "44cbc781b3d66d3541de17c27e379f8ed3485d6f73940212de9b7031da112ceb",
+      "bytes": 136634
+    },
+    "Crusader_Foot_Sword_Shield_R1.gif": {
+      "sha256": "daaebcfb0c89674569a51c6592ec0ed88483aad2cd34ad9af1505c386d0f3181",
+      "bytes": 1838376
+    }
+  },
+  "native_team_rgb": [
+    0.8,
+    0.109,
+    0.219
+  ],
+  "original_sources_unchanged": true,
+  "install_changed": false,
+  "open": [
+    "Garment/body and shield/mantle contacts",
+    "Nonmatching cloth loop endpoint",
+    "Author equipment/stance review",
+    "All attacks and recovery",
+    "Other required actions and alternate shields",
+    "Sprite export and cloakless native replacement",
+    "Runtime and in-game acceptance"
+  ]
+}

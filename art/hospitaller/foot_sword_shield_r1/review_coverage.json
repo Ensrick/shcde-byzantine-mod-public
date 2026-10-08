@@ -1,0 +1,91 @@
+{
+  "candidate_sha256": "86c9876f022bf9a3a7439f0bbf0fd574d286c5f743a67ed5ec3c4a591e978fb3",
+  "reviewer": "Sol (Codex), self-review",
+  "author_verdict": "pending",
+  "donor_review": "Actual complete donor overview, five angles at six phases; UAL1 and UAL2 auditioned separately",
+  "production_review": {
+    "views": [
+      "front_left",
+      "right",
+      "back_left",
+      "left"
+    ],
+    "frames": [
+      270,
+      272,
+      274,
+      276,
+      278,
+      280,
+      282,
+      284,
+      286,
+      288,
+      290,
+      292,
+      294,
+      296,
+      298,
+      300,
+      302,
+      304,
+      306,
+      308,
+      310,
+      312,
+      314,
+      316,
+      318,
+      320,
+      322,
+      324,
+      326,
+      328,
+      330,
+      332,
+      334,
+      336,
+      338,
+      340,
+      342,
+      344,
+      345
+    ],
+    "all_decoded_phases_opened": true,
+    "passes": [
+      "Cycles production materials",
+      "Native team-coverage emission mask"
+    ],
+    "native_team_rgb": [
+      0.8,
+      0.109,
+      0.219
+    ],
+    "minimum_alpha_margin": 9,
+    "gif_frames": 39,
+    "decoded_gif_equals_encoded_frames": true,
+    "persistent_data": false,
+    "helmet_pixel_regression": true
+  },
+  "grips": {
+    "views": [
+      "sword_right",
+      "sword_front",
+      "shield_back",
+      "shield_right"
+    ],
+    "frame": 270,
+    "opened": true,
+    "scope": "First-pose rigid equipment and closed-finger fit; not full-loop finger enclosure",
+    "limitations": [
+      "Shield back view occluded by mantle; right view shows handle grasp",
+      "Forearm strap fit remains a separate contact review"
+    ]
+  },
+  "numerical_checks": "See audit.json and preservation.json for actual sampled checks and exclusions",
+  "production_quality": "NOT certified: contacts and cloth loop seam remain",
+  "export": false,
+  "runtime": false,
+  "installed": false,
+  "live_game": false
+}

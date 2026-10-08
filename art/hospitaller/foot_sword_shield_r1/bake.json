@@ -1,0 +1,47 @@
+{
+  "state": "PROPOSED native garment ready loop; full geometry/visual review pending",
+  "prepared_sha256": "96f128e8b09f23501440f2f70cd2bc2025722d425e7159961ee85d256b14bacb",
+  "candidate_sha256": "86c9876f022bf9a3a7439f0bbf0fd574d286c5f743a67ed5ec3c4a591e978fb3",
+  "frames": [
+    270,
+    345
+  ],
+  "fps": 30,
+  "displays": [
+    "Foot R1 | mantle | frozen native display",
+    "Foot R1 | cloak | frozen native display"
+  ],
+  "metrics": {
+    "Foot R1 | mantle": {
+      "vertices": 377,
+      "native_frames": 345,
+      "maximum_local_step": 0.4254787266254425,
+      "loop_endpoint_local_delta": 0.33768194913864136,
+      "live_collision": true,
+      "native_solver": true,
+      "postfilter": false
+    },
+    "Foot R1 | cloak": {
+      "vertices": 1353,
+      "native_frames": 345,
+      "maximum_local_step": 0.3182484209537506,
+      "loop_endpoint_local_delta": 0.1467195749282837,
+      "live_collision": true,
+      "native_solver": true,
+      "postfilter": false
+    }
+  },
+  "wind": {
+    "direction": [
+      0,
+      1,
+      0.06
+    ],
+    "strength": 50,
+    "noise": 0,
+    "isolated": true
+  },
+  "final_live_physics_modifiers": 0,
+  "interpolation": "Raw native absolute keys at actual stored times; linear, no temporal filtering",
+  "previous_display_sha256": "bfcdbae91e76504aa57d1c6fd44b30b17ed800bc59717cd478b6395fd9c085a8"
+}

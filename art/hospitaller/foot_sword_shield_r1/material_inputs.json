@@ -1,0 +1,19 @@
+{
+  "candidate_sha256": "86c9876f022bf9a3a7439f0bbf0fd574d286c5f743a67ed5ec3c4a591e978fb3",
+  "inputs": [
+    {
+      "object": "Foot R1 | body",
+      "material": "R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail",
+      "attribute": "HospitallerCrossReadyPosition",
+      "present": true
+    },
+    {
+      "object": "Foot R1 | body",
+      "material": "R16 clean cloth | hospitaller/white_on_team | close seated tabard and mail",
+      "attribute": "R14 gloves are not cloth",
+      "present": true
+    }
+  ],
+  "passed": true,
+  "scope": "Linked named geometry inputs, not complete shader equivalence"
+}
