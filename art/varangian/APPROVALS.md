@@ -47,3 +47,5 @@ In-game ACCEPTED verdicts: none recorded here yet.
 | Sword-and-shield overhead chop R4 (deep overhead backswing, opening elbow, extended accelerating delivery, aligned blade, fresh native cloak) | 3D-APPROVED 2026-10-07: "Great! Next?" | f4a9da28; blend SHA-256 707b84f5308e1f185429ed7f2dfbbb414fd630c16aba7a010019fb3c0739a045 | review_tools/sword_backswing_r4; complete side, quarter and game GIFs in review/sword_backswing_r4 | Complete-unit sprite export and runtime timing |
 
 | Sword-and-shield horizontal cut R7 | 3D-APPROVED 2026-10-07: "Excellent! Next?" | d61722fe; blend SHA-256 `f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520` | review_tools/sword_body_drive_r7; complete quarter, side and game MP4s | Complete-unit sprite export and runtime timing |
+
+| Sword-and-shield celebration R2 | 3D-APPROVED 2026-10-08: "Excellent, Next?" | 67d84e95; blend SHA-256 `b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d` | review_tools/sword_celebrate_r2; complete quarter, side and game MP4s | Complete-unit sprite export and runtime timing |

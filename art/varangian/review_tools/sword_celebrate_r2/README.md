@@ -1,6 +1,6 @@
 # Varangian sword-and-shield celebration R2
 
-PROPOSED; complete source author review pending. Author requests both sword and shield raised and shaken with more vim and vigor and natural shoulder/elbow articulation. Prior single-arm R1 remains preserved, source107ba0d0. Overhead R4 and horizontal R7 approvals remain frozen and separate. No sprite export or installation.
+3D-APPROVED 2026-10-08: "Excellent, Next?" Complete source celebration; sprite and runtime review deferred. Author requests both sword and shield raised and shaken with more vim and vigor and natural shoulder/elbow articulation. Prior single-arm R1 remains preserved, source107ba0d0. Overhead R4 and horizontal R7 approvals remain frozen and separate. No sprite export or installation.
 
 Uses the exact original R1 body checkpoint and the current approved R7 appearance, original65-bone native Quaternion rig,40 finger bases, fitted sword/shield/clasp transforms, actual boots and all original mesh/material/image data. New native action has32-frame raise,48-frame three-pulse shake and40-frame recovery; preview includes10 extra cloak-settle frames at30fps. Whole arms rise from shoulders into a wide V; elbow flex changes with each pulse and small torso rotation follows. These are authored kinematics, not biomechanically calibrated dynamics.
 
@@ -23,3 +23,5 @@ Finger bases remain within1.67e-06, rigid mounts within3.01e-06; zero sampled sw
 Semantic asset comparison returns0 differences for69 original meshes,53 materials and65 native rest bones/modes. Original packed images and both external texture byte/pixel hashes are preserved; external hashes additionally match the prior frozen R1 receipt. Original scene files remain byte-exact. Only two fresh cloth objects are added.
 
 The incident remains OPEN pending the author's complete corrected source verdict. Approved attacks are unchanged; no export, game installation or runtime timing is claimed. All own headless workers completed.
+
+Author verdict closes the complete source gesture correction. Earlier pending statements describe proposal-stage evidence, retained below for provenance. Frozen scene SHA-256 b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d.

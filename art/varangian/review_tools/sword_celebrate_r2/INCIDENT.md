@@ -1,6 +1,6 @@
 # Varangian sword celebration: dual-arm correction
 
-OPEN: complete corrected source review pending. No export or installation.
+CLOSED for source gesture correction, 2026-10-08: author "Excellent, Next?". Original failures and proposal-stage notes retained; no export or installation. No export or installation.
 Baseline source commit107ba0d0, R1 body SHA9eed000c414771152c54e2860e7b9cef9ea34b701ba200805c2c3e84a433750a; final scene SHA495ba55518b27c70ba01a67e6a66cb220a1d433e654b875820772a4caf2079bb. Originals remain byte-exact.
 
 Author: "Have him raise both the weapon and shield, and shake them"; "A little more vim and vigor, natural use of the brachiation of the limbs."

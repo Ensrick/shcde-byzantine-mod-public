@@ -1229,8 +1229,12 @@
       ]
     ]
   },
-  "state": "PROPOSED",
-  "author_review": "pending",
+  "state": "3D-APPROVED",
+  "author_review": {
+    "quote": "Excellent, Next?",
+    "date": "2026-10-08",
+    "scope": "Complete source celebration, three views; sprites and runtime deferred"
+  },
   "candidate": "Varangian_Sword_Celebration_R2.blend",
   "candidate_sha256": "b6607a30f6e1029298858e12600e955cef676a7bf02cf83ff34796471479f29d",
   "body_candidate": "Varangian_Sword_Celebration_R2_body.blend",
@@ -1286,5 +1290,6 @@
   ],
   "cloth": "Fresh complete native Cloth solve for the retimed action, sewn neck and body/weapon/shield collisions; frozen per frame.",
   "previous_proposal": "art/varangian/review/sword_celebrate_r1/Varangian_Sword_Celebration_R1_body.blend",
-  "previous_proposal_sha256": "9eed000c414771152c54e2860e7b9cef9ea34b701ba200805c2c3e84a433750a"
+  "previous_proposal_sha256": "9eed000c414771152c54e2860e7b9cef9ea34b701ba200805c2c3e84a433750a",
+  "proposal_commit": "67d84e95"
 }
