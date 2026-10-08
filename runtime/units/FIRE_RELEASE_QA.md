@@ -3,6 +3,8 @@
 Read the latest F-04/F-05/F-06/F-07 and U-FIR records, installation receipt and
 linked incident before a runtime change. The October8 failed-startup review is
 `FIRE_REGRESSION_REVIEW_2026-10-08.md`.
+Read `../../DEPENDENCY_MAINTENANCE.md`; fresh official dependency currency and
+exact build/deployment hashes are prerequisites, alongside startup/coexistence.
 
 The prototype may change mechanics. Freeze its current intended behavior and
 protected features per release. Do not silently treat a disabled stream backend

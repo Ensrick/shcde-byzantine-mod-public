@@ -6,6 +6,12 @@ if(-not $GamePath){$GamePath=$DefaultGamePath}
 $paths=Get-UnitsPaths $GamePath; Assert-GameClosed
 $plan=Get-Content -LiteralPath $PlanPath -Raw | ConvertFrom-Json
 if($plan.workingCandidate){throw 'Only a committed-export plan can be installed.'}
+$repo=Split-Path (Split-Path $PSScriptRoot)
+. (Join-Path $repo 'tools/dependencies/check_script_extender.ps1')
+$seCurrency=Test-ScriptExtenderCurrency -GamePath $paths.Game
+if(-not $seCurrency.passed){throw "Required dependency currency blocked: $($seCurrency.reason)"}
+if(-not $plan.scriptExtender -or -not $plan.scriptExtender.passed -or
+ $seCurrency.installedSha256 -cne $plan.scriptExtender.installedSha256){throw 'Build dependency receipt missing/stale; rebuild against current SE before installing.'}
 # Another chat is already preparing Sentinel 0.1.50 from 0.1.49. Do not invalidate
 # its versioned installation plan; rebase/verify this candidate on that release.
 if([version]$plan.baselineVersion -lt [version]'0.1.50'){throw 'Await/rebase on concurrent Sentinel 0.1.50; no game files changed.'}
@@ -25,6 +31,7 @@ Copy-Item -LiteralPath $RecordPath -Destination (Join-Path $backup 'installed.js
 $changed=$false
 try{
  Assert-GameClosed
+ if((Get-Sha (Join-Path $paths.Game 'BepInEx/plugins/000shcdese/SHCDESE.dll')) -cne $seCurrency.installedSha256){throw 'Dependency changed during installation preflight.'}
  if((Get-Sha $dll) -cne $plan.baselineSha256 -or (Get-Sha $RecordPath) -cne $plan.baselineRecordSha256){throw 'Another release changed baseline during preflight.'}
  $changed=$true
  Copy-Item -LiteralPath $plan.dll -Destination $dll -Force
@@ -33,6 +40,8 @@ try{
  foreach($entry in $protected){if((Get-Sha $entry.path) -cne $entry.sha256){throw 'Protected troop asset changed.'}}
  if((Get-Sha $paths.ConfigFile) -cne $cfgHash -or @(Compare-Fingerprint $others (Get-OthersFingerprint $paths)).Count){throw 'Other plugin/config changed.'}
  $before.version=$plan.version; $before.sourceCommit=$plan.sourceCommit; $before.installedAt=(Get-Date).ToString('o')
+ $before.scriptExtender=$seCurrency.installedVersion
+ $before | Add-Member -NotePropertyName scriptExtenderCurrency -NotePropertyValue $seCurrency -Force
  $before.builtFrom="Committed Fire Siphoner scoped delta over exact installed $($plan.baselineVersion) source; Sentinel/Garrison and withdrawn attack audio preserved"
  $before.buildFolder=$plan.source; $before.gameStarted=$false
  $before.files=@($before.files | Where-Object {$_.path -notin @('ByzantineUnits.dll','info.json')})+@(

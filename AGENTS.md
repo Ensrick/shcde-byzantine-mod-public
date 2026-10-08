@@ -50,6 +50,13 @@ this preference. Keep live acceptance marked pending until actual results exist.
 
 These art procedures do not authorize unrelated runtime or deployment changes.
 
+Dependency maintenance (author, 2026-10-08): read `DEPENDENCY_MAINTENANCE.md`
+before API/native-hook work, committed runtime builds or deployment. Check
+official release currency, keep SE and its complete bundled stack up-to-date,
+record installed versions/hashes and invalidate staging built on older inputs.
+Unknown/outdated required dependencies block promotion. Current version is not
+proof of ABI/coexistence or feature activation; those gates remain mandatory.
+
 Combat-audio prerequisite (user rejection, 2026-10-07): read
 `runtime/combat-audio/README.md` and
 `runtime/units/FIRE_SIPHONER_ATTACK_AUDIO_ISSUE.md` before any attack-SFX work,

@@ -10,6 +10,10 @@ $repo=Split-Path (Split-Path $PSScriptRoot)
 $commit=(& git -C $repo rev-parse $SourceCommit).Trim()
 $run=Join-Path ([IO.Path]::GetTempPath()) ('shcde-fire-incident-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 $source=Join-Path $run 'src'; New-Item -ItemType Directory -Force $source | Out-Null
+. (Join-Path $repo 'tools/dependencies/check_script_extender.ps1')
+$seCurrency=Test-ScriptExtenderCurrency -GamePath $paths.Game
+Write-Json (Join-Path $run 'script-extender-currency.json') $seCurrency
+if(-not $seCurrency.passed){throw "Required dependency currency blocked: $($seCurrency.reason)"}
 $delta=@('runtime/units/fire-stream-incident-release.json','runtime/units/src/FireAimRule.cs',
  'runtime/units/src/FireStreamRule.cs','runtime/units/src/FireSiphonerCombat.cs','runtime/units/src/FireSiphonerRange.cs',
  'runtime/units/src/FireSiphonerFlames.cs','runtime/units/src/FireDamageHook.cs',
@@ -67,9 +71,10 @@ $check=Invoke-Native 'dotnet' @((Join-Path $units 'checks/bin/Release/net9.0/Uni
 [IO.File]::WriteAllText((Join-Path $run 'preflight.log'),$check.Output,$Utf8NoBom)
 if($check.ExitCode -or $check.Output -notmatch 'ALL CHECKS PASSED'){throw "Production preflight failed: $($check.Output)"}
 $passed=[regex]::Matches($check.Output,'(?m)^PASS ').Count
-if((Get-Sha $RecordPath) -cne $recordHash -or (Get-Sha $installedDll) -cne $baselineHash){throw 'Installed baseline changed during build; re-audit.'}
+if((Get-Sha $RecordPath) -cne $recordHash -or (Get-Sha $installedDll) -cne $baselineHash -or
+ (Get-Sha (Join-Path $paths.Game 'BepInEx/plugins/000shcdese/SHCDESE.dll')) -cne $seCurrency.installedSha256){throw 'Installed runtime/dependency baseline changed during build; re-audit.'}
 $plan=[pscustomobject]@{version=$release.version;sourceCommit=$commit;workingCandidate=[bool]$WorkingCandidate;run=$run;source=$source;units=$units;dll=$dll;info=(Join-Path $units 'info.json');
- baselineVersion=$before.version;baselineSha256=$baselineHash;baselineRecordSha256=$recordHash;dllSha256=Get-Sha $dll;infoSha256=Get-Sha (Join-Path $units 'info.json');compiledScope=(Join-Path $run 'compiled-scope.json');compiledScopeSha256=Get-Sha (Join-Path $run 'compiled-scope.json');offlineChecks=$passed;gameStarted=$false}
+ baselineVersion=$before.version;baselineSha256=$baselineHash;baselineRecordSha256=$recordHash;dllSha256=Get-Sha $dll;infoSha256=Get-Sha (Join-Path $units 'info.json');compiledScope=(Join-Path $run 'compiled-scope.json');compiledScopeSha256=Get-Sha (Join-Path $run 'compiled-scope.json');offlineChecks=$passed;scriptExtender=$seCurrency;gameStarted=$false}
 Write-Json (Join-Path $run 'build.json') $plan
 if($OutputPlanPath){Write-Json $OutputPlanPath $plan}
 Write-Host "PASS $passed production checks; scoped candidate $($release.version): $(Join-Path $run 'build.json')"
