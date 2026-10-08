@@ -1,5 +1,29 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R63 sabre action source — 2026-10-08
+
+Author explicitly directs using the approved Cataphract mace melee for the saber.
+R55b two-overhand and R56e overhand + uppercut are the motion sources. Their
+actual current key files match the approved source commits. Use the original
+native guarded Mameluke R42 rig for this replay: its right guard/rest matrices
+match Cataphract, and its native R19 left shield arm is preserved. R62's shooting
+assembly has a different simplified 65-bone rig; do not casually copy melee keys
+onto it or replace its approved shooting actions with this scene.
+
+R63 lives in `design_r63/`. Both complete native combinations are review-ready:
+R63 two-overhand and R63b overhand + uppercut, 144 sampled native frames passing
+guard/finger/left-control/grip checks with no checked saber surface crossings.
+The original uppercut baseline crossed the torso with its knuckle guard for two
+frames. Preserve that receipt; R63b rolls only the intact saber -20 degrees at
+its fixed original grip, with source wrist/body motion untouched. Use corrected
+uppercut media in `D:/CodexArt/shcde-mameluke-design/design_r63b/`, not the
+contacting baseline. Both playable scenes are verified after real save/reopen against all 73
+procedural samples each (complete cycle plus repeated endpoint). Original fingers and weapon mesh stay intact; R60
+closer case and R56 live saddle underlap remain. Both new Mameluke actions await
+author review. No sprite/runtime/installation approval implied.
+The runner reuses exact source functions and motion keys without invoking the
+source solver or writing donor files. Preserve historical R62 approval.
+
 ## Current approval and next step — 2026-10-08
 
 Author: "Ok good what's next?" R62 diagonal lance placement is approved in
