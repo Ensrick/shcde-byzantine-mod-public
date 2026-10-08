@@ -1,0 +1,1461 @@
+{
+  "state": "PROPOSED",
+  "rejected_source": {
+    "commit": "59d2e51f",
+    "scene_sha256": "e36a6592d52b28a6da118bdcc3aff485fb05e1dca75b6924cd635f880376237c",
+    "user_verdict": "The cape looks like a potato chip. It's not moving. What are you talking about?"
+  },
+  "protected": {
+    "R28": "Resting shield fit only; complete mounting action remains pending",
+    "R26": "95354a78, standing-relative seated sword/scabbard angle only",
+    "mantle": "Unchanged R29 mantle, not newly approved"
+  },
+  "trials": {
+    "free-b": {
+      "scene_sha256": "8017c6b347a9478baa9b7b5011d30bbf23c21910b2687577cde199291ca57fa6",
+      "native_samples_sha256": "05085369146a6613cd3c6abc656cfd91dea765a2e396a59923b9ddc1b25a873c",
+      "settings": {
+        "mass_per_vertex": 0.0005912786582484841,
+        "total_solver_mass": 0.800000024610199,
+        "old_mass_per_vertex": 0.3499999940395355,
+        "old_total_solver_mass": 473.54999193549156,
+        "bending_stiffness": 0.003000000026077032,
+        "wind_response": 0.00019999999494757503,
+        "quality": 24,
+        "collision_quality": 16,
+        "fully_sewn": 41,
+        "soft_seam": 41,
+        "genuinely_unpinned": 1271
+      },
+      "recipe_sha256": "fbe08f43469200e2ff400fd5cdf90321479b72886b6abcaacf9a4e9565d28b98",
+      "reports": {
+        "build.json": {
+          "sha256": "cd732f2124c1393a9fc8ac4efacbe5c2d6285c0f2237608ac7b8c7c8f39f1989",
+          "bytes": 6265
+        },
+        "setup.json": {
+          "sha256": "0ac1e60aaba4f0383eff492bfd5d760e27635ff4b48103d5f337d62121895d74",
+          "bytes": 395
+        },
+        "native_setup.blend": {
+          "sha256": "6b6742bf1761506dc5bc00cd322d4ce7dd3601d9c22e660d6602abefcdfe6145",
+          "bytes": 559924311
+        },
+        "diagnosis.json": {
+          "sha256": "25103c0c2c99f6b8da7f139900162b630ce01d88b14cfd42d784bdf2f8eb1f41",
+          "bytes": 1102
+        },
+        "hanging-diagnosis.json": {
+          "sha256": "5be36d4d72ef3bd6e4b0e9d61533c9c58971ce7c3a7df58236b008964a9d204d",
+          "bytes": 2078
+        },
+        "audit.json": {
+          "sha256": "6abd48a5cdd9d221d80cbf8b2147715c7ead77442984b6818ebdca4f7f8090df",
+          "bytes": 19449
+        },
+        "assets.json": {
+          "sha256": "7cbcff5640f7a278eeb87e429a543a222b33e3a311f96807db01fa3d657602a9",
+          "bytes": 502
+        },
+        "key-raw/render.json": {
+          "sha256": "94f9ae69e83fd323a062bb9d6d26c028e02278a730052fdb9609a6d714d4441e",
+          "bytes": 5123
+        }
+      }
+    },
+    "free-c-zero-wind": {
+      "scene_sha256": "7ffb0d3676aaa287b1a972778dd7c612fde339608d9959f4874ff725c0abb3aa",
+      "native_samples_sha256": "8453c3b02fdb5ae9dcf36c07ffec6f085955f8d5bd49ce35eebc1542a4784490",
+      "settings": {
+        "mass_per_vertex": 0.0005912786582484841,
+        "total_solver_mass": 0.800000024610199,
+        "old_mass_per_vertex": 0.3499999940395355,
+        "old_total_solver_mass": 473.54999193549156,
+        "bending_stiffness": 0.003000000026077032,
+        "wind_response": 0.0,
+        "quality": 24,
+        "collision_quality": 16,
+        "fully_sewn": 41,
+        "soft_seam": 41,
+        "genuinely_unpinned": 1271
+      },
+      "recipe_sha256": "fbe08f43469200e2ff400fd5cdf90321479b72886b6abcaacf9a4e9565d28b98",
+      "reports": {
+        "build.json": {
+          "sha256": "6c2846a85c8e4bec24dd22c0a26ca563a34aca280e5d88d6bb4b5b6ca7eb1e26",
+          "bytes": 6246
+        },
+        "setup.json": {
+          "sha256": "b66181528cf80b011d83c9cfc35bb44d4e3f5e41f8de150575bdc787cef69a70",
+          "bytes": 376
+        },
+        "native_setup.blend": {
+          "sha256": "aa3ca2de08232181bc2007e20988b62bb51d36bebe8ee1ca4b48401e18630968",
+          "bytes": 559924321
+        },
+        "diagnosis.json": {
+          "sha256": "31677a5e7a236c37c893ede29cc4ea555bd4715deb1bd17c96d9795c62cfe2f2",
+          "bytes": 2071
+        },
+        "key-raw/render.json": {
+          "sha256": "337715a1602722579dec79a5646a26e9095e5b0acfd32713c78ca935df43c141",
+          "bytes": 1720
+        }
+      }
+    },
+    "free-d-restored-mass": {
+      "scene_sha256": "ecba910b77bea43f0f95b122d32ff5f59fffb7fe80c51d4f9ceffa9ae6da572f",
+      "native_samples_sha256": "2b41ed8f630c03e861e40108fdc9ebf43d3fe93e7bf9c7ca15687732e7422ec6",
+      "settings": {
+        "mass_per_vertex": 0.3499999940395355,
+        "total_solver_mass": 473.54999193549156,
+        "old_mass_per_vertex": 0.3499999940395355,
+        "old_total_solver_mass": 473.54999193549156,
+        "bending_stiffness": 0.003000000026077032,
+        "wind_response": 0.0,
+        "quality": 24,
+        "collision_quality": 16,
+        "fully_sewn": 41,
+        "soft_seam": 41,
+        "genuinely_unpinned": 1271
+      },
+      "recipe_sha256": "fbe08f43469200e2ff400fd5cdf90321479b72886b6abcaacf9a4e9565d28b98",
+      "reports": {
+        "build.json": {
+          "sha256": "c71a5485d6f7e9328b87d747b3b5ea38c40881ad2086fe80643a09cf132ab455",
+          "bytes": 6244
+        },
+        "setup.json": {
+          "sha256": "fbf78ee61767bfcc4ddf8b63479e39080bafd92fc6b9b009f0ca2e9d2f117c56",
+          "bytes": 374
+        },
+        "native_setup.blend": {
+          "sha256": "4d8e80f9bd15f0a9933158ca5a620b6618054ab7864a7a1210e0f25a9bf5d4b5",
+          "bytes": 559924315
+        },
+        "diagnosis.json": {
+          "sha256": "891fd334018ba2bfd777c7d7f7a09f2e4d98269f01a3f193b3780453a91a13bd",
+          "bytes": 2075
+        },
+        "contacts.json": {
+          "sha256": "2d717658023876e6e6f6d7a2e30d100f8dd80d72f3dcb876e434e74f390779d4",
+          "bytes": 2879
+        },
+        "key-raw/render.json": {
+          "sha256": "e732870dbc51d6a7c47b01edf97e4e22121fd4d42854c14bc93bd21acad29b52",
+          "bytes": 5123
+        }
+      }
+    },
+    "free-e-no-object-collision": {
+      "scene_sha256": "51a3b9a12a2e7f5688cef5dcde8521bab122662c37ee494cd83b88eef76d475e",
+      "native_samples_sha256": "334ce926f5ae914f0de796c20b7a8d91b17afb240933919d260061e6105470a5",
+      "settings": {
+        "mass_per_vertex": 0.3499999940395355,
+        "total_solver_mass": 473.54999193549156,
+        "old_mass_per_vertex": 0.3499999940395355,
+        "old_total_solver_mass": 473.54999193549156,
+        "bending_stiffness": 0.003000000026077032,
+        "wind_response": 0.0,
+        "air_damping": 1.0,
+        "spring_damping": 2.0,
+        "bending_damping": 0.5,
+        "gravity_weight": 1.0,
+        "dynamic_rest_mesh": false,
+        "object_collision": false,
+        "quality": 24,
+        "collision_quality": 16,
+        "fully_sewn": 41,
+        "soft_seam": 41,
+        "genuinely_unpinned": 1271
+      },
+      "recipe_sha256": "ff06b4e1afcc78e44fc5c21f1a8b62aa937b3ad5c590b807fc74d92a4d29ea3a",
+      "reports": {
+        "build.json": {
+          "sha256": "d1d3979cb28ee64b8e64d7ed79356d16c60a68ad1f1e59f4d72e5078c539a1b6",
+          "bytes": 6505
+        },
+        "setup.json": {
+          "sha256": "d11bc1d7b0af99cc542f8fc8d00b7cdb6ca319487ee7a1ecbeb040d70fcfaae3",
+          "bytes": 537
+        },
+        "native_setup.blend": {
+          "sha256": "5427720fe90d80df50f334c25cabb440f0c955453c0693b6b874f63482bb1844",
+          "bytes": 559924332
+        },
+        "diagnosis.json": {
+          "sha256": "43fbb2816c0f1d8272556873cff4266e814725603a2698aaa13a11aec4c8998b",
+          "bytes": 2087
+        },
+        "key-raw/render.json": {
+          "sha256": "cee419595b6bbc392f59f51bd26060a818018a67cfb1822454bd8b73187606c8",
+          "bytes": 1720
+        }
+      }
+    },
+    "free-f-unpin-only": {
+      "scene_sha256": "14e32d1b8bcd6ca85cf1db452f0d7b1a79cc8b83e8668bd9f283894c336d8234",
+      "native_samples_sha256": "88beafa700d7e8d15e50cf280f612377897c1ff9bf7fd0daa067be4b20ea3507",
+      "settings": {
+        "mass_per_vertex": 0.3499999940395355,
+        "total_solver_mass": 473.54999193549156,
+        "old_mass_per_vertex": 0.3499999940395355,
+        "old_total_solver_mass": 473.54999193549156,
+        "bending_stiffness": 0.15000000596046448,
+        "wind_response": 0.05999999865889549,
+        "air_damping": 8.0,
+        "spring_damping": 8.0,
+        "bending_damping": 2.0,
+        "gravity_weight": 1.0,
+        "dynamic_rest_mesh": false,
+        "object_collision": true,
+        "inherited_material_settings": true,
+        "quality": 24,
+        "collision_quality": 16,
+        "fully_sewn": 41,
+        "soft_seam": 41,
+        "genuinely_unpinned": 1271
+      },
+      "recipe_sha256": "daaa35a57a91917763adf08a34fcf62fea56bea6b42e39478d5cc05b6d028521",
+      "reports": {
+        "build.json": {
+          "sha256": "471c5000fb7c0920a2e5a0c87488f7e1f2a6595b1b267d042a015f83c275d2ca",
+          "bytes": 6561
+        },
+        "setup.json": {
+          "sha256": "3c0e4539644e5eaa64377982dfeecb3c96d50bb72e72c870b5fa74e83ba5bac9",
+          "bytes": 591
+        },
+        "native_setup.blend": {
+          "sha256": "c8d3c0606fcfd5c8e149de4e66efa1aa61b568a4625bac81d9185ebd05931cd7",
+          "bytes": 559924285
+        },
+        "diagnosis.json": {
+          "sha256": "8e0a6bcbff24587964bdae596ae5c693aaf14ca0fc0b605adb175eb5f8622e5d",
+          "bytes": 2070
+        },
+        "audit.json": {
+          "sha256": "951b3801daa4facc4c61910063393e368b4d79179e1212ecc5b4b74bc4cbfc0a",
+          "bytes": 19630
+        },
+        "assets.json": {
+          "sha256": "fb651050c8d04290d58df98059b681d9dd6a15c6997e95c41d7bef179cc5a121",
+          "bytes": 502
+        },
+        "key-raw/render.json": {
+          "sha256": "67f75a2f48288de7ff2ebcd9e96bb84b353caf64869348871ef4aad95ec68951",
+          "bytes": 5124
+        },
+        "review-raw/render.json": {
+          "sha256": "260795682407e530b79a0a67a72d11f7d348f2dd7fab91bd49bc7527130fd534",
+          "bytes": 55760
+        },
+        "review/media.json": {
+          "sha256": "632ddb041ae8e34d773f6cba4f1bf220f35d13b0fb44432d5975f10ed8e00b5e",
+          "bytes": 24087
+        }
+      }
+    }
+  },
+  "selected": {
+    "folder": "free-f-unpin-only",
+    "scene_sha256": "14e32d1b8bcd6ca85cf1db452f0d7b1a79cc8b83e8668bd9f283894c336d8234",
+    "method": "Cape-only seam-pinned native trial",
+    "settings": {
+      "mass_per_vertex": 0.3499999940395355,
+      "total_solver_mass": 473.54999193549156,
+      "old_mass_per_vertex": 0.3499999940395355,
+      "old_total_solver_mass": 473.54999193549156,
+      "bending_stiffness": 0.15000000596046448,
+      "wind_response": 0.05999999865889549,
+      "air_damping": 8.0,
+      "spring_damping": 8.0,
+      "bending_damping": 2.0,
+      "gravity_weight": 1.0,
+      "dynamic_rest_mesh": false,
+      "object_collision": true,
+      "inherited_material_settings": true,
+      "quality": 24,
+      "collision_quality": 16,
+      "fully_sewn": 41,
+      "soft_seam": 41,
+      "genuinely_unpinned": 1271
+    },
+    "audit": {
+      "state": "PROPOSED",
+      "source_sha256": "e36a6592d52b28a6da118bdcc3aff485fb05e1dca75b6924cd635f880376237c",
+      "candidate_sha256": "14e32d1b8bcd6ca85cf1db452f0d7b1a79cc8b83e8668bd9f283894c336d8234",
+      "mesh_count": 240,
+      "action_count": 105,
+      "bone_count": 78,
+      "mesh_errors": [],
+      "action_errors": [],
+      "rest_equal": true,
+      "enabled_physics": [],
+      "half_frame_pose_samples": 287,
+      "maximum_pose_basis_difference": 0.0,
+      "maximum_prop_matrix_difference": 0.0,
+      "native_display_playback_max_m": 1.7744273463904392e-06,
+      "collar_error_max_m": 1.2013700256829907e-07,
+      "actual_collider_max_error_m": 0.0,
+      "native_continuity": {
+        "shoulder mantle": {
+          "maximum_step_m": 0.20202580094337463,
+          "maximum_second_difference_m": 0.25697702169418335,
+          "relative_to_anchor_max_m": 0.27843230962753296,
+          "final12_rms_speed_m_s": 0.31410911679267883
+        },
+        "back cape": {
+          "maximum_step_m": 0.24132585525512695,
+          "maximum_second_difference_m": 0.335525780916214,
+          "relative_to_anchor_max_m": 0.8697008490562439,
+          "final12_rms_speed_m_s": 0.2360682189464569
+        }
+      },
+      "contact_frames": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34,
+        37,
+        40,
+        43,
+        46,
+        49,
+        52,
+        55,
+        58,
+        61,
+        64,
+        67,
+        70,
+        73,
+        76,
+        79,
+        82,
+        85,
+        88,
+        91,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        115,
+        118,
+        121,
+        124,
+        127,
+        130,
+        133,
+        136,
+        139,
+        142,
+        144
+      ],
+      "contacts": [
+        {
+          "frame": 1,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 78,
+            "back cape": 1318
+          }
+        },
+        {
+          "frame": 1,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 124,
+            "shoulder mantle": 1318
+          }
+        },
+        {
+          "frame": 4,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 74,
+            "back cape": 1264
+          }
+        },
+        {
+          "frame": 4,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 14,
+            "shoulder mantle": 1264
+          }
+        },
+        {
+          "frame": 7,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 54,
+            "back cape": 796
+          }
+        },
+        {
+          "frame": 7,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 796
+          }
+        },
+        {
+          "frame": 10,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 290
+          }
+        },
+        {
+          "frame": 10,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 290
+          }
+        },
+        {
+          "frame": 13,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 204
+          }
+        },
+        {
+          "frame": 13,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 204
+          }
+        },
+        {
+          "frame": 16,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 191
+          }
+        },
+        {
+          "frame": 16,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 191
+          }
+        },
+        {
+          "frame": 19,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 213
+          }
+        },
+        {
+          "frame": 19,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 213
+          }
+        },
+        {
+          "frame": 22,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 203
+          }
+        },
+        {
+          "frame": 22,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 203
+          }
+        },
+        {
+          "frame": 25,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 190
+          }
+        },
+        {
+          "frame": 25,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 190
+          }
+        },
+        {
+          "frame": 28,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 174
+          }
+        },
+        {
+          "frame": 28,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 174
+          }
+        },
+        {
+          "frame": 31,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 151
+          }
+        },
+        {
+          "frame": 31,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 151
+          }
+        },
+        {
+          "frame": 34,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 134
+          }
+        },
+        {
+          "frame": 34,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 134
+          }
+        },
+        {
+          "frame": 37,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 124
+          }
+        },
+        {
+          "frame": 37,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 124
+          }
+        },
+        {
+          "frame": 40,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 132
+          }
+        },
+        {
+          "frame": 40,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 132
+          }
+        },
+        {
+          "frame": 43,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 160
+          }
+        },
+        {
+          "frame": 43,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 160
+          }
+        },
+        {
+          "frame": 46,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 165
+          }
+        },
+        {
+          "frame": 46,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 165
+          }
+        },
+        {
+          "frame": 49,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 176
+          }
+        },
+        {
+          "frame": 49,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 176
+          }
+        },
+        {
+          "frame": 52,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 172
+          }
+        },
+        {
+          "frame": 52,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 172
+          }
+        },
+        {
+          "frame": 55,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 164
+          }
+        },
+        {
+          "frame": 55,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 164
+          }
+        },
+        {
+          "frame": 58,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 176
+          }
+        },
+        {
+          "frame": 58,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 176
+          }
+        },
+        {
+          "frame": 61,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 149
+          }
+        },
+        {
+          "frame": 61,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 149
+          }
+        },
+        {
+          "frame": 64,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 210
+          }
+        },
+        {
+          "frame": 64,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 196,
+            "shoulder mantle": 210
+          }
+        },
+        {
+          "frame": 67,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 103
+          }
+        },
+        {
+          "frame": 67,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 103
+          }
+        },
+        {
+          "frame": 70,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 98
+          }
+        },
+        {
+          "frame": 70,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 98
+          }
+        },
+        {
+          "frame": 73,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 100
+          }
+        },
+        {
+          "frame": 73,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 100
+          }
+        },
+        {
+          "frame": 76,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 120
+          }
+        },
+        {
+          "frame": 76,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 120
+          }
+        },
+        {
+          "frame": 79,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 105
+          }
+        },
+        {
+          "frame": 79,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 105
+          }
+        },
+        {
+          "frame": 82,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 99
+          }
+        },
+        {
+          "frame": 82,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 99
+          }
+        },
+        {
+          "frame": 85,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 101
+          }
+        },
+        {
+          "frame": 85,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 101
+          }
+        },
+        {
+          "frame": 88,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 74
+          }
+        },
+        {
+          "frame": 88,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 74
+          }
+        },
+        {
+          "frame": 91,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 66
+          }
+        },
+        {
+          "frame": 91,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 66
+          }
+        },
+        {
+          "frame": 94,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 80
+          }
+        },
+        {
+          "frame": 94,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 80
+          }
+        },
+        {
+          "frame": 95,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 82
+          }
+        },
+        {
+          "frame": 95,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 82
+          }
+        },
+        {
+          "frame": 96,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 82
+          }
+        },
+        {
+          "frame": 96,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 82
+          }
+        },
+        {
+          "frame": 97,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 72
+          }
+        },
+        {
+          "frame": 97,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 72
+          }
+        },
+        {
+          "frame": 98,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 74
+          }
+        },
+        {
+          "frame": 98,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 74
+          }
+        },
+        {
+          "frame": 99,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 76
+          }
+        },
+        {
+          "frame": 99,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 76
+          }
+        },
+        {
+          "frame": 100,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 76
+          }
+        },
+        {
+          "frame": 100,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 76
+          }
+        },
+        {
+          "frame": 101,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 90
+          }
+        },
+        {
+          "frame": 101,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 90
+          }
+        },
+        {
+          "frame": 102,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 74
+          }
+        },
+        {
+          "frame": 102,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 74
+          }
+        },
+        {
+          "frame": 103,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 68
+          }
+        },
+        {
+          "frame": 103,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 68
+          }
+        },
+        {
+          "frame": 104,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 66
+          }
+        },
+        {
+          "frame": 104,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 66
+          }
+        },
+        {
+          "frame": 105,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 78
+          }
+        },
+        {
+          "frame": 105,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 78
+          }
+        },
+        {
+          "frame": 106,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 72
+          }
+        },
+        {
+          "frame": 106,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 72
+          }
+        },
+        {
+          "frame": 107,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": 20,
+            "back cape": 74
+          }
+        },
+        {
+          "frame": 107,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 28,
+            "shoulder mantle": 74
+          }
+        },
+        {
+          "frame": 108,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": 27,
+            "back cape": 112
+          }
+        },
+        {
+          "frame": 108,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 12,
+            "shoulder mantle": 112
+          }
+        },
+        {
+          "frame": 109,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R21 transfer | R20 | enlarged mounted cataphract_kite_no_boss": 38,
+            "back cape": 91
+          }
+        },
+        {
+          "frame": 109,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 40,
+            "shoulder mantle": 91
+          }
+        },
+        {
+          "frame": 110,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 16,
+            "back cape": 128
+          }
+        },
+        {
+          "frame": 110,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 49,
+            "shoulder mantle": 128
+          }
+        },
+        {
+          "frame": 111,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 52,
+            "R21 | transfer body and dependent drape": 12,
+            "back cape": 148
+          }
+        },
+        {
+          "frame": 111,
+          "garment": "back cape",
+          "contacts": {
+            "R21 | transfer body and dependent drape": 18,
+            "shoulder mantle": 148
+          }
+        },
+        {
+          "frame": 112,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 88,
+            "R21 | transfer body and dependent drape": 18,
+            "back cape": 156
+          }
+        },
+        {
+          "frame": 112,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 156
+          }
+        },
+        {
+          "frame": 115,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 106,
+            "R21 | transfer body and dependent drape": 20,
+            "back cape": 180
+          }
+        },
+        {
+          "frame": 115,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 180
+          }
+        },
+        {
+          "frame": 118,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 96,
+            "R21 | transfer body and dependent drape": 16,
+            "back cape": 148
+          }
+        },
+        {
+          "frame": 118,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 148
+          }
+        },
+        {
+          "frame": 121,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 86,
+            "R21 | transfer body and dependent drape": 12,
+            "back cape": 144
+          }
+        },
+        {
+          "frame": 121,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 144
+          }
+        },
+        {
+          "frame": 124,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 66,
+            "R21 | transfer body and dependent drape": 6,
+            "back cape": 126
+          }
+        },
+        {
+          "frame": 124,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 126
+          }
+        },
+        {
+          "frame": 127,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 56,
+            "R21 | transfer body and dependent drape": 12,
+            "back cape": 120
+          }
+        },
+        {
+          "frame": 127,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 120
+          }
+        },
+        {
+          "frame": 130,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 52,
+            "R21 | transfer body and dependent drape": 8,
+            "back cape": 126
+          }
+        },
+        {
+          "frame": 130,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 126
+          }
+        },
+        {
+          "frame": 133,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 48,
+            "back cape": 116
+          }
+        },
+        {
+          "frame": 133,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 116
+          }
+        },
+        {
+          "frame": 136,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "R13 helmet | full stem and eye rims": 32,
+            "back cape": 88
+          }
+        },
+        {
+          "frame": 136,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 88
+          }
+        },
+        {
+          "frame": 139,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 87
+          }
+        },
+        {
+          "frame": 139,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 87
+          }
+        },
+        {
+          "frame": 142,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 91
+          }
+        },
+        {
+          "frame": 142,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 91
+          }
+        },
+        {
+          "frame": 144,
+          "garment": "shoulder mantle",
+          "contacts": {
+            "back cape": 112
+          }
+        },
+        {
+          "frame": 144,
+          "garment": "back cape",
+          "contacts": {
+            "shoulder mantle": 112
+          }
+        }
+      ],
+      "contact_frames_with_crossings": 61,
+      "limitations": [
+        "Actual triangle surface crossings, including unclassified intended overlaps; no containment certificate",
+        "Sampled phases and half-frame proxy correspondence do not certify continuous substeps",
+        "Continuity measurements are not author approval or physically calibrated material properties"
+      ]
+    },
+    "assets": {
+      "state": "PROPOSED",
+      "source_sha256": "e36a6592d52b28a6da118bdcc3aff485fb05e1dca75b6924cd635f880376237c",
+      "candidate_sha256": "14e32d1b8bcd6ca85cf1db452f0d7b1a79cc8b83e8668bd9f283894c336d8234",
+      "material_count": 209,
+      "packed_image_count": 47,
+      "different_materials": [],
+      "different_images": [],
+      "source_limitations": [],
+      "candidate_limitations": [],
+      "limitations": [
+        "Saved shader and packed-image comparison only; does not certify rendered look or geometry"
+      ]
+    },
+    "review": {
+      "frames": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34,
+        37,
+        40,
+        43,
+        46,
+        49,
+        52,
+        55,
+        58,
+        61,
+        64,
+        67,
+        70,
+        73,
+        76,
+        79,
+        82,
+        85,
+        88,
+        91,
+        94,
+        97,
+        100,
+        103,
+        106,
+        109,
+        112,
+        115,
+        118,
+        121,
+        124,
+        127,
+        130,
+        133,
+        136,
+        139,
+        142,
+        144
+      ],
+      "views": [
+        "front_left",
+        "left",
+        "back_left",
+        "right"
+      ],
+      "timing": "Source 24 fps; game carrier timing not verified",
+      "renderer": "Cycles atlas appearance",
+      "author_verdict": "Pending",
+      "agent_inspection": {
+        "decoded_pages": {
+          "Crusader_Mount_R30_page_01.png": {
+            "sha256": "b681754e22a9cab13ad9cee55e006b7731a99fceb266b255f710913a32c40751",
+            "bytes": 820305
+          },
+          "Crusader_Mount_R30_page_02.png": {
+            "sha256": "09438581df47c2450d76f7b41f8281909da82a987d54028a69485cccd03856af",
+            "bytes": 839452
+          },
+          "Crusader_Mount_R30_page_03.png": {
+            "sha256": "6b8f62f1664a03dfdd2b7a4d7df20d092662f1e5604220f053c3fda4ac5bf1bd",
+            "bytes": 863064
+          },
+          "Crusader_Mount_R30_page_04.png": {
+            "sha256": "574b067ebcf1e035430595a21b5a069f72f665e072007ef558f69b2ccebe873d",
+            "bytes": 822388
+          },
+          "Crusader_Mount_R30_page_05.png": {
+            "sha256": "8deb051ca26d09a91c5bfd15a3ef4cd9203e6c64a692e029bd3db7ebdc933323",
+            "bytes": 864781
+          },
+          "Crusader_Mount_R30_page_06.png": {
+            "sha256": "f5ebb70ac4df3a5164aaeb947835616194424e0c8db54924bc93a7010c7dfd7d",
+            "bytes": 387190
+          },
+          "Crusader_Mount_R30_Rear_Right_page_01.png": {
+            "sha256": "50323dcac6ef6339eee1008bb482c8d01a32bcc739af40fd082d780654b3b4c1",
+            "bytes": 775411
+          },
+          "Crusader_Mount_R30_Rear_Right_page_02.png": {
+            "sha256": "a0b845b107d143d7e62679d8d11eed650e9f3718aaa89fa8b206ea00aefe2e40",
+            "bytes": 795302
+          },
+          "Crusader_Mount_R30_Rear_Right_page_03.png": {
+            "sha256": "c7e6074f68f0de647f657e94424c3d0a8f994e8ca09f0b27dc8df1d3f0edac58",
+            "bytes": 862556
+          },
+          "Crusader_Mount_R30_Rear_Right_page_04.png": {
+            "sha256": "01106b14330ab8d036361ff22b30d0020738d8366f800619ba87187acc6ba531",
+            "bytes": 855946
+          },
+          "Crusader_Mount_R30_Rear_Right_page_05.png": {
+            "sha256": "a0c6c33151a0ca61ebdf9500c0b6a1c6d65f13e6f0849b6130cbb1477848ba5d",
+            "bytes": 901097
+          },
+          "Crusader_Mount_R30_Rear_Right_page_06.png": {
+            "sha256": "9bf3a57421535152deaf99cfb570a191c09371b455e88c735876eeb8c169a2fb",
+            "bytes": 414792
+          }
+        },
+        "coverage": "All 49 decoded frames in each GIF; four views, 12 pages",
+        "verdict": "Review candidate only; remaining folds and cloth-layer intersections",
+        "mantle": "Unchanged, not newly approved"
+      }
+    }
+  },
+  "palette": {
+    "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+    "bytes": 1429
+  },
+  "media": {
+    "Crusader_Mount_R30.gif": {
+      "sha256": "a65be324ad737869f332c6579f851f51372327d09aa44421d7b75aa0ca86dfcb",
+      "bytes": 2613856
+    },
+    "Crusader_Mount_R30_Rear_Right.gif": {
+      "sha256": "17af80fdca95df538eb2ce39dcce896e16f2672a469e3ca5eeb644d5c83e5089",
+      "bytes": 2611170
+    },
+    "Crusader_Mount_Cape_R30_Before_After.png": {
+      "sha256": "0a5696bf2c86bf9d0ed06171802444011dabd07b71263e2f30e1ca4b58be94e0",
+      "bytes": 668584
+    }
+  },
+  "scripts": {
+    "build.py": {
+      "sha256": "61ebbb3ff1bc53cfd7294601d577b48d1aad0a6023f6e28720bb05adf5740bae",
+      "bytes": 9948
+    },
+    "compare.py": {
+      "sha256": "a0b1697007ae3154f481662229c887b5fb01ff39e0e557f8c42b5e75793cc796",
+      "bytes": 2233
+    },
+    "contacts.py": {
+      "sha256": "3904451215975c721bdf24176ee2cf208b7d83ae929934f5ae8d05154964f336",
+      "bytes": 2525
+    },
+    "diagnose.py": {
+      "sha256": "29dd0f7759075ee91ac338a2e8da214a95cd9e6db8c45a8f5470bd1bfdee619d",
+      "bytes": 3183
+    },
+    "record.py": {
+      "sha256": "43674e788e0915e43973cf487aad5821c340093e1a43d8b0b766eef7d8115a34",
+      "bytes": 4830
+    }
+  },
+  "preserved_private_scripts": {
+    "build-bcd-preserved.py": {
+      "sha256": "fbe08f43469200e2ff400fd5cdf90321479b72886b6abcaacf9a4e9565d28b98",
+      "bytes": 8953
+    },
+    "build-f-preserved.py": {
+      "sha256": "daaa35a57a91917763adf08a34fcf62fea56bea6b42e39478d5cc05b6d028521",
+      "bytes": 9924
+    }
+  },
+  "limitations": [
+    "Deformation/free panels are not a visual or contact quality certificate",
+    "Failure review records self-rejected controls separately from author rejection",
+    "No whole-action approval, dismount, export, game, installation or publication"
+  ]
+}

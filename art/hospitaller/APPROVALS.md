@@ -78,3 +78,22 @@ See shield_stow_r28/manifest.json for the full four-angle review and matched
 resting-fit still. This verdict does not clear the pickup's mantle/body contacts,
 approve the complete mount/dismount, or authorize sprites or installation.
 R29 preserves this resting fit while re-baking the mounting garments.
+
+## Mounting Cloth R29 Rejection, 2026-10-07
+
+State: 3D-REJECTED, not installed. Author: "The cape looks like a potato chip.
+It's not moving. What are you talking about?"
+Candidate commit `59d2e51f`, scene SHA256
+`e36a6592d52b28a6da118bdcc3aff485fb05e1dca75b6924cd635f880376237c`.
+Preserve mount_cloth_r29/manifest.json and the private failed scene/native samples
+and Downloads GIFs without rewriting their historical receipts. The previous
+visual self-review did not establish cloth-like motion. X-ORDERS-01 stays open;
+mount_cloth_r30/FAILURE_REVIEW.md owns the investigation. R28 shield resting fit
+and R26 sword angle are unaffected. No dismount/export/install progression.
+
+R30 F is a cape-only PROPOSED correction, not an approval. Original material,
+collision and headwind settings remain; 1,271 lower points are freed from the
+old shape's targets. See mount_cloth_r30/manifest.json for exact candidate and
+review hashes. Complete four-view agent review found visible hanging/deformation,
+with remaining folds and cloth-layer intersections. R29 mantle is unchanged.
+The author's verdict and cleanup remain pending; X-ORDERS-01 stays open.

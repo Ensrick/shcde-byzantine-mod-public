@@ -1,5 +1,9 @@
 # Mounting Cloth R29
 
+Author verdict, 2026-10-07: 3D-REJECTED (rigid potato-chip cape, no visible cloth
+motion). Historical receipts below remain preserved, not current approval.
+See ../mount_cloth_r30/FAILURE_REVIEW.md; do not advance to dismount or export.
+
 State: PROPOSED, mounting only. R28 resting shield fit and R26 sword angle remain
 separate scoped approvals. This pass does not approve the complete action,
 dismount, all shield variants, sprites, installation or game timing.
