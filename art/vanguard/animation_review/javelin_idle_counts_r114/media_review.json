@@ -1,0 +1,58 @@
+{
+  "state": "PROPOSED",
+  "author_review": "pending",
+  "scene_hashes": {
+    "2": "cb05bfd56afbc688c7bd0dbb433c46afebe6a559ab31036acc5051bb7d6aed95",
+    "1": "523fff524e0d5fea5e0a7e7831f73796cabc68ef84ae6c194934aeceb05e31b8"
+  },
+  "views": {
+    "front_quarter": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_front_quarter_r114.gif",
+        "sha256": "62a960732661a8f7590f904917ee013746e1e33832fd6b951c7563d7dd1c8ba6"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_front_quarter_1.jpg",
+        "sha256": "840435636430896b8e6d36d1840ed6e9bc2da47624f366ae0ef7bc7821c1b7a9"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_front_quarter_2.jpg",
+        "sha256": "25d2a0d91f2124851eee50fda851e35e79575ab45536d16441d5cfe21785ff80"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_front_quarter_3.jpg",
+        "sha256": "17da5b48da2522313a43e4911e2aeaf4d477e22860f853a1cece0d58c9e7d13d"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_front_quarter_4.jpg",
+        "sha256": "12b239134fdb9cc4f6e7a52c03b3459f2b00921c3e8de87b3922611eeb46c6c8"
+      }
+    ],
+    "sword_side": [
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_sword_side_r114.gif",
+        "sha256": "0d61393c8ccf7dd3448bd59c26b61d824c9fce021e151cb997c88da7e37133ad"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_sword_side_1.jpg",
+        "sha256": "53fe4cec3311c683dc5f20a835d1bd4c5ddfda7779bb64c941a1517e3ecec19a"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_sword_side_2.jpg",
+        "sha256": "c1bb0acbec62502c12f03ee2a22e16bfd8d74f97b148761b95b000663a406f31"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_sword_side_3.jpg",
+        "sha256": "d9677ddd0596454389303746026955b292569e0a0f7d5c5ebcc27f5b65e0c88d"
+      },
+      {
+        "path": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\all_phases_sword_side_4.jpg",
+        "sha256": "ac726ecb8def6cea6081c784a46b1f010158093500e592258f9f7473bc7e36a4"
+      }
+    ]
+  },
+  "timing": "Both full6.5-second loops:78 phases each at12fps with80/90ms GIF timing; every decoded pixel/duration checked.",
+  "inspected": "Sol self-review: all156 matched-count phases across front-quarter and throwing-arm side,312 unit poses. Body look-around, subtle breathing, original cupped fists, shield and current metal/team materials retained; one spare for count2, no spares for count1. No surplus prop reappears; no pose or grasp changes.",
+  "scope": "Original active body/equipment curves, mesh/UV/weights/materials and original action-name inventory compared. Inactive curve values not all rehashed. Complete sampled bone and mesh transforms exact; visibility checked after evaluation at every eighth-frame. No new contact surfaces or grasp changes; inherits R105 contact/grip limits. Not a new anatomical test, native count transition, gameplay or author approval.",
+  "renderer": "Production sprite lighting; Cycles CPU512px/6samples; fixed R105 camera bank; paired previews scaled only for delivery."
+}

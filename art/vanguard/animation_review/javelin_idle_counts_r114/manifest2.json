@@ -1,0 +1,35 @@
+{
+  "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\count2\\vanguard_relaxed_javelin2_r114.blend",
+  "sha256": "cb05bfd56afbc688c7bd0dbb433c46afebe6a559ab31036acc5051bb7d6aed95",
+  "source_scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-palm-r105\\vanguard_relaxed_javelin3_r105.blend",
+  "source_sha256": "445483a3917b9eabe138b2f4b478856f5d9244625dab9785c9f9219bb228046e",
+  "source_approval": "../javelin_palm_r105/approval.json",
+  "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+  "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+  "kit": "javelin2",
+  "frames": [
+    1,
+    157
+  ],
+  "source_fps": 24,
+  "preview_fps": 12,
+  "hidden_spares": [
+    {
+      "object": "Vanguard_Javelin_Left_C",
+      "source_action": null,
+      "hidden_action": null
+    }
+  ],
+  "raw_render_root": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\count2",
+  "allowed_changes": "Hide surplus spares only. Isolate any existing prop action and preserve all transform curves plus original actions. Original fists, grip, shield, motion, timing, materials and model unchanged.",
+  "status": "PROPOSED visibility-only reduced-count relaxed idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
+  "author_review": "pending",
+  "installed_in_game": false,
+  "native_export_migration_done": false,
+  "checks": "saved_checks2.json",
+  "media_review": "media_review.json",
+  "preview_gifs": [
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_front_quarter_r114.gif",
+    "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_sword_side_r114.gif"
+  ]
+}

@@ -3656,8 +3656,8 @@
       101
     ],
     "release_frame": 58,
-    "status": "PROPOSED visibility-only last-javelin throw; saved preservation gates and complete two-view material inspection passed; no export/install",
-    "author_review": "pending",
+    "status": "3D-APPROVED last-javelin throw; no export/install",
+    "author_review": "Good! Next?",
     "installed_in_game": false,
     "native_export_migration_done": false,
     "preview_gifs": [
@@ -3666,6 +3666,51 @@
     ],
     "manifest": "javelin_count1_r113/manifest.json",
     "checks": "javelin_count1_r113/saved_checks.json",
-    "media_review": "javelin_count1_r113/media_review.json"
+    "media_review": "javelin_count1_r113/media_review.json",
+    "approval": "javelin_count1_r113/approval.json"
+  },
+  "javelin_count2_relaxed_idle_r114": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\count2\\vanguard_relaxed_javelin2_r114.blend",
+    "sha256": "cb05bfd56afbc688c7bd0dbb433c46afebe6a559ab31036acc5051bb7d6aed95",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "kit": "javelin2",
+    "frames": [
+      1,
+      157
+    ],
+    "status": "PROPOSED visibility-only reduced-count relaxed idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_front_quarter_r114.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_sword_side_r114.gif"
+    ],
+    "manifest": "javelin_idle_counts_r114/manifest2.json",
+    "checks": "javelin_idle_counts_r114/saved_checks2.json",
+    "media_review": "javelin_idle_counts_r114/media_review.json"
+  },
+  "javelin_count1_relaxed_idle_r114": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\count1\\vanguard_relaxed_javelin1_r114.blend",
+    "sha256": "523fff524e0d5fea5e0a7e7831f73796cabc68ef84ae6c194934aeceb05e31b8",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R104_Approved_Javelin_Carry_Relaxed_Idle",
+    "kit": "javelin1",
+    "frames": [
+      1,
+      157
+    ],
+    "status": "PROPOSED visibility-only reduced-count relaxed idle; saved preservation/visibility gates and complete material inspection passed; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "native_export_migration_done": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_front_quarter_r114.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-idle-counts-r114\\review\\vanguard_relaxed_counts_sword_side_r114.gif"
+    ],
+    "manifest": "javelin_idle_counts_r114/manifest1.json",
+    "checks": "javelin_idle_counts_r114/saved_checks1.json",
+    "media_review": "javelin_idle_counts_r114/media_review.json"
   }
 }
