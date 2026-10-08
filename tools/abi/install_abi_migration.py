@@ -16,7 +16,7 @@ replaces it, re-hashes everything, requires every other plugin and config file u
 AbiCheck over the whole plugin set, and writes runtime/abi/receipts/<stamp>.json.
 Rollback: py -3 tools/abi/rollback_abi_migration.py --receipt runtime/abi/receipts/<stamp>.json
 """
-import argparse, datetime, hashlib, json, os, shutil, subprocess, sys
+import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -45,14 +45,22 @@ def game_closed():
 
 
 def no_other_installer():
-    me = {os.getpid(), os.getppid()}
-    raw = pwsh(r"@(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '(?i)(install|rollback)[^\/]*\.(py|ps1)' } | "
-               r"ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId; Cmd = $_.CommandLine } }) | ConvertTo-Json -Compress -Depth 2")
+    """Backstop for installers that do not take the install lock yet: refuse while any other process
+    runs an install/rollback script. Our own ancestors (the shell or test that launched us, the SE
+    updater calling us for its dependent bundle) are excluded, so wrappers never block themselves."""
+    raw = pwsh(r"@(Get-CimInstance Win32_Process | ForEach-Object { [pscustomobject]@{ Id = $_.ProcessId; Parent = $_.ParentProcessId; Cmd = $_.CommandLine } }) | ConvertTo-Json -Compress -Depth 2")
     rows = json.loads(raw) if raw else []
     if isinstance(rows, dict):
         rows = [rows]
-    others = [' '.join(r['Cmd'].split())[:200] for r in rows
-              if int(r['Id']) not in me and 'install_abi_migration' not in r['Cmd'] and 'Get-CimInstance' not in r['Cmd']]
+    parent = {int(r['Id']): int(r['Parent'] or 0) for r in rows}
+    ancestors, pid = set(), os.getpid()
+    while pid and pid not in ancestors:
+        ancestors.add(pid)
+        pid = parent.get(pid, 0)
+    pattern = re.compile(r'(?i)(install|rollback)[^\\/\s"]*\.(py|ps1)')
+    others = [' '.join((r['Cmd'] or '').split())[:200] for r in rows
+              if int(r['Id']) not in ancestors and r['Cmd'] and pattern.search(r['Cmd'])
+              and 'Get-CimInstance' not in r['Cmd']]
     if others:
         raise SystemExit('REFUSED: another installer appears to be running:\n  ' + '\n  '.join(others))
 
