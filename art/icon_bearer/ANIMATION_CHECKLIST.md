@@ -38,3 +38,7 @@ R5 received further direction: more vigor and both hands together. The complete 
 ## Natural banner victory review, 2026-10-08
 
 R7 banner physics received author changes requested; the first free-cloth R8 trial also failed self-review. The complete R11 correction is PROPOSED in 3D; [review](review/victory_r8/README.md), [current](review/victory_r8/CURRENT.json). Exact sword/standard peaks coincide; more effortful torso/standard movement has fresh cloth with original constraints/forces and a single conforming print. R7/R8 scenes and failure evidence remain protected. No export/install/author acceptance yet; existing other-action approvals unchanged.
+
+## Approved cheer delivery, 2026-10-08
+
+Author approved exact R11 on2026-10-08: "Fine good enough, get it installed". EXPORTED / candidate 0.1.5: 136 phases at30fps x eight facings, source team masks R96 .374/full strength and native cloth throughf220. Private companion playback reads the existing developer Cheer clock and exact living Icon Bearer identity; no Healer state7 or new native hook. Actual0.1.4 Paint RED/candidate GREEN,2190 production managed loader/paint checks in desktop and installed game Mono, protected compiled native/combat/pace/size38 methods unchanged; complete atlas and dependency gates. Native-menu BroadCheer enabled at installation. Existing attacks, movement, deaths, aura, voices and other units preserved. Author in-game verdict remains pending. See runtime/icon-bearer/CHEER_RELEASE_2026-10-08.md and art/icon_bearer/review/victory_r8/CURRENT.json.

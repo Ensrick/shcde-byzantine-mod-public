@@ -2,8 +2,11 @@
   <PropertyGroup>
     <TargetFramework>net481</TargetFramework><LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>ByzantineIconBearerController</AssemblyName><Version>0.1.4</Version>
+    <AssemblyName>ByzantineIconBearerController</AssemblyName><Version>0.1.5</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- SDK candidate-file discovery can select an old DLL from a rollback
+         folder before HintPath. Compile only against the declared game stack. -->
+    <AssemblySearchPaths>{HintPathFromItem};{TargetFrameworkDirectory};{RawFileName}</AssemblySearchPaths>
     <GameDir Condition="'$(GameDir)' == ''">$(SHCDE_GAME)</GameDir>
     <ManagedDir>$(GameDir)\Stronghold Crusader Definitive Edition_Data\Managed</ManagedDir>
     <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>

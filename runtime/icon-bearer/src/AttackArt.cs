@@ -9,15 +9,20 @@ namespace ByzantineIconBearer
 {
     internal sealed class AttackArt : IDisposable
     {
-        private readonly Sprite[] sprites = new Sprite[1024];
-        private readonly Material[][] mats = new Material[1024][];
+        private readonly Sprite[] sprites;
+        private readonly Material[][] mats;
         private readonly List<UnityEngine.Object> assets = new List<UnityEngine.Object>();
-        internal AttackArt(string directory)
+        internal AttackArt(string directory, string expectedUnit = "IconBearerAttacks", int frameCount = 1024)
         {
+            if (!((expectedUnit == "IconBearerAttacks" && frameCount == 1024) ||
+                  (expectedUnit == "IconBearerVictory" && frameCount == VictorySequence.Frames * 8)))
+                throw new ArgumentException("Unknown private bank contract.");
+            sprites = new Sprite[frameCount]; mats = new Material[frameCount][];
+            string prefix = expectedUnit == "IconBearerVictory" ? "IconBearerVictory" : "IconBearerAttack";
             try
             {
                 AttackManifest manifest = AttackManifest.Parse(File.ReadAllText(Path.Combine(directory, "manifest.json")));
-                if (manifest.Unit != "IconBearerAttacks" || manifest.Pages == null || manifest.Pages.Length == 0)
+                if (manifest.Unit != expectedUnit || manifest.Pages == null || manifest.Pages.Length == 0)
                     throw new InvalidDataException("Wrong Icon Bearer private attack manifest.");
                 byte[] table = Verified(directory, "frames.tsv", manifest.FramesHash);
                 var colours = new Texture2D[manifest.Pages.Length];
@@ -31,7 +36,7 @@ namespace ByzantineIconBearer
                     materials[i] = new Material[7];
                     for (int c = 0; c < 7; c++)
                     {
-                        var m = Keep(new Material(shader)); m.name = "IconBearerAttack_" + i + "_chop" + c;
+                        var m = Keep(new Material(shader)); m.name = prefix + "_" + i + "_chop" + c;
                         m.SetTexture("_TeamMask", mask); m.SetFloat("_SpriteCutoff", c == 0 ? 0f : (c + 4f) / 20f);
                         materials[i][c] = m;
                     }
@@ -43,12 +48,12 @@ namespace ByzantineIconBearer
                     string[] f = lines[n].Trim().Split('\t');
                     if (f.Length != 10) throw new InvalidDataException("Malformed attack frame.");
                     int slot = I(f[0]), alt = I(f[1]), page = I(f[2]), x = I(f[3]), y = I(f[4]), w = I(f[5]), h = I(f[6]);
-                    if ((uint)slot >= 1024 || alt != 0 || (uint)page >= colours.Length || sprites[slot] != null ||
+                    if ((uint)slot >= frameCount || alt != 0 || (uint)page >= colours.Length || sprites[slot] != null ||
                         x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > colours[page].width || y + h > colours[page].height ||
                         F(f[7]) < 0 || F(f[7]) > 1 || F(f[8]) < 0 || F(f[8]) > 1 || F(f[9]) != 64)
                         throw new InvalidDataException("Attack frame outside its page or contract.");
                     Sprite s = Keep(Sprite.Create(colours[page], new Rect(x, y, w, h), new Vector2(F(f[7]), F(f[8])), 64, 0, SpriteMeshType.FullRect));
-                    s.name = "IconBearerAttack_" + slot; sprites[slot] = s; mats[slot] = materials[page];
+                    s.name = prefix + "_" + slot; sprites[slot] = s; mats[slot] = materials[page];
                 }
                 foreach (Sprite s in sprites) if (s == null) throw new InvalidDataException("Incomplete eight-facing attack banks.");
             }
@@ -77,6 +82,8 @@ namespace ByzantineIconBearer
         { o.hideFlags = HideFlags.HideAndDontSave; UnityEngine.Object.DontDestroyOnLoad(o); assets.Add(o); return o; }
         internal void Frame(int phase, int facing, bool thrust, out Sprite sprite, out Material[] material)
         { int slot = (thrust ? 0 : 512) + phase * 8 + facing; sprite = sprites[slot]; material = mats[slot]; }
+        internal void FrameAt(int slot, out Sprite sprite, out Material[] material)
+        { sprite = sprites[slot]; material = mats[slot]; }
         public void Dispose() { foreach (var a in assets) UnityEngine.Object.Destroy(a); assets.Clear(); }
     }
 }

@@ -8,7 +8,7 @@ using ByzantineUnits;
 using SHCDESE.API;
 using SHCDESE.API.LowLevel;
 using UnityEngine;
-internal static class Program {
+internal static partial class Program {
  private static int assertions;
  private static Plugin plugin;
  private static void Check(bool condition,string message){assertions++;if(!condition)throw new Exception(message);}
@@ -20,6 +20,7 @@ internal static class Program {
  private static void Reset(bool register=true) {
   var flags=BindingFlags.Static|BindingFlags.NonPublic;
   (typeof(Plugin).GetField("attacks",flags).GetValue(null) as IDisposable)?.Dispose();
+  (typeof(Plugin).GetField("victory",flags)?.GetValue(null) as IDisposable)?.Dispose();
   (typeof(Plugin).GetField("scaledSprites",flags)?.GetValue(null) as IDisposable)?.Dispose();
   (typeof(Plugin).GetField("diagnostics",flags).GetValue(null) as IDisposable)?.Dispose();
   foreach(var field in typeof(Plugin).GetFields(flags))field.SetValue(null,field.FieldType.IsValueType?Activator.CreateInstance(field.FieldType):null);
@@ -54,6 +55,8 @@ internal static class Program {
   string atlas=Path.Combine(AppContext.BaseDirectory,"attacks");Directory.CreateDirectory(atlas);
   foreach(string file in new[]{"manifest.json","frames.tsv","page0.png","page0_m.png"})
    File.Copy(Path.Combine(args[0],file),Path.Combine(atlas,file),true);
+  if(args.Length==2 && args[1]=="--victory-regression")
+   return VictoryChecks(Environment.GetEnvironmentVariable("ICON_BEARER_TEST_VICTORY_ATLAS"));
   if(args.Length==2) {
    if(args[1]!="--presentation-regression")throw new ArgumentException("Unknown fixture mode");
    Reset();Start();var renderer=Bind(facing:3);Paint();

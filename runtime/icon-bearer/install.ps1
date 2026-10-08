@@ -14,7 +14,8 @@ $script:RecordPath=Join-Path $PSScriptRoot 'installed.json'
 if (-not $DryRun) { Assert-GameClosed }
 $owned=@('runtime/icon-bearer/src','runtime/icon-bearer/checks','runtime/icon-bearer/startup-checks','runtime/icon-bearer/IconBearerController.csproj',
  'runtime/icon-bearer/info.json','runtime/icon-bearer/install.ps1','runtime/icon-bearer/rollback.ps1',
- 'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_final.py','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1')
+ 'runtime/preview/tools/unit_icon_bearer_attacks.py','runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_victory.py',
+ 'art/icon_bearer/review/victory_r8/CURRENT.json','tools/dependencies/check_script_extender.ps1','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1')
 $dirty=Invoke-Native git (@('-C',$repo,'status','--porcelain','--')+$owned)
 if ($dirty.ExitCode -ne 0 -or $dirty.Output.Trim()) { throw "Commit install inputs first: $($dirty.Output)" }
 $resolved=Invoke-Native git @('-C',$repo,'rev-parse',"$SourceCommit^{commit}")
@@ -22,7 +23,9 @@ if ($resolved.ExitCode -ne 0) { throw $resolved.Output };$commit=$resolved.Outpu
 $run=Join-Path ([IO.Path]::GetTempPath()) ('icon-bearer-controller-'+$commit.Substring(0,10)+'-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 $source=Join-Path $run 'src';New-Item -ItemType Directory -Path $source | Out-Null
 $export=Invoke-Native git @('-C',$repo,'archive','--format=tar','-o',(Join-Path $run 'source.tar'),$commit,'--',
- 'runtime/icon-bearer','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1','runtime/preview/tools/unit_icon_bearer_attacks.py')
+ 'runtime/icon-bearer','runtime/units/src/NativeGuard.cs','runtime/units/common.ps1','runtime/preview/tools/unit_icon_bearer_attacks.py',
+ 'runtime/preview/tools/unit_icon_bearer_final.py','runtime/preview/tools/unit_icon_bearer_victory.py',
+ 'art/icon_bearer/review/victory_r8/CURRENT.json','tools/dependencies/check_script_extender.ps1')
 if ($export.ExitCode -ne 0) { throw $export.Output }
 $unpack=Invoke-Native tar.exe @('-xf',(Join-Path $run 'source.tar'),'-C',$source)
 if ($unpack.ExitCode -ne 0) { throw $unpack.Output }
@@ -30,10 +33,18 @@ if ($unpack.ExitCode -ne 0) { throw $unpack.Output }
 <Project><PropertyGroup><PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols></PropertyGroup></Project>
 '@,$Utf8NoBom)
 $project=Join-Path $source 'runtime\icon-bearer'
+$dependencyPath=Join-Path $run 'dependency-stack.json'
+& (Join-Path $project 'checks/check_dependency_stack.ps1') -GamePath $paths.Game -OutputPath $dependencyPath
+$dependencies=Get-Content -LiteralPath $dependencyPath -Raw | ConvertFrom-Json
+$ownerAtBuild=Get-Sha $owner
+$controllerAtBuild=Get-Sha (Join-Path $paths.Target 'ByzantineIconBearerController.dll')
 $built=Invoke-Native dotnet @('build',(Join-Path $project 'IconBearerController.csproj'),'-c','Release','--no-incremental','--nologo',"-p:GameDir=$($paths.Game)")
 if ($built.ExitCode -ne 0) { throw $built.Output };Write-Host $built.Output
 & (Join-Path $project 'checks\check_game_dependencies.ps1') -GamePath $paths.Game -AssemblyPath (Join-Path $project 'bin\Release\net481\ByzantineIconBearerController.dll')
+& (Join-Path $project 'checks/verify_compiled_scope.ps1') -GamePath $paths.Game -Baseline (Join-Path $paths.Target 'ByzantineIconBearerController.dll') -Candidate (Join-Path $project 'bin/Release/net481/ByzantineIconBearerController.dll')
 $atlas=Join-Path $repo 'runtime\preview\out\identity_units\IconBearerAttacks\body_bedouin_healer'
+$victoryAtlas=Join-Path $repo 'runtime/preview/out/identity_units/IconBearerVictory/body_bedouin_healer'
+& (Join-Path $project 'checks/reproduce_victory.ps1') -GamePath $paths.Game -AtlasPath $atlas -VictoryPath $victoryAtlas -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_serialization_failure.ps1') -GamePath $paths.Game -AtlasPath $atlas -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_chaining.ps1') -GamePath $paths.Game -RepoPath $repo
 & (Join-Path $project 'checks\reproduce_presentation.ps1') -AtlasPath $atlas -RepoPath $repo
@@ -53,6 +64,14 @@ $monoCheck=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks\run_game_
 [IO.File]::WriteAllText((Join-Path $run 'installed-mono-checks.log'),$monoCheck.Output,$Utf8NoBom)
 if ($monoCheck.ExitCode -ne 0 -or $monoCheck.Output -notmatch 'ALL INSTALLED MONO CHECKS PASSED') {throw $monoCheck.Output}
 Write-Host $monoCheck.Output
+$env:ICON_BEARER_TEST_VICTORY_ATLAS=$victoryAtlas
+try {
+ $victoryCheck=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks/run_game_mono.py'),'--game',$paths.Game,
+  '--assembly',(Join-Path $project 'startup-checks/bin/Release/net481/StartupChecks.exe'),'--atlas',$atlas,'--victory-regression')
+ [IO.File]::WriteAllText((Join-Path $run 'victory-mono-checks.log'),$victoryCheck.Output,$Utf8NoBom)
+ if($victoryCheck.ExitCode -or $victoryCheck.Output -notmatch 'ALL ICON BEARER VICTORY CHECKS PASSED'){throw $victoryCheck.Output}
+ Write-Host $victoryCheck.Output
+} finally { Remove-Item Env:/ICON_BEARER_TEST_VICTORY_ATLAS -ErrorAction SilentlyContinue }
 $audit=Invoke-Native py @('-3.13','-B','-m','unittest','discover','-s',(Join-Path $project 'checks'),'-p','test_audit_session.py')
 [IO.File]::WriteAllText((Join-Path $run 'audit-checks.log'),$audit.Output,$Utf8NoBom)
 if ($audit.ExitCode -ne 0) { throw $audit.Output };Write-Host $audit.Output
@@ -64,6 +83,21 @@ $atlas=Join-Path $repo 'runtime\preview\out\identity_units\IconBearerAttacks\bod
 $verify=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks\verify_atlas.py'),$atlas)
 if ($verify.ExitCode -ne 0) { throw $verify.Output };Write-Host $verify.Output
 $manifest=Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
+$victoryVerify=Invoke-Native py @('-3.13','-B',(Join-Path $project 'checks/verify_victory_atlas.py'),$victoryAtlas)
+if($victoryVerify.ExitCode){throw $victoryVerify.Output};Write-Host $victoryVerify.Output
+$approval=Get-Content -LiteralPath (Join-Path $source 'art/icon_bearer/review/victory_r8/CURRENT.json') -Raw | ConvertFrom-Json
+if($approval.author_review -cne 'approved' -or -not $approval.export_authorized -or
+ $approval.candidate_sha256 -cne 'f0713e4e77c94c485644f65ebf6ce98bcd6c45297eaaaa86796813246970c067'){throw 'Exact R11 author approval missing.'}
+$victoryModule=Join-Path $repo 'runtime/preview/tools/unit_icon_bearer_victory.py'
+if([IO.File]::ReadAllText($victoryModule).Replace("`r`n","`n") -cne
+ [IO.File]::ReadAllText((Join-Path $source 'runtime/preview/tools/unit_icon_bearer_victory.py')).Replace("`r`n","`n")){throw 'Victory exporter differs from committed candidate.'}
+$victoryRaw=Get-Content -LiteralPath (Join-Path $repo 'runtime/preview/out/icon_bearer_victory/raw/victory/frames.json') -Raw | ConvertFrom-Json
+if(@($victoryRaw.frames).Count -ne 1088){throw 'Incomplete approved victory raw bank.'}
+foreach($frame in $victoryRaw.frames){
+ if($frame.source.sha256 -cne $approval.candidate_sha256 -or $frame.source.unit_module_sha256 -ine (Get-Sha $victoryModule)){throw 'Unapproved or changed victory source.'}
+}
+if((Get-Sha (Join-Path $repo $victoryRaw.frames[0].source.source)) -ine $approval.candidate_sha256){throw 'Approved victory scene changed.'}
+$victoryManifest=Get-Content -LiteralPath (Join-Path $victoryAtlas 'manifest.json') -Raw | ConvertFrom-Json
 # Prove these frames were exported by the committed module, not a later working-tree edit.
 $exportModule=Join-Path $source 'runtime\preview\tools\unit_icon_bearer_attacks.py'
 $liveModule=Join-Path $repo 'runtime\preview\tools\unit_icon_bearer_attacks.py'
@@ -96,31 +130,55 @@ foreach ($name in @('manifest.json','frames.tsv')+@($manifest.pages | ForEach-Ob
  if ([IO.Path]::GetFileName($name) -cne $name) { throw 'Invalid atlas leaf name.' }
  $plan.Add(@{Name=('attacks\'+$name);Source=(Join-Path $atlas $name)})
 }
+$plan.Add(@{Name='victory/sources.json';Source=(Join-Path (Split-Path $victoryAtlas -Parent) 'sources.json')})
+foreach($name in @('manifest.json','frames.tsv')+@($victoryManifest.pages|ForEach-Object {$_.name;$_.mask})){
+ if([IO.Path]::GetFileName($name) -cne $name){throw 'Invalid victory atlas leaf.'}
+ $plan.Add(@{Name=('victory/'+$name);Source=(Join-Path $victoryAtlas $name)})
+}
 foreach ($item in $plan) {$item.Sha=Get-Sha $item.Source}
 if ($DryRun) { $plan | ForEach-Object {Write-Host "Would install $($_.Name), SHA-256 $($_.Sha)"};return }
 Assert-GameClosed
+& (Join-Path $project 'checks/check_dependency_stack.ps1') -GamePath $paths.Game -OutputPath (Join-Path $run 'deployment-dependency-stack.json')
+$freshDependencies=Get-Content -LiteralPath (Join-Path $run 'deployment-dependency-stack.json') -Raw | ConvertFrom-Json
+if($dependencies.scriptExtender.installedSha256 -cne $freshDependencies.scriptExtender.installedSha256 -or
+ ($dependencies.members|ConvertTo-Json -Depth 8 -Compress) -cne ($freshDependencies.members|ConvertTo-Json -Depth 8 -Compress)){throw 'Dependencies changed during build; staging invalidated.'}
+if((Get-Sha $owner) -cne $ownerAtBuild -or (Get-Sha (Join-Path $paths.Target 'ByzantineIconBearerController.dll')) -cne $controllerAtBuild){throw 'Owner or companion changed during build; re-audit the new installed baseline.'}
+Assert-GameClosed
+$previousRecord=Read-Record
+if($previousRecord){foreach($file in $previousRecord.files){if((Get-Sha (Join-Path $paths.Target $file.name)) -ine $file.sha256){throw 'Installed companion baseline differs from receipt.'}}}
+$nativeMenuConfig=& (Join-Path $project 'checks/enable_native_cheer.ps1') -GamePath $paths.Game -BackupPath (Join-Path $run 'native-cheer-config-before.cfg')
 $before=Get-OthersFingerprint $paths
 $ownerSha=Get-Sha $owner
 $backup=Join-Path $PSScriptRoot ('backups\'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'-controller')
 if (-not [IO.Path]::GetFullPath($paths.Target).StartsWith([IO.Path]::GetFullPath($paths.Plugins).TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -or
  -not [IO.Path]::GetFullPath($backup).StartsWith([IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')+'\backups\',[StringComparison]::OrdinalIgnoreCase)) {throw 'Install folder or backup escapes its owner.'}
 New-Item -ItemType Directory -Path $backup | Out-Null
+if($nativeMenuConfig.changed){
+ Copy-Item -LiteralPath (Join-Path $run 'native-cheer-config-before.cfg') -Destination (Join-Path $backup 'native-cheer-config-before.cfg')
+ $nativeMenuConfig.backup=$backup.Substring($repo.Length+1).Replace('\','/')+'/native-cheer-config-before.cfg'
+}
 $hadPrevious=Test-Path -LiteralPath $paths.Target
+Assert-GameClosed
 if ($hadPrevious) { Move-Item -LiteralPath $paths.Target -Destination (Join-Path $backup 'previous') }
 if (Test-Path -LiteralPath $RecordPath) { Copy-Item -LiteralPath $RecordPath -Destination (Join-Path $backup 'installed.json') }
 try {
  New-Item -ItemType Directory -Path $paths.Target | Out-Null
  foreach ($item in $plan) {
+  Assert-GameClosed
   $target=Join-Path $paths.Target $item.Name
   New-Item -ItemType Directory -Force -Path (Split-Path $target -Parent) | Out-Null
   Copy-Item -LiteralPath $item.Source -Destination $target
   if ((Get-Sha $target) -cne $item.Sha) { throw "Install checksum failed: $($item.Name)" }
  }
  if ((Compare-Fingerprint $before (Get-OthersFingerprint $paths)).Count -or (Get-Sha $owner) -cne $ownerSha) { throw 'Other installed files changed during install.' }
- $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.4';state='INSTALLED';
+ $record=[ordered]@{schema='byzantine-icon-bearer-controller/1';version='0.1.5';state='INSTALLED';
   sourceCommit=$commit;installed=(Get-Date -Format o);target='BepInEx/plugins/ByzantineIconBearerController';
   backup=$backup.Substring($repo.Length+1).Replace('\','/');hadPrevious=$hadPrevious;
   ownerDllSha256=$ownerSha;approvedSceneSha256=$sceneHashes;
+  victory=[ordered]@{sceneSha256=$approval.candidate_sha256;action=$approval.action;authorWords=$approval.author_words;frames=136;facings=8;fps=30;nativeHealingStateWritten=$false;
+   regression='0.1.4 real Paint RED; production candidate full loader/paint GREEN in desktop and installed game Mono. Unity hosting/native controller are doubles in managed tests.'};
+  dependencyStack=$freshDependencies;
+  nativeMenuConfig=$nativeMenuConfig;
   files=@($plan | ForEach-Object {[ordered]@{name=$_.Name.Replace('\','/');sha256=$_.Sha}});
   nativeChecks='passed; actual native enemy cursor/right-click AttackUnit command construction, exact selection gate, acquisition/FSM, 700-beat repeated combat with real native end routine (timer arithmetic simulated), ordinary-Healer passthrough, conflict/hash refusal and detach';
   chainingRegression='committed 0.1.3 RED: native cursor rejects carrier and settled pose tail; same fixture candidate GREEN';
@@ -137,8 +195,9 @@ try {
   atlasChecks='1024 frames; all facings, hashes, page bounds, pivots and mask strength verified';
   others=[ordered]@{count=$before.Count;unchanged=$true};liveAcceptance='pending'}
  Write-Json $RecordPath $record
- Write-Host "INSTALLED 0.1.4 from $commit. World size 95%, accepted strike speed retained with continuous active cycles and native enemy-order eligibility; missing melee audio remains OPEN I-09. Rollback: runtime/icon-bearer/rollback.ps1. Author review of this tuning required."
+ Write-Host "INSTALLED 0.1.5 from $commit. Approved R11 Cheer: 136 phases, eight facings, 30fps and complete native-cloth recovery. Other units, attacks, pace and size preserved. Live review pending. Rollback: runtime/icon-bearer/rollback.ps1."
 } catch {
+ if(Get-Process -Name $script:GameProcess -ErrorAction SilentlyContinue){throw 'Game started during installation; further writes stopped. Retained rollback backup needs recovery after the game closes.'}
  if (Test-Path -LiteralPath $paths.Target) { Move-Item -LiteralPath $paths.Target -Destination (Join-Path $backup 'failed') }
  if ($hadPrevious) { Move-Item -LiteralPath (Join-Path $backup 'previous') -Destination $paths.Target }
  if (Test-Path -LiteralPath (Join-Path $backup 'installed.json')) {Copy-Item -LiteralPath (Join-Path $backup 'installed.json') -Destination $RecordPath -Force}

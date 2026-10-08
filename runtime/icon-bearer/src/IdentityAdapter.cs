@@ -18,6 +18,7 @@ namespace ByzantineIconBearer
         private PropertyInfo ready, key;
         private PropertyInfo normal, alternate, sprite, materials;
         private FieldInfo unitId, file, image, chop, alt, cheer;
+        private FieldInfo cheerActive, cheerStarted;
         internal string WaitReason { get; private set; } = "not-initialized";
         private bool Wait(string reason) { WaitReason = reason; return false; }
         internal bool Initialize()
@@ -43,6 +44,8 @@ namespace ByzantineIconBearer
             Type sprites = type.Assembly.GetType("ByzantineUnits.UnitSprites", true);
             bindingsField = sprites.GetField("bindings", Hidden);
             artField = sprites.GetField("artByVariant", Hidden);
+            cheerActive = sprites.GetField("cheerActive", Hidden);
+            cheerStarted = sprites.GetField("cheerStarted", Hidden);
             Type art = type.Assembly.GetType("ByzantineUnits.VariantArt", true);
             normal = art.GetProperty("Normal", Hidden); alternate = art.GetProperty("Alternate", Hidden);
             Type frame = type.Assembly.GetType("ByzantineUnits.FrameArt", true);
@@ -65,6 +68,13 @@ namespace ByzantineIconBearer
             WaitReason = "ready"; return true;
         }
         internal bool Ready => placement != null && ready != null && ReferenceEquals(placementField.GetValue(null), placement) && (bool)ready.GetValue(placement);
+        internal bool SupportsVictory => cheerActive?.FieldType == typeof(bool) && cheerStarted?.FieldType == typeof(float);
+        internal bool ReadCheer(out bool active, out float started)
+        {
+            active = false; started = 0;
+            if (!Ready || !SupportsVictory) return false;
+            active = (bool)cheerActive.GetValue(null); started = (float)cheerStarted.GetValue(null); return true;
+        }
         internal bool Exact(int id, out int global)
         {
             global = 0;

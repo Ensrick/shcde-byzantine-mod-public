@@ -15,7 +15,7 @@ if($export.ExitCode -ne 0){throw $export.Output}
 $extract=Invoke-Native tar.exe @('-xf',(Join-Path $run 'baseline.tar'),'-C',$run)
 if($extract.ExitCode -ne 0){throw $extract.Output}
 Copy-Item -LiteralPath (Join-Path $candidate 'startup-checks\TestEnvironment.cs') -Destination (Join-Path $run 'TestEnvironment.cs')
-foreach($name in @('IdentityAdapter.cs','IconBearerRule.cs','AtlasJson.cs','AttackManifest.cs')) {
+foreach($name in @('IdentityAdapter.cs','IconBearerRule.cs','AtlasJson.cs','AttackManifest.cs','VictorySequence.cs')) {
  Copy-Item -LiteralPath (Join-Path $candidate ('src\'+$name)) -Destination (Join-Path $run $name)
 }
 Copy-Item -LiteralPath (Join-Path $run 'runtime\icon-bearer\src\AttackArt.cs') -Destination (Join-Path $run 'AttackArt.cs')

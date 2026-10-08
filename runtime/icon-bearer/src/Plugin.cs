@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace ByzantineIconBearer
 {
-    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.4")]
+    [BepInPlugin("ByzantineIconBearerController", "Byzantine Icon Bearer controller", "0.1.5")]
     [BepInDependency("000shcdese")]
     [BepInDependency("ByzantineUnits")]
     public sealed class Plugin : BaseUnityPlugin
@@ -18,6 +18,8 @@ namespace ByzantineIconBearer
         private static IdentityAdapter identity;
         private static IconBearerController controller;
         private static AttackArt attacks;
+        private static AttackArt victory;
+        private static VictorySequence victorySequence;
         private static SpriteScale scaledSprites;
         private static int retries;
         private static bool warned;
@@ -32,7 +34,7 @@ namespace ByzantineIconBearer
             string folder = Path.GetDirectoryName(typeof(Plugin).Assembly.Location);
             bool tracing = Config.Bind("Diagnostics", "TraceMovement", true, "Bounded exact-unit startup/movement/final-camera observations; no game input. Restart to change.").Value;
             diagnostics = new Diagnostics(log, tracing, Path.Combine(folder, "diagnostics"));
-            diagnostics.Event("awake", "version=0.1.4 movementTracing=" + tracing);
+            diagnostics.Event("awake", "version=0.1.5 movementTracing=" + tracing);
             if (!Config.Bind("General", "Enabled", true, "Exact Icon Bearer fighter behavior and approved sword animations; restart to change.").Value)
             { diagnostics.Event("disabled", "reason=config"); return; }
             diagnostics.Event("library-subscribed");
@@ -74,6 +76,21 @@ namespace ByzantineIconBearer
                 scaledSprites = new SpriteScale();
                 diagnostics.Event("presentation", "scale=0.95 attackRate=1.35 cutUpdates=108 thrustUpdates=64 audio=unresolved");
                 diagnostics.Event("controller-ready", "nativeHook=true");
+                // Optional presentation cannot disable previously working combat.
+                // A bad/missing bank emits an explicit capability failure instead.
+                try
+                {
+                    if (!identity.SupportsVictory) throw new MissingMemberException("Owner developer Cheer clock ABI missing.");
+                    victory = new AttackArt(Path.Combine(folder, "victory"), "IconBearerVictory", VictorySequence.Frames * 8);
+                    victorySequence = new VictorySequence();
+                    diagnostics.Event("victory-art-ready", "frames=1088 fps=30 facings=8 source=R11 exactId=true healerStateWritten=false");
+                }
+                catch (Exception ex)
+                {
+                    victory?.Dispose(); victory = null; victorySequence = null;
+                    diagnostics.Event("victory-inactive", "reason=" + ex.GetType().Name);
+                    log.LogWarning("Icon Bearer Cheer unavailable; combat unchanged: " + ex.Message);
+                }
             }
             catch { controller?.Dispose(); controller = null; attacks.Dispose(); attacks = null; throw; }
         }
@@ -85,6 +102,9 @@ namespace ByzantineIconBearer
             int crossbow = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_XBOWMAN);
             int carrier = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_BEDOUIN_HEALER);
             int bindings = 0, snapshots = 0, painted = 0;
+            float now = Time.realtimeSinceStartup;
+            if (victorySequence != null && identity.ReadCheer(out bool cheerActive, out float cheerStarted))
+                victorySequence.Update(cheerActive, cheerStarted, now);
             foreach (var p in identity.Paints())
             {
                 bindings++;
@@ -98,7 +118,12 @@ namespace ByzantineIconBearer
                 snapshots++;
                 Sprite s = null; Material[] material = null;
                 int selected = -1; string bank = "unmapped";
-                if (IconBearerRule.Fighting(motion.State))
+                if (victorySequence != null && victorySequence.TrySlot(motion.State, motion.Facing, now, out int victorySlot))
+                {
+                    victory.FrameAt(victorySlot, out s, out material);
+                    bank = "victory"; selected = victorySlot;
+                }
+                else if (IconBearerRule.Fighting(motion.State))
                 {
                     int phase = IconBearerRule.CombatPhase(unchecked(motion.LastBeat - motion.Started), motion.State, motion.Variant);
                     attacks.Frame(phase, motion.Facing, motion.State == 106 && motion.Variant != 0, out s, out material);

@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--game", required=True, type=Path)
     parser.add_argument("--assembly", required=True, type=Path)
     parser.add_argument("--atlas", required=True, type=Path)
+    parser.add_argument("--victory-regression", action="store_true")
     args = parser.parse_args()
     game, assembly, atlas = args.game.resolve(), args.assembly.resolve(), args.atlas.resolve()
     runtime = game / "MonoBleedingEdge/EmbedRuntime"
@@ -40,8 +41,11 @@ def main():
     image = mono.mono_domain_assembly_open(domain, str(assembly).encode())
     if not image:
         raise RuntimeError("Installed embedded Mono cannot load the offline fixture.")
-    argv = (ctypes.c_char_p * 2)(str(assembly).encode(), str(atlas).encode())
-    result = mono.mono_jit_exec(domain, image, 2, argv)
+    arguments = [str(assembly).encode(), str(atlas).encode()]
+    if args.victory_regression:
+        arguments.append(b"--victory-regression")
+    argv = (ctypes.c_char_p * len(arguments))(*arguments)
+    result = mono.mono_jit_exec(domain, image, len(arguments), argv)
     if result == 0:
         print("ALL INSTALLED MONO CHECKS PASSED: offline managed fixture executed in installed embedded Mono; no game or GPU process.", flush=True)
     # The isolated process owns the runtime and all resources. Do not alter the

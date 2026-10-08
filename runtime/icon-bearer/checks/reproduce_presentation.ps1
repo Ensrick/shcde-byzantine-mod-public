@@ -16,6 +16,8 @@ if($extract.ExitCode -ne 0){throw $extract.Output}
 $managed=@('Plugin.cs','IdentityAdapter.cs','IconBearerRule.cs','Diagnostics.cs','AttackArt.cs','AtlasJson.cs','AttackManifest.cs')
 foreach($name in $managed){Copy-Item -LiteralPath (Join-Path $run ('runtime\icon-bearer\src\'+$name)) -Destination (Join-Path $run $name)}
 Copy-Item -LiteralPath (Join-Path $candidate 'src\SpriteScale.cs') -Destination (Join-Path $run 'SpriteScale.cs')
+Copy-Item -LiteralPath (Join-Path $candidate 'src\VictorySequence.cs') -Destination (Join-Path $run 'VictorySequence.cs')
+Copy-Item -LiteralPath (Join-Path $candidate 'startup-checks\VictoryChecks.cs') -Destination (Join-Path $run 'VictoryChecks.cs')
 foreach($name in @('Program.cs','TestEnvironment.cs')){Copy-Item -LiteralPath (Join-Path $candidate ('startup-checks\'+$name)) -Destination (Join-Path $run $name)}
 [IO.File]::WriteAllText((Join-Path $run 'Presentation.csproj'),@'
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup><ItemGroup><Compile Include="*.cs"/></ItemGroup></Project>

@@ -29,6 +29,9 @@ internal static unsafe class Program {
     Need(read.Parameters.Count==5&&placement.Properties.Any(p=>p.Name=="IsReady"),"installed owner's exact-ID ABI matches adapter");
     Need(types.Single(t=>t.FullName=="ByzantineUnits.UnitsPlugin").Fields.Any(f=>f.Name=="placement"&&f.IsStatic),"installed owner exposes its static placement field");
     var sprites=types.Single(t=>t.FullName=="ByzantineUnits.UnitSprites");
+    Need(sprites.Fields.Any(f=>f.Name=="cheerActive"&&f.IsStatic&&f.FieldType.FullName=="System.Boolean")&&
+         sprites.Fields.Any(f=>f.Name=="cheerStarted"&&f.IsStatic&&f.FieldType.FullName=="System.Single"),
+         "installed owner exposes read-only developer Cheer clock ABI");
     Need(sprites.Fields.Any(f=>f.Name=="bindings"&&f.IsStatic)&&sprites.Fields.Any(f=>f.Name=="artByVariant"&&f.IsStatic),"installed owner retains sprite binding and variant art ABI");
     var binding=sprites.NestedTypes.Single(t=>t.Name=="Binding");
     foreach(string name in new[]{"UnitId","File","Image","ChopFeet","Alternate","CheerDrawn"})
@@ -38,6 +41,11 @@ internal static unsafe class Program {
      foreach(string name in spec.Item2)if(!type.Properties.Any(p=>p.Name==name))throw new Exception("Missing art ABI "+name);
     }
     Need(true,"all read-only renderer and frame adapter members exist in installed owner");
+   }
+   using(var preview=Mono.Cecil.AssemblyDefinition.ReadAssembly(Path.Combine(game,"BepInEx","plugins","ByzantinePreview","ByzantinePreview.dll"))) {
+    var bridge=preview.MainModule.Types.Single(t=>t.Name=="EditorMenuBridge");
+    Need(bridge.Fields.Any(f=>f.Name=="broadCheerEnabled")&&bridge.Methods.Single(m=>m.Name=="Cheer").Body.Instructions.Any(i=>(i.Operand as string)=="ByzantineUnits.ByzantineCheerApi"),
+     "installed native menu has the shared Cheer bridge controlled by BroadCheer");
    }
    IntPtr module=NativeLibrary.Load(Path.Combine(game,"Stronghold Crusader Definitive Edition_Data","Plugins","x86_64","CrusaderDE.dll"));
    byte[] image=new byte[0x1969E3];Marshal.Copy(module,image,0,image.Length);

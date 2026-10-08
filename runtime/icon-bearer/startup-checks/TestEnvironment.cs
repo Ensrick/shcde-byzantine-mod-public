@@ -145,10 +145,13 @@ namespace ByzantineUnits {
   public FrameArt[] Alternate {get;set;}=new FrameArt[1600];
  }
  public static class UnitSprites {
+  internal static bool cheerActive=false;
+  internal static float cheerStarted=0;
   internal sealed class Binding { public int UnitId=0,File=0,Image=0,ChopFeet=0; public bool Alternate=false,CheerDrawn=false; }
   internal static Dictionary<UnityEngine.SpriteRenderer,Binding> bindings=new Dictionary<UnityEngine.SpriteRenderer,Binding>();
   internal static VariantArt[] artByVariant;
   public static void Reset() {
+   cheerActive=false;cheerStarted=0;
    bindings.Clear();var a=new VariantArt();
    for(int i=0;i<a.Normal.Length;i++)a.Normal[i]=new FrameArt {
     Sprite=new UnityEngine.Sprite("slot-"+i),ChopMaterials=new[]{new UnityEngine.Material("mat-"+i)} };

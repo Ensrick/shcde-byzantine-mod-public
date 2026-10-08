@@ -27,6 +27,7 @@ namespace ByzantineIconBearer
             internal SpriteRenderer Renderer;
             internal Sprite Expected;
             internal Material Material;
+            internal string Bank;
             internal bool FinalObserved;
         }
         internal Diagnostics(ManualLogSource logger, bool traceMovement, string folder)
@@ -74,7 +75,7 @@ namespace ByzantineIconBearer
                 { if (!unitCapped) { unitCapped = true; Event("unit-trace-cap", "units=" + MaxUnits); } return; }
                 p = new Sample(); units.Add(global, p);
             }
-            bool changed = p.Renderer == null || p.State != state || p.Speed != speed || p.Crossbow != crossbow || p.Facing != facing || p.Variant != variant || p.Target != target;
+            bool changed = p.Renderer == null || p.State != state || p.Speed != speed || p.Crossbow != crossbow || p.Facing != facing || p.Variant != variant || p.Target != target || p.Bank != bank;
             if (changed || beat < p.Beat || beat - p.Beat >= 40)
             {
                 Event("paint", "unit=" + id + " global=" + global + " state=" + state + " beat=" + beat +
@@ -82,7 +83,7 @@ namespace ByzantineIconBearer
                     " sourceSlot=" + sourceSlot + " selectedSlot=" + selectedSlot + " bank=" + bank + " variant=" + variant + " counter=" + counter + " target=" + target + " delay=" + delay + " cycleStarted=" + started);
                 p.Beat = beat; p.FinalObserved = false;
             }
-            p.Variant = variant; p.Target = target; p.State = state; p.Speed = speed; p.Crossbow = crossbow; p.Facing = facing; p.Slot = selectedSlot;
+            p.Bank = bank; p.Variant = variant; p.Target = target; p.State = state; p.Speed = speed; p.Crossbow = crossbow; p.Facing = facing; p.Slot = selectedSlot;
             p.Renderer = renderer; p.Expected = renderer.sprite; p.Material = renderer.sharedMaterial;
         }
         internal void ObserveFinal()
@@ -95,6 +96,7 @@ namespace ByzantineIconBearer
                 p.FinalObserved = true;
                 bool matches = ReferenceEquals(p.Renderer.sprite, p.Expected) && ReferenceEquals(p.Renderer.sharedMaterial, p.Material);
                 Event("camera-observation", "global=" + e.Key + " selectedSlot=" + p.Slot + " finalMatches=" + (matches ? "true" : "false") +
+                    " bank=" + p.Bank +
                     " expectedSprite=" + (p.Expected == null ? "null" : p.Expected.name) +
                     " actualSprite=" + (p.Renderer.sprite == null ? "null" : p.Renderer.sprite.name));
             }
