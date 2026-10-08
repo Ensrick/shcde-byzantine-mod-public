@@ -65,12 +65,19 @@ def tools_commit():
 
 
 def built(tool):
+    # Always build (incremental): the binary must come from the committed sources checked above.
     dll = TOOLS / tool / 'bin' / 'Release' / 'net9.0' / (tool + '.dll')
-    if not dll.exists():
-        p = run(['dotnet', 'build', str(TOOLS / tool / (tool + '.csproj')), '-c', 'Release', '-nologo', '-v', 'q'])
-        if p.returncode != 0:
-            raise SystemExit('build failed for ' + tool + ':\n' + p.stdout[-2000:])
+    p = run(['dotnet', 'build', str(TOOLS / tool / (tool + '.csproj')), '-c', 'Release', '-nologo', '-v', 'q'])
+    if p.returncode != 0 or not dll.exists():
+        raise SystemExit('build failed for ' + tool + ':\n' + p.stdout[-2000:])
     return dll
+
+
+def broken_set(abicheck, game, report):
+    """Names of installed assemblies AbiCheck reports BROKEN (whole install, native check included)."""
+    run(['dotnet', str(abicheck), '--game', str(game), '--native', '--quiet', '--json', str(report)])
+    data = json.loads(Path(report).read_text(encoding='utf-8'))
+    return {p['Path'] for p in data['Plugins'] if p['Status'] in ('BROKEN', 'ERROR')}
 
 
 def inventory(game, skip):
@@ -108,8 +115,9 @@ def main():
                 raise SystemExit('REFUSED: new file outside BepInEx/plugins: ' + row['target'])
             if sha(src_file) != row['sha256'].upper():
                 raise SystemExit('REFUSED: ' + row['source'] + ' does not match new-files.json')
-            if target.exists():
-                raise SystemExit('REFUSED: new file already exists in the game: ' + row['target'])
+            if target.exists() and (not row.get('replaces') or sha(target) != row['replaces'].upper()):
+                raise SystemExit('REFUSED: ' + row['target'] + ' exists and new-files.json does not name its current '
+                                 'SHA-256 in "replaces" (upgrades must state exactly what they replace).')
             new_files.append({'source': src_file, 'target': target, 'row': row})
     env = [x for f in new_files if f['target'].suffix.lower() == '.dll' for x in ('--env', str(f['source']))]
 
@@ -167,13 +175,19 @@ def main():
 def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
     plugins = game / 'BepInEx' / 'plugins'
     skip = {i['target'].relative_to(game).as_posix() for i in items} | {f['target'].relative_to(game).as_posix() for f in new_files}
+    backup.mkdir(parents=True, exist_ok=False)
+    broken_before = broken_set(abicheck, game, backup / 'abicheck-before.json')
     before = inventory(game, skip)
     game_closed(); no_other_installer()
-    backup.mkdir(parents=True, exist_ok=False)
     done, added = [], []
     try:
         for f in new_files:
             f['target'].parent.mkdir(parents=True, exist_ok=True)
+            if f['target'].exists():   # an upgrade named by "replaces": keep the old file in the backup
+                old = backup / f['target'].relative_to(game)
+                old.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f['target'], old)
+                f['replaced'] = True
             tmp = f['target'].with_name(f['target'].name + '.abi-new')
             shutil.copy2(f['source'], tmp)
             os.replace(tmp, f['target'])
@@ -197,6 +211,9 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
         if after != before:
             changed = sorted(set(k for k in before.keys() | after.keys() if before.get(k) != after.get(k)))
             raise RuntimeError('other plugin/config files changed during installation: ' + ', '.join(changed[:20]))
+        newly_broken = broken_set(abicheck, game, backup / 'abicheck-after.json') - broken_before
+        if newly_broken:
+            raise RuntimeError('this install makes AbiCheck report newly BROKEN assemblies: ' + ', '.join(sorted(newly_broken)))
     except Exception as e:
         for i in reversed(done):
             shutil.copy2(backup / i['target'].relative_to(game), i['target'])
@@ -204,9 +221,11 @@ def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
             dest = backup / 'failed-new-files' / f['target'].relative_to(game)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(f['target']), str(dest))
+            if f.get('replaced'):
+                shutil.copy2(backup / f['target'].relative_to(game), f['target'])
         raise SystemExit(f'FAILED and restored {len(done)} replaced file(s), moved {len(added)} new file(s) aside: {e}')
 
-    full = run(['dotnet', str(abicheck), '--game', str(game), '--quiet', '--json', str(backup / 'abicheck-after.json')])
+    full = run(['dotnet', str(abicheck), '--game', str(game), '--native', '--quiet'])
     receipt = {
         'schema': 'byzantine_abi_migration_install/1',
         'installedAt': datetime.datetime.now().astimezone().isoformat(),

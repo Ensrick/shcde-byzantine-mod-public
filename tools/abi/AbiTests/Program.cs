@@ -19,7 +19,8 @@
 //   plugin-graph --game <dir>
 //       Reads [BepInPlugin]/[BepInDependency] from every installed plugin DLL: unique GUIDs, every hard
 //       dependency present (BepInEx silently skips a plugin whose hard dependency is missing), no
-//       dependency cycle, and prints the dependency order BepInEx must respect.
+//       dependency cycle, and prints the dependency order BepInEx must respect with each plugin's
+//       version, SHA-256 prefix and path: the "what is installed now" listing (TRACKING.md).
 //   control   --game <dir> --old-se <dir> --abicheck <AbiCheck.dll> --plugin <dll>
 //       AbiCheck must report the given pre-migration plugin as linking against the old SE (exit 0)
 //       and as broken against the installed SE (exit 2): the RED/GREEN pair of the incident.
@@ -297,7 +298,7 @@ void PluginGraph(string game)
     var plugins = Path.Combine(game, "BepInEx", "plugins");
     var resolver = new DefaultAssemblyResolver();
     resolver.AddSearchDirectory(Path.Combine(game, "BepInEx", "core"));
-    var nodes = new Dictionary<string, (string Path, string Version, List<(string Guid, bool Hard)> Deps)>(StringComparer.Ordinal);
+    var nodes = new Dictionary<string, (string Path, string Version, List<(string Guid, bool Hard)> Deps, string Sha)>(StringComparer.Ordinal);
     foreach (var dll in Directory.GetFiles(plugins, "*.dll", SearchOption.AllDirectories).Where(f => !f.Contains(Path.DirectorySeparatorChar + "ARM64" + Path.DirectorySeparatorChar)))
     {
         ModuleDefinition m;
@@ -313,7 +314,7 @@ void PluginGraph(string game)
                         a.ConstructorArguments.Count < 2 || a.ConstructorArguments[1].Value is not int flags || (flags & 1) != 0)).ToList();
                 var rel = Path.GetRelativePath(game, dll);
                 if (nodes.ContainsKey(guid)) Fail($"duplicate plugin GUID {guid}: {nodes[guid].Path} and {rel}");
-                nodes[guid] = (rel, ver, deps);
+                nodes[guid] = (rel, ver, deps, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(dll)))[..16]);
             }
     }
     Pass($"{nodes.Count} plugins with unique GUIDs");
@@ -334,7 +335,7 @@ void PluginGraph(string game)
     foreach (var g in order)
     {
         var n = nodes[g];
-        Console.WriteLine($"  {g} {n.Version}" + (n.Deps.Count > 0 ? "  <- " + string.Join(", ", n.Deps.Select(d => d.Guid + (d.Hard ? "" : " (soft)"))) : ""));
+        Console.WriteLine($"  {g} {n.Version}  {n.Sha}  {n.Path}" + (n.Deps.Count > 0 ? "  <- " + string.Join(", ", n.Deps.Select(d => d.Guid + (d.Hard ? "" : " (soft)"))) : ""));
     }
 }
 

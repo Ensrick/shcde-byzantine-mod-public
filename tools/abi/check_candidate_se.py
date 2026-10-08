@@ -76,6 +76,11 @@ def main():
         print('GATE PASS: no plugin assemblies are installed; nothing can break.')
         sys.exit(0)
     env = [x for d in list(replaced.values()) + extra for x in ('--env', str(d))]
+    dirty = run(['git', '-C', str(REPO), 'status', '--porcelain', '--', 'tools/abi']).stdout.strip()
+    if dirty:
+        raise SystemExit('REFUSED: tools/abi has uncommitted changes; the gate runs only committed tools:\n' + dirty)
+    tools_commit = run(['git', '-C', str(REPO), 'log', '-1', '--format=%H', '--', 'tools/abi']).stdout.strip()
+    print('gate tools commit ' + tools_commit)
     abicheck = built('AbiCheck')
     report = Path(a.json) if a.json else None
     cmd = ['dotnet', str(abicheck), '--game', str(game), '--se-dir', str(candidate), '--baseline-se-dir', str(plugins / '000shcdese'),
