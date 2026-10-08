@@ -1,0 +1,75 @@
+{
+  "patterns": [
+    {
+      "pattern": 1,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 0,
+      "maximum_fractional_alpha_difference": 0,
+      "half_alpha_threshold_edge_changes": 0
+    },
+    {
+      "pattern": 2,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 137,
+      "maximum_fractional_alpha_difference": 39,
+      "half_alpha_threshold_edge_changes": 4
+    },
+    {
+      "pattern": 3,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 137,
+      "maximum_fractional_alpha_difference": 39,
+      "half_alpha_threshold_edge_changes": 4
+    },
+    {
+      "pattern": 4,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 137,
+      "maximum_fractional_alpha_difference": 39,
+      "half_alpha_threshold_edge_changes": 4
+    },
+    {
+      "pattern": 5,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 137,
+      "maximum_fractional_alpha_difference": 39,
+      "half_alpha_threshold_edge_changes": 4
+    },
+    {
+      "pattern": 6,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 137,
+      "maximum_fractional_alpha_difference": 39,
+      "half_alpha_threshold_edge_changes": 4
+    },
+    {
+      "pattern": 7,
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "bounds_changed_frames": 0,
+      "solid_alpha_loss_pixels": 0,
+      "fractional_edge_alpha_differences": 137,
+      "maximum_fractional_alpha_difference": 39,
+      "half_alpha_threshold_edge_changes": 4
+    }
+  ],
+  "coverage": "All 3584 horizontal equipped frames; alpha/mask alignment, unchanged bounds and solid silhouette. Fractional edge differences are measured, not claimed byte-identical. Geometry/body pose checks and decoded pixel review are separate; continuous anatomy/live gameplay are not certified."
+}

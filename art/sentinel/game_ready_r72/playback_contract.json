@@ -1,0 +1,50 @@
+{
+  "schema": "animation_playback_contract/1",
+  "unit": "sentinel",
+  "tick_hz": 40,
+  "bank_first": 28672,
+  "bank_stride": 2048,
+  "patterns": 7,
+  "order": [
+    "chop",
+    "chop_to_sweep",
+    "sweep",
+    "sweep_to_chop"
+  ],
+  "actions": {
+    "chop": {
+      "duration_s": 1.6,
+      "phases": 64,
+      "first": 28672,
+      "minimum_pose_hz": 40,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "source_approval": "art/sentinel/review/axe_varangian_r69/approval.json"
+    },
+    "chop_to_sweep": {
+      "duration_s": 0.4,
+      "phases": 16,
+      "first": 29696,
+      "minimum_pose_hz": 40,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "source_u_start": 0.058823529411764705,
+      "source_u_end": 0.9411764705882353
+    },
+    "sweep": {
+      "duration_s": 1.6,
+      "phases": 64,
+      "first": 29184,
+      "minimum_pose_hz": 40,
+      "source_sha256": "68159ae5d115eeb727cfe6106c5d8448192c2a27e5449feda320dcd781964f09",
+      "source_approval": "art/sentinel/review/axe_acceleration_r71/approval.json"
+    },
+    "sweep_to_chop": {
+      "duration_s": 0.4,
+      "phases": 16,
+      "first": 29824,
+      "minimum_pose_hz": 40,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "source_u_start": 0.058823529411764705,
+      "source_u_end": 0.9411764705882353
+    }
+  }
+}

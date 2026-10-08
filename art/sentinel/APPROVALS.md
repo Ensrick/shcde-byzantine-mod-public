@@ -45,3 +45,7 @@ In-game ACCEPTED verdicts: none recorded here yet.
 ### 2026-10-07 - R71 horizontal preview pace correction pending
 
 Author rejects the side attack pace and clarifies: "I'm talking about from the previews". Historical R53 path/look approval is preserved; its 2.2-second timing is superseded by the requested overhead-equivalent pace. Complete R71 accelerating 1.6-second horizontal preview is ready, with native overhead comparison and full recovery. Author preview approval pending; no new live rejection inferred and R70 installation receipt unchanged. See review/axe_acceleration_r71/preview_receipt.json and INCIDENT.md.
+
+### 2026-10-07 - R71 horizontal preview approved
+
+Author: "THat's good, let's see it in-game now." Approved complete accelerating horizontal comparison, 1.6 s / 64 phases, source 68159ae5. R72 export/install authorized; live acceptance remains pending. See review/axe_acceleration_r71/approval.json.

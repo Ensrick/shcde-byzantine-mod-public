@@ -1,0 +1,17 @@
+{
+  "baseline_version": "0.1.53 retains R70 Sentinel",
+  "baseline_result": "expected RED against approved R71 duration/source/private-bank contract",
+  "baseline_errors": [
+    "chop: selected atlas slot mismatch",
+    "chop_to_sweep: selected atlas slot mismatch",
+    "sweep: approved duration changed",
+    "sweep: approved source mismatch",
+    "sweep: dropped source interval",
+    "sweep: missing, repeated or reversed source phases",
+    "sweep: selected atlas slot mismatch",
+    "sweep_to_chop: selected atlas slot mismatch"
+  ],
+  "candidate_result": "GREEN",
+  "candidate_errors": [],
+  "native_gameplay_boundary": "Cosmetic compiled art selector only; live author test pending."
+}

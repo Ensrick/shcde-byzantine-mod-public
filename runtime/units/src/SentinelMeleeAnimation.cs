@@ -3,14 +3,14 @@ using System;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// R70: full approved melee actions at one pose per simulation
+    /// R72: full approved melee actions at one pose per simulation
     /// update. Native combat counters, damage and random selection are untouched.
     /// Old atlases fall back to their existing art until dense banks are present.
     /// </summary>
     public static class SentinelMeleeAnimation
     {
-        public const int First = 14336, PatternStride = 2048;
-        public const int ChopPhases = 64, SweepPhases = 88;
+        public const int First = 28672, PatternStride = 2048;
+        public const int ChopPhases = 64, SweepPhases = 64;
         public const int SweepFirst = First + ChopPhases * 8;
         public const int JoinPhases = 16, ChopToSweepFirst = First + (ChopPhases + SweepPhases) * 8;
         public const int SweepToChopFirst = ChopToSweepFirst + JoinPhases * 8;

@@ -1,0 +1,64 @@
+{
+  "outputs": [
+    {
+      "file": "variants_sweep_01.png",
+      "sha256": "d19060d2f1925a0cfa847660ee1b9911ef7f0b76de84811df6b764f7a5639b1d",
+      "action": "sweep",
+      "phase": 1
+    },
+    {
+      "file": "variants_sweep_13.png",
+      "sha256": "8b189890715a2adce7f8b7ea4e2d87225a96b66b198676c2d0dbfc247d8d6b4b",
+      "action": "sweep",
+      "phase": 13
+    },
+    {
+      "file": "variants_sweep_30.png",
+      "sha256": "c552d04d0cb0bf4d1588c8ee319d1f4ebadcb7a65431a3bf5eeb711a8badc2ee",
+      "action": "sweep",
+      "phase": 30
+    },
+    {
+      "file": "variants_sweep_64.png",
+      "sha256": "a36c52419c053f9976c711e4e66d31aae57aadca892eb79039ff05c2036b1686",
+      "action": "sweep",
+      "phase": 64
+    }
+  ],
+  "cells": 224,
+  "patterns": 7,
+  "pattern_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "native_player_colours": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "agent_pixel_review": "complete_spot_sheets_inspected",
+  "agent_review": {
+    "reviewer": "Sol (ChatGPT Codex), self-audit",
+    "coverage": "Four horizontal action spots, all seven shields/eight facings and all eight native colours: 224 cells inspected. Complete motion separately inspected in the 160-phase four-view compiled pair. Unchanged overhead/guards retain their prior review and will be compared against installed atlas pixels."
+  }
+}

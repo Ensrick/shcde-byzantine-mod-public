@@ -1,0 +1,28 @@
+{
+  "status": "author_requested_in_game_review",
+  "author_words": "THat's good, let's see it in-game now.",
+  "approved_source_preview": "art/sentinel/review/axe_acceleration_r71/approval.json",
+  "trace_sha256": "08e01dcd19be97ed59b7e306f5f97a277aba22aac9c0c09c4915075e1bffaa11",
+  "review_outputs": [
+    {
+      "file": "melee_chop_40fps.gif",
+      "sha256": "373afb706320fb29438f97c184287daa965c891f8e45f8df18f299d511833961",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_sweep_40fps.gif",
+      "sha256": "c881e74f6e05e3552f76a716a9092a231a7ff8be8c3ddd8434dbde9b3eff3fd0",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_pair_40fps.gif",
+      "sha256": "b6c73e60dc4867cbc46cf28ef9b1bc0d2c584364cb19a13507eba04d9277b117",
+      "frames": 160,
+      "duration_ms": 4000
+    }
+  ],
+  "paired_agent_review": "complete; author did not separately approve this assembled 4 s paired GIF",
+  "live_acceptance": "pending author test"
+}

@@ -1,0 +1,149 @@
+{
+  "status": "candidate_pending_author_review",
+  "native_pixels": true,
+  "fps": 40,
+  "world_size": 0.85,
+  "shared_crop": [
+    98,
+    111,
+    289,
+    295
+  ],
+  "trace_sha256": "08e01dcd19be97ed59b7e306f5f97a277aba22aac9c0c09c4915075e1bffaa11",
+  "outputs": [
+    {
+      "file": "melee_chop_40fps.gif",
+      "sha256": "373afb706320fb29438f97c184287daa965c891f8e45f8df18f299d511833961",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_sweep_40fps.gif",
+      "sha256": "c881e74f6e05e3552f76a716a9092a231a7ff8be8c3ddd8434dbde9b3eff3fd0",
+      "frames": 64,
+      "duration_ms": 1600
+    },
+    {
+      "file": "melee_pair_40fps.gif",
+      "sha256": "b6c73e60dc4867cbc46cf28ef9b1bc0d2c584364cb19a13507eba04d9277b117",
+      "frames": 160,
+      "duration_ms": 4000
+    }
+  ],
+  "pixel_checks": [
+    {
+      "action": "chop",
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "render_evaluated_pose_max_error": 1.3113021850585938e-06,
+      "largest_rotation_steps": [
+        {
+          "phase": 13,
+          "degrees": 11.489683884514148,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 14,
+          "degrees": 11.431716474713845,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 38,
+          "degrees": 11.42612976165444,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 12,
+          "degrees": 11.3700357380149,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 37,
+          "degrees": 11.343359559935037,
+          "bone": "upperarm_r"
+        }
+      ]
+    },
+    {
+      "action": "chop_to_sweep",
+      "frames": 128,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    },
+    {
+      "action": "sweep",
+      "frames": 512,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "68159ae5d115eeb727cfe6106c5d8448192c2a27e5449feda320dcd781964f09",
+      "render_evaluated_pose_max_error": 1.1920928955078125e-06,
+      "largest_rotation_steps": [
+        {
+          "phase": 30,
+          "degrees": 17.574870413753487,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 7,
+          "degrees": 16.388966545561097,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 6,
+          "degrees": 16.30622738544178,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 8,
+          "degrees": 14.637818613361443,
+          "bone": "upperarm_r"
+        },
+        {
+          "phase": 5,
+          "degrees": 14.038258117995433,
+          "bone": "upperarm_r"
+        }
+      ]
+    },
+    {
+      "action": "sweep_to_chop",
+      "frames": 128,
+      "mask_alpha_exact": true,
+      "canvas_clipping": false,
+      "source_sha256": "bcc10e450c943d454439b952c8487784a304dc601ce7b131753bf856d8d64f4a",
+      "render_evaluated_pose_max_error": 8.344650268554688e-07
+    }
+  ],
+  "guard_join_checks": [
+    {
+      "join": "chop_to_sweep",
+      "max_bone_step_degrees": 2.614533444747215,
+      "max_local_translation_m": 0.0002906093975352166,
+      "passed": true
+    },
+    {
+      "join": "sweep_to_chop",
+      "max_bone_step_degrees": 2.614538411765118,
+      "max_local_translation_m": 0.0002906093975352166,
+      "passed": true
+    }
+  ],
+  "installed": false,
+  "live_game_test": "pending",
+  "agent_pixel_review": "complete_decoded_motion_and_multiview_inspected",
+  "agent_review": {
+    "reviewer": "Sol (ChatGPT Codex), self-audit",
+    "decoded_phases": 160,
+    "views": [
+      3,
+      1,
+      2,
+      7
+    ],
+    "findings": "Complete overhead, accelerated horizontal, passing step/recovery and both guard transitions inspected from decoded native GIF frames. Stable shared pivot and retained outfit/shield; no canvas clipping or static-pose substitution observed. Continuous anatomy and live behavior not certified."
+  }
+}
