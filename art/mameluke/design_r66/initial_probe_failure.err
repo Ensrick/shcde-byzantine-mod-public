@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r66\melee.py", line 154, in <module>
+    mode=ns['MODE'];check_all()
+                    ^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r66\melee.py", line 104, in check_all
+    pose(float(f));rows.append(checks(float(f)))
+                               ^^^^^^^^^^^^^^^^
+  File "C:\Users\danjo\source\repos\shcde-mameluke-design\art\mameluke\design_r66\melee.py", line 97, in checks
+    assert row['finite'] and row['grip_drift_mm']<.01 and finger_err<1e-6 and left_err<1e-6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: 'C:/Users/danjo/source/repos/shcde-mameluke-design/art/mameluke/design_r66/melee.py', exiting.

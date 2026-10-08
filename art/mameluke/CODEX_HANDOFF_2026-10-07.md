@@ -1,5 +1,44 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Current candidate: R66 medium lance thrust — 2026-10-08
+
+Author requests proceeding with the next lance melee action. `design_r66/` now
+contains a complete 2.5-second medium thrust and recovery on the native Mameluke.
+It replays the actual sealed author-approved Cataphract R66 scene, with all
+coordinated body/shoulder/horse motion and original Mameluke fists, R19 left
+shield controls, stowed saber, R60 case and R56 coverage. Seventy shared rest
+bones and initial transferred bases match. No new finger/joint solver, mesh,
+weight, material or native-bound edits. Donor/recipient/source hashes are frozen
+in `inventory.json` and `provenance.json`. The source is a locally adapted
+Quaternius CC0 action, not mounted motion capture.
+
+Lance grip station is 41.67% from the butt, matching the accepted donor fraction
+on the intact 3.2 m Mameluke lance. The calibrated original palm/shaft channel
+stays fixed. A source-relative 11.15 micrometre TRS conversion displacement
+was reproduced and corrected by re-seating only the unparented prop's location;
+original failures and RED/GREEN/injected-drift regression are retained. No gate
+was widened.
+
+201 integer/half-frame procedural samples pass listed native/guard/selected
+geometry checks. The actual saved/reopened playable scene verifies all201 native
+matrices and201 saved geometry samples. Four fixed production-material views
+produce200 Cycles frames; every sequence was inspected in timestamped sheets,
+plus original-size grip/front/quarter images. Three review GIFs are50 frames,
+2500 ms. No real-time playback observation or author approval is claimed.
+
+Review: `D:/CodexArt/shcde-mameluke-design/design_r66/lance_two_angles_r66.gif`
+and `lance_arm_r66.gif`. Playable:
+`D:/CodexArt/shcde-mameluke-design/design_r66/Mameluke_R66_Medium_Lance_Thrust_Playable.blend`.
+Use the normal private native-bow substitution for rendering; that borrowed
+bow is not embedded in the scene. Shown current plain-lance outfit only; other
+finishes/coats/shields/pennons/tassels and other attack heights remain separate.
+
+Next: author review of this complete medium thrust; then the remaining lance
+actions, idles, movement and deaths. R63b upswing and provisional R65 descending
+saber cut remain byte-identical separate approved sources. Do not casually copy
+these guarded75-bone melee actions into the65-bone shooting rig. No sprites,
+runtime, game launch or installation in this round; full unit remains open.
+
 ## Current authority: R65 provisional native approval — 2026-10-08
 
 Author: "We'll call that good for now and see how it translates to the game later. What's next?"

@@ -1,0 +1,8 @@
+{
+  "stage": "native source replay check",
+  "symptom": "Composite preserved-finger/left-control/grip assertion fails after frame20; exact member not yet known",
+  "source_recipe_sha256": "ba1b4b2b87353183bd06c14b1f7a756f005f7a878da02e45d5eae794809f6151",
+  "source_scenes_modified": false,
+  "candidate_accepted": false,
+  "next": "Persist failed row before assertion and identify the failed member; do not widen geometry/native gates"
+}
