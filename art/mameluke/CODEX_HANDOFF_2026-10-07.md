@@ -1,5 +1,30 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Latest: R59 approved; R60 bow-case fitting
+
+Author: "Ok, that's good. I think we need the bow sheath to not have such a large
+gap between itself and the horses flank." R59 corrected shooting visibility is
+now native-3D approved. Historical generated R59 receipts remain untouched;
+`design_r60/AUTHOR_DIRECTION.json` records the subsequent verdict.
+
+R60 changes only the rigid case/lip lateral mount and the free ends of suspension
+straps 2/3. Keep the approved angle, dimensions, materials, body/hands, shooting
+motion, horse/barding and R59 lance-hide callback. The shooting assembly carries
+an empty case; stored-bow fit in idle/melee is a separate review.
+
+R60 is ready for author review: 60 mm inward, 242 finite equipped probes with no
+tested crossings, 160 native animation frames (complete standing/riding shots
+from front and side). Case angle/shape/materials, strap anchors and unrelated
+transforms are preserved; all 91 protected source hashes remain identical.
+Another 10 mm inward intersects the sabre scabbard in the initial fitting pose.
+Current fit: `design_r60/README.md`, `candidate_receipt.json`, `review_receipt.json`.
+Native media/scene: `D:/CodexArt/shcde-mameluke-design/design_r60/`.
+Verified backup: `C:/Users/danjo/Downloads/Mameluke_R60_Bow_Case_Closer.zip`.
+No sprites, game or deployment. New case-placement verdict remains pending.
+Use the deterministic R60 shift after equipment updates for every future frame;
+retain the R59 shooting lance-hide callback. Do not treat the saved initial-pose
+scene as an already baked action bank.
+
 ## Latest: R59 lance visibility correction
 
 Author approves the R58 standing/riding eight-aim bow motion except the visible

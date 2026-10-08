@@ -1,0 +1,124 @@
+{
+  "trials": [
+    {
+      "shift_mm": 0,
+      "contacts": {},
+      "horse_distance_min_m": 0.25755563378334045,
+      "horse_distance_median_m": 0.296461820602417
+    },
+    {
+      "shift_mm": 10,
+      "contacts": {},
+      "horse_distance_min_m": 0.24808721244335175,
+      "horse_distance_median_m": 0.28725482523441315
+    },
+    {
+      "shift_mm": 20,
+      "contacts": {},
+      "horse_distance_min_m": 0.23862573504447937,
+      "horse_distance_median_m": 0.277964249253273
+    },
+    {
+      "shift_mm": 30,
+      "contacts": {},
+      "horse_distance_min_m": 0.22920657694339752,
+      "horse_distance_median_m": 0.26860423386096954
+    },
+    {
+      "shift_mm": 40,
+      "contacts": {},
+      "horse_distance_min_m": 0.2198350578546524,
+      "horse_distance_median_m": 0.25937148928642273
+    },
+    {
+      "shift_mm": 50,
+      "contacts": {},
+      "horse_distance_min_m": 0.21051758527755737,
+      "horse_distance_median_m": 0.25004053115844727
+    },
+    {
+      "shift_mm": 60,
+      "contacts": {},
+      "horse_distance_min_m": 0.2012617439031601,
+      "horse_distance_median_m": 0.2408643364906311
+    },
+    {
+      "shift_mm": 70,
+      "contacts": {
+        "Mameluke_R38_Matching_Sabre_Scabbard": 235
+      },
+      "horse_distance_min_m": 0.19207634031772614,
+      "horse_distance_median_m": 0.23152189701795578
+    },
+    {
+      "shift_mm": 80,
+      "contacts": {
+        "Mameluke_R38_Matching_Sabre_Scabbard": 318
+      },
+      "horse_distance_min_m": 0.18297065794467926,
+      "horse_distance_median_m": 0.22258727997541428
+    },
+    {
+      "shift_mm": 90,
+      "contacts": {
+        "Mameluke_R38_Matching_Sabre_Scabbard": 210
+      },
+      "horse_distance_min_m": 0.17310677468776703,
+      "horse_distance_median_m": 0.21311300992965698
+    },
+    {
+      "shift_mm": 100,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 135,
+        "Mameluke_R38_Matching_Sabre_Scabbard": 208
+      },
+      "horse_distance_min_m": 0.16323894262313843,
+      "horse_distance_median_m": 0.203719824552536
+    },
+    {
+      "shift_mm": 110,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 214,
+        "Mameluke_R38_Matching_Sabre_Scabbard": 212
+      },
+      "horse_distance_min_m": 0.15337112545967102,
+      "horse_distance_median_m": 0.19461224973201752
+    },
+    {
+      "shift_mm": 120,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 283,
+        "Mameluke_R38_Matching_Sabre_Scabbard": 320
+      },
+      "horse_distance_min_m": 0.14350326359272003,
+      "horse_distance_median_m": 0.1853887438774109
+    },
+    {
+      "shift_mm": 130,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 481,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 26,
+        "Mameluke_R38_Matching_Sabre_Scabbard": 234
+      },
+      "horse_distance_min_m": 0.13363587856292725,
+      "horse_distance_median_m": 0.17648285627365112
+    },
+    {
+      "shift_mm": 140,
+      "contacts": {
+        "Mameluke_Dark_Metal_Lamellar_R8": 492,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 128
+      },
+      "horse_distance_min_m": 0.12377003580331802,
+      "horse_distance_median_m": 0.16763994842767715
+    }
+  ],
+  "inward_axis_reference": [
+    -1.0,
+    -1.513629541705086e-07,
+    -4.9398650503462704e-08
+  ],
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r59\\review.py",
+  "source_sha256": "af60a2b6f596d1f2e109fbb9afceccf75f7dbeef1acfeb5a858a762cb85de93f",
+  "scope": "Rigid bow case/lip, suspension 2/3 endpoints only; native fixed full-draw fit probe"
+}
