@@ -44,7 +44,8 @@ def run(dll, output):
     results = []
 
     def burn(label, hp=1000, native=0, scoped=True, matched=True,
-             resistant=False, aura=False, protected=False, expected=925):
+             resistant=False, aura=False, protected=False, expected=925,
+             contact_amount=75, unit_type=0x2E, max_health=1000):
         emu = Uc(UC_ARCH_X86, UC_MODE_64)
         emu.mem_map(BASE + 0x192000, 0x1000)
         emu.mem_write(BASE + 0x192000, bytes_at(0x192000, 0x1000))
@@ -58,13 +59,13 @@ def run(dll, output):
         def read(offset, fmt):
             return struct.unpack(fmt, emu.mem_read(record + offset, struct.calcsize(fmt)))[0]
 
-        write(0x6E6, "<H", 0x2E)  # ordinary infantry, native fire death bank
+        write(0x6E6, "<H", unit_type)  # ordinary infantry or observed Slave type 71
         write(0x6EE, "<H", 1)  # victim owner
         write(0x6F0, "<I", 1234)  # victim global identity
         write(0x8F8, "<H", int(protected))
         write(0x984, "<B", 1)  # suppress external sound call inside isolated VM
         write(0xA20, "<I", hp)
-        write(0xA24, "<I", 1000)
+        write(0xA24, "<I", max_health)
         emu.reg_write(UC_X86_REG_RCX, MANAGER)
         emu.reg_write(UC_X86_REG_RDX, 1)
         emu.reg_write(UC_X86_REG_R8, 2)  # attacker owner
@@ -80,7 +81,7 @@ def run(dll, output):
             contacted.append(address)
             # Represents SE's type table result followed by OnBurn's scoped
             # ContactDamage + resistance/aura composition, not a native HP write.
-            damage = 75 if scoped and matched and read(0x6F0, "<I") == 1234 else native
+            damage = contact_amount if scoped and matched and read(0x6F0, "<I") == 1234 else native
             if damage > 0 and resistant:
                 damage = max(1, (damage * 10 + 50) // 100)
             if damage > 0 and aura:
@@ -95,13 +96,20 @@ def run(dll, output):
             assert not contacted
         else:
             assert len(contacted) == 1
-            assert read(0x92C, "<H") == after * 100 // 1000
-            assert read(0x690, "<H") == (after * 100 // 1000) // 10
+            assert read(0x92C, "<H") == after * 100 // max_health
+            assert read(0x690, "<H") == (after * 100 // max_health) // 10
             assert read(0xA58, "<H") == 2  # native attacker attribution
             if after == 0:
                 assert read(0xA9A, "<H") == 1
                 assert read(0x6E4, "<H") == 4  # native death routing
-                assert read(0x922, "<I") == 0x10045  # fire death flags/bank
+                # Pinned native switch: type 71 selects 0x192635 (animation 2),
+                # whereas ordinary type 46 selects the 0x10045 fire-death bank.
+                index = bytes_at(0x1926F4 + unit_type - 9, 1)[0]
+                destination = struct.unpack("<I", bytes_at(0x1926E4 + 4 * index, 4))[0]
+                if unit_type == 71:
+                    assert destination == 0x192635
+                expected_bank = 2 if destination == 0x192635 else 0x10045
+                assert read(0x922, "<I") == expected_bank, (label, hex(read(0x922, "<I")))
         results.append({"name": label, "before": hp, "after": after})
 
     burn("zero table + exact stream removes 75 HP")
@@ -113,6 +121,14 @@ def run(dll, output):
     burn("Icon Bearer aura composes after resistance", resistant=True, aura=True, expected=994)
     burn("lethal stream clamps health and selects native fire death", hp=50, expected=0)
     burn("native protected record is never bypassed", protected=True, expected=1000)
+    burn("observed Slave 6000 HP: first new pulse halves health", hp=6000,
+         contact_amount=3000, unit_type=71, max_health=6000, expected=3000)
+    burn("observed Slave: second new pulse triggers native fire death", hp=3000,
+         contact_amount=3000, unit_type=71, max_health=6000, expected=0)
+    burn("new damage retains 90 percent Siphoner resistance", hp=16000,
+         contact_amount=3000, max_health=16000, resistant=True, expected=15700)
+    burn("new damage composes with Icon aura", hp=16000,
+         contact_amount=3000, max_health=16000, resistant=True, aura=True, expected=15790)
 
     # Same native elapsed > duration rule; keep all 32 phases, do not skip the
     # phase-four hurt-cue or either action's recovery while increasing loop rate.

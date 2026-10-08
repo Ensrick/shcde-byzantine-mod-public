@@ -9,9 +9,9 @@ namespace ByzantineUnits
         public const int RangeTiles = 7, RangeFine = 56;
         public const float SpriteScale = 0.9f;
         public const int EmitTicks = 16, TravelTicks = 30, PulseTicks = 6;
-        // The old three-contact burst was about 1,800 damage per 143-tick action.
-        // Continuous contact is 500 raw HP/s, independently of visual emission.
-        public const int DamagePerPulse = 75, DamageTakenPercent = 10;
+        // Author target: fry an observed 6,000-HP Slave in less than one second.
+        // Two 3,000-HP pulses, six ticks apart; independent of visual emission.
+        public const int DamagePerPulse = 3000, DamageTakenPercent = 10;
         public const int IgnitionPercent = 20, MaxIgnitions = 2;
         public const int IgnitionWindowTicks = 143, IgnitionTimePercent = 50;
         public const int HoldCounter = 2, RecoveryCounter = 6;

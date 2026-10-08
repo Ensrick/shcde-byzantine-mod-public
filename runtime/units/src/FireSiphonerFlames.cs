@@ -187,15 +187,16 @@ namespace ByzantineUnits
                 if (!emitter.Captured || (active && hasSocket && socket.Held))
                 {
                     emitter.Nozzle = body.transform.TransformPoint(socket.Offset);
-                    // Origin stays attached to approved eight-facing artwork. The separate
-                    // fire effect follows the actual combat ray in the current map rotation.
+                    // Direction is the displayed gun's socket, never the exact target.
+                    // Combat supplies a matching eight-facing ray and discrete pitch bank.
                     if (Combat != null && Combat.TryGetAim(pair.Key, emitter.Global, emitter.Started,
-                        out double dx, out double dy, out double slope, out double targetDistance) && MainControls.instance != null && GameMap.instance != null)
+                        out double dx, out double dy, out double slope, out _) && MainControls.instance != null && GameMap.instance != null)
                     {
                         Vector2 xb = FineBasis(402, 400), yb = FineBasis(400, 402);
-                        Vector3 delta = emitter.Nozzle - body.transform.position - Vector3.up * (30f / 32f);
-                        if (!FireAimRule.Endpoint(dx, dy, slope, FireStreamRule.RangeFine, targetDistance,
-                            xb.x, xb.y, yb.x, yb.y, delta.x, delta.y, out double ax, out double ay))
+                        Vector3 gun = body.transform.TransformVector(socket.Axis);
+                        double px = (dx * xb.x + dy * yb.x) * FireStreamRule.RangeFine;
+                        double py = (dx * xb.y + dy * yb.y + slope / 32.0) * FireStreamRule.RangeFine;
+                        if (!FireAimRule.SocketEndpoint(gun.x, gun.y, px, py, out double ax, out double ay))
                             throw new InvalidDataException("Invalid projected fire ray.");
                         emitter.Axis = new Vector2((float)ax, (float)ay);
                         emitter.Cross = new Vector2((float)(-dy * xb.x + dx * yb.x), (float)(-dy * xb.y + dx * yb.y));
@@ -260,6 +261,7 @@ namespace ByzantineUnits
                     emitter.AimNoted = true; aimNotes++;
                     log.LogInfo("fire_visual source_global=" + emitter.Global + " slot=" + slot +
                         " guided=" + emitter.Guided + " range_fine=" + FireStreamRule.RangeFine +
+                        " fixed_gun_axis=true" +
                         " stop_fine=" + stop.ToString("F2", CultureInfo.InvariantCulture) +
                         " ray_x=" + emitter.Axis.x.ToString("F4", CultureInfo.InvariantCulture) +
                         " ray_y=" + emitter.Axis.y.ToString("F4", CultureInfo.InvariantCulture) +

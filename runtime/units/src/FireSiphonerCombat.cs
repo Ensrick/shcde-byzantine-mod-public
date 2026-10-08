@@ -67,7 +67,7 @@ namespace ByzantineUnits
             }
             catch { Dispose(); throw; }
             log.LogInfo("Fire Siphoner combat ready: exact-tag grenades suppressed; 7-tile flame strip, native burning deaths, " +
-                "continuous held firing, 75 damage per 6-tick contact pulse (500/s), half the original ground-fire windows, 90% fire resistance. Singleplayer.");
+                "eight-facing gun-aligned AoE, 3000 damage per 6-tick contact pulse (20000/s), half the original ground-fire windows, 90% fire resistance. Singleplayer.");
         }
 
         private bool Enabled => !disposed && placement.IsReady && !GameNetworkAPI.IsMultiplayerGame();
@@ -118,6 +118,7 @@ namespace ByzantineUnits
                 long tick = UnitSprites.SimulationTick;
                 var burst = new Burst(global, source->r_ControllableForPlayerId | (source->N00000569 << 8), tick,
                     x, y, height, dx / length, dy / length, (args.TargetElevation - height) / length);
+                SetGunAim(args.SourceUnitId, burst, (int)source->r_Direction);
                 burst.Target = source->r_RangedAttackTargetUnitId;
                 burst.Distance = Math.Min(length, FireStreamRule.RangeFine);
                 if (burst.Target > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(burst.Target, out GameUnit* target) && target != null)
@@ -283,15 +284,25 @@ namespace ByzantineUnits
             else if (b.Target != -1) return false;
             double dx = tx - b.X, dy = ty - b.Y, distance = Math.Sqrt(dx * dx + dy * dy);
             if (distance < 1 || distance > FireStreamRule.RangeFine) { reason = "target_out_of_range"; return false; }
-            b.Dx = dx / distance; b.Dy = dy / distance; b.Slope = (th - b.Height) / distance;
+            SetGunAim(id, b, (int)source->r_Direction);
             b.Distance = distance;
-            if (Trace(b) + 1 < distance) { reason = "target_obstructed"; return false; }
+            // Validate acquisition LOS separately; the damage fan itself follows
+            // the gun's fixed facing, not a continuously steered target vector.
+            if (TraceRay(b.X, b.Y, b.Height, dx / distance, dy / distance,
+                (th - b.Height) / distance, distance) + 1 < distance) { reason = "target_obstructed"; return false; }
             // Counter 2/3 produces native phases 20/21: safely past the one-shot
             // release at phase 19, still inside the approved aim-held art.
             source->r_AnimationTimer = FireStreamRule.HoldCounter;
             source->r_CurrentSpriteAnimationFrame = 20;
             source->r_AnimationFrame = (uint)(0x179 + 20 * 8 + ((int)source->r_Direction & 7));
             return true;
+        }
+
+        private void SetGunAim(int id, Burst b, int facing)
+        {
+            FireAimRule.Facing(facing, out b.Dx, out b.Dy);
+            placement.TryReadFireMotion(id, b.Global, out _, out int band);
+            b.Slope = FireAimRule.Pitch(band);
         }
 
         private void ReleaseHold(int id, Burst b)

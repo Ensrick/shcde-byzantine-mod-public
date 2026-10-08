@@ -41,7 +41,7 @@ try{
    [pscustomobject]@{path=$name;sha256=Get-Sha $file.FullName;bytes=$file.Length}
   })
  $event=[pscustomobject]@{version=$plan.version;sourceCommit=$plan.sourceCommit;assemblySha256=$plan.dllSha256;
-  backup=$backup;rangeTiles=7;fanRadiusNearFine=2;fanRadiusFarFine=16;damagePerPulse=75;attackSounds='withdrawn';offlineChecks=$plan.offlineChecks;liveAcceptance='pending author';gameStarted=$false}
+  backup=$backup;rangeTiles=7;fanRadiusNearFine=2;fanRadiusFarFine=16;fixedGunFacing=$true;damagePerPulse=3000;attackSounds='withdrawn';offlineChecks=$plan.offlineChecks;liveAcceptance='pending author';gameStarted=$false}
  $before | Add-Member -NotePropertyName fireStreamIncident -NotePropertyValue $event -Force
  Write-Json $RecordPath $before; Write-Json (Join-Path $backup 'receipt.json') $event
  Copy-Item -LiteralPath $plan.compiledScope -Destination (Join-Path $backup 'compiled-scope.json')

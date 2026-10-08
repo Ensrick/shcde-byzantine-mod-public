@@ -1,7 +1,7 @@
 {
-  "version": "0.1.52",
-  "baselineVersion": "0.1.50",
-  "baselineSha256": "506F3F6BF45186C5476E18A096BC29CA71305301F99C32EB16C7318EEB575665",
+  "version": "0.1.53",
+  "baselineVersion": "0.1.52",
+  "baselineSha256": "C2600B80C907E767D90247E2298C6AA96E6C81987CDC572D1DA202683C81DC28",
   "delta": [
     "FireAimRule.cs",
     "FireStreamRule.cs",
@@ -9,6 +9,6 @@
     "FireSiphonerFlames.cs",
     "FireDamageHook.cs"
   ],
-  "reason": "Distance-dependent visual and damage fan; retains F-04/F-05 seven-tile exact aim and bounded damage diagnostics; preserves installed Sentinel R70",
+  "reason": "FAILED 0.1.52: restore gun-aligned eight-facing widening AoE, remove target steering; direct Slave lethality 3000 HP per pulse",
   "customAttackAudio": "withdrawn; unchanged"
 }

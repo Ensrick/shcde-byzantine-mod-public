@@ -22,31 +22,34 @@ Check(module.Types.Single(t => t.Name == "FireAimRule").Methods.Any(m => m.Name 
     "actual renderer and damage need a shared distance-dependent fan width");
 var visual = module.Types.Single(t => t.FullName == "ByzantineUnits.FireSiphonerFlames");
 var drawCalls = visual.Methods.Single(m => m.Name == "Draw").Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().ToArray();
-Check(drawCalls.Any(m => m.Name == "TryGetAim") && drawCalls.Any(m => m.DeclaringType.Name == "FireAimRule"), "actual Draw must receive combat aim and assign projected endpoint");
+Check(!drawCalls.Any(m => m.DeclaringType.Name == "FireAimRule" && m.Name == "Endpoint"), "actual Draw must not converge on a moving target independently of gun direction");
+Check((int)rule.Fields.Single(f => f.Name == "DamagePerPulse").Constant >= 3000, "actual production direct damage kills observed 6000-HP Slave in two pulses");
+Check(drawCalls.Any(m => m.Name == "SocketEndpoint"), "actual Draw preserves displayed gun direction");
 Check(drawCalls.Any(m => m.DeclaringType.Name == "FireAimRule" && m.Name == "ProjectedWidth"), "actual renderer uses shared fan projection");
 Check(rule.Methods.Single(m => m.Name == "Hits").Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Any(m => m.Name == "Width"), "actual hit checks use shared fan radius");
 Check((int)rule.Fields.Single(f => f.Name == "RangeFine").Constant == 56, "actual production range must be seven tiles");
 var basisCalls = visual.Methods.Single(m => m.Name == "FineBasis").Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().ToArray();
 Check(basisCalls.Any(m => m.Name == "mapGameTileToTilemapCoord") && basisCalls.Any(m => m.Name == "getCellCentre"), "actual map rotation and grid basis adapter");
 var combat = module.Types.Single(t => t.FullName == "ByzantineUnits.FireSiphonerCombat");
+var gunAim = combat.Methods.Single(m => m.Name == "SetGunAim").Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().ToArray();
+Check(gunAim.Any(m => m.Name == "Facing") && gunAim.Any(m => m.Name == "Pitch"), "actual combat ray is quantized to native facing and displayed pitch bank");
+foreach (string method in new[] { "OnRelease", "KeepFiring" })
+    Check(combat.Methods.Single(m => m.Name == method).Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Any(m => m.Name == "SetGunAim"), "release and held combat both use fixed gun aim");
 var aim = combat.Methods.Single(m => m.Name == "TryGetAim");
 Check(aim.Body.Instructions.Select(i => i.Operand).OfType<FieldReference>().Any(f => f.Name == "Global") &&
       aim.Body.Instructions.Select(i => i.Operand).OfType<FieldReference>().Any(f => f.Name == "Start"), "aim snapshot validates global identity and attack token");
-// Non-cardinal world aim: 22.5 degrees between two baked facings. Projection is
-// deliberately anisotropic; normalizing the projected vector destroys its length.
+// Test fixed native facings through rotated grid bases, not the rejected
+// continuously steered endpoint. The displayed socket fixes the direction.
 for (int rotation = 0; rotation < 4; rotation++)
-for (int degrees = 0; degrees < 360; degrees += 5)
+for (int facing = 0; facing < 8; facing++)
 foreach (double slope in new[] { -.15, 0, .2 })
-foreach (double targetDistance in new[] { 24d, 40, 56 })
 {
-    double a = degrees * Math.PI / 180, r = rotation * Math.PI / 2;
-    double dx = Math.Cos(a), dy = Math.Sin(a);
+    double r = rotation * Math.PI / 2;
+    FireAimRule.Facing(facing,out double dx,out double dy);
     double xx = .125 * Math.Cos(r), xy = .0625 * Math.Sin(r),
            yx = -.125 * Math.Sin(r), yy = .0625 * Math.Cos(r);
-    Check(FireAimRule.Endpoint(dx, dy, slope, 56, targetDistance, xx, xy, yx, yy, .2, -.1, out double x, out double y), "valid arbitrary projected aim");
-    double expectedX = ((dx * xx + dy * yx) * targetDistance - .2) * 56 / targetDistance;
-    double expectedY = ((dx * xy + dy * yy + slope / 32) * targetDistance + .1) * 56 / targetDistance;
-    Check(Math.Abs(x - expectedX) < 1e-9 && Math.Abs(y - expectedY) < 1e-9, "endpoint contains nozzle offset, exact direction, elevation and full range");
+    double px=(dx*xx+dy*yx)*56,py=(dx*xy+dy*yy+slope/32)*56;
+    Check(FireAimRule.SocketEndpoint(.7,.35,px,py,out double x,out double y) && Math.Abs(x*.35-y*.7)<1e-9, "grid projection cannot turn fixed displayed gun direction");
     Check(FireStreamRule.Hits(dx * 40, dy * 40, 0, 0, 0, 30, dx, dy, 0, 56, 30, int.MaxValue), "intended body in continuous ray");
     Check(!FireStreamRule.Hits(dx * 64, dy * 64, 0, 0, 0, 30, dx, dy, 0, 56, 30, int.MaxValue), "out-of-range body rejected");
 }
@@ -67,9 +70,9 @@ Check(FireAimRule.ProjectedWidth(56, 7, 0, 0, .0625) == 2 &&
     FireAimRule.ProjectedWidth(56, 0, 3.5, -.125, 0) == 4, "orthogonal facings retain isometric foreshortening");
 Check(FireAimRule.ProjectedWidth(56, 0, 0, .1, .1) == 0 &&
     FireAimRule.ProjectedWidth(double.NaN, 7, 0, 0, .0625) == 0, "invalid visual fan fails closed");
-Check(!FireAimRule.Endpoint(double.NaN, 0, 0, 56, 56, .1, 0, 0, .1, 0, 0, out _, out _), "invalid direction fails closed");
-Check(!FireAimRule.Endpoint(1, 0, 0, -1, 56, .1, 0, 0, .1, 0, 0, out _, out _), "invalid range fails closed");
-Check(!FireAimRule.Endpoint(1, 0, 0, 56, 64, .1, 0, 0, .1, 0, 0, out _, out _), "out-of-range target fails closed");
+Check(!FireAimRule.SocketEndpoint(double.NaN, 0, 7, 1, out _, out _), "invalid gun direction fails closed");
+Check(!FireAimRule.SocketEndpoint(1, 0, double.PositiveInfinity, 1, out _, out _), "invalid projected reach fails closed");
+Check(!FireAimRule.SocketEndpoint(0, 0, 7, 1, out _, out _), "zero gun direction fails closed");
 Check(FireStreamRule.Finished(0, 0) && FireStreamRule.Finished(1, -1) &&
     FireStreamRule.Finished(-1, 16) && !FireStreamRule.Finished(10000, int.MaxValue), "cancelled zero-emission stream cannot create invalid visual profile");
 var particles = new List<FlameParticle>();
@@ -91,6 +94,30 @@ AssemblyLoadContext.Default.Resolving += (context, name) =>
     return null;
 };
 var runtime = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(args[0]));
+using (var stream = runtime.GetManifestResourceStream("ByzantineUnits.FireSockets"))
+using (var reader = new StreamReader(stream))
+{
+    string line;
+    int socketsChecked = 0;
+    while ((line = reader.ReadLine()) != null)
+    {
+        if (line.Length == 0 || line[0] == '#') continue;
+        string[] f = line.Split('\t'); int slot = int.Parse(f[0]);
+        int first = slot < 2856 ? 384 : slot < 3112 ? 2856 : 3112;
+        int phase = (slot-first)/8;
+        if (phase != 20 && phase != 21) continue;
+        FireAimRule.Facing((slot-first)%8, out double dx, out double dy);
+        double pitch = FireAimRule.Pitch(first == 2856 ? -1 : first == 3112 ? 1 : 0);
+        double px = (dx-dy)*.0625*56, py = (-(dx+dy)*.03125+pitch/32)*56;
+        double sx = double.Parse(f[4],System.Globalization.CultureInfo.InvariantCulture), sy = double.Parse(f[5],System.Globalization.CultureInfo.InvariantCulture);
+        double cross = Math.Abs(px*sy-py*sx)/Math.Sqrt((px*px+py*py)*(sx*sx+sy*sy));
+        Check(cross < .015 && px*sx+py*sy > 0, "actual embedded held socket direction agrees with fixed combat facing/pitch");
+        Check(FireAimRule.SocketEndpoint(sx,sy,px,py,out double ax,out double ay) && Math.Abs(ax*sy-ay*sx)<1e-9,
+            "all eight held gun facings and three banks preserve exact nozzle angle");
+        socketsChecked++;
+    }
+    Check(socketsChecked == 48, "complete phase 20/21 socket coverage across eight facings and three aim banks");
+}
 var liveRule = runtime.GetType("ByzantineUnits.FireStreamRule",true);
 var width = liveRule.GetMethod("Width",BindingFlags.Public|BindingFlags.Static);
 Check((double)width.Invoke(null,new object[]{0d}) == 2 &&

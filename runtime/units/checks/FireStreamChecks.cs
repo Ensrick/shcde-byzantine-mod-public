@@ -37,9 +37,9 @@ internal static class FireStreamChecks
         report(FireStreamRule.Hits(148, 100, 0, 100, 100, 30, 1, 0, 0, 56, 1010, 1000) &&
             !FireStreamRule.Hits(148, 100, 0, 100, 100, 30, 1, 0, 0, 56, 1030, 1000) &&
             FireStreamRule.Finished(1030, 1000), "Fire stream: stop advances the tail and ends it after 30 ticks");
-        report(FireStreamRule.DamagePerPulse * 40.0 / FireStreamRule.PulseTicks == 500 &&
-            Math.Abs(1800 * 40.0 / FireStreamRule.IgnitionWindowTicks - 500) < 5,
-            "Fire stream: 500 raw HP/s approximates the old burst average, independently of particle frequency");
+        report(FireStreamRule.DamagePerPulse * 40.0 / FireStreamRule.PulseTicks == 20000 &&
+            FireStreamRule.TravelTicks + FireStreamRule.PulseTicks < 40 && FireStreamRule.DamagePerPulse * 2 >= 6000,
+            "Fire stream: observed 6000-HP Slave dies in two direct pulses; maximum-range front plus next pulse below one second");
         report(Enumerable.Range(1, 100).All(global => Enumerable.Range(0, 1000).Count(window =>
             FireStreamRule.IgnitionWindowEnabled(global, window)) == 500),
             "Fire stream: exactly half the original-cadence ignition windows, for every sampled unit identity");
