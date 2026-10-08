@@ -1,5 +1,14 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R64 follow-through correction — 2026-10-08
+
+Author: "The upswing, perfect for the mameluk. The down swing will have to follow through more like the upswing does."
+R63b's shown upswing is approved separately; the descending stroke is not. Preserve the original historical receipts and package. The exact approval and source hashes are in `design_r63/AUTHOR_UPSWING_APPROVAL_2026-10-08.json`.
+
+`design_r64/` contains a bounded complete-pose follow-through adjustment after source contact frame 28. It approaches the existing low-drop pose and returns to the unmodified source at frame 42, where the approved upswing starts. Original keys remain unchanged. No fingers, meshes, weights, gear fitting, material or horse-action edits. Verify complete native geometry checks and the protected source samples before multi-angle review. New downward motion remains pending author review; no game/export/install.
+
+R64 is now ready for native review: 72 geometry samples pass; all 30 rendered upswing frames are pixel-identical to R63b. The actual approved playable scene's 30 upswing samples match the candidate, and the saved/reopened candidate matches all 73 procedural samples. Full GIF, keyposes and playable scene are in `D:/CodexArt/shcde-mameluke-design/design_r64/`; a CRC/embedded-SHA verified package is in `C:/Users/danjo/Downloads/Mameluke_R64_Sabre_Followthrough.zip`. The descending stroke remains pending author review. The old R63 two-overhand is historical, not corrected/accepted by this round.
+
 ## R63 sabre action source — 2026-10-08
 
 Author explicitly directs using the approved Cataphract mace melee for the saber.
