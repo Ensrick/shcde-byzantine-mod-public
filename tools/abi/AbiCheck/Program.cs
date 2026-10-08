@@ -1,0 +1,504 @@
+// AbiCheck: offline binary-compatibility (link) audit of BepInEx plugins against the Script
+// Extender and game assemblies they will load next to.
+//
+// Why it exists (incident 2026-10-08, docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md): the official
+// SE 2.14.0 bundle replaced a 2.12 fork build. SE 2.14 retyped GameUnit.r_ControllableForPlayerId
+// (byte -> UInt16), renamed GameUnit.N0000019A and lacked the fork-only Garrison API types. Mono
+// binds every field and method reference by name AND signature when it JIT-compiles a method, so
+// each plugin method touching those members threw MissingFieldException / TypeLoadException at its
+// first call: units placed from the editor stayed stock, voices and art were never attached.
+//
+// This tool performs the same binding Mono performs, without starting the game:
+//   * every TypeRef, FieldRef (name + field type) and MethodRef (name, arity, return and parameter
+//     types) of every target assembly is resolved against the exact assembly set the game would
+//     load (game Managed folder, BepInEx core, the SE folder or a candidate SE folder, the other
+//     plugins), simple-name binding like Mono for non-strong-named assemblies;
+//   * every unresolved reference is reported with the plugin methods that use it;
+//   * with --baseline-se-dir it also reports SE interop struct fields our plugins use whose
+//     native offset, size or type changed between the two SE builds (links fine, reads other bytes).
+// Exit code 0 = every target links; 2 = at least one ERROR; 1 = usage or I/O failure.
+using System.Security.Cryptography;
+using System.Text.Json;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+var opt = Options.Parse(args);
+if (opt == null) return 1;
+
+var env = new Env(opt);
+var report = new Report
+{
+    Tool = "AbiCheck/1",
+    CheckedAtUtc = DateTime.UtcNow.ToString("o"),
+    GamePath = opt.Game,
+    SeDir = env.SeDir,
+    SeVersion = env.SeVersion,
+    SeSha256 = env.SeSha256,
+    BaselineSeDir = opt.BaselineSeDir,
+};
+
+var targets = env.Targets();
+if (targets.Count == 0) { Console.Error.WriteLine("No target assemblies found."); return 1; }
+
+ModuleDefinition baselineSe = null;
+if (opt.BaselineSeDir != null)
+{
+    var p = Path.Combine(opt.BaselineSeDir, "SHCDESE.dll");
+    if (!File.Exists(p)) { Console.Error.WriteLine("Baseline SE has no SHCDESE.dll: " + p); return 1; }
+    baselineSe = ModuleDefinition.ReadModule(p, new ReaderParameters { InMemory = true });
+    report.BaselineSeVersion = baselineSe.Assembly.Name.Version.ToString();
+}
+
+foreach (var path in targets)
+{
+    var pr = new PluginReport { Path = Env.Rel(opt.Game, path), Sha256 = Env.Sha(path) };
+    report.Plugins.Add(pr);
+    ModuleDefinition module;
+    try
+    {
+        module = ModuleDefinition.ReadModule(path, new ReaderParameters { AssemblyResolver = env.Resolver, InMemory = true });
+    }
+    catch (BadImageFormatException) { pr.Status = "SKIPPED-NATIVE"; continue; }
+    catch (Exception e) { pr.Status = "ERROR"; pr.Errors.Add(new Problem("UNREADABLE", e.GetType().Name + ": " + e.Message, null)); continue; }
+
+    pr.Assembly = module.Assembly.Name.Name + " " + module.Assembly.Name.Version;
+    var uses = UsageIndex.Build(module);
+
+    foreach (var ar in module.AssemblyReferences)
+    {
+        var found = env.Find(ar.Name);
+        var refInfo = new AsmRef { Name = ar.Name, Version = ar.Version.ToString() };
+        if (found == null)
+        {
+            if (Env.IsFrameworkFacade(ar.Name)) { refInfo.Resolved = "(runtime facade)"; }
+            else
+            {
+                refInfo.Resolved = null;
+                pr.Errors.Add(new Problem("MISSING-ASSEMBLY", ar.FullName, null));
+            }
+        }
+        else
+        {
+            refInfo.Resolved = Env.Rel(opt.Game, found.Value.path);
+            refInfo.ResolvedVersion = found.Value.version;
+            if (found.Value.version != ar.Version.ToString()) refInfo.Note = "version differs (simple-name binding)";
+        }
+        pr.References.Add(refInfo);
+    }
+
+    foreach (var tr in module.GetTypeReferences())
+    {
+        if (tr.Scope is ModuleReference) continue;
+        if (pr.Errors.Any(e => e.Kind == "MISSING-ASSEMBLY" && tr.Scope is AssemblyNameReference an && e.Member.StartsWith(an.Name + ","))) continue;
+        TypeDefinition td = null; string why = null;
+        try { td = tr.Resolve(); } catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+        if (td == null)
+            pr.Errors.Add(new Problem("MISSING-TYPE", "[" + tr.Scope?.Name + "]" + tr.FullName + (why != null ? " (" + why + ")" : ""), uses.For(tr)));
+    }
+
+    foreach (var mr in module.GetMemberReferences())
+    {
+        if (mr.DeclaringType is ArrayType) continue; // runtime-provided array accessors
+        var scope = Env.ScopeName(mr.DeclaringType);
+        if (pr.Errors.Any(e => e.Kind == "MISSING-ASSEMBLY" && e.Member.StartsWith(scope + ","))) continue;
+        IMemberDefinition def = null; string why = null;
+        try { def = mr is FieldReference fr ? fr.Resolve() : mr is MethodReference mref ? mref.Resolve() : null; }
+        catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+        if (def != null) { if (mr is FieldReference f2 && baselineSe != null) LayoutDrift(f2, (FieldDefinition)def, baselineSe, pr, uses); continue; }
+        var kind = mr is FieldReference ? "MISSING-FIELD" : "MISSING-METHOD";
+        pr.Errors.Add(new Problem(kind, "[" + scope + "]" + mr.FullName + Hint(mr) + (why != null ? " (" + why + ")" : ""), uses.For(mr)));
+    }
+
+    foreach (var t in module.GetTypes())
+        foreach (var m in t.Methods.Where(m => m.IsPInvokeImpl && m.PInvokeInfo?.Module != null))
+        {
+            var lib = m.PInvokeInfo.Module.Name;
+            if (!env.NativeExists(lib, path)) pr.Warnings.Add(new Problem("PINVOKE-LIBRARY-NOT-FOUND", lib + " for " + m.FullName, null));
+        }
+
+    pr.Status = pr.Errors.Count > 0 ? "BROKEN" : pr.Warnings.Count > 0 ? "OK-WITH-WARNINGS" : "OK";
+    module.Dispose();
+}
+
+report.Summary = new Summary
+{
+    Targets = report.Plugins.Count(p => p.Status != "SKIPPED-NATIVE"),
+    Broken = report.Plugins.Count(p => p.Status is "BROKEN" or "ERROR"),
+    Errors = report.Plugins.Sum(p => p.Errors.Count),
+    Warnings = report.Plugins.Sum(p => p.Warnings.Count),
+};
+
+Console.WriteLine($"AbiCheck: SE {report.SeVersion} ({report.SeSha256[..12]}) from {Env.Rel(opt.Game, env.SeDir)}" + (baselineSe != null ? $"; baseline SE {report.BaselineSeVersion}" : ""));
+foreach (var p in report.Plugins.Where(p => p.Status != "SKIPPED-NATIVE"))
+{
+    Console.WriteLine($"{p.Status,-17} {p.Path}  [{p.Assembly}]  errors={p.Errors.Count} warnings={p.Warnings.Count}");
+    if (!opt.Quiet)
+    {
+        foreach (var e in p.Errors) PrintProblem("  ERROR", e);
+        foreach (var w in p.Warnings) PrintProblem("  WARN ", w);
+    }
+}
+Console.WriteLine(report.Summary.Broken == 0
+    ? $"PASS: {report.Summary.Targets} assemblies link against SE {report.SeVersion}; {report.Summary.Warnings} warnings."
+    : $"FAIL: {report.Summary.Broken} of {report.Summary.Targets} assemblies have {report.Summary.Errors} unresolved references against SE {report.SeVersion}.");
+
+if (opt.Json != null)
+{
+    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(opt.Json)));
+    File.WriteAllText(opt.Json, JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+}
+return report.Summary.Broken == 0 ? 0 : 2;
+
+static void PrintProblem(string label, Problem p)
+{
+    Console.WriteLine($"{label} {p.Kind}: {p.Member}");
+    if (p.UsedBy != null)
+        foreach (var u in p.UsedBy.Take(6)) Console.WriteLine($"           used by {u}");
+    if (p.UsedBy != null && p.UsedBy.Count > 6) Console.WriteLine($"           ... and {p.UsedBy.Count - 6} more methods");
+}
+
+// When a member does not resolve, say what the target type has under that name instead.
+static string Hint(MemberReference mr)
+{
+    try
+    {
+        var t = mr.DeclaringType.Resolve();
+        if (t == null) return " [declaring type missing]";
+        if (mr is FieldReference)
+        {
+            var f = t.Fields.FirstOrDefault(x => x.Name == mr.Name);
+            return f != null ? $" [now: {f.FieldType.FullName} {f.Name}]" : " [no field with this name]";
+        }
+        var ms = t.Methods.Where(x => x.Name == mr.Name).Select(x => x.FullName).ToList();
+        return ms.Count > 0 ? " [now: " + string.Join(" | ", ms) + "]" : " [no method with this name]";
+    }
+    catch { return ""; }
+}
+
+// A field our plugin reads that still links can still move: report offset/size/type changes of SE
+// interop struct fields between the baseline SE and the current SE.
+static void LayoutDrift(FieldReference used, FieldDefinition now, ModuleDefinition baselineSe, PluginReport pr, UsageIndex uses)
+{
+    var nowType = now.DeclaringType;
+    if (nowType.Module.Assembly.Name.Name != "SHCDESE" || !nowType.IsValueType || nowType.IsEnum) return;
+    var oldType = baselineSe.GetType(nowType.FullName.Replace('/', '+')) ?? baselineSe.GetTypes().FirstOrDefault(t => t.FullName == nowType.FullName);
+    if (oldType == null) return;
+    var nowLayout = Layout.Of(nowType); var oldLayout = Layout.Of(oldType);
+    if (nowLayout == null || oldLayout == null) return;
+    if (!nowLayout.TryGetValue(now.Name, out var n)) return;
+    if (!oldLayout.TryGetValue(now.Name, out var o))
+    {
+        pr.Warnings.Add(new Problem("LAYOUT-NEW-FIELD", $"{nowType.FullName}::{now.Name} not present in baseline SE (now +0x{n.Offset:X} {n.Type})", uses.For(used)));
+        return;
+    }
+    if (o.Offset != n.Offset || o.Size != n.Size || o.Type != n.Type)
+        pr.Warnings.Add(new Problem("LAYOUT-DRIFT", $"{nowType.FullName}::{now.Name} was +0x{o.Offset:X} {o.Type} ({o.Size} B), now +0x{n.Offset:X} {n.Type} ({n.Size} B)", uses.For(used)));
+}
+
+sealed class Options
+{
+    public string Game, SeDir, BaselineSeDir, Json;
+    public List<string> Plugins = new(), Only = new();
+    public bool Quiet;
+
+    public static Options Parse(string[] a)
+    {
+        var o = new Options();
+        for (int i = 0; i < a.Length; i++)
+        {
+            string Next() => i + 1 < a.Length ? a[++i] : throw new ArgumentException("missing value for " + a[i]);
+            switch (a[i])
+            {
+                case "--game": o.Game = Path.GetFullPath(Next()); break;
+                case "--se-dir": o.SeDir = Path.GetFullPath(Next()); break;
+                case "--baseline-se-dir": o.BaselineSeDir = Path.GetFullPath(Next()); break;
+                case "--plugin": o.Plugins.Add(Path.GetFullPath(Next())); break;
+                case "--only": o.Only.Add(Next()); break;
+                case "--json": o.Json = Next(); break;
+                case "--quiet": o.Quiet = true; break;
+                default: Usage("unknown argument " + a[i]); return null;
+            }
+        }
+        if (o.Game == null || !Directory.Exists(o.Game)) { Usage("--game <Stronghold Crusader Definitive Edition folder> is required"); return null; }
+        return o;
+    }
+
+    static void Usage(string why)
+    {
+        Console.Error.WriteLine("AbiCheck: " + why);
+        Console.Error.WriteLine("usage: AbiCheck --game <dir> [--se-dir <candidate SE plugin folder>] [--baseline-se-dir <old SE plugin folder>]");
+        Console.Error.WriteLine("                [--plugin <dll or folder>]... [--only <substring>]... [--json <report.json>] [--quiet]");
+        Console.Error.WriteLine("Default targets: every managed DLL under BepInEx/plugins except the SE folder.");
+    }
+}
+
+sealed class Env
+{
+    public readonly Options Opt;
+    public readonly string SeDir, SeVersion, SeSha256;
+    public readonly Resolver Resolver;
+    readonly Dictionary<string, (string path, string version)> index = new(StringComparer.OrdinalIgnoreCase);
+    readonly string installedSeDir, managedDir, pluginsDir;
+
+    public Env(Options o)
+    {
+        Opt = o;
+        managedDir = Path.Combine(o.Game, "Stronghold Crusader Definitive Edition_Data", "Managed");
+        pluginsDir = Path.Combine(o.Game, "BepInEx", "plugins");
+        installedSeDir = Path.Combine(pluginsDir, "000shcdese");
+        SeDir = o.SeDir ?? installedSeDir;
+        var se = Path.Combine(SeDir, "SHCDESE.dll");
+        if (!File.Exists(se)) throw new FileNotFoundException("SHCDESE.dll not found in SE folder", se);
+        SeSha256 = Sha(se);
+        // Precedence mirrors what the running game sees first: the runtime's class libraries, then
+        // BepInEx core, then the SE bundle (candidate replaces installed), then the other plugins.
+        Add(managedDir, false);
+        Add(Path.Combine(o.Game, "BepInEx", "core"), false);
+        Add(SeDir, true);
+        foreach (var dir in Directory.GetDirectories(pluginsDir))
+            if (!SameDir(dir, installedSeDir)) Add(dir, true);
+        foreach (var f in Directory.GetFiles(pluginsDir, "*.dll")) AddFile(f);
+        Add(Path.Combine(o.Game, "BepInEx", "patchers"), true);
+        SeVersion = index.TryGetValue("SHCDESE", out var v) ? v.version : "?";
+        Resolver = new Resolver(this);
+    }
+
+    static bool SameDir(string a, string b) => string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+
+    void Add(string dir, bool recursive)
+    {
+        if (!Directory.Exists(dir)) return;
+        foreach (var f in Directory.GetFiles(dir, "*.dll", recursive ? SearchOption.AllDirectories : SearchOption.TopDirectoryOnly))
+        {
+            if (f.Contains(Path.DirectorySeparatorChar + "ARM64" + Path.DirectorySeparatorChar)) continue;
+            AddFile(f);
+        }
+    }
+
+    void AddFile(string f)
+    {
+        var name = Path.GetFileNameWithoutExtension(f);
+        if (index.ContainsKey(name)) return;
+        try
+        {
+            using var m = ModuleDefinition.ReadModule(f, new ReaderParameters { InMemory = true });
+            index[m.Assembly.Name.Name] = (f, m.Assembly.Name.Version.ToString());
+        }
+        catch { /* native or unreadable: not a managed binding target */ }
+    }
+
+    public (string path, string version)? Find(string simpleName) => index.TryGetValue(simpleName, out var v) ? v : null;
+
+    public List<string> Targets()
+    {
+        var list = new List<string>();
+        IEnumerable<string> From(string p) => File.Exists(p) ? new[] { p } : Directory.Exists(p) ? Directory.GetFiles(p, "*.dll", SearchOption.AllDirectories) : Array.Empty<string>();
+        if (Opt.Plugins.Count > 0) list.AddRange(Opt.Plugins.SelectMany(From));
+        else
+        {
+            foreach (var dir in Directory.GetDirectories(pluginsDir))
+                if (!SameDir(dir, installedSeDir)) list.AddRange(Directory.GetFiles(dir, "*.dll", SearchOption.AllDirectories));
+            list.AddRange(Directory.GetFiles(pluginsDir, "*.dll"));
+        }
+        list = list.Where(p => !p.Contains(Path.DirectorySeparatorChar + "ARM64" + Path.DirectorySeparatorChar)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (Opt.Only.Count > 0) list = list.Where(p => Opt.Only.Any(s => p.Contains(s, StringComparison.OrdinalIgnoreCase))).ToList();
+        // Only assemblies that are plugins or that plugins ship: skip copies of SE-bundled libraries.
+        return list.OrderBy(p => p, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    public bool NativeExists(string lib, string pluginPath)
+    {
+        var name = lib.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) ? lib : lib + ".dll";
+        var dirs = new[] { Path.GetDirectoryName(pluginPath), Opt.Game, SeDir, Path.Combine(SeDir, "x86_64"), Environment.SystemDirectory,
+                           Path.Combine(Opt.Game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64"), Path.Combine(Opt.Game, "MonoBleedingEdge", "EmbedRuntime") };
+        if (lib is "__Internal" or "kernel32" or "user32" or "ntdll" or "msvcrt") return true;
+        return dirs.Any(d => d != null && File.Exists(Path.Combine(d, name)));
+    }
+
+    public static bool IsFrameworkFacade(string name) => name is "netstandard" or "mscorlib" || name.StartsWith("System.");
+
+    public static string ScopeName(TypeReference t)
+    {
+        while (t is TypeSpecification ts) t = ts.ElementType;
+        while (t.DeclaringType != null && t.Scope == null) t = t.DeclaringType;
+        return t.Scope is AssemblyNameReference a ? a.Name : t.Scope?.Name;
+    }
+
+    public static string Rel(string root, string p)
+    {
+        try { var r = Path.GetRelativePath(root, p); return r.StartsWith("..") ? p : r.Replace('\\', '/'); } catch { return p; }
+    }
+
+    public static string Sha(string p) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)));
+}
+
+sealed class Resolver : IAssemblyResolver
+{
+    readonly Env env;
+    readonly Dictionary<string, AssemblyDefinition> cache = new(StringComparer.OrdinalIgnoreCase);
+    public Resolver(Env e) { env = e; }
+    public AssemblyDefinition Resolve(AssemblyNameReference name) => Resolve(name, new ReaderParameters());
+    public AssemblyDefinition Resolve(AssemblyNameReference name, ReaderParameters parameters)
+    {
+        if (cache.TryGetValue(name.Name, out var a)) return a;
+        var found = env.Find(name.Name);
+        if (found == null) throw new AssemblyResolutionException(name);
+        a = AssemblyDefinition.ReadAssembly(found.Value.path, new ReaderParameters { AssemblyResolver = this, InMemory = true });
+        cache[name.Name] = a;
+        return a;
+    }
+    public void Dispose() { foreach (var a in cache.Values) a.Dispose(); cache.Clear(); }
+}
+
+// Which plugin methods use a given reference (for actionable reports).
+sealed class UsageIndex
+{
+    readonly Dictionary<string, SortedSet<string>> map = new();
+    public static UsageIndex Build(ModuleDefinition module)
+    {
+        var u = new UsageIndex();
+        foreach (var t in module.GetTypes())
+            foreach (var m in t.Methods)
+            {
+                var name = t.FullName + "::" + m.Name;
+                if (m.HasBody)
+                {
+                    foreach (var i in m.Body.Instructions)
+                        if (i.Operand is MemberReference r) u.Add(Key(r), name);
+                    foreach (var v in m.Body.Variables) u.Add(Key(v.VariableType), name + " (local)");
+                }
+                foreach (var p in m.Parameters) u.Add(Key(p.ParameterType), name + " (parameter)");
+                u.Add(Key(m.ReturnType), name + " (return)");
+            }
+        foreach (var t in module.GetTypes())
+        {
+            foreach (var f in t.Fields) u.Add(Key(f.FieldType), t.FullName + "::" + f.Name + " (field)");
+            if (t.BaseType != null) u.Add(Key(t.BaseType), t.FullName + " (base type)");
+        }
+        return u;
+    }
+    static string Key(MemberReference r)
+    {
+        while (true)
+        {
+            if (r is MethodSpecification ms) { r = ms.ElementMethod; continue; }
+            if (r is TypeSpecification ts) { r = ts.ElementType; continue; }
+            break;
+        }
+        if (r is MethodReference mr && mr.DeclaringType is GenericInstanceType git)
+            return mr.Name + "@" + git.ElementType.FullName;
+        if (r is FieldReference fr && fr.DeclaringType is GenericInstanceType gft)
+            return fr.Name + "@" + gft.ElementType.FullName;
+        return r.FullName;
+    }
+    void Add(string key, string user) { if (!map.TryGetValue(key, out var s)) map[key] = s = new SortedSet<string>(); s.Add(user); }
+    public List<string> For(MemberReference r) => map.TryGetValue(Key(r), out var s) ? s.ToList() : new List<string>();
+}
+
+// Native layout of a sequential/explicit value type, as the runtime lays it out.
+static class Layout
+{
+    public sealed record F(int Offset, int Size, string Type);
+
+    public static Dictionary<string, F> Of(TypeDefinition t)
+    {
+        try
+        {
+            var result = new Dictionary<string, F>();
+            int offset = 0;
+            int pack = t.PackingSize > 0 ? t.PackingSize : 8;
+            foreach (var f in t.Fields.Where(f => !f.IsStatic))
+            {
+                var (size, align) = SizeAlign(f.FieldType);
+                if (t.IsExplicitLayout) offset = f.Offset;
+                else
+                {
+                    int a = Math.Min(pack, align);
+                    if (a > 1 && offset % a != 0) offset += a - offset % a;
+                }
+                result[f.Name] = new F(offset, size, f.FieldType.FullName);
+                if (!t.IsExplicitLayout) offset += size;
+            }
+            return result;
+        }
+        catch { return null; }
+    }
+
+    static (int size, int align) SizeAlign(TypeReference t)
+    {
+        if (t.IsPointer || t.IsFunctionPointer || t.IsByReference) return (8, 8);
+        switch (t.MetadataType)
+        {
+            case MetadataType.Boolean: case MetadataType.Byte: case MetadataType.SByte: return (1, 1);
+            case MetadataType.Char: case MetadataType.Int16: case MetadataType.UInt16: return (2, 2);
+            case MetadataType.Int32: case MetadataType.UInt32: case MetadataType.Single: return (4, 4);
+            case MetadataType.Int64: case MetadataType.UInt64: case MetadataType.Double: return (8, 8);
+            case MetadataType.IntPtr: case MetadataType.UIntPtr: return (8, 8);
+        }
+        var d = t.Resolve() ?? throw new InvalidOperationException("unresolved " + t.FullName);
+        if (d.IsEnum) return SizeAlign(d.Fields.Single(f => f.Name == "value__").FieldType);
+        if (!d.IsValueType) return (8, 8); // object reference
+        if (d.ClassSize > 0 && !d.Fields.Any(f => !f.IsStatic && f.Name != "FixedElementField")) return (d.ClassSize, 1);
+        if (d.ClassSize > 0) return (d.ClassSize, FirstAlign(d));
+        var inner = Of(d) ?? throw new InvalidOperationException("layout " + d.FullName);
+        int size = inner.Count == 0 ? 1 : inner.Values.Max(v => v.Offset + v.Size);
+        return (size, d.PackingSize > 0 ? Math.Min(d.PackingSize, FirstAlign(d)) : FirstAlign(d));
+    }
+
+    static int FirstAlign(TypeDefinition d)
+    {
+        var f = d.Fields.FirstOrDefault(x => !x.IsStatic);
+        return f == null ? 1 : SizeAlign(f.FieldType).align;
+    }
+}
+
+sealed class Report
+{
+    public string Tool { get; set; }
+    public string CheckedAtUtc { get; set; }
+    public string GamePath { get; set; }
+    public string SeDir { get; set; }
+    public string SeVersion { get; set; }
+    public string SeSha256 { get; set; }
+    public string BaselineSeDir { get; set; }
+    public string BaselineSeVersion { get; set; }
+    public Summary Summary { get; set; }
+    public List<PluginReport> Plugins { get; set; } = new();
+}
+
+sealed class Summary
+{
+    public int Targets { get; set; }
+    public int Broken { get; set; }
+    public int Errors { get; set; }
+    public int Warnings { get; set; }
+}
+
+sealed class PluginReport
+{
+    public string Path { get; set; }
+    public string Sha256 { get; set; }
+    public string Assembly { get; set; }
+    public string Status { get; set; }
+    public List<AsmRef> References { get; set; } = new();
+    public List<Problem> Errors { get; set; } = new();
+    public List<Problem> Warnings { get; set; } = new();
+}
+
+sealed class AsmRef
+{
+    public string Name { get; set; }
+    public string Version { get; set; }
+    public string Resolved { get; set; }
+    public string ResolvedVersion { get; set; }
+    public string Note { get; set; }
+}
+
+sealed class Problem
+{
+    public Problem() { }
+    public Problem(string kind, string member, List<string> usedBy) { Kind = kind; Member = member; UsedBy = usedBy; }
+    public string Kind { get; set; }
+    public string Member { get; set; }
+    public List<string> UsedBy { get; set; }
+}
