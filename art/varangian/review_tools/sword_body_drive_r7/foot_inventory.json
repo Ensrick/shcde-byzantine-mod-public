@@ -1,0 +1,560 @@
+[
+  {
+    "name": "Male_Peasant_Arms",
+    "hidden": false,
+    "vertices": 2032,
+    "bounds": [
+      [
+        -0.31868842244148254,
+        0.10610711574554443
+      ],
+      [
+        -0.3632853031158447,
+        0.0028896331787109375
+      ],
+      [
+        0.8317536115646362,
+        1.1304415464401245
+      ]
+    ],
+    "groups": [
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ball_leaf_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ball_leaf_r"
+    ],
+    "modifiers": [
+      [
+        "Varangian_Armour_Shown_Only",
+        "MASK"
+      ],
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Cape collision | review only",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "CC0_Eyebrows",
+    "hidden": false,
+    "vertices": 646,
+    "bounds": [
+      [
+        -0.07885155826807022,
+        0.04502661153674126
+      ],
+      [
+        -0.14448662102222443,
+        -0.09973026812076569
+      ],
+      [
+        1.44204843044281,
+        1.4711740016937256
+      ]
+    ],
+    "groups": [
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ball_leaf_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ball_leaf_r"
+    ],
+    "modifiers": [
+      [
+        "Varangian_Armour_Shown_Only",
+        "MASK"
+      ],
+      [
+        "Armature",
+        "ARMATURE"
+      ]
+    ]
+  },
+  {
+    "name": "CC0_Eyes",
+    "hidden": false,
+    "vertices": 556,
+    "bounds": [
+      [
+        -0.0643368735909462,
+        0.03268562629818916
+      ],
+      [
+        -0.13437455892562866,
+        -0.0976053848862648
+      ],
+      [
+        1.4305572509765625,
+        1.4592591524124146
+      ]
+    ],
+    "groups": [
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ball_leaf_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ball_leaf_r"
+    ],
+    "modifiers": [
+      [
+        "Varangian_Armour_Shown_Only",
+        "MASK"
+      ],
+      [
+        "Armature",
+        "ARMATURE"
+      ]
+    ]
+  },
+  {
+    "name": "CC0_Head_Only",
+    "hidden": false,
+    "vertices": 1571,
+    "bounds": [
+      [
+        -0.2357032150030136,
+        0.23452745378017426
+      ],
+      [
+        -0.16703912615776062,
+        0.07385541498661041
+      ],
+      [
+        1.274128794670105,
+        1.5382353067398071
+      ]
+    ],
+    "groups": [
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "ball_leaf_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r",
+      "ball_leaf_r"
+    ],
+    "modifiers": [
+      [
+        "Varangian_Armour_Shown_Only",
+        "MASK"
+      ],
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Core_sword_shield_Weapon",
+    "hidden": false,
+    "vertices": 16771,
+    "bounds": [
+      [
+        -0.29675716161727905,
+        -0.2173977792263031
+      ],
+      [
+        -0.86420738697052,
+        -0.03170820325613022
+      ],
+      [
+        0.8166108131408691,
+        1.354201316833496
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Core_sword_shield_Shield",
+    "hidden": false,
+    "vertices": 851,
+    "bounds": [
+      [
+        -0.16325050592422485,
+        0.5810515880584717
+      ],
+      [
+        -0.5593234300613403,
+        -0.17305174469947815
+      ],
+      [
+        0.6550887227058411,
+        1.4650201797485352
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Cape collision | review only",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Armour_Torso",
+    "hidden": false,
+    "vertices": 4304,
+    "bounds": [
+      [
+        -0.29576629400253296,
+        0.3256042003631592
+      ],
+      [
+        -0.3698798716068268,
+        0.33320754766464233
+      ],
+      [
+        0.11623277515172958,
+        1.3523855209350586
+      ]
+    ],
+    "groups": [
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "thigh_r",
+      "calf_r",
+      "foot_r"
+    ],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Cape collision | review only",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Armour_BG",
+    "hidden": false,
+    "vertices": 5455,
+    "bounds": [
+      [
+        -0.3111042082309723,
+        0.2736867368221283
+      ],
+      [
+        -0.3782899081707001,
+        0.40052127838134766
+      ],
+      [
+        -0.009670516476035118,
+        1.2149804830551147
+      ]
+    ],
+    "groups": [
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "calf_r",
+      "foot_r",
+      "ball_r"
+    ],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Cape collision | review only",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Helmet_Steel",
+    "hidden": false,
+    "vertices": 27049,
+    "bounds": [
+      [
+        -0.12302355468273163,
+        0.07631239295005798
+      ],
+      [
+        -0.17152106761932373,
+        0.06534004211425781
+      ],
+      [
+        1.388046383857727,
+        1.5854461193084717
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Helmet_Silver",
+    "hidden": false,
+    "vertices": 97607,
+    "bounds": [
+      [
+        -0.12223142385482788,
+        0.075882688164711
+      ],
+      [
+        -0.16516920924186707,
+        0.06461036205291748
+      ],
+      [
+        1.4345529079437256,
+        1.5852165222167969
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Helmet_Mail",
+    "hidden": false,
+    "vertices": 175248,
+    "bounds": [
+      [
+        -0.130411759018898,
+        0.08355070650577545
+      ],
+      [
+        -0.2056891769170761,
+        0.06879283487796783
+      ],
+      [
+        1.2358335256576538,
+        1.462647557258606
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Helmet_Gold",
+    "hidden": false,
+    "vertices": 61918,
+    "bounds": [
+      [
+        -0.11632600426673889,
+        0.06881077587604523
+      ],
+      [
+        -0.17126359045505524,
+        0.056036576628685
+      ],
+      [
+        1.3846983909606934,
+        1.5683854818344116
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Helmet_Coif",
+    "hidden": false,
+    "vertices": 18596,
+    "bounds": [
+      [
+        -0.11745470762252808,
+        0.07033180445432663
+      ],
+      [
+        -0.19175294041633606,
+        0.05492110550403595
+      ],
+      [
+        1.2461822032928467,
+        1.4448776245117188
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ],
+      [
+        "Sword overhead cloth contact",
+        "COLLISION"
+      ]
+    ]
+  },
+  {
+    "name": "Varangian_Armour_Throat",
+    "hidden": false,
+    "vertices": 66,
+    "bounds": [
+      [
+        -0.07346741110086441,
+        0.026143545284867287
+      ],
+      [
+        -0.11687589436769485,
+        -0.06295852363109589
+      ],
+      [
+        1.1882058382034302,
+        1.3107573986053467
+      ]
+    ],
+    "groups": [],
+    "modifiers": [
+      [
+        "Armature",
+        "ARMATURE"
+      ]
+    ]
+  },
+  {
+    "name": "Chest clasp disk",
+    "hidden": false,
+    "vertices": 114,
+    "bounds": [
+      [
+        -0.0943102017045021,
+        -0.04091029614210129
+      ],
+      [
+        -0.169130340218544,
+        -0.13235928118228912
+      ],
+      [
+        1.1506121158599854,
+        1.2038381099700928
+      ]
+    ],
+    "groups": [],
+    "modifiers": []
+  },
+  {
+    "name": "Chest clasp inset",
+    "hidden": false,
+    "vertices": 114,
+    "bounds": [
+      [
+        -0.0864260196685791,
+        -0.058805376291275024
+      ],
+      [
+        -0.1708429902791977,
+        -0.1524524837732315
+      ],
+      [
+        1.1584526300430298,
+        1.1859833002090454
+      ]
+    ],
+    "groups": [],
+    "modifiers": []
+  },
+  {
+    "name": "Chest clasp boss",
+    "hidden": false,
+    "vertices": 114,
+    "bounds": [
+      [
+        -0.08008655160665512,
+        -0.06899521499872208
+      ],
+      [
+        -0.1698966920375824,
+        -0.16178566217422485
+      ],
+      [
+        1.1647109985351562,
+        1.1758732795715332
+      ]
+    ],
+    "groups": [],
+    "modifiers": []
+  },
+  {
+    "name": "Varangian_Core_sword_shield_Shield__ReviewPaint",
+    "hidden": false,
+    "vertices": 256,
+    "bounds": [
+      [
+        -0.1263377070426941,
+        0.5557587146759033
+      ],
+      [
+        -0.5445039868354797,
+        -0.2123238444328308
+      ],
+      [
+        0.6837600469589233,
+        1.4333522319793701
+      ]
+    ],
+    "groups": [],
+    "modifiers": []
+  }
+]

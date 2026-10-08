@@ -1,0 +1,29 @@
+{
+  "source": "art/shared_humanoid/assets/UAL2_Standard.glb",
+  "source_sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+  "actions": [
+    "Sword_Regular_A",
+    "Sword_Regular_A_Rec"
+  ],
+  "reviewer": "Sol (ChatGPT Codex)",
+  "coverage": "All four original source sheets opened:20cut/recovery time samples, side and quarter cameras. Observe the passing step, trunk turn and recovery.",
+  "images": [
+    {
+      "path": "art/reference_workflow/cases/icon-bearer-stepping-cut-r76/ual2-original/all_source_frames_1.png",
+      "sha256": "2aec0852812a0d75bf0092d1e054377c3e5c54144ce8ce21c4d3b2c92baf1dce"
+    },
+    {
+      "path": "art/reference_workflow/cases/icon-bearer-stepping-cut-r76/ual2-original/all_source_frames_2.png",
+      "sha256": "f08d206bab7a7224fa98c6030ac1d19e02119f87afe4de95e7ea1ff63b794f75"
+    },
+    {
+      "path": "art/reference_workflow/cases/icon-bearer-stepping-cut-r76/ual2-original/all_source_frames_3.png",
+      "sha256": "68b34ced0df3ec8f949f2d90df7b1a072dddb82b710a875d686375f0c1a6bb65"
+    },
+    {
+      "path": "art/reference_workflow/cases/icon-bearer-stepping-cut-r76/ual2-original/all_source_frames_4.png",
+      "sha256": "591c1c801559513859f348918c6ed36382d9bfc002d96751b46550bbe7d7f5a7"
+    }
+  ],
+  "limitations": "Original human-authored source is unarmed in the diagnostic render and lacks the Varangian shield. Original images are not new equipped correction evidence or approval."
+}

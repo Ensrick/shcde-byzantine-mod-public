@@ -1,0 +1,1995 @@
+{
+  "candidate_sha256": "f51f0acc1f0d2056d8bbe8658f958769a835fdfb226f5dd95a3a177d50ed1520",
+  "sample_count": 91,
+  "protected_mesh_changes": [],
+  "finger_matrix_max_error": 1.3113021850585938e-06,
+  "rigid_mount_matrix_max_error": 1.6927719116210938e-05,
+  "actual_surface_coverage": {
+    "Varangian_Armour_Torso": {
+      "vertices": 4304,
+      "triangles": 6897
+    },
+    "Varangian_Armour_BG": {
+      "vertices": 5455,
+      "triangles": 6235
+    },
+    "Male_Peasant_Arms": {
+      "vertices": 2032,
+      "triangles": 2840
+    },
+    "CC0_Head_Only": {
+      "vertices": 1571,
+      "triangles": 2786
+    },
+    "Varangian_Helmet_Steel": {
+      "vertices": 27049,
+      "triangles": 52992
+    },
+    "Varangian_Helmet_Silver": {
+      "vertices": 97607,
+      "triangles": 194848
+    },
+    "Varangian_Helmet_Gold": {
+      "vertices": 61918,
+      "triangles": 121872
+    },
+    "Varangian_Helmet_Mail": {
+      "vertices": 175248,
+      "triangles": 350496
+    },
+    "Varangian_Helmet_Coif": {
+      "vertices": 18596,
+      "triangles": 36608
+    },
+    "Varangian_Armour_Torso | weighted lower body": {
+      "vertices": 4304,
+      "triangles": 1782
+    },
+    "Varangian_Armour_BG | weighted lower body": {
+      "vertices": 5455,
+      "triangles": 3832
+    },
+    "Varangian_Core_sword_shield_Weapon": {
+      "vertices": 16771,
+      "triangles": 21500
+    },
+    "Varangian_Core_sword_shield_Shield": {
+      "vertices": 851,
+      "triangles": 1672
+    }
+  },
+  "largest_half_frame_bone_rotation_deg": 36.53127019090778,
+  "largest_half_frame_movement_neighborhood": [
+    45.5,
+    46.0
+  ],
+  "contacts": [
+    {
+      "frame": 25.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.0880964229122692,
+            0.12082518676382788
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 26.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809634610275405,
+            0.12082508534766136
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 27.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809650467716336,
+            0.12082530428091813
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 28.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809647098012525,
+            0.12082532930183651
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 29.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809644372515855,
+            0.12082531719785498
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 30.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809650572503366,
+            0.1208253656739926
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 31.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809652416858148,
+            0.12082539301332126
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 32.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809646371213496,
+            0.12082528967785267
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 33.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.0880965416778178,
+            0.12082545750761614
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 34.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809659337959909,
+            0.12082525210129673
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 35.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809657060521593,
+            0.12082526703557037
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 36.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.088096440256344,
+            0.12082547418820781
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 37.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809655621378493,
+            0.12082526992607472
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 38.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809656480321892,
+            0.1208253165552073
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 39.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809661766125586,
+            0.1208253857870676
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 40.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809660510747495,
+            0.12082533159015128
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 41.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809656810684717,
+            0.1208252723348283
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 42.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809601739030895,
+            0.12082470097713356
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 43.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809641349691288,
+            0.120825364108304
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 44.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809638244274805,
+            0.12082531713763617
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 45.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809590275362006,
+            0.12082468580379528
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 46.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 13,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Varangian_Armour_BG": {
+          "nearest_bones": {
+            "hand_r": 9
+          },
+          "distance_to_right_hand_m": [
+            0.06795435453618497,
+            0.0745324345541785
+          ]
+        },
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809620635881922,
+            0.12082506807235398
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 47.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 13,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Varangian_Armour_BG": {
+          "nearest_bones": {
+            "hand_r": 9
+          },
+          "distance_to_right_hand_m": [
+            0.06795461985822199,
+            0.07453256819770032
+          ]
+        },
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.0880963276023877,
+            0.12082484634601072
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 48.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 8,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Varangian_Armour_BG": {
+          "nearest_bones": {
+            "hand_r": 6
+          },
+          "distance_to_right_hand_m": [
+            0.06953115060583522,
+            0.0745327059410648
+          ]
+        },
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809654960652744,
+            0.12082495860367932
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 49.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 8,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Varangian_Armour_BG": {
+          "nearest_bones": {
+            "hand_r": 6
+          },
+          "distance_to_right_hand_m": [
+            0.06953112318932832,
+            0.07453275045622952
+          ]
+        },
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809658231244717,
+            0.12082496979500272
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 50.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809643660460353,
+            0.12082509842269629
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 51.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.0880963736881145,
+            0.1208250483205398
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 52.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.088096498069902,
+            0.12082500110887331
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 53.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809630051255854,
+            0.12082494028769415
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 54.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809633288820705,
+            0.12082511142998352
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 55.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809622502439309,
+            0.1208248746489615
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 56.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809626805430713,
+            0.12082481780217706
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 57.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809651442287296,
+            0.12082527944065109
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 58.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809651128442422,
+            0.12082528850358548
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 59.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809599525585902,
+            0.12082451700757059
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 60.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809638772856411,
+            0.12082512449748826
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 61.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809622684139563,
+            0.12082488520234728
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 62.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809647833070575,
+            0.12082521916158181
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 63.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809647833070575,
+            0.12082523782942867
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 64.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809648369910685,
+            0.12082522241340052
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 65.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809653251024638,
+            0.12082524746444526
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 66.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809653779605343,
+            0.12082526288047021
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 67.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809653779605343,
+            0.12082526288047021
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 68.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809653251024638,
+            0.12082524746444526
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 69.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809653779605343,
+            0.12082526288047021
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    },
+    {
+      "frame": 70.0,
+      "weapon": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 0,
+        "Male_Peasant_Arms": 495,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_locations": {
+        "Male_Peasant_Arms": {
+          "nearest_bones": {
+            "hand_r": 305
+          },
+          "distance_to_right_hand_m": [
+            0.08809653251024638,
+            0.12082524746444526
+          ]
+        }
+      },
+      "shield": {
+        "Varangian_Armour_Torso": 0,
+        "Varangian_Armour_BG": 104,
+        "Male_Peasant_Arms": 0,
+        "CC0_Head_Only": 0,
+        "Varangian_Helmet_Steel": 0,
+        "Varangian_Helmet_Silver": 0,
+        "Varangian_Helmet_Gold": 0,
+        "Varangian_Helmet_Mail": 0,
+        "Varangian_Helmet_Coif": 0,
+        "Varangian_Armour_Torso | weighted lower body": 0,
+        "Varangian_Armour_BG | weighted lower body": 0
+      },
+      "weapon_shield": 0
+    }
+  ],
+  "limitations": [
+    "Surface intersections only, no containment proof or continuous collision certificate.",
+    "Native source has no anatomical control constraints; visual joint review remains necessary.",
+    "Cloak contacts excluded from this weapon/armor surface audit; separate native simulation and visual review."
+  ]
+}

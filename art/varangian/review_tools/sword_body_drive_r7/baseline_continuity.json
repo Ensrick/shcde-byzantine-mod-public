@@ -1,0 +1,23 @@
+{
+  "followthrough_recovery_frames": [
+    77,
+    125
+  ],
+  "near_stop_threshold_m_s": 0.5,
+  "minimum_pause_native_frames": 3,
+  "restart_threshold_m_s": 2.5,
+  "stop_then_restart_windows": [
+    {
+      "near_stop_frames": [
+        80.5,
+        88.25
+      ],
+      "later_peak_tip_speed_m_s": 13.214981760583631
+    }
+  ],
+  "largest_quarter_frame_speed_change_m_s": 4.616485662199617,
+  "limits": "Catches sustained tip near-stops followed by fast recovery; does not prove smooth full-body motion. Inspect full rendered action and bone motion separately.",
+  "candidate_sha256": "14d20a73dd4526ac5c03fc3a7711973d5ebd3a17269124ea25718fe449fb4855",
+  "state": "RED: rejected saved R3 reproduces stop then restart",
+  "source_commit": "e51f6cfd"
+}

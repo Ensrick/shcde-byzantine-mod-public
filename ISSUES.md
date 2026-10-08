@@ -132,7 +132,7 @@ Authority: [APPROVALS.md](art/varangian/APPROVALS.md), [CHECKLIST_SWORD_SHIELD.m
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
-| U-VAR-01 - Sword/shield complete action set | open | Overhead R4 remains approved. Horizontal R5 rejected for pace: "It looks slow"; R6 proposes twice R5 speed on the complete smooth R4 path with fresh cloth (art/varangian/review_tools/sword_horizontal_speed_r6/README.md). Shield/rest/walk corrections remain pending. | Close every current sword checklist row while preserving approved overhead motion. |
+| U-VAR-01 - Sword/shield complete action set | open | Overhead R4 remains approved. Horizontal R6 needs more step and shoulders: "Seems a bit odd"; R7 whole-body drive is proposed with current timing and fresh cloth (art/varangian/review_tools/sword_body_drive_r7/README.md). Shield/rest/walk corrections remain pending. | Close every current sword checklist row while preserving approved overhead motion. |
 | U-VAR-02 - One-handed axe/shield action set | open | Shared one-handed gait has shield corrections; distinct axe checklist incomplete. | Close its grip/attacks/idle/cheer/deaths/climb and shared gait fit; sword approval does not approve axe equipment. |
 | U-VAR-03 - Danish axe complete action set | open | Motion/deaths approved in parts; feet static correction approved; held-axe climb needs changes. | Apply accepted stance to required movements, finish current held-axe climb and remaining garment/death/blood reviews. |
 | U-VAR-04 - Gear provenance and face/beard variants | open | Sword release gate R-03 and GitHub bare-face/blonde issue #1 remain. | Resolve distributable sword source and selected appearance share; export/persist actual required variants. |
