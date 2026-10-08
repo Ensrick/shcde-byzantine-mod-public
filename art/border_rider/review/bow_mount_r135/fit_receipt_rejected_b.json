@@ -1,0 +1,1073 @@
+{
+  "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_riding_Longer_Lance_R134.blend",
+  "source_sha256": "84304aec1505777964194374bf6d6bc7a90942aa43b6b199dda3b5b604cec48c",
+  "candidate": "art/border_rider/review/bow_mount_r135/_work/Border_Rider_Saddle_Bow_Fit_R135B.blend",
+  "candidate_sha256": "8bd27b5f0dbc68917f50a8c7ddd816c59edb166c8ac47f07322823fd2f7ecd9d",
+  "source_rejection": "The bow and its sheath are both floating off to the side, not secured to the horse; easy to see from front.",
+  "offset_first_world_m": [
+    -0.22,
+    0.16,
+    0.0
+  ],
+  "anchors": [
+    {
+      "saddle_world": [
+        0.16274720430374146,
+        -0.08099882304668427,
+        1.4437665939331055
+      ],
+      "case_world": [
+        0.25439968705177307,
+        0.234321728348732,
+        1.413806676864624
+      ],
+      "saddle_triangle": 5583,
+      "case_triangle": 1287,
+      "strap_width_m": 0.032,
+      "saddle_query": [
+        0.26,
+        -0.08,
+        1.43
+      ]
+    },
+    {
+      "saddle_world": [
+        0.19742435216903687,
+        0.019702736288309097,
+        1.334290862083435
+      ],
+      "case_world": [
+        0.25287964940071106,
+        0.07051128894090652,
+        1.2986937761306763
+      ],
+      "saddle_triangle": 2774,
+      "case_triangle": 858,
+      "strap_width_m": 0.032,
+      "saddle_query": [
+        0.24,
+        0.03,
+        1.4
+      ]
+    }
+  ],
+  "changed_objects": [
+    "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case",
+    "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow",
+    "R133_Extra_Bow_Case_Rolled_Lip",
+    "R133_Extra_BR_Braced_Bowstring",
+    "R133_Extra_Saddle_Suspension_1",
+    "R133_Extra_Saddle_Suspension_2"
+  ],
+  "protected_meshes": 86,
+  "protected_visible_surfaces_exact": true,
+  "original_motion_curves_exact": false,
+  "checks": [
+    {
+      "frame": 211,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.021663932129740715,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.1387451582239673e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 2.6253122931185432e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.5753622706630843e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.274101849904836e-08
+      }
+    },
+    {
+      "frame": 212,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.02160312980413437,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.5281878117573406e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 2.9731092688937255e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.0784140336685734e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.711700458353152e-08
+      }
+    },
+    {
+      "frame": 213,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.021438661962747574,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 3.602030066516011e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 4.2496170688108324e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.641850875794465e-08,
+        "R133_Extra_BR_Braced_Bowstring": 3.1155785269463156e-08
+      }
+    },
+    {
+      "frame": 214,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.02121243067085743,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 3.2680064697224536e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 3.638527786854512e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.9747787400692894e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.7313100922945016e-08
+      }
+    },
+    {
+      "frame": 215,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.02104095183312893,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 2.728326986898598e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 3.387035603491934e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.186366051864562e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.8413164905128532e-08
+      }
+    },
+    {
+      "frame": 216,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.018167195841670036,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 6.04866963922402e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 6.522182027178157e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.869246806754519e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.6096228430456235e-08
+      }
+    },
+    {
+      "frame": 217,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.009954338893294334,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 5.55793806773836e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 6.033101879925976e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.7798066430419517e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.519612602522975e-08
+      }
+    },
+    {
+      "frame": 218,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.007434132508933544,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.4439976919990206e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.4710372422529832e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.6952976629780877e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.4681354771490845e-08
+      }
+    },
+    {
+      "frame": 219,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.007317180745303631,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.7499535737902258e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.9216618888591848e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.921654208678467e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.6884104067641822e-08
+      }
+    },
+    {
+      "frame": 220,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.006825804244726896,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.532697507988619e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.4722179295989096e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.826063706905931e-08,
+        "R133_Extra_BR_Braced_Bowstring": 3.339647682668768e-08
+      }
+    },
+    {
+      "frame": 221,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.006742784753441811,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.7311233965631028e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.8398425901670775e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.307678459154012e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.9810783554783434e-08
+      }
+    },
+    {
+      "frame": 222,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.007235533557832241,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.248701006557133e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.4500756156136528e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.7535892789812587e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.4961613589033185e-08
+      }
+    },
+    {
+      "frame": 223,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.005442540626972914,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.4116936317335464e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.5478201954530145e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.8716113467154248e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.619396185956891e-08
+      }
+    },
+    {
+      "frame": 224,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.004833234939724207,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.4193331047287315e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.436142926150034e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.7750608590226963e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.4714611213265504e-08
+      }
+    },
+    {
+      "frame": 225,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.006326332222670317,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.5928864092371366e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.6918212459573088e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.8772430240814e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.661604609767077e-08
+      }
+    },
+    {
+      "frame": 226,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.006073617842048407,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.3546466449675483e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.40777443434523e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.880992520372509e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.6769984452564842e-08
+      }
+    },
+    {
+      "frame": 227,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.007816585712134838,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.859187403339626e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.8244765820794532e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.888111953376788e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.6587217179816146e-08
+      }
+    },
+    {
+      "frame": 228,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.006241118535399437,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.2995292438035346e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.6041468174584558e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.65333555795389e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.4284456218593608e-08
+      }
+    },
+    {
+      "frame": 229,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.005368498619645834,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.3363467326507893e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.5522366928830662e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.8629523247164365e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.6035767197841794e-08
+      }
+    },
+    {
+      "frame": 230,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.005412104073911905,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.6506503146287165e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.6501080967695267e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.595356644539717e-08,
+        "R133_Extra_BR_Braced_Bowstring": 3.107049154175814e-08
+      }
+    },
+    {
+      "frame": 231,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.007464015856385231,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.3652668199216582e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.4262249575588277e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.6865523735754216e-08,
+        "R133_Extra_BR_Braced_Bowstring": 3.165763667822526e-08
+      }
+    },
+    {
+      "frame": 232,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.008472181856632233,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.6370042137861124e-07,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 1.6376487028153442e-07,
+        "R133_Extra_Bow_Case_Rolled_Lip": 3.01793258758334e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.7612071559234613e-08
+      }
+    },
+    {
+      "frame": 233,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.013435415923595428,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.5966233437015628e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 2.7276559896176368e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.5918228024260083e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.365659208364207e-08
+      }
+    },
+    {
+      "frame": 234,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.02160647138953209,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 2.0287183646570994e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 2.761960156563424e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.6037270967274045e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.374017902984623e-08
+      }
+    },
+    {
+      "frame": 235,
+      "contacts": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_Bow_Case_Rolled_Lip": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        },
+        "R133_Extra_BR_Braced_Bowstring": {
+          "BR_R89_Display_Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "BR_R89_Display_Warrior_Part_Leg_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Skirt_L_R44_Live": 0,
+          "BR_R89_Display_Warrior_Part_Upper": 0,
+          "BR_R89_Loop_Fitted_Cloth": 0
+        }
+      },
+      "case_horse_min_gap_m": 0.021663932129740715,
+      "rigid_shift_error_m": {
+        "BR_R89_Display_R133_BR_R122_Curved_Leather_Bow_Case": 1.1387451582239673e-08,
+        "BR_R89_Display_R133_BR_R122_Cased_Cavalry_Bow": 2.6253122931185432e-08,
+        "R133_Extra_Bow_Case_Rolled_Lip": 2.5753622706630843e-08,
+        "R133_Extra_BR_Braced_Bowstring": 2.274101849904836e-08
+      }
+    }
+  ],
+  "max_rigid_shift_error_m": 1.9216618888591848e-07,
+  "author_review": "pending",
+  "installed": false,
+  "scope": "One complete R134 longer-lance gallop assembly; other action/variant case fits need propagation after author review. Existing cloth retained unchanged; no new simulation.",
+  "original_rider_horse_lance_motion_curves_exact": true,
+  "equipment_motion_correction": "Four small case fittings match the captured24-sample final-phase hold before wrap; original root locations/rotations/scales at all whole frames, complete rider/horse/lance/other surfaces and all other curves preserved across49 whole/half poses."
+}

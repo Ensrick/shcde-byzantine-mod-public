@@ -1,0 +1,87 @@
+{
+  "source": "art/border_rider/review/bow_mount_r135/_work/Border_Rider_Saddle_Bow_Fit_R135.blend",
+  "source_sha256": "283b8ad92abdcfa9dfd8030995462ac88afd4a36809e836f6d7e9a8ce0fd5029",
+  "candidate": "art/border_rider/review/bow_mount_r135/_work/Border_Rider_Saddle_Bow_Fit_R135C.blend",
+  "candidate_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "display_clock": {
+    "expression": "sample*10",
+    "key_frames": [
+      0.0,
+      10.0,
+      20.0,
+      30.000001907348633,
+      40.0,
+      50.0,
+      60.000003814697266,
+      70.00000762939453,
+      80.00000762939453,
+      90.00000762939453,
+      100.00001525878906,
+      110.00001525878906,
+      120.00001525878906,
+      130.00001525878906,
+      140.00001525878906,
+      150.00003051757812,
+      160.00003051757812,
+      170.00003051757812,
+      180.00003051757812,
+      190.00003051757812,
+      200.00003051757812,
+      210.00001525878906,
+      220.0,
+      230.0
+    ],
+    "interpolation": [
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR",
+      "KEY_LINEAR"
+    ],
+    "source_variables": [
+      {
+        "name": "sample",
+        "type": "SINGLE_PROP",
+        "targets": [
+          {
+            "id_type": "OBJECT",
+            "id": "BR_R89_Native_Clock",
+            "data_path": "[\"sample\"]"
+          }
+        ]
+      }
+    ],
+    "fitting_driver": "SINGLE_PROP source_clock -> existing case Key.eval_time; expression source_clock"
+  },
+  "captured_parts": [
+    "R133_Extra_Bow_Case_Rolled_Lip",
+    "R133_Extra_BR_Braced_Bowstring",
+    "R133_Extra_Saddle_Suspension_1",
+    "R133_Extra_Saddle_Suspension_2"
+  ],
+  "verified_whole_half_poses": 49,
+  "other_visible_surfaces_exact": true,
+  "original_motion_curves_exact": true,
+  "same_source_materials_and_topology": true,
+  "author_review": "pending",
+  "installed": false
+}

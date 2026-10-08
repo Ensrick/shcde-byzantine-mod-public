@@ -1,0 +1,220 @@
+{
+  "review": "R135 saddle bow/case fit",
+  "source": "art/border_rider/review/lance_length_r134/_work/Border_Rider_riding_Longer_Lance_R134.blend",
+  "source_sha256": "84304aec1505777964194374bf6d6bc7a90942aa43b6b199dda3b5b604cec48c",
+  "candidate": "art/border_rider/review/bow_mount_r135/_work/Border_Rider_Saddle_Bow_Fit_R135C.blend",
+  "candidate_sha256": "6355597af2b40aad98a088594defde34a25a9c867ab717ed19d14507a70ad7e9",
+  "author_review": "pending",
+  "installed": false,
+  "scope": "One complete R134 longer-lance gallop assembly; other action/variant case fits need propagation after author review. Existing cloth retained unchanged; no new simulation.",
+  "evidence": {
+    ".gitattributes": "98ea6f42bf4496530df737bb0fc0ca63b54f40365f9c8049cc63fefffe8ca52a",
+    ".gitignore": "c757d41aae922b4787586229ea75422c5870179eb8f0222bbfb4f2cf0ad02710",
+    "bow_mount_angles_r135.jpg": "34ae35b75e12a84ab5a49eded6e7de8c50a500b9d574617cc8ab472bf57560be",
+    "bow_mount_before_after_r135.jpg": "78f7e64f553eb5fa895f75a64539d7ad2983b4346819a474b7c255b390f38465",
+    "bow_mount_close_r135.jpg": "e281694c644db5c94fa2e6d2c13b04981407f61ce737560b020bca4f8a7e7223",
+    "bow_mount_front_full_cycle.jpg": "bc097ec1d6958453416e7f6ec3b96af858694acd7ca679210ede658f65a9d2a1",
+    "bow_mount_game_full_cycle.jpg": "ae1cdcb29760693fd5e662c69163ec87d724f0758926d668bdfeec02230b588e",
+    "bow_mount_quarter_full_cycle.jpg": "54da0c1a6cfc4c38852aa3ddf655816987368c74a8734077d5751640f41e36cd",
+    "bow_mount_riding_r135.gif": "431b760e016f6fbdceb3f22b80b342e1e7892828d4f855bba474814769232e92",
+    "bow_mount_riding_r135.mp4": "a485efbfdcde36d18fa2a6d542df347ed19af9e1cdd1e133242d760a545fbb4c",
+    "build.py": "0659b10ae45e85a719dabe6df55baba83293c24263dda2011ea893ef81b46bd8",
+    "captured_fittings_audit.json": "6f1c5f0c417a361ea90298be1ae251e59fea0ffb6989da00df4947d349385c89",
+    "capture_fittings.py": "182585cbcc601989ee8dfbca0e7f39b65e8bc87b15c252980f3b3b56e4b62d66",
+    "compose.py": "c087036bba65b13ca54b01ec9a4eb3338846a5a791ec37fd0d63d8ab45289be1",
+    "display_clock_audit.json": "3defd810906ea9aaaed5217fb04f03ebb7bfc75f6a4ad056eedf1213a839c22a",
+    "endpoint_diagnostics.json": "78cb5ce01b1c82c347fd88835d277247186769f21d6d87592e296cc7bf122c9d",
+    "endpoint_diagnostics_rejected_a.json": "b7b084fb0c85c59180994a7ff0963a0babbbec4a7bd64c043e25d551844ff547",
+    "endpoint_diagnostics_rejected_b.json": "bb254190c5633371b67ba735e6bb3d5523d3cfef10987695b73428a3706d157f",
+    "fit_probe.json": "0fb3b9184c6fcc08201dd8742808b8ed692ee3c62ca68266e004afefc7df095b",
+    "fit_receipt.json": "829fabca793d0feb57e67df2cd0b5a2dfc6139114478eede9ee398c381eae324",
+    "fit_receipt_rejected_a.json": "fe620f5e55c9ed0de20a12dc78920fb6bde59d2e223864797556276546707de0",
+    "fit_receipt_rejected_b.json": "8e942543e761f52f1e7a461ae83282228f56c2e9da2d7aee7bdf5cc075c7d80a",
+    "INCIDENT.md": "db82a35ee12dc6aaf50e96db633d78bfe5e2f9aea9d0142878dd31870862823b",
+    "inventory.json": "b2356c0cc91740da8d043955dbc20f485d90b1b258b2c8f8a59b74c8c4986245",
+    "inventory.py": "91328034fe00d07528d2e8a2eb1181e85054095bd34e49dcd56e4682cf81aef8",
+    "media_receipt.json": "2659d33c6561abfc075593c489329d3c827b569fec0648abc62fea22db7374fe",
+    "native_frames.json": "82198dcbcad9cf168d1a1aee5857f637e4e2c67223af54791e530b5fcad352bd",
+    "native_frames_rejected_b.json": "cbd1a4a56ae573a7e3f35aa90d6fa06c4d7f210fc67558581296d01e5f892c87",
+    "probe.py": "bdd7629ea0ea3982a9aaeab59bb46bfdf6b7e66757d92d3521883f4a2040be60",
+    "probe_frames.json": "f28d63f42a8518e1ea934a7c30f12f32378271d6546b53552a9160048968eff0",
+    "README.md": "b5dbcf0f5b11fc40640094e7863112e4041446dd9a87132bb73f266c067f2000",
+    "render.py": "533aa449ec76abeb57941ce84b3ec86cdf9c468154771cfb8ad21c4169793354",
+    "root_continuity.py": "69bdf377845105d420c6db91e1c96564b3e42a815c7e01e805c2ca00499ddf81",
+    "saved_attachment_audit.json": "dee0f78898f632db9b65c8a5a998382880ea963de46d778bc19bf48767a3aa2d",
+    "verify.py": "888f62cf5b8a4b3b2ef20288ee6b6bd97dbf27260985b185fb7079eacb32ee0d",
+    "visual_review.json": "12fc27d44bdfe867ae856f109488849b5cfc593faf8db9ce4a2b65432d8e94d9"
+  },
+  "logs": {
+    "logs/br_r135_inventory.log": {
+      "sanitized_sha256": "cc595849e8b0a0f972ea128d3fe522f8ed2d05ffb427131cb2b54a94f9e953b9",
+      "original_sha256": "b6f7d6409138ebc2ba8518be1bfcf403582f819571a3a4bcffdf3643e963c713",
+      "private_original": "art/varangian/_scratch/logs/br_r135_inventory.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_inventory.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135_inventory.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_probe.log": {
+      "sanitized_sha256": "f297e434e7b9911f715a15207c63add26917b9c86dee3e24e26306aad610908c",
+      "original_sha256": "9ed0eec6e4d8e5124c4c06c429e67f0f320e2949d9d66adb99ec5893687b0bea",
+      "private_original": "art/varangian/_scratch/logs/br_r135_probe.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_probe.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135_probe.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_build.log": {
+      "sanitized_sha256": "2ba8171011f146b23d4497b0db757bf0e994cc811a9bf368023cf3fe0e7b8cbf",
+      "original_sha256": "ceffe042c682deddf9320277552e281e28c8e7a2e163fcf33ab2808c126dca06",
+      "private_original": "art/varangian/_scratch/logs/br_r135_build.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_build.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135_build.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_verify.log": {
+      "sanitized_sha256": "8c740befd166a9e9247bb193a9a0b6f819b857b8d59ac31358a8f7ca4c84f137",
+      "original_sha256": "ed034e3b288684a9dfc493e92ac7d6968b0cf9c38a3f8fa051dc80df572a5923",
+      "private_original": "art/varangian/_scratch/logs/br_r135_verify.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_verify.err": {
+      "sanitized_sha256": "a036e6163efe94c77665ee1a7b7ff45c7ce1c76ad36921f5d56482c3eb568be1",
+      "original_sha256": "22d9c0aa232ea50a44956c19abfa6af29effc5ab8e8513530ba68887d0dbec2c",
+      "private_original": "art/varangian/_scratch/logs/br_r135_verify.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_verify_diagnostic.log": {
+      "sanitized_sha256": "429e9c14e6cb2b548b4133ab18ea92256ad020d66f4595ac7067978b7e4bb90b",
+      "original_sha256": "08695030f16313ec5a0179944a1d39ec1b9611a9d3672cc7d26803090955d472",
+      "private_original": "art/varangian/_scratch/logs/br_r135_verify_diagnostic.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_verify_diagnostic.err": {
+      "sanitized_sha256": "6d9faba19892014d40f760452efaa07f1b45fdbfb3417dd2f5e0d37e2693f11d",
+      "original_sha256": "31c5e8f07a603f38cfb26147e933e72b10760eee22c6d9e12b75757f68ea049d",
+      "private_original": "art/varangian/_scratch/logs/br_r135_verify_diagnostic.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_root_fix.log": {
+      "sanitized_sha256": "8c740befd166a9e9247bb193a9a0b6f819b857b8d59ac31358a8f7ca4c84f137",
+      "original_sha256": "ed034e3b288684a9dfc493e92ac7d6968b0cf9c38a3f8fa051dc80df572a5923",
+      "private_original": "art/varangian/_scratch/logs/br_r135_root_fix.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_root_fix.err": {
+      "sanitized_sha256": "13630a8fa17136cc14f5fe22b507efe395e0ae5594e78f2c92b3a235fd6bb6b8",
+      "original_sha256": "da5776866a105e948dfb27231bc6308cbe242116a28b03526a39a836fbe32024",
+      "private_original": "art/varangian/_scratch/logs/br_r135_root_fix.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_clock_fix.log": {
+      "sanitized_sha256": "b0766cddac66a8683919657506ceb085e84de2cd4f8d8a2fa2bd47d1df12de2b",
+      "original_sha256": "5d4e9334061e63fa93de18aebf318386e33302204d1dbf98fbda8a3f07a1727d",
+      "private_original": "art/varangian/_scratch/logs/br_r135_clock_fix.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_clock_fix.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135_clock_fix.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_capture_fittings.log": {
+      "sanitized_sha256": "8c740befd166a9e9247bb193a9a0b6f819b857b8d59ac31358a8f7ca4c84f137",
+      "original_sha256": "ed034e3b288684a9dfc493e92ac7d6968b0cf9c38a3f8fa051dc80df572a5923",
+      "private_original": "art/varangian/_scratch/logs/br_r135_capture_fittings.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135_capture_fittings.err": {
+      "sanitized_sha256": "0d0fb4a693e8cd14047aafd4e07a9867646132478ee12f700f16accbd24fe474",
+      "original_sha256": "9ab7d7cdab340eca449fc26f87d9f9f2af432c1f821826572660709d98452455",
+      "private_original": "art/varangian/_scratch/logs/br_r135_capture_fittings.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135b_verify.log": {
+      "sanitized_sha256": "429e9c14e6cb2b548b4133ab18ea92256ad020d66f4595ac7067978b7e4bb90b",
+      "original_sha256": "08695030f16313ec5a0179944a1d39ec1b9611a9d3672cc7d26803090955d472",
+      "private_original": "art/varangian/_scratch/logs/br_r135b_verify.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135b_verify.err": {
+      "sanitized_sha256": "6d9faba19892014d40f760452efaa07f1b45fdbfb3417dd2f5e0d37e2693f11d",
+      "original_sha256": "31c5e8f07a603f38cfb26147e933e72b10760eee22c6d9e12b75757f68ea049d",
+      "private_original": "art/varangian/_scratch/logs/br_r135b_verify.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135b_verify_green.log": {
+      "sanitized_sha256": "dc843fc57547bd19e1ce3adda52aa979f1f2fe26d77991cdefdf780fa1601bad",
+      "original_sha256": "f127a86b68b0f7123c27d6923c1272eb75754e688550e47b5bc2bfe2c50030fa",
+      "private_original": "art/varangian/_scratch/logs/br_r135b_verify_green.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135b_verify_green.err": {
+      "sanitized_sha256": "6d9faba19892014d40f760452efaa07f1b45fdbfb3417dd2f5e0d37e2693f11d",
+      "original_sha256": "31c5e8f07a603f38cfb26147e933e72b10760eee22c6d9e12b75757f68ea049d",
+      "private_original": "art/varangian/_scratch/logs/br_r135b_verify_green.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_capture_clock.log": {
+      "sanitized_sha256": "8c740befd166a9e9247bb193a9a0b6f819b857b8d59ac31358a8f7ca4c84f137",
+      "original_sha256": "ed034e3b288684a9dfc493e92ac7d6968b0cf9c38a3f8fa051dc80df572a5923",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_capture_clock.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_capture_clock.err": {
+      "sanitized_sha256": "38dc98565865409f6c9b9198923815bc730e74693089b2aa464a6a20b339bd02",
+      "original_sha256": "56e30a2f14dd3913465664f4bf01e79a2f0b678d58f827155100127d2e92ccab",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_capture_clock.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_capture_clock_native_frames.log": {
+      "sanitized_sha256": "66f30aa56c640632aac31cbd235b1003e18f4177ac05b72412507a36b7e86de0",
+      "original_sha256": "167b68e053756b8191f9bd0ab5787adcc8ec2104e175b330581e4a49620ecd32",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_capture_clock_native_frames.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_capture_clock_native_frames.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_capture_clock_native_frames.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_endpoint_verify.log": {
+      "sanitized_sha256": "ed106295bfe4d40020edca8a2c07dd3fc9707dd18e993663033f649ff1fb4d0c",
+      "original_sha256": "75dec61e3bb0d34e50ea6315719bb76cc0be583eaa15a3c6cb58f978bc699cbe",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_endpoint_verify.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_endpoint_verify.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_endpoint_verify.err",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_full_render.log": {
+      "sanitized_sha256": "fe7c895743761f4bf818da4ae89f65df2d63d8e5639132d44dc96ac82b0aea3e",
+      "original_sha256": "0545dfab8132c3546617a4b65cd99528fc635e1ebd66f923eaf715f09bd45513",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_full_render.log",
+      "stable_during_collection": true
+    },
+    "logs/br_r135c_full_render.err": {
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original": "art/varangian/_scratch/logs/br_r135c_full_render.err",
+      "stable_during_collection": true
+    }
+  },
+  "protected_motion": "R133 approved riding motion; R134 longer lance retained",
+  "remaining": "Author fit verdict; propagation to other source actions/variants; final export/facings/masks/timing and live acceptance."
+}

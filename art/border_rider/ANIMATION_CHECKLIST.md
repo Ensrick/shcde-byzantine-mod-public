@@ -312,3 +312,15 @@ with unchanged original motion, grip and metal-head shape. Full action and
 equipment review: review/lance_length_r134/README.md and review_manifest.json.
 New length verdict, all final facings/layers/variants, source-to-native event
 pairing, export and installation remain open. No game launch or install.
+
+
+## R135 bow/case saddle attachment
+
+Author rejects floating bow/case from the front. R134 source remains protected.
+Proposed complete case/bow fit inward and aft, with two real leather saddle
+straps. Exact case display clock is reused for small captured fittings, rather
+than independently interpolating them at the gait join. Reopened49 whole/half
+poses check real endpoints and protected original motion/other visible surfaces.
+Complete native material front/side/loop review: review/bow_mount_r135/README.md.
+Author source verdict, other action/variant propagation, final export/timing and
+live acceptance remain pending. No game launch or install.

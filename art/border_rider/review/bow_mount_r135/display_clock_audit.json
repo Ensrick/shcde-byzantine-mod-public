@@ -1,0 +1,71 @@
+{
+  "source": "art/border_rider/review/bow_mount_r135/_work/Border_Rider_Saddle_Bow_Fit_R135.blend",
+  "source_sha256": "283b8ad92abdcfa9dfd8030995462ac88afd4a36809e836f6d7e9a8ce0fd5029",
+  "candidate": "art/border_rider/review/bow_mount_r135/_work/Border_Rider_Saddle_Bow_Fit_R135B.blend",
+  "candidate_sha256": "8bd27b5f0dbc68917f50a8c7ddd816c59edb166c8ac47f07322823fd2f7ecd9d",
+  "disproved_hemisphere_hypothesis_min_adjacent_dot": 0.9996542282426308,
+  "captured_case_samples": 24,
+  "changed_equipment_interpolation_knots": [
+    [
+      "location",
+      0,
+      234.0
+    ],
+    [
+      "location",
+      1,
+      234.0
+    ],
+    [
+      "location",
+      2,
+      234.0
+    ],
+    [
+      "rotation_quaternion",
+      0,
+      234.0
+    ],
+    [
+      "rotation_quaternion",
+      1,
+      234.0
+    ],
+    [
+      "rotation_quaternion",
+      2,
+      234.0
+    ],
+    [
+      "rotation_quaternion",
+      3,
+      234.0
+    ],
+    [
+      "scale",
+      0,
+      234.0
+    ],
+    [
+      "scale",
+      1,
+      234.0
+    ],
+    [
+      "scale",
+      2,
+      234.0
+    ]
+  ],
+  "last_half_frame_hold_error": 0.0,
+  "protected_visible_geometry_frames": 49,
+  "other_motion_curves_exact": true,
+  "allowed_changes": [
+    "R133_Extra_Bow_Case_Rolled_Lip",
+    "R133_Extra_BR_Braced_Bowstring",
+    "R133_Extra_Saddle_Suspension_1",
+    "R133_Extra_Saddle_Suspension_2"
+  ],
+  "author_review": "pending",
+  "installed": false
+}

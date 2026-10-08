@@ -1205,3 +1205,6 @@ Sentinel author direction 2026-10-08: reuse the existing archery pose to chain a
 
 
 Border Rider direction (2026-10-08, R134): author approves shown spear/shield riding motion; lengthen the lance modestly across actions, preserving its grip and existing motion. New length is a separate 3D review; see art/border_rider/review/lance_length_r134/README.md.
+
+
+- Border Rider direction (2026-10-08, R135): the saddle-cased bow must fit visibly against the horse and saddle, with physical strap anchors in front/side/gait views. The approved riding motion, grip, horse, shield and longer lance remain protected. Review the source fit before propagating/exporting; art/border_rider/review/bow_mount_r135/README.md.
