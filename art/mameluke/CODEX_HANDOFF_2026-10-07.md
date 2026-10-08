@@ -1,6 +1,16 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
-## Latest: R61 rejected; R62 diagonal correction
+## Current approval and next step — 2026-10-08
+
+Author: "Ok good what's next?" R62 diagonal lance placement is approved in
+native 3D at source commit 8b5a6e65. See
+`design_r62/AUTHOR_APPROVAL_2026-10-08.json`; historical render/package receipts
+retain their original pending status. This does not accept the complete unit or
+constitute sprite export/installation. Preserve R58 motion, R60 case and R56
+coverage. Next: sabre melee first, then lance melee, each complete action reviewed
+in native multi-angle previews. Idles, movement and deaths follow before export.
+
+## Historical: R61 rejected; R62 diagonal correction
 
 Author: "That's a bad spot for the lance, diagonally, on the back under the shield".
 R61 upright placement is rejected in native 3D, not in game; nothing installed.
