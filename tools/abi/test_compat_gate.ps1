@@ -32,6 +32,8 @@ Copy-Item -LiteralPath $BaselineSeDir -Destination (Join-Path $f 'BepInEx/plugin
 $killSwitch=Join-Path (Split-Path (Split-Path $BaselineSeDir)) 'patchers/SHCDESE.KillSwitch'
 if(Test-Path -LiteralPath $killSwitch){Copy-Item -LiteralPath $killSwitch -Destination (Join-Path $f 'BepInEx/patchers/SHCDESE.KillSwitch') -Recurse}
 foreach($cfg in '000shcdese.cfg','uuimgui.cfg'){[IO.File]::WriteAllText((Join-Path $f "BepInEx/config/$cfg"),'fixture config')}
+# update_script_extender.ps1 fingerprints ByzantineUnits.dll; a non-assembly placeholder (as in its own fixture) is skipped by AbiCheck.
+New-Item -ItemType Directory -Path (Join-Path $f 'BepInEx/plugins/ByzantineUnits') | Out-Null; [IO.File]::WriteAllText((Join-Path $f 'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'),'preserved fixture bytes')
 $pluginDir=Join-Path $f 'BepInEx/plugins/ByzantinePreview'; New-Item -ItemType Directory -Path $pluginDir | Out-Null
 $plugin=Join-Path $pluginDir 'ByzantinePreview.dll'; Copy-Item -LiteralPath $BrokenPlugin -Destination $plugin
 $baseHash=FileSha (Join-Path $f 'BepInEx/plugins/000shcdese/SHCDESE.dll'); $pluginHash=FileSha $plugin
