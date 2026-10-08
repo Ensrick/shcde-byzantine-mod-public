@@ -1,0 +1,67 @@
+{
+  "source_checks_sha256": "7aacef11a9e0b37ef9bb3bec188157ed30b2e351008c05b7be5ae831ab43cd98",
+  "checks": [
+    {
+      "baseline": "R63b original",
+      "source_frames": [
+        28,
+        42
+      ],
+      "upward_steps": [
+        {
+          "frame": 31,
+          "rise_m": 0.07239139080047607
+        },
+        {
+          "frame": 32,
+          "rise_m": 0.2282177209854126
+        },
+        {
+          "frame": 33,
+          "rise_m": 0.2976095676422119
+        },
+        {
+          "frame": 34,
+          "rise_m": 0.10724520683288574
+        }
+      ],
+      "continuation_down_m": 0.4956711530685425,
+      "result": "RED",
+      "max_premature_rise_m": 0.709992527961731
+    },
+    {
+      "baseline": "R64 candidate",
+      "source_frames": [
+        28,
+        42
+      ],
+      "upward_steps": [
+        {
+          "frame": 35,
+          "rise_m": 0.04336750507354736
+        },
+        {
+          "frame": 36,
+          "rise_m": 0.10021209716796875
+        },
+        {
+          "frame": 37,
+          "rise_m": 0.1060035228729248
+        },
+        {
+          "frame": 38,
+          "rise_m": 0.06490635871887207
+        }
+      ],
+      "continuation_down_m": 0.4956711530685425,
+      "result": "RED",
+      "max_premature_rise_m": 0.314489483833313
+    }
+  ],
+  "scope": "Existing recorded native blade-tip samples; these fail the new continuous low-cut contract. No claim of artistic acceptance based on a numeric threshold.",
+  "gates": {
+    "max_premature_rise_m": 0.15,
+    "min_continuation_down_m": 0.75,
+    "calibration": "Original low backswing source 42-57 includes 119.8 mm tip height reversal; retain that complete coordinated path. Threshold is source-relative with 30 mm allowance for the differing horse phase, not a universal rule. Per-step 25 mm observations remain diagnostics only."
+  }
+}

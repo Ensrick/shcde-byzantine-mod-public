@@ -1,0 +1,6 @@
+{
+  "recipe_sha256": "337e23410ec64ece4f84ffec6bc98e74ca34f43a9eee602ea16564692aa296d7",
+  "stage": "parameter inventory before any candidate posing",
+  "error": "Native catmull returns numpy arrays; + attempted broadcasting 7 controls and 5 torso values instead of concatenation.",
+  "correction": "Use explicit numpy concatenate; no animation outcome claimed."
+}

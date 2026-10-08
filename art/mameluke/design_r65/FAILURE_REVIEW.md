@@ -1,0 +1,12 @@
+# Descending cut clarification / local incident
+
+- Author wants the regular descending swing to cut through to the low upswing position, rather than land like a mace. R64 was shown as a two-attack combination and its descent remains unapproved.
+- Preserved baseline: private commit `0d170877`, its unchanged R64 native loop/playable/receipts, original R63 descending excerpt, and the separately approved R63b upswing.
+- Observed baseline: the original descending blade tip rebounds upward after contact; R64's temporary complete-pose blend finishes at the earlier low-front pose and still rejoins that rebound. Existing clearance tests did not test the requested uninterrupted cutting trajectory.
+- Root correction: replace that post-contact rebound with an actual low draw-through, using the existing complete low source path, and author one attack plus a separate tucked recovery. Do not alter the approved upswing to make the downward clip easier.
+- Regression: measure the actual equipped blade tip across the full descending continuation, record upward steps and reject premature rebounds above 150 mm (the existing low source arc measures 120 mm), require more than 0.75 m continuation below contact, and retain native geometry/grip/finger/arm constraints. Measure the old native baseline first in its preserved receipts; the criteria are action-specific, not clinical or biomechanical ground truth.
+- Author review remains required after full native multi-angle rendering. No game testing/export/install; no issue closure based on local numeric checks.
+
+## Rejected bridge, actual native result
+
+The first Hermite bridge extrapolated the pre-impact controls into the chest envelope. The full 103-sample native audit rejected 16 poses between 28.5 and 36.5: actual guarded forearm/chest envelope violations and saber/lamellar triangle crossings. Original fists, grip, bone lengths and later recovery stayed intact. Preserve `rejected_hermite_bridge.py.txt` and its exact checks. Replacing only that bridge with a bounded convex blend of complete existing poses avoids extrapolated control values; the end point is source frame 44, already beyond the earlier front drop. The remaining low source path and recovery remain complete and constrained. Native guard/contact tests are not weakened. Verify the failing neighborhood first, then the full cycle. This is a local mathematical change, still subject to native multi-angle review.

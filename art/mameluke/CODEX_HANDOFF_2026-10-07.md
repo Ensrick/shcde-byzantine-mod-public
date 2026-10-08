@@ -1,5 +1,15 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## R65 single continuous descending saber cut — 2026-10-08
+
+Author requests a regular downward cut all the way to the low position used for the upswing, rather than a blunt mace landing. `design_r65/` is an independent single downward action with recovery; the original author-approved R63b upswing scene remains unchanged. R64 was a two-action review and its downward motion is not accepted.
+
+The new descent continues below the former contact point and through the complete low draw-back into source pose 57. It uses native full-body poses, original fists and guarded controls, with no hand translation, mesh/weight/material edits or anatomical-limit expansion. The extrapolated first bridge was rejected at 16 native poses; its exact recipe/checks are retained. The bounded complete-pose replacement passes the failed neighborhood (21 samples) and full cycle (103 integer/half-frame samples). The endpoint is 0.912 m below contact. Source-relative arc variation remains; numeric passes are not author approval.
+
+Review media: `D:/CodexArt/shcde-mameluke-design/design_r65/sabre_continuous_downward_cut_only.gif` shows prepared windup through low finish, with a labeled presentation pause. `sabre_single_downward_cut_full.gif` contains all preparation and recovery at 1.8 seconds. The separate accepted upswing is not a second attack in this new clip. Preserve R60 case, R56 coverage and the native R19 shield arm. Continue native review before any export/runtime/install; unit remains open.
+
+The independent native playable action is `D:/CodexArt/shcde-mameluke-design/design_r65/Mameluke_R65_Sabre_descending_cut_Playable.blend`; all 73 samples verify after saving/reopening. Backup: `C:/Users/danjo/Downloads/Mameluke_R65_Continuous_Sabre_Cut.zip`, verified CRC and embedded SHA inventory. Original upswing scene hash matches before/after. Use the R65 `descending_cut` action after author approval; do not mislabel it as an uppercut because the source-selection argument is `action=uppercut`.
+
 ## R64 follow-through correction — 2026-10-08
 
 Author: "The upswing, perfect for the mameluk. The down swing will have to follow through more like the upswing does."
