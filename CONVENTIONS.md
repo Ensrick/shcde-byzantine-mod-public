@@ -2,8 +2,10 @@
 
 These rules apply to every agent (ChatGPT Codex "Sol" and "Astra", Claude Code Opus and Fable, and
 any future session) and to every repository of the Byzantine project: this repo, shcde-naval-mod,
-shcde-landscape-themes, shcde-military-orders, crusader-de-moats, crusader-de-fog-of-war and the
-public llm-art-pipeline. Written 2026-10-04 from the audit in [AUDIT_2026-10-03.md](AUDIT_2026-10-03.md).
+shcde-landscape-themes, shcde-military-orders, crusader-de-moats, crusader-de-fog-of-war, the
+Garrison plugin folder stronghold-static-preview (not yet in git), the local Script Extender fork
+shcde-script-extender, and the public llm-art-pipeline. Written 2026-10-04 from the audit in
+[AUDIT_2026-10-03.md](AUDIT_2026-10-03.md); section 4a added after the 2026-10-08 incident.
 Precedence: the author's live instruction, then this file, then AGENTS.md, then the topic guides.
 
 ## 1. One shared checkout, several sessions
@@ -81,6 +83,31 @@ compile, a loaded plugin or a rendered picture is never acceptance.
   that a later session can read to regenerate "what is installed now".
 - Never install while the game runs. Never launch the game or take the desktop; the author tests
   in game and reports (AGENTS.md, 2026-10-03).
+
+### 4a. The shared game install (added 2026-10-08, [incident](docs/incidents/2026-10-08_SE_2.14_ABI_BREAK.md))
+
+The game folder is one live environment that every session and the author share; in 76 minutes on
+2026-10-08 two sessions made three changes to it without telling anyone, and the third broke seven
+plugins. Therefore:
+
+- **One writer at a time.** Every installer holds the game install lock for its whole write phase
+  (`tools/game_install/install_lock.py acquire/release`; `tools/abi/install_abi_migration.py` and
+  `tools/dependencies/update_script_extender.ps1` already do). If the lock is held, wait; never take
+  an expired lock without checking its holder is gone.
+- **Every change is journaled** in `BepInEx/byzantine-install-journal.jsonl` (`install_lock.py record`,
+  automatic in the two installers above): who, what, receipt, AbiCheck line. Read
+  `install_lock.py status --game <game>` before planning an install and before telling the author
+  what is installed.
+- **Plan against what is actually installed, and re-check before writing.** An installer refuses
+  when the files it replaces changed since it was planned (hash comparison), and runs
+  `AbiCheck --game <game> --native` on its candidate before and on the whole install after. A BROKEN
+  plugin after your install is yours to fix or roll back before you stop.
+- **Script Extender and BepInEx swaps need the author's go for that version** (rule learned
+  2026-09-26: "be aware I'm testing another mod too"), given after the compatibility gate's report,
+  and go in together with every dependent rebuild ([DEPENDENCY_MAINTENANCE.md](DEPENDENCY_MAINTENANCE.md)).
+  Reporting that a dependency is outdated is always right; swapping it without that go is not.
+- **Tell the author the state before they launch:** what changed since their last launch (the
+  journal), whether AbiCheck passes, and what is still pending.
 
 ## 5. Art and animation
 

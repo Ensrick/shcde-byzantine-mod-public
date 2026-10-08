@@ -21,6 +21,8 @@ moving HEAD, when an anchor or replacement is not found exactly once.
 """
 import json, os, subprocess, sys, tempfile
 
+CRLF, LF = bytes([13, 10]), bytes([10])  # spelled as byte values so no tool can mangle the escapes
+
 repo, spec_path, msg_path = sys.argv[1], sys.argv[2], sys.argv[3]
 spec = json.load(open(spec_path, encoding='utf-8'))
 
@@ -63,10 +65,7 @@ git('read-tree', head, env=env)
 staged_updates, worktree_updates = [], []
 
 for path in spec.get('whole', []):
-    data = open(os.path.join(repo, path), 'rb').read().replace(b'
-
-', b'
-')  # hash-object does not apply autocrlf here
+    data = open(os.path.join(repo, path), 'rb').read().replace(CRLF, LF)  # hash-object does not apply autocrlf here
     blob = git('hash-object', '-w', '--stdin', '--path=' + path, inp=data).decode().strip()
     git('update-index', '--add', '--cacheinfo', f'100644,{blob},{path}', env=env)
     staged_updates.append((path, blob))
