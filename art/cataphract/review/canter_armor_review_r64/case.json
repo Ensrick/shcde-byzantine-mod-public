@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-07",
+  "status": "PROPOSED; complete original-sample canter review media ready, author review pending",
+  "request": "Review current canter armor with the accepted upper-attachment/hanging-panel setup, preserving approved gait/cape/plume.",
+  "source_scene": "D:/CodexScratch/shcde-byzantine-mod/cataphract/canter_headwind_r54/Cataphract_Canter_R54_Preview.blend",
+  "source_sha256": "a0af1eb4e82b0c7bcd8f7350169366b1454f801eb2f8a20376781955eaf920fa",
+  "appearance_scope": "steel/mace/small-round floral/Black",
+  "protected": [
+    "Approved R54 rider/horse poses, gait clocks and materials",
+    "R54 cape/plume motion and roots",
+    "Fists, grip, saddle, shield and unrelated equipment",
+    "R63 approved walk unchanged"
+  ],
+  "allowed": [
+    "Horse armor attachment/contact correction where baseline demonstrates a defect",
+    "Matching leather trim if an armor panel changes"
+  ],
+  "forbidden": [
+    "Copy walk cached coordinates onto canter",
+    "Promote R57 rejected native armor",
+    "Restore broad flank pins withdrawn in R63",
+    "Change cape/plume without a demonstrated contact need"
+  ],
+  "reference": "R63 walk uses original R50/R52 rear attachment. R54 canter was built with original native R53 rear attachment; compare actual setup masks before changing.",
+  "baseline_observation": "Native R53 rear and R50 walk both retain1782 unpinned vertices; canter has3 extra sewn vertices from its own topology. Retain native canter armor unchanged. Original R54 head armor has contained horse points; baseline archive retained.",
+  "head_fit_trial": "Initial factor 1.05 integer containment passed but half-frame head triangle check failed; archived. Final factor 1.10 stays under40mm and clears tested head triangle/containment checks. Original rear fractional contacts preserved and disclosed.",
+  "review_gate": "gate_receipt.json; sampled original-frame coverage passes, native rear half-frame leg check remains failed identically to original source"
+}

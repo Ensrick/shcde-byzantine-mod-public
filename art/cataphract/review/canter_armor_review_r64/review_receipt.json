@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-07",
+  "state": "PROPOSED; original-sample canter preview ready for author review",
+  "author_approval": null,
+  "candidate": {
+    "gait": "canter",
+    "source": {
+      "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\Cataphract_Canter_R54_Preview.blend",
+      "sha256": "a0af1eb4e82b0c7bcd8f7350169366b1454f801eb2f8a20376781955eaf920fa"
+    },
+    "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_armor_review_r64\\Cataphract_Canter_R64_Preview.blend",
+    "sha256": "57eb9a88ce5b95f57bded5463877445113db62a3f8b1b1861e7c5988b5b74eff",
+    "loop_sha256": "a912a7669fb9175d2e3b457405b22ebbcc54aa3d20d827278081ea370f383b29",
+    "protected_objects": 37,
+    "protected_frames_checked": 129,
+    "protected_changed": [],
+    "r9": {
+      "operation": "Constant smooth rest-normal offset before original armature; original mesh/UV/weights unchanged",
+      "offset_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\canter_armor_review_r64\\inputs\\poll_fix.npz",
+      "offset_source_sha256": "e2c114551840282a78c7d2dd2f1036a923bd7a0f924d101abeb8d75b57eff59f",
+      "factor": 1.1,
+      "raised_vertices": 631,
+      "max_offset_mm": 39.21566334659172,
+      "max_addition_vs_prior_unapproved_field_mm": 3.565060304235611
+    },
+    "scope": "Only horse head armor fitting. Native R53 armor, R54 cape/plume, rider/horse and every other visible surface unchanged. Fresh completed contact and appearance review required."
+  },
+  "checks": {
+    "status": "REVIEW READY at original sprite samples; native fractional rear contacts remain",
+    "scene_sha256": "57eb9a88ce5b95f57bded5463877445113db62a3f8b1b1861e7c5988b5b74eff",
+    "errors": [],
+    "horse_containment_samples": 33,
+    "leg_integer_samples": 33,
+    "cape_integer_samples": 128,
+    "native_guard_samples": 129,
+    "protected_surfaces": 37,
+    "protected_geometry_samples": 129,
+    "head_half_samples": 32,
+    "leg_half_samples": 32,
+    "cape_half_samples": 128,
+    "native_rear_half_frame_contacts": {
+      "4.5": 6,
+      "6.5": 78
+    },
+    "rear_half_frame_pass": false,
+    "original_R54_cloth_exact": true,
+    "original_R53_armor_max_error_m": 5.960464477539063e-08,
+    "fit_heuristics": {
+      "R6": {
+        "max_mm": 59.00002574532321,
+        "limit_mm": 46,
+        "pass": false
+      },
+      "R7": {
+        "max_mm": 110.8972366795186,
+        "limit_mm": 46,
+        "pass": false
+      }
+    },
+    "limits": "Listed rendered surfaces at sampled integer/half frames only. Original rear armor contacts at two half frames remain; future interpolated export requires correction. Independent 46mm fitting heuristic remains flagged on unchanged original canter panels; no tolerance was increased. Appearance review required. No all-body continuous collision proof, other variants, sprite export or runtime certification."
+  },
+  "visual_inspection": {
+    "scene_sha256": "57eb9a88ce5b95f57bded5463877445113db62a3f8b1b1861e7c5988b5b74eff",
+    "complete_timeline_sheets_inspected": [
+      "quarter",
+      "side",
+      "rear"
+    ],
+    "displayed_frames_per_view": 64,
+    "source_sheet_resolution": [
+      1920,
+      2112
+    ],
+    "inspection_display_resolution": [
+      1504,
+      1654
+    ],
+    "full_size_stills_inspected": [
+      "frames/canter/quarter/p006.png",
+      "frames/canter/side/p006.png",
+      "frames/canter/rear/p006.png",
+      "frames/canter/rear/p126.png",
+      "head/candidate/quarter/p027.png",
+      "head/candidate/side/p008.png"
+    ],
+    "observations": [
+      "Whole horse remains inside the review cameras throughout the displayed timelines.",
+      "Rider and equipment remain connected; no disappearing equipment or obvious pose discontinuity in the inspected sequences.",
+      "Cape folds and plume motion remain visible across the full sequences; original R54 motion is retained.",
+      "Refitted head armor silhouette remains consistent in inspected close-ups; harness and ear openings still visible."
+    ],
+    "limits": "Static complete timeline sheets and listed full-size stills inspected, not real-time animated playback. Numerical containment/triangle checks are separate. Native rear fractional-frame contacts and fit-distance flags remain documented. Author visual acceptance pending."
+  },
+  "media": {
+    "quarter": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/canter_armor_review_r64/review/canter_quarter_r64.gif",
+      "sha256": "7aa3b33f161c12470b7cfabdf8d69f37ddbea20c00250a0af5b6172121e55dbe",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        540,
+        540
+      ]
+    },
+    "side": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/canter_armor_review_r64/review/canter_side_r64.gif",
+      "sha256": "80b2c566d82219b5c7b8fb3a8ad885840fe2c6f8e3484a97d641f8466458c27b",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        540,
+        540
+      ]
+    },
+    "rear": {
+      "path": "D:/CodexScratch/shcde-byzantine-mod/cataphract/canter_armor_review_r64/review/canter_rear_r64.gif",
+      "sha256": "ae5201f211b293b7752d2ebcc472853c806f9524ef793c89a0ff7b9da9f4041e",
+      "frames": 64,
+      "duration_ms": 3200,
+      "size": [
+        540,
+        540
+      ]
+    }
+  },
+  "rendered_images": 200,
+  "source_R54_preserved": true,
+  "approved_R63_walk_preserved": true,
+  "reproduction": "reproduce.ps1 stages exercised separately; no claim of fresh end-to-end wrapper run",
+  "next": "Author review of this canter. Lance combat is the next action after approval.",
+  "exported": false,
+  "installed": false,
+  "game_tested": false,
+  "limits": "Retained native rear fractional-frame contact and original fitted-shell flags. Shown steel/mace/floral small-round/Black assembly only. No other action/variant or continuous collision-free certification."
+}

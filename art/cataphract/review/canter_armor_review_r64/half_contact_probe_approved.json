@@ -1,0 +1,117 @@
+{
+  "scene_sha256": "a0af1eb4e82b0c7bcd8f7350169366b1454f801eb2f8a20376781955eaf920fa",
+  "rows": [
+    {
+      "frame": 4.5,
+      "label": "rear",
+      "pairs": 6,
+      "points": 4,
+      "bounds": [
+        [
+          -0.006405583117157221,
+          0.43502604961395264,
+          1.436347484588623
+        ],
+        [
+          0.009256857447326183,
+          0.4462752938270569,
+          1.4430222511291504
+        ]
+      ],
+      "nearest_distance_mm": [
+        0.2980306453537196,
+        6.391143426299095
+      ],
+      "signed_nearest_mm": [
+        0.2980306263094257,
+        6.270856457355311
+      ],
+      "modifiers": [
+        [
+          "Surface subdivision after simulation",
+          "SUBSURF"
+        ],
+        [
+          "Original cloth thickness",
+          "SOLIDIFY"
+        ]
+      ]
+    },
+    {
+      "frame": 6.5,
+      "label": "rear",
+      "pairs": 78,
+      "points": 53,
+      "bounds": [
+        [
+          -0.12124165892601013,
+          0.35051536560058594,
+          1.4043543338775635
+        ],
+        [
+          0.0356513187289238,
+          0.45989909768104553,
+          1.4626262187957764
+        ]
+      ],
+      "nearest_distance_mm": [
+        0.15872178482823074,
+        48.675715923309326
+      ],
+      "signed_nearest_mm": [
+        -14.834991248151574,
+        38.887565174305806
+      ],
+      "modifiers": [
+        [
+          "Surface subdivision after simulation",
+          "SUBSURF"
+        ],
+        [
+          "Original cloth thickness",
+          "SOLIDIFY"
+        ]
+      ]
+    },
+    {
+      "frame": 26.5,
+      "label": "head",
+      "pairs": 620,
+      "points": 581,
+      "bounds": [
+        [
+          -0.05423260107636452,
+          -1.2600427865982056,
+          1.4288063049316406
+        ],
+        [
+          0.05897882580757141,
+          -1.2111544609069824,
+          1.4702177047729492
+        ]
+      ],
+      "nearest_distance_mm": [
+        0.015683048331993632,
+        5.104414653033018
+      ],
+      "signed_nearest_mm": [
+        -5.1044144369438715,
+        4.278796659307638
+      ],
+      "modifiers": [
+        [
+          "Original_Horse_Head_Weights",
+          "ARMATURE"
+        ],
+        [
+          "Dense_skin_fit",
+          "SUBSURF"
+        ],
+        [
+          "Steel_shell_thickness",
+          "SOLIDIFY"
+        ]
+      ]
+    }
+  ]
+}

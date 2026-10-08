@@ -1,0 +1,104 @@
+{
+  "scene_sha256": "57eb9a88ce5b95f57bded5463877445113db62a3f8b1b1861e7c5988b5b74eff",
+  "rows": [
+    {
+      "frame": 4.5,
+      "label": "rear",
+      "pairs": 6,
+      "points": 4,
+      "bounds": [
+        [
+          -0.006405583117157221,
+          0.43502604961395264,
+          1.436347484588623
+        ],
+        [
+          0.009256857447326183,
+          0.4462752938270569,
+          1.4430222511291504
+        ]
+      ],
+      "nearest_distance_mm": [
+        0.2980306453537196,
+        6.391143426299095
+      ],
+      "signed_nearest_mm": [
+        0.2980306263094257,
+        6.270856457355311
+      ],
+      "modifiers": [
+        [
+          "Surface subdivision after simulation",
+          "SUBSURF"
+        ],
+        [
+          "Original cloth thickness",
+          "SOLIDIFY"
+        ]
+      ]
+    },
+    {
+      "frame": 6.5,
+      "label": "rear",
+      "pairs": 78,
+      "points": 53,
+      "bounds": [
+        [
+          -0.12124165892601013,
+          0.35051536560058594,
+          1.4043543338775635
+        ],
+        [
+          0.0356513187289238,
+          0.45989909768104553,
+          1.4626262187957764
+        ]
+      ],
+      "nearest_distance_mm": [
+        0.15872178482823074,
+        48.675715923309326
+      ],
+      "signed_nearest_mm": [
+        -14.834991248151574,
+        38.887565174305806
+      ],
+      "modifiers": [
+        [
+          "Surface subdivision after simulation",
+          "SUBSURF"
+        ],
+        [
+          "Original cloth thickness",
+          "SOLIDIFY"
+        ]
+      ]
+    },
+    {
+      "frame": 26.5,
+      "label": "head",
+      "pairs": 0,
+      "points": 0,
+      "bounds": [],
+      "nearest_distance_mm": [],
+      "signed_nearest_mm": [],
+      "modifiers": [
+        [
+          "R64_Poll_Clearance_Offset",
+          "DISPLACE"
+        ],
+        [
+          "Original_Horse_Head_Weights",
+          "ARMATURE"
+        ],
+        [
+          "Dense_skin_fit",
+          "SUBSURF"
+        ],
+        [
+          "Steel_shell_thickness",
+          "SOLIDIFY"
+        ]
+      ]
+    }
+  ]
+}

@@ -146,3 +146,6 @@ After the author reviews this walking candidate, continue the canter transfer
 separately. The R57 canter inherited-trial gates failed; do not quietly promote
 that scene or extrapolate the R59 walk into a canter approval. Lance attacks,
 other appearance combinations and remaining actions stay separate future work.
+
+## Author clarification: rear-motion concern withdrawn, 2026-10-07
+The author withdrew the earlier concern about rump lift: "There's no issue, it's just how the horse moves" and "From the beginning I was wrong." Retain the original R59 motion. The separate R60-R62 correction experiments are withdrawn and must not replace R59. The previous REVISE request is superseded for this concern; other action, variant, sprite and deployment review requirements remain unchanged.

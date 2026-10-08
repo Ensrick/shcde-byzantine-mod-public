@@ -1,0 +1,23 @@
+{
+  "gait": "canter",
+  "source": {
+    "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_headwind_r54\\Cataphract_Canter_R54_Preview.blend",
+    "sha256": "a0af1eb4e82b0c7bcd8f7350169366b1454f801eb2f8a20376781955eaf920fa"
+  },
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\canter_armor_review_r64\\Cataphract_Canter_R64_Preview.blend",
+  "sha256": "57eb9a88ce5b95f57bded5463877445113db62a3f8b1b1861e7c5988b5b74eff",
+  "loop_sha256": "a912a7669fb9175d2e3b457405b22ebbcc54aa3d20d827278081ea370f383b29",
+  "protected_objects": 37,
+  "protected_frames_checked": 129,
+  "protected_changed": [],
+  "r9": {
+    "operation": "Constant smooth rest-normal offset before original armature; original mesh/UV/weights unchanged",
+    "offset_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\canter_armor_review_r64\\inputs\\poll_fix.npz",
+    "offset_source_sha256": "e2c114551840282a78c7d2dd2f1036a923bd7a0f924d101abeb8d75b57eff59f",
+    "factor": 1.1,
+    "raised_vertices": 631,
+    "max_offset_mm": 39.21566334659172,
+    "max_addition_vs_prior_unapproved_field_mm": 3.565060304235611
+  },
+  "scope": "Only horse head armor fitting. Native R53 armor, R54 cape/plume, rider/horse and every other visible surface unchanged. Fresh completed contact and appearance review required."
+}
