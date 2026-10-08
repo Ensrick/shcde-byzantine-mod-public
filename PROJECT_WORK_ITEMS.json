@@ -1329,7 +1329,7 @@
         "../shcde-landscape-themes/ISSUES.md",
         "../shcde-landscape-themes/README.md"
       ],
-      "current_parts": "0.4.1 installed; author reports ground seems working but tree placement still desert. R5/0.4.2 source6bf5088 corrects native-slot identity; installation awaits closed game.",
+      "current_parts": "0.4.2 INSTALLED from6bf5088; native tree-slot identity corrected. Author partly confirms prior0.4.1 ground; corrected tree/persistence acceptance pending.",
       "remaining": "Corrected new-tree/mixed/save/rotation/game acceptance and earlier L-20..L-24 release gaps; L-18/L-25 remain open.",
       "items": [
         {
@@ -1337,7 +1337,7 @@
           "title": "Unified placement/art-load incident",
           "status": "open",
           "required": true,
-          "evidence": "Companion docs/engineering/L18_TREE_041_FAILURE_REVIEW.md and L18_tree_r4_evidence.json; R4 tree production RED11/10, R5 GREEN21/0; install deferred while game runs.",
+          "evidence": "Companion docs/engineering/L18_TREE_041_FAILURE_REVIEW.md and runtime/out/tree-repair-r5-installed.json: R4 tree RED11/10, R5 GREEN21/0,14 committed-export suites/native22,2812 art/data unchanged. Corrected game QA pending.",
           "acceptance": "Resolve actual production path and obtain live acceptance; installation cannot close failure."
         },
         {
