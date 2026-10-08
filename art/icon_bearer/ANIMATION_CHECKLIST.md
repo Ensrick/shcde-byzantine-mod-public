@@ -26,3 +26,7 @@ Open beyond the art (ISSUES.md I-03 to I-06): the healer has no melee states, so
 the runtime must keep him out of the heal state (or map its slots to the idle); the run's 4.1 m stride vs game travel
 (as the Hoplite); one frozen sprite export of every approved action. No sprites, atlas or installs have been made from
 these 3D approvals yet.
+
+## Victory review, 2026-10-07
+
+Two sword raises and gentle standard waves are PROPOSED in 3D (R5); [review](review/victory_r1/README.md), [current](review/victory_r1/CURRENT.json). This is not author approval or installed Cheer. The earlier source-approval/export statements above are historical; current installation is recorded in runtime/units/installed.json and runtime/icon-bearer/installed.json. Existing approvals remain unchanged.
