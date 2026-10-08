@@ -1,6 +1,6 @@
 # Fire Siphoner: current failure and Claude hand-off
 
-Current review: 2026-10-08, 17:23–17:32 America/Chicago. **FAILED in the current
+Current review: 2026-10-08, 17:23–17:28 America/Chicago. **FAILED in the current
 installed 0.1.58. The 0.1.59 correction is committed/offline-tested, not installed.**
 The author reports that the unit is still functionally a Fire Thrower. This
 review confirms the first causal failure in that session; it does not claim
