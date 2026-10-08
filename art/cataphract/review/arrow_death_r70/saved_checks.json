@@ -1,0 +1,14 @@
+{
+  "candidate_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "protected_samples_per_scene": 385,
+  "preserved": "All original meshes, UV/weights, rest rigs, materials; evaluated meshes/world matrices including lance/pool and local rig poses identical at all193integers192half frames.",
+  "arrow_samples": 769,
+  "maximum_anchor_error_m": 0.0,
+  "maximum_axis_error_rad": 0.0,
+  "minimum_exposed_arrow_z_m": 1.0317872762680054,
+  "blood_full_frames": [
+    73,
+    193
+  ],
+  "limitations": "Sampled actual native attachment/floor; not continuous collision, runtime projectile routing or game approval."
+}

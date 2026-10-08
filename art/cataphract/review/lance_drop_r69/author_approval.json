@@ -1,0 +1,46 @@
+{
+  "status": "3D-APPROVED",
+  "date": "2026-10-08",
+  "author_quote": "Excellent! For the arrow death the same animation, and have the horse be pierced by an arrow like the Border Rider",
+  "scope": "Shown ordinary death, steel/darkerBlack/smallroundwhitefloral/lance assembly only",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\lance_drop_r69\\Cataphract_Ordinary_Death_R69_Preview.blend",
+  "sha256": "d0dfa8ef738ebc46c66719fb95874aca81cdb3eaa1bbb6a24dd48f7615cac7be",
+  "commit": "13d1e7d6b7f3548238d25ed3e612cb19d2315ead",
+  "media": {
+    "game": {
+      "path": "ordinary_death_game_r69.gif",
+      "sha256": "f633dbad1a02a6ce8e15b96c244a869d69cab2f5083ba8a172daccb3f3cf4ac0",
+      "frames": 97,
+      "duration_ms": 4850,
+      "pixels": 432,
+      "bytes": 8675193
+    },
+    "right": {
+      "path": "ordinary_death_right_r69.gif",
+      "sha256": "2bb54051cde44d9f4f109dbf16943a84c91ca45fed4200e5605def6e0a20f896",
+      "frames": 97,
+      "duration_ms": 4850,
+      "pixels": 432,
+      "bytes": 8478242
+    },
+    "opposite": {
+      "path": "ordinary_death_opposite_r69.gif",
+      "sha256": "33d964b954edd82d8b8bcf5cf55ca9c1ceb10f47afb45187fe68a1b085f1451a",
+      "frames": 97,
+      "duration_ms": 4850,
+      "pixels": 432,
+      "bytes": 9210469
+    }
+  },
+  "not_accepted": [
+    "unshown loadouts",
+    "sprites",
+    "installation",
+    "game behavior"
+  ],
+  "shown_to_author": [
+    "right",
+    "opposite"
+  ],
+  "other_rendered_view": "game: local self-review only"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "PROPOSED / author arrow-death review pending",
+  "reviewer": "Sol self-review, not independent or author acceptance",
+  "candidate_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "reviewed": "All291 decoded GIF phases via12 timestamped native audit sheets, plus first arrow entry/final rider blood native close renders.",
+  "observations": [
+    "Horse arrow stays in the front armor throughout the approved fall, becoming visible above the fallen horse.",
+    "All approved original rider/horse/spear/garment motion is preserved.",
+    "Rider pool grows late and remains visible beneath the fallen rider through the complete final hold, including193."
+  ],
+  "checks": {
+    "candidate_sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+    "protected_samples_per_scene": 385,
+    "preserved": "All original meshes, UV/weights, rest rigs, materials; evaluated meshes/world matrices including lance/pool and local rig poses identical at all193integers192half frames.",
+    "arrow_samples": 769,
+    "maximum_anchor_error_m": 0.0,
+    "maximum_axis_error_rad": 0.0,
+    "minimum_exposed_arrow_z_m": 1.0317872762680054,
+    "blood_full_frames": [
+      73,
+      193
+    ],
+    "limitations": "Sampled actual native attachment/floor; not continuous collision, runtime projectile routing or game approval."
+  },
+  "media": {
+    "game": {
+      "path": "arrow_death_game_r70.gif",
+      "sha256": "31811dd506c4f8a23ec8cec7e692299b45ac415ff4f874a08fae440a39066d9f",
+      "frames": 97,
+      "duration_ms": 4850,
+      "pixels": 432,
+      "bytes": 8696227
+    },
+    "right": {
+      "path": "arrow_death_right_r70.gif",
+      "sha256": "08bd12e822b9a7f268b96dfefc58f2990e944f7c4135aa2575d3d5d02c6692f1",
+      "frames": 97,
+      "duration_ms": 4850,
+      "pixels": 432,
+      "bytes": 8491925
+    },
+    "opposite": {
+      "path": "arrow_death_opposite_r70.gif",
+      "sha256": "5a52874b408a79c21e2e7a1876bb7a02421c21fb25201dba67ab885734dd9242",
+      "frames": 97,
+      "duration_ms": 4850,
+      "pixels": 432,
+      "bytes": 9228021
+    }
+  },
+  "close": {
+    "horse_arrow_close.png": {
+      "path": "horse_arrow_close.png",
+      "sha256": "5cbc9ee24699eb001847e42ec151b768bcbf45fab5f9d0982c56880f8eacf547"
+    },
+    "rider_blood_final_close.png": {
+      "path": "rider_blood_final_close.png",
+      "sha256": "e6bc96596fdee02fd0026e9a42a0734819995d19395106c13f9e8dd75a863bac"
+    }
+  },
+  "limitations": [
+    "One shown steel/darkerBlack/floral-round/lance assembly only.",
+    "Begins immediately after horse arrow impact; no flying projectile or new rider arrow.",
+    "Attachment follows actual front armor triangle; visual shell tracking, not a simulated arrow/armor penetration.",
+    "Original R68 filtered cloth/floor fitting retained, not a new physics solve.",
+    "No sprites, runtime/routing, installation or game acceptance."
+  ]
+}

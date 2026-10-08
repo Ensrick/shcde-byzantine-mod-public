@@ -1,0 +1,59 @@
+{
+  "source": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\lance_drop_r69\\Cataphract_Ordinary_Death_R69_Preview.blend",
+  "source_sha256": "d0dfa8ef738ebc46c66719fb95874aca81cdb3eaa1bbb6a24dd48f7615cac7be",
+  "donor": "art/border_rider/review/arrow_size_spear_settle_r56/_work/Border_Rider_Arrow_Death_Settled_Spear_R56_DRAFT.blend",
+  "donor_sha256": "60427f7da571d6e2d586ec862003280301719cbed582bb3a3a64e8ffbcf6a99b",
+  "request": [
+    "same approved death",
+    "horse embedded arrow like Border Rider",
+    "Blood pools where the rider falls for the last frames"
+  ],
+  "allowed_changes": [
+    "new horse arrow attachment only",
+    "verify preserved native rider blood pool"
+  ],
+  "status": "PROPOSED",
+  "scene": "D:\\CodexScratch\\shcde-byzantine-mod\\cataphract\\arrow_death_r70\\Cataphract_Arrow_Death_R70_Preview.blend",
+  "sha256": "4b152ff9a2b898924c62b4d8a8af2c7147feafd51c371774734280f3b374ea86",
+  "anchor": {
+    "object": "Cataphract_R6_Front_Quarter_Armor",
+    "ids": [
+      72,
+      1619,
+      1048
+    ],
+    "weights": [
+      0.029936147391884438,
+      0.9652519993199716,
+      0.004811853288143939
+    ],
+    "entry_frame1": [
+      -0.23698651790618896,
+      -0.6000000238418579,
+      1.149999976158142
+    ],
+    "outward_local": [
+      0.374983549118042,
+      0.33114635944366455,
+      0.8658691644668579
+    ]
+  },
+  "arrow": "Cataphract_R70_Arrow_Horse_Front_Flank",
+  "arrow_dimensions_m": {
+    "length": 0.682,
+    "exposed": 0.5885,
+    "shaft_diameter": 0.0132
+  },
+  "rider_pool": "R68_Donor_Ground_Blood",
+  "rider_pool_growth_frames": [
+    49,
+    73
+  ],
+  "rider_pool_full_through": 193,
+  "frames": [
+    1,
+    193
+  ],
+  "fps": 40,
+  "installed": false
+}
