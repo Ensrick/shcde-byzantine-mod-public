@@ -1118,3 +1118,8 @@ Author approved R69 vertical with "Much better, next?" and then requested "I wan
 ## Border Rider high/low draw R128 (2026-10-07)
 
 Author accepted R127 medium: good enough, high/low next. Preserve its source motion/appearance and supersede the earlier30cm marker with actual sufficient-depth verdict. R128 refits only native right-arm rotations to high14deg and low13deg shaft lines. Keep full original body/hip/legs/shield poses and fist; use61 native keys at20fps for3-second performances, pose curves preserved. Real native checks, fresh separate cape/case contact audits and complete multi-angle review required. High/low approval, transitions, sprites and installation pending.
+
+
+### Hoplite R28 static right-arm extension (2026-10-07)
+
+R27 was author-rejected for the upward-twisted right elbow. R28 C restores the exact approved p14 source and proposes one static end-of-shove destination with a near-straight right arm (25 degrees flexion) and a down-facing bend. Original grips, fingers, native assets/rest/lengths/scales, planted feet and back mount pass independent reopening; all four scoped distal skin/sleeve equipment pairs are clear. Matched production views and independent pixel review support a pose verdict only. Shaft stays at45 degrees; conditional LH axial travel is34.61cm, with modest10-degree body accommodation and5cm hip support. No interpolation, recovery, motion approval, bank/export/install; U-HOP-02 remains open and B4 unchanged. See art/hoplite/review/dig_end_pose_r28/manifest.json.

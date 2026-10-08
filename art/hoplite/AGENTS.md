@@ -122,3 +122,18 @@ only inherited p14 join contacts remain. Actual54 sampled images reviewed. Full
 dig/fill and U-HOP-02 remain open; no approved bank/export/install, B4 unchanged.
 
 2026-10-07 latest author correction on R26: shovel became too vertical. Read actions/dig_end_pose_r27/README.md and DIG_CURRENT.json. Restore the exact approved p14 starting stance and work ONLY on the static destination; the author defers all in-betweens. R27 is a proposed one-frame end pose with45degree slant, original palm/finger orientations and conditional LH axial slide. No new motion/full dig/shared bank/export/install approval; B4 remains unchanged. Do not resume R26 interpolation or infer destination approval from native checks.
+
+2026-10-07, R28 near-lockout static correction: the author rejected R27's upward,
+deeply folded right elbow. Read actions/dig_end_pose_r28/README.md,
+review/dig_end_pose_r28/FAILURE_REVIEW.md and actions/DIG_CURRENT.json.
+R28 C is a PROPOSED one-frame destination from exact approved p14: right flexion
+25.000086 degrees with a down-facing bend pole, 45 degree shaft slant and ground
+contact. Preserve the full RH grasp, both palm/radial orientations, all fingers,
+source assets/rests/lengths/scales, planted feet, back-shield mount and original
+hard bounds. LH 34.61 cm axial-only travel uses the prior conditional permission;
+10 degree working lean and 5 cm hip support are static accommodation. Apply the
+frozen fitted elbows through the native guard; trial A's three right sleeve
+crossings remain failed evidence, while C's four scoped pairs are clear. Those
+checks exclude proximal upper arms/intentional joins and do not approve a motion
+or the author's destination verdict. Keep R27 history, installed B4 and U-HOP-02
+unchanged/open; no animation, interpolation, recovery, bank, export or install.

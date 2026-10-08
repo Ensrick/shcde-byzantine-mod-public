@@ -1,0 +1,741 @@
+{
+  "schema": "hoplite_r28_static_pose_inspection/1",
+  "scope": "ONE saved end pose only; no interpolation or complete-motion approval.",
+  "candidate": {
+    "path": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28.blend",
+    "sha256": "c22b4764938e58210d3e7e7937bde6463f2e7adbc3c04cd03c32bfbf3a8cdbb2"
+  },
+  "params": {
+    "path": "art/hoplite/actions/dig_end_pose_r28/end_pose.json",
+    "sha256": "b46db46b6a308d899e91e6befc59d4d398c22e06ca6fc22734b6830ad73671af"
+  },
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "protected_key": {
+    "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "R24_G_skin_history": {
+    "path": "art/hoplite/actions/dig_lever_r24/reference/r24_native_mesh_audit.json",
+    "sha256": "93cf2108ba7457b561da5cd79cb55805ca483182776d9228ec2f740062553671"
+  },
+  "helpers": [
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/validate_cycle.py",
+      "sha256": "1e72de1eda0b4315daa39477a043eacb8fa2ca6c17570691647726052314d30a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/contact_path.py",
+      "sha256": "c097c0c11ec054e72058fbb0aabf235061f1b08bb044bd6f481ef77b04634c02"
+    }
+  ],
+  "inspection_script": {
+    "path": "art/hoplite/actions/dig_end_pose_r28/reference/inspect_static.py",
+    "sha256": "a73aacd12b48104a4d21d2b324bbf2338fe38b5ac04ed78b428049d41c85fc5f"
+  },
+  "frame": 1,
+  "specified_left_axial_slide_m": 0.3400828417641214,
+  "shaft_axis_world": [
+    0.595420777797699,
+    -0.38141053915023804,
+    -0.70710688829422
+  ],
+  "actual_shaft_pitch_deg": 45.000008678771316,
+  "original_p14_shaft_pitch_deg": 47.010156016507885,
+  "actual_tip_world_m": [
+    0.2689492106437683,
+    -0.9513454437255859,
+    -2.384185791015625e-07
+  ],
+  "protected_assets": {
+    "meshes": [
+      {
+        "object": "B3_Shovel",
+        "source_sha256": "292719a74e3b08962f2c162f510d4e8119b4599274f720fd3cb407ee2719245b",
+        "candidate_sha256": "292719a74e3b08962f2c162f510d4e8119b4599274f720fd3cb407ee2719245b",
+        "equal": true,
+        "vertices": 44
+      },
+      {
+        "object": "B3_Soil_Lump",
+        "source_sha256": "a660e8a83885b0b1399bfaa201e32d5f8437832e4e9f6ea25bc0c2543425df11",
+        "candidate_sha256": "a660e8a83885b0b1399bfaa201e32d5f8437832e4e9f6ea25bc0c2543425df11",
+        "equal": true,
+        "vertices": 42
+      },
+      {
+        "object": "Byzantine_Fitted_Helmet",
+        "source_sha256": "16442637afef4eb159b4d9e11d28415acfd3f200427ad99e5ecaf01cb4ef60fd",
+        "candidate_sha256": "16442637afef4eb159b4d9e11d28415acfd3f200427ad99e5ecaf01cb4ef60fd",
+        "equal": true,
+        "vertices": 806
+      },
+      {
+        "object": "Byzantine_Left_Forearm_Shield",
+        "source_sha256": "4374b08b87156f4b7dd9920e23dcfb21034433386e297b201c1580f8a4610d6e",
+        "candidate_sha256": "4374b08b87156f4b7dd9920e23dcfb21034433386e297b201c1580f8a4610d6e",
+        "equal": true,
+        "vertices": 1258
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_L",
+        "source_sha256": "c03b05547a137d30d9315bac30931b66488983a28f2978c75d7b6e27fd4a7607",
+        "candidate_sha256": "c03b05547a137d30d9315bac30931b66488983a28f2978c75d7b6e27fd4a7607",
+        "equal": true,
+        "vertices": 208
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_R",
+        "source_sha256": "e2f3b206f1130e23530b46e07aca42a61f629c62dcabec9ec18c9dac59d6b96c",
+        "candidate_sha256": "e2f3b206f1130e23530b46e07aca42a61f629c62dcabec9ec18c9dac59d6b96c",
+        "equal": true,
+        "vertices": 208
+      },
+      {
+        "object": "Byzantine_Quilted_Cuirass",
+        "source_sha256": "2fdf5243ab535e9fb20de19b19c479e49b677753d1cfb30f224573656aa349a6",
+        "candidate_sha256": "2fdf5243ab535e9fb20de19b19c479e49b677753d1cfb30f224573656aa349a6",
+        "equal": true,
+        "vertices": 912
+      },
+      {
+        "object": "Byzantine_Right_Hand_Spear",
+        "source_sha256": "f2de4b66e06932e33fbec5356190d07d4630aa2c4fa58e34882c7754084aaf4d",
+        "candidate_sha256": "f2de4b66e06932e33fbec5356190d07d4630aa2c4fa58e34882c7754084aaf4d",
+        "equal": true,
+        "vertices": 179
+      },
+      {
+        "object": "CC0_Eyebrows",
+        "source_sha256": "0b040a225405e9f7be3b2cfa5368f5c18c72dda38d9bedfe6fdc916360cb5460",
+        "candidate_sha256": "0b040a225405e9f7be3b2cfa5368f5c18c72dda38d9bedfe6fdc916360cb5460",
+        "equal": true,
+        "vertices": 646
+      },
+      {
+        "object": "CC0_Eyes",
+        "source_sha256": "1ec70fbdd95362acc1172f677e5fdc1c285e3ed048fcad3c10e6437c5d8c430e",
+        "candidate_sha256": "1ec70fbdd95362acc1172f677e5fdc1c285e3ed048fcad3c10e6437c5d8c430e",
+        "equal": true,
+        "vertices": 556
+      },
+      {
+        "object": "CC0_Head_Only",
+        "source_sha256": "e2989bd5cb9125133d13a861207703364405b355da79835a2d94fccb23a9bb10",
+        "candidate_sha256": "e2989bd5cb9125133d13a861207703364405b355da79835a2d94fccb23a9bb10",
+        "equal": true,
+        "vertices": 1603
+      },
+      {
+        "object": "Ground",
+        "source_sha256": "90b4a18e7725e72439b97b76bdef897b529491f7e0c6c83610ca922dbf7e7631",
+        "candidate_sha256": "90b4a18e7725e72439b97b76bdef897b529491f7e0c6c83610ca922dbf7e7631",
+        "equal": true,
+        "vertices": 4
+      },
+      {
+        "object": "Hoplite_CC0_Black_Beard",
+        "source_sha256": "9eb12303ab1c1b07958b92a3c45f854221dc933acf540ed22afa9f43bb12a89d",
+        "candidate_sha256": "9eb12303ab1c1b07958b92a3c45f854221dc933acf540ed22afa9f43bb12a89d",
+        "equal": true,
+        "vertices": 596
+      },
+      {
+        "object": "Hoplite_Shoulder_Cover_L",
+        "source_sha256": "3dfb9509a8aa991737185f3ae4a28ec0c80c978bd1c869281552580dd30f6c56",
+        "candidate_sha256": "3dfb9509a8aa991737185f3ae4a28ec0c80c978bd1c869281552580dd30f6c56",
+        "equal": true,
+        "vertices": 594
+      },
+      {
+        "object": "Hoplite_Shoulder_Cover_R",
+        "source_sha256": "7ad3ec9502e3e986c7b70a63ee357010071dba98cf8ebe60c2045b5d39eebe38",
+        "candidate_sha256": "7ad3ec9502e3e986c7b70a63ee357010071dba98cf8ebe60c2045b5d39eebe38",
+        "equal": true,
+        "vertices": 594
+      },
+      {
+        "object": "Male_Peasant_Arms",
+        "source_sha256": "1549c4b93c6ec9b6a9038572608409ad9f112fb646a215dfdff7c03bba1783c4",
+        "candidate_sha256": "1549c4b93c6ec9b6a9038572608409ad9f112fb646a215dfdff7c03bba1783c4",
+        "equal": true,
+        "vertices": 3315
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "source_sha256": "d26ee8559c355f1419bd15763d43d88c3a8b7129c04389b3d30a01a01c55fe71",
+        "candidate_sha256": "d26ee8559c355f1419bd15763d43d88c3a8b7129c04389b3d30a01a01c55fe71",
+        "equal": true,
+        "vertices": 2932
+      },
+      {
+        "object": "Male_Peasant_Feet",
+        "source_sha256": "a94e5512852cffe055147037c7a27a7eae1eb85a7be9bb3483eee67a4a64ab7e",
+        "candidate_sha256": "a94e5512852cffe055147037c7a27a7eae1eb85a7be9bb3483eee67a4a64ab7e",
+        "equal": true,
+        "vertices": 1878
+      },
+      {
+        "object": "Male_Peasant_Legs",
+        "source_sha256": "95da3bf2fcf5794efae2aaf481e17b66b9e314e6bb9dcebca99d7c1a5dd463ac",
+        "candidate_sha256": "95da3bf2fcf5794efae2aaf481e17b66b9e314e6bb9dcebca99d7c1a5dd463ac",
+        "equal": true,
+        "vertices": 656
+      },
+      {
+        "object": "Shared_Humanoid_Rectangular_Buckle",
+        "source_sha256": "b75cc656e03bfd2ad92c0d321ba66bc1f67d590407596099d2206884cf345626",
+        "candidate_sha256": "b75cc656e03bfd2ad92c0d321ba66bc1f67d590407596099d2206884cf345626",
+        "equal": true,
+        "vertices": 88
+      },
+      {
+        "object": "Shield_Band_lower_Rivet",
+        "source_sha256": "9047ba329e1d214126e34bac4ce60aa2f5e6e1222ce14a3b2543289829a813df",
+        "candidate_sha256": "9047ba329e1d214126e34bac4ce60aa2f5e6e1222ce14a3b2543289829a813df",
+        "equal": true,
+        "vertices": 62
+      },
+      {
+        "object": "Shield_Band_upper_Rivet",
+        "source_sha256": "48b6bef042e724e5ba69b9a714eb851094fde30e6783c294b91e7882d24bd92d",
+        "candidate_sha256": "48b6bef042e724e5ba69b9a714eb851094fde30e6783c294b91e7882d24bd92d",
+        "equal": true,
+        "vertices": 62
+      },
+      {
+        "object": "Shield_Leather_Forearm_Band",
+        "source_sha256": "8f1f18b18a0e31a8d783d46513b42fb127e1a3530a6fbceb2157bdbe8e7e0c33",
+        "candidate_sha256": "8f1f18b18a0e31a8d783d46513b42fb127e1a3530a6fbceb2157bdbe8e7e0c33",
+        "equal": true,
+        "vertices": 532
+      }
+    ],
+    "missing": [],
+    "source_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+    "candidate_rest_sha256": "c3c728585acb16b1faa42f831ada691539066c20c513d2d620d9ecadf5b89f8c",
+    "passed": true
+  },
+  "original_anatomy_bounds": {
+    "l": {
+      "supination": [
+        30.0,
+        95.0
+      ],
+      "extension": [
+        0.0,
+        55.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    },
+    "r": {
+      "supination": [
+        -80.0,
+        95.0
+      ],
+      "extension": [
+        -55.0,
+        65.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    }
+  },
+  "complete_source_contacts": {
+    "l": {
+      "position_m": 1.4919776018337002e-07,
+      "rotation_deg": 1.2209260350446295e-05,
+      "maximum_matrix_element": 2.980232238769531e-07
+    },
+    "r": {
+      "position_m": 4.173655383038794e-07,
+      "rotation_deg": 3.4739680050108966e-05,
+      "maximum_matrix_element": 5.066394805908203e-07
+    }
+  },
+  "finger_bone_count": 40,
+  "arms": {
+    "l": {
+      "S_world_m": [
+        0.0678422600030899,
+        -0.3616882264614105,
+        1.0111830234527588
+      ],
+      "E_world_m": [
+        -0.07210030406713486,
+        -0.4487650692462921,
+        0.8345884084701538
+      ],
+      "W_world_m": [
+        -0.20409096777439117,
+        -0.5653408169746399,
+        0.6711642146110535
+      ],
+      "anatomy": {
+        "supination": 85.2368061978588,
+        "extension": 7.484965186672675,
+        "deviation_radial": 9.991614857376527,
+        "palm_up": 0.3708164095878601,
+        "thumb_to_blade": 0.8640860058367252,
+        "elbow_flexion": 7.912892087908489
+      },
+      "elbow_relative_own_shoulder_m": [
+        -0.13994255661964417,
+        -0.08707684278488159,
+        -0.17659461498260498
+      ],
+      "elbow_below_own_shoulder_m": 0.17659461498260498,
+      "elbow_forward_of_own_shoulder_m": 0.12968863919377327,
+      "elbow_lateral_from_own_shoulder_m": -0.10172095149755478,
+      "world_elbow_delta_vs_p14_m": [
+        -0.13127292692661285,
+        -0.11624568700790405,
+        -0.13151681423187256
+      ],
+      "elbow_down_vs_p14_m": 0.13151681423187256,
+      "world_wrist_delta_vs_p14_m": [
+        -0.21368852257728577,
+        -0.05784130096435547,
+        -0.13795936107635498
+      ],
+      "wrist_down_vs_p14_m": 0.13795936107635498,
+      "humerus_direction_change_vs_p14_deg": 19.11731699627217
+    },
+    "r": {
+      "S_world_m": [
+        -0.2240767776966095,
+        -0.11972814053297043,
+        1.1988449096679688
+      ],
+      "E_world_m": [
+        -0.35792967677116394,
+        -0.22382532060146332,
+        1.0480529069900513
+      ],
+      "W_world_m": [
+        -0.4181540310382843,
+        -0.39689943194389343,
+        0.897759199142456
+      ],
+      "anatomy": {
+        "supination": -65.90213027550543,
+        "extension": 27.57914052834123,
+        "deviation_radial": -27.77323821007013,
+        "palm_up": -0.7557799816131592,
+        "thumb_to_blade": 0.9786860793828964,
+        "elbow_flexion": 25.000071957177767
+      },
+      "elbow_relative_own_shoulder_m": [
+        -0.13385289907455444,
+        -0.10409718006849289,
+        -0.15079200267791748
+      ],
+      "elbow_below_own_shoulder_m": 0.15079200267791748,
+      "elbow_forward_of_own_shoulder_m": 0.1435997411608696,
+      "elbow_lateral_from_own_shoulder_m": -0.0901772491633892,
+      "world_elbow_delta_vs_p14_m": [
+        -0.006698340177536011,
+        -0.33008232712745667,
+        -0.26930248737335205
+      ],
+      "elbow_down_vs_p14_m": 0.26930248737335205,
+      "world_wrist_delta_vs_p14_m": [
+        -0.10745146870613098,
+        -0.27113163471221924,
+        -0.3932950496673584
+      ],
+      "wrist_down_vs_p14_m": 0.3932950496673584,
+      "humerus_direction_change_vs_p14_deg": 92.90268263757184
+    }
+  },
+  "feet": {
+    "l": {
+      "position_m": 4.7706993203109864e-08,
+      "rotation_deg": 4.254118292236338e-06,
+      "maximum_matrix_element": 1.1920928955078125e-07
+    },
+    "r": {
+      "position_m": 1.3657139822709083e-07,
+      "rotation_deg": 4.10011360063583e-06,
+      "maximum_matrix_element": 2.980232238769531e-07
+    }
+  },
+  "shield_mount_error": {
+    "position_m": 6.155189738369847e-08,
+    "rotation_deg": 3.818191365668882e-06,
+    "maximum_matrix_element": 1.1920928955078125e-07
+  },
+  "body_local_basis_errors_vs_p14": {
+    "root": {
+      "position_m": 0.0,
+      "rotation_deg": 0.0,
+      "maximum_matrix_element": 0.0
+    },
+    "pelvis": {
+      "position_m": 0.04999994268870427,
+      "rotation_deg": 7.000000181921243,
+      "maximum_matrix_element": 0.11442628502845764
+    },
+    "spine_01": {
+      "position_m": 1.1921292747407888e-07,
+      "rotation_deg": 1.1999968760806556,
+      "maximum_matrix_element": 0.020876049995422363
+    },
+    "spine_02": {
+      "position_m": 6.51925802230835e-09,
+      "rotation_deg": 0.9999943437855929,
+      "maximum_matrix_element": 0.017399169504642487
+    },
+    "spine_03": {
+      "position_m": 1.4930236657970956e-08,
+      "rotation_deg": 0.8000080965176256,
+      "maximum_matrix_element": 0.013938061892986298
+    }
+  },
+  "hand_movement_contribution": {
+    "l": {
+      "current_FK_vs_evaluated_hand_error_m": 2.1542358837725164e-07,
+      "counterfactual_valid": true,
+      "total_hand_delta_vs_p14_m": [
+        -0.21368852257728577,
+        -0.05784130096435547,
+        -0.13795936107635498
+      ],
+      "hand_delta_from_body_local_bases_m": [
+        0.0030051469802856445,
+        0.008256912231445312,
+        -0.15697824954986572
+      ],
+      "hand_delta_from_arm_and_girdle_local_bases_m": [
+        -0.21669365465641022,
+        -0.06609839200973511,
+        0.01901876926422119
+      ],
+      "body_contribution_magnitude_m": 0.1572239766789616,
+      "arm_and_girdle_contribution_magnitude_m": 0.22734742526233068
+    },
+    "r": {
+      "current_FK_vs_evaluated_hand_error_m": 2.2302015940987714e-07,
+      "counterfactual_valid": true,
+      "total_hand_delta_vs_p14_m": [
+        -0.10745146870613098,
+        -0.27113163471221924,
+        -0.3932950496673584
+      ],
+      "hand_delta_from_body_local_bases_m": [
+        -0.010010480880737305,
+        -0.027503490447998047,
+        -0.1387636661529541
+      ],
+      "hand_delta_from_arm_and_girdle_local_bases_m": [
+        -0.09744104743003845,
+        -0.24362830817699432,
+        -0.25453150272369385
+      ],
+      "body_contribution_magnitude_m": 0.141816806804468,
+      "arm_and_girdle_contribution_magnitude_m": 0.3655622994017511
+    }
+  },
+  "body_heading_plane": {
+    "heading_degrees": -20.0,
+    "forward_world": [
+      -0.3420201539993286,
+      -0.9396926164627075,
+      0.0
+    ],
+    "lateral_world": [
+      0.9396926164627075,
+      -0.3420201539993286,
+      0.0
+    ],
+    "definition": "Same horizontal \u00e2\u02c6\u201920\u00c2\u00b0+declared turn plane as R26 arm-workspace measurements; down uses worldZ."
+  },
+  "actual_distal_mesh_pairs": {
+    "l_cuirass": {
+      "selection": [
+        {
+          "object": "Male_Peasant_Arms",
+          "evaluated_vertices": 3315,
+          "selected_triangles": 757
+        },
+        {
+          "object": "Byzantine_Padded_Sleeve_L",
+          "evaluated_vertices": 1664,
+          "selected_triangles": 2636
+        }
+      ],
+      "bvh_candidate_pairs": 0,
+      "narrow_phase": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "mesh_pair_counts": {},
+      "skin_triangle_identities": [],
+      "added_skin_triangles_vs_p14": 0,
+      "added_skin_triangles_vs_R24_G": 0,
+      "crossing_examples": []
+    },
+    "l_shield": {
+      "selection": [
+        {
+          "object": "Male_Peasant_Arms",
+          "evaluated_vertices": 3315,
+          "selected_triangles": 757
+        },
+        {
+          "object": "Byzantine_Padded_Sleeve_L",
+          "evaluated_vertices": 1664,
+          "selected_triangles": 2636
+        }
+      ],
+      "bvh_candidate_pairs": 0,
+      "narrow_phase": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "mesh_pair_counts": {},
+      "skin_triangle_identities": [],
+      "added_skin_triangles_vs_p14": 0,
+      "added_skin_triangles_vs_R24_G": 0,
+      "crossing_examples": []
+    },
+    "r_cuirass": {
+      "selection": [
+        {
+          "object": "Male_Peasant_Arms",
+          "evaluated_vertices": 3315,
+          "selected_triangles": 799
+        },
+        {
+          "object": "Byzantine_Padded_Sleeve_R",
+          "evaluated_vertices": 1664,
+          "selected_triangles": 2677
+        }
+      ],
+      "bvh_candidate_pairs": 3,
+      "narrow_phase": {
+        "crossing": 3,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "mesh_pair_counts": {
+        "Byzantine_Padded_Sleeve_R": 3
+      },
+      "skin_triangle_identities": [],
+      "added_skin_triangles_vs_p14": 0,
+      "added_skin_triangles_vs_R24_G": 0,
+      "crossing_examples": [
+        {
+          "object": "Byzantine_Padded_Sleeve_R",
+          "arm_vertices": [
+            4062,
+            4721,
+            4065
+          ],
+          "arm_triangle_centroid_world_m": [
+            -0.27970463037490845,
+            -0.16253165900707245,
+            1.0458574295043945
+          ],
+          "obstacle_triangle_centroid_world_m": [
+            -0.27834925055503845,
+            -0.16223667562007904,
+            1.047805905342102
+          ]
+        },
+        {
+          "object": "Byzantine_Padded_Sleeve_R",
+          "arm_vertices": [
+            4721,
+            3490,
+            4065
+          ],
+          "arm_triangle_centroid_world_m": [
+            -0.28264617919921875,
+            -0.15471695363521576,
+            1.0479021072387695
+          ],
+          "obstacle_triangle_centroid_world_m": [
+            -0.2771044671535492,
+            -0.1369887888431549,
+            1.0570546388626099
+          ]
+        },
+        {
+          "object": "Byzantine_Padded_Sleeve_R",
+          "arm_vertices": [
+            4721,
+            3490,
+            4065
+          ],
+          "arm_triangle_centroid_world_m": [
+            -0.28264617919921875,
+            -0.15471695363521576,
+            1.0479021072387695
+          ],
+          "obstacle_triangle_centroid_world_m": [
+            -0.27834925055503845,
+            -0.16223667562007904,
+            1.047805905342102
+          ]
+        }
+      ]
+    },
+    "r_shield": {
+      "selection": [
+        {
+          "object": "Male_Peasant_Arms",
+          "evaluated_vertices": 3315,
+          "selected_triangles": 799
+        },
+        {
+          "object": "Byzantine_Padded_Sleeve_R",
+          "evaluated_vertices": 1664,
+          "selected_triangles": 2677
+        }
+      ],
+      "bvh_candidate_pairs": 0,
+      "narrow_phase": {
+        "crossing": 0,
+        "coplanar_overlap": 0,
+        "touching": 0,
+        "degenerate": 0,
+        "none": 0
+      },
+      "mesh_pair_counts": {},
+      "skin_triangle_identities": [],
+      "added_skin_triangles_vs_p14": 0,
+      "added_skin_triangles_vs_R24_G": 0,
+      "crossing_examples": []
+    }
+  },
+  "maxima": {
+    "rig_world_matrix_error": {
+      "value": 0.0,
+      "frame": 1,
+      "selection": null
+    },
+    "shaft_pitch_above_original_deg": {
+      "value": -2.0101473377365693,
+      "frame": 1,
+      "selection": null
+    },
+    "declared_pitch_error_deg": {
+      "value": 8.678771315828726e-06,
+      "frame": 1,
+      "selection": null
+    },
+    "declared_tip_error_m": {
+      "value": 2.384185791015625e-07,
+      "frame": 1,
+      "selection": null
+    },
+    "complete_contact_position_error_m": {
+      "value": 4.173655383038794e-07,
+      "frame": 1,
+      "selection": "r"
+    },
+    "complete_contact_rotation_error_deg": {
+      "value": 3.4739680050108966e-05,
+      "frame": 1,
+      "selection": "r"
+    },
+    "planted_foot_position_error_m": {
+      "value": 1.3657139822709083e-07,
+      "frame": 1,
+      "selection": "r"
+    },
+    "planted_foot_rotation_error_deg": {
+      "value": 4.254118292236338e-06,
+      "frame": 1,
+      "selection": "l"
+    },
+    "fixed_joint_head_length_error_m": {
+      "value": 1.8263924031480805e-07,
+      "frame": 1,
+      "selection": "r/arm/0"
+    },
+    "original_finger_basis_error": {
+      "value": 8.940696716308594e-08,
+      "frame": 1,
+      "selection": "thumb_03_r"
+    },
+    "original_pose_scale_error": {
+      "value": 5.960464477539062e-07,
+      "frame": 1,
+      "selection": "upperarm_r"
+    },
+    "source_shield_mount_position_error_m": {
+      "value": 6.155189738369847e-08,
+      "frame": 1,
+      "selection": null
+    },
+    "source_shield_mount_rotation_error_deg": {
+      "value": 3.818191365668882e-06,
+      "frame": 1,
+      "selection": null
+    }
+  },
+  "failures": [
+    {
+      "check": "added_actual_arm_equipment_crossings",
+      "frame": 1,
+      "value": {
+        "r_cuirass": 3
+      },
+      "selection": null
+    }
+  ],
+  "static_checks_passed": false,
+  "new_skin_guard_passed": true,
+  "author_approved": false,
+  "tolerances": {
+    "native_contact_m": 2e-05,
+    "native_contact_deg": 0.02,
+    "finger_basis": 2e-06,
+    "length_scale_world_matrix": 2e-05,
+    "anatomy_measurement_deg": 0.001,
+    "shaft_pitch_measurement_deg": 0.001
+  },
+  "limitations": [
+    "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
+    "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
+    "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
+    "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
+    "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
+    "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
+    "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim."
+  ],
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r28/out/inspect_independent_endpoint.json",
+    "raw_sha256": "278963aaa6d2a4ed7e77bb0599c6813b71adadcfb1a73b2ef1da8caa10120258",
+    "normalization": "Repository prefix removal and path separators only; measured values/verdict unchanged."
+  }
+}

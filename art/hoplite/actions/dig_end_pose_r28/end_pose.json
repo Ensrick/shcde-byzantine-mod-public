@@ -1,0 +1,39 @@
+{
+  "schema": "hoplite_static_end_pose_params_r28/1",
+  "scope": "Single destination only; right arm soft extension and down-facing bend, no movement between poses.",
+  "params": {
+    "lean": 10,
+    "drop": 0.05,
+    "forward": 0,
+    "shift": 0,
+    "turn": 0,
+    "shoulder_l": 30,
+    "shoulder_drop_l": 25,
+    "shoulder_r": 16,
+    "shoulder_drop_r": -15,
+    "pitch": 45,
+    "yaw": 15,
+    "roll": 10,
+    "tip": [
+      0.26654767990112305,
+      -0.9527784585952759,
+      0.0
+    ],
+    "slide_l": 0.3460828417641214
+  },
+  "elbow_guides_world": {
+    "l": [
+      -0.07292207330465317,
+      -0.44915181398391724,
+      0.83543461561203
+    ],
+    "r": [
+      -0.36018437147140503,
+      -0.22510482370853424,
+      1.0478169918060303
+    ]
+  },
+  "feasibility_source": "art/hoplite/actions/dig_end_pose_r28/out/probe_clear_sleeve_C.json",
+  "feasibility_source_sha256": "67e3ae9c7eb77a718517dc792bb8a75cec3b97fa3e40f54d51fd444c460eed06",
+  "author_approved": false
+}

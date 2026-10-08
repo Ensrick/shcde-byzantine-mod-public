@@ -1,0 +1,82 @@
+{
+  "schema": "hoplite_static_end_pose_r28/1",
+  "scope": "One static destination only; no interpolation, keys, recovery or motion approval.",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "params": "art/hoplite/actions/dig_end_pose_r28/end_pose.json",
+  "params_sha256": "88dae73598562066b3d075e71fc5aa752e8ad5ef267bf83ef0127fb9938ce460",
+  "candidate": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.blend",
+  "candidate_sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf",
+  "build_script_sha256": "c7b478d62cc309fbdf4d2d8f686ded7ecd0bdcdb8046c443810e549df40b197a",
+  "native_helper_sha256": "b4a51c0291f0ef15f4a6e655c4ced177f6143c6e3fb0f1476d4361613502408f",
+  "arm_solver_sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19",
+  "arms": {
+    "l": {
+      "supination": 94.46410700753356,
+      "extension": 7.335841335523497,
+      "deviation_radial": 11.50167558020246,
+      "palm_up": 0.3708164393901825,
+      "thumb_to_blade": 0.864086015149951,
+      "shoulder": [
+        0.06784223765134811,
+        -0.3616882562637329,
+        1.0111829042434692
+      ],
+      "elbow": [
+        -0.07292203605175018,
+        -0.449151873588562,
+        0.8354343771934509
+      ],
+      "wrist": [
+        -0.21006515622138977,
+        -0.5644855499267578,
+        0.6754066944122314
+      ],
+      "elbow_flexion": 7.658248975272073,
+      "position_error_m": 3.03925246810483e-07,
+      "rotation_error_deg": 0.0
+    },
+    "r": {
+      "supination": -66.21340939718937,
+      "extension": 27.57519927323704,
+      "deviation_radial": -27.69093161531492,
+      "palm_up": -0.7557798027992249,
+      "thumb_to_blade": 0.9786860644817352,
+      "shoulder": [
+        -0.22647830843925476,
+        -0.12116117030382156,
+        1.1988449096679688
+      ],
+      "elbow": [
+        -0.3601844012737274,
+        -0.22510483860969543,
+        1.0478169918060303
+      ],
+      "wrist": [
+        -0.4205555319786072,
+        -0.39833253622055054,
+        0.8977593779563904
+      ],
+      "elbow_flexion": 25.000085617556124,
+      "position_error_m": 3.919883500923486e-07,
+      "rotation_error_deg": 0.0
+    }
+  },
+  "knees_deg": {
+    "l": 43.14901657207104,
+    "r": 56.56590549837476
+  },
+  "gaze_error_deg": 0.12354069976706185,
+  "finger_basis_max_element_error": 8.940696716308594e-08,
+  "author_approved": false,
+  "installed": false,
+  "saved_frame_range": [
+    1,
+    1
+  ],
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.json",
+    "raw_sha256": "f61a1d0ae00625cb2204b2488462adad8973bf9c714c6c727fa3b1f67b4e3f19",
+    "normalization": "Repository prefix removal and path separators only; measured values/verdict unchanged."
+  }
+}

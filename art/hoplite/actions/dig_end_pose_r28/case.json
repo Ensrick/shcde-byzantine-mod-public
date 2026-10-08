@@ -1,0 +1,52 @@
+{
+  "schema": "hoplite_static_end_pose_case_r28/1",
+  "status": "PROPOSED_STATIC_DESTINATION",
+  "scope": "Static end-of-shove destination only. No animation, interpolation, keys, recovery, export or installation.",
+  "author_request": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out",
+  "source": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "source_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "approved_source_scope": "Primed stance only; source approval does not approve the destination or any motion.",
+  "failed_candidate": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+  "failed_candidate_sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+  "failed_source_commit": "6f13752c090ed0a2bfb869dae0ef06c125946b1e",
+  "reference": {
+    "creator": "Kay Lousberg",
+    "asset": "KayKit Tools 1.1 Dig/Digging",
+    "license": "CC0",
+    "source": "art/reference_workflow/sources/kaykit_tools_1_1/Rig_Medium_Tools.glb",
+    "source_sha256": "e3b62dc122c5073373376a846e354137add2088ddcce8731c389fc5c20734aad",
+    "opened_image": "art/reference_workflow/dig_reference_kaykit/prop_fit_review/camera_b_contact_sheet.png",
+    "use": "Human-authored blade/handle/support relationship viewed; reference stylization does not certify Hoplite anatomy."
+  },
+  "constraints": {
+    "maximum_pitch_deg": 47.0099,
+    "preferred_pitch_deg": [
+      35,
+      40
+    ],
+    "tip_at_or_below_ground": true,
+    "native_fingers_and_contact_orientations": "exact p14",
+    "right_contact": "full p14 matrix",
+    "left_contact": "prior conditional axial-only translation, no palm/radial/finger change",
+    "body": "modest accommodation; substantial right elbow down/forward articulation",
+    "source_assets_rest_lengths_scales": "unchanged",
+    "feet": "source planted world transforms",
+    "shield": "source back mount",
+    "right_elbow": "Near soft lockout8\u201325deg flexion (0straight), downward bend pole; native original hard caps unchanged."
+  },
+  "candidate": {
+    "path": "art\\hoplite\\actions\\dig_end_pose_r28\\out\\hoplite_end_pose_r28_c.blend",
+    "sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf"
+  },
+  "author_approved": false,
+  "installed": false,
+  "installed_game_state": "B4 unchanged; no game launch or desktop control",
+  "selected_target": {
+    "right_elbow_flexion_deg": 25.000085617556124,
+    "shaft_pitch_deg": 45,
+    "left_axial_slide_m": 0.3460828417641214,
+    "body_lean_support_deg": 10,
+    "hip_support_drop_m": 0.05,
+    "blade_contact": "Ground plane at native tip; no deep burial or loaded movement authored."
+  }
+}

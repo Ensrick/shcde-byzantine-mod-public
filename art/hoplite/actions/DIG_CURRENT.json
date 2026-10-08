@@ -1,7 +1,7 @@
 {
   "schema": "hoplite_dig_authority/1",
-  "latest_request": "2026-10-07: R26 author-rejected because the shovel becomes too vertical. Restore the approved working stance from p14 and correct only the static end-of-shove stance for R27; no animation or interpolation.",
-  "dig_motion_status": "R26 author-rejected and archived. R27 PROPOSED static lower-angle ground-contact destination from approved p14; six matched production images and independent one-pose checks reviewed. Author endpoint verdict pending; no motion or full dig approval. Installed B4 unchanged.",
+  "latest_request": "2026-10-07: R27 author-rejected because the right elbow twists upward. R28 is a static-only end-of-shove destination from approved p14, targeting a nearly straight right arm with a down-facing elbow bend and a slanted shovel no steeper than the source.",
+  "dig_motion_status": "R27 author-rejected and archived. R28 C proposes a static near-lockout destination from approved p14; saved-pose and matched pixel checks support review only. Author verdict pending; no motion/export/install; B4 unchanged.",
   "protected_authoring_reference": {
     "path": "art/hoplite/actions/dig_complete_r13/out/hoplite_anatomical_reference_r13.blend",
     "sha256": "b1916146cb030fa4ff42b65dfacf2b3e22a2300730b0666584bb66ae2f28b99a"
@@ -23,38 +23,39 @@
     "sha256": "37a8b1174fdea85d191827baca5791c1de34a1ee0fb2683d5814e9d7ff3ee05a"
   },
   "verification": {
-    "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
-    "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
-    "bytes": 22052
+    "path": "art/hoplite/review/dig_end_pose_r28/saved_pose_checks.json",
+    "sha256": "9be4193c50b954d24e5c16c9f2f9c3624837b11384c237d3dd0168254edbd0ad",
+    "bytes": 22148
   },
   "formal_review": "art/hoplite/actions/dig_safety_r10/FORMAL_REVIEW.md",
-  "current_review_notes": "art/hoplite/actions/dig_end_pose_r27/README.md",
+  "current_review_notes": "art/hoplite/review/dig_end_pose_r28/FAILURE_REVIEW.md",
   "manifest": {
-    "path": "art/hoplite/review/dig_end_pose_r27/manifest.json",
-    "sha256": "18b5e1b614876541124330073b12eec54e660151be6dd05a42b82b245a14f7b4",
-    "bytes": 8835
+    "path": "art/hoplite/review/dig_end_pose_r28/manifest.json",
+    "sha256": "2b14e504987630b547ccac30d9d54205e42f9206d184f9704baa3e1473d5803b",
+    "bytes": 10233
   },
   "current_dig_candidate": null,
   "current_shared_dig_candidate": null,
   "preview": {
-    "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
-    "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
-    "bytes": 730313
+    "path": "art/hoplite/review/dig_end_pose_r28/elbow_before_after.png",
+    "sha256": "c21ae3da7bcff52175b5486cda34354b7a53522ea9c0e5f7c95b2fd0564eb107",
+    "bytes": 193380
   },
   "author_approved": false,
   "installed": false,
-  "next_work": "Await author verdict on the single R27 destination beside the restored p14 starting stance. Revise only the destination if needed; author explicitly deferred interpolation. Full loaded dig/pry/lift/toss/recovery and reverse fill remain open, with no approved shared bank/export/install.",
+  "next_work": "Review only the concrete R28 C static destination; author verdict remains pending. Preserve exact approved p14 start and both protected grasp orientations/fingers. No in-between movement, loaded shove/pry/lift/recovery, approved bank, sprites or installation in this chunk.",
   "limitations": [
+    "One static destination, no motion or full dig/fill acceptance.",
+    "The near-lockout flexion target does not change original hard anatomy bounds.",
+    "LH34.61cm is conditional axial-only travel; no rotational/radial/finger regrip.",
+    "Native/pixel passes support review only; author verdict remains pending.",
     "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
     "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
     "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
     "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
     "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
     "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
-    "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim.",
-    "Blade is surface-contacting; deep soil burial is not authored.",
-    "Preferred35\u201340degree sampled static targets did not produce an accepted native fit;45degrees preserves the starting slant without steepening.",
-    "The supporting hand station moves28cm toward handle using prior conditional authorization; no approval of the destination or that slide path is claimed."
+    "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim."
   ],
   "previous_authority": "art/hoplite/actions/dig_complete_r13/out/previous_authority_r10.json",
   "historical_rejected_revisions": [
@@ -67,18 +68,19 @@
     "R23",
     "R24",
     "R25",
-    "R26"
+    "R26",
+    "R27"
   ],
   "quarantine_retained": true,
   "author_feedback": {
     "date": "2026-10-07",
-    "on": "R26 D arm-driven insertion and empty recovery",
-    "quote": "Why is he trying to orient the shovel vertically, no this isn't right either. Go back the the stance that was working. and try again. Instead of animating try to get the correct end of motion stance and we'll work out what happens inbetween",
-    "active_chunk": "R27 static end-of-shove stance from approved p14",
-    "scope": "Static end-of-shove stance study from approved p14, restoring the working shovel/stance relationship and correcting only the destination pose. No animation, interpolation, timeline or recovery. Source approvals, all source fingers, original anatomy/assets and prior conditional axial-only left slide authorization remain protected."
+    "on": "R27 static end-of-shove stance",
+    "quote": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out",
+    "active_chunk": "R28 static near-lockout end-of-shove destination from approved p14",
+    "scope": "STATIC ONLY end-of-shove destination from approved p14: right arm nearing soft lockout, targeting 10-25 degrees elbow flexion with a down-facing elbow bend direction; shovel stays slanted at or below the source pitch (about 47 degrees). This is a pose target, not a change to original anatomy bounds. Preserve source palm orientation, all fingers, original rests/lengths/scales/assets and the prior conditional axial-only left slide authorization. No animation, interpolation, timeline or recovery."
   },
   "current_grip_study": {
-    "superseded_by": "approved_primed_pose (R20 p14) remains the immutable, author-approved source. R27 fits only the static end-of-shove stance from that working pose; preserve the entire right source grasp, source fingers and palm orientations, with only the prior conditionally authorized axial left slide available.",
+    "superseded_by": "approved_primed_pose (R20 p14) remains the immutable, author-approved source. R28 fits only a static near-lockout end-of-shove destination; preserve the complete right source grasp, source fingers and palm orientations, with only the prior conditionally authorized axial left slide available.",
     "r17_notes": "art/hoplite/actions/dig_r17/README.md"
   },
   "previous_grip_study": {
@@ -134,6 +136,13 @@
       "revision": "R15",
       "reason": "Author rejected left grip regression: shovel/whole hold changed beyond slight elbow request",
       "date": "2026-10-05"
+    },
+    {
+      "revision": "R27",
+      "reason": "Author rejected the upward-twisted right elbow and requested near lockout.",
+      "date": "2026-10-07",
+      "record": "historical_static_r27",
+      "author_quote": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out"
     }
   ],
   "accepted_detail_to_preserve": {
@@ -416,10 +425,10 @@
     }
   },
   "current_arm_drive_study": {
-    "state": "PROPOSED_STATIC_DESTINATION",
+    "state": "IN_DEVELOPMENT",
     "current_static_end_pose": "current_static_end_pose",
-    "historical_study": "historical_motion_r26",
-    "scope": "One static destination from approved p14. No interpolation, keys, recovery, loaded movement, shared bank, sprite export or installation. Full dig/fill U-HOP-02 remains open; B4 unchanged."
+    "historical_study": "historical_static_r27",
+    "scope": "STATIC ONLY end-of-shove destination from approved p14: right arm nearing soft lockout, targeting 10-25 degrees elbow flexion with a down-facing elbow bend direction; shovel stays slanted at or below the source pitch (about 47 degrees). This is a pose target, not a change to original anatomy bounds. Preserve source palm orientation, all fingers, original rests/lengths/scales/assets and the prior conditional axial-only left slide authorization. No animation, interpolation, timeline or recovery."
   },
   "historical_motion_r22": {
     "state": "SUPERSEDED; general direction acknowledged, stronger amplitude requested",
@@ -951,8 +960,8 @@
     "authorization_scope": "Conditional prior human instruction used because fixed wide grip prevents ground reach with held torso. Source wide starting pose remains intact.",
     "anatomy": "Original hard bounds, native lengths, rests and scales unchanged.",
     "fingers": "All original finger local basis matrices remain p14.",
-    "body": "R27 is one static destination with modest10degree additional source lean/5cm hip support and shoulder accommodation. Starting p14 remains exact; no animation or body-driven trajectory is authored. Original rest/lengths/scales/bounds and source feet/back shield mount remain unchanged.",
-    "selected_static_endpoint": "R27: source full RH contact and both palm/finger/radial orientations unchanged; LH28cm axial-only station shift toward handle is proposed using prior conditional authorization. This is not author approval of the destination or a sliding motion."
+    "body": "R28 fits one static near-lockout destination from approved p14; starting source remains exact, with no animation or body trajectory. Original source rests/lengths/scales/bounds remain unchanged.",
+    "selected_static_endpoint": null
   },
   "historical_motion_r26": {
     "state": "REJECTED",
@@ -1448,6 +1457,93 @@
   },
   "current_static_end_pose": {
     "state": "PROPOSED_STATIC_DESTINATION",
+    "revision": "R28",
+    "source": "approved_primed_pose",
+    "candidate": {
+      "path": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.blend",
+      "sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf",
+      "bytes": 18492397
+    },
+    "recipe": {
+      "path": "art/hoplite/actions/dig_end_pose_r28/end_pose.json",
+      "sha256": "88dae73598562066b3d075e71fc5aa752e8ad5ef267bf83ef0127fb9938ce460",
+      "bytes": 982
+    },
+    "verification": {
+      "path": "art/hoplite/review/dig_end_pose_r28/saved_pose_checks.json",
+      "sha256": "9be4193c50b954d24e5c16c9f2f9c3624837b11384c237d3dd0168254edbd0ad",
+      "bytes": 22148
+    },
+    "independent_pixel_review": {
+      "path": "art/hoplite/review/dig_end_pose_r28/static_pixel_review.md",
+      "sha256": "10c9d434f501c17cb968e41460f3a5beaa4c0084bfa07bf00534e1a21a392b26",
+      "bytes": 3974
+    },
+    "manifest": {
+      "path": "art/hoplite/review/dig_end_pose_r28/manifest.json",
+      "sha256": "2b14e504987630b547ccac30d9d54205e42f9206d184f9704baa3e1473d5803b",
+      "bytes": 10233
+    },
+    "preview": {
+      "path": "art/hoplite/review/dig_end_pose_r28/elbow_before_after.png",
+      "sha256": "c21ae3da7bcff52175b5486cda34354b7a53522ea9c0e5f7c95b2fd0564eb107",
+      "bytes": 193380
+    },
+    "scope": "STATIC ONLY end-of-shove destination from approved p14: right arm nearing soft lockout, targeting 10-25 degrees elbow flexion with a down-facing elbow bend direction; shovel stays slanted at or below the source pitch (about 47 degrees). This is a pose target, not a change to original anatomy bounds. Preserve source palm orientation, all fingers, original rests/lengths/scales/assets and the prior conditional axial-only left slide authorization. No animation, interpolation, timeline or recovery.",
+    "pose_targets": {
+      "right_elbow_flexion_deg": [
+        10,
+        25
+      ],
+      "right_elbow_bend_direction": "down-facing",
+      "tool_pitch": "At or below approved p14 source pitch, about 47 degrees",
+      "anatomy_bounds_changed": false
+    },
+    "action": null,
+    "fps": null,
+    "duration_s": null,
+    "frame_range": [
+      1,
+      1
+    ],
+    "author_approved": false,
+    "installed": false,
+    "notes": "art/hoplite/actions/dig_end_pose_r28/README.md",
+    "limitations": [
+      "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
+      "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
+      "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
+      "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
+      "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
+      "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
+      "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim."
+    ],
+    "source_and_destination_preview": {
+      "path": "art/hoplite/review/dig_end_pose_r28/start_and_end.png",
+      "sha256": "befadeb84c4a1b5a8ab10a8f1cba5b17bd6ed9edb4fa57f1a278f01dec0d30d7",
+      "bytes": 732627
+    },
+    "lockout_check": {
+      "path": "art/hoplite/review/dig_end_pose_r28/lockout_check.json",
+      "sha256": "b945825ec40e532745668dc080f53d30c4485bcc2120c702cc4641ff7076cd09",
+      "bytes": 1118
+    },
+    "shaft_pitch_check": {
+      "path": "art/hoplite/review/dig_end_pose_r28/shaft_pitch_check.json",
+      "sha256": "18d920b8dd821b3ca464bab4a5f704aa3f180bef4e86b2fddec2a39ac1432121",
+      "bytes": 880
+    },
+    "specified_pose": {
+      "right_elbow_flexion_deg": 25.000085617556124,
+      "left_axial_slide_m": 0.3460828417641214,
+      "shaft_pitch_deg": 45.000008678771316,
+      "body_extra_lean_deg": 10,
+      "hip_support_drop_m": 0.05,
+      "blade_contact": "Surface only; no deep burial or loaded route yet."
+    }
+  },
+  "historical_static_r27": {
+    "state": "REJECTED",
     "revision": "R27",
     "source": "approved_primed_pose",
     "candidate": {
@@ -1489,6 +1585,355 @@
       1
     ],
     "author_approved": false,
-    "installed": false
+    "installed": false,
+    "date": "2026-10-07",
+    "reason": "Author rejected the upward-twisted right elbow visible from the side and requested the elbow nearing lockout.",
+    "author_feedback": {
+      "date": "2026-10-07",
+      "on": "R27 static end-of-shove stance",
+      "quote": "You have the right elbow twisted to point up, visible from the side. The elbow should be nearing locked out",
+      "active_chunk": "R28 static near-lockout end-of-shove destination from approved p14",
+      "scope": "STATIC ONLY end-of-shove destination from approved p14: right arm nearing soft lockout, targeting 10-25 degrees elbow flexion with a down-facing elbow bend direction; shovel stays slanted at or below the source pitch (about 47 degrees). This is a pose target, not a change to original anatomy bounds. Preserve source palm orientation, all fingers, original rests/lengths/scales/assets and the prior conditional axial-only left slide authorization. No animation, interpolation, timeline or recovery."
+    },
+    "notes": "art/hoplite/actions/dig_end_pose_r27/README.md",
+    "limitations": [
+      "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
+      "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
+      "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
+      "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
+      "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
+      "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
+      "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim.",
+      "Blade is surface-contacting; deep soil burial is not authored.",
+      "Preferred35\u00e2\u20ac\u201c40degree sampled static targets did not produce an accepted native fit;45degrees preserves the starting slant without steepening.",
+      "The supporting hand station moves28cm toward handle using prior conditional authorization; no approval of the destination or that slide path is claimed."
+    ],
+    "latest_request_before_rejection": "2026-10-07: R26 author-rejected because the shovel becomes too vertical. Restore the approved working stance from p14 and correct only the static end-of-shove stance for R27; no animation or interpolation.",
+    "status_before_rejection": "R26 author-rejected and archived. R27 PROPOSED static lower-angle ground-contact destination from approved p14; six matched production images and independent one-pose checks reviewed. Author endpoint verdict pending; no motion or full dig approval. Installed B4 unchanged.",
+    "full_static_record": {
+      "state": "PROPOSED_STATIC_DESTINATION",
+      "revision": "R27",
+      "source": "approved_primed_pose",
+      "candidate": {
+        "path": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+        "sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+        "bytes": 18492436
+      },
+      "recipe": {
+        "path": "art/hoplite/actions/dig_end_pose_r27/end_pose.json",
+        "sha256": "93e3a5cb8211cc6dae46998170b36de23eec4c6e31815604dccb8da3c8981209",
+        "bytes": 915
+      },
+      "verification": {
+        "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
+        "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
+        "bytes": 22052
+      },
+      "independent_pixel_review": {
+        "path": "art/hoplite/review/dig_end_pose_r27/static_pixel_review.md",
+        "sha256": "76703b16239cc5961604c4efdb4addecb618a97d9057d558f8123b015e8ad6de",
+        "bytes": 2768
+      },
+      "manifest": {
+        "path": "art/hoplite/review/dig_end_pose_r27/manifest.json",
+        "sha256": "18b5e1b614876541124330073b12eec54e660151be6dd05a42b82b245a14f7b4",
+        "bytes": 8835
+      },
+      "preview": {
+        "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
+        "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
+        "bytes": 730313
+      },
+      "scope": "One static destination from approved p14. No interpolation, keys, recovery, loaded movement, shared bank, sprite export or installation. Full dig/fill U-HOP-02 remains open; B4 unchanged.",
+      "action": null,
+      "fps": null,
+      "duration_s": null,
+      "frame_range": [
+        1,
+        1
+      ],
+      "author_approved": false,
+      "installed": false
+    },
+    "full_review_manifest": {
+      "schema": "hoplite_static_end_pose_review_r27/1",
+      "status": "PROPOSED_STATIC_DESTINATION",
+      "author_approved": false,
+      "installed": false,
+      "source": {
+        "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+        "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+        "bytes": 18491498
+      },
+      "candidate": {
+        "path": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+        "sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+        "bytes": 18492436
+      },
+      "preview": {
+        "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
+        "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
+        "bytes": 730313
+      },
+      "params": {
+        "path": "art/hoplite/actions/dig_end_pose_r27/end_pose.json",
+        "sha256": "93e3a5cb8211cc6dae46998170b36de23eec4c6e31815604dccb8da3c8981209",
+        "bytes": 915
+      },
+      "checks": {
+        "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
+        "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
+        "bytes": 22052
+      },
+      "pixel_review": {
+        "path": "art/hoplite/review/dig_end_pose_r27/static_pixel_review.md",
+        "sha256": "76703b16239cc5961604c4efdb4addecb618a97d9057d558f8123b015e8ad6de",
+        "bytes": 2768
+      },
+      "failure_review": {
+        "path": "art/hoplite/review/dig_end_pose_r27/FAILURE_REVIEW.md",
+        "sha256": "0fa68c411df8c13cfdc258ccf816e0a12e3ec5a017a511ad8c8a0c81321f228e",
+        "bytes": 3786
+      },
+      "scope": "One static destination from approved p14. No interpolation, keys, recovery, loaded movement, shared bank, sprite export or installation. Full dig/fill U-HOP-02 remains open; B4 unchanged.",
+      "native_frame_count": 1,
+      "reviewed_native_images": 6,
+      "static_checks_passed": true,
+      "protected_original_anatomy_and_assets": true,
+      "all_scoped_distal_mesh_pairs_zero": true,
+      "limitations": [
+        "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
+        "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
+        "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
+        "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
+        "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
+        "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
+        "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim.",
+        "Blade is surface-contacting; deep soil burial is not authored.",
+        "Preferred35\u00e2\u20ac\u201c40degree sampled static targets did not produce an accepted native fit;45degrees preserves the starting slant without steepening.",
+        "The supporting hand station moves28cm toward handle using prior conditional authorization; no approval of the destination or that slide path is claimed."
+      ],
+      "files": [
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/.gitattributes",
+          "sha256": "d819df01d127ea81233e237dd026a930dfe91134fa3cf6d6b020931859231dbd",
+          "bytes": 58
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/assemble_static.py",
+          "sha256": "0fb20f56381b0ab074360181dcfb02d11b4e3f1443843fbfecaf045da9b2cb5e",
+          "bytes": 2399
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/build_pose.py",
+          "sha256": "51ee5d46dd581049c4d0005e26a3e1841dd64e82ddd66b327efe24a3addc368a",
+          "bytes": 5052
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/case.json",
+          "sha256": "537f3966e9d306ac033f037436747b5d95855ab56184f43b8a8dba6af1ee0311",
+          "bytes": 2660
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/end_pose.json",
+          "sha256": "93e3a5cb8211cc6dae46998170b36de23eec4c6e31815604dccb8da3c8981209",
+          "bytes": 915
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/out/hoplite_end_pose_r27.blend",
+          "sha256": "8f34d30de732535a5e3130b997acf3e6c3fa17df2a605e33ec695f6a74f0d979",
+          "bytes": 18492436
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/README.md",
+          "sha256": "360827b02992cde2c941d722049eefc62f6fc67b82909d06cc3e873883f7ecb0",
+          "bytes": 3710
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/reference/inspect_static.py",
+          "sha256": "4c6c7a500917799efdf9b39e57d050317878f4660734d3bb425b4c9a4e721aee",
+          "bytes": 19034
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/reference/low_angle_probe.py",
+          "sha256": "5809383290ad54bf3e01dc751ddd0b2a98e14646291f2c6c9d8998988e9ea163",
+          "bytes": 10385
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/reference/shaft_pitch_regression.py",
+          "sha256": "9e38f192ee086b9237505c5050b335357ada8603bfca0655b766a98d90d76b44",
+          "bytes": 1793
+        },
+        {
+          "path": "art/hoplite/actions/dig_end_pose_r27/render_static.py",
+          "sha256": "c23df473a90257091b964a636554b2ed2010b623867928950918a9c544bc1665",
+          "bytes": 12763
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/.gitattributes",
+          "sha256": "d819df01d127ea81233e237dd026a930dfe91134fa3cf6d6b020931859231dbd",
+          "bytes": 58
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/bounded_probe_summary.json",
+          "sha256": "139bdfd1e718c21dbf9d262435f9046ff49d60603da9b9cb27b0bf39397dfd5f",
+          "bytes": 4114
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/build_receipt.json",
+          "sha256": "64860448dc456768526295121824492ab42656aa7e163e6e6e3e909ec5da7bcd",
+          "bytes": 4752
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/comparison_receipt.json",
+          "sha256": "8f86a8c9870556f849da64eeb33d7f19c857938b2ca634ba2274004a4d60ee1a",
+          "bytes": 1490
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/end/front/f00001.png",
+          "sha256": "b29518046179fd46983f89b7ff15b01b3bf5c75e789be12bb3367d6be5ffb627",
+          "bytes": 142584
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/end/front34/f00001.png",
+          "sha256": "9192bcbfa04f8c9e3fac5f7dce4257e19110950e6eb3f21ac0cac44ea350faa2",
+          "bytes": 151823
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/end/render_manifest.json",
+          "sha256": "6ceda13a38a99185782a85b024661abcd297ae281c98d1e237bdea2509c0b121",
+          "bytes": 6254
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/end/right/f00001.png",
+          "sha256": "958ec59a60a9c0acfdc3afcd9a07c926839b05830fe3a0a169d22bbceff9adbd",
+          "bytes": 119899
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/FAILURE_REVIEW.md",
+          "sha256": "0fa68c411df8c13cfdc258ccf816e0a12e3ec5a017a511ad8c8a0c81321f228e",
+          "bytes": 3786
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/shaft_pitch_r26_red.json",
+          "sha256": "17fb0b3add20d11865ddc9ebaec90884431a5253cc4dcdcc41937febd579f8d1",
+          "bytes": 589
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/shaft_pitch_r27_green.json",
+          "sha256": "ac39834a729087f8b92da5a7b975dc30f82e8c602a76d59e864821b18497a855",
+          "bytes": 584
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/start/front/f00001.png",
+          "sha256": "130b02e6fa36a256b25f4918c65d8716993f05aec2521bfbac3464378b4c052c",
+          "bytes": 144487
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/start/front34/f00001.png",
+          "sha256": "804ba60d7d39ef53e6c6221ade87a06e3b1b33fccdfa7c07eaf88aecf58dd042",
+          "bytes": 157480
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/start/render_manifest.json",
+          "sha256": "c02d7dcee2e735244b13a1f556b5d64d937fe2adcb4668aa2c66870cbc04d07c",
+          "bytes": 6233
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/start/right/f00001.png",
+          "sha256": "55c95fbe1bec86f8435aab3c2b78447306a0a00f5bbb210dd3b6d849636d1092",
+          "bytes": 121705
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
+          "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
+          "bytes": 730313
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
+          "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
+          "bytes": 22052
+        },
+        {
+          "path": "art/hoplite/review/dig_end_pose_r27/static_pixel_review.md",
+          "sha256": "76703b16239cc5961604c4efdb4addecb618a97d9057d558f8123b015e8ad6de",
+          "bytes": 2768
+        }
+      ]
+    },
+    "current_authority_metadata": {
+      "latest_request": "2026-10-07: R26 author-rejected because the shovel becomes too vertical. Restore the approved working stance from p14 and correct only the static end-of-shove stance for R27; no animation or interpolation.",
+      "dig_motion_status": "R26 author-rejected and archived. R27 PROPOSED static lower-angle ground-contact destination from approved p14; six matched production images and independent one-pose checks reviewed. Author endpoint verdict pending; no motion or full dig approval. Installed B4 unchanged.",
+      "current_dig_candidate": null,
+      "current_shared_dig_candidate": null,
+      "verification": {
+        "path": "art/hoplite/review/dig_end_pose_r27/static_checks.json",
+        "sha256": "5a14f36bc93cf389eb70c607ba0c7994f713de9710e93b62bbf79f68643e08ee",
+        "bytes": 22052
+      },
+      "manifest": {
+        "path": "art/hoplite/review/dig_end_pose_r27/manifest.json",
+        "sha256": "18b5e1b614876541124330073b12eec54e660151be6dd05a42b82b245a14f7b4",
+        "bytes": 8835
+      },
+      "preview": {
+        "path": "art/hoplite/review/dig_end_pose_r27/start_and_end.png",
+        "sha256": "78b6448750b0d873e83f48f5cb5bd27e4de4881a642ed0da0e47ad121ebe7593",
+        "bytes": 730313
+      },
+      "current_review_notes": "art/hoplite/actions/dig_end_pose_r27/README.md",
+      "author_approved": false,
+      "installed": false,
+      "next_work": "Await author verdict on the single R27 destination beside the restored p14 starting stance. Revise only the destination if needed; author explicitly deferred interpolation. Full loaded dig/pry/lift/toss/recovery and reverse fill remain open, with no approved shared bank/export/install.",
+      "limitations": [
+        "Only the currently saved pose is inspected. No time samples, interpolation, timing, loop or connected-motion quality claim.",
+        "Meshes/rest/topology/UVs/weights/shape keys are fingerprinted; materials, shaders, visibility and modifiers are not.",
+        "Original R23 distal arm selection excludes proximal65% upper-arm surfaces and intended shoulder/tunic joins.",
+        "BVH overlap candidates receive evaluated triangle edge narrow phase; complete nesting and penetration depth are not measured.",
+        "Source skin identities are compared separately from sleeves. Adjacency and bone weights do not establish rendered visibility.",
+        "Body-contribution counterfactual retains current arm/girdle local bases and resets only root/pelvis/spine bases; decomposition is pose-specific, not a dynamics result.",
+        "No universal collision freedom, visual/cloth quality, user acceptance, animation-bank approval or game installation claim.",
+        "Blade is surface-contacting; deep soil burial is not authored.",
+        "Preferred35\u00e2\u20ac\u201c40degree sampled static targets did not produce an accepted native fit;45degrees preserves the starting slant without steepening.",
+        "The supporting hand station moves28cm toward handle using prior conditional authorization; no approval of the destination or that slide path is claimed."
+      ],
+      "author_feedback": {
+        "date": "2026-10-07",
+        "on": "R26 D arm-driven insertion and empty recovery",
+        "quote": "Why is he trying to orient the shovel vertically, no this isn't right either. Go back the the stance that was working. and try again. Instead of animating try to get the correct end of motion stance and we'll work out what happens inbetween",
+        "active_chunk": "R27 static end-of-shove stance from approved p14",
+        "scope": "Static end-of-shove stance study from approved p14, restoring the working shovel/stance relationship and correcting only the destination pose. No animation, interpolation, timeline or recovery. Source approvals, all source fingers, original anatomy/assets and prior conditional axial-only left slide authorization remain protected."
+      },
+      "current_grip_study": {
+        "superseded_by": "approved_primed_pose (R20 p14) remains the immutable, author-approved source. R27 fits only the static end-of-shove stance from that working pose; preserve the entire right source grasp, source fingers and palm orientations, with only the prior conditionally authorized axial left slide available.",
+        "r17_notes": "art/hoplite/actions/dig_r17/README.md"
+      },
+      "current_arm_drive_study": {
+        "state": "PROPOSED_STATIC_DESTINATION",
+        "current_static_end_pose": "current_static_end_pose",
+        "historical_study": "historical_motion_r26",
+        "scope": "One static destination from approved p14. No interpolation, keys, recovery, loaded movement, shared bank, sprite export or installation. Full dig/fill U-HOP-02 remains open; B4 unchanged."
+      },
+      "active_contact_policy": {
+        "source": "approved_primed_pose",
+        "source_pose_unchanged": true,
+        "initial_and_final_contacts": "Both complete p14 matrices restored.",
+        "right": "Entire p14 hand-to-shovel matrix fixed throughout.",
+        "left": "Only local shaft-axis translation varies; no rotation/radial regrip, source finger bases stay fixed.",
+        "authorization_quote": "if you must, let the left hand slide up the shaft of the shovel a bit naturally if he needs more leverage.",
+        "authorization_scope": "Conditional prior human instruction used because fixed wide grip prevents ground reach with held torso. Source wide starting pose remains intact.",
+        "anatomy": "Original hard bounds, native lengths, rests and scales unchanged.",
+        "fingers": "All original finger local basis matrices remain p14.",
+        "body": "R27 is one static destination with modest10degree additional source lean/5cm hip support and shoulder accommodation. Starting p14 remains exact; no animation or body-driven trajectory is authored. Original rest/lengths/scales/bounds and source feet/back shield mount remain unchanged.",
+        "selected_static_endpoint": "R27: source full RH contact and both palm/finger/radial orientations unchanged; LH28cm axial-only station shift toward handle is proposed using prior conditional authorization. This is not author approval of the destination or a sliding motion."
+      }
+    }
+  },
+  "historical_author_feedback_r26": {
+    "date": "2026-10-07",
+    "on": "R26 D arm-driven insertion and empty recovery",
+    "quote": "Why is he trying to orient the shovel vertically, no this isn't right either. Go back the the stance that was working. and try again. Instead of animating try to get the correct end of motion stance and we'll work out what happens inbetween",
+    "active_chunk": "R27 static end-of-shove stance from approved p14",
+    "scope": "Static end-of-shove stance study from approved p14, restoring the working shovel/stance relationship and correcting only the destination pose. No animation, interpolation, timeline or recovery. Source approvals, all source fingers, original anatomy/assets and prior conditional axial-only left slide authorization remain protected."
   }
 }

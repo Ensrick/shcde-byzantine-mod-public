@@ -1,0 +1,22 @@
+{
+  "scene": "art/hoplite/actions/dig_end_pose_r28/out/hoplite_end_pose_r28_c.blend",
+  "scene_sha256": "8ea336d58857e63a61745cdf48639f1c35fcb56db484890693358bf5abc7ffdf",
+  "right_elbow_flexion_deg": 25.000085617556124,
+  "right_shoulder_to_wrist_m": 0.4529265223923438,
+  "elbow_pole_world_m": [
+    -0.03888067603111267,
+    0.03148123621940613,
+    -0.003918647766113281
+  ],
+  "bend_direction_toward_projected_down": 0.10452985763549805,
+  "near_soft_lockout": true,
+  "elbow_bend_points_down": true,
+  "scope": "ONE saved static pose. Flexion0 means straight. Pole is elbow displacement perpendicular to shoulder-wrist line, compared with projected gravity. This does not establish skin orientation, natural pixels, motion or author approval.",
+  "scene_saved": false,
+  "requested_geometry_passed": true,
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_end_pose_r28/out/lockout_c_independent.json",
+    "raw_sha256": "2e9f51e7ddd382a4888ccef59369fa6c0c07f098aa1eec09def9c9f25658f6fd",
+    "normalization": "Repository prefix removal and path separators only; measured values/verdict unchanged."
+  }
+}

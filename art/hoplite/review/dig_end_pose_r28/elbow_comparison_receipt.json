@@ -1,0 +1,17 @@
+{
+  "native_inputs": [
+    {
+      "path": "art/hoplite/review/dig_end_pose_r27/end/right/f00001.png",
+      "sha256": "958ec59a60a9c0acfdc3afcd9a07c926839b05830fe3a0a169d22bbceff9adbd"
+    },
+    {
+      "path": "art/hoplite/actions/dig_end_pose_r28/out/end_review_c/right/f00001.png",
+      "sha256": "dc883907fbf4d4e78746b5cd9d6a9706ad22a55d3aa1851b7dcdac66a4979b3e"
+    }
+  ],
+  "output": "art/hoplite/review/dig_end_pose_r28/elbow_before_after.png",
+  "output_sha256": "c21ae3da7bcff52175b5486cda34354b7a53522ea9c0e5f7c95b2fd0564eb107",
+  "assembler_sha256": "41ac2027dcebd0ad2b77ee5fed0c748887b88c28e8a307dfccd41c8a0b79894c",
+  "scope": "Two static saved destinations; native pixels only, no pose retouching.",
+  "author_approved": false
+}
