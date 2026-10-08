@@ -1,5 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.54 installed (2026-10-07)
+
+- Author requested installation; committed candidate2c5b2193 installed at20:35 over exact0.1.53. Damage834 every0.1s, twelve contacts kill default10000HP Spearman (~1.2s exposure).
+- Installed DLL matches ED50256E9AF18923BACC5BC64A9B42744B7F679F80C1556B678382260D6DB503;404 post-install checks pass. Protected unit assets, other plugins/config and fixed gun-facing widening AoE are preserved; no custom attack sounds. Author live QA remains open.
+- Rollback: backups/20261007-203521-fire-stream-incident. Later shared releases, including pending SentinelR72, must rebase on0.1.54 and bump version so they retain these pulses.
+- Evidence: release-receipts/fire-stream-candidate-0.1.54/installed.json and FIRE_PULSE_BALANCE_2026-10-07.md.
+
 ## 0.1.54 pulse candidate, NOT INSTALLED (2026-10-07)
 
 - Latest author contract: damage every 0.1 second, enough to kill a Spearman in about 1.2 seconds. Candidate applies 834 HP every four simulation ticks; configured 10000-HP Spearman dies on contact twelve. This replaces the earlier coarse pulses and Slave timing target.

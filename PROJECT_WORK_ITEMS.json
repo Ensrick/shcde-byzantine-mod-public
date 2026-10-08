@@ -777,8 +777,8 @@
         "runtime/units/FIRE_FIXED_FACING_2026-10-07.md",
         "runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md"
       ],
-      "current_parts": "Approved assembly installed; 0.1.53 fixed gun-facing widening AoE installed, live QA pending. New 0.1.54 pulse candidate STAGED / NOT INSTALLED: 834 HP every 0.1s, twelve contacts kill a default 10000-HP Spearman. Game-running guard refused installation without mutation. Extra attack SFX remain withdrawn.",
-      "remaining": "Install/rebase the committed pulse candidate after the game closes; preserve concurrent Sentinel staging. Author QA for F-04 gun alignment/no target steering and F-05 twelve-contact Spearman lethality (~1.2s exposure) with multi-enemy AoE; other required unit work remains open.",
+      "current_parts": "Approved assembly and 0.1.54 pulse update INSTALLED from committed source2c5b2193: 834 HP every0.1s, twelve contacts kill default10000HP Spearman. Fixed gun-facing widening AoE retained; 404 post-install checks and candidate hash verification pass. Extra attack SFX remain withdrawn. Author live QA pending.",
+      "remaining": "Author QA for F-04 gun alignment/no target steering and F-05 twelve-contact Spearman lethality (~1.2s exposure) with multi-enemy AoE; other required unit work remains open. Later shared runtime releases, including staged Sentinel R72, must rebase on installed0.1.54 to retain the pulse update.",
       "items": [
         {
           "id": "U-FIR-01",
@@ -793,7 +793,7 @@
           "title": "Flame/range/pitch/resistance",
           "status": "open",
           "required": true,
-          "evidence": "FAILED 0.1.52 live review retained. Fixed eight-facing socket direction and widening AoE are installed in 0.1.53. Latest author contract supersedes coarse 3000-HP pulses/under-one-second Slave target: 834 HP per four 40-Hz ticks (0.1s), twelve contacts kill configured 10000-HP Spearman. Candidate 0.1.54 STAGED / NOT INSTALLED, source 2c5b2193; 558 regressions, 404 offline production checks, 17 pinned native cases including twelve contacts on one Spearman record; 739 unrelated methods/158 layouts preserved. Game-running guard refused before mutation; no .54 installed checks or live verdict. No attack audio. See runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md.",
+          "evidence": "FAILED 0.1.52 live review retained; latest author contract replaces coarse 3000-HP pulses/Slave timing target. 0.1.54 INSTALLED 2026-10-07T20:35:23.4856054-05:00 from2c5b2193:834HP per four40-Hz ticks(0.1s), twelve contacts kill configured10000-HP Spearman. Fixed eight-facing gun cone, widening AoE,90% resistance/ignition and no attack audio retained. 558 regressions,404 offline/404 installed checks,17 pinned native cases;739 unrelated methods/158 layouts and protected assets/plugins/config preserved. Installed DLL matches committed candidate; rollback runtime/units/backups/20261007-203521-fire-stream-incident. Author live verdict pending; see runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md.",
           "acceptance": "Accept line-of-sight/height/range/cost/contact damage/fire resistance and proper cancellation in live comparisons."
         },
         {

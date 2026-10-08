@@ -6,7 +6,7 @@
   "baselineVersion": "0.1.53",
   "baselineSha256": "9FFA80BD6C8EFD843AAC2E9C2F0A4EA22E56E11A63CFA803A494EC7FA1F91DD7",
   "baselineRecordSha256": "2A062BE86FFC9AED34B71D1A796885ADCAE620608CA434C5E5FBE520C9C010F9",
-  "status": "STAGED / NOT INSTALLED / AUTHOR QA PENDING",
+  "status": "INSTALLED / AUTHOR QA PENDING",
   "pulseTicks": 4,
   "pulseSeconds": 0.1,
   "damagePerPulse": 834,
@@ -24,5 +24,10 @@
   "attackAudio": "withdrawn; unchanged",
   "gameStarted": false,
   "desktopInput": false,
-  "liveAcceptance": "pending installation and author verdict"
+  "liveAcceptance": "pending author verdict",
+  "installedProductionChecks": 404,
+  "rollback": "runtime/units/backups/20261007-203521-fire-stream-incident",
+  "installedDllVerifiedAgainstCommittedCandidate": true,
+  "otherOwnedAssetsPluginsAndConfigHashVerifiedUnchanged": true,
+  "installation": "2026-10-07T20:35:23.4856054-05:00"
 }

@@ -80,3 +80,7 @@ the game is closed; if another release changes the baseline, rebase/audit first.
 Health configuration evidence, read-only:
 Units TOML `5C364E0F8DCB40DFF75C5251E847C5FA3A08421379C1738C3BD8AC21E238D32A`;
 global multipliers `A27EAF4F34934CFBD9589481F3E18BAFAD6FE6E6D475AB0965E6C631B6333C73`.
+
+## Author-requested installation
+
+Installed0.1.54 at 2026-10-07T20:35:23.4856054-05:00 from committed2c5b2193 over exact0.1.53. Installed DLL matches ED50256E9AF18923BACC5BC64A9B42744B7F679F80C1556B678382260D6DB503; **404 post-install checks pass**. Installer verified protected units/assets/plugins/config unchanged and retained rollback `runtime/units/backups/20261007-203521-fire-stream-incident`. No game launch or desktop input. Source/native/offline evidence above retained; author live acceptance still pending. Later shared releases must rebase on installed0.1.54 and use a new version to preserve this pulse update. See `release-receipts/fire-stream-candidate-0.1.54/installed.json`.
