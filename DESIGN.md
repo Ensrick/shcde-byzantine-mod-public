@@ -1123,3 +1123,12 @@ Author accepted R127 medium: good enough, high/low next. Preserve its source mot
 ### Hoplite R28 static right-arm extension (2026-10-07)
 
 R27 was author-rejected for the upward-twisted right elbow. R28 C restores the exact approved p14 source and proposes one static end-of-shove destination with a near-straight right arm (25 degrees flexion) and a down-facing bend. Original grips, fingers, native assets/rest/lengths/scales, planted feet and back mount pass independent reopening; all four scoped distal skin/sleeve equipment pairs are clear. Matched production views and independent pixel review support a pose verdict only. Shaft stays at45 degrees; conditional LH axial travel is34.61cm, with modest10-degree body accommodation and5cm hip support. No interpolation, recovery, motion approval, bank/export/install; U-HOP-02 remains open and B4 unchanged. See art/hoplite/review/dig_end_pose_r28/manifest.json.
+
+### Vanguard throwing arm rejection and R111 review, 2026-10-07
+
+Author rejects R110: "Exact same issue with the arm". Keep original fingers,
+shield/spare grip and approved appearance. Preserve the wider step and quicker
+recovery as working features, without assuming separate author approval. Refit
+the complete throwing arm and inspect its actual bend plane; lateral elbow
+gain alone did not answer the request. R111 remains a 3D proposal, with complete
+multi-angle review before native sprite export/install. U-VAN-02 remains open.

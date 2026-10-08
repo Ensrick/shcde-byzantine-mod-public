@@ -3578,8 +3578,8 @@
       101
     ],
     "release_frame": 58,
-    "status": "PROPOSED complete wider-stance/outward-elbow/shorter-recovery throw; saved checks and multi-angle review done, author verdict pending; no export/install",
-    "author_review": "pending",
+    "status": "REJECTED complete 3D throwing-arm correction",
+    "author_review": "rejected: Exact same issue with the arm",
     "installed_in_game": false,
     "preview_gifs": [
       "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-throw-revision-r110\\review\\vanguard_javelin_throw_front_quarter_r110.gif",
@@ -3591,6 +3591,31 @@
     "manifest": "javelin_throw_revision_r110/manifest.json",
     "checks": "javelin_throw_revision_r110/saved_checks.json",
     "media_review": "javelin_throw_revision_r110/media_review.json",
+    "native_export_migration_done": false,
+    "rejection": "javelin_throw_revision_r110/rejection.json"
+  },
+  "javelin_arm_plane_r111": {
+    "scene": "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\vanguard_javelin_throw_r111.blend",
+    "sha256": "cd4b140b7d0323e71bb561d434259a933f77036cf98c43b221f113be9a22a250",
+    "rig": "Vanguard_R73_Original_Motion_Review_Rig",
+    "action": "Vanguard_R111_Cocked_Arm_Extended_Throw",
+    "frames": [
+      1,
+      101
+    ],
+    "release_frame": 58,
+    "status": "PROPOSED complete arm-plane/palm-path correction; saved gates and full material review complete, author verdict pending; no export/install",
+    "author_review": "pending",
+    "installed_in_game": false,
+    "preview_gifs": [
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\review\\vanguard_throw_front_quarter_r111.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\review\\vanguard_throw_sword_side_r111.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\review\\vanguard_throw_rear_quarter_r111.gif",
+      "D:\\Codex-art-work\\shcde-byzantine-mod\\vanguard-javelin-arm-plane-r111\\review\\vanguard_throw_game_r111.gif"
+    ],
+    "manifest": "javelin_arm_plane_r111/manifest.json",
+    "checks": "javelin_arm_plane_r111/saved_checks.json",
+    "media_review": "javelin_arm_plane_r111/media_review.json",
     "native_export_migration_done": false
   }
 }
