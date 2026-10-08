@@ -64,6 +64,8 @@ if(args[0]=="scope") {
    foreach(var (signature,m) in oldMethods) {
      if(helper) {allowed.Add(name);continue;}
      var other=newMethods[signature];if(Body(m)==Body(other)){unchanged++;continue;}
+     if(assembly=="ByzantineUnits" && name=="ByzantineUnits.UnitsPlugin" && m.Name=="Awake" &&
+       Body(m).Replace("0.1.57","0.1.58")==Body(other)){allowed.Add("version diagnostic only: "+signature);continue;}
      bool accept=assembly=="ByzantineUnits" &&
        (name=="ByzantineUnits.UnitSprites" && (m.Name=="RemapChanged"||m.Name=="SetBodySpriteHook") ||
         name=="ByzantineUnits.GarrisonEquipmentContract" && m.Name=="Matches" ||
