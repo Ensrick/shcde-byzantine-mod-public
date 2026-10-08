@@ -1,0 +1,39 @@
+{
+  "candidate_sha256": "515067a736463926b46cffb0b0fff8191759a4887f13cb30ac6d959e6c04860d",
+  "all_passed": true,
+  "native_frame_count": 489,
+  "views": {
+    "quarter": [
+      31,
+      88,
+      377,
+      304
+    ],
+    "side": [
+      48,
+      76,
+      373,
+      326
+    ],
+    "game": [
+      31,
+      75,
+      377,
+      310
+    ]
+  },
+  "failed_quarter90_bounds": [
+    109,
+    205,
+    400,
+    309
+  ],
+  "corrected_quarter90_bounds": [
+    77,
+    189,
+    371,
+    284
+  ],
+  "camera_fit_sha256": "d0beb845c1bb58920bacd8d1e08ee9081d4bb33b442967c12979928856dff3dd",
+  "coverage": "Every native RGBA frame: nonempty opaque alpha bounds strictly inside400px image. Failed original quarter90 is RED at right edge; corrected quarter90 GREEN. No continuous or transparent-edge visibility proof."
+}

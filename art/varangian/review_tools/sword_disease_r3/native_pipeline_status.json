@@ -1,0 +1,26 @@
+{
+  "state": "complete",
+  "candidate_sha256": "515067a736463926b46cffb0b0fff8191759a4887f13cb30ac6d959e6c04860d",
+  "gate_stages_completed_before_camera_only_stop": [
+    "onset_check.py",
+    "check.py",
+    "cloth.py",
+    "check.py:probe",
+    "asset_checks.py",
+    "settle_check.py"
+  ],
+  "prior_worker_receipt": "failed_camera_g_worker_status.json",
+  "prior_camera_only_stop_state": "failed",
+  "final_fixed_camera_render_worker": {
+    "state": "complete",
+    "completed": [
+      "fit_camera.py",
+      "render.py"
+    ],
+    "owned_runner_pid": 13380,
+    "active": null,
+    "started": 1791484863.724019,
+    "owned_native_pid": null
+  },
+  "source_animation_unchanged_by_camera_correction": true
+}

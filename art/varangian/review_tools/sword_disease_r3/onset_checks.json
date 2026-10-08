@@ -1,0 +1,92 @@
+{
+  "candidate_sha256": "12d4caebc20542427dd7619f6d1932eb7443b5ecdc1f5851e99ea48a67cf2a1f",
+  "all_passed": true,
+  "baseline": "R2 fixed shield elbow and manual mass distribution RED",
+  "physical_onset": {
+    "release_frame": 2,
+    "head_drop_by12_m": 0.415785551071167,
+    "pelvis_drop_by12_m": 0.3878936469554901,
+    "first18_head_rise_m": 0.0
+  },
+  "mass_profile": {
+    "unarmoured_body_kg": 80.0,
+    "body_segment_kg": {
+      "pelvis": 10.5,
+      "spine_01": 6.8,
+      "spine_02": 7.4,
+      "spine_03": 9.268,
+      "neck_01": 0.8,
+      "Head": 4.752,
+      "clavicle_l": 0.4,
+      "upperarm_l": 2.168,
+      "lowerarm_l": 1.296,
+      "hand_l": 0.488,
+      "thigh_l": 11.328,
+      "calf_l": 3.464,
+      "foot_l": 1.096,
+      "clavicle_r": 0.4,
+      "upperarm_r": 2.168,
+      "lowerarm_r": 1.296,
+      "hand_r": 0.488,
+      "thigh_r": 11.328,
+      "calf_r": 3.464,
+      "foot_r": 1.096
+    },
+    "equipment_segment_kg": {
+      "Head": 3.0,
+      "spine_01": 2.0,
+      "spine_02": 2.0,
+      "spine_03": 4.0,
+      "pelvis": 1.0,
+      "thigh_l": 1.0,
+      "thigh_r": 1.0,
+      "lowerarm_l": 0.25,
+      "lowerarm_r": 0.25
+    },
+    "shield_kg": 5,
+    "sword_kg": 1.3,
+    "segment_reference": "Male deLeva fractions: head+neck6.94%, trunk43.46%, each upperarm2.71%, forearm1.62%, hand.61%, thigh14.16%, shank4.33%, foot1.37%.",
+    "sources": [
+      "https://ir.canterbury.ac.nz/server/api/core/bitstreams/cd21f835-1110-4662-9814-a945ebf0dbae/content",
+      "https://openaccess.thecvf.com/content/CVPR2021W/CVPM/papers/Webering_Markerless_Camera-Based_Vertical_Jump_Height_Measurement_Using_OpenPose_CVPRW_2021_paper.pdf"
+    ],
+    "longitudinal_com_fractions": {
+      "upperarm": 0.5772,
+      "lowerarm": 0.4574,
+      "thigh": 0.4095,
+      "calf": 0.4459
+    },
+    "assumptions": [
+      "80kg unarmoured actor,14.5kg worn equipment,5kg strapped shield and1.3kg sword are estimates.",
+      "Trunk/head-neck fractions split across existing rig bones, no clinical segment registration. Clavicles remain part of trunk mass.",
+      "Limb COM ratios mapped to native shoulder/elbow/hip/knee segment endpoints. Hands/feet and segmented trunk use native midpoint; head uses actual helmet/head hull bounds midpoint.",
+      "Equipment in body proxy shares segment center; exact composite armor inertia not measured. Bullet computes convex shape inertia, not published radius-of-gyration tensor.",
+      "Linear/angular damping .12/.45 and friction .75 are declared dissipative artist-model parameters; gravity and timing remain native."
+    ]
+  },
+  "reopened_segment_masses": {
+    "pelvis": 11.5,
+    "spine_01": 8.800000190734863,
+    "spine_02": 9.399999618530273,
+    "spine_03": 13.267999649047852,
+    "neck_01": 0.800000011920929,
+    "Head": 7.751999855041504,
+    "clavicle_l": 0.4000000059604645,
+    "upperarm_l": 2.1679999828338623,
+    "lowerarm_l": 1.5460000038146973,
+    "hand_l": 0.4880000054836273,
+    "thigh_l": 12.32800006866455,
+    "calf_l": 3.4639999866485596,
+    "foot_l": 1.0959999561309814,
+    "clavicle_r": 0.4000000059604645,
+    "upperarm_r": 2.1679999828338623,
+    "lowerarm_r": 1.5460000038146973,
+    "hand_r": 0.4880000054836273,
+    "thigh_r": 12.32800006866455,
+    "calf_r": 3.4639999866485596,
+    "foot_r": 1.0959999561309814
+  },
+  "shield_elbow": "GENERIC native hinge; dynamic",
+  "sword_release_xy_jump_m": 0.0,
+  "limits": "Mass, COM provenance, loss of support and native joint setup only. Does not certify final shield attitude, naturalness or clinical anatomy; actual saved geometry and complete production render reviewed separately."
+}

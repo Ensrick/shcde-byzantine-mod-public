@@ -1,0 +1,134 @@
+{
+  "candidate_sha256": "515067a736463926b46cffb0b0fff8191759a4887f13cb30ac6d959e6c04860d",
+  "renderer_dependencies": {
+    "art/varangian/composite_review/render.py": "4522a44052e0b57282f46d1844276b7e64ffd7e75609515693fba226b350e070",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art/varangian/review_tools/sword_disease_r3/render.py": "8bc857eb4547e1d79a7b4b8e39a93e1b343c707f6b0777c8f6f6a68a5d89d3b0"
+  },
+  "dependencies_unchanged": true,
+  "views": {
+    "quarter": {
+      "facing": 2,
+      "elevation_deg": 15,
+      "ortho_scale": 3.4818340317030922,
+      "focus": [
+        0.3442820608615875,
+        0.0,
+        0.576571524143219
+      ],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3442820608615875
+        ],
+        [
+          0.0,
+          0.2588190734386444,
+          -0.9659258127212524,
+          -5.795555114746094
+        ],
+        [
+          0.0,
+          0.9659258127212524,
+          0.2588190734386444,
+          2.129485845565796
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "side": {
+      "facing": 1,
+      "elevation_deg": 15,
+      "ortho_scale": 2.9561085334877277,
+      "focus": [
+        0.5032671689987183,
+        0.0,
+        0.6376398205757141
+      ],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.5032671689987183
+        ],
+        [
+          0.0,
+          0.2588190734386444,
+          -0.9659258127212524,
+          -5.795555114746094
+        ],
+        [
+          0.0,
+          0.9659258127212524,
+          0.2588190734386444,
+          2.190554141998291
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "game": {
+      "facing": 2,
+      "elevation_deg": 30,
+      "ortho_scale": 3.4818340317030922,
+      "focus": [
+        0.3442820608615875,
+        0.0,
+        0.31953877210617065
+      ],
+      "camera_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3442820608615875
+        ],
+        [
+          0.0,
+          0.5000000596046448,
+          -0.8660253882408142,
+          -5.196152210235596
+        ],
+        [
+          0.0,
+          0.8660253882408142,
+          0.5000000596046448,
+          3.3195388317108154
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "frames": [
+    0,
+    162
+  ],
+  "native_frame_count_per_complete_view": 163,
+  "fps": 30,
+  "resolution": [
+    400,
+    400
+  ],
+  "samples": 6,
+  "motion_blur": false,
+  "device": "CPU",
+  "author_review": "pending"
+}
