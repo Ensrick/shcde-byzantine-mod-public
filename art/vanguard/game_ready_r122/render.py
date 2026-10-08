@@ -54,6 +54,20 @@ def main():
     geo=ActiveGeometry(cfg,cam,('Vanguard_Javelin','Vanguard_Death_Javelin','Vanguard_Death_Spare','Vanguard_Death_Blood'))
     visible,_=geo.meshes()
     materials={m for o in visible for m in o.data.materials if m}
+    # R69's saved library dropped unused neutral images while retaining their
+    # R13 names and red sample versions. Recover the exact authored neutral
+    # images from the protected R121 scene, not a new greyscale conversion.
+    missing={m.get('team_images',{}).get('neutral') for m in materials if m.get('team_colour')}
+    missing={name for name in missing if name and name not in bpy.data.images}
+    texture_source=None
+    if missing:
+        tm=json.loads((REPO/'art/vanguard/animation_review/sword_attentive_r121/manifest.json').read_text())
+        assert sha(tm['scene'])==tm['sha256']
+        with bpy.data.libraries.load(tm['scene'],link=False) as (available,dest):
+            assert missing.issubset(set(available.images)),missing
+            dest.images=sorted(missing)
+        assert all(name in bpy.data.images for name in missing)
+        texture_source={'scene':tm['scene'],'sha256':tm['sha256'],'images':sorted(missing)}
     teams=[]
     for mat in materials:
         if not mat.get('team_colour'):continue
@@ -98,7 +112,7 @@ def main():
     for obj,mats in saved:
         obj.data.materials.clear()
         for mat in mats:obj.data.materials.append(mat)
-    receipt={'schema':'preview_unit_raw/1','unit':'Vanguard','file':'body_skirmisher','block':group['name'],'camera':cam.info(),'lighting':lighting,'shadow':cfg['shadow'],'mask':cfg['mask'],'atlas_pixels_per_unit':64,'frames':rows,'source':group,'team_materials':teams,'config_sha256':sha(cfgpath),'samples':16,'device':'CUDA','limits':'Frozen approved source rendered directly. No native-rig retarget, joint changes or scene save.'}
+    receipt={'schema':'preview_unit_raw/1','unit':'Vanguard','file':'body_skirmisher','block':group['name'],'camera':cam.info(),'lighting':lighting,'shadow':cfg['shadow'],'mask':cfg['mask'],'atlas_pixels_per_unit':64,'frames':rows,'source':group,'team_materials':teams,'texture_recovery':texture_source,'config_sha256':sha(cfgpath),'samples':16,'device':'CUDA','limits':'Frozen approved source rendered directly. No native-rig retarget, joint changes or scene save.'}
     (out/'frames.json').write_text(json.dumps(receipt,indent=2)+'\n')
     assert sha(source)==group['sha256']
     print('R122 complete',group['name'],len(rows),flush=True)

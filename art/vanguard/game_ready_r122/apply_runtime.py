@@ -36,6 +36,15 @@ edit('UnitPlacement.cs',[(
 
         /// <summary>Read only the exact Sentinel's live ranged target height for its approved draw.</summary>''')])
 
+# Append the new reader after existing declarations. Inserting it early renames
+# Roslyn's existing lambda methods; preserve their compiled identities as well.
+p=src/'UnitPlacement.cs';s=p.read_text(encoding='utf-8')
+start=s.index('        /// <summary>Read the stock A/B/B melee counter')
+end=s.index('        /// <summary>Read only the exact Sentinel',start)
+method=s[start:end];s=s[:start]+s[end:];end=s.rfind('\n    }\n}')
+assert end>0;s=s[:end]+'\n'+method.rstrip()+'\n'+s[end:]
+p.write_text(s,encoding='utf-8',newline='\r\n')
+
 edit('UnitSprites.cs',[
     ('plus tagged Fire Siphoners.','plus tagged Fire Siphoners and Vanguards.'),
     ('            RefreshSentinelMeleeAnimations();','            RefreshSentinelMeleeAnimations();\n            RefreshVanguardAnimations();'),
