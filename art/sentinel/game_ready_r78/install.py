@@ -77,7 +77,7 @@ def install(plan,dry,lock):
             target=Path(row['target']);relative=target.relative_to(game/'BepInEx/plugins/ByzantineUnits').as_posix().replace('/','\\')
             matches=[f for f in receipt['files'] if f['path'].replace('\\','/').lower()==relative.replace('\\','/').lower()]
             assert len(matches)==1;matches[0].update(sha256=row['sha256'].upper(),bytes=target.stat().st_size)
-        receipt.update(version='0.1.58',sourceCommit=plan['source_commit'],installedAt=at,buildFolder=plan['build_folder'],builtFrom='Committed R78 retained-image handoff delta over exact0.1.57; exact deployed companion-table patch recipe; atlas and unrelated logic unchanged')
+        receipt.update(version='0.1.58',scriptExtender=plan['currency']['installedVersion'].rsplit('.',1)[0],sourceCommit=plan['source_commit'],installedAt=at,buildFolder=plan['build_folder'],builtFrom='Committed R78 retained-image handoff delta over exact0.1.57; exact deployed companion-table patch recipe; atlas and unrelated logic unchanged')
         result=dict(status='INSTALLED',version='0.1.58',sourceCommit=plan['source_commit'],installerCommit=commit,installedAt=at,files=rows,backup=backup.relative_to(REPO).as_posix(),protectedFiles=len(saved),protectedPreserved=True,atlasUnchanged=True,dependencyInventory=plan['dependency_inventory'],abi=read(runroot/'abi_installed.json')['Summary'],abiPassLine=abi.strip().splitlines()[-1],sequence=read(runroot/'sequence_installed.json'),stats=dict(hp=17000,lightMelee=16,heavyMelee=14,gold=20,bow=1,leather=1,movement='walk at live Crossbowman base'),liveAcceptance='pending author',gameStarted=False,logsFolder=str(runroot))
         receipt.setdefault('sentinelUpdates',[]).append(result)
         balance=read(roster_record)

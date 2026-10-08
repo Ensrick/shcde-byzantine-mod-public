@@ -90,6 +90,7 @@ def case(parent,name,after_copy=0,fail_abi=False,fail_journal=False,running=Fals
     else:
         for row in rows:assert sha(Path(row['target']))==row['sha256']
         assert json.loads(record.read_text())['version']=='0.1.58'
+        assert json.loads(record.read_text())['scriptExtender']==plan['currency']['installedVersion'].rsplit('.',1)[0]
         assert json.loads(roster_record.read_text())['version']=='0.1.4'
         assert json.loads(roster_record.read_text())['hp']['sentinel']==17000
         assert json.loads((out/'install_receipt.json').read_text())['status']=='INSTALLED'
