@@ -270,3 +270,6 @@ Sentinel R73 integration lesson (2026-10-07): native Archer idle slots do not en
 
 
 Sentinel R74 preview lesson (2026-10-07): an eight-direction bank displayed sequentially at arbitrary phase duration can speed up the source despite correct direction coverage. Compare encoded duration against the approved source, not merely the requested phase count. Endpoint/arm-contact checks also missed a return that interpolated both ground contacts at once. Record support order and actual weighted boot soles through the complete return, with visible knee lift/landing; those checks remain separate from author naturalness approval.
+
+
+Sentinel R75 recovery lesson (2026-10-07): lift/support order can pass while a planted foot is left behind by pelvic rotation. Measure actual world hip and supporting-foot rotation/placement progress through the return, including the support transfer. R74 pelvis completed88.8% of its turn before left-foot rotation began. R75 couples front-foot lift/placement/turn and pelvic turn after rear landing; its sampled action guard preserves R74 as RED. Numerical coordination still requires complete multi-angle author motion review.

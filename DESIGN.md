@@ -1191,3 +1191,6 @@ This records requirements, not implementation, installation or game approval.
 ### Hoplite R32 closer shovel finish (2026-10-07)
 
 Author requests a nearer digging spot by the hips. R32 proposes ONE buried finish with the rigid shovel15cm inward and unchanged shaft diagonal/roll/scale/tip height, full RH grasp and LH midpoint offset .255m. Body/legs/feet/shield and all source fingers/assets/original arm caps are retained; independent onepose source/native checks pass and four scoped actual distal skin+sleeve equipment pairs clear. Four matched final views reviewed; elbows are more flexed and tool/boot projected proximity is not a physical clearance certificate. Closer-start fixed, lateral and lower trials still fail left-arm/armor checks; no newstart was saved and R31 start remains reference. Author finish verdict, closer start and connecting/full dig/fill remain open, historical p14 approval and installed B4 unchanged. Packet: art/hoplite/review/dig_pose_r32/manifest.json.
+
+
+Sentinel author correction 2026-10-07: "The lazy left foot twists before setting the foot in the right position, it has to move with the hips". R74 recovery rejected; prior animation approvals remain.

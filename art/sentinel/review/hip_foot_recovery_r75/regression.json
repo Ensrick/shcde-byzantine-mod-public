@@ -1,0 +1,325 @@
+{
+  "baseline_red": {
+    "rotation_spans_deg": {
+      "pelvis": 65.01129163556541,
+      "foot_l": 72.99853101045207
+    },
+    "max_rotation_progress_mismatch": 0.8878795947737574,
+    "max_left_placement_hip_turn_progress_mismatch": 0.887928707570034,
+    "records": [
+      {
+        "phase": 45,
+        "pelvis": 0.0,
+        "left_foot": 0.0,
+        "left_placement": 0.0
+      },
+      {
+        "phase": 46,
+        "pelvis": 0.0,
+        "left_foot": 7.758092666562612e-08,
+        "left_placement": -7.448229285978742e-07
+      },
+      {
+        "phase": 47,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 8.433935906899866e-08,
+        "left_placement": 1.963694175415307e-06
+      },
+      {
+        "phase": 48,
+        "pelvis": 7.428975732364603e-08,
+        "left_foot": 2.5517146137332393e-07,
+        "left_placement": 7.28540903477142e-06
+      },
+      {
+        "phase": 49,
+        "pelvis": 0.0003255012016419017,
+        "left_foot": 1.2596724151598828e-07,
+        "left_placement": 6.260945565413172e-06
+      },
+      {
+        "phase": 50,
+        "pelvis": 0.011242430332704938,
+        "left_foot": 9.356611805016724e-08,
+        "left_placement": 1.675851589345217e-06
+      },
+      {
+        "phase": 51,
+        "pelvis": 0.03639880026628534,
+        "left_foot": 2.464450556937769e-07,
+        "left_placement": 6.219271453792249e-06
+      },
+      {
+        "phase": 52,
+        "pelvis": 0.07409918548299955,
+        "left_foot": 3.5705620164634467e-07,
+        "left_placement": 9.39740391083396e-06
+      },
+      {
+        "phase": 53,
+        "pelvis": 0.12264852906281482,
+        "left_foot": 6.289668680247123e-07,
+        "left_placement": 1.4994326345759417e-05
+      },
+      {
+        "phase": 54,
+        "pelvis": 0.18035156187651888,
+        "left_foot": 8.246965627426888e-07,
+        "left_placement": 1.5134425001096933e-05
+      },
+      {
+        "phase": 55,
+        "pelvis": 0.2455132401030447,
+        "left_foot": 1.0719345461201838e-06,
+        "left_placement": 1.4195194295039876e-05
+      },
+      {
+        "phase": 56,
+        "pelvis": 0.31643814012726584,
+        "left_foot": 1.2246532459018614e-06,
+        "left_placement": 1.3752069617999838e-05
+      },
+      {
+        "phase": 57,
+        "pelvis": 0.3914307353148301,
+        "left_foot": 1.4671543240746116e-06,
+        "left_placement": 1.678500656944066e-05
+      },
+      {
+        "phase": 58,
+        "pelvis": 0.46879629988450217,
+        "left_foot": 1.7224172915469435e-06,
+        "left_placement": 1.0229900912707025e-05
+      },
+      {
+        "phase": 59,
+        "pelvis": 0.5468393545539587,
+        "left_foot": 1.9156791537841024e-06,
+        "left_placement": 1.3304875709494297e-06
+      },
+      {
+        "phase": 60,
+        "pelvis": 0.6238645749743743,
+        "left_foot": 2.38880089929484e-06,
+        "left_placement": 2.83653751876461e-06
+      },
+      {
+        "phase": 61,
+        "pelvis": 0.6981768696855232,
+        "left_foot": 2.8109767540932346e-06,
+        "left_placement": -6.985702438430612e-06
+      },
+      {
+        "phase": 62,
+        "pelvis": 0.7680809781851236,
+        "left_foot": 3.2940556160119795e-06,
+        "left_placement": -1.3408247600064105e-05
+      },
+      {
+        "phase": 63,
+        "pelvis": 0.8318816363205098,
+        "left_foot": 3.683033277061915e-06,
+        "left_placement": -2.987016209222181e-05
+      },
+      {
+        "phase": 64,
+        "pelvis": 0.8878836063358219,
+        "left_foot": 4.01156206439746e-06,
+        "left_placement": -4.5101234212133676e-05
+      },
+      {
+        "phase": 65,
+        "pelvis": 0.9343916785174584,
+        "left_foot": 0.04765720271834084,
+        "left_placement": 0.047620196706545416
+      },
+      {
+        "phase": 66,
+        "pelvis": 0.9697105850683098,
+        "left_foot": 0.3829511932698738,
+        "left_placement": 0.3830402484949335
+      },
+      {
+        "phase": 67,
+        "pelvis": 0.9921451215746115,
+        "left_foot": 0.79729256856173,
+        "left_placement": 0.797411546638404
+      },
+      {
+        "phase": 68,
+        "pelvis": 1.0,
+        "left_foot": 1.0,
+        "left_placement": 1.0
+      }
+    ]
+  },
+  "candidate": {
+    "rotation_spans_deg": {
+      "pelvis": 65.01129163556541,
+      "foot_l": 72.99853101045207
+    },
+    "max_rotation_progress_mismatch": 3.1269497082574887e-06,
+    "max_left_placement_hip_turn_progress_mismatch": 0.00015629299529718033,
+    "records": [
+      {
+        "phase": 45,
+        "pelvis": 0.0,
+        "left_foot": 0.0,
+        "left_placement": 0.0
+      },
+      {
+        "phase": 46,
+        "pelvis": 0.0,
+        "left_foot": 1.1218183461474783e-07,
+        "left_placement": -4.26056701348263e-07
+      },
+      {
+        "phase": 47,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 1.1927386543723221e-07,
+        "left_placement": 3.9292728908899575e-06
+      },
+      {
+        "phase": 48,
+        "pelvis": 7.428975732364603e-08,
+        "left_foot": 4.01762713073469e-07,
+        "left_placement": 1.244363975784787e-05
+      },
+      {
+        "phase": 49,
+        "pelvis": 7.428975732364603e-08,
+        "left_foot": 5.230505008773624e-07,
+        "left_placement": 1.3728127367143031e-05
+      },
+      {
+        "phase": 50,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 9.235952224472725e-07,
+        "left_placement": 1.652121334938506e-05
+      },
+      {
+        "phase": 51,
+        "pelvis": 0.0,
+        "left_foot": 1.2540128940878064e-06,
+        "left_placement": 2.599941705832918e-05
+      },
+      {
+        "phase": 52,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 1.5821737300887456e-06,
+        "left_placement": 2.9967815635708373e-05
+      },
+      {
+        "phase": 53,
+        "pelvis": 0.0,
+        "left_foot": 1.9115331214257895e-06,
+        "left_placement": 3.8192455376536856e-05
+      },
+      {
+        "phase": 54,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 1.95007368781451e-06,
+        "left_placement": 4.691131660632301e-05
+      },
+      {
+        "phase": 55,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 2.382149081103349e-06,
+        "left_placement": 5.0925158375441814e-05
+      },
+      {
+        "phase": 56,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 2.5141269893780907e-06,
+        "left_placement": 5.860126750519095e-05
+      },
+      {
+        "phase": 57,
+        "pelvis": 9.47012305633359e-08,
+        "left_foot": 2.7758167375834395e-06,
+        "left_placement": 5.8737597080409776e-05
+      },
+      {
+        "phase": 58,
+        "pelvis": 1.4857951464729208e-07,
+        "left_foot": 2.966761621892287e-06,
+        "left_placement": 5.6724026748063834e-05
+      },
+      {
+        "phase": 59,
+        "pelvis": 0.0,
+        "left_foot": 3.1269497082574887e-06,
+        "left_placement": 5.614013953061394e-05
+      },
+      {
+        "phase": 60,
+        "pelvis": 0.012129743602269781,
+        "left_foot": 0.01212805156298366,
+        "left_placement": 0.012188905130062523
+      },
+      {
+        "phase": 61,
+        "pelvis": 0.08721193971097882,
+        "left_foot": 0.08721034977890683,
+        "left_placement": 0.08729595361783543
+      },
+      {
+        "phase": 62,
+        "pelvis": 0.21443737867864762,
+        "left_foot": 0.21443627880527527,
+        "left_placement": 0.21456395478328108
+      },
+      {
+        "phase": 63,
+        "pelvis": 0.3746490405366419,
+        "left_foot": 0.3746487975062843,
+        "left_placement": 0.3747975043859104
+      },
+      {
+        "phase": 64,
+        "pelvis": 0.5486895472326226,
+        "left_foot": 0.5486902668792657,
+        "left_placement": 0.5488458402279198
+      },
+      {
+        "phase": 65,
+        "pelvis": 0.7174022172052501,
+        "left_foot": 0.7174034964917582,
+        "left_placement": 0.717548071600146
+      },
+      {
+        "phase": 66,
+        "pelvis": 0.8616295533074405,
+        "left_foot": 0.8616308071028137,
+        "left_placement": 0.8617613704146537
+      },
+      {
+        "phase": 67,
+        "pelvis": 0.9622145237357285,
+        "left_foot": 0.9622153869544161,
+        "left_placement": 0.9623254902037002
+      },
+      {
+        "phase": 68,
+        "pelvis": 1.0,
+        "left_foot": 1.0,
+        "left_placement": 1.0
+      }
+    ]
+  },
+  "checks": {
+    "sampled_boot_poses": 24,
+    "minimum_boot_sole_z_m": 0.00013927370309829712,
+    "one_foot_supported_each_sample": true,
+    "right_landing_phase": 60,
+    "left_drift_before_landing_m": 2.7723475495459107e-06,
+    "right_lift_m": 0.08410803973674774,
+    "equipped_arm_body_poses": 69,
+    "crossings": 0,
+    "protected_upper_local_control_error": 6.426125764846802e-07,
+    "r74_source_files_unchanged": true,
+    "native_arrow_event": 45,
+    "installed": false
+  },
+  "limits": "Action-specific sampled coordination/contact guard; not continuous collision, dynamic balance or author naturalness certification. Self-audit by Sol; author verdict pending."
+}

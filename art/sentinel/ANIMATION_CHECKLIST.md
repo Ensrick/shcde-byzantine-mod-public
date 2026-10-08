@@ -81,3 +81,6 @@ R70 / 0.1.50 installed from 24c26a2c for requested in-game review. Complete dens
 
 
 2026-10-07 R74: R73 preview rejected for idle speed and sweeping return. R74 complete relaxed-entry level shot and eight-direction idle at original eight-second source pace pending author verdict. Historical R27/R31/R38/R39 approvals retained; no corrected integration installed.
+
+
+2026-10-07 R75: R74 recovery rejected because the left foot lagged the turning hips. R75 complete level shot couples left-foot lift/placement/turn with pelvis after rear landing, pending author and uninstalled. R74 calm eight-second directional idle remains separate; historical source approvals retained.
