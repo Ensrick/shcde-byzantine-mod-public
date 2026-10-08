@@ -1,0 +1,495 @@
+{
+  "state": "PROPOSED",
+  "author_review": "Pending for new cloth",
+  "whole_action_authority_promoted": false,
+  "source_commit": "4586d73e",
+  "source_sha256": "0e4ced71adf2b8018adc267924f518dc79adedf33444019f7883c22ea413384d",
+  "review_candidate_sha256": "e36a6592d52b28a6da118bdcc3aff485fb05e1dca75b6924cd635f880376237c",
+  "source_reason": "R28 C resting shield fit approved; preserve its current complete mounting body/equipment choreography",
+  "protected_approvals": {
+    "R28": "Resting shield fit only, author: Ok, good, what's next? Cloak physics",
+    "R26": "Seated standing-relative sword/scabbard angle only; 95354a78"
+  },
+  "selected_look": {
+    "cross": "templar",
+    "pattern": "team_on_white",
+    "shield": "cataphract_kite_no_boss",
+    "coat": "White",
+    "finish": "gold",
+    "team": 1
+  },
+  "method": "Guided native detailed mantle and native cape grid; bounded triangle-frame cape detail",
+  "cloth": {
+    "shoulder mantle": {
+      "half_shell_thickness_m": [
+        0.001927111213802575,
+        0.00240149143811165
+      ],
+      "display_vertices": 2850,
+      "native_vertices": 1425,
+      "fixed_neckline_vertices": 55,
+      "minimum_shaping_goal": 0.4,
+      "maximum_native_departure_m": 0.27843230962753296,
+      "collar_error_max_m": 6.143906006172983e-08,
+      "bake_seconds": 106.49551419999625,
+      "native_baked": true,
+      "quality": 24,
+      "collision_quality": 16
+    },
+    "back cape": {
+      "half_shell_thickness_m": [
+        0.00024266036249153439,
+        0.0015000868084488886
+      ],
+      "display_vertices": 10530,
+      "native_vertices": 1353,
+      "fixed_neckline_vertices": 41,
+      "minimum_shaping_goal": 0.3,
+      "maximum_native_departure_m": 0.2586139142513275,
+      "collar_error_max_m": 1.2013700256829907e-07,
+      "bake_seconds": 287.96678119999706,
+      "native_baked": true,
+      "quality": 24,
+      "collision_quality": 16
+    }
+  },
+  "wind": {
+    "direction": [
+      0,
+      1,
+      0
+    ],
+    "strength": 12,
+    "response": 0.06,
+    "noise": 0
+  },
+  "visibility": {
+    "hidden_obsolete_garments": [
+      "R29 frozen native shoulder mantle"
+    ],
+    "before": {
+      "shoulder mantle": [
+        "R29 frozen native shoulder mantle",
+        "R29 guided frozen shoulder mantle"
+      ],
+      "back cape": [
+        "R29 guided frozen back cape"
+      ]
+    },
+    "after": {
+      "shoulder mantle": [
+        "R29 guided frozen shoulder mantle"
+      ],
+      "back cape": [
+        "R29 guided frozen back cape"
+      ]
+    },
+    "regression": [
+      false,
+      true,
+      false
+    ]
+  },
+  "preservation": {
+    "mesh_count": 196,
+    "action_count": 81,
+    "bone_count": 78,
+    "mesh_errors": [],
+    "action_errors": [],
+    "rest_equal": true,
+    "half_frame_pose_samples": 287,
+    "maximum_pose_basis_difference": 0.0,
+    "maximum_prop_matrix_difference": 0.0,
+    "native_display_playback_max_m": 1.7744273463904392e-06,
+    "collar_error_max_m": 1.2013700256829907e-07,
+    "actual_collider_max_error_m": 0.0,
+    "enabled_physics": []
+  },
+  "native_continuity": {
+    "shoulder mantle": {
+      "maximum_step_m": 0.20202580094337463,
+      "maximum_second_difference_m": 0.25697702169418335,
+      "relative_to_anchor_max_m": 0.27843230962753296,
+      "final12_rms_speed_m_s": 0.31410911679267883
+    },
+    "back cape": {
+      "maximum_step_m": 0.1802256852388382,
+      "maximum_second_difference_m": 0.2859712839126587,
+      "relative_to_anchor_max_m": 0.2586139142513275,
+      "final12_rms_speed_m_s": 0.3839712142944336
+    }
+  },
+  "contact_coverage": {
+    "frames": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      43,
+      46,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      67,
+      70,
+      73,
+      76,
+      79,
+      82,
+      85,
+      88,
+      91,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      115,
+      118,
+      121,
+      124,
+      127,
+      130,
+      133,
+      136,
+      139,
+      142,
+      144
+    ],
+    "actual_collider_correspondence_frames": [
+      1,
+      95,
+      111,
+      144
+    ],
+    "frames_with_crossings": 61,
+    "state": "Residual crossings disclosed, not continuous collision certification"
+  },
+  "assets": {
+    "state": "PROPOSED",
+    "source_sha256": "0e4ced71adf2b8018adc267924f518dc79adedf33444019f7883c22ea413384d",
+    "candidate_sha256": "e36a6592d52b28a6da118bdcc3aff485fb05e1dca75b6924cd635f880376237c",
+    "material_count": 209,
+    "packed_image_count": 47,
+    "different_materials": [],
+    "different_images": [],
+    "source_limitations": [],
+    "candidate_limitations": [],
+    "limitations": [
+      "Saved shader and packed-image comparison only; does not certify rendered look or geometry"
+    ]
+  },
+  "palette": {
+    "sha256": "f25e3821ce5d867f9b103d2a6ca7069ebc021372779a51e88de37a1e42e31ba0",
+    "bytes": 1429
+  },
+  "inputs": {
+    "audit.py": {
+      "sha256": "8f301841608d63fa434006a2b0c868409661a97fd16fc6ea233435648e06e3d1",
+      "bytes": 9075
+    },
+    "build.py": {
+      "sha256": "ed2c0e50a2a83682fb5ea52c0ba76fec7ce649baf9ad858da0f958eab7afaeec",
+      "bytes": 14664
+    },
+    "cape.py": {
+      "sha256": "5a20b7719fece2385c9b05709d4e8552aad116b4d25aaf95b1fce00a26b90d8c",
+      "bytes": 11874
+    },
+    "changes.md": {
+      "sha256": "226035357c4d115859f192d2771e63e11acea51f5df7aff3bc9375cdbc52f544",
+      "bytes": 702
+    },
+    "cloth.py": {
+      "sha256": "36b535b1889930978549f55566855c72ec7cb8d16818a0c60d99b88eb84c639b",
+      "bytes": 2911
+    },
+    "compare.py": {
+      "sha256": "bfd0c5772a1eb161afecdac5f9966d8d02fa0571b30c17a1084897025d931618",
+      "bytes": 2298
+    },
+    "DESIGN.md": {
+      "sha256": "e29b612f178014a323f55af13e5e3cef7d1d7b122521e91ed665e192972a04df",
+      "bytes": 2533
+    },
+    "FAILURE_REVIEW.md": {
+      "sha256": "c417cb4d76d158ff8aa123a0ad01a6c64cc64e5d0bd58d42a25abd2e0ef30155",
+      "bytes": 8637
+    },
+    "guided.py": {
+      "sha256": "3a300c62da43a07d8b08a5d3350509aa7a5b44bb5b0fb8dafe22fd8068d5e375",
+      "bytes": 9010
+    },
+    "inspect.py": {
+      "sha256": "ef49e7ac4fbc3ab462be42ed6dd01cb9763e5eb3418543586eb41d18a207040a",
+      "bytes": 3722
+    },
+    "preflight.py": {
+      "sha256": "85c77da3cc805921083535d522e4691b2e6b137e945d19f7d4e8312818907145",
+      "bytes": 3680
+    },
+    "README.md": {
+      "sha256": "7b850935efed40b2cda84d4d9e4163b15604224c3de056beaf2274a423c7abb6",
+      "bytes": 5750
+    },
+    "record.py": {
+      "sha256": "53d6de8b34932cdbf4ad1cdaf1373e6a6ee8893c8edeee167614b01da9d4b6b2",
+      "bytes": 5677
+    },
+    "visibility.py": {
+      "sha256": "a9b9215b1319e78246820c4fd91faabbacfe4a8fd9df4be52570b83ec25ee437",
+      "bytes": 2856
+    },
+    "mounted_posture_r14/fit.py": {
+      "sha256": "f1dcec6faf17ec5cec99676250062e911a3e3dcc16c046bd0d9da36efdca8a3e",
+      "bytes": 10258
+    },
+    "mount_clearance_r27/render.py": {
+      "sha256": "abd4a90e8924aea2a245c9817bb0f3409ddaa0534ce8fd0cf448a999a24b7f8a",
+      "bytes": 4998
+    },
+    "mount_clearance_r27/compose.py": {
+      "sha256": "74abb108ed66de59f5311b26f0276c85c31835998b69389be0f9c4c7fe1496ac",
+      "bytes": 5985
+    },
+    "mount_clearance_r27/assets.py": {
+      "sha256": "f46f753ba9650ec22eee9ba498b6040b3282325e470698b4ff511966104d7a39",
+      "bytes": 2680
+    },
+    "shield_stow_r28/decode_all.py": {
+      "sha256": "94f2dbb00b563cebd5e4c34a91aa02c8bb4d1e2d696ad6e065176bb55a9ee0e3",
+      "bytes": 886
+    },
+    "shield_stow_r28/manifest.json": {
+      "sha256": "104f7d4fb69006048604850c8183e1261911361f6d71c5c804ac36841d562114",
+      "bytes": 10176
+    },
+    "mount_belt_r26/angle_approval.json": {
+      "sha256": "c7ef2de838d5f8afbafea3fedbba5ca99da2624cd33cd90094a9357913f32d8a",
+      "bytes": 1330
+    }
+  },
+  "private_evidence": {
+    "inspection.json": {
+      "sha256": "dc8b1641d4413006857d36706a5c4d81adbf704aebd47e1d6ca0c550fee829b7",
+      "bytes": 58645
+    },
+    "preflight-mantle.json": {
+      "sha256": "43241f08226760417aabf6ace7ab43c481c0bc4284fff8d7556f1609f7c3f2eb",
+      "bytes": 1107
+    },
+    "preflight-cape.json": {
+      "sha256": "b9a96720ea33aba312e3edd47f500b8921066a18f18ebf3fee228196edaefefa",
+      "bytes": 1107
+    },
+    "preflight-d.json": {
+      "sha256": "efbf017b57dd8b9db70f1038576d318fb3fa6a887b9cf208c268e864bda47d50",
+      "bytes": 1107
+    },
+    "preflight-e.json": {
+      "sha256": "584090867b9228a14c23efbdcaab084002b87cb8fa51fda4e23d9fd811266819",
+      "bytes": 1107
+    },
+    "build-a.py": {
+      "sha256": "d0946639918257c90d24fbbb25fbf6bea767608b8b464c5cd620799a03ce0704",
+      "bytes": 13105
+    },
+    "build-b.py": {
+      "sha256": "9420d82327f2163d990f548e572f986d4c22d99ebd1feaedbdc3eb153bb1514a",
+      "bytes": 13928
+    },
+    "cape-c.py": {
+      "sha256": "e95d9a038edaec8b3afdb797e2848f444987bf7561caf655424715a65abae5f7",
+      "bytes": 11371
+    },
+    "cape-d.py": {
+      "sha256": "436e17ffc74248aae1bb150a467343d954882eb1be7c964a82f76458583216b2",
+      "bytes": 11483
+    },
+    "guided-e.py": {
+      "sha256": "1f5bd148e90730133ffd48f5b583adfdd2bc289b62e9b661782885f7503df434",
+      "bytes": 8975
+    },
+    "native-b/native_samples.npz": {
+      "sha256": "b844f20feb51495cca73125a9738f2cb9f37d350cbfa305ef2207d7754b58c62",
+      "bytes": 9014465
+    },
+    "native-d/build.json": {
+      "sha256": "f586482e15d2f4e7e69bd4b4d886aaacf3b22053c53ecc64dc5888158587f958",
+      "bytes": 6973
+    },
+    "native-d/audit-key.json": {
+      "sha256": "9a58145e86a7c68efa6224b15984d1f64e55d2379aca3a7e5aac64018196e45a",
+      "bytes": 5406
+    },
+    "native-d/key-raw/render.json": {
+      "sha256": "5768d5697262522cec57ace24580ff9f540e1ac515cd3f955056965a3ffc876e",
+      "bytes": 5124
+    },
+    "clean-d/visibility.json": {
+      "sha256": "95bf42ddb3c43a2c3afa84ae03fe4bc04d679100349a69fd49d88d9c5fbaad6e",
+      "bytes": 1008
+    },
+    "clean-d/key-raw/render.json": {
+      "sha256": "c02d21023bf1fd6175dbdfc4dec38219670fabadac1d267678021e402711927e",
+      "bytes": 1720
+    },
+    "guided-e/build.json": {
+      "sha256": "4a3d4715162e78803c113fd0766837639a9212eb0c7df800099fc877e6e3c6d1",
+      "bytes": 7007
+    },
+    "final-f/build.json": {
+      "sha256": "7d2e9b7dffe662ea1134ebe287fcfe982012356ffa6a3fd82a1185f6daba27f3",
+      "bytes": 7700
+    },
+    "final-f/audit.json": {
+      "sha256": "090a6fc1f40333e5a242eb855310bd098eb2365d6f7be76407ba8e8266bbd341",
+      "bytes": 19501
+    },
+    "final-f/assets.json": {
+      "sha256": "41b90dcc529daae1a8937b213b9aef2eb07fe65e3484517e43eafb7a08d04985",
+      "bytes": 502
+    },
+    "final-f/visibility.json": {
+      "sha256": "bb71cffd0cd9a92e0c3ad515795bc6a64763ce91e9f3000a8f688c77c43b2153",
+      "bytes": 966
+    },
+    "final-f/key-raw/render.json": {
+      "sha256": "8361358d77be2510e54cac22c013ec6beac6573479d2358b79e139bc814da7ba",
+      "bytes": 5124
+    },
+    "final-f/review-raw/render.json": {
+      "sha256": "a4c2a951e9d14f4d9e9f674829ccc5a7c4ed7e7a8ee88828ce444a9f08a8eed9",
+      "bytes": 55761
+    },
+    "final-f/review/media.json": {
+      "sha256": "da6a61dbfb709fb644773b6d0d05b7c9ae2411f508fa37c46e707d79dbc17699",
+      "bytes": 24087
+    }
+  },
+  "downloads": {
+    "Crusader_Mount_R29.gif": {
+      "sha256": "97abf8c96c31e7d4cea111196bc8a1b7a9294bac24028b105ff24b709137d537",
+      "bytes": 2655752
+    },
+    "Crusader_Mount_R29_Rear_Right.gif": {
+      "sha256": "150a6be849de1da02b7d3411d38021f9022a6c87ed0ddd71f376f55691aa26af",
+      "bytes": 2680986
+    },
+    "Crusader_Mount_Cloth_R29_Before_After.png": {
+      "sha256": "411c396414e660bc36ce487199d141103ecd93a7d7164153980c5f0e6f034698",
+      "bytes": 681722
+    }
+  },
+  "review_coverage": {
+    "frames": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      16,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      40,
+      43,
+      46,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      67,
+      70,
+      73,
+      76,
+      79,
+      82,
+      85,
+      88,
+      91,
+      94,
+      97,
+      100,
+      103,
+      106,
+      109,
+      112,
+      115,
+      118,
+      121,
+      124,
+      127,
+      130,
+      133,
+      136,
+      139,
+      142,
+      144
+    ],
+    "views": [
+      "front_left",
+      "left",
+      "back_left",
+      "right"
+    ],
+    "renderer": "Cycles atlas appearance",
+    "timing": "Source 24 fps; game carrier timing not verified",
+    "opened": "Complaint-focused stills, before/after, and every decoded GIF frame in paginated sheets"
+  },
+  "interrupted": "Detailed 5265-point cape stopped during preroll for cost; completed detailed mantle retained",
+  "rejected": "Weak-support D cape collapse and duplicate visible mantle; E re-baked with supported goals and separate visibility regression",
+  "limitations": [
+    "Supported panel goals, not unconstrained or calibrated real fabric",
+    "Cape detail is cage-transported with 2 mm bounded normal detail, not full-resolution native simulation",
+    "Actual triangle surface crossings, including unclassified intended overlaps; no containment certificate",
+    "Sampled phases and half-frame proxy correspondence do not certify continuous substeps",
+    "Continuity measurements are not author approval or physically calibrated material properties",
+    "Material and preservation audits passed; surface crossings remain and author review is pending",
+    "Final-frame review hold freezes the baked result; native cloth is not fully settled at the clip end"
+  ],
+  "deferred": [
+    "Author cloth verdict",
+    "Residual contact/fold cleanup",
+    "Other two shield storage/motion looks",
+    "Dismount cloth and adaptation",
+    "Mounted idle/attacks",
+    "Native carrier timing, sprites and installation"
+  ],
+  "no_live_render_physics": true,
+  "no_game_or_desktop": true,
+  "no_export_or_install": true
+}

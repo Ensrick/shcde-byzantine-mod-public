@@ -67,3 +67,14 @@ Packed scene SHA-256: `e7a82193ef3f1b672d7eb912bbe6211fdd5f874dfb33cee06212c5700
 See kite_scale_r20/manifest.json for the exact fixed-camera review evidence.
 This does not clear inherited saddle/garment contacts, mounted motion, sprites
 or installation. R21 starts mounting/dismounting as a separate proposed action.
+
+## Shield Resting Fit R28, 2026-10-07
+
+State: 3D-APPROVED, shown front-left horse resting fit only.
+Author: "Ok, good, what's next? Cloak physics".
+Candidate commit: `4586d73e`, R28 C packed scene SHA256
+`0e4ced71adf2b8018adc267924f518dc79adedf33444019f7883c22ea413384d`.
+See shield_stow_r28/manifest.json for the full four-angle review and matched
+resting-fit still. This verdict does not clear the pickup's mantle/body contacts,
+approve the complete mount/dismount, or authorize sprites or installation.
+R29 preserves this resting fit while re-baking the mounting garments.

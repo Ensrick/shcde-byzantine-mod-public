@@ -344,7 +344,7 @@ Authority: [APPROVALS.md](art/hospitaller/APPROVALS.md), [README.md](../shcde-mi
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
-| X-ORDERS-01 - Hospitaller art/actions/mounting | open | Current per-action authority/work log show mounting/cloth clearance review. | Close current mounted/dismounted actions/transitions/deaths before export/runtime claims. |
+| X-ORDERS-01 - Hospitaller art/actions/mounting | open | R28 shield resting fit 3D-approved (4586d73e), not whole mounting/pickup; R26 sword angle retained. R29 frozen mounting cloth PROPOSED, four-angle production review; residual cloth/body contacts and author verdict pending. See art/hospitaller/mount_cloth_r29/manifest.json and APPROVALS.md. No dismount/export/install promotion. | Close current mounted/dismounted actions/transitions/deaths before export/runtime claims. |
 | X-ORDERS-02 - Military-order presentation/runtime | open | Separate companion study/directions exist. | Deliver selected owner/map/art/UI/recruit/save/mounted-state rules in owning workstream; do not expand Byzantine roster silently. |
 
 ### X-MAMELUKE - Mameluke mounted archer
