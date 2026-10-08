@@ -83,7 +83,7 @@ def main():
                 () =>''')
     session=once(session,'                    armed = null;','                    armed = null;\n                    SentinelRangedAnimation.ResetSession();')
     text=text[:start]+session+text[end:]
-    text=once(text,'            UnitSprites.ReleaseGhost();','            UnitSprites.ReleaseGhost();\n            SentinelRangedAnimation.ResetSession();')
+    text=once(text,'        public void Dispose()\n        {\n            Disarm();','        public void Dispose()\n        {\n            Disarm();\n            SentinelRangedAnimation.ResetSession();')
     p.write_text(text,encoding='utf-8')
     shutil.copy2(HERE/'SentinelRangedAnimation.cs',src/'SentinelRangedAnimation.cs')
     # Approved R72 private melee source, not any concurrent shared working edit.

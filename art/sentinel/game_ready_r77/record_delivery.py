@@ -27,6 +27,7 @@ def main():
         'U-SEN-05':f'{version}/R77 installed from committed scoped delta over actual {event["version"]} predecessor snapshot, all 62,832 Sentinel entries verified. 28,504 chained-shot/idle entries plus staged R72 melee; every R70 legacy row/page preserved, production staged/installed checks pass. Actual predecessor is recorded in build plan. Dig/fill remains authorized placeholder; live acceptance pending.',
         'U-SEN-10':f'Author approved R76 level chain on 2026-10-08: "Ok good, let\'s get it in-game". R77/{version} installed with all shot heights/seven patterns/eight facings, native target-gated ready retention and original eight-second directional idle. All378 shot poses and130,200 compiled selector calls pass; {event["installedChecks"]} full installed production checks. These are sampled/offline checks, not Unity execution or author acceptance. Exact-version live review pending.'}
     plan=read(ROOT/'build_plan.json');changes['U-SEN-05']=changes['U-SEN-05'].replace(f'actual {version} predecessor',f'actual {plan["baseline_version"]} predecessor')
+    calls=plan['compiled_checks']['selector_calls'];changes['U-SEN-10']=changes['U-SEN-10'].replace('130,200',f'{calls:,}')
     for child in row['items']:
         if child['id'] in changes:child['status']='QA';child['evidence']=changes[child['id']]
     for name in ('art/sentinel/game_ready_r77/install_receipt.json','art/sentinel/game_ready_r77/source_regression.json'):
@@ -34,6 +35,7 @@ def main():
     write(REPO/'PROJECT_WORK_ITEMS.json',board)
     notes={'WORK_LOG.md':f'2026-10-08 Sol: Sentinel R77 installed for author game review in {version}; committed delta over actual {plan["baseline_version"]} source, preserved unrelated compiled/runtime/plugin/config bytes and exact rollback. All heights/seven shields/eight directions chain from R76 ready, calm original-paced directional idle, approved R72 faster horizontal. 378 source poses,130200 compiled route calls and {event["installedChecks"]} installed production checks pass. No game launch/control; issue/whole-unit live acceptance remain OPEN, dig/fill placeholder retained.\n','art/sentinel/ANIMATION_CHECKLIST.md':f'\n2026-10-08 R77 installed for review in {version}: all three shooting heights/seven shield banks/eight directions, ready inter-shot hold and original eight-second directional idle, plus approved R72 accelerated melee. Exact-version author acceptance pending; shared dig/fill remains placeholder.\n'}
     addenda=read(ROOT/'own_addenda.json')
+    notes={name:note.replace('130200',str(calls)) for name,note in notes.items()}
     for name,note in notes.items():
         p=REPO/name;data=p.read_bytes()
         if note.strip().encode() not in data:p.write_bytes(data+b'\n'+note.encode())
