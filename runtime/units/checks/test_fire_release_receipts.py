@@ -35,7 +35,9 @@ class ReceiptChecks(unittest.TestCase):
                           actualRegisteredSESubject=True,
                           candidateSha256=receipts.sha(self.candidate),
                           scriptExtenderSha256=receipts.sha(self.extender),
-                          scenarios=[dict(name="actual route", passed=True)])
+                          scenarios=[dict(name="actual route", passed=True), dict(name="actual planner", passed=True)],
+                          startupScenarios=[dict(name="actual route", passed=True)],
+                          plannerScenarios=[dict(name="actual planner", passed=True)])
         self.write_raw(self.valid)
 
     def write_raw(self, data):
@@ -82,6 +84,25 @@ class ReceiptChecks(unittest.TestCase):
                 run = subprocess.run(self.command(**edit), capture_output=True, text=True)
                 self.assertNotEqual(run.returncode, 0, run.stdout)
                 self.assertFalse(self.out.exists())
+
+    def test_unexecuted_duplicate_or_mismatched_scenarios_rejected(self):
+        edits = [dict(startupScenarios=[]),
+                 dict(startupScenarios=[dict(name="unexecuted", passed=True)]),
+                 dict(startupScenarios=[dict(name="actual route", passed=True)] * 2),
+                 dict(scenarios=[dict(name="actual route", passed=True)] * 2),
+                 dict(plannerScenarios=[dict(name="", passed=True)])]
+        for edit in edits:
+            with self.subTest(edit=edit):
+                self.write_raw({**self.valid, **edit})
+                run = subprocess.run(self.command(), capture_output=True, text=True)
+                self.assertNotEqual(run.returncode, 0, run.stdout)
+                self.assertFalse(self.out.exists())
+        self.write_raw(self.valid)
+        argv = self.command()
+        argv[argv.index("--scenario") + 1] = "required scenario never executed"
+        run = subprocess.run(argv, capture_output=True, text=True)
+        self.assertNotEqual(run.returncode, 0, run.stdout)
+        self.assertFalse(self.out.exists())
 
     def test_other_raw_gate_failure_markers_rejected(self):
         cases = [("scope", dict(candidateSha256=receipts.sha(self.candidate), preservedMethods=0, preservedTypes=1)),

@@ -34,7 +34,7 @@ def environment(game):
     return dict(schema="fire-environment/1", files=[files[k] for k in sorted(files)])
 
 
-def validate_raw(name, raw_path, candidate, extender):
+def validate_raw(name, raw_path, candidate, extender, requested_scenarios=None):
     def require(condition, message):
         if not condition:
             raise ValueError(f"{name}: {message}")
@@ -52,6 +52,18 @@ def validate_raw(name, raw_path, candidate, extender):
             rows = data.get("scenarios")
             require(isinstance(rows, list) and rows and all(isinstance(x, dict) and x.get("passed") is True for x in rows),
                     "missing or failed scenarios")
+            def names(key):
+                values = data.get(key)
+                require(isinstance(values, list) and values and all(isinstance(x, dict) and x.get("passed") is True
+                        and isinstance(x.get("name"), str) and x["name"].strip() for x in values), "invalid " + key)
+                result = [x["name"] for x in values]
+                require(len(result) == len(set(result)), "duplicate names in " + key)
+                return result
+            all_names = names("scenarios")
+            startup_names, planner_names = names("startupScenarios"), names("plannerScenarios")
+            require(all_names == startup_names + planner_names, "scenario partition differs from executed scenarios")
+            require(requested_scenarios == (startup_names if name == "startup" else planner_names),
+                    "requested scenario names differ from the actual executed partition")
         elif name == "scope":
             require(data.get("candidateSha256") == sha(candidate), "candidate hash mismatch")
             require(data.get("preservedMethods", 0) > 0 and data.get("preservedTypes", 0) > 0,
@@ -101,7 +113,7 @@ def main():
             raise ValueError("Failed or missing producer command")
         if not all(p.is_file() for p in a.producer):
             raise ValueError("Missing producer file")
-        validate_raw(a.name, a.raw, a.candidate, a.extender)
+        validate_raw(a.name, a.raw, a.candidate, a.extender, a.scenario)
         data = dict(schema="fire-release-check/1", name=a.name, passed=True,
                     candidateSha256=sha(a.candidate), sourceCommit=a.source_commit,
                     scriptExtenderSha256=sha(a.extender),
