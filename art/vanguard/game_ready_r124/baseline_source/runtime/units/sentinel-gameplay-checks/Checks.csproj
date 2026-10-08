@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><OutputType>Exe</OutputType><AllowUnsafeBlocks>true</AllowUnsafeBlocks><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="Program.cs"/><Compile Include="Fixture.cs"/><Compile Include="../src/SentinelGameplay.cs" Link="SentinelGameplay.cs"/><Compile Include="../src/SentinelGameplayRule.cs" Link="SentinelGameplayRule.cs"/></ItemGroup>
+</Project>
