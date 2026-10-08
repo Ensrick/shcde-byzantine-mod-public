@@ -9,7 +9,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     atlas=ROOT/'atlas/Sentinel/body_archer';manifest=json.loads((atlas/'manifest.json').read_text())
     rows={int(r['slot']):r for r in csv.DictReader((atlas/'frames.tsv').open(),delimiter='\t') if r['alt']=='0'}
-    palette=json.loads((HERE.parent/'review/team_palette_r64/native_palette.json').read_text())['colours']
+    palette=[r for r in json.loads((HERE.parent/'review/team_palette_r64/native_palette.json').read_text())['colours'] if 1<=r['index']<=8]
     patterns=('Chi Rho','Flower','Crescent/star','Tetragrammatic cross','Cross/disks','Star','Diamonds')
     font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',14);checked=[]
     def crop(slot,rgb):

@@ -32,7 +32,7 @@ def main():
     assert visual['complete_export_pixel_inspection'] and source['all_sampled_gates_passed'],'Complete art/source inspection required'
     assert sha(atlas/'manifest.json').upper()==audit['manifest_sha256'] and audit['all_new_crops_masks_roundtrip']
     assert audit['frames']==62832 and audit['new_dense_frames']==28504 and audit['max_slot']==99327 and abs(audit['ppu']-64/.85)<1e-6
-    assert plan['compiled_checks']['selector_calls']==130536 and plan['compiled_checks']['unchanged_methods']>=826 and plan['compiled_checks']['managed_epoch_resets']==3 and plan['compiled_checks']['diagnostic_keys']==7
+    assert plan['compiled_checks']['selector_calls']==130536 and plan['compiled_checks']['compiled_preserved_methods']>=829 and plan['compiled_checks']['unchanged_methods']>=814 and plan['compiled_checks']['se214_compatibility_methods']==12 and plan['compiled_checks']['managed_epoch_resets']==3 and plan['compiled_checks']['diagnostic_keys']==7
     assert sha(Path(plan['dll']))==plan['dll_sha256'] and sha(Path(plan['info']))==plan['info_sha256']
     def pinned():
         assert sha(RECORD)==plan['baseline_receipt_sha256'],'Concurrent runtime installation detected; re-audit latest version'

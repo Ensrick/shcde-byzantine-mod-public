@@ -39,6 +39,7 @@ for(int value=0;value<=ushort.MaxValue;value++){
  foreach(uint high in new uint[]{0,1,32768,65535})Require((ushort)((high<<16)|(uint)value)==(ushort)value,"Low-word equivalence");
 }
 int ownerCollapses=0,lowCollapses=0,ownerDiagnosticWidening=0,lowOwnerCasts=0;
+var compatibilityMethods=new HashSet<string>();
 var oldStaticData=before.Types.Single(t=>t.Name=="<PrivateImplementationDetails>").Fields.Select(f=>f.Name).ToHashSet();
 var selectorInitializer=after.Types.Single(t=>t.FullName=="ByzantineUnits.SentinelRangedAnimation").Methods.Single(m=>m.Name==".cctor");
 var newSelectorData=selectorInitializer.Body.Instructions.Select(i=>i.Operand).OfType<FieldReference>()
@@ -68,17 +69,17 @@ string Method(MethodDefinition m){
   if(i.OpCode.Code==Mono.Cecil.Cil.Code.Ldflda&&i.Operand is FieldReference diagnosticField&&diagnosticField.FullName=="System.Byte SHCDESE.Interop.GameUnit::r_ControllableForPlayerId"){
    Require(m.FullName=="System.Void ByzantineUnits.FireSiphonerCombat::OnTick(System.Int32)"&&n+1<raw.Length&&raw[n+1].Operand?.ToString()=="System.String System.Byte::ToString()","Unexpected byte-owner address use");
    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";
-   overrides[raw[n+1]]="System.String System.UInt16::ToString()";ownerDiagnosticWidening++;
+   overrides[raw[n+1]]="System.String System.UInt16::ToString()";ownerDiagnosticWidening++;compatibilityMethods.Add(m.FullName);
   }
   if(i.OpCode.Code==Mono.Cecil.Cil.Code.Ldfld&&i.Operand is FieldReference f&&f.DeclaringType.FullName=="SHCDESE.Interop.GameUnit"){
    if(f.Name=="r_ControllableForPlayerId"&&f.FieldType.MetadataType==MetadataType.UInt16&&n+1<raw.Length&&raw[n+1].OpCode.Code==Mono.Cecil.Cil.Code.Conv_U1){
-    overrides[i]="System.Byte SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n++;lowOwnerCasts++;
+    overrides[i]="System.Byte SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n++;lowOwnerCasts++;compatibilityMethods.Add(m.FullName);
    }else if(f.Name=="r_ControllableForPlayerId"&&f.FieldType.MetadataType==MetadataType.Byte&&n+2<raw.Length&&raw[n+2].Operand is FieldReference next&&next.Name=="N00000569"){
     Require(n>=1&&n+5<raw.Length&&raw[n-1].OpCode==raw[n+1].OpCode&&Norm(raw[n-1].Operand)==Norm(raw[n+1].Operand)&&raw[n+2].Operand is FieldReference h&&h.Name=="N00000569"&&raw[n+2].OpCode.Code==Mono.Cecil.Cil.Code.Ldfld&&raw[n+3].OpCode.Code==Mono.Cecil.Cil.Code.Ldc_I4_8&&raw[n+4].OpCode.Code==Mono.Cecil.Cil.Code.Shl&&raw[n+5].OpCode.Code==Mono.Cecil.Cil.Code.Or,"Unrecognized owner read "+m);
-    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n+=5;ownerCollapses++;
+    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_ControllableForPlayerId";n+=5;ownerCollapses++;compatibilityMethods.Add(m.FullName);
    }else if(f.Name=="N0000019A"){
     Require(n+1<raw.Length&&raw[n+1].OpCode.Code==Mono.Cecil.Cil.Code.Conv_U2,"Only proven low-word read may migrate "+m);
-    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_IsKilledByProjectile";n++;lowCollapses++;
+    overrides[i]="System.UInt16 SHCDESE.Interop.GameUnit::r_IsKilledByProjectile";n++;lowCollapses++;compatibilityMethods.Add(m.FullName);
    }
   }
   kept.Add(i);
@@ -109,6 +110,7 @@ Require(after.AssemblyReferences.Single(r=>r.Name=="SHCDESE").Version==newSE.Ass
 Require(ownerCollapses==9&&lowCollapses==3,"Compatibility read count changed");
 Require(ownerDiagnosticWidening==1,"Compatibility diagnostic count changed");
 Require(lowOwnerCasts==4,"Low owner byte read changed");
+Require(compatibilityMethods.Count==12,"Compatibility method scope changed");
 Require(after.Assembly.Name.Version==Version.Parse(newVersion+".0"),"Wrong version");
 var sprites=at["ByzantineUnits.UnitSprites"];
 var epochs=at["ByzantineUnits.UnitPlacement"].Methods.Where(m=>m.HasBody&&m.Body.Instructions.Any(i=>EpochCall(m,i))).ToArray();
@@ -192,5 +194,5 @@ for(int bank=0;bank<7;bank++)for(int height=0;height<3;height++)for(int facing=0
 }
 var options=new JsonSerializerOptions{WriteIndented=true};
 File.WriteAllText(Path.Combine(root,"playback_trace.json"),JsonSerializer.Serialize(trace,options));
-File.WriteAllText(Path.Combine(root,"checks.json"),JsonSerializer.Serialize(new{baselineSha256=Sha(args[0]),candidateSha256=Sha(args[1]),version=newVersion,compiled_preserved_methods=preserved,unchanged_methods=preserved-3,managed_epoch_resets=3,compiled_preserved_types=bt.Count,selector_calls=checks,diagnostic_keys=7,patterns=7,heights=3,facings=8,shots_each=2,release_event_update=45,idle_loop_updates=320,production_entrypoints_checked=true,exact_target_reader_no_native_writes=true,live_Unity_execution=false,self_audit="Sol",author_acceptance="pending"},options));
+File.WriteAllText(Path.Combine(root,"checks.json"),JsonSerializer.Serialize(new{baselineSha256=Sha(args[0]),candidateSha256=Sha(args[1]),version=newVersion,compiled_preserved_methods=preserved,unchanged_methods=preserved-3-compatibilityMethods.Count,se214_compatibility_methods=compatibilityMethods.Count,se214_owner_word_reads=ownerCollapses,se214_low_word_reads=lowCollapses,se214_low_owner_reads=lowOwnerCasts,se214_diagnostic_type_updates=ownerDiagnosticWidening,se214_native_fields_validated=usedFields.Length,se214_layout_bytes=1168,managed_epoch_resets=3,compiled_preserved_types=bt.Count,selector_calls=checks,diagnostic_keys=7,patterns=7,heights=3,facings=8,shots_each=2,release_event_update=45,idle_loop_updates=320,production_entrypoints_checked=true,exact_target_reader_no_native_writes=true,live_Unity_execution=false,self_audit="Sol",author_acceptance="pending"},options));
 Console.WriteLine($"PASS R77 actual compiled selector: {checks} calls, all banks/heights/facings, two shots and lifecycle; {preserved} unrelated methods preserved.");
