@@ -1,5 +1,28 @@
 # Hand-off to Codex: Mameluke, 2026-10-07
 
+## Latest: R59 lance visibility correction
+
+Author approves the R58 standing/riding eight-aim bow motion except the visible
+lance: "The spear can't be visible while shooting ... Other than that, these
+look good." Record this as motion approval, not complete unit/export acceptance.
+R59 preserves the full approved action and appearance, hides the owned lance
+family after every shooting equipment update, and keeps the back shield.
+Do not simulate a slung lance or its ornaments for shooting. The original lance
+asset remains for separate melee/idle actions. One-time hides and `extra_hidden`
+alone are unsafe: the source equipment update resets them every frame.
+
+R59 completed all 16 full four-second loops: 736 visibility regressions pass,
+640 native animation frames, 32 proof stills, protected source hashes unchanged.
+The corrected visibility awaits the author's review; R58 motion approval remains.
+Verified review backup: `C:/Users/danjo/Downloads/Mameluke_R59_Bow_Lance_Hidden.zip`.
+
+Current visibility review/receipt: `design_r59/README.md` and
+`design_r59/review_receipt.json`. Outputs:
+`D:/CodexArt/shcde-mameluke-design/design_r59/`. R58 remains untouched history.
+R59 is a headless native review only; sprites, runtime and deployment are absent.
+When exporting later, preserve the R59 visibility callback through the final
+frame assignment; do not revert to the historical visible-lance R58 scene.
+
 ## Latest: R58 eight-aim bow review
 
 The complete standing/riding native bow review bank is ready, with all eight relative
