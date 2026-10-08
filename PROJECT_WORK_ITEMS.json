@@ -1769,10 +1769,12 @@
       "owner": "See OWNERS.md; draft assignments remain provisional",
       "sources": [
         "art/hospitaller/APPROVALS.md",
-        "../shcde-military-orders/README.md"
+        "../shcde-military-orders/README.md",
+        "art/hospitaller/variant_plan_2026_10_08/DESIGN.md",
+        "art/hospitaller/dismount_r34/AUTHOR_APPROVAL_2026-10-08.json"
       ],
-      "current_parts": "Active separate art/action work; not one of eight Garrison recruits.",
-      "remaining": "Own cloth/actions/mount/dismount/export/runtime scope.",
+      "current_parts": "R33 mounting and R34 shown dismount 3D-approved. Two order combat roles plus cloakless native Swordsman/Knight replacements confirmed2026-10-08; separate from eight Garrison recruits.",
+      "remaining": "Foot sword/shield, both mounted weapon sets, alternate transfers, role bonuses/parity, cloakless native replacements and export/runtime/live acceptance.",
       "items": [
         {
           "id": "X-ORDERS-01",
@@ -1789,6 +1791,64 @@
           "required": true,
           "evidence": "Separate companion study/directions exist.",
           "acceptance": "Deliver selected owner/map/art/UI/recruit/save/mounted-state rules in owning workstream; do not expand Byzantine roster silently."
+          },
+          {
+            "id": "X-ORDERS-03",
+            "title": "On-foot sword/shield order variant",
+            "status": "open",
+            "required": true,
+            "evidence": "Confirmed2026-10-08: one-handed sword/shield role with cloak/mantle. Equipment fit and new action set not yet authored; see art/hospitaller/variant_plan_2026_10_08/DESIGN.md.",
+            "acceptance": "Approve equipment/ready pose and complete one-handed sword/shield motions with baked garments, then verify all required native action coverage."
+          },
+          {
+            "id": "X-ORDERS-04",
+            "title": "Mounted lance/shield action set",
+            "status": "open",
+            "required": true,
+            "evidence": "Shown R33/R34 mounting/dismounting approved. Mounted combat/gaits/idles/deaths remain separate unreviewed actions.",
+            "acceptance": "Review complete lance/shield mounted action set, horse/rider/gear contacts and deterministic cloth; preserve approved transfers."
+          },
+          {
+            "id": "X-ORDERS-05",
+            "title": "Mounted sword/shield action set and transfers",
+            "status": "open",
+            "required": true,
+            "depends_on": [
+              "X-ORDERS-03"
+            ],
+            "evidence": "Confirmed2026-10-08: foot sword/shield role also uses sword/shield mounted. Alternate equipment transfers are not covered by R33/R34 approval.",
+            "acceptance": "Approve mounted sword/shield motion and its order-role equipment handoffs; reuse shared horse body motion only after checking actual fit."
+          },
+          {
+            "id": "X-ORDERS-06",
+            "title": "Random roles and stance-dependent order bonuses",
+            "status": "open",
+            "required": true,
+            "evidence": "Two random order roles; longsword foot melee bonus versus shield foot defense, particularly ranged. Mounted damage/durability equal, no foot bonuses, full Knight speed. Exact bonus amounts/order probabilities remain to confirm; no implementation here.",
+            "acceptance": "Keep role stable across mount/dismount/save/load; verify foot bonus application/removal, mounted parity/speed and selected balance values without altering native replacement stats."
+          },
+          {
+            "id": "X-ORDERS-07",
+            "title": "Regular Swordsman replacement without cloak/mantle",
+            "status": "open",
+            "required": true,
+            "depends_on": [
+              "X-ORDERS-03"
+            ],
+            "evidence": "Confirmed2026-10-08: same model and foot sword/shield action set, no cloak/mantle; unchanged native Swordsman stats/behavior.",
+            "acceptance": "Render/review cloakless sword/shield native action coverage, install from frozen inputs and receive author in-game acceptance with unchanged native stats."
+          },
+          {
+            "id": "X-ORDERS-08",
+            "title": "Regular Knight replacement with 50/50 weapons",
+            "status": "open",
+            "required": true,
+            "depends_on": [
+              "X-ORDERS-04",
+              "X-ORDERS-05"
+            ],
+            "evidence": "Confirmed2026-10-08: same model, no cloak/mantle, mounted-only actions;50/50 lance/shield or sword/shield; unchanged native Knight stats.",
+            "acceptance": "Verify both cloakless mounted weapon banks, stable50/50 identity and native combat/durability/speed/cadence; no mount/dismount requirement; author in-game acceptance."
         }
       ]
     },

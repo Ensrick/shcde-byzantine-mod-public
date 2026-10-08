@@ -183,3 +183,20 @@ contacts are disclosed, not collision-free or physically calibrated. Native A
 failed catch and its scene/cache/recipe retained. See dismount_r34/evidence/
 manifest.json, review_coverage.json and FAILURE_REVIEW.md. R33 3D approval stays
 scoped and immutable; X-ORDERS-01 open, no other actions/variants/export/install.
+
+## Dismount R34 Author Approval and Variant Scope, 2026-10-08
+
+Author: "Ok, good enough!" State: 3D-APPROVED shown complete R34 dismount at
+source40d327f0. Exact scene and two four-angle GIF hashes are frozen in
+dismount_r34/AUTHOR_APPROVAL_2026-10-08.json. Residual contacts/folds remain disclosed;
+approval covers the shown lance/shield loadout only, not alternate transfers or
+new mounted combat, sprites/runtime/game acceptance.
+
+The author confirms two random military-order roles: longsword on foot with
+mounted lance/shield, and sword/shield on foot and mounted. Foot-only melee bonus
+for longsword; foot-only defense (especially ranged) for shield role. Mounted
+damage/durability identical, neither foot bonus active, full Knight speed.
+Regular Swordsman/Knight replacements reuse this model without cloak/mantle,
+retain native stats; regular Knight has 50/50 mounted lance/shield or sword/shield
+and needs no transfer animations. See variant_plan_2026_10_08/DESIGN.md for the
+confirmed scope, pending work items and recommendation. No new actions or install.
