@@ -15,7 +15,9 @@
 //     plugins), simple-name binding like Mono for non-strong-named assemblies;
 //   * every unresolved reference is reported with the plugin methods that use it;
 //   * with --baseline-se-dir it also reports SE interop struct fields our plugins use whose
-//     native offset, size or type changed between the two SE builds (links fine, reads other bytes).
+//     native offset, size or type changed between the two SE builds (links fine, reads other bytes);
+//   * with --core-dir it binds against a candidate BepInEx core folder (BepInEx update gate).
+// An assembly whose analysis throws is reported as ERROR (ANALYSIS-FAILED) and counts as a failure.
 // Exit code 0 = every target links; 2 = at least one ERROR; 1 = usage or I/O failure.
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -62,62 +64,71 @@ foreach (var path in targets)
     catch (Exception e) { pr.Status = "ERROR"; pr.Errors.Add(new Problem("UNREADABLE", e.GetType().Name + ": " + e.Message, null)); continue; }
 
     pr.Assembly = module.Assembly.Name.Name + " " + module.Assembly.Name.Version;
-    var uses = UsageIndex.Build(module);
-
-    foreach (var ar in module.AssemblyReferences)
+    try
     {
-        var found = env.Find(ar.Name);
-        var refInfo = new AsmRef { Name = ar.Name, Version = ar.Version.ToString() };
-        if (found == null)
+        var uses = UsageIndex.Build(module);
+
+        foreach (var ar in module.AssemblyReferences)
         {
-            if (Env.IsFrameworkFacade(ar.Name)) { refInfo.Resolved = "(runtime facade)"; }
+            var found = env.Find(ar.Name);
+            var refInfo = new AsmRef { Name = ar.Name, Version = ar.Version.ToString() };
+            if (found == null)
+            {
+                if (Env.IsFrameworkFacade(ar.Name)) { refInfo.Resolved = "(runtime facade)"; }
+                else
+                {
+                    refInfo.Resolved = null;
+                    pr.Errors.Add(new Problem("MISSING-ASSEMBLY", ar.FullName, null));
+                }
+            }
             else
             {
-                refInfo.Resolved = null;
-                pr.Errors.Add(new Problem("MISSING-ASSEMBLY", ar.FullName, null));
+                refInfo.Resolved = Env.Rel(opt.Game, found.Value.path);
+                refInfo.ResolvedVersion = found.Value.version;
+                if (found.Value.version != ar.Version.ToString()) refInfo.Note = "version differs (simple-name binding)";
             }
+            pr.References.Add(refInfo);
         }
-        else
+
+        foreach (var tr in module.GetTypeReferences())
         {
-            refInfo.Resolved = Env.Rel(opt.Game, found.Value.path);
-            refInfo.ResolvedVersion = found.Value.version;
-            if (found.Value.version != ar.Version.ToString()) refInfo.Note = "version differs (simple-name binding)";
+            if (tr.Scope is ModuleReference) continue;
+            if (pr.Errors.Any(e => e.Kind == "MISSING-ASSEMBLY" && tr.Scope is AssemblyNameReference an && e.Member.StartsWith(an.Name + ","))) continue;
+            TypeDefinition td = null; string why = null;
+            try { td = tr.Resolve(); } catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            if (td == null)
+                pr.Errors.Add(new Problem("MISSING-TYPE", "[" + tr.Scope?.Name + "]" + tr.FullName + (why != null ? " (" + why + ")" : ""), uses.For(tr)));
         }
-        pr.References.Add(refInfo);
-    }
 
-    foreach (var tr in module.GetTypeReferences())
-    {
-        if (tr.Scope is ModuleReference) continue;
-        if (pr.Errors.Any(e => e.Kind == "MISSING-ASSEMBLY" && tr.Scope is AssemblyNameReference an && e.Member.StartsWith(an.Name + ","))) continue;
-        TypeDefinition td = null; string why = null;
-        try { td = tr.Resolve(); } catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
-        if (td == null)
-            pr.Errors.Add(new Problem("MISSING-TYPE", "[" + tr.Scope?.Name + "]" + tr.FullName + (why != null ? " (" + why + ")" : ""), uses.For(tr)));
-    }
-
-    foreach (var mr in module.GetMemberReferences())
-    {
-        if (mr.DeclaringType is ArrayType) continue; // runtime-provided array accessors
-        var scope = Env.ScopeName(mr.DeclaringType);
-        if (pr.Errors.Any(e => e.Kind == "MISSING-ASSEMBLY" && e.Member.StartsWith(scope + ","))) continue;
-        IMemberDefinition def = null; string why = null;
-        try { def = mr is FieldReference fr ? fr.Resolve() : mr is MethodReference mref ? mref.Resolve() : null; }
-        catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
-        if (def != null) { if (mr is FieldReference f2 && baselineSe != null) LayoutDrift(f2, (FieldDefinition)def, baselineSe, pr, uses); continue; }
-        var kind = mr is FieldReference ? "MISSING-FIELD" : "MISSING-METHOD";
-        pr.Errors.Add(new Problem(kind, "[" + scope + "]" + mr.FullName + Hint(mr) + (why != null ? " (" + why + ")" : ""), uses.For(mr)));
-    }
-
-    foreach (var t in module.GetTypes())
-        foreach (var m in t.Methods.Where(m => m.IsPInvokeImpl && m.PInvokeInfo?.Module != null))
+        foreach (var mr in module.GetMemberReferences())
         {
-            var lib = m.PInvokeInfo.Module.Name;
-            if (!env.NativeExists(lib, path)) pr.Warnings.Add(new Problem("PINVOKE-LIBRARY-NOT-FOUND", lib + " for " + m.FullName, null));
+            if (mr.DeclaringType is ArrayType) continue; // runtime-provided array accessors
+            var scope = Env.ScopeName(mr.DeclaringType);
+            if (pr.Errors.Any(e => e.Kind == "MISSING-ASSEMBLY" && e.Member.StartsWith(scope + ","))) continue;
+            IMemberDefinition def = null; string why = null;
+            try { def = mr is FieldReference fr ? fr.Resolve() : mr is MethodReference mref ? mref.Resolve() : null; }
+            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            if (def != null) { if (mr is FieldReference f2 && baselineSe != null) LayoutDrift(f2, (FieldDefinition)def, baselineSe, pr, uses); continue; }
+            var kind = mr is FieldReference ? "MISSING-FIELD" : "MISSING-METHOD";
+            pr.Errors.Add(new Problem(kind, "[" + scope + "]" + mr.FullName + Hint(mr) + (why != null ? " (" + why + ")" : ""), uses.For(mr)));
         }
 
-    pr.Status = pr.Errors.Count > 0 ? "BROKEN" : pr.Warnings.Count > 0 ? "OK-WITH-WARNINGS" : "OK";
-    module.Dispose();
+        foreach (var t in module.GetTypes())
+            foreach (var m in t.Methods.Where(m => m.IsPInvokeImpl && m.PInvokeInfo?.Module != null))
+            {
+                var lib = m.PInvokeInfo.Module.Name;
+                if (!env.NativeExists(lib, path)) pr.Warnings.Add(new Problem("PINVOKE-LIBRARY-NOT-FOUND", lib + " for " + m.FullName, null));
+            }
+
+        pr.Status = pr.Errors.Count > 0 ? "BROKEN" : pr.Warnings.Count > 0 ? "OK-WITH-WARNINGS" : "OK";
+    }
+    catch (Exception e)
+    {
+        // Never let one assembly stop the audit of the others: report it, and count it as a failure.
+        pr.Status = "ERROR";
+        pr.Errors.Add(new Problem("ANALYSIS-FAILED", e.GetType().Name + ": " + e.Message + " at " + e.StackTrace?.Split('\n').FirstOrDefault()?.Trim(), null));
+    }
+    finally { module.Dispose(); }
 }
 
 // ---- native hook coexistence (--native): our plugins' native sites versus the SE's own hooks ----
@@ -161,7 +172,8 @@ report.Summary = new Summary
     Warnings = report.Plugins.Sum(p => p.Warnings.Count),
 };
 
-Console.WriteLine($"AbiCheck: SE {report.SeVersion} ({report.SeSha256[..12]}) from {Env.Rel(opt.Game, env.SeDir)}" + (baselineSe != null ? $"; baseline SE {report.BaselineSeVersion}" : ""));
+Console.WriteLine($"AbiCheck: SE {report.SeVersion} ({report.SeSha256[..12]}) from {Env.Rel(opt.Game, env.SeDir)}" + (baselineSe != null ? $"; baseline SE {report.BaselineSeVersion}" : "") +
+                  (opt.CoreDir != null ? $"; BepInEx core from {env.CoreDir} ({env.Find("BepInEx")?.version})" : ""));
 foreach (var p in report.Plugins.Where(p => p.Status != "SKIPPED-NATIVE"))
 {
     Console.WriteLine($"{p.Status,-17} {p.Path}  [{p.Assembly}]  errors={p.Errors.Count} warnings={p.Warnings.Count}");
@@ -230,7 +242,7 @@ static void LayoutDrift(FieldReference used, FieldDefinition now, ModuleDefiniti
 
 sealed class Options
 {
-    public string Game, SeDir, BaselineSeDir, Json;
+    public string Game, SeDir, BaselineSeDir, CoreDir, Json;
     public bool Native;
     public List<string> Plugins = new(), Only = new(), Env = new();
     public bool Quiet;
@@ -245,6 +257,7 @@ sealed class Options
             {
                 case "--game": o.Game = Path.GetFullPath(Next()); break;
                 case "--se-dir": o.SeDir = Path.GetFullPath(Next()); break;
+                case "--core-dir": o.CoreDir = Path.GetFullPath(Next()); break;
                 case "--baseline-se-dir": o.BaselineSeDir = Path.GetFullPath(Next()); break;
                 case "--plugin": o.Plugins.Add(Path.GetFullPath(Next())); break;
                 case "--only": o.Only.Add(Next()); break;
@@ -263,6 +276,7 @@ sealed class Options
     {
         Console.Error.WriteLine("AbiCheck: " + why);
         Console.Error.WriteLine("usage: AbiCheck --game <dir> [--se-dir <candidate SE plugin folder>] [--baseline-se-dir <old SE plugin folder>]");
+        Console.Error.WriteLine("                [--core-dir <candidate BepInEx core folder>]");
         Console.Error.WriteLine("                [--plugin <dll or folder>]... [--only <substring>]... [--env <dll or folder>]... [--json <report.json>] [--quiet]");
         Console.Error.WriteLine("--env adds assemblies that will be installed alongside (for example a new SDK plugin) to the binding set.");
         Console.Error.WriteLine("Default targets: every managed DLL under BepInEx/plugins except the SE folder.");
@@ -272,7 +286,7 @@ sealed class Options
 sealed class Env
 {
     public readonly Options Opt;
-    public readonly string SeDir, SeVersion, SeSha256;
+    public readonly string SeDir, SeVersion, SeSha256, CoreDir;
     public readonly Resolver Resolver;
     readonly Dictionary<string, (string path, string version)> index = new(StringComparer.OrdinalIgnoreCase);
     readonly string installedSeDir, managedDir, pluginsDir;
@@ -290,7 +304,10 @@ sealed class Env
         // Precedence mirrors what the running game sees first: the runtime's class libraries, then
         // BepInEx core, then the SE bundle (candidate replaces installed), then the other plugins.
         Add(managedDir, false);
-        Add(Path.Combine(o.Game, "BepInEx", "core"), false);
+        CoreDir = o.CoreDir ?? Path.Combine(o.Game, "BepInEx", "core");
+        if (o.CoreDir != null && !File.Exists(Path.Combine(CoreDir, "BepInEx.dll")))
+            throw new FileNotFoundException("BepInEx.dll not found in the candidate core folder", Path.Combine(CoreDir, "BepInEx.dll"));
+        Add(CoreDir, false);
         Add(SeDir, true);
         foreach (var e in o.Env) { if (File.Exists(e)) AddFile(e); else Add(e, true); }
         foreach (var dir in Directory.GetDirectories(pluginsDir))
@@ -357,7 +374,7 @@ sealed class Env
 
     public static string ScopeName(TypeReference t)
     {
-        while (t is TypeSpecification ts) t = ts.ElementType;
+        while (t is TypeSpecification ts && ts.ElementType != null) t = ts.ElementType;
         while (t.DeclaringType != null && t.Scope == null) t = t.DeclaringType;
         return t.Scope is AssemblyNameReference a ? a.Name : t.Scope?.Name;
     }
@@ -420,7 +437,8 @@ sealed class UsageIndex
         while (true)
         {
             if (r is MethodSpecification ms) { r = ms.ElementMethod; continue; }
-            if (r is TypeSpecification ts) { r = ts.ElementType; continue; }
+            // A function pointer type (C# delegate*) is a TypeSpecification without an element type.
+            if (r is TypeSpecification ts && ts.ElementType != null) { r = ts.ElementType; continue; }
             break;
         }
         if (r is MethodReference mr && mr.DeclaringType is GenericInstanceType git)

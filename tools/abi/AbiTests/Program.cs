@@ -24,6 +24,9 @@
 //   control   --game <dir> --old-se <dir> --abicheck <AbiCheck.dll> --plugin <dll>
 //       AbiCheck must report the given pre-migration plugin as linking against the old SE (exit 0)
 //       and as broken against the installed SE (exit 2): the RED/GREEN pair of the incident.
+//   rename-member <in.dll> <out.dll> <type full name> <member> <new name>
+//       Writes a copy of an assembly with every method, field or property of that name renamed: a
+//       deliberate API break for gate tests (test_bepinex_gate.ps1). Never point <out> into the game.
 // Prints PASS/FAIL lines; exit 0 only when every case passes.
 using System.Diagnostics;
 using System.Reflection;
@@ -51,6 +54,7 @@ switch (mode)
     case "sdk-surface": SdkSurface(opt["--fork-se"], opt["--sdk"]); break;
     case "sdk-contracts": SdkContracts(opt["--se-dir"], opt["--game"]); break;
     case "plugin-graph": PluginGraph(opt["--game"]); break;
+    case "rename-member": RenameMember(args[1], args[2], args[3], args[4], args[5]); break;
     default: Console.Error.WriteLine("usage: AbiTests semantic|mutation|control ..."); return 1;
 }
 Console.WriteLine(failures == 0 ? $"ALL {passes} CHECKS PASSED ({mode})" : $"{failures} FAILED, {passes} passed ({mode})");
@@ -337,6 +341,21 @@ void PluginGraph(string game)
         var n = nodes[g];
         Console.WriteLine($"  {g} {n.Version}  {n.Sha}  {n.Path}" + (n.Deps.Count > 0 ? "  <- " + string.Join(", ", n.Deps.Select(d => d.Guid + (d.Hard ? "" : " (soft)"))) : ""));
     }
+}
+
+void RenameMember(string input, string output, string typeName, string member, string newName)
+{
+    output = Path.GetFullPath(output);
+    if (output.Contains("steamapps", StringComparison.OrdinalIgnoreCase)) { Fail("refusing to write into a game folder: " + output); return; }
+    using var module = ModuleDefinition.ReadModule(Path.GetFullPath(input), new ReaderParameters { InMemory = true });
+    var type = module.GetType(typeName);
+    if (type == null) { Fail("type not found: " + typeName); return; }
+    var hits = type.Methods.Where(m => m.Name == member).Cast<IMemberDefinition>()
+        .Concat(type.Fields.Where(f => f.Name == member)).Concat(type.Properties.Where(p => p.Name == member)).ToList();
+    if (hits.Count == 0) { Fail($"{typeName} has no member {member}"); return; }
+    foreach (var h in hits) h.Name = newName;
+    module.Write(output);
+    Pass($"wrote {output}: {hits.Count} member(s) {typeName}::{member} renamed to {newName}");
 }
 
 sealed class SeContext : AssemblyLoadContext
