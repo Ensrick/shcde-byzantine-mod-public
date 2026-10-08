@@ -283,7 +283,7 @@ Authority: [ISSUES.md](../shcde-landscape-themes/ISSUES.md), [README.md](../shcd
 
 | Work item | State | Evidence/current result | Acceptance / remaining deliverable |
 |---|---|---|---|
-| C-LAND-01 - Unified placement/art-load incident | open | Owner work log preserves failed review/diagnostic candidate. | Resolve actual production path and obtain live acceptance; installation cannot close failure. |
+| C-LAND-01 - Unified placement/art-load incident | open | Companion docs/engineering/L18_TREE_041_FAILURE_REVIEW.md and L18_tree_r4_evidence.json; R4 tree production RED11/10, R5 GREEN21/0; install deferred while game runs. | Resolve actual production path and obtain live acceptance; installation cannot close failure. |
 | C-LAND-02 - Mixed palettes and persistence | QA | L-00/L-18/L-19 offline mapping/preservation evidence exists. | Accept independent future terrain/object/building placements, rotations, existing-map preservation and saved mixed styles. |
 
 ### C-NAVAL - Naval companion and coastal economy
@@ -484,4 +484,4 @@ Sources for this ledger: [current installed status](CURRENT_STATUS.md), [design]
 
 | ID | Issue | State and acceptance |
 | --- | --- | --- |
-| L-00 | Landscape companion: Mediterranean terrain and mixed placement palettes | **open - repair0.4.1 INSTALLED for verification, not accepted, 2026-10-07.** Source2411252; companion receipt runtime/out/landscape-repair-r4-installed.json. Reproduced terrain startup-readiness failure corrected with bounded stage/placement/resolve/metadata diagnostics. Nine committed-export suites and22 native-cell cases pass expected outcomes; baseline still deliberately RED. Only DLL/info changed,2812 art/data files exact; old0.4.0 backup preserved. No game launch. L-18 and L-20 to L-24 remain open for live mixed placement/persistence/cache/native/performance verification; closure requires actual corrected-installation evidence and author verdict. ../shcde-landscape-themes/docs/engineering/L18_040_FAILURE_REVIEW.md |
+| L-00 | Landscape companion: Mediterranean terrain and mixed placement palettes | **open —0.4.1 tree placement FAILED live review; ground partly confirmed2026-10-07.** R4 receipt/source2411252 preserved. Native-slot mismatch reproduced in actual placement/render path; R5/0.4.2 source6bf5088 PROPOSED, installation deferred while author game runs. Production tree RED11/10 versus GREEN21/0, native allocation3, SE ABI12 and all14 suites pass. Working ground and2812 art/data files preserved. Corrected new-tree/mixed/save/growth/delete/rotation QA pending; L-18/L-25 and earlier L-20..L-24 remain open. ../shcde-landscape-themes/docs/engineering/L18_TREE_041_FAILURE_REVIEW.md |
