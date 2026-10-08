@@ -1,6 +1,22 @@
 {
   "note": "Third-party models whose renders can appear in shipped sprites, keyed like the prepared gear files (art/<unit>/gear/_source/prepared/<key>.blend and its sidecar .json's key), which the identity renderer records per atlas in sources.json. build_release.ps1 fails when a packaged file (approved_art.json) contains a model that is missing here or not 'verified', when an atlas's recorded gear names a model its review did not list, or when the repo-root CREDITS.md shipped with the build lacks the model's credit: every string of each creditsRows entry must appear in one table row, and a model with a 'changes' heading needs that heading followed by at least one '- ' line. Record the evidence for a model's status in its note.",
   "models": {
+    "landscape_quaternius_animals": {
+      "title": "Ultimate Animated Animal Pack deer/stag/wolf",
+      "licence": "CC0-1.0",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [
+        [
+          "Ultimate Animated Animal Pack",
+          "Quaternius",
+          "CC0-1.0"
+        ]
+      ],
+      "changes": "Our changes to Quaternius landscape animals:",
+      "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "note": "Primary author page explicitly CC0, verified2026-10-08. Original source FBX/rigs/clips; companion landscape docs/assets/animals_quaternius_intake_r1.json holds archive/member SHA256. Opaque FBX material import fix, uniform world scales and bounded death contact translation in local review. No SH1DE animal art; no production export/install yet."
+    },
     "landscape_jagobo_animated_oak": {
       "title": "Animated Oak Trees (Kermes-oak landscape candidate)",
       "licence": "CC BY4.0",

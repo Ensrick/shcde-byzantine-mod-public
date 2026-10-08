@@ -257,3 +257,14 @@ Our changes to leeeck's Arming Sword 241012:
 
 Primary Sketchfab API licences and matching download archive UIDs verified 2026-10-08.
 No source model/texture binaries are committed. Type XIV dark brown grip is the selected next fitting edit.
+## Quaternius landscape animal sources —2026-10-08
+
+| Model | Author | Page | Licence | Use |
+|---|---|---|---|---|
+| Ultimate Animated Animal Pack | Quaternius | https://quaternius.com/packs/ultimateanimatedanimals.html | CC0-1.0 | Deer, stag and grey-wolf original models/rigs/clips for companion Greek landscape source review; not yet exported/installed |
+
+Our changes to Quaternius landscape animals:
+- preserved geometry, skin weights, skeletons and local animation keys; uniform world scale only;
+- corrected FBX import opacity to match donor opaque material intent;
+- reviewed bounded whole-model death ground-contact translation, no new limb deformation;
+- exact licence evidence/archive/FBX/helper hashes in companion shcde-landscape-themes/docs/assets/; no Stronghold1DE animal art used.
