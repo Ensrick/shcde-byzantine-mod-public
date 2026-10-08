@@ -1,0 +1,154 @@
+{
+  "pass": true,
+  "counts": {
+    "l": 9,
+    "new_left_skin": 1
+  },
+  "first_native_failures": [
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 15,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": -15,
+        "roll": 0,
+        "tip": [
+          0.29550541043281553,
+          -0.8753185153007508,
+          0.18
+        ],
+        "slide_l": 0.255
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 64, 'extension': 1, 'deviation_radial': 8}"
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 15,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": -15,
+        "roll": 10,
+        "tip": [
+          0.29550541043281553,
+          -0.8753185153007508,
+          0.18
+        ],
+        "slide_l": 0.255
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 66, 'deviation_radial': 7}"
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 15,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 0,
+        "roll": 0,
+        "tip": [
+          0.29550541043281553,
+          -0.8753185153007508,
+          0.18
+        ],
+        "slide_l": 0.255
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'deviation_radial': 4, 'supination': 65, 'clearance_torso': 2, 'extension': 2}"
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 15,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 0,
+        "roll": 10,
+        "tip": [
+          0.29550541043281553,
+          -0.8753185153007508,
+          0.18
+        ],
+        "slide_l": 0.255
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 69, 'deviation_radial': 2, 'clearance_torso': 1, 'extension': 1}"
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 15,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": 0,
+        "tip": [
+          0.29550541043281553,
+          -0.8753185153007508,
+          0.18
+        ],
+        "slide_l": 0.255
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 62, 'clearance_torso': 11}"
+    },
+    {
+      "params": {
+        "lean": 0,
+        "drop": 0.12,
+        "forward": 0,
+        "shift": 0,
+        "turn": 0,
+        "shoulder_l": 15,
+        "shoulder_drop_l": 15,
+        "shoulder_r": 0,
+        "shoulder_drop_r": 0,
+        "pitch": 47.01016102494233,
+        "yaw": 15,
+        "roll": 10,
+        "tip": [
+          0.29550541043281553,
+          -0.8753185153007508,
+          0.18
+        ],
+        "slide_l": 0.255
+      },
+      "error": "l: no anatomical continuous elbow; rejected {'supination': 64, 'clearance_torso': 7, 'extension': 2}"
+    }
+  ],
+  "seconds": 3.688000000001921,
+  "scope": "One static lowered working-start fit; original RH grasp and LH source orientation/radial/fingers. LH station is set from start; no motion/travel is authored.",
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_pose_r31/out/start_probe_summary.json",
+    "raw_sha256": "ac5b01ff27d9e80a9689c304ae0bab0f91758a176c088342f881409da7a2c4a1",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

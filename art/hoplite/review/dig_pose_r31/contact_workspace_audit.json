@@ -1,0 +1,4878 @@
+{
+  "schema": "hoplite_contact_workspace_r31/1",
+  "scope": "Bounded read-only source geometry and necessary reach inequalities. No new static pose, action, grip authorization or global infeasibility claim.",
+  "source": {
+    "path": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+    "sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4"
+  },
+  "key": {
+    "path": "art/hoplite/review/dig_motion_r21/protected_baseline_key.json",
+    "sha256": "ed9d8f1e6946272c1230e3b117bb00da70a01df418c56f7c333e7ed8bb34cac6"
+  },
+  "script": {
+    "path": "art/hoplite/actions/dig_pose_r31/reference/contact_workspace_audit.py",
+    "sha256": "8446ea21a5f1b847e09b2154522d51984c5c6f8c633156f515ed3f212fd34f3f"
+  },
+  "helpers": [
+    {
+      "path": "art/hoplite/actions/dig_r20/key_primed_v14.json",
+      "sha256": "12e085144132e1f7327ea94bb06985b1c1407418b05530b161cb68c67be4d3ff"
+    },
+    {
+      "path": "art/hoplite/actions/dig_grip_r14/surface_calibration.json",
+      "sha256": "62df73c613b0d75684b8b9c26baec5489139927901307b93d759efcb6cfef98a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/build_cycle.py",
+      "sha256": "b4a51c0291f0ef15f4a6e655c4ced177f6143c6e3fb0f1476d4361613502408f"
+    },
+    {
+      "path": "art/hoplite/actions/dig_arm_push_r26/arm_solver.py",
+      "sha256": "826783e3b46181aa30f2ff2889f18664fd0bb991e863bd4afc1357925d5a0d19"
+    }
+  ],
+  "original_p14": {
+    "torso": {
+      "pelvis_to_upper_spine_inclination_deg": 28.90870480689624,
+      "lower_to_upper_spine_inclination_deg": 26.662508215107113,
+      "points_world_m": {
+        "pelvis": [
+          -3.550654881223636e-09,
+          0.04299996420741081,
+          0.7736599445343018
+        ],
+        "spine_01": [
+          -0.021717533469200134,
+          -0.016668520867824554,
+          0.871157705783844
+        ],
+        "spine_03": [
+          -0.05488172918558121,
+          -0.10759563744068146,
+          1.0639101266860962
+        ]
+      }
+    },
+    "shaft_axis_world": [
+      0.45941194891929626,
+      -0.5038709044456482,
+      -0.7314748167991638
+    ],
+    "nominal_tip_world_m": [
+      0.19550541043281555,
+      -0.8253185153007507,
+      0.37460601329803467
+    ],
+    "shovel_origin_world_m": [
+      -0.40173009037971497,
+      -0.1702863574028015,
+      1.3255232572555542
+    ],
+    "shaft_pitch_deg": 47.01016102494233,
+    "authored_body_parameters": {
+      "pelvis_offset": [
+        0.0,
+        0.0,
+        -0.08
+      ],
+      "pelvis_bend_deg": 15,
+      "spine_bend_deg": [
+        4,
+        4,
+        3
+      ]
+    },
+    "l": {
+      "full_hand_relative_tool": [
+        [
+          0.6050370931625366,
+          0.6487404704093933,
+          -0.46158984303474426,
+          -0.07675420492887497
+        ],
+        [
+          -0.7632609605789185,
+          0.6376116871833801,
+          -0.10432733595371246,
+          -0.03287186473608017
+        ],
+        [
+          0.22663378715515137,
+          0.41543543338775635,
+          0.8809371590614319,
+          0.7366138100624084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "wrist_station_z_m": 0.7366138100624084,
+      "wrist_radial_offset_m": 0.0834971105218072,
+      "calibrated_channel_center_tool_m": [
+        -0.005935274064540863,
+        0.00557396374642849,
+        0.7782742977142334
+      ],
+      "calibrated_grasp_station_z_m": 0.7782742977142334,
+      "tip_to_wrist_axial_distance_m": 0.5633861899375916,
+      "shoulder_world_m": [
+        0.1269623339176178,
+        -0.22722482681274414,
+        1.1726710796356201
+      ],
+      "elbow_world_m": [
+        0.05917269363999367,
+        -0.3325192630290985,
+        0.9661048054695129
+      ],
+      "wrist_world_m": [
+        0.009597455151379108,
+        -0.5074992775917053,
+        0.809123158454895
+      ],
+      "segment_lengths_m": [
+        0.2415614760337914,
+        0.24024760832043296
+      ],
+      "segment_length_sum_m": 0.48180908435422437,
+      "max_reach_with_original3deg_elbow_min_m": 0.4816439816424292,
+      "near_shaft_hand_surface_proxy": {
+        "radial_tolerance_from017m_cylinder_m": 0.01,
+        "sample_count": 533,
+        "axial_bounds_m": [
+          0.718170702457428,
+          0.8321524858474731
+        ],
+        "radial_bounds_m": [
+          0.007072133126437726,
+          0.026965026712003185
+        ],
+        "examples": [
+          {
+            "source_vertex": 993,
+            "tool_xyz_m": [
+              -0.003730419557541609,
+              -0.011370007880032063,
+              0.8202191591262817
+            ],
+            "radial_m": 0.011966332323117227,
+            "hand_finger_weight": 0.9999999850988388
+          },
+          {
+            "source_vertex": 994,
+            "tool_xyz_m": [
+              -0.003730419557541609,
+              -0.011370007880032063,
+              0.8202191591262817
+            ],
+            "radial_m": 0.011966332323117227,
+            "hand_finger_weight": 0.9999999850988388
+          },
+          {
+            "source_vertex": 995,
+            "tool_xyz_m": [
+              -0.004141119308769703,
+              -0.017665956169366837,
+              0.8190962076187134
+            ],
+            "radial_m": 0.018144830572575085,
+            "hand_finger_weight": 0.9999999850988388
+          },
+          {
+            "source_vertex": 996,
+            "tool_xyz_m": [
+              -0.0033365737181156874,
+              -0.020574772730469704,
+              0.8153095841407776
+            ],
+            "radial_m": 0.020843560086676653,
+            "hand_finger_weight": 0.9999999552965164
+          },
+          {
+            "source_vertex": 999,
+            "tool_xyz_m": [
+              0.0014999749837443233,
+              -0.017792388796806335,
+              0.8058892488479614
+            ],
+            "radial_m": 0.0178555040267302,
+            "hand_finger_weight": 1.0000000596046448
+          },
+          {
+            "source_vertex": 1000,
+            "tool_xyz_m": [
+              -0.0009142693597823381,
+              -0.021345872431993484,
+              0.8102147579193115
+            ],
+            "radial_m": 0.021365443087967454,
+            "hand_finger_weight": 0.9999999701976776
+          }
+        ],
+        "coverage": "Original evaluated hand/finger vertices withdominant>.75weight andwithin1cm ofcylinder; proxy only, nofinger changes."
+      }
+    },
+    "r": {
+      "full_hand_relative_tool": [
+        [
+          -0.4240236282348633,
+          0.8902708888053894,
+          -0.16619566082954407,
+          -0.09725987166166306
+        ],
+        [
+          -0.895124614238739,
+          -0.4398760199546814,
+          -0.07253262400627136,
+          0.0027053654193878174
+        ],
+        [
+          -0.13767880201339722,
+          0.11801077425479889,
+          0.9834215641021729,
+          0.04460091143846512
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "wrist_station_z_m": 0.04460091143846512,
+      "wrist_radial_offset_m": 0.09729749039772602,
+      "calibrated_channel_center_tool_m": [
+        -0.0042449962347745895,
+        -0.007352054119110107,
+        0.05957842990756035
+      ],
+      "calibrated_grasp_station_z_m": 0.05957842990756035,
+      "tip_to_wrist_axial_distance_m": 1.255399088561535,
+      "shoulder_world_m": [
+        -0.18372458219528198,
+        -0.02820802479982376,
+        1.244199275970459
+      ],
+      "elbow_world_m": [
+        -0.3512312173843384,
+        0.1062568724155426,
+        1.3173551559448242
+      ],
+      "wrist_world_m": [
+        -0.31070244312286377,
+        -0.12576785683631897,
+        1.291054129600525
+      ],
+      "segment_lengths_m": [
+        0.2269163216825067,
+        0.23700168381687114
+      ],
+      "segment_length_sum_m": 0.46391800549937784,
+      "max_reach_with_original3deg_elbow_min_m": 0.4637591075302485,
+      "near_shaft_hand_surface_proxy": {
+        "radial_tolerance_from017m_cylinder_m": 0.01,
+        "sample_count": 457,
+        "axial_bounds_m": [
+          0.011866427958011627,
+          0.10194980353116989
+        ],
+        "radial_bounds_m": [
+          0.007082331627132265,
+          0.02696325365587141
+        ],
+        "examples": [
+          {
+            "source_vertex": 2194,
+            "tool_xyz_m": [
+              -0.022660814225673676,
+              0.0067346543073654175,
+              0.08959568291902542
+            ],
+            "radial_m": 0.023640390648426476,
+            "hand_finger_weight": 1.0000000223517418
+          },
+          {
+            "source_vertex": 2195,
+            "tool_xyz_m": [
+              -0.022660814225673676,
+              0.0067346543073654175,
+              0.08959568291902542
+            ],
+            "radial_m": 0.023640390648426476,
+            "hand_finger_weight": 1.0000000223517418
+          },
+          {
+            "source_vertex": 2196,
+            "tool_xyz_m": [
+              -0.026834391057491302,
+              -0.0012047067284584045,
+              0.09014640748500824
+            ],
+            "radial_m": 0.026861419577676123,
+            "hand_finger_weight": 1.000000057509169
+          },
+          {
+            "source_vertex": 2197,
+            "tool_xyz_m": [
+              -0.026834391057491302,
+              -0.0012047067284584045,
+              0.09014640748500824
+            ],
+            "radial_m": 0.026861419577676123,
+            "hand_finger_weight": 1.000000057509169
+          },
+          {
+            "source_vertex": 2231,
+            "tool_xyz_m": [
+              0.018452338874340057,
+              0.0002607107162475586,
+              0.09787414968013763
+            ],
+            "radial_m": 0.018454180556476834,
+            "hand_finger_weight": 1.0000000298023224
+          },
+          {
+            "source_vertex": 2232,
+            "tool_xyz_m": [
+              0.018452338874340057,
+              0.0002607107162475586,
+              0.09787414968013763
+            ],
+            "radial_m": 0.018454180556476834,
+            "hand_finger_weight": 1.0000000298023224
+          }
+        ],
+        "coverage": "Original evaluated hand/finger vertices withdominant>.75weight andwithin1cm ofcylinder; proxy only, nofinger changes."
+      }
+    },
+    "wrist_axial_spacing_m": 0.6920128986239433,
+    "wrist_center_separation_m": 0.693230183580422,
+    "calibrated_grasp_axial_spacing_m": 0.718695867806673,
+    "shovel_local_geometry": {
+      "total_axis_length_m": 1.2999999523162842,
+      "wood_handle_z_bounds_m": [
+        0.0,
+        1.0499999523162842
+      ],
+      "metal_socket_z_bounds_m": [
+        0.9800000190734863,
+        1.0700000524520874
+      ],
+      "blade_z_bounds_m": [
+        1.0199999809265137,
+        1.2999999523162842
+      ],
+      "wood_handle_midpoint_z_m": 0.5249999761581421,
+      "wood_only_before_socket_midpoint_z_m": 0.49000000953674316
+    }
+  },
+  "new_revised_middle_LH_contact_options": [
+    {
+      "initial_LH_offset_toward_handle_m": 0.15,
+      "constant_LH_calibrated_grasp_station_m": 0.6282742977142334,
+      "constant_LH_wrist_station_m": 0.5866138100624084,
+      "constant_calibrated_grasp_spacing_m": 0.568695867806673,
+      "further_allowed006m_LH_travel_grasp_station_m": 0.5682742977142334,
+      "source_orientation_radial_fingers_retained": true
+    },
+    {
+      "initial_LH_offset_toward_handle_m": 0.22,
+      "constant_LH_calibrated_grasp_station_m": 0.5582742977142334,
+      "constant_LH_wrist_station_m": 0.5166138100624085,
+      "constant_calibrated_grasp_spacing_m": 0.4986958678066731,
+      "further_allowed006m_LH_travel_grasp_station_m": 0.4982742977142334,
+      "source_orientation_radial_fingers_retained": true
+    }
+  ],
+  "sampled_body_count": 180,
+  "sampled_body_bounds": {
+    "additional_lean_deg": [
+      -12,
+      0
+    ],
+    "additional_drop_m": [
+      0,
+      0.22
+    ],
+    "drop_samples_m": [
+      0,
+      0.06,
+      0.18,
+      0.22
+    ],
+    "left_protraction_deg_samples": [
+      0,
+      15,
+      30
+    ],
+    "left_depression_deg_samples": [
+      0,
+      15,
+      25,
+      30,
+      40
+    ],
+    "feet_not_solved": "These necessary shoulder positions precede planted-foot feasibility; adding foot constraints cannot enlarge this sampled workspace."
+  },
+  "sampled_lowest_L_shoulder_by_depression_deg": {
+    "0": {
+      "z": 0.9526709914207458,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 0,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1269623190164566,
+          -0.22722487151622772,
+          0.9526709914207458
+        ]
+      }
+    },
+    "15": {
+      "z": 0.9065612554550171,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 15,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.11683500558137894,
+          -0.2235388159751892,
+          0.9065612554550171
+        ]
+      }
+    },
+    "25": {
+      "z": 0.8780598640441895,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 25,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1039709746837616,
+          -0.21885670721530914,
+          0.8780598640441895
+        ]
+      }
+    },
+    "30": {
+      "z": 0.8648118376731873,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 30,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.09583838284015656,
+          -0.21589668095111847,
+          0.8648118376731873
+        ]
+      }
+    },
+    "40": {
+      "z": 0.8408248424530029,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 40,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.07648086547851562,
+          -0.20885112881660461,
+          0.8408248424530029
+        ]
+      }
+    }
+  },
+  "sampled_lowest_L_shoulder_by_drop_and_depression": {
+    "0/0": {
+      "z": 1.1726711988449097,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 0,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1269623190164566,
+          -0.22722485661506653,
+          1.1726711988449097
+        ]
+      }
+    },
+    "0/15": {
+      "z": 1.1265612840652466,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 15,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.11683499068021774,
+          -0.22353880107402802,
+          1.1265612840652466
+        ]
+      }
+    },
+    "0/25": {
+      "z": 1.0980600118637085,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 25,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1039709746837616,
+          -0.21885669231414795,
+          1.0980600118637085
+        ]
+      }
+    },
+    "0/30": {
+      "z": 1.084812045097351,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 30,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.09583835303783417,
+          -0.21589666604995728,
+          1.084812045097351
+        ]
+      }
+    },
+    "0/40": {
+      "z": 1.060824990272522,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 40,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.07648086547851562,
+          -0.20885111391544342,
+          1.060824990272522
+        ]
+      }
+    },
+    "0.06/0": {
+      "z": 1.1126712560653687,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.06,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 0,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1269623190164566,
+          -0.22722487151622772,
+          1.1126712560653687
+        ]
+      }
+    },
+    "0.06/15": {
+      "z": 1.0665613412857056,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.06,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 15,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.11683499068021774,
+          -0.2235388159751892,
+          1.0665613412857056
+        ]
+      }
+    },
+    "0.06/25": {
+      "z": 1.0380600690841675,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.06,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 25,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1039709746837616,
+          -0.21885670721530914,
+          1.0380600690841675
+        ]
+      }
+    },
+    "0.06/30": {
+      "z": 1.02481210231781,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.06,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 30,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.09583835303783417,
+          -0.21589668095111847,
+          1.02481210231781
+        ]
+      }
+    },
+    "0.06/40": {
+      "z": 1.000825047492981,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.06,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 40,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.07648086547851562,
+          -0.20885112881660461,
+          1.000825047492981
+        ]
+      }
+    },
+    "0.18/0": {
+      "z": 0.9926709532737732,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.18,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 0,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1269623190164566,
+          -0.22722485661506653,
+          0.9926709532737732
+        ]
+      }
+    },
+    "0.18/15": {
+      "z": 0.9465610980987549,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.18,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 30,
+          "shoulder_drop_l": 15,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.0924910381436348,
+          -0.31374913454055786,
+          0.9465610980987549
+        ]
+      }
+    },
+    "0.18/25": {
+      "z": 0.9180597066879272,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.18,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 30,
+          "shoulder_drop_l": 25,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.0836915522813797,
+          -0.30326229333877563,
+          0.9180597066879272
+        ]
+      }
+    },
+    "0.18/30": {
+      "z": 0.9048117399215698,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.18,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 30,
+          "shoulder_drop_l": 30,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.07812851667404175,
+          -0.2966325283050537,
+          0.9048117399215698
+        ]
+      }
+    },
+    "0.18/40": {
+      "z": 0.8808247447013855,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.18,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 30,
+          "shoulder_drop_l": 40,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.06488721072673798,
+          -0.28085213899612427,
+          0.8808247447013855
+        ]
+      }
+    },
+    "0.22/0": {
+      "z": 0.9526709914207458,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 0,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1269623190164566,
+          -0.22722487151622772,
+          0.9526709914207458
+        ]
+      }
+    },
+    "0.22/15": {
+      "z": 0.9065612554550171,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 15,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.11683500558137894,
+          -0.2235388159751892,
+          0.9065612554550171
+        ]
+      }
+    },
+    "0.22/25": {
+      "z": 0.8780598640441895,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 25,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.1039709746837616,
+          -0.21885670721530914,
+          0.8780598640441895
+        ]
+      }
+    },
+    "0.22/30": {
+      "z": 0.8648118376731873,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 30,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.09583838284015656,
+          -0.21589668095111847,
+          0.8648118376731873
+        ]
+      }
+    },
+    "0.22/40": {
+      "z": 0.8408248424530029,
+      "row": {
+        "params": {
+          "lean": 0,
+          "drop": 0.22,
+          "forward": 0,
+          "shift": 0,
+          "turn": 0,
+          "shoulder_l": 0,
+          "shoulder_drop_l": 40,
+          "shoulder_r": 0,
+          "shoulder_drop_r": 0
+        },
+        "L_shoulder_world_m": [
+          0.07648086547851562,
+          -0.20885112881660461,
+          0.8408248424530029
+        ]
+      }
+    }
+  },
+  "necessary_vertical_reach_bounds": [
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.36610015989211264,
+          "maximum_reachable_shoulder_z_m": 0.8477441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.10492684988620393,
+          "minimum_slide_from_vertical_bound_m": 0.16323720044537327,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.36610015989211264,
+          "maximum_reachable_shoulder_z_m": 0.8477441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.05881711392047517,
+          "minimum_slide_from_vertical_bound_m": 0.09150318555324655,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.36610015989211264,
+          "maximum_reachable_shoulder_z_m": 0.8477441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.030315722509647536,
+          "minimum_slide_from_vertical_bound_m": 0.04716289183674727,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.36610015989211264,
+          "maximum_reachable_shoulder_z_m": 0.8477441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.01706769613864534,
+          "minimum_slide_from_vertical_bound_m": 0.02655262155250404,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.36610015989211264,
+          "maximum_reachable_shoulder_z_m": 0.8477441415345419,
+          "vertical_necessary_gap_beyond_arm_m": -0.006919299081538988,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.06,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.40466741647330506,
+          "maximum_reachable_shoulder_z_m": 0.8863113981157342,
+          "vertical_necessary_gap_beyond_arm_m": 0.06635959330501162,
+          "minimum_slide_from_vertical_bound_m": 0.16323720044537327,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.40466741647330506,
+          "maximum_reachable_shoulder_z_m": 0.8863113981157342,
+          "vertical_necessary_gap_beyond_arm_m": 0.020249857339282862,
+          "minimum_slide_from_vertical_bound_m": 0.09150318555324655,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.40466741647330506,
+          "maximum_reachable_shoulder_z_m": 0.8863113981157342,
+          "vertical_necessary_gap_beyond_arm_m": -0.008251534071544775,
+          "minimum_slide_from_vertical_bound_m": 0.04716289183674727,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.40466741647330506,
+          "maximum_reachable_shoulder_z_m": 0.8863113981157342,
+          "vertical_necessary_gap_beyond_arm_m": -0.021499560442546972,
+          "minimum_slide_from_vertical_bound_m": 0.02655262155250404,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.40466741647330506,
+          "maximum_reachable_shoulder_z_m": 0.8863113981157342,
+          "vertical_necessary_gap_beyond_arm_m": -0.0454865556627313,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.15,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4625183013450936,
+          "maximum_reachable_shoulder_z_m": 0.9441622829875228,
+          "vertical_necessary_gap_beyond_arm_m": 0.008508708433223044,
+          "minimum_slide_from_vertical_bound_m": 0.16323720044537327,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4625183013450936,
+          "maximum_reachable_shoulder_z_m": 0.9441622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.037601027532505715,
+          "minimum_slide_from_vertical_bound_m": 0.09150318555324655,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4625183013450936,
+          "maximum_reachable_shoulder_z_m": 0.9441622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.06610241894333335,
+          "minimum_slide_from_vertical_bound_m": 0.04716289183674727,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4625183013450936,
+          "maximum_reachable_shoulder_z_m": 0.9441622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.07935044531433555,
+          "minimum_slide_from_vertical_bound_m": 0.02655262155250404,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4625183013450936,
+          "maximum_reachable_shoulder_z_m": 0.9441622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.10333744053451988,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.21,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5010855579262858,
+          "maximum_reachable_shoulder_z_m": 0.982729539568715,
+          "vertical_necessary_gap_beyond_arm_m": -0.030058548147969155,
+          "minimum_slide_from_vertical_bound_m": 0.16323720044537327,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5010855579262858,
+          "maximum_reachable_shoulder_z_m": 0.982729539568715,
+          "vertical_necessary_gap_beyond_arm_m": -0.07616828411369791,
+          "minimum_slide_from_vertical_bound_m": 0.09150318555324655,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5010855579262858,
+          "maximum_reachable_shoulder_z_m": 0.982729539568715,
+          "vertical_necessary_gap_beyond_arm_m": -0.10466967552452555,
+          "minimum_slide_from_vertical_bound_m": 0.04716289183674727,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5010855579262858,
+          "maximum_reachable_shoulder_z_m": 0.982729539568715,
+          "vertical_necessary_gap_beyond_arm_m": -0.11791770189552775,
+          "minimum_slide_from_vertical_bound_m": 0.02655262155250404,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5010855579262858,
+          "maximum_reachable_shoulder_z_m": 0.982729539568715,
+          "vertical_necessary_gap_beyond_arm_m": -0.14190469711571208,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.22,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5075134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9891574156655805,
+          "vertical_necessary_gap_beyond_arm_m": -0.036486424244834614,
+          "minimum_slide_from_vertical_bound_m": 0.16323720044537327,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5075134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9891574156655805,
+          "vertical_necessary_gap_beyond_arm_m": -0.08259616021056337,
+          "minimum_slide_from_vertical_bound_m": 0.09150318555324655,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5075134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9891574156655805,
+          "vertical_necessary_gap_beyond_arm_m": -0.11109755162139101,
+          "minimum_slide_from_vertical_bound_m": 0.04716289183674727,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5075134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9891574156655805,
+          "vertical_necessary_gap_beyond_arm_m": -0.12434557799239321,
+          "minimum_slide_from_vertical_bound_m": 0.02655262155250404,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5075134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9891574156655805,
+          "vertical_necessary_gap_beyond_arm_m": -0.14833257321257753,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.28,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5460806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0277246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.07505368082602693,
+          "minimum_slide_from_vertical_bound_m": 0.16323720044537327,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5460806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0277246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.12116341679175568,
+          "minimum_slide_from_vertical_bound_m": 0.09150318555324655,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5460806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0277246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.14966480820258332,
+          "minimum_slide_from_vertical_bound_m": 0.04716289183674727,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5460806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0277246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.16291283457358552,
+          "minimum_slide_from_vertical_bound_m": 0.02655262155250404,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5460806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0277246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.18689982979376984,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3461001598921126,
+          "maximum_reachable_shoulder_z_m": 0.8277441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.12492684988620395,
+          "minimum_slide_from_vertical_bound_m": 0.1943516769825816,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3461001598921126,
+          "maximum_reachable_shoulder_z_m": 0.8277441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.07881711392047519,
+          "minimum_slide_from_vertical_bound_m": 0.12261766209045477,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3461001598921126,
+          "maximum_reachable_shoulder_z_m": 0.8277441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.050315722509647554,
+          "minimum_slide_from_vertical_bound_m": 0.0782773683739556,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3461001598921126,
+          "maximum_reachable_shoulder_z_m": 0.8277441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.037067696138645356,
+          "minimum_slide_from_vertical_bound_m": 0.057667098089712376,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3461001598921126,
+          "maximum_reachable_shoulder_z_m": 0.8277441415345419,
+          "vertical_necessary_gap_beyond_arm_m": 0.01308070091846103,
+          "minimum_slide_from_vertical_bound_m": 0.0203499580908848,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.06,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.38466741647330505,
+          "maximum_reachable_shoulder_z_m": 0.8663113981157342,
+          "vertical_necessary_gap_beyond_arm_m": 0.08635959330501164,
+          "minimum_slide_from_vertical_bound_m": 0.1943516769825816,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.38466741647330505,
+          "maximum_reachable_shoulder_z_m": 0.8663113981157342,
+          "vertical_necessary_gap_beyond_arm_m": 0.04024985733928288,
+          "minimum_slide_from_vertical_bound_m": 0.12261766209045477,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.38466741647330505,
+          "maximum_reachable_shoulder_z_m": 0.8663113981157342,
+          "vertical_necessary_gap_beyond_arm_m": 0.011748465928455243,
+          "minimum_slide_from_vertical_bound_m": 0.0782773683739556,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.38466741647330505,
+          "maximum_reachable_shoulder_z_m": 0.8663113981157342,
+          "vertical_necessary_gap_beyond_arm_m": -0.0014995604425469544,
+          "minimum_slide_from_vertical_bound_m": 0.057667098089712376,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.38466741647330505,
+          "maximum_reachable_shoulder_z_m": 0.8663113981157342,
+          "vertical_necessary_gap_beyond_arm_m": -0.02548655566273128,
+          "minimum_slide_from_vertical_bound_m": 0.0203499580908848,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.15,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.44251830134509357,
+          "maximum_reachable_shoulder_z_m": 0.9241622829875228,
+          "vertical_necessary_gap_beyond_arm_m": 0.028508708433223062,
+          "minimum_slide_from_vertical_bound_m": 0.1943516769825816,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.44251830134509357,
+          "maximum_reachable_shoulder_z_m": 0.9241622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.017601027532505698,
+          "minimum_slide_from_vertical_bound_m": 0.12261766209045477,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.44251830134509357,
+          "maximum_reachable_shoulder_z_m": 0.9241622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.046102418943333334,
+          "minimum_slide_from_vertical_bound_m": 0.0782773683739556,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.44251830134509357,
+          "maximum_reachable_shoulder_z_m": 0.9241622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.05935044531433553,
+          "minimum_slide_from_vertical_bound_m": 0.057667098089712376,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.44251830134509357,
+          "maximum_reachable_shoulder_z_m": 0.9241622829875228,
+          "vertical_necessary_gap_beyond_arm_m": -0.08333744053451986,
+          "minimum_slide_from_vertical_bound_m": 0.0203499580908848,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.21,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4810855579262859,
+          "maximum_reachable_shoulder_z_m": 0.9627295395687151,
+          "vertical_necessary_gap_beyond_arm_m": -0.010058548147969248,
+          "minimum_slide_from_vertical_bound_m": 0.1943516769825816,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4810855579262859,
+          "maximum_reachable_shoulder_z_m": 0.9627295395687151,
+          "vertical_necessary_gap_beyond_arm_m": -0.05616828411369801,
+          "minimum_slide_from_vertical_bound_m": 0.12261766209045477,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4810855579262859,
+          "maximum_reachable_shoulder_z_m": 0.9627295395687151,
+          "vertical_necessary_gap_beyond_arm_m": -0.08466967552452564,
+          "minimum_slide_from_vertical_bound_m": 0.0782773683739556,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4810855579262859,
+          "maximum_reachable_shoulder_z_m": 0.9627295395687151,
+          "vertical_necessary_gap_beyond_arm_m": -0.09791770189552784,
+          "minimum_slide_from_vertical_bound_m": 0.057667098089712376,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4810855579262859,
+          "maximum_reachable_shoulder_z_m": 0.9627295395687151,
+          "vertical_necessary_gap_beyond_arm_m": -0.12190469711571217,
+          "minimum_slide_from_vertical_bound_m": 0.0203499580908848,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.22,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4875134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9691574156655804,
+          "vertical_necessary_gap_beyond_arm_m": -0.016486424244834597,
+          "minimum_slide_from_vertical_bound_m": 0.1943516769825816,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4875134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9691574156655804,
+          "vertical_necessary_gap_beyond_arm_m": -0.06259616021056336,
+          "minimum_slide_from_vertical_bound_m": 0.12261766209045477,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4875134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9691574156655804,
+          "vertical_necessary_gap_beyond_arm_m": -0.09109755162139099,
+          "minimum_slide_from_vertical_bound_m": 0.0782773683739556,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4875134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9691574156655804,
+          "vertical_necessary_gap_beyond_arm_m": -0.10434557799239319,
+          "minimum_slide_from_vertical_bound_m": 0.057667098089712376,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4875134340231512,
+          "maximum_reachable_shoulder_z_m": 0.9691574156655804,
+          "vertical_necessary_gap_beyond_arm_m": -0.12833257321257752,
+          "minimum_slide_from_vertical_bound_m": 0.0203499580908848,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 40,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.28,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0077246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.05505368082602691,
+          "minimum_slide_from_vertical_bound_m": 0.1943516769825816,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0077246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.10116341679175567,
+          "minimum_slide_from_vertical_bound_m": 0.12261766209045477,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0077246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.1296648082025833,
+          "minimum_slide_from_vertical_bound_m": 0.0782773683739556,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0077246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.1429128345735855,
+          "minimum_slide_from_vertical_bound_m": 0.057667098089712376,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260806906043436,
+          "maximum_reachable_shoulder_z_m": 1.0077246722467728,
+          "vertical_necessary_gap_beyond_arm_m": -0.16689982979376983,
+          "minimum_slide_from_vertical_bound_m": 0.0203499580908848,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3974155683911758,
+          "maximum_reachable_shoulder_z_m": 0.879059550033605,
+          "vertical_necessary_gap_beyond_arm_m": 0.07361144138714082,
+          "minimum_slide_from_vertical_bound_m": 0.10410229875552668,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3974155683911758,
+          "maximum_reachable_shoulder_z_m": 0.879059550033605,
+          "vertical_necessary_gap_beyond_arm_m": 0.02750170542141206,
+          "minimum_slide_from_vertical_bound_m": 0.03889328479535059,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3974155683911758,
+          "maximum_reachable_shoulder_z_m": 0.879059550033605,
+          "vertical_necessary_gap_beyond_arm_m": -0.0009996859894155774,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3974155683911758,
+          "maximum_reachable_shoulder_z_m": 0.879059550033605,
+          "vertical_necessary_gap_beyond_arm_m": -0.014247712360417775,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3974155683911758,
+          "maximum_reachable_shoulder_z_m": 0.879059550033605,
+          "vertical_necessary_gap_beyond_arm_m": -0.0382347075806021,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.06,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.43984197526236873,
+          "maximum_reachable_shoulder_z_m": 0.921485956904798,
+          "vertical_necessary_gap_beyond_arm_m": 0.031185034515947896,
+          "minimum_slide_from_vertical_bound_m": 0.10410229875552668,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.43984197526236873,
+          "maximum_reachable_shoulder_z_m": 0.921485956904798,
+          "vertical_necessary_gap_beyond_arm_m": -0.014924701449780864,
+          "minimum_slide_from_vertical_bound_m": 0.03889328479535059,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.43984197526236873,
+          "maximum_reachable_shoulder_z_m": 0.921485956904798,
+          "vertical_necessary_gap_beyond_arm_m": -0.0434260928606085,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.43984197526236873,
+          "maximum_reachable_shoulder_z_m": 0.921485956904798,
+          "vertical_necessary_gap_beyond_arm_m": -0.0566741192316107,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.43984197526236873,
+          "maximum_reachable_shoulder_z_m": 0.921485956904798,
+          "vertical_necessary_gap_beyond_arm_m": -0.08066111445179502,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.15,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.503481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9851255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.03245457579084143,
+          "minimum_slide_from_vertical_bound_m": 0.10410229875552668,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.503481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9851255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.0785643117565702,
+          "minimum_slide_from_vertical_bound_m": 0.03889328479535059,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.503481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9851255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.10706570316739783,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.503481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9851255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.12031372953840003,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.503481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9851255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.14430072475858435,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.21,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5459079924403508,
+          "maximum_reachable_shoulder_z_m": 1.02755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.07488098266203425,
+          "minimum_slide_from_vertical_bound_m": 0.10410229875552668,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5459079924403508,
+          "maximum_reachable_shoulder_z_m": 1.02755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.120990718627763,
+          "minimum_slide_from_vertical_bound_m": 0.03889328479535059,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5459079924403508,
+          "maximum_reachable_shoulder_z_m": 1.02755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.14949211003859064,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5459079924403508,
+          "maximum_reachable_shoulder_z_m": 1.02755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.16274013640959284,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5459079924403508,
+          "maximum_reachable_shoulder_z_m": 1.02755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.18672713162977717,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.22,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5529790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0346230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.08195205047389953,
+          "minimum_slide_from_vertical_bound_m": 0.10410229875552668,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5529790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0346230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.1280617864396283,
+          "minimum_slide_from_vertical_bound_m": 0.03889328479535059,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5529790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0346230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.15656317785045593,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5529790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0346230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.16981120422145812,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5529790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0346230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.19379819944164245,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.28,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5954054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0770494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.12437845734509256,
+          "minimum_slide_from_vertical_bound_m": 0.10410229875552668,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5954054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0770494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.17048819331082132,
+          "minimum_slide_from_vertical_bound_m": 0.03889328479535059,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5954054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0770494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.19898958472164896,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5954054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0770494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.21223761109265116,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5954054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0770494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.23622460631283548,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3774155683911758,
+          "maximum_reachable_shoulder_z_m": 0.859059550033605,
+          "vertical_necessary_gap_beyond_arm_m": 0.09361144138714084,
+          "minimum_slide_from_vertical_bound_m": 0.1323865700029886,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3774155683911758,
+          "maximum_reachable_shoulder_z_m": 0.859059550033605,
+          "vertical_necessary_gap_beyond_arm_m": 0.04750170542141208,
+          "minimum_slide_from_vertical_bound_m": 0.0671775560428125,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3774155683911758,
+          "maximum_reachable_shoulder_z_m": 0.859059550033605,
+          "vertical_necessary_gap_beyond_arm_m": 0.01900031401058444,
+          "minimum_slide_from_vertical_bound_m": 0.026870501763116006,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3774155683911758,
+          "maximum_reachable_shoulder_z_m": 0.859059550033605,
+          "vertical_necessary_gap_beyond_arm_m": 0.005752287639582243,
+          "minimum_slide_from_vertical_bound_m": 0.008134963194568301,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.3774155683911758,
+          "maximum_reachable_shoulder_z_m": 0.859059550033605,
+          "vertical_necessary_gap_beyond_arm_m": -0.018234707580602083,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.06,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4198419752623687,
+          "maximum_reachable_shoulder_z_m": 0.9014859569047979,
+          "vertical_necessary_gap_beyond_arm_m": 0.051185034515947914,
+          "minimum_slide_from_vertical_bound_m": 0.1323865700029886,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4198419752623687,
+          "maximum_reachable_shoulder_z_m": 0.9014859569047979,
+          "vertical_necessary_gap_beyond_arm_m": 0.005075298550219154,
+          "minimum_slide_from_vertical_bound_m": 0.0671775560428125,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4198419752623687,
+          "maximum_reachable_shoulder_z_m": 0.9014859569047979,
+          "vertical_necessary_gap_beyond_arm_m": -0.023426092860608483,
+          "minimum_slide_from_vertical_bound_m": 0.026870501763116006,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4198419752623687,
+          "maximum_reachable_shoulder_z_m": 0.9014859569047979,
+          "vertical_necessary_gap_beyond_arm_m": -0.03667411923161068,
+          "minimum_slide_from_vertical_bound_m": 0.008134963194568301,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4198419752623687,
+          "maximum_reachable_shoulder_z_m": 0.9014859569047979,
+          "vertical_necessary_gap_beyond_arm_m": -0.060661114451795006,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.15,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.483481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9651255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.012454575790841416,
+          "minimum_slide_from_vertical_bound_m": 0.1323865700029886,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.483481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9651255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.058564311756570175,
+          "minimum_slide_from_vertical_bound_m": 0.0671775560428125,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.483481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9651255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.08706570316739781,
+          "minimum_slide_from_vertical_bound_m": 0.026870501763116006,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.483481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9651255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.10031372953840001,
+          "minimum_slide_from_vertical_bound_m": 0.008134963194568301,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.483481585569158,
+          "maximum_reachable_shoulder_z_m": 0.9651255672115873,
+          "vertical_necessary_gap_beyond_arm_m": -0.12430072475858434,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.21,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5259079924403508,
+          "maximum_reachable_shoulder_z_m": 1.00755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.05488098266203423,
+          "minimum_slide_from_vertical_bound_m": 0.1323865700029886,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5259079924403508,
+          "maximum_reachable_shoulder_z_m": 1.00755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.10099071862776299,
+          "minimum_slide_from_vertical_bound_m": 0.0671775560428125,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5259079924403508,
+          "maximum_reachable_shoulder_z_m": 1.00755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.12949211003859062,
+          "minimum_slide_from_vertical_bound_m": 0.026870501763116006,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5259079924403508,
+          "maximum_reachable_shoulder_z_m": 1.00755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.14274013640959282,
+          "minimum_slide_from_vertical_bound_m": 0.008134963194568301,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5259079924403508,
+          "maximum_reachable_shoulder_z_m": 1.00755197408278,
+          "vertical_necessary_gap_beyond_arm_m": -0.16672713162977715,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.22,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5329790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0146230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.06195205047389951,
+          "minimum_slide_from_vertical_bound_m": 0.1323865700029886,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5329790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0146230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.10806178643962827,
+          "minimum_slide_from_vertical_bound_m": 0.0671775560428125,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5329790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0146230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.1365631778504559,
+          "minimum_slide_from_vertical_bound_m": 0.026870501763116006,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5329790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0146230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.1498112042214581,
+          "minimum_slide_from_vertical_bound_m": 0.008134963194568301,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5329790602522162,
+          "maximum_reachable_shoulder_z_m": 1.0146230418946454,
+          "vertical_necessary_gap_beyond_arm_m": -0.17379819944164243,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 45,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.28,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5754054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0570494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.10437845734509255,
+          "minimum_slide_from_vertical_bound_m": 0.1323865700029886,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5754054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0570494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.1504881933108213,
+          "minimum_slide_from_vertical_bound_m": 0.0671775560428125,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5754054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0570494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.17898958472164894,
+          "minimum_slide_from_vertical_bound_m": 0.026870501763116006,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5754054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0570494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.19223761109265114,
+          "minimum_slide_from_vertical_bound_m": 0.008134963194568301,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5754054671234091,
+          "maximum_reachable_shoulder_z_m": 1.0570494487658384,
+          "vertical_necessary_gap_beyond_arm_m": -0.21622460631283547,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.414548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8961919856326442,
+          "vertical_necessary_gap_beyond_arm_m": 0.05647900578810161,
+          "minimum_slide_from_vertical_bound_m": 0.07599999872409746,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.414548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8961919856326442,
+          "vertical_necessary_gap_beyond_arm_m": 0.01036926982237285,
+          "minimum_slide_from_vertical_bound_m": 0.013953228855104527,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.414548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8961919856326442,
+          "vertical_necessary_gap_beyond_arm_m": -0.018132121588454786,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.414548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8961919856326442,
+          "vertical_necessary_gap_beyond_arm_m": -0.03138014795945698,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.414548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8961919856326442,
+          "vertical_necessary_gap_beyond_arm_m": -0.05536714317964131,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.06,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4591366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9407806751612879,
+          "vertical_necessary_gap_beyond_arm_m": 0.011890316259457911,
+          "minimum_slide_from_vertical_bound_m": 0.07599999872409746,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4591366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9407806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.03421941970627085,
+          "minimum_slide_from_vertical_bound_m": 0.013953228855104527,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4591366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9407806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.06272081111709848,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4591366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9407806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.07596883748810068,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4591366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9407806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.09995583270828501,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.15,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260197278118242,
+          "maximum_reachable_shoulder_z_m": 1.0076637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.05499271803350747,
+          "minimum_slide_from_vertical_bound_m": 0.07599999872409746,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260197278118242,
+          "maximum_reachable_shoulder_z_m": 1.0076637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.10110245399923623,
+          "minimum_slide_from_vertical_bound_m": 0.013953228855104527,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260197278118242,
+          "maximum_reachable_shoulder_z_m": 1.0076637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.12960384541006387,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260197278118242,
+          "maximum_reachable_shoulder_z_m": 1.0076637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.14285187178106606,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5260197278118242,
+          "maximum_reachable_shoulder_z_m": 1.0076637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.1668388670012504,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.21,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.570608417340468,
+          "maximum_reachable_shoulder_z_m": 1.0522523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.09958140756215128,
+          "minimum_slide_from_vertical_bound_m": 0.07599999872409746,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.570608417340468,
+          "maximum_reachable_shoulder_z_m": 1.0522523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.14569114352788004,
+          "minimum_slide_from_vertical_bound_m": 0.013953228855104527,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.570608417340468,
+          "maximum_reachable_shoulder_z_m": 1.0522523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.17419253493870768,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.570608417340468,
+          "maximum_reachable_shoulder_z_m": 1.0522523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.18744056130970987,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.570608417340468,
+          "maximum_reachable_shoulder_z_m": 1.0522523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.2114275565298942,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.22,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5780398655952419,
+          "maximum_reachable_shoulder_z_m": 1.059683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.10701285581692521,
+          "minimum_slide_from_vertical_bound_m": 0.07599999872409746,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5780398655952419,
+          "maximum_reachable_shoulder_z_m": 1.059683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.15312259178265397,
+          "minimum_slide_from_vertical_bound_m": 0.013953228855104527,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5780398655952419,
+          "maximum_reachable_shoulder_z_m": 1.059683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.1816239831934816,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5780398655952419,
+          "maximum_reachable_shoulder_z_m": 1.059683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.1948720095644838,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5780398655952419,
+          "maximum_reachable_shoulder_z_m": 1.059683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.21885900478466813,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.06,
+      "allowed_left_slide_m": 0.28,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6226285551238855,
+          "maximum_reachable_shoulder_z_m": 1.1042725367663146,
+          "vertical_necessary_gap_beyond_arm_m": -0.1516015453455688,
+          "minimum_slide_from_vertical_bound_m": 0.07599999872409746,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6226285551238855,
+          "maximum_reachable_shoulder_z_m": 1.1042725367663146,
+          "vertical_necessary_gap_beyond_arm_m": -0.19771128131129756,
+          "minimum_slide_from_vertical_bound_m": 0.013953228855104527,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6226285551238855,
+          "maximum_reachable_shoulder_z_m": 1.1042725367663146,
+          "vertical_necessary_gap_beyond_arm_m": -0.2262126727221252,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6226285551238855,
+          "maximum_reachable_shoulder_z_m": 1.1042725367663146,
+          "vertical_necessary_gap_beyond_arm_m": -0.2394606990931274,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6226285551238855,
+          "maximum_reachable_shoulder_z_m": 1.1042725367663146,
+          "vertical_necessary_gap_beyond_arm_m": -0.2634476943133117,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.394548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8761919856326442,
+          "vertical_necessary_gap_beyond_arm_m": 0.07647900578810163,
+          "minimum_slide_from_vertical_bound_m": 0.10291265331622501,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.394548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8761919856326442,
+          "vertical_necessary_gap_beyond_arm_m": 0.03036926982237287,
+          "minimum_slide_from_vertical_bound_m": 0.040865883447232076,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.394548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8761919856326442,
+          "vertical_necessary_gap_beyond_arm_m": 0.0018678784115452318,
+          "minimum_slide_from_vertical_bound_m": 0.002513478325500418,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.394548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8761919856326442,
+          "vertical_necessary_gap_beyond_arm_m": -0.011380147959456965,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.394548003990215,
+          "maximum_reachable_shoulder_z_m": 0.8761919856326442,
+          "vertical_necessary_gap_beyond_arm_m": -0.03536714317964129,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.06,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4391366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9207806751612879,
+          "vertical_necessary_gap_beyond_arm_m": 0.03189031625945793,
+          "minimum_slide_from_vertical_bound_m": 0.10291265331622501,
+          "geometrically_unreachable_in_sampled_body_band": true,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4391366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9207806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.01421941970627083,
+          "minimum_slide_from_vertical_bound_m": 0.040865883447232076,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4391366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9207806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.04272081111709847,
+          "minimum_slide_from_vertical_bound_m": 0.002513478325500418,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4391366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9207806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.055968837488100665,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.4391366935188587,
+          "maximum_reachable_shoulder_z_m": 0.9207806751612879,
+          "vertical_necessary_gap_beyond_arm_m": -0.07995583270828499,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.15,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5060197278118241,
+          "maximum_reachable_shoulder_z_m": 0.9876637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.03499271803350745,
+          "minimum_slide_from_vertical_bound_m": 0.10291265331622501,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5060197278118241,
+          "maximum_reachable_shoulder_z_m": 0.9876637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.08110245399923621,
+          "minimum_slide_from_vertical_bound_m": 0.040865883447232076,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5060197278118241,
+          "maximum_reachable_shoulder_z_m": 0.9876637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.10960384541006385,
+          "minimum_slide_from_vertical_bound_m": 0.002513478325500418,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5060197278118241,
+          "maximum_reachable_shoulder_z_m": 0.9876637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.12285187178106605,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5060197278118241,
+          "maximum_reachable_shoulder_z_m": 0.9876637094542533,
+          "vertical_necessary_gap_beyond_arm_m": -0.14683886700125037,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.21,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5506084173404678,
+          "maximum_reachable_shoulder_z_m": 1.0322523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.07958140756215126,
+          "minimum_slide_from_vertical_bound_m": 0.10291265331622501,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5506084173404678,
+          "maximum_reachable_shoulder_z_m": 1.0322523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.12569114352788002,
+          "minimum_slide_from_vertical_bound_m": 0.040865883447232076,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5506084173404678,
+          "maximum_reachable_shoulder_z_m": 1.0322523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.15419253493870766,
+          "minimum_slide_from_vertical_bound_m": 0.002513478325500418,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5506084173404678,
+          "maximum_reachable_shoulder_z_m": 1.0322523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.16744056130970986,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5506084173404678,
+          "maximum_reachable_shoulder_z_m": 1.0322523989828971,
+          "vertical_necessary_gap_beyond_arm_m": -0.19142755652989418,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.22,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5580398655952419,
+          "maximum_reachable_shoulder_z_m": 1.039683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.0870128558169252,
+          "minimum_slide_from_vertical_bound_m": 0.10291265331622501,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5580398655952419,
+          "maximum_reachable_shoulder_z_m": 1.039683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.13312259178265395,
+          "minimum_slide_from_vertical_bound_m": 0.040865883447232076,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5580398655952419,
+          "maximum_reachable_shoulder_z_m": 1.039683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.1616239831934816,
+          "minimum_slide_from_vertical_bound_m": 0.002513478325500418,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5580398655952419,
+          "maximum_reachable_shoulder_z_m": 1.039683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.1748720095644838,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.5580398655952419,
+          "maximum_reachable_shoulder_z_m": 1.039683847237671,
+          "vertical_necessary_gap_beyond_arm_m": -0.19885900478466811,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    },
+    {
+      "pitch_deg": 48,
+      "nominal_tip_depth_m": 0.08,
+      "allowed_left_slide_m": 0.28,
+      "ordinary_shoulder_depression_cases": {
+        "0": {
+          "sampled_min_shoulder_z_m": 0.9526709914207458,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6026285551238856,
+          "maximum_reachable_shoulder_z_m": 1.0842725367663149,
+          "vertical_necessary_gap_beyond_arm_m": -0.131601545345569,
+          "minimum_slide_from_vertical_bound_m": 0.10291265331622501,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 0,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "15": {
+          "sampled_min_shoulder_z_m": 0.9065612554550171,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6026285551238856,
+          "maximum_reachable_shoulder_z_m": 1.0842725367663149,
+          "vertical_necessary_gap_beyond_arm_m": -0.17771128131129776,
+          "minimum_slide_from_vertical_bound_m": 0.040865883447232076,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 15,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "25": {
+          "sampled_min_shoulder_z_m": 0.8780598640441895,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6026285551238856,
+          "maximum_reachable_shoulder_z_m": 1.0842725367663149,
+          "vertical_necessary_gap_beyond_arm_m": -0.2062126727221254,
+          "minimum_slide_from_vertical_bound_m": 0.002513478325500418,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 25,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "30": {
+          "sampled_min_shoulder_z_m": 0.8648118376731873,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6026285551238856,
+          "maximum_reachable_shoulder_z_m": 1.0842725367663149,
+          "vertical_necessary_gap_beyond_arm_m": -0.2194606990931276,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 30,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        },
+        "40": {
+          "sampled_min_shoulder_z_m": 0.8408248424530029,
+          "maximum_L_wrist_z_m_over_all_yaw_roll": 0.6026285551238856,
+          "maximum_reachable_shoulder_z_m": 1.0842725367663149,
+          "vertical_necessary_gap_beyond_arm_m": -0.24344769431331192,
+          "minimum_slide_from_vertical_bound_m": 0.0,
+          "geometrically_unreachable_in_sampled_body_band": false,
+          "lowest_shoulder_body_params": {
+            "lean": 0,
+            "drop": 0.22,
+            "forward": 0,
+            "shift": 0,
+            "turn": 0,
+            "shoulder_l": 0,
+            "shoulder_drop_l": 40,
+            "shoulder_r": 0,
+            "shoulder_drop_r": 0
+          }
+        }
+      }
+    }
+  ],
+  "actual_fixed_G_wrist_examples": [
+    {
+      "roll_deg": -30,
+      "slide_l_m": 0.15,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.06531241536140442,
+        -0.435960054397583,
+        0.4635186493396759
+      ],
+      "vertical_gap_m": 0.377306193113327,
+      "full_distance_m": 0.46264863227607333,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.3302505314350128,
+        -0.14542768895626068,
+        0.8388357758522034
+      ]
+    },
+    {
+      "roll_deg": -30,
+      "slide_l_m": 0.22,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.09687051177024841,
+        -0.40134796500205994,
+        0.5155388116836548
+      ],
+      "vertical_gap_m": 0.32528603076934814,
+      "full_distance_m": 0.415832575522693,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.3302505314350128,
+        -0.14542768895626068,
+        0.8388357758522034
+      ]
+    },
+    {
+      "roll_deg": -30,
+      "slide_l_m": 0.28,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.1239202618598938,
+        -0.37168049812316895,
+        0.5601274371147156
+      ],
+      "vertical_gap_m": 0.28069740533828735,
+      "full_distance_m": 0.38139879955858347,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.3302505314350128,
+        -0.14542768895626068,
+        0.8388357758522034
+      ]
+    },
+    {
+      "roll_deg": 0,
+      "slide_l_m": 0.15,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.04843870550394058,
+        -0.4635988175868988,
+        0.49214479327201843
+      ],
+      "vertical_gap_m": 0.3486800491809845,
+      "full_distance_m": 0.4495320440466998,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.295454740524292,
+        -0.16224320232868195,
+        0.871133029460907
+      ]
+    },
+    {
+      "roll_deg": 0,
+      "slide_l_m": 0.22,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.07999680191278458,
+        -0.42898672819137573,
+        0.5441649556159973
+      ],
+      "vertical_gap_m": 0.2966598868370056,
+      "full_distance_m": 0.40118826755584563,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.295454740524292,
+        -0.16224320232868195,
+        0.871133029460907
+      ]
+    },
+    {
+      "roll_deg": 0,
+      "slide_l_m": 0.28,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.10704655200242996,
+        -0.39931926131248474,
+        0.5887535810470581
+      ],
+      "vertical_gap_m": 0.2520712614059448,
+      "full_distance_m": 0.36537698521663664,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.295454740524292,
+        -0.16224320232868195,
+        0.871133029460907
+      ]
+    },
+    {
+      "roll_deg": 30,
+      "slide_l_m": 0.15,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.05117267370223999,
+        -0.5002572536468506,
+        0.5148772597312927
+      ],
+      "vertical_gap_m": 0.3259475827217102,
+      "full_distance_m": 0.45547204711662903,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.27955368161201477,
+        -0.19701531529426575,
+        0.9039153456687927
+      ]
+    },
+    {
+      "roll_deg": 30,
+      "slide_l_m": 0.22,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.08273077011108398,
+        -0.4656451940536499,
+        0.5668973922729492
+      ],
+      "vertical_gap_m": 0.2739274501800537,
+      "full_distance_m": 0.40783303426514445,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.27955368161201477,
+        -0.19701531529426575,
+        0.9039153456687927
+      ]
+    },
+    {
+      "roll_deg": 30,
+      "slide_l_m": 0.28,
+      "L_shoulder_world_m": [
+        0.07648086547851562,
+        -0.20885112881660461,
+        0.8408248424530029
+      ],
+      "L_wrist_world_m": [
+        -0.10978052020072937,
+        -0.4359776973724365,
+        0.6114860773086548
+      ],
+      "vertical_gap_m": 0.22933876514434814,
+      "full_distance_m": 0.3726607766266372,
+      "original_max_reach_m": 0.4816439816424292,
+      "RH_wrist_world_m": [
+        -0.27955368161201477,
+        -0.19701531529426575,
+        0.9039153456687927
+      ]
+    }
+  ],
+  "original_arm_bounds": {
+    "l": {
+      "supination": [
+        30.0,
+        95.0
+      ],
+      "extension": [
+        0.0,
+        55.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    },
+    "r": {
+      "supination": [
+        -80.0,
+        95.0
+      ],
+      "extension": [
+        -55.0,
+        65.0
+      ],
+      "deviation_radial": [
+        -35.0,
+        20.0
+      ],
+      "elbow_flexion": [
+        3.0,
+        150.0
+      ]
+    }
+  },
+  "interpretation": [
+    "The source RH calibrated grasp is near the top end, source LH grasp lower on shaft; actual wrist axial spacing differs slightly because hand calibration is retained.",
+    "At fixed LH socket, a buried blade and shallowshaft force the LH wrist low. Favorable maximumheight already permits arbitrary rigidyaw/roll; actual wrist/finger/clearance constraints only shrink feasibility.",
+    "Changing only RHstation cannot alter the LH wrist height or rescue a failed LH vertical reach bound. No RH contact was changed.",
+    "Original0..6cm travel and revised initial15..22cm offset plus<=6cm travel are separated; only root/author canchoose the revised contact.",
+    "Sampled18..22cm crouch is an explicitly new preload option, not a claim that lowdrop was feasible. Feet/knees/garment/hip appearance need native fitting.",
+    "Lowering an already nearmax-reach p14 tool without changing the body does not create missing LH reach. Original lower-start and buriedfinish must each be checked natively."
+  ],
+  "seconds": 18.67199999999866,
+  "scene_saved": false,
+  "source_files_changed": false,
+  "author_approved": false,
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_pose_r31/out/contact_workspace_audit.json",
+    "raw_sha256": "d2902327d412220eb49dab45f18996f7a36c53473116f0ce7e760b3f845c4733",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}

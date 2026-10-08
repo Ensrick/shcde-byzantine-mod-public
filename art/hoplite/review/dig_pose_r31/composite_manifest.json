@@ -1,0 +1,89 @@
+{
+  "schema": "hoplite_lower_hold_static_review_r31/1",
+  "scope": "Two static poses; no interpolation or new motion. Before/after uses pinned native p14/R29 review images, not a rendered R30 timeline.",
+  "new_native_images": [
+    {
+      "path": "art/hoplite/review/dig_pose_r31/start/right/f00001.png",
+      "sha256": "7bdb25e475017d9f218fd08881f21409d92c7c7f06d1f7ac4035bf5baae5d6c1"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/start/front34/f00001.png",
+      "sha256": "94d5b86e306d92ee20a5a28f0927c8c6fb3f58d0b0901911030257e899c41215"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/start/left/f00001.png",
+      "sha256": "3d53db23286e2e70bc9a32f3022c9acbd58d6d75f7ee58ba7aad1e4dd20e3187"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/start/game/f00001.png",
+      "sha256": "3c1ddf8ecd9af58890980be4a490978ffb17bbd426146b9fad8579aa341e8e13"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/right/f00001.png",
+      "sha256": "052e58601de164b5b43284f53a88d8ddfe70568277b940f55b00647835eea607"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/front34/f00001.png",
+      "sha256": "9fea92a9b12d3b172d3b981db47e48e50ac166f729d6a92b8fe7af6ddba23e4c"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/left/f00001.png",
+      "sha256": "8367a03d2de90baee9a56e181e19804cadd6ec177cdf9d28db474dbac66fd9b8"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/finish/game/f00001.png",
+      "sha256": "7abfe8dba531bb2df83b079557a3ee68ab095810932f473b749e6a244ba4ce66"
+    }
+  ],
+  "boards": [
+    {
+      "path": "art/hoplite/review/dig_pose_r31/lower_start_and_finish_side_oblique.png",
+      "sha256": "e46cf9e337e004f9bc0f80e0309267c2e54e38438181f20006d7c1ec4f965ec1"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/lower_start_and_finish_left_game.png",
+      "sha256": "79c9723d55e1ce8d32ea847269d18e9efcb1af37a1a41c41142b3fdc78b9db29"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/before_after_right.png",
+      "sha256": "07ed480b777d2ac21f179a002e5d5335a227f377896635dcfb3168eba6b37993"
+    },
+    {
+      "path": "art/hoplite/review/dig_pose_r31/before_after_front34.png",
+      "sha256": "8f3cd64e868f9869be6861367a7977227c23af0133acff9b03396f06089476dc"
+    }
+  ],
+  "old_native_images": [
+    {
+      "path": "art/hoplite/review/dig_end_pose_r29/start/right/f00001.png",
+      "sha256": "81e1c9556e336e5fc0e57a6ee7536539218c3494a72950143043750d686586f9"
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r29/start/front34/f00001.png",
+      "sha256": "796de1b848a4a8cf6a275d236278f003c1eebd531bc471d42c97cd2babaeb367"
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r29/end/right/f00001.png",
+      "sha256": "964f765d7a93b0c915bf303b7c56a2aec086e7fe67885972ee737458aafe1851"
+    },
+    {
+      "path": "art/hoplite/review/dig_end_pose_r29/end/front34/f00001.png",
+      "sha256": "4ee1ffa9b5e8a13e640d97219dc9468b5caca3627563c5e81d206476a4ca5ebf"
+    }
+  ],
+  "render_manifests": [
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/out/start_review_cpu/render_manifest.json",
+      "sha256": "56587450869101e7dd5a5136d19e27c4c8b46e929b37441a6c63b82411e8b81a"
+    },
+    {
+      "path": "art/hoplite/actions/dig_pose_r31/out/finish_review_cpu/render_manifest.json",
+      "sha256": "3849625f3d45275c13e23c628563ee5ca3dec997570df0bb74d8dd58cda6fc80"
+    }
+  ],
+  "left_axial_travel_between_poses_m": 0.0,
+  "review_only_soil": true,
+  "right_shield_hidden_diagnostic": true,
+  "author_approved": false,
+  "installed": false
+}

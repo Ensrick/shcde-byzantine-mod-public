@@ -1,0 +1,25 @@
+{
+  "schema": "hoplite_lower_working_hold_r31/1",
+  "status": "STATIC_POSES_IN_DEVELOPMENT",
+  "author_request": "I see part of the problem. His left arm is gripping way too high on the shovel. It really shouldn't be like he's sliding his left hand grip that much. He also has the shovel positioned too high so when he puts it straight into the ground he has to lean way too far forward",
+  "scope": "Revise the starting hold and buried finish before animating between them. User corrects R30 hand height, excessive axial slide and body lean. No lift/toss/recovery/full bank/export/install.",
+  "failed_candidate": "art/hoplite/actions/dig_thrust_r30/out/hoplite_thrust_r30_b.blend",
+  "failed_candidate_sha256": "28935bec30b1607f41f6123978d8cdb57bbf8d2330c83871958c90456cddc578",
+  "protected_reference": "art/hoplite/actions/dig_r20/out/key/p14.blend",
+  "protected_reference_sha256": "98390e30dbe4043e30546b18d0efdf3801647f59e2879d8fc5d239fdd17fa2e4",
+  "source_reason": "p14 remains the historical approved source and anatomical/asset/contact calibration. Latest instruction authorizes separate lower working poses; exact p14 restoration is not the proposed start now.",
+  "preserved": "Original anatomy limits, fingers, palm/radial orientation, RH shaft station, source mesh/rest/lengths/scales, source feet and back-shield mount.",
+  "allowed_changes": "Coordinated body/shoulder/head/elbow pose; lower rigid shovel; LH axial station set around actual shaft middle from the new start, with little or no travel.",
+  "style_targets": {
+    "max_lh_travel_from_revised_start_m": 0.06,
+    "preferred_lh_travel_m": 0,
+    "start_tip_z_max_m": 0.2,
+    "finish_tip_z_max_m": -0.06,
+    "additional_lean_max_deg": 0,
+    "max_pitch_deg": 48
+  },
+  "style_scope": "Declared local review targets, not new physical anatomy bounds. Hip height/support tested natively; a midpoint hold can need knee support.",
+  "author_approved": false,
+  "installed": false,
+  "installed_state": "B4 unchanged"
+}

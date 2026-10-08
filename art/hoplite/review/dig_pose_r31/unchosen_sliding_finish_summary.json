@@ -1,0 +1,182 @@
+{
+  "scope": "Bounded native static finish only. Revised constant starting LH midpoint offset .255 m; up to .06 m subsequent axial travel. Original palm/radial/fingers and RH contact, original caps/native lengths/assets/source feet/shield preserved. No animation or acceptance claim.",
+  "pass": true,
+  "elapsed_s": 0.7180000000007567,
+  "counts": {
+    "targets": 5,
+    "left_reach": 18,
+    "both_wrist": 1
+  },
+  "native_mesh_tests": 1,
+  "target": {
+    "params": {
+      "lean": 0,
+      "drop": 0.22,
+      "forward": 0,
+      "shift": 0,
+      "turn": 0,
+      "shoulder_l": 30,
+      "shoulder_drop_l": 25,
+      "shoulder_r": 15,
+      "shoulder_drop_r": 0,
+      "pitch": 48,
+      "yaw": 15,
+      "roll": 10,
+      "tip": [
+        0.274563729763031,
+        -0.9778459072113037,
+        -0.05999999865889549
+      ],
+      "slide_l": 0.295
+    },
+    "initial_lh_offset_m": 0.255,
+    "lh_travel_from_revised_start_m": 0.03999999999999998,
+    "nominal_calibrated_lh_station_m": 0.48500000000000004,
+    "arms": {
+      "l": {
+        "supination": 47.740592712551674,
+        "extension": 27.175618035728757,
+        "deviation_radial": 2.5507525318325235,
+        "palm_up": 0.3392598330974579,
+        "thumb_to_blade": 0.8640860728919506,
+        "elbow_flexion": 13.135609897137101,
+        "shoulder": [
+          0.08369152247905731,
+          -0.3032623827457428,
+          0.8780598640441895
+        ],
+        "elbow": [
+          -0.05140199139714241,
+          -0.4488111734390259,
+          0.7405199408531189
+        ],
+        "wrist": [
+          -0.14279691874980927,
+          -0.6275083422660828,
+          0.6084850430488586
+        ],
+        "wrist_margin_deg": 17.449268513194934,
+        "elbow_down_pole_m": 0.0028801916632801294,
+        "full_contact_error": [
+          1.6924465733171325e-07,
+          9.659346157805843e-06,
+          1.7881393432617188e-07
+        ]
+      },
+      "r": {
+        "supination": -70.7758168917437,
+        "extension": 2.527185948271436,
+        "deviation_radial": -15.768097394542282,
+        "palm_up": -0.722232460975647,
+        "thumb_to_blade": 0.9786862060427666,
+        "elbow_flexion": 29.999893373032165,
+        "shoulder": [
+          -0.22656573355197906,
+          -0.04991763457655907,
+          1.0241987705230713
+        ],
+        "elbow": [
+          -0.34644225239753723,
+          -0.21899819374084473,
+          0.9318279027938843
+        ],
+        "wrist": [
+          -0.37196269631385803,
+          -0.4493923783302307,
+          0.8824613690376282
+        ],
+        "wrist_margin_deg": 9.223997509780702,
+        "elbow_down_pole_m": 0.024406625423580408,
+        "full_contact_error": [
+          3.7814907850174666e-07,
+          9.965774485415222e-06,
+          3.5762786865234375e-07
+        ]
+      }
+    },
+    "knees_deg": {
+      "l": 82.9608368666197,
+      "r": 93.34917893380475
+    },
+    "combined_skin_sleeve_pairs": {
+      "l": {
+        "cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      },
+      "r": {
+        "cuirass": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        },
+        "shield": {
+          "crossing": 0,
+          "coplanar_overlap": 0,
+          "touching": 0,
+          "degenerate": 0,
+          "none": 0
+        }
+      }
+    },
+    "original_arm_bounds": {
+      "l": {
+        "supination": [
+          30.0,
+          95.0
+        ],
+        "extension": [
+          0.0,
+          55.0
+        ],
+        "deviation_radial": [
+          -35.0,
+          20.0
+        ],
+        "elbow_flexion": [
+          3.0,
+          150.0
+        ]
+      },
+      "r": {
+        "supination": [
+          -80.0,
+          95.0
+        ],
+        "extension": [
+          -55.0,
+          65.0
+        ],
+        "deviation_radial": [
+          -35.0,
+          20.0
+        ],
+        "elbow_flexion": [
+          3.0,
+          150.0
+        ]
+      }
+    },
+    "scene": "art/hoplite/actions/dig_pose_r31/out/probe_finish.blend",
+    "sha256": "c31269f0cf1f9fd6d23e7e3fe949b83360d4f6ab9556cbf10a7de7991bdd20ae"
+  },
+  "closest_actual_mesh_rejections": [],
+  "capture": {
+    "raw_source": "art/hoplite/actions/dig_pose_r31/out/probe_finish_summary.json",
+    "raw_sha256": "4e54166aeea21270153234ae1c70564140d3d77713734519be82c77319c4cfa8",
+    "normalization": "Repository prefix and separator only; values and verdict unchanged."
+  }
+}
