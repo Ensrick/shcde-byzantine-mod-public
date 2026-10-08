@@ -677,9 +677,9 @@
         {
           "id": "U-ICO-02",
           "title": "Activate melee and default walking",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "Earlier activation failures retained; 0.1.2/0.1.3 activate and WALK_ROUTE_OBSERVED. 0.1.3 native enemy attack orders FAILED live; 0.1.4 PROPOSED; 0.1.3 remains installed. Actual pinned enemy cursor/right-click AttackUnit construction passes offline baseline RED/candidate GREEN via exact selected local living unit query. Default walking unchanged. Actual execution/stock-Healer author review remains pending.",
+          "evidence": "Earlier activation failures retained; 0.1.2/0.1.3 activate and WALK_ROUTE_OBSERVED. 0.1.3 native enemy attack orders FAILED live; 0.1.4 INSTALLED 2026-10-07 19:56 from 470c62bc. Actual pinned enemy cursor/right-click AttackUnit construction passes offline baseline RED/candidate GREEN via exact selected local living unit query. Default walking unchanged. Actual execution/stock-Healer author review remains pending.",
           "acceptance": "Resolve earliest activation failure; demonstrate attacking without healing and Crossbowman-speed default walk, then live acceptance."
         },
         {
@@ -693,9 +693,9 @@
         {
           "id": "U-ICO-04",
           "title": "Complete current sprites and native routing",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "Current 3D approvals and atlas pixels retained. Author accepts 0.1.3 attack playback speed, revises size to 95% original and rejects standing gaps. 0.1.4 PROPOSED; 0.1.3 remains installed uses .95 geometry and same 1.35x active playback; complete cut 0-47/thrust 0-55 phases chain without baked settled tail. I-07/I-10 corrected live review pending.",
+          "evidence": "Current 3D approvals and atlas pixels retained. Author accepts 0.1.3 attack playback speed, revises size to 95% original and rejects standing gaps. 0.1.4 INSTALLED 2026-10-07 19:56 from 470c62bc uses .95 geometry and same 1.35x active playback; complete cut 0-47/thrust 0-55 phases chain without baked settled tail. I-07/I-10 corrected live review pending.",
           "acceptance": "Freeze approved inputs, export all required facings/team masks/actions and retain complete motion with correct native timing."
         },
         {
@@ -752,9 +752,9 @@
         {
           "id": "U-ICO-10",
           "title": "Continuous complete attack cycles",
-          "status": "open",
+          "status": "QA",
           "required": true,
-          "evidence": "I-10: 0.1.3 FAILED live gaps; 0.1.4 PROPOSED; 0.1.3 remains installed. Real native fighter FSM/end routine runs 700 sustained beats with exact alternating active-cycle boundaries and no unrelated idle; shared timer arithmetic simulated. All eight facing endpoints visually inspected; live target/cloth joins need author review.",
+          "evidence": "I-10: 0.1.3 FAILED live gaps; 0.1.4 INSTALLED 2026-10-07 19:56 from 470c62bc. Real native fighter FSM/end routine runs 700 sustained beats with exact alternating active-cycle boundaries and no unrelated idle; shared timer arithmetic simulated. All eight facing endpoints visually inspected; live target/cloth joins need author review.",
           "acceptance": "While a valid enemy remains, complete windup/contact/recovery chains directly into the next action at approved active playback speed without unrelated standing gaps. Stop/target loss remain native. Author accepts corrected joins in game."
         }
       ]

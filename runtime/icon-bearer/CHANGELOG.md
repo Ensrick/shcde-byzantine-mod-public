@@ -2,9 +2,9 @@
 
 ## 0.1.4 (2026-10-07)
 
-- Candidate following 0.1.3 FAILED live attack-order/chaining review. Author
-  approves attack speed and revises size to 5% smaller than original. Receipt
-  determines installation; current live acceptance remains pending.
+- INSTALLED 2026-10-07 19:56 Chicago from 470c62bcac08f046f399633dbf2f6fd90bdd4ffb.
+  0.1.3 FAILED live orders/chaining; author accepts its active attack speed and
+  revises size to 95% original. Current corrected live acceptance is pending.
 - Set exact-tagged world geometry to 95% of original, superseding 85%.
 - Preserve approved 1.35x active playback, remove only settled-pose tails and
   chain complete cut/thrust actions in 108/64 native beats. Document continuous

@@ -145,3 +145,20 @@ Author's checks on the corrected installation:
    must still stop; a lost target may return to idle.
 3. Compare the .95 size with nearby troops and confirm the accepted strike speed
    remains. Confirm default walking, stock Healer healing and existing aura.
+
+## Corrected installation record
+
+**INSTALLED 0.1.4** at 2026-10-07T19:56:42.0062469-05:00 from
+`470c62bcac08f046f399633dbf2f6fd90bdd4ffb`. Full committed-export gates pass:
+82 production managed assertions on desktop .NET and installed Mono, exact
+failed-baseline RED/candidate GREEN regressions, actual native enemy cursor/
+AttackUnit construction and 700-beat sustained FSM/end cycles, stock/identity/
+conflict/detach checks, 10 session audits and 1024-frame integrity. The terminal
+active-pose repeat is one beat; eight full cycle boundaries occur in 700 beats.
+All seven installed owned hashes verified; 4195 other files and owner DLL
+unchanged. Original atlas/provenance hashes match 0.1.3. The complete previous
+folder and receipt are verified in `runtime/icon-bearer/backups/20261007-195641-controller`.
+New controller SHA-256: `A8AEDB4CA4D4F1A1412E8C9B914804E60CE8F12B4CAC5347E395C95E61691296`.
+Current in-game acceptance remains pending the author; no game was launched or
+desktop controlled. I-05/I-07/I-10 stay QA/open, I-08 records prior rate approval,
+and I-09 audio remains open.
