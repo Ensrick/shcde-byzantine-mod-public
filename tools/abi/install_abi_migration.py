@@ -21,6 +21,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 TOOLS = REPO / 'tools' / 'abi'
+sys.path.insert(0, str(REPO / 'tools' / 'game_install'))
+import install_lock  # noqa: E402  (one writer at a time + journal; incident 2026-10-08)
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest().upper()
 
 
@@ -153,6 +155,17 @@ def main():
         print('DRY RUN: every precondition passed; nothing was written.')
         return
 
+    token = install_lock.acquire(str(game), 'install_abi_migration ' + stamp, 'install ' + ', '.join(p['target'] for p in plan))
+    if token is None:
+        raise SystemExit('REFUSED: another session holds the game install lock (see above). Nothing was changed.')
+    try:
+        install(a, game, items, new_files, plan, stamp, backup, commit, abicheck)
+    finally:
+        install_lock.release(str(game), token)
+
+
+def install(a, game, items, new_files, plan, stamp, backup, commit, abicheck):
+    plugins = game / 'BepInEx' / 'plugins'
     skip = {i['target'].relative_to(game).as_posix() for i in items} | {f['target'].relative_to(game).as_posix() for f in new_files}
     before = inventory(game, skip)
     game_closed(); no_other_installer()
@@ -223,6 +236,9 @@ def main():
     (backup / 'receipt.json').write_text(text, encoding='utf-8')
     for i in items:
         shutil.copy2(i['receiptFile'], backup / i['receiptFile'].name)
+    install_lock.journal(str(game), {'session': 'install_abi_migration ' + stamp, 'action': 'change',
+                                     'summary': 'installed ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan),
+                                     'receipt': str(out), 'abicheck': receipt['abicheckAfter']})
     print('INSTALLED ' + ', '.join(f"{p['target']} {p['version']['after']}" for p in plan))
     print('AbiCheck over the whole plugin set: ' + receipt['abicheckAfter'])
     shown = out.relative_to(REPO).as_posix() if out.is_relative_to(REPO) else str(out)

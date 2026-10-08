@@ -92,6 +92,12 @@ $protected=Protected-SEFingerprint
 $configs=@(Get-ChildItem -LiteralPath (Join-Path $game 'BepInEx/config') -File | ForEach-Object {[pscustomobject]@{path=$_.Name;sha256=SEHash $_.FullName}})
 $troopDll=Join-Path $game 'BepInEx/plugins/ByzantineUnits/ByzantineUnits.dll'
 $troopHash=SEHash $troopDll
+# One writer at a time for the shared game, and a journal entry for every change (incident 2026-10-08).
+$lockScript=Join-Path $PSScriptRoot '..\game_install\install_lock.py'
+$lockToken=& py -3 $lockScript acquire --game $game --session ('update_script_extender '+$ExpectedVersion) --purpose ('Script Extender '+$prior.installedVersion+' -> '+$ExpectedVersion)
+if($LASTEXITCODE -ne 0){throw 'Another session holds the game install lock; no game files changed.'}
+$env:BYZANTINE_INSTALL_LOCK_TOKEN=$lockToken
+try{
 New-Item -ItemType Directory -Path $backup | Out-Null
 $moved=New-Object System.Collections.Generic.List[string]
 $copied=New-Object System.Collections.Generic.List[string]
@@ -142,6 +148,8 @@ try{
  [IO.Directory]::CreateDirectory((Split-Path $output)) | Out-Null
  [IO.File]::WriteAllText($output,($result | ConvertTo-Json -Depth 6)+"`n",[Text.UTF8Encoding]::new($false))
  Copy-Item -LiteralPath $output -Destination (Join-Path $backup 'receipt.json')
+ $gateLine=@($gateOutput | Where-Object {"$_" -like 'GATE *'} | Select-Object -Last 1)
+ & py -3 $lockScript record --game $game --session ('update_script_extender '+$ExpectedVersion) --summary ('Script Extender '+$prior.installedVersion+' -> '+$ExpectedVersion+' installed'+$(if($dependentReceipt){' with dependent bundle '+$dependentReceipt}else{''})) --receipt $output --abicheck ("$gateLine") | Out-Null
  Write-Host "INSTALLED official SE $ExpectedVersion bundle; configs/other plugins preserved; no game launch."
 }catch{
  $reason=$_
@@ -161,4 +169,8 @@ try{
   if(Test-Path -LiteralPath $saved){Move-Item -LiteralPath $saved -Destination $target}
  }
  throw "Dependency update stopped/owned files restored: $reason"
+}
+}finally{
+ Remove-Item Env:BYZANTINE_INSTALL_LOCK_TOKEN -ErrorAction SilentlyContinue
+ & py -3 $lockScript release --game $game --token $lockToken | Out-Null
 }
