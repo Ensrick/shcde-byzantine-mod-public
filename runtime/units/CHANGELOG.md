@@ -1,5 +1,13 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.54 pulse candidate, NOT INSTALLED (2026-10-07)
+
+- Latest author contract: damage every 0.1 second, enough to kill a Spearman in about 1.2 seconds. Candidate applies 834 HP every four simulation ticks; configured 10000-HP Spearman dies on contact twelve. This replaces the earlier coarse pulses and Slave timing target.
+- Preserves installed 0.1.53 gun-facing widening AoE, ignition policy, 90% resistance and attack-audio withdrawal. No art or native hook changes.
+- 558 relevant regressions, 404 offline production checks and 17 pinned native cases pass; 739 unrelated methods/158 layouts preserved. Installer refused at initial game-running guard before mutation. Actual runtime remains 0.1.53; installed checks and author QA for this candidate are pending.
+- Concurrent Sentinel staging also proposes version 0.1.54 with different bytes. Reconcile/rebase both changes into a uniquely versioned committed runtime before deployment; baseline DLL/receipt guards forbid an overwrite.
+- Evidence: runtime/units/FIRE_PULSE_BALANCE_2026-10-07.md and release-receipts/fire-stream-candidate-0.1.54/checks.json.
+
 ## 0.1.53 installed (2026-10-07)
 
 - FAILED0.1.52 review: restore eight-facing gun-aligned flames and matching discrete damage cone, remove continuous target steering. Keep widening AoE and seven-tile range.
