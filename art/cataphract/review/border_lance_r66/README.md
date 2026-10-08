@@ -1,6 +1,6 @@
 # R66: Border Rider thrust and a grip farther up the lance
 
-**PROPOSED. Author review pending; no sprite export or installation.** A complete 2.5-second medium thrust is ready in three fixed views, including a close view of the original palm. R65 remains sealed and marked REVISE after the author asked: “He's holding the spear to close to the bottom. Can we use the Border rider spear attacks?”
+**3D-APPROVED shown medium thrust, 2026-10-07.** Author: “Excellent! Next?” Candidate `b70ed302`; exact scene and shown media sealed in `author_approval.json`. No sprite export or installation. Original proposal receipts below remain unchanged. A complete 2.5-second medium thrust is ready in three fixed views, including a close view of the original palm. R65 remains sealed and marked REVISE after the author asked: “He's holding the spear to close to the bottom. Can we use the Border rider spear attacks?”
 
 ## Source and fitting
 

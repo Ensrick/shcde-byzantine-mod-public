@@ -1,6 +1,6 @@
 # R66 review changes
 
-State: PROPOSED, author verdict pending.
+State: 3D-APPROVED shown medium thrust, 2026-10-07, author: “Excellent! Next?” Candidate b70ed302; no export/install.
 
 Replaces the proposed R65 motion with approved Border Rider R127 medium thrust, adapted to the current steel/Black/floral-round Cataphract. Moves the grip from 16.7% to 41.67% of the original lance length from its butt. Retains original fists, materials, meshes and recipient control limits, with the complete draw, thrust and recovery.
 
