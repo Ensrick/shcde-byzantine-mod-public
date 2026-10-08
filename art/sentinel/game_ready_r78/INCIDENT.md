@@ -1,0 +1,23 @@
+# Sentinel R78 failed inter-shot handoff
+
+Status: R77 FAILED author review; R78 candidate in progress. Exact-install live acceptance OPEN.
+
+Author report2026-10-08: fast, obnoxious return to normal stance between attacks; native archers appear to hold a waiting/last shot frame. Requests20gold, bow+leather, slightly increased health and melee.
+
+Failed baseline:0.1.57, d270e0d7ae0574f721da9e444e07f0ef2e12d0b8; DLL887916911c05929675f862448ead6a949c80dbceb742cb777193de4fa6a9e8ec. Stable preserved log cdc3d944296e06995c3b528a82adf758c2eb177679aa9453542e494c75379bd5. External R78 failed_baseline includes exact source, DLLs/info/receipts and config; collection time and hash stability in capture.json. No restart/game input. Camera observation is incomplete.
+
+| Requirement | Gate | State |
+|---|---|---|
+| No neutral flash all heights/seven patterns/eight directions | Actual compiled native handoff sequence, final assignment diagnostics, author review | OPEN |
+| Preserve exits/cancellation/identity/session/missing-art behavior | Production negative cases and lifecycle scope | OPEN |
+|20gold + bow + leather | Actual compiled native offer and consumer contract, rejection cases, preserved payment route | OPEN |
+|17000HP from15000;16/14 light/heavy melee from14/12 | Actual compiled profile/melee and scope, author combat | OPEN |
+| Preserve walk/Crossbowman pace,85% size, sounds, atlas, other units/plugins/dependencies | IL scope/byte fingerprints/full bundle/ABI | OPEN |
+
+Reproduced defect: ArcherUpdate changes AI before replacing the body image. AI5 retains draw/release images, AI6 retains aim; release event can change6to5 with the phase-six release image still on display. Native AI0 is hidden by generic EffectiveState(0,last). The old selector rejects these owner/image pairs and returns legacy art. Actual .57 DLL fails9744 of109368 handoff-sequence calls. Tests cover all banks/heights/facings. Previous R77 suite assumed only8/11 inter-shot waits; this omitted the real production transitions. Raw-state0-only hypothesis was incomplete and is superseded by this audit.
+
+Narrow correction: pass raw native AI alongside effective owner; continue dense release recovery for retained6to5 image, hold completed release, preserve aim/draw transition frames and ready decision wait only with exact live target and existing chain. Movement/melee/death/cheer and invalid requests reset normally. Native counters/projectiles/damage timing untouched. Bounded one-time paint diagnostics include raw/effective AI, native/art slot, exact global/facing and target. No per-pose logging.
+
+Companions: actual Garrison is ABI-migrated; Garrison/roster source is not completely committed/reproducible and shared stats source has unrelated changes. Committed hash-pinned Cecil recipe changes ONLY deployed Sentinel recruitment/static-profile constants and version metadata. Payment/provider/UI/wound/save/native hook algorithms remain identical. R78 recipe must accompany future owner rebuilds; historical receipts remain immutable.
+
+Reviewer: Sol self-audit; no independent review claimed. Native-engine/Unity execution and live author acceptance remain unavailable.

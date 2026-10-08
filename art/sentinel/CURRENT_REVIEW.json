@@ -2,7 +2,7 @@
   "date": "2026-10-08",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "D:/CodexArtReviews/sentinel_walk_free_swing_r48/Sentinel_Walk_Free_Swing_R48.blend",
-  "current_candidate_note": "R76 level chain approved; R77 installed in 0.1.57 with all heights/seven shields/eight directions and eight-second idle, plus approved R72 faster axe swing. Exact-version live acceptance pending.",
+  "current_candidate_note": "R77/0.1.57 live review FAILED: brief normal-stance flash between shots. R78 actual native retained-image handoffs and requested balance change in progress; prior source approvals retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -2289,5 +2289,6 @@
     "source_commit": "d270e0d7ae0574f721da9e444e07f0ef2e12d0b8",
     "author_game_acceptance": "pending",
     "game_started": false
-  }
+  },
+  "r78_incident": "game_ready_r78/INCIDENT.md"
 }

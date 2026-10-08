@@ -1,0 +1,73 @@
+"""Build committed R78 over captured .57; patch exact deployed companion tables."""
+import argparse,hashlib,importlib.util,json,shutil,subprocess,sys,tarfile
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;REPO=HERE.parents[2]
+ROOT=Path('D:/CodexArtReviews/sentinel_game_ready_r78');BASE=ROOT/'failed_baseline'
+GAME=Path('C:/Program Files (x86)/Steam/steamapps/common/Stronghold Crusader Definitive Edition')
+read=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def run(cmd,log,cwd=REPO,red=False):
+    result=subprocess.run([str(x) for x in cmd],cwd=cwd,capture_output=True,text=True)
+    log.write_text(result.stdout+result.stderr,encoding='utf-8')
+    if red:assert result.returncode!=0 and '9744 failures' in result.stdout,log
+    else:assert result.returncode==0,log.read_text(errors='replace')[-2500:]
+    return result.stdout
+def load(path):
+    spec=importlib.util.spec_from_file_location(path.stem,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--commit',required=True);args=ap.parse_args()
+    commit=subprocess.check_output(['git','rev-parse',args.commit],cwd=REPO,text=True).strip()
+    receipt=read(BASE/'3_installed.json');assert receipt['version']=='0.1.57'
+    assert sha(REPO/'runtime/units/installed.json')==sha(BASE/'3_installed.json'),'Baseline receipt advanced'
+    build=ROOT/('build_'+commit[:12]);build.mkdir(exist_ok=False)
+    paths=['art/sentinel/game_ready_r78','tools/dependencies/check_script_extender.ps1','runtime/icon-bearer/checks/check_dependency_stack.ps1','tools/abi/AbiCheck','tools/game_install']
+    run(['git','archive','--format=tar','-o',build/'delta.tar',commit,'--',*paths],build/'archive.log')
+    delta=build/'delta';delta.mkdir()
+    with tarfile.open(build/'delta.tar') as archive:archive.extractall(delta,filter='data')
+    owned=delta/'art/sentinel/game_ready_r78';source=build/'src'
+    shutil.copytree(BASE/'units_source',source,ignore=shutil.ignore_patterns('bin','obj','.git'))
+    units=source/'runtime/units'
+    for name in ['SentinelRangedAnimation.cs','UnitSprites.cs','GarrisonEquipmentContract.cs','GarrisonReceiptBridge.cs']:
+        shutil.copy2(owned/name,units/'src'/name)
+    for name in ['ByzantineUnits.csproj','src/UnitsPlugin.cs','info.json']:
+        p=units/name;s=p.read_text(encoding='utf-8-sig');assert '0.1.57' in s;p.write_text(s.replace('0.1.57','0.1.58'),encoding='utf-8')
+    with (units/'CHANGELOG.md').open('a',encoding='utf-8') as f:f.write('\n0.1.58: Sentinel retained native-image handoffs;20 gold/bow/leather exact paid receipt. Atlas/native gameplay preserved.\n')
+    currency=build/'currency.json';stack=build/'stack.json'
+    run(['pwsh','-NoProfile','-File',delta/'tools/dependencies/check_script_extender.ps1','-GamePath',GAME,'-OutputPath',currency],build/'currency.log')
+    run(['pwsh','-NoProfile','-File',delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1','-GamePath',GAME,'-OutputPath',stack],build/'stack.log')
+    deps=load(owned/'dependencies.py');inventory=deps.inventory(GAME,units,REPO/'runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json',stack)
+    for name,proj in [('units',units/'ByzantineUnits.csproj'),('production',units/'checks/UnitsChecks.csproj'),('checks',owned/'checks/Checks.csproj'),('abi',delta/'tools/abi/AbiCheck/AbiCheck.csproj')]:
+        output=run(['dotnet','build',proj,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={GAME}'],build/(name+'_build.log'))
+        assert '0 Warning(s)' in output and '0 Error(s)' in output
+    dll=units/'bin/Release/net481/ByzantineUnits.dll';check=owned/'checks/bin/Release/net9.0/Checks.dll'
+    run(['dotnet',check,'sequence',GAME,BASE/'1_ByzantineUnits.dll',build/'baseline_red.json'],build/'baseline_red.log',red=True)
+    run(['dotnet',check,'sequence',GAME,dll,build/'candidate_sequence.json'],build/'candidate_sequence.log')
+    companion=build/'companions';companion.mkdir()
+    replacements=[('ByzantineUnits',dll,BASE/'1_ByzantineUnits.dll','0.1.58',units/'info.json')]
+    for name,mode,version in [('ByzantineRosterBalance','roster','0.1.4'),('StrongholdStaticPreview','garrison','0.5.5')]:
+        old=BASE/(name+'_'+name+'.dll');new=companion/(name+'.dll')
+        run(['dotnet',check,'patch-'+mode,GAME,old,new],build/(mode+'_patch.log'))
+        info=read(BASE/(name+'_info.json'));info['Version']=version;p=companion/(name+'_info.json');p.write_text(json.dumps(info,indent=2)+'\n')
+        replacements.append((name,new,old,version,p))
+    for name,new,old,version,info in replacements:
+        run(['dotnet',check,'scope',GAME,old,new,build/(name+'_scope.json')],build/(name+'_scope.log'))
+    run(['dotnet',check,'values',GAME,dll,companion/'ByzantineRosterBalance.dll',companion/'StrongholdStaticPreview.dll'],build/'values.log')
+    # Whole current installation plus all three candidate DLLs in one resolution environment.
+    abi=delta/'tools/abi/AbiCheck/bin/Release/net9.0/AbiCheck.dll';report=build/'abi_candidate.json'
+    run(['dotnet',abi,'--game',GAME,'--native','--quiet','--json',build/'abi_before.json'],build/'abi_before.log')
+    cmd=['dotnet',abi,'--game',GAME,'--native','--quiet','--json',report]
+    for name,new,*_ in replacements:cmd+=['--env',new,'--plugin',new]
+    for p in (GAME/'BepInEx/plugins').rglob('*.dll'):
+        if p.parent.name=='000shcdese' or any(p==GAME/'BepInEx/plugins'/name/(name+'.dll') for name,*_ in replacements):continue
+        cmd+=['--plugin',p]
+    run(cmd,build/'abi_candidate.log');assert read(report)['Summary']['Broken']==0
+    rows=[]
+    for name,new,old,version,info in replacements:
+        for newfile,target,baseline in [(new,GAME/'BepInEx/plugins'/name/(name+'.dll'),old),(info,GAME/'BepInEx/plugins'/name/'info.json',BASE/('2_info.json' if name=='ByzantineUnits' else name+'_info.json'))]:
+            assert sha(target)==sha(baseline),'Installed companion advanced: '+str(target)
+            rows.append(dict(candidate=str(newfile),target=str(target),before_sha256=sha(baseline),sha256=sha(newfile)))
+    deps.pinned(GAME,inventory)
+    plan=dict(source_commit=commit,version='0.1.58',baseline_receipt_sha256=sha(BASE/'3_installed.json'),build_folder=str(source),units=str(units),rows=rows,game=str(GAME),build=str(build),checker=str(check),production=str(units/'checks/bin/Release/net9.0/UnitsChecks.dll'),abi=str(abi),dependency_inventory=inventory,dependency_checker=str(delta/'tools/dependencies/check_script_extender.ps1'),stack_checker=str(delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1'),lock_api=str(delta/'tools/game_install/install_lock.py'),atlas_sha256=sha(GAME/'BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer/manifest.json'))
+    plan['tool_hashes']={k:sha(Path(plan[k])) for k in ['checker','production','abi','dependency_checker','stack_checker','lock_api']}
+    (ROOT/'build_plan.json').write_text(json.dumps(plan,indent=2)+'\n');print('PASS build '+commit)
+if __name__=='__main__':main()

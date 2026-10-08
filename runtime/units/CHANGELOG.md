@@ -677,3 +677,8 @@ part of every install from now on.
   and unrelated methods, full staged/installed production checks and whole-install
   ABI/native-site checks. Hold the shared install lock, journal the result, and
   preserve an exact rollback. Author in-game acceptance remains pending.
+
+
+##0.1.58 Sentinel R78
+
+Correct native retained-image draw/aim/release/decision handoffs. Preserve approved animations/native timing/walking/audio/atlas. Sentinel paid contract20gold/bow/leather; companion recipe17000HP and16/14 melee. Author live acceptance pending.
