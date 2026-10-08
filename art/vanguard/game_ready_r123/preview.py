@@ -28,15 +28,16 @@ def main():
             frames.append(sheet.resize((sheet.width*2,sheet.height*2),Image.Resampling.NEAREST))
         duration=203 if g['kind']=='idle' else (42 if g['name'].startswith('walk') else 21)
         frames[0].save(out/(g['name']+'.gif'),save_all=True,append_images=frames[1:],duration=duration,loop=0,disposal=2)
-        sheet=Image.new('RGB',(8*130,4*150+22),(42,39,35));draw=ImageDraw.Draw(sheet)
+        cell_w=max(130,box[2]-box[0]+8);cell_h=max(150,box[3]-box[1]+24)
+        sheet=Image.new('RGB',(8*cell_w,4*cell_h+22),(42,39,35));draw=ImageDraw.Draw(sheet)
         draw.text((5,5),g['name']+' - exact game pixels, approximate team palette',fill='white')
         for y,(label,colour) in enumerate([('Red',(230,45,35)),('Blue',(45,85,220)),('Green',(60,170,60)),('Yellow',(235,200,40))]):
             for facing in range(8):
                 f=next(f for f in m['frames'] if f['phase']==0 and f['facing']==facing)
                 im=tint(Image.open(d/f['image']),Image.open(d/f['mask']),colour);im=im.crop(im.getchannel('A').getbbox())
-                assert im.width<126 and im.height<130
+                assert im.width<cell_w and im.height<cell_h-18
                 bg=Image.new('RGBA',im.size,(122,104,74,255));bg.alpha_composite(im)
-                sheet.paste(bg.convert('RGB'),(facing*130+2,22+y*150+18));draw.text((facing*130+2,22+y*150),label+' '+str(facing),fill='white')
+                sheet.paste(bg.convert('RGB'),(facing*cell_w+2,22+y*cell_h+18));draw.text((facing*cell_w+2,22+y*cell_h),label+' '+str(facing),fill='white')
         sheet.save(out/(g['name']+'_teams.png'));groups.append(g['name'])
     (out/'review_inventory.json').write_text(json.dumps({'groups':groups,'limits':'Exact final sprite pixels, approximate team palette. Agent must open/inspect these images; generation is not a visual verdict.'},indent=2)+'\n')
     print('Previewed',groups,flush=True)

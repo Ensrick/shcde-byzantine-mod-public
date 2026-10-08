@@ -34,9 +34,9 @@ def main():
     assert read(currency)['passed']
     stack_checker=delta/'runtime/icon-bearer/checks/check_dependency_stack.ps1';stack=build/'dependency_stack.json'
     run(['pwsh','-NoProfile','-File',stack_checker,'-GamePath',game,'-OutputPath',stack],build/'dependency_stack.log')
-    spec=importlib.util.spec_from_file_location('dependencies',delta/'art/sentinel/game_ready_r77/dependencies.py')
+    spec=importlib.util.spec_from_file_location('dependencies',own/'dependencies.py')
     deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
-    dependencies=deps.inventory(game,units,REPO/'runtime/dependencies/review-evidence/se-2.14.0-20261008/install.json',stack)
+    dependencies=deps.inventory(game,units,stack)
     projects=[('runtime',units/'ByzantineUnits.csproj'),('production',units/'checks/UnitsChecks.csproj'),('scope',own/'checks/Checks.csproj'),('abi',delta/'tools/abi/AbiCheck/AbiCheck.csproj')]
     for name,project in projects:
         text=run(['dotnet','build',project,'-c','Release','--nologo','--no-incremental','-p:TreatWarningsAsErrors=true',f'-p:GameDir={game}',f'-p:SourceRevisionId={commit}'],build/(name+'_build.log'))

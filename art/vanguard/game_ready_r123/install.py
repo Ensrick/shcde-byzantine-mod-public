@@ -30,7 +30,7 @@ def main():
         assert sha(plugin/'ByzantineUnits.dll')==build['baselineDllSha256']
         assert sha(target/'manifest.json')==build['baselineAtlasSha256']
     pinned()
-    spec=importlib.util.spec_from_file_location('deps',Path(build['run'])/'delta/art/sentinel/game_ready_r77/dependencies.py')
+    spec=importlib.util.spec_from_file_location('deps',Path(build['run'])/'delta/art/vanguard/game_ready_r123/dependencies.py')
     deps=importlib.util.module_from_spec(spec);spec.loader.exec_module(deps)
     def dependencies():
         deps.pinned(game,build['dependencies'])

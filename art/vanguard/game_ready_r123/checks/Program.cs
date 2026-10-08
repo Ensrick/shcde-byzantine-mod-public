@@ -63,7 +63,9 @@ foreach(var p in oldTypes)
     if(!oldMethods.Keys.Order().SequenceEqual(newMethods.Keys.Order()))errors.Add("members "+p.Key);
     foreach(var method in oldMethods)if(!newMethods.TryGetValue(method.Key,out var body)||body!=method.Value)errors.Add(method.Key);else preserved++;
 }
-Require(before.AssemblyReferences.Select(r=>r.FullName).Order().SequenceEqual(after.AssemblyReferences.Select(r=>r.FullName).Order()),"assembly references changed");
+string Ref(AssemblyNameReference r)=>r.Name=="SHCDESE"?r.Name+"|"+r.Culture+"|"+Convert.ToHexString(r.PublicKeyToken):r.FullName;
+Require(before.AssemblyReferences.Select(Ref).Order().SequenceEqual(after.AssemblyReferences.Select(Ref).Order()),"unrelated assembly references changed");
+Require(after.AssemblyReferences.Single(r=>r.Name=="SHCDESE").Version==System.Reflection.AssemblyName.GetAssemblyName(Path.Combine(args[2],"BepInEx/plugins/000shcdese/SHCDESE.dll")).Version,"candidate must compile against exact installed SE version");
 Require(after.Assembly.Name.Version.ToString()==args[4]+".0","candidate version");
 var sprites=after.Types.Single(t=>t.FullName=="ByzantineUnits.UnitSprites");
 foreach(string name in new[]{"SetBodySpriteHook","RemapChanged"})

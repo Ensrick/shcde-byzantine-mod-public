@@ -16,6 +16,8 @@ half-phase movement alternates are included. Idles use a separate visual clock
 to retain the approved 6.5-second loop rather than compressing it into the native
 two-second idle. Old optional fidget banks are bypassed when the new idle banks
 are available; they remain a separate export task. No weapon/armor/pose edits.
+Dormant javelin objects in the earlier sword source scenes are explicitly hidden
+in memory for the no-javelin kit; original scenes and meshes remain unchanged.
 
 R122 melee/Cheer stay intact. Digging remains blocked. Climb, throw and deaths
 are still separately approved sources awaiting current-model export; this does
