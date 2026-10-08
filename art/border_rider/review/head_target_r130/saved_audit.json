@@ -1,0 +1,60 @@
+{
+  "actions": {
+    "medium": {
+      "native_sample_count": 121,
+      "non_head_bone_comparisons": 8107,
+      "original_gaze_error_deg": 48.913935288182756,
+      "candidate_gaze_error_deg": 0.7230757353275785,
+      "max_non_head_matrix_error": 0.0,
+      "max_neck_head_location_change": 0.0,
+      "max_neck_head_scale_change": 0.0,
+      "evaluated_palm_finger_vertex_comparisons": 258335,
+      "max_palm_finger_vertex_error_m": 0.0,
+      "equipped_phases": 9,
+      "unchanged_visible_mesh_comparisons": 189,
+      "max_unchanged_vertex_error_m": 0.0,
+      "unchanged_native_geometry_materials": true,
+      "unchanged_non_head_curves": true,
+      "loop_seconds": 1.0
+    },
+    "high": {
+      "native_sample_count": 121,
+      "non_head_bone_comparisons": 8107,
+      "original_gaze_error_deg": 57.651243048057296,
+      "candidate_gaze_error_deg": 0.6555128914399875,
+      "max_non_head_matrix_error": 0.0,
+      "max_neck_head_location_change": 0.0,
+      "max_neck_head_scale_change": 0.0,
+      "evaluated_palm_finger_vertex_comparisons": 258335,
+      "max_palm_finger_vertex_error_m": 0.0,
+      "equipped_phases": 9,
+      "unchanged_visible_mesh_comparisons": 189,
+      "max_unchanged_vertex_error_m": 0.0,
+      "unchanged_native_geometry_materials": true,
+      "unchanged_non_head_curves": true,
+      "loop_seconds": 1.0
+    },
+    "low": {
+      "native_sample_count": 121,
+      "non_head_bone_comparisons": 8107,
+      "original_gaze_error_deg": 49.63251217000312,
+      "candidate_gaze_error_deg": 0.6664661136303078,
+      "max_non_head_matrix_error": 0.0,
+      "max_neck_head_location_change": 0.0,
+      "max_neck_head_scale_change": 0.0,
+      "evaluated_palm_finger_vertex_comparisons": 258335,
+      "max_palm_finger_vertex_error_m": 0.0,
+      "equipped_phases": 9,
+      "unchanged_visible_mesh_comparisons": 189,
+      "max_unchanged_vertex_error_m": 0.0,
+      "unchanged_native_geometry_materials": true,
+      "unchanged_non_head_curves": true,
+      "loop_seconds": 1.0
+    }
+  },
+  "recipe_sha256": "5031cf5549f92e9d4b0a135cf4c8719bac613f466110b23364640c1577d19c84",
+  "build_receipt_sha256": "3ab656aa341dcae06230f2525de3ee4ca908114932125538d127dd88319bc5eb",
+  "author_review": "pending",
+  "installed": false,
+  "coverage": "121 native full-cycle phases, all non-head bones and scoped joint translations/scales;9 equipped phases of all unchanged visible mesh vertices. Does not certify continuous collisions, clinical neck limits, fresh cloth simulation, other facings/variants or live gameplay."
+}

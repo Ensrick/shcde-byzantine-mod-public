@@ -1,0 +1,2721 @@
+{
+  "actions": {
+    "medium": {
+      "source": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Medium_One_Second_R129.blend",
+      "source_sha256": "96d1f8df54275a865615a59d0534bf22501b486f2251fb97af188fa9f96d82ba",
+      "native_source": "art/border_rider/review/shoulder_draw_r127/_work/Border_Rider_Shoulder_Draw_R127.blend",
+      "native_source_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Target_Gaze_R130.blend",
+      "candidate_sha256": "414e32803cff7fd8873c64d64102c83cc6da54835840a78b05721420cdbc379e",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "7c9b9b66e0e37be521773886475220747cc3f79a70fa56b4b852ec1defcd3d8b",
+      "start": 466,
+      "sample_count": 75,
+      "fps": 75,
+      "loop_seconds": 1.0,
+      "target_world": [
+        -0.0002918762038461864,
+        -5.3221282958984375,
+        2.106362819671631
+      ],
+      "forward_local": [
+        -0.19130092859268188,
+        0.03520451486110687,
+        0.9808998107910156
+      ],
+      "changed_bones": [
+        "neck_01",
+        "Head"
+      ],
+      "changed_displays": [
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Warrior_Part_Upper"
+      ],
+      "samples": [
+        {
+          "frame": 1.0,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.3929708629791304
+          }
+        },
+        {
+          "frame": 1.8,
+          "original_target_error_deg": 3.58981466595671,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.438554272585693,
+            "Head": 2.1518557937675715
+          }
+        },
+        {
+          "frame": 2.6,
+          "original_target_error_deg": 3.2093078155030614,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.2893541262520534,
+            "Head": 1.9281668850062423
+          }
+        },
+        {
+          "frame": 3.4000000000000004,
+          "original_target_error_deg": 4.0354618842984165,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.6269833969738892,
+            "Head": 2.4325496747852386
+          }
+        },
+        {
+          "frame": 4.2,
+          "original_target_error_deg": 6.482921862041793,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 2.612224631091594,
+            "Head": 3.9062872122810193
+          }
+        },
+        {
+          "frame": 5.0,
+          "original_target_error_deg": 9.79070905254539,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.939016625010074,
+            "Head": 5.892997996540968
+          }
+        },
+        {
+          "frame": 5.800000000000001,
+          "original_target_error_deg": 13.823540460239705,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.552019158361476,
+            "Head": 8.311252512280193
+          }
+        },
+        {
+          "frame": 6.6000000000000005,
+          "original_target_error_deg": 18.05606440115039,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.242839317587302,
+            "Head": 10.84780462378357
+          }
+        },
+        {
+          "frame": 7.4,
+          "original_target_error_deg": 22.348974898286805,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.955881497277765,
+            "Head": 13.420036789737447
+          }
+        },
+        {
+          "frame": 8.2,
+          "original_target_error_deg": 26.586166419721547,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.645329642254065,
+            "Head": 15.95937561842219
+          }
+        },
+        {
+          "frame": 9.0,
+          "original_target_error_deg": 30.660848957781468,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.269251513654202,
+            "Head": 18.4023635298065
+          }
+        },
+        {
+          "frame": 9.8,
+          "original_target_error_deg": 34.13786945289777,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.65433618393098,
+            "Head": 20.48787983059985
+          }
+        },
+        {
+          "frame": 10.600000000000001,
+          "original_target_error_deg": 37.16641972711103,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.861246831971512,
+            "Head": 22.306216206535233
+          }
+        },
+        {
+          "frame": 11.4,
+          "original_target_error_deg": 39.47385228913268,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.78111621882132,
+            "Head": 23.692759975973452
+          }
+        },
+        {
+          "frame": 12.200000000000001,
+          "original_target_error_deg": 40.97144298164426,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.378322346637844,
+            "Head": 24.5933511538909
+          }
+        },
+        {
+          "frame": 13.0,
+          "original_target_error_deg": 41.75230777360055,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.68979434071606,
+            "Head": 25.06300349895744
+          }
+        },
+        {
+          "frame": 13.8,
+          "original_target_error_deg": 41.0985288964361,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.429120171042523,
+            "Head": 24.669434338602965
+          }
+        },
+        {
+          "frame": 14.600000000000001,
+          "original_target_error_deg": 39.563737578610045,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.817790919569703,
+            "Head": 23.746764574193453
+          }
+        },
+        {
+          "frame": 15.4,
+          "original_target_error_deg": 36.81050539965083,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.721694114397103,
+            "Head": 22.094097851671318
+          }
+        },
+        {
+          "frame": 16.200000000000003,
+          "original_target_error_deg": 32.552179565376775,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.025716308574271,
+            "Head": 19.539883724747934
+          }
+        },
+        {
+          "frame": 17.0,
+          "original_target_error_deg": 26.54978370956018,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.632583655489176,
+            "Head": 15.940274994408249
+          }
+        },
+        {
+          "frame": 17.8,
+          "original_target_error_deg": 17.96709947966368,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.20315335718859,
+            "Head": 10.790496775326224
+          }
+        },
+        {
+          "frame": 18.6,
+          "original_target_error_deg": 9.076751939924897,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.6501973802010306,
+            "Head": 5.462736633078362
+          }
+        },
+        {
+          "frame": 19.400000000000002,
+          "original_target_error_deg": 0.5233933406732574,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 0.3115327187288036,
+            "Head": 0.464780072310793
+          }
+        },
+        {
+          "frame": 20.200000000000003,
+          "original_target_error_deg": 10.139950285186483,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.064027869841525,
+            "Head": 6.079527474566254
+          }
+        },
+        {
+          "frame": 21.0,
+          "original_target_error_deg": 20.351294830219814,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.158094911652766,
+            "Head": 12.19334335253962
+          }
+        },
+        {
+          "frame": 21.8,
+          "original_target_error_deg": 30.286619478061887,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.146112594428981,
+            "Head": 18.14341398289839
+          }
+        },
+        {
+          "frame": 22.6,
+          "original_target_error_deg": 37.846426530688326,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.182856534325317,
+            "Head": 22.67037115722905
+          }
+        },
+        {
+          "frame": 23.400000000000002,
+          "original_target_error_deg": 43.185711763386934,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32911883004947,
+            "Head": 25.86749903789468
+          }
+        },
+        {
+          "frame": 24.200000000000003,
+          "original_target_error_deg": 46.544679268888736,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.680743257356003,
+            "Head": 27.879302229617966
+          }
+        },
+        {
+          "frame": 25.0,
+          "original_target_error_deg": 48.24131874928741,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.365025759353728,
+            "Head": 28.896324227222035
+          }
+        },
+        {
+          "frame": 25.8,
+          "original_target_error_deg": 48.65509843939595,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.532314167600266,
+            "Head": 29.14428741485018
+          }
+        },
+        {
+          "frame": 26.6,
+          "original_target_error_deg": 48.75891731478015,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.5743078781648,
+            "Head": 29.206524098567336
+          }
+        },
+        {
+          "frame": 27.400000000000002,
+          "original_target_error_deg": 48.75891731478015,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.5743078781648,
+            "Head": 29.206524098567336
+          }
+        },
+        {
+          "frame": 28.200000000000003,
+          "original_target_error_deg": 48.75891731478015,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.5743078781648,
+            "Head": 29.206524098567336
+          }
+        },
+        {
+          "frame": 29.0,
+          "original_target_error_deg": 48.75891731478015,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.5743078781648,
+            "Head": 29.206524098567336
+          }
+        },
+        {
+          "frame": 29.8,
+          "original_target_error_deg": 48.75891731478015,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.5743078781648,
+            "Head": 29.206524098567336
+          }
+        },
+        {
+          "frame": 30.6,
+          "original_target_error_deg": 48.63552994742386,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.524703629317578,
+            "Head": 29.132556564950683
+          }
+        },
+        {
+          "frame": 31.400000000000002,
+          "original_target_error_deg": 48.41503436554293,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.43616730220129,
+            "Head": 29.000494857348485
+          }
+        },
+        {
+          "frame": 32.2,
+          "original_target_error_deg": 48.11301023063414,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.314644576488423,
+            "Head": 28.81951875000524
+          }
+        },
+        {
+          "frame": 33.0,
+          "original_target_error_deg": 47.73432063738653,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.162385999510498,
+            "Head": 28.592650601628684
+          }
+        },
+        {
+          "frame": 33.800000000000004,
+          "original_target_error_deg": 47.22475778945232,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.957352258363176,
+            "Head": 28.28737871176955
+          }
+        },
+        {
+          "frame": 34.6,
+          "original_target_error_deg": 46.51611883287433,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.672408719021295,
+            "Head": 27.862909775609936
+          }
+        },
+        {
+          "frame": 35.4,
+          "original_target_error_deg": 45.65962335623848,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.328018628238205,
+            "Head": 27.349960861394685
+          }
+        },
+        {
+          "frame": 36.2,
+          "original_target_error_deg": 44.7059479480917,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.944535949740544,
+            "Head": 26.77877263167403
+          }
+        },
+        {
+          "frame": 37.0,
+          "original_target_error_deg": 43.70511008372597,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.542089251012346,
+            "Head": 26.17941499426895
+          }
+        },
+        {
+          "frame": 37.800000000000004,
+          "original_target_error_deg": 42.52065282880821,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.065987499822022,
+            "Head": 25.4701732734967
+          }
+        },
+        {
+          "frame": 38.6,
+          "original_target_error_deg": 40.999743870470205,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.454770946470507,
+            "Head": 24.559526349573705
+          }
+        },
+        {
+          "frame": 39.400000000000006,
+          "original_target_error_deg": 39.11934498064151,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.699509118618007,
+            "Head": 23.43367724037653
+          }
+        },
+        {
+          "frame": 40.2,
+          "original_target_error_deg": 36.98712043120902,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.84312121746159,
+            "Head": 22.15713708261595
+          }
+        },
+        {
+          "frame": 41.0,
+          "original_target_error_deg": 34.83988995617002,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.980716773420038,
+            "Head": 20.871502527975498
+          }
+        },
+        {
+          "frame": 41.800000000000004,
+          "original_target_error_deg": 32.66881187564391,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.108732989067544,
+            "Head": 19.571534821361773
+          }
+        },
+        {
+          "frame": 42.6,
+          "original_target_error_deg": 30.287189798857582,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.152438203374059,
+            "Head": 18.14553646418297
+          }
+        },
+        {
+          "frame": 43.400000000000006,
+          "original_target_error_deg": 27.702748669762308,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.114778789192798,
+            "Head": 16.597960739777946
+          }
+        },
+        {
+          "frame": 44.2,
+          "original_target_error_deg": 24.99115332398349,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.026267762867144,
+            "Head": 14.97426426462042
+          }
+        },
+        {
+          "frame": 45.0,
+          "original_target_error_deg": 22.294548535885557,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.943625576585823,
+            "Head": 13.359340313678128
+          }
+        },
+        {
+          "frame": 45.800000000000004,
+          "original_target_error_deg": 19.640188467804155,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.878402080235329,
+            "Head": 11.769462666422275
+          }
+        },
+        {
+          "frame": 46.6,
+          "original_target_error_deg": 17.184568121549905,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.892793403284618,
+            "Head": 10.298420919214534
+          }
+        },
+        {
+          "frame": 47.400000000000006,
+          "original_target_error_deg": 14.919168543680511,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.983456168134971,
+            "Head": 8.941171831126496
+          }
+        },
+        {
+          "frame": 48.2,
+          "original_target_error_deg": 12.814595161329176,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.138967310286363,
+            "Head": 7.680349646193408
+          }
+        },
+        {
+          "frame": 49.0,
+          "original_target_error_deg": 10.825729452386089,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.340849460486618,
+            "Head": 6.488389001585564
+          }
+        },
+        {
+          "frame": 49.800000000000004,
+          "original_target_error_deg": 8.954930393435841,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.590301316935073,
+            "Head": 5.367159234701434
+          }
+        },
+        {
+          "frame": 50.6,
+          "original_target_error_deg": 7.409467758805287,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 2.9700708348698446,
+            "Head": 4.441050043157998
+          }
+        },
+        {
+          "frame": 51.400000000000006,
+          "original_target_error_deg": 6.302136146221664,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 2.52569125694941,
+            "Head": 3.777095891677521
+          }
+        },
+        {
+          "frame": 52.2,
+          "original_target_error_deg": 5.554250068899131,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 2.225877968897585,
+            "Head": 3.3289624844779295
+          }
+        },
+        {
+          "frame": 53.0,
+          "original_target_error_deg": 4.969604232079434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.9912727102952827,
+            "Head": 2.978229709276836
+          }
+        },
+        {
+          "frame": 53.800000000000004,
+          "original_target_error_deg": 4.506674073816657,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.8057466297477536,
+            "Head": 2.700913570247152
+          }
+        },
+        {
+          "frame": 54.6,
+          "original_target_error_deg": 4.147276349879756,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.6617312373243884,
+            "Head": 2.485391006412219
+          }
+        },
+        {
+          "frame": 55.400000000000006,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 56.2,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 57.0,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 57.800000000000004,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 58.6,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 59.400000000000006,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 60.2,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        },
+        {
+          "frame": 61.0,
+          "original_target_error_deg": 3.993314067590737,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 1.5998162128284577,
+            "Head": 2.393298071729056
+          }
+        }
+      ],
+      "max_native_capture_error_m": 0.0,
+      "max_original_target_error_deg": 48.75891731478015,
+      "max_candidate_target_error_deg": 0.0,
+      "protected_native_curves_exact": true,
+      "protected_equipped_meshes": 86,
+      "materials_preserved": 72,
+      "fingers_grips_timing_changed": false,
+      "cloth": "Existing cache retained because body/shoulder motion is unchanged; head/collar contact visual review still required. Not a fresh physics simulation.",
+      "author_review": "pending",
+      "installed": false
+    },
+    "high": {
+      "source": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_High_One_Second_R129.blend",
+      "source_sha256": "7a5fd8c0ed7d99ba3b87d05fe24dea1b69208e9228e01a1d5ce33d995a6ddc36",
+      "native_source": "art/border_rider/review/height_draw_r128/_work/Border_Rider_High_Draw_R128.blend",
+      "native_source_sha256": "2e9d5efc4703e0b334855915188512881228d1bdc64a913e8822966f4cf237d3",
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Target_Gaze_R130.blend",
+      "candidate_sha256": "3d867d02ceb1aeb2b51421d2da76b47e2158816ae7f7752d359b3d61871bac70",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "ed3a8f5238510b54d75de6358277872531af75dbec53a086c1771b39013daabe",
+      "start": 541,
+      "sample_count": 90,
+      "fps": 90,
+      "loop_seconds": 1.0,
+      "target_world": [
+        -0.0002918762038461864,
+        -5.1728410720825195,
+        3.3190410137176514
+      ],
+      "forward_local": [
+        -0.19130092859268188,
+        0.03520451486110687,
+        0.9808998107910156
+      ],
+      "changed_bones": [
+        "neck_01",
+        "Head"
+      ],
+      "changed_displays": [
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Warrior_Part_Upper"
+      ],
+      "samples": [
+        {
+          "frame": 1.0,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 1.6666666666666665,
+          "original_target_error_deg": 17.598416113550147,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.058505745380176,
+            "Head": 10.539812611087477
+          }
+        },
+        {
+          "frame": 2.333333333333333,
+          "original_target_error_deg": 16.970194096712593,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.806240819235394,
+            "Head": 10.163831187845785
+          }
+        },
+        {
+          "frame": 3.0,
+          "original_target_error_deg": 16.164802095446785,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.48271396815893,
+            "Head": 9.68208599285374
+          }
+        },
+        {
+          "frame": 3.6666666666666665,
+          "original_target_error_deg": 15.153654060528927,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.076435106419531,
+            "Head": 9.077272741849109
+          }
+        },
+        {
+          "frame": 4.333333333333333,
+          "original_target_error_deg": 14.455921208508151,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.795864595693748,
+            "Head": 8.660491183600346
+          }
+        },
+        {
+          "frame": 5.0,
+          "original_target_error_deg": 14.266310888280367,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.719298601984728,
+            "Head": 8.548777463309264
+          }
+        },
+        {
+          "frame": 5.666666666666666,
+          "original_target_error_deg": 14.840172283287437,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.949596785985102,
+            "Head": 8.896811460014556
+          }
+        },
+        {
+          "frame": 6.333333333333333,
+          "original_target_error_deg": 16.187222191397353,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.49092300176764,
+            "Head": 9.710856457185125
+          }
+        },
+        {
+          "frame": 7.0,
+          "original_target_error_deg": 18.17727976835061,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.291337929562625,
+            "Head": 10.913147336025789
+          }
+        },
+        {
+          "frame": 7.666666666666666,
+          "original_target_error_deg": 20.573738723561497,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.257068621594483,
+            "Head": 12.364372143130385
+          }
+        },
+        {
+          "frame": 8.333333333333332,
+          "original_target_error_deg": 23.199826931120924,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.31616202316489,
+            "Head": 13.956114432029652
+          }
+        },
+        {
+          "frame": 9.0,
+          "original_target_error_deg": 25.945388807642217,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.424213366932305,
+            "Head": 15.622355301753542
+          }
+        },
+        {
+          "frame": 9.666666666666666,
+          "original_target_error_deg": 28.36586100042758,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.40455383359882,
+            "Head": 17.097445643591808
+          }
+        },
+        {
+          "frame": 10.333333333333332,
+          "original_target_error_deg": 30.650586598553524,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.330330480307042,
+            "Head": 18.490915224848422
+          }
+        },
+        {
+          "frame": 11.0,
+          "original_target_error_deg": 32.76590642979023,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.187958060797815,
+            "Head": 19.7823520251888
+          }
+        },
+        {
+          "frame": 11.666666666666666,
+          "original_target_error_deg": 34.034883860592316,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.705378187598484,
+            "Head": 20.56191054346633
+          }
+        },
+        {
+          "frame": 12.333333333333332,
+          "original_target_error_deg": 34.971606739219126,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.086390898937537,
+            "Head": 21.13613991491493
+          }
+        },
+        {
+          "frame": 13.0,
+          "original_target_error_deg": 35.566605008386446,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.327371925686634,
+            "Head": 21.499140563639017
+          }
+        },
+        {
+          "frame": 13.666666666666666,
+          "original_target_error_deg": 35.09645235196321,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.133548232514597,
+            "Head": 21.206484033176896
+          }
+        },
+        {
+          "frame": 14.333333333333332,
+          "original_target_error_deg": 34.20682021256904,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.767404842998664,
+            "Head": 20.654203474626126
+          }
+        },
+        {
+          "frame": 15.0,
+          "original_target_error_deg": 32.9104776288573,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.23480462076764,
+            "Head": 19.85078369048316
+          }
+        },
+        {
+          "frame": 15.666666666666666,
+          "original_target_error_deg": 30.222866492348988,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.144821688675849,
+            "Head": 18.209572902746427
+          }
+        },
+        {
+          "frame": 16.333333333333332,
+          "original_target_error_deg": 26.71546190070989,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.728866270897907,
+            "Head": 16.07942131572704
+          }
+        },
+        {
+          "frame": 17.0,
+          "original_target_error_deg": 22.520057476617286,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.038434578681125,
+            "Head": 13.538705350150895
+          }
+        },
+        {
+          "frame": 17.666666666666664,
+          "original_target_error_deg": 16.98991114529913,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.816243631274878,
+            "Head": 10.2030040302831
+          }
+        },
+        {
+          "frame": 18.333333333333332,
+          "original_target_error_deg": 13.048688796073963,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.2309289772714145,
+            "Head": 7.823227812119966
+          }
+        },
+        {
+          "frame": 19.0,
+          "original_target_error_deg": 12.64657336152051,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.070871178034982,
+            "Head": 7.577371737850772
+          }
+        },
+        {
+          "frame": 19.666666666666664,
+          "original_target_error_deg": 16.333181626413232,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.558136758955619,
+            "Head": 9.795540557609527
+          }
+        },
+        {
+          "frame": 20.333333333333332,
+          "original_target_error_deg": 22.550523535410125,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.063883863528591,
+            "Head": 13.533314623348462
+          }
+        },
+        {
+          "frame": 21.0,
+          "original_target_error_deg": 29.926873414477313,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.036579412030425,
+            "Head": 17.965764177680946
+          }
+        },
+        {
+          "frame": 21.666666666666664,
+          "original_target_error_deg": 37.53567682911484,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.102612056861421,
+            "Head": 22.53465188332631
+          }
+        },
+        {
+          "frame": 22.333333333333332,
+          "original_target_error_deg": 44.17019473978507,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.776943598075942,
+            "Head": 26.51781671669723
+          }
+        },
+        {
+          "frame": 23.0,
+          "original_target_error_deg": 49.66242839856777,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.990887945833045,
+            "Head": 29.813973802591587
+          }
+        },
+        {
+          "frame": 23.666666666666664,
+          "original_target_error_deg": 52.94234670971043,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 21.310721257647753,
+            "Head": 31.777195566295863
+          }
+        },
+        {
+          "frame": 24.333333333333332,
+          "original_target_error_deg": 55.334207240062604,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.272364081461358,
+            "Head": 33.20680880109289
+          }
+        },
+        {
+          "frame": 25.0,
+          "original_target_error_deg": 56.834857857322355,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.874252303953927,
+            "Head": 34.10066882758329
+          }
+        },
+        {
+          "frame": 25.666666666666664,
+          "original_target_error_deg": 57.237152584341516,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.03534402307597,
+            "Head": 34.33934978812939
+          }
+        },
+        {
+          "frame": 26.333333333333332,
+          "original_target_error_deg": 57.43859876862729,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.116035877930504,
+            "Head": 34.4587893061454
+          }
+        },
+        {
+          "frame": 27.0,
+          "original_target_error_deg": 57.43859876862729,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.116035877930504,
+            "Head": 34.4587893061454
+          }
+        },
+        {
+          "frame": 27.666666666666664,
+          "original_target_error_deg": 57.43859876862729,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.116035877930504,
+            "Head": 34.4587893061454
+          }
+        },
+        {
+          "frame": 28.333333333333332,
+          "original_target_error_deg": 57.43859876862729,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.116035877930504,
+            "Head": 34.4587893061454
+          }
+        },
+        {
+          "frame": 29.0,
+          "original_target_error_deg": 57.43859876862729,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.116035877930504,
+            "Head": 34.4587893061454
+          }
+        },
+        {
+          "frame": 29.666666666666664,
+          "original_target_error_deg": 57.43859876862729,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.116035877930504,
+            "Head": 34.4587893061454
+          }
+        },
+        {
+          "frame": 30.333333333333332,
+          "original_target_error_deg": 57.376362084910134,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.090899074237562,
+            "Head": 34.42137011477748
+          }
+        },
+        {
+          "frame": 31.0,
+          "original_target_error_deg": 57.251929698610844,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 23.040680108365045,
+            "Head": 34.34647367543371
+          }
+        },
+        {
+          "frame": 31.666666666666664,
+          "original_target_error_deg": 57.03271477719928,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.95231112088342,
+            "Head": 34.214931062208436
+          }
+        },
+        {
+          "frame": 32.33333333333333,
+          "original_target_error_deg": 56.77035013570617,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.846646386876028,
+            "Head": 34.0575737490151
+          }
+        },
+        {
+          "frame": 33.0,
+          "original_target_error_deg": 56.464846019415255,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.723617604451174,
+            "Head": 33.87438124528618
+          }
+        },
+        {
+          "frame": 33.666666666666664,
+          "original_target_error_deg": 56.05070774437528,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.556838045297802,
+            "Head": 33.62619607651001
+          }
+        },
+        {
+          "frame": 34.33333333333333,
+          "original_target_error_deg": 55.52909302765058,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.346751671711967,
+            "Head": 33.313465620077224
+          }
+        },
+        {
+          "frame": 35.0,
+          "original_target_error_deg": 54.90025117114585,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 22.093385804450342,
+            "Head": 32.9364221024196
+          }
+        },
+        {
+          "frame": 35.666666666666664,
+          "original_target_error_deg": 54.13870898435152,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 21.786466131453942,
+            "Head": 32.47970442809377
+          }
+        },
+        {
+          "frame": 36.33333333333333,
+          "original_target_error_deg": 53.35133843721079,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 21.469275561493134,
+            "Head": 32.00753345077079
+          }
+        },
+        {
+          "frame": 37.0,
+          "original_target_error_deg": 52.5382419825612,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 21.14165017002784,
+            "Head": 31.519956981774843
+          }
+        },
+        {
+          "frame": 37.666666666666664,
+          "original_target_error_deg": 51.5822716308533,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 20.756253331015287,
+            "Head": 30.946364525466343
+          }
+        },
+        {
+          "frame": 38.33333333333333,
+          "original_target_error_deg": 50.45604856879906,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 20.302042336114855,
+            "Head": 30.2700801749867
+          }
+        },
+        {
+          "frame": 39.0,
+          "original_target_error_deg": 49.161447683325676,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.77976679858795,
+            "Head": 29.492422156845727
+          }
+        },
+        {
+          "frame": 39.666666666666664,
+          "original_target_error_deg": 47.49551673343538,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.10731930687456,
+            "Head": 28.491044707535572
+          }
+        },
+        {
+          "frame": 40.33333333333333,
+          "original_target_error_deg": 45.82859199102084,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.43471301326297,
+            "Head": 27.489185729888934
+          }
+        },
+        {
+          "frame": 41.0,
+          "original_target_error_deg": 44.16167066370089,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.762127210218893,
+            "Head": 26.487512874897178
+          }
+        },
+        {
+          "frame": 41.666666666666664,
+          "original_target_error_deg": 42.484251335626624,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.085402312537784,
+            "Head": 25.47955966096359
+          }
+        },
+        {
+          "frame": 42.33333333333333,
+          "original_target_error_deg": 40.713084246099356,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.370839874402098,
+            "Head": 24.415204452411334
+          }
+        },
+        {
+          "frame": 43.0,
+          "original_target_error_deg": 38.85336033888829,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.620547009170782,
+            "Head": 23.297575475880272
+          }
+        },
+        {
+          "frame": 43.666666666666664,
+          "original_target_error_deg": 36.81587051324387,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.798477393499095,
+            "Head": 22.07291401996052
+          }
+        },
+        {
+          "frame": 44.33333333333333,
+          "original_target_error_deg": 34.81225842588273,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.990310627882968,
+            "Head": 20.868749961739983
+          }
+        },
+        {
+          "frame": 45.0,
+          "original_target_error_deg": 32.84824436023473,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.198184561532617,
+            "Head": 19.688571820337234
+          }
+        },
+        {
+          "frame": 45.666666666666664,
+          "original_target_error_deg": 30.948379431271498,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.432114813092218,
+            "Head": 18.547243794933518
+          }
+        },
+        {
+          "frame": 46.33333333333333,
+          "original_target_error_deg": 29.173271322593127,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.716716530556852,
+            "Head": 17.48106663342016
+          }
+        },
+        {
+          "frame": 47.0,
+          "original_target_error_deg": 27.521671817128805,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.051192289340918,
+            "Head": 16.48938634518413
+          }
+        },
+        {
+          "frame": 47.666666666666664,
+          "original_target_error_deg": 26.05033466423946,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.458517138265046,
+            "Head": 15.606215564744803
+          }
+        },
+        {
+          "frame": 48.33333333333333,
+          "original_target_error_deg": 24.664204121246026,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.900261017964164,
+            "Head": 14.774378778559997
+          }
+        },
+        {
+          "frame": 49.0,
+          "original_target_error_deg": 23.367057282759518,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.378027315345927,
+            "Head": 13.996141901886867
+          }
+        },
+        {
+          "frame": 49.666666666666664,
+          "original_target_error_deg": 22.176539942500664,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.898836611103466,
+            "Head": 13.282018303405353
+          }
+        },
+        {
+          "frame": 50.33333333333333,
+          "original_target_error_deg": 21.14852646297475,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.485311345541506,
+            "Head": 12.665660325156109
+          }
+        },
+        {
+          "frame": 51.0,
+          "original_target_error_deg": 20.271268918809362,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.132416815468103,
+            "Head": 12.13991334398355
+          }
+        },
+        {
+          "frame": 51.666666666666664,
+          "original_target_error_deg": 19.735525955786485,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.9171813330217224,
+            "Head": 11.818990075641329
+          }
+        },
+        {
+          "frame": 52.33333333333333,
+          "original_target_error_deg": 19.269126488312164,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.729754965781049,
+            "Head": 11.539795848033304
+          }
+        },
+        {
+          "frame": 53.0,
+          "original_target_error_deg": 18.866903478279283,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.568062190012045,
+            "Head": 11.298959109030422
+          }
+        },
+        {
+          "frame": 53.666666666666664,
+          "original_target_error_deg": 18.533870284538633,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.434305741722039,
+            "Head": 11.099604670177968
+          }
+        },
+        {
+          "frame": 54.33333333333333,
+          "original_target_error_deg": 18.241048121989138,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.316644634211168,
+            "Head": 10.924347138717318
+          }
+        },
+        {
+          "frame": 55.0,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 55.666666666666664,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 56.33333333333333,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 57.0,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 57.666666666666664,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 58.33333333333333,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 59.0,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 59.666666666666664,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 60.33333333333333,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        },
+        {
+          "frame": 61.0,
+          "original_target_error_deg": 17.986630405595335,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.214452197623084,
+            "Head": 10.772030505131449
+          }
+        }
+      ],
+      "max_native_capture_error_m": 0.0,
+      "max_original_target_error_deg": 57.43859876862729,
+      "max_candidate_target_error_deg": 0.0,
+      "protected_native_curves_exact": true,
+      "protected_equipped_meshes": 86,
+      "materials_preserved": 72,
+      "fingers_grips_timing_changed": false,
+      "cloth": "Existing cache retained because body/shoulder motion is unchanged; head/collar contact visual review still required. Not a fresh physics simulation.",
+      "author_review": "pending",
+      "installed": false
+    },
+    "low": {
+      "source": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Low_One_Second_R129.blend",
+      "source_sha256": "aa167cdd0bed53f4b9ab5b08ecf53df24d74ed3be2470bf7b1d754063a100ad5",
+      "native_source": "art/border_rider/review/height_draw_r128/_work/Border_Rider_Low_Draw_R128.blend",
+      "native_source_sha256": "3c828c0d499d94bf5442219fd0be592cc85e88770c68945a36a49d3fb5488ce7",
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Target_Gaze_R130.blend",
+      "candidate_sha256": "ca88d626845cfe6446ef549e1dfa49f0392ad1bff8fffadeb17e6483f94c3612",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "27b32056c80bf48aff9ea6864fbcbc319050328ebe0184a5ae1aa2dfadda6fe2",
+      "start": 541,
+      "sample_count": 90,
+      "fps": 90,
+      "loop_seconds": 1.0,
+      "target_world": [
+        -0.0002918762038461864,
+        -5.194904327392578,
+        0.9856243133544922
+      ],
+      "forward_local": [
+        -0.19130092859268188,
+        0.03520451486110687,
+        0.9808998107910156
+      ],
+      "changed_bones": [
+        "neck_01",
+        "Head"
+      ],
+      "changed_displays": [
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Warrior_Part_Upper"
+      ],
+      "samples": [
+        {
+          "frame": 1.0,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 1.6666666666666665,
+          "original_target_error_deg": 9.34790191223794,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.7414875542133053,
+            "Head": 5.607169520814744
+          }
+        },
+        {
+          "frame": 2.333333333333333,
+          "original_target_error_deg": 10.092120177976176,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.0412338210339,
+            "Head": 6.056428201680094
+          }
+        },
+        {
+          "frame": 3.0,
+          "original_target_error_deg": 11.233384170356423,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.502674144283969,
+            "Head": 6.748000223069518
+          }
+        },
+        {
+          "frame": 3.6666666666666665,
+          "original_target_error_deg": 13.236375564276743,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.313793259168833,
+            "Head": 7.9644317279262244
+          }
+        },
+        {
+          "frame": 4.333333333333333,
+          "original_target_error_deg": 15.609514546113918,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.274874299923204,
+            "Head": 9.405892779612287
+          }
+        },
+        {
+          "frame": 5.0,
+          "original_target_error_deg": 18.31836415584639,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.371035991892918,
+            "Head": 11.050695393078799
+          }
+        },
+        {
+          "frame": 5.666666666666666,
+          "original_target_error_deg": 21.54654719912078,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.672695024099866,
+            "Head": 13.005346976922
+          }
+        },
+        {
+          "frame": 6.333333333333333,
+          "original_target_error_deg": 24.910772242736194,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.026424003444408,
+            "Head": 15.039330354201253
+          }
+        },
+        {
+          "frame": 7.0,
+          "original_target_error_deg": 28.39036259652771,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.423785084980636,
+            "Head": 17.140581703295023
+          }
+        },
+        {
+          "frame": 7.666666666666666,
+          "original_target_error_deg": 31.889156027170714,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.823020199670388,
+            "Head": 19.24632731686266
+          }
+        },
+        {
+          "frame": 8.333333333333332,
+          "original_target_error_deg": 35.31432172610827,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.190839005499019,
+            "Head": 21.306250898835977
+          }
+        },
+        {
+          "frame": 9.0,
+          "original_target_error_deg": 38.661145155265785,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.525566398572584,
+            "Head": 23.317424005608327
+          }
+        },
+        {
+          "frame": 9.666666666666666,
+          "original_target_error_deg": 41.5402201545879,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.669546244921555,
+            "Head": 25.04262904466329
+          }
+        },
+        {
+          "frame": 10.333333333333332,
+          "original_target_error_deg": 44.17182032480753,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.715036470986238,
+            "Head": 26.620008299511667
+          }
+        },
+        {
+          "frame": 11.0,
+          "original_target_error_deg": 46.555720269682055,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.661922671098033,
+            "Head": 28.049054628607585
+          }
+        },
+        {
+          "frame": 11.666666666666666,
+          "original_target_error_deg": 48.009584091127216,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.237173155827552,
+            "Head": 28.917805172161724
+          }
+        },
+        {
+          "frame": 12.333333333333332,
+          "original_target_error_deg": 49.0577380909682,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.652704789458205,
+            "Head": 29.545240009697437
+          }
+        },
+        {
+          "frame": 13.0,
+          "original_target_error_deg": 49.700308627704665,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.908278515369034,
+            "Head": 29.931132037424817
+          }
+        },
+        {
+          "frame": 13.666666666666666,
+          "original_target_error_deg": 49.14277394613486,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.68925142415965,
+            "Head": 29.600048862692205
+          }
+        },
+        {
+          "frame": 14.333333333333332,
+          "original_target_error_deg": 48.085423096576456,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 19.273682224488564,
+            "Head": 28.971999308131192
+          }
+        },
+        {
+          "frame": 15.0,
+          "original_target_error_deg": 46.527993116746394,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 18.661965359780343,
+            "Head": 28.047729571908604
+          }
+        },
+        {
+          "frame": 15.666666666666666,
+          "original_target_error_deg": 43.4758991804641,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.45164730111762,
+            "Head": 26.220940836875332
+          }
+        },
+        {
+          "frame": 16.333333333333332,
+          "original_target_error_deg": 39.521725085025295,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.87640589547946,
+            "Head": 23.845653760544188
+          }
+        },
+        {
+          "frame": 17.0,
+          "original_target_error_deg": 34.68012841638883,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.94177018099898,
+            "Head": 20.93126156057123
+          }
+        },
+        {
+          "frame": 17.666666666666664,
+          "original_target_error_deg": 27.992531398131145,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.253073898186276,
+            "Head": 16.886305713326497
+          }
+        },
+        {
+          "frame": 18.333333333333332,
+          "original_target_error_deg": 21.40678103813481,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.602220278470028,
+            "Head": 12.902655936524505
+          }
+        },
+        {
+          "frame": 19.0,
+          "original_target_error_deg": 15.304025797748636,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.141933632352192,
+            "Head": 9.209239680576573
+          }
+        },
+        {
+          "frame": 19.666666666666664,
+          "original_target_error_deg": 11.090647730855142,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.438581356659861,
+            "Head": 6.653097732759953
+          }
+        },
+        {
+          "frame": 20.333333333333332,
+          "original_target_error_deg": 12.037337563028297,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.834702873329805,
+            "Head": 7.2380795295094496
+          }
+        },
+        {
+          "frame": 21.0,
+          "original_target_error_deg": 17.61703179413302,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.107379163986201,
+            "Head": 10.629413593940644
+          }
+        },
+        {
+          "frame": 21.666666666666664,
+          "original_target_error_deg": 24.65113796936379,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.965351013207092,
+            "Head": 14.895010164586177
+          }
+        },
+        {
+          "frame": 22.333333333333332,
+          "original_target_error_deg": 30.939619713660953,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.518488531562552,
+            "Head": 18.70383271184523
+          }
+        },
+        {
+          "frame": 23.0,
+          "original_target_error_deg": 36.121352972774886,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.62295177711352,
+            "Head": 21.841478182576516
+          }
+        },
+        {
+          "frame": 23.666666666666664,
+          "original_target_error_deg": 39.050394220970226,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.8172445044361,
+            "Head": 23.62028654623774
+          }
+        },
+        {
+          "frame": 24.333333333333332,
+          "original_target_error_deg": 41.132061710166276,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.668036773114984,
+            "Head": 24.886678750438975
+          }
+        },
+        {
+          "frame": 25.0,
+          "original_target_error_deg": 42.34087200456972,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.16535992205654,
+            "Head": 25.625864020532557
+          }
+        },
+        {
+          "frame": 25.666666666666664,
+          "original_target_error_deg": 42.59505066434257,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.27062508999748,
+            "Head": 25.781793824189364
+          }
+        },
+        {
+          "frame": 26.333333333333332,
+          "original_target_error_deg": 42.723253315063715,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32372298060516,
+            "Head": 25.8603888109687
+          }
+        },
+        {
+          "frame": 27.0,
+          "original_target_error_deg": 42.723253315063715,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32372298060516,
+            "Head": 25.8603888109687
+          }
+        },
+        {
+          "frame": 27.666666666666664,
+          "original_target_error_deg": 42.723253315063715,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32372298060516,
+            "Head": 25.8603888109687
+          }
+        },
+        {
+          "frame": 28.333333333333332,
+          "original_target_error_deg": 42.723253315063715,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32372298060516,
+            "Head": 25.8603888109687
+          }
+        },
+        {
+          "frame": 29.0,
+          "original_target_error_deg": 42.723253315063715,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32372298060516,
+            "Head": 25.8603888109687
+          }
+        },
+        {
+          "frame": 29.666666666666664,
+          "original_target_error_deg": 42.723253315063715,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.32372298060516,
+            "Head": 25.8603888109687
+          }
+        },
+        {
+          "frame": 30.333333333333332,
+          "original_target_error_deg": 42.65256427224867,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.294991789861502,
+            "Head": 25.817558402230844
+          }
+        },
+        {
+          "frame": 31.0,
+          "original_target_error_deg": 42.5111793564294,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.237659181968414,
+            "Head": 25.7318122073905
+          }
+        },
+        {
+          "frame": 31.666666666666664,
+          "original_target_error_deg": 42.285007887348186,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.145577986672887,
+            "Head": 25.594583461681193
+          }
+        },
+        {
+          "frame": 32.33333333333333,
+          "original_target_error_deg": 42.02017413247011,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 17.037654167597516,
+            "Head": 25.433804223713675
+          }
+        },
+        {
+          "frame": 33.0,
+          "original_target_error_deg": 41.716749808781465,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.914101168153863,
+            "Head": 25.24955816330529
+          }
+        },
+        {
+          "frame": 33.666666666666664,
+          "original_target_error_deg": 41.31227625141707,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.749269920461238,
+            "Head": 25.004007740001455
+          }
+        },
+        {
+          "frame": 34.33333333333333,
+          "original_target_error_deg": 40.80260070536154,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.541743160266865,
+            "Head": 24.69480849136956
+          }
+        },
+        {
+          "frame": 35.0,
+          "original_target_error_deg": 40.18808175554633,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 16.29168651965811,
+            "Head": 24.322132879686155
+          }
+        },
+        {
+          "frame": 35.666666666666664,
+          "original_target_error_deg": 39.44605000411614,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.989802403627303,
+            "Head": 23.872318819063917
+          }
+        },
+        {
+          "frame": 36.33333333333333,
+          "original_target_error_deg": 38.68132494916859,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.678791447318066,
+            "Head": 23.408776078209957
+          }
+        },
+        {
+          "frame": 37.0,
+          "original_target_error_deg": 37.894186628459636,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 15.358561443176603,
+            "Head": 22.93170444015749
+          }
+        },
+        {
+          "frame": 37.666666666666664,
+          "original_target_error_deg": 36.95785307061551,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.978195038487762,
+            "Head": 22.364650182431983
+          }
+        },
+        {
+          "frame": 38.33333333333333,
+          "original_target_error_deg": 35.83559834846906,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 14.522676062361272,
+            "Head": 21.68561497326412
+          }
+        },
+        {
+          "frame": 39.0,
+          "original_target_error_deg": 34.528310386612375,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.992553491251671,
+            "Head": 20.894983010794707
+          }
+        },
+        {
+          "frame": 39.666666666666664,
+          "original_target_error_deg": 32.80810333848257,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 13.295536101546455,
+            "Head": 19.855339426659558
+          }
+        },
+        {
+          "frame": 40.33333333333333,
+          "original_target_error_deg": 31.084617799551154,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 12.59717657966933,
+            "Head": 18.81363824803694
+          }
+        },
+        {
+          "frame": 41.0,
+          "original_target_error_deg": 29.358868052909884,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.89787107659216,
+            "Head": 17.77048736176299
+          }
+        },
+        {
+          "frame": 41.666666666666664,
+          "original_target_error_deg": 27.619703814738706,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 11.193072393875006,
+            "Head": 16.719041210742056
+          }
+        },
+        {
+          "frame": 42.33333333333333,
+          "original_target_error_deg": 25.77207104990585,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 10.444644170287106,
+            "Head": 15.602240394647854
+          }
+        },
+        {
+          "frame": 43.0,
+          "original_target_error_deg": 23.819880041711144,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 9.654042089895313,
+            "Head": 14.422470357048015
+          }
+        },
+        {
+          "frame": 43.666666666666664,
+          "original_target_error_deg": 21.65944339591192,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 8.779266465719576,
+            "Head": 13.116987272679506
+          }
+        },
+        {
+          "frame": 44.33333333333333,
+          "original_target_error_deg": 19.525886959591283,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.915400361195642,
+            "Head": 11.827345958317194
+          }
+        },
+        {
+          "frame": 45.0,
+          "original_target_error_deg": 17.42811900697422,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 7.06593571053668,
+            "Head": 10.558907258685894
+          }
+        },
+        {
+          "frame": 45.666666666666664,
+          "original_target_error_deg": 15.395302738269393,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 6.242092380114905,
+            "Head": 9.328769698599087
+          }
+        },
+        {
+          "frame": 46.33333333333333,
+          "original_target_error_deg": 13.534659316841308,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 5.4874768589126175,
+            "Head": 8.201954971408004
+          }
+        },
+        {
+          "frame": 47.0,
+          "original_target_error_deg": 11.868734343366532,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.810676829150639,
+            "Head": 7.19161887522773
+          }
+        },
+        {
+          "frame": 47.666666666666664,
+          "original_target_error_deg": 10.50427086796767,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 4.255057588756204,
+            "Head": 6.362123990154593
+          }
+        },
+        {
+          "frame": 48.33333333333333,
+          "original_target_error_deg": 9.334835760355706,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.777095891677521,
+            "Head": 5.649045410616092
+          }
+        },
+        {
+          "frame": 49.0,
+          "original_target_error_deg": 8.41104157605408,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.3973922287815834,
+            "Head": 5.082745888793872
+          }
+        },
+        {
+          "frame": 49.666666666666664,
+          "original_target_error_deg": 7.77523804923781,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.132960814734305,
+            "Head": 4.689201060988316
+          }
+        },
+        {
+          "frame": 50.33333333333333,
+          "original_target_error_deg": 7.497189585863054,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.0135029405848974,
+            "Head": 4.511706215687664
+          }
+        },
+        {
+          "frame": 51.0,
+          "original_target_error_deg": 7.520604328111504,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.01687790780853,
+            "Head": 4.518468529852799
+          }
+        },
+        {
+          "frame": 51.666666666666664,
+          "original_target_error_deg": 7.712916841929675,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.0912072280077822,
+            "Head": 4.630396974215914
+          }
+        },
+        {
+          "frame": 52.33333333333333,
+          "original_target_error_deg": 7.953668203567931,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.185735125130055,
+            "Head": 4.772606635377457
+          }
+        },
+        {
+          "frame": 53.0,
+          "original_target_error_deg": 8.215420689356684,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.289220815348799,
+            "Head": 4.928366964965482
+          }
+        },
+        {
+          "frame": 53.666666666666664,
+          "original_target_error_deg": 8.465058127105126,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.388163362552427,
+            "Head": 5.077351746896855
+          }
+        },
+        {
+          "frame": 54.33333333333333,
+          "original_target_error_deg": 8.711359017444016,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.486768669165785,
+            "Head": 5.224488962657739
+          }
+        },
+        {
+          "frame": 55.0,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 55.666666666666664,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 56.33333333333333,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 57.0,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 57.666666666666664,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 58.33333333333333,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 59.0,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 59.666666666666664,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 60.33333333333333,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        },
+        {
+          "frame": 61.0,
+          "original_target_error_deg": 8.947336076852434,
+          "candidate_target_error_deg": 0.0,
+          "non_head_bone_error": 0.0,
+          "local_rotation_deg": {
+            "neck_01": 3.581131787974331,
+            "Head": 5.366284116714027
+          }
+        }
+      ],
+      "max_native_capture_error_m": 0.0,
+      "max_original_target_error_deg": 49.700308627704665,
+      "max_candidate_target_error_deg": 0.0,
+      "protected_native_curves_exact": true,
+      "protected_equipped_meshes": 86,
+      "materials_preserved": 72,
+      "fingers_grips_timing_changed": false,
+      "cloth": "Existing cache retained because body/shoulder motion is unchanged; head/collar contact visual review still required. Not a fresh physics simulation.",
+      "author_review": "pending",
+      "installed": false
+    }
+  },
+  "recipe_sha256": "244cb77ac928544d63fa7acb871e25cf432f0006ce16417a6e8c251c6f780127",
+  "author_report": "He's headbanging, can you keep his head looking at the target while he does it. The speed is looking better",
+  "source_commit": "228fafdc",
+  "author_review": "pending",
+  "installed": false
+}

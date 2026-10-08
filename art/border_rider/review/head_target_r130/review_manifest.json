@@ -1,0 +1,221 @@
+{
+  "author_request": "He's headbanging, can you keep his head looking at the target while he does it. The speed is looking better",
+  "source_commit": "228fafdc",
+  "actions": {
+    "medium": {
+      "source": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Medium_One_Second_R129.blend",
+      "source_sha256": "96d1f8df54275a865615a59d0534bf22501b486f2251fb97af188fa9f96d82ba",
+      "native_source": "art/border_rider/review/shoulder_draw_r127/_work/Border_Rider_Shoulder_Draw_R127.blend",
+      "native_source_sha256": "2ac53de0d2e249a7b2896b02d38a27f634e5452184d5a283c3ae81105b6eeb6d",
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Target_Gaze_R130.blend",
+      "candidate_sha256": "414e32803cff7fd8873c64d64102c83cc6da54835840a78b05721420cdbc379e",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "7c9b9b66e0e37be521773886475220747cc3f79a70fa56b4b852ec1defcd3d8b",
+      "start": 466,
+      "sample_count": 75,
+      "fps": 75,
+      "loop_seconds": 1.0,
+      "target_world": [
+        -0.0002918762038461864,
+        -5.3221282958984375,
+        2.106362819671631
+      ],
+      "forward_local": [
+        -0.19130092859268188,
+        0.03520451486110687,
+        0.9808998107910156
+      ],
+      "changed_bones": [
+        "neck_01",
+        "Head"
+      ],
+      "changed_displays": [
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Warrior_Part_Upper"
+      ],
+      "max_native_capture_error_m": 0.0,
+      "max_original_target_error_deg": 48.75891731478015,
+      "max_candidate_target_error_deg": 0.0,
+      "protected_native_curves_exact": true,
+      "protected_equipped_meshes": 86,
+      "materials_preserved": 72,
+      "fingers_grips_timing_changed": false,
+      "cloth": "Existing cache retained because body/shoulder motion is unchanged; head/collar contact visual review still required. Not a fresh physics simulation.",
+      "author_review": "pending",
+      "installed": false
+    },
+    "high": {
+      "source": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_High_One_Second_R129.blend",
+      "source_sha256": "7a5fd8c0ed7d99ba3b87d05fe24dea1b69208e9228e01a1d5ce33d995a6ddc36",
+      "native_source": "art/border_rider/review/height_draw_r128/_work/Border_Rider_High_Draw_R128.blend",
+      "native_source_sha256": "2e9d5efc4703e0b334855915188512881228d1bdc64a913e8822966f4cf237d3",
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Target_Gaze_R130.blend",
+      "candidate_sha256": "3d867d02ceb1aeb2b51421d2da76b47e2158816ae7f7752d359b3d61871bac70",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "ed3a8f5238510b54d75de6358277872531af75dbec53a086c1771b39013daabe",
+      "start": 541,
+      "sample_count": 90,
+      "fps": 90,
+      "loop_seconds": 1.0,
+      "target_world": [
+        -0.0002918762038461864,
+        -5.1728410720825195,
+        3.3190410137176514
+      ],
+      "forward_local": [
+        -0.19130092859268188,
+        0.03520451486110687,
+        0.9808998107910156
+      ],
+      "changed_bones": [
+        "neck_01",
+        "Head"
+      ],
+      "changed_displays": [
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Warrior_Part_Upper"
+      ],
+      "max_native_capture_error_m": 0.0,
+      "max_original_target_error_deg": 57.43859876862729,
+      "max_candidate_target_error_deg": 0.0,
+      "protected_native_curves_exact": true,
+      "protected_equipped_meshes": 86,
+      "materials_preserved": 72,
+      "fingers_grips_timing_changed": false,
+      "cloth": "Existing cache retained because body/shoulder motion is unchanged; head/collar contact visual review still required. Not a fresh physics simulation.",
+      "author_review": "pending",
+      "installed": false
+    },
+    "low": {
+      "source": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Low_One_Second_R129.blend",
+      "source_sha256": "aa167cdd0bed53f4b9ab5b08ecf53df24d74ed3be2470bf7b1d754063a100ad5",
+      "native_source": "art/border_rider/review/height_draw_r128/_work/Border_Rider_Low_Draw_R128.blend",
+      "native_source_sha256": "3c828c0d499d94bf5442219fd0be592cc85e88770c68945a36a49d3fb5488ce7",
+      "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Target_Gaze_R130.blend",
+      "candidate_sha256": "ca88d626845cfe6446ef549e1dfa49f0392ad1bff8fffadeb17e6483f94c3612",
+      "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Gaze_Native_R130.blend",
+      "native_candidate_sha256": "27b32056c80bf48aff9ea6864fbcbc319050328ebe0184a5ae1aa2dfadda6fe2",
+      "start": 541,
+      "sample_count": 90,
+      "fps": 90,
+      "loop_seconds": 1.0,
+      "target_world": [
+        -0.0002918762038461864,
+        -5.194904327392578,
+        0.9856243133544922
+      ],
+      "forward_local": [
+        -0.19130092859268188,
+        0.03520451486110687,
+        0.9808998107910156
+      ],
+      "changed_bones": [
+        "neck_01",
+        "Head"
+      ],
+      "changed_displays": [
+        "BR_R89_Display_Male_Peasant_Arms",
+        "BR_R89_Display_Warrior_Part_Upper"
+      ],
+      "max_native_capture_error_m": 0.0,
+      "max_original_target_error_deg": 49.700308627704665,
+      "max_candidate_target_error_deg": 0.0,
+      "protected_native_curves_exact": true,
+      "protected_equipped_meshes": 86,
+      "materials_preserved": 72,
+      "fingers_grips_timing_changed": false,
+      "cloth": "Existing cache retained because body/shoulder motion is unchanged; head/collar contact visual review still required. Not a fresh physics simulation.",
+      "author_review": "pending",
+      "installed": false
+    }
+  },
+  "recipes": {
+    "art/border_rider/candidates/shared_mount/compose_head_target_r130.py": "bfb98416b5d739a9c1d68cfb1cbfe710eb354cc13313dbe4be3edfc006830b73",
+    "art/border_rider/candidates/shared_mount/head_target_r130.py": "244cb77ac928544d63fa7acb871e25cf432f0006ce16417a6e8c251c6f780127",
+    "art/border_rider/candidates/shared_mount/inspect_head_r130.py": "339fef31bad6b57230f197f246679d4b3748d2161a404084f7e15c4b328e645f",
+    "art/border_rider/candidates/shared_mount/render_head_target_r130.py": "78c45195202adcc1041dfd86827ff3f8c41db105dfa6dd0e0d10947d52d66b83",
+    "art/border_rider/candidates/shared_mount/verify_head_target_r130.py": "5031cf5549f92e9d4b0a135cf4c8719bac613f466110b23364640c1577d19c84"
+  },
+  "receipts": {
+    "art/border_rider/review/head_target_r130/build_receipt.json": "3ab656aa341dcae06230f2525de3ee4ca908114932125538d127dd88319bc5eb",
+    "art/border_rider/review/head_target_r130/key_frames.json": "b735d75d1c560207c179e805ae6f0ec386a8aa8f095cacb6f2f3c92896935560",
+    "art/border_rider/review/head_target_r130/media_receipt.json": "4c211e61e9221b4462420271980ed2f06668cddf39039507cd374ff80687207f",
+    "art/border_rider/review/head_target_r130/native_frames.json": "b1d7fe1ea3c0d5a251fdedf01bf4f5371e344f8f52150e6fea5b1665fdc83238",
+    "art/border_rider/review/head_target_r130/native_head_inventory.json": "3da4ecd12e4b77882ceeac7ea6809b6f59964c7e44b0c6c3abbe30b243f2ddac",
+    "art/border_rider/review/head_target_r130/saved_audit.json": "822d7545809d7826c058dd4656420210af46feeb90b525dec932ad29d4152776",
+    "art/border_rider/review/head_target_r130/source_feedback.json": "532c50ee7628bc2feee2116d7205694ff3610729c7996f6d979f97db99e8d23c",
+    "art/border_rider/review/head_target_r130/source_head_inventory.json": "a0d96eb70d030b9510d2b30032bda5be7ec3dbe28840de7edc46e2d3b0f22254",
+    "art/border_rider/review/head_target_r130/visual_review.json": "9ed260c6465c97fab387010e5d1fc5a67af08f153f2097dbc016917f390b5961"
+  },
+  "public_media": {
+    "art/border_rider/review/head_target_r130/head_whole_cycle_r130.jpg": "719365661bacbde2bb8a26df9e06fd7b1f4798bb615b2b16c50cf42d65f11a79",
+    "art/border_rider/review/head_target_r130/high_steady_gaze_r130.mp4": "1a906af36204ed689edc086a4d10f4cd5f29f3abccb3937a6734101178ba98bb",
+    "art/border_rider/review/head_target_r130/low_steady_gaze_r130.mp4": "9c82f394d8888da7d7d45bc7465765f3a1ca636abc1d9ebc32a7f66e22583001",
+    "art/border_rider/review/head_target_r130/medium_steady_gaze_r130.mp4": "9be89aa0d9ed56db4781bacc0672ca307b6a18fd26a9eeb5dbc18ec8435596b6",
+    "art/border_rider/review/head_target_r130/quarter_whole_cycle_r130.jpg": "e89f16feeb7e44f9d1ac51f3c307845bf14bfe279dbd70da5291538f9600de9c",
+    "art/border_rider/review/head_target_r130/side_whole_cycle_r130.jpg": "4de73da9d26b6a43358f2f41f088f02e4e85f45bcd7200bb451b2c0ba42bd82e"
+  },
+  "scope": "Only native neck/head rotations and their two equipped rider skin captures changed. Complete one-second preparation/thrust/recovery and all other motion, geometry, materials and equipment preserved.",
+  "checks": {
+    "medium": {
+      "native_sample_count": 121,
+      "non_head_bone_comparisons": 8107,
+      "original_gaze_error_deg": 48.913935288182756,
+      "candidate_gaze_error_deg": 0.7230757353275785,
+      "max_non_head_matrix_error": 0.0,
+      "max_neck_head_location_change": 0.0,
+      "max_neck_head_scale_change": 0.0,
+      "evaluated_palm_finger_vertex_comparisons": 258335,
+      "max_palm_finger_vertex_error_m": 0.0,
+      "equipped_phases": 9,
+      "unchanged_visible_mesh_comparisons": 189,
+      "max_unchanged_vertex_error_m": 0.0,
+      "unchanged_native_geometry_materials": true,
+      "unchanged_non_head_curves": true,
+      "loop_seconds": 1.0
+    },
+    "high": {
+      "native_sample_count": 121,
+      "non_head_bone_comparisons": 8107,
+      "original_gaze_error_deg": 57.651243048057296,
+      "candidate_gaze_error_deg": 0.6555128914399875,
+      "max_non_head_matrix_error": 0.0,
+      "max_neck_head_location_change": 0.0,
+      "max_neck_head_scale_change": 0.0,
+      "evaluated_palm_finger_vertex_comparisons": 258335,
+      "max_palm_finger_vertex_error_m": 0.0,
+      "equipped_phases": 9,
+      "unchanged_visible_mesh_comparisons": 189,
+      "max_unchanged_vertex_error_m": 0.0,
+      "unchanged_native_geometry_materials": true,
+      "unchanged_non_head_curves": true,
+      "loop_seconds": 1.0
+    },
+    "low": {
+      "native_sample_count": 121,
+      "non_head_bone_comparisons": 8107,
+      "original_gaze_error_deg": 49.63251217000312,
+      "candidate_gaze_error_deg": 0.6664661136303078,
+      "max_non_head_matrix_error": 0.0,
+      "max_neck_head_location_change": 0.0,
+      "max_neck_head_scale_change": 0.0,
+      "evaluated_palm_finger_vertex_comparisons": 258335,
+      "max_palm_finger_vertex_error_m": 0.0,
+      "equipped_phases": 9,
+      "unchanged_visible_mesh_comparisons": 189,
+      "max_unchanged_vertex_error_m": 0.0,
+      "unchanged_native_geometry_materials": true,
+      "unchanged_non_head_curves": true,
+      "loop_seconds": 1.0
+    }
+  },
+  "limitations": [
+    "Sampled geometry and static image review, not continuous collisions or real-time playback.",
+    "Five-meter review-space target; not new dynamic in-game targeting.",
+    "Existing fitted cape retained; not a fresh cloth simulation. Inherited armor crossings remain.",
+    "Scoped neck angle caps are not clinical anatomy limits; original limb guards unchanged.",
+    "Author approval, other facings/variants, sprite export and game installation pending."
+  ],
+  "author_review": "pending",
+  "installed": false
+}

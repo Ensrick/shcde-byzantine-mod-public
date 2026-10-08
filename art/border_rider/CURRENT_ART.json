@@ -1147,7 +1147,7 @@
   },
   "attack_timing_r129": {
     "review": "art/border_rider/review/attack_timing_r129/README.md",
-    "state": "PROPOSED complete1second medium/high/low timing; pose preservation and media decode pass, author review pending",
+    "state": "Author favors faster speed but rejects headbanging; complete one-second source preserved, gaze correction proposed in R130.",
     "active": false,
     "loop_seconds": 1.0,
     "scope": "Whole-scene clock only; full windup/thrust/recovery and original fists/geometry/materials retained. Existing fitted cape cache retimed; no new fast physics or DPS changes.",
@@ -1171,6 +1171,47 @@
         "fps": 90,
         "candidate": "art/border_rider/review/attack_timing_r129/_work/Border_Rider_Low_One_Second_R129.blend",
         "candidate_sha256": "aa167cdd0bed53f4b9ab5b08ecf53df24d74ed3be2470bf7b1d754063a100ad5"
+      }
+    }
+  },
+  "head_target_r130": {
+    "review": "art/border_rider/review/head_target_r130/README.md",
+    "state": "PROPOSED complete target-facing medium/high/low attacks; source defect reproduced, saved audits and static complete-cycle review pass, author verdict pending",
+    "active": false,
+    "loop_seconds": 1.0,
+    "installed": false,
+    "manifest": "art/border_rider/review/head_target_r130/review_manifest.json",
+    "scope": "Only native neck/head rotations and corresponding equipped rider skin samples changed; body, arm, fists, spear, shield, horse and cased bow retained. Existing fitted cloak cache unchanged.",
+    "actions": {
+      "medium": {
+        "video": "art/border_rider/review/head_target_r130/medium_steady_gaze_r130.mp4",
+        "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Target_Gaze_R130.blend",
+        "candidate_sha256": "414e32803cff7fd8873c64d64102c83cc6da54835840a78b05721420cdbc379e",
+        "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Medium_Gaze_Native_R130.blend",
+        "native_candidate_sha256": "7c9b9b66e0e37be521773886475220747cc3f79a70fa56b4b852ec1defcd3d8b",
+        "fps": 75,
+        "start": 466,
+        "sample_count": 75
+      },
+      "high": {
+        "video": "art/border_rider/review/head_target_r130/high_steady_gaze_r130.mp4",
+        "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Target_Gaze_R130.blend",
+        "candidate_sha256": "3d867d02ceb1aeb2b51421d2da76b47e2158816ae7f7752d359b3d61871bac70",
+        "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_High_Gaze_Native_R130.blend",
+        "native_candidate_sha256": "ed3a8f5238510b54d75de6358277872531af75dbec53a086c1771b39013daabe",
+        "fps": 90,
+        "start": 541,
+        "sample_count": 90
+      },
+      "low": {
+        "video": "art/border_rider/review/head_target_r130/low_steady_gaze_r130.mp4",
+        "candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Target_Gaze_R130.blend",
+        "candidate_sha256": "ca88d626845cfe6446ef549e1dfa49f0392ad1bff8fffadeb17e6483f94c3612",
+        "native_candidate": "art/border_rider/review/head_target_r130/_work/Border_Rider_Low_Gaze_Native_R130.blend",
+        "native_candidate_sha256": "27b32056c80bf48aff9ea6864fbcbc319050328ebe0184a5ae1aa2dfadda6fe2",
+        "fps": 90,
+        "start": 541,
+        "sample_count": 90
       }
     }
   }

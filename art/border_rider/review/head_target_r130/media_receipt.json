@@ -1,0 +1,40 @@
+{
+  "actions": {
+    "medium": {
+      "video": "art/border_rider/review/head_target_r130/medium_steady_gaze_r130.mp4",
+      "sha256": "9be89aa0d9ed56db4781bacc0672ca307b6a18fd26a9eeb5dbc18ec8435596b6",
+      "fps": 40,
+      "attack_seconds": 1.0,
+      "repeats": 4,
+      "decoded_frames": 160,
+      "full_decode": true
+    },
+    "high": {
+      "video": "art/border_rider/review/head_target_r130/high_steady_gaze_r130.mp4",
+      "sha256": "1a906af36204ed689edc086a4d10f4cd5f29f3abccb3937a6734101178ba98bb",
+      "fps": 40,
+      "attack_seconds": 1.0,
+      "repeats": 4,
+      "decoded_frames": 160,
+      "full_decode": true
+    },
+    "low": {
+      "video": "art/border_rider/review/head_target_r130/low_steady_gaze_r130.mp4",
+      "sha256": "9c82f394d8888da7d7d45bc7465765f3a1ca636abc1d9ebc32a7f66e22583001",
+      "fps": 40,
+      "attack_seconds": 1.0,
+      "repeats": 4,
+      "decoded_frames": 160,
+      "full_decode": true
+    }
+  },
+  "sheets": {
+    "art/border_rider/review/head_target_r130/side_whole_cycle_r130.jpg": "4de73da9d26b6a43358f2f41f088f02e4e85f45bcd7200bb451b2c0ba42bd82e",
+    "art/border_rider/review/head_target_r130/quarter_whole_cycle_r130.jpg": "e89f16feeb7e44f9d1ac51f3c307845bf14bfe279dbd70da5291538f9600de9c",
+    "art/border_rider/review/head_target_r130/head_whole_cycle_r130.jpg": "719365661bacbde2bb8a26df9e06fd7b1f4798bb615b2b16c50cf42d65f11a79"
+  },
+  "native_frames_sha256": "b1d7fe1ea3c0d5a251fdedf01bf4f5371e344f8f52150e6fea5b1665fdc83238",
+  "composer_sha256": "bfb98416b5d739a9c1d68cfb1cbfe710eb354cc13313dbe4be3edfc006830b73",
+  "author_review": "pending",
+  "installed": false
+}
