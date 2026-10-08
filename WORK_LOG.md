@@ -1,5 +1,7 @@
 # Work log: who is editing what right now
 
+| 2026-10-08 | Astra (ChatGPT Codex, Landscape chat) | ~~Young oak canopy thinning R5~~ | ../shcde-landscape-themes/tools/thin_young_oak_r5.py, art/kermes_oak/review/young_canopy_r5/, own CURRENT/L-26/provenance entries | PROPOSED committed30891e7: actual nested branch-family/attached leaf-card removal, no extra scaling; younger foliage about36/57/85%, mature data intact. All16 changed lifecycle meshes pass49 fractional geometry poses;100 native-scale rows, mature full-scene alpha/pivots exact and isolated final-byte diagnostics bounded. Author/fall-contact/native export/live review and other2 source shapes remain OPEN L-26. No game changes |
+
 | 2026-10-08 | Sol (Codex, Vanguard chat) | ~~Vanguard approved attacks and Cheer R122~~ | art/vanguard/game_ready_r122/, owned Vanguard runtime delta/checklist | INSTALLED0.1.56 from06a96a26:608 frames,407 staged+installed checks,11408 route cases;3288 old rows/120 dig frames and other units preserved. Team previews supplied; author game QA pending; no game/desktop launch |
 
 | 2026-10-08 | Astra (ChatGPT Codex, Landscape chat) | ~~Oak slower gust and young-stage review~~ | ../shcde-landscape-themes/tools/retime_oak_gust_r1.py, art/kermes_oak/review/wind_r4_timing_r1/, own CURRENT/L-26/provenance entries | PROPOSED committed3d4bc82: gust review2.5 to3.5s,25 decoded frames/pixels unchanged, delay-only payload check; four baby/growth stages already animated. Native clock/export/live timing and other2 variants remain open L-26; no scene/game changes |
