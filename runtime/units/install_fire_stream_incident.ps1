@@ -63,6 +63,20 @@ function Assert-FireGates {
         Assert-FireCandidateIdentity $receipt "Check $name"
         if($receipt.schema -cne 'fire-release-check/1' -or $receipt.name -cne $name -or
            $receipt.passed -isnot [bool] -or -not $receipt.passed -or @($receipt.scenarios).Count -eq 0){throw "Check $name is not a passing named scenario receipt."}
+        if(($receipt.exitCode -isnot [int] -and $receipt.exitCode -isnot [long]) -or $receipt.exitCode -ne 0){
+            throw "Check $name has no successful integer process exit code."
+        }
+        if($receipt.command -isnot [array] -or $receipt.command.Count -eq 0 -or
+           @($receipt.command | Where-Object {$_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_)}).Count){
+            throw "Check $name has no nonempty command argv."
+        }
+        if($receipt.producer -isnot [array] -or $receipt.producer.Count -eq 0){throw "Check $name producer provenance missing."}
+        foreach($producer in $receipt.producer){
+            if($producer -isnot [pscustomobject] -or $producer.path -isnot [string] -or
+               [string]::IsNullOrWhiteSpace($producer.path) -or $producer.sha256 -isnot [string] -or
+               [string]::IsNullOrWhiteSpace($producer.sha256)){throw "Check $name producer entry must contain string path and sha256."}
+            Assert-FireHash $producer.path $producer.sha256 "Check $name producer"
+        }
         $seen=@{}
         foreach($scenario in $receipt.scenarios){
             if(-not $scenario.name -or $seen.ContainsKey([string]$scenario.name) -or

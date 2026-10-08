@@ -67,6 +67,11 @@ function Invoke-Native([string]$program,[string[]]$arguments){
         if($script:FixtureCase -eq 'candidate-input-race' -and $label -eq 'abi-candidate-explicit'){
             [IO.File]::WriteAllText($plan.dll,'changed candidate after validation')
         }
+        if(($script:FixtureCase -eq 'producer-input-race' -and $label -eq 'abi-candidate-explicit') -or
+           ($script:FixtureCase -eq 'producer-postwrite-race' -and $label -eq 'abi-after-assembly')){
+            $check=Get-Content -LiteralPath $plan.requiredChecks[0].path -Raw | ConvertFrom-Json
+            [IO.File]::WriteAllText($check.producer[0].path,'changed test producer after validation')
+        }
         if($script:FixtureCase -eq 'backup-drift' -and $label -eq 'abi-after-assembly'){
             [IO.File]::WriteAllText((Join-Path $backup 'ByzantineUnits.dll'),'corrupted recovery input')
         }
@@ -161,9 +166,12 @@ def fixture(case):
     for name in NAMES:
         raw = candidate / (name + '.log')
         write(raw, 'PASS controlled fixture ' + name)
+        producer = candidate / (name + '-producer.dll')
+        write(producer, 'controlled fixture producer ' + name)
         path = candidate / (name + '.json')
         save(path, dict(schema='fire-release-check/1', name=name, passed=True,
             candidateSha256=candidate_hash, sourceCommit=source, scriptExtenderSha256=se_hash,
+            producer=[dict(path=str(producer), sha256=sha(producer))], command=['dotnet', str(producer)], exitCode=0,
             scenarios=[dict(name='fixture-' + name, passed=True)], raw=dict(path=str(raw), sha256=sha(raw))))
         gates.append(dict(name=name, path=str(path), sha256=sha(path)))
     review = candidate / 'review.json'
@@ -187,6 +195,24 @@ def fixture(case):
         gates[0]['sha256'] = sha(gates[0]['path'])
     elif case == 'raw-drift':
         write(candidate / 'startup.log', 'modified raw test evidence')
+    elif case == 'producer-drift':
+        write(candidate / 'startup-producer.dll', 'modified test producer')
+    elif case in ('missing-producer', 'scalar-producer', 'producer-path-type', 'producer-hash-type', 'nonzero-exit', 'empty-command'):
+        rec = json.loads(pathlib.Path(gates[0]['path']).read_text())
+        if case == 'missing-producer':
+            del rec['producer']
+        elif case == 'scalar-producer':
+            rec['producer'] = rec['producer'][0]
+        elif case == 'producer-path-type':
+            rec['producer'][0]['path'] = 123
+        elif case == 'producer-hash-type':
+            rec['producer'][0]['sha256'] = 123
+        elif case == 'nonzero-exit':
+            rec['exitCode'] = 1
+        else:
+            rec['command'] = []
+        save(pathlib.Path(gates[0]['path']), rec)
+        gates[0]['sha256'] = sha(gates[0]['path'])
     elif case == 'missing-required-scenario':
         rec = json.loads(pathlib.Path(gates[0]['path']).read_text())
         rec['scenarios'] = [dict(name='unrelated invented startup test', passed=True)]
@@ -244,6 +270,8 @@ def check(case):
         assert json.loads((backups[0] / 'transaction.json').read_text())['state'] == 'INSTALLED / AUTHOR QA PENDING'
     else:
         assert p.returncode != 0, (case, 'must refuse', p.stdout, p.stderr)
+        if case in ('producer-path-type', 'producer-hash-type'):
+            assert 'producer entry must contain string path and sha256' in p.stdout + p.stderr
         if case in ('launch-race', 'backup-drift'):
             assert sha(target / 'ByzantineUnits.dll') == plan['dllSha256']
             assert json.loads((backups[0] / 'transaction.json').read_text())['state'] == 'ROLLBACK_REQUIRED'
@@ -262,6 +290,8 @@ def check(case):
 
 if __name__ == '__main__':
     cases = ['success', 'running', 'held-lock', 'installer-drift', 'renamed-installer-drift', 'helper-drift', 'missing-gate', 'failed-scenario', 'raw-drift', 'missing-required-scenario', 'unreviewed',
+             'producer-drift', 'missing-producer', 'scalar-producer', 'producer-path-type', 'producer-hash-type',
+             'nonzero-exit', 'empty-command', 'producer-input-race', 'producer-postwrite-race',
              'stale-environment', 'added-environment-file', 'nonpromotable', 'diagnostic', 'working-candidate', 'outdated',
              'baseline-abi-fail', 'whole-candidate-fail', 'candidate-abi-fail', 'prewrite-environment-race', 'candidate-input-race',
              'after-assembly-fail', 'after-metadata-fail', 'postwrite-environment-race', 'launch-race', 'backup-drift',
